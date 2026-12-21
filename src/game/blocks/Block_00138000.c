@@ -205,3 +205,60 @@ s16 func_0013AA90(UnkObj13AA90 *arg0)
     return arg0->mFieldA68;
 }
 
+
+extern s32 data_0066EBA8;
+const char *func_00104B28(s32);
+s32 func_005D9A18(char *, const char *, ...);
+
+#ifdef NON_MATCHING
+/* Candidate: TS2 OPM53 SCUS-97176 symtab gameFormatBagTagTime (game/game.c).
+   Matches 41/52 instructions (exact logic); only div/tail-call scheduling differs. */
+void func_0013B7D0(char *arg0, s32 arg1)
+{
+    s32 secs = arg1 / data_0066EBA8;
+    s32 mins = secs / 60;
+    s32 tenths = ((arg1 % data_0066EBA8) * 100) / (data_0066EBA8 * 10);
+    s32 rem_secs = secs % 60;
+
+    if (mins >= 100)
+    {
+        mins = 99;
+    }
+    if (arg1 == 0)
+    {
+        func_005D9A18(arg0, "%s", func_00104B28(0xE38));
+    }
+    else
+    {
+        func_005D9A18(arg0, "%d:%02d.%d", mins, rem_secs, tenths);
+    }
+}
+#endif
+
+typedef struct UnkObj628E50
+{
+    char pad00[0x4D];
+    u8 mField4D;
+    char pad4E[0x2];
+    s32 mField50;
+} UnkObj628E50;
+
+extern UnkObj628E50 data_00628E50;
+
+s32 func_0013BB20(void)
+{
+    s32 var_v0 = 0;
+
+    if (data_00628E50.mField4D != 0xA)
+    {
+        var_v0 = data_00628E50.mField50 & 0x8000;
+    }
+    return var_v0;
+}
+
+s32 func_0013BBB8(void)
+{
+    return (data_00628E50.mField4D != 0xA) && ((data_00628E50.mField50 & 0x40) == 0);
+}
+
+
