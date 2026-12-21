@@ -301,10 +301,19 @@ def compiler_name(spec):
     return name
 
 
+SDK_LIBRARY_RANGE = (0x005701C8, 0x0058C000)
+SDK_COMPILER = 'ee-gcc2.9-991111-01'
+
+
 def pick_compiler(override=None, addr=None, source=None):
-    """The compiler a tool should use: an explicit override first, else the game's (the same build has
-    reproduced the libraries' probes too; docs/MATCHING.md)."""
-    return compiler_name(override) if override else COMPILER
+    """The compiler a tool should use: an explicit override first, else ee-gcc2.9-991111-01 for the Sony
+    SDK / runtime region (0x005701C8..0x005E13C8), else the game's ee-gcc3.2-030926 (docs/MATCHING.md)."""
+    if override:
+        return compiler_name(override)
+    a = addr if addr is not None else (block_addr(source) if source is not None else None)
+    if a is not None and SDK_LIBRARY_RANGE[0] <= a < SDK_LIBRARY_RANGE[1]:
+        return SDK_COMPILER
+    return COMPILER
 
 
 def cflags_for_addr(addr):

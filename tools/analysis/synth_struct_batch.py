@@ -277,6 +277,7 @@ def probe_compile(c_text, addr, game, addresses):
     src.write_text('#include "common/types.h"\n\n' + c_text + '\n')
     try:
         verify.compile_source(src.relative_to(REPO), obj.relative_to(REPO),
+                              compiler=verify.pick_compiler(addr=addr),
                               cflags=verify.cflags_for_addr(addr), cwd=REPO)
         funcs = verify.object_functions(obj)
         if not funcs:
