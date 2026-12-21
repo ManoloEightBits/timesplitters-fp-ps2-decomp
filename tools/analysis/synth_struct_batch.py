@@ -142,14 +142,14 @@ def infer_arg0_struct(addr, draft_text, conv=None):
     if not fields and not arr_fields:
         return None, 'no M2C_FIELD', None, None
     bases = sorted({b for b, _, _ in fields} | ({'arg0'} if arr_fields else set()))
-    bad_bases = [b for b in bases if not re.match(r'^arg[0-3]$', b)]
+    bad_bases = [b for b in bases if not re.match(r'^(?:arg[0-3]|data_[0-9A-Fa-f]{8})$', b)]
     if bad_bases:
         return None, 'other base: ' + ','.join(bad_bases), None, None
     lines = text.splitlines()
     sig_idx = next((i for i, l in enumerate(lines) if f'func_{addr:08X}' in l or '(' in l), 0)
     sig = lines[sig_idx].strip()
     for b in bases:
-        if not re.search(rf'\b(?:void \*|s32 |u32 |int ){b}\b', sig):
+        if b.startswith('arg') and not re.search(rf'\b(?:void \*|s32 |u32 |int ){b}\b', sig):
             return None, f'{b} not ptr/int', None, None
     body_only = '\n'.join(lines[sig_idx + 1:])
     for b in bases:
@@ -216,16 +216,21 @@ def infer_arg0_struct(addr, draft_text, conv=None):
                     s_lines.append(f'    {typ} {fname}; /* 0x{off:02X} */')
             cur = off + sz
         s_lines.append(f'}} {sname};')
-        body = re.sub(rf'\b(?:void \*|s32 |u32 |int ){b}\b', f'{sname} *{b}', body)
+        if b.startswith('data_'):
+            # Keep `extern s32 data_...;` to avoid conflicting types across functions in the same Block_*.c.
+            pass
+        else:
+            body = re.sub(rf'\b(?:void \*|s32 |u32 |int ){b}\b', f'{sname} *{b}', body)
         if b == 'arg0':
             body = re.sub(
                 r'M2C_ARRAY\(\s*arg0\s*,\s*[^,]+?\s*,\s*0x([0-9A-Fa-f]+)\s*,\s*([A-Za-z_]\w*)\s*\)',
                 lambda m: f'arg0->mArr{int(m.group(1), 16):02X}[{m.group(2)}]',
                 body,
             )
+        target_expr = f'(({sname} *){b})' if b.startswith('data_') else b
         body = re.sub(
             rf'M2C_FIELD\(\s*{b}\s*,\s*[^,]+?\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)',
-            lambda m, var=b: f'{var}->mField{int(m.group(1), 0):02X}',
+            lambda m, te=target_expr: f'{te}->mField{int(m.group(1), 0):02X}',
             body,
         )
     return '\n'.join(s_lines), body, decls, datasyms
@@ -328,7 +333,7 @@ def emit_matches(args):
 
         matched = False
         for kind, vsdef, vbody in variants:
-            ok, sym = probe_compile(hdr + vsdef + '\n\n' + vbody, addr, game, addresses)
+            ok, sym = probe_compile(vsdef + '\n\n' + hdr + vbody, addr, game, addresses)
             if ok:
                 matches.append((addr, sz, sym, vsdef + '\n\n' + vbody, decls, datasyms, kind))
                 matched = True
@@ -359,6 +364,11 @@ def emit_matches(args):
                         existing_decls.add(d)
                         extra_decls.append(d)
             if extra_decls:
+                # Forward-declare synthesized structs in case externs reference them before the typedef.
+                for d in extra_decls:
+                    m_st = re.match(r'^extern\s+(UnkObj\w+)\s+\*', d)
+                    if m_st:
+                        cur += f'typedef struct {m_st.group(1)} {m_st.group(1)};\n'
                 cur += '\n'.join(extra_decls) + '\n\n'
             for addr, _sym, code, _decls in items:
                 cur += f'/* Synthesized from m2c (0x{addr:08X}) */\n{code}\n\n'
