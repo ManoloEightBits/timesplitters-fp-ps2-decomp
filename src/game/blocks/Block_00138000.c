@@ -211,14 +211,13 @@ const char *func_00104B28(s32);
 s32 func_005D9A18(char *, const char *, ...);
 
 #ifdef NON_MATCHING
-/* Candidate: TS2 OPM53 SCUS-97176 symtab gameFormatBagTagTime (game/game.c).
-   Matches 41/52 instructions (exact logic); only div/tail-call scheduling differs. */
-void func_0013B7D0(char *arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab gameFormatBagTagTime (game/game.c)
+/* 44/50 instructions match (exact body; only the final else sprintf is a jal instead of a tail call). */
+void gameFormatBagTagTime(char *arg0, s32 arg1)
 {
     s32 secs = arg1 / data_0066EBA8;
-    s32 mins = secs / 60;
     s32 tenths = ((arg1 % data_0066EBA8) * 100) / (data_0066EBA8 * 10);
-    s32 rem_secs = secs % 60;
+    s32 mins = secs / 60;
 
     if (mins >= 100)
     {
@@ -230,7 +229,7 @@ void func_0013B7D0(char *arg0, s32 arg1)
     }
     else
     {
-        func_005D9A18(arg0, "%d:%02d.%d", mins, rem_secs, tenths);
+        func_005D9A18(arg0, "%d:%02d.%d", mins, secs % 60, tenths);
     }
 }
 #endif
