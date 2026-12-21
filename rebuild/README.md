@@ -9,7 +9,8 @@ the `bin` segments are splat's raw copies.
 # once: split the executable in a folder OUTSIDE the repo (it holds the game's code as text)
 cd ../timesplitters-fp-work/split
 ln -s ../SLUS_211.48 . && cp ../../timesplitters-fp-ps2-decomp/config/splat/tsfp.yaml .
-../venv/bin/python -m splat split tsfp.yaml     # an absolute path to the venv avoids a sys.prefix warning
+cd ../../timesplitters-fp-ps2-decomp && tools/py tools/analysis/split_symbols.py && cd -   # names for splat
+"$PWD/../venv/bin/python" -m splat split tsfp.yaml   # an absolute path to the venv avoids a sys.prefix warning
 
 cd ../../timesplitters-fp-ps2-decomp
 python3 rebuild/rebuild.py --asm-only           # the split alone must reproduce the game
@@ -21,6 +22,10 @@ Needs `binutils-mips-linux-gnu` and splat 0.50 (`tools/analysis/requirements.txt
 Notes
 - The YAML sets `mips_abi_gpr: n32`, so splat names registers 8 to 15 `$a4..$a7`, `$t0..$t3`, as the `-mabi=eabi`
   assembler expects (Whirl Tour renamed splat's o32 names instead).
+- `tools/analysis/split_symbols.py` writes the split's `symbol_addrs.txt`: the linkonce functions with their mangled
+  names and sizes, the linkonce data (vtables, typeinfo) and `config/symbols.txt`. Run it, then splat, whenever
+  `config/symbols.txt` changes. Names outside the code segments are marked `absolute:True` (splat warns about them
+  otherwise) and the linker script defines them with `PROVIDE`.
 - The linker script defines `_gp` (`0x00776870`) for `%gp_rel` references, and takes the addresses splat could not
   place in the split from `undefined_syms_auto.txt` and `undefined_funcs_auto.txt`.
 - Linking the C++ of `src/` in place of the assembly (cut the function's range out of the assembly, compile with

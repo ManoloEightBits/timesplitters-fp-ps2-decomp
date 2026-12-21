@@ -471,7 +471,9 @@ def build(source, defines):
     """Compile one source file of src/ into build/ (build/<DEFINES>/ with defines), with a content cache."""
     compiler = pick_compiler(source=source)
     rel = source.relative_to(ROOT)
-    out = (BUILD / '-'.join(sorted(defines)) if defines else BUILD) / rel.relative_to('src')
+    # files outside src/ (the probes of tools/probes/) build under build/_other/
+    under = rel.relative_to('src') if rel.parts[0] == 'src' else Path('_other') / rel
+    out = (BUILD / '-'.join(sorted(defines)) if defines else BUILD) / under
     out.parent.mkdir(parents=True, exist_ok=True)
     obj, stamp = out.with_suffix('.o'), out.with_suffix('.key')
     cflags = cflags_for(source)
@@ -484,6 +486,22 @@ def build(source, defines):
         print(notes)
     stamp.write_text(key)
     return obj
+
+
+def build_and_compare(game, addresses, sources=None, defines=(), verbose=False, report=None):
+    """Compile `sources` (default: every .cpp under src/) and compare their functions with the game.
+    Returns (found, problem count): found is [(address, size, name)] of the matching functions. `report(source,
+    problems)` is called for each source file in order, if given."""
+    sources = sources or sorted(SRC.rglob('*.cpp'))
+    with ThreadPoolExecutor(max_workers=JOBS) as pool:
+        objects = list(pool.map(lambda s: build(s, list(defines)), sources))
+    found, failed = [], 0
+    for source, obj in zip(sources, objects):
+        _, _, problems = compare_object(obj, game, addresses, verbose, found)
+        failed += len(problems)
+        if report:
+            report(source, problems)
+    return found, failed
 
 
 def main():
@@ -506,21 +524,22 @@ def main():
         game = GameImage(slus)
         addresses = addresses_for(game)
         text_size = game.elf.section('.text')[1]['size']
-        sources = [p.resolve() for p in args.sources] or sorted(SRC.rglob('*.cpp'))
-        total, count, failed, found = 0, 0, 0, []
-        with ThreadPoolExecutor(max_workers=JOBS) as pool:
-            objects = list(pool.map(lambda s: build(s, args.defines), sources))
-        for source, obj in zip(sources, objects):
-            if not args.quiet:
-                print(source.relative_to(ROOT).as_posix())
-            matched, functions, problems = compare_object(obj, game, addresses, args.verbose, found)
-            total, count, failed = total + matched, count + functions, failed + len(problems)
-            if args.quiet and problems:
+
+        def report(source, problems):
+            if not args.quiet or problems:
                 print(source.relative_to(ROOT).as_posix())
             for p in problems:
                 print('  FAIL ' + p)
+
+        sources = [p.resolve() for p in args.sources]
+        outside = [p for p in sources if not p.is_relative_to(ROOT) or not p.is_file()]
+        if outside:
+            raise VerifyError('%s: not a file in the repository' % outside[0])
+        found, failed = build_and_compare(game, addresses, sources, args.defines,
+                                          args.verbose, report)
+        total = sum(size for _, size, _ in found)
         print('%d functions match: %d bytes, %.3f%% of .text; %d problems'
-              % (count, total, 100.0 * total / text_size, failed))
+              % (len(found), total, 100.0 * total / text_size, failed))
         if not args.sources and not args.defines:
             BUILD.mkdir(exist_ok=True)
             (BUILD / 'matched.txt').write_text(''.join('0x%08X %d %s\n' % f for f in sorted(set(found))))

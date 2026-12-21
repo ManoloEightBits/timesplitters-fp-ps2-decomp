@@ -14,26 +14,27 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
   `docs/MATCHING.md`).
 - **Code regions mapped** by frame pointer (`docs/BINARY.md`): the game is `.text` up to `0x005701C8` plus the first 63
   linkonce functions; libraries follow; the overlay is Sony's DNAS2 and an SSL library.
-- Tools: `verify.py` (compiles `src/` and compares, also the library of the others), `test_tools.py`, and in
-  `tools/analysis/`: `linkonce.py`, `find_pattern.py`, `cc_table.py`, `cc_diff.py`.
+- Tools: `verify.py` (compiles `src/` and compares, also the library of the others), `check_all.py`, `progress.py`,
+  `test_tools.py`, and in `tools/analysis/`: `elf_layout.py`, `linkonce.py`, `find_pattern.py`, `cc_table.py`,
+  `cc_diff.py`.
 - **Split and rebuild:** `config/splat/tsfp.yaml` splits the two runs of EE code as assembly and the rest as binary;
   `rebuild/rebuild.py --asm-only` reassembles it into a byte-identical `SLUS_211.48` (2026-12-21).
+- **Names in the split:** `split_symbols.py` gives splat the 1,205 linkonce names (functions, vtables, typeinfo) and
+  will add `config/symbols.txt`; the rebuild still matches with them.
 - No `config/symbols.txt` and nothing in `src/` yet.
 
 ## Next, in order
 
-1. **Port `check_all.py` and `progress.py`**, then the priority-1 analysis tools (`inspect_tu.py`, `diff_func.py`,
-   `scratch_cc.py`, `m2c_ee.py`, `m2c_sweep.py`, `add_funcs.py`, ...), which read the split. `verify.py` and the
-   asm-only part of `rebuild.py` are ported; the C++ part of `rebuild.py` comes with the first functions in `src/`.
-2. **Names in the split:** a `symbol_addrs.txt` for splat with the 1,098 linkonce function names (and later
-   `config/symbols.txt`), so the assembly and m2c drafts carry real names instead of `func_005F8050`.
-3. **Seed `config/symbols.txt`** (`linkonce.py --symbols` prints the 1,205 named sections; `verify.py` already finds
+1. **Port the priority-1 analysis tools** (`inspect_tu.py`, `diff_func.py`, `scratch_cc.py`, `m2c_ee.py`,
+   `m2c_sweep.py`, `add_funcs.py`, ...), which read the split. The verification suite is ported except the C++ part of
+   `rebuild.py`, which comes with the first functions in `src/`.
+2. **Seed `config/symbols.txt`** (`linkonce.py --symbols` prints the 1,205 named sections; `verify.py` already finds
    linkonce functions by name, so the file only needs the rest). Then strings and kernel calls
    (`name_evidence.py syscalls`).
-4. **First C++ in `src/`:** the listener probes already match; move them into a source file once the globals they
+3. **First C++ in `src/`:** the listener probes already match; move them into a source file once the globals they
    write have symbols and there is a way to emit inline virtual methods without adding objects the game does not have
    (Whirl kept such helpers in `config/probes.txt`, which `verify.py` ignored).
-5. **m2c sweep** over the game's `.text`; start with the `match` and `regs` drafts, as in Whirl. Keep confirming the
+4. **m2c sweep** over the game's `.text`; start with the `match` and `regs` drafts, as in Whirl. Keep confirming the
    compiler with each larger match; a construction that fails with every flag is a reason to look at it again.
 
 ## Open decisions
@@ -74,9 +75,9 @@ Change `WHIRL_*` to `TSFP_*` and `../whirl-tour-work` to `../timesplitters-fp-wo
 | :--- | :--- |
 | `verify.py` | **Done** (2026-12-21) except the private build trees (`make_workspace`, `build_text`, `run_parallel`) the batch tools need, and the `.s` post-processing, which no difference has asked for yet. |
 | `verify_vtables.py` | GCC 3 vtables: offset-to-top, typeinfo pointer (0 here, no RTTI), 4-byte function pointers; not 2.95's 8-byte `{delta, index, func}` entries. |
-| `rebuild/rebuild.py [--asm-only]` | Registers 8 to 15: splat writes o32 names while the build uses `-mabi=eabi` (Whirl renames them; Castaway uses `mips_abi_gpr: n32` in the YAML). Extra segments: the overlay, `.vutext`, the linkonce sections. |
-| `check_all.py` | Environment variables. |
-| `progress.py` | The regions of this binary's map. |
+| `rebuild/rebuild.py [--asm-only]` | **`--asm-only` done** (2026-12-21): `mips_abi_gpr: n32` in the YAML names registers 8 to 15 for `-mabi=eabi`, and the pieces come from the YAML. Still to port: linking the C++ in place of the assembly. |
+| `check_all.py` | **Done** (2026-12-21); runs the rebuild with `--asm-only` until the C++ part is ported. |
+| `progress.py` | **Done** (2026-12-21): the regions of `docs/BINARY.md`; the function total is counted in the split. No vtable or RTTI rows (no RTTI in the game; vtable checks wait for `verify_vtables.py`). |
 | `extract_rtti.py`, `gen_rtti_*.py` | Not needed: no RTTI in the game. |
 
 **Analysis, priority 1:** `tsfp_paths.py`, `inspect_tu.py`, `diff_func.py`, `scratch_cc.py`, `dump_data.py`,

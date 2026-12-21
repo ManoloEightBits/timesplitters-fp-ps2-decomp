@@ -20,6 +20,7 @@ import verify  # noqa: E402
 import find_pattern  # noqa: E402
 import linkonce  # noqa: E402
 import rebuild  # noqa: E402
+import split_symbols  # noqa: E402
 
 
 class ToolsUnitTests(unittest.TestCase):
@@ -77,6 +78,14 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual(asm['text'], (0x1000, 0x00100000))
         self.assertEqual(asm['linkonce_text'], (0x4F9050, 0x005F8050))
 
+    def test_split_symbols_render(self):
+        rows = [(0x005F8050, '_ZN4Fesl1AC2Ev', 'type:func size:0x130'), (0x0070B6C8, '_ZTV1A', '')]
+        self.assertEqual(split_symbols.render(rows), '_ZN4Fesl1AC2Ev = 0x005F8050; // type:func size:0x130\n'
+                                                     '_ZTV1A = 0x0070B6C8;\n')
+        # rebuild.py reads the same lines back for PROVIDE
+        self.assertEqual(rebuild.SYMBOL_ADDR.match('_ZTV1A = 0x0070B6C8; // absolute:True').groups(),
+                         ('_ZTV1A', '0x0070B6C8'))
+
     def test_check_repo_self_test(self):
         p = subprocess.run([sys.executable, 'tools/check_repo.py', '--self-test'], cwd=ROOT, capture_output=True,
                            text=True)
@@ -85,7 +94,8 @@ class ToolsUnitTests(unittest.TestCase):
     def test_cli_help_smoke(self):
         for rel in ('tools/verify.py', 'tools/analysis/linkonce.py', 'tools/analysis/cc_table.py',
                     'tools/analysis/cc_diff.py', 'tools/analysis/find_pattern.py', 'tools/analysis/elf_layout.py',
-                    'rebuild/rebuild.py'):
+                    'rebuild/rebuild.py', 'tools/check_all.py', 'tools/progress.py',
+                    'tools/analysis/split_symbols.py'):
             p = subprocess.run([sys.executable, rel, '--help'], cwd=ROOT, text=True, capture_output=True)
             self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
 

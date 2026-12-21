@@ -13,7 +13,13 @@ SHA-1 checksum of the target binary.
 ## Decompilation Progress
 
 <!-- progress:begin -->
-Not started: the compiler is being identified and the binary has not been split yet (see `TODO.md`).
+| Metric | Matched | Total | Share | Progress |
+| :--- | ---: | ---: | ---: | :--- |
+| **EE code bytes** (`.text`, `.obInstGfx`, linkonce functions) | **0 B** | 5,208,592 B | **0.000%** | `░░░░░░░░░░░░░░░░░░░░` |
+| **Game code** | **0 B** | 4,671,360 B | **0.000%** | `░░░░░░░░░░░░░░░░░░░░` |
+| **Libraries (C/C++ runtime, Sony SDK, Fesl, ...)** | **0 B** | 537,232 B | **0.000%** | `░░░░░░░░░░░░░░░░░░░░` |
+| **Matched functions (`verify.py`)** | **0** | ~15,536 | **0.000%** | `░░░░░░░░░░░░░░░░░░░░` |
+| **Rebuild (`rebuild.py`)** | **split only; C++ linking not ported** | `08282131...4303` | **SHA-1 MATCH** | `████████████████████` |
 <!-- progress:end -->
 
 ---
@@ -73,11 +79,13 @@ git config core.hooksPath .githooks
 python3 tools/check_repo.py        # what is tracked holds no game data, binaries or secrets
 python3 tools/verify.py            # compile src/ and compare every function with the game
 python3 rebuild/rebuild.py --asm-only   # rebuild the executable from the splat split (rebuild/README.md)
+python3 tools/check_all.py         # all of the above in quiet mode
+python3 tools/progress.py --write  # the progress table above
 tools/py tools/test_tools.py       # the tools' own tests
 ```
 
-The rest of the verification suite (`check_all.py`, `progress.py`, the C++ part of `rebuild.py`) is being ported from
-[whirl-tour-ps2-decomp](https://github.com/ManoloEightBits/whirl-tour-ps2-decomp); see `docs/TOOLS.md`. Compilers
+The tools are ported from [whirl-tour-ps2-decomp](https://github.com/ManoloEightBits/whirl-tour-ps2-decomp); linking
+the C++ into the rebuilt executable is still to come (`rebuild/README.md`, `docs/TOOLS.md`). Compilers
 (from [decompme/compilers](https://github.com/decompme/compilers)), disc images and extracted binaries live outside
 this repository (`../timesplitters-fp-work` by default). The compiler always runs inside an isolated network namespace
 (`bwrap --unshare-net`, or `unshare -rn`).
