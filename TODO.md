@@ -22,9 +22,9 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    in order"). The game's blocks are C since that day (`docs/MATCHING.md`, "From m2c's drafts to C"). Agents must not fetch tcrf.net (it bans AI clients).
 5. **The owner's discs (2026-12-21):** the US OPM Demo Disc 53 is in the work folder and checked (`docs/BINARY.md`,
    "Other builds"); its *TimeSplitters 2* executable is extracted to `demos/ts2-opm53/` (paths in `CLAUDE.local.md`;
-   a tool that reads it gets a `TSFP_*` variable in `tsfp_paths.py`). The European Demo 56 image was incomplete
-   (1.08 of 4.15 GB): check its `TSFP/SCED_000.00` once the owner has a complete one. The 2005 prototypes, if the
-   owner gets them, the same way.
+   a tool that reads it gets a `TSFP_*` variable in `tsfp_paths.py`). The European Demo 56 (`SCEE_53132`)
+   `TSFP/SCED_000.00` is extracted to `demos/tsfp-ops2m56/` and checked (`docs/BINARY.md`, "Other builds"): stripped,
+   no extra game symbols. The 2005 prototypes, if the owner gets them, the same way.
 6. **In progress (2026-12-21): what the TS2 demo gives.** Next tool: `tools/analysis/ts2_symbols.py`, reading at run
    time `demos/ts2-opm53/SLUS_999.99` (a `TSFP_TS2_DEMO` variable in `tsfp_paths.py`) and storing nothing: its
    `.symtab` and the ECOFF `.mdebug` (symbolic header at file offset `0x25F38C`, magic `0x7009`; the header's offsets
