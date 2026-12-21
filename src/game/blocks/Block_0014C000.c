@@ -174,3 +174,12 @@ void func_0014E218(void)
     ((UnkObj14E218_data_00643E1C *)data_00643E1C)->mField10 = 1;
 }
 
+typedef struct UnkObj14E2A0
+{
+    char pad00[0x1F0];
+    s32 mField1F0; /* 0x1F0 */
+} UnkObj14E2A0;
+s32 func_0014E2A0(UnkObj14E2A0 *arg0)
+{
+    return arg0->mField1F0;
+}

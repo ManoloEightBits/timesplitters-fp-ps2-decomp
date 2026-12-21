@@ -82,3 +82,19 @@ block_4:
     }
     return var_v0;
 }
+
+s32 func_002BF2D8(s32, s32);
+s32 func_002BF550(s32, s32);
+typedef struct UnkObj2BF8A8
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj2BF8A8;
+void func_002BF8A8(UnkObj2BF8A8 *arg0)
+{
+    if (func_002BF2D8(0x08000000, -1) == -1)
+    {
+        arg0->mField00 = func_002BF550(0x08000000, 0);
+        arg0->mField04 = func_002BF550(0x08000000, 0);
+    }
+}

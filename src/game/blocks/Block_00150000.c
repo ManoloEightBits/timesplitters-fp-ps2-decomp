@@ -235,3 +235,13 @@ void func_00151FB8(void)
     ((UnkObj151FB8_data_00643674 *)data_00643674)->mField1E0 = 0;
 }
 
+extern void * data_00643E1C;
+typedef struct UnkObj151740_data_00643E1C
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj151740_data_00643E1C;
+void func_00151740(s32 arg0)
+{
+    ((UnkObj151740_data_00643E1C *)data_00643E1C)->mField28 = arg0;
+}

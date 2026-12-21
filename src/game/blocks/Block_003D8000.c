@@ -71,3 +71,32 @@ void func_003DA7D0(UnkObj3DA7D0 *arg0)
     func_0012F8F0(arg0->mField04);
 }
 
+extern u8 data_00628E9D;
+extern s32 data_00687674;
+s32 func_003DBEC0(s32);
+typedef struct UnkObj3DBE50
+{
+    char pad00[0xBF8];
+    s32 mFieldBF8; /* 0xBF8 */
+} UnkObj3DBE50;
+s32 func_003DBE50(UnkObj3DBE50 *arg0)
+{
+    s32 temp_a0;
+
+    temp_a0 = arg0->mFieldBF8;
+    if (temp_a0 != 0)
+    {
+        if (data_00628E9D == 0xA)
+        {
+            if (data_00687674 == 1)
+            {
+                return func_003DBEC0(temp_a0);
+            }
+            goto block_5;
+        }
+        /* Duplicate return node #6. Try simplifying control flow for better match */
+        return 0;
+    }
+block_5:
+    return 0;
+}

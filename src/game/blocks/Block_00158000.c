@@ -144,3 +144,23 @@ void func_00159BB8(s32 arg0)
     ((UnkObj159BB8_data_00643E20 *)data_00643E20)->mField28 = (s32) (((UnkObj159BB8_data_00643E20 *)data_00643E20)->mField28 | 0x100800);
 }
 
+typedef struct UnkObj158990
+{
+    char pad00[0x44];
+    s32 mField44; /* 0x44 */
+} UnkObj158990;
+void func_00158990(UnkObj158990 *arg0)
+{
+    arg0->mField44 = (s32) (arg0->mField44 | 0x20);
+}
+
+void func_001591B8(s32);
+typedef struct UnkObj159190
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj159190;
+void func_00159190(UnkObj159190 *arg0)
+{
+    func_001591B8(arg0->mField2C);
+}
