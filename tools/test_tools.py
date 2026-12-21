@@ -25,6 +25,7 @@ import inspect_tu  # noqa: E402
 import diff_func  # noqa: E402
 import add_funcs  # noqa: E402
 import m2c_sweep  # noqa: E402
+import m2c_ee  # noqa: E402
 
 
 class ToolsUnitTests(unittest.TestCase):
@@ -134,6 +135,26 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual(targets.get('D_006FDE40'), 0x006FDE40)
         self.assertEqual(targets.get('_ZTV1A'), 0x0070B6C8)
         self.assertIsNone(targets.get('printf'))
+
+    def test_m2c_accumulator(self):
+        # a*b + c*d + e*f as the compiler writes it with the EE FPU accumulator
+        import io
+        import tempfile
+        from contextlib import redirect_stdout
+        from m2c.main import parse_flags, run
+        m2c_ee.patch()
+        asm = ('.section .text\nglabel f\nmula.s $f12, $f13\nmadda.s $f14, $f15\nmadd.s $f0, $f16, $f17\n'
+               'jr $ra\nnop\nendlabel f\n')
+        with tempfile.TemporaryDirectory(dir=verify.work_dir()) as tmp:
+            path = Path(tmp) / 'f.s'
+            path.write_text(asm)
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                run(parse_flags(['-t', 'mipsee-gcc-c', '--comment-style', 'none', str(path)]))
+        out = buf.getvalue()
+        self.assertNotIn('unknown instruction', out)
+        self.assertEqual(out.count(' * '), 3, out)
+        self.assertEqual(out.count(' + '), 2, out)
 
     def test_check_repo_self_test(self):
         p = subprocess.run([sys.executable, 'tools/check_repo.py', '--self-test'], cwd=ROOT, capture_output=True,

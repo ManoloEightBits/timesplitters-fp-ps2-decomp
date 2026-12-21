@@ -24,6 +24,10 @@ Usage:
      call; the game's compiler does not: `cvt.w.s; mfc1` occurs 2,067 times, never followed by them.)
    - `mfc0 $r, Count`: `M2C_COUNT()`. A read whose value is not used is not in the draft;
    - `max.s`/`min.s`: `M2C_MAX(a, b)`/`M2C_MIN(a, b)`; `rsqrt.s` (332 in the game): `a / sqrtf(b)`;
+   - the FPU accumulator of the EE, which the compiler uses for sums of products (`a*b + c*d + e*f` is `mula.s a, b;
+     madda.s c, d; madd.s x, e, f`): `mula.s`/`adda.s`/`suba.s` set it, `madda.s`/`msuba.s` add or subtract a product,
+     `madd.s`/`msub.s` write the accumulator plus or minus a product to a register. m2c follows it as a register of
+     its own (`acc`), as it does `hi`/`lo`, and drafts the plain expression;
    - the copy of a structure of 32-bit fields, which the compiler writes as one block of `ldl`/`ldr` (+ `lw`) loads
      and `sdl`/`sdr` (+ `sw`) stores, up to 32 bytes each: `M2C_COPY<bytes>(dst, src)`, an assignment
      between two structures of that size. Blocks that follow each other are joined. Above 64 bytes it is a
@@ -33,6 +37,10 @@ Usage:
 """
 import sys
 
+# The EE FPU accumulator: (inputs read besides the operands, operator with the accumulator, operator of the operands)
+ACC_SET = {'mula.s': '*', 'adda.s': '+', 'suba.s': '-'}  # acc = fs op ft
+ACC_ADD = {'madda.s': '+', 'msuba.s': '-'}  # acc = acc op fs * ft
+ACC_READ = {'madd.s': '+', 'msub.s': '-'}  # fd = acc op fs * ft
 COPY = 'structcopy.fictive'
 CPU_COUNT = 'cpucount.fictive'
 LOADS = {'ldr': 8, 'lw': 4}
@@ -214,6 +222,11 @@ def idioms(insns, targets, make):
     return insns, text
 
 
+def ACC_REG():
+    from m2c.asm_instruction import Register
+    return Register('acc')
+
+
 def patch():
     """Apply fix 1 to m2c's MIPS EE target (idempotent)."""
     from m2c.arch_mips import MipseeArch
@@ -234,6 +247,9 @@ def patch():
         return original(cls, instr, asm_state)
 
     MipseeArch.normalize_instruction = classmethod(normalize_instruction)
+    # the accumulator, a temporary register (calls clobber it)
+    MipseeArch.temp_regs = list(MipseeArch.temp_regs) + [ACC_REG()]
+    MipseeArch.all_regs = list(MipseeArch.all_regs) + [ACC_REG()]
 
     # handle_addi returns the source unchanged for "+ 0" before it checks for a stack address.
     from m2c import evaluate
@@ -276,6 +292,21 @@ def teach_idioms(arch):
         return []
 
     def parse(cls, mnemonic, args, meta):
+        acc = ACC_REG()
+        if mnemonic in ACC_SET:
+            op = ACC_SET[mnemonic]
+            return Instruction(mnemonic=mnemonic, args=args, meta=meta, inputs=[args[0], args[1]], clobbers=[],
+                               outputs=[acc], eval_fn=lambda s, a: s.set_reg(acc, BinaryOp.f32(a.reg(0), op, a.reg(1))))
+        if mnemonic in ACC_ADD:
+            op = ACC_ADD[mnemonic]
+            return Instruction(mnemonic=mnemonic, args=args, meta=meta, inputs=[args[0], args[1], acc], clobbers=[],
+                               outputs=[acc], eval_fn=lambda s, a: s.set_reg(acc, BinaryOp.f32(
+                                   a.regs[acc], op, BinaryOp.f32(a.reg(0), '*', a.reg(1)))))
+        if mnemonic in ACC_READ:
+            op = ACC_READ[mnemonic]
+            return Instruction(mnemonic=mnemonic, args=args, meta=meta, inputs=[args[1], args[2], acc], clobbers=[],
+                               outputs=[args[0]], eval_fn=lambda s, a: s.set_reg(a.reg_ref(0), BinaryOp.f32(
+                                   a.regs[acc], op, BinaryOp.f32(a.reg(1), '*', a.reg(2)))))
         if mnemonic != COPY:
             return original(cls, mnemonic, args, meta)
         size = args[2].value

@@ -30,6 +30,10 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
   `m2c-error` 128. The `asm` functions are mostly plain float code: m2c does not know the EE's accumulator
   instructions (`madd.s` in 751 of them, `mula.s` 689, `madda.s` 543, `msub.s` 172, `adda.s` 156), which the game's
   compiler makes from `a*b + c*d` (checked: no special flag needed).
+- **m2c knows the accumulator now** (`m2c_ee.py`, a register `acc`): re-sweeping the 830 `asm` functions moved 793
+  and none got worse: 10 `match`, 9 `regs`, 60 `diff` >= 0.90, 236 >= 0.75, 450 below, 28 `cc-error`. Totals:
+  `match` 2,947 (189,048 B), `regs` 611, `diff` 8,181 (2,292 >= 0.90), `cc-error` 239, `m2c-error` 128, `asm` 37
+  (VU0 macro mode `lqc2`/`sqc2`/`vmulax`, MMI `por`/`pmfhl`, `ei`: real inline assembly).
 - No `config/symbols.txt` and nothing in `src/` yet.
 
 ## Next, in order
@@ -38,19 +42,16 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
    `NON_MATCHING` helpers and `format_bodies.py`. The per-function loop (`inspect_tu.py`, `diff_func.py`,
    `m2c_ee.py`), the sweep (`m2c_sweep.py`) and `add_funcs.py`/`edit_funcs.py` are ported. The verification suite is
    ported except the C++ part of `rebuild.py`, which comes with the first functions in `src/`.
-2. **Teach m2c the EE accumulator** (`m2c_ee.py`): `mula.s`/`adda.s`/`suba.s` set it, `madda.s`/`msuba.s` add to it,
-   `madd.s`/`msub.s` read it into a register. That opens the 830 `asm` functions (1.1 MB, a quarter of the game's
-   code) to the sweep; measure with `m2c_sweep.py compare`.
-3. **Turn the sweep's `match` drafts into C++** (Whirl's `draft_to_cpp.py`, priority 2, does it in batches): decide
+2. **Turn the sweep's `match` drafts into C++** (Whirl's `draft_to_cpp.py`, priority 2, does it in batches): decide
    first how the 435 empty functions and the other trivial ones are written and named (`func_<addr>` free functions,
    or methods once a vtable shows their class).
-4. **Seed `config/symbols.txt`** (`linkonce.py --symbols` prints the 1,205 named sections; `verify.py` already finds
+3. **Seed `config/symbols.txt`** (`linkonce.py --symbols` prints the 1,205 named sections; `verify.py` already finds
    linkonce functions by name, so the file only needs the rest). Then strings and kernel calls
    (`name_evidence.py syscalls`).
-5. **First C++ in `src/`:** the listener probes already match; move them into a source file once the globals they
+4. **First C++ in `src/`:** the listener probes already match; move them into a source file once the globals they
    write have symbols and there is a way to emit inline virtual methods without adding objects the game does not have
    (Whirl kept such helpers in `config/probes.txt`, which `verify.py` ignored).
-6. **Sweep again** after each change to `m2c_ee.py` or to the symbols (`run --redo`, then `compare`); work from the
+5. **Sweep again** after each change to `m2c_ee.py` or to the symbols (`run --redo`, then `compare`); work from the
    `match` and `regs` drafts down, as in Whirl. Keep confirming the compiler with each larger match; a construction
    that fails with every flag is a reason to look at it again.
 
