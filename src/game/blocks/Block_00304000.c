@@ -260,3 +260,21 @@ void func_003071D8()
 {
     func_004F6A08();
 }
+
+typedef struct UnkObj3069C0Save
+{
+    char pad00[0xBF4];
+    u32 mStoryMask[3];
+    u32 mCheatMask[1];
+} UnkObj3069C0Save;
+
+UnkObj3069C0Save *func_00141FD0();
+
+s32 func_003069C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    if ((arg2 == 0) && ((func_00141FD0()->mCheatMask[arg1] & (1 << arg0)) != 0))
+    {
+        return 1;
+    }
+    return (func_00141FD0()->mStoryMask[arg3 * 3 + arg1] & (1 << arg0)) != 0;
+}

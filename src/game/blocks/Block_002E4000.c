@@ -203,3 +203,43 @@ s32 func_002E6D18(UnkObj2E6D18 *arg0)
     return arg0->mFieldF8 != 0;
 }
 
+typedef struct UnkObj2E7048Sub
+{
+    s32 mField00;
+    s32 mField04;
+} UnkObj2E7048Sub;
+
+typedef struct UnkObj2E7048Player
+{
+    char pad00[0xD28];
+    UnkObj2E7048Sub *mFieldD28;
+} UnkObj2E7048Player;
+
+typedef struct UnkObj2E7048
+{
+    char pad00[0x54];
+    UnkObj2E7048Sub *mField54;
+} UnkObj2E7048;
+
+extern UnkObj2E7048Player *data_00653AB0;
+s32 func_002E5770();
+f32 func_0012F9C0(s32);
+
+f32 func_002E7048(UnkObj2E7048 *arg0)
+{
+    s32 var_a0;
+
+    if (arg0->mField54 != ((void *)0))
+    {
+        if (func_002E5770() != 0)
+        {
+            var_a0 = data_00653AB0->mFieldD28->mField04;
+        }
+        else
+        {
+            var_a0 = arg0->mField54->mField04;
+        }
+        return func_0012F9C0(var_a0);
+    }
+    return 0.0f;
+}

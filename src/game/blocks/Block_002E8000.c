@@ -25,3 +25,59 @@ void func_002EA3E0(s32 arg0, s32 arg1)
 {
     func_002EA308(arg0, func_002F6B90(arg1));
 }
+
+typedef struct UnkObj2E8378ChrSub
+{
+    char pad00[0xA];
+    u16 mAmmo[1];
+} UnkObj2E8378ChrSub;
+
+typedef struct UnkObj2E8378Chr
+{
+    char pad00[0x620];
+    UnkObj2E8378ChrSub mSub;
+} UnkObj2E8378Chr;
+
+typedef struct UnkObj2E8378GunSub
+{
+    char pad00[0x8];
+    u16 mClip[1];
+} UnkObj2E8378GunSub;
+
+typedef struct UnkObj2E8378Gun
+{
+    char pad00[0x30];
+    UnkObj2E8378GunSub mSub;
+    char pad3A[0xD2];
+    s32 mShots;
+} UnkObj2E8378Gun;
+
+#ifdef NON_MATCHING
+/* Matches 30/32 instructions (exact logic and lengths); only register/scheduling of
+   `addu $a2, $t6, $a1` and `$t5` vs `$a0` for `chrSub` differ. */
+void func_002E8378(UnkObj2E8378Chr *arg0, UnkObj2E8378Gun *arg1, s32 arg2, s32 arg3, u32 arg4)
+{
+    arg1->mShots++;
+    if (arg4 < 2U)
+    {
+        UnkObj2E8378ChrSub *chrSub = (UnkObj2E8378ChrSub *)(arg2 * 2 + (char *)arg0 + 0x620);
+        s32 temp = chrSub->mAmmo[0] - arg3;
+        chrSub->mAmmo[0] = temp;
+        if ((s16)temp < 0)
+        {
+            chrSub->mAmmo[0] = 0;
+        }
+    }
+    else
+    {
+        UnkObj2E8378GunSub *gunSub = (UnkObj2E8378GunSub *)(arg2 * 2 + (char *)arg1 + 0x30);
+        s32 temp = gunSub->mClip[0] - arg3;
+        gunSub->mClip[0] = temp;
+        if ((s16)temp < 0)
+        {
+            gunSub->mClip[0] = 0;
+        }
+    }
+}
+#endif
+
