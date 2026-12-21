@@ -1,0 +1,86 @@
+#include "common/types.h"
+
+// Functions of 0x005D8000..0x005DBFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+/* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
+   are literals, variables are data_<addr> in config/symbols.txt. */
+
+s32 func_00572D30();                    // 0x00572D30
+s32 func_00573030();                    // 0x00573030
+void func_0057C430();                   // 0x0057C430
+void func_005D8160(s32, s32);           // 0x005D8160
+void func_005D8BE0(s32, s32, s32);      // 0x005D8BE0
+void func_005D9568(s32);                // 0x005D9568
+void func_005D95D0(s32, s32, s32);      // 0x005D95D0
+void func_005D9658(s32, s32);           // 0x005D9658
+void func_005D9720(s32, s32);           // 0x005D9720
+void func_005DBB50(s32, s32, s32, s32); // 0x005DBB50
+void func_005DBDC0(s32, s32, s32, s32); // 0x005DBDC0
+extern s32 data_00707460;
+extern s32 data_007078C0;
+extern s32 data_007078C4;
+
+void func_005D8020()
+{
+    s32 temp_t3;
+
+    if ((func_00573030() != 1) && (temp_t3 = data_007078C0 - 1, data_007078C0 = temp_t3, (temp_t3 == 0)))
+    {
+        if (data_007078C4 != 0)
+        {
+            data_007078C4 = 0;
+            func_0057C430();
+        }
+    }
+}
+
+void func_005D81E8(s32 arg0)
+{
+    func_005D8160(data_00707460, arg0);
+}
+
+void func_005D8BB8(s32 arg0, s32 arg1)
+{
+    func_005D8BE0(data_00707460, arg0, arg1);
+}
+
+void func_005D97B8(s32 arg0)
+{
+    func_005D9658(data_00707460, arg0);
+}
+
+void func_005D97D8(s32 arg0, s32 arg1)
+{
+    func_005D95D0(data_00707460, arg0, arg1);
+}
+
+void func_005D9800()
+{
+    func_005D9568(data_00707460);
+}
+
+void func_005D9820(s32 arg0)
+{
+    func_005D9720(data_00707460, arg0);
+}
+
+void func_005D9898()
+{
+    func_00572D30();
+}
+
+s32 func_005D9A88()
+{
+    return 0;
+}
+
+void func_005DBD90(s32 arg0, s32 arg1, s32 arg2)
+{
+    func_005DBB50(data_00707460, arg0, arg1, arg2);
+}
+
+void func_005DBFD8(s32 arg0, s32 arg1, s32 arg2)
+{
+    func_005DBDC0(data_00707460, arg0, arg1, arg2);
+}

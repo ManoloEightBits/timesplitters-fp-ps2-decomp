@@ -1,0 +1,100 @@
+#include "common/types.h"
+
+// Functions of 0x00184000..0x00187FFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+/* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
+   are literals, variables are data_<addr> in config/symbols.txt. */
+
+s32 func_001079D8(s32, s32);                   // 0x001079D8
+void func_00147278(s32);                       // 0x00147278
+void func_0038B2A8();                          // 0x0038B2A8
+void func_005D9A18(void *, const char *, s32); // 0x005D9A18
+extern s32 data_0064A16C;
+extern s32 data_0064A188;
+extern s32 data_0064A18C;
+extern s32 data_0064A190;
+extern s32 data_0064A194;
+extern s32 data_0064A1C8;
+extern s32 data_0064A364;
+extern s32 data_0064A368;
+extern s32 data_00687670;
+extern s32 data_0076E880;
+extern s32 data_007D5CD0;
+extern s32 data_007D5D10;
+
+s32 func_00184278()
+{
+    data_0064A16C = 0;
+    return 0;
+}
+
+void func_001845D8(s32 arg0)
+{
+    data_0064A368 = 0;
+    data_0064A364 = func_001079D8(((arg0 * 6) + 0xF) & ~0xF, 1);
+}
+
+void func_00184628()
+{
+    data_0064A368 = 0;
+}
+
+s32 func_00184650()
+{
+    return data_0064A1C8;
+}
+
+s32 func_00184678()
+{
+    return data_0064A18C;
+}
+
+void *func_001846A0()
+{
+    func_005D9A18(&data_007D5CD0, "pad/data/level%d.raw", data_00687670);
+    return &data_007D5CD0;
+}
+
+void *func_001846F0()
+{
+    func_005D9A18(&data_007D5D10, "pad/data/level%d.s", data_00687670);
+    return &data_007D5D10;
+}
+
+void func_00185120()
+{
+    if (data_0076E880 == 0)
+    {
+        data_0064A188 = 0;
+        data_0064A18C = 0;
+        data_0064A190 = 0;
+        data_0064A194 = 0;
+    }
+}
+
+void func_00185A28(s32 arg0)
+{
+    func_0038B2A8();
+    func_00147278(arg0);
+}
+
+void func_00186110(s32 arg0)
+{
+    s32 *temp_a0;
+
+    temp_a0 = (arg0 * 0x14) + data_0064A18C;
+    *temp_a0 |= 0x10000;
+}
+
+void func_00186150(s32 arg0)
+{
+    s32 *temp_t1;
+
+    if (arg0 >= 0)
+    {
+        temp_t1 = (arg0 * 0x14) + data_0064A18C;
+        *temp_t1 &= 0xFFFEFFFF;
+    }
+}
+

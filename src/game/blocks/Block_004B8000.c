@@ -1,0 +1,41 @@
+#include "common/types.h"
+
+// Functions of 0x004B8000..0x004BBFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+/* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
+   are literals, variables are data_<addr> in config/symbols.txt. */
+
+void func_004B7DF8(s32, s32);          // 0x004B7DF8
+s32 func_004B8348(s32, s32, s32, s32); // 0x004B8348
+s32 func_004B90D0();                   // 0x004B90D0
+s32 func_004B9458(s32, s32);           // 0x004B9458
+void func_004B95F8(s32);               // 0x004B95F8
+extern s32 data_006C6550;
+extern s32 data_0082F434;
+
+void *func_004B8B60()
+{
+    return &data_006C6550;
+}
+
+s32 func_004B9108(s32 arg0, s32 arg1)
+{
+    return func_004B90D0() + (arg1 * 0x14) + 0x14;
+}
+
+void func_004B9650()
+{
+    s32 temp_v0;
+
+    if (data_0082F434 != 0)
+    {
+        temp_v0 = func_004B8348(0xE, 0xC, func_004B9458(0xE, -1), -1);
+        func_004B7DF8(data_0082F434, temp_v0);
+        func_004B95F8(temp_v0);
+    }
+}
+
+void func_004BA728()
+{
+}

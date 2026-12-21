@@ -1,0 +1,38 @@
+#include "common/types.h"
+
+// Functions of 0x00148000..0x0014BFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+/* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
+   are literals, variables are data_<addr> in config/symbols.txt. */
+
+s32 func_0014A340();                                                    // 0x0014A340
+void func_005D9A18(s32, const char *, const char *, s32, const char *); // 0x005D9A18
+extern s32 data_0063BF58;
+extern s32 data_0063BF5C;
+extern s32 data_0063CA10;
+
+void func_00148D60()
+{
+}
+
+s32 func_00149798()
+{
+    return 1;
+}
+
+void func_00149838()
+{
+    data_0063CA10 = -1;
+}
+
+void func_00149940(s32 arg0)
+{
+    func_005D9A18(arg0, "%s%s%s/csinfo.txt", "assets/ts/cutscenes/", func_0014A340(), "/ps2/output");
+}
+
+void func_0014A2A8(s32 arg0, s32 arg1)
+{
+    data_0063BF58 = arg0;
+    data_0063BF5C = arg1;
+}

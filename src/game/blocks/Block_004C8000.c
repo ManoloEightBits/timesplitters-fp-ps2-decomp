@@ -1,0 +1,58 @@
+#include "common/types.h"
+
+// Functions of 0x004C8000..0x004CBFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+/* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
+   are literals, variables are data_<addr> in config/symbols.txt. */
+
+s32 func_001079D8(s32, s32); // 0x001079D8
+s32 func_004CBD18(s32);      // 0x004CBD18
+void func_005D7F08();        // 0x005D7F08
+extern s32 data_00831170;
+extern s32 data_00831174;
+extern s32 data_00831178;
+extern s32 data_0083117C;
+extern s32 data_00831184;
+extern s32 data_00831188;
+
+void *func_004CB260()
+{
+    return &data_00831188;
+}
+
+s32 func_004CB2E8()
+{
+    return data_00831170;
+}
+
+void func_004CB310()
+{
+    s32 temp_v0;
+
+    temp_v0 = func_001079D8(0x10000, 2);
+    data_00831174 = temp_v0;
+    func_005D7F08(temp_v0, 0, 0x10000);
+    data_00831178 = 0;
+    data_0083117C = 0;
+    data_00831184 = 0;
+}
+
+void func_004CB370()
+{
+}
+
+s32 func_004CBD18(s32 arg0)
+{
+    return arg0 != 0;
+}
+
+void func_004CBD40()
+{
+    func_004CBD18(data_00831178);
+}
+
+void func_004CBD70()
+{
+    func_004CBD18(data_0083117C);
+}

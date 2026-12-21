@@ -1,0 +1,50 @@
+#include "common/types.h"
+
+// Functions of 0x005D4000..0x005D7FFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+/* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
+   are literals, variables are data_<addr> in config/symbols.txt. */
+
+void func_005D5AE0(s32);           // 0x005D5AE0
+void func_005D5E48(s32, s32);      // 0x005D5E48
+void func_005D6D88(s32, s32, s32); // 0x005D6D88
+void func_005D74F8(s32, s32);      // 0x005D74F8
+void func_005D7E04(s32, s32);      // 0x005D7E04
+void func_005D9EE4();              // 0x005D9EE4
+extern s32 data_00707460;
+
+void func_005D53A0(s32 arg0, s32 arg1)
+{
+    func_005D7E04(arg1, arg0);
+}
+
+s32 func_005D5568()
+{
+    return data_00707460;
+}
+
+void func_005D5B00()
+{
+    func_005D5AE0(data_00707460);
+}
+
+void func_005D6D38(s32 arg0, s32 arg1)
+{
+    func_005D6D88(data_00707460, arg0, arg1);
+}
+
+void func_005D6ED8()
+{
+    func_005D9EE4();
+}
+
+void func_005D7260(s32 arg0)
+{
+    func_005D74F8(data_00707460, arg0);
+}
+
+void func_005D7280(s32 arg0)
+{
+    func_005D5E48(data_00707460, arg0);
+}

@@ -1,0 +1,175 @@
+#include "common/types.h"
+
+// Functions of 0x004F4000..0x004F7FFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+/* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
+   are literals, variables are data_<addr> in config/symbols.txt. */
+
+s32 func_004F07C0();                    // 0x004F07C0
+s32 func_004F5550();                    // 0x004F5550
+s32 func_004F5DD8();                    // 0x004F5DD8
+s32 func_00502680();                    // 0x00502680
+void func_00530448();                   // 0x00530448
+void func_00567E60(s32, s32, s32);      // 0x00567E60
+s32 func_0056BD78();                    // 0x0056BD78
+extern s32 data_00628F8C;
+extern s32 data_00687670;
+extern s32 data_006E3D24;
+extern s32 data_006E3D3C;
+extern s32 data_006E4198;
+extern s32 data_006E41A0;
+extern s32 data_006E6490;
+extern s32 data_006E64AC;
+extern s32 data_006E64B0;
+extern s32 data_00836460;
+extern s32 data_00836464;
+extern s32 data_00836468;
+extern s32 data_0083646C;
+extern s32 data_00836470;
+extern s32 data_00836474;
+extern s32 data_00836478;
+extern s32 data_0083647C;
+extern s32 data_00836480;
+extern s32 data_00836484;
+extern s32 data_00836488;
+extern s32 data_0083648C;
+
+void func_004F5450()
+{
+}
+
+s32 func_004F5470()
+{
+    return 1;
+}
+
+void func_004F5490()
+{
+}
+
+void func_004F54B0()
+{
+    data_006E3D3C = 0;
+}
+
+void func_004F54D8(s32 arg0)
+{
+    data_006E3D3C = arg0;
+}
+
+s32 func_004F5500()
+{
+    return data_006E3D3C;
+}
+
+s32 func_004F5528()
+{
+    return data_006E3D3C != 0;
+}
+
+s32 func_004F5550()
+{
+    return data_006E3D24;
+}
+
+void func_004F57D8()
+{
+}
+
+s32 func_004F58D8()
+{
+    s32 var_t3;
+    s32 var_v0;
+
+    if (data_00687670 == 0x65)
+    {
+        var_v0 = data_00836460 == 2;
+    }
+    else
+    {
+        var_t3 = 0;
+        if (func_004F5550() != 0)
+        {
+            var_t3 = data_00836460 == 2;
+        }
+        var_v0 = var_t3;
+    }
+    return var_v0;
+}
+
+void func_004F5948()
+{
+    data_00836460 = 2;
+}
+
+s32 func_004F5E28()
+{
+    s32 var_t3;
+
+    var_t3 = 0;
+    if ((8 - func_004F5DD8()) > 0)
+    {
+        var_t3 = 8 - func_004F5DD8();
+    }
+    return var_t3;
+}
+
+void func_004F5EB0()
+{
+    if (data_006E41A0 == 0)
+    {
+        if (func_00502680() != 0)
+        {
+            func_00567E60(0, 0x420, func_0056BD78());
+        }
+        data_006E41A0 = 1;
+        if (func_004F07C0() != 0)
+        {
+            func_00530448();
+        }
+    }
+}
+
+void func_004F6A78(s32 arg0)
+{
+    data_006E4198 = arg0;
+}
+
+void func_004F6D20()
+{
+    data_006E64AC = 0x10;
+    data_006E64B0 = 0;
+}
+
+void func_004F6F98()
+{
+    data_006E6490 = 1;
+    data_00836470 = 0;
+    data_00836464 = 0;
+    data_00836484 = 0;
+    data_00836468 = 0;
+    data_0083646C = 0;
+    data_00836474 = 0;
+    data_00836478 = 0;
+    data_00836488 = 0;
+    data_0083648C = 0;
+    data_0083647C = 0;
+    data_00836480 = 0;
+}
+
+void func_004F7018()
+{
+}
+
+s32 func_004F71A8()
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (((u32) (data_006E64AC - 0xF) < 2U) || (data_00628F8C == 2) || (data_00628F8C == 8) || (data_00628F8C == 6) || (data_00628F8C == 7) || (data_00628F8C == 0xB))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}

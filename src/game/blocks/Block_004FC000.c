@@ -1,0 +1,77 @@
+#include "common/types.h"
+
+// Functions of 0x004FC000..0x004FFFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+/* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
+   are literals, variables are data_<addr> in config/symbols.txt. */
+
+void func_0013BD88();     // 0x0013BD88
+void func_0044C8C8(s32);  // 0x0044C8C8
+void func_0046F0A8();     // 0x0046F0A8
+extern s32 data_00628F8C;
+extern s32 data_006E64A8;
+extern s32 data_006E64C4;
+extern s32 data_0083648C;
+extern s32 data_00836490;
+extern u8 data_00836494;
+
+void func_004FC080()
+{
+}
+
+s32 func_004FC110()
+{
+    return 1;
+}
+
+s32 func_004FE298()
+{
+    return data_006E64A8 == 1;
+}
+
+s32 func_004FE2C8()
+{
+    return data_006E64A8 == 2;
+}
+
+s32 func_004FEEE8()
+{
+    return data_006E64C4;
+}
+
+void func_004FEF10()
+{
+    data_006E64C4 = 0;
+}
+
+void func_004FEF38(s8 arg0)
+{
+    data_006E64C4 = 1;
+    data_00836494 = arg0;
+}
+
+void func_004FF080(s8 arg0)
+{
+    data_00836494 = arg0;
+}
+
+u8 func_004FF0A8()
+{
+    return data_00836494;
+}
+
+void func_004FF770()
+{
+    if (data_00836490 == 0)
+    {
+        data_0083648C = 1;
+        if (data_00628F8C == 7)
+        {
+            func_0013BD88();
+        }
+        func_0044C8C8(0x10000);
+        func_0046F0A8();
+        data_0083648C = 0;
+    }
+}

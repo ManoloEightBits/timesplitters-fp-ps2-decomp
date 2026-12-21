@@ -1,0 +1,15 @@
+#include "common/types.h"
+
+// Functions of 0x00360000..0x00363FFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+/* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
+   are literals, variables are data_<addr> in config/symbols.txt. */
+
+void func_003609F0(void *, s32); // 0x003609F0
+extern s32 data_006954E0;
+
+void func_003610E8()
+{
+    func_003609F0(&data_006954E0, 0xA);
+}

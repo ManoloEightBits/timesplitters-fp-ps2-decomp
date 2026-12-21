@@ -15,11 +15,11 @@ SHA-1 checksum of the target binary.
 <!-- progress:begin -->
 | Metric | Matched | Total | Share | Progress |
 | :--- | ---: | ---: | ---: | :--- |
-| **EE code bytes** (`.text`, `.obInstGfx`, linkonce functions) | **108,048 B** | 5,208,592 B | **2.074%** | `█░░░░░░░░░░░░░░░░░░░` |
-| **Game code** | **101,852 B** | 4,671,360 B | **2.180%** | `█░░░░░░░░░░░░░░░░░░░` |
-| **Libraries (C/C++ runtime, Sony SDK, Fesl, ...)** | **6,196 B** | 537,232 B | **1.153%** | `█░░░░░░░░░░░░░░░░░░░` |
-| **Matched functions (`verify.py`)** | **2224** | ~15,576 | **14.278%** | `███░░░░░░░░░░░░░░░░░` |
-| **Rebuild (`rebuild.py`)** | **2,224 C++ functions linked** | `08282131...4303` | **SHA-1 MATCH** | `████████████████████` |
+| **EE code bytes** (`.text`, `.obInstGfx`, linkonce functions) | **115,284 B** | 5,208,592 B | **2.213%** | `█░░░░░░░░░░░░░░░░░░░` |
+| **Game code** | **108,944 B** | 4,671,360 B | **2.332%** | `█░░░░░░░░░░░░░░░░░░░` |
+| **Libraries (C/C++ runtime, Sony SDK, Fesl, ...)** | **6,340 B** | 537,232 B | **1.180%** | `█░░░░░░░░░░░░░░░░░░░` |
+| **Matched functions (`verify.py`)** | **2352** | ~15,576 | **15.100%** | `████░░░░░░░░░░░░░░░░` |
+| **Rebuild (`rebuild.py`)** | **2,352 C/C++ functions linked** | `08282131...4303` | **SHA-1 MATCH** | `████████████████████` |
 <!-- progress:end -->
 
 ---
@@ -85,8 +85,9 @@ python3 tools/progress.py --write  # the progress table above
 tools/py tools/test_tools.py       # the tools' own tests
 ```
 
-The tools are ported from [whirl-tour-ps2-decomp](https://github.com/ManoloEightBits/whirl-tour-ps2-decomp); linking
-the C++ into the rebuilt executable is still to come (`rebuild/README.md`, `docs/TOOLS.md`). Compilers
+The tools are ported from [whirl-tour-ps2-decomp](https://github.com/ManoloEightBits/whirl-tour-ps2-decomp). The
+game's code is C (its blocks are `.c` files), Fesl's is C++; `rebuild.py` links both into the rebuilt executable
+(`rebuild/README.md`, `docs/TOOLS.md`). Compilers
 (from [decompme/compilers](https://github.com/decompme/compilers)), disc images and extracted binaries live outside
 this repository (`../timesplitters-fp-work` by default). The compiler always runs inside an isolated network namespace
 (`bwrap --unshare-net`, or `unshare -rn`).
@@ -104,7 +105,7 @@ Formats, symbols and engine research:
   [OpenMonkey/ts-ps2-decomp](https://codeberg.org/OpenMonkey/ts-ps2-decomp): trees generated from the debug symbols of
   the *TimeSplitters 2* demo on the US Official PlayStation Magazine Demo Disc 53 (2001), engine notes, `.pak` and
   `STREAM.IRX` research. No licence; parts of it need the leaked Sony SDK, which this project does not use
-  (`TODO.md`, open decisions).
+  (`docs/STANDARDS.md`, "Sources never used").
 - [MoAttic/TimeSplittersDecomp](https://github.com/MoAttic/TimeSplittersDecomp): matching decompilation of
   *TimeSplitters* (PS2, GCC 2.9), with the names of the retail discs' symbol tables; the engine's ancestor.
 - [Open-Ape/ae3-decomp](https://github.com/Open-Ape/ae3-decomp): *Ape Escape 3*, the other public decompilation built

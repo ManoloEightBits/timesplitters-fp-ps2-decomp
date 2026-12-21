@@ -1,0 +1,141 @@
+#include "common/types.h"
+
+// Functions of 0x00134000..0x00137FFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+/* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
+   are literals, variables are data_<addr> in config/symbols.txt. */
+
+s32 func_001042B0(s32);                          // 0x001042B0
+void func_00104418(s32);                         // 0x00104418
+s32 func_00107B28(s32, s32, s32);                // 0x00107B28
+s32 func_00134F90(s32, s32);                     // 0x00134F90
+s32 func_001350E0(s32, s32, s32, s32, s32, s32); // 0x001350E0
+s32 func_001352C8();                             // 0x001352C8
+s32 func_00135B70();                             // 0x00135B70
+s32 func_00135BE8(s32, s32, s32 *);              // 0x00135BE8
+s32 func_00136138(s32, s32, s32);                // 0x00136138
+s32 func_002C7610();                             // 0x002C7610
+s32 func_002C7788(s32, s32, s32);                // 0x002C7788
+void func_002C79A0(s32);                         // 0x002C79A0
+void func_002C7F00();                            // 0x002C7F00
+extern char data_007A0648;
+extern s32 data_00627C04;
+extern s32 data_00627C08;
+extern s32 data_007A0598;
+extern s32 data_007A0998;
+extern s32 data_007A09C0;
+
+s32 func_00134AE8()
+{
+    return data_007A0598 & 0x10;
+}
+
+void *func_00134F58(s32 arg0)
+{
+    return (arg0 * 0x1C) + &data_007A0648;
+}
+
+s32 func_00135380(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 var_s0;
+    s32 var_s5;
+    s32 var_s6;
+
+    temp_v0 = func_001352C8();
+    var_s0 = temp_v0;
+    if (temp_v0 == -1)
+    {
+        var_s6 = 0;
+        temp_v0_2 = func_002C7610(arg0, 1);
+        var_s5 = 0;
+        if (temp_v0_2 >= 0)
+        {
+            if (arg1 != 0)
+            {
+                temp_v0_3 = func_002C7788(temp_v0_2, 0, 0);
+                var_s5 = temp_v0_3;
+                var_s6 = func_00107B28(0x40, temp_v0_3, arg2);
+            }
+            var_s0 = func_001350E0(func_00134F90(arg0, arg2), temp_v0_2, arg1, arg2, var_s6, var_s5);
+            if (arg1 != 0)
+            {
+                func_002C79A0(temp_v0_2);
+            }
+        }
+    }
+    return var_s0;
+}
+
+void func_001358A8(s32 arg0)
+{
+    data_00627C08 = arg0;
+}
+
+void func_001358D0(s32 arg0)
+{
+    data_00627C04 = arg0;
+}
+
+s32 func_001358F8()
+{
+    s32 temp_v0;
+
+    temp_v0 = data_00627C04;
+    data_00627C04 = -1;
+    return temp_v0;
+}
+
+s32 func_00135BE8(s32 arg0, s32 arg1, s32 *arg2)
+{
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_s1;
+    s32 var_s2;
+
+    var_s2 = 0;
+    temp_v0 = func_00135B70();
+    var_s1 = temp_v0;
+    if (temp_v0 > 0)
+    {
+        temp_v0_2 = func_00107B28(0x40, temp_v0, arg1);
+        var_s2 = temp_v0_2;
+        var_s1 = func_00136138(arg0, temp_v0_2, var_s1);
+    }
+    if (arg2 != NULL)
+    {
+        *arg2 = var_s1;
+    }
+    return var_s2;
+}
+
+void func_00136118()
+{
+}
+
+void func_001363D0()
+{
+}
+
+void func_00136D28()
+{
+    func_002C7F00();
+}
+
+void func_00136D50()
+{
+    data_007A09C0 = func_001042B0(4);
+}
+
+void func_00136D88()
+{
+    func_00104418(data_007A09C0);
+}
+
+void func_00136DF8()
+{
+    data_007A0998 = data_007A09C0;
+}

@@ -7,20 +7,23 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Resume here (left off 2026-12-21)
 
-The first conversion batch is in (`src/game/blocks/`, 2,224 functions; snapshot below) and `tools/check_all.py`
-passes with the C++ linked into the rebuild. To pick up:
+The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; snapshot below), and
+`tools/check_all.py` passes with the compiled code linked into the rebuild. To pick up:
 
-1. Check the machine: `python3 tools/check_all.py` (verify, rebuild with C++, check_repo) and
+1. Check the machine: `python3 tools/check_all.py` (verify, rebuild with the compiled code, check_repo) and
    `tools/py tools/test_tools.py`. The sweep results stay in `$TSFP_SWEEP` (`results.tsv`, `drafts/`,
-   `draft_to_cpp.json` of the last batch); `m2c_sweep.py report --region all` shows what is left once
+   `draft_to_c.json` of the last batch); `m2c_sweep.py report --region all` shows what is left once
    `build/matched.txt` is current (a full `verify.py` writes it).
 2. Next step: port Whirl's `synth_struct_batch.py` and `struct_fields.py` (struct types from the offsets the drafts
-   read), then `draft_to_cpp.py run --region all` again for the 1,499 drafts that read struct fields. After that, the
+   read), then `draft_to_c.py run --region all` again for the 1,499 drafts that read struct fields. After that, the
    named linkonce functions (Fesl, listeners) in their classes, and the rest of "Next, in order".
 3. Each converter run is one commit (the owner's choice); tools go in a commit of their own before it.
-4. The research of 2026-12-21 on external sources left open decisions (below) and leads (step 5 of "Next, in
-   order"); the most urgent is whether the game's blocks become C, because it changes how every later batch is
-   written. Agents must not fetch tcrf.net (it bans AI clients).
+4. The research of 2026-12-21 on external sources led to four decisions ("Decided") and leads (step 5 of "Next,
+   in order"). The game's blocks are C since that day (`docs/MATCHING.md`, "From m2c's drafts to C"). Agents must not fetch tcrf.net (it bans AI clients).
+5. **Files the owner is dumping (2026-12-21):** the US OPM Demo Disc 53 (*TimeSplitters 2* demo with symbols) and the
+   OPS2M UK Demo 56 (*Future Perfect* demo, SCED-53122). Ask the owner where they are before the steps that need them,
+   then put their paths in `CLAUDE.local.md` (and a `TSFP_*` variable in `tsfp_paths.py` if a tool reads them). The
+   2005 prototypes, if the owner gets them, the same way.
 
 ## Snapshot (2026-12-21)
 
@@ -53,7 +56,7 @@ passes with the C++ linked into the rebuild. To pick up:
   (VU0 macro mode `lqc2`/`sqc2`/`vmulax`, MMI `por`/`pmfhl`, `ei`: real inline assembly).
 - **Sweep of the libraries (2026-12-21, 6 minutes):** 3,540 functions: `match` 1,247 (44,624 B, mostly 8-byte
   `jr $ra` stubs), `regs` 305, `diff` 1,575 (233 >= 0.90), `cc-error` 111, `m2c-error` 37, `asm` 265.
-- **The rebuild links the C++** (2026-12-21): each function of `src/` replaces its range of the split's assembly
+- **The rebuild links the compiled code** (2026-12-21): each function of `src/` replaces its range of the split's assembly
   (`-ffunction-sections`, local `.rodata` pointed at the game's copy), and the result is still byte-identical.
 - **First conversion batch (`draft_to_cpp.py run --region all`, 2026-12-21):** of the 5,110 `match` and `regs`
   drafts of game and libraries, 2,554 could be converted and **2,224 match** (1,963 in the game, 261 in the
@@ -63,16 +66,21 @@ passes with the C++ linked into the rebuild. To pick up:
   used as `s32 *`, `int` to pointer and the like: they need types), 165 differ (159 `regs` drafts, and 6 `match`
   ones whose global the same file declares with another type), the rest have macros, stack slots or mangled callees.
   The rebuild links all 2,224.
+- **The batch in C (2026-12-21):** `lang_diff.py` found the 1,773 functions of the 231 files that compile both ways
+  identical as C and as C++ (the other 20 files failed only on overloads); the blocks were then converted again as C
+  (`draft_to_c.py run --region all`): **2,352 match** (all 2,224 and 128 more; 115,284 B, 2.25% of `.text`) in 253
+  `Block_*.c` files. Not converted: 1,499 read struct fields, 854 named, 200 differ from the game, 56 macros left, 51
+  callee arity, 40 mangled callees, 30 text addresses, 2 compile errors, a few others.
 
 ## Next, in order
 
 1. **Port the rest of the priority-1 analysis tools:** `scratch_cc.py`, `dump_data.py`, `coverage.py`, the
    `NON_MATCHING` helpers and `format_bodies.py`. The per-function loop (`inspect_tu.py`, `diff_func.py`,
-   `m2c_ee.py`), the sweep (`m2c_sweep.py`), `add_funcs.py`/`edit_funcs.py`, `draft_to_cpp.py` and the whole
+   `m2c_ee.py`), the sweep (`m2c_sweep.py`), `add_funcs.py`/`edit_funcs.py`, `draft_to_c.py` and the whole
    verification suite are ported.
 2. **The drafts that read struct fields** (1,499 `match`/`regs` ones): they need struct types. Whirl's
    `synth_struct_batch.py` and `struct_fields.py` (priority 2) generate them from the offsets the drafts use; port them
-   next, then run `draft_to_cpp.py` again on what they unlock.
+   next, then run `draft_to_c.py` again on what they unlock.
 3. **The named functions** (854 drafts, nearly all Fesl's linkonce methods; 1,247 library `match` drafts are mostly
    8-byte stubs): they go in their classes and namespaces, with the mangled name the game gives them, so `verify.py`
    finds them without `config/symbols.txt`. Start with the listeners (the probes in `tools/probes/listeners.cpp`
@@ -81,19 +89,18 @@ passes with the C++ linked into the rebuild. To pick up:
 4. **Names:** strings and kernel calls (`name_evidence.py syscalls`), then the SDK by its public API names. The cheat
    anchors in `docs/BINARY.md` (health and armour, ammunition, weapon heat, unlocks, medals, awards, pad) point at
    the player, weapon and save-data code: confirm each in our own code first.
-5. **Leads from the research of 2026-12-21** (report in the work folder, `reports/`), each after the open decision it
-   needs:
+5. **Leads from the research of 2026-12-21** (report in the work folder, `reports/`):
    - A tool that reads the symbol table and STABS of the owner's own dump of the TS2 OPM 53 demo at run time (paths
      from `tsfp_paths.py`, nothing stored), then cross the modules both games share (`bg/bg.c`, `game/game.c`,
      `player/player.c`, `anim/cs_anim.c`) by strings, callers and constants. Also read its compiler marker
      (`docs/MATCHING.md`).
-   - `readelf` the Future Perfect demos (SCED-53122, `SLED_530.66`) and, if allowed, the 2005 prototypes: sections,
+   - `readelf` the Future Perfect demos (SCED-53122, `SLED_530.66`) and the 2005 prototypes (allowed): sections,
      `.symtab`, `.mdebug`, linkonce and source paths.
    - The anchors in `docs/BINARY.md`: the `P5CK` reader `func_001350E0` (field names from `tspak`/ValdiaKun, cited),
      the player's health and armour (`func_0025F3B8`), ammunition, weapon heat, save data; their offsets feed the
      struct types of step 2.
    - Fesl's Theater codes as immediates (`find_pattern.py`) and the handlers around `AddBlob`/`MemCheck`.
-   - If allowed, `HAB3X/ps2-decomp-library` functions against the libraries' region with `cc_table.py` and ee-gcc
+   - If the owner allows it (open decision), `HAB3X/ps2-decomp-library` functions against the libraries' region with `cc_table.py` and ee-gcc
      2.9/2.96 (`docs/MATCHING.md`).
 6. **Sweep again** after each change to `m2c_ee.py` or to the symbols (`run --redo`, then `compare`); work from the
    `match` and `regs` drafts down, as in Whirl. Keep confirming the compiler with each larger match; a construction
@@ -112,28 +119,12 @@ passes with the C++ linked into the rebuild. To pick up:
   about the only code with real names (`docs/BINARY.md`), which makes it easy to start but is not the game.
 - **Progress denominators:** which regions of the map are reported apart (game, libraries, overlay).
 - **`.obInstGfx`** (6.5 KB of code in its own section, game flags): what it is.
-- **C or C++ for the game's translation units:** the game's `__FILE__` strings are `.c` but one (`docs/BINARY.md`),
-  so its sources were probably C, while `src/` compiles everything as C++ (the 2,224 converted functions match either
-  way, but C++ mangles their names and allows overloads). Check with probes whether `cc1` and `cc1plus` ever differ on
-  the game's code, then decide whether the blocks become `.c` files.
 - **External sources (research of 2026-12-21; full report, in Spanish, in the work folder:
-  `reports/Recursos externos para decompilar TSFP.md`).** The only public original names of Free Radical's engine are
-  the symbol table and STABS of the *TimeSplitters 2* demo on the US Official PlayStation Magazine Demo Disc 53
-  (SCUS-97176, build of 2001-10-05; dumped in `github.com/RyanJGray/OpenRadical`, no licence) and the symbol tables
-  of the *TimeSplitters* 1 retail discs (SLES-50078, SLUS-20090; used by the CC0 matching decomp
-  `github.com/MoAttic/TimeSplittersDecomp`). `OpenRadical/symbol_maps` (`GTSE4F.map`) has no original name at all.
-  No build of TS:FP with symbols is known; the PAL PS2 prototypes of 2005-01-07 and 2005-02-15 (Hidden Palace) are
-  unchecked. To decide:
-  1. whether the naming rule of `docs/STANDARDS.md` extends to the TS2 OPM 53 and TS1 retail symbols (each name with
-     our own evidence and a citation to the disc);
-  2. how to treat SDK-derived types in those dumps (proposal: game types as hypotheses, Sony only by public API names);
-  3. whether the unreleased TS:FP prototypes may be examined locally (`readelf`), and keeping the TS4 PS3 prototype out;
-  4. writing the list of banned material into `docs/STANDARDS.md`: the leaked Sony SDK that `RyanJGray/OpenRadical`'s
-     `STREAM.IRX` guide needs and its rendered Sony headers (`build/docs/html`, `ts2/opm53/lib*.c`), the SCE symbol
-     database of the *Crystal Cut* recomp, and the AI-invented names of the GameCube TS:FP decomps;
-  5. whether `github.com/HAB3X/ps2-decomp-library` (MIT, Sony libraries built with ee-gcc 2.9/2.96) may serve as
+  `reports/Recursos externos para decompilar TSFP.md`).** Decided the same day: the naming rule, the banned material
+  and the prototypes (see "Decided"). Still open:
+  1. whether `github.com/HAB3X/ps2-decomp-library` (MIT, Sony libraries built with ee-gcc 2.9/2.96) may serve as
      hypotheses for the libraries' region;
-  6. whether to contact the related projects (MoAttic, OpenMonkey, Open-Ape's *Ape Escape 3* decomp with ee-gcc 3.2,
+  2. whether to contact the related projects (MoAttic, OpenMonkey, Open-Ape's *Ape Escape 3* decomp with ee-gcc 3.2,
      rei-nation's Fesl server for TS:FP).
 
   Checked by hand by the owner (2026-12-21): decomp.me has no TimeSplitters preset or scratch; TCRF bans automated and
@@ -152,11 +143,25 @@ Decided (every decision of the owner goes here, or in the doc it concerns with a
   (`docs/STANDARDS.md`). `OpenRadical/symbol_maps` only has `ghidra/GTSE4F.map` (*TimeSplitters 2*, GameCube), at most a
   reference for the shared engine. `name_provenance.py`, when ported, has to accept names that carry the
   `// name: symbol_maps ...` comment.
+- **Names from the symbol tables of official builds (2026-12-21):** the rule extends to the *TimeSplitters 2* demo of
+  the US OPM Demo Disc 53 (SCUS-97176: symbol table and STABS) and the *TimeSplitters* 1 retail discs, with our own
+  evidence per function and a citation; the game's types from those STABS only as hypotheses, Sony's only by public
+  API names (`docs/STANDARDS.md`). `name_provenance.py` has to accept the `// name: TS2 OPM53 ...` and
+  `// name: TS1 ...` comments.
+- **Banned material (2026-12-21):** written down in `docs/STANDARDS.md` ("Sources never used").
+- **Prototypes and demos (2026-12-21):** the PAL PS2 prototypes of Future Perfect (2005-01-07, 2005-02-15) and its
+  magazine demos may be examined locally, outside the repository (`readelf`: sections, symbol table, debug data);
+  how to use any symbols found is decided then. The *TimeSplitters 4* PS3 prototype stays out.
+- **C for the game's code (2026-12-21):** test whether the converted functions match when compiled as C; if they do,
+  the game's blocks become `.c` files (no mangling, no overloads) and the converter writes C for them. Fesl, the
+  listeners and other C++ (`online/fesl_match.cpp`) stay C++. Done the same day: same code both ways, 2,352
+  functions in `.c` blocks (snapshot); `draft_to_cpp.py` became `draft_to_c.py`.
 - **Order of the start (2026-12-21):** repository skeleton and compiler candidates first, then the splat split.
 - **The original handoff (2026-12-21):** its content is spread over these docs (`docs/BINARY.md`, `docs/STANDARDS.md`,
   `docs/MATCHING.md`, `docs/TOOLS.md`, this file, the README); the file itself stays in the work folder, outside git.
-- **How the sweep's drafts become C++ (2026-12-21):** in batches with `draft_to_cpp.py`, as free functions
-  `func_<addr>` in `src/game/blocks/Block_<addr>.cpp` with m2c's types; names and classes are fixed later, when there
+- **How the sweep's drafts become source (2026-12-21):** in batches with the converter (`draft_to_c.py`), as free
+  functions `func_<addr>` in `src/game/blocks/Block_<addr>.c` (C++ until the decision on C, the same day) with m2c's
+  types; names and classes are fixed later, when there
   is evidence. Not one function at a time, and not waiting for a class to convert.
 - **Scope of the conversion (2026-12-21):** the game's code and the libraries' together (`--region all`), not the game
   first.
@@ -175,13 +180,13 @@ Change `WHIRL_*` to `TSFP_*` and `../whirl-tour-work` to `../timesplitters-fp-wo
 | `verify.py` | **Done** (2026-12-21) except the private build trees (`make_workspace`, `build_text`, `run_parallel`) the batch tools need, and the `.s` post-processing, which no difference has asked for yet. |
 | `verify_vtables.py` | GCC 3 vtables: offset-to-top, typeinfo pointer (0 here, no RTTI), 4-byte function pointers; not 2.95's 8-byte `{delta, index, func}` entries. |
 | `rebuild/rebuild.py [--asm-only]` | **Done** (2026-12-21): `mips_abi_gpr: n32` in the YAML names registers 8 to 15 for `-mabi=eabi`, the pieces come from the YAML, and the C++ is linked in place of the assembly (also inline functions in `.gnu.linkonce.t.*`). Not ported: Whirl's RTTI and probe handling, which the game does not need. |
-| `check_all.py` | **Done** (2026-12-21); the rebuild links the C++. |
+| `check_all.py` | **Done** (2026-12-21); the rebuild links the compiled code. |
 | `progress.py` | **Done** (2026-12-21): the regions of `docs/BINARY.md`; the function total is counted in the split. No vtable or RTTI rows (no RTTI in the game; vtable checks wait for `verify_vtables.py`). |
 | `extract_rtti.py`, `gen_rtti_*.py` | Not needed: no RTTI in the game. |
 
 **Analysis, priority 1:** done: `tsfp_paths.py`, `inspect_tu.py`, `diff_func.py`, `m2c_ee.py`, `find_pattern.py`,
 `m2c_sweep.py` (without the callee prototypes of `callee_sigs.py`), `add_funcs.py`, `edit_funcs.py`, and from
-priority 2 `draft_to_cpp.py`. To do:
+priority 2 `draft_to_c.py`, and `lang_diff.py` and `pnach.py`, new here. To do:
 `scratch_cc.py`, `dump_data.py`, `coverage.py`, `wrap_nonmatching.py`/`unwrap_nonmatching.py`/
 `check_nonmatching_build.py`, `format_bodies.py`. The venv pins
 `rabbitizer==1.16.2`, `splat64==0.50.1` and `m2c` at commit `c632946b8cfbe8fce442b522dba92dfa72f1f317`
