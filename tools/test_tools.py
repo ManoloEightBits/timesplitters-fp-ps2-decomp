@@ -21,6 +21,8 @@ import find_pattern  # noqa: E402
 import linkonce  # noqa: E402
 import rebuild  # noqa: E402
 import split_symbols  # noqa: E402
+import inspect_tu  # noqa: E402
+import diff_func  # noqa: E402
 
 
 class ToolsUnitTests(unittest.TestCase):
@@ -86,6 +88,29 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual(rebuild.SYMBOL_ADDR.match('_ZTV1A = 0x0070B6C8; // absolute:True').groups(),
                          ('_ZTV1A', '0x0070B6C8'))
 
+    def test_inspect_without_frame(self):
+        # myLANGameBrowserListener::OnDisconnect: an empty method with a frame pointer
+        empty = [0x27BDFFF0, 0xFFBE0000, 0x03A0F02D, 0x03C0E82D, 0xDFBE0000, 0x03E00008, 0x27BD0010]
+        self.assertEqual(inspect_tu.without_frame(empty), [0x03E00008, 0])
+        self.assertEqual(inspect_tu.suggest_cpp(inspect_tu.without_frame(empty), []), 'void Method() {}')
+        # the same frame around `sw $a1, 0x10($a0)`: a setter, the store moved into the delay slot
+        setter = empty[:3] + [0xAC850010] + empty[3:]
+        self.assertEqual(inspect_tu.suggest_cpp(inspect_tu.without_frame(setter), []),
+                         'void SetField10(int v) { mField10 = v; }')
+        # a stack slot (sw $a1, 0x4($sp)) is not a leaf shape
+        self.assertIsNone(inspect_tu.without_frame(empty[:3] + [0xAFA50004] + empty[3:]))
+
+    def test_diff_func_names(self):
+        self.assertEqual(diff_func.qualified_name('_ZN24myLANGameBrowserListener10OnGameListEN4Fesl8LobbyRefEi'),
+                         'myLANGameBrowserListener::OnGameList')
+        self.assertEqual(diff_func.qualified_name('ClanAmIAnApprovedMember'), 'ClanAmIAnApprovedMember')
+        inline = 'class A {\n    virtual void Run(int) { x = 1; }\n    void Stop();\n};\n'
+        start, open_brace, close_brace = diff_func.function_span(inline, '_ZN1A3RunEi')
+        self.assertEqual(inline[open_brace:close_brace + 1], '{ x = 1; }')
+        out = diff_func.body_candidates(inline, '_ZN1A3RunEi', 'x = 2;\n---\n{ x = 3; }\n')
+        self.assertIn('{\nx = 2;\n}', out[0])
+        self.assertIn('{\n x = 3; \n}', out[1])  # its own braces are dropped, not doubled
+
     def test_check_repo_self_test(self):
         p = subprocess.run([sys.executable, 'tools/check_repo.py', '--self-test'], cwd=ROOT, capture_output=True,
                            text=True)
@@ -95,7 +120,7 @@ class ToolsUnitTests(unittest.TestCase):
         for rel in ('tools/verify.py', 'tools/analysis/linkonce.py', 'tools/analysis/cc_table.py',
                     'tools/analysis/cc_diff.py', 'tools/analysis/find_pattern.py', 'tools/analysis/elf_layout.py',
                     'rebuild/rebuild.py', 'tools/check_all.py', 'tools/progress.py',
-                    'tools/analysis/split_symbols.py'):
+                    'tools/analysis/split_symbols.py', 'tools/analysis/inspect_tu.py', 'tools/analysis/diff_func.py'):
             p = subprocess.run([sys.executable, rel, '--help'], cwd=ROOT, text=True, capture_output=True)
             self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
 

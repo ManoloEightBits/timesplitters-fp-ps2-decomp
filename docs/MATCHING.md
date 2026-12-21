@@ -95,6 +95,18 @@ Facts checked with all three: `-mabi=eabi` is the default (`.mdebug.eabi64`), `i
   lowest pseudo number; `scratch_cc.py --regs` (to be ported) prints the real numbers from GCC's dumps. Check how 3.2
   does it.
 
+## What the game's code shows (counts over `.text`, `find_pattern.py --count`)
+
+- **Float to int:** `cvt.w.s; mfc1` occurs 2,067 times and is never followed by the `dsll32`/`dsra32` narrowing that
+  ee-gcc 2.95 added (Whirl Tour's `FloatToInt`): a plain `(int)f` cast is the first thing to try. rabbitizer's R5900
+  mode prints `cvt.w.s` as `.word`; `inspect_tu.py --m2c` decodes it generically.
+- **`rsqrt.s`** occurs 332 times (m2c drafts it as `a / sqrtf(b)`), `max.s` once, `sqrt.s` never as such.
+- **Structure copies:** 651 `ldl` and 646 `sdl`, the unaligned 8-byte copies GCC makes for an assignment between
+  structures; `inspect_tu.py --m2c` drafts them as `M2C_COPY<bytes>(dst, src)`.
+- **Frame pointer:** every function of the game's code sets `$fp` (`daddu $fp, $sp, $zero`), even an empty one
+  (7 instructions): that is `-fno-omit-frame-pointer`, not a sign of `alloca`. Some end in a tail call (`j`), so
+  `-O2` sibling calls are on. `inspect_tu.py` sets the frame aside before it looks for simple shapes.
+
 ## Patterns from ee-gcc 2.95.3 to check again on 3.2
 
 Many of them depend on how GCC allocates registers and schedules, which changed in 3.x. Move each one to its own

@@ -17,11 +17,14 @@ This module is also the library the analysis tools build on (Elf32, GameImage, c
 import argparse
 import hashlib
 import os
+import queue
 import re
+import shutil
 import socket
 import struct
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -486,6 +489,73 @@ def build(source, defines):
         print(notes)
     stamp.write_text(key)
     return obj
+
+
+def default_jobs():
+    """Default for the -j option of the batch tools: half the cores."""
+    return max(1, (os.cpu_count() or 2) // 2)
+
+
+def make_workspace(work, source):
+    """Private build root for one parallel worker. `work` gets `include` and `src` as symlinks to the repository's,
+    except along the path of `source`, whose directories are real and hold symlinks to their other entries; the
+    worker writes its candidate text at the returned path. The names stay those the tools see in the repository,
+    so the object is the one build() would make."""
+    rel = source.relative_to(ROOT)
+    work.mkdir(parents=True, exist_ok=True)
+    for name in ('include', 'src'):
+        link = work / name
+        if name != rel.parts[0] and (ROOT / name).exists() and not link.is_symlink():
+            link.symlink_to(ROOT / name)
+    here, there = work / rel.parts[0], ROOT / rel.parts[0]
+    for nxt in rel.parts[1:]:
+        here.mkdir(parents=True, exist_ok=True)
+        for entry in there.iterdir():
+            dest = here / entry.name
+            if entry.name != nxt and not dest.is_symlink():
+                dest.symlink_to(entry)
+        here, there = here / nxt, there / nxt
+    return work / rel
+
+
+def build_text(source, text, defines, work, times=None):
+    """Compile `text` as if it were the contents of `source`, in the private workspace `work` (make_workspace),
+    with the compiler and flags build() would use. Touches neither the source nor build/. Returns the object.
+    If `times` is a dict, the seconds spent compiling are added to times['compile']."""
+    cand = make_workspace(work, source)
+    cand.write_text(text)
+    rel = source.relative_to(ROOT)
+    under = rel.relative_to('src') if rel.parts[0] == 'src' else Path('_other') / rel
+    obj = (work / 'build' / under).with_suffix('.o')
+    obj.parent.mkdir(parents=True, exist_ok=True)
+    started = time.perf_counter()
+    compile_source(rel, obj.relative_to(work), pick_compiler(source=source), cflags_for(source), defines, cwd=work)
+    if times is not None:
+        times['compile'] = times.get('compile', 0.0) + time.perf_counter() - started
+    return obj
+
+
+def run_parallel(function, items, jobs, work_root):
+    """[function(item, work_dir) for item in items] with `jobs` workers, in the items' order (a generator).
+    Each running call gets a private work_dir (work_root/w<k>, k < jobs) that no other call uses at the same
+    time, so builds with build_text() do not clash. work_root is removed afterwards."""
+    slots = queue.Queue()
+    for k in range(jobs):
+        slots.put(k)
+
+    def one(item):
+        k = slots.get()
+        try:
+            return function(item, work_root / ('w%d' % k))
+        finally:
+            slots.put(k)
+
+    try:
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            for result in pool.map(one, items):
+                yield result
+    finally:
+        shutil.rmtree(work_root, ignore_errors=True)
 
 
 def build_and_compare(game, addresses, sources=None, defines=(), verbose=False, report=None):

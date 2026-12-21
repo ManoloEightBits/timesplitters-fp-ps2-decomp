@@ -21,13 +21,17 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
   `rebuild/rebuild.py --asm-only` reassembles it into a byte-identical `SLUS_211.48` (2026-12-21).
 - **Names in the split:** `split_symbols.py` gives splat the 1,205 linkonce names (functions, vtables, typeinfo) and
   will add `config/symbols.txt`; the rebuild still matches with them.
+- **Per-function loop tools:** `inspect_tu.py` (with m2c through `m2c_ee.py`) and `diff_func.py` (variants built in
+  parallel). `inspect_tu.py --trivial` finds 562 unmatched functions of a simple shape in the game's code, 435 of them
+  empty (`void f() {}` with the frame pointer): all identical, so each needs its own address in `config/symbols.txt`.
 - No `config/symbols.txt` and nothing in `src/` yet.
 
 ## Next, in order
 
-1. **Port the priority-1 analysis tools** (`inspect_tu.py`, `diff_func.py`, `scratch_cc.py`, `m2c_ee.py`,
-   `m2c_sweep.py`, `add_funcs.py`, ...), which read the split. The verification suite is ported except the C++ part of
-   `rebuild.py`, which comes with the first functions in `src/`.
+1. **Port the rest of the priority-1 analysis tools:** `m2c_sweep.py` and `add_funcs.py` first (the sweep ranks
+   every unmatched function unattended), then `scratch_cc.py`, `dump_data.py`, `coverage.py`, `edit_funcs.py`,
+   the `NON_MATCHING` helpers and `format_bodies.py`. `inspect_tu.py`, `diff_func.py` and `m2c_ee.py` are ported. The
+   verification suite is ported except the C++ part of `rebuild.py`, which comes with the first functions in `src/`.
 2. **Seed `config/symbols.txt`** (`linkonce.py --symbols` prints the 1,205 named sections; `verify.py` already finds
    linkonce functions by name, so the file only needs the rest). Then strings and kernel calls
    (`name_evidence.py syscalls`).
@@ -80,11 +84,11 @@ Change `WHIRL_*` to `TSFP_*` and `../whirl-tour-work` to `../timesplitters-fp-wo
 | `progress.py` | **Done** (2026-12-21): the regions of `docs/BINARY.md`; the function total is counted in the split. No vtable or RTTI rows (no RTTI in the game; vtable checks wait for `verify_vtables.py`). |
 | `extract_rtti.py`, `gen_rtti_*.py` | Not needed: no RTTI in the game. |
 
-**Analysis, priority 1:** `tsfp_paths.py`, `inspect_tu.py`, `diff_func.py`, `scratch_cc.py`, `dump_data.py`,
-`find_pattern.py`, `coverage.py`, `m2c_ee.py`, `m2c_sweep.py`, `add_funcs.py`, `edit_funcs.py`,
+**Analysis, priority 1:** done: `tsfp_paths.py`, `inspect_tu.py`, `diff_func.py`, `m2c_ee.py`, `find_pattern.py`.
+To do: `m2c_sweep.py`, `add_funcs.py`, `scratch_cc.py`, `dump_data.py`, `coverage.py`, `edit_funcs.py`,
 `wrap_nonmatching.py`/`unwrap_nonmatching.py`/`check_nonmatching_build.py`, `format_bodies.py`. The venv pins
 `rabbitizer==1.16.2`, `splat64==0.50.1` and `m2c` at commit `c632946b8cfbe8fce442b522dba92dfa72f1f317`
-(Whirl's `tools/analysis/requirements.txt`); decomp-permuter goes in the work folder with its own venv.
+(`tools/analysis/requirements.txt`, the same as Whirl's); decomp-permuter goes in the work folder with its own venv.
 
 **Priority 2, when there is volume:** `draft_to_cpp.py`, `synth_struct_batch.py`, `struct_fields.py`,
 `variant_sweep.py`, `body_variants.py`, `store_perms.py`, `try_wraps.py`, `auto_variants.py`, `permute_func.py`,

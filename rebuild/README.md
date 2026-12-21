@@ -16,8 +16,7 @@ cd ../../timesplitters-fp-ps2-decomp
 python3 rebuild/rebuild.py --asm-only           # the split alone must reproduce the game
 ```
 
-Needs `binutils-mips-linux-gnu` and splat 0.50 (`tools/analysis/requirements.txt` of Whirl Tour pins it; see
-`docs/TOOLS.md`). Copy the YAML again and re-run splat whenever `config/splat/tsfp.yaml` changes.
+Needs `binutils-mips-linux-gnu` and splat 0.50 (`tools/analysis/requirements.txt` pins it; see `docs/TOOLS.md`). Copy the YAML again and re-run splat whenever `config/splat/tsfp.yaml` changes.
 
 Notes
 - The YAML sets `mips_abi_gpr: n32`, so splat names registers 8 to 15 `$a4..$a7`, `$t0..$t3`, as the `-mabi=eabi`

@@ -9,7 +9,7 @@ There will be two groups, as in Whirl Tour:
 - **Verification tools** (`tools/`, `rebuild/`): Python standard library only, plain `python3`. They decide whether
   the work is correct. Nothing third-party runs in the same process as the compiler, and the compiler never gets
   network access (see "Network sandbox").
-- **Analysis tools** (`tools/analysis/`): need a venv with `rabbitizer`, `splat64` and `m2c`. They read the game from
+- **Analysis tools** (`tools/analysis/`): need a venv with `rabbitizer`, `splat64` and `m2c` (`tools/analysis/requirements.txt` pins them). They read the game from
   your local files at run time and never store any of it in the repository.
 
 ## Setup
@@ -94,6 +94,9 @@ Analysis (`tools/analysis/`, the venv; paths from `tsfp_paths.py`):
 | :--- | :--- |
 | `elf_layout.py [--all]` | The executable by file offset in about 40 lines: program header, runs of sections (the linkonce and `.DVP` sections merged), gaps; `--all` adds the NOBITS sections. For writing and checking the splat YAML. |
 | `split_symbols.py [--print]` | Writes `symbol_addrs.txt` into `$TSFP_SPLIT` for splat: the 1,098 linkonce functions (mangled names and sizes), the linkonce data (vtables, typeinfo; `absolute:True`) and `config/symbols.txt`. Run splat again afterwards (`rebuild/README.md`). |
+| `inspect_tu.py --func A\|SYM \| --range A B \| --vtable NAME\|A \| --trivial [A B] [--dis] [--m2c]` | What a function calls (also tail calls), the strings, floats and vtables it addresses, the fields of `$a0`, whether it already matches (`build/matched.txt`), a ready C++ line for the simplest shapes (with the game's frame pointer set aside) and an m2c draft. `--vtable` lists the methods of a linkonce vtable or of the vtable at an address; `--trivial` the unmatched functions of a range (default the game's code) with a ready line. Function starts: the split's glabels (cached in `build/func_starts.txt`), `jal` targets, code after `jr $ra`. |
+| `diff_func.py SRC SYMBOL [--all \| --align [--ignore-saved]] [--bodies F\|- \| --variants F.json] [--apply] [-j N]` | One function against the game, side by side or lined up; `--bodies` builds variants of its body in parallel workspaces (`build/work/`) and prints one line each; `--apply` writes the best one only if it beats the file. The body is found by the demangled name, or the bare method name when it is defined inside its class. |
+| `m2c_ee.py <m2c arguments>` | m2c with fixes for EE code, also used by `inspect_tu.py --m2c`: the stack slot at offset 0, globals written as `%hi`/`%lo` pairs, and `sqrt.s`, `mfc0 Count`, `max.s`/`min.s`, `rsqrt.s` and `ldl`/`ldr` structure copies. |
 | `linkonce.py` | Counts the named `.gnu.linkonce` sections by kind and owner; `--grep SUBSTR` lists them (address, size, mangled and demangled name), `--dis SUBSTR [--max N]` disassembles functions, `--frames` shows the runs of functions with and without a frame pointer, `--symbols` prints `0x<address> <mangled>` lines. |
 | `find_pattern.py "<re1>; <re2>; ..." [--range A B] [--count] [--context N]` | Searches the code for a sequence of instructions (EABI register names). The elements form one regex, so `\1` can refer to a register captured in an earlier instruction. `*` is any instruction. |
 | `cc_table.py probes.cpp [--compilers ...] [--flags F]... [--show N:SUBSTR]` | The table of constructions against builds: compiles a probe file with each compiler and flag set and shows, per function, `ok`, the number of differing words, or the difference in length. `// sym: 0x<address> <name>` lines in the probe file give addresses to globals and extra functions. `--show` puts one combination's disassembly next to the game's. |

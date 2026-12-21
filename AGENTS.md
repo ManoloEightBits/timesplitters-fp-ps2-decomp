@@ -30,11 +30,13 @@ output filters. Never paste disassembly of the game into the repository.
   `--show N:SUBSTR` shows one function side by side. `cc_diff.py` finds where two compiler builds disagree.
 - `verify.py -q` compiles `src/` and prints only failures and the summary.
 
-## Loop for one function (once the analysis tools are ported)
+## Loop for one function
 
 1. Choose a target from `TODO.md` or `docs/MAP.md`; prefer finishing a TU in address order.
-2. Draft from `inspect_tu.py --func A --m2c`, with names from strings, linkonce section names and callers.
-3. `diff_func.py`, then batches of `--bodies` variants guided by `docs/MATCHING.md`.
+2. Draft from `inspect_tu.py --func A --m2c`, with names from strings, linkonce section names and callers
+   (`--vtable NAME` lists a class's methods).
+3. `diff_func.py src/... SYMBOL` (`--align` when the lengths differ), then batches of `--bodies` variants guided by
+   `docs/MATCHING.md`.
 4. If a few batches leave only register or scheduling differences, put the function under `#ifdef NON_MATCHING` with
    a note of what matches and what was tried, add it to `TODO.md`, and move on.
 5. `python3 tools/check_all.py`, then `python3 tools/progress.py --write`, update `TODO.md`, and regenerate

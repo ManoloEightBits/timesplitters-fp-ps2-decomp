@@ -1,0 +1,7 @@
+# Analysis tools (tools/analysis/) and splat. The verification tools in tools/ need none of this.
+#   python3 -m venv ../timesplitters-fp-work/venv
+#   ../timesplitters-fp-work/venv/bin/pip install -r tools/analysis/requirements.txt
+rabbitizer==1.16.2
+splat64==0.50.1
+spimdisasm==1.42.4
+m2c @ git+https://github.com/matt-kempster/m2c.git@c632946b8cfbe8fce442b522dba92dfa72f1f317
