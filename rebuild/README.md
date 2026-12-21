@@ -1,9 +1,9 @@
 # Full rebuild
 
 `rebuild.py` rebuilds `SLUS_211.48` from a splat split of your own copy and checks that the result has the SHA-1 in
-`pkg/target.sha1`. The pieces and their file offsets come from `config/splat/tsfp.yaml`: the `asm` subsegments (the
-EE code of `.text`..`.obInstGfx` and of the linkonce sections) are assembled with GNU as and linked at their addresses,
-the `bin` segments are splat's raw copies.
+`pkg/target.sha1`, with every function of `src/` in place of its assembly. The pieces and their file offsets come
+from `config/splat/tsfp.yaml`: the `asm` subsegments (the EE code of `.text`..`.obInstGfx` and of the linkonce
+sections) are assembled with GNU as and linked at their addresses, the `bin` segments are splat's raw copies.
 
 ```bash
 # once: split the executable in a folder OUTSIDE the repo (it holds the game's code as text)
@@ -14,6 +14,7 @@ cd ../../timesplitters-fp-ps2-decomp && tools/py tools/analysis/split_symbols.py
 
 cd ../../timesplitters-fp-ps2-decomp
 python3 rebuild/rebuild.py --asm-only           # the split alone must reproduce the game
+python3 rebuild/rebuild.py                      # the same with the C++ of src/ linked in
 ```
 
 Needs `binutils-mips-linux-gnu` and splat 0.50 (`tools/analysis/requirements.txt` pins it; see `docs/TOOLS.md`). Copy the YAML again and re-run splat whenever `config/splat/tsfp.yaml` changes.
@@ -27,6 +28,11 @@ Notes
   otherwise) and the linker script defines them with `PROVIDE`.
 - The linker script defines `_gp` (`0x00776870`) for `%gp_rel` references, and takes the addresses splat could not
   place in the split from `undefined_syms_auto.txt` and `undefined_funcs_auto.txt`.
-- Linking the C++ of `src/` in place of the assembly (cut the function's range out of the assembly, compile with
-  `-ffunction-sections`, settle local `.rodata`) is not ported from Whirl Tour yet; it will be with the first functions
-  in `src/`. Until then `tools/verify.py` checks the C++.
+- Linking the C++: each source is compiled with `-ffunction-sections` (a function in `.text.<name>`, an inline one in
+  `.gnu.linkonce.t.<name>`; objects cached in `build/rebuild/objects/`). A function is linked when it has an address
+  (`config/symbols.txt` or its linkonce section) and every symbol it uses has one too; its range is cut out of the
+  split's assembly (with the alignment `nop`s after it) and the linker script puts its section there. Its strings,
+  float constants and jump tables in the object's `.rodata`/`.rdata` are pointed at the game's copy when the bytes
+  there are the same; a function whose local data the game does not confirm stays as assembly. The split's label
+  `func_<address>` is defined as the C++ symbol, so the assembly that still calls it links. After the link each C++
+  function is compared with the game again; one that differs goes back to assembly and the link is repeated.

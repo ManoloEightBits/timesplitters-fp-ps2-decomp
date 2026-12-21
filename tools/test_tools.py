@@ -26,6 +26,7 @@ import diff_func  # noqa: E402
 import add_funcs  # noqa: E402
 import m2c_sweep  # noqa: E402
 import m2c_ee  # noqa: E402
+import draft_to_cpp  # noqa: E402
 
 
 class ToolsUnitTests(unittest.TestCase):
@@ -50,6 +51,83 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertNotIn('-fno-omit-frame-pointer', verify.cflags_for_addr(0x005FB018))  # Fesl
         self.assertEqual(verify.block_addr('src/game/blocks/Block_00570000.cpp'), 0x00570000)
         self.assertIsNone(verify.block_addr('src/game/Player.cpp'))
+
+    def test_block_start(self):
+        self.assertEqual(verify.block_start(0x00105000), 0x00104000)
+        self.assertEqual(verify.block_start(0x00570100), 0x00570000)  # game code before the libraries
+        self.assertEqual(verify.block_start(0x005701D0), 0x005701C8)  # the libraries' first block
+        self.assertEqual(verify.block_start(0x005E13D0), 0x005E13C8)  # .obInstGfx, after .init/.fini
+        self.assertEqual(verify.block_start(0x005F8100), 0x005F8050)  # the linkonce segment
+        self.assertEqual(verify.block_start(0x005FAC60), 0x005FAC50)  # Fesl's linkonce functions
+        self.assertEqual(draft_to_cpp.block_end(0x005701C8), 0x00573FFF)
+        self.assertEqual(draft_to_cpp.block_end(0x00570000), 0x005701C7)
+
+    def test_rebuild_cut_assembly(self):
+        import io
+        import tempfile
+        lines = ['.section .text, "ax"\n', '.align 3\n']
+        for name, start, words in (('func_A', 0x100, ['27BDFFF0', '03E00008']), ('func_B', 0x108, ['00000000', '03E00008', '00000000']),
+                                   ('func_C', 0x114, ['03E00008'])):
+            lines.append('glabel %s\n' % name)
+            for k, w in enumerate(words):
+                lines.append('    /* %06X %08X %s */  nop\n' % (start + 4 * k, start + 4 * k, w))
+            lines.append('endlabel %s\n' % name)
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / 'text.s'
+            src.write_text(''.join(lines))
+            out = io.StringIO()
+            chunks = rebuild.cut_assembly(src, out, 0x100, [(0x108, 0x110)])
+            text = out.getvalue()
+        # func_B is cut; its padding nop at 0x110 goes with it; the code after it is a new piece
+        self.assertEqual(chunks, [('.text.asm_00000100', 0x100), ('.text.asm_00000114', 0x114)])
+        self.assertNotIn('func_B', text)
+        self.assertEqual(text.count('endlabel func_A'), 1)
+
+    def test_rebuild_symbols_for_linked_functions(self):
+        lines = rebuild.provided_symbols(Path('/nonexistent'), {'_Z13func_00100AB0v': 0x00100AB0,
+                                                                'data_006FDE38': 0x006FDE38},
+                                         {'_Z13func_00100AB0v': ('a.o', '.text.')})
+        self.assertIn('PROVIDE(data_006FDE38 = 0x006FDE38);', lines)
+        self.assertIn('func_00100AB0 = _Z13func_00100AB0v;', lines)  # the split's label for the C++ function
+        self.assertFalse(any(l.startswith('PROVIDE(_Z13func_00100AB0v') for l in lines))
+
+    def test_draft_to_cpp_literals(self):
+        self.assertEqual(draft_to_cpp.f32_literal(0x3FE00000), '1.75f')
+        self.assertEqual(draft_to_cpp.f32_literal(0x3F800000), '1.0f')
+        self.assertEqual(draft_to_cpp.f32_literal(0x7F7FFFFF), '3.4028235e+38f')  # rounds up past FLT_MAX first
+        self.assertIsNone(draft_to_cpp.f32_literal(0x7F800000))  # infinity
+        self.assertEqual(draft_to_cpp.c_string(b'a "b"\n\x01'), '"a \\"b\\"\\n\\001"')
+        self.assertEqual(draft_to_cpp.call_args('f', 'f(1, g(2, 3)); x = f();'), [['1', 'g(2, 3)'], []])
+        self.assertFalse(draft_to_cpp.own_name('_Z13func_00100AB0Pvi', 0x00100AB0))
+        self.assertTrue(draft_to_cpp.own_name('_ZN4Fesl3FooEv', 0x00100AB0))
+
+    def test_draft_to_cpp_resolve(self):
+        def res(name, ret, ptypes, decls):
+            return {'name': name, 'ret': ret, 'ptypes': ptypes, 'decls': decls}
+        callee = lambda ret, ptypes, counts, uses: {'ret': ret, 'ptypes': ptypes, 'addr': 0, 'counts': counts,
+                                                     'uses_value': uses}
+        results = {
+            1: res('func_00000001', 'void', ['s32'], {}),
+            2: res('func_00000002', 's32', [], {'func_00000001': callee('void', ['s32'], [1], False),
+                                                 'func_00000009': callee('void', ['s32'], [1], False)}),
+            3: res('func_00000003', 's32', [], {'func_00000001': callee('void', [], [0], False)}),  # wrong arity
+            4: res('func_00000004', 's32', [], {'func_00000009': callee('s32', ['s32'], [1], True)}),
+        }
+        dropped = draft_to_cpp.resolve(results)
+        self.assertEqual(list(dropped), [3])
+        # a converted callee is declared with its own signature; another one gets one return type for all callers
+        self.assertEqual(results[2]['decls']['func_00000001']['line'], 'void func_00000001(s32);')
+        self.assertEqual(results[2]['decls']['func_00000009']['line'], 's32 func_00000009(s32);')
+        self.assertEqual(results[4]['decls']['func_00000009']['line'], 's32 func_00000009(s32);')
+
+    def test_draft_to_cpp_unused_declarations(self):
+        src = ('s32 func_00000009(s32);\ns32 func_00000009(s32, s32);\nextern s32 data_00000010;\n\n'
+               'void func_00000001()\n{\n    data_00000010 = 1;\n}\n')
+        info = {'decls': {'s32 func_00000009(s32);': 'func_00000009', 's32 func_00000009(s32, s32);': 'func_00000009'},
+                'externs': {'data_00000010': 'extern s32 data_00000010;'}}
+        out = draft_to_cpp.remove_unused_decls(src, info)
+        self.assertNotIn('func_00000009', out)  # every overload goes
+        self.assertIn('extern s32 data_00000010;', out)
 
     def test_compiler_aliases(self):
         self.assertEqual(verify.compiler_name('beta2'), 'ee-gcc3.2-030210-beta2')
@@ -166,7 +244,8 @@ class ToolsUnitTests(unittest.TestCase):
                     'tools/analysis/cc_diff.py', 'tools/analysis/find_pattern.py', 'tools/analysis/elf_layout.py',
                     'rebuild/rebuild.py', 'tools/check_all.py', 'tools/progress.py',
                     'tools/analysis/split_symbols.py', 'tools/analysis/inspect_tu.py', 'tools/analysis/diff_func.py',
-                    'tools/analysis/m2c_sweep.py', 'tools/analysis/add_funcs.py', 'tools/analysis/edit_funcs.py'):
+                    'tools/analysis/m2c_sweep.py', 'tools/analysis/add_funcs.py', 'tools/analysis/edit_funcs.py',
+                    'tools/analysis/draft_to_cpp.py'):
             p = subprocess.run([sys.executable, rel, '--help'], cwd=ROOT, text=True, capture_output=True)
             self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
 

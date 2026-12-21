@@ -57,7 +57,8 @@ CFLAGS = ['-O2', '-G0', '-fno-rtti', '-fno-exceptions', '-fno-omit-frame-pointer
 LIBRARY_CFLAGS = ['-O2', '-G0', '-fno-rtti', '-fno-exceptions']
 # Where each kind of code lives: the game's in .text up to 0x005701C8 and in the first 63 linkonce functions;
 # the libraries' after them. Other addresses (the overlay, .obInstGfx) are not decided yet: game flags.
-LIBRARY_RANGES = ((0x005701C8, 0x005E1388), (0x005FAC50, 0x0060CCE0))
+LIBRARY_RANGES = ((0x005701C8, 0x005E13C8), (0x005FAC50, 0x0060CCE0))  # .init and .fini (crt) with them, as in progress.py
+LINKONCE_START = 0x005F8050  # the .gnu.linkonce.t functions (their own split segment)
 ASFLAGS = ['-G0', '-O2']  # what the driver passes to `as` (besides -mdebug, which only adds debug sections)
 
 TOOL_TIMEOUT = 120
@@ -308,6 +309,15 @@ def cflags_for_addr(addr):
     return LIBRARY_CFLAGS if any(lo <= addr < hi for lo, hi in LIBRARY_RANGES) else CFLAGS
 
 
+def block_start(addr):
+    """Start of the Block_<address>.cpp file that holds a function at `addr`: its 16 KB block of the binary, or the
+    last region boundary inside that block before it (where the compiler flags change: LIBRARY_RANGES; and the
+    start of the linkonce functions, another segment), so that one file never mixes game and library code."""
+    start = addr & ~0x3FFF
+    bounds = {b for r in LIBRARY_RANGES for b in r} | {LINKONCE_START}
+    return max([start] + [b for b in bounds if start < b <= addr])
+
+
 def block_addr(source):
     """Address in the name of a Block_<address>.cpp file, else None."""
     m = re.fullmatch(r'Block_([0-9A-Fa-f]{8})', Path(source).stem)
@@ -346,33 +356,45 @@ def run_tool(cmd, env, cwd):
     return p.stderr.strip()
 
 
-def compile_source(source, obj, compiler=COMPILER, cflags=None, defines=(), cwd=ROOT, comp_dir=None):
-    """Compile `source` to assembly with `compiler` and assemble it into `obj` (paths relative to `cwd`, which
-    holds `include` and `src`). Returns the warnings printed, if any. The .s is kept next to the object."""
+def _tool_setup(compiler, comp_dir):
     name = compiler_name(compiler)
     spec = COMPILERS[name]
     comp_root = Path(comp_dir or compilers_dir()).resolve() / name
     if not (comp_root / spec['driver']).is_file():
         raise VerifyError('no %s in %s (docs/TOOLS.md, "Compilers")' % (spec['driver'], comp_root))
+    windows = 'dll' in spec
+    return spec, comp_root, windows, tool_env(spec, comp_root), ['wine'] if windows else []
+
+
+def _run_with_retry(cmd, env, cwd, windows):
+    try:
+        return run_tool(cmd, env, cwd)
+    except VerifyError as e:
+        # Wine sometimes fails without a word when several instances start at once (wineserver): one retry.
+        # A real compile error always prints something.
+        silent = str(e).rstrip().endswith(':')  # "<tool> failed (exit N):" and no output
+        if not (windows and silent):
+            raise
+        return run_tool(cmd, env, cwd)
+
+
+def assemble(asm, obj, compiler=COMPILER, cwd=ROOT, comp_dir=None):
+    """Assemble `asm` into `obj` with the assembler of `compiler` (paths relative to `cwd`). Returns its warnings."""
+    spec, comp_root, windows, env, wine = _tool_setup(compiler, comp_dir)
+    return _run_with_retry(wine + [str(comp_root / spec['as'])] + ASFLAGS + ['-o', str(obj), str(asm)], env, cwd,
+                           windows)
+
+
+def compile_source(source, obj, compiler=COMPILER, cflags=None, defines=(), cwd=ROOT, comp_dir=None):
+    """Compile `source` to assembly with `compiler` and assemble it into `obj` (paths relative to `cwd`, which
+    holds `include` and `src`). Returns the warnings printed, if any. The .s is kept next to the object."""
+    spec, comp_root, windows, env, wine = _tool_setup(compiler, comp_dir)
     cflags = CFLAGS if cflags is None else cflags
     asm = Path(obj).with_suffix('.s')
-    windows = 'dll' in spec
     tool = wine_path(comp_root / spec['tool']) + '\\' if windows else str(comp_root / spec['tool']) + '/'
-    env = tool_env(spec, comp_root)
-    driver = (['wine'] if windows else []) + [str(comp_root / spec['driver'])]
     args = ['-B' + tool] + CPPFLAGS + ['-D' + d for d in defines] + list(cflags) + ['-S', '-o', str(asm), str(source)]
-    assembler = (['wine'] if windows else []) + [str(comp_root / spec['as'])]
-    notes = []
-    for cmd in (driver + args, assembler + ASFLAGS + ['-o', str(obj), str(asm)]):
-        try:
-            notes.append(run_tool(cmd, env, cwd))
-        except VerifyError as e:
-            # Wine sometimes fails without a word when several instances start at once (wineserver):
-            # one retry. A real compile error always prints something.
-            silent = str(e).rstrip().endswith(':')  # "<tool> failed (exit N):" and no output
-            if not (windows and silent):
-                raise
-            notes.append(run_tool(cmd, env, cwd))
+    notes = [_run_with_retry(wine + [str(comp_root / spec['driver'])] + args, env, cwd, windows),
+             assemble(asm, obj, compiler, cwd, comp_dir)]
     return '\n'.join(n for n in notes if n)
 
 

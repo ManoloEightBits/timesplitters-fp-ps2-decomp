@@ -110,6 +110,25 @@ Facts checked with all three: `-mabi=eabi` is the default (`.mdebug.eabi64`), `i
   (7 instructions): that is `-fno-omit-frame-pointer`, not a sign of `alloca`. Some end in a tail call (`j`), so
   `-O2` sibling calls are on. `inspect_tu.py` sets the frame aside before it looks for simple shapes.
 
+## From m2c's C drafts to C++ (`draft_to_cpp.py`, first batch 2026-12-21)
+
+The sweep compiles m2c's drafts as C; the same code as C++ needs a few changes, which `draft_to_cpp.py` makes. None
+of them changes the code the compiler emits.
+
+- **Pointer conversions:** C converts the address of a `char` global to `s32 *` and an `int` to a pointer with a
+  warning, C++ refuses. A global m2c could not type (the sweep declares it `char`) whose address is the only use is
+  declared `s32`; a callee parameter m2c could not type (`M2C_UNK *`) is `void *`, and one that receives a string
+  literal is `const char *` (C++ allows the literal only there). An own return type `M2C_UNK *` is `void *`.
+- **Overloads:** m2c infers a callee's prototype from each caller, so two callers can give it different parameter
+  counts. In C++ each list is an overload with its own mangled name (`_Z13func_002C7610i`,
+  `_Z13func_002C7610ii`), and `config/symbols.txt` gives both the same address. One return type per parameter list:
+  C++ rejects two.
+- **Globals with two types:** one file declares a global once, so a function that reads it as `s8` where another reads
+  it as `s32` compiles to the wrong width; such functions are the `match` drafts that `prune` removes. They need the
+  global's real type.
+- **Empty functions:** m2c's `void f() {}` matches the game's 7-instruction frame-pointer stub directly; 432 of the
+  435 went in this way, each with its own address.
+
 ## Patterns from ee-gcc 2.95.3 to check again on 3.2
 
 Many of them depend on how GCC allocates registers and schedules, which changed in 3.x. Move each one to its own

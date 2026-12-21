@@ -1,24 +1,26 @@
 #!/usr/bin/env python3
-"""Rebuild SLUS_211.48 from a splat split and compare it with the game.
+"""Rebuild SLUS_211.48 from a splat split and the decompiled C++, and compare it with the game.
 
-Usage: rebuild.py [--split DIR] [--slus SLUS_211.48] [--asm-only] [-q]
+Usage: rebuild.py [--split DIR] [--slus SLUS_211.48] [--asm-only] [--allow-kept] [-q]
 
 The pieces of the file come from config/splat/tsfp.yaml, in file order: the `asm` subsegments are assembled
-with GNU as (binutils-mips-linux-gnu) and linked at their addresses with a generated linker script, the `bin`
-segments are splat's raw copies; the pieces are put back together at their file offsets and the result must
-have the SHA-1 in pkg/target.sha1. Exit status is 0 only when it does.
-
-Linking the decompiled C++ in place of the assembly (as whirl-tour-ps2-decomp's rebuild.py does) is not ported
-yet: it will be when src/ has functions to test it with. Until then the C++ is checked by tools/verify.py, and
-this script needs --asm-only, or a src/ without functions.
+with GNU as (binutils-mips-linux-gnu), the `bin` segments are splat's raw copies. Every function of src/ that can
+be linked replaces the game's assembly for it: each source is compiled with -ffunction-sections (a function is in
+`.text.<name>`, an inline one in `.gnu.linkonce.t.<name>`), the same address range is cut out of the split's
+assembly, and a generated linker script puts every piece at its address. Its local data (strings, float constants,
+jump tables in the object's .rodata) is pointed at the game's copy when the bytes there are the same. The pieces
+are put back together at their file offsets and the result must have the SHA-1 in pkg/target.sha1. Exit status is
+0 only when it does and no function had to stay as assembly (--allow-kept accepts those).
 """
 import argparse
 import hashlib
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,6 +33,10 @@ BINUTILS_TIMEOUT = 900
 INSTRUCTION = re.compile(r'\s+/\* [0-9A-F]+ ([0-9A-F]{8}) ([0-9A-F]{8}) \*/')
 SYMBOL_ADDR = re.compile(r'^\s*([A-Za-z_.$][\w.$]*)\s*=\s*(0x[0-9A-Fa-f]+)\s*;')
 SEGMENT_ROW = re.compile(r'^\s*- \[(0x[0-9A-Fa-f]+)(?:,\s*(\w+),\s*(\w+))?\]')
+UNLINKED = '__unlinked'
+STT_OBJECT, STT_SECTION = 1, 3
+R_MIPS_NONE, R_MIPS_HI16, R_MIPS_LO16 = 0, 5, 6
+FUNCTION_SECTIONS = ('.text.', '.gnu.linkonce.t.')
 
 
 def find_binutils_prefix():
@@ -90,44 +96,256 @@ def load_layout(path=YAML):
     return layout
 
 
-def cut_assembly(source, out, first_address):
-    """Copy splat's assembly for one subsegment into `out`, in a section of its own (`.text.asm_<address>`), and
-    return (section name, address). The `.section`/`.align` lines of splat are dropped: the linker script places
-    the section."""
-    name = '.text.asm_%08X' % first_address
-    out.write('\n.section %s, "ax"\n' % name)
-    seen = None
+def function_of(section_name):
+    """The function a section of -ffunction-sections holds (`.text.<name>`, `.gnu.linkonce.t.<name>`), or None."""
+    for prefix in FUNCTION_SECTIONS:
+        if section_name.startswith(prefix):
+            return section_name[len(prefix):]
+    return None
+
+
+def sext16(value):
+    return value - 0x10000 if value & 0x8000 else value
+
+
+def same_data(ro_bytes, ro_relocs, symbols, ours, game, theirs, text_index, base):
+    """Whether the object's .rodata at `ours` is the game's data at `theirs`: a jump table of the function (each
+    entry an R_MIPS_32 to its own section, equal to the game's target), a string, or an 8- or 4-byte constant."""
+    if ours in ro_relocs:
+        first = ours
+        while ours in ro_relocs:
+            kind, sym = ro_relocs[ours]
+            if ours != first and (kind != verify.R_MIPS_32 or symbols[sym][4] != text_index):
+                break  # a jump table ends where the next function's starts
+            entry = game.read(theirs, 4)
+            if kind != verify.R_MIPS_32 or symbols[sym][4] != text_index or entry is None:
+                return False
+            if struct.unpack('<I', entry)[0] != base + struct.unpack_from('<I', ro_bytes, ours)[0]:
+                return False
+            ours, theirs = ours + 4, theirs + 4
+        return True
+    if ours < 0 or ours >= len(ro_bytes):
+        return False
+    end = ro_bytes.find(b'\0', ours)
+    if end >= 0 and game.read(theirs, end + 1 - ours) == ro_bytes[ours:end + 1]:
+        return True
+    text = ro_bytes[ours:end] if end >= 0 else b''
+    if text and all(0x20 <= c < 0x7F or c in (9, 10, 13) for c in text):
+        return False  # a string that differs from the game's; its first 4 or 8 bytes must not be enough
+    for width in (8, 4):
+        if ours + width <= len(ro_bytes) and game.read(theirs, width) == ro_bytes[ours:ours + width]:
+            return True
+    return False
+
+
+def resolve_local_data(source, dest, addresses, game):
+    """Copy the object `source` to `dest`, pointing the %hi/%lo pairs of each function at the game's copy of the
+    local data they address (see same_data()) and removing those relocations. Returns the functions resolved."""
+    obj = verify.Elf32(source)
+    data = bytearray(obj.data)
+    symbols = obj.symbols()
+    index_of = {s['name']: i for i, s in enumerate(obj.sections)}
+    resolved = set()
+    ro_index = index_of.get('.rodata') or index_of.get('.rdata')
+    if ro_index is not None:
+        ro_bytes = obj.contents(obj.sections[ro_index])
+        ro_relocs = obj.relocations(ro_index)
+        for rel_sec in obj.sections:
+            target = obj.sections[rel_sec['info']] if rel_sec['type'] == verify.SHT_REL else None
+            name = function_of(target['name']) if target is not None else None
+            if name is None or name not in addresses:
+                continue
+            base = addresses[name]
+            sites = []
+            for pos in range(rel_sec['offset'], rel_sec['offset'] + rel_sec['size'], 8):
+                r_offset, r_info = struct.unpack_from('<II', data, pos)
+                sym = symbols[r_info >> 8]
+                if sym[4] == ro_index and sym[3] in (STT_SECTION, STT_OBJECT):
+                    sites.append((pos, r_offset, r_info & 0xFF, sym[1] if sym[3] == STT_OBJECT else 0))
+            if not sites or any(kind not in (R_MIPS_HI16, R_MIPS_LO16) for _, _, kind, _ in sites):
+                continue
+            ours = lambda offset: struct.unpack_from('<I', data, target['offset'] + offset)[0]
+            words = {offset: game.read(base + offset, 4) for _, offset, _, _ in sites}
+            if None in words.values():
+                continue
+            theirs = {offset: struct.unpack('<I', w)[0] for offset, w in words.items()}
+            highs = {theirs[o] & 0xFFFF for _, o, kind, _ in sites if kind == R_MIPS_HI16}
+            targets, ok = set(), True
+            for _, offset, kind, start in sites:
+                if kind == R_MIPS_HI16:
+                    ok = ok and ours(offset) & 0xFFFF == 0
+                    continue
+                fits = {t for t in ((h << 16) + sext16(theirs[offset] & 0xFFFF) for h in highs)
+                        if same_data(ro_bytes, ro_relocs, symbols, start + sext16(ours(offset) & 0xFFFF), game, t,
+                                     rel_sec['info'], base)}
+                ok = ok and len(fits) == 1
+                targets |= fits
+            ok = ok and all(any((t + 0x8000) >> 16 & 0xFFFF == theirs[o] & 0xFFFF for t in targets)
+                            for _, o, kind, _ in sites if kind == R_MIPS_HI16)
+            if not ok:
+                continue
+            for pos, offset, _, _ in sites:
+                struct.pack_into('<I', data, target['offset'] + offset, ours(offset) & 0xFFFF0000 | theirs[offset] & 0xFFFF)
+                struct.pack_into('<I', data, pos + 4, R_MIPS_NONE)
+            resolved.add(name)
+    Path(dest).write_bytes(data)
+    return resolved
+
+
+def classify(obj, addresses):
+    """({function: size} that can be linked, {function: why not}) for one object of -ffunction-sections."""
+    symbols = obj.symbols()
+    linked, kept, calls = {}, {}, {}
+    for name, _, _, kind, shndx in symbols:
+        if kind != verify.STT_FUNC or not 0 < shndx < len(obj.sections):
+            continue
+        section = obj.sections[shndx]
+        if function_of(section['name']) != name:
+            continue
+        reason = None if name in addresses else 'has no address in config/symbols.txt'
+        for kind, index in obj.relocations(shndx).values():
+            if kind == R_MIPS_NONE:
+                continue
+            target, _, _, target_kind, target_section = symbols[index]
+            inside = obj.sections[target_section]['name'] if 0 < target_section < len(obj.sections) else ''
+            if target_kind == STT_SECTION and function_of(inside):
+                calls.setdefault(name, set()).add(function_of(inside))
+            elif 0 < target_section < len(obj.sections) and target_kind != verify.STT_FUNC:
+                if target not in addresses:
+                    reason = "uses data from its own object file that the game's copy doesn't confirm"
+            elif not 0 < target_section < len(obj.sections) and target not in addresses:
+                reason = 'refers to %s, which has no address in config/symbols.txt' % target
+        if reason:
+            kept[name] = reason
+        else:
+            linked[name] = section['size']
+    settled = False
+    while not settled:
+        settled = True
+        for name in sorted(linked):
+            missing = sorted(calls.get(name, set()) - set(linked))
+            if missing:
+                kept[name] = 'calls %s in the same file, which is not linked' % missing[0]
+                del linked[name]
+                settled = False
+    return linked, kept
+
+
+def compile_functions(source, addresses, game):
+    """Compile one source with -ffunction-sections (cached by its content and flags), settle its local data and
+    rename the functions that cannot be linked. Returns (object, {linked function: size}, {kept function: why})."""
+    rel_src = source.relative_to(ROOT)
+    under = rel_src.relative_to('src') if rel_src.parts[0] == 'src' else Path('_other') / rel_src
+    base = WORK / 'objects' / under
+    base.parent.mkdir(parents=True, exist_ok=True)
+    raw, renamed, relinked, settled, obj, stamp = (
+        base.with_suffix(e) for e in ('.raw.o', '.link.s', '.link.o', '.data.o', '.o', '.key'))
+    compiler = verify.pick_compiler(source=source)
+    cflags = verify.cflags_for(source) + ['-ffunction-sections']
+    key = verify.source_key(source, [compiler] + verify.CPPFLAGS + cflags + verify.ASFLAGS)
+    if not (raw.is_file() and stamp.is_file() and stamp.read_text() == key):
+        stamp.unlink(missing_ok=True)
+        verify.compile_source(rel_src, raw.relative_to(ROOT), compiler, cflags)
+        stamp.write_text(key)
+    resolve_local_data(raw, settled, addresses, game)
+    linked, kept = classify(verify.Elf32(settled), addresses)
+    if kept:
+        # One suffix per source file, so equal names from different objects do not clash.
+        unlinked = UNLINKED + '_' + re.sub(r'\W', '_', str(under.with_suffix('')))
+        names = '|'.join(map(re.escape, kept))
+        text = raw.with_suffix('.s').read_bytes().decode('latin-1')
+        text = re.sub(r'(?m)^(\t\.(?:globl|ent|end)\t)(%s)(\r?)$' % names, r'\1\2%s\3' % unlinked, text)
+        text = re.sub(r'(?m)^(%s)(:\r?)$' % names, r'\1%s\2' % unlinked, text)
+        renamed.write_bytes(text.encode('latin-1'))
+        verify.assemble(renamed.relative_to(ROOT), relinked.relative_to(ROOT), compiler)
+        resolve_local_data(relinked, settled, addresses, game)
+    binutils('objcopy', settled, obj)
+    return obj, linked, kept
+
+
+def cut_assembly(source, out, first_address, ranges):
+    """Copy splat's assembly for one subsegment into `out` without the address ranges in `ranges` (sorted), in
+    sections of their own (`.text.asm_<address>`, one per run of code kept), and return [(section, address)].
+    The padding nops after a range that was cut are dropped too; the `.section`/`.align` lines of splat are dropped
+    (the linker script places the sections)."""
+    chunks, pending = [], []
+    index, dropping, open_label, seen = 0, False, None, None
+
+    def close(lines):
+        nonlocal open_label
+        for line in lines:
+            if open_label and line.split()[1] == open_label:
+                out.write(line)
+                open_label = None
+
     with open(source, encoding='latin-1') as fin:
         for line in fin:
-            if line.startswith(('.section', '.align')):
+            instruction = INSTRUCTION.match(line)
+            if not instruction:
+                if line.startswith(('.include', '.set')):
+                    out.write(line)  # file settings: always kept
+                elif not line.startswith(('.align', '.section')):
+                    pending.append(line)
                 continue
-            m = INSTRUCTION.match(line)
-            if m and seen is None:
-                seen = int(m.group(1), 16)
+            address, word = int(instruction.group(1), 16), instruction.group(2)
+            if seen is None:
+                seen = address
                 if seen != first_address:
                     raise verify.VerifyError('%s starts at 0x%08X, the YAML says 0x%08X' % (source.name, seen, first_address))
+            while index < len(ranges) and address >= ranges[index][1]:
+                index += 1
+            close(l for l in pending if l.startswith('endlabel'))
+            opening = [l for l in pending if not l.startswith('endlabel')]
+            pending = []
+            starts_function = any(l.startswith('glabel') for l in opening)
+            if (index < len(ranges) and address >= ranges[index][0]) or (
+                    dropping and word == '00000000' and not starts_function):
+                if open_label:
+                    out.write('endlabel %s\n' % open_label)
+                    open_label = None
+                dropping = True
+                continue
+            if dropping or not chunks:
+                name = '.text.asm_%08X' % address
+                out.write('\n.section %s, "ax"\n' % name)
+                chunks.append((name, address))
+                dropping = False
+            for l in opening:
+                out.write(l)
+                if l.startswith('glabel'):
+                    open_label = l.split()[1]
             out.write(line)
-    return name, first_address
+        close(pending)
+    return chunks
 
 
-def provided_symbols(split):
-    """`PROVIDE(name = address);` for each name of the split's symbol_addrs.txt (tools/analysis/split_symbols.py):
-    splat leaves the names outside its code segments (`absolute:True`) for the linker script to define."""
+def provided_symbols(split, addresses, functions):
+    """Linker script lines for the symbols: `PROVIDE(name = address);` for each name of the split's
+    symbol_addrs.txt (tools/analysis/split_symbols.py; splat leaves the names outside its code segments to the
+    script) and of config/symbols.txt, and `func_<address> = name;` for each function linked from C++, whose
+    assembly label is gone."""
+    out = {}
     path = split / 'symbol_addrs.txt'
-    if not path.is_file():
-        return []
-    out = []
-    for line in path.read_text().splitlines():
-        m = SYMBOL_ADDR.match(line)
-        if m:
-            out.append('PROVIDE(%s = %s);' % m.groups())
-    return out
+    if path.is_file():
+        for line in path.read_text().splitlines():
+            m = SYMBOL_ADDR.match(line)
+            if m:
+                out[m.group(1)] = 'PROVIDE(%s = %s);' % m.groups()
+    for name, address in addresses.items():
+        if name not in functions:
+            out.setdefault(name, 'PROVIDE(%s = 0x%08X);' % (name, address))
+    lines = list(out.values())
+    lines += ['func_%08X = %s;' % (addresses[name], name) for name in sorted(functions)
+              if name != 'func_%08X' % addresses[name]]
+    return lines
 
 
-def write_linker_script(path, chunks, base, provided=()):
+def write_linker_script(path, chunks, base, provided, functions=None, addresses=None):
     lines = ['/* Generated by rebuild.py. */', '_gp = 0x%08X;' % verify.GP, *provided, 'SECTIONS', '{',
              '    .text 0x%08X :' % base, '    {']
-    lines += ['        . = 0x%X; *(%s)' % (address - base, name) for name, address in sorted(chunks, key=lambda c: c[1])]
+    pieces = [(address, '*(%s)' % name) for name, address in chunks]
+    pieces += [(addresses[name], '"%s"(%s%s)' % (obj, section, name)) for name, (obj, section) in (functions or {}).items()]
+    lines += ['        . = 0x%X; %s' % (address - base, spec) for address, spec in sorted(pieces)]
     lines += ['    }', '    /DISCARD/ : { *(*) }', '}']
     path.write_text('\n'.join(lines) + '\n')
 
@@ -138,6 +356,7 @@ def main():
                     help="folder holding splat's output (default: TSFP_SPLIT or the work folder's split/)")
     ap.add_argument('--slus', default=str(verify.slus_path()), help='path to %s' % verify.SLUS_NAME)
     ap.add_argument('--asm-only', action='store_true', help='link no C++, to test the split by itself')
+    ap.add_argument('--allow-kept', action='store_true', help='succeed even when some functions stayed as assembly')
     ap.add_argument('-q', '--quiet', action='store_true', help='only print the final MATCH/NO MATCH line')
     args = ap.parse_args()
     try:
@@ -148,22 +367,63 @@ def main():
         if missing:
             raise verify.VerifyError('%s is missing: run splat first (rebuild/README.md)' % missing[0])
         verify.check_target(args.slus)
-        if not args.asm_only and any(verify.SRC.rglob('*.cpp')):
-            raise verify.VerifyError('linking the C++ is not ported yet: use --asm-only (tools/verify.py checks src/)')
+        game = verify.GameImage(args.slus)
+        addresses = verify.addresses_for(game)
         WORK.mkdir(parents=True, exist_ok=True)
 
+        functions, sizes, objects, kept_all = {}, {}, [], {}
+        if not args.asm_only:
+            verify.enter_sandbox()
+            sources = sorted(verify.SRC.rglob('*.cpp'))
+            with ThreadPoolExecutor(max_workers=verify.JOBS) as pool:
+                results = list(pool.map(lambda src: compile_functions(src, addresses, game), sources))
+            for obj, linked, kept in results:
+                objects.append(obj)
+                sections = {s['name'] for s in verify.Elf32(obj).sections}
+                for name, size in linked.items():
+                    if name in functions:
+                        # the same function in two objects (an inline member, say): link the first copy and make
+                        # the others local, or ld may bind calls to a discarded one
+                        binutils('objcopy', '--localize-symbol', name, obj)
+                        continue
+                    section = next(p for p in FUNCTION_SECTIONS if p + name in sections)
+                    functions[name] = (obj, section)
+                    sizes[name] = size
+                kept_all.update(kept)
+            if not args.quiet:
+                print('linking %d C++ functions (%d bytes); %d kept as assembly'
+                      % (len(functions), sum(sizes.values()), len(kept_all)))
+                for name, reason in sorted(kept_all.items()):
+                    print('  kept: %s %s' % (name, reason))
+
         asm_pieces = [(offset, size, name, vram) for kind, offset, size, name, vram in layout if kind == 'asm']
-        cut, obj, script, elf, binary = (WORK / n for n in ('text.s', 'text.o', 'link.ld', 'out.elf', 'text.bin'))
-        with open(cut, 'w', encoding='latin-1') as out:
-            chunks = [cut_assembly(split / 'asm' / (name + '.s'), out, vram) for _, _, name, vram in asm_pieces]
-        binutils('as', '-EL', '-march=r5900', '-mabi=eabi', '-G0', '-I', split / 'include', '-o', obj, cut)
         base = min(vram for _, _, _, vram in asm_pieces)
-        write_linker_script(script, chunks, base, provided_symbols(split))
+        cut, obj, script, elf, binary = (WORK / n for n in ('text.s', 'text.o', 'link.ld', 'out.elf', 'text.bin'))
         auto = [a for n in ('undefined_syms_auto.txt', 'undefined_funcs_auto.txt') for a in ('-T', split / n)
                 if (split / n).is_file()]
-        binutils('ld', '-EL', '--no-check-sections', '-T', script, *auto, '-o', elf, obj)
-        binutils('objcopy', '-O', 'binary', '-j', '.text', elf, binary)
-        code = binary.read_bytes()
+        # Link, then check each C++ function against the game; one whose bytes differ (an address that holds for
+        # one translation unit but not another) goes back to assembly and the link is done again.
+        while True:
+            ranges = sorted((addresses[n], addresses[n] + sizes[n]) for n in functions)
+            with open(cut, 'w', encoding='latin-1') as out:
+                chunks = [c for _, _, name, vram in asm_pieces
+                          for c in cut_assembly(split / 'asm' / (name + '.s'), out, vram, ranges)]
+            binutils('as', '-EL', '-march=r5900', '-mabi=eabi', '-G0', '-I', split / 'include', '-o', obj, cut)
+            write_linker_script(script, chunks, base, provided_symbols(split, addresses, functions), functions,
+                                addresses)
+            binutils('ld', '-EL', '--no-check-sections', '-T', script, *auto, '-o', elf, obj, *objects)
+            binutils('objcopy', '-O', 'binary', '-j', '.text', elf, binary)
+            code = binary.read_bytes()
+            wrong = [n for n in functions
+                     if code[addresses[n] - base:addresses[n] - base + sizes[n]] != game.read(addresses[n], sizes[n])]
+            if not wrong:
+                break
+            for n in wrong:
+                kept_all[n] = 'links to the wrong address for a symbol shared between translation units'
+                if not args.quiet:
+                    print('  kept: %s %s' % (n, kept_all[n]))
+                del functions[n]
+                del sizes[n]
 
         rebuilt = bytearray()
         for kind, offset, size, name, vram in layout:
@@ -183,8 +443,12 @@ def main():
         if not args.quiet:
             print('sha1 rebuilt  %s\nsha1 expected %s' % (got, want))
         if got == want:
-            print('MATCH: rebuilt file is byte-identical (%d assembly pieces, %d binary pieces, 0 C++ functions)'
-                  % (len(asm_pieces), len(layout) - len(asm_pieces)))
+            print('MATCH: rebuilt file is byte-identical (%d assembly pieces, %d binary pieces, %d C++ functions)'
+                  % (len(chunks), len(layout) - len(asm_pieces), len(functions)))
+            if kept_all and not args.allow_kept:
+                print('but %d functions could not be linked (listed above); fix them or pass --allow-kept'
+                      % len(kept_all))
+                return 1
             return 0
         original = Path(args.slus).read_bytes()
         diffs = [i for i in range(0, min(len(rebuilt), len(original)), 4) if rebuilt[i:i + 4] != original[i:i + 4]]

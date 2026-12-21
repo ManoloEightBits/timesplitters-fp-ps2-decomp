@@ -5,8 +5,8 @@ Usage:
   check_all.py [--no-rebuild]
 
 Prints one line per check when everything passes, or the failure details and exit status 1. Also sorts
-config/symbols.txt by address. The rebuild runs with --asm-only while linking the C++ is not ported
-(rebuild/README.md); it still proves the split reproduces the game.
+config/symbols.txt by address. The rebuild links every function of src/ in place of its assembly and fails when
+one has to stay as assembly (rebuild/README.md).
 """
 import argparse
 import subprocess
@@ -27,7 +27,7 @@ def main():
         print('check_all: config/symbols.txt was not sorted by address; sorted it')
     steps = [[sys.executable, 'tools/verify.py', '-q']]
     if not args.no_rebuild:
-        steps.append([sys.executable, 'rebuild/rebuild.py', '-q', '--asm-only'])
+        steps.append([sys.executable, 'rebuild/rebuild.py', '-q'])
     steps.append([sys.executable, 'tools/check_repo.py'])
 
     for cmd in steps:

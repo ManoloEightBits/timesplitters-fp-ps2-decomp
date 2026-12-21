@@ -39,7 +39,7 @@ output filters. Never paste disassembly of the game into the repository.
    `docs/MATCHING.md`.
    New functions go in with `add_funcs.py <<'SPEC'` (`=== file Block_XXXXXXXX.cpp` + C++): it compiles, registers
    the symbols and says which match. `m2c_sweep.py report` ranks the unmatched functions by how close m2c's draft
-   gets.
+   gets; `draft_to_cpp.py run` converts in one batch the drafts that already match and read no struct fields.
 4. If a few batches leave only register or scheduling differences, put the function under `#ifdef NON_MATCHING` with
    a note of what matches and what was tried, add it to `TODO.md`, and move on.
 5. `python3 tools/check_all.py`, then `python3 tools/progress.py --write`, update `TODO.md`, and regenerate

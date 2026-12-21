@@ -59,9 +59,10 @@ def split_functions():
 
 
 def run_rebuild():
-    p = subprocess.run([sys.executable, 'rebuild/rebuild.py', '-q', '--asm-only'], cwd=verify.ROOT,
-                       text=True, capture_output=True)
-    return p.returncode == 0 and p.stdout.startswith('MATCH')
+    """(whether the rebuild reproduced the game, how many C++ functions it linked)."""
+    p = subprocess.run([sys.executable, 'rebuild/rebuild.py', '-q'], cwd=verify.ROOT, text=True, capture_output=True)
+    m = re.search(r'(\d+) C\+\+ functions', p.stdout)
+    return p.returncode == 0 and p.stdout.startswith('MATCH'), int(m.group(1)) if m else 0
 
 
 def current_block():
@@ -97,10 +98,10 @@ def main():
         rebuild_row = old[0] if old else '| **Rebuild (`rebuild.py`)** | not run | | | |'
         rebuild_ok = True
     else:
-        rebuild_ok = run_rebuild()
+        rebuild_ok, linked = run_rebuild()
         sha = verify.TARGET_SHA1.read_text().split()[0]
-        rebuild_row = ('| **Rebuild (`rebuild.py`)** | **split only; C++ linking not ported** | `%s...%s` | '
-                       '**SHA-1 MATCH** | %s |' % (sha[:8], sha[-4:], bar(100)) if rebuild_ok
+        rebuild_row = ('| **Rebuild (`rebuild.py`)** | **{:,} C++ functions linked** | `%s...%s` | '
+                       '**SHA-1 MATCH** | %s |'.format(linked) % (sha[:8], sha[-4:], bar(100)) if rebuild_ok
                        else '| **Rebuild (`rebuild.py`)** | **FAILED** | | | |')
 
     def row(label, value, denominator, part, whole):
