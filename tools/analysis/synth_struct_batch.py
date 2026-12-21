@@ -196,8 +196,8 @@ def probe_compile(c_text, addr, game, addresses):
         if not funcs:
             return False, None
         sym, _sec, words, notes = funcs[0]
-        problems = verify.compare_function(game, addr, words, notes, addresses)
-        return (not problems), sym
+        diffs, unchecked, _theirs = verify.compare_function(game, addr, words, notes, addresses)
+        return (not diffs and unchecked == 0), sym
     except verify.VerifyError:
         return False, None
     finally:
