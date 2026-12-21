@@ -51,3 +51,7 @@ __pycache__/
 # Machine-specific notes and local settings
 CLAUDE.local.md
 .claude/settings.local.json
+
+# Browser downloads in progress (Chrome, Firefox): never stage them
+*.crdownload
+*.part

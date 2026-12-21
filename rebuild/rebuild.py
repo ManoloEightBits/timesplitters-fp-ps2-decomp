@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild SLUS_211.48 from a splat split and the decompiled C++, and compare it with the game.
+"""Rebuild SLUS_211.48 from a splat split and the decompiled C and C++, and compare it with the game.
 
 Usage: rebuild.py [--split DIR] [--slus SLUS_211.48] [--asm-only] [--allow-kept] [-q]
 
@@ -355,7 +355,7 @@ def main():
     ap.add_argument('--split', default=os.environ.get('TSFP_SPLIT') or str(verify.work_dir() / 'split'),
                     help="folder holding splat's output (default: TSFP_SPLIT or the work folder's split/)")
     ap.add_argument('--slus', default=str(verify.slus_path()), help='path to %s' % verify.SLUS_NAME)
-    ap.add_argument('--asm-only', action='store_true', help='link no C++, to test the split by itself')
+    ap.add_argument('--asm-only', action='store_true', help='link no compiled code, to test the split by itself')
     ap.add_argument('--allow-kept', action='store_true', help='succeed even when some functions stayed as assembly')
     ap.add_argument('-q', '--quiet', action='store_true', help='only print the final MATCH/NO MATCH line')
     args = ap.parse_args()
@@ -374,7 +374,7 @@ def main():
         functions, sizes, objects, kept_all = {}, {}, [], {}
         if not args.asm_only:
             verify.enter_sandbox()
-            sources = sorted(verify.SRC.rglob('*.cpp'))
+            sources = verify.source_files()
             with ThreadPoolExecutor(max_workers=verify.JOBS) as pool:
                 results = list(pool.map(lambda src: compile_functions(src, addresses, game), sources))
             for obj, linked, kept in results:
@@ -391,7 +391,7 @@ def main():
                     sizes[name] = size
                 kept_all.update(kept)
             if not args.quiet:
-                print('linking %d C++ functions (%d bytes); %d kept as assembly'
+                print('linking %d C/C++ functions (%d bytes); %d kept as assembly'
                       % (len(functions), sum(sizes.values()), len(kept_all)))
                 for name, reason in sorted(kept_all.items()):
                     print('  kept: %s %s' % (name, reason))
@@ -401,7 +401,7 @@ def main():
         cut, obj, script, elf, binary = (WORK / n for n in ('text.s', 'text.o', 'link.ld', 'out.elf', 'text.bin'))
         auto = [a for n in ('undefined_syms_auto.txt', 'undefined_funcs_auto.txt') for a in ('-T', split / n)
                 if (split / n).is_file()]
-        # Link, then check each C++ function against the game; one whose bytes differ (an address that holds for
+        # Link, then check each compiled function against the game; one whose bytes differ (an address that holds for
         # one translation unit but not another) goes back to assembly and the link is done again.
         while True:
             ranges = sorted((addresses[n], addresses[n] + sizes[n]) for n in functions)
@@ -443,7 +443,7 @@ def main():
         if not args.quiet:
             print('sha1 rebuilt  %s\nsha1 expected %s' % (got, want))
         if got == want:
-            print('MATCH: rebuilt file is byte-identical (%d assembly pieces, %d binary pieces, %d C++ functions)'
+            print('MATCH: rebuilt file is byte-identical (%d assembly pieces, %d binary pieces, %d C/C++ functions)'
                   % (len(chunks), len(layout) - len(asm_pieces), len(functions)))
             if kept_all and not args.allow_kept:
                 print('but %d functions could not be linked (listed above); fix them or pass --allow-kept'

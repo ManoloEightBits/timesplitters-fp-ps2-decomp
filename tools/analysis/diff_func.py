@@ -2,22 +2,22 @@
 """Compare one compiled function with the game's, side by side, and test variants of its source in batches.
 
 Usage:
-  diff_func.py <source.cpp> <symbol> [--all] [-D DEFINE] [--addr HEX]
-  diff_func.py <source.cpp> <symbol> --align [--ignore-saved] [-D DEFINE] [--addr HEX]
-  diff_func.py <source.cpp> <symbol> --variants <variants.json> [--apply]
-  diff_func.py <source.cpp> <symbol> --bodies <bodies.txt | -> [--apply] [-j N]
+  diff_func.py <source> <symbol> [--all] [-D DEFINE] [--addr HEX]
+  diff_func.py <source> <symbol> --align [--ignore-saved] [-D DEFINE] [--addr HEX]
+  diff_func.py <source> <symbol> --variants <variants.json> [--apply]
+  diff_func.py <source> <symbol> --bodies <bodies.txt | -> [--apply] [-j N]
 
 <symbol> is the mangled name (GCC 3, `_ZN...`); its address comes from config/symbols.txt, a linkonce section of the
 game with that name, or --addr.
 
-1. Side by side: compiles <source.cpp> like verify.py and compares <symbol> with SLUS_211.48, decoding both with
+1. Side by side: compiles <source> like verify.py and compares <symbol> with SLUS_211.48, decoding both with
    rabbitizer (R5900) and showing relocations. Only differing lines (+/- 2 of context) unless --all.
    --align lines both streams up first, for a function whose length or order differs from the game's: `~` marks
    the same instruction with other operands, `!` one that only one side has, `= N` N equal ones. --ignore-saved
    takes $s0-$s7 and $fp as equal.
-2. `--variants file.json` with {"target": "old C++ snippet", "candidates": ["new1", ...]}: builds each replacement
+2. `--variants file.json` with {"target": "old snippet", "candidates": ["new1", ...]}: builds each replacement
    and reports its count of differing instructions.
-3. `--bodies file` (or `-` for stdin): finds the definition of <symbol> in <source.cpp> by its demangled name
+3. `--bodies file` (or `-` for stdin): finds the definition of <symbol> in <source> by its demangled name
    (Class::Method, or Method alone when it is defined inside its class) and replaces only its body. Candidates are
    separated by lines that hold only `---`; a line `@@` in a candidate splits it: the text above goes before the
    function (inline helpers), the text below is the body.
@@ -303,7 +303,7 @@ def run_candidates(args, src_path, texts, labels, game, addresses):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('source', type=Path, help='path to the source .cpp file')
+    ap.add_argument('source', type=Path, help='path to the source file (.c or .cpp)')
     ap.add_argument('symbol', help='mangled symbol name to compare')
     ap.add_argument('--compilers', help='folder holding the compilers (default: TSFP_COMPILERS or the work folder)')
     ap.add_argument('--slus', default=str(SLUS))

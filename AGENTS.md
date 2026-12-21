@@ -37,9 +37,9 @@ output filters. Never paste disassembly of the game into the repository.
    (`--vtable NAME` lists a class's methods).
 3. `diff_func.py src/... SYMBOL` (`--align` when the lengths differ), then batches of `--bodies` variants guided by
    `docs/MATCHING.md`.
-   New functions go in with `add_funcs.py <<'SPEC'` (`=== file Block_XXXXXXXX.cpp` + C++): it compiles, registers
+   New functions go in with `add_funcs.py <<'SPEC'` (`=== file Block_XXXXXXXX.c` + C; C++ only for Fesl and its glue): it compiles, registers
    the symbols and says which match. `m2c_sweep.py report` ranks the unmatched functions by how close m2c's draft
-   gets; `draft_to_cpp.py run` converts in one batch the drafts that already match and read no struct fields.
+   gets; `draft_to_c.py run` converts in one batch the drafts that already match and read no struct fields.
 4. If a few batches leave only register or scheduling differences, put the function under `#ifdef NON_MATCHING` with
    a note of what matches and what was tried, add it to `TODO.md`, and move on.
 5. `python3 tools/check_all.py`, then `python3 tools/progress.py --write`, update `TODO.md`, and regenerate
@@ -55,8 +55,9 @@ output filters. Never paste disassembly of the game into the repository.
   it). Names come from evidence (linkonce section names, strings, callers) or are offset or address based
   (`func_<addr>`, `mField<off>`, `Action<callee>` for one-call wrappers, `UnkObj<addr>` for types). Never name anything
   (class, method, field, parameter, comment) from what you remember of a third-party library's source (EA's Fesl, any
-  leaked SDK or engine source). Names from the community map of *TimeSplitters 2* only with our own evidence and a cited
-  source (`docs/STANDARDS.md`).
+  leaked SDK or engine source). Names from the symbol tables of official builds of the engine (*TimeSplitters 2* OPM
+  Demo 53, *TimeSplitters* 1 retail) or from community maps only with our own evidence and a cited source; never
+  anything from the banned sources (`docs/STANDARDS.md`).
 - Every script you use for the work (batch conversions, file editors, variant generators, classifiers) becomes a
   documented tool in `tools/analysis/` before the work is committed (it reads the game at run time and stores none of
   it; paths from `tsfp_paths.py`), with a row in `docs/TOOLS.md`. A script in a scratch folder must not be the only

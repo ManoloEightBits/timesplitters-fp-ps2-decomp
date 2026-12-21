@@ -9,12 +9,12 @@ Usage:
 
 For each function: size, whether it already matches (build/matched.txt), callees (also tail calls, `j`), strings and
 floats it addresses, vtables it stores (GCC 3: the address point is the vtable + 8), the fields of $a0 it reads and
-writes, and a ready C++ line for the simplest shapes (getters, setters, constants, one-call wrappers). In the
+writes, and a ready C line for the simplest shapes (getters, setters, constants, one-call wrappers). In the
 game's code, which keeps a frame pointer, the frame set-up is set aside before the shapes are matched.
 --dis adds the annotated disassembly, --m2c a draft from m2c (m2c_ee.py fixes).
 --vtable lists the functions of a vtable: a linkonce name (substring of `_ZTV...` or of its demangled form) or
 the address of a vtable (the slots start 8 bytes after it).
---trivial lists the unmatched functions of a range (default: the game's code) that have a ready C++ line.
+--trivial lists the unmatched functions of a range (default: the game's code) that have a ready C line.
 
 Function starts come from the glabel lines of the split ($TSFP_SPLIT/asm, cached in build/func_starts.txt), the
 targets of `jal` and the code after each `jr $ra`; the code ranges come from config/splat/tsfp.yaml.
@@ -258,7 +258,7 @@ def analyze_function(addr, end_addr, code, game, addr_to_sym, vtable_addrs):
         annotated_lines.append('  %08x: %08x  %-36s%s' % (pc, w, ins.disassemble(), comment))
 
     framed = without_frame(words)
-    suggestion = suggest_cpp(framed if framed is not None else words, callees)
+    suggestion = suggest_c(framed if framed is not None else words, callees)
     return {
         'addr': addr, 'size': len(words) * 4, 'insns': len(words), 'sym': addr_to_sym.get(addr),
         'callees': callees, 'strings': strings, 'floats': floats, 'vtables': vtable_refs,
@@ -268,46 +268,47 @@ def analyze_function(addr, end_addr, code, game, addr_to_sym, vtable_addrs):
     }
 
 
-def suggest_cpp(words, callees):
-    """Pattern-match common short functions (2..4 instructions, laid out as without a frame pointer) into C++."""
+def suggest_c(words, callees):
+    """Pattern-match common short functions (2..4 instructions, laid out as without a frame pointer) into C: the
+    object in $a0 is the first parameter, `UnkObj *p` until its type is known."""
     n = len(words)
     if n == 2 and words[0] == JR_RA and words[1] == 0:
-        return 'void Method() {}'
+        return 'void f(void) {}'
     if n == 2 and words[0] == JR_RA:
         w1 = words[1]
         op, rs, rt, simm = w1 >> 26, (w1 >> 21) & 0x1F, (w1 >> 16) & 0x1F, sext16(w1 & 0xFFFF)
         if op == 0x23 and rs == 4 and rt == 2:  # lw $v0, off($a0)
-            return 'int GetField%X() { return mField%X; }' % (simm, simm)
+            return 's32 f(UnkObj *p) { return p->mField%X; }' % simm
         if op == 0x31 and rs == 4 and rt == 0:  # lwc1 $f0, off($a0)
-            return 'f32 GetField%X() { return mField%X; }' % (simm, simm)
+            return 'f32 f(UnkObj *p) { return p->mField%X; }' % simm
         if op == 0x09 and rs == 4 and rt == 2:  # addiu $v0, $a0, off
-            return 'void *GetPtr%X() { return &mField%X; }' % (simm, simm)
+            return 'void *f(UnkObj *p) { return &p->mField%X; }' % simm
         if op == 0x2B and rs == 4 and rt == 5:  # sw $a1, off($a0)
-            return 'void SetField%X(int v) { mField%X = v; }' % (simm, simm)
+            return 'void f(UnkObj *p, s32 v) { p->mField%X = v; }' % simm
         if op == 0x2B and rs == 4 and rt == 0:  # sw $zero, off($a0)
-            return 'void ClearField%X() { mField%X = 0; }' % (simm, simm)
+            return 'void f(UnkObj *p) { p->mField%X = 0; }' % simm
         if op == 0x39 and rs == 4 and rt == 12:  # swc1 $f12, off($a0)
-            return 'void SetField%X(f32 v) { mField%X = v; }' % (simm, simm)
+            return 'void f(UnkObj *p, f32 v) { p->mField%X = v; }' % simm
         if op == 0x09 and rs == 0 and rt == 2:  # addiu $v0, $zero, imm
-            return 'int GetConst() { return %d; }' % simm
+            return 's32 f(void) { return %d; }' % simm
         if w1 == 0x0000102D:  # daddu $v0, $zero, $zero
-            return 'int GetConst0() { return 0; }'
+            return 's32 f(void) { return 0; }'
     if n == 3 and words[1] == JR_RA:
         w0, w2 = words[0], words[2]
         if (w0 >> 26) == 0x09 and ((w0 >> 21) & 0x1F) == 0 and (w2 >> 26) == 0x2B and ((w2 >> 21) & 0x1F) == 4:
             val, off = sext16(w0 & 0xFFFF), sext16(w2 & 0xFFFF)
-            return 'void SetField%XConst() { mField%X = %d; }' % (off, off, val)
+            return 'void f(UnkObj *p) { p->mField%X = %d; }' % (off, val)
         if (w0 >> 26) == 0x2B and (w2 >> 26) == 0x2B and ((w0 >> 21) & 0x1F) == 4 and ((w2 >> 21) & 0x1F) == 4:
             off1, off2 = sext16(w0 & 0xFFFF), sext16(w2 & 0xFFFF)
-            return 'void SetFields%X_%X(int a, int b) { mField%X = a; mField%X = b; }' % (off1, off2, off1, off2)
+            return 'void f(UnkObj *p, s32 a, s32 b) { p->mField%X = a; p->mField%X = b; }' % (off1, off2)
     if n == 4 and words[2] == JR_RA:
         w0, w1, w3 = words[0], words[1], words[3]
         if (w0 >> 26) == 0x23 and ((w0 >> 21) & 0x1F) == 4:  # lw $v0, off($a0)
             off = sext16(w0 & 0xFFFF)
             if (w1 >> 26) == 0x0E and w3 == 0x2C420001:  # xori $v0, $v0, K; sltiu $v0, $v0, 1
-                return 'int IsField%XEqual() { return mField%X == %d; }' % (off, off, w1 & 0xFFFF)
+                return 's32 f(UnkObj *p) { return p->mField%X == %d; }' % (off, w1 & 0xFFFF)
             if w1 == 0 and w3 == 0x2C420001:
-                return 'int IsField%XZero() { return mField%X == 0; }' % (off, off)
+                return 's32 f(UnkObj *p) { return p->mField%X == 0; }' % off
     if n <= 10 and len(callees) == 1:
         return 'wrapper -> %s (%d insns)' % (callees[0][1], n)
     return None
@@ -513,8 +514,13 @@ def _m2c_asm(addr, words, addr_to_sym, code, fn_name):
     return '\n'.join(asm_lines) + '\n'
 
 
+def m2c_target(addr):
+    return 'mipsee-gcc-c++' if verify.LINKONCE_START <= addr < 0x0060CCE0 else 'mipsee-gcc-c'
+
+
 def decompile_m2c(addr, words, addr_to_sym, code):
-    """Run m2c (-t mipsee-gcc-c++) on the function's instructions and return pseudo-C++."""
+    """Run m2c on the function's instructions and return its pseudo-C: mipsee-gcc-c, or mipsee-gcc-c++ for the
+    linkonce functions (inline C++ members)."""
     try:
         import io
         import tempfile
@@ -527,7 +533,7 @@ def decompile_m2c(addr, words, addr_to_sym, code):
         tf.write(m2c_asm(addr, words, addr_to_sym, code))
         tf_path = tf.name
     try:
-        options = parse_flags(['-t', 'mipsee-gcc-c++', '--allman', '--pointer-style', 'right',
+        options = parse_flags(['-t', m2c_target(addr), '--allman', '--pointer-style', 'right',
                                '--comment-style', 'none', '--globals', 'none', tf_path])
         buf = io.StringIO()
         with redirect_stdout(buf):
@@ -576,11 +582,11 @@ def print_func_summary(info, code, show_dis=False, show_m2c=False, addr_to_sym=N
             fields.append('+0x%02X(%s)' % (off, rw.strip()))
         print('  $a0     : ' + ', '.join(fields))
     if info['suggestion']:
-        print('  C++     : ' + info['suggestion'])
+        print('  C       : ' + info['suggestion'])
     if show_m2c:
         m2c_out = decompile_m2c(info['addr'], info['words'], addr_to_sym or {}, code)
         if m2c_out:
-            print('  --- m2c (mipsee-gcc-c++) ---')
+            print('  --- m2c (%s) ---' % m2c_target(info['addr']))
             for line in m2c_out.splitlines():
                 print('  ' + line)
     if show_dis:
@@ -601,9 +607,9 @@ def main():
     ap.add_argument('--func', help='one function, by address or symbol')
     ap.add_argument('--range', nargs=2, metavar=('START', 'END'), help='every function in [START, END)')
     ap.add_argument('--vtable', help='the functions of a vtable: a linkonce name (substring) or an address')
-    ap.add_argument('--trivial', nargs='*', metavar='ADDR', help='unmatched functions with a ready C++ line')
+    ap.add_argument('--trivial', nargs='*', metavar='ADDR', help='unmatched functions with a ready C line')
     ap.add_argument('--dis', action='store_true', help='include the annotated disassembly')
-    ap.add_argument('--m2c', action='store_true', help='decompile with m2c (mipsee-gcc-c++)')
+    ap.add_argument('--m2c', action='store_true', help='decompile with m2c (mipsee-gcc-c; C++ for linkonce functions)')
     args = ap.parse_args()
 
     try:

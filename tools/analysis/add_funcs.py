@@ -3,15 +3,15 @@
 
 Usage:
   add_funcs.py [--drop-failed] [--dry] <<'SPEC'
-  === file Block_00104000.cpp
-  <C++ to append to src/game/blocks/Block_00104000.cpp>
-  === file game/Other.cpp
+  === file Block_00104000.c
+  <C to append to src/game/blocks/Block_00104000.c>
+  === file online/Other.cpp
   <C++ for another file>
   SPEC
 
-A `=== file NAME` section names a file in src/game/blocks (a bare name, `Block_<address>.cpp`: the code of the
+A `=== file NAME` section names a file in src/game/blocks (a bare name, `Block_<address>.c`: the code of the
 16 KB block of the binary that starts there, or of the part of it from a region's start, such as
-Block_005701C8.cpp for the libraries) or a path under src/ (with a `/`). The text is appended; a file that does not
+Block_005701C8.c for the libraries) or a path under src/ (with a `/`). The text is appended; a file that does not
 exist is created with the usual include. Then the tool:
 
 1. compiles every touched file with the game's compiler (through verify.py); on a compile error it puts the files

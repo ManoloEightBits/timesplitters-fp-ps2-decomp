@@ -9,8 +9,9 @@ day-one decomp guide), adapted to this game.
 - Every matched function must also link cleanly in `rebuild/rebuild.py` (0 unlinked/kept functions) so the rebuilt ELF
   reproduces `pkg/target.sha1`.
 - Compiler: `ee-gcc3.2-030926` (chosen provisionally, `docs/MATCHING.md`), `-fno-omit-frame-pointer` in the
-  game's code. Write C++98: no `nullptr`, `auto`, range-for, `static_assert` or anything later than what GCC 3.2
-  accepts.
+  game's code. The game's code is C (decided 2026-12-21), in GCC 3.2's default dialect (C89 with GNU extensions:
+  `//` comments, no C99 `for` declarations); Fesl's code and the game's online glue (`online/fesl_match.cpp`) are
+  C++98: no `nullptr`, `auto`, range-for, `static_assert` or anything later than what GCC 3.2 accepts.
 - Original bugs are kept byte for byte and marked with `// BUG:`.
 
 ## Readability at draft time
@@ -34,15 +35,33 @@ day-one decomp guide), adapted to this game.
   callees, the same constants or table layout), and the comment above it cites the source:
   `// name: symbol_maps GTSE4F.map 0x<address there>`. Without that evidence the function keeps its address name.
   The research of 2026-12-21 found no original name in `GTSE4F.map` (Ghidra labels, Dolphin signature matches,
-  names from other games, guesses). The original names of the engine are in the symbol tables of the *TimeSplitters
-  2* demo on the US OPM Demo Disc 53 and of the *TimeSplitters* 1 retail discs; whether this rule extends to them,
-  and the list of banned material, are open decisions in `TODO.md`.
-- **Where code goes:** code whose original TU is not known yet goes in `src/game/blocks/Block_<address>.cpp`, one file
-  per 16 KB block of the binary (`Block_00104000.cpp` holds `0x00104000..0x00107FFF`), as in Whirl Tour; a block that
-  a region boundary cuts is split at it (`Block_005701C8.cpp` holds the libraries' part of block `0x00570000`): the
+  names from other games, guesses).
+- **Names from official builds of the engine (decided 2026-12-21):** the same rule covers the symbol tables of the
+  *TimeSplitters 2* demo on the US Official PlayStation Magazine Demo Disc 53 (SCUS-97176, symbol table and STABS) and
+  of the *TimeSplitters* 1 retail discs (SLES-50078, SLUS-20090 v1.10 and v2.00): a name is used only when our own
+  evidence shows the same function (the same `__FILE__`, strings, callers and callees, constants or table layout), and
+  the comment cites the build: `// name: TS2 OPM53 SCUS-97176 symtab <name> (<file>.c)` or
+  `// name: TS1 SLUS-20090 v2.00 symtab <name>`. Read them from the owner's own dump at run time; the logs of
+  `RyanJGray/OpenRadical` and MoAttic's `symbols.tsv` are secondary sources to cross-check, never copied. The game's
+  types and fields from the TS2 STABS are hypotheses: every offset is checked in our code. Sony's types only by the
+  names of the documented public API; no undocumented structure or internal name from the STABS.
+- **Prototypes (decided 2026-12-21):** the Future Perfect prototypes of 2005 and its magazine demos may be examined
+  locally; the use of any symbols they carry is decided when they are found. The *TimeSplitters 4* PS3 prototype is
+  not used.
+- **Sources never used (decided 2026-12-21):** leaked Sony SDKs of any version and anything taken from them (the SDK
+  3.0.3 that the `STREAM.IRX` guide of `RyanJGray/OpenRadical` asks for, the Sony headers rendered in its
+  `build/docs/html`, the reconstructions of Sony's libraries in its `ts2/opm53/lib*.c`), its `ts4/` tree, the
+  *TimeSplitters 4* PS3 prototype, the SCE symbol database of the *Crystal Cut* recompilation
+  (`sce_symbol_database_data.h`), and the certificate and key in rei-nation. Names that are not evidence: the names
+  made up by AI tools in the GameCube decompilations of Future Perfect (`OpenMonkey/tsfp-decomp`, `tsfp-kiro`,
+  `caz-iii/tsfp-decomp`) and the game names in `GTSE4F.map`. From repositories without a licence
+  (`RyanJGray/OpenRadical`, `OpenMonkey`) nothing is copied, neither code nor types nor text: cite them.
+- **Where code goes:** code whose original TU is not known yet goes in `src/game/blocks/Block_<address>.c`, one file
+  per 16 KB block of the binary (`Block_00104000.c` holds `0x00104000..0x00107FFF`), as in Whirl Tour; a block that
+  a region boundary cuts is split at it (`Block_005701C8.c` holds the libraries' part of block `0x00570000`): the
   file name decides the compiler flags (`verify.cflags_for`). Code moves into named TUs once the evidence shows them.
-- **Translation-unit layout:** keep separate original TUs in separate `.cpp` files when their key functions or
-  `.rodata` islands are distinct, so GCC emits inline members in the same TU as the retail build (with GCC 3 the
+- **Translation-unit layout:** keep separate original TUs in separate files (`.c`, or `.cpp` for C++) when their key
+  functions or `.rodata` islands are distinct, so GCC emits inline members in the same TU as the retail build (with GCC 3 the
   out-of-line copies of inline members are the `.gnu.linkonce.t.*` sections).
 
 ## What never goes in the repo (ROM firewall)

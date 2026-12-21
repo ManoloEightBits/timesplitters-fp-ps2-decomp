@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replace, delete or add whole functions and declaration lines of a C++ file, from a spec on stdin.
+"""Replace, delete or add whole functions and declaration lines of a C or C++ file, from a spec on stdin.
 
 Usage:
   edit_funcs.py FILE <<'SPEC'

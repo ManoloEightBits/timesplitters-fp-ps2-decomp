@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Turn m2c sweep drafts into C++ in src/game/blocks/Block_<address>.cpp, in batches.
+"""Turn m2c sweep drafts into C in src/game/blocks/Block_<address>.c, in batches.
 
 Usage:
-  draft_to_cpp.py plan [--region R | --range A B] [--status match,regs] [--limit N] [--write FILE] [--list]
-  draft_to_cpp.py run  [--region R | --range A B] [--status match,regs] [--limit N]
-  draft_to_cpp.py emit (ADDR... | --from FILE)
-  draft_to_cpp.py fixcompile
-  draft_to_cpp.py syms
-  draft_to_cpp.py prune
-  draft_to_cpp.py status
+  draft_to_c.py plan [--region R | --range A B] [--status match,regs] [--limit N] [--write FILE] [--list]
+  draft_to_c.py run  [--region R | --range A B] [--status match,regs] [--limit N]
+  draft_to_c.py emit (ADDR... | --from FILE)
+  draft_to_c.py fixcompile
+  draft_to_c.py syms
+  draft_to_c.py prune
+  draft_to_c.py status
 
 The drafts are the ones `m2c_sweep.py run` writes (<work>/sweep/drafts, TSFP_SWEEP). This tool handles drafts
 that read no struct fields (no M2C_FIELD): free functions, wrappers, functions on globals, strings and float
@@ -20,11 +20,13 @@ plan        For each unmatched draft of the given status (default: match and reg
 run         The whole batch in one step: plan, emit, fixcompile, syms, prune, then syms again (which also drops
             the address-based symbols nothing uses any more). Prints what went in and why the rest did not.
 emit        Appends the functions to their block file (a section "Converted from m2c sweep drafts"), with the
-            declarations of their callees and globals, and records the batch in <sweep>/draft_to_cpp.json.
-            Functions are free functions func_<addr> with the draft's types (M2C_UNK is s32), so their mangled
-            names carry the parameter types (_Z13func_0020AAE8Pvi). A callee that the same batch converts is
-            declared with its own signature; others with m2c's prototype, where a parameter that receives a
-            string literal becomes const char *. Strings and floats of .rodata become literals (rebuild.py points
+            declarations of their callees and globals, and records the batch in <sweep>/draft_to_c.json.
+            Functions are free C functions func_<addr> with the draft's types (M2C_UNK is s32). A callee that the
+            same batch converts is declared with its own signature; others with m2c's prototype, where a parameter
+            that receives a string literal becomes const char *. When the callers in one file give a callee
+            different parameter lists (m2c infers each from its caller), it is declared without a prototype
+            (`s32 func_X();`) if every parameter is a 32-bit integer or a pointer, which the default argument
+            promotions leave as they are; otherwise fixcompile drops the callers that clash. Strings and floats of .rodata become literals (rebuild.py points
             them at the game's copy); other globals become typed `extern`s named data_<addr>, or their symbol.
 fixcompile  Compiles each file of the batch and removes the new functions that hold a compile error, until it
             builds (a file the batch created and left empty is deleted).
@@ -41,7 +43,10 @@ in their class), and drafts with M2C macros or stack slots left.
 Traps in m2c drafts (`plan` warns about them; see docs/MATCHING.md):
 - byte-offsets: m2c adds byte offsets to typed pointers (`s32 *p; p + 4` means 4 bytes, not 16). The sweep's
   `regs` status allows different immediates, so such a draft can be `regs`; prune drops it.
-- int pointers: strings, buffers and allocations come out as s32; the C++ will not compile until typed.
+- int pointers: strings, buffers and allocations come out as s32; such a draft needs its pointer typed.
+
+The game's sources were C (docs/BINARY.md), and the C and C++ front ends give the same code for these functions
+(lang_diff.py), so the converter writes C; the owner decided it on 2026-12-21 (TODO.md).
 """
 import argparse
 import json
@@ -59,20 +64,22 @@ import m2c_sweep  # noqa: E402
 import verify  # noqa: E402
 
 DRAFTS = m2c_sweep.OUT / 'drafts'
-STATE = m2c_sweep.OUT / 'draft_to_cpp.json'
+STATE = m2c_sweep.OUT / 'draft_to_c.json'
 BLOCKS = REPO / 'src' / 'game' / 'blocks'
-WORK = verify.BUILD / 'draft_to_cpp'
+WORK = verify.BUILD / 'draft_to_c'
 HEADER = '#include "common/types.h"\n'
-SECTION = ('// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants\n'
-           '// are literals, variables are data_<addr> in config/symbols.txt.\n')
-SECTION_MARKER = '// Converted from m2c sweep drafts'
-ADDR_FUNC = re.compile(r'^_Z\d+func_([0-9A-F]{8})')  # func_<addr> with any parameters, mangled
+SECTION = ('/* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants\n'
+           '   are literals, variables are data_<addr> in config/symbols.txt. */\n')
+SECTION_MARKER = '/* Converted from m2c sweep drafts'
+ADDR_FUNC = re.compile(r'^(?:_Z\d+)?func_([0-9A-F]{8})')  # func_<addr>: C, or mangled with any parameters
 ADDR_DATA = re.compile(r'^data_([0-9A-F]{8})$')
 DEFINITION = re.compile(r'(?m)^[A-Za-z_][^;\n(]*\bfunc_([0-9A-F]{8})\([^;\n]*\)\s*$')
 DRAFT_FUNC = re.compile(r'^func_([0-9A-F]{8})$')
 PROTO = re.compile(r'^(.+?)\b(\w+)\((.*)\);\s*/\* extern \*/$')
 EXTERN = re.compile(r'^extern (.+?)\s*\b(\w+);$')
-ERROR_LINE = re.compile(r'^\S*?([^/\s]+\.cpp):(\d+): (.*)$', re.M)
+ERROR_LINE = re.compile(r'^\S*?([^/\s]+\.(?:c|cpp)):(\d+): (.*)$', re.M)
+SAFE_PARAM = re.compile(r'^(?:s32|u32|int|unsigned int|.*\*)$')  # unchanged by the default promotions
+DECL_LINE = re.compile(r'^(.+?)\b(func_[0-9A-F]{8})\((.*)\);$')
 ELEMENT_SIZE = {'s8': 1, 'u8': 1, 'char': 1, 's16': 2, 'u16': 2, 's32': 4, 'u32': 4, 'int': 4, 'f32': 4,
                 's64': 8, 'u64': 8, 'f64': 8}
 M2C_TYPES = {'M2C_UNK': 's32', 'M2C_UNK8': 's8', 'M2C_UNK16': 's16', 'M2C_UNK32': 's32', 'M2C_UNK64': 's64'}
@@ -293,7 +300,7 @@ class Converter:
             else:
                 if typ == 'char' and not re.search(r'(?<!&)\b%s\b|&%s\s*[-+]|[-+]\s*&%s\b' % (g, g, g), body):
                     # only its address is used, without byte arithmetic: an untyped global (m2c's M2C_UNK, which
-                    # the sweep compiled as char) whose address C++ then converts to the s32 * m2c gave it
+                    # the sweep compiled as char) whose address goes where m2c wants an s32 *
                     typ = 's32'
                 sym = self.a2n.get(ga)
                 if sym and not re.fullmatch(r'[A-Za-z_]\w*', sym) or sym and sym.startswith('_Z'):
@@ -311,8 +318,8 @@ class Converter:
                 return None, ('mangled callee %s (declare it in its class or namespace)' % cname
                               if cname.startswith('_Z') else 'callee %s' % cname)
             calls = call_args(cname, body)
-            # a parameter m2c could not type is `void *` when it is a pointer: C++ converts any pointer to it,
-            # where C converted the address of a `char` global to `s32 *` as well
+            # a parameter m2c could not type is `void *` when it is a pointer: any pointer converts to it without
+            # a warning, and the code is the same
             ptypes_c = [] if pparams.strip() in ('', 'void') else [
                 'void *' if p.strip() == 'M2C_UNK *' else ctype(p) for p in pparams.split(',')]
             if not pparams.strip() and any(calls):
@@ -352,7 +359,7 @@ def resolve(results):
             dropped[a] = why
             del results[a]
     sigs = {r['name']: r for r in results.values()}
-    # One return type for each callee and parameter list (C++ allows overloads, not two return types): m2c's own
+    # One return type for each callee and parameter list (emit then merges the lists of one file): m2c's own
     # type if a draft gives one, else s32 if a caller uses the value, else void.
     rets = {}
     for r in results.values():
@@ -372,8 +379,8 @@ def resolve(results):
 def reason_key(why):
     """The kind of a skip reason, for the summary ('mangled callee _ZN...' -> 'mangled callee')."""
     why = why.split(' (')[0]
-    if why.startswith('C++ compile error: '):
-        return 'C++: ' + re.sub(r"`[^']*'", "`X'", why[len('C++ compile error: '):])[:70]
+    if why.startswith('compile error: '):
+        return 'cc: ' + re.sub(r"`[^']*'", "`X'", why[len('compile error: '):])[:70]
     for prefix in ('named', 'mangled callee', 'callee arity', 'unprototyped callee', 'callee', 'global .rodata',
                    'global', 'text address'):
         if why.startswith(prefix):
@@ -385,7 +392,7 @@ def defined_in_src():
     """Addresses of the func_<addr> functions some file of src/ defines (a head line without `;`), whether they
     match or not: build/matched.txt is only as new as the last full verify.py."""
     out = set()
-    for path in verify.SRC.rglob('*.cpp'):
+    for path in verify.source_files():
         out |= {int(a, 16) for a in DEFINITION.findall(path.read_text())}
     return out
 
@@ -446,6 +453,48 @@ def block_end(start):
     return min([end] + [b for b in bounds if start < b < end]) - 1
 
 
+def merged_return(rets):
+    """One return type for the declarations of a callee, or None when they disagree in a way that changes code."""
+    typed = sorted(r for r in rets if r != 'void')
+    if len(set(typed)) <= 1:
+        return typed[0] if typed else 'void'
+    if all(SAFE_PARAM.match(r) for r in typed):  # all returned in $v0 as 32 bits
+        return next((r for r in typed if r.endswith('*')), 's32')
+    return None
+
+
+def c_declarations(src, decls):
+    """In C a function has one declaration per file. For each callee of `decls` ({line: (name, address)}), take its
+    lines in `src` and in the batch: one line is kept as it is; several become one declaration without a prototype
+    when every parameter is a 32-bit integer or a pointer (the default argument promotions leave those unchanged, so
+    the calls compile to the same code) and the return types agree; otherwise all are kept and fixcompile drops the
+    callers that clash. Returns (src without the lines merged away, {line to add: (name, address)})."""
+    lines, addrs, old = {}, {}, {}
+    for line, (name, addr) in decls.items():
+        lines.setdefault(name, set()).add(line)
+        addrs[name] = addr
+    for l in src.split('\n'):
+        key = l.split('//')[0].strip()
+        m = DECL_LINE.match(key)
+        if m and m.group(2) in lines:
+            lines[m.group(2)].add(key)
+            old.setdefault(m.group(2), set()).add(key)
+    add, drop = {}, set()
+    for name, have in lines.items():
+        mine = old.get(name, set())
+        if len(have) > 1:
+            parts = [DECL_LINE.match(l) for l in have]
+            params = [p.strip() for v in parts for p in v.group(3).split(',') if p.strip() not in ('', 'void')]
+            ret = merged_return({v.group(1).strip() for v in parts})
+            if ret is not None and all(SAFE_PARAM.match(p) for p in params):
+                have, drop = {declare(ret, name, [])}, drop | mine
+                mine = set()
+        for l in have - mine:
+            add[l] = (name, addrs[name])
+    src = '\n'.join(l for l in src.split('\n') if l.split('//')[0].strip() not in drop)
+    return src, add
+
+
 def emit(results, skipped):
     state = {'files': {}, 'skipped': {'%08X' % a: w for a, w in skipped.items()}}
     by_block = {}
@@ -453,7 +502,7 @@ def emit(results, skipped):
         by_block.setdefault(verify.block_start(a), []).append((a, r))
     BLOCKS.mkdir(parents=True, exist_ok=True)
     for blk, items in sorted(by_block.items()):
-        path = BLOCKS / ('Block_%08X.cpp' % blk)
+        path = BLOCKS / ('Block_%08X.c' % blk)
         created = not path.exists()
         if created:
             src = HEADER + ('\n// Functions of 0x%08X..0x%08X whose class and translation unit are not known yet.\n'
@@ -461,14 +510,13 @@ def emit(results, skipped):
                             % (blk, block_end(blk)))
         else:
             src = path.read_text()
-        have = {l.split('//')[0].strip() for l in src.splitlines()}
         decls, externs = {}, {}
         for a, r in items:
             for cname, d in r['decls'].items():
-                if d['line'] not in have:  # an overload (other parameters) gets a line of its own
-                    decls.setdefault(d['line'], (cname, d['addr']))
+                decls.setdefault(d['line'], (cname, d['addr']))
             externs.update({k: v for k, v in r['externs'].items()
                             if not re.search(r'(?m)^extern [^\n]*\b%s;' % re.escape(k), src)})
+        src, decls = c_declarations(src, decls)
         add = '\n' + SECTION + '\n' if SECTION_MARKER not in src else '\n'
         dl = [(line, ca) for line, (_, ca) in decls.items()] + [(x, None) for x in externs.values()]
         if dl:
@@ -500,7 +548,7 @@ def cmd_emit(args):
 
 
 def remove_unused_decls(src, info):
-    """Drop the declarations this batch added (every overload of a callee) that nothing in the file uses any more."""
+    """Drop the declarations this batch added that nothing in the file uses any more."""
     owner = dict(info['decls'])
     owner.update({line: name for name, line in info['externs'].items()})
     lines = src.split('\n')
@@ -561,7 +609,7 @@ def fix_file(item):
             if inside:
                 src = src.replace(t, '', 1)
                 del info['funcs'][a]
-                skipped[a] = 'C++ compile error: ' + inside[0][:150]
+                skipped[a] = 'compile error: ' + inside[0][:150]
                 removed += 1
                 hit = True
         if not hit:
@@ -574,7 +622,7 @@ def fix_file(item):
                 if any(re.search(r'(?<![\w.])%s\(' % re.escape(n), t.split('\n', 1)[1]) for n in names):
                     src = src.replace(t, '', 1)
                     del info['funcs'][a]
-                    skipped[a] = 'C++ compile error: calls %s, whose declaration conflicts' % sorted(names)[0]
+                    skipped[a] = 'compile error: calls %s, whose declaration conflicts' % sorted(names)[0]
                     removed += 1
                     hit = True
             src = '\n'.join(l for l in src.split('\n') if l.split('//')[0].strip() not in info['decls']
@@ -608,7 +656,7 @@ def build_all(sources):
 
 def cmd_syms(args):
     """Add the address-based symbols the objects of src/ use; drop those none uses."""
-    sources = sorted(verify.SRC.rglob('*.cpp'))
+    sources = verify.source_files()
     used = {}
     for obj in build_all(sources):
         for name, *_ in verify.Elf32(obj).symbols():

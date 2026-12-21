@@ -145,10 +145,10 @@ handler does; it gives no names for Fesl's code beyond those the binary carries.
 
 | Build | Symbols | Use here |
 | :--- | :--- | :--- |
-| *TimeSplitters 2* demo, US OPM Demo Disc 53 (SCUS-97176, build of 2001-10-05) | full `.symtab` (3,976 functions, 357 source files, all C) and STABS types | the only original names of the engine's C code; hypotheses per function (open decision) |
+| *TimeSplitters 2* demo, US OPM Demo Disc 53 (SCUS-97176, build of 2001-10-05) | full `.symtab` (3,976 functions, 357 source files, all C) and STABS types | the only original names of the engine's C code; hypotheses per function (`docs/STANDARDS.md`) |
 | *TimeSplitters* 1 retail (SLES-50078, SLUS-20090 v1.10 and v2.00) | function and file names | the ancestor's vocabulary; used by MoAttic's CC0 decomp |
 | *Future Perfect* demo, OPS2M UK Demo 56 (SCED-53122) and the EU demo `SLED_530.66` | section names and some source paths, reportedly | probably what the retail has; cheap to check |
-| *Future Perfect* PAL prototypes of 2005-01-07 and 2005-02-15 (Hidden Palace) | unknown | the only place that could have Future Perfect's own names; examining them is an open decision |
+| *Future Perfect* PAL prototypes of 2005-01-07 and 2005-02-15 (Hidden Palace) | unknown | the only place that could have Future Perfect's own names; may be examined locally (`docs/STANDARDS.md`) |
 | *Future Perfect* Xbox retail and OXM 46 demo | none (no `.mdebug`, no symtab) | 33 source paths, the assert format `assert '%.128s' at %.128s:%ld failed` |
 | *TimeSplitters 4* PS3 prototype (2008) | DWARF, reportedly | excluded: a dev-kit build, C++ of 2008 |
 

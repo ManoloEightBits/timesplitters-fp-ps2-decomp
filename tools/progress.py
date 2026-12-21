@@ -59,9 +59,9 @@ def split_functions():
 
 
 def run_rebuild():
-    """(whether the rebuild reproduced the game, how many C++ functions it linked)."""
+    """(whether the rebuild reproduced the game, how many C/C++ functions it linked)."""
     p = subprocess.run([sys.executable, 'rebuild/rebuild.py', '-q'], cwd=verify.ROOT, text=True, capture_output=True)
-    m = re.search(r'(\d+) C\+\+ functions', p.stdout)
+    m = re.search(r'(\d+) C/C\+\+ functions', p.stdout)
     return p.returncode == 0 and p.stdout.startswith('MATCH'), int(m.group(1)) if m else 0
 
 
@@ -100,7 +100,7 @@ def main():
     else:
         rebuild_ok, linked = run_rebuild()
         sha = verify.TARGET_SHA1.read_text().split()[0]
-        rebuild_row = ('| **Rebuild (`rebuild.py`)** | **{:,} C++ functions linked** | `%s...%s` | '
+        rebuild_row = ('| **Rebuild (`rebuild.py`)** | **{:,} C/C++ functions linked** | `%s...%s` | '
                        '**SHA-1 MATCH** | %s |'.format(linked) % (sha[:8], sha[-4:], bar(100)) if rebuild_ok
                        else '| **Rebuild (`rebuild.py`)** | **FAILED** | | | |')
 

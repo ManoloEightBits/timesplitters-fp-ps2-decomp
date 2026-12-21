@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the decompiled sources with the game's compiler and compare them with the game.
 
-Usage: verify.py [--compilers DIR] [--slus SLUS_211.48] [-D NAME] [-v|-q] [source.cpp ...]
+Usage: verify.py [--compilers DIR] [--slus SLUS_211.48] [-D NAME] [-v|-q] [source.c|source.cpp ...]
 
 Every function compiled from src/ must have an address, from config/symbols.txt or, for a function whose
 mangled name is also the name of a .gnu.linkonce.t section of the game, from that section; and it must be
@@ -276,7 +276,7 @@ def add_symbols(entries):
     rows = {**{s: a for s, a in entries.items() if s not in known}, **known}
     head = SYMBOLS.read_text().splitlines()[:2] if SYMBOLS.is_file() else []
     head = [l for l in head if l.startswith('#')] or [
-        '# <address> <symbol>: the address in SLUS_211.48 of each symbol the sources define or use (mangled, GCC 3).',
+        '# <address> <symbol>: the address in SLUS_211.48 of each symbol the sources define or use (C names; GCC 3 mangling for C++).',
         '# Sorted by address (tools/verify.py keeps it so); comments only on these two lines.']
     SYMBOLS.parent.mkdir(exist_ok=True)
     SYMBOLS.write_text('\n'.join(head + ['0x%08X %s' % (a, s) for s, a in sorted(rows.items(), key=lambda kv: (kv[1], kv[0]))]) + '\n')
@@ -310,7 +310,7 @@ def cflags_for_addr(addr):
 
 
 def block_start(addr):
-    """Start of the Block_<address>.cpp file that holds a function at `addr`: its 16 KB block of the binary, or the
+    """Start of the Block_<address>.c file that holds a function at `addr`: its 16 KB block of the binary, or the
     last region boundary inside that block before it (where the compiler flags change: LIBRARY_RANGES; and the
     start of the linkonce functions, another segment), so that one file never mixes game and library code."""
     start = addr & ~0x3FFF
@@ -319,13 +319,13 @@ def block_start(addr):
 
 
 def block_addr(source):
-    """Address in the name of a Block_<address>.cpp file, else None."""
+    """Address in the name of a Block_<address> source file, else None."""
     m = re.fullmatch(r'Block_([0-9A-Fa-f]{8})', Path(source).stem)
     return int(m.group(1), 16) if m else None
 
 
 def cflags_for(source):
-    """Compiler flags for a source file: those of its address for Block_<address>.cpp, else the game's.
+    """Compiler flags for a source file: those of its address for Block_<address>.c, else the game's.
     A library's source file outside the blocks will need a rule here when the first one is written."""
     addr = block_addr(source)
     return CFLAGS if addr is None else cflags_for_addr(addr)
@@ -506,8 +506,12 @@ def source_key(source, flags):
     return digest.hexdigest()
 
 
+WARNINGS = {}  # source -> the compiler's warnings of its last fresh build (C's pointer/int conversions in m2c code)
+
+
 def build(source, defines):
-    """Compile one source file of src/ into build/ (build/<DEFINES>/ with defines), with a content cache."""
+    """Compile one source file of src/ into build/ (build/<DEFINES>/ with defines), with a content cache. The
+    compiler's warnings go to WARNINGS (verify.py -v prints them)."""
     compiler = pick_compiler(source=source)
     rel = source.relative_to(ROOT)
     # files outside src/ (the probes of tools/probes/) build under build/_other/
@@ -522,7 +526,7 @@ def build(source, defines):
     stamp.unlink(missing_ok=True)
     notes = compile_source(rel, obj.relative_to(ROOT), compiler, cflags, defines)
     if notes:
-        print(notes)
+        WARNINGS[source] = notes
     stamp.write_text(key)
     return obj
 
@@ -594,11 +598,16 @@ def run_parallel(function, items, jobs, work_root):
         shutil.rmtree(work_root, ignore_errors=True)
 
 
+def source_files():
+    """Every source file of src/: the C of the game and the libraries (.c), the C++ of Fesl and its glue (.cpp)."""
+    return sorted(p for p in SRC.rglob('*') if p.suffix in ('.c', '.cpp') and p.is_file())
+
+
 def build_and_compare(game, addresses, sources=None, defines=(), verbose=False, report=None):
-    """Compile `sources` (default: every .cpp under src/) and compare their functions with the game.
+    """Compile `sources` (default: every .c and .cpp under src/) and compare their functions with the game.
     Returns (found, problem count): found is [(address, size, name)] of the matching functions. `report(source,
     problems)` is called for each source file in order, if given."""
-    sources = sources or sorted(SRC.rglob('*.cpp'))
+    sources = sources or source_files()
     with ThreadPoolExecutor(max_workers=JOBS) as pool:
         objects = list(pool.map(lambda s: build(s, list(defines)), sources))
     found, failed = [], 0
@@ -619,7 +628,7 @@ def main():
                     help='preprocessor define, e.g. NON_MATCHING')
     ap.add_argument('-v', '--verbose', action='store_true', help='list every matching function')
     ap.add_argument('-q', '--quiet', action='store_true', help='only print files with failures and the summary')
-    ap.add_argument('sources', nargs='*', type=Path, help='default: every .cpp under src/')
+    ap.add_argument('sources', nargs='*', type=Path, help='default: every .c and .cpp under src/')
     args = ap.parse_args()
     try:
         if args.compilers:
@@ -643,6 +652,11 @@ def main():
             raise VerifyError('%s: not a file in the repository' % outside[0])
         found, failed = build_and_compare(game, addresses, sources, args.defines,
                                           args.verbose, report)
+        if WARNINGS:
+            if args.verbose:
+                print('\n'.join(WARNINGS.values()))
+            else:
+                print('compiler warnings in %d files (verify.py -v shows them)' % len(WARNINGS))
         total = sum(size for _, size, _ in found)
         print('%d functions match: %d bytes, %.3f%% of .text; %d problems'
               % (len(found), total, 100.0 * total / text_size, failed))

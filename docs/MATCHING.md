@@ -122,26 +122,30 @@ Facts checked with all three: `-mabi=eabi` is the default (`.mdebug.eabi64`), `i
   (7 instructions): that is `-fno-omit-frame-pointer`, not a sign of `alloca`. Some end in a tail call (`j`), so
   `-O2` sibling calls are on. `inspect_tu.py` sets the frame aside before it looks for simple shapes.
 
-## From m2c's C drafts to C++ (`draft_to_cpp.py`, first batch 2026-12-21)
+## From m2c's drafts to C (`draft_to_c.py`, 2026-12-21)
 
-The sweep compiles m2c's drafts as C; the same code as C++ needs a few changes, which `draft_to_cpp.py` makes. None
-of them changes the code the compiler emits.
+The game's sources were C (`docs/BINARY.md`), so its blocks are `.c` files compiled by `cc1` (the owner's decision
+of 2026-12-21). The first batch was written as C++ (2,224 functions); `lang_diff.py` then compiled its 251 files
+both ways: the 1,773 functions of the 231 files that compile as C are identical, word for word and relocation for
+relocation, and the other 20 failed only on C++ overloads. Converted again as C, the same drafts give **2,352
+matching functions**: all 2,224 and 128 more, mostly ones that C++ had refused (2 compile errors instead of 165).
 
 - **Pointer conversions:** C converts the address of a `char` global to `s32 *` and an `int` to a pointer with a
-  warning, C++ refuses. A global m2c could not type (the sweep declares it `char`) whose address is the only use is
-  declared `s32`; a callee parameter m2c could not type (`M2C_UNK *`) is `void *`, and one that receives a string
-  literal is `const char *` (C++ allows the literal only there). An own return type `M2C_UNK *` is `void *`.
-- **Overloads:** m2c infers a callee's prototype from each caller, so two callers can give it different parameter
-  counts. In C++ each list is an overload with its own mangled name (`_Z13func_002C7610i`,
-  `_Z13func_002C7610ii`), and `config/symbols.txt` gives both the same address. One return type per parameter list:
-  C++ rejects two. Callers that disagree on the parameter count are normal C (old-style or implicit declarations)
-  and impossible in C++ without overloads; with the game's `.c` `__FILE__` strings (`docs/BINARY.md`) they suggest
-  the game's code is C. Whether the blocks become `.c` files is an open decision in `TODO.md`.
+  warning (`verify.py` counts the files with warnings; `-v` prints them). The converter still declares a global m2c
+  could not type (the sweep declares it `char`) whose address is the only use as `s32`, a callee parameter m2c could
+  not type (`M2C_UNK *`) as `void *`, one that receives a string literal as `const char *`, and an own return type
+  `M2C_UNK *` as `void *`: the code is the same and the warnings fewer.
+- **Callers that disagree:** m2c infers a callee's prototype from each caller, so two callers can give it different
+  parameter lists. C allows one declaration per file: when every parameter of every list is a 32-bit integer or a
+  pointer, the callee is declared without a prototype (`s32 func_002C7610();`), which compiles each call as written
+  because the default argument promotions leave those types alone; with a `char`, `short` or float parameter the
+  promotions would change the call, so the callers that clash are dropped instead. Callers that disagree are normal
+  C (old-style or implicit declarations) and one more sign that the game was C.
 - **Globals with two types:** one file declares a global once, so a function that reads it as `s8` where another reads
-  it as `s32` compiles to the wrong width; such functions are the `match` drafts that `prune` removes. They need the
+  it as `s32` compiles to the wrong width; such functions are among the drafts that `prune` removes. They need the
   global's real type.
-- **Empty functions:** m2c's `void f() {}` matches the game's 7-instruction frame-pointer stub directly; 432 of the
-  435 went in this way, each with its own address.
+- **Empty functions:** m2c's `void f() {}` matches the game's 7-instruction frame-pointer stub directly, each with its
+  own address.
 
 ## Patterns from ee-gcc 2.95.3 to check again on 3.2
 

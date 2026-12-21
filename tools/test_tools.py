@@ -26,7 +26,8 @@ import diff_func  # noqa: E402
 import add_funcs  # noqa: E402
 import m2c_sweep  # noqa: E402
 import m2c_ee  # noqa: E402
-import draft_to_cpp  # noqa: E402
+import draft_to_c  # noqa: E402
+import lang_diff  # noqa: E402
 import pnach  # noqa: E402
 
 
@@ -50,7 +51,7 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertIn('-fno-omit-frame-pointer', verify.cflags_for_addr(0x005F8C50))  # a game listener
         self.assertNotIn('-fno-omit-frame-pointer', verify.cflags_for_addr(0x005701C8))
         self.assertNotIn('-fno-omit-frame-pointer', verify.cflags_for_addr(0x005FB018))  # Fesl
-        self.assertEqual(verify.block_addr('src/game/blocks/Block_00570000.cpp'), 0x00570000)
+        self.assertEqual(verify.block_addr('src/game/blocks/Block_00570000.c'), 0x00570000)
         self.assertIsNone(verify.block_addr('src/game/Player.cpp'))
 
     def test_block_start(self):
@@ -60,8 +61,8 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual(verify.block_start(0x005E13D0), 0x005E13C8)  # .obInstGfx, after .init/.fini
         self.assertEqual(verify.block_start(0x005F8100), 0x005F8050)  # the linkonce segment
         self.assertEqual(verify.block_start(0x005FAC60), 0x005FAC50)  # Fesl's linkonce functions
-        self.assertEqual(draft_to_cpp.block_end(0x005701C8), 0x00573FFF)
-        self.assertEqual(draft_to_cpp.block_end(0x00570000), 0x005701C7)
+        self.assertEqual(draft_to_c.block_end(0x005701C8), 0x00573FFF)
+        self.assertEqual(draft_to_c.block_end(0x00570000), 0x005701C7)
 
     def test_rebuild_cut_assembly(self):
         import io
@@ -91,18 +92,22 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertIn('PROVIDE(data_006FDE38 = 0x006FDE38);', lines)
         self.assertIn('func_00100AB0 = _Z13func_00100AB0v;', lines)  # the split's label for the C++ function
         self.assertFalse(any(l.startswith('PROVIDE(_Z13func_00100AB0v') for l in lines))
+        # a C function has the split's own name: nothing to define
+        lines = rebuild.provided_symbols(Path('/nonexistent'), {'func_00100AB0': 0x00100AB0},
+                                         {'func_00100AB0': ('a.o', '.text.')})
+        self.assertFalse(any('func_00100AB0' in l for l in lines))
 
-    def test_draft_to_cpp_literals(self):
-        self.assertEqual(draft_to_cpp.f32_literal(0x3FE00000), '1.75f')
-        self.assertEqual(draft_to_cpp.f32_literal(0x3F800000), '1.0f')
-        self.assertEqual(draft_to_cpp.f32_literal(0x7F7FFFFF), '3.4028235e+38f')  # rounds up past FLT_MAX first
-        self.assertIsNone(draft_to_cpp.f32_literal(0x7F800000))  # infinity
-        self.assertEqual(draft_to_cpp.c_string(b'a "b"\n\x01'), '"a \\"b\\"\\n\\001"')
-        self.assertEqual(draft_to_cpp.call_args('f', 'f(1, g(2, 3)); x = f();'), [['1', 'g(2, 3)'], []])
-        self.assertFalse(draft_to_cpp.own_name('_Z13func_00100AB0Pvi', 0x00100AB0))
-        self.assertTrue(draft_to_cpp.own_name('_ZN4Fesl3FooEv', 0x00100AB0))
+    def test_draft_to_c_literals(self):
+        self.assertEqual(draft_to_c.f32_literal(0x3FE00000), '1.75f')
+        self.assertEqual(draft_to_c.f32_literal(0x3F800000), '1.0f')
+        self.assertEqual(draft_to_c.f32_literal(0x7F7FFFFF), '3.4028235e+38f')  # rounds up past FLT_MAX first
+        self.assertIsNone(draft_to_c.f32_literal(0x7F800000))  # infinity
+        self.assertEqual(draft_to_c.c_string(b'a "b"\n\x01'), '"a \\"b\\"\\n\\001"')
+        self.assertEqual(draft_to_c.call_args('f', 'f(1, g(2, 3)); x = f();'), [['1', 'g(2, 3)'], []])
+        self.assertFalse(draft_to_c.own_name('_Z13func_00100AB0Pvi', 0x00100AB0))
+        self.assertTrue(draft_to_c.own_name('_ZN4Fesl3FooEv', 0x00100AB0))
 
-    def test_draft_to_cpp_resolve(self):
+    def test_draft_to_c_resolve(self):
         def res(name, ret, ptypes, decls):
             return {'name': name, 'ret': ret, 'ptypes': ptypes, 'decls': decls}
         callee = lambda ret, ptypes, counts, uses: {'ret': ret, 'ptypes': ptypes, 'addr': 0, 'counts': counts,
@@ -114,21 +119,47 @@ class ToolsUnitTests(unittest.TestCase):
             3: res('func_00000003', 's32', [], {'func_00000001': callee('void', [], [0], False)}),  # wrong arity
             4: res('func_00000004', 's32', [], {'func_00000009': callee('s32', ['s32'], [1], True)}),
         }
-        dropped = draft_to_cpp.resolve(results)
+        dropped = draft_to_c.resolve(results)
         self.assertEqual(list(dropped), [3])
         # a converted callee is declared with its own signature; another one gets one return type for all callers
         self.assertEqual(results[2]['decls']['func_00000001']['line'], 'void func_00000001(s32);')
         self.assertEqual(results[2]['decls']['func_00000009']['line'], 's32 func_00000009(s32);')
         self.assertEqual(results[4]['decls']['func_00000009']['line'], 's32 func_00000009(s32);')
 
-    def test_draft_to_cpp_unused_declarations(self):
+    def test_draft_to_c_unused_declarations(self):
         src = ('s32 func_00000009(s32);\ns32 func_00000009(s32, s32);\nextern s32 data_00000010;\n\n'
                'void func_00000001()\n{\n    data_00000010 = 1;\n}\n')
         info = {'decls': {'s32 func_00000009(s32);': 'func_00000009', 's32 func_00000009(s32, s32);': 'func_00000009'},
                 'externs': {'data_00000010': 'extern s32 data_00000010;'}}
-        out = draft_to_cpp.remove_unused_decls(src, info)
-        self.assertNotIn('func_00000009', out)  # every overload goes
+        out = draft_to_c.remove_unused_decls(src, info)
+        self.assertNotIn('func_00000009', out)  # every declaration of it goes
         self.assertIn('extern s32 data_00000010;', out)
+
+    def test_draft_to_c_declarations(self):
+        self.assertEqual(draft_to_c.merged_return({'void', 's32'}), 's32')
+        self.assertEqual(draft_to_c.merged_return({'s32', 'char *'}), 'char *')
+        self.assertIsNone(draft_to_c.merged_return({'s32', 'f32'}))
+        # two parameter lists of 32-bit integers and pointers: one declaration without a prototype, the file's
+        # old line replaced
+        src = 'void func_00000009(s32); // 0x00000009\nvoid func_00000001()\n{\n}\n'
+        out, add = draft_to_c.c_declarations(src, {'s32 func_00000009(s32, char *);': ('func_00000009', 9),
+                                                   's32 func_00000008(f32);': ('func_00000008', 8)})
+        self.assertNotIn('func_00000009(s32)', out)
+        self.assertEqual(add, {'s32 func_00000009();': ('func_00000009', 9),
+                               's32 func_00000008(f32);': ('func_00000008', 8)})
+        # a float parameter would be promoted to double without a prototype: keep both lines
+        out, add = draft_to_c.c_declarations('void func_00000008(f32);\n', {'void func_00000008(s32);':
+                                                                           ('func_00000008', 8)})
+        self.assertIn('void func_00000008(f32);', out)
+        self.assertEqual(list(add), ['void func_00000008(s32);'])
+        # the same line again adds nothing
+        out, add = draft_to_c.c_declarations('void func_00000008(f32);\n', {'void func_00000008(f32);':
+                                                                           ('func_00000008', 8)})
+        self.assertEqual(add, {})
+
+    def test_lang_diff_names(self):
+        self.assertEqual(lang_diff.c_name('_Z13func_002C7610ii'), 'func_002C7610')
+        self.assertEqual(lang_diff.c_name('func_002C7610'), 'func_002C7610')
 
     def test_compiler_aliases(self):
         self.assertEqual(verify.compiler_name('beta2'), 'ee-gcc3.2-030210-beta2')
@@ -186,11 +217,11 @@ class ToolsUnitTests(unittest.TestCase):
         # myLANGameBrowserListener::OnDisconnect: an empty method with a frame pointer
         empty = [0x27BDFFF0, 0xFFBE0000, 0x03A0F02D, 0x03C0E82D, 0xDFBE0000, 0x03E00008, 0x27BD0010]
         self.assertEqual(inspect_tu.without_frame(empty), [0x03E00008, 0])
-        self.assertEqual(inspect_tu.suggest_cpp(inspect_tu.without_frame(empty), []), 'void Method() {}')
+        self.assertEqual(inspect_tu.suggest_c(inspect_tu.without_frame(empty), []), 'void f(void) {}')
         # the same frame around `sw $a1, 0x10($a0)`: a setter, the store moved into the delay slot
         setter = empty[:3] + [0xAC850010] + empty[3:]
-        self.assertEqual(inspect_tu.suggest_cpp(inspect_tu.without_frame(setter), []),
-                         'void SetField10(int v) { mField10 = v; }')
+        self.assertEqual(inspect_tu.suggest_c(inspect_tu.without_frame(setter), []),
+                         'void f(UnkObj *p, s32 v) { p->mField10 = v; }')
         # a stack slot (sw $a1, 0x4($sp)) is not a leaf shape
         self.assertIsNone(inspect_tu.without_frame(empty[:3] + [0xAFA50004] + empty[3:]))
 
@@ -258,7 +289,8 @@ class ToolsUnitTests(unittest.TestCase):
                     'rebuild/rebuild.py', 'tools/check_all.py', 'tools/progress.py',
                     'tools/analysis/split_symbols.py', 'tools/analysis/inspect_tu.py', 'tools/analysis/diff_func.py',
                     'tools/analysis/m2c_sweep.py', 'tools/analysis/add_funcs.py', 'tools/analysis/edit_funcs.py',
-                    'tools/analysis/draft_to_cpp.py', 'tools/analysis/pnach.py'):
+                    'tools/analysis/draft_to_c.py', 'tools/analysis/pnach.py',
+                    'tools/analysis/lang_diff.py'):
             p = subprocess.run([sys.executable, rel, '--help'], cwd=ROOT, text=True, capture_output=True)
             self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
 
