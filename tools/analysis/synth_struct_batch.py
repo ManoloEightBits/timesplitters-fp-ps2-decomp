@@ -110,8 +110,6 @@ def infer_arg0_struct(addr, draft_text, conv=None):
         return None, err, None, None
     if re.search(r'\bD_[0-9A-Fa-f]{6,8}\b', draft_text):
         return None, 'raw D_ global', None, None
-    if re.search(r'\bdata_[0-9A-Fa-f]{6,8}\b', draft_text):
-        return None, 'data_ global', None, None
     if re.search(r'\.(?:L|rodata|data|sdata)[0-9A-Fa-f]*\b', draft_text):
         return None, 'raw section ref', None, None
 
