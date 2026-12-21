@@ -13,3 +13,118 @@ void *func_00575178()
     return &data_00850898;
 }
 
+/* Synthesized from m2c (0x00575110) */
+typedef struct UnkObj575110
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+} UnkObj575110;
+typedef struct UnkObj575110_arg1
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj575110_arg1;
+
+void func_00575110(UnkObj575110 *arg0, UnkObj575110_arg1 *arg1)
+{
+    *(s32 *)((arg0->mField10 * 4) + arg1->mField1C) = arg0->mField14;
+}
+
+/* Synthesized from m2c (0x00575130) */
+typedef struct UnkObj575130
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj575130;
+typedef struct UnkObj575130_arg1
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj575130_arg1;
+
+void func_00575130(UnkObj575130 *arg0, UnkObj575130_arg1 *arg1)
+{
+    arg1->mField08 = (s32) arg0->mField10;
+}
+
+/* Synthesized from m2c (0x00575B58) */
+typedef struct UnkObj575B58
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    char pad14[0x4];
+    s32 mField18; /* 0x18 */
+} UnkObj575B58;
+
+void func_00575B58(UnkObj575B58 *arg0)
+{
+    arg0->mField18 = 0;
+    arg0->mField10 = (s32) (arg0->mField10 & 0xFFFFFFFE);
+}
+
+void func_00573DC0(s32);
+s32 func_00574E80(s32 arg0, s32 arg1, s32 arg2)
+{
+    if (arg2 != 0)
+    {
+        func_00573DC0(arg2);
+    }
+    return 1;
+}
+
+void func_00573E70(s32);
+s32 func_00574EA8(s32 arg0, s32 arg1, s32 arg2)
+{
+    if (arg2 != 0)
+    {
+        func_00573E70(arg2);
+    }
+    return 1;
+}
+
+extern s32 data_008508A4;
+extern s32 data_008508AC;
+void func_005754E8(s32 arg0)
+{
+    if (arg0 < 0)
+    {
+        *(s32 *)(((arg0 & 0x7FFFFFFF) * 0xC) + data_008508A4) = 0;
+        return;
+    }
+    *(s32 *)((arg0 * 0xC) + data_008508AC) = 0;
+}
+
+void func_00575408();
+extern s32 data_007008AC;
+void func_00575A88()
+{
+    func_00575408();
+    data_007008AC = 0;
+}
+
+s32 func_005756B0(s32, s32, s32, s32, s32, s32);
+s32 func_00575F80(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    return (func_005756B0(0x80000008, arg3, 0x40, 0, 0, 0) != 0) ? 0 : 0x800;
+}
+
+void func_005725A0(s32);
+void func_00577030();
+extern s32 data_0070093C;
+s32 func_00577088()
+{
+    func_00577030();
+    func_005725A0(data_0070093C);
+    return 0;
+}
+
+void func_005D7F08(void *, s32, s32);
+extern s32 data_00700934;
+extern s32 data_00853A68;
+s32 func_00577448()
+{
+    data_00700934 = 0;
+    func_005D7F08(&data_00853A68, 0, 4);
+    return 0;
+}

@@ -213,3 +213,20 @@ s32 func_0056BED8()
 {
     return data_006FEBD0;
 }
+
+s8 *func_005D9EE4(s32, s8);
+s32 func_00569768(s32 arg0, s8 arg1, s8 arg2)
+{
+    s32 var_t3;
+    s8 *temp_v0;
+
+    if ((arg0 != 0) && (temp_v0 = func_005D9EE4(arg0, arg1), var_t3 = 1, (temp_v0 != NULL)))
+    {
+        *temp_v0 = arg2;
+    }
+    else
+    {
+        var_t3 = 0;
+    }
+    return var_t3;
+}

@@ -185,3 +185,23 @@ void func_0053B148(UnkObj53B148 *arg0)
     }
 }
 
+void func_0055BE48(s32, s32);
+void func_00539620(s32 arg0)
+{
+    func_0055BE48(arg0, 0x9B);
+}
+
+void func_0043A4E0(s32, s32, void *);
+extern s32 data_006F0758;
+void func_00539DC8(s32 arg0)
+{
+    func_0043A4E0(arg0, 0, &data_006F0758);
+}
+
+void func_0055BE48(s32, s32);
+extern s32 data_006F0164;
+void func_0053A360(s32 arg0)
+{
+    data_006F0164 = 0;
+    func_0055BE48(arg0, 0x4C);
+}

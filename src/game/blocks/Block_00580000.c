@@ -32,3 +32,22 @@ void func_00580F70(UnkObj580F70 *arg0, UnkObj580F70_arg1 *arg1)
     arg0->mField08 = (f32) arg1->mField08;
 }
 
+void func_00580898(s32, s32, f32);
+void func_005807F0(f32);
+void func_00580940(s32, s32, f32);
+
+/* Synthesized from m2c (0x005809E8) */
+typedef struct UnkObj5809E8_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj5809E8_arg2;
+
+void func_005809E8(s32 arg0, s32 arg1, UnkObj5809E8_arg2 *arg2)
+{
+    func_005807F0(arg2->mField08);
+    func_00580940(arg0, arg0, arg2->mField04);
+    func_00580898(arg0, arg0, arg2->mField00);
+}
+
