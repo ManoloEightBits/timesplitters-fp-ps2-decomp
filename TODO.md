@@ -18,6 +18,9 @@ passes with the C++ linked into the rebuild. To pick up:
    read), then `draft_to_cpp.py run --region all` again for the 1,499 drafts that read struct fields. After that, the
    named linkonce functions (Fesl, listeners) in their classes, and the rest of "Next, in order".
 3. Each converter run is one commit (the owner's choice); tools go in a commit of their own before it.
+4. The research of 2026-12-21 on external sources left open decisions (below) and leads (step 5 of "Next, in
+   order"); the most urgent is whether the game's blocks become C, because it changes how every later batch is
+   written. Agents must not fetch tcrf.net (it bans AI clients).
 
 ## Snapshot (2026-12-21)
 
@@ -75,8 +78,24 @@ passes with the C++ linked into the rebuild. To pick up:
    finds them without `config/symbols.txt`. Start with the listeners (the probes in `tools/probes/listeners.cpp`
    already match), and find a way to emit inline virtual methods without objects the game does not have (Whirl kept
    such helpers in `config/probes.txt`, which `verify.py` ignored).
-4. **Names:** strings and kernel calls (`name_evidence.py syscalls`), then the SDK by its public API names.
-5. **Sweep again** after each change to `m2c_ee.py` or to the symbols (`run --redo`, then `compare`); work from the
+4. **Names:** strings and kernel calls (`name_evidence.py syscalls`), then the SDK by its public API names. The cheat
+   anchors in `docs/BINARY.md` (health and armour, ammunition, weapon heat, unlocks, medals, awards, pad) point at
+   the player, weapon and save-data code: confirm each in our own code first.
+5. **Leads from the research of 2026-12-21** (report in the work folder, `reports/`), each after the open decision it
+   needs:
+   - A tool that reads the symbol table and STABS of the owner's own dump of the TS2 OPM 53 demo at run time (paths
+     from `tsfp_paths.py`, nothing stored), then cross the modules both games share (`bg/bg.c`, `game/game.c`,
+     `player/player.c`, `anim/cs_anim.c`) by strings, callers and constants. Also read its compiler marker
+     (`docs/MATCHING.md`).
+   - `readelf` the Future Perfect demos (SCED-53122, `SLED_530.66`) and, if allowed, the 2005 prototypes: sections,
+     `.symtab`, `.mdebug`, linkonce and source paths.
+   - The anchors in `docs/BINARY.md`: the `P5CK` reader `func_001350E0` (field names from `tspak`/ValdiaKun, cited),
+     the player's health and armour (`func_0025F3B8`), ammunition, weapon heat, save data; their offsets feed the
+     struct types of step 2.
+   - Fesl's Theater codes as immediates (`find_pattern.py`) and the handlers around `AddBlob`/`MemCheck`.
+   - If allowed, `HAB3X/ps2-decomp-library` functions against the libraries' region with `cc_table.py` and ee-gcc
+     2.9/2.96 (`docs/MATCHING.md`).
+6. **Sweep again** after each change to `m2c_ee.py` or to the symbols (`run --redo`, then `compare`); work from the
    `match` and `regs` drafts down, as in Whirl. Keep confirming the compiler with each larger match; a construction
    that fails with every flag is a reason to look at it again.
 
@@ -93,6 +112,33 @@ passes with the C++ linked into the rebuild. To pick up:
   about the only code with real names (`docs/BINARY.md`), which makes it easy to start but is not the game.
 - **Progress denominators:** which regions of the map are reported apart (game, libraries, overlay).
 - **`.obInstGfx`** (6.5 KB of code in its own section, game flags): what it is.
+- **C or C++ for the game's translation units:** the game's `__FILE__` strings are `.c` but one (`docs/BINARY.md`),
+  so its sources were probably C, while `src/` compiles everything as C++ (the 2,224 converted functions match either
+  way, but C++ mangles their names and allows overloads). Check with probes whether `cc1` and `cc1plus` ever differ on
+  the game's code, then decide whether the blocks become `.c` files.
+- **External sources (research of 2026-12-21; full report, in Spanish, in the work folder:
+  `reports/Recursos externos para decompilar TSFP.md`).** The only public original names of Free Radical's engine are
+  the symbol table and STABS of the *TimeSplitters 2* demo on the US Official PlayStation Magazine Demo Disc 53
+  (SCUS-97176, build of 2001-10-05; dumped in `github.com/RyanJGray/OpenRadical`, no licence) and the symbol tables
+  of the *TimeSplitters* 1 retail discs (SLES-50078, SLUS-20090; used by the CC0 matching decomp
+  `github.com/MoAttic/TimeSplittersDecomp`). `OpenRadical/symbol_maps` (`GTSE4F.map`) has no original name at all.
+  No build of TS:FP with symbols is known; the PAL PS2 prototypes of 2005-01-07 and 2005-02-15 (Hidden Palace) are
+  unchecked. To decide:
+  1. whether the naming rule of `docs/STANDARDS.md` extends to the TS2 OPM 53 and TS1 retail symbols (each name with
+     our own evidence and a citation to the disc);
+  2. how to treat SDK-derived types in those dumps (proposal: game types as hypotheses, Sony only by public API names);
+  3. whether the unreleased TS:FP prototypes may be examined locally (`readelf`), and keeping the TS4 PS3 prototype out;
+  4. writing the list of banned material into `docs/STANDARDS.md`: the leaked Sony SDK that `RyanJGray/OpenRadical`'s
+     `STREAM.IRX` guide needs and its rendered Sony headers (`build/docs/html`, `ts2/opm53/lib*.c`), the SCE symbol
+     database of the *Crystal Cut* recomp, and the AI-invented names of the GameCube TS:FP decomps;
+  5. whether `github.com/HAB3X/ps2-decomp-library` (MIT, Sony libraries built with ee-gcc 2.9/2.96) may serve as
+     hypotheses for the libraries' region;
+  6. whether to contact the related projects (MoAttic, OpenMonkey, Open-Ape's *Ape Escape 3* decomp with ee-gcc 3.2,
+     rei-nation's Fesl server for TS:FP).
+
+  Checked by hand by the owner (2026-12-21): decomp.me has no TimeSplitters preset or scratch; TCRF bans automated and
+  AI clients (the owner got a temporary ban), so its TS:FP prototype page and TS2 notes stay unread and agents must not
+  fetch tcrf.net; GameHacking.org's cheat list for SLUS-21148 is mapped in `docs/BINARY.md`.
 - **The four stretches of `.text` without a frame-pointer setup** (12.6 to 16.7 KB each, `docs/BINARY.md`): large
   functions, hand-written code or another library.
 - **The 344 `$gp`-relative accesses:** which region was built with `-G8` (or uses `$gp` by hand).

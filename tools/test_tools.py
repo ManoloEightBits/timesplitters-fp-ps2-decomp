@@ -27,6 +27,7 @@ import add_funcs  # noqa: E402
 import m2c_sweep  # noqa: E402
 import m2c_ee  # noqa: E402
 import draft_to_cpp  # noqa: E402
+import pnach  # noqa: E402
 
 
 class ToolsUnitTests(unittest.TestCase):
@@ -145,6 +146,18 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertTrue(wild.match('sw $v0, 0x4($a0) ; nop ; jr $ra'))
         self.assertFalse(wild.match('swc1 $f0, 0x4($a0) ; nop ; jr $ra'))
 
+    def test_pnach_decode(self):
+        lines = [(0x0062AE11, 1), (0x2062AE40, 0xFFFFFFFF), (0x4062A6E8, 0x00150006), (4, 0),
+                 (0xD066EE82, 0xFBFE), (0x20622068, 0), (0xF1FFA575, 0x147FEF1D)]
+        out = pnach.writes(lines)
+        self.assertEqual(out[0], ('write', 0x0062AE11, 1, 1, None))
+        self.assertEqual(out[1], ('write', 0x0062AE40, 4, 0xFFFFFFFF, None))
+        serial = [w for w in out if w[0] == 'write' and 0x0062A6E8 <= w[1] < 0x0062AB68]
+        self.assertEqual(len(serial), 21)
+        self.assertEqual((serial[1][1], serial[-1][1], serial[0][3]), (0x0062A700, 0x0062A6E8 + 20 * 0x18, 4))
+        self.assertEqual(out[-2], ('write', 0x00622068, 4, 0, 'if [0066EE82] == FBFE'))
+        self.assertEqual(out[-1][0], 'skip')
+
     def test_linkonce_owner(self):
         self.assertEqual(linkonce.owner('Fesl::Transaction::SetMode(bool)'), 'Fesl')
         self.assertEqual(linkonce.owner('void Fesl::Foo<int>(int)'), 'Fesl')
@@ -245,7 +258,7 @@ class ToolsUnitTests(unittest.TestCase):
                     'rebuild/rebuild.py', 'tools/check_all.py', 'tools/progress.py',
                     'tools/analysis/split_symbols.py', 'tools/analysis/inspect_tu.py', 'tools/analysis/diff_func.py',
                     'tools/analysis/m2c_sweep.py', 'tools/analysis/add_funcs.py', 'tools/analysis/edit_funcs.py',
-                    'tools/analysis/draft_to_cpp.py'):
+                    'tools/analysis/draft_to_cpp.py', 'tools/analysis/pnach.py'):
             p = subprocess.run([sys.executable, rel, '--help'], cwd=ROOT, text=True, capture_output=True)
             self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
 

@@ -97,10 +97,22 @@ this repository (`../timesplitters-fp-work` by default). The compiler always run
 
 Formats, symbols and engine research:
 
-- [OpenRadical](https://github.com/OpenRadical) (TimeSplitters.dev): `symbol_maps` (a community symbol map of
-  *TimeSplitters 2* for GameCube), `tspak` (`.pak` extraction in C), Noesis plugins.
-- [RyanJGray/OpenRadical](https://github.com/RyanJGray/OpenRadical): research on Free Radical Design's engine, including
-  the `STREAM.IRX`/MultiStream audio, `.pak` and file types.
+- [OpenRadical](https://github.com/OpenRadical) (TimeSplitters.dev): `tspak` (`.pak` extraction in C, `P5CK` with the
+  `.c2n` name file), Noesis plugins, and `symbol_maps`, whose only map (*TimeSplitters 2*, GameCube) holds no original
+  name: Ghidra labels, Dolphin signature matches and guesses.
+- [RyanJGray/OpenRadical](https://github.com/RyanJGray/OpenRadical) and its continuation
+  [OpenMonkey/ts-ps2-decomp](https://codeberg.org/OpenMonkey/ts-ps2-decomp): trees generated from the debug symbols of
+  the *TimeSplitters 2* demo on the US Official PlayStation Magazine Demo Disc 53 (2001), engine notes, `.pak` and
+  `STREAM.IRX` research. No licence; parts of it need the leaked Sony SDK, which this project does not use
+  (`TODO.md`, open decisions).
+- [MoAttic/TimeSplittersDecomp](https://github.com/MoAttic/TimeSplittersDecomp): matching decompilation of
+  *TimeSplitters* (PS2, GCC 2.9), with the names of the retail discs' symbol tables; the engine's ancestor.
+- [Open-Ape/ae3-decomp](https://github.com/Open-Ape/ae3-decomp): *Ape Escape 3*, the other public decompilation built
+  with ee-gcc 3.2.
+- [ValdiaKun/TimeSplitters](https://github.com/ValdiaKun/TimeSplitters) (`P5CK`, VU1 microcode of Future Perfect) and
+  [tastymorsel/tsfp_unpak](https://github.com/tastymorsel/tsfp_unpak) (`.pak` extraction).
+- [rei-nation](https://github.com/dead-game-entrepreneurs/rei-nation): a server for EA's online services that documents
+  the FESL/Theater/Messenger protocol Future Perfect speaks.
 - [GoomiiV2/TS-ReSplit](https://github.com/GoomiiV2/TS-ReSplit): C# parsers for TS1, TS2 and Future Perfect `.PAK` files,
   PS2 textures, models and animations, level data, AI paths (`PAD`), `.VAG` and `.MIB` audio.
 

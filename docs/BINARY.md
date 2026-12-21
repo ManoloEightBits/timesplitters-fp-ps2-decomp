@@ -81,6 +81,80 @@ look at). The Fesl and runtime linkonce functions make 1,126 calls into the libr
 themselves, so **Fesl's out-of-line code (the part without names) is in the libraries' `.text`**, next to Sony's SDK
 and the runtime; only its inline members have their names in linkonce sections.
 
+## Source-file names and anchors in the strings
+
+- **The game's own `__FILE__` strings are C files:** `anim/cs_anim.c`, `bg/bg.c`, `front/data/frontNetwork.c`,
+  `front/data/frontOnline.c`, `game/game.c`, `mem/memstreamblock.c`, `net/network.c`, `net/networkGame.c`,
+  `online/shared_online.c`, `player/player.c`; the only C++ one is `online/fesl_match.cpp`, the glue to Fesl. Four
+  (`anim/cs_anim.c`, `bg/bg.c`, `game/game.c`, `player/player.c`) are paths of *TimeSplitters 2* too, whose sources were
+  all C (`SOURCES.txt` of the TS2 OPM US Demo 53 dump in `github.com/RyanJGray/OpenRadical`; 315 `.c` files, no
+  `.cpp`). So the engine is most likely still C, and the visible C++ is Fesl and its glue; whether the game's
+  translation units should be `.c` files is an open question in `TODO.md`.
+- **Fesl's own source paths** (16 `.cpp` files under a build machine's `.../fesl/source/`, such as `address.cpp`,
+  `blobservice.cpp`, `gamebrowser/gamebrowser.cpp`, `servicehub.cpp`, `transactor.cpp`) name its translation units.
+- 29 `host0:` paths (`host0:boss/...`, `host0:mcard/...`, `host0:game/demos/...`) use the subsystem folders of TS1
+  and TS2.
+- The strings also carry the overlay's SSL library paths (`ssl/ssl_lib.c`, `bn/bn_lib.c`, `pubkey/rsa/rsa_pk.c`, ...).
+- **The PAK reader:** `func_001350E0` builds `0x4B433550` (`P5CK`, the archive magic of TS:FP) with `lui`/`ori` at
+  `0x0013519C` and compares it with the first word it reads; a second `lui 0x4B43` is at `0x001352C4`. The archive
+  format (a directory of 4-word records: CRC, offset, length, packed length; names from a `.c2n` file of CRCs) is
+  described by `github.com/OpenRadical/tspak` and `github.com/ValdiaKun/TimeSplitters`, which can be cited for the
+  field names once our code confirms them.
+
+## Anchors from community cheat codes
+
+GameHacking.org's code list for SLUS-21148 (a `.pnach` file by Codejunkies, Code Master and MadCatz, kept outside the
+repository; `tools/analysis/pnach.py FILE` maps it onto the executable) is made for this build: every hook replaces
+the game's own instruction, which the device routine then runs itself (the caves at `0x000C2000`, `0x000C2010`,
+`0x000C0220`; free memory below `0x00100000`), and the overheat code puts back the game's own `jal func_002E7048` at
+`0x002E7470`. What a cheat says a place does is a lead, not evidence: confirm it in our own code before a name or a
+comment uses it.
+
+| Where | What the cheats change there |
+| :--- | :--- |
+| `func_0025F3B8` +0x98..+0xE8 | Health: a float at `+0x1CC` of `$a1`, with the maximum at `+0x1D8`. Armour: a float at `+0x78` of `$t2`, maximum at `+0x7C`. |
+| `func_003889E8` +0x128 | Another read of health (`+0x1CC`), compared with a float. |
+| `func_002E8378` +0x38..+0x74, `func_002EA548` +0xD0..+0xD4 | Ammunition: 16-bit counts subtracted and stored at `+0x8` and `+0xA` of a weapon or inventory record (`subu`, then `sh`). |
+| `func_002E7048`, called at `func_002E70C8` +0x3A8 | Weapon heat: a float at `+0xD8` of `$t2`. |
+| `func_003066E0` +0x60, +0xC8; `func_003069C0` +0x78 | Read unlock masks at `+0xBF4`/`+0xBFC` of a base (challenges and leagues, cheats, story levels). |
+| `.data` `0x0062A6E8..0x0062AB68` | Medals: 0x18-byte records, one per challenge or league and difficulty (Easy, Normal, Hard in a row); 21 challenge records from `0x0062A6E8`, 27 arcade league records from `0x0062A8E0`. |
+| `.data` `0x0062AE00..0x0062AE3B` | Awards: one byte each. |
+| `.data` `0x0062AE40..0x0062AE7C` | Unlock bit masks: story Easy/Normal/Hard `+0x40/+0x44/+0x48`, co-op `+0x4C/+0x50/+0x54`, Honorary and Elite leagues `+0x58/+0x5C`, characters and levels `+0x68`, `+0x6C`, `+0x78`, `+0x7C`. |
+| `.data` `0x0062205C`, `0x00622060`, `0x00622068` | Cheat flags: invisible, invincible, collisions (initially 1). |
+| `.data` `0x0066EE82` | Player 1's pad buttons, 16 bits, a pressed button reads 0 (Select bit 0, L2 bit 8, R2 bit 9, L1 bit 10). |
+
+Two more community addresses: the master code `90575698 0C15D54E` (PS2-Widescreen) hooks the game's own
+`jal func_00575538` at `0x00575698`, in the libraries' region; the LiveSplit autosplitter reads an in-game timer at
+`wram + 0x45FA8` and a status word at `wram + 0x45F8C`, with a base not checked yet.
+
+Four entries are not usable: "Behead The Undead-Easy" writes into code at `0x00180758`, "Fat Characters" into the heap
+at `0x00A87E54`, and "Hoarder" (second entry) and "Human Gun Sounds" are encrypted. "AR Below 3.14 Fix" patches
+`func_0057BA58` in the libraries for old cheat devices.
+
+## Fesl's protocol
+
+`rei-nation` (GPL-3.0, a server for EA's online services with an adapter for SLUS-21148) documents what the game
+sends: the FESL login (`Hello`, `MemCheck`, persona), Theater commands (`CONN`, `USER`, `CGAM`, `ECHO`, `EGAM`, `EGRQ`,
+`EGRS`, `EGEG`, `PENT`, `PDAT`, `KICK`, `GREM`), Messenger (`AUTH`, `PSET`), SSLv2 with RC4-MD5 to `tsfp.fesl.ea.com`,
+and map uploads with `AddBlob` (`0x800A`-byte blobs, `formattype=6`). In the executable `fesl.ea.com` appears once,
+`AddBlob` 6 times and `MemCheck` 5 (strings and linkonce names such as `Fesl::BlobServiceImpl::AddBlob`); the Theater
+codes are not there as contiguous bytes, so they are built as immediates or live in the overlay. It describes what a
+handler does; it gives no names for Fesl's code beyond those the binary carries.
+
+## Other builds of the engine (research of 2026-12-21)
+
+| Build | Symbols | Use here |
+| :--- | :--- | :--- |
+| *TimeSplitters 2* demo, US OPM Demo Disc 53 (SCUS-97176, build of 2001-10-05) | full `.symtab` (3,976 functions, 357 source files, all C) and STABS types | the only original names of the engine's C code; hypotheses per function (open decision) |
+| *TimeSplitters* 1 retail (SLES-50078, SLUS-20090 v1.10 and v2.00) | function and file names | the ancestor's vocabulary; used by MoAttic's CC0 decomp |
+| *Future Perfect* demo, OPS2M UK Demo 56 (SCED-53122) and the EU demo `SLED_530.66` | section names and some source paths, reportedly | probably what the retail has; cheap to check |
+| *Future Perfect* PAL prototypes of 2005-01-07 and 2005-02-15 (Hidden Palace) | unknown | the only place that could have Future Perfect's own names; examining them is an open decision |
+| *Future Perfect* Xbox retail and OXM 46 demo | none (no `.mdebug`, no symtab) | 33 source paths, the assert format `assert '%.128s' at %.128s:%ld failed` |
+| *TimeSplitters 4* PS3 prototype (2008) | DWARF, reportedly | excluded: a dev-kit build, C++ of 2008 |
+
+No names come from the GameCube decompilations of Future Perfect (`OpenMonkey/tsfp-decomp`, `caz-iii/tsfp-decomp`):
+their names are made up by AI tools, not taken from any build.
+
 ## Compiler hints
 
 There are no `GCC`, `SN Systems` or `ProDG` strings and no `.comment` section. What there is:

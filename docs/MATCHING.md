@@ -48,6 +48,18 @@ tools/py tools/analysis/cc_table.py tools/probes/fesl_bool.cpp --flags "$G" --fl
   offset; `-G8` gives the same code for these probes (extern globals), and the 344 `$gp`-relative accesses of the
   binary are still to be placed.
 
+## What other projects say about the compiler (research of 2026-12-21)
+
+- No Free Radical source confirms ee-gcc 3.2: *TimeSplitters* 1 matches with GCC 2.9 (`ee-991111`, MoAttic's
+  decomp), and the compiler marker in the STABS of the *TimeSplitters 2* demo (US OPM Demo Disc 53, 2001) has not been
+  read yet; it would date the move from 2.9 to 3.x.
+- *Ape Escape 3* (`Open-Ape/ae3-decomp`) matches with the same builds (030926 and 040921): `-Os` for the game, `-O2`
+  for its sound engine, the C library and the SDK. The builds produce real games byte for byte.
+- `HAB3X/ps2-decomp-library` (MIT) says Sony's libraries were built with ee-gcc 2.9-991111, 2.9-991111-01 or 2.96 at
+  `-O2 -G0`. If the SDK 3.0.x in our libraries' region was built the same way, that region needs a 2.9x compiler, not
+  3.2: check with `cc_table.py` on a few larger library functions before converting more of them (the 1,247 library
+  `match` drafts are mostly 8-byte stubs, which any build matches).
+
 ## Candidate builds
 
 The binary was built with an EE build of GCC 3.x (`docs/BINARY.md`). [decompme/compilers](https://github.com/decompme/compilers)
@@ -122,7 +134,9 @@ of them changes the code the compiler emits.
 - **Overloads:** m2c infers a callee's prototype from each caller, so two callers can give it different parameter
   counts. In C++ each list is an overload with its own mangled name (`_Z13func_002C7610i`,
   `_Z13func_002C7610ii`), and `config/symbols.txt` gives both the same address. One return type per parameter list:
-  C++ rejects two.
+  C++ rejects two. Callers that disagree on the parameter count are normal C (old-style or implicit declarations)
+  and impossible in C++ without overloads; with the game's `.c` `__FILE__` strings (`docs/BINARY.md`) they suggest
+  the game's code is C. Whether the blocks become `.c` files is an open decision in `TODO.md`.
 - **Globals with two types:** one file declares a global once, so a function that reads it as `s8` where another reads
   it as `s32` compiles to the wrong width; such functions are the `match` drafts that `prune` removes. They need the
   global's real type.

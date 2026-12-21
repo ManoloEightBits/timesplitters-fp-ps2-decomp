@@ -33,6 +33,10 @@ day-one decomp guide), adapted to this game.
   evidence shows that the Future Perfect function is the same function (the same strings, the same callers and
   callees, the same constants or table layout), and the comment above it cites the source:
   `// name: symbol_maps GTSE4F.map 0x<address there>`. Without that evidence the function keeps its address name.
+  The research of 2026-12-21 found no original name in `GTSE4F.map` (Ghidra labels, Dolphin signature matches,
+  names from other games, guesses). The original names of the engine are in the symbol tables of the *TimeSplitters
+  2* demo on the US OPM Demo Disc 53 and of the *TimeSplitters* 1 retail discs; whether this rule extends to them,
+  and the list of banned material, are open decisions in `TODO.md`.
 - **Where code goes:** code whose original TU is not known yet goes in `src/game/blocks/Block_<address>.cpp`, one file
   per 16 KB block of the binary (`Block_00104000.cpp` holds `0x00104000..0x00107FFF`), as in Whirl Tour; a block that
   a region boundary cuts is split at it (`Block_005701C8.cpp` holds the libraries' part of block `0x00570000`): the
