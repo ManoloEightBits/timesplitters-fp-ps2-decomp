@@ -7,18 +7,25 @@ struct PlayerRef { s32 mId; };
 }
 
 extern "C" void func_0056A268();
+extern "C" void func_00502888(s32, s32);
+extern "C" void func_0055BE48(s32, s32, s32);
 
+extern s32 data_006B3CD4;
 extern s32 data_006FDE38;
 extern s32 data_006FDE40;
 extern s32 data_006FDE44;
 extern s32 data_006FDE60;
 extern s32 data_006FDE64;
+extern s32 data_006FE548;
+extern s32 data_006FE9F8;
 extern s32 data_006FEBDC;
 extern s32 data_006FEBE4;
 extern s32 data_006FEBF8;
 extern s32 data_006FEC00;
 extern s32 data_006FEC08;
 extern s32 data_006FEC28;
+extern s32 data_006FF6B8;
+extern s32 data_0084C6E0;
 extern s32 data_0084DF20;
 extern s32 data_0084DF28;
 extern s32 data_0084DF30;
@@ -135,3 +142,51 @@ void myGameBrowserListener::OnHostPlayerActivated(Fesl::PlayerRef, s32) {}
 void myGameBrowserListener::OnHostPlayerRemoved(Fesl::PlayerRef) {}
 void myGameBrowserListener::OnHostPlayersReserved(s32) {}
 void myGameBrowserListener::OnHostGameKeepAlive(s32) {}
+
+class MessengerListener {
+public:
+    virtual void OnStateChange(s32, void *, void *);
+};
+
+void MessengerListener::OnStateChange(s32 state, void *, void *)
+{
+    if (state == 3)
+        data_006FE9F8 = 2;
+}
+
+class AccountListener {
+public:
+    virtual void OnStateChange(s32, void *, void *);
+};
+
+#ifdef NON_MATCHING
+void AccountListener::OnStateChange(s32 state, void *, void *arg3)
+{
+    if (state == 0)
+    {
+        data_006FF6B8 = 1;
+        if (arg3 != NULL)
+        {
+            s32 code = *(s32 *)arg3;
+            if (code == -0xCC)
+            {
+                func_00502888(1, code);
+            }
+            else if (code >= -0xCB && code < -0xC8)
+            {
+                func_0055BE48(data_006B3CD4, 0xB0, code);
+            }
+        }
+        else if (data_0084C6E0 != 0)
+        {
+            data_006FE548 = -1;
+            func_00502888(2, 0);
+        }
+    }
+    if (state == 4)
+    {
+        data_006FE548 = 2;
+    }
+    data_0084C6E0 = state;
+}
+#endif
