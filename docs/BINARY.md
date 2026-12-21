@@ -69,11 +69,17 @@ libraries' code does not (`docs/MATCHING.md`), so `find_pattern.py 'daddu \$fp, 
 | Range | Frame pointer | What |
 | :--- | :--- | :--- |
 | `.text` `0x00100000..0x005701C8` | yes: about 13,000 functions (13,004 setups and 13,461 `jr $ra` in all of `.text`) | the game. Four stretches of 12.6 to 16.7 KB have no setup: `0x001DB19C..0x001DF244`, `0x0038CC8C..0x00390F7C`, `0x003CA5F8..0x003CDAF8`, `0x003D6AE0..0x003D9D64` (large functions or other code, to look at) |
-| `.text` `0x005701C8..0x005E1388` | no, except one function at `0x005D164C` that needs a frame | libraries, to be mapped (Sony's SDK, the C/C++ runtime and others). The first function extends its `short` parameters with `sll 16` |
+| `.text` `0x005701C8..0x005E1388` | no, except one function at `0x005D164C` that needs a frame | libraries, to be mapped (Sony's SDK, the C/C++ runtime, the out-of-line code of Fesl and others). The first function extends its `short` parameters with `sll 16` |
 | `.obInstGfx` `0x005E13C8..0x005E2D80` | yes: 9 of 9 | the game |
 | linkonce `0x005F8050..0x005FAC50` | yes: 63 | sections the game's TUs emitted: the listener classes, `FeslPacketSenderImpl`, `ClanAmIAnApprovedMember`, and 10 inline Fesl members (`Fesl::InternetAddress::~InternetAddress`, constructors and getters of the Messenger result classes) that a game TU instantiated first |
 | linkonce `0x005FAC50..0x0060CCE0` | no: 1,035 | the C++ runtime and Fesl |
 | `.ouroverlay` `0x01CC2280..0x01DFBAAB` | 10 of about 2,270 functions | Sony's DNAS2 authentication (`SceDNAS2AuthSema1`, ...) and an SSL library whose strings carry its source file names (`ssl_lib.c`, `x509_vfy.c`, `bn_lib.c`, `rsa_pk.c`, ...): the online mode's network security |
+
+Calls between the regions (`jal` targets, counted 2026-12-21) confirm the split: the game's `.text` makes 55,958 calls
+inside itself and 4,904 into the libraries' `.text`; the libraries' `.text` calls the game only 4 times (callbacks, to
+look at). The Fesl and runtime linkonce functions make 1,126 calls into the libraries' `.text` and 447 among
+themselves, so **Fesl's out-of-line code (the part without names) is in the libraries' `.text`**, next to Sony's SDK
+and the runtime; only its inline members have their names in linkonce sections.
 
 ## Compiler hints
 
