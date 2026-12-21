@@ -63,3 +63,6 @@ output filters. Never paste disassembly of the game into the repository.
   copy of how something was done. Throwaway snippets that only hold one function's text need not be kept.
 - Record what you learn where the next agent will look: findings about the binary in `docs/BINARY.md`, patterns in
   `docs/MATCHING.md`, open work in `TODO.md`, tool changes in `docs/TOOLS.md`, not only in private notes.
+- Every decision the owner takes (an answer to a question, a choice between options, a "do it this way") goes into
+  `TODO.md` ("Open decisions", the "Decided" list, with its date) or the doc it concerns, the same day. An agent's
+  private memory may point to it but is never the only record.

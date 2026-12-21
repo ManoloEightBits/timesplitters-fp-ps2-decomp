@@ -88,16 +88,16 @@ passes with the C++ linked into the rebuild. To pick up:
 - **VU microcode (`.vutext`, 86 KB, and the `.DVP.*` pieces):** stays asm or binary; does not count toward the C/C++
   percentage.
 - **Third-party libraries (EA's Fesl, the USB audio `liblgaud`, Sony's SDK and DNAS2, the SSL library of the
-  overlay, the C/C++ runtime):** in Whirl the runtime
-  was decided all by hand, without consulting any source. Decide the same here, and their priority against the game's
-  code. Fesl is about the only code with real names (`docs/BINARY.md`), which makes it easy to start but is not the game.
+  overlay, the C/C++ runtime):** they are converted along with the game (decided below); still open is how their
+  named functions are written (in Whirl the runtime was decided all by hand, without consulting any source). Fesl is
+  about the only code with real names (`docs/BINARY.md`), which makes it easy to start but is not the game.
 - **Progress denominators:** which regions of the map are reported apart (game, libraries, overlay).
 - **`.obInstGfx`** (6.5 KB of code in its own section, game flags): what it is.
 - **The four stretches of `.text` without a frame-pointer setup** (12.6 to 16.7 KB each, `docs/BINARY.md`): large
   functions, hand-written code or another library.
 - **The 344 `$gp`-relative accesses:** which region was built with `-G8` (or uses `$gp` by hand).
 
-Decided:
+Decided (every decision of the owner goes here, or in the doc it concerns with a line here, the day it is taken):
 
 - **Compiler and flags (2026-12-21, provisional):** `docs/MATCHING.md`.
 - **Platform and version (2026-12-21):** PS2 NTSC-U `SLUS_211.48` v1.00 (README, "Why this version").
@@ -106,6 +106,16 @@ Decided:
   (`docs/STANDARDS.md`). `OpenRadical/symbol_maps` only has `ghidra/GTSE4F.map` (*TimeSplitters 2*, GameCube), at most a
   reference for the shared engine. `name_provenance.py`, when ported, has to accept names that carry the
   `// name: symbol_maps ...` comment.
+- **Order of the start (2026-12-21):** repository skeleton and compiler candidates first, then the splat split.
+- **The original handoff (2026-12-21):** its content is spread over these docs (`docs/BINARY.md`, `docs/STANDARDS.md`,
+  `docs/MATCHING.md`, `docs/TOOLS.md`, this file, the README); the file itself stays in the work folder, outside git.
+- **How the sweep's drafts become C++ (2026-12-21):** in batches with `draft_to_cpp.py`, as free functions
+  `func_<addr>` in `src/game/blocks/Block_<addr>.cpp` with m2c's types; names and classes are fixed later, when there
+  is evidence. Not one function at a time, and not waiting for a class to convert.
+- **Scope of the conversion (2026-12-21):** the game's code and the libraries' together (`--region all`), not the game
+  first.
+- **Commits (2026-12-21):** one commit per converter batch, with the tools it needed in a commit of their own before
+  it. Commits and pushes only when the owner says so (`AGENTS.md`).
 
 ## Porting the tools from Whirl Tour
 
