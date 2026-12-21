@@ -337,10 +337,14 @@ def block_addr(source):
 
 
 def cflags_for(source):
-    """Compiler flags for a source file: those of its address for Block_<address>.c, else the game's.
-    A library's source file outside the blocks will need a rule here when the first one is written."""
+    """Compiler flags for a source file: those of its address for Block_<address>.c, LIBRARY_CFLAGS for
+    library sources outside blocks (such as src/online/), else the game's."""
     addr = block_addr(source)
-    return CFLAGS if addr is None else cflags_for_addr(addr)
+    if addr is not None:
+        return cflags_for_addr(addr)
+    if 'online' in Path(source).parts and 'game' not in Path(source).parts:
+        return LIBRARY_CFLAGS
+    return CFLAGS
 
 
 def wine_path(path):
