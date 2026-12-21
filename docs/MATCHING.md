@@ -1,9 +1,54 @@
 # Matching notes
 
-Compiler quirks and the source patterns the compiler needs. Today it holds the candidate compilers, the method to
-choose one, and the patterns learned on ee-gcc 2.95.3 in `whirl-tour-ps2-decomp` that have to be checked again here.
+Compiler quirks and the source patterns the compiler needs: the compiler and flags, how they were chosen, and the
+patterns learned on ee-gcc 2.95.3 in `whirl-tour-ps2-decomp` that have to be checked again here.
 
-## The compiler: candidates (not chosen yet)
+## The compiler and flags (provisional, 2026-12-21)
+
+**`ee-gcc3.2-030926`**, assembled with its own GNU `as` (`-G0 -O2`), with two flag sets that go by address
+(`tools/verify.py`, `cflags_for_addr`):
+
+| Code | Flags | Where (`docs/BINARY.md`, "Code regions") |
+| :--- | :--- | :--- |
+| The game's | `-O2 -G0 -fno-rtti -fno-exceptions -fno-omit-frame-pointer` | `.text` `0x00100000..0x005701C8`, linkonce `0x005F8050..0x005FAC50` |
+| The libraries' (C++ runtime, Fesl, Sony's) | `-O2 -G0 -fno-rtti -fno-exceptions` | `.text` `0x005701C8..0x005E1388`, linkonce `0x005FAC50..0x0060CCE0` |
+
+It is provisional: 11 probe functions so far, all small. Confirm it with larger functions as they are matched,
+and look again if a construction fails with every flag tried.
+
+**The evidence.** Probes are functions with a known mangled name, written in `tools/probes/`, compiled with each
+build and flag set and compared with the game by `tools/analysis/cc_table.py`:
+
+```bash
+G="-O2 -G0 -fno-rtti -fno-exceptions -fno-omit-frame-pointer"; L="-O2 -G0 -fno-rtti -fno-exceptions"
+tools/py tools/analysis/cc_table.py tools/probes/listeners.cpp --flags "$G" --flags "$L"
+tools/py tools/analysis/cc_table.py tools/probes/fesl_bool.cpp --flags "$G" --flags "$L"
+```
+
+| Probes | 040921, game flags | 030926, game flags | beta2, game flags | 040921, library flags | 030926, library flags | beta2, library flags |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `listeners.cpp`: 6 methods of `myLANGameBrowserListener` and `myGameBrowserListener` (stores to globals, a virtual call, a test of a virtual call's result) | **6** | **6** | 1 | 0 | 0 | 0 |
+| `fesl_bool.cpp`: 5 Fesl methods with `bool` parameters (byte stores, a 1-bit bitfield, a constant return) | 0 | 0 | 0 | 2 | **5** | 4 |
+
+- **Frame pointer.** Every function of the game's code, even an empty one, sets up `$fp`
+  (`sd $fp; move $fp,$sp; ...; move $sp,$fp; ld $fp`) and stores no argument on the stack, which is `-O2` with
+  `-fno-omit-frame-pointer` (with `-O1` 5 of the 6 listener probes fail). Fesl and the other libraries have no frame
+  pointer (`Fesl::Transaction::SetMode(bool)` is `jr $ra; sb $a1, 0x30($a0)`).
+- **030926 against 040921.** Over the 122 C++ files of Whirl Tour that both compile, the two builds differ in 76 of
+  3,622 functions (`tools/analysis/cc_diff.py`). Most of the 76 take 8- or 16-bit parameters, and the ones looked at
+  are about such values: 040921 extends a `u8`, `s8`, `u16`, `s16` or `bool` parameter again at function entry
+  (`andi $a1,$a1,0xff` before `sb $a1`, in `AI_Boss::SetField13C(u8)`) and compiles the test of a `u8` loop counter
+  otherwise (`func_00168270`). The others (such as `Pickup::Update(float)`) have not been looked at. The Fesl
+  probes show the first difference (`+1` word), and the game's `.text` has no such redundant extension anywhere
+  (`find_pattern.py 'andi (\$a[0-7]), \1, 0xFF; *; sb \1,'`: 0 hits, nor with one or two instructions between,
+  nor the `sll`/`sra` and 16-bit forms), where 13 thousand functions built by 040921 would almost surely have some.
+- **beta2** fails most game probes (register choice and scheduling) and the Fesl bitfield.
+- `-fno-rtti` and `-fno-exceptions` do not change these probes; they come from the data: no typeinfo for any class
+  but the C++ runtime's, and 356 bytes of `.gcc_except_table`. `-G0`: the globals are reached with `lui` and an
+  offset; `-G8` gives the same code for these probes (extern globals), and the 344 `$gp`-relative accesses of the
+  binary are still to be placed.
+
+## Candidate builds
 
 The binary was built with an EE build of GCC 3.x (`docs/BINARY.md`). [decompme/compilers](https://github.com/decompme/compilers)
 has three, all installed in `$TSFP_COMPILERS` on 2026-12-21 and checked to compile C++ and assemble inside the
@@ -15,8 +60,9 @@ network sandbox:
 | `ee-gcc3.2-030926` | `3.2-ee-030926` | Linux i386 (needs the 32-bit libc) | `ee/bin/as`, GNU as `2.12-ee-030926` | |
 | `ee-gcc3.2-040921` | `3.2-ee-040921` | Linux i386 (needs the 32-bit libc) | `ee/bin/as`, GNU as `2.12-ee-040921` | no `cpp0` in the package: `-E` and `-dM` fail, normal compiles work |
 
-`040921` (September 2004) is the most likely for a game whose ELF is dated February 2005 and that links a library built
-in March 2004, but all three have to be tested.
+`040921` (September 2004) looked the most likely for a game whose ELF is dated February 2005, but the probes chose
+`030926` (above). The driver passes `cc1plus` a long list of predefined macros and `-D__EXCEPTIONS` unless
+`-fno-exceptions`; `tools/verify.py` therefore compiles through the driver (`-S`) and assembles separately.
 
 Facts checked with all three: `-mabi=eabi` is the default (`.mdebug.eabi64`), `int` and pointers are 4 bytes and
 `long` is 8 (`include/common/types.h`); with RTTI on, a class with an inline key function gets
@@ -28,9 +74,9 @@ Facts checked with all three: `-mabi=eabi` is the default (`.mdebug.eabi64`), `i
   reproduces each construction (a 16-byte struct copy with `lq`/`sq`, a global reloaded in a loop, `arr[n++]` with a `u8`
   counter, ...). The right build is the one that fails none. In Whirl, going from 2.95.3-114 to -107 added functions
   without breaking any of the 4,426 that already matched.
-- **Probes:** functions with a known name and signature. Here those are the linkonce functions (`docs/BINARY.md`), but
-  most are EA's Fesl library, which may have been built apart from the game: use the game-side listener classes
-  (`myLANGameBrowserListener`, `myGameBrowserListener`: 40 methods) first, and Fesl to see whether it differs.
+- **Probes:** functions with a known name and signature: the linkonce functions (`docs/BINARY.md`). Most are EA's
+  Fesl library, built apart from the game with other flags; the game-side listener classes
+  (`myLANGameBrowserListener`, `myGameBrowserListener`: 40 methods) are the game's.
 - **Flags deduced from the binary:** test `-O2`, `-G0` against `-G8` per region (`$gp` is almost unused,
   `docs/BINARY.md`), `-fno-rtti` (no typeinfo for any game or Fesl class), `-fno-exceptions` (only 356 bytes of
   `.gcc_except_table`), `-ffast-math` (in Whirl: bare `sqrt.s` and `min.s` that `sqrtf()` and `a < b ? a : b` only

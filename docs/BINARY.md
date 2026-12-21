@@ -19,7 +19,7 @@ here, never bytes of the game.
 | :--- | :--- | :--- | ---: | :--- |
 | `.text` | `0x00100000..0x005E1388` | `0x001000` | `0x4E1388` (5.1 MB) | 3.6 times Whirl Tour's `.text` (1.4 MB) |
 | `.init`, `.fini` | `0x005E1388..0x005E13C8` | `0x4E2388` | `0x40` | crt |
-| `.obInstGfx` | `0x005E13C8..0x005E2D80` | `0x4E23C8` | `0x19B8` | a code section of the game's own (AX); to investigate |
+| `.obInstGfx` | `0x005E13C8..0x005E2D80` | `0x4E23C8` | `0x19B8` | a code section of the game's own (AX), 9 functions built with the game's flags; to investigate |
 | `.vutext` | `0x005E2D80..0x005F8050` | `0x4E3D80` | `0x152D0` | VU microcode; stays binary or asm |
 | `.gnu.linkonce.t.*` (1,098) | `0x005F8050..0x0060CCE0` | `0x4F9050` | `0x14C90` | inline and template functions; **each section's name is the function's mangled symbol** |
 | `.reginfo` | `0x0060CCE0` | `0x675BD4` | `0x18` | `$gp` |
@@ -32,7 +32,7 @@ here, never bytes of the game.
 | `.sdata` | `0x0076E880..0x00774AA0` | `0x66F880` | `0x6220` | |
 | `.sbss`, `.bss` | `0x00774B00..0x00873A28` | NOBITS | | |
 | `.memBufSection` | `0x00873A80..0x009EC240` | NOBITS | 1.5 MB | the game's own memory buffer |
-| `.ouroverlay` | `0x01CC2280..0x01DFBAAB` | `0x675C00` | `0x13982B` (1.2 MB) | **overlay**: in the file but outside the only LOAD segment (which ends at `.sdata`), so the game loads it at run time |
+| `.ouroverlay` | `0x01CC2280..0x01DFBAAB` | `0x675C00` | `0x13982B` (1.2 MB) | **overlay**: in the file but outside the only LOAD segment (which ends at `.sdata`), so the game loads it at run time; Sony's DNAS2 and an SSL library ("Code regions") |
 | `.DVP.ovlytab`, `.DVP.overlay..*` (~150) | no VRAM | `0x7AF42C..` | | VU microcode tables and pieces (dvp-as) |
 
 ## Named sections
@@ -59,10 +59,26 @@ vtables. None of the other 80 has one, while with RTTI on GCC 3.2 emits a `_ZTI`
 was built with RTTI and exceptions, and the rest with `-fno-rtti`. Class names will come from strings and evidence,
 not from RTTI as in Whirl Tour.
 
+## Code regions
+
+The game's code sets up a frame pointer in every function (`daddu $fp,$sp,$zero`, even in an empty one) and the
+libraries' code does not (`docs/MATCHING.md`), so `find_pattern.py 'daddu \$fp, \$sp, \$zero'` and
+`linkonce.py --frames` map where each one is:
+
+| Range | Frame pointer | What |
+| :--- | :--- | :--- |
+| `.text` `0x00100000..0x005701C8` | yes: about 13,000 functions (13,004 setups and 13,461 `jr $ra` in all of `.text`) | the game. Four stretches of 12.6 to 16.7 KB have no setup: `0x001DB19C..0x001DF244`, `0x0038CC8C..0x00390F7C`, `0x003CA5F8..0x003CDAF8`, `0x003D6AE0..0x003D9D64` (large functions or other code, to look at) |
+| `.text` `0x005701C8..0x005E1388` | no, except one function at `0x005D164C` that needs a frame | libraries, to be mapped (Sony's SDK, the C/C++ runtime and others). The first function extends its `short` parameters with `sll 16` |
+| `.obInstGfx` `0x005E13C8..0x005E2D80` | yes: 9 of 9 | the game |
+| linkonce `0x005F8050..0x005FAC50` | yes: 63 | sections the game's TUs emitted: the listener classes, `FeslPacketSenderImpl`, `ClanAmIAnApprovedMember`, and 10 inline Fesl members (`Fesl::InternetAddress::~InternetAddress`, constructors and getters of the Messenger result classes) that a game TU instantiated first |
+| linkonce `0x005FAC50..0x0060CCE0` | no: 1,035 | the C++ runtime and Fesl |
+| `.ouroverlay` `0x01CC2280..0x01DFBAAB` | 10 of about 2,270 functions | Sony's DNAS2 authentication (`SceDNAS2AuthSema1`, ...) and an SSL library whose strings carry its source file names (`ssl_lib.c`, `x509_vfy.c`, `bn_lib.c`, `rsa_pk.c`, ...): the online mode's network security |
+
 ## Compiler hints
 
 There are no `GCC`, `SN Systems` or `ProDG` strings and no `.comment` section. What there is:
 
+- **`ee-gcc3.2-030926`, with `-fno-omit-frame-pointer` in the game** (provisional): `docs/MATCHING.md`.
 - **GCC 3.x, not 2.95.** The linkonce names use Itanium mangling (`_ZN20FeslPacketSenderImpl6CreateEii`; 2.95 mangled
   `Create__20FeslPacketSenderImplii`). `.jcr` is also 3.x. CodeWarrior (`mwcps2-*`) emits neither `.gnu.linkonce` nor
   `.jcr`.

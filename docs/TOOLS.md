@@ -1,7 +1,7 @@
 # Tools and workflow
 
-The tools come from `whirl-tour-ps2-decomp` and are being ported one by one (`TODO.md`, "Porting the tools"). This
-file lists what works today and how the machine has to be set up. Every tool keeps its output short: summaries by
+The tools come from `whirl-tour-ps2-decomp` and are being ported one by one (`TODO.md`, "Porting the tools"), plus a
+few of this project's own. This file lists what works today and how the machine has to be set up. Every tool keeps its output short: summaries by
 default, the full detail only with a flag.
 
 There will be two groups, as in Whirl Tour:
@@ -63,11 +63,12 @@ How each one runs (always inside the sandbox, compiling to `.s` and assembling w
 - `ee-gcc3.2-030210-beta2` (Windows): `WINEPATH=$(winepath -w <dir>/dll) wine <dir>/bin/ee-gcc.exe -B'<windows path of
   lib/gcc-lib/ee/3.2-beta2-ee-030210>\' ...`, then `wine <dir>/ee/bin/as.exe`.
 
-Which build and flags the game needs is open: `docs/MATCHING.md`.
+The game needs `ee-gcc3.2-030926` (provisional; `docs/MATCHING.md`); the other two stay installed for `cc_table.py`.
+`~/.wine-ps2` is the Wine prefix (as in Whirl Tour), or `WINEPREFIX` if set.
 
 ## Network sandbox
 
-The compiler never runs with network access. `verify.enter_sandbox()` (to be ported) re-executes the tool inside a
+The compiler never runs with network access. `verify.enter_sandbox()` re-executes the tool inside a
 network namespace with only `lo`: `bwrap --unshare-net --dev-bind / / --chdir <cwd> --die-with-parent`, or
 `unshare -rn` where `bwrap` is missing; with neither, the tool stops. It checks with `socket.if_nameindex()`, not
 `/sys/class/net`, which the bind mount shows from the host. On Ubuntu with `apparmor_restrict_unprivileged_userns=1`,
@@ -75,9 +76,25 @@ network namespace with only `lo`: `bwrap --unshare-net --dev-bind / / --chdir <c
 
 ## Tools that work today
 
+Verification (`tools/`, standard library only):
+
 | Tool | What it does |
 | :--- | :--- |
+| `tools/verify.py [-q\|-v] [-D NAME] [file.cpp ...]` | Compiles `src/` (all of it, or the files given) with the game's compiler in parallel, with a content cache in `build/`, and compares every function with the game. A function's address comes from `config/symbols.txt`, or from the game's `.gnu.linkonce.t` section of the same name. Relocations `R_MIPS_26`, `HI16`/`LO16` (without addend) and `GPREL16` are checked against those addresses; others are masked. The flags go by address (`cflags_for_addr`, `Block_<address>.cpp` files): `docs/MATCHING.md`. A full run writes `build/matched.txt`. It is also the library of the other tools (`Elf32`, `GameImage`, `compile_source`, `object_functions`, `compare_function`). |
 | `tools/check_repo.py [--staged\|--self-test]` | Refuses game data (disc names, `.PAK`/`.PSS`/`.IRX`/... files, a file whose SHA-1 is the target's), binaries, Ghidra output, pasted splat disassembly and secrets. Reads the git index; runs a negative-control self-test every time. The pre-commit hook runs it with `--staged`. |
+| `tools/test_tools.py` | Unit tests of the tools and a `--help` smoke test of each; run it with `tools/py`. |
 | `tools/py` | Runs a script with the venv's Python (above). |
+
+Analysis (`tools/analysis/`, the venv; paths from `tsfp_paths.py`):
+
+| Tool | What it does |
+| :--- | :--- |
+| `linkonce.py` | Counts the named `.gnu.linkonce` sections by kind and owner; `--grep SUBSTR` lists them (address, size, mangled and demangled name), `--dis SUBSTR [--max N]` disassembles functions, `--frames` shows the runs of functions with and without a frame pointer, `--symbols` prints `0x<address> <mangled>` lines. |
+| `find_pattern.py "<re1>; <re2>; ..." [--range A B] [--count] [--context N]` | Searches the code for a sequence of instructions (EABI register names). The elements form one regex, so `\1` can refer to a register captured in an earlier instruction. `*` is any instruction. |
+| `cc_table.py probes.cpp [--compilers ...] [--flags F]... [--show N:SUBSTR]` | The table of constructions against builds: compiles a probe file with each compiler and flag set and shows, per function, `ok`, the number of differing words, or the difference in length. `// sym: 0x<address> <name>` lines in the probe file give addresses to globals and extra functions. `--show` puts one combination's disassembly next to the game's. |
+| `cc_diff.py FILE.cpp... [--a B1] [--b B2] [-I DIR]... [--show SUBSTR]` | Compiles any C++ corpus with two Linux builds and lists the functions whose code differs: where to aim probes. |
+
+Probe sources live in `tools/probes/` (our own C++, written from the game's behaviour; they are the evidence for the
+compiler choice in `docs/MATCHING.md`).
 
 Enable the hook once per clone: `git config core.hooksPath .githooks`.

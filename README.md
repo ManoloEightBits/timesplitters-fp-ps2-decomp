@@ -36,9 +36,12 @@ Details in [docs/BINARY.md](docs/BINARY.md).
 - **Target binary:** ELF32 MIPS R5900 (`SLUS_211.48`, entry `0x0010001C`), stripped. 5.1 MB of `.text` (about 11 to 13
   thousand functions), a 1.2 MB overlay (`.ouroverlay`, loaded at run time at `0x01CC2280`), 86 KB of VU microcode
   (`.vutext` and ~150 `.DVP.overlay` pieces), and a section of the game's own code (`.obInstGfx`).
-- **Compiler:** an EE build of GCC 3.x (Itanium mangling, `.jcr`, `.gnu.linkonce.*` sections), almost all with `-G0`,
-  without RTTI and mostly without exceptions. Which of the three public `ee-gcc3.2` builds, and with which flags, is
-  still open ([docs/MATCHING.md](docs/MATCHING.md)).
+- **Compiler & flags (provisional):** `ee-gcc 3.2-ee-030926` with `-O2 -G0 -fno-rtti -fno-exceptions`, plus
+  `-fno-omit-frame-pointer` in the game's own code (every function sets up `$fp`, even an empty one) and not in the
+  libraries. It is the only public EE GCC 3.2 build that reproduces all the probe functions so far
+  ([docs/MATCHING.md](docs/MATCHING.md)).
+- **Code regions:** the game is `.text` up to `0x005701C8`, the libraries follow; the 1.2 MB overlay is Sony's DNAS2
+  authentication and an SSL library, loaded for online play.
 - **Names in the binary:** the 1,205 `.gnu.linkonce.*` sections are named after their mangled symbols; almost all of them
   belong to EA's Fesl network library.
 - **Libraries recognizable by their strings:** EA's Fesl (network), `liblgaud` (USB audio), Sony's multitap library.
@@ -55,7 +58,9 @@ Details in [docs/BINARY.md](docs/BINARY.md).
 - `docs/TOOLS.md`: machine setup, the work folder, compilers, the network sandbox, and every tool.
 - `include/common/`: fixed-width R5900 types (`types.h`).
 - `pkg/target.sha1`: the SHA-1 of `SLUS_211.48`.
-- `tools/`: verification scripts, standard library only (today `check_repo.py`).
+- `tools/`: verification scripts, standard library only (`verify.py`, `check_repo.py`, `test_tools.py`).
+- `tools/analysis/`: analysis tools that need the venv (`linkonce.py`, `find_pattern.py`, `cc_table.py`, `cc_diff.py`).
+- `tools/probes/`: probe functions that chose the compiler.
 
 ---
 
@@ -64,9 +69,11 @@ Details in [docs/BINARY.md](docs/BINARY.md).
 ```bash
 git config core.hooksPath .githooks
 python3 tools/check_repo.py        # what is tracked holds no game data, binaries or secrets
+python3 tools/verify.py            # compile src/ and compare every function with the game
+tools/py tools/test_tools.py       # the tools' own tests
 ```
 
-The rest of the verification suite (`verify.py`, `check_all.py`, `rebuild.py`, `progress.py`) is being ported from
+The rest of the verification suite (`check_all.py`, `rebuild.py`, `progress.py`) is being ported from
 [whirl-tour-ps2-decomp](https://github.com/ManoloEightBits/whirl-tour-ps2-decomp); see `docs/TOOLS.md`. Compilers
 (from [decompme/compilers](https://github.com/decompme/compilers)), disc images and extracted binaries live outside
 this repository (`../timesplitters-fp-work` by default). The compiler always runs inside an isolated network namespace

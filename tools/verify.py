@@ -1,0 +1,534 @@
+#!/usr/bin/env python3
+"""Build the decompiled sources with the game's compiler and compare them with the game.
+
+Usage: verify.py [--compilers DIR] [--slus SLUS_211.48] [-D NAME] [-v|-q] [source.cpp ...]
+
+Every function compiled from src/ must have an address, from config/symbols.txt or, for a function whose
+mangled name is also the name of a .gnu.linkonce.t section of the game, from that section; and it must be
+byte-identical to the game there. Exit status is 0 only when that holds.
+
+The compiler is an EE build of GCC 3.2. ee-gcc3.2-030926 reproduces every probe so far, with a frame
+pointer in the game's code and without one in the libraries (docs/MATCHING.md); the choice is provisional
+until larger functions confirm it. The Linux builds run directly and the
+Windows one under Wine; either way only inside a network namespace with no interfaces but `lo`
+(enter_sandbox). The script uses the standard library only, so nothing third-party runs next to the compiler.
+This module is also the library the analysis tools build on (Elf32, GameImage, compile_source, compare_object).
+"""
+import argparse
+import hashlib
+import os
+import re
+import socket
+import struct
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / 'src'
+INC = ROOT / 'include'
+BUILD = ROOT / 'build'
+SYMBOLS = ROOT / 'config' / 'symbols.txt'
+TARGET_SHA1 = ROOT / 'pkg' / 'target.sha1'
+WORK_NAME = 'timesplitters-fp-work'
+SLUS_NAME = 'SLUS_211.48'
+
+GP = 0x00776870  # $gp of SLUS_211.48: the last word of .reginfo (docs/BINARY.md)
+
+# The EE GCC 3.2 builds of decompme/compilers (docs/MATCHING.md). `tool` is the folder of cc1plus, given to
+# the driver with -B; the driver runs cc1plus (whose preprocessor is built in) and `as` assembles its output.
+COMPILERS = {
+    'ee-gcc3.2-040921': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/3.2-ee-040921', 'as': 'ee/bin/as'},
+    'ee-gcc3.2-030926': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/3.2-ee-030926', 'as': 'ee/bin/as'},
+    'ee-gcc3.2-030210-beta2': {'driver': 'bin/ee-gcc.exe', 'tool': 'lib/gcc-lib/ee/3.2-beta2-ee-030210',
+                               'as': 'ee/bin/as.exe', 'dll': 'dll'},
+}
+COMPILER_ALIASES = {'040921': 'ee-gcc3.2-040921', '030926': 'ee-gcc3.2-030926', 'beta2': 'ee-gcc3.2-030210-beta2',
+                    '030210': 'ee-gcc3.2-030210-beta2'}
+COMPILER = 'ee-gcc3.2-030926'  # provisional: docs/MATCHING.md
+CPPFLAGS = ['-nostdinc', '-Iinclude', '-Isrc']
+# The game's code sets up a frame pointer in every function, even an empty one; the libraries (the C++
+# runtime, Fesl, Sony's) do not (docs/BINARY.md, "Code regions"). No RTTI anywhere but the C++ runtime.
+CFLAGS = ['-O2', '-G0', '-fno-rtti', '-fno-exceptions', '-fno-omit-frame-pointer']
+LIBRARY_CFLAGS = ['-O2', '-G0', '-fno-rtti', '-fno-exceptions']
+# Where each kind of code lives: the game's in .text up to 0x005701C8 and in the first 63 linkonce functions;
+# the libraries' after them. Other addresses (the overlay, .obInstGfx) are not decided yet: game flags.
+LIBRARY_RANGES = ((0x005701C8, 0x005E1388), (0x005FAC50, 0x0060CCE0))
+ASFLAGS = ['-G0', '-O2']  # what the driver passes to `as` (besides -mdebug, which only adds debug sections)
+
+TOOL_TIMEOUT = 120
+JOBS = min(8, os.cpu_count() or 1)
+INCLUDE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
+SANDBOX_MARK = 'TSFP_SANDBOXED'
+
+SHT_PROGBITS, SHT_SYMTAB, SHT_RELA, SHT_REL = 1, 2, 4, 9
+SHF_EXECINSTR = 4
+STT_FUNC = 2
+R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16, R_MIPS_GPREL16 = 2, 4, 5, 6, 7
+RELOC_MASK = {R_MIPS_32: 0xFFFFFFFF, R_MIPS_26: 0x03FFFFFF}
+RELOC_MASK_DEFAULT = 0x0000FFFF
+LINKONCE_TEXT = '.gnu.linkonce.t.'
+
+
+class VerifyError(Exception):
+    """A problem the user has to fix: bad input, failed build, missing file."""
+
+
+class Elf32:
+    """The few parts of a little-endian ELF32 file the tools need."""
+
+    def __init__(self, path):
+        self.path = Path(path)
+        self.data = self.path.read_bytes()
+        if self.data[:6] != b'\x7fELF\x01\x01':
+            raise VerifyError('%s is not a little-endian ELF32 file' % path)
+        shoff, = struct.unpack_from('<I', self.data, 0x20)
+        shentsize, shnum, shstrndx = struct.unpack_from('<HHH', self.data, 0x2E)
+        fields = ('name', 'type', 'flags', 'addr', 'offset', 'size', 'link', 'info', 'align', 'entsize')
+        self.sections = [dict(zip(fields, struct.unpack_from('<10I', self.data, shoff + i * shentsize)))
+                         for i in range(shnum)]
+        names = self.sections[shstrndx]
+        for s in self.sections:
+            s['name'] = self._string(names, s['name'])
+
+    def _string(self, table, offset):
+        start = table['offset'] + offset
+        return self.data[start:self.data.index(b'\0', start)].decode('latin-1')
+
+    def section(self, name):
+        for i, s in enumerate(self.sections):
+            if s['name'] == name:
+                return i, s
+        raise VerifyError('no %s section in %s' % (name, self.path.name))
+
+    def contents(self, s):
+        return self.data[s['offset']:s['offset'] + s['size']]
+
+    def code_sections(self):
+        """[(index, section)] of the sections that hold code (.text, .gnu.linkonce.t.*, ...)."""
+        return [(i, s) for i, s in enumerate(self.sections)
+                if s['type'] == SHT_PROGBITS and s['flags'] & SHF_EXECINSTR and s['size']]
+
+    def symbols(self):
+        """[(name, value, size, type, section index)] in symbol-table order."""
+        out = []
+        for s in self.sections:
+            if s['type'] != SHT_SYMTAB:
+                continue
+            strings = self.sections[s['link']]
+            for off in range(s['offset'], s['offset'] + s['size'], 16):
+                name, value, size, info, _, shndx = struct.unpack_from('<IIIBBH', self.data, off)
+                out.append((self._string(strings, name), value, size, info & 0xF, shndx))
+        return out
+
+    def relocations(self, target_index):
+        """{offset: (type, symbol index)} for the section with this index."""
+        out = {}
+        for s in self.sections:
+            if s['type'] not in (SHT_REL, SHT_RELA) or s['info'] != target_index:
+                continue
+            step = 8 if s['type'] == SHT_REL else 12
+            for off in range(s['offset'], s['offset'] + s['size'], step):
+                r_offset, r_info = struct.unpack_from('<II', self.data, off)
+                out[r_offset] = (r_info & 0xFF, r_info >> 8)
+        return out
+
+
+class GameImage:
+    """The game's executable as memory: bytes by address, from every section that has an address (also the
+    linkonce sections and the overlay), and the addresses of the named linkonce sections."""
+
+    def __init__(self, path):
+        self.elf = Elf32(path)
+        self.ranges = sorted((s['addr'], s['addr'] + s['size'], s['offset']) for s in self.elf.sections
+                             if s['type'] == SHT_PROGBITS and s['addr'] and s['size'])
+
+    def read(self, address, size):
+        """`size` bytes at `address`, or None when they are not all inside one section."""
+        for lo, hi, offset in self.ranges:
+            if lo <= address and address + size <= hi:
+                start = offset + address - lo
+                return self.elf.data[start:start + size]
+        return None
+
+    def word(self, address):
+        data = self.read(address, 4)
+        return None if data is None else struct.unpack('<I', data)[0]
+
+    def linkonce(self, kind=None):
+        """{mangled name: (address, size)} of the .gnu.linkonce.<kind>.* sections (all kinds if None)."""
+        out = {}
+        for s in self.elf.sections:
+            m = re.match(r'\.gnu\.linkonce\.([a-z]+)\.(.+)$', s['name'])
+            if m and (kind is None or m.group(1) == kind):
+                out[m.group(2)] = (s['addr'], s['size'])
+        return out
+
+
+def enter_sandbox():
+    """Make sure there is no network before any compiler binary runs: re-execute inside a network namespace."""
+    interfaces = {name for _, name in socket.if_nameindex()} - {'lo'}
+    if not interfaces:
+        return
+    if os.environ.get(SANDBOX_MARK):
+        raise VerifyError('still see network interfaces %s inside the namespace' % sorted(interfaces))
+    # bwrap first: where unprivileged user namespaces are restricted (Ubuntu's
+    # apparmor_restrict_unprivileged_userns), the distribution's bwrap profile still allows it,
+    # while unshare -rn is refused.
+    launchers = (['bwrap', '--unshare-net', '--dev-bind', '/', '/', '--chdir', os.getcwd(), '--die-with-parent'],
+                 ['unshare', '-rn'])
+    for launcher in launchers:
+        try:
+            usable = subprocess.run(launcher + ['true'], capture_output=True).returncode == 0
+        except OSError:
+            usable = False
+        if usable:
+            os.environ[SANDBOX_MARK] = '1'
+            os.execvp(launcher[0], launcher + [sys.executable, *sys.argv])
+    raise VerifyError('cannot run without network: neither bwrap (package bubblewrap) nor unshare -rn works here')
+
+
+def main_checkout():
+    """Root of the repository's main checkout. In a git worktree `.git` is a file naming
+    <main>/.git/worktrees/<name>; in the main checkout it is ROOT itself."""
+    dot_git = ROOT / '.git'
+    if dot_git.is_file():
+        text = dot_git.read_text().strip()
+        if text.startswith('gitdir:'):
+            gitdir = Path(text[len('gitdir:'):].strip())
+            if gitdir.parent.name == 'worktrees':
+                return gitdir.parent.parent.parent
+    return ROOT
+
+
+def work_dir():
+    """The folder outside the repository with the game files, compilers and results: timesplitters-fp-work
+    next to the repository, else (in a git worktree) next to the main checkout."""
+    for base in (ROOT, main_checkout()):
+        if (base.parent / WORK_NAME).is_dir():
+            return base.parent / WORK_NAME
+    return ROOT.parent / WORK_NAME
+
+
+def compilers_dir():
+    return Path(os.environ.get('TSFP_COMPILERS') or work_dir() / 'compilers')
+
+
+def slus_path():
+    return Path(os.environ.get('TSFP_SLUS') or work_dir() / SLUS_NAME)
+
+
+def sweep_dir():
+    return Path(os.environ.get('TSFP_SWEEP') or work_dir() / 'sweep')
+
+
+def check_target(slus):
+    want = TARGET_SHA1.read_text().split()[0]
+    got = hashlib.sha1(Path(slus).read_bytes()).hexdigest()
+    if got != want:
+        raise VerifyError('%s has SHA-1 %s, expected %s: wrong build of the game' % (slus, got, want))
+
+
+def load_symbols():
+    """config/symbols.txt -> {mangled symbol: address}; empty while the file does not exist."""
+    out = {}
+    if not SYMBOLS.is_file():
+        return out
+    for n, line in enumerate(SYMBOLS.read_text().splitlines(), 1):
+        if n > 2 and line.lstrip().startswith('#'):
+            raise VerifyError('%s:%d: comments only belong in the first two lines; the file is sorted by address'
+                              % (SYMBOLS.name, n))
+        parts = line.split('#')[0].split()
+        if not parts:
+            continue
+        if len(parts) != 2:
+            raise VerifyError('%s:%d: expected "<address> <symbol>"' % (SYMBOLS.name, n))
+        address, symbol = int(parts[0], 16), parts[1]
+        if symbol in out:
+            raise VerifyError('%s:%d: %s is listed twice' % (SYMBOLS.name, n, symbol))
+        out[symbol] = address
+    return out
+
+
+def sort_symbols():
+    """Rewrite config/symbols.txt sorted by address (then name). Returns whether it changed."""
+    if not SYMBOLS.is_file():
+        return False
+    lines = SYMBOLS.read_text().splitlines()
+    head = [l for l in lines[:2] if l.startswith('#')]
+    rows = sorted((int(l.split()[0], 16), l.split()[1]) for l in lines if len(l.split('#')[0].split()) == 2)
+    text = '\n'.join(head + ['0x%08X %s' % r for r in rows]) + '\n'
+    changed = text != SYMBOLS.read_text()
+    if changed:
+        SYMBOLS.write_text(text)
+    return changed
+
+
+def addresses_for(game):
+    """{symbol: address}: the named linkonce sections of the game, then config/symbols.txt over them."""
+    out = {name: addr for name, (addr, _) in game.linkonce().items()}
+    out.update(load_symbols())
+    return out
+
+
+def compiler_name(spec):
+    """Compiler directory for a user's choice: an alias (040921, 030926, beta2) or a full directory name."""
+    name = COMPILER_ALIASES.get(spec, spec)
+    if name not in COMPILERS:
+        raise VerifyError('unknown compiler %r: use one of %s' % (spec, ', '.join(sorted(COMPILER_ALIASES))))
+    return name
+
+
+def pick_compiler(override=None, addr=None, source=None):
+    """The compiler a tool should use: an explicit override first, else the game's (the same build has
+    reproduced the libraries' probes too; docs/MATCHING.md)."""
+    return compiler_name(override) if override else COMPILER
+
+
+def cflags_for_addr(addr):
+    """Compiler flags for code at this address of the game."""
+    return LIBRARY_CFLAGS if any(lo <= addr < hi for lo, hi in LIBRARY_RANGES) else CFLAGS
+
+
+def block_addr(source):
+    """Address in the name of a Block_<address>.cpp file, else None."""
+    m = re.fullmatch(r'Block_([0-9A-Fa-f]{8})', Path(source).stem)
+    return int(m.group(1), 16) if m else None
+
+
+def cflags_for(source):
+    """Compiler flags for a source file: those of its address for Block_<address>.cpp, else the game's.
+    A library's source file outside the blocks will need a rule here when the first one is written."""
+    addr = block_addr(source)
+    return CFLAGS if addr is None else cflags_for_addr(addr)
+
+
+def wine_path(path):
+    """Windows form of an absolute path, through Wine's Z: drive (the whole file system)."""
+    return 'Z:' + str(path).replace('/', '\\')
+
+
+def tool_env(spec, comp_root):
+    env = dict(os.environ, LC_ALL='C')
+    if 'dll' in spec:
+        env.update(WINEPREFIX=os.environ.get('WINEPREFIX') or str(Path.home() / '.wine-ps2'), WINEDEBUG='-all',
+                   WINEPATH=wine_path(comp_root / spec['dll']))
+    return env
+
+
+def run_tool(cmd, env, cwd):
+    try:
+        p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, errors='replace',
+                           timeout=TOOL_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        raise VerifyError('%s timed out after %d s' % (Path(cmd[1] if cmd[0] == 'wine' else cmd[0]).name, TOOL_TIMEOUT))
+    if p.returncode != 0 or re.search(r'\berror\b', p.stderr, re.I):
+        raise VerifyError('%s failed (exit %d):\n%s' % (Path(cmd[1] if cmd[0] == 'wine' else cmd[0]).name,
+                                                         p.returncode, p.stderr.strip()))
+    return p.stderr.strip()
+
+
+def compile_source(source, obj, compiler=COMPILER, cflags=None, defines=(), cwd=ROOT, comp_dir=None):
+    """Compile `source` to assembly with `compiler` and assemble it into `obj` (paths relative to `cwd`, which
+    holds `include` and `src`). Returns the warnings printed, if any. The .s is kept next to the object."""
+    name = compiler_name(compiler)
+    spec = COMPILERS[name]
+    comp_root = Path(comp_dir or compilers_dir()).resolve() / name
+    if not (comp_root / spec['driver']).is_file():
+        raise VerifyError('no %s in %s (docs/TOOLS.md, "Compilers")' % (spec['driver'], comp_root))
+    cflags = CFLAGS if cflags is None else cflags
+    asm = Path(obj).with_suffix('.s')
+    windows = 'dll' in spec
+    tool = wine_path(comp_root / spec['tool']) + '\\' if windows else str(comp_root / spec['tool']) + '/'
+    env = tool_env(spec, comp_root)
+    driver = (['wine'] if windows else []) + [str(comp_root / spec['driver'])]
+    args = ['-B' + tool] + CPPFLAGS + ['-D' + d for d in defines] + list(cflags) + ['-S', '-o', str(asm), str(source)]
+    assembler = (['wine'] if windows else []) + [str(comp_root / spec['as'])]
+    notes = []
+    for cmd in (driver + args, assembler + ASFLAGS + ['-o', str(obj), str(asm)]):
+        try:
+            notes.append(run_tool(cmd, env, cwd))
+        except VerifyError as e:
+            # Wine sometimes fails without a word when several instances start at once (wineserver):
+            # one retry. A real compile error always prints something.
+            silent = str(e).rstrip().endswith(':')  # "<tool> failed (exit N):" and no output
+            if not (windows and silent):
+                raise
+            notes.append(run_tool(cmd, env, cwd))
+    return '\n'.join(n for n in notes if n)
+
+
+def object_functions(obj_path):
+    """[(name, section name, words, {word index: (reloc type, symbol name, addend)})] for every function in
+    every code section of an object. The addend is the one in the instruction (REL relocations)."""
+    obj = Elf32(obj_path)
+    symbols = obj.symbols()
+    out = []
+    for index, sec in obj.code_sections():
+        code = obj.contents(sec)
+        relocs = obj.relocations(index)
+        funcs = sorted((v, s, n) for n, v, s, k, sh in symbols if sh == index and k == STT_FUNC)
+        starts = [v for v, _, _ in funcs] + [len(code)]
+        for i, (start, size, name) in enumerate(funcs):
+            end = start + size if size else starts[i + 1]
+            words = [struct.unpack_from('<I', code, p)[0] for p in range(start, end, 4)]
+            notes = {}
+            for p in range(start, end, 4):
+                if p in relocs:
+                    kind, sym = relocs[p]
+                    notes[(p - start) // 4] = (kind, symbols[sym][0], sym)
+            out.append((name, sec['name'], words, notes))
+    return out
+
+
+def resolve(word, kind, target):
+    """`word` with the field of relocation `kind` filled in for `target`, or None if it cannot be checked
+    (the addend in the instruction must be 0, except for GPREL16, which adds it)."""
+    if kind == R_MIPS_26:
+        return (word & ~0x03FFFFFF) | (target >> 2 & 0x03FFFFFF)
+    if kind == R_MIPS_HI16 and word & 0xFFFF == 0:
+        return (word & ~0xFFFF) | (((target + 0x8000) >> 16) & 0xFFFF)
+    if kind == R_MIPS_LO16 and word & 0xFFFF == 0:
+        return (word & ~0xFFFF) | (target & 0xFFFF)
+    if kind == R_MIPS_GPREL16:
+        addend = (word & 0xFFFF) - ((word & 0x8000) << 1)
+        return (word & ~0xFFFF) | ((target + addend - GP) & 0xFFFF)
+    if kind == R_MIPS_32 and word == 0:
+        return target
+    return None
+
+
+def compare_function(game, address, words, notes, addresses):
+    """(differing word indexes, unchecked relocation count, the game's words) for one compiled function."""
+    data = game.read(address, 4 * len(words))
+    if data is None:
+        raise VerifyError('0x%08X..+0x%X is not inside one section of the game' % (address, 4 * len(words)))
+    theirs = list(struct.unpack('<%dI' % len(words), data))
+    diffs, unchecked = [], 0
+    for i, ours in enumerate(words):
+        mask = 0
+        if i in notes:
+            kind, sym, _ = notes[i]
+            target = addresses.get(sym)
+            fixed = None if target is None else resolve(ours, kind, target)
+            if fixed is None:
+                mask = RELOC_MASK.get(kind, RELOC_MASK_DEFAULT)
+                unchecked += 1
+            else:
+                ours = fixed
+        if (ours ^ theirs[i]) & ~mask & 0xFFFFFFFF:
+            diffs.append(i)
+    return diffs, unchecked, theirs
+
+
+def compare_object(obj_path, game, addresses, verbose=False, found=None):
+    """Compare each function of an object with the game. Returns (bytes matched, functions matched, problems)."""
+    matched, count, problems = 0, 0, []
+    for name, _, words, notes in object_functions(obj_path):
+        address = addresses.get(name)
+        if address is None:
+            problems.append('%s: no address (not in %s nor a linkonce section of the game)' % (name, SYMBOLS.name))
+            continue
+        diffs, unchecked, theirs = compare_function(game, address, words, notes, addresses)
+        if diffs:
+            lines = ['    +0x%03x  ours %08X  game %08X' % (4 * i, words[i], theirs[i]) for i in diffs[:12]]
+            problems.append('%s: %d of %d words differ at 0x%08X\n%s' % (name, len(diffs), len(words), address,
+                                                                         '\n'.join(lines)))
+            continue
+        matched += 4 * len(words)
+        count += 1
+        if found is not None:
+            found.append((address, 4 * len(words), name))
+        if verbose:
+            note = ', %d linker fields unchecked' % unchecked if unchecked else ''
+            print('  match 0x%08X %4d bytes  %s%s' % (address, 4 * len(words), name, note))
+    return matched, count, problems
+
+
+def source_key(source, flags):
+    """Hash of everything that decides a source's object: itself, its headers, the flags and this file."""
+    seen, todo = {}, [source]
+    while todo:
+        path = todo.pop()
+        if path in seen:
+            continue
+        seen[path] = path.read_bytes()
+        for name in INCLUDE.findall(seen[path].decode('latin-1')):
+            for base in (SRC, INC, path.parent):
+                candidate = (base / name).resolve()
+                if candidate.is_file():
+                    todo.append(candidate)
+    digest = hashlib.sha1(repr(flags).encode())
+    digest.update(Path(__file__).read_bytes())
+    for path in sorted(seen):
+        digest.update(path.as_posix().encode())
+        digest.update(seen[path])
+    return digest.hexdigest()
+
+
+def build(source, defines):
+    """Compile one source file of src/ into build/ (build/<DEFINES>/ with defines), with a content cache."""
+    compiler = pick_compiler(source=source)
+    rel = source.relative_to(ROOT)
+    out = (BUILD / '-'.join(sorted(defines)) if defines else BUILD) / rel.relative_to('src')
+    out.parent.mkdir(parents=True, exist_ok=True)
+    obj, stamp = out.with_suffix('.o'), out.with_suffix('.key')
+    cflags = cflags_for(source)
+    key = source_key(source, [compiler] + CPPFLAGS + cflags + ASFLAGS + list(defines))
+    if obj.is_file() and stamp.is_file() and stamp.read_text() == key:
+        return obj
+    stamp.unlink(missing_ok=True)
+    notes = compile_source(rel, obj.relative_to(ROOT), compiler, cflags, defines)
+    if notes:
+        print(notes)
+    stamp.write_text(key)
+    return obj
+
+
+def main():
+    sort_symbols()
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--compilers', help='folder holding the compilers (default: TSFP_COMPILERS or the work folder)')
+    ap.add_argument('--slus', help='path to %s (default: TSFP_SLUS or the work folder)' % SLUS_NAME)
+    ap.add_argument('-D', dest='defines', action='append', default=[], metavar='NAME',
+                    help='preprocessor define, e.g. NON_MATCHING')
+    ap.add_argument('-v', '--verbose', action='store_true', help='list every matching function')
+    ap.add_argument('-q', '--quiet', action='store_true', help='only print files with failures and the summary')
+    ap.add_argument('sources', nargs='*', type=Path, help='default: every .cpp under src/')
+    args = ap.parse_args()
+    try:
+        if args.compilers:
+            os.environ['TSFP_COMPILERS'] = str(Path(args.compilers).resolve())
+        slus = Path(args.slus) if args.slus else slus_path()
+        enter_sandbox()
+        check_target(slus)
+        game = GameImage(slus)
+        addresses = addresses_for(game)
+        text_size = game.elf.section('.text')[1]['size']
+        sources = [p.resolve() for p in args.sources] or sorted(SRC.rglob('*.cpp'))
+        total, count, failed, found = 0, 0, 0, []
+        with ThreadPoolExecutor(max_workers=JOBS) as pool:
+            objects = list(pool.map(lambda s: build(s, args.defines), sources))
+        for source, obj in zip(sources, objects):
+            if not args.quiet:
+                print(source.relative_to(ROOT).as_posix())
+            matched, functions, problems = compare_object(obj, game, addresses, args.verbose, found)
+            total, count, failed = total + matched, count + functions, failed + len(problems)
+            if args.quiet and problems:
+                print(source.relative_to(ROOT).as_posix())
+            for p in problems:
+                print('  FAIL ' + p)
+        print('%d functions match: %d bytes, %.3f%% of .text; %d problems'
+              % (count, total, 100.0 * total / text_size, failed))
+        if not args.sources and not args.defines:
+            BUILD.mkdir(exist_ok=True)
+            (BUILD / 'matched.txt').write_text(''.join('0x%08X %d %s\n' % f for f in sorted(set(found))))
+        return 1 if failed else 0
+    except VerifyError as e:
+        print('verify: ' + str(e), file=sys.stderr)
+        return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main())

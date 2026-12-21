@@ -1,49 +1,59 @@
 # TODO
 
 What to do next. The binary is described in `docs/BINARY.md`, the rules in `docs/STANDARDS.md`, the compiler
-candidates and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The reference project is
+and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The reference project is
 `../whirl-tour-ps2-decomp` (also on GitHub): its `AGENTS.md`, `docs/TOOLS.md`, `docs/MATCHING.md`, `TODO.md` and
 `rebuild/README.md` explain every tool this project is porting.
 
 ## Snapshot (2026-12-21)
 
-- Repository skeleton in place: rules, docs, `check_repo.py` and the pre-commit hook. No commits yet.
-- The three `ee-gcc3.2` builds of decompme are installed in `$TSFP_COMPILERS` and run inside the network sandbox
-  (`docs/MATCHING.md`). None has been compared with the game yet.
-- No splat YAML, no `verify.py`, no symbols, no C++.
+- Repository skeleton, rules and docs in place; `check_repo.py` and the pre-commit hook.
+- **Compiler chosen, provisionally:** `ee-gcc3.2-030926`, `-O2 -G0 -fno-rtti -fno-exceptions` plus
+  `-fno-omit-frame-pointer` in the game's code. It is the only build that matches all 11 probes in `tools/probes/`
+  (040921 matches the 6 of the game but not the 5 of Fesl, and the game shows none of its 8-bit habits;
+  `docs/MATCHING.md`).
+- **Code regions mapped** by frame pointer (`docs/BINARY.md`): the game is `.text` up to `0x005701C8` plus the first 63
+  linkonce functions; libraries follow; the overlay is Sony's DNAS2 and an SSL library.
+- Tools: `verify.py` (compiles `src/` and compares, also the library of the others), `test_tools.py`, and in
+  `tools/analysis/`: `linkonce.py`, `find_pattern.py`, `cc_table.py`, `cc_diff.py`.
+- No splat YAML, no `config/symbols.txt`, nothing in `src/` yet.
 
 ## Next, in order
 
-1. **Choose the compiler and flags** (`docs/MATCHING.md`, "How to choose the build"). Probes: the 40 methods of
-   `myLANGameBrowserListener` and `myGameBrowserListener` first (the game's side), then Fesl functions to see whether
-   the library was built apart. Write the table of constructions against builds in `docs/MATCHING.md`. Doing this
-   needs a disassembly of the probe functions: a small `tools/analysis/` tool that reads the linkonce sections by name
-   from the ELF is enough before splat.
-2. **splat:** `config/splat/tsfp.yaml` with `platform: ps2`, `gp_value: 0x00776870`, one code segment from file offset
+1. **splat:** `config/splat/tsfp.yaml` with `platform: ps2`, `gp_value: 0x00776870`, one code segment from file offset
    `0x1000` (VRAM `0x00100000`) covering `.text`, `.init`, `.fini` and the linkonce functions as asm, `.vutext` and
    `.obInstGfx` as binary at first, the rest as binary, and `.ouroverlay` as its own segment with its VRAM
    (`0x01CC2280`). Output to `$TSFP_SPLIT`. Check with `rebuild.py --asm-only` that the split alone reproduces the
    SHA-1 before writing any C++.
-3. **Port `verify.py`, `check_all.py`, `progress.py`, `rebuild/rebuild.py`** (below), then the priority-1 analysis
-   tools.
-4. **Seed `config/symbols.txt`** with a tool that reads the names and addresses of the `.gnu.linkonce.*` sections
-   (1,098 functions, 107 data objects; mostly Fesl, `docs/BINARY.md`). Then strings and kernel calls
+2. **Port `rebuild/rebuild.py`, `check_all.py`, `progress.py`**, then the priority-1 analysis tools (`inspect_tu.py`,
+   `diff_func.py`, `scratch_cc.py`, `m2c_ee.py`, `m2c_sweep.py`, `add_funcs.py`, ...). `verify.py` is ported.
+3. **Seed `config/symbols.txt`** (`linkonce.py --symbols` prints the 1,205 named sections; `verify.py` already finds
+   linkonce functions by name, so the file only needs the rest). Then strings and kernel calls
    (`name_evidence.py syscalls`).
-5. **m2c sweep** over all of `.text`; start with the `match` and `regs` drafts, as in Whirl.
+4. **First C++ in `src/`:** the listener probes already match; move them into a source file once the globals they
+   write have symbols and there is a way to emit inline virtual methods without adding objects the game does not have
+   (Whirl kept such helpers in `config/probes.txt`, which `verify.py` ignored).
+5. **m2c sweep** over the game's `.text`; start with the `match` and `regs` drafts, as in Whirl. Keep confirming the
+   compiler with each larger match; a construction that fails with every flag is a reason to look at it again.
 
 ## Open decisions
 
 - **Overlays (`.ouroverlay`, `.DVP.overlay*`):** how to split them in splat and whether they count toward progress.
 - **VU microcode (`.vutext`, 86 KB, and the `.DVP.*` pieces):** stays asm or binary; does not count toward the C/C++
   percentage.
-- **Third-party libraries (EA's Fesl, the USB audio `liblgaud`, Sony's SDK, the C/C++ runtime):** in Whirl the runtime
+- **Third-party libraries (EA's Fesl, the USB audio `liblgaud`, Sony's SDK and DNAS2, the SSL library of the
+  overlay, the C/C++ runtime):** in Whirl the runtime
   was decided all by hand, without consulting any source. Decide the same here, and their priority against the game's
   code. Fesl is about the only code with real names (`docs/BINARY.md`), which makes it easy to start but is not the game.
 - **Progress denominators:** which regions of the map are reported apart (game, libraries, overlay).
-- **`.obInstGfx`** (6.5 KB of code in its own section): what it is and which compiler built it.
+- **`.obInstGfx`** (6.5 KB of code in its own section, game flags): what it is.
+- **The four stretches of `.text` without a frame-pointer setup** (12.6 to 16.7 KB each, `docs/BINARY.md`): large
+  functions, hand-written code or another library.
+- **The 344 `$gp`-relative accesses:** which region was built with `-G8` (or uses `$gp` by hand).
 
 Decided:
 
+- **Compiler and flags (2026-12-21, provisional):** `docs/MATCHING.md`.
 - **Platform and version (2026-12-21):** PS2 NTSC-U `SLUS_211.48` v1.00 (README, "Why this version").
 - **Language (2026-12-21):** code, commits and docs in English.
 - **Names from community maps (2026-12-21):** allowed only with our own evidence and a cited source
@@ -60,7 +70,7 @@ Change `WHIRL_*` to `TSFP_*` and `../whirl-tour-work` to `../timesplitters-fp-wo
 
 | Tool | What to adapt |
 | :--- | :--- |
-| `verify.py` | Compiler, flags and assembler (Linux builds run natively, the beta2 under Wine with `WINEPATH`); `R_MIPS_GPREL16` relocations; functions GCC 3 emits in `.gnu.linkonce.t.*` sections; `_Z` mangling. Keep: one rule to pick the compiler per region (`pick_compiler(override, addr, source)`), the assembler going with the compiler and the `.s` post-processing, parallel builds with private trees under `build/work/`, `-D` builds in their own folder. |
+| `verify.py` | **Done** (2026-12-21) except the private build trees (`make_workspace`, `build_text`, `run_parallel`) the batch tools need, and the `.s` post-processing, which no difference has asked for yet. |
 | `verify_vtables.py` | GCC 3 vtables: offset-to-top, typeinfo pointer (0 here, no RTTI), 4-byte function pointers; not 2.95's 8-byte `{delta, index, func}` entries. |
 | `rebuild/rebuild.py [--asm-only]` | Registers 8 to 15: splat writes o32 names while the build uses `-mabi=eabi` (Whirl renames them; Castaway uses `mips_abi_gpr: n32` in the YAML). Extra segments: the overlay, `.vutext`, the linkonce sections. |
 | `check_all.py` | Environment variables. |

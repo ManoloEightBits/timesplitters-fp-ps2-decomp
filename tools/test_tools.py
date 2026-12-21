@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Quick unit and command-line smoke tests for the repository's tools.
+
+Usage:
+  tools/py tools/test_tools.py
+
+Needs neither the game nor a compiler, except find_pattern's import of rabbitizer (the analysis venv).
+"""
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+sys.path.insert(0, str(ROOT / 'tools' / 'analysis'))
+
+import verify  # noqa: E402
+import find_pattern  # noqa: E402
+import linkonce  # noqa: E402
+
+
+class ToolsUnitTests(unittest.TestCase):
+    def test_resolve_jal(self):
+        self.assertEqual(verify.resolve(0x0C000000, verify.R_MIPS_26, 0x0055BE48), 0x0C156F92)
+
+    def test_resolve_hi_lo(self):
+        # lui $t3, %hi(0x006FDE38); sw $t2, %lo(0x006FDE38)($t3): 0x0070 and -0x21C8
+        self.assertEqual(verify.resolve(0x3C0F0000, verify.R_MIPS_HI16, 0x006FDE38), 0x3C0F0070)
+        self.assertEqual(verify.resolve(0xADEE0000, verify.R_MIPS_LO16, 0x006FDE38), 0xADEEDE38)
+        self.assertIsNone(verify.resolve(0x3C0F0004, verify.R_MIPS_HI16, 0x006FDE38))  # an addend: not checked
+
+    def test_resolve_gprel16(self):
+        target = verify.GP + 0x10
+        self.assertEqual(verify.resolve(0x8F820000, verify.R_MIPS_GPREL16, target), 0x8F820010)
+        self.assertEqual(verify.resolve(0x8F820004, verify.R_MIPS_GPREL16, verify.GP - 8), 0x8F82FFFC)
+
+    def test_cflags_by_address(self):
+        self.assertIn('-fno-omit-frame-pointer', verify.cflags_for_addr(0x00100000))
+        self.assertIn('-fno-omit-frame-pointer', verify.cflags_for_addr(0x005F8C50))  # a game listener
+        self.assertNotIn('-fno-omit-frame-pointer', verify.cflags_for_addr(0x005701C8))
+        self.assertNotIn('-fno-omit-frame-pointer', verify.cflags_for_addr(0x005FB018))  # Fesl
+        self.assertEqual(verify.block_addr('src/game/blocks/Block_00570000.cpp'), 0x00570000)
+        self.assertIsNone(verify.block_addr('src/game/Player.cpp'))
+
+    def test_compiler_aliases(self):
+        self.assertEqual(verify.compiler_name('beta2'), 'ee-gcc3.2-030210-beta2')
+        self.assertEqual(verify.compiler_name('ee-gcc3.2-040921'), 'ee-gcc3.2-040921')
+        with self.assertRaises(verify.VerifyError):
+            verify.compiler_name('ee-gcc2.95.3-107')
+
+    def test_find_pattern_backreference(self):
+        pattern, length = find_pattern.compile_pattern(r'andi (\$a[0-7]), \1, 0xFF; sb \1,')
+        self.assertEqual(length, 2)
+        self.assertTrue(pattern.match('andi $a1, $a1, 0xFF ; sb $a1, 0x13C($a0)'))
+        self.assertFalse(pattern.match('andi $a1, $a2, 0xFF ; sb $a1, 0x13C($a0)'))
+        self.assertFalse(pattern.match('andi $a1, $a1, 0xFF ; sb $a2, 0x13C($a0)'))
+        wild, _ = find_pattern.compile_pattern(r'sw; *; jr \$ra')
+        self.assertTrue(wild.match('sw $v0, 0x4($a0) ; nop ; jr $ra'))
+        self.assertFalse(wild.match('swc1 $f0, 0x4($a0) ; nop ; jr $ra'))
+
+    def test_linkonce_owner(self):
+        self.assertEqual(linkonce.owner('Fesl::Transaction::SetMode(bool)'), 'Fesl')
+        self.assertEqual(linkonce.owner('void Fesl::Foo<int>(int)'), 'Fesl')
+        self.assertEqual(linkonce.owner('non-virtual thunk to Fesl::A::~A()'), 'Fesl')
+        self.assertEqual(linkonce.owner('ClanAmIAnApprovedMember'), '(free)')
+
+    def test_check_repo_self_test(self):
+        p = subprocess.run([sys.executable, 'tools/check_repo.py', '--self-test'], cwd=ROOT, capture_output=True,
+                           text=True)
+        self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+
+    def test_cli_help_smoke(self):
+        for rel in ('tools/verify.py', 'tools/analysis/linkonce.py', 'tools/analysis/cc_table.py',
+                    'tools/analysis/cc_diff.py', 'tools/analysis/find_pattern.py'):
+            p = subprocess.run([sys.executable, rel, '--help'], cwd=ROOT, text=True, capture_output=True)
+            self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
+
+
+if __name__ == '__main__':
+    unittest.main()

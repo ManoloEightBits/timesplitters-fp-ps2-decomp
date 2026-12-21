@@ -21,10 +21,16 @@ there too, never in the repository, and delete them when done.
 ## Keep the output small
 
 Tools print summaries; use them instead of reading raw disassembly or hex. Large dumps waste context and can trip
-output filters. Until the analysis tools are ported, prefer `readelf`, `c++filt` and short scripts that print counts or
-names over hex dumps, and never paste disassembly of the game into the repository.
+output filters. Never paste disassembly of the game into the repository.
 
-## Loop for one function (once verify.py and the analysis tools are ported)
+- `linkonce.py --grep SUBSTR` finds a named function; `--dis SUBSTR --max N` disassembles a few.
+- `find_pattern.py "<re1>; <re2>" --count` tells whether an instruction idiom exists anywhere (seconds for all of
+  `.text`); `\1` can refer to a register captured earlier in the pattern.
+- `cc_table.py probes.cpp --flags F ...` compares a probe file with the game under several compilers and flag sets;
+  `--show N:SUBSTR` shows one function side by side. `cc_diff.py` finds where two compiler builds disagree.
+- `verify.py -q` compiles `src/` and prints only failures and the summary.
+
+## Loop for one function (once the analysis tools are ported)
 
 1. Choose a target from `TODO.md` or `docs/MAP.md`; prefer finishing a TU in address order.
 2. Draft from `inspect_tu.py --func A --m2c`, with names from strings, linkonce section names and callers.
