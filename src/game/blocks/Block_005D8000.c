@@ -84,3 +84,31 @@ void func_005DBFD8(s32 arg0, s32 arg1, s32 arg2)
 {
     func_005DBDC0(data_00707460, arg0, arg1, arg2);
 }
+
+s64 func_005DFF68(s32, s16, s32, s32);
+typedef struct UnkObj5D9C90
+{
+    char pad00[0xC];
+    u16 mField0C; /* 0x0C */
+    s16 mField0E; /* 0x0E */
+    char pad10[0x40];
+    s32 mField50; /* 0x50 */
+    s32 mField54; /* 0x54 */
+} UnkObj5D9C90;
+void func_005D9C90(UnkObj5D9C90 *arg0, s32 arg1, s32 arg2)
+{
+    s64 temp_v0;
+    u16 var_t3;
+
+    temp_v0 = func_005DFF68(arg0->mField54, arg0->mField0E, arg1, arg2);
+    if (temp_v0 == -1)
+    {
+        var_t3 = arg0->mField0C & 0xEFFF;
+    }
+    else
+    {
+        arg0->mField50 = (s32) ((s64) (temp_v0 << 0x20) >> 0x20);
+        var_t3 = arg0->mField0C | 0x1000;
+    }
+    arg0->mField0C = var_t3;
+}
