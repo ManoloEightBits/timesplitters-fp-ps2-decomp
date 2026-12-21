@@ -9,3 +9,21 @@
 void func_00465108()
 {
 }
+
+extern s32 data_0082D8B8;
+
+/* Synthesized from m2c (0x00464390) */
+typedef struct UnkObj464390
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    void *mField08; /* 0x08 */
+} UnkObj464390;
+
+void func_00464390(UnkObj464390 *arg0, s32 arg1, s32 arg2)
+{
+    arg0->mField00 = arg1;
+    arg0->mField04 = arg2;
+    arg0->mField08 = &data_0082D8B8;
+}
+

@@ -80,3 +80,30 @@ void func_00383DF8()
         func_0037A1E0();
     }
 }
+
+extern s32 data_0066EBA8;
+
+/* Synthesized from m2c (0x00383DB8) */
+typedef struct UnkObj383DB8
+{
+    char pad00[0x4];
+    u32 mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj383DB8;
+
+s32 func_00383DB8(UnkObj383DB8 *arg0)
+{
+    s32 var_v0;
+
+    if ((u32) arg0->mField04 < 2U)
+    {
+        var_v0 = arg0->mField10 * data_0066EBA8;
+    }
+    else
+    {
+        var_v0 = arg0->mField10;
+    }
+    return var_v0;
+}
+

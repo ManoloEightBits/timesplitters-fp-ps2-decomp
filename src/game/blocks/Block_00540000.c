@@ -180,3 +180,20 @@ void func_00543E18(s32 arg0)
 {
     func_0055BE48(arg0, 0x7B);
 }
+
+extern s32 data_00842E9C;
+void func_00565518(s32, s32, s32, s32);
+s32 func_0055CE58();
+
+/* Synthesized from m2c (0x00543BE0) */
+typedef struct UnkObj543BE0
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj543BE0;
+
+void func_00543BE0(UnkObj543BE0 *arg0)
+{
+    func_00565518(arg0->mField38, func_0055CE58(), data_00842E9C, 0);
+}
+

@@ -472,3 +472,70 @@ void func_00532E10(s32 arg0)
 {
     func_0055BE48(arg0, 0x44);
 }
+
+extern s32 data_0083C4C0;
+extern s32 data_0083C4C4;
+extern s32 data_0083C4C8;
+extern s32 data_0083C4E4;
+extern s32 data_0083C4E8;
+
+/* Synthesized from m2c (0x00531FD8) */
+typedef struct UnkObj531FD8_arg1
+{
+    char pad00[0xCC];
+    s32 mFieldCC; /* 0xCC */
+} UnkObj531FD8_arg1;
+
+void func_00531FD8(s32 arg0, UnkObj531FD8_arg1 *arg1)
+{
+    data_0083C4C0 = arg1->mFieldCC;
+}
+
+/* Synthesized from m2c (0x00532000) */
+typedef struct UnkObj532000_arg1
+{
+    char pad00[0xCC];
+    s32 mFieldCC; /* 0xCC */
+} UnkObj532000_arg1;
+
+void func_00532000(s32 arg0, UnkObj532000_arg1 *arg1)
+{
+    data_0083C4C4 = arg1->mFieldCC;
+}
+
+/* Synthesized from m2c (0x00532028) */
+typedef struct UnkObj532028_arg1
+{
+    char pad00[0xCC];
+    s32 mFieldCC; /* 0xCC */
+} UnkObj532028_arg1;
+
+void func_00532028(s32 arg0, UnkObj532028_arg1 *arg1)
+{
+    data_0083C4C8 = arg1->mFieldCC;
+}
+
+/* Synthesized from m2c (0x00532050) */
+typedef struct UnkObj532050_arg1
+{
+    char pad00[0xCC];
+    s32 mFieldCC; /* 0xCC */
+} UnkObj532050_arg1;
+
+void func_00532050(s32 arg0, UnkObj532050_arg1 *arg1)
+{
+    data_0083C4E4 = arg1->mFieldCC;
+}
+
+/* Synthesized from m2c (0x00532078) */
+typedef struct UnkObj532078_arg1
+{
+    char pad00[0xCC];
+    s32 mFieldCC; /* 0xCC */
+} UnkObj532078_arg1;
+
+void func_00532078(s32 arg0, UnkObj532078_arg1 *arg1)
+{
+    data_0083C4E8 = arg1->mFieldCC;
+}
+

@@ -209,3 +209,18 @@ void func_004A8660(s32 arg0, UnkObj4A8660_arg1 *arg1, UnkObj4A8660_arg2 *arg2)
     func_001621D0(0x31, func_0048FE58(arg1->mField16), arg2->mField00, arg2->mField04, arg2->mField08, arg2->mField0C);
 }
 
+extern s32 data_006C6438;
+void func_00159008(s32, void *);
+
+/* Synthesized from m2c (0x004AB980) */
+typedef struct UnkObj4AB980
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj4AB980;
+
+void func_004AB980(UnkObj4AB980 *arg0)
+{
+    func_00159008(arg0->mField2C, &data_006C6438);
+}
+

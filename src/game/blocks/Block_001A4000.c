@@ -43,3 +43,30 @@ void func_001A74E8(UnkObj1A74E8 *arg0)
     arg0->mFieldC0 = 0;
 }
 
+extern s32 data_00628F80;
+extern s32 data_00669380;
+
+/* Synthesized from m2c (0x001A4B60) */
+typedef struct UnkObj1A4B60
+{
+    char pad00[0x90];
+    s32 mField90; /* 0x90 */
+} UnkObj1A4B60;
+
+s32 func_001A4B60(UnkObj1A4B60 *arg0)
+{
+    s32 temp_a0;
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (data_00628F80 != 0)
+    {
+        temp_a0 = arg0->mField90;
+        if ((temp_a0 != 0) && ((temp_a0 == data_00628F80) || (temp_a0 == (data_00628F80 - data_00669380))))
+        {
+            var_v0 = 1;
+        }
+    }
+    return var_v0;
+}
+

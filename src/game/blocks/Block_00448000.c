@@ -120,3 +120,21 @@ void func_0044AD88(s32 arg0)
 {
     func_0055BE48(arg0, 0x3C);
 }
+
+extern s32 data_0082D870;
+void func_00158400(s32, s32);
+void func_0015F088();
+
+/* Synthesized from m2c (0x00449E48) */
+typedef struct UnkObj449E48
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj449E48;
+
+void func_00449E48(UnkObj449E48 *arg0)
+{
+    func_0015F088();
+    func_00158400(arg0->mField2C, data_0082D870);
+}
+

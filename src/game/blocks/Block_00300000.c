@@ -430,3 +430,20 @@ void func_00303FB0(s32 arg0)
 {
     func_00157B60(arg0, 0x12344321);
 }
+
+extern s32 data_00685E9C;
+extern s32 data_006F6650;
+
+/* Synthesized from m2c (0x003037A8) */
+typedef struct UnkObj3037A8
+{
+    char pad00[0x188];
+    s32 mField188; /* 0x188 */
+} UnkObj3037A8;
+
+void func_003037A8(UnkObj3037A8 *arg0)
+{
+    data_00685E9C = arg0->mField188;
+    func_00159008(data_006B3CD4, &data_006F6650);
+}
+

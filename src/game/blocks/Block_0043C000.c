@@ -22,3 +22,23 @@ void func_0043F548()
 {
     func_00304290();
 }
+
+extern s32 data_006B4DA0;
+void func_0053B1B8(s32, s32);
+s32 func_00502680();
+
+/* Synthesized from m2c (0x0043D850) */
+typedef struct UnkObj43D850
+{
+    char pad00[0xC0];
+    s32 mFieldC0; /* 0xC0 */
+} UnkObj43D850;
+
+void func_0043D850(UnkObj43D850 *arg0)
+{
+    if ((func_00502680() != 0) && (arg0->mFieldC0 & 0x400000))
+    {
+        func_0053B1B8(data_006B4DA0 + 0x2B, 1);
+    }
+}
+

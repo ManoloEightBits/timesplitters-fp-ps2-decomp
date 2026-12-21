@@ -69,3 +69,22 @@ s32 func_003D4F60(s32 arg0, UnkObj3D4F60_arg1 *arg1)
     return arg1->mField684;
 }
 
+/* Synthesized from m2c (0x003D4DD0) */
+typedef struct UnkObj3D4DD0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj3D4DD0;
+
+s32 func_003D4DD0(UnkObj3D4DD0 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 1;
+    if (data_00628E9D == 2)
+    {
+        var_v0 = *(s32 *)func_003D6598(arg0->mField08) != 0;
+    }
+    return var_v0;
+}
+

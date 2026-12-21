@@ -97,3 +97,42 @@ void func_004B8670(UnkObj4B8670 *arg0)
     arg0->mField74 = func_004B8600(arg0->mField80);
 }
 
+extern char data_006CB050;
+void func_005DA1B8(void *, s32);
+
+/* Synthesized from m2c (0x004B89D8) */
+typedef struct UnkObj4B89D8
+{
+    char pad00[0x74];
+    s16 mField74; /* 0x74 */
+} UnkObj4B89D8;
+
+void *func_004B89D8(UnkObj4B89D8 *arg0, s32 arg1)
+{
+    return ((arg0->mField74 + arg1) * 6) + &data_006CB050;
+}
+
+/* Synthesized from m2c (0x004B9048) */
+typedef struct UnkObj4B9048
+{
+    char pad00[0x74];
+    s16 mField74; /* 0x74 */
+} UnkObj4B9048;
+
+void func_004B9048(UnkObj4B9048 *arg0, s32 arg1, s32 arg2)
+{
+    func_005DA1B8(arg0->mField74 + (arg1 << 6) + (char *)&data_006C6550, arg2);
+}
+
+/* Synthesized from m2c (0x004B91B8) */
+typedef struct UnkObj4B91B8
+{
+    char pad00[0x74];
+    s16 mField74; /* 0x74 */
+} UnkObj4B91B8;
+
+void *func_004B91B8(UnkObj4B91B8 *arg0, s32 arg1)
+{
+    return arg0->mField74 + (arg1 << 6) + (char *)&data_006C6550;
+}
+

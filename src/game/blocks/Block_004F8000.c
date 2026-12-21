@@ -34,3 +34,24 @@ s32 func_004F8AA8()
 {
     return data_006E6494;
 }
+
+extern s32 data_00836484;
+s32 func_004FAB18(s32);
+s32 func_004F5550();
+
+/* Synthesized from m2c (0x004FABE0) */
+typedef struct UnkObj4FABE0
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj4FABE0;
+
+s32 func_004FABE0(UnkObj4FABE0 *arg0)
+{
+    if ((func_004F5550() != 0) && (data_00836484 == 0))
+    {
+        return func_004FAB18(arg0->mField14);
+    }
+    return 1;
+}
+

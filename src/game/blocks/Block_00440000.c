@@ -37,3 +37,16 @@ s32 func_00441900()
 {
     return func_005D7CC0(func_00141CD8(data_006B4D94), (data_00643670 * 0x1E8) + &data_0064377C, 0x80) != 0;
 }
+
+/* Synthesized from m2c (0x00441CD0) */
+typedef struct UnkObj441CD0_arg1
+{
+    char pad00[0xC8];
+    s32 mFieldC8; /* 0xC8 */
+} UnkObj441CD0_arg1;
+
+void func_00441CD0(s32 arg0, UnkObj441CD0_arg1 *arg1)
+{
+    data_006B4D94 = arg1->mFieldC8;
+}
+

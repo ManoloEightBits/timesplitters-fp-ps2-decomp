@@ -434,3 +434,25 @@ void func_004CCCB8(s32 arg0)
 {
     func_004CCBF8(arg0, 2, 0xCEB);
 }
+
+void func_004D8A78(void *);
+void func_004CF758(void *, s32);
+void func_004D8A20();
+
+/* Synthesized from m2c (0x004CF848) */
+typedef struct UnkObj4CF848
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj4CF848;
+
+void func_004CF848(UnkObj4CF848 *arg0, s32 arg1)
+{
+    func_004D8A20();
+    func_004CF758(arg0, arg1);
+    if ((arg0->mField0C == 4) && (data_00628E9D != 3))
+    {
+        func_004D8A78(arg0);
+    }
+}
+

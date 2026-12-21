@@ -83,3 +83,31 @@ void func_004D9448(UnkObj4D9448 *arg0)
     func_00295648(arg0->mField80, 0x40400000);
 }
 
+extern char data_006E0224;
+
+/* Synthesized from m2c (0x004DBA78) */
+typedef struct UnkObj4DBA78
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x144];
+    s32 mField150; /* 0x150 */
+} UnkObj4DBA78;
+
+void *func_004DBA78(UnkObj4DBA78 *arg0)
+{
+    s32 temp_t2;
+    void *var_v0;
+
+    temp_t2 = arg0->mField08;
+    if (temp_t2 == 0x11)
+    {
+        var_v0 = arg0->mField150 + 0xE0;
+    }
+    else
+    {
+        var_v0 = (temp_t2 * 0xA4) + &data_006E0224;
+    }
+    return var_v0;
+}
+

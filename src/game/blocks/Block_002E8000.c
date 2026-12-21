@@ -81,3 +81,37 @@ void func_002E8378(UnkObj2E8378Chr *arg0, UnkObj2E8378Gun *arg1, s32 arg2, s32 a
 }
 #endif
 
+extern s32 data_00628EA0;
+extern s32 data_00687674;
+
+/* Synthesized from m2c (0x002E93F8) */
+typedef struct UnkObj2E93F8
+{
+    char pad00[0x80];
+    s32 mField80; /* 0x80 */
+} UnkObj2E93F8;
+
+s32 func_002E93F8(UnkObj2E93F8 *arg0, s32 arg1)
+{
+    s32 var_v0;
+
+    var_v0 = 1;
+    if ((arg0->mField80 != 0) && ((arg1 == 0) || (data_00628EA0 & 0x1000)))
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x002E96A0) */
+typedef struct UnkObj2E96A0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj2E96A0;
+
+s32 func_002E96A0(UnkObj2E96A0 *arg0)
+{
+    return arg0->mField08 < data_00687674;
+}
+
