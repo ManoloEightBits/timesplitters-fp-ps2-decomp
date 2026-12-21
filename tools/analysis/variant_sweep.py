@@ -164,6 +164,47 @@ def rw_stores(pre, text, decls):
 REWRITES = {'arg': rw_arg, 'sign': rw_sign, 'unsign': rw_unsign, 'wrap': rw_wrap, 'while': rw_while, 'stores': rw_stores}
 
 
+def rw_fwd0(pre, text, decls):
+    """If func(void) calls a single callee(c...), try func(s32 arg0) calling callee(arg0, c...)."""
+    sig = sig_of(text)
+    if not sig or sig[2] or len(decls) != 1:
+        return None
+    cname, decl = next(iter(decls.items()))
+    m = re.match(r'(.+\b%s)\((.*)\);' % re.escape(cname), decl)
+    if not m:
+        return None
+    newdecl = '%s(s32%s);' % (m.group(1), (', ' + m.group(2)) if m.group(2).strip() else '')
+    npre = pre.replace(decl, newdecl)
+    ntext = re.sub(r'(\b%s)\((?:void)?\)' % re.escape(sig[1]), r'\1(s32 arg0)', text, count=1)
+    ntext = re.sub(r'\b%s\(\s*\)' % re.escape(cname), '%s(arg0)' % cname, ntext)
+    ntext = re.sub(r'\b%s\((?!arg0\b)(?!\))' % re.escape(cname), '%s(arg0, ' % cname, ntext)
+    return (npre, ntext) if (npre, ntext) != (pre, text) else None
+
+
+def rw_fwd01(pre, text, decls):
+    """If func(T arg0) calls a single callee(c...), try func(T arg0, s32 arg1) calling callee(arg0, arg1, c...)."""
+    sig = sig_of(text)
+    if not sig or len(sig[2]) != 1 or len(decls) != 1:
+        return None
+    first = re.match(r'(.+?)\s*\barg0\b', sig[2][0])
+    if not first:
+        return None
+    ty = first.group(1).strip()
+    cname, decl = next(iter(decls.items()))
+    m = re.match(r'(.+\b%s)\((.*)\);' % re.escape(cname), decl)
+    if not m:
+        return None
+    newdecl = '%s(%s, s32%s);' % (m.group(1), ty, (', ' + m.group(2)) if m.group(2).strip() else '')
+    npre = pre.replace(decl, newdecl)
+    ntext = re.sub(r'(\b%s\([^)]+)\)' % re.escape(sig[1]), r'\1, s32 arg1)', text, count=1)
+    ntext = re.sub(r'\b%s\(\s*\)' % re.escape(cname), '%s(arg0, arg1)' % cname, ntext)
+    ntext = re.sub(r'\b%s\((?!arg0\b)(?!\))' % re.escape(cname), '%s(arg0, arg1, ' % cname, ntext)
+    return (npre, ntext) if (npre, ntext) != (pre, text) else None
+
+
+REWRITES.update({'fwd0': rw_fwd0, 'fwd01': rw_fwd01})
+
+
 def variants(pre, text, decls):
     """Every rewrite alone and every pair, in a fixed order, without repeats."""
     seen = {(pre, text)}

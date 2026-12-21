@@ -282,7 +282,13 @@ def probe_compile(c_text, addr, game, addresses):
         if not funcs:
             return False, None
         sym, _sec, words, notes = funcs[0]
-        diffs, unchecked, _theirs = verify.compare_function(game, addr, words, notes, addresses)
+        probe_addrs = dict(addresses)
+        for _kind, sname, _addend in notes.values():
+            if sname not in probe_addrs:
+                m = re.match(r'^(?:func|data)_([0-9A-Fa-f]{8})$', sname)
+                if m:
+                    probe_addrs[sname] = int(m.group(1), 16)
+        diffs, unchecked, _theirs = verify.compare_function(game, addr, words, notes, probe_addrs)
         return (not diffs and unchecked == 0), sym
     except verify.VerifyError:
         return False, None
