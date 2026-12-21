@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""Synthesize minimal `struct UnkObj<ADDR>` types for m2c match-sweep drafts that only fail
+draft_to_c because they access fields on arg0 (`M2C_FIELD`), then emit and verify matching ones.
+
+Usage:
+  synth_struct_batch.py scan [--region game|libraries|all] [--range A B] [--min-size N] [--max-size N]
+  synth_struct_batch.py emit [--region game|libraries|all] [--range A B] [--min-size N] [--max-size N] [--apply]
+"""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tsfp_paths  # noqa: E402
+from tsfp_paths import REPO, SLUS  # noqa: E402
+import verify  # noqa: E402
+import m2c_sweep  # noqa: E402
+
+DRAFTS = m2c_sweep.OUT / 'drafts'
+BLOCKS = REPO / 'src' / 'game' / 'blocks'
+
+
+def infer_arg0_struct(addr, draft_text):
+    """If draft_text only accesses M2C_FIELD on arg0 (and has no blockers), return (struct_def, new_func) or (None, reason)."""
+    if 'M2C_ERROR' in draft_text:
+        return None, 'M2C_ERROR'
+    if '__ti' in draft_text or '__rtti_' in draft_text or '_vt$' in draft_text:
+        return None, 'rtti/vtable'
+    if re.search(r'\bD_[0-9A-Fa-f]{6,8}\b', draft_text):
+        return None, 'raw D_ global'
+    if re.search(r'\bdata_[0-9A-Fa-f]{6,8}\b', draft_text):
+        return None, 'data_ global'
+    if re.search(r'\.(?:L|rodata|data|sdata)[0-9A-Fa-f]*\b', draft_text):
+        return None, 'raw section ref'
+
+    # Fold `temp_X = arg0 + OFF;` followed by `M2C_FIELD(temp_X, T *, K)` -> `M2C_FIELD(arg0, T *, OFF + K)`
+    text = draft_text
+    for tm in re.finditer(r'^\s*(\w+)\s*=\s*arg0\s*\+\s*((?:0x[0-9A-Fa-f]+|\d+))\s*;\s*$', text, re.M):
+        tvar, base_off = tm.group(1), int(tm.group(2), 0)
+        text = re.sub(
+            rf'M2C_FIELD\(\s*{re.escape(tvar)}\s*,\s*([^,]+?)\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)',
+            lambda m, bo=base_off: f'M2C_FIELD(arg0, {m.group(1)}, 0x{bo + int(m.group(2), 0):X})',
+            text,
+        )
+        cand = text.replace(tm.group(0) + '\n', '', 1)
+        if '{' in cand and not re.search(rf'\b{re.escape(tvar)}\b', cand.split('{', 1)[1]):
+            text = cand
+            text = re.sub(rf'^\s*void \*{re.escape(tvar)};\s*\n', '', text, flags=re.M)
+
+    # Fold indexed array fields: M2C_FIELD((arg0 + (IDX * 4)), T *, OFF) -> M2C_ARRAY(arg0, T *, OFF, IDX)
+    arr_fields = re.findall(
+        r'M2C_FIELD\(\s*\(\s*arg0\s*\+\s*\(\s*([A-Za-z_]\w*)\s*\*\s*4\s*\)\s*\)\s*,\s*([^,]+?)\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)',
+        text,
+    )
+    text = re.sub(
+        r'M2C_FIELD\(\s*\(\s*arg0\s*\+\s*\(\s*([A-Za-z_]\w*)\s*\*\s*4\s*\)\s*\)\s*,\s*([^,]+?)\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)',
+        lambda m: f'M2C_ARRAY(arg0, {m.group(2)}, 0x{int(m.group(3), 0):X}, {m.group(1)})',
+        text,
+    )
+
+    fields = re.findall(r'M2C_FIELD\(\s*([A-Za-z_]\w*)\s*,\s*([^,]+?)\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)', text)
+    if not fields and not arr_fields:
+        return None, 'no M2C_FIELD'
+    bad_bases = {b for b, _, _ in fields if b != 'arg0'}
+    if bad_bases:
+        return None, 'other base: ' + ','.join(sorted(bad_bases))
+    lines = text.splitlines()
+    sig_idx = next((i for i, l in enumerate(lines) if f'func_{addr:08X}' in l or '(' in l), 0)
+    sig = lines[sig_idx].strip()
+    if not re.search(r'\b(?:void \*|s32 |u32 |int )arg0\b', sig):
+        return None, 'arg0 not ptr/int'
+    body_only = '\n'.join(lines[sig_idx + 1:])
+    if re.search(r'\*\s*arg0\b', body_only):
+        return None, '*arg0'
+    if '?' in text:
+        return None, 'unknown ? type'
+
+    type_map = {
+        'f32 *': ('f32', 4, 4),
+        'f64 *': ('f64', 8, 8),
+        's16 *': ('s16', 2, 2),
+        'u16 *': ('u16', 2, 2),
+        's8 *': ('s8', 1, 1),
+        'u8 *': ('u8', 1, 1),
+        'void **': ('void *', 4, 4),
+        'u32 *': ('u32', 4, 4),
+        's32 *': ('s32', 4, 4),
+    }
+    offsets = {}
+    arr_offsets = set()
+    for _, ptr_type, off_str in arr_fields:
+        off = int(off_str, 0)
+        if off < 0:
+            return None, 'negative offset'
+        arr_offsets.add(off)
+        pt = ' '.join(ptr_type.split())
+        offsets[off] = type_map.get(pt, ('void *', 4, 4) if pt.endswith('**') else ('s32', 4, 4))
+    for _, ptr_type, off_str in fields:
+        off = int(off_str, 0)
+        if off < 0:
+            return None, 'negative offset'
+        if off in offsets:
+            continue
+        pt = ' '.join(ptr_type.split())
+        if pt in type_map:
+            offsets[off] = type_map[pt]
+        elif pt.endswith('**'):
+            offsets[off] = ('void *', 4, 4)
+        else:
+            offsets[off] = ('s32', 4, 4)
+
+    sname = f'UnkObj{addr:06X}'
+    cur = 0
+    s_lines = [f'typedef struct {sname}', '{']
+    for off in sorted(offsets):
+        typ, sz, al = offsets[off]
+        if off < cur or (off % al) != 0:
+            return None, f'overlap/align at 0x{off:X}'
+        if off > cur:
+            s_lines.append(f'    char pad{cur:02X}[0x{off - cur:X}];')
+        if off in arr_offsets:
+            fname = f'mArr{off:02X}'
+            s_lines.append(f'    {typ} {fname}[1]; /* 0x{off:02X} */')
+        else:
+            fname = f'mField{off:02X}'
+            if typ == 'void *':
+                s_lines.append(f'    void *{fname}; /* 0x{off:02X} */')
+            else:
+                s_lines.append(f'    {typ} {fname}; /* 0x{off:02X} */')
+        cur = off + sz
+    s_lines.append(f'}} {sname};')
+
+    body = '\n'.join(lines)
+    body = re.sub(r'\b(?:void \*|s32 |u32 |int )arg0\b', f'{sname} *arg0', body)
+    body = re.sub(r'\bNULL\b', '((void *)0)', body)
+    body = re.sub(
+        r'M2C_ARRAY\(\s*arg0\s*,\s*[^,]+?\s*,\s*0x([0-9A-Fa-f]+)\s*,\s*([A-Za-z_]\w*)\s*\)',
+        lambda m: f'arg0->mArr{int(m.group(1), 16):02X}[{m.group(2)}]',
+        body,
+    )
+    body = re.sub(
+        r'M2C_FIELD\(\s*arg0\s*,\s*[^,]+?\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)',
+        lambda m: f'arg0->mField{int(m.group(1), 0):02X}',
+        body,
+    )
+    return '\n'.join(s_lines), body
+
+
+def _in_ranges(addr, ranges):
+    return any(lo <= addr < hi for lo, hi in ranges)
+
+
+def load_candidates(args):
+    sym_to_addr = verify.load_symbols()
+    addr_to_sym = {a: s for s, a in sym_to_addr.items()}
+    matched = tsfp_paths.matched_addresses(addr_to_sym)
+    rows = m2c_sweep.load_results()
+    if args.range:
+        ranges = [(int(args.range[0], 16), int(args.range[1], 16))]
+    else:
+        ranges = m2c_sweep.REGIONS[args.region]
+
+    out = []
+    for addr in sorted(rows):
+        row = rows[addr]
+        if addr in matched or not _in_ranges(addr, ranges):
+            continue
+        if row['status'] != args.status:
+            continue
+        if addr in addr_to_sym:
+            continue
+        sz = int(row['size'])
+        if sz < args.min_size or (args.max_size and sz > args.max_size):
+            continue
+        dp = DRAFTS / f'{addr:08X}.c'
+        if not dp.exists():
+            continue
+        sdef, body = infer_arg0_struct(addr, dp.read_text())
+        out.append((addr, sz, sdef, body))
+    return out
+
+
+def probe_compile(c_text, addr, game, addresses):
+    """Compile c_text in verify.BUILD and return (ok, sym_name)."""
+    work = verify.BUILD
+    work.mkdir(parents=True, exist_ok=True)
+    src = work / '_synth_probe.c'
+    obj = work / '_synth_probe.o'
+    asm = work / '_synth_probe.s'
+    src.write_text('#include "common/types.h"\n\n' + c_text + '\n')
+    try:
+        verify.compile_source(src.relative_to(REPO), obj.relative_to(REPO),
+                              cflags=verify.cflags_for_addr(addr), cwd=REPO)
+        funcs = verify.object_functions(obj)
+        if not funcs:
+            return False, None
+        sym, _sec, words, notes = funcs[0]
+        problems = verify.compare_function(game, addr, words, notes, addresses)
+        return (not problems), sym
+    except verify.VerifyError:
+        return False, None
+    finally:
+        for p in (src, obj, asm):
+            p.unlink(missing_ok=True)
+
+
+def reverse_simple_stores(body):
+    """If body is 2-4 simple store lines inside {}, return a variant with those lines reversed."""
+    m = re.match(r'^([\s\S]*?\{\n)([\s\S]*?)(\n\})\s*$', body)
+    if not m:
+        return None
+    head, inner, tail = m.groups()
+    st_lines = [l for l in inner.splitlines() if l.strip()]
+    if not (2 <= len(st_lines) <= 4) or any(re.search(r'\b(?:if|for|while|switch|do|return)\b', l) for l in st_lines):
+        return None
+    if not all('=' in l and l.strip().endswith(';') for l in st_lines):
+        return None
+    return head + '\n'.join(reversed(st_lines)) + tail
+
+
+def emit_matches(args):
+    verify.enter_sandbox()
+    cands = load_candidates(args)
+    ok_cands = [c for c in cands if c[2] is not None]
+    verify.check_target(SLUS)
+    game = verify.GameImage(SLUS)
+    addresses = verify.load_symbols()
+    matches = []
+    for addr, sz, sdef, body in ok_cands:
+        variants = [('free', sdef, body)]
+        rbody = reverse_simple_stores(body)
+        if rbody:
+            variants.append(('free-rev', sdef, rbody))
+
+        matched = False
+        for kind, vsdef, vbody in variants:
+            ok, sym = probe_compile(vsdef + '\n\n' + vbody, addr, game, addresses)
+            if ok:
+                matches.append((addr, sz, sym, vsdef + '\n\n' + vbody, kind))
+                matched = True
+                break
+        if matched:
+            print(f'MATCH 0x{addr:08X} ({sz} B) [{matches[-1][4]}] {sym}', flush=True)
+    print(f'Tested {len(ok_cands)}: {len(matches)} matched ({sum(m[1] for m in matches)} B)')
+    if args.apply and matches:
+        new_syms = {}
+        by_block = {}
+        for addr, _sz, sym, code, _kind in matches:
+            blk = verify.block_start(addr)
+            by_block.setdefault(blk, []).append((addr, sym, code))
+            new_syms[sym] = addr
+        verify.add_symbols(new_syms)
+        for blk, items in sorted(by_block.items()):
+            bp = BLOCKS / f'Block_{blk:08X}.c'
+            if bp.exists():
+                cur = bp.read_text().rstrip('\n') + '\n\n'
+            else:
+                cur = '#include "common/types.h"\n\n'
+            for addr, _sym, code in items:
+                cur += f'/* Synthesized from m2c (0x{addr:08X}) */\n{code}\n\n'
+            bp.write_text(cur)
+        print(f'Applied {len(matches)} functions to {len(by_block)} block files + symbols.txt')
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    for name in ('scan', 'emit'):
+        p = sub.add_parser(name)
+        p.add_argument('--region', choices=sorted(m2c_sweep.REGIONS), default='game')
+        p.add_argument('--range', nargs=2)
+        p.add_argument('--status', default='match')
+        p.add_argument('--min-size', type=int, default=16)
+        p.add_argument('--max-size', type=int, default=0)
+        if name == 'scan':
+            p.add_argument('--show', type=int, default=0, help='print synthesized C for top N')
+        else:
+            p.add_argument('--apply', action='store_true', help='write matching functions to Block_*.c and symbols.txt')
+    args = ap.parse_args()
+
+    if args.cmd == 'scan':
+        from collections import Counter
+        cands = load_candidates(args)
+        ok = [c for c in cands if c[2] is not None]
+        skip = [c for c in cands if c[2] is None]
+        reasons = Counter(c[3] for c in skip)
+        print(f'{len(ok)} auto-synthesizable ({sum(c[1] for c in ok)} B), {len(skip)} skipped:')
+        for r, n in reasons.most_common():
+            print(f'  {n:4d}  {r}')
+        for addr, sz, _sdef, _ in sorted(ok, key=lambda x: -x[1])[:30]:
+            print(f'  0x{addr:08X}  {sz:4d} B')
+        if args.show:
+            for addr, sz, sdef, body in sorted(ok, key=lambda x: -x[1])[:args.show]:
+                print(f'\n/* --- 0x{addr:08X} ({sz} B) --- */')
+                print(sdef)
+                print(body)
+    elif args.cmd == 'emit':
+        emit_matches(args)
+
+
+if __name__ == '__main__':
+    main()

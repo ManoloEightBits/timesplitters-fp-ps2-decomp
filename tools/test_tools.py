@@ -29,6 +29,8 @@ import m2c_ee  # noqa: E402
 import draft_to_c  # noqa: E402
 import lang_diff  # noqa: E402
 import pnach  # noqa: E402
+import struct_fields  # noqa: E402
+import synth_struct_batch  # noqa: E402
 import ts2_symbols  # noqa: E402
 
 
@@ -302,6 +304,21 @@ class ToolsUnitTests(unittest.TestCase):
         hdr = ts2_symbols.parse_ecoff_header(hdr_bytes, 0)
         self.assertEqual(hdr['magic'], ts2_symbols.ECOFF_MAGIC)
 
+    def test_struct_fields_and_synth(self):
+        layout = struct_fields._try_layout('    s32 a;\n    f32 b;\n    u8 c;\n    s32 d;\n', {})
+        self.assertEqual(layout['size'], 16)
+        self.assertEqual(layout['fields'][0], ('s32', 'a'))
+        self.assertEqual(layout['fields'][4], ('f32', 'b'))
+        self.assertEqual(layout['fields'][8], ('u8', 'c'))
+        self.assertEqual(layout['fields'][12], ('s32', 'd'))
+
+        draft = 'void func_00100000(void *arg0)\n{\n    M2C_FIELD(arg0, f32 *, 0x10) = 1.0f;\n}\n'
+        sdef, body = synth_struct_batch.infer_arg0_struct(0x00100000, draft)
+        self.assertIn('typedef struct UnkObj100000', sdef)
+        self.assertIn('f32 mField10;', sdef)
+        self.assertIn('UnkObj100000 *arg0', body)
+        self.assertIn('arg0->mField10 = 1.0f;', body)
+
     def test_cli_help_smoke(self):
         for rel in ('tools/verify.py', 'tools/analysis/linkonce.py', 'tools/analysis/cc_table.py',
                     'tools/analysis/cc_diff.py', 'tools/analysis/find_pattern.py', 'tools/analysis/elf_layout.py',
@@ -309,7 +326,8 @@ class ToolsUnitTests(unittest.TestCase):
                     'tools/analysis/split_symbols.py', 'tools/analysis/inspect_tu.py', 'tools/analysis/diff_func.py',
                     'tools/analysis/m2c_sweep.py', 'tools/analysis/add_funcs.py', 'tools/analysis/edit_funcs.py',
                     'tools/analysis/draft_to_c.py', 'tools/analysis/pnach.py',
-                    'tools/analysis/lang_diff.py', 'tools/analysis/ts2_symbols.py'):
+                    'tools/analysis/lang_diff.py', 'tools/analysis/ts2_symbols.py',
+                    'tools/analysis/struct_fields.py', 'tools/analysis/synth_struct_batch.py'):
             p = subprocess.run([sys.executable, rel, '--help'], cwd=ROOT, text=True, capture_output=True)
             self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
 
