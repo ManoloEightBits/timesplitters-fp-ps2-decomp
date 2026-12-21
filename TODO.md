@@ -24,7 +24,9 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    "Other builds"); its *TimeSplitters 2* executable is extracted to `demos/ts2-opm53/` (paths in `CLAUDE.local.md`;
    a tool that reads it gets a `TSFP_*` variable in `tsfp_paths.py`). The European Demo 56 (`SCEE_53132`)
    `TSFP/SCED_000.00` is extracted to `demos/tsfp-ops2m56/` and checked (`docs/BINARY.md`, "Other builds"): stripped,
-   no extra game symbols. The 2005 prototypes, if the owner gets them, the same way.
+   no extra game symbols. The 2005 PAL prototypes (`2005-01-07` Alpha 6 and `2005-02-15` Beta, `SLES_529.93`) are
+   extracted to `demos/tsfp-proto-2005-01-07/` and `demos/tsfp-proto-2005-02-15/` and checked too: both are stripped,
+   same build style as retail.
 6. **In progress (2026-12-21): what the TS2 demo gives.** Next tool: `tools/analysis/ts2_symbols.py`, reading at run
    time `demos/ts2-opm53/SLUS_999.99` (a `TSFP_TS2_DEMO` variable in `tsfp_paths.py`) and storing nothing: its
    `.symtab` and the ECOFF `.mdebug` (symbolic header at file offset `0x25F38C`, magic `0x7009`; the header's offsets
