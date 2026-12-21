@@ -1,0 +1,104 @@
+# TimeSplitters: Future Perfect (PS2) decompilation
+
+A hobby reverse-engineering project for the US PS2 release of *TimeSplitters: Future Perfect* (`SLUS_211.48`). The
+goal is clean, from-scratch C/C++ source code that compiles and links into a byte-identical copy of the original
+executable, and later a native port.
+
+**This repository contains no game data, assets, or proprietary binaries.** You must supply your own legally obtained
+copy of the disc image to extract `SLUS_211.48` and run the verification suite. `pkg/target.sha1` stores only the
+SHA-1 checksum of the target binary.
+
+---
+
+## Decompilation Progress
+
+<!-- progress:begin -->
+Not started: the compiler is being identified and the binary has not been split yet (see `TODO.md`).
+<!-- progress:end -->
+
+---
+
+## Why this version
+
+- **PS2 rather than Xbox:** the MIPS decompilation tools (`splat`, `m2c`, `objdiff`, `asm-differ`, native Linux
+  compilers) are far more mature than those for x86 Xbox code (`default.xbe`, proprietary MSVC under Wine,
+  variable-length instructions, SSE quirks). The PS2 is little-endian like PCs, which keeps structs and binary formats
+  simple for a later port (the GameCube is big-endian).
+- **NTSC-U (`SLUS_211.48`) rather than PAL (`SLES_529.36`):** native 60 Hz, without the PAL version's 50/60 Hz selector or
+  its five-language localization. Extra languages and higher-quality assets can be brought in during the port.
+- **8 online players on PS2 against 16 on Xbox:** only network play differs (local split screen is 4 players on both,
+  and bots are the same); a port that replaces the network stack can raise the limit in code.
+
+## Technical Findings
+
+Details in [docs/BINARY.md](docs/BINARY.md).
+
+- **Target binary:** ELF32 MIPS R5900 (`SLUS_211.48`, entry `0x0010001C`), stripped. 5.1 MB of `.text` (about 11 to 13
+  thousand functions), a 1.2 MB overlay (`.ouroverlay`, loaded at run time at `0x01CC2280`), 86 KB of VU microcode
+  (`.vutext` and ~150 `.DVP.overlay` pieces), and a section of the game's own code (`.obInstGfx`).
+- **Compiler:** an EE build of GCC 3.x (Itanium mangling, `.jcr`, `.gnu.linkonce.*` sections), almost all with `-G0`,
+  without RTTI and mostly without exceptions. Which of the three public `ee-gcc3.2` builds, and with which flags, is
+  still open ([docs/MATCHING.md](docs/MATCHING.md)).
+- **Names in the binary:** the 1,205 `.gnu.linkonce.*` sections are named after their mangled symbols; almost all of them
+  belong to EA's Fesl network library.
+- **Libraries recognizable by their strings:** EA's Fesl (network), `liblgaud` (USB audio), Sony's multitap library.
+
+---
+
+## Repository Layout
+
+- `AGENTS.md`: how coding agents work here; `CLAUDE.md` and `GEMINI.md` import it.
+- `TODO.md`: the plan, open decisions, the tools still to port, and the roadmap.
+- `docs/STANDARDS.md`: the rules (byte-identical code only, names from evidence, what never goes in the repo).
+- `docs/BINARY.md`: what the target binary contains and how it was examined.
+- `docs/MATCHING.md`: the compiler candidates, how to choose one, and source patterns the compiler needs.
+- `docs/TOOLS.md`: machine setup, the work folder, compilers, the network sandbox, and every tool.
+- `include/common/`: fixed-width R5900 types (`types.h`).
+- `pkg/target.sha1`: the SHA-1 of `SLUS_211.48`.
+- `tools/`: verification scripts, standard library only (today `check_repo.py`).
+
+---
+
+## Verification & Usage
+
+```bash
+git config core.hooksPath .githooks
+python3 tools/check_repo.py        # what is tracked holds no game data, binaries or secrets
+```
+
+The rest of the verification suite (`verify.py`, `check_all.py`, `rebuild.py`, `progress.py`) is being ported from
+[whirl-tour-ps2-decomp](https://github.com/ManoloEightBits/whirl-tour-ps2-decomp); see `docs/TOOLS.md`. Compilers
+(from [decompme/compilers](https://github.com/decompme/compilers)), disc images and extracted binaries live outside
+this repository (`../timesplitters-fp-work` by default). The compiler always runs inside an isolated network namespace
+(`bwrap --unshare-net`, or `unshare -rn`).
+
+---
+
+## Related Projects
+
+Formats, symbols and engine research:
+
+- [OpenRadical](https://github.com/OpenRadical) (TimeSplitters.dev): `symbol_maps` (a community symbol map of
+  *TimeSplitters 2* for GameCube), `tspak` (`.pak` extraction in C), Noesis plugins.
+- [RyanJGray/OpenRadical](https://github.com/RyanJGray/OpenRadical): research on Free Radical Design's engine, including
+  the `STREAM.IRX`/MultiStream audio, `.pak` and file types.
+- [GoomiiV2/TS-ReSplit](https://github.com/GoomiiV2/TS-ReSplit): C# parsers for TS1, TS2 and Future Perfect `.PAK` files,
+  PS2 textures, models and animations, level data, AI paths (`PAD`), `.VAG` and `.MIB` audio.
+
+Static recompilations, a reference for the port:
+
+- *Future Perfect* (Xbox): [TheDoffman/timesplitters-future-perfect-pc](https://github.com/TheDoffman/timesplitters-future-perfect-pc),
+  [lmplied/TSFPRecomp](https://github.com/lmplied/TSFPRecomp), [NeilSeligmann/tsfp-recomp](https://github.com/NeilSeligmann/tsfp-recomp).
+- *TimeSplitters 2* (PS2): Crystal Cut (topic [`ps2recomp`](https://github.com/topics/ps2recomp)),
+  [Destinity13/TimeSplitters-2-Native-Linux-Recomp](https://github.com/Destinity13/TimeSplitters-2-Native-Linux-Recomp),
+  [phobos665/split2-recomp](https://github.com/phobos665/split2-recomp).
+
+---
+
+## License & Disclaimer
+
+The original build scripts, analysis tools, and documentation in this repository are licensed under the
+[MIT License](LICENSE). No original game code, assets, or third-party proprietary materials are distributed here.
+
+*TimeSplitters* is a trademark of its respective owners. This independent educational reverse-engineering project is
+not affiliated with or endorsed by them.

@@ -1,0 +1,53 @@
+# Game data: never commit (see docs/STANDARDS.md, "What never goes in the repo")
+*.[iI][sS][oO]
+SLUS_*
+SLES_*
+SCUS_*
+SCES_*
+SLPS_*
+SLPM_*
+SYSTEM.CNF
+*.elf
+*.bin
+*.[iI][mM][gG]
+*.mdf
+*.[pP][aA][kK]
+*.[pP][sS][sS]
+*.[iI][rR][xX]
+*.[vV][aA][gG]
+*.[mM][iI][bB]
+*.[sS][yY][sS]
+*.[iI][cC][oO]
+*.ps2
+/extracted/*
+/assets/*
+
+# Generated from the game, so rebuild locally (by-contents form allows explicit ! exceptions if ever needed)
+/asm/*
+/build/*
+*.o
+*.s
+*.ii
+*.key
+symbol_addrs.txt
+undefined_funcs_auto.txt
+undefined_syms_auto.txt
+ghidra_functions.csv
+
+# Proprietary toolchains
+/compilers/*
+*.exe
+*.dll
+
+# Ghidra projects embed the executable
+*.gpr
+*.rep/
+
+# Local tooling
+venv/
+__pycache__/
+*.pyc
+
+# Machine-specific notes and local settings
+CLAUDE.local.md
+.claude/settings.local.json

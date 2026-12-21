@@ -1,0 +1,54 @@
+# Working on this repository (for coding agents)
+
+How to work here, whichever agent you are. `CLAUDE.md` and `GEMINI.md` only import this file.
+
+## Read first
+
+- `docs/STANDARDS.md`: the rules (byte-identical code only, names from evidence, what never goes in the repo).
+- `TODO.md`: the plan, open decisions, the tools still to port from Whirl Tour.
+- `docs/BINARY.md`: what `SLUS_211.48` contains (sections, overlays, named linkonce sections, compiler hints).
+- `docs/MATCHING.md`: the compiler candidates, how to choose one, and the source patterns the compiler needs; read it
+  before trying variants.
+- `docs/TOOLS.md`: machine setup, compilers, the network sandbox, and every tool.
+
+The project follows `../whirl-tour-ps2-decomp` (also on GitHub), whose tools are being ported: its `AGENTS.md`,
+`docs/TOOLS.md` and `docs/MATCHING.md` explain them.
+
+Game files, compilers and the analysis venv live outside the repository (`../timesplitters-fp-work` by default, or the
+`TSFP_*` variables; machine-specific paths go in an untracked file such as `CLAUDE.local.md`). Put temporary files
+there too, never in the repository, and delete them when done.
+
+## Keep the output small
+
+Tools print summaries; use them instead of reading raw disassembly or hex. Large dumps waste context and can trip
+output filters. Until the analysis tools are ported, prefer `readelf`, `c++filt` and short scripts that print counts or
+names over hex dumps, and never paste disassembly of the game into the repository.
+
+## Loop for one function (once verify.py and the analysis tools are ported)
+
+1. Choose a target from `TODO.md` or `docs/MAP.md`; prefer finishing a TU in address order.
+2. Draft from `inspect_tu.py --func A --m2c`, with names from strings, linkonce section names and callers.
+3. `diff_func.py`, then batches of `--bodies` variants guided by `docs/MATCHING.md`.
+4. If a few batches leave only register or scheduling differences, put the function under `#ifdef NON_MATCHING` with
+   a note of what matches and what was tried, add it to `TODO.md`, and move on.
+5. `python3 tools/check_all.py`, then `python3 tools/progress.py --write`, update `TODO.md`, and regenerate
+   `docs/MAP.md` after a batch of matches.
+
+## Rules
+
+- Commit or push only when the owner says so. One commit per coherent batch, with a message that explains what each
+  function does and which source form was needed. Ask the owner before anything hard to undo, such as deleting files in
+  the work folder.
+- Code, commit messages and docs are in English. The owner writes in Spanish: answer in Spanish.
+- Never commit game data, disassembly listings or build output (`tools/check_repo.py` and the pre-commit hook enforce
+  it). Names come from evidence (linkonce section names, strings, callers) or are offset or address based
+  (`func_<addr>`, `mField<off>`, `Action<callee>` for one-call wrappers, `UnkObj<addr>` for types). Never name anything
+  (class, method, field, parameter, comment) from what you remember of a third-party library's source (EA's Fesl, any
+  leaked SDK or engine source). Names from the community map of *TimeSplitters 2* only with our own evidence and a cited
+  source (`docs/STANDARDS.md`).
+- Every script you use for the work (batch conversions, file editors, variant generators, classifiers) becomes a
+  documented tool in `tools/analysis/` before the work is committed (it reads the game at run time and stores none of
+  it; paths from `tsfp_paths.py`), with a row in `docs/TOOLS.md`. A script in a scratch folder must not be the only
+  copy of how something was done. Throwaway snippets that only hold one function's text need not be kept.
+- Record what you learn where the next agent will look: findings about the binary in `docs/BINARY.md`, patterns in
+  `docs/MATCHING.md`, open work in `TODO.md`, tool changes in `docs/TOOLS.md`, not only in private notes.
