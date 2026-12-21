@@ -39,3 +39,28 @@ void func_004B9650()
 void func_004BA728()
 {
 }
+
+/* Synthesized from m2c (0x004BA748) */
+typedef struct UnkObj4BA748
+{
+    char pad00[0xA8];
+    s32 mFieldA8; /* 0xA8 */
+} UnkObj4BA748;
+
+void func_004BA748(UnkObj4BA748 *arg0)
+{
+    arg0->mFieldA8 = 0;
+}
+
+/* Synthesized from m2c (0x004BB240) */
+typedef struct UnkObj4BB240
+{
+    char pad00[0x21C];
+    s32 mField21C; /* 0x21C */
+} UnkObj4BB240;
+
+void func_004BB240(UnkObj4BB240 *arg0)
+{
+    arg0->mField21C = 1;
+}
+

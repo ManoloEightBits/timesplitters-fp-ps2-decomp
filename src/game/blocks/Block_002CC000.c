@@ -41,3 +41,16 @@ void func_002CE0A0(s32 arg0, s32 arg1)
 void func_002CF5F8()
 {
 }
+
+/* Synthesized from m2c (0x002CF2D8) */
+typedef struct UnkObj2CF2D8
+{
+    char pad00[0x2];
+    u16 mField02; /* 0x02 */
+} UnkObj2CF2D8;
+
+u16 func_002CF2D8(UnkObj2CF2D8 *arg0)
+{
+    return arg0->mField02;
+}
+

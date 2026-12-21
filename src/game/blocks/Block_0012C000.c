@@ -45,3 +45,59 @@ void *func_0012F768()
 {
     return ((data_00622148 + data_0062214C) << 6) + &data_0079EF20;
 }
+
+/* Synthesized from m2c (0x0012CEE8) */
+typedef struct UnkObj12CEE8
+{
+    char pad00[0x104];
+    f32 mField104; /* 0x104 */
+} UnkObj12CEE8;
+
+s32 func_0012CEE8(UnkObj12CEE8 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 1;
+    if (arg0->mField104 != 0.0f)
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x0012CF78) */
+typedef struct UnkObj12CF78
+{
+    char pad00[0x104];
+    s32 mField104; /* 0x104 */
+} UnkObj12CF78;
+
+void func_0012CF78(UnkObj12CF78 *arg0)
+{
+    arg0->mField104 = 0;
+}
+
+/* Synthesized from m2c (0x0012CF98) */
+typedef struct UnkObj12CF98
+{
+    char pad00[0x104];
+    f32 mField104; /* 0x104 */
+} UnkObj12CF98;
+
+void func_0012CF98(UnkObj12CF98 *arg0, f32 fparg0)
+{
+    arg0->mField104 = fparg0;
+}
+
+/* Synthesized from m2c (0x0012CFF0) */
+typedef struct UnkObj12CFF0
+{
+    char pad00[0x104];
+    f32 mField104; /* 0x104 */
+} UnkObj12CFF0;
+
+void func_0012CFF0(UnkObj12CFF0 *arg0, f32 fparg0)
+{
+    arg0->mField104 = fparg0;
+}
+

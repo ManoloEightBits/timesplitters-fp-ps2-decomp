@@ -24,3 +24,31 @@ void func_002055D0()
 void func_002055F0()
 {
 }
+
+/* Synthesized from m2c (0x002041B0) */
+typedef struct UnkObj2041B0
+{
+    char pad00[0x38];
+    f32 mField38; /* 0x38 */
+} UnkObj2041B0;
+
+void func_002041B0(UnkObj2041B0 *arg0, f32 fparg0)
+{
+    if (arg0 != ((void *)0))
+    {
+        arg0->mField38 = fparg0;
+    }
+}
+
+/* Synthesized from m2c (0x002058C8) */
+typedef struct UnkObj2058C8
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj2058C8;
+
+void func_002058C8(UnkObj2058C8 *arg0, s32 arg1)
+{
+    arg0->mField1C = arg1;
+}
+

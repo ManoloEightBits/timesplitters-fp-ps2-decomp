@@ -26,3 +26,24 @@ void func_004AD9B0()
 {
     func_004AD870();
 }
+
+/* Synthesized from m2c (0x004AC0F8) */
+typedef struct UnkObj4AC0F8
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj4AC0F8;
+
+s32 func_004AC0F8(UnkObj4AC0F8 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (arg0->mField04 == 8)
+    {
+        var_v0 = arg0->mField08 == 0x13;
+    }
+    return var_v0;
+}
+

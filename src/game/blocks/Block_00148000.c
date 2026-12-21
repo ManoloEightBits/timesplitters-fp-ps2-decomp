@@ -36,3 +36,18 @@ void func_0014A2A8(s32 arg0, s32 arg1)
     data_0063BF58 = arg0;
     data_0063BF5C = arg1;
 }
+
+/* Synthesized from m2c (0x0014BF08) */
+typedef struct UnkObj14BF08
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0xF0];
+    s32 mFieldF4; /* 0xF4 */
+} UnkObj14BF08;
+
+void func_0014BF08(UnkObj14BF08 *arg0, s32 arg1)
+{
+    arg0->mFieldF4 = arg1;
+    arg0->mField00 = 0;
+}
+

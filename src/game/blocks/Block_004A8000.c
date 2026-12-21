@@ -150,3 +150,40 @@ void func_004AB3F0(s32 arg0)
     data_006D11F8 = 0;
     data_006D1200 = 0;
 }
+
+/* Synthesized from m2c (0x004A9D58) */
+typedef struct UnkObj4A9D58
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+} UnkObj4A9D58;
+
+s32 func_004A9D58(UnkObj4A9D58 *arg0)
+{
+    return arg0->mField34 == 5;
+}
+
+/* Synthesized from m2c (0x004AA848) */
+typedef struct UnkObj4AA848
+{
+    char pad00[0xA8];
+    s32 mFieldA8; /* 0xA8 */
+} UnkObj4AA848;
+
+s32 func_004AA848(UnkObj4AA848 *arg0)
+{
+    return arg0->mFieldA8 == 1;
+}
+
+/* Synthesized from m2c (0x004AA948) */
+typedef struct UnkObj4AA948
+{
+    char pad00[0x4];
+    u8 mField04; /* 0x04 */
+} UnkObj4AA948;
+
+s32 func_004AA948(UnkObj4AA948 *arg0, s32 arg1)
+{
+    return arg0->mField04 == arg1;
+}
+

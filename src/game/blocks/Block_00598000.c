@@ -186,3 +186,107 @@ s32 func_0059BE58(s32 *arg0)
     return *arg0;
 }
 
+/* Synthesized from m2c (0x00598700) */
+typedef struct UnkObj598700
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+} UnkObj598700;
+
+s32 func_00598700(UnkObj598700 *arg0)
+{
+    return arg0->mField24 != 0;
+}
+
+/* Synthesized from m2c (0x00599078) */
+typedef struct UnkObj599078
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj599078;
+
+void func_00599078(UnkObj599078 *arg0, s32 arg1, s32 arg2)
+{
+    arg0->mField00 = arg1;
+    arg0->mField04 = arg2;
+    arg0->mField08 = 0;
+}
+
+/* Synthesized from m2c (0x00599088) */
+typedef struct UnkObj599088
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj599088;
+
+void func_00599088(UnkObj599088 *arg0, s32 arg1, s32 arg2)
+{
+    arg0->mField00 = arg1;
+    arg0->mField04 = arg2;
+    arg0->mField08 = 0;
+}
+
+/* Synthesized from m2c (0x0059B0D8) */
+typedef struct UnkObj59B0D8
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj59B0D8;
+
+s32 func_0059B0D8(UnkObj59B0D8 *arg0, s32 arg1)
+{
+    if (arg1 >= 0x76C)
+    {
+        arg0->mField08 = arg1;
+        return 0;
+    }
+    return -3;
+}
+
+/* Synthesized from m2c (0x0059B9B0) */
+typedef struct UnkObj59B9B0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj59B9B0;
+
+void func_0059B9B0(UnkObj59B9B0 *arg0, s32 arg1)
+{
+    s32 temp_t2;
+
+    temp_t2 = arg0->mField04;
+    arg0->mField04 = (s32) (temp_t2 + ((-(temp_t2 & 3) & 3) + arg1));
+}
+
+/* Synthesized from m2c (0x0059BE28) */
+typedef struct UnkObj59BE28
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj59BE28;
+
+void func_0059BE28(UnkObj59BE28 *arg0, s32 arg1, s32 arg2)
+{
+    arg0->mField00 = arg1;
+    arg0->mField08 = arg2;
+    arg0->mField04 = 0;
+}
+
+/* Synthesized from m2c (0x0059BE38) */
+typedef struct UnkObj59BE38
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj59BE38;
+
+void func_0059BE38(UnkObj59BE38 *arg0, s32 arg1, s32 arg2)
+{
+    arg0->mField00 = arg1;
+    arg0->mField08 = arg2;
+    arg0->mField04 = 0;
+}
+

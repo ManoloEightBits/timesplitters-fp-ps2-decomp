@@ -26,3 +26,22 @@ void func_001C0808(s32 arg0, s32 arg1)
 {
     func_001C0840(data_006538D4, arg0, arg1);
 }
+
+/* Synthesized from m2c (0x001C34D8) */
+typedef struct UnkObj1C34D8
+{
+    char pad00[0x3A4];
+    f32 mField3A4; /* 0x3A4 */
+    f32 mField3A8; /* 0x3A8 */
+    f32 mField3AC; /* 0x3AC */
+    f32 mField3B0; /* 0x3B0 */
+} UnkObj1C34D8;
+
+void func_001C34D8(UnkObj1C34D8 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+{
+    arg0->mField3A4 = fparg0;
+    arg0->mField3A8 = fparg1;
+    arg0->mField3AC = fparg2;
+    arg0->mField3B0 = fparg3;
+}
+

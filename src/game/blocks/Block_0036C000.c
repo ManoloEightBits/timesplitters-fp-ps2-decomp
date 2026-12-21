@@ -91,3 +91,21 @@ void func_0036FDB0()
     func_00111F70(0x35);
     func_00111F70(8);
 }
+
+/* Synthesized from m2c (0x0036D1F8) */
+typedef struct UnkObj36D1F8
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x68];
+    u16 mField94; /* 0x94 */
+} UnkObj36D1F8;
+
+void func_0036D1F8(UnkObj36D1F8 *arg0)
+{
+    if ((u32) (arg0->mField94 - 0x105) < 2U)
+    {
+        arg0->mField28 = (s32) ((arg0->mField28 & 0xFFFF3FFF) | 0x4000);
+    }
+}
+

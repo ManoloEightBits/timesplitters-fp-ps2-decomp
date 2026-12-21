@@ -9,3 +9,31 @@
 void func_001E6088()
 {
 }
+
+/* Synthesized from m2c (0x001E5ED8) */
+typedef struct UnkObj1E5ED8
+{
+    char pad00[0x1B0];
+    s32 mField1B0; /* 0x1B0 */
+} UnkObj1E5ED8;
+
+void func_001E5ED8(UnkObj1E5ED8 *arg0)
+{
+    arg0->mField1B0 = 0;
+}
+
+/* Synthesized from m2c (0x001E6758) */
+typedef struct UnkObj1E6758
+{
+    char pad00[0xA0];
+    f32 mFieldA0; /* 0xA0 */
+} UnkObj1E6758;
+
+void func_001E6758(UnkObj1E6758 *arg0, f32 fparg0)
+{
+    if (arg0 != ((void *)0))
+    {
+        arg0->mFieldA0 = fparg0;
+    }
+}
+

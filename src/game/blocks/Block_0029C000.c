@@ -17,3 +17,16 @@ s32 func_0029C980(s32 arg0)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x0029E920) */
+typedef struct UnkObj29E920
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj29E920;
+
+s32 func_0029E920(UnkObj29E920 *arg0, s32 arg1)
+{
+    return arg0->mField7C + (arg1 * 0x34) + 0x78;
+}
+

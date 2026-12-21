@@ -75,3 +75,25 @@ void func_004FF770()
         data_0083648C = 0;
     }
 }
+
+/* Synthesized from m2c (0x004FF8B8) */
+typedef struct UnkObj4FF8B8
+{
+    char pad00[0x150];
+    s32 mField150; /* 0x150 */
+    char pad154[0xDC];
+    s32 mField230; /* 0x230 */
+} UnkObj4FF8B8;
+
+s32 func_004FF8B8(UnkObj4FF8B8 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 1;
+    if ((arg0 != ((void *)0)) && (arg0->mField150 == 0))
+    {
+        var_v0 = arg0->mField230 != 0;
+    }
+    return var_v0;
+}
+

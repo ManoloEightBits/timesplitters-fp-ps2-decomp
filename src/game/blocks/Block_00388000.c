@@ -62,3 +62,47 @@ void func_0038B2A8()
 void func_0038BD10()
 {
 }
+
+/* Synthesized from m2c (0x003889C0) */
+typedef struct UnkObj3889C0
+{
+    char pad00[0x4];
+    s16 mField04; /* 0x04 */
+} UnkObj3889C0;
+
+void func_003889C0(UnkObj3889C0 *arg0)
+{
+    arg0->mField04 = 1;
+}
+
+/* Synthesized from m2c (0x00389528) */
+typedef struct UnkObj389528
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+} UnkObj389528;
+
+s32 func_00389528(UnkObj389528 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (arg0 != ((void *)0))
+    {
+        var_v0 = arg0->mField34 != 0;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x0038A578) */
+typedef struct UnkObj38A578
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj38A578;
+
+void func_0038A578(UnkObj38A578 *arg0)
+{
+    arg0->mField1C = 1;
+}
+

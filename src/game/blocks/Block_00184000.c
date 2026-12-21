@@ -98,3 +98,45 @@ void func_00186150(s32 arg0)
     }
 }
 
+/* Synthesized from m2c (0x00185A60) */
+typedef struct UnkObj185A60
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj185A60;
+
+s32 func_00185A60(UnkObj185A60 *arg0)
+{
+    s32 temp_t1;
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (arg0 != ((void *)0))
+    {
+        temp_t1 = arg0->mField04;
+        if (temp_t1 & 1)
+        {
+            if (temp_t1 & 0x800)
+            {
+                if (arg0->mField00 >= 0x2329)
+                {
+                    goto block_4;
+                }
+            }
+            else if (temp_t1 & 0x400000)
+            {
+                if (arg0->mField00 == -2)
+                {
+block_4:
+                    var_v0 = 1;
+                }
+            }
+            else
+            {
+                var_v0 = (u32) (arg0->mField00 - 0x3E9) < 0x1F40U;
+            }
+        }
+    }
+    return var_v0;
+}
+

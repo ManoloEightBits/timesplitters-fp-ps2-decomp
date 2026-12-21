@@ -283,3 +283,16 @@ void func_004CE368()
 void func_004CFA58()
 {
 }
+
+/* Synthesized from m2c (0x004CE228) */
+typedef struct UnkObj4CE228
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4CE228;
+
+s32 func_004CE228(UnkObj4CE228 *arg0)
+{
+    return arg0->mField04 == 8;
+}
+

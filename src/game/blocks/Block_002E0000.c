@@ -61,3 +61,18 @@ void func_002E3220()
 {
     func_0057A7C8();
 }
+
+/* Synthesized from m2c (0x002E2C20) */
+typedef struct UnkObj2E2C20
+{
+    char pad00[0x48];
+    s32 mField48; /* 0x48 */
+    char pad4C[0x8];
+    s32 mField54; /* 0x54 */
+} UnkObj2E2C20;
+
+s32 func_002E2C20(UnkObj2E2C20 *arg0)
+{
+    return arg0->mField54 >= arg0->mField48;
+}
+

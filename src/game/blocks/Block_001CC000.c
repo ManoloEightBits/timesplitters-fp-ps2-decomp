@@ -16,3 +16,25 @@ void func_001CEA38()
 {
     data_00653AB0 = 0;
 }
+
+/* Synthesized from m2c (0x001CEA60) */
+typedef struct UnkObj1CEA60
+{
+    char pad00[0x118];
+    s32 mField118; /* 0x118 */
+} UnkObj1CEA60;
+
+s32 func_001CEA60(UnkObj1CEA60 *arg0)
+{
+    s32 temp_t2;
+    s32 var_v0;
+
+    temp_t2 = arg0->mField118;
+    var_v0 = 0;
+    if ((temp_t2 == 0x10) || (temp_t2 == 0x40000))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}
+

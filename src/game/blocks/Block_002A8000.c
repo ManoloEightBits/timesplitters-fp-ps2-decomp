@@ -21,3 +21,16 @@ void func_002AAAB0()
     data_00814754 = func_001079D8(0x170, 1);
     func_002AAB28();
 }
+
+/* Synthesized from m2c (0x002A83B0) */
+typedef struct UnkObj2A83B0
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj2A83B0;
+
+s32 func_002A83B0(UnkObj2A83B0 *arg0)
+{
+    return arg0->mField7C + 0x570;
+}
+

@@ -54,3 +54,42 @@ void func_00133F78()
 {
     func_00133FA0();
 }
+
+/* Synthesized from m2c (0x00130CB0) */
+typedef struct UnkObj130CB0
+{
+    char pad00[0x194];
+    f32 mField194; /* 0x194 */
+} UnkObj130CB0;
+
+s32 func_00130CB0(UnkObj130CB0 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 1;
+    if (arg0->mField194 == 0.0f)
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x00130E78) */
+typedef struct UnkObj130E78
+{
+    char pad00[0x8];
+    f32 mField08; /* 0x08 */
+} UnkObj130E78;
+
+f32 func_00130E78(UnkObj130E78 *arg0)
+{
+    f32 var_f0;
+
+    var_f0 = 0.0f;
+    if (arg0 != ((void *)0))
+    {
+        var_f0 = arg0->mField08;
+    }
+    return var_f0;
+}
+

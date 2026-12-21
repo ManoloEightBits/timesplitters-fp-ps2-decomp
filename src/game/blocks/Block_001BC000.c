@@ -24,3 +24,16 @@ s32 func_001BF778()
 {
     return data_00653A7C;
 }
+
+/* Synthesized from m2c (0x001BF7A0) */
+typedef struct UnkObj1BF7A0
+{
+    char pad00[0x218];
+    s32 mField218; /* 0x218 */
+} UnkObj1BF7A0;
+
+s32 func_001BF7A0(UnkObj1BF7A0 *arg0)
+{
+    return arg0->mField218;
+}
+

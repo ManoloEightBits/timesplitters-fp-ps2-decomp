@@ -87,3 +87,36 @@ void func_0051B918()
 {
     data_00837D20 = 0;
 }
+
+/* Synthesized from m2c (0x00518170) */
+typedef struct UnkObj518170
+{
+    char pad00[0x88];
+    s32 mField88; /* 0x88 */
+} UnkObj518170;
+
+s32 func_00518170(UnkObj518170 *arg0, s32 arg1)
+{
+    s32 var_v0;
+
+    if ((arg1 == 0) || (var_v0 = 1, (arg1 == 4)))
+    {
+        var_v0 = arg0->mField88 >= 2;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x005197C0) */
+typedef struct UnkObj5197C0
+{
+    char pad00[0x58];
+    s32 mField58; /* 0x58 */
+    s32 mField5C; /* 0x5C */
+} UnkObj5197C0;
+
+void func_005197C0(UnkObj5197C0 *arg0)
+{
+    arg0->mField5C = 0;
+    arg0->mField58 = (s32) (arg0->mField58 + 0xC);
+}
+

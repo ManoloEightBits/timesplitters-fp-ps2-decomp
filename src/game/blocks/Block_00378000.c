@@ -22,3 +22,24 @@ s32 func_003788B0()
 {
     return *data_0069C7D4;
 }
+
+/* Synthesized from m2c (0x0037B060) */
+typedef struct UnkObj37B060
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj37B060;
+
+s32 func_0037B060(UnkObj37B060 *arg0)
+{
+    s32 temp_t2;
+    s32 var_v0;
+
+    temp_t2 = arg0->mField20;
+    if ((temp_t2 == 2) || (var_v0 = 0, (temp_t2 == 4)))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}
+

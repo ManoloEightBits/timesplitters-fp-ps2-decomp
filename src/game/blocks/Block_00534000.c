@@ -56,3 +56,16 @@ void func_005348D0()
     func_00470FC8();
     func_005361B0();
 }
+
+/* Synthesized from m2c (0x00534840) */
+typedef struct UnkObj534840
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj534840;
+
+void func_00534840(UnkObj534840 *arg0)
+{
+    arg0->mField40 = (s32) (arg0->mField40 | 0x40000000);
+}
+

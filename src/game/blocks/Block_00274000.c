@@ -175,3 +175,20 @@ void func_00277F80(s32 arg0)
         data_006693F4 = data_006693F8;
     }
 }
+
+/* Synthesized from m2c (0x00275A10) */
+typedef struct UnkObj275A10
+{
+    char pad00[0x30];
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+    f32 mField38; /* 0x38 */
+} UnkObj275A10;
+
+void func_00275A10(UnkObj275A10 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    arg0->mField30 = fparg0;
+    arg0->mField34 = fparg1;
+    arg0->mField38 = fparg2;
+}
+

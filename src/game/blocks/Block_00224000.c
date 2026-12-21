@@ -31,3 +31,37 @@ void *func_00227FF8()
 {
     return &data_00660F38;
 }
+
+/* Synthesized from m2c (0x00224EF0) */
+typedef struct UnkObj224EF0
+{
+    char pad00[0xA0];
+    f32 mFieldA0; /* 0xA0 */
+} UnkObj224EF0;
+
+void func_00224EF0(UnkObj224EF0 *arg0, f32 fparg0)
+{
+    arg0->mFieldA0 = fparg0;
+}
+
+/* Synthesized from m2c (0x00225288) */
+typedef struct UnkObj225288
+{
+    char pad00[0x94];
+    u16 mField94; /* 0x94 */
+    char pad96[0x1E];
+    f32 mFieldB4; /* 0xB4 */
+} UnkObj225288;
+
+s32 func_00225288(UnkObj225288 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if ((arg0->mFieldB4 > 0.0f) || (arg0->mField94 & 6))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}
+

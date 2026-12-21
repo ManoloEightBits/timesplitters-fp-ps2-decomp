@@ -10,3 +10,33 @@ s32 func_00273DD8(s32 arg0)
 {
     return ((arg0 >> 4) * 0xA) + (arg0 & 0xF);
 }
+
+/* Synthesized from m2c (0x00270D90) */
+typedef struct UnkObj270D90
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x14];
+    s32 mField18; /* 0x18 */
+} UnkObj270D90;
+
+void func_00270D90(UnkObj270D90 *arg0)
+{
+    arg0->mField18 = 0;
+    arg0->mField00 = -1;
+}
+
+/* Synthesized from m2c (0x00270E58) */
+typedef struct UnkObj270E58
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x8];
+    s32 mField18; /* 0x18 */
+} UnkObj270E58;
+
+void func_00270E58(UnkObj270E58 *arg0, s32 arg1)
+{
+    arg0->mField0C = arg1;
+    arg0->mField18 = -1;
+}
+

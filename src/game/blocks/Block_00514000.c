@@ -67,3 +67,16 @@ void func_00517E50()
 void func_00517F50()
 {
 }
+
+/* Synthesized from m2c (0x00517840) */
+typedef struct UnkObj517840
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj517840;
+
+void func_00517840(UnkObj517840 *arg0, s32 arg1)
+{
+    arg0->mField2C = arg1;
+}
+

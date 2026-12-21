@@ -83,3 +83,16 @@ void *func_0049F640()
 {
     return &data_006C5770;
 }
+
+/* Synthesized from m2c (0x0049EB10) */
+typedef struct UnkObj49EB10
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj49EB10;
+
+s32 func_0049EB10(UnkObj49EB10 *arg0)
+{
+    return arg0->mField04 == 0;
+}
+

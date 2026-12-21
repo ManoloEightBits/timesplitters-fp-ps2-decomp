@@ -54,3 +54,16 @@ void func_004DBF60()
     data_006D6AC0 = 0;
     data_006D6AB4 = 0;
 }
+
+/* Synthesized from m2c (0x004D9D30) */
+typedef struct UnkObj4D9D30
+{
+    char pad00[0x94];
+    u16 mField94; /* 0x94 */
+} UnkObj4D9D30;
+
+s32 func_004D9D30(UnkObj4D9D30 *arg0)
+{
+    return (u32) (arg0->mField94 - 0x89C) < 0xCU;
+}
+

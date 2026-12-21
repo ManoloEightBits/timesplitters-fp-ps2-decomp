@@ -109,3 +109,29 @@ void func_0027F520()
     data_0066B924 = 0;
     func_005D7F08(&data_0066BF80, 0, 0x80);
 }
+
+/* Synthesized from m2c (0x0027C268) */
+typedef struct UnkObj27C268
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj27C268;
+
+s32 func_0027C268(UnkObj27C268 *arg0)
+{
+    return arg0->mField0C - arg0->mField08;
+}
+
+/* Synthesized from m2c (0x0027C290) */
+typedef struct UnkObj27C290
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj27C290;
+
+s32 func_0027C290(UnkObj27C290 *arg0)
+{
+    return arg0->mField0C;
+}
+

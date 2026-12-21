@@ -14,3 +14,37 @@ s32 func_00461280()
 void func_00462108()
 {
 }
+
+/* Synthesized from m2c (0x00462870) */
+typedef struct UnkObj462870
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj462870;
+
+void func_00462870(UnkObj462870 *arg0, s32 arg1, s32 arg2)
+{
+    arg0->mField00 = (f32) arg1;
+    arg0->mField04 = (f32) arg2;
+}
+
+/* Synthesized from m2c (0x004628A8) */
+typedef struct UnkObj4628A8
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj4628A8;
+
+void func_004628A8(UnkObj4628A8 *arg0, s32 arg1, s32 arg2)
+{
+    arg0->mField08 = 0;
+    if (arg1 != 0)
+    {
+        arg0->mField08 = 1;
+    }
+    if (arg2 != 0)
+    {
+        arg0->mField08 = (s32) (arg0->mField08 | 2);
+    }
+}
+

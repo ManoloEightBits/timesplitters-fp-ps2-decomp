@@ -20,3 +20,28 @@ void func_0034BBB8()
 void func_0034BDF8()
 {
 }
+
+/* Synthesized from m2c (0x0034BE18) */
+typedef struct UnkObj34BE18
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+} UnkObj34BE18;
+
+s32 func_0034BE18(UnkObj34BE18 *arg0)
+{
+    return arg0->mField34 != 0x29;
+}
+
+/* Synthesized from m2c (0x0034BE40) */
+typedef struct UnkObj34BE40
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+} UnkObj34BE40;
+
+s32 func_0034BE40(UnkObj34BE40 *arg0)
+{
+    return arg0->mField34 != 0x29;
+}
+

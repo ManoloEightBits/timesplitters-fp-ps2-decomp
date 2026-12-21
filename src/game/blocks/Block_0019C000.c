@@ -22,3 +22,18 @@ void func_0019EA90()
         func_0019EA60();
     }
 }
+
+/* Synthesized from m2c (0x0019FAC8) */
+typedef struct UnkObj19FAC8
+{
+    char pad00[0x1C0];
+    f32 mField1C0; /* 0x1C0 */
+    f32 mField1C4; /* 0x1C4 */
+    f32 mField1C8; /* 0x1C8 */
+} UnkObj19FAC8;
+
+f32 func_0019FAC8(UnkObj19FAC8 *arg0)
+{
+    return 2.0f * (2.0f * (2.0f * (arg0->mField1C0 * arg0->mField1C4 * arg0->mField1C8)));
+}
+

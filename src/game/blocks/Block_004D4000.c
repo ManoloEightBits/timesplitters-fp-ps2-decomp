@@ -216,3 +216,57 @@ void func_004D7380()
 {
     func_004D6E10(0x1F);
 }
+
+/* Synthesized from m2c (0x004D41D0) */
+typedef struct UnkObj4D41D0
+{
+    char pad00[0x4];
+    u8 mField04; /* 0x04 */
+    char pad05[0x4B];
+    s32 mField50; /* 0x50 */
+    char pad54[0x34];
+    s32 mField88; /* 0x88 */
+} UnkObj4D41D0;
+
+s32 func_004D41D0(UnkObj4D41D0 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if ((arg0->mField50 != 0) && (arg0->mField88 != 0))
+    {
+        var_v0 = arg0->mField04 == 1;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x004D61B8) */
+typedef struct UnkObj4D61B8
+{
+    char pad00[0xE];
+    s16 mField0E; /* 0x0E */
+} UnkObj4D61B8;
+
+s32 func_004D61B8(UnkObj4D61B8 *arg0)
+{
+    s16 temp_t2;
+    s32 var_v0;
+
+    temp_t2 = arg0->mField0E;
+    var_v0 = -1;
+    switch (temp_t2)                                /* irregular */
+    {
+    case 5:
+block_3:
+        var_v0 = 0x80;
+        break;
+    case 7:
+        goto block_3;
+    case 6:
+    case 8:
+        var_v0 = 0x100;
+        break;
+    }
+    return var_v0;
+}
+
