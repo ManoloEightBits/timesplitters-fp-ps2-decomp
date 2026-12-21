@@ -33,3 +33,18 @@ void func_004EFCB8()
 {
     func_004EFC38();
 }
+
+void func_004EDF18(s16);
+
+/* Synthesized from m2c (0x004EDEF0) */
+typedef struct UnkObj4EDEF0
+{
+    char pad00[0x48];
+    s16 mField48; /* 0x48 */
+} UnkObj4EDEF0;
+
+void func_004EDEF0(UnkObj4EDEF0 *arg0)
+{
+    func_004EDF18(arg0->mField48);
+}
+

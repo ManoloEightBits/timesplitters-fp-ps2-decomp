@@ -40,3 +40,28 @@ s32 func_005E0300(s32 arg0)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x005E0098) */
+typedef struct UnkObj5E0098
+{
+    char pad00[0x4C];
+    s32 mField4C; /* 0x4C */
+} UnkObj5E0098;
+typedef struct UnkObj5E0098_arg1
+{
+    void *mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj5E0098_arg1;
+
+void func_005E0098(UnkObj5E0098 *arg0, UnkObj5E0098_arg1 *arg1)
+{
+    void **temp_t3;
+
+    if (arg1 != ((void *)0))
+    {
+        temp_t3 = (arg1->mField04 * 4) + arg0->mField4C;
+        arg1->mField00 = (void *) *temp_t3;
+        *temp_t3 = arg1;
+    }
+}
+

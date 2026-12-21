@@ -24,3 +24,22 @@ s32 func_001A7938()
 {
     return 1;
 }
+
+/* Synthesized from m2c (0x001A74E8) */
+typedef struct UnkObj1A74E8
+{
+    char pad00[0x32];
+    s8 mField32; /* 0x32 */
+    char pad33[0x8D];
+    s32 mFieldC0; /* 0xC0 */
+    char padC4[0x4];
+    s32 mFieldC8; /* 0xC8 */
+} UnkObj1A74E8;
+
+void func_001A74E8(UnkObj1A74E8 *arg0)
+{
+    arg0->mFieldC8 = 0;
+    arg0->mField32 = 1;
+    arg0->mFieldC0 = 0;
+}
+

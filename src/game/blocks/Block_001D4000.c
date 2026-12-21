@@ -18,3 +18,21 @@ void func_001D63B8()
     func_00111F70(0x5F8);
     func_00111F70(0x5F9);
 }
+
+void func_00580458(s32, s32, s32);
+void func_00275780(s32, f32, f32, f32, f32);
+
+/* Synthesized from m2c (0x001D6958) */
+typedef struct UnkObj1D6958
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj1D6958;
+
+void func_001D6958(UnkObj1D6958 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0)
+{
+    func_00275780(arg3, arg0->mField00, arg0->mField04, arg0->mField08, fparg0);
+    func_00580458(arg3, arg3, arg1);
+}
+

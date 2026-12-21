@@ -57,3 +57,15 @@ void func_003D6628()
 {
 }
 
+/* Synthesized from m2c (0x003D4F60) */
+typedef struct UnkObj3D4F60_arg1
+{
+    char pad00[0x684];
+    s32 mField684; /* 0x684 */
+} UnkObj3D4F60_arg1;
+
+s32 func_003D4F60(s32 arg0, UnkObj3D4F60_arg1 *arg1)
+{
+    return arg1->mField684;
+}
+

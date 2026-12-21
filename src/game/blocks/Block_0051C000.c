@@ -125,3 +125,25 @@ void func_0051F470(s32 arg0, s32 arg1)
     func_00517860(&data_006EE708, arg0, arg1);
     func_00517860(&data_006EE738, arg0, arg1);
 }
+
+void func_00517418(void *, s32, s32);
+void func_001A6A40(s32, s32);
+void func_001A6BA0(s32, s32);
+s32 func_001A6ED8(s32);
+void func_0028D140(s32, s32, s32);
+void func_00518B18(void *, s32);
+extern s32 data_006EDB08;
+extern s32 data_006EDE40;
+extern s32 data_00837E20;
+void func_0051D330(s32 arg0)
+{
+    if (data_00837E20 == 0)
+    {
+        func_001A6A40(func_001A6ED8(0x30303031), 2);
+        func_001A6BA0(func_001A6ED8(0x30303031), 1);
+        func_00518B18(&data_006EDB08, arg0);
+        func_0028D140(0x105A, 0x100, 0);
+        data_00837E20 = 1;
+    }
+    func_00517418(&data_006EDE40, 1, 0);
+}

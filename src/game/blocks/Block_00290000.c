@@ -26,3 +26,25 @@ s32 func_00291040()
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x002910C8) */
+typedef struct UnkObj2910C8_arg1
+{
+    char pad00[0x34];
+    void *mField34; /* 0x34 */
+} UnkObj2910C8_arg1;
+
+void func_002910C8(void **arg0, UnkObj2910C8_arg1 *arg1)
+{
+    arg1->mField34 = (void *) *arg0;
+    *arg0 = arg1;
+}
+
+extern s32 data_0066D5C0;
+extern s32 data_00814568;
+extern s32 data_0081456C;
+void func_00291090()
+{
+    data_0066D5C0 = 0x1F4;
+    data_0081456C = data_00814568;
+}

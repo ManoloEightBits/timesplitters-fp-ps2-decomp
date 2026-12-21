@@ -67,3 +67,19 @@ s32 func_004D9D30(UnkObj4D9D30 *arg0)
     return (u32) (arg0->mField94 - 0x89C) < 0xCU;
 }
 
+void func_00295648(s32, s32);
+void func_00295688(s32, s32);
+
+/* Synthesized from m2c (0x004D9448) */
+typedef struct UnkObj4D9448
+{
+    char pad00[0x80];
+    s32 mField80; /* 0x80 */
+} UnkObj4D9448;
+
+void func_004D9448(UnkObj4D9448 *arg0)
+{
+    func_00295688(arg0->mField80, 0x800100);
+    func_00295648(arg0->mField80, 0x40400000);
+}
+

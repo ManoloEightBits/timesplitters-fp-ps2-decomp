@@ -131,3 +131,21 @@ void func_005CB5C0()
 {
     func_005CD230();
 }
+
+/* Synthesized from m2c (0x005C9638) */
+typedef struct UnkObj5C9638
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj5C9638;
+typedef struct UnkObj5C9638_arg1
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj5C9638_arg1;
+
+s32 func_005C9638(UnkObj5C9638 *arg0, UnkObj5C9638_arg1 *arg1)
+{
+    return arg0->mField04 == arg1->mField04;
+}
+

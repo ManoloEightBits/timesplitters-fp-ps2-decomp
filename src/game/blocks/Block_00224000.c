@@ -65,3 +65,21 @@ s32 func_00225288(UnkObj225288 *arg0)
     return var_v0;
 }
 
+void func_00223178();
+
+/* Synthesized from m2c (0x00224DC8) */
+typedef struct UnkObj224DC8
+{
+    char pad00[0x96];
+    s16 mField96; /* 0x96 */
+} UnkObj224DC8;
+
+void func_00224DC8(UnkObj224DC8 *arg0)
+{
+    if (arg0 != ((void *)0))
+    {
+        arg0->mField96 = -1;
+        func_00223178();
+    }
+}
+

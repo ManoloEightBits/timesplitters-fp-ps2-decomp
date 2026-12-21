@@ -90,3 +90,24 @@ void func_002371F8(UnkObj2371F8 *arg0, f32 fparg0, f32 fparg1)
     }
 }
 
+void func_00236BC0();
+
+/* Synthesized from m2c (0x00236C38) */
+typedef struct UnkObj236C38
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj236C38;
+
+void func_00236C38(UnkObj236C38 *arg0)
+{
+    s32 temp_t3;
+
+    func_00236BC0();
+    temp_t3 = arg0->mField04;
+    if (temp_t3 & 2)
+    {
+        arg0->mField04 = (s32) (temp_t3 | 0x20000);
+    }
+}
+

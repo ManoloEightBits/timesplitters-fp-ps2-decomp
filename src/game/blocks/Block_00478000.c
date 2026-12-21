@@ -52,3 +52,48 @@ s32 func_0047AD00(s32 arg0)
 {
     return (u32) (arg0 - 0x36) < 2U;
 }
+
+void func_004790A0(s32, s32);
+void func_004791C0(s32 arg0)
+{
+    func_004790A0(arg0, 0);
+}
+
+void func_004790A0(s32, s32);
+void func_004791E8(s32 arg0)
+{
+    func_004790A0(arg0, 1);
+}
+
+void func_004790A0(s32, s32);
+void func_00479210(s32 arg0)
+{
+    func_004790A0(arg0, 2);
+}
+
+void func_004790A0(s32, s32);
+void func_00479238(s32 arg0)
+{
+    func_004790A0(arg0, 3);
+}
+
+s32 *func_004799B8(s32, s32);
+extern s32 data_006C3EAC;
+s32 func_00479A30(s32 arg0)
+{
+    return *func_004799B8(arg0, data_006C3EAC);
+}
+
+s32 *func_004799B8(s32, s32);
+extern s32 data_006C3EAC;
+s32 func_00479A68(s32 arg0)
+{
+    return *func_004799B8(arg0, data_006C3EAC);
+}
+
+s32 *func_004799B8(s32, s32);
+extern s32 data_006C3EAC;
+s32 func_00479AA0(s32 arg0)
+{
+    return *func_004799B8(arg0, data_006C3EAC);
+}

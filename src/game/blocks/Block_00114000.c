@@ -122,3 +122,52 @@ void func_00116460(s32 arg0)
 {
     func_001079D8((arg0 + 0x17) & ~0xF);
 }
+
+/* Synthesized from m2c (0x00116A90) */
+typedef struct UnkObj116A90
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj116A90;
+typedef struct UnkObj116A90_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj116A90_arg1;
+typedef struct UnkObj116A90_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj116A90_arg2;
+
+s32 func_00116A90(UnkObj116A90 *arg0, UnkObj116A90_arg1 *arg1, UnkObj116A90_arg2 *arg2)
+{
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 temp_f1_3;
+    s32 var_v0;
+
+    temp_f1 = arg0->mField00;
+    var_v0 = 0;
+    if ((arg1->mField00 <= temp_f1) && (temp_f1 <= arg2->mField00))
+    {
+        temp_f1_2 = arg0->mField04;
+        if ((arg1->mField04 <= temp_f1_2) && (temp_f1_2 <= arg2->mField04))
+        {
+            temp_f1_3 = arg0->mField08;
+            if (arg1->mField08 <= temp_f1_3)
+            {
+                var_v0 = 1;
+                if (!(temp_f1_3 <= arg2->mField08))
+                {
+                    var_v0 = 0;
+                }
+            }
+        }
+    }
+    return var_v0;
+}
+

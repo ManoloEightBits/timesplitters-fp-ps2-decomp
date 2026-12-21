@@ -123,3 +123,15 @@ s32 func_0049E470(UnkObj49E470 *arg0)
     return var_v0;
 }
 
+void func_00159488(s32, s32, s32);
+s32 func_00104B28(s32);
+void func_00159508(s32, s32, s32, s32, s32);
+extern s32 data_006C3E5C;
+void func_0049DE78(s32 arg0)
+{
+    data_006C3E5C = 0x10;
+    func_00159508(arg0, 1, func_00104B28(0xA4D), 0, 0);
+    func_00159508(arg0, 0, func_00104B28(0xA4F), 2, 0);
+    func_00159488(arg0, 2, 1);
+    func_00159488(arg0, 3, 1);
+}

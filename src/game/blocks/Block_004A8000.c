@@ -187,3 +187,25 @@ s32 func_004AA948(UnkObj4AA948 *arg0, s32 arg1)
     return arg0->mField04 == arg1;
 }
 
+void func_001621D0(s32, s32, f32, f32, f32, f32);
+s32 func_0048FE58(s16);
+
+/* Synthesized from m2c (0x004A8660) */
+typedef struct UnkObj4A8660_arg1
+{
+    char pad00[0x16];
+    s16 mField16; /* 0x16 */
+} UnkObj4A8660_arg1;
+typedef struct UnkObj4A8660_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj4A8660_arg2;
+
+void func_004A8660(s32 arg0, UnkObj4A8660_arg1 *arg1, UnkObj4A8660_arg2 *arg2)
+{
+    func_001621D0(0x31, func_0048FE58(arg1->mField16), arg2->mField00, arg2->mField04, arg2->mField08, arg2->mField0C);
+}
+

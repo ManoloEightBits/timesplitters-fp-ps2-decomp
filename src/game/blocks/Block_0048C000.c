@@ -77,3 +77,34 @@ void func_0048FFD0(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
     temp_f15 = (f32) data_006C44E4;
     func_002D2B98(temp_f14 + ((fparg0 - data_006C44F0) * data_006C4508), temp_f15 + ((fparg1 - data_006C44F4) * data_006C450C), temp_f14 + ((fparg2 - data_006C44F0) * data_006C4508), temp_f15 + ((fparg3 - data_006C44F4) * data_006C450C));
 }
+
+/* Synthesized from m2c (0x0048E2F8) */
+typedef struct UnkObj48E2F8_arg2
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj48E2F8_arg2;
+
+void func_0048E2F8(f32 *arg0, f32 *arg1, UnkObj48E2F8_arg2 *arg2, s32 arg3, s32 arg4)
+{
+    f32 temp_f1;
+    f32 temp_f2;
+
+    temp_f2 = *arg0;
+    temp_f1 = *arg1;
+    if (arg3 != -1)
+    {
+        if (arg3 == 1)
+        {
+            *arg0 = (f32) (arg4 * (arg2->mField18 - 1)) - temp_f1;
+            *arg1 = temp_f2;
+        }
+    }
+    else
+    {
+        *arg0 = temp_f1;
+        *arg1 = (f32) (arg4 * (arg2->mField14 - 1)) - temp_f2;
+    }
+}
+

@@ -63,3 +63,49 @@ void *func_0010FCB8()
     func_005D9A18(&data_00781E30, "host0:pad/soundpaddata/level%d.s", data_00687670);
     return &data_00781E30;
 }
+
+/* Synthesized from m2c (0x0010FC78) */
+typedef struct UnkObj10FC78
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+} UnkObj10FC78;
+typedef struct UnkObj10FC78_arg1
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+} UnkObj10FC78_arg1;
+
+f32 func_0010FC78(UnkObj10FC78 *arg0, UnkObj10FC78_arg1 *arg1)
+{
+    f32 temp_f0;
+    f32 temp_f1;
+
+    temp_f1 = arg0->mField00 - arg1->mField00;
+    temp_f0 = arg0->mField08 - arg1->mField08;
+    return (temp_f1 * temp_f1) + (temp_f0 * temp_f0);
+}
+
+void func_00305BE8(s32, s32);
+s32 func_0010E0B0(s32);
+void func_002BE7E8();
+
+/* Synthesized from m2c (0x0010E238) */
+typedef struct UnkObj10E238
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj10E238;
+
+void func_0010E238(UnkObj10E238 *arg0, s32 arg1)
+{
+    func_002BE7E8();
+    if (func_0010E0B0(arg1) != 0)
+    {
+        func_00305BE8(arg0->mField10, arg0->mField0C);
+    }
+}
+

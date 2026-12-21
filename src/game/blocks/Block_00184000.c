@@ -140,3 +140,44 @@ block_4:
     return var_v0;
 }
 
+s32 func_00185D78(s32);
+s32 func_00185E20(s32);
+extern s32 data_0064A188;
+extern s32 data_0064A190;
+s32 func_00185EA0(s32 arg0)
+{
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_v0;
+
+    if ((u32) (arg0 - 0x3E9) < 0x1F40U)
+    {
+        temp_v0 = func_00185D78(arg0);
+        if (temp_v0 != -1)
+        {
+            var_v0 = data_0064A188 + (temp_v0 << 5);
+        }
+        else
+        {
+            goto block_4;
+        }
+    }
+    else
+    {
+        var_v0 = 0;
+        if (arg0 >= 0x2329)
+        {
+            temp_v0_2 = func_00185E20(arg0);
+            if (temp_v0_2 != -1)
+            {
+                var_v0 = data_0064A190 + (temp_v0_2 << 5) + 0xFFFC1800;
+            }
+            else
+            {
+block_4:
+                var_v0 = 0;
+            }
+        }
+    }
+    return var_v0;
+}

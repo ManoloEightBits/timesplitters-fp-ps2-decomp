@@ -17,3 +17,14 @@ void func_00322308(s32 arg0, s32 arg1)
     func_00290408(arg1, 0, 0);
 }
 
+void func_003E11A0(s32, s32);
+void func_003237F8(s32 arg0)
+{
+    func_003E11A0(arg0, 0x504C4E45);
+}
+
+void func_003E1178(s32, s32);
+void func_00323828(s32 arg0)
+{
+    func_003E1178(arg0, 0x504C4E53);
+}

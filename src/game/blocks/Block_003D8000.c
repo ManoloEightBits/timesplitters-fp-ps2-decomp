@@ -56,3 +56,18 @@ s32 func_003DB700()
     }
     return var_v0;
 }
+
+void func_0012F8F0(s32);
+
+/* Synthesized from m2c (0x003DA7D0) */
+typedef struct UnkObj3DA7D0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj3DA7D0;
+
+void func_003DA7D0(UnkObj3DA7D0 *arg0)
+{
+    func_0012F8F0(arg0->mField04);
+}
+

@@ -66,3 +66,9 @@ void func_00507EF8()
 {
     func_00509818();
 }
+
+void func_004FF148(s32, s32);
+void func_00506DE0(s32 arg0)
+{
+    func_004FF148(arg0, 2);
+}

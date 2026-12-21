@@ -424,3 +424,9 @@ void func_00303FE0()
 {
     func_00159008(data_006B3CD4, &data_006B3ED0);
 }
+
+void func_00157B60(s32, s32);
+void func_00303FB0(s32 arg0)
+{
+    func_00157B60(arg0, 0x12344321);
+}

@@ -20,3 +20,20 @@ void *func_001ACB18(s32 arg0)
 {
     return (arg0 * 0x54) + &data_0064F108;
 }
+
+void func_001AD410(s32, s32);
+s32 func_001ACB50(s32);
+
+/* Synthesized from m2c (0x001AD370) */
+typedef struct UnkObj1AD370
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+} UnkObj1AD370;
+
+void func_001AD370(UnkObj1AD370 *arg0)
+{
+    func_001AD410(func_001ACB50(arg0->mField40), arg0->mField44);
+}
+

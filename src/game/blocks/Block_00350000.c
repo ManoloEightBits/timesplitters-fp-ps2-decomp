@@ -31,3 +31,33 @@ void func_003531F0()
 {
     data_00828700 = -1;
 }
+
+void func_00352078();
+
+/* Synthesized from m2c (0x00352548) */
+typedef struct UnkObj352548
+{
+    char pad00[0x1A0];
+    s32 mField1A0; /* 0x1A0 */
+} UnkObj352548;
+
+void func_00352548(UnkObj352548 *arg0)
+{
+    if (arg0->mField1A0 > 0)
+    {
+        func_00352078();
+        arg0->mField1A0 = (s32) (arg0->mField1A0 - 1);
+    }
+}
+
+void func_00516848(s32, s32);
+void func_003504B8(s32 arg0)
+{
+    func_00516848(arg0, 0);
+}
+
+void func_00295AD8(s32, s32);
+void func_00351D00(s32 arg0)
+{
+    func_00295AD8(arg0, 0);
+}

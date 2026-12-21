@@ -56,3 +56,29 @@ void func_004CBD70()
 {
     func_004CBD18(data_0083117C);
 }
+
+/* Synthesized from m2c (0x004CB788) */
+typedef struct UnkObj4CB788_arg1
+{
+    char pad00[0x10];
+    void *mField10; /* 0x10 */
+} UnkObj4CB788_arg1;
+
+void *func_004CB788(void *arg0, UnkObj4CB788_arg1 *arg1)
+{
+    void *var_v0;
+
+    var_v0 = arg0;
+    if (arg1 != ((void *)0))
+    {
+        arg1->mField10 = arg0;
+        var_v0 = arg1;
+    }
+    return var_v0;
+}
+
+void func_005D7F08(s32, s32, s32);
+void func_004C96E8(s32 arg0)
+{
+    func_005D7F08(arg0, 0, 8);
+}

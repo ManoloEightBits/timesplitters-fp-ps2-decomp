@@ -8,7 +8,7 @@
 
 s32 func_00151B60(s32);                 // 0x00151B60
 s32 func_00159008(s32, void *);         // 0x00159008
-void func_00159190(s32, s32);           // 0x00159190
+void func_00159190();                  // 0x00159190
 void func_00304CD8(s32);                // 0x00304CD8
 s32 func_004F5500();                    // 0x004F5500
 void func_004FF148(s32, s32);           // 0x004FF148
@@ -164,3 +164,24 @@ void func_0053B278()
     data_006F0148 = 1;
     func_0056DA18(0, data_006F0154, data_006F0154 + 9, data_006F0150);
 }
+
+s32 func_00151330(void *, s32);
+s32 func_00456A10();
+s32 func_00456BD8();
+
+/* Synthesized from m2c (0x0053B148) */
+typedef struct UnkObj53B148
+{
+    char pad00[0x188];
+    s32 mField188; /* 0x188 */
+} UnkObj53B148;
+
+void func_0053B148(UnkObj53B148 *arg0)
+{
+    arg0->mField188 = func_00456BD8();
+    if (func_00456A10() == 0)
+    {
+        func_00159190(func_00151330(arg0, 1));
+    }
+}
+

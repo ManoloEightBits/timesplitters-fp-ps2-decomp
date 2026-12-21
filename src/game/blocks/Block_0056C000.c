@@ -198,3 +198,10 @@ void func_0056FB48()
 {
     func_0056FB08(1, 0xFFFF);
 }
+
+void func_005D7D54(s32, s32, s32);
+extern s32 data_0084FAD0;
+void func_0056F640(s32 arg0)
+{
+    func_005D7D54(arg0, data_0084FAD0, 0x8000);
+}

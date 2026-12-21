@@ -212,3 +212,25 @@ void func_00110B18(UnkObj110B18 *arg0)
     }
 }
 
+/* Synthesized from m2c (0x001135F8) */
+typedef struct UnkObj1135F8_arg1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj1135F8_arg1;
+
+s32 func_001135F8(s32 arg0, UnkObj1135F8_arg1 *arg1)
+{
+    s32 temp_a0;
+    s32 var_v0;
+
+    temp_a0 = arg0 - arg1->mField08;
+    var_v0 = -1;
+    if ((temp_a0 >= 0) && (temp_a0 < arg1->mField04))
+    {
+        var_v0 = *(s32 *)((temp_a0 * 4) + arg1->mField00);
+    }
+    return var_v0;
+}
+

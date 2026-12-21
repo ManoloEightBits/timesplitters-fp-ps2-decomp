@@ -111,3 +111,30 @@ s32 func_00151C38(UnkObj151C38 *arg0)
     return (u32) (arg0->mField1AC - 4) < 2U;
 }
 
+/* Synthesized from m2c (0x00150BB8) */
+typedef struct UnkObj150BB8_arg1
+{
+    char pad00[0xD0];
+    s32 mFieldD0; /* 0xD0 */
+    s32 mFieldD4; /* 0xD4 */
+} UnkObj150BB8_arg1;
+
+s32 func_00150BB8(s32 arg0, UnkObj150BB8_arg1 *arg1)
+{
+    s32 var_v0;
+
+    var_v0 = -1;
+    if (arg0 != 0)
+    {
+        if (arg0 == 1)
+        {
+            var_v0 = arg1->mFieldD4;
+        }
+    }
+    else
+    {
+        var_v0 = arg1->mFieldD0;
+    }
+    return var_v0;
+}
+

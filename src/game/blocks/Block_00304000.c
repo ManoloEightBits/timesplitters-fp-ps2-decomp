@@ -278,3 +278,15 @@ s32 func_003069C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     }
     return (func_00141FD0()->mStoryMask[arg3 * 3 + arg1] & (1 << arg0)) != 0;
 }
+
+void func_0055BE48(s32, s32);
+void func_00304598(s32 arg0)
+{
+    func_0055BE48(arg0, 0x89);
+}
+
+void func_00306A68(s32, s32);
+void func_00306998(s32 arg0)
+{
+    func_00306A68(arg0, 0);
+}

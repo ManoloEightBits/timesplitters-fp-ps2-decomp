@@ -76,3 +76,35 @@ void *func_001A8DC8(u32 arg0)
 void func_001A98A0()
 {
 }
+
+void func_00111F70(s32);
+void func_0018C410(s32);
+s32 func_001A98C0(s32, s32);
+void func_002E6258(s32);
+
+/* Synthesized from m2c (0x001A8A58) */
+typedef struct UnkObj1A8A58
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+} UnkObj1A8A58;
+
+void func_001A8A58(UnkObj1A8A58 *arg0)
+{
+    s32 temp_t2;
+
+    func_0018C410(arg0->mField0C);
+    temp_t2 = arg0->mField14;
+    if (temp_t2 != -1)
+    {
+        func_002E6258(temp_t2);
+    }
+    if (arg0->mField10 & 0x40)
+    {
+        func_00111F70(func_001A98C0(arg0->mField0C, 0));
+        func_00111F70(func_001A98C0(arg0->mField0C, 1));
+    }
+}
+

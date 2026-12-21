@@ -52,3 +52,29 @@ void func_002058C8(UnkObj2058C8 *arg0, s32 arg1)
     arg0->mField1C = arg1;
 }
 
+/* Synthesized from m2c (0x00204420) */
+typedef struct UnkObj204420
+{
+    char pad00[0x38];
+    f32 mField38; /* 0x38 */
+} UnkObj204420;
+typedef struct UnkObj204420_arg1
+{
+    char pad00[0x44];
+    s32 mField44; /* 0x44 */
+} UnkObj204420_arg1;
+
+s32 func_00204420(UnkObj204420 *arg0, UnkObj204420_arg1 *arg1, s32 arg2)
+{
+    s32 temp_t2;
+    s32 var_v0;
+
+    temp_t2 = arg1->mField44;
+    var_v0 = 0;
+    if ((temp_t2 & 0x10000) && (arg0->mField38 == 0.0f) && (!(temp_t2 & 0x80000) || (temp_t2 & arg2)))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}
+

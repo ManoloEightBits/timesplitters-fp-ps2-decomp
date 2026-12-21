@@ -48,3 +48,14 @@ s32 func_0055F720()
     return 0;
 }
 
+void func_00560F28(s32, s32);
+void func_0055FC48(s32 arg0)
+{
+    func_00560F28(arg0, 0);
+}
+
+void func_005610D0(s32, s32);
+void func_0055FC70(s32 arg0)
+{
+    func_005610D0(arg0, 0);
+}

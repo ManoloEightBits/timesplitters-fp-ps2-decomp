@@ -157,3 +157,26 @@ void func_00543BB0()
     func_00151740(0x22000);
 }
 
+void func_0055BE48(s32, s32);
+void func_00540228(s32 arg0)
+{
+    func_0055BE48(arg0, 0x6D);
+}
+
+void func_0055BE48(s32, s32);
+void func_00540310(s32 arg0)
+{
+    func_0055BE48(arg0, 0x78);
+}
+
+void func_0055BE48(s32, s32);
+void func_00541190(s32 arg0)
+{
+    func_0055BE48(arg0, 0x10);
+}
+
+void func_0055BE48(s32, s32);
+void func_00543E18(s32 arg0)
+{
+    func_0055BE48(arg0, 0x7B);
+}

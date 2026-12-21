@@ -120,3 +120,9 @@ void func_005197C0(UnkObj5197C0 *arg0)
     arg0->mField58 = (s32) (arg0->mField58 + 0xC);
 }
 
+void func_00516CC0(s32, void *, s32, s32, s32);
+extern s32 data_006ECB40;
+void func_00519A08(s32 arg0, s32 arg1)
+{
+    func_00516CC0(arg0, &data_006ECB40, 0, arg1, 1);
+}

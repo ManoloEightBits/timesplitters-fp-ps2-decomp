@@ -93,3 +93,8 @@ f32 func_00130E78(UnkObj130E78 *arg0)
     return var_f0;
 }
 
+s32 func_00135380(s32, s32, s32);
+u32 func_00130C58(s32 arg0)
+{
+    return (u32) ~func_00135380(arg0, 1, 1) >> 0x1F;
+}

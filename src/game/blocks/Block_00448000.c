@@ -102,3 +102,21 @@ void func_0044BB90()
     data_006B4D8C = 1;
     func_00159008(data_006B3CD4, &data_006B3D18);
 }
+
+void func_0055BE48(s32, s32);
+void func_0044AC40(s32 arg0)
+{
+    func_0055BE48(arg0, 0x50);
+}
+
+void func_0055BE48(s32, s32);
+void func_0044AC90(s32 arg0)
+{
+    func_0055BE48(arg0, 0x77);
+}
+
+void func_0055BE48(s32, s32);
+void func_0044AD88(s32 arg0)
+{
+    func_0055BE48(arg0, 0x3C);
+}

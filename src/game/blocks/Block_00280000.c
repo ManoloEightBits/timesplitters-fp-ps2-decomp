@@ -13,3 +13,8 @@ s32 func_00281738()
     return data_00628E9D != 0xA;
 }
 
+void func_00282260(s32, s32, s32);
+void func_00282230(s32 arg0)
+{
+    func_00282260(arg0, 0, 0);
+}

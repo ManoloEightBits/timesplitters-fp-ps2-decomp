@@ -64,3 +64,36 @@ void func_004BB240(UnkObj4BB240 *arg0)
     arg0->mField21C = 1;
 }
 
+s32 func_004B8E38();
+s16 func_004B8600(s32);
+
+/* Synthesized from m2c (0x004B85A8) */
+typedef struct UnkObj4B85A8
+{
+    char pad00[0x74];
+    u16 mField74; /* 0x74 */
+    u8 mField76; /* 0x76 */
+} UnkObj4B85A8;
+
+s16 func_004B85A8(UnkObj4B85A8 *arg0)
+{
+    u8 temp_s0;
+
+    temp_s0 = arg0->mField76;
+    return (s16) (arg0->mField74 + (temp_s0 * func_004B8E38()));
+}
+
+/* Synthesized from m2c (0x004B8670) */
+typedef struct UnkObj4B8670
+{
+    char pad00[0x74];
+    s16 mField74; /* 0x74 */
+    char pad76[0xA];
+    s32 mField80; /* 0x80 */
+} UnkObj4B8670;
+
+void func_004B8670(UnkObj4B8670 *arg0)
+{
+    arg0->mField74 = func_004B8600(arg0->mField80);
+}
+

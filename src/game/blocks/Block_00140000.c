@@ -175,3 +175,15 @@ void func_00143878()
 {
     func_005D5378();
 }
+
+void func_00140CD8(s32, s32);
+void func_00140DA8(s32 arg0)
+{
+    func_00140CD8(arg0, 0);
+}
+
+void func_00140CD8(s32, s32);
+void func_00140DD0(s32 arg0)
+{
+    func_00140CD8(arg0, 1);
+}

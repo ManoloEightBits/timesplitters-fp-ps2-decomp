@@ -304,3 +304,102 @@ void func_0059B9D0(UnkObj59B9D0 *arg0, s32 arg1)
     arg0->mField04 = (s32) (arg0->mField04 + func_0059B4B8(arg1));
 }
 
+/* Synthesized from m2c (0x0059B7F0) */
+typedef struct UnkObj59B7F0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj59B7F0;
+
+void func_0059B7F0(UnkObj59B7F0 *arg0)
+{
+    arg0->mField00 = 0;
+    arg0->mField04 = 0;
+}
+
+s32 func_0059DCE0(s32, s32, s32, s32);
+s32 func_0059DEC8(s32, s32, s32, s32, s32);
+s32 func_00598DA8(s32, s32, s32, s32, s32);
+s32 func_006078F0(s32);
+
+/* Synthesized from m2c (0x005988A0) */
+typedef struct UnkObj5988A0
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    char pad18[0xC];
+    s32 mField24; /* 0x24 */
+} UnkObj5988A0;
+
+void func_005988A0(UnkObj5988A0 *arg0, s32 arg1, s32 arg2)
+{
+    if (func_0059DCE0(arg0->mField10, arg0->mField14, arg1, arg2) < 0)
+    {
+        arg0->mField24 = -0x64;
+    }
+}
+
+/* Synthesized from m2c (0x005988E8) */
+typedef struct UnkObj5988E8
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    char pad18[0xC];
+    s32 mField24; /* 0x24 */
+} UnkObj5988E8;
+
+void func_005988E8(UnkObj5988E8 *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    if (func_0059DEC8(arg0->mField10, arg0->mField14, arg1, arg2, arg3) < 0)
+    {
+        arg0->mField24 = -0x64;
+    }
+}
+
+/* Synthesized from m2c (0x00598938) */
+typedef struct UnkObj598938
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    char pad18[0xC];
+    s32 mField24; /* 0x24 */
+} UnkObj598938;
+
+void func_00598938(UnkObj598938 *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    if (func_00598DA8(arg0->mField10, arg0->mField14, arg1, arg2, arg3) < 0)
+    {
+        arg0->mField24 = -0x64;
+    }
+}
+
+/* Synthesized from m2c (0x0059BD70) */
+typedef struct UnkObj59BD70
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj59BD70;
+
+s32 func_0059BD70(UnkObj59BD70 *arg0)
+{
+    if (arg0->mField00 != 0)
+    {
+        return func_006078F0(arg0->mField04);
+    }
+    return 0;
+}
+
+void func_0059AF98(s32, s32, s32, s32);
+void func_0059AF58(s32 arg0)
+{
+    func_0059AF98(arg0, 1, 1, 0x76C);
+}
+
+void func_0059AF98(s32, s32, s32, s32);
+void func_0059AF78(s32 arg0)
+{
+    func_0059AF98(arg0, 1, 1, 0x76C);
+}

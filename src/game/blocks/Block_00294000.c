@@ -48,3 +48,8 @@ void func_00294C58(s32 arg0, s32 arg1)
     func_005806E8(arg1, data_00814580 + ((arg0 & 0xFFFF) << 9) + 0x80);
 }
 
+void func_00295AD8(s32, s32);
+void func_00295AB0(s32 arg0)
+{
+    func_00295AD8(arg0, 1);
+}

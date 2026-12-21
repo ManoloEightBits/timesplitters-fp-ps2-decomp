@@ -402,3 +402,81 @@ void func_00547CB0()
 {
     func_00531A58();
 }
+
+void func_0055BE48(s32, s32);
+void func_00544178(s32 arg0)
+{
+    func_0055BE48(arg0, 0x41);
+}
+
+void func_00157B60(s32, s32);
+void func_00545568(s32 arg0)
+{
+    func_00157B60(arg0, 0x3C);
+}
+
+void func_00157B60(s32, s32);
+void func_00545590(s32 arg0)
+{
+    func_00157B60(arg0, 0x42);
+}
+
+void func_00157B60(s32, s32);
+void func_005455B8(s32 arg0)
+{
+    func_00157B60(arg0, 0x4A);
+}
+
+void func_00157B60(s32, s32);
+void func_005455E0(s32 arg0)
+{
+    func_00157B60(arg0, 0x68);
+}
+
+void func_00157B60(s32, s32);
+void func_00545608(s32 arg0)
+{
+    func_00157B60(arg0, 0xA8);
+}
+
+void func_00157B60(s32, s32);
+void func_00545630(s32 arg0)
+{
+    func_00157B60(arg0, 0xCA);
+}
+
+void func_00157B60(s32, s32);
+void func_00545658(s32 arg0)
+{
+    func_00157B60(arg0, 0xCF);
+}
+
+void func_00157B60(s32, s32);
+void func_00545680(s32 arg0)
+{
+    func_00157B60(arg0, 0xD6);
+}
+
+void func_00157B60(s32, s32);
+void func_005456A8(s32 arg0)
+{
+    func_00157B60(arg0, 0xEE);
+}
+
+void func_00157B60(s32, s32);
+void func_005456D0(s32 arg0)
+{
+    func_00157B60(arg0, 0xF3);
+}
+
+void func_00157B60(s32, s32);
+void func_005456F8(s32 arg0)
+{
+    func_00157B60(arg0, 0x15D);
+}
+
+void func_00157B60(s32, s32);
+void func_00545720(s32 arg0)
+{
+    func_00157B60(arg0, 0x1CB);
+}

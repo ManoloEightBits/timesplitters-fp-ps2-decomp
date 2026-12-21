@@ -48,3 +48,9 @@ void func_005D7280(s32 arg0)
 {
     func_005D5E48(data_00707460, arg0);
 }
+
+void func_005DBA38(s32, s32);
+void func_005D5360(s32 arg0)
+{
+    func_005DBA38(arg0, 0);
+}

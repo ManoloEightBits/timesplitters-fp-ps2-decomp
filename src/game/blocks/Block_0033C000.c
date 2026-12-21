@@ -12,3 +12,24 @@ void func_0033ECF0()
 {
     func_00111F70(0x4CA);
 }
+
+void func_00180648(s32, s32, s32);
+s32 func_00275420();
+void func_00580750(s32);
+
+/* Synthesized from m2c (0x0033E180) */
+typedef struct UnkObj33E180
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj33E180;
+
+void func_0033E180(UnkObj33E180 *arg0, s32 arg1)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00275420();
+    func_00580750(temp_v0);
+    func_00180648(arg0->mField04, arg1, temp_v0);
+}
+

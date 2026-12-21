@@ -127,3 +127,24 @@ void func_0014ECB8(UnkObj14ECB8 *arg0, s32 arg1)
     arg0->mField2C = (s32) (arg0->mField2C | 1);
 }
 
+s32 func_0014D3F8(s32);
+
+/* Synthesized from m2c (0x0014D480) */
+typedef struct UnkObj14D480
+{
+    char pad00[0x190];
+    s32 mField190; /* 0x190 */
+} UnkObj14D480;
+
+s32 func_0014D480(UnkObj14D480 *arg0, s32 arg1, s32 arg2)
+{
+    s32 temp_t2;
+
+    temp_t2 = arg0->mField190;
+    if ((temp_t2 == -1) || (temp_t2 == arg1))
+    {
+        return func_0014D3F8(arg2);
+    }
+    return 0;
+}
+

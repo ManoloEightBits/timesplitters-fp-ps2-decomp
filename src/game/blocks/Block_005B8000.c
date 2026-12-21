@@ -11,3 +11,18 @@ s32 func_005B99A0()
     return 0;
 }
 
+void func_005BDD28(s32);
+
+/* Synthesized from m2c (0x005B8818) */
+typedef struct UnkObj5B8818
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj5B8818;
+
+s32 func_005B8818(UnkObj5B8818 *arg0)
+{
+    func_005BDD28(arg0->mField1C);
+    return 0x1967;
+}
+

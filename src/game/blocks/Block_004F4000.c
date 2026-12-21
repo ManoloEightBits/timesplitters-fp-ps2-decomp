@@ -173,3 +173,10 @@ s32 func_004F71A8()
     }
     return var_v0;
 }
+
+void func_004F3470(s32, s32, s32, s32, s32);
+extern s32 data_006C3EAC;
+void func_004F61B8(s32 arg0)
+{
+    func_004F3470(arg0, 0x30, data_006C3EAC, 0x8000, 1);
+}

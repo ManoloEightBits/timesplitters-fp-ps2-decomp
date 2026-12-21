@@ -27,3 +27,45 @@ void func_0035FE00()
 {
     func_005D7F08(&data_00696668, 0, 0x2C);
 }
+
+void func_003E6088(s32, s32);
+void func_0035EA60(s32 arg0)
+{
+    func_003E6088(arg0, 2);
+}
+
+void func_003E6088(s32, s32);
+void func_0035EA88(s32 arg0)
+{
+    func_003E6088(arg0, 8);
+}
+
+void func_003E6088(s32, s32);
+void func_0035EAB0(s32 arg0)
+{
+    func_003E6088(arg0, 3);
+}
+
+void func_003E6088(s32, s32);
+void func_0035EAD8(s32 arg0)
+{
+    func_003E6088(arg0, 4);
+}
+
+void func_003E6088(s32, s32);
+void func_0035EB00(s32 arg0)
+{
+    func_003E6088(arg0, 6);
+}
+
+void func_003E6088(s32, s32);
+void func_0035EB28(s32 arg0)
+{
+    func_003E6088(arg0, 7);
+}
+
+void func_003E6088(s32, s32);
+void func_0035EB50(s32 arg0)
+{
+    func_003E6088(arg0, 0);
+}

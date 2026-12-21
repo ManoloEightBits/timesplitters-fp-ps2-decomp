@@ -28,3 +28,23 @@ void func_0035B470()
 {
     func_00295490();
 }
+
+void func_00359D78();
+s32 func_0010E7E8(s32);
+
+/* Synthesized from m2c (0x00359DF0) */
+typedef struct UnkObj359DF0_arg1
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x20];
+    s32 mField24; /* 0x24 */
+} UnkObj359DF0_arg1;
+
+void func_00359DF0(s32 arg0, UnkObj359DF0_arg1 *arg1)
+{
+    if (func_0010E7E8(arg1->mField00) & arg1->mField24)
+    {
+        func_00359D78();
+    }
+}
+
