@@ -50,9 +50,10 @@ tools/py tools/analysis/cc_table.py tools/probes/fesl_bool.cpp --flags "$G" --fl
 
 ## What other projects say about the compiler (research of 2026-12-21)
 
-- No Free Radical source confirms ee-gcc 3.2: *TimeSplitters* 1 matches with GCC 2.9 (`ee-991111`, MoAttic's
-  decomp), and the compiler marker in the STABS of the *TimeSplitters 2* demo (US OPM Demo Disc 53, 2001) has not been
-  read yet; it would date the move from 2.9 to 3.x.
+- No Free Radical source confirms ee-gcc 3.2, but the history fits it: *TimeSplitters* 1 matches with GCC 2.9
+  (`ee-991111`, MoAttic's decomp), and the *TimeSplitters 2* demo of October 2001 (US OPM Demo Disc 53) was built by
+  GCC 2.x too: its symbol table has 315 `gcc2_compiled.` labels, one per C object, which GCC 3 no longer emits; our
+  executable has none. Free Radical moved to 3.x between late 2001 and 2005.
 - *Ape Escape 3* (`Open-Ape/ae3-decomp`) matches with the same builds (030926 and 040921): `-Os` for the game, `-O2`
   for its sound engine, the C library and the SDK. The builds produce real games byte for byte.
 - `HAB3X/ps2-decomp-library` (MIT) says Sony's libraries were built with ee-gcc 2.9-991111, 2.9-991111-01 or 2.96 at

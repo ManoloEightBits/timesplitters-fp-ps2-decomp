@@ -20,10 +20,19 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
 3. Each converter run is one commit (the owner's choice); tools go in a commit of their own before it.
 4. The research of 2026-12-21 on external sources led to four decisions ("Decided") and leads (step 5 of "Next,
    in order"). The game's blocks are C since that day (`docs/MATCHING.md`, "From m2c's drafts to C"). Agents must not fetch tcrf.net (it bans AI clients).
-5. **Files the owner is dumping (2026-12-21):** the US OPM Demo Disc 53 (*TimeSplitters 2* demo with symbols) and the
-   OPS2M UK Demo 56 (*Future Perfect* demo, SCED-53122). Ask the owner where they are before the steps that need them,
-   then put their paths in `CLAUDE.local.md` (and a `TSFP_*` variable in `tsfp_paths.py` if a tool reads them). The
-   2005 prototypes, if the owner gets them, the same way.
+5. **The owner's discs (2026-12-21):** the US OPM Demo Disc 53 is in the work folder and checked (`docs/BINARY.md`,
+   "Other builds"); its *TimeSplitters 2* executable is extracted to `demos/ts2-opm53/` (paths in `CLAUDE.local.md`;
+   a tool that reads it gets a `TSFP_*` variable in `tsfp_paths.py`). The European Demo 56 image was incomplete
+   (1.08 of 4.15 GB): check its `TSFP/SCED_000.00` once the owner has a complete one. The 2005 prototypes, if the
+   owner gets them, the same way.
+6. **In progress (2026-12-21): what the TS2 demo gives.** Next tool: `tools/analysis/ts2_symbols.py`, reading at run
+   time `demos/ts2-opm53/SLUS_999.99` (a `TSFP_TS2_DEMO` variable in `tsfp_paths.py`) and storing nothing: its
+   `.symtab` and the ECOFF `.mdebug` (symbolic header at file offset `0x25F38C`, magic `0x7009`; the header's offsets
+   are file offsets; 331 file descriptors, 3,976 procedure descriptors, 286,921 local symbols with the STABS, 4,340
+   externals, 3.4 MB of local strings). It lists the source files, the functions and globals of each (address, size,
+   name) and the STABS struct definitions. Then cross the four shared modules with our code by the strings each
+   function uses, its callers and callees and its constants (TS2 was built by GCC 2.x, so the code differs), and
+   name a function only with that evidence and the citation of `docs/STANDARDS.md`.
 
 ## Snapshot (2026-12-21)
 
@@ -92,8 +101,8 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
 5. **Leads from the research of 2026-12-21** (report in the work folder, `reports/`):
    - A tool that reads the symbol table and STABS of the owner's own dump of the TS2 OPM 53 demo at run time (paths
      from `tsfp_paths.py`, nothing stored), then cross the modules both games share (`bg/bg.c`, `game/game.c`,
-     `player/player.c`, `anim/cs_anim.c`) by strings, callers and constants. Also read its compiler marker
-     (`docs/MATCHING.md`).
+     `player/player.c`, `anim/cs_anim.c`) by strings, callers and constants (its compiler was GCC 2.x:
+     `docs/MATCHING.md`).
    - `readelf` the Future Perfect demos (SCED-53122, `SLED_530.66`) and the 2005 prototypes (allowed): sections,
      `.symtab`, `.mdebug`, linkonce and source paths.
    - The anchors in `docs/BINARY.md`: the `P5CK` reader `func_001350E0` (field names from `tspak`/ValdiaKun, cited),
