@@ -1,0 +1,215 @@
+#include "common/types.h"
+
+// Functions of 0x00568000..0x0056BFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
+// are literals, variables are data_<addr> in config/symbols.txt.
+
+void func_001048F8(s32);              // 0x001048F8
+void func_004F2100();                 // 0x004F2100
+s32 func_0052F748();                  // 0x0052F748
+void func_00565708(s32);              // 0x00565708
+void func_00567E60(s32, s32, s32);    // 0x00567E60
+s32 func_00569028(s32);               // 0x00569028
+void func_005696D0(s32, s32);         // 0x005696D0
+void func_0056AB30();                 // 0x0056AB30
+void func_0056B858(s32, void *);      // 0x0056B858
+s32 func_0056BD78();                  // 0x0056BD78
+void func_005D7F08(void *, s32, s32); // 0x005D7F08
+extern s32 * data_0084DF18;
+extern s32 data_006B3E48;
+extern s32 data_006FEA04;
+extern s32 data_006FEA24;
+extern s32 data_006FEA28;
+extern s32 data_006FEA40;
+extern s32 data_006FEBCC;
+extern s32 data_006FEBD0;
+extern s32 data_006FEBD4;
+extern s32 data_006FEBD8;
+extern s32 data_006FEBE0;
+extern s32 data_006FEBE4;
+extern s32 data_006FEBE8;
+extern s32 data_006FEBFC;
+extern s32 data_006FEC0C;
+extern s32 data_006FEC10;
+extern s32 data_006FEC14;
+extern s32 data_006FEDF0;
+extern s32 data_006FEE04;
+extern s32 data_0070B778;
+extern s32 data_0084C834;
+extern s32 data_0084DF20;
+extern s32 data_0084DF24;
+extern s32 data_0084DF30;
+extern s32 data_0084DF38;
+extern s32 data_0084E4A8;
+extern s32 data_0084EB20;
+
+void func_005680A0(s32 arg0)
+{
+    if ((data_006FEE04 != 0) && (data_006FEA40 != 0))
+    {
+        func_00567E60(arg0, data_006FEA04, func_0056BD78());
+    }
+}
+
+void func_00568120(s32 arg0, s32 arg1)
+{
+    if (arg1 != 0)
+    {
+        data_006FEA04 = 1;
+    }
+    else
+    {
+        data_006FEA04 = 0;
+    }
+    func_00567E60(arg0, data_006FEA04, func_0056BD78());
+}
+
+s32 func_00568188()
+{
+    return data_006FEA04 == 1;
+}
+
+s32 func_00568408(s32 *arg0)
+{
+    s32 var_v0;
+
+    if (data_006FEA24 != 0)
+    {
+        var_v0 = 2;
+        *arg0 = data_006FEA28;
+    }
+    else
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}
+
+void func_00568690(s32 arg0)
+{
+    func_00565708(data_0084C834 + (arg0 * 0x190));
+}
+
+void func_005687B8()
+{
+}
+
+void func_00568B40()
+{
+}
+
+void func_00568CD8()
+{
+}
+
+s32 func_00569188(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 var_v0;
+
+    if ((func_00569028(arg2) != 0) || (var_v0 = 0, (arg2 == 0)))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}
+
+void func_005691D8()
+{
+}
+
+void func_005696D0(s32 arg0, s32 arg1)
+{
+    if ((arg1 == 0xFFFF) && (arg0 == 1))
+    {
+        data_0084DF18 = &data_0070B778;
+    }
+}
+
+void func_00569710()
+{
+    func_005696D0(1, 0xFFFF);
+}
+
+void func_00569740()
+{
+    func_0052F748();
+}
+
+void func_0056A268()
+{
+    func_001048F8(-1);
+    func_0056AB30();
+    data_0084DF20 = 0;
+    data_006FEBD0 = 0;
+    data_006FEBD4 = 0;
+    data_0084DF24 = 0;
+    data_006FEBD8 = 0;
+    data_006FEC10 = 0;
+    data_006FEC0C = 0;
+    data_006FEBCC = 0;
+    data_0084DF38 = 0;
+    data_0084DF30 = 0;
+    data_006B3E48 = 0;
+}
+
+s32 func_0056A2F8()
+{
+    return data_0084E4A8;
+}
+
+s32 func_0056A8C0()
+{
+    return 0;
+}
+
+s32 func_0056AA50()
+{
+    s32 var_v0;
+
+    if (data_006FEBE4 != 0)
+    {
+        var_v0 = data_006FEC14;
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+
+void func_0056AB30()
+{
+    data_006FEBE0 = 0;
+    data_006FEBE4 = 0;
+    data_006FEBE8 = 0;
+}
+
+void func_0056AB68()
+{
+    data_006FEBE0 = 0;
+}
+
+void func_0056B6B0()
+{
+    data_006FEBFC = 1;
+}
+
+s32 func_0056B828()
+{
+    return data_0084EB20 == 4;
+}
+
+void func_0056BE40()
+{
+    func_004F2100();
+    func_0056B858(0, &data_006FEDF0);
+    data_006FEBD0 = 0;
+    func_005D7F08(&data_006FEDF0, 0, 8);
+}
+
+s32 func_0056BED8()
+{
+    return data_006FEBD0;
+}

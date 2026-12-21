@@ -1,0 +1,89 @@
+#include "common/types.h"
+
+// Functions of 0x00518000..0x0051BFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
+// are literals, variables are data_<addr> in config/symbols.txt.
+
+s32 func_00107B28(s32, s32, s32);          // 0x00107B28
+s32 func_00111EE8(s32);                    // 0x00111EE8
+void func_004273E0(s32, s32);              // 0x004273E0
+void func_00427848(s32, s32);              // 0x00427848
+void func_005200F0(void *, s32);           // 0x005200F0
+void func_005206C0(void *);                // 0x005206C0
+void func_005D7F08(s32, s32, s32);         // 0x005D7F08
+extern char data_006ECFC0;
+extern s32 data_006ECA60;
+extern s32 data_006ECA70;
+extern s32 data_006ECA74;
+extern s32 data_006ECF68;
+extern s32 data_006ED408;
+extern s32 data_006ED498;
+extern s32 data_00837074;
+extern s32 data_00837D14;
+extern s32 data_00837D1C;
+extern s32 data_00837D20;
+
+s32 func_00518A78()
+{
+    return data_00837074;
+}
+
+void func_00518C48()
+{
+    data_006ECA60 = 0;
+    func_004273E0(0xA0, 0xA0);
+}
+
+void func_00518C80(s32 arg0, s32 arg1)
+{
+    s32 temp_v0;
+
+    if (data_006ECA60 == 0)
+    {
+        temp_v0 = func_00107B28(4, 0x424, 1);
+        data_006ECA60 = temp_v0;
+        func_005D7F08(temp_v0, 0, 0x424);
+        data_006ECA70 = arg0;
+        data_006ECA74 = arg1;
+    }
+}
+
+void func_00519790()
+{
+    func_00427848(0x80, 0x80);
+}
+
+void func_00519EB0()
+{
+    if ((data_00837D14 >= 0) && (func_00111EE8(data_00837D14) == 0))
+    {
+        data_00837D14 = -1;
+    }
+}
+
+void func_0051A050()
+{
+    func_005206C0(&data_006ED408);
+}
+
+void func_0051A118(s32 arg0)
+{
+    func_005200F0(&data_006ECF68, arg0);
+}
+
+void func_0051A1B0()
+{
+    func_005206C0(&data_006ED498);
+}
+
+void func_0051A4E0(s32 arg0)
+{
+    func_005200F0((data_00837D1C * 0x54) + (&data_006ECFC0 - 0x54), arg0);
+}
+
+void func_0051B918()
+{
+    data_00837D20 = 0;
+}

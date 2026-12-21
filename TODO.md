@@ -5,6 +5,20 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 `../whirl-tour-ps2-decomp` (also on GitHub): its `AGENTS.md`, `docs/TOOLS.md`, `docs/MATCHING.md`, `TODO.md` and
 `rebuild/README.md` explain every tool this project is porting.
 
+## Resume here (left off 2026-12-21)
+
+The first conversion batch is in (`src/game/blocks/`, 2,224 functions; snapshot below) and `tools/check_all.py`
+passes with the C++ linked into the rebuild. To pick up:
+
+1. Check the machine: `python3 tools/check_all.py` (verify, rebuild with C++, check_repo) and
+   `tools/py tools/test_tools.py`. The sweep results stay in `$TSFP_SWEEP` (`results.tsv`, `drafts/`,
+   `draft_to_cpp.json` of the last batch); `m2c_sweep.py report --region all` shows what is left once
+   `build/matched.txt` is current (a full `verify.py` writes it).
+2. Next step: port Whirl's `synth_struct_batch.py` and `struct_fields.py` (struct types from the offsets the drafts
+   read), then `draft_to_cpp.py run --region all` again for the 1,499 drafts that read struct fields. After that, the
+   named linkonce functions (Fesl, listeners) in their classes, and the rest of "Next, in order".
+3. Each converter run is one commit (the owner's choice); tools go in a commit of their own before it.
+
 ## Snapshot (2026-12-21)
 
 - Repository skeleton, rules and docs in place; `check_repo.py` and the pre-commit hook.
@@ -34,23 +48,34 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
   and none got worse: 10 `match`, 9 `regs`, 60 `diff` >= 0.90, 236 >= 0.75, 450 below, 28 `cc-error`. Totals:
   `match` 2,947 (189,048 B), `regs` 611, `diff` 8,181 (2,292 >= 0.90), `cc-error` 239, `m2c-error` 128, `asm` 37
   (VU0 macro mode `lqc2`/`sqc2`/`vmulax`, MMI `por`/`pmfhl`, `ei`: real inline assembly).
-- No `config/symbols.txt` and nothing in `src/` yet.
+- **Sweep of the libraries (2026-12-21, 6 minutes):** 3,540 functions: `match` 1,247 (44,624 B, mostly 8-byte
+  `jr $ra` stubs), `regs` 305, `diff` 1,575 (233 >= 0.90), `cc-error` 111, `m2c-error` 37, `asm` 265.
+- **The rebuild links the C++** (2026-12-21): each function of `src/` replaces its range of the split's assembly
+  (`-ffunction-sections`, local `.rodata` pointed at the game's copy), and the result is still byte-identical.
+- **First conversion batch (`draft_to_cpp.py run --region all`, 2026-12-21):** of the 5,110 `match` and `regs`
+  drafts of game and libraries, 2,554 could be converted and **2,224 match** (1,963 in the game, 261 in the
+  libraries; 108,048 B, 2.07% of the EE code; 432 of the 435 empty functions), in 251 `Block_*.cpp` files, with
+  3,875 address-based symbols in `config/symbols.txt`. Not converted: 1,499 read struct fields, 854 are named
+  (linkonce: Fesl and the listeners, to be written in their classes), 165 did not compile as C++ (a `char` global
+  used as `s32 *`, `int` to pointer and the like: they need types), 165 differ (159 `regs` drafts, and 6 `match`
+  ones whose global the same file declares with another type), the rest have macros, stack slots or mangled callees.
+  The rebuild links all 2,224.
 
 ## Next, in order
 
 1. **Port the rest of the priority-1 analysis tools:** `scratch_cc.py`, `dump_data.py`, `coverage.py`, the
    `NON_MATCHING` helpers and `format_bodies.py`. The per-function loop (`inspect_tu.py`, `diff_func.py`,
-   `m2c_ee.py`), the sweep (`m2c_sweep.py`) and `add_funcs.py`/`edit_funcs.py` are ported. The verification suite is
-   ported except the C++ part of `rebuild.py`, which comes with the first functions in `src/`.
-2. **Turn the sweep's `match` drafts into C++** (Whirl's `draft_to_cpp.py`, priority 2, does it in batches): decide
-   first how the 435 empty functions and the other trivial ones are written and named (`func_<addr>` free functions,
-   or methods once a vtable shows their class).
-3. **Seed `config/symbols.txt`** (`linkonce.py --symbols` prints the 1,205 named sections; `verify.py` already finds
-   linkonce functions by name, so the file only needs the rest). Then strings and kernel calls
-   (`name_evidence.py syscalls`).
-4. **First C++ in `src/`:** the listener probes already match; move them into a source file once the globals they
-   write have symbols and there is a way to emit inline virtual methods without adding objects the game does not have
-   (Whirl kept such helpers in `config/probes.txt`, which `verify.py` ignored).
+   `m2c_ee.py`), the sweep (`m2c_sweep.py`), `add_funcs.py`/`edit_funcs.py`, `draft_to_cpp.py` and the whole
+   verification suite are ported.
+2. **The drafts that read struct fields** (1,499 `match`/`regs` ones): they need struct types. Whirl's
+   `synth_struct_batch.py` and `struct_fields.py` (priority 2) generate them from the offsets the drafts use; port them
+   next, then run `draft_to_cpp.py` again on what they unlock.
+3. **The named functions** (854 drafts, nearly all Fesl's linkonce methods; 1,247 library `match` drafts are mostly
+   8-byte stubs): they go in their classes and namespaces, with the mangled name the game gives them, so `verify.py`
+   finds them without `config/symbols.txt`. Start with the listeners (the probes in `tools/probes/listeners.cpp`
+   already match), and find a way to emit inline virtual methods without objects the game does not have (Whirl kept
+   such helpers in `config/probes.txt`, which `verify.py` ignored).
+4. **Names:** strings and kernel calls (`name_evidence.py syscalls`), then the SDK by its public API names.
 5. **Sweep again** after each change to `m2c_ee.py` or to the symbols (`run --redo`, then `compare`); work from the
    `match` and `regs` drafts down, as in Whirl. Keep confirming the compiler with each larger match; a construction
    that fails with every flag is a reason to look at it again.
@@ -93,19 +118,20 @@ Change `WHIRL_*` to `TSFP_*` and `../whirl-tour-work` to `../timesplitters-fp-wo
 | :--- | :--- |
 | `verify.py` | **Done** (2026-12-21) except the private build trees (`make_workspace`, `build_text`, `run_parallel`) the batch tools need, and the `.s` post-processing, which no difference has asked for yet. |
 | `verify_vtables.py` | GCC 3 vtables: offset-to-top, typeinfo pointer (0 here, no RTTI), 4-byte function pointers; not 2.95's 8-byte `{delta, index, func}` entries. |
-| `rebuild/rebuild.py [--asm-only]` | **`--asm-only` done** (2026-12-21): `mips_abi_gpr: n32` in the YAML names registers 8 to 15 for `-mabi=eabi`, and the pieces come from the YAML. Still to port: linking the C++ in place of the assembly. |
-| `check_all.py` | **Done** (2026-12-21); runs the rebuild with `--asm-only` until the C++ part is ported. |
+| `rebuild/rebuild.py [--asm-only]` | **Done** (2026-12-21): `mips_abi_gpr: n32` in the YAML names registers 8 to 15 for `-mabi=eabi`, the pieces come from the YAML, and the C++ is linked in place of the assembly (also inline functions in `.gnu.linkonce.t.*`). Not ported: Whirl's RTTI and probe handling, which the game does not need. |
+| `check_all.py` | **Done** (2026-12-21); the rebuild links the C++. |
 | `progress.py` | **Done** (2026-12-21): the regions of `docs/BINARY.md`; the function total is counted in the split. No vtable or RTTI rows (no RTTI in the game; vtable checks wait for `verify_vtables.py`). |
 | `extract_rtti.py`, `gen_rtti_*.py` | Not needed: no RTTI in the game. |
 
 **Analysis, priority 1:** done: `tsfp_paths.py`, `inspect_tu.py`, `diff_func.py`, `m2c_ee.py`, `find_pattern.py`,
-`m2c_sweep.py` (without the callee prototypes of `callee_sigs.py`), `add_funcs.py`, `edit_funcs.py`. To do:
+`m2c_sweep.py` (without the callee prototypes of `callee_sigs.py`), `add_funcs.py`, `edit_funcs.py`, and from
+priority 2 `draft_to_cpp.py`. To do:
 `scratch_cc.py`, `dump_data.py`, `coverage.py`, `wrap_nonmatching.py`/`unwrap_nonmatching.py`/
 `check_nonmatching_build.py`, `format_bodies.py`. The venv pins
 `rabbitizer==1.16.2`, `splat64==0.50.1` and `m2c` at commit `c632946b8cfbe8fce442b522dba92dfa72f1f317`
 (`tools/analysis/requirements.txt`, the same as Whirl's); decomp-permuter goes in the work folder with its own venv.
 
-**Priority 2, when there is volume:** `draft_to_cpp.py`, `synth_struct_batch.py`, `struct_fields.py`,
+**Priority 2, when there is volume:** `synth_struct_batch.py`, `struct_fields.py`,
 `variant_sweep.py`, `body_variants.py`, `store_perms.py`, `try_wraps.py`, `auto_variants.py`, `permute_func.py`,
 `callee_sigs.py`, `scan_candidates.py`, `find_twins.py`, `rank_nonmatching.py`, `gen_accessors.py`, the maintenance and
 naming tools (`insert_methods.py`, `sort_funcs.py`, `finish_batch.py`, `audit_symbols.py`, `rename_*.py`,

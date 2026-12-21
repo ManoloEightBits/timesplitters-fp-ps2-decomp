@@ -1,0 +1,405 @@
+#include "common/types.h"
+
+// Functions of 0x00544000..0x00547FFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
+// are literals, variables are data_<addr> in config/symbols.txt.
+
+s32 func_00158BA8();            // 0x00158BA8
+s32 func_00159008(s32, void *); // 0x00159008
+void func_003038F8(s32);        // 0x003038F8
+void func_00303B38(s32);        // 0x00303B38
+void func_00304B98();           // 0x00304B98
+void func_005316E8(s32);        // 0x005316E8
+void func_005317F0();           // 0x005317F0
+void func_00531A58();           // 0x00531A58
+void func_00532A78(s32);        // 0x00532A78
+void func_00532BF8(s32);        // 0x00532BF8
+void func_00532CD0(s32);        // 0x00532CD0
+void func_00538B40(s32);        // 0x00538B40
+void func_00538BE0(s32);        // 0x00538BE0
+void func_005392A8(s32);        // 0x005392A8
+void func_00540DE8(s32);        // 0x00540DE8
+void func_00541000(s32);        // 0x00541000
+void func_005410A0(s32);        // 0x005410A0
+void func_00541718(s32);        // 0x00541718
+void func_0055BE48(s32);        // 0x0055BE48
+void func_0055BE48(s32, s32);   // 0x0055BE48
+s32 func_00565140();            // 0x00565140
+void func_0056FEB8(s32);        // 0x0056FEB8
+extern s32 data_00687670;
+extern s32 data_006B3CD4;
+extern s32 data_006B4BC0;
+extern s32 data_006F05A0;
+extern s32 data_006F05B0;
+extern s32 data_006F6638;
+extern s32 data_006F6980;
+extern s32 data_00842EA0;
+extern s32 data_00842EA4;
+
+void func_00544538()
+{
+    if (data_00687670 == 0x65)
+    {
+        func_00159008(data_006B3CD4, &data_006F6980);
+    }
+}
+
+void func_00544BC8()
+{
+    func_00159008(data_006B3CD4, &data_006F05A0);
+}
+
+void func_00544C00()
+{
+}
+
+void func_00544C20()
+{
+}
+
+void func_00544EB0(s32 arg0)
+{
+    if (func_00565140() == 0)
+    {
+        func_0055BE48(arg0, 0xD5);
+        return;
+    }
+    func_00159008(data_006B3CD4, &data_006B4BC0);
+}
+
+s32 func_005450A0()
+{
+    return data_00842EA4;
+}
+
+s32 func_005450C8()
+{
+    return 0x4060B0;
+}
+
+s32 func_005450F0()
+{
+    return data_006F05B0;
+}
+
+void func_005451A8()
+{
+    func_0056FEB8(data_00842EA4);
+    data_00842EA0 = 0;
+}
+
+void func_00545748()
+{
+}
+
+void func_005457B8()
+{
+    func_00304B98();
+}
+
+void func_00545958()
+{
+}
+
+void func_00545978()
+{
+}
+
+void func_00545998(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_00303B38(arg0);
+    }
+}
+
+void func_005459F8()
+{
+    func_00531A58();
+}
+
+void func_00545AC8()
+{
+}
+
+void func_00545AE8()
+{
+}
+
+void func_00545B08(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_00303B38(arg0);
+    }
+}
+
+void func_00545B68()
+{
+    func_00531A58();
+}
+
+void func_00545C38()
+{
+}
+
+void func_00545C58()
+{
+}
+
+void func_00545C78(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_00538B40(arg0);
+    }
+}
+
+void func_00545CD8()
+{
+    func_00531A58();
+}
+
+void func_00545DF8()
+{
+}
+
+void func_00545E18()
+{
+}
+
+void func_00545E38(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_00538BE0(arg0);
+    }
+}
+
+void func_00545E98()
+{
+    func_00531A58();
+}
+
+void func_00545FB8()
+{
+}
+
+void func_00546100()
+{
+}
+
+void func_00546190(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_003038F8(arg0);
+    }
+}
+
+void func_00546328()
+{
+}
+
+void func_005463B8(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_003038F8(arg0);
+    }
+}
+
+void func_00546550()
+{
+}
+
+void func_00546570()
+{
+}
+
+void func_00546590(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_00540DE8(arg0);
+    }
+}
+
+void func_005465F0()
+{
+    func_00531A58();
+}
+
+void func_005466C8()
+{
+}
+
+void func_005466E8()
+{
+}
+
+void func_00546708(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_00541000(arg0);
+    }
+}
+
+void func_00546768()
+{
+    func_00531A58();
+}
+
+void func_00546840()
+{
+}
+
+void func_00546860()
+{
+}
+
+void func_00546880(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_005410A0(arg0);
+    }
+}
+
+void func_005468E0()
+{
+    func_00531A58();
+}
+
+void func_005469B8()
+{
+}
+
+void func_00546AE8()
+{
+}
+
+void func_00546D70()
+{
+}
+
+void func_00546D90()
+{
+}
+
+void func_00546DB0(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_00532A78(arg0);
+    }
+}
+
+void func_00546E10()
+{
+    func_00531A58();
+}
+
+void func_00546EE8()
+{
+}
+
+void func_00546F08()
+{
+}
+
+void func_00546F28(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_00532BF8(arg0);
+    }
+}
+
+void func_00546F88()
+{
+    func_00531A58();
+}
+
+void func_00547080()
+{
+}
+
+void func_005470A0()
+{
+}
+
+void func_005470C0(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_00532CD0(arg0);
+    }
+}
+
+void func_00547120()
+{
+    func_00531A58();
+}
+
+void func_00547218()
+{
+}
+
+void func_00547238()
+{
+}
+
+void func_00547258(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_005316E8(arg0);
+    }
+}
+
+void func_005472B8()
+{
+    func_005317F0();
+}
+
+void func_00547618()
+{
+}
+
+void func_00547638()
+{
+}
+
+void func_00547658(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_005392A8(arg0);
+    }
+}
+
+void func_005476B8()
+{
+    func_00531A58();
+}
+
+void func_00547C30()
+{
+}
+
+void func_00547C50(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_00541718(arg0);
+    }
+}
+
+void func_00547CB0()
+{
+    func_00531A58();
+}

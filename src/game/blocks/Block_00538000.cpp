@@ -1,0 +1,167 @@
+#include "common/types.h"
+
+// Functions of 0x00538000..0x0053BFFF whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
+// Converted from m2c sweep drafts (tools/analysis/draft_to_cpp.py): strings and float constants
+// are literals, variables are data_<addr> in config/symbols.txt.
+
+s32 func_00151B60(s32);                 // 0x00151B60
+s32 func_00159008(s32, void *);         // 0x00159008
+void func_00159190(s32, s32);           // 0x00159190
+void func_00304CD8(s32);                // 0x00304CD8
+s32 func_004F5500();                    // 0x004F5500
+void func_004FF148(s32, s32);           // 0x004FF148
+void func_0052E978(s32);                // 0x0052E978
+s32 func_0052EC88();                    // 0x0052EC88
+void func_0052ECE8(s32);                // 0x0052ECE8
+s32 func_0052FA30();                    // 0x0052FA30
+void func_0053C108();                   // 0x0053C108
+void func_0053D248();                   // 0x0053D248
+void func_0055BE48(s32);                // 0x0055BE48
+void func_0055BE48(s32, s32);           // 0x0055BE48
+void func_00563710();                   // 0x00563710
+s32 func_0056AA88(void *, s32);         // 0x0056AA88
+void func_0056B3A8(s32);                // 0x0056B3A8
+s32 func_0056BDF8();                    // 0x0056BDF8
+void func_0056DA18(s32, s32, s32, s32); // 0x0056DA18
+extern s32 data_006B3CD4;
+extern s32 data_006B3EB0;
+extern s32 data_006B3EF0;
+extern s32 data_006F0118;
+extern s32 data_006F0124;
+extern s32 data_006F0134;
+extern s32 data_006F0148;
+extern s32 data_006F0150;
+extern s32 data_006F0154;
+extern s32 data_0083C518;
+extern s32 data_00840C70;
+extern s8 data_006B4E04;
+
+void func_00538150()
+{
+    data_006F0124 = -1;
+}
+
+void func_005381C0(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_0056AA88(&data_0083C518, 0x1E);
+    data_006F0118 = temp_v0;
+    if (temp_v0 > 0)
+    {
+        data_006F0124 = 0;
+        func_0056B3A8(0);
+        func_0055BE48(arg0, 0x86);
+    }
+}
+
+void func_00538658()
+{
+    func_004FF148(data_006F0134, 2);
+}
+
+void func_00538AC0()
+{
+}
+
+void func_00538AE0()
+{
+    func_0052E978(0);
+    func_0052ECE8(1);
+}
+
+void func_00538B10()
+{
+    func_0052E978(0);
+    func_0052ECE8(0);
+}
+
+void func_00538B40(s32 arg0)
+{
+    if ((func_004F5500() != 9) || (func_00151B60(arg0), (func_0052EC88() != 0)))
+    {
+        if (func_004F5500() != 0)
+        {
+            func_00304CD8(arg0);
+            return;
+        }
+        func_0055BE48(arg0, 6);
+    }
+}
+
+void func_00538BE0(s32 arg0)
+{
+    if ((func_004F5500() != 9) || (func_00151B60(arg0), (func_0052EC88() != 0)))
+    {
+        if (func_004F5500() != 0)
+        {
+            func_00304CD8(arg0);
+            return;
+        }
+        func_0055BE48(arg0, 8);
+    }
+}
+
+void func_005392A8(s32 arg0)
+{
+    if (func_0052FA30() == 0)
+    {
+        func_0055BE48(arg0, 0x16);
+    }
+}
+
+void func_0053A178()
+{
+    data_006B4E04 = 0x30;
+    func_00159008(data_006B3CD4, &data_006B3EF0);
+}
+
+void func_0053A200(s32 arg0)
+{
+    if (func_0056BDF8() != 0)
+    {
+        func_00159190(arg0, 0x3E);
+        return;
+    }
+    func_0055BE48(arg0, 0x3E);
+}
+
+void func_0053A258()
+{
+}
+
+void func_0053A278()
+{
+}
+
+void func_0053AAB0()
+{
+    func_0053C108();
+}
+
+void func_0053AD48()
+{
+}
+
+void func_0053AF20()
+{
+    func_00563710();
+}
+
+void func_0053B220()
+{
+    if (data_00840C70 == 0)
+    {
+        func_0053D248();
+        return;
+    }
+    func_00159008(data_006B3CD4, &data_006B3EB0);
+}
+
+void func_0053B278()
+{
+    data_006F0148 = 1;
+    func_0056DA18(0, data_006F0154, data_006F0154 + 9, data_006F0150);
+}
