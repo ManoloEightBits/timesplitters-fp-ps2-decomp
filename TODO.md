@@ -85,10 +85,10 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
 
 ## Next, in order
 
-1. **Port the rest of the priority-1 analysis tools:** `scratch_cc.py`, `dump_data.py`, `coverage.py`, the
-   `NON_MATCHING` helpers and `format_bodies.py`. The per-function loop (`inspect_tu.py`, `diff_func.py`,
-   `m2c_ee.py`), the sweep (`m2c_sweep.py`), `add_funcs.py`/`edit_funcs.py`, `draft_to_c.py` and the whole
-   verification suite are ported.
+1. **Ported the priority-1 analysis tools:** `scratch_cc.py`, `dump_data.py`, `coverage.py`, `wrap_nonmatching.py`,
+   `unwrap_nonmatching.py`, `check_nonmatching_build.py`, and `format_bodies.py` are now ported alongside the
+   per-function loop (`inspect_tu.py`, `diff_func.py`, `m2c_ee.py`), the sweep (`m2c_sweep.py`),
+   `add_funcs.py`/`edit_funcs.py`, `draft_to_c.py`, and the verification suite.
 2. **The drafts that read struct fields** (1,499 `match`/`regs` ones): they need struct types. Whirl's
    `synth_struct_batch.py` and `struct_fields.py` (priority 2) generate them from the offsets the drafts use; port them
    next, then run `draft_to_c.py` again on what they unlock.

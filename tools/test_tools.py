@@ -338,7 +338,10 @@ class ToolsUnitTests(unittest.TestCase):
                     'tools/analysis/lang_diff.py', 'tools/analysis/ts2_symbols.py',
                     'tools/analysis/struct_fields.py', 'tools/analysis/synth_struct_batch.py',
                     'tools/analysis/body_variants.py', 'tools/analysis/store_perms.py',
-                    'tools/analysis/variant_sweep.py'):
+                    'tools/analysis/variant_sweep.py', 'tools/analysis/coverage.py',
+                    'tools/analysis/dump_data.py', 'tools/analysis/scratch_cc.py',
+                    'tools/analysis/wrap_nonmatching.py', 'tools/analysis/unwrap_nonmatching.py',
+                    'tools/analysis/check_nonmatching_build.py', 'tools/analysis/format_bodies.py'):
             p = subprocess.run([sys.executable, rel, '--help'], cwd=ROOT, text=True, capture_output=True)
             self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
 
