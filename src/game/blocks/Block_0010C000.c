@@ -109,3 +109,24 @@ void func_0010E238(UnkObj10E238 *arg0, s32 arg1)
     }
 }
 
+extern void * data_00653AAC;
+
+/* Synthesized from m2c (0x0010F730) */
+typedef struct UnkObj10F730_data_00653AAC
+{
+    char pad00[0x118];
+    s32 mField118; /* 0x118 */
+} UnkObj10F730_data_00653AAC;
+
+s32 func_0010F730(void)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (!(data_00628EA0 & 0xE0000200) && ((data_00687670 >= 0x65) || (data_00653AAC == ((void *)0)) || (((UnkObj10F730_data_00653AAC *)data_00653AAC)->mField118 != 0x100)))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}
+

@@ -109,3 +109,19 @@ void func_0036D1F8(UnkObj36D1F8 *arg0)
     }
 }
 
+extern void * data_00828748;
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x0036CEC0) */
+typedef struct UnkObj36CEC0_data_00828748
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj36CEC0_data_00828748;
+
+void func_0036CEC0(void)
+{
+    func_005D7F08(data_00828748, 0, 8);
+    ((UnkObj36CEC0_data_00828748 *)data_00828748)->mField04 = -1;
+}
+

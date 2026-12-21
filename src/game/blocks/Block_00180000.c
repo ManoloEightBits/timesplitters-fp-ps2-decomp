@@ -98,3 +98,26 @@ void func_00180E70(s32 arg0)
 {
     func_00180C40(arg0, 0, -1, 0x30);
 }
+
+void func_00134D88();
+void func_00149888();
+void func_005D7F08(void *, s32, s32);
+extern s32 data_0063BF38;
+extern s32 data_0063BF3C;
+extern s32 data_0064A160;
+extern s32 data_0064A168;
+extern s32 data_0064A170;
+extern s32 data_0064A174;
+extern s32 data_007D3FB8;
+void func_00183310()
+{
+    func_005D7F08(&data_007D3FB8, 0, 0x1D10);
+    data_0064A168 = 0xA;
+    data_0064A170 = 0;
+    data_0064A174 = 0;
+    data_0064A160 = 0;
+    data_0063BF3C = 0;
+    data_0063BF38 = 0;
+    func_00149888();
+    func_00134D88();
+}

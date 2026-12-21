@@ -12,3 +12,19 @@ void func_00485278()
 {
     func_0049EC28();
 }
+
+extern void * data_006C3E60;
+extern s32 data_006C3E68;
+
+/* Synthesized from m2c (0x004853C0) */
+typedef struct UnkObj4853C0_data_006C3E60
+{
+    char pad00[0x204];
+    s32 mField204; /* 0x204 */
+} UnkObj4853C0_data_006C3E60;
+
+s32 func_004853C0(void)
+{
+    return ((UnkObj4853C0_data_006C3E60 *)data_006C3E60)->mField204 != data_006C3E68;
+}
+

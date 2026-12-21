@@ -128,3 +128,19 @@ void func_001582D8(UnkObj1582D8 *arg0, f32 fparg0)
     arg0->mField60 = fparg0;
 }
 
+extern void * data_00643E20;
+void func_00159A60(void *, s32, s32);
+
+/* Synthesized from m2c (0x00159BB8) */
+typedef struct UnkObj159BB8_data_00643E20
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj159BB8_data_00643E20;
+
+void func_00159BB8(s32 arg0)
+{
+    func_00159A60(data_00643E20, 2, arg0);
+    ((UnkObj159BB8_data_00643E20 *)data_00643E20)->mField28 = (s32) (((UnkObj159BB8_data_00643E20 *)data_00643E20)->mField28 | 0x100800);
+}
+

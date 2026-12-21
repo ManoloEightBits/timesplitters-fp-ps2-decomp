@@ -99,3 +99,46 @@ s32 func_0016F910(s32 arg0)
 {
     return *(s32 *)((arg0 * 4) + data_0064600C);
 }
+
+extern void * data_0061ED4C;
+extern s32 data_0064605C;
+extern void * data_00653A50;
+void func_0016DAD8(s32, s32, s32, s32, s32, s32);
+void func_0016CE08();
+void func_0016CEF0();
+void func_00170058();
+
+/* Synthesized from m2c (0x0016E170) */
+typedef struct UnkObj16E170_data_0061ED4C
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj16E170_data_0061ED4C;
+typedef struct UnkObj16E170_data_00653A50
+{
+    char pad00[0x2A0];
+    s32 mField2A0; /* 0x2A0 */
+    s32 mField2A4; /* 0x2A4 */
+} UnkObj16E170_data_00653A50;
+
+void func_0016E170(void)
+{
+    s32 var_s0;
+
+    var_s0 = ((UnkObj16E170_data_00653A50 *)data_00653A50)->mField2A0;
+    if (var_s0 == 0)
+    {
+        var_s0 = ((UnkObj16E170_data_00653A50 *)data_00653A50)->mField2A4;
+    }
+    if ((var_s0 > 0) && (data_0064605C >= var_s0))
+    {
+        func_00170058();
+        func_0016CEF0();
+        func_0016CE08();
+        func_0016DAD8(var_s0, 0, ((UnkObj16E170_data_0061ED4C *)data_0061ED4C)->mField00, ((UnkObj16E170_data_0061ED4C *)data_0061ED4C)->mField04, ((UnkObj16E170_data_0061ED4C *)data_0061ED4C)->mField14, ((UnkObj16E170_data_0061ED4C *)data_0061ED4C)->mField18);
+    }
+}
+

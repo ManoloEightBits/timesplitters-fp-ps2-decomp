@@ -126,3 +126,17 @@ s32 func_004D25C8(UnkObj4D25C8 *arg0)
     return 0;
 }
 
+extern void * data_0083138C;
+
+/* Synthesized from m2c (0x004D0D80) */
+typedef struct UnkObj4D0D80_data_0083138C
+{
+    char pad00[0xB0];
+    s32 mFieldB0; /* 0xB0 */
+} UnkObj4D0D80_data_0083138C;
+
+s32 func_004D0D80(s32 arg0)
+{
+    return ((UnkObj4D0D80_data_0083138C *)data_0083138C)->mFieldB0 + (arg0 * 0x58);
+}
+

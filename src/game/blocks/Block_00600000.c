@@ -1,0 +1,38 @@
+#include "common/types.h"
+
+extern char data_0070B9A8;
+void func_00592EC0(void *, s32);
+void func_00590090();
+extern char data_0070BA38;
+void func_005905E8();
+
+/* Synthesized from m2c (0x006011F0) */
+typedef struct UnkObj6011F0
+{
+    void *mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+} UnkObj6011F0;
+
+void func_006011F0(UnkObj6011F0 *arg0)
+{
+    arg0->mField00 = &data_0070B9A8;
+    arg0->mField04 = (void *) (&data_0070B9A8 + 0x40);
+    func_00590090();
+    func_00592EC0(arg0, 0xC);
+}
+
+/* Synthesized from m2c (0x00602700) */
+typedef struct UnkObj602700
+{
+    void *mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+} UnkObj602700;
+
+void func_00602700(UnkObj602700 *arg0)
+{
+    arg0->mField00 = &data_0070BA38;
+    arg0->mField04 = (void *) (&data_0070BA38 + 0x40);
+    func_005905E8();
+    func_00592EC0(arg0, 0xC);
+}
+

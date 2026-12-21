@@ -136,3 +136,26 @@ void *func_004B91B8(UnkObj4B91B8 *arg0, s32 arg1)
     return arg0->mField74 + (arg1 << 6) + (char *)&data_006C6550;
 }
 
+extern void * data_006C3E60;
+
+/* Synthesized from m2c (0x004BB158) */
+typedef struct UnkObj4BB158_data_006C3E60
+{
+    char pad00[0x41D8];
+    s32 mField41D8; /* 0x41D8 */
+    char pad41DC[0x4];
+    s32 mField41E0; /* 0x41E0 */
+} UnkObj4BB158_data_006C3E60;
+
+s32 func_004BB158(void)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (((UnkObj4BB158_data_006C3E60 *)data_006C3E60)->mField41D8 < 0xA)
+    {
+        var_v0 = ((UnkObj4BB158_data_006C3E60 *)data_006C3E60)->mField41E0 < 0x1E;
+    }
+    return var_v0;
+}
+

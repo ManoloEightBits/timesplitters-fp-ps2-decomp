@@ -12,3 +12,21 @@ void func_00310610()
 {
     data_00688430 = 1;
 }
+
+extern void * data_008275F0;
+
+/* Synthesized from m2c (0x00313258) */
+typedef struct UnkObj313258_data_008275F0
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj313258_data_008275F0;
+
+void func_00313258(void)
+{
+    if (((UnkObj313258_data_008275F0 *)data_008275F0)->mField20 == 1)
+    {
+        ((UnkObj313258_data_008275F0 *)data_008275F0)->mField20 = 2;
+    }
+}
+

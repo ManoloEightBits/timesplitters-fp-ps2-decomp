@@ -88,3 +88,19 @@ void func_00461BE8(UnkObj461BE8 *arg0)
     func_00461A88(arg0->mField04);
 }
 
+s32 func_003071D8();
+s32 func_00460D88(s32 arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 1;
+    if (arg0 != 0)
+    {
+        var_v0 = 0;
+        if (arg0 == 1)
+        {
+            var_v0 = func_003071D8() == 4;
+        }
+    }
+    return var_v0;
+}

@@ -148,3 +148,29 @@ s32 func_0014D480(UnkObj14D480 *arg0, s32 arg1, s32 arg2)
     return 0;
 }
 
+extern void * data_00643E1C;
+
+/* Synthesized from m2c (0x0014C9D0) */
+typedef struct UnkObj14C9D0_data_00643E1C
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj14C9D0_data_00643E1C;
+
+s32 func_0014C9D0(void)
+{
+    return ((UnkObj14C9D0_data_00643E1C *)data_00643E1C)->mField04;
+}
+
+/* Synthesized from m2c (0x0014E218) */
+typedef struct UnkObj14E218_data_00643E1C
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj14E218_data_00643E1C;
+
+void func_0014E218(void)
+{
+    ((UnkObj14E218_data_00643E1C *)data_00643E1C)->mField10 = 1;
+}
+

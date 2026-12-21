@@ -186,3 +186,88 @@ void func_00571EB8(UnkObj571EB8 *arg0, s32 arg1, s32 arg2)
     arg0->mField00 = (s32) ((((arg0->mField00 & ~0xC) | 8) & ~1) | 0x100);
 }
 
+s32 func_00572880();
+void func_005728A0(s32);
+s32 func_00570DA0(s32 arg0)
+{
+    s32 temp_s1;
+
+    temp_s1 = func_00572880();
+    func_005728A0(arg0);
+    return temp_s1;
+}
+
+void func_00571930(s8 *arg0, s32 arg1)
+{
+    s32 var_v0;
+    s8 *var_a0;
+
+    var_a0 = arg0;
+    var_v0 = arg1 - 1;
+    if (arg1 != 0)
+    {
+        do
+        {
+            *var_a0 = 0;
+            var_v0 -= 1;
+            var_a0 += 1;
+        } while (var_v0 != -1);
+    }
+}
+
+s32 func_00571C80(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = *(s32 *)0x1000E060;
+    *(s32 *)0x1000E060 = arg0;
+    return temp_v0;
+}
+
+void func_00571810();
+s32 func_00571F38(u32 *arg0, s32 arg1)
+{
+    if (arg1 == 1)
+    {
+        return ((u32) *arg0 >> 8) & 1;
+    }
+    func_00571810();
+    return 0;
+}
+
+extern s32 data_00700898;
+void func_005729E0()
+{
+    data_00700898 = 0;
+}
+
+s32 *func_005D5568();
+s32 func_00572C20()
+{
+    *func_005D5568() = 5;
+    return -1;
+}
+
+void func_0057CA98(s32);
+s32 func_00572D38(s32 arg0, s32 arg1)
+{
+    if (arg0 == 1)
+    {
+        func_0057CA98(arg1);
+    }
+    return 0;
+}
+
+s32 *func_005D5568();
+s32 func_00572D60()
+{
+    *func_005D5568() = 5;
+    return -1;
+}
+
+s32 *func_005D5568();
+s32 func_00572D88()
+{
+    *func_005D5568() = 5;
+    return -1;
+}

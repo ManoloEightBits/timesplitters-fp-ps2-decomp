@@ -37,3 +37,19 @@ void func_005AF0B8(s32 arg0, s32 arg1)
 {
     func_005AF0F8(arg0, func_00598768(arg1, &data_00774978, 0));
 }
+
+extern s32 data_007749E0;
+void func_0059A798(s32, void *, s32);
+
+/* Synthesized from m2c (0x005AF090) */
+typedef struct UnkObj5AF090
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj5AF090;
+
+void func_005AF090(UnkObj5AF090 *arg0, s32 arg1)
+{
+    func_0059A798(arg1, &data_007749E0, arg0->mField10);
+}
+

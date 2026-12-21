@@ -61,3 +61,18 @@ void func_001FB698(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     func_002D9A38(0, 1, -6, -2, arg0, arg1, arg2, arg3, arg4, 0, -1);
 }
+
+extern void * data_00653A50;
+
+/* Synthesized from m2c (0x001FAB90) */
+typedef struct UnkObj1FAB90_data_00653A50
+{
+    char pad00[0x214];
+    s32 mField214; /* 0x214 */
+} UnkObj1FAB90_data_00653A50;
+
+void *func_001FAB90(void)
+{
+    return (((UnkObj1FAB90_data_00653A50 *)data_00653A50)->mField214 * 0x1D8) + &data_00802560;
+}
+

@@ -51,3 +51,20 @@ void func_004BE0E0()
 void func_004BFA18()
 {
 }
+
+extern void * data_006C3E60;
+void func_004BC218();
+
+/* Synthesized from m2c (0x004BC448) */
+typedef struct UnkObj4BC448_data_006C3E60
+{
+    char pad00[0x238];
+    s32 mField238; /* 0x238 */
+} UnkObj4BC448_data_006C3E60;
+
+void func_004BC448(void)
+{
+    ((UnkObj4BC448_data_006C3E60 *)data_006C3E60)->mField238 = (s32) (((UnkObj4BC448_data_006C3E60 *)data_006C3E60)->mField238 & ~0x800);
+    func_004BC218();
+}
+

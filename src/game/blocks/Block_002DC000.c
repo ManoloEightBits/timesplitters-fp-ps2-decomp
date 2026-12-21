@@ -75,3 +75,22 @@ s32 func_002DFBE0(s32 arg0)
     data_00671E10 = arg0;
     return temp_v0;
 }
+
+
+/* Synthesized from m2c (0x002DE700) */
+typedef struct UnkObj2DE700_data_00671E28
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj2DE700_data_00671E28;
+
+void func_002DE700(void)
+{
+    ((UnkObj2DE700_data_00671E28 *)data_00671E28)->mField00 = 0x10000000;
+    ((UnkObj2DE700_data_00671E28 *)data_00671E28)->mField04 = 0xE;
+    ((UnkObj2DE700_data_00671E28 *)data_00671E28)->mField08 = 0;
+    data_00671DF8 = data_00671E28 + 0xC;
+    data_00672DA0 = 0;
+}
+

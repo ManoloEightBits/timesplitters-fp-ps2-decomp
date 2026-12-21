@@ -46,3 +46,10 @@ void func_002B4B50()
 void func_002B5CD0()
 {
 }
+
+void func_002B4698(s32, s32, s32);
+s32 func_005D7260(s32);
+void func_002B4648(s32 arg0, s32 arg1)
+{
+    func_002B4698(arg0, func_005D7260(arg1 * 4), arg1);
+}
