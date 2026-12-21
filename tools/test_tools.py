@@ -313,7 +313,7 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual(layout['fields'][12], ('s32', 'd'))
 
         draft = 'void func_00100000(void *arg0)\n{\n    M2C_FIELD(arg0, f32 *, 0x10) = 1.0f;\n}\n'
-        sdef, body = synth_struct_batch.infer_arg0_struct(0x00100000, draft)
+        sdef, body, _decls, _ds = synth_struct_batch.infer_arg0_struct(0x00100000, draft)
         self.assertIn('typedef struct UnkObj100000', sdef)
         self.assertIn('f32 mField10;', sdef)
         self.assertIn('UnkObj100000 *arg0', body)

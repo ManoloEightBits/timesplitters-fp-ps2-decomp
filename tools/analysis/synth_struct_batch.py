@@ -16,23 +16,104 @@ import tsfp_paths  # noqa: E402
 from tsfp_paths import REPO, SLUS  # noqa: E402
 import verify  # noqa: E402
 import m2c_sweep  # noqa: E402
+import draft_to_c as dtc  # noqa: E402
 
 DRAFTS = m2c_sweep.OUT / 'drafts'
 BLOCKS = REPO / 'src' / 'game' / 'blocks'
 
 
-def infer_arg0_struct(addr, draft_text):
-    """If draft_text only accesses M2C_FIELD on arg0 (and has no blockers), return (struct_def, new_func) or (None, reason)."""
+def _strip_draft_header(draft_text, addr, conv):
+    """Strip draft prototypes/externs, resolve D_ globals and callees via `draft_to_c`.
+    Returns (func_text, header_decls, datasyms, None) or (None, None, None, reason)."""
+    if conv is None:
+        return draft_text, [], {}, None
+    lines = draft_text.split('\n')
+    protos, externs, i = {}, [], 0
+    while i < len(lines) and lines[i].strip():
+        m, ex = dtc.PROTO.match(lines[i]), dtc.EXTERN.match(lines[i])
+        if m:
+            protos[m.group(2)] = (m.group(1).strip(), m.group(3))
+        elif ex:
+            externs.append((ex.group(1), ex.group(2)))
+        else:
+            break
+        i += 1
+    body = '\n'.join(lines[i:]).strip() + '\n'
+    decls = []
+    datasyms = {}
+    for typ, g in externs:
+        gm = re.match(r'^D_([0-9A-F]{8})$', g)
+        ga = int(gm.group(1), 16) if gm else conv.n2a.get(g)
+        if ga is None:
+            return None, None, None, f'global {g}'
+        sec, off = conv.image.section_of(ga)
+        if sec in ('.text', '.obInstGfx', '.init', '.fini') or sec.startswith('.gnu.linkonce.t'):
+            return None, None, None, f'text address {g}'
+        s = conv.image.string_at(off) if typ == 'char' and sec == '.rodata' else None
+        if s is not None:
+            if re.search(rf'(?<!&)\b{g}\b', body):
+                return None, None, None, 'string used without &'
+            body = re.sub(rf'&{g}\b', lambda _: dtc.c_string(s), body)
+        elif typ == 'f32' and sec == '.rodata':
+            if re.search(rf'&{g}\b', body):
+                return None, None, None, 'float address'
+            import struct
+            lit = dtc.f32_literal(struct.unpack_from('<I', conv.image.data, off)[0])
+            if lit is None:
+                return None, None, None, 'non-finite float'
+            body = re.sub(rf'\b{g}\b', lit, body)
+        elif typ == 'f64' and sec == '.rodata':
+            if re.search(rf'&{g}\b', body):
+                return None, None, None, 'double address'
+            lit = dtc.f64_literal(conv.image.data[off:off + 8])
+            if lit is None:
+                return None, None, None, 'non-finite double'
+            body = re.sub(rf'\b{g}\b', lit, body)
+        elif sec == '.rodata':
+            return None, None, None, f'rodata {typ.strip()}'
+        else:
+            if typ == 'char' and not re.search(rf'(?<!&)\b{g}\b|&{g}\s*[-+]|[-+]\s*&{g}\b', body):
+                typ = 's32'
+            sym = conv.a2n.get(ga)
+            if sym and (not re.fullmatch(r'[A-Za-z_]\w*', sym) or sym.startswith('_Z')):
+                return None, None, None, f'mangled global {sym}'
+            nm = sym or f'data_{ga:08X}'
+            body = re.sub(rf'\b{g}\b', nm, body)
+            decls.append(f'extern {dtc.ctype(typ)} {nm};')
+            if nm not in conv.n2a:
+                datasyms[nm] = ga
+    for cname, (pret, pparams) in protos.items():
+        if not dtc.DRAFT_FUNC.match(cname):
+            return None, None, None, f'callee {cname}'
+        calls = dtc.call_args(cname, body)
+        ptypes_c = [] if pparams.strip() in ('', 'void') else [
+            'void *' if p.strip() == 'M2C_UNK *' else dtc.ctype(p) for p in pparams.split(',')]
+        if not pparams.strip() and any(calls):
+            return None, None, None, f'unprototyped callee {cname}'
+        for k, t in enumerate(ptypes_c):
+            if any(len(c) > k and c[k].startswith('"') for c in calls) and (t.endswith('*') or t == 's32'):
+                ptypes_c[k] = 'const char *'
+        uses_value = bool(re.search(rf'(?<![\w.]){cname}\(', re.sub(rf'(?m)^\s*{cname}\(', '', body)))
+        r = dtc.ctype(pret) if pret != 'M2C_UNK' else ('s32' if uses_value else 'void')
+        decls.append(dtc.declare(r, cname, ptypes_c))
+    return body, decls, datasyms, None
+
+
+def infer_arg0_struct(addr, draft_text, conv=None):
+    """If draft_text only accesses M2C_FIELD on arg0 (and has no blockers), return (struct_def, new_func, decls, datasyms) or (None, reason, None, None)."""
     if 'M2C_ERROR' in draft_text:
-        return None, 'M2C_ERROR'
+        return None, 'M2C_ERROR', None, None
     if '__ti' in draft_text or '__rtti_' in draft_text or '_vt$' in draft_text:
-        return None, 'rtti/vtable'
+        return None, 'rtti/vtable', None, None
+    draft_text, decls, datasyms, err = _strip_draft_header(draft_text, addr, conv)
+    if err is not None:
+        return None, err, None, None
     if re.search(r'\bD_[0-9A-Fa-f]{6,8}\b', draft_text):
-        return None, 'raw D_ global'
+        return None, 'raw D_ global', None, None
     if re.search(r'\bdata_[0-9A-Fa-f]{6,8}\b', draft_text):
-        return None, 'data_ global'
+        return None, 'data_ global', None, None
     if re.search(r'\.(?:L|rodata|data|sdata)[0-9A-Fa-f]*\b', draft_text):
-        return None, 'raw section ref'
+        return None, 'raw section ref', None, None
 
     # Fold `temp_X = arg0 + OFF;` followed by `M2C_FIELD(temp_X, T *, K)` -> `M2C_FIELD(arg0, T *, OFF + K)`
     text = draft_text
@@ -61,20 +142,20 @@ def infer_arg0_struct(addr, draft_text):
 
     fields = re.findall(r'M2C_FIELD\(\s*([A-Za-z_]\w*)\s*,\s*([^,]+?)\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)', text)
     if not fields and not arr_fields:
-        return None, 'no M2C_FIELD'
+        return None, 'no M2C_FIELD', None, None
     bad_bases = {b for b, _, _ in fields if b != 'arg0'}
     if bad_bases:
-        return None, 'other base: ' + ','.join(sorted(bad_bases))
+        return None, 'other base: ' + ','.join(sorted(bad_bases)), None, None
     lines = text.splitlines()
     sig_idx = next((i for i, l in enumerate(lines) if f'func_{addr:08X}' in l or '(' in l), 0)
     sig = lines[sig_idx].strip()
     if not re.search(r'\b(?:void \*|s32 |u32 |int )arg0\b', sig):
-        return None, 'arg0 not ptr/int'
+        return None, 'arg0 not ptr/int', None, None
     body_only = '\n'.join(lines[sig_idx + 1:])
     if re.search(r'\*\s*arg0\b', body_only):
-        return None, '*arg0'
+        return None, '*arg0', None, None
     if '?' in text:
-        return None, 'unknown ? type'
+        return None, 'unknown ? type', None, None
 
     type_map = {
         'f32 *': ('f32', 4, 4),
@@ -92,14 +173,14 @@ def infer_arg0_struct(addr, draft_text):
     for _, ptr_type, off_str in arr_fields:
         off = int(off_str, 0)
         if off < 0:
-            return None, 'negative offset'
+            return None, 'negative offset', None, None
         arr_offsets.add(off)
         pt = ' '.join(ptr_type.split())
         offsets[off] = type_map.get(pt, ('void *', 4, 4) if pt.endswith('**') else ('s32', 4, 4))
     for _, ptr_type, off_str in fields:
         off = int(off_str, 0)
         if off < 0:
-            return None, 'negative offset'
+            return None, 'negative offset', None, None
         if off in offsets:
             continue
         pt = ' '.join(ptr_type.split())
@@ -116,7 +197,7 @@ def infer_arg0_struct(addr, draft_text):
     for off in sorted(offsets):
         typ, sz, al = offsets[off]
         if off < cur or (off % al) != 0:
-            return None, f'overlap/align at 0x{off:X}'
+            return None, f'overlap/align at 0x{off:X}', None, None
         if off > cur:
             s_lines.append(f'    char pad{cur:02X}[0x{off - cur:X}];')
         if off in arr_offsets:
@@ -144,14 +225,14 @@ def infer_arg0_struct(addr, draft_text):
         lambda m: f'arg0->mField{int(m.group(1), 0):02X}',
         body,
     )
-    return '\n'.join(s_lines), body
+    return '\n'.join(s_lines), body, decls, datasyms
 
 
 def _in_ranges(addr, ranges):
     return any(lo <= addr < hi for lo, hi in ranges)
 
 
-def load_candidates(args):
+def load_candidates(args, conv=None):
     sym_to_addr = verify.load_symbols()
     addr_to_sym = {a: s for s, a in sym_to_addr.items()}
     matched = tsfp_paths.matched_addresses(addr_to_sym)
@@ -176,8 +257,8 @@ def load_candidates(args):
         dp = DRAFTS / f'{addr:08X}.c'
         if not dp.exists():
             continue
-        sdef, body = infer_arg0_struct(addr, dp.read_text())
-        out.append((addr, sz, sdef, body))
+        sdef, body, decls, datasyms = infer_arg0_struct(addr, dp.read_text(), conv=conv)
+        out.append((addr, sz, sdef, body, decls, datasyms))
     return out
 
 
@@ -221,13 +302,15 @@ def reverse_simple_stores(body):
 
 def emit_matches(args):
     verify.enter_sandbox()
-    cands = load_candidates(args)
+    conv = dtc.Converter()
+    cands = load_candidates(args, conv=conv)
     ok_cands = [c for c in cands if c[2] is not None]
     verify.check_target(SLUS)
     game = verify.GameImage(SLUS)
     addresses = verify.load_symbols()
     matches = []
-    for addr, sz, sdef, body in ok_cands:
+    for addr, sz, sdef, body, decls, datasyms in ok_cands:
+        hdr = ('\n'.join(decls) + '\n\n') if decls else ''
         variants = [('free', sdef, body)]
         rbody = reverse_simple_stores(body)
         if rbody:
@@ -235,21 +318,22 @@ def emit_matches(args):
 
         matched = False
         for kind, vsdef, vbody in variants:
-            ok, sym = probe_compile(vsdef + '\n\n' + vbody, addr, game, addresses)
+            ok, sym = probe_compile(hdr + vsdef + '\n\n' + vbody, addr, game, addresses)
             if ok:
-                matches.append((addr, sz, sym, vsdef + '\n\n' + vbody, kind))
+                matches.append((addr, sz, sym, vsdef + '\n\n' + vbody, decls, datasyms, kind))
                 matched = True
                 break
         if matched:
-            print(f'MATCH 0x{addr:08X} ({sz} B) [{matches[-1][4]}] {sym}', flush=True)
+            print(f'MATCH 0x{addr:08X} ({sz} B) [{matches[-1][6]}] {sym}', flush=True)
     print(f'Tested {len(ok_cands)}: {len(matches)} matched ({sum(m[1] for m in matches)} B)')
     if args.apply and matches:
         new_syms = {}
         by_block = {}
-        for addr, _sz, sym, code, _kind in matches:
+        for addr, _sz, sym, code, decls, datasyms, _kind in matches:
             blk = verify.block_start(addr)
-            by_block.setdefault(blk, []).append((addr, sym, code))
+            by_block.setdefault(blk, []).append((addr, sym, code, decls))
             new_syms[sym] = addr
+            new_syms.update(datasyms)
         verify.add_symbols(new_syms)
         for blk, items in sorted(by_block.items()):
             bp = BLOCKS / f'Block_{blk:08X}.c'
@@ -257,7 +341,16 @@ def emit_matches(args):
                 cur = bp.read_text().rstrip('\n') + '\n\n'
             else:
                 cur = '#include "common/types.h"\n\n'
-            for addr, _sym, code in items:
+            existing_decls = set(cur.splitlines())
+            extra_decls = []
+            for _a, _s, _c, decls in items:
+                for d in decls:
+                    if d not in existing_decls:
+                        existing_decls.add(d)
+                        extra_decls.append(d)
+            if extra_decls:
+                cur += '\n'.join(extra_decls) + '\n\n'
+            for addr, _sym, code, _decls in items:
                 cur += f'/* Synthesized from m2c (0x{addr:08X}) */\n{code}\n\n'
             bp.write_text(cur)
         print(f'Applied {len(matches)} functions to {len(by_block)} block files + symbols.txt')
@@ -281,18 +374,21 @@ def main():
 
     if args.cmd == 'scan':
         from collections import Counter
-        cands = load_candidates(args)
+        conv = dtc.Converter()
+        cands = load_candidates(args, conv=conv)
         ok = [c for c in cands if c[2] is not None]
         skip = [c for c in cands if c[2] is None]
         reasons = Counter(c[3] for c in skip)
         print(f'{len(ok)} auto-synthesizable ({sum(c[1] for c in ok)} B), {len(skip)} skipped:')
         for r, n in reasons.most_common():
             print(f'  {n:4d}  {r}')
-        for addr, sz, _sdef, _ in sorted(ok, key=lambda x: -x[1])[:30]:
+        for addr, sz, _sdef, _b, _d, _ds in sorted(ok, key=lambda x: -x[1])[:30]:
             print(f'  0x{addr:08X}  {sz:4d} B')
         if args.show:
-            for addr, sz, sdef, body in sorted(ok, key=lambda x: -x[1])[:args.show]:
+            for addr, sz, sdef, body, decls, _ds in sorted(ok, key=lambda x: -x[1])[:args.show]:
                 print(f'\n/* --- 0x{addr:08X} ({sz} B) --- */')
+                if decls:
+                    print('\n'.join(decls))
                 print(sdef)
                 print(body)
     elif args.cmd == 'emit':
