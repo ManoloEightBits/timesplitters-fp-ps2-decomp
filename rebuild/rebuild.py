@@ -259,7 +259,7 @@ def compile_functions(source, addresses, game):
         renamed.write_bytes(text.encode('latin-1'))
         verify.assemble(renamed.relative_to(ROOT), relinked.relative_to(ROOT), compiler)
         resolve_local_data(relinked, settled, addresses, game)
-    binutils('objcopy', settled, obj)
+    binutils('objcopy', '-R', '.gnu.linkonce.d.*', '-R', '.gnu.linkonce.r.*', settled, obj)
     return obj, linked, kept
 
 
