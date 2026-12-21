@@ -42,12 +42,15 @@ GP = 0x00776870  # $gp of SLUS_211.48: the last word of .reginfo (docs/BINARY.md
 # The EE GCC 3.2 builds of decompme/compilers (docs/MATCHING.md). `tool` is the folder of cc1plus, given to
 # the driver with -B; the driver runs cc1plus (whose preprocessor is built in) and `as` assembles its output.
 COMPILERS = {
+    'ee-gcc2.9-991111-01': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/2.9-ee-991111-01', 'as': 'ee/bin/as'},
+    'ee-gcc2.96': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/2.96-ee-001003-1', 'as': 'ee/bin/as'},
     'ee-gcc3.2-040921': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/3.2-ee-040921', 'as': 'ee/bin/as'},
     'ee-gcc3.2-030926': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/3.2-ee-030926', 'as': 'ee/bin/as'},
     'ee-gcc3.2-030210-beta2': {'driver': 'bin/ee-gcc.exe', 'tool': 'lib/gcc-lib/ee/3.2-beta2-ee-030210',
                                'as': 'ee/bin/as.exe', 'dll': 'dll'},
 }
-COMPILER_ALIASES = {'040921': 'ee-gcc3.2-040921', '030926': 'ee-gcc3.2-030926', 'beta2': 'ee-gcc3.2-030210-beta2',
+COMPILER_ALIASES = {'2.9': 'ee-gcc2.9-991111-01', '2.96': 'ee-gcc2.96',
+                    '040921': 'ee-gcc3.2-040921', '030926': 'ee-gcc3.2-030926', 'beta2': 'ee-gcc3.2-030210-beta2',
                     '030210': 'ee-gcc3.2-030210-beta2'}
 COMPILER = 'ee-gcc3.2-030926'  # provisional: docs/MATCHING.md
 CPPFLAGS = ['-nostdinc', '-Iinclude', '-Isrc']

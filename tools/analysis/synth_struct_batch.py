@@ -143,17 +143,20 @@ def infer_arg0_struct(addr, draft_text, conv=None):
     fields = re.findall(r'M2C_FIELD\(\s*([A-Za-z_]\w*)\s*,\s*([^,]+?)\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)', text)
     if not fields and not arr_fields:
         return None, 'no M2C_FIELD', None, None
-    bad_bases = {b for b, _, _ in fields if b != 'arg0'}
+    bases = sorted({b for b, _, _ in fields} | ({'arg0'} if arr_fields else set()))
+    bad_bases = [b for b in bases if not re.match(r'^arg[0-3]$', b)]
     if bad_bases:
-        return None, 'other base: ' + ','.join(sorted(bad_bases)), None, None
+        return None, 'other base: ' + ','.join(bad_bases), None, None
     lines = text.splitlines()
     sig_idx = next((i for i, l in enumerate(lines) if f'func_{addr:08X}' in l or '(' in l), 0)
     sig = lines[sig_idx].strip()
-    if not re.search(r'\b(?:void \*|s32 |u32 |int )arg0\b', sig):
-        return None, 'arg0 not ptr/int', None, None
+    for b in bases:
+        if not re.search(rf'\b(?:void \*|s32 |u32 |int ){b}\b', sig):
+            return None, f'{b} not ptr/int', None, None
     body_only = '\n'.join(lines[sig_idx + 1:])
-    if re.search(r'\*\s*arg0\b', body_only):
-        return None, '*arg0', None, None
+    for b in bases:
+        if re.search(rf'\*\s*{b}\b', body_only):
+            return None, f'*{b}', None, None
     if '?' in text:
         return None, 'unknown ? type', None, None
 
@@ -168,7 +171,7 @@ def infer_arg0_struct(addr, draft_text, conv=None):
         'u32 *': ('u32', 4, 4),
         's32 *': ('s32', 4, 4),
     }
-    offsets = {}
+    by_base_offsets = {b: {} for b in bases}
     arr_offsets = set()
     for _, ptr_type, off_str in arr_fields:
         off = int(off_str, 0)
@@ -176,55 +179,57 @@ def infer_arg0_struct(addr, draft_text, conv=None):
             return None, 'negative offset', None, None
         arr_offsets.add(off)
         pt = ' '.join(ptr_type.split())
-        offsets[off] = type_map.get(pt, ('void *', 4, 4) if pt.endswith('**') else ('s32', 4, 4))
-    for _, ptr_type, off_str in fields:
+        by_base_offsets['arg0'][off] = type_map.get(pt, ('void *', 4, 4) if pt.endswith('**') else ('s32', 4, 4))
+    for base, ptr_type, off_str in fields:
         off = int(off_str, 0)
         if off < 0:
             return None, 'negative offset', None, None
-        if off in offsets:
+        if off in by_base_offsets[base]:
             continue
         pt = ' '.join(ptr_type.split())
         if pt in type_map:
-            offsets[off] = type_map[pt]
+            by_base_offsets[base][off] = type_map[pt]
         elif pt.endswith('**'):
-            offsets[off] = ('void *', 4, 4)
+            by_base_offsets[base][off] = ('void *', 4, 4)
         else:
-            offsets[off] = ('s32', 4, 4)
+            by_base_offsets[base][off] = ('s32', 4, 4)
 
-    sname = f'UnkObj{addr:06X}'
-    cur = 0
-    s_lines = [f'typedef struct {sname}', '{']
-    for off in sorted(offsets):
-        typ, sz, al = offsets[off]
-        if off < cur or (off % al) != 0:
-            return None, f'overlap/align at 0x{off:X}', None, None
-        if off > cur:
-            s_lines.append(f'    char pad{cur:02X}[0x{off - cur:X}];')
-        if off in arr_offsets:
-            fname = f'mArr{off:02X}'
-            s_lines.append(f'    {typ} {fname}[1]; /* 0x{off:02X} */')
-        else:
-            fname = f'mField{off:02X}'
-            if typ == 'void *':
-                s_lines.append(f'    void *{fname}; /* 0x{off:02X} */')
-            else:
-                s_lines.append(f'    {typ} {fname}; /* 0x{off:02X} */')
-        cur = off + sz
-    s_lines.append(f'}} {sname};')
-
+    s_lines = []
     body = '\n'.join(lines)
-    body = re.sub(r'\b(?:void \*|s32 |u32 |int )arg0\b', f'{sname} *arg0', body)
     body = re.sub(r'\bNULL\b', '((void *)0)', body)
-    body = re.sub(
-        r'M2C_ARRAY\(\s*arg0\s*,\s*[^,]+?\s*,\s*0x([0-9A-Fa-f]+)\s*,\s*([A-Za-z_]\w*)\s*\)',
-        lambda m: f'arg0->mArr{int(m.group(1), 16):02X}[{m.group(2)}]',
-        body,
-    )
-    body = re.sub(
-        r'M2C_FIELD\(\s*arg0\s*,\s*[^,]+?\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)',
-        lambda m: f'arg0->mField{int(m.group(1), 0):02X}',
-        body,
-    )
+    for b in bases:
+        sname = f'UnkObj{addr:06X}' if b == 'arg0' else f'UnkObj{addr:06X}_{b}'
+        cur = 0
+        s_lines.extend([f'typedef struct {sname}', '{'])
+        for off in sorted(by_base_offsets[b]):
+            typ, sz, al = by_base_offsets[b][off]
+            if off < cur or (off % al) != 0:
+                return None, f'overlap/align at 0x{off:X}', None, None
+            if off > cur:
+                s_lines.append(f'    char pad{cur:02X}[0x{off - cur:X}];')
+            if b == 'arg0' and off in arr_offsets:
+                fname = f'mArr{off:02X}'
+                s_lines.append(f'    {typ} {fname}[1]; /* 0x{off:02X} */')
+            else:
+                fname = f'mField{off:02X}'
+                if typ == 'void *':
+                    s_lines.append(f'    void *{fname}; /* 0x{off:02X} */')
+                else:
+                    s_lines.append(f'    {typ} {fname}; /* 0x{off:02X} */')
+            cur = off + sz
+        s_lines.append(f'}} {sname};')
+        body = re.sub(rf'\b(?:void \*|s32 |u32 |int ){b}\b', f'{sname} *{b}', body)
+        if b == 'arg0':
+            body = re.sub(
+                r'M2C_ARRAY\(\s*arg0\s*,\s*[^,]+?\s*,\s*0x([0-9A-Fa-f]+)\s*,\s*([A-Za-z_]\w*)\s*\)',
+                lambda m: f'arg0->mArr{int(m.group(1), 16):02X}[{m.group(2)}]',
+                body,
+            )
+        body = re.sub(
+            rf'M2C_FIELD\(\s*{b}\s*,\s*[^,]+?\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)',
+            lambda m, var=b: f'{var}->mField{int(m.group(1), 0):02X}',
+            body,
+        )
     return '\n'.join(s_lines), body, decls, datasyms
 
 

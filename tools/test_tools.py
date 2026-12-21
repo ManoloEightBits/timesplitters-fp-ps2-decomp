@@ -32,6 +32,9 @@ import pnach  # noqa: E402
 import struct_fields  # noqa: E402
 import synth_struct_batch  # noqa: E402
 import ts2_symbols  # noqa: E402
+import body_variants  # noqa: E402
+import store_perms  # noqa: E402
+import variant_sweep  # noqa: E402
 
 
 class ToolsUnitTests(unittest.TestCase):
@@ -312,12 +315,18 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual(layout['fields'][8], ('u8', 'c'))
         self.assertEqual(layout['fields'][12], ('s32', 'd'))
 
-        draft = 'void func_00100000(void *arg0)\n{\n    M2C_FIELD(arg0, f32 *, 0x10) = 1.0f;\n}\n'
+        draft = 'void func_00100000(void *arg0, void *arg1)\n{\n    M2C_FIELD(arg0, f32 *, 0x10) = 1.0f;\n    M2C_FIELD(arg1, s32 *, 0x04) = 2;\n}\n'
         sdef, body, _decls, _ds = synth_struct_batch.infer_arg0_struct(0x00100000, draft)
         self.assertIn('typedef struct UnkObj100000', sdef)
+        self.assertIn('typedef struct UnkObj100000_arg1', sdef)
         self.assertIn('f32 mField10;', sdef)
         self.assertIn('UnkObj100000 *arg0', body)
+        self.assertIn('UnkObj100000_arg1 *arg1', body)
         self.assertIn('arg0->mField10 = 1.0f;', body)
+        self.assertIn('arg1->mField04 = 2;', body)
+
+        self.assertEqual(store_perms.longest_run(['    a = 1;', '    b = 2;', '    return a;']), (0, 2))
+        self.assertIsNotNone(variant_sweep.rw_wrap('', 'void f(void)\n{\n    x = 1;\n}\n', {}))
 
     def test_cli_help_smoke(self):
         for rel in ('tools/verify.py', 'tools/analysis/linkonce.py', 'tools/analysis/cc_table.py',
@@ -327,7 +336,9 @@ class ToolsUnitTests(unittest.TestCase):
                     'tools/analysis/m2c_sweep.py', 'tools/analysis/add_funcs.py', 'tools/analysis/edit_funcs.py',
                     'tools/analysis/draft_to_c.py', 'tools/analysis/pnach.py',
                     'tools/analysis/lang_diff.py', 'tools/analysis/ts2_symbols.py',
-                    'tools/analysis/struct_fields.py', 'tools/analysis/synth_struct_batch.py'):
+                    'tools/analysis/struct_fields.py', 'tools/analysis/synth_struct_batch.py',
+                    'tools/analysis/body_variants.py', 'tools/analysis/store_perms.py',
+                    'tools/analysis/variant_sweep.py'):
             p = subprocess.run([sys.executable, rel, '--help'], cwd=ROOT, text=True, capture_output=True)
             self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
 

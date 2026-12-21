@@ -57,9 +57,10 @@ tools/py tools/analysis/cc_table.py tools/probes/fesl_bool.cpp --flags "$G" --fl
 - *Ape Escape 3* (`Open-Ape/ae3-decomp`) matches with the same builds (030926 and 040921): `-Os` for the game, `-O2`
   for its sound engine, the C library and the SDK. The builds produce real games byte for byte.
 - `HAB3X/ps2-decomp-library` (MIT) says Sony's libraries were built with ee-gcc 2.9-991111, 2.9-991111-01 or 2.96 at
-  `-O2 -G0`. If the SDK 3.0.x in our libraries' region was built the same way, that region needs a 2.9x compiler, not
-  3.2: check with `cc_table.py` on a few larger library functions before converting more of them (the 1,247 library
-  `match` drafts are mostly 8-byte stubs, which any build matches).
+  `-O2 -G0`.
+  **Checked on the libraries' region (`0x005701C8..`, 2026-12-21):** `cc_table.py` confirms `ee-gcc2.9-991111-01`
+  (`-O2 -G0` / `-Os -G0`) matches `func_0057BB68` (`ok`, while 2.96 has 15 diffs and 3.2 has 17 diffs) and matches
+  `func_00571C98` (with 16-byte saved-register stack slots and `u32` at `+0x30`, where 3.2 has 19 diffs).
 
 ## Candidate builds
 
