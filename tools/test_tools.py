@@ -23,6 +23,8 @@ import rebuild  # noqa: E402
 import split_symbols  # noqa: E402
 import inspect_tu  # noqa: E402
 import diff_func  # noqa: E402
+import add_funcs  # noqa: E402
+import m2c_sweep  # noqa: E402
 
 
 class ToolsUnitTests(unittest.TestCase):
@@ -111,6 +113,28 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertIn('{\nx = 2;\n}', out[0])
         self.assertIn('{\n x = 3; \n}', out[1])  # its own braces are dropped, not doubled
 
+    def test_add_funcs_addresses(self):
+        demangled = {'_Z13func_0020AAE8v': 'func_0020AAE8()', '_ZN6UnkObj12Update1B64D0Ei': 'UnkObj::Update1B64D0(int)'}
+        self.assertEqual(add_funcs.symbol_address('_Z13func_0020AAE8v', demangled), 0x0020AAE8)
+        self.assertEqual(add_funcs.symbol_address('_ZN6UnkObj12Update1B64D0Ei', demangled), 0x001B64D0)
+        self.assertEqual(add_funcs.symbol_address('data_006FDE38', {}), 0x006FDE38)
+        self.assertIsNone(add_funcs.symbol_address('_ZN1A3RunEv', {'_ZN1A3RunEv': 'A::Run()'}))
+        self.assertEqual(add_funcs.last_part('Fesl::Foo<int, Fesl::Bar(int)>::Get(int) const'), 'Get')
+        self.assertTrue(add_funcs.COMPILER_MADE.search('_GLOBAL__I_gProbeLan'))
+
+    def test_m2c_sweep_draft_fixes(self):
+        draft, note = m2c_sweep.fill_params('void func_00100000(void *arg2)\n{\n}\n', 0x00100000)
+        self.assertIn('func_00100000(s32 arg0, s32 arg1, void *arg2)', draft)
+        self.assertEqual(note, 'unused parameters declared (2)')
+        fixed, what = m2c_sweep.fix_draft('void f(void)\n{\n    x = saved_reg_s1 + sp14;\n}\n', '',
+                                          "a.c:3: `saved_reg_s1' undeclared\na.c:3: `sp14' undeclared")
+        self.assertIn('    s32 saved_reg_s1;\n    s32 sp14;\n', fixed)
+        targets = m2c_sweep.Targets({'_ZTV1A': 0x0070B6C8})
+        self.assertEqual(targets.get('func_005F8050'), 0x005F8050)
+        self.assertEqual(targets.get('D_006FDE40'), 0x006FDE40)
+        self.assertEqual(targets.get('_ZTV1A'), 0x0070B6C8)
+        self.assertIsNone(targets.get('printf'))
+
     def test_check_repo_self_test(self):
         p = subprocess.run([sys.executable, 'tools/check_repo.py', '--self-test'], cwd=ROOT, capture_output=True,
                            text=True)
@@ -120,7 +144,8 @@ class ToolsUnitTests(unittest.TestCase):
         for rel in ('tools/verify.py', 'tools/analysis/linkonce.py', 'tools/analysis/cc_table.py',
                     'tools/analysis/cc_diff.py', 'tools/analysis/find_pattern.py', 'tools/analysis/elf_layout.py',
                     'rebuild/rebuild.py', 'tools/check_all.py', 'tools/progress.py',
-                    'tools/analysis/split_symbols.py', 'tools/analysis/inspect_tu.py', 'tools/analysis/diff_func.py'):
+                    'tools/analysis/split_symbols.py', 'tools/analysis/inspect_tu.py', 'tools/analysis/diff_func.py',
+                    'tools/analysis/m2c_sweep.py', 'tools/analysis/add_funcs.py', 'tools/analysis/edit_funcs.py'):
             p = subprocess.run([sys.executable, rel, '--help'], cwd=ROOT, text=True, capture_output=True)
             self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
 

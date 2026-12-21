@@ -24,22 +24,35 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 - **Per-function loop tools:** `inspect_tu.py` (with m2c through `m2c_ee.py`) and `diff_func.py` (variants built in
   parallel). `inspect_tu.py --trivial` finds 562 unmatched functions of a simple shape in the game's code, 435 of them
   empty (`void f() {}` with the frame pointer): all identical, so each needs its own address in `config/symbols.txt`.
+- **First m2c sweep of the game's code (2026-12-21, 6 minutes with `-j 8`):** 12,143 functions. `match` 2,937
+  (187,512 B: the raw draft already compiles to the game's bytes; 2,058 of them are 64 B or less), `regs` 602
+  (62,304 B), `diff` 7,435 (3.0 MB; 2,232 with a score of 0.90 or more), `asm` 830 (1.1 MB), `cc-error` 211,
+  `m2c-error` 128. The `asm` functions are mostly plain float code: m2c does not know the EE's accumulator
+  instructions (`madd.s` in 751 of them, `mula.s` 689, `madda.s` 543, `msub.s` 172, `adda.s` 156), which the game's
+  compiler makes from `a*b + c*d` (checked: no special flag needed).
 - No `config/symbols.txt` and nothing in `src/` yet.
 
 ## Next, in order
 
-1. **Port the rest of the priority-1 analysis tools:** `m2c_sweep.py` and `add_funcs.py` first (the sweep ranks
-   every unmatched function unattended), then `scratch_cc.py`, `dump_data.py`, `coverage.py`, `edit_funcs.py`,
-   the `NON_MATCHING` helpers and `format_bodies.py`. `inspect_tu.py`, `diff_func.py` and `m2c_ee.py` are ported. The
-   verification suite is ported except the C++ part of `rebuild.py`, which comes with the first functions in `src/`.
-2. **Seed `config/symbols.txt`** (`linkonce.py --symbols` prints the 1,205 named sections; `verify.py` already finds
+1. **Port the rest of the priority-1 analysis tools:** `scratch_cc.py`, `dump_data.py`, `coverage.py`, the
+   `NON_MATCHING` helpers and `format_bodies.py`. The per-function loop (`inspect_tu.py`, `diff_func.py`,
+   `m2c_ee.py`), the sweep (`m2c_sweep.py`) and `add_funcs.py`/`edit_funcs.py` are ported. The verification suite is
+   ported except the C++ part of `rebuild.py`, which comes with the first functions in `src/`.
+2. **Teach m2c the EE accumulator** (`m2c_ee.py`): `mula.s`/`adda.s`/`suba.s` set it, `madda.s`/`msuba.s` add to it,
+   `madd.s`/`msub.s` read it into a register. That opens the 830 `asm` functions (1.1 MB, a quarter of the game's
+   code) to the sweep; measure with `m2c_sweep.py compare`.
+3. **Turn the sweep's `match` drafts into C++** (Whirl's `draft_to_cpp.py`, priority 2, does it in batches): decide
+   first how the 435 empty functions and the other trivial ones are written and named (`func_<addr>` free functions,
+   or methods once a vtable shows their class).
+4. **Seed `config/symbols.txt`** (`linkonce.py --symbols` prints the 1,205 named sections; `verify.py` already finds
    linkonce functions by name, so the file only needs the rest). Then strings and kernel calls
    (`name_evidence.py syscalls`).
-3. **First C++ in `src/`:** the listener probes already match; move them into a source file once the globals they
+5. **First C++ in `src/`:** the listener probes already match; move them into a source file once the globals they
    write have symbols and there is a way to emit inline virtual methods without adding objects the game does not have
    (Whirl kept such helpers in `config/probes.txt`, which `verify.py` ignored).
-4. **m2c sweep** over the game's `.text`; start with the `match` and `regs` drafts, as in Whirl. Keep confirming the
-   compiler with each larger match; a construction that fails with every flag is a reason to look at it again.
+6. **Sweep again** after each change to `m2c_ee.py` or to the symbols (`run --redo`, then `compare`); work from the
+   `match` and `regs` drafts down, as in Whirl. Keep confirming the compiler with each larger match; a construction
+   that fails with every flag is a reason to look at it again.
 
 ## Open decisions
 
@@ -84,9 +97,10 @@ Change `WHIRL_*` to `TSFP_*` and `../whirl-tour-work` to `../timesplitters-fp-wo
 | `progress.py` | **Done** (2026-12-21): the regions of `docs/BINARY.md`; the function total is counted in the split. No vtable or RTTI rows (no RTTI in the game; vtable checks wait for `verify_vtables.py`). |
 | `extract_rtti.py`, `gen_rtti_*.py` | Not needed: no RTTI in the game. |
 
-**Analysis, priority 1:** done: `tsfp_paths.py`, `inspect_tu.py`, `diff_func.py`, `m2c_ee.py`, `find_pattern.py`.
-To do: `m2c_sweep.py`, `add_funcs.py`, `scratch_cc.py`, `dump_data.py`, `coverage.py`, `edit_funcs.py`,
-`wrap_nonmatching.py`/`unwrap_nonmatching.py`/`check_nonmatching_build.py`, `format_bodies.py`. The venv pins
+**Analysis, priority 1:** done: `tsfp_paths.py`, `inspect_tu.py`, `diff_func.py`, `m2c_ee.py`, `find_pattern.py`,
+`m2c_sweep.py` (without the callee prototypes of `callee_sigs.py`), `add_funcs.py`, `edit_funcs.py`. To do:
+`scratch_cc.py`, `dump_data.py`, `coverage.py`, `wrap_nonmatching.py`/`unwrap_nonmatching.py`/
+`check_nonmatching_build.py`, `format_bodies.py`. The venv pins
 `rabbitizer==1.16.2`, `splat64==0.50.1` and `m2c` at commit `c632946b8cfbe8fce442b522dba92dfa72f1f317`
 (`tools/analysis/requirements.txt`, the same as Whirl's); decomp-permuter goes in the work folder with its own venv.
 

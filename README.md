@@ -67,7 +67,8 @@ Details in [docs/BINARY.md](docs/BINARY.md).
 - `rebuild/`: `rebuild.py` rebuilds `SLUS_211.48` from the split and checks the SHA-1 (`rebuild/README.md`).
 - `pkg/target.sha1`: the SHA-1 of `SLUS_211.48`.
 - `tools/`: verification scripts, standard library only (`verify.py`, `check_repo.py`, `test_tools.py`).
-- `tools/analysis/`: analysis tools (`elf_layout.py`, `linkonce.py`, `find_pattern.py`, `cc_table.py`, `cc_diff.py`).
+- `tools/analysis/`: analysis tools (`inspect_tu.py`, `diff_func.py`, `m2c_sweep.py`, `add_funcs.py`, ...; see
+  `docs/TOOLS.md`).
 - `tools/probes/`: probe functions that chose the compiler.
 
 ---

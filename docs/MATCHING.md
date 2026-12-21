@@ -100,6 +100,9 @@ Facts checked with all three: `-mabi=eabi` is the default (`.mdebug.eabi64`), `i
 - **Float to int:** `cvt.w.s; mfc1` occurs 2,067 times and is never followed by the `dsll32`/`dsra32` narrowing that
   ee-gcc 2.95 added (Whirl Tour's `FloatToInt`): a plain `(int)f` cast is the first thing to try. rabbitizer's R5900
   mode prints `cvt.w.s` as `.word`; `inspect_tu.py --m2c` decodes it generically.
+- **Accumulator:** the compiler makes `mula.s`/`madda.s`/`madd.s` from plain C such as a dot product
+  (`a[0]*b[0] + a[1]*b[1] + a[2]*b[2]`), with or without `-ffast-math`; the game has them in about 800 functions.
+  They are not a sign of inline assembly.
 - **`rsqrt.s`** occurs 332 times (m2c drafts it as `a / sqrtf(b)`), `max.s` once, `sqrt.s` never as such.
 - **Structure copies:** 651 `ldl` and 646 `sdl`, the unaligned 8-byte copies GCC makes for an assignment between
   structures; `inspect_tu.py --m2c` drafts them as `M2C_COPY<bytes>(dst, src)`.

@@ -8,8 +8,9 @@ day-one decomp guide), adapted to this game.
   what matches and what was tried, and are listed in `TODO.md`.
 - Every matched function must also link cleanly in `rebuild/rebuild.py` (0 unlinked/kept functions) so the rebuilt ELF
   reproduces `pkg/target.sha1`.
-- Compiler: an SN/Sony `ee-gcc 3.2` build, still to be chosen (`docs/MATCHING.md`). Until then write C++98: no
-  `nullptr`, `auto`, range-for, `static_assert` or anything later than what GCC 3.2 accepts.
+- Compiler: `ee-gcc3.2-030926` (chosen provisionally, `docs/MATCHING.md`), `-fno-omit-frame-pointer` in the
+  game's code. Write C++98: no `nullptr`, `auto`, range-for, `static_assert` or anything later than what GCC 3.2
+  accepts.
 - Original bugs are kept byte for byte and marked with `// BUG:`.
 
 ## Readability at draft time
@@ -32,6 +33,10 @@ day-one decomp guide), adapted to this game.
   evidence shows that the Future Perfect function is the same function (the same strings, the same callers and
   callees, the same constants or table layout), and the comment above it cites the source:
   `// name: symbol_maps GTSE4F.map 0x<address there>`. Without that evidence the function keeps its address name.
+- **Where code goes:** code whose original TU is not known yet goes in `src/game/blocks/Block_<address>.cpp`, one file
+  per 16 KB block of the binary (`Block_00104000.cpp` holds `0x00104000..0x00107FFF`), as in Whirl Tour; a block that
+  a region boundary cuts is split at it (`Block_005701C8.cpp` holds the libraries' part of block `0x00570000`): the
+  file name decides the compiler flags (`verify.cflags_for`). Code moves into named TUs once the evidence shows them.
 - **Translation-unit layout:** keep separate original TUs in separate `.cpp` files when their key functions or
   `.rodata` islands are distinct, so GCC emits inline members in the same TU as the retail build (with GCC 3 the
   out-of-line copies of inline members are the `.gnu.linkonce.t.*` sections).

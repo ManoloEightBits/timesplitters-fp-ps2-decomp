@@ -268,6 +268,20 @@ def sort_symbols():
     return changed
 
 
+def add_symbols(entries):
+    """Add {symbol: address} to config/symbols.txt (created with its header when missing), which stays sorted by
+    address. A symbol already listed keeps its line."""
+    known = load_symbols()
+    rows = {**{s: a for s, a in entries.items() if s not in known}, **known}
+    head = SYMBOLS.read_text().splitlines()[:2] if SYMBOLS.is_file() else []
+    head = [l for l in head if l.startswith('#')] or [
+        '# <address> <symbol>: the address in SLUS_211.48 of each symbol the sources define or use (mangled, GCC 3).',
+        '# Sorted by address (tools/verify.py keeps it so); comments only on these two lines.']
+    SYMBOLS.parent.mkdir(exist_ok=True)
+    SYMBOLS.write_text('\n'.join(head + ['0x%08X %s' % (a, s) for s, a in sorted(rows.items(), key=lambda kv: (kv[1], kv[0]))]) + '\n')
+    return len(rows) - len(known)
+
+
 def addresses_for(game):
     """{symbol: address}: the named linkonce sections of the game, then config/symbols.txt over them."""
     out = {name: addr for name, (addr, _) in game.linkonce().items()}
