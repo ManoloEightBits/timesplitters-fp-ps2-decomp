@@ -16,6 +16,7 @@ import verify  # noqa: E402
 WORK = verify.work_dir()
 COMPILERS = verify.compilers_dir()
 SLUS = verify.slus_path()
+TS2_DEMO = Path(os.environ.get('TSFP_TS2_DEMO') or WORK / 'demos' / 'ts2-opm53' / 'SLUS_999.99')
 SPLIT = Path(os.environ.get('TSFP_SPLIT') or WORK / 'split')
 SWEEP = verify.sweep_dir()
 MATCHED_LIST = verify.BUILD / 'matched.txt'

@@ -29,6 +29,7 @@ import m2c_ee  # noqa: E402
 import draft_to_c  # noqa: E402
 import lang_diff  # noqa: E402
 import pnach  # noqa: E402
+import ts2_symbols  # noqa: E402
 
 
 class ToolsUnitTests(unittest.TestCase):
@@ -283,6 +284,24 @@ class ToolsUnitTests(unittest.TestCase):
                            text=True)
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
 
+    def test_ts2_symbols_stabs_and_ecoff(self):
+        import struct
+        stabs = [
+            'int:t1=r1;0;1;',
+            'float:t2=r1;4;0;',
+            'player_s:T10=s16num:1,0,32;pos:11=ar1;0;2;2,32,96;;',
+        ]
+        structs = ts2_symbols.parse_stabs_structs(stabs)
+        self.assertIn('player_s', structs)
+        pl = structs['player_s']
+        self.assertEqual(pl['size'], 16)
+        self.assertEqual([(f['name'], f['type'], f['bit_off']) for f in pl['fields']],
+                         [('num', 'int', 0), ('pos', 'float[3]', 32)])
+
+        hdr_bytes = struct.pack(ts2_symbols.HDRR_FMT, ts2_symbols.ECOFF_MAGIC, 0, *([0] * 23))
+        hdr = ts2_symbols.parse_ecoff_header(hdr_bytes, 0)
+        self.assertEqual(hdr['magic'], ts2_symbols.ECOFF_MAGIC)
+
     def test_cli_help_smoke(self):
         for rel in ('tools/verify.py', 'tools/analysis/linkonce.py', 'tools/analysis/cc_table.py',
                     'tools/analysis/cc_diff.py', 'tools/analysis/find_pattern.py', 'tools/analysis/elf_layout.py',
@@ -290,7 +309,7 @@ class ToolsUnitTests(unittest.TestCase):
                     'tools/analysis/split_symbols.py', 'tools/analysis/inspect_tu.py', 'tools/analysis/diff_func.py',
                     'tools/analysis/m2c_sweep.py', 'tools/analysis/add_funcs.py', 'tools/analysis/edit_funcs.py',
                     'tools/analysis/draft_to_c.py', 'tools/analysis/pnach.py',
-                    'tools/analysis/lang_diff.py'):
+                    'tools/analysis/lang_diff.py', 'tools/analysis/ts2_symbols.py'):
             p = subprocess.run([sys.executable, rel, '--help'], cwd=ROOT, text=True, capture_output=True)
             self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
 
