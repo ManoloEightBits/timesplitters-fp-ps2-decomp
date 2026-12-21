@@ -296,3 +296,22 @@ s32 func_004CE228(UnkObj4CE228 *arg0)
     return arg0->mField04 == 8;
 }
 
+void func_00159190(void *);
+
+/* Synthesized from m2c (0x004CD428) */
+typedef struct UnkObj4CD428
+{
+    char pad00[0x188];
+    s32 mField188; /* 0x188 */
+} UnkObj4CD428;
+
+void func_004CD428(UnkObj4CD428 *arg0)
+{
+    s32 temp_s0;
+
+    temp_s0 = arg0->mField188;
+    func_004CD140(temp_s0);
+    func_004CD120(temp_s0);
+    func_00159190(arg0);
+}
+

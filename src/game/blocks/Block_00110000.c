@@ -190,3 +190,25 @@ void func_00113A98()
 {
     data_0061E604 = data_0061E600;
 }
+
+void func_00111CB0(s32);
+
+/* Synthesized from m2c (0x00110B18) */
+typedef struct UnkObj110B18
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj110B18;
+
+void func_00110B18(UnkObj110B18 *arg0)
+{
+    s32 temp_t3;
+
+    temp_t3 = arg0->mField04;
+    if (temp_t3 >= 0)
+    {
+        func_00111CB0(temp_t3);
+        arg0->mField04 = -1;
+    }
+}
+

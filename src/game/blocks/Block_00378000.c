@@ -43,3 +43,17 @@ s32 func_0037B060(UnkObj37B060 *arg0)
     return var_v0;
 }
 
+void func_0018C410(s32);
+
+/* Synthesized from m2c (0x00378810) */
+typedef struct UnkObj378810
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj378810;
+
+void func_00378810(UnkObj378810 *arg0)
+{
+    func_0018C410(arg0->mField04);
+}
+

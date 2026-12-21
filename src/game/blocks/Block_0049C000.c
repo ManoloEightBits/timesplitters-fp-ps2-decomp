@@ -96,3 +96,30 @@ s32 func_0049EB10(UnkObj49EB10 *arg0)
     return arg0->mField04 == 0;
 }
 
+s32 func_0049E4F0();
+
+/* Synthesized from m2c (0x0049E470) */
+typedef struct UnkObj49E470
+{
+    char pad00[0x1AC];
+    s32 mField1AC; /* 0x1AC */
+} UnkObj49E470;
+
+s32 func_0049E470(UnkObj49E470 *arg0)
+{
+    s32 var_a0;
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (arg0 != ((void *)0))
+    {
+        var_a0 = 0;
+        if (func_0049E4F0() != 0)
+        {
+            var_a0 = arg0->mField1AC == 4;
+        }
+        var_v0 = var_a0;
+    }
+    return var_v0;
+}
+

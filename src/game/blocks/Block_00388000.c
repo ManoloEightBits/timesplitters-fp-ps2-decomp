@@ -106,3 +106,21 @@ void func_0038A578(UnkObj38A578 *arg0)
     arg0->mField1C = 1;
 }
 
+s32 func_003B91D0(s32);
+
+/* Synthesized from m2c (0x00389BC8) */
+typedef struct UnkObj389BC8
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+} UnkObj389BC8;
+
+void func_00389BC8(UnkObj389BC8 *arg0, UnkObj3889C0 *arg1)
+{
+    if ((arg0->mField00 == 0x13) && (func_003B91D0(0) == arg0->mField08))
+    {
+        func_003889C0(arg1);
+    }
+}
+

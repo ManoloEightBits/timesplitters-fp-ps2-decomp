@@ -290,3 +290,17 @@ void func_0059BE38(UnkObj59BE38 *arg0, s32 arg1, s32 arg2)
     arg0->mField04 = 0;
 }
 
+s32 func_0059B4B8(s32);
+
+/* Synthesized from m2c (0x0059B9D0) */
+typedef struct UnkObj59B9D0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj59B9D0;
+
+void func_0059B9D0(UnkObj59B9D0 *arg0, s32 arg1)
+{
+    arg0->mField04 = (s32) (arg0->mField04 + func_0059B4B8(arg1));
+}
+

@@ -414,3 +414,18 @@ void func_00533CC8()
 {
     func_00159008(data_006B3CD4, &data_006F6B90);
 }
+
+void func_00563AD8(s32);
+
+/* Synthesized from m2c (0x00532948) */
+typedef struct UnkObj532948
+{
+    char pad00[0x188];
+    s32 mField188; /* 0x188 */
+} UnkObj532948;
+
+void func_00532948(UnkObj532948 *arg0)
+{
+    func_00563AD8(arg0->mField188);
+}
+

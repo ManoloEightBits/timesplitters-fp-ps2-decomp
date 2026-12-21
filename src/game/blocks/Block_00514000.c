@@ -80,3 +80,24 @@ void func_00517840(UnkObj517840 *arg0, s32 arg1)
     arg0->mField2C = arg1;
 }
 
+void func_00111CB0(s32);
+s32 func_00111EE8(s32);
+
+/* Synthesized from m2c (0x00517F70) */
+typedef struct UnkObj517F70
+{
+    char pad00[0xB0];
+    s32 mFieldB0; /* 0xB0 */
+} UnkObj517F70;
+
+void func_00517F70(UnkObj517F70 *arg0)
+{
+    s32 temp_t3;
+
+    temp_t3 = arg0->mFieldB0;
+    if ((temp_t3 >= 0) && (func_00111EE8(temp_t3) != 0))
+    {
+        func_00111CB0(arg0->mFieldB0);
+    }
+}
+
