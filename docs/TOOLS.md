@@ -81,6 +81,7 @@ Verification (`tools/`, standard library only):
 | Tool | What it does |
 | :--- | :--- |
 | `tools/verify.py [-q\|-v] [-D NAME] [file.cpp ...]` | Compiles `src/` (all of it, or the files given) with the game's compiler in parallel, with a content cache in `build/`, and compares every function with the game. A function's address comes from `config/symbols.txt`, or from the game's `.gnu.linkonce.t` section of the same name. Relocations `R_MIPS_26`, `HI16`/`LO16` (without addend) and `GPREL16` are checked against those addresses; others are masked. The flags go by address (`cflags_for_addr`, `Block_<address>.cpp` files): `docs/MATCHING.md`. A full run writes `build/matched.txt`. It is also the library of the other tools (`Elf32`, `GameImage`, `compile_source`, `object_functions`, `compare_function`). |
+| `rebuild/rebuild.py --asm-only [-q]` | Rebuilds `SLUS_211.48` from the splat split in `$TSFP_SPLIT` (pieces and offsets read from `config/splat/tsfp.yaml`) and checks the SHA-1; about 30 s. Linking the C++ is not ported yet (`rebuild/README.md`). |
 | `tools/check_repo.py [--staged\|--self-test]` | Refuses game data (disc names, `.PAK`/`.PSS`/`.IRX`/... files, a file whose SHA-1 is the target's), binaries, Ghidra output, pasted splat disassembly and secrets. Reads the git index; runs a negative-control self-test every time. The pre-commit hook runs it with `--staged`. |
 | `tools/test_tools.py` | Unit tests of the tools and a `--help` smoke test of each; run it with `tools/py`. |
 | `tools/py` | Runs a script with the venv's Python (above). |
@@ -89,6 +90,7 @@ Analysis (`tools/analysis/`, the venv; paths from `tsfp_paths.py`):
 
 | Tool | What it does |
 | :--- | :--- |
+| `elf_layout.py [--all]` | The executable by file offset in about 40 lines: program header, runs of sections (the linkonce and `.DVP` sections merged), gaps; `--all` adds the NOBITS sections. For writing and checking the splat YAML. |
 | `linkonce.py` | Counts the named `.gnu.linkonce` sections by kind and owner; `--grep SUBSTR` lists them (address, size, mangled and demangled name), `--dis SUBSTR [--max N]` disassembles functions, `--frames` shows the runs of functions with and without a frame pointer, `--symbols` prints `0x<address> <mangled>` lines. |
 | `find_pattern.py "<re1>; <re2>; ..." [--range A B] [--count] [--context N]` | Searches the code for a sequence of instructions (EABI register names). The elements form one regex, so `\1` can refer to a register captured in an earlier instruction. `*` is any instruction. |
 | `cc_table.py probes.cpp [--compilers ...] [--flags F]... [--show N:SUBSTR]` | The table of constructions against builds: compiles a probe file with each compiler and flag set and shows, per function, `ok`, the number of differing words, or the difference in length. `// sym: 0x<address> <name>` lines in the probe file give addresses to globals and extra functions. `--show` puts one combination's disassembly next to the game's. |

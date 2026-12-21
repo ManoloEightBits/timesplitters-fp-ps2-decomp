@@ -14,10 +14,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
 sys.path.insert(0, str(ROOT / 'tools' / 'analysis'))
+sys.path.insert(0, str(ROOT / 'rebuild'))
 
 import verify  # noqa: E402
 import find_pattern  # noqa: E402
 import linkonce  # noqa: E402
+import rebuild  # noqa: E402
 
 
 class ToolsUnitTests(unittest.TestCase):
@@ -65,6 +67,16 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual(linkonce.owner('non-virtual thunk to Fesl::A::~A()'), 'Fesl')
         self.assertEqual(linkonce.owner('ClanAmIAnApprovedMember'), '(free)')
 
+    def test_rebuild_layout_from_yaml(self):
+        layout = rebuild.load_layout()
+        offsets = [offset for _, offset, _, _, _ in layout]
+        self.assertEqual(offsets[0], 0)
+        self.assertEqual(offsets, sorted(offsets))
+        self.assertEqual(sum(size for _, _, size, _, _ in layout), 0x7E78A4)  # the size of SLUS_211.48
+        asm = {name: (offset, vram) for kind, offset, _, name, vram in layout if kind == 'asm'}
+        self.assertEqual(asm['text'], (0x1000, 0x00100000))
+        self.assertEqual(asm['linkonce_text'], (0x4F9050, 0x005F8050))
+
     def test_check_repo_self_test(self):
         p = subprocess.run([sys.executable, 'tools/check_repo.py', '--self-test'], cwd=ROOT, capture_output=True,
                            text=True)
@@ -72,7 +84,8 @@ class ToolsUnitTests(unittest.TestCase):
 
     def test_cli_help_smoke(self):
         for rel in ('tools/verify.py', 'tools/analysis/linkonce.py', 'tools/analysis/cc_table.py',
-                    'tools/analysis/cc_diff.py', 'tools/analysis/find_pattern.py'):
+                    'tools/analysis/cc_diff.py', 'tools/analysis/find_pattern.py', 'tools/analysis/elf_layout.py',
+                    'rebuild/rebuild.py'):
             p = subprocess.run([sys.executable, rel, '--help'], cwd=ROOT, text=True, capture_output=True)
             self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
 

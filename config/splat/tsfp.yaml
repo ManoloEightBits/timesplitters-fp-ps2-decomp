@@ -1,0 +1,53 @@
+# Splits SLUS_211.48 (TimeSplitters: Future Perfect, US PS2 v1.00) for a full rebuild (rebuild/rebuild.py).
+# Run it in a work folder outside the repo ($TSFP_SPLIT, ../timesplitters-fp-work/split), because the output is the
+# game's code in text form and must never be committed. See rebuild/README.md.
+# First pass: the two runs of EE code as assembly, everything else as raw binary (docs/BINARY.md has the layout;
+# tools/analysis/elf_layout.py prints it).
+name: SLUS_211.48
+sha1: 08282131bd6fa617814f23669b449233ccca4303
+options:
+  basename: SLUS_211.48
+  base_path: .
+  target_path: SLUS_211.48
+  platform: ps2
+  compiler: EEGCC
+  gp_value: 0x00776870
+  # registers 8 to 15 by their EABI (n32) names, a4..a7 and t0..t3, as the build's assembler expects
+  mips_abi_gpr: n32
+  asm_path: asm
+  asset_path: assets
+  src_path: src
+  build_path: build
+  symbol_addrs_path: symbol_addrs.txt
+  undefined_funcs_auto_path: undefined_funcs_auto.txt
+  undefined_syms_auto_path: undefined_syms_auto.txt
+  use_legacy_include_asm: False
+  create_undefined_funcs_auto: True
+  create_undefined_syms_auto: True
+segments:
+  # ELF header, program header and padding up to the LOAD segment
+  - [0x0, bin, header]
+  # .text, .init, .fini and .obInstGfx: the game's code, the libraries, crt
+  - name: main
+    type: code
+    start: 0x1000
+    vram: 0x00100000
+    subsegments:
+      - [0x1000, asm, text]
+  # .vutext: VU microcode
+  - [0x4E3D80, bin, vutext]
+  # .gnu.linkonce.t.*: 1,098 inline and template functions, one section each
+  - name: linkonce
+    type: code
+    start: 0x4F9050
+    vram: 0x005F8050
+    subsegments:
+      - [0x4F9050, asm, linkonce_text]
+  # .data, .ctors, .dtors, .eh_frame, .jcr, .gnu.linkonce.d.*, .rodata, .gnu.linkonce.r.*, .gcc_except_table, .sdata,
+  # .reginfo
+  - [0x50DCE0, bin, data]
+  # .ouroverlay: Sony's DNAS2 and an SSL library, loaded at 0x01CC2280 at run time
+  - [0x675C00, bin, ouroverlay]
+  # .DVP.* (VU microcode overlays), .shstrtab and the section header table
+  - [0x7AF42B, bin, tail]
+  - [0x7E78A4]

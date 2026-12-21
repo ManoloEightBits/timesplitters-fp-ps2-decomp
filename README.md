@@ -57,9 +57,11 @@ Details in [docs/BINARY.md](docs/BINARY.md).
 - `docs/MATCHING.md`: the compiler candidates, how to choose one, and source patterns the compiler needs.
 - `docs/TOOLS.md`: machine setup, the work folder, compilers, the network sandbox, and every tool.
 - `include/common/`: fixed-width R5900 types (`types.h`).
+- `config/splat/tsfp.yaml`: how splat splits `SLUS_211.48` (in a work folder outside the repo).
+- `rebuild/`: `rebuild.py` rebuilds `SLUS_211.48` from the split and checks the SHA-1 (`rebuild/README.md`).
 - `pkg/target.sha1`: the SHA-1 of `SLUS_211.48`.
 - `tools/`: verification scripts, standard library only (`verify.py`, `check_repo.py`, `test_tools.py`).
-- `tools/analysis/`: analysis tools that need the venv (`linkonce.py`, `find_pattern.py`, `cc_table.py`, `cc_diff.py`).
+- `tools/analysis/`: analysis tools (`elf_layout.py`, `linkonce.py`, `find_pattern.py`, `cc_table.py`, `cc_diff.py`).
 - `tools/probes/`: probe functions that chose the compiler.
 
 ---
@@ -70,10 +72,11 @@ Details in [docs/BINARY.md](docs/BINARY.md).
 git config core.hooksPath .githooks
 python3 tools/check_repo.py        # what is tracked holds no game data, binaries or secrets
 python3 tools/verify.py            # compile src/ and compare every function with the game
+python3 rebuild/rebuild.py --asm-only   # rebuild the executable from the splat split (rebuild/README.md)
 tools/py tools/test_tools.py       # the tools' own tests
 ```
 
-The rest of the verification suite (`check_all.py`, `rebuild.py`, `progress.py`) is being ported from
+The rest of the verification suite (`check_all.py`, `progress.py`, the C++ part of `rebuild.py`) is being ported from
 [whirl-tour-ps2-decomp](https://github.com/ManoloEightBits/whirl-tour-ps2-decomp); see `docs/TOOLS.md`. Compilers
 (from [decompme/compilers](https://github.com/decompme/compilers)), disc images and extracted binaries live outside
 this repository (`../timesplitters-fp-work` by default). The compiler always runs inside an isolated network namespace

@@ -12,6 +12,7 @@ here, never bytes of the game.
   - MD5 `9b25b31f88d0b616ca7fdcc95047156e`
   - SHA-1 `08282131bd6fa617814f23669b449233ccca4303` (`pkg/target.sha1`)
 - **`$gp`:** `0x00776870`, the last word of `.reginfo` (`.sdata` + `0x7FF0`). It is splat's `gp_value`.
+- **One LOAD segment:** file offset `0x1000` at `0x00100000`, `filesz` `0x674AA0` (up to the end of `.sdata`), `memsz` `0x1EFB680`. File offset and address differ by `0xFF000` all through it. `tools/analysis/elf_layout.py` prints the whole file by offset.
 
 ## Sections (1,366 in all)
 
@@ -31,7 +32,7 @@ here, never bytes of the game.
 | `.gcc_except_table` | `0x0076E700..0x0076E864` | `0x66F700` | `0x164` | very little code with exceptions |
 | `.sdata` | `0x0076E880..0x00774AA0` | `0x66F880` | `0x6220` | |
 | `.sbss`, `.bss` | `0x00774B00..0x00873A28` | NOBITS | | |
-| `.memBufSection` | `0x00873A80..0x009EC240` | NOBITS | 1.5 MB | the game's own memory buffer |
+| `.memBufSection` | `0x00873A80..0x01FFB680` | NOBITS | `0x1787C00` (23.5 MB) | the game's own memory buffer, up to the end of the LOAD segment (`memsz` `0x1EFB680`) just below the 32 MB of RAM; the overlay is loaded inside it |
 | `.ouroverlay` | `0x01CC2280..0x01DFBAAB` | `0x675C00` | `0x13982B` (1.2 MB) | **overlay**: in the file but outside the only LOAD segment (which ends at `.sdata`), so the game loads it at run time; Sony's DNAS2 and an SSL library ("Code regions") |
 | `.DVP.ovlytab`, `.DVP.overlay..*` (~150) | no VRAM | `0x7AF42C..` | | VU microcode tables and pieces (dvp-as) |
 

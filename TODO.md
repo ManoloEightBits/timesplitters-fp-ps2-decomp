@@ -16,17 +16,17 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
   linkonce functions; libraries follow; the overlay is Sony's DNAS2 and an SSL library.
 - Tools: `verify.py` (compiles `src/` and compares, also the library of the others), `test_tools.py`, and in
   `tools/analysis/`: `linkonce.py`, `find_pattern.py`, `cc_table.py`, `cc_diff.py`.
-- No splat YAML, no `config/symbols.txt`, nothing in `src/` yet.
+- **Split and rebuild:** `config/splat/tsfp.yaml` splits the two runs of EE code as assembly and the rest as binary;
+  `rebuild/rebuild.py --asm-only` reassembles it into a byte-identical `SLUS_211.48` (2026-12-21).
+- No `config/symbols.txt` and nothing in `src/` yet.
 
 ## Next, in order
 
-1. **splat:** `config/splat/tsfp.yaml` with `platform: ps2`, `gp_value: 0x00776870`, one code segment from file offset
-   `0x1000` (VRAM `0x00100000`) covering `.text`, `.init`, `.fini` and the linkonce functions as asm, `.vutext` and
-   `.obInstGfx` as binary at first, the rest as binary, and `.ouroverlay` as its own segment with its VRAM
-   (`0x01CC2280`). Output to `$TSFP_SPLIT`. Check with `rebuild.py --asm-only` that the split alone reproduces the
-   SHA-1 before writing any C++.
-2. **Port `rebuild/rebuild.py`, `check_all.py`, `progress.py`**, then the priority-1 analysis tools (`inspect_tu.py`,
-   `diff_func.py`, `scratch_cc.py`, `m2c_ee.py`, `m2c_sweep.py`, `add_funcs.py`, ...). `verify.py` is ported.
+1. **Port `check_all.py` and `progress.py`**, then the priority-1 analysis tools (`inspect_tu.py`, `diff_func.py`,
+   `scratch_cc.py`, `m2c_ee.py`, `m2c_sweep.py`, `add_funcs.py`, ...), which read the split. `verify.py` and the
+   asm-only part of `rebuild.py` are ported; the C++ part of `rebuild.py` comes with the first functions in `src/`.
+2. **Names in the split:** a `symbol_addrs.txt` for splat with the 1,098 linkonce function names (and later
+   `config/symbols.txt`), so the assembly and m2c drafts carry real names instead of `func_005F8050`.
 3. **Seed `config/symbols.txt`** (`linkonce.py --symbols` prints the 1,205 named sections; `verify.py` already finds
    linkonce functions by name, so the file only needs the rest). Then strings and kernel calls
    (`name_evidence.py syscalls`).
@@ -38,7 +38,9 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Open decisions
 
-- **Overlays (`.ouroverlay`, `.DVP.overlay*`):** how to split them in splat and whether they count toward progress.
+- **Overlays (`.ouroverlay`, `.DVP.overlay*`):** both are binary in the split for now. `.ouroverlay` (DNAS2 and SSL,
+  third-party) can become a code segment at `0x01CC2280` once its code and data are told apart (its size,
+  `0x13982B`, is not a multiple of 4); whether it counts toward progress is open.
 - **VU microcode (`.vutext`, 86 KB, and the `.DVP.*` pieces):** stays asm or binary; does not count toward the C/C++
   percentage.
 - **Third-party libraries (EA's Fesl, the USB audio `liblgaud`, Sony's SDK and DNAS2, the SSL library of the
