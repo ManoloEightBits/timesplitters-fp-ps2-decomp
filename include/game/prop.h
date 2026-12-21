@@ -1,0 +1,27 @@
+#ifndef TSFP_GAME_PROP_H
+#define TSFP_GAME_PROP_H
+
+#include "common/types.h"
+
+struct chrdata_s;
+
+/* World prop instance (TS2 OPM53 SCUS-97176 symtab prop_s).
+   Field offsets below are verified directly against SLUS_211.48 (func_0025F3B8). */
+typedef struct prop_s
+{
+    u8 pad00[0x20];
+    s32 type;                   /* 0x0020 (8 = player) */
+    u8 pad24[0x58];
+    struct chrdata_s *chrdata;  /* 0x007C */
+    u8 pad80[0x14C];
+    f32 health;                 /* 0x01CC */
+    u8 pad1D0[0x08];
+    f32 maxHealth;              /* 0x01D8 */
+} prop_s;
+
+STATIC_ASSERT(((u32)&(((prop_s *)0)->type)) == 0x20, prop_type_off);
+STATIC_ASSERT(((u32)&(((prop_s *)0)->chrdata)) == 0x7C, prop_chrdata_off);
+STATIC_ASSERT(((u32)&(((prop_s *)0)->health)) == 0x1CC, prop_health_off);
+STATIC_ASSERT(((u32)&(((prop_s *)0)->maxHealth)) == 0x1D8, prop_maxHealth_off);
+
+#endif /* TSFP_GAME_PROP_H */

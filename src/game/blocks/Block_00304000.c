@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/save.h"
 
 // Functions of 0x00304000..0x00307FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -261,22 +262,13 @@ void func_003071D8()
     func_004F6A08();
 }
 
-typedef struct UnkObj3069C0Save
-{
-    char pad00[0xBF4];
-    u32 mStoryMask[3];
-    u32 mCheatMask[1];
-} UnkObj3069C0Save;
-
-UnkObj3069C0Save *func_00141FD0();
-
 s32 func_003069C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    if ((arg2 == 0) && ((func_00141FD0()->mCheatMask[arg1] & (1 << arg0)) != 0))
+    if ((arg2 == 0) && ((func_00141FD0()->cheatMask[arg1] & (1 << arg0)) != 0))
     {
         return 1;
     }
-    return (func_00141FD0()->mStoryMask[arg3 * 3 + arg1] & (1 << arg0)) != 0;
+    return (func_00141FD0()->unlockMasks[arg3 * 3 + arg1] & (1 << arg0)) != 0;
 }
 
 void func_0055BE48(s32, s32);
