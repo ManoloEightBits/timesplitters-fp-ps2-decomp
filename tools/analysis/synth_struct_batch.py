@@ -256,7 +256,79 @@ def infer_arg0_struct(addr, draft_text, conv=None):
             lambda m, te=target_expr: f'{te}->mField{int(m.group(1), 0):02X}',
             body,
         )
+    body, elem_lines = fold_element_fields(body, addr)
+    s_lines.extend(elem_lines)
     return '\n'.join(s_lines), body, decls, datasyms
+
+
+def _balanced_end(text, i):
+    """Index just past the parenthesis that closes the one at text[i]."""
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] == '(':
+            depth += 1
+        elif text[j] == ')':
+            depth -= 1
+            if depth == 0:
+                return j + 1
+    return -1
+
+
+def fold_element_fields(body, addr):
+    """`M2C_FIELD((EXPR), T *, OFF)`: a field of an element at the address EXPR (m2c's array indexing, `base + i * 0x14`).
+    Becomes `((UnkObjADDR_elemN *)(u8 *)(EXPR))->mFieldOFF` with a struct for the element, one per distinct type and
+    offset set. Returns (body, struct definitions)."""
+    fields = {}
+    out = []
+    pos = 0
+    head = re.compile(r'M2C_FIELD\(\s*(?=\(|arg[0-3]->mField[0-9A-Fa-f]+\s*,)')
+    while True:
+        m = head.search(body, pos)
+        if not m:
+            out.append(body[pos:])
+            break
+        if body[m.end()] == '(':
+            end_expr = _balanced_end(body, m.end())
+            expr = body[m.end() + 1:end_expr - 1] if end_expr > 0 else ''
+        else:
+            fm = re.match(r'arg[0-3]->mField[0-9A-Fa-f]+', body[m.end():])
+            end_expr = m.end() + fm.end()
+            expr = fm.group(0)
+        if end_expr < 0:
+            out.append(body[pos:]); break
+        mm = re.match(r'\s*,\s*([^,]+?)\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)', body[end_expr:])
+        if not mm:
+            out.append(body[pos:m.end()]); pos = m.end(); continue
+        typ = ' '.join(mm.group(1).split())
+        off = int(mm.group(2), 0)
+        if typ not in ('s32 *', 'u32 *', 'f32 *', 's16 *', 'u16 *', 's8 *', 'u8 *'):
+            out.append(body[pos:m.end()]); pos = m.end(); continue
+        fields.setdefault(typ, {})[off] = typ.rstrip(' *')
+        name = f'UnkObj{addr:06X}_elem'
+        out.append(body[pos:m.start()])
+        out.append(f'(({name} *)(u8 *)({expr}))->mField{off:02X}')
+        pos = end_expr + mm.end()
+    new_body = ''.join(out)
+    lines = []
+    if fields:
+        # One element struct for the function: each offset takes its type (a clash of types at one offset is left out).
+        by_off = {}
+        for typ, offs in fields.items():
+            for off, base in offs.items():
+                by_off.setdefault(off, base)
+        lines.extend([f'typedef struct UnkObj{addr:06X}_elem', '{'])
+        cur = 0
+        for off in sorted(by_off):
+            ctype = by_off[off]
+            if off < cur:
+                return body, []
+            if off > cur:
+                lines.append(f'    char pad{cur:02X}[0x{off - cur:X}];')
+            lines.append(f'    {ctype} mField{off:02X}; /* 0x{off:02X} */')
+            cur = off + {'s32': 4, 'u32': 4, 'f32': 4, 's16': 2, 'u16': 2, 's8': 1, 'u8': 1}[ctype]
+        lines.append(f'}} UnkObj{addr:06X}_elem;')
+        return new_body, lines
+    return new_body, lines
 
 
 def _in_ranges(addr, ranges):
