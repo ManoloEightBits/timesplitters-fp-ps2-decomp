@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/prop.h"
 #include "game/chrdata.h"
 
@@ -194,16 +195,7 @@ typedef struct UnkCond3889E8
     s32 mField14;
 } UnkCond3889E8;
 
-typedef struct UnkEnt3889E8
-{
-    u8 pad00[0x14];
-    prop_s *mField14;
-    u8 pad18[0x1430 - 0x18];
-} UnkEnt3889E8;
-
 extern u8 *data_006A21F4;
-extern u8 *data_00653AAC;
-extern s32 data_00687674;
 extern s32 data_0069C2C8;
 extern s32 data_006A0000;
 extern s32 data_006A0064;
@@ -270,7 +262,7 @@ void func_003889E8(UnkArg3889E8 *arg0, s32 arg1)
         case 1:
             for (i = 0; i < data_00687674; i++)
             {
-                prop_s *p = ((UnkEnt3889E8 *)(data_00653AAC + i * 0x1430))->mField14;
+                prop_s *p = data_00653AAC[i].prop;
                 if (p->health > 0.0f)
                 {
                     v = func_00186000(p->chrdata->mField684);
@@ -372,7 +364,7 @@ void func_003889E8(UnkArg3889E8 *arg0, s32 arg1)
                     {
                         for (i = 0; i < data_00687674; i++)
                         {
-                            prop_s *q = ((UnkEnt3889E8 *)(data_00653AAC + i * 0x1430))->mField14;
+                            prop_s *q = data_00653AAC[i].prop;
                             if (q != NULL && q->type == 8)
                             {
                                 if (func_00286A38(q->chrdata->id, p->chrdata->id) == 0)

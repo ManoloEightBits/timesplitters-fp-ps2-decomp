@@ -17,10 +17,15 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
 2. Next step: the two tools are ported and checked. `synth_struct_batch.py emit --apply` has applied 4 functions
    (commit `8e49674`), 23 (`1790051`), 9 (`fe4f208`), 39 (`71fdc90`) and 25 (`9aeb646`): the element
    fold now takes any expression before a top-level comma, so loads through a pointer (`*(s32 *)(EXPR)`, the m2c
-   `M2C_FIELD(*temp_v0, ...)` form) fold too. `check_all.py` 3,815 match, SHA identical. Left: 86 candidates, with
+   `M2C_FIELD(*temp_v0, ...)` form) fold too. More on 2026-12-22, repeating
+   `emit --apply` and `verify.py -q` until nothing matches: each match gives its callers a prototype. `check_all.py`
+   3,841 match, SHA identical. Left: 60 candidates, with
    shapes of one or two each (`func_NCN(N)` calls through a field, `argN->mFieldN * N + argN`, a struct of a global
-   with a field of its own). `func_00512260` is in too (3,816 match): see
+   with a field of its own). `func_00512260` is in too: see
    `data_006EC848` under "Decided".
+   Shared globals now have their type in `include/game/` (table in `docs/BINARY.md`): players, current player, weapon
+   types. Next of the kind: `data_00643674`, and more `player_s` fields (329 drafts read the current player). Open: give
+   `data_00653AAC`, `data_00653AB0` the names TS2 uses (`players`, `currentplayer`).
 3. Each converter run is one commit (the owner's choice); tools go in a commit of their own before it.
 4. The research of 2026-12-21 on external sources led to four decisions ("Decided") and leads (step 5 of "Next,
    in order"). The game's blocks are C since that day (`docs/MATCHING.md`, "From m2c's drafts to C"). Agents must not fetch tcrf.net (it bans AI clients).

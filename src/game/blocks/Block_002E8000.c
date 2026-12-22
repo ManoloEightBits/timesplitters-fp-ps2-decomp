@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/chrdata.h"
 #include "game/gun.h"
 
@@ -52,7 +53,6 @@ void func_002E8378(chrdata_s *arg0, chrgun_s *arg1, s32 arg2, s32 arg3, u32 arg4
 }
 
 extern s32 data_00628EA0;
-extern s32 data_00687674;
 
 /* Synthesized from m2c (0x002E93F8) */
 typedef struct UnkObj2E93F8
@@ -86,37 +86,20 @@ s32 func_002E96A0(UnkObj2E96A0 *arg0)
 }
 
 extern u8 data_00628E9D;
-extern void * data_00653AB0;
-extern s32 data_00682F2C;
-s32 *func_002E50F0(s32, s32);
+s32 *func_002E50F0(gunInfo_s *, s32);
 
 /* Synthesized from m2c (0x002E83F8) */
-typedef struct UnkObj2E83F8
-{
-    char pad00[0x30];
-    s32 mField30; /* 0x30 */
-    char pad34[0x10];
-    s32 mField44; /* 0x44 */
-} UnkObj2E83F8;
-typedef struct UnkObj2E83F8_data_00653AB0
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-} UnkObj2E83F8_data_00653AB0;
-
-s32 func_002E83F8(UnkObj2E83F8 *arg0)
+s32 func_002E83F8(chrgun_s *arg0)
 {
     s32 *temp_t0;
     s32 var_v0;
 
-    if ((arg0->mField44 == 0) || ((temp_t0 = func_002E50F0(data_00682F2C + (arg0->mField30 * 0x29C), 0), var_v0 = 1, ((((UnkObj2E83F8_data_00653AB0 *)data_00653AB0)->mField0C & 0x4000) == 0)) && ((data_00628E9D != 0xA) || !(*temp_t0 & 0x40))))
+    if ((arg0->mField44 == 0) || ((temp_t0 = func_002E50F0(&data_00682F2C[arg0->gunType], 0), var_v0 = 1, ((data_00653AB0->flags & 0x4000) == 0)) && ((data_00628E9D != 0xA) || !(*temp_t0 & 0x40))))
     {
         var_v0 = 0;
     }
     return var_v0;
 }
-
-extern s32 data_00653AAC;
 
 /* Synthesized from m2c (0x002E9510) */
 typedef struct UnkObj2E9510
@@ -151,7 +134,7 @@ s32 func_002E9510(UnkObj2E9510 *arg0)
     void *temp_t1;
     void *temp_t2;
 
-    if ((arg0 == ((void *)0)) || (temp_t0 = arg0->mField08, ((temp_t0 < data_00687674) == 0)) || (temp_t1 = data_00653AAC + (temp_t0 * 0x1430), (arg0->mField94 != 0)) || ((temp_t2 = ((UnkObj2E9510_temp_t1 *)temp_t1)->mField544, var_v0 = 0, (temp_t2 != ((void *)0))) && (((UnkObj2E9510_temp_t1 *)temp_t1)->mField59C != 0) && (var_v0 = 1, ((((UnkObj2E9510_elem *)(u8 *)(((UnkObj2E9510_temp_t2 *)temp_t2)->mField04))->mField40 & 0x8000) == 0))))
+    if ((arg0 == ((void *)0)) || (temp_t0 = arg0->mField08, ((temp_t0 < data_00687674) == 0)) || (temp_t1 = &data_00653AAC[temp_t0], (arg0->mField94 != 0)) || ((temp_t2 = ((UnkObj2E9510_temp_t1 *)temp_t1)->mField544, var_v0 = 0, (temp_t2 != ((void *)0))) && (((UnkObj2E9510_temp_t1 *)temp_t1)->mField59C != 0) && (var_v0 = 1, ((((UnkObj2E9510_elem *)(u8 *)(((UnkObj2E9510_temp_t2 *)temp_t2)->mField04))->mField40 & 0x8000) == 0))))
     {
         var_v0 = 0;
     }

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/gun.h"
 
 // Functions of 0x002EC000..0x002EFFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -81,27 +82,14 @@ void func_002EEF20(UnkObj2EEF20 *arg0, UnkObj2EEF20_arg1 *arg1)
     }
 }
 
-extern s32 data_00682F2C;
-
 /* Synthesized from m2c (0x002EF390) */
-typedef struct UnkObj2EF390
-{
-    char pad00[0x30];
-    s32 mField30; /* 0x30 */
-} UnkObj2EF390;
-typedef struct UnkObj2EF390_elem
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-} UnkObj2EF390_elem;
-
-s32 func_002EF390(UnkObj2EF390 *arg0)
+s32 func_002EF390(chrgun_s *arg0)
 {
     s32 temp_t2;
     s32 var_v0;
 
-    temp_t2 = arg0->mField30;
-    if ((temp_t2 == -1) || (var_v0 = 1, ((((UnkObj2EF390_elem *)(u8 *)((temp_t2 * 0x29C) + data_00682F2C))->mField0C & 0x100000) == 0)))
+    temp_t2 = arg0->gunType;
+    if ((temp_t2 == -1) || (var_v0 = 1, ((data_00682F2C[temp_t2].gunFlags & 0x100000) == 0)))
     {
         var_v0 = 0;
     }

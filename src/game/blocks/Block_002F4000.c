@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/gun.h"
 
 // Functions of 0x002F4000..0x002F7FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -6,8 +7,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 *func_002E50F0(s32);   // 0x002E50F0
-extern s32 data_00682F2C;
+s32 *func_002E50F0(gunInfo_s *);   // 0x002E50F0
 
 void func_002F59C8()
 {
@@ -23,7 +23,7 @@ s32 func_002F6298(u32 arg0)
 
     if (arg0 < 0x42U)
     {
-        var_v0 = *func_002E50F0(data_00682F2C + (arg0 * 0x29C)) & 1;
+        var_v0 = *func_002E50F0(&data_00682F2C[arg0]) & 1;
     }
     else
     {

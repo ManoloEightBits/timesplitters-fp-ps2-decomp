@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x001D0000..0x001D3FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -224,8 +225,6 @@ void func_001D37A0(UnkObj1D37A0 *arg0)
     data_006541B0 = arg0->mField2C;
 }
 
-extern void * data_00653AAC;
-extern s32 data_00687674;
 
 /* Synthesized from m2c (0x001D0828) */
 typedef struct UnkObj1D0828_var_t2

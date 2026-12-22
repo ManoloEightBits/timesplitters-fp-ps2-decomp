@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x001AC000..0x001AFFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -66,15 +67,9 @@ s32 func_001AF9F8(UnkObj1AF9F8 *arg0)
     return var_v0;
 }
 
-extern void * data_00653AAC;
 void func_001ACE08(s32, s32);
 
 /* Synthesized from m2c (0x001ACDC8) */
-typedef struct UnkObj1ACDC8_data_00653AAC
-{
-    char pad00[0x14];
-    s32 mField14; /* 0x14 */
-} UnkObj1ACDC8_data_00653AAC;
 typedef struct UnkObj1ACDC8_elem
 {
     char pad00[0x44];
@@ -83,6 +78,6 @@ typedef struct UnkObj1ACDC8_elem
 
 void func_001ACDC8(void **arg0)
 {
-    func_001ACE08(func_001ACB50(((UnkObj1ACDC8_elem *)(u8 *)(*arg0))->mField44), ((UnkObj1ACDC8_data_00653AAC *)data_00653AAC)->mField14);
+    func_001ACE08(func_001ACB50(((UnkObj1ACDC8_elem *)(u8 *)(*arg0))->mField44), (s32)data_00653AAC->prop);
 }
 

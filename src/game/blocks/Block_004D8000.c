@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x004D8000..0x004DBFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -144,14 +145,8 @@ void func_004DBED0(void)
 }
 
 extern s32 data_0064606C;
-extern void * data_00653AB0;
 
 /* Synthesized from m2c (0x004DAD78) */
-typedef struct UnkObj4DAD78_data_00653AB0
-{
-    char pad00[0xDF8];
-    s32 mFieldDF8; /* 0xDF8 */
-} UnkObj4DAD78_data_00653AB0;
 typedef struct UnkObj4DAD78_elem
 {
     char pad00[0x8C];
@@ -160,6 +155,6 @@ typedef struct UnkObj4DAD78_elem
 
 s32 func_004DAD78(void)
 {
-    return ((UnkObj4DAD78_elem *)(u8 *)(*(s32 *)((((UnkObj4DAD78_data_00653AB0 *)data_00653AB0)->mFieldDF8 * 4) + data_0064606C)))->mField8C == 0x16;
+    return ((UnkObj4DAD78_elem *)(u8 *)(*(s32 *)((data_00653AB0->mFieldDF8 * 4) + data_0064606C)))->mField8C == 0x16;
 }
 

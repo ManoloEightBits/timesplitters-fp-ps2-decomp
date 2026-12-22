@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x00124000..0x00127FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -17,7 +18,6 @@ extern s32 data_0061ED50;
 extern s32 data_00621FF4;
 extern s32 data_00622078;
 extern s32 data_0062213C;
-extern s32 data_00653AAC;
 
 void func_00124228()
 {
@@ -65,7 +65,7 @@ s32 func_00127260()
 
 void func_00127368()
 {
-    func_001C8868(data_00653AAC);
+    func_001C8868((s32)data_00653AAC);
 }
 
 void func_00127398()

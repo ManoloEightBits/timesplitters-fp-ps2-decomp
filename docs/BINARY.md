@@ -101,6 +101,21 @@ and the runtime; only its inline members have their names in linkonce sections.
   described by `github.com/OpenRadical/tspak` and `github.com/ValdiaKun/TimeSplitters`, which can be cited for the
   field names once our code confirms them.
 
+## Shared globals with a known type
+
+Declared once, in `include/game/`; a block includes the header and never declares them by hand.
+
+| Global | Type | Evidence |
+| :--- | :--- | :--- |
+| `data_00653AAC` | `player_s *`, the players (`player.h`) | `func_001C9490` allocates `data_00687674 * 0x1430` bytes. *TimeSplitters 2* (OPM 53 symbols): `players`. |
+| `data_00653AB0` | `player_s *`, the current player | `func_004E5EB0` sets it to `data_00653AAC + i * 0x1430`. *TimeSplitters 2*: `currentplayer`, also the next word after `players`. |
+| `data_00687674` | `s32`, the number of players | The count of that allocation and of the loops over it. |
+| `data_00682F2C` | `gunInfo_s *`, the weapon types (`gun.h`) | Elements of 0x29C bytes, indexed by `+0x30` of a weapon (`chrgun_s.gunType` in *TimeSplitters 2*), with fire modes of 0x7C bytes from `+0x68` (`func_002E50F0`). |
+| `data_006EC848` | `UnkObj6EC848 *` (`unk_006EC848.h`) | Eight matching functions; its purpose is not known. |
+
+`+0xD28` (`heatPtr`) belongs to `player_s`: it was in `chrdata_s` by mistake, because `func_002E7048` reads it through
+`data_00653AB0`. The two structs differ at `+0x08` (a pointer in the player, the id in `chrdata_s`).
+
 ## Anchors from community cheat codes
 
 GameHacking.org's code list for SLUS-21148 (a `.pnach` file by Codejunkies, Code Master and MadCatz, kept outside the

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x0051C000..0x0051FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -153,7 +154,6 @@ extern s32 data_006EDF00;
 extern s32 data_006EDF60;
 extern s32 data_006EDFC0;
 extern s32 data_006EE020;
-extern s32 data_00653AB0;
 extern s32 data_00837E34;
 void func_00525580(s32);
 
@@ -216,7 +216,7 @@ typedef struct UnkObj51EDA0
 
 void func_0051EDA0(UnkObj51EDA0 *arg0)
 {
-    data_00653AB0 = arg0->mField14;
+    data_00653AB0 = (player_s *)arg0->mField14;
     func_00525580(0);
     data_00837E34 = 1;
 }

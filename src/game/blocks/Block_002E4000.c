@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/chrdata.h"
 #include "game/gun.h"
 
@@ -205,7 +206,6 @@ s32 func_002E6D18(UnkObj2E6D18 *arg0)
     return arg0->mFieldF8 != 0;
 }
 
-extern chrdata_s *data_00653AB0;
 s32 func_002E5770();
 f32 func_0012F9C0(s32);
 
@@ -227,8 +227,6 @@ f32 func_002E7048(chrgun_s *arg0)
     }
     return 0.0f;
 }
-
-extern s32 data_00687674;
 
 /* Synthesized from m2c (0x002E7840) */
 typedef struct UnkObj2E7840
@@ -255,8 +253,6 @@ void func_002E7840(UnkObj2E7840 *arg0)
         }
     }
 }
-
-extern s32 data_00653AAC;
 
 /* Synthesized from m2c (0x002E76E8) */
 typedef struct UnkObj2E76E8
@@ -286,7 +282,7 @@ void func_002E76E8(UnkObj2E76E8 *arg0)
     arg0->mField98 = 0;
     if ((arg0 != ((void *)0)) && (temp_a0 = arg0->mField08, ((temp_a0 < data_00687674) != 0)))
     {
-        temp_s0 = data_00653AAC + (temp_a0 * 0x1430);
+        temp_s0 = &data_00653AAC[temp_a0];
         if (((UnkObj2E76E8_temp_s0 *)temp_s0)->mField1D4 != 3)
         {
             func_002E5138(temp_s0 + 0x190, 3);
@@ -300,5 +296,62 @@ void func_002E76E8(UnkObj2E76E8 *arg0)
             func_002E5138(temp_s0 + 0x850, 3);
         }
     }
+}
+
+s32 func_0012F8F0(s32);
+
+/* Synthesized from m2c (0x002E57D0) */
+s32 func_002E57D0(chrgun_s *arg0)
+{
+    return data_00682F2C[arg0->gunType].gunFlags & 0x80;
+}
+
+/* Synthesized from m2c (0x002E59B8) */
+typedef struct UnkObj2E59B8_elem
+{
+    char pad00[0x90];
+    u16 mField90; /* 0x90 */
+} UnkObj2E59B8_elem;
+
+void func_002E59B8(s32 arg0, s32 arg1)
+{
+    s32 temp_t2;
+    s32 temp_t2_2;
+    gunInfo_s *temp_a1;
+
+    if (arg1 >= 0)
+    {
+        temp_a1 = &data_00682F2C[arg1];
+        temp_t2 = temp_a1->ammoType;
+        if (temp_t2 != 0)
+        {
+            ((UnkObj2E59B8_elem *)(u8 *)(((temp_t2 * 2) + arg0)))->mField90 = temp_a1->mField18;
+        }
+        temp_t2_2 = temp_a1->ammoTypeSecondary;
+        if (temp_t2_2 != 0)
+        {
+            ((UnkObj2E59B8_elem *)(u8 *)(((temp_t2_2 * 2) + arg0)))->mField90 = temp_a1->mField20;
+        }
+    }
+}
+
+/* Synthesized from m2c (0x002E6FC8) */
+s32 func_002E6FC8(chrgun_s *arg0)
+{
+    s32 var_a0;
+
+    if (arg0->heat != ((void *)0))
+    {
+        if (func_002E5770() != 0)
+        {
+            var_a0 = data_00653AB0->heatPtr->value;
+        }
+        else
+        {
+            var_a0 = arg0->heat->value;
+        }
+        return func_0012F8F0(var_a0);
+    }
+    return 0;
 }
 

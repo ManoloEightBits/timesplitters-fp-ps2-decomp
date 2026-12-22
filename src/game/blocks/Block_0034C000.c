@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x0034C000..0x0034FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -285,7 +286,6 @@ void func_0034EE48(void)
     }
 }
 
-extern void * data_00653AB0;
 void func_003BA858(s32, s32, s32);
 s32 func_003BA568(s32);
 
@@ -295,11 +295,6 @@ typedef struct UnkObj34EE90
     char pad00[0x2E4];
     void *mField2E4; /* 0x2E4 */
 } UnkObj34EE90;
-typedef struct UnkObj34EE90_data_00653AB0
-{
-    char pad00[0x14];
-    s32 mField14; /* 0x14 */
-} UnkObj34EE90_data_00653AB0;
 typedef struct UnkObj34EE90_elem
 {
     char pad00[0x28];
@@ -308,7 +303,7 @@ typedef struct UnkObj34EE90_elem
 
 void func_0034EE90(UnkObj34EE90 *arg0)
 {
-    func_003BA858(func_003BA568(((UnkObj34EE90_elem *)(u8 *)(arg0->mField2E4))->mField28), 1, ((UnkObj34EE90_data_00653AB0 *)data_00653AB0)->mField14);
+    func_003BA858(func_003BA568(((UnkObj34EE90_elem *)(u8 *)(arg0->mField2E4))->mField28), 1, (s32)data_00653AB0->prop);
 }
 
 void *func_001ACB50(s32);
