@@ -352,7 +352,7 @@ class ToolsUnitTests(unittest.TestCase):
                     'tools/analysis/dump_data.py', 'tools/analysis/scratch_cc.py',
                     'tools/analysis/wrap_nonmatching.py', 'tools/analysis/unwrap_nonmatching.py',
                     'tools/analysis/check_nonmatching_build.py', 'tools/analysis/format_bodies.py',
-                    'tools/analysis/name_evidence.py'):
+                    'tools/analysis/name_evidence.py', 'tools/analysis/migrate_fesl.py'):
             p = subprocess.run([sys.executable, rel, '--help'], cwd=ROOT, text=True, capture_output=True)
             self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
 

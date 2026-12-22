@@ -342,7 +342,8 @@ def cflags_for(source):
     addr = block_addr(source)
     if addr is not None:
         return cflags_for_addr(addr)
-    if 'online' in Path(source).parts and 'game' not in Path(source).parts:
+    parts = Path(source).parts
+    if 'fesl' in parts or ('online' in parts and 'game' not in parts):
         return LIBRARY_CFLAGS
     return CFLAGS
 
