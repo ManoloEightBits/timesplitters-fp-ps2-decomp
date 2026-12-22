@@ -420,9 +420,20 @@ def legal_c(sdef, body, decls, ctx):
     voids = set(re.findall(r'(?m)^    void \*(mField\w+);', sdef))
     out = re.sub(r'(?<![\w)\]] )(?<![\w)\]])\*((?:arg\d|\(\(\w+ \*\)\w+\))->(mField\w+))\b',
                  lambda m: f'*(s32 *){m[1]}' if m[2] in voids else m[0], out)
+    # A call through a field, and a `void *` field indexed or written through.
+    field = r'(?:\(\(\w+ \*\)\w+\)|\barg\d)->mField\w+'
+    out = re.sub(rf'(?m)^( +)({field})\((?=.*\);$)', r'\1((void (*)())\2)(', out)
+    out = re.sub(rf'(?<!\(\*\)\(\)\))({field})\((?!\))', r'((s32 (*)())\1)(', out)
+    out = re.sub(rf'({field})\[', lambda m: f"((s32 *){m[1]})[" if m[1].split('->')[1] in voids else m[0], out)
+    out = re.sub(r'\*\(void \*\)(?=0x|\()', '*(s32 *)', out)
+    shown = ctx + '\n' + '\n'.join(decls)
+    for h in set(re.findall(r'#include "(game/\w+\.h)"', shown)):
+        shown += '\n' + (REPO / 'include' / h).read_text()
     for name in set(re.findall(rf'&({DATA_NAME})\b', out)):
-        if re.search(rf'(?m)^extern \w+ {name}\[|^extern Unk\w+ {name};', ctx + '\n' + '\n'.join(decls)):
+        if re.search(rf'(?m)^extern \w+ {name}\[|^extern Unk\w+ {name};', shown):
             out = re.sub(rf'(?<!\(u8 \*\))&{name}\b(?!\[|\.)', f'(u8 *)&{name}', out)
+    declared = {n for d in decls if d.startswith('#include') for n in header_names(d)}
+    decls = [d for d in decls if not declared & set(re.findall(rf'\b({SYM_NAME})\b', d)) or d.startswith('#include')]
     return sdef, out, decls
 
 
@@ -519,19 +530,17 @@ def block_externs(addr):
     return '\n'.join(includes + defs + [l for l in kept if not l.startswith('#include')])
 
 
-def block_conflicts(text, addr):
-    """True if the text calls, with no arguments, a function the target block defines with parameters. The probe
-    does not see that definition, so it would accept a call that the block rejects."""
-    bp = BLOCKS / f'Block_{verify.block_start(addr):08X}.c'
-    if not bp.exists():
-        return False
-    block = bp.read_text(errors='replace')
-    for name in set(re.findall(r'\b(func_[0-9A-Fa-f]{8})\s*\(\s*\)', text)):
-        if re.search(rf'\b{name}\s*\(\s*[^)\s]', block):
-            return True
-    return False
+def with_results(text, decls):
+    """The prototypes of a block that say `void` for a function whose result this draft uses (its declaration has a
+    type), with that type. Whoever wrote the prototype only saw calls that drop the result."""
+    for d in decls:
+        m = re.match(r'(?:extern )?([\w ]+?[ *]+)(func_[0-9A-F]{8})\(', d)
+        if m and m[1].strip() != 'void':
+            text = re.sub(rf'(?m)^((?:extern )?)void {m[2]}(\([^;{{]*\);)', rf'\g<1>{m[1]}{m[2]}\g<2>', text)
+    return text
 
 
+RESULTS = []  # the declarations of the draft being probed: with_results() applies them to its block
 LAST_PROBE = {}  # what the last probe that compiled saw, for `near`
 
 
@@ -542,9 +551,7 @@ def probe_compile(c_text, addr, game, addresses, extra_ctx=''):
     src = work / f'_synth_probe_{os.getpid()}.c'
     obj = work / f'_synth_probe_{os.getpid()}.o'
     asm = work / f'_synth_probe_{os.getpid()}.s'
-    if block_conflicts(c_text, addr):
-        return False, None
-    ctx = '\n'.join(x for x in (block_externs(addr), extra_ctx) if x)
+    ctx = with_results('\n'.join(x for x in (block_externs(addr), extra_ctx) if x), RESULTS)
     src.write_text('#include "common/types.h"\n\n' + (ctx + '\n\n' if ctx else '') + c_text + '\n')
     try:
         verify.compile_source(src.relative_to(REPO), obj.relative_to(REPO),
@@ -673,18 +680,89 @@ def unused_parameters(text, callee, caller):
     return re.sub(rf'(?m)^(?![ \t])((?:extern )?[\w ]+?[ *]+{callee}\()[^;{{]*\);', lambda m: f'{tags}{m[1]}{protos});', text)
 
 
+def definition_at(text, error):
+    """The match of the function definition that holds the line of a compiler error, and that line."""
+    m = re.search(r':(\d+): ', error)
+    lines = text.split('\n')
+    if not m or int(m[1]) > len(lines):
+        return None, ''
+    offset = sum(len(l) + 1 for l in lines[:int(m[1]) - 1])
+    for d in re.finditer(r'(?ms)^([\w ]+?[ *]+)(\w+)\(([^;{)]*)\)\n\{.*?^\}', text):
+        if d.start() <= offset < d.end():
+            return d, lines[int(m[1]) - 1]
+    return None, ''
+
+
+def new_parameters(text, name, params):
+    """The block with the definition and the prototypes of `name` given this list of parameters."""
+    text = re.sub(rf'(?m)^([\w ]+?[ *]+{name}\()[^;{{)]*(\)\n\{{)', lambda m: m[1] + params + m[2], text, count=1)
+    shown = re.sub(r'(?<!struct )\b(UnkObj\w+)', r'struct \1', params)
+    tags = ''.join(f'struct {n};\n' for n in dict.fromkeys(re.findall(r'struct (\w+)', shown)))
+    return re.sub(rf'(?m)^(?![ \t])((?:extern )?[\w ]+?[ *]+{name}\()[^;{{)]*\);', lambda m: f'{tags}{m[1]}{shown});', text)
+
+
+def passed_parameters(text, error):
+    """For "too few arguments": the caller takes the missing ones itself and passes them on. They stay in their
+    registers, so m2c cannot see them. None if a float is among them."""
+    m = re.search(r"too few arguments to function `(\w+)'", error)
+    inside, line = definition_at(text, error) if m else (None, '')
+    callee = m and re.search(rf'(?m)^[\w ]+?[ *]+{m[1]}\(([^;{{)]*)\)\n\{{', text)
+    call = m and re.search(rf'\b{m[1]}\(', line)
+    if not inside or not callee or not call:
+        return None
+    end = _balanced_end(line, call.end() - 1)
+    have = [a for a in _arguments(line[call.end():end - 1]) if a.strip()]
+    want = _arguments(callee[1])
+    own = [q.strip() for q in _arguments(inside[3]) if q.strip() not in ('', 'void')]
+    if any('f32' in q for q in want + own) or len(have) >= len(want):
+        return None
+    for k in range(len(own), len(want)):
+        own.append(f's32 arg{k}')
+    if any(not re.search(rf'\barg{k}$', q) for k, q in enumerate(own)):
+        return None
+    full = have + [f'arg{k}' for k in range(len(have), len(want))]
+    fixed = line[:call.end()] + ', '.join(a.strip() for a in full) + line[end - 1:]
+    body = inside[0].replace(line, fixed, 1)
+    return new_parameters(text[:inside.start()] + body + text[inside.end():], inside[2], ', '.join(own))
+
+
+def returned_result(text, error):
+    """For a `void` function whose result is used: if it ends in a call, it returns what that call gives."""
+    if 'void value not ignored' not in error and 'void expression' not in error:
+        return None
+    _inside, line = definition_at(text, error)
+    for name in re.findall(r'\b(func_[0-9A-F]{8})\(', line):
+        d = re.search(rf'(?ms)^void {name}\([^;{{)]*\)\n\{{.*?^\}}', text)
+        last = d and re.search(r'\n    (func_[0-9A-F]{8}\([^;]*\);)\n(?:    return;\n)?\}$', d[0])
+        if not last or re.search(r'\n +return;', d[0][:last.start()]):
+            continue
+        body = 's32' + d[0][4:last.start()] + f'\n    return {last[1]}\n}}'
+        text = text[:d.start()] + body + text[d.end():]
+        text = re.sub(rf'(?m)^((?:extern )?)void {name}(\([^;{{]*\);)', rf'\g<1>s32 {name}\g<2>', text)
+        callee = last[1].split('(')[0]
+        if not re.search(rf'(?m)^void {callee}\([^;{{]*\)\n\{{', text):
+            text = re.sub(rf'(?m)^((?:extern )?)void {callee}(\([^;{{]*\);)', rf'\g<1>s32 {callee}\g<2>', text)
+        return text
+    return None
+
+
 def fit_in_block(text, addr, sym, game, addresses):
-    """The text of the block if every function in it matches, or after the two repairs that need no guess; else None.
+    """The text of the block if every function in it matches, or after the repairs that need no guess; else None.
 
     - A caller written when this function had no known result: its last call changes form with the return type, and an
       explicit `return;` more or less puts it back.
     - A call with more arguments than the function the block defines takes: either the extra ones were already in their
-      registers, or the caller sets them and the function has parameters it does not use."""
-    for _ in range(4):
+      registers, or the caller sets them and the function has parameters it does not use.
+    - passed_parameters() and returned_result()."""
+    for _ in range(8):
         bad = broken_in_block(text, addr, sym, game, addresses)
         if not bad:
             return text
         if isinstance(bad, str):
+            trial = passed_parameters(text, bad) or returned_result(text, bad)
+            if trial:
+                text = trial
+                continue
             m = re.search(r"too many arguments to function `(\w+)'", bad)
             head = m and re.search(rf'(?m)^[\w ]+?[ *]+{m[1]}\(([^;{{]*)\)\n\{{', text)
             own = re.search(rf'(?m)^[\w ]+?[ *]+{sym}\([^;{{]*\)\n\{{.*?^\}}', text, re.S)
@@ -1274,10 +1352,16 @@ def load_known():
     return KNOWN
 
 
-def known_signatures(body, decls):
+def known_signatures(body, decls, ctx=''):
     """Calls and prototypes as the definition of each callee says, where m2c passes more: what was left in an argument
-    register looks to it like one more argument. Integer and float arguments are counted apart."""
-    known, decls = load_known(), list(decls)
+    register looks to it like one more argument. Integer and float arguments are counted apart. For the others the
+    prototype of the block (`ctx`) counts."""
+    known, decls = dict(load_known()), list(decls)
+    for ret, name, params in re.findall(r'(?m)^(?:extern )?([\w ]+?[ *]+)(func_[0-9A-F]{8})\(([^;{)]+)\);', ctx):
+        types = [re.sub(r'(?<=[ *])\w+$', '', q.strip()).strip() if ' ' in q.strip() and not q.strip().endswith('*') else q.strip()
+                 for q in _arguments(params) if q.strip() != 'void']
+        if name not in known and '...' not in types:
+            known[name] = (ret.strip(), types)
     for i, d in enumerate(decls):
         m = re.match(r'(?:extern )?([\w ]+?[ *]+)(func_[0-9A-F]{8})\((.*)\);', d)
         if not m or m[2] not in known:
@@ -1430,6 +1514,7 @@ def search_worker(k):
     ctx = block_externs(addr)
     names = set(re.findall(rf'\b({SYM_NAME})\b', ctx)) | header_names(ctx)
     done = set()
+    RESULTS[:] = decls
 
     def probe(vbody, vdecls):
         """None if it matches, else the probe's result ({} when it does not compile)."""
@@ -1450,7 +1535,7 @@ def search_worker(k):
                 best, body, decls = r, v, dd
                 break
     words = len(best['diffs']) if best else 999
-    v, dd = known_signatures(body, decls)
+    v, dd = known_signatures(body, decls, ctx)
     if v != body:
         r = probe(v, dd)
         if r is None:
@@ -1525,12 +1610,14 @@ def emit_matches(args):
         def attempt(kind, vbody, vdecls):
             hdr = '\n'.join(d for d in vdecls if not (set(re.findall(rf'\b({SYM_NAME})\b', d)) & ctx_names))
             code = sdef + '\n\n' + vbody
+            RESULTS[:] = vdecls
             LAST_PROBE.clear()
             ok, sym = probe_compile(sdef + '\n\n' + hdr + '\n\n' + vbody, addr, game, addresses,
                                     '\n'.join(accepted_decls.get(blk_key, [])))
             if not ok:
                 return False
-            grown = append_functions(blocks.get(blk_key) or block_text(blk_key), [(addr, sym, code, vdecls)])
+            grown = append_functions(with_results(blocks.get(blk_key) or block_text(blk_key), vdecls),
+                                     [(addr, sym, code, vdecls)])
             grown = fit_in_block(grown, addr, sym, game, addresses)
             if not grown:
                 print(f'conflict 0x{addr:08X} matches alone, not with the rest of its block', flush=True)

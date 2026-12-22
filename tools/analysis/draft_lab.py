@@ -50,6 +50,7 @@ def probe(cand, body, decls):
     names = set(re.findall(rf'\b({ssb.SYM_NAME})\b', ctx)) | ssb.header_names(ctx)
     head = '\n'.join(d for d in decls if not set(re.findall(rf'\b({ssb.SYM_NAME})\b', d)) & names)
     ssb.LAST_PROBE.clear()
+    ssb.RESULTS[:] = decls
     ok, sym = ssb.probe_compile(f'{sdef}\n\n{head}\n\n{body}', addr, W['game'], W['addresses'])
     return ok, sym, dict(ssb.LAST_PROBE)
 
@@ -114,7 +115,7 @@ def try_forms(path, apply):
             ok, sym, found = probe(cand, form, decls + extra)
             if ok:
                 block = verify.block_start(addr)
-                text = ssb.append_functions(ssb.block_text(block), [(addr, sym, f'{sdef}\n\n{form}', decls + extra)])
+                text = ssb.append_functions(ssb.with_results(ssb.block_text(block), decls), [(addr, sym, f'{sdef}\n\n{form}', decls + extra)])
                 text = ssb.fit_in_block(text, addr, sym, W['game'], W['addresses'])
                 print(f'{addr:08X} MATCH form {i}' + ('' if text else ', but not with the rest of its block'))
                 if text and apply:

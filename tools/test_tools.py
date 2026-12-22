@@ -604,6 +604,26 @@ class TestAlign(unittest.TestCase):
         self.assertEqual([(t, a) for t, a, _s, _w in rows], [(10, 100), (20, 200), (30, 300)])
 
 
+class TestBlockRepairs(unittest.TestCase):
+    def test_missing_arguments_come_from_the_caller(self):
+        text = ('s32 func_00100000(s32 arg0, s32 arg1)\n{\n    return arg0 + arg1;\n}\n\n'
+                's32 func_00100010(void)\n{\n    return func_00100000();\n}\n')
+        out = synth_struct_batch.passed_parameters(text, "x.c:8: too few arguments to function `func_00100000'")
+        self.assertIn('s32 func_00100010(s32 arg0, s32 arg1)\n{\n    return func_00100000(arg0, arg1);', out)
+
+    def test_float_parameters_are_left_alone(self):
+        text = ('void func_00100000(f32 fparg0)\n{\n}\n\n'
+                'void func_00100010(void)\n{\n    func_00100000();\n}\n')
+        self.assertIsNone(synth_struct_batch.passed_parameters(text, "x.c:7: too few arguments to function `func_00100000'"))
+
+    def test_used_result_of_a_void_function_is_that_of_its_last_call(self):
+        text = ('void func_00100020(void);\n\nvoid func_00100000(void)\n{\n    func_00100020();\n}\n\n'
+                's32 func_00100010(void)\n{\n    return func_00100000() != 0;\n}\n')
+        out = synth_struct_batch.returned_result(text, 'x.c:10: void value not ignored as it ought to be')
+        self.assertIn('s32 func_00100000(void)\n{\n    return func_00100020();\n}', out)
+        self.assertIn('s32 func_00100020(void);', out)
+
+
 class TestAppendFunctions(unittest.TestCase):
     def test_prototype_takes_the_real_parameters_and_calls_stay(self):
         cur = ('#include "common/types.h"\n\nvoid func_00100010(void *);\nvoid func_00100000(void)\n{\n'

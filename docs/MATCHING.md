@@ -265,3 +265,7 @@ five by itself, the rest is for `draft_lab.py try`.
 - **A last call, once more**: `func_00307BF8`, `func_0042FBA0` and `func_0025FCA8` needed only the explicit `return;`.
 - The order of the declarations changes nothing: 915 close drafts with every local moved gave no match.
 - Prototypes: `void f();` is not the same as `void f(s32);`; the block's prototype must have the real parameters.
+- **"Too few arguments" in a block**: the caller takes the missing arguments itself and passes them on; they never leave their
+  registers, so m2c shows neither. Give the caller those parameters (`passed_parameters`; not done for floats).
+- **"Void value not ignored" in a block**: the callee ends in a call and returns its result (`returned_result`), or the block
+  has an old `void` prototype written for a caller that drops the result (`with_results`).
