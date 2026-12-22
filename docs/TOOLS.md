@@ -120,7 +120,7 @@ Analysis (`tools/analysis/`, the venv; paths from `tsfp_paths.py`):
 | `check_nonmatching_build.py [-v] [NAME...]` | Compiles every `.c`/`.cpp` under `src/` with `-DNON_MATCHING` into `build/NON_MATCHING/` in parallel and reports failures. |
 | `format_bodies.py [FILE...] [--all] [--check]` | Reformats one-line function bodies (such as those written by `diff_func.py --bodies --apply`) into Allman 4-space layout without changing compiled code. |
 | `name_evidence.py {syscalls\|strings\|callers\|linkonce} ...` | Lists naming evidence from `SLUS_211.48`: EE kernel syscall stubs (`syscalls`), string literals loaded by address-named functions (`strings`), caller counts (`callers`), and `.gnu.linkonce.t` names for matched/symbolized functions (`linkonce`). |
-| `migrate_fesl.py [--apply]` | Migrates matched `Fesl::` functions from `Block_005FA000..0060C000.c` into C++ classes under `src/fesl/*.cpp`, verifying each method by its `.gnu.linkonce.t` mangled name, removing empty block files and redundant `func_<addr>` symbols. |
+| `migrate_fesl.py [--from-sweep] [--apply]` | Migrates `Fesl::` functions from `Block_005FA000..0060C000.c` (or unmatched sweep drafts with `--from-sweep`) into C++ classes under `src/fesl/*.cpp`, verifying each method by its `.gnu.linkonce.t` mangled name. |
 | `cc_diff.py FILE.cpp... [--a B1] [--b B2] [-I DIR]... [--show SUBSTR]` | Compiles any C++ corpus with two Linux builds and lists the functions whose code differs: where to aim probes. |
 
 Probe sources live in `tools/probes/` (our own C++, written from the game's behaviour; they are the evidence for the

@@ -20,7 +20,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import draft_to_c as dtc  # noqa: E402
 import linkonce  # noqa: E402
+import m2c_sweep  # noqa: E402
+import synth_struct_batch as ssb  # noqa: E402
 import tsfp_paths  # noqa: E402
 import verify  # noqa: E402
 
@@ -156,10 +159,13 @@ def build_group_cpp(group_items, all_decls):
         pstr, fwds, casts = translate_param_list(item['params'], cpp_params)
         fwd_fesl.update(fwds)
         body = item['body']
-        # Cast `this` through the method's verified UnkObj layout so fields never collide across methods.
-        m_a0 = re.match(r'^(\w+)\s*\*arg0\b', item['params'].strip())
-        this_expr = f'(({m_a0.group(1)} *)this)' if m_a0 else 'this'
-        body = re.sub(r'\barg0\b', this_expr, body)
+        # Cast `this` through the C parameter's type so UnkObj, s64*, and s32 pointer arithmetic all work.
+        p0 = item['params'].split(',')[0].strip()
+        m_a0 = re.match(r'^(.*?\*?)\s*\barg0\b$', p0)
+        if m_a0 and m_a0.group(1).strip():
+            t0 = m_a0.group(1).strip()
+            this_expr = f'(({t0})this)' if t0 != 'void *' else 'this'
+            body = re.sub(r'\barg0\b', this_expr, body)
         for pname, pexpr in casts:
             body = re.sub(rf'\b{pname}\b', pexpr, body)
         # Collect UnkObj structs referenced in body or signature
@@ -238,8 +244,59 @@ def probe_group(cpp_text, group_items, game, addresses):
             p.unlink(missing_ok=True)
 
 
+def load_sweep_candidates(by_addr, matched_set):
+    """Build candidate dicts from unmatched Fesl match drafts in $TSFP_SWEEP/drafts/."""
+    conv = dtc.Converter()
+    rows = m2c_sweep.load_results()
+    out = []
+    for addr in sorted(rows):
+        if not (0x005FA000 <= addr < 0x0060CCE0) or addr in matched_set or addr not in by_addr:
+            continue
+        if rows[addr]['status'] != 'match':
+            continue
+        dp = tsfp_paths.SWEEP / 'drafts' / f'{addr:08X}.c'
+        if not dp.exists():
+            continue
+        raw = dp.read_text()
+        if 'M2C_FIELD' in raw:
+            sdef, func_txt, decls, datasyms = ssb.infer_arg0_struct(addr, raw, conv=conv)
+            if sdef is None:
+                continue
+        else:
+            if 'M2C_ERROR' in raw or '?' in raw:
+                continue
+            func_txt, decls, datasyms, err = ssb._strip_draft_header(raw, addr, conv=conv)
+            if err is not None or re.search(r'\bD_[0-9A-Fa-f]{6,8}\b', func_txt):
+                continue
+            sdef = ''
+        func_txt = re.sub(r'\bNULL\b', '((void *)0)', func_txt)
+        m = FUNC_DEF_RE.search(func_txt)
+        if not m:
+            continue
+        full_sig = func_txt[m.start():func_txt.index('\n{', m.start())]
+        ret = full_sig[:full_sig.index(m.group(1))].strip()
+        structs = {}
+        for sm in re.finditer(r'typedef struct (UnkObj\w+)\n\{(.*?)\n\}\s*\1;', sdef, re.S):
+            structs[sm.group(1)] = sm.group(0)
+        out.append({
+            'path': None,
+            'name': m.group(1),
+            'addr': addr,
+            'params': m.group(3),
+            'body': m.group(4),
+            'ret': ret,
+            'full': m.group(0),
+            'structs': structs,
+            'decls': decls or [],
+            'datasyms': datasyms or {},
+            'mangled': by_addr[addr],
+        })
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--from-sweep', action='store_true', help='also try unmatched Fesl match drafts from $TSFP_SWEEP')
     ap.add_argument('--apply', action='store_true', help='write src/fesl/*.cpp and update Block_*.c and symbols.txt')
     args = ap.parse_args()
 
@@ -250,15 +307,18 @@ def main():
     by_addr = {a: n for n, (a, _) in game.linkonce('t').items()}
     matched_set = tsfp_paths.matched_addresses({a: s for s, a in addresses.items()})
 
-    block_files = sorted(p for p in (verify.SRC / 'game' / 'blocks').glob(BLOCKS_GLOB)
-                         if int(p.stem[6:], 16) >= 0x005FA000)
-    candidates = []
-    for bp in block_files:
-        for fn in parse_block_funcs(bp):
-            a = fn['addr']
-            if a in matched_set and a in by_addr:
-                fn['mangled'] = by_addr[a]
-                candidates.append(fn)
+    if args.from_sweep:
+        candidates = load_sweep_candidates(by_addr, matched_set)
+    else:
+        block_files = sorted(p for p in (verify.SRC / 'game' / 'blocks').glob(BLOCKS_GLOB)
+                             if int(p.stem[6:], 16) >= 0x005FA000)
+        candidates = []
+        for bp in block_files:
+            for fn in parse_block_funcs(bp):
+                a = fn['addr']
+                if a in matched_set and a in by_addr:
+                    fn['mangled'] = by_addr[a]
+                    candidates.append(fn)
 
     demangled = linkonce.demangle([c['mangled'] for c in candidates]) if candidates else {}
     groups = defaultdict(list)
@@ -304,17 +364,27 @@ def main():
         print(f'{gname}: {len(ok_items)}/{len(items)} methods matched C++')
         if args.apply:
             out_path = FESL_DIR / gname
-            if out_path.exists():
-                out_path = FESL_DIR / (out_path.stem + '_extra.cpp')
+            while out_path.exists():
+                out_path = FESL_DIR / (out_path.stem + ('_sweep.cpp' if args.from_sweep and '_sweep' not in out_path.stem else '_extra.cpp'))
             out_path.write_text(build_group_cpp(ok_items, {}))
 
     print(f'Total migrated: {total_matched}/{len(candidates)} linkonce candidates')
     if args.apply and migrated_items:
+        new_syms = {}
+        for it in migrated_items:
+            new_syms.update(it.get('datasyms', {}))
+            for d in it.get('decls', []):
+                for sm in re.finditer(r'\b((?:func|data)_([0-9A-Fa-f]{8}))\b', d):
+                    if sm.group(1) not in addresses:
+                        new_syms[sm.group(1)] = int(sm.group(2), 16)
+        if new_syms:
+            verify.add_symbols(new_syms)
         by_path = defaultdict(list)
         rm_syms = set()
         for it in migrated_items:
-            by_path[it['path']].append(it)
-            rm_syms.add(it['name'])
+            if it['path'] is not None:
+                by_path[it['path']].append(it)
+                rm_syms.add(it['name'])
         for bp, items in sorted(by_path.items()):
             text = bp.read_text()
             for it in items:
@@ -327,12 +397,13 @@ def main():
                 print(f'removed empty {bp.name}')
             else:
                 bp.write_text(text)
-        sym_path = verify.ROOT / 'config' / 'symbols.txt'
-        sym_path.write_text(''.join(
-            l for l in sym_path.read_text().splitlines(True)
-            if l.split()[1] not in rm_syms
-        ))
-        print(f'removed {len(rm_syms)} func_ entries from config/symbols.txt')
+        if rm_syms:
+            sym_path = verify.ROOT / 'config' / 'symbols.txt'
+            sym_path.write_text(''.join(
+                l for l in sym_path.read_text().splitlines(True)
+                if l.split()[1] not in rm_syms
+            ))
+            print(f'removed {len(rm_syms)} func_ entries from config/symbols.txt')
     return 0
 
 
