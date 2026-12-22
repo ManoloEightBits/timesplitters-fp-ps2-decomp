@@ -8,6 +8,7 @@ Usage:
 """
 import argparse
 import functools
+import itertools
 import re
 import sys
 from pathlib import Path
@@ -16,6 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tsfp_paths  # noqa: E402
 from tsfp_paths import REPO, SLUS  # noqa: E402
 import verify  # noqa: E402
+import rabbitizer
+
 import inspect_tu as itu  # noqa: E402
 import m2c_sweep  # noqa: E402
 import draft_to_c as dtc  # noqa: E402
@@ -442,6 +445,9 @@ def block_conflicts(text, addr):
     return False
 
 
+LAST_PROBE = {}  # what the last probe that compiled saw, for `near`
+
+
 def probe_compile(c_text, addr, game, addresses, extra_ctx=''):
     """Compile c_text in verify.BUILD and return (ok, sym_name)."""
     work = verify.BUILD
@@ -467,7 +473,8 @@ def probe_compile(c_text, addr, game, addresses, extra_ctx=''):
                 m = re.match(r'^(?:func|data)_([0-9A-Fa-f]{8})$', sname)
                 if m:
                     probe_addrs[sname] = int(m.group(1), 16)
-        diffs, unchecked, _theirs = verify.compare_function(game, addr, words, notes, probe_addrs)
+        diffs, unchecked, theirs = verify.compare_function(game, addr, words, notes, probe_addrs)
+        LAST_PROBE.update(diffs=diffs, ours=words, theirs=theirs, notes=notes)
         # A relocation with no symbol name (a section-relative literal, `.rodata`) has no address to check here;
         # its word is masked. Everything else must be resolved. --apply is checked again by check_all.
         named_unresolved = [sn for _k, sn, _a in (notes.get(i) for i in range(len(words)) if i in notes)
@@ -509,6 +516,7 @@ def append_functions(cur, items):
                 cur += f'typedef struct {m_st.group(1)} {m_st.group(1)};\n'
         cur += '\n'.join(extra_decls) + '\n\n'
     for addr, _sym, code, _decls in items:
+        code = re.sub(r'\n{3,}', '\n\n', code.strip('\n'))
         cur += f'/* Synthesized from m2c (0x{addr:08X}) */\n{code}\n\n'
     return cur
 
@@ -591,6 +599,166 @@ def element_pointers(body, swap=False):
     return '\n'.join(lines) if changed else None
 
 
+def byte_arithmetic(body):
+    """Variant with the sums on typed pointers taken in bytes, or None. m2c writes `p += 4` for 4 bytes also when p is
+    an `s32 *`, where C adds 16."""
+    out = body
+    head = re.match(r'[^\n]*\(([^()]*)\)\n', body)
+    params = [re.match(r'\s*(\w+) (\*+)(\w+)$', x) for x in head.group(1).split(',')] if head else []
+    typed = [m.groups() for m in params if m] + re.findall(r'^\s+(\w+) (\*+)(\w+);$', body, re.M)
+    for typ, stars, v in typed:
+        if stars == '*' and typ in ('void', 'u8', 's8', 'char'):
+            continue
+        cast = f'({typ} {stars})'
+        out = re.sub(rf'^(\s*){v} ([+-])= ([^;]+);$', lambda m, v=v, c=cast: f'{m[1]}{v} = {c}((u8 *){v} {m[2]} ' + (m[3] if re.fullmatch(r'\w+', m[3]) else f'({m[3]})') + ');',
+                     out, flags=re.M)
+        # `v + N` anywhere else, but not a multiplication's or a field's operand
+        out = re.sub(rf'(?<![\w.>*)]){v} ([+-]) (?=\(|\w)', rf'(u8 *){v} \1 ', out)
+        out = re.sub(rf'\(\(u8 \*\)\(u8 \*\){v}', f'((u8 *){v}', out)
+    return out if out != body else None
+
+
+SIMPLE_STORE = re.compile(r'^\s+\S.* = [^;{}]+;$')
+
+
+def store_orders(body, longest=5):
+    """Variants with each run of 2 to `longest` consecutive field or global stores in every other order."""
+    lines = body.split('\n')
+    is_store = [bool(SIMPLE_STORE.match(l)) and bool(re.match(r'\s+(?:\(|\*|\w+->|data_)', l)) and not re.search(r'\bfunc_\w+\(', l)
+                for l in lines]
+    i = 0
+    while i < len(lines):
+        j = i
+        while j < len(lines) and is_store[j]:
+            j += 1
+        if 2 <= j - i <= longest:
+            for order in itertools.permutations(range(i, j)):
+                if list(order) != list(range(i, j)):
+                    yield '\n'.join(lines[:i] + [lines[k] for k in order] + lines[j:])
+        i = max(j, i + 1)
+
+
+def passed_through(body, decls, first_reg):
+    """Variants for a call whose first argument belongs in a later register: the function forwards its own leading
+    parameters, which m2c cannot see because nothing touches their registers. Yields (body, declarations)."""
+    n = first_reg - 4  # $a0 is 4, and the eight argument registers are consecutive
+    head = re.match(r'(.*?\bfunc_[0-9A-F]{8})\(([^()]*)\)\n', body)
+    if not head or not 1 <= n <= 7:
+        return
+    params = [] if head.group(2).strip() in ('', 'void') else [x.strip() for x in head.group(2).split(',')]
+    if any(x.startswith('f') for x in params):
+        return
+    lead = [re.search(r'(\w+)$', x).group(1) for x in params[:n]] + [f'arg{k}' for k in range(len(params), n)]
+    sig = ', '.join(params + [f's32 arg{k}' for k in range(len(params), n)])
+    rest = body[head.end():]
+    for m in re.finditer(r'\b(func_[0-9A-F]{8})\(', rest):
+        end = _balanced_end(rest, m.end() - 1)
+        old = rest[m.end():end - 1]
+        call = f"{m.group(1)}({', '.join(lead + ([old] if old.strip() else []))})"
+        dd = [re.sub(rf'\b{m.group(1)}\([^;]*\);', f'{m.group(1)}();', d) for d in decls]
+        yield f'{head.group(1)}({sig})\n{rest[:m.start()]}{call}{rest[end:]}', dd
+
+
+LOADS = {0x20: 's8', 0x24: 'u8', 0x21: 's16', 0x25: 'u16', 0x23: 's32', 0x31: 'f32', 0x37: 's64',
+         0x28: 's8', 0x29: 's16', 0x2B: 's32', 0x39: 'f32', 0x3F: 's64'}
+
+
+def table_access(body, typ):
+    """Variants of `*((i * 4) + &data_X)` with the sum in bytes and the element read as `typ`: m2c types the table
+    by its first use, often as char."""
+    for swap in (False, True):
+        out, pos = body, 0
+        while True:
+            m = re.search(rf'(?<![\w)])\*\((?=[^;]*&{DATA_NAME})', out[pos:])
+            if not m:
+                break
+            a = pos + m.start()
+            end = _balanced_end(out, a + 1)
+            inner = out[a + 2:end - 1] if end > 0 else ''
+            mm = re.fullmatch(rf'(.+) \+ (&{DATA_NAME})', inner)
+            if not mm or _top_comma(inner, 0) >= 0:
+                pos = a + 2; continue
+            terms = [mm.group(1), f'(u8 *){mm.group(2)}']
+            new = f'*({typ} *)({" + ".join(reversed(terms) if swap else terms)})'
+            out = out[:a] + new + out[end:]
+            pos = a + 2 + len(typ)
+        if out != body:
+            yield out
+
+
+def conditional_forms(body):
+    """Variants of `(C) ? A : B` and `(A < B) == 0`, one at a time."""
+    for m in re.finditer(r'^( +)(return |[^=;\n]+ = )(\(.*\)) \? ([^:?;]+) : ([^:?;]+);$', body, re.M):
+        ind, dest, cond, a, b = m.groups()
+        if _balanced_end(cond, 0) != len(cond):
+            continue
+        cond = re.sub(r'^\(\((\S+) \^ (\w+)\) (!=|==) 0\)$', r'(\1 \3 \2)', cond)
+        pre, post = body[:m.start()], body[m.end():]
+        yield f'{pre}{ind}{dest}{cond} ? {a} : {b};{post}'
+        yield f'{pre}{ind}{dest}(!{cond}) ? {b} : {a};{post}'
+        yield f'{pre}{ind}if {cond}\n{ind}{{\n{ind}    {dest}{a};\n{ind}}}\n{ind}else\n{ind}{{\n{ind}    {dest}{b};\n{ind}}}{post}'
+        if dest != 'return ':
+            yield f'{pre}{ind}{dest}{b};\n{ind}if {cond}\n{ind}{{\n{ind}    {dest}{a};\n{ind}}}{post}'
+            yield f'{pre}{ind}{dest}{a};\n{ind}if (!{cond})\n{ind}{{\n{ind}    {dest}{b};\n{ind}}}{post}'
+    for m in re.finditer(r'^( +)(return |[^=;\n]+ = )(\(.*\)) == 0;$', body, re.M):
+        ind, dest, cond = m.groups()
+        if _balanced_end(cond, 0) != len(cond):
+            continue
+        pre, post = body[:m.start()], body[m.end():]
+        yield f'{pre}{ind}{{\n{ind}    s32 value = {cond};\n\n{ind}    {dest}value == 0;\n{ind}}}{post}'
+        yield f'{pre}{ind}{dest}{cond} ? 0 : 1;{post}'
+        yield f'{pre}{ind}if {cond}\n{ind}{{\n{ind}    {dest}0;\n{ind}}}\n{ind}else\n{ind}{{\n{ind}    {dest}1;\n{ind}}}{post}'
+
+
+def float_zeros(body, decls):
+    """Variants with one `0` argument passed as 0.0f, and the callee's prototype to match."""
+    for m in re.finditer(r'\b(func_[0-9A-F]{8})\(', body):
+        end = _balanced_end(body, m.end() - 1)
+        args, i = [], m.end()
+        while end > 0 and i < end:
+            c = _top_comma(body, i)
+            c = end - 1 if c < 0 or c >= end else c
+            args.append(body[i:c].strip()); i = c + 1
+        for k, x in enumerate(args):
+            if x != '0':
+                continue
+            for d in decls:
+                pm = re.match(rf'(.*\b{m.group(1)})\(([^()]*)\);$', d)
+                types = [y.strip() for y in pm.group(2).split(',')] if pm else []
+                if len(types) != len(args):
+                    continue
+                call = f"{m.group(1)}({', '.join(args[:k] + ['0.0f'] + args[k + 1:])})"
+                proto = f"{pm.group(1)}({', '.join(types[:k] + ['f32'] + types[k + 1:])});"
+                yield body[:m.start()] + call + body[end:], [proto if e == d else e for e in decls]
+
+
+def guided_variants(body, decls, probe):
+    """Rewrites chosen from how the last probe differed: (kind, body, declarations)."""
+    kinds = [(probe['ours'][i], probe['theirs'][i]) for i in probe['diffs']]
+    stores = {0x28, 0x29, 0x2B, 0x39, 0x3F}  # sb, sh, sw, swc1, sd
+    if len(kinds) <= 8 and any(a >> 26 in stores or b >> 26 in stores for a, b in kinds):
+        for v in store_orders(body):
+            yield 'stores', v, decls
+    wanted = {LOADS[b >> 26] for a, b in kinds if b >> 26 in LOADS and a >> 26 in LOADS} or {'s32'}
+    for typ in sorted(wanted):
+        for v in table_access(body, typ):
+            yield 'table', v, decls
+    for v in conditional_forms(body):
+        yield 'cond', v, decls
+    if any(b & 0xFFFF07FF == 0x44800000 for _a, b in kinds):  # mtc1 $zero
+        for v, dd in float_zeros(body, decls):
+            yield 'fzero', v, dd
+    regs = set()
+    for a, b in kinds:
+        for shift in (16, 11):  # the destination of an immediate or a register instruction
+            ra, rb = a >> shift & 31, b >> shift & 31
+            if 4 <= ra < rb <= 11:
+                regs.add(rb - ra + 4)
+    for r in sorted(regs):
+        for v, dd in passed_through(body, decls, r):
+            yield 'forward', v, dd
+
+
 def emit_matches(args):
     verify.enter_sandbox()
     conv = dtc.Converter()
@@ -604,37 +772,42 @@ def emit_matches(args):
     accepted_decls = {}  # block -> declarations of the matches already accepted into it, which later probes see
     for addr, sz, sdef, body, decls, datasyms in ok_cands:
         blk_key = verify.block_start(addr)
-        hdr = ('\n'.join(decls) + '\n\n') if decls else ''
-        variants = [('free', sdef, body)]
-        rbody = reverse_simple_stores(body)
-        if rbody:
-            variants.append(('free-rev', sdef, rbody))
-        for kind, swap in (('elem', False), ('elem-swap', True)):
-            ebody = element_pointers(body, swap)
-            if ebody:
-                variants.append((kind, sdef, ebody))
-
         # A global the block already declares keeps its declaration; ours would conflict with it.
         ctx_names = set(re.findall(rf'\b({SYM_NAME})\b', block_externs(addr))) | header_names(block_externs(addr))
-        hdr = ('\n'.join(d for d in decls if not (set(re.findall(rf'\b({SYM_NAME})\b', d)) & ctx_names)) + '\n\n') if decls else ''
 
-        matched = False
-        for kind, vsdef, vbody in variants:
-            ok, sym = probe_compile(vsdef + '\n\n' + hdr + vbody, addr, game, addresses, '\n'.join(accepted_decls.get(blk_key, [])))
-            code = vsdef + '\n\n' + vbody
-            if ok:
-                grown = append_functions(blocks.get(blk_key) or block_text(blk_key), [(addr, sym, code, decls)])
-                ok = compiles_in_block(grown, addr, sym, game, addresses)
-                if not ok:
-                    print(f'conflict 0x{addr:08X} matches alone, not with the rest of its block', flush=True)
-            if ok:
-                blocks[blk_key] = grown
-                matches.append((addr, sz, sym, vsdef + '\n\n' + vbody, decls, datasyms, kind))
-                accepted_decls.setdefault(blk_key, []).extend(d for d in decls if d not in accepted_decls.get(blk_key, []))
-                matched = True
-                break
+        def attempt(kind, vbody, vdecls):
+            hdr = '\n'.join(d for d in vdecls if not (set(re.findall(rf'\b({SYM_NAME})\b', d)) & ctx_names))
+            code = sdef + '\n\n' + vbody
+            LAST_PROBE.clear()
+            ok, sym = probe_compile(sdef + '\n\n' + hdr + '\n\n' + vbody, addr, game, addresses,
+                                    '\n'.join(accepted_decls.get(blk_key, [])))
+            if not ok:
+                return False
+            grown = append_functions(blocks.get(blk_key) or block_text(blk_key), [(addr, sym, code, vdecls)])
+            if not compiles_in_block(grown, addr, sym, game, addresses):
+                print(f'conflict 0x{addr:08X} matches alone, not with the rest of its block', flush=True)
+                return False
+            blocks[blk_key] = grown
+            matches.append((addr, sz, sym, code, vdecls, datasyms, kind))
+            seen = accepted_decls.setdefault(blk_key, [])
+            seen.extend(d for d in vdecls if d not in seen)
+            return True
+
+        matched = attempt('free', body, decls)
+        near = dict(LAST_PROBE)
+        bbody = None if matched else byte_arithmetic(body)
+        if bbody:
+            matched = attempt('bytes', bbody, decls)
+            if LAST_PROBE and len(LAST_PROBE['diffs']) <= len(near.get('diffs', range(999))):
+                near, body = dict(LAST_PROBE), bbody
+        if not matched:
+            fixed = [('free-rev', reverse_simple_stores(body)), ('elem', element_pointers(body)),
+                     ('elem-swap', element_pointers(body, True))]
+            matched = any(v and attempt(k, v, decls) for k, v in fixed)
+        if not matched and near and len(near['diffs']) <= args.max_near:
+            matched = any(attempt(k, v, dd) for k, v, dd in guided_variants(body, decls, near))
         if matched:
-            print(f'MATCH 0x{addr:08X} ({sz} B) [{matches[-1][6]}] {sym}', flush=True)
+            print(f'MATCH 0x{addr:08X} ({sz} B) [{matches[-1][6]}] {matches[-1][2]}', flush=True)
     print(f'Tested {len(ok_cands)}: {len(matches)} matched ({sum(m[1] for m in matches)} B)')
     if args.apply and matches:
         new_syms = {}
@@ -654,10 +827,47 @@ def emit_matches(args):
         print(f'Applied {len(matches)} functions to {len(by_block)} block files + symbols.txt')
 
 
+def word_kind(ours, theirs, relocated):
+    """A short name for how two instruction words differ."""
+    a, b = (rabbitizer.Instruction(w, category=rabbitizer.InstrCategory.R5900) for w in (ours, theirs))
+    na, nb = a.getOpcodeName(), b.getOpcodeName()
+    if na != nb:
+        return f'{na} for {nb}'
+    if ours >> 26 == theirs >> 26 == 0 and (ours >> 21 & 31, ours >> 16 & 31) == (theirs >> 16 & 31, theirs >> 21 & 31) \
+            and (ours ^ theirs) & 0xFFFF == 0:
+        return f'{na} operands swapped'
+    if (ours ^ theirs) >> 16 == 0 and ours >> 26:
+        return f'{na} immediate' + (' (relocated)' if relocated else '')
+    return f'{na} registers'
+
+
+def cmd_near(args):
+    """Group the drafts that do not match but differ in few words by the kinds of their differences."""
+    from collections import defaultdict
+    verify.enter_sandbox()
+    cands = [c for c in load_candidates(args, conv=dtc.Converter()) if c[2] is not None]
+    game, addresses = verify.GameImage(SLUS), verify.load_symbols()
+    groups = defaultdict(list)
+    for addr, sz, sdef, body, decls, _ds in cands:
+        ctx = block_externs(addr)
+        names = set(re.findall(rf'\b({SYM_NAME})\b', ctx)) | header_names(ctx)
+        hdr = '\n'.join(d for d in decls if not set(re.findall(rf'\b({SYM_NAME})\b', d)) & names)
+        LAST_PROBE.clear()
+        ok, _ = probe_compile(f'{sdef}\n\n{hdr}\n\n{body}', addr, game, addresses)
+        p = LAST_PROBE
+        if ok or not p or not 0 < len(p['diffs']) <= args.max_diffs:
+            continue
+        kinds = sorted({word_kind(p['ours'][i], p['theirs'][i], i in p['notes']) for i in p['diffs']})
+        groups['; '.join(kinds)].append((addr, sz, len(p['diffs'])))
+    for kinds, items in sorted(groups.items(), key=lambda g: -len(g[1]))[:args.top]:
+        print(f'{len(items):4d}  {kinds}   ' + ' '.join(f'{a:08X}' for a, _s, _n in items[:args.examples]))
+    print(f'{sum(map(len, groups.values()))} drafts within {args.max_diffs} words, {len(groups)} groups')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     sub = ap.add_subparsers(dest='cmd', required=True)
-    for name in ('scan', 'emit'):
+    for name in ('scan', 'emit', 'near'):
         p = sub.add_parser(name)
         p.add_argument('--region', choices=sorted(m2c_sweep.REGIONS), default='game')
         p.add_argument('--range', nargs=2)
@@ -667,7 +877,13 @@ def main():
         p.add_argument('--max-size', type=int, default=0)
         if name == 'scan':
             p.add_argument('--show', type=int, default=0, help='print synthesized C for top N')
+        elif name == 'near':
+            p.add_argument('--max-diffs', type=int, default=3)
+            p.add_argument('--top', type=int, default=30)
+            p.add_argument('--examples', type=int, default=3)
         else:
+            p.add_argument('--max-near', type=int, default=10,
+                           help='try the guided rewrites on drafts within this many words')
             p.add_argument('--apply', action='store_true', help='write matching functions to Block_*.c and symbols.txt')
     args = ap.parse_args()
 
@@ -690,6 +906,8 @@ def main():
                     print('\n'.join(decls))
                 print(sdef)
                 print(body)
+    elif args.cmd == 'near':
+        cmd_near(args)
     elif args.cmd == 'emit':
         emit_matches(args)
 

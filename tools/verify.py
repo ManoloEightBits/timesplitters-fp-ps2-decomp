@@ -478,12 +478,42 @@ def compare_function(game, address, words, notes, addresses):
     return diffs, unchecked, theirs
 
 
+def copy_group(name):
+    """The mangled name of a constructor or destructor with its copy mark (C1, C2, D0, D1, D2) replaced by C or D, so
+    that all the copies the compiler makes of one of them share it; None for any other function."""
+    if not name.startswith('_ZN'):
+        return None
+    i, depth = 3, 1
+    while i < len(name) and depth:
+        m = re.compile(r'\d+').match(name, i)
+        if m:  # <length><identifier>
+            i = m.end() + int(m.group())
+        elif depth == 1 and re.compile(r'(C[12]|D[012])E').match(name, i):
+            return name[:i + 1] + name[i + 2:]
+        elif name[i] == 'S':  # substitution: S_, S0_, St...
+            m = re.compile(r'S(?:[0-9A-Z]*_|[a-z])').match(name, i)
+            i = m.end() if m else i + 1
+        elif name[i] == 'L':  # literal template argument, up to its E
+            i = name.find('E', i) + 1 or len(name)
+        else:
+            depth += {'N': 1, 'I': 1, 'E': -1}.get(name[i], 0)
+            i += 1
+    return None
+
+
+SPARE_COPIES = []  # (object, name, matching twin) of the copies compare_object() ignored in this run
+
+
 def compare_object(obj_path, game, addresses, verbose=False, found=None):
     """Compare each function of an object with the game. Returns (bytes matched, functions matched, problems)."""
     matched, count, problems = 0, 0, []
+    spare, twins = [], {}
     for name, _, words, notes in object_functions(obj_path):
         address = addresses.get(name)
         if address is None:
+            if copy_group(name):
+                spare.append(name)  # decided below, once we know which copies match
+                continue
             problems.append('%s: no address (not in %s nor a linkonce section of the game)' % (name, SYMBOLS.name))
             continue
         diffs, unchecked, theirs = compare_function(game, address, words, notes, addresses)
@@ -494,11 +524,22 @@ def compare_object(obj_path, game, addresses, verbose=False, found=None):
             continue
         matched += 4 * len(words)
         count += 1
+        twins.setdefault(copy_group(name), name)
         if found is not None:
             found.append((address, 4 * len(words), name))
         if verbose:
             note = ', %d linker fields unchecked' % unchecked if unchecked else ''
             print('  match 0x%08X %4d bytes  %s%s' % (address, 4 * len(words), name, note))
+    # The compiler makes every copy of a constructor or destructor; the game keeps the ones it uses. A copy the game
+    # lacks is ignored only when another copy of the same one, in this object, matches (docs/STANDARDS.md).
+    for name in spare:
+        twin = twins.get(copy_group(name))
+        if twin is None:
+            problems.append('%s: no address, and no other copy of it matches in this file' % name)
+            continue
+        SPARE_COPIES.append((str(obj_path), name, twin))
+        if verbose:
+            print('  ignored: the game has no %s (its copy %s matches)' % (name, twin))
     return matched, count, problems
 
 
@@ -677,6 +718,9 @@ def main():
         total = sum(size for _, size, _ in found)
         print('%d functions match: %d bytes, %.3f%% of .text; %d problems'
               % (len(found), total, 100.0 * total / text_size, failed))
+        if SPARE_COPIES:
+            print('%d constructor or destructor copies the game lacks were ignored (verify.py -v lists them)'
+                  % len(SPARE_COPIES))
         if not args.sources and not args.defines:
             BUILD.mkdir(exist_ok=True)
             (BUILD / 'matched.txt').write_text(''.join('0x%08X %d %s\n' % f for f in sorted(set(found))))

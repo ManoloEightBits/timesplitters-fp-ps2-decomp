@@ -167,6 +167,16 @@ section here once it is confirmed (or refuted) on the chosen build.
   adds the base to the scaled index; `T *p = &data[i]; return p->field;` adds the index to the base. When only the
   operands of that `addu` and the register after it differ, try the other form (`func_002F69F8`, `func_002F6248`;
   `func_002F6B28`, which reads the same table, needs the direct form).
+- **What m2c gets wrong in a near match (2026-12-22).** `synth_struct_batch.py near` groups the drafts within a few words
+  by how they differ; `emit` tries the rewrite for each of these causes:
+  - `addiu` with an immediate 2, 4 or 8 times the game's: a sum on a typed pointer that m2c means in bytes.
+  - Stores in another order: the source has them in another order; it is not always the reverse of the game's.
+  - A constant loaded into `$a1`..`$t3` where the draft uses `$a0`: the function forwards its own parameters, which m2c
+    does not see because nothing touches their registers: `f(a, b) { g(a, b, 7); }`.
+  - `lb` for `lw`: a table m2c typed as `char`. `movz` for `movn`: the two values of a conditional are exchanged.
+  - `mtc1 $zero` for `daddu`: an argument that is `0.0f`, not `0`.
+- A store and the load of a global keep their order only if their types can alias: `func_0033BE58` stores an `s32` and then
+  loads `players`, and matches only when that load is an `s32` too.
 - Locals get stack slots in declaration order; a `switch` that only returns constants is a function.
 - A value the game reloads and our code keeps in a register means GCC knew less (a call in between, a pointer that may
   alias).

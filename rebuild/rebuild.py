@@ -425,6 +425,13 @@ def main():
                 del functions[n]
                 del sizes[n]
 
+        # Constructor and destructor copies the game lacks (docs/STANDARDS.md): not in the binary, so not a problem
+        # when another copy of the same one is linked.
+        linked_groups = {verify.copy_group(n) for n in functions} - {None}
+        spare = [n for n in kept_all if n not in addresses and verify.copy_group(n) in linked_groups]
+        for n in spare:
+            del kept_all[n]
+
         rebuilt = bytearray()
         for kind, offset, size, name, vram in layout:
             if len(rebuilt) != offset:
@@ -445,6 +452,8 @@ def main():
         if got == want:
             print('MATCH: rebuilt file is byte-identical (%d assembly pieces, %d binary pieces, %d C/C++ functions)'
                   % (len(chunks), len(layout) - len(asm_pieces), len(functions)))
+            if spare:
+                print('%d constructor or destructor copies the game lacks were left out' % len(spare))
             if kept_all and not args.allow_kept:
                 print('but %d functions could not be linked (listed above); fix them or pass --allow-kept'
                       % len(kept_all))

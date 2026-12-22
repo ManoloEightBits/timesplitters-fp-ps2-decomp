@@ -56,6 +56,21 @@ day-one decomp guide), adapted to this game.
   made up by AI tools in the GameCube decompilations of Future Perfect (`OpenMonkey/tsfp-decomp`, `tsfp-kiro`,
   `caz-iii/tsfp-decomp`) and the game names in `GTSE4F.map`. From repositories without a licence
   (`RyanJGray/OpenRadical`, `OpenMonkey`) nothing is copied, neither code nor types nor text: cite them.
+- **Copies of constructors and destructors the game lacks (owner's decision, 2026-12-22).** g++ makes every copy of a
+  constructor (C1, C2) or destructor (D0, D1, D2) that C++ source defines; the game keeps only the ones it uses.
+  `verify.py` and `rebuild.py` ignore a copy only if all of this holds:
+  1. it is a constructor or destructor, and the game has no address for it;
+  2. another copy of the same one, in the same file, is in the game and matches byte for byte;
+  3. the summary says how many were ignored (`verify.py -v` names each one and its matching twin).
+
+  Any other compiled function without an address is still an error. A copy that has an address must match.
+  **Risks accepted:** the rebuilt binary is safe, because an ignored copy is never linked and the SHA-1 still covers
+  the whole file. But (a) an ignored copy can be the only sign of a class written wrongly or placed in the wrong file,
+  so do not take it as evidence of anything; and (b) if the game is ever linked whole from our objects, these copies
+  take space and move addresses, and must be removed then (discard their sections in the linker script).
+  **If it causes trouble:** `verify.py -v | grep "ignored:"` lists every copy that relies on the rule. To go back,
+  remove `copy_group`/`SPARE_COPIES` from `verify.py` and `spare` from `rebuild.py`; the files that then fail are the ones
+  to return to `func_<addr>` in their blocks.
 - **Where code goes:** code whose original TU is not known yet goes in `src/game/blocks/Block_<address>.c`, one file
   per 16 KB block of the binary (`Block_00104000.c` holds `0x00104000..0x00107FFF`), as in Whirl Tour; a block that
   a region boundary cuts is split at it (`Block_005701C8.c` holds the libraries' part of block `0x00570000`): the

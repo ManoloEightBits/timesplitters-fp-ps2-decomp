@@ -407,5 +407,58 @@ class TestFunctionEnds(unittest.TestCase):
         self.assertNotIn(0x100020, self.starts(words))
 
 
+class TestGuidedVariants(unittest.TestCase):
+    def test_sums_on_typed_pointers_are_in_bytes(self):
+        out = synth_struct_batch.byte_arithmetic('void f(void)\n{\n    s32 *p;\n    u8 *q;\n\n    p += 4;\n    q += 4;\n}')
+        self.assertIn('p = (s32 *)((u8 *)p + 4);', out)
+        self.assertIn('q += 4;', out)
+
+    def test_every_order_of_a_run_of_stores(self):
+        body = '{\n    a->x = 0;\n    a->y = 1;\n    a->z = 2;\n}'
+        self.assertEqual(len(set(synth_struct_batch.store_orders(body))), 5)
+
+    def test_forwards_leading_parameters(self):
+        body = 'void func_00100000(void)\n{\n    func_00200000(7);\n}'
+        out = list(synth_struct_batch.passed_through(body, ['void func_00200000(s32);'], 6))
+        self.assertIn('func_00100000(s32 arg0, s32 arg1)', out[0][0])
+        self.assertIn('func_00200000(arg0, arg1, 7);', out[0][0])
+        self.assertEqual(out[0][1], ['void func_00200000();'])
+
+    def test_float_zero_changes_the_prototype(self):
+        out = list(synth_struct_batch.float_zeros('    func_00200000(p, 0);', ['void func_00200000(void *, s32);']))
+        self.assertEqual(out, [('    func_00200000(p, 0.0f);', ['void func_00200000(void *, f32);'])])
+
+
+class TestSpareCopies(unittest.TestCase):
+    def test_copies_share_a_group(self):
+        g = verify.copy_group
+        self.assertEqual(g('_ZN4Fesl15BlobServiceImplD0Ev'), g('_ZN4Fesl15BlobServiceImplD2Ev'))
+        self.assertEqual(g('_ZN4Fesl9HeapArrayINS_10HeapStringEEC1Ev'), g('_ZN4Fesl9HeapArrayINS_10HeapStringEEC2Ev'))
+        self.assertNotEqual(g('_ZN1AC1Ev'), g('_ZN1AD1Ev'))
+        self.assertNotEqual(g('_ZN1AC1Ev'), g('_ZN1AC1Ei'))
+
+    def test_other_functions_have_none(self):
+        for name in ('func_00100000', '_ZN4Fesl4ABC14SendEv', '_ZN4Fesl5XXXC1E', '_ZNK4Fesl9HeapArrayINS_10HeapStringEE9ElementAtEi'):
+            self.assertIsNone(verify.copy_group(name), name)
+
+    def compare(self, functions, addresses):
+        words = [0x03E00008, 0]
+        real = verify.object_functions, verify.compare_function
+        verify.object_functions = lambda path: [(n, '', words, {}) for n in functions]
+        verify.compare_function = lambda game, address, w, n, a: ([0] if address == 0xBAD else [], 0, words)
+        try:
+            return verify.compare_object('x.o', None, addresses)
+        finally:
+            verify.object_functions, verify.compare_function = real
+            verify.SPARE_COPIES.clear()
+
+    def test_ignored_only_with_a_matching_twin(self):
+        both = ['_ZN1AD1Ev', '_ZN1AD2Ev']
+        self.assertEqual(self.compare(both, {'_ZN1AD1Ev': 0x100}), (8, 1, []))
+        self.assertEqual(len(self.compare(both, {})[2]), 2)
+        self.assertEqual(len(self.compare(both, {'_ZN1AD1Ev': 0xBAD})[2]), 2)
+        self.assertEqual(len(self.compare(['_ZN1AD1Ev', 'func_1'], {'_ZN1AD1Ev': 0x100})[2]), 1)
+
+
 if __name__ == '__main__':
     unittest.main()
