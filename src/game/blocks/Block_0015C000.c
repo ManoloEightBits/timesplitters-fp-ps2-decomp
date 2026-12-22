@@ -137,3 +137,48 @@ f32 func_0015E910(UnkObj15E910 *arg0)
     return ((((((UnkObj15E910_data_00643E1C *)data_00643E1C)->mField34 - ((UnkObj15E910_data_00643E1C *)data_00643E1C)->mField30) - 0.8f) - 0.8f) - (((UnkObj15E910_temp_t3 *)temp_t3)->mField1C + 0.8f)) - (((UnkObj15E910_temp_t3 *)temp_t3)->mField20 + 0.8f);
 }
 
+void func_00150970(s32, s32);
+
+/* Synthesized from m2c (0x0015F5B8) */
+typedef struct UnkObj15F5B8
+{
+    char pad00[0x194];
+    void *mField194; /* 0x194 */
+} UnkObj15F5B8;
+typedef struct UnkObj15F5B8_temp_t3
+{
+    char pad00[0x8C];
+    s32 mField8C; /* 0x8C */
+    char pad90[0x40];
+    s32 mFieldD0; /* 0xD0 */
+} UnkObj15F5B8_temp_t3;
+
+void func_0015F5B8(UnkObj15F5B8 *arg0)
+{
+    void *temp_t3;
+
+    temp_t3 = arg0->mField194;
+    func_00150970(((UnkObj15F5B8_temp_t3 *)temp_t3)->mField8C, ((UnkObj15F5B8_temp_t3 *)temp_t3)->mFieldD0);
+    return;
+}
+
+/* Synthesized from m2c (0x0015F5F0) */
+typedef struct UnkObj15F5F0
+{
+    char pad00[0x194];
+    void *mField194; /* 0x194 */
+} UnkObj15F5F0;
+typedef struct UnkObj15F5F0_temp_a0
+{
+    char pad00[0xC8];
+    s32 mFieldC8; /* 0xC8 */
+} UnkObj15F5F0_temp_a0;
+
+void func_0015F5F0(UnkObj15F5F0 *arg0)
+{
+    void *temp_a0;
+
+    temp_a0 = arg0->mField194;
+    func_00150970(temp_a0, 1 - ((UnkObj15F5F0_temp_a0 *)temp_a0)->mFieldC8);
+    return;
+}

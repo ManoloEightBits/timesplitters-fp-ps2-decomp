@@ -464,3 +464,24 @@ void func_004DBAC0(s32 *arg0, u8 *arg1)
         } while (var_t1 < (s32) *arg1);
     }
 }
+
+/* Synthesized from m2c (0x004D8138) */
+void func_004D8138(void)
+{
+    func_004D7F70();
+    func_004D7E40();
+}
+
+/* Synthesized from m2c (0x004D87B8) */
+void func_004D87B8(void)
+{
+    func_004D7F70();
+    func_004D8768(0);
+}
+
+/* Synthesized from m2c (0x004DBE10) */
+void func_004DBE10(void)
+{
+    func_004DBF60();
+    data_006D6AD8 = 0;
+}

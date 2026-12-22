@@ -497,3 +497,24 @@ void func_00151448(UnkObj151448 *arg0)
     arg0->mField178 = 0;
     arg0->mField17C = 0;
 }
+
+void *func_00150F88(s32);
+s32 func_00151020();
+
+/* Synthesized from m2c (0x00150F20) */
+typedef struct UnkObj150F20_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj150F20_elem;
+
+s32 func_00150F20(void)
+{
+    return ((UnkObj150F20_elem *)(u8 *)(func_00150F88(func_00151020())))->mField08;
+}
+
+/* Synthesized from m2c (0x00150F58) */
+void func_00150F58(void)
+{
+    func_00150948(func_00151020());
+}

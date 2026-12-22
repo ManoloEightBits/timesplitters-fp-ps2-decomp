@@ -60,3 +60,129 @@ void func_005BDD40(UnkObj5BDD40 *arg0, s16 arg1)
     arg0->mField58 = arg1;
 }
 
+/* Synthesized from m2c (0x005BDD30) */
+typedef struct UnkObj5BDD30
+{
+    char pad00[0x58];
+    u16 mField58; /* 0x58 */
+} UnkObj5BDD30;
+
+void func_005BDD30(UnkObj5BDD30 *arg0, u16 *arg1)
+{
+    *arg1 = arg0->mField58;
+}
+
+extern s32 data_00703060;
+
+/* Synthesized from m2c (0x005BDE90) */
+s32 func_005BDE90(void)
+{
+    return data_00703060;
+}
+
+extern s32 data_00703064;
+
+/* Synthesized from m2c (0x005BDEA0) */
+s32 func_005BDEA0(void)
+{
+    return data_00703064;
+}
+
+/* Synthesized from m2c (0x005BE778) */
+void func_005BE778(f32 *arg0, f32 *arg1, s32 arg2, f32 *arg3)
+{
+    f32 *var_a0;
+    f32 *var_a1;
+    f32 *var_a3;
+    f32 temp_f0;
+    f32 temp_f1;
+    s32 var_a2;
+
+    var_a0 = arg0;
+    var_a1 = arg1;
+    var_a2 = arg2;
+    var_a3 = arg3;
+    if (var_a2 > 0)
+    {
+        do
+        {
+            temp_f1 = *var_a0;
+            var_a2 -= 1;
+            temp_f0 = *var_a1;
+            var_a0 = (f32 *)((u8 *)var_a0 + 4);
+            var_a1 = (f32 *)((u8 *)var_a1 + 4);
+            *var_a3 = (temp_f1 * temp_f1) + (temp_f0 * temp_f0);
+            var_a3 = (f32 *)((u8 *)var_a3 + 4);
+        } while (var_a2 > 0);
+    }
+}
+
+/* Synthesized from m2c (0x005BFDE0) */
+typedef struct UnkObj5BFDE0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj5BFDE0;
+
+void func_005BFDE0(UnkObj5BFDE0 *arg0, f32 fparg0, f32 fparg1)
+{
+    arg0->mField00 = fparg0;
+    arg0->mField04 = fparg1;
+}
+
+/* Synthesized from m2c (0x005BE890) */
+typedef struct UnkObj5BE890
+{
+    void *mField00; /* 0x00 */
+    u16 mField04; /* 0x04 */
+    char pad06[0xA];
+    void *mField10; /* 0x10 */
+    void *mField14; /* 0x14 */
+} UnkObj5BE890;
+
+void func_005BE890(UnkObj5BE890 *arg0, s16 arg1, s32 arg2)
+{
+    s8 *var_a0;
+    u16 *temp_a4;
+    u16 temp_a7;
+    u32 temp_a5;
+    u8 *temp_a0;
+    u8 *temp_a3;
+
+    temp_a4 = arg0->mField10;
+    temp_a3 = arg0->mField14;
+    temp_a7 = arg0->mField04;
+    temp_a0 = arg0->mField00 + *temp_a4;
+    if (*temp_a3 == 0)
+    {
+        *temp_a0 = (u8) arg1;
+    }
+    else
+    {
+        *temp_a0 |= arg1 << *temp_a3;
+    }
+    temp_a5 = (*temp_a3 + arg2) & 0xFF;
+    *temp_a3 = (*temp_a3 + arg2);
+    if (temp_a5 >= 9U)
+    {
+        var_a0 = temp_a0 + 1;
+        *temp_a4 = *temp_a4 + 1;
+        if ((u32) (*temp_a4 & 0xFFFF) >= temp_a7)
+        {
+            *temp_a4 = 0;
+            var_a0 = arg0->mField00;
+        }
+        *var_a0 = (s8) (arg1 >> (8 - (*temp_a3 - arg2)));
+        *temp_a3 -= 8;
+        return;
+    }
+    if (temp_a5 == 8)
+    {
+        *temp_a3 = 0;
+        *temp_a4 = *temp_a4 + 1;
+        if ((u32) (*temp_a4 & 0xFFFF) >= temp_a7)
+        {
+            *temp_a4 = 0;
+        }
+    }
+}

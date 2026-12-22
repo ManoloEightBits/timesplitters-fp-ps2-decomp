@@ -189,3 +189,29 @@ f32 func_001FE950(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2)
 {
     return *(f32 *)((((s32) (((((f32) data_00628F80 * ((1.0f / (f32) data_0066EBA8) * fparg2)) + (fparg0 - fparg1)) * 325.9493f) + 0.5f) & 0x7FF) * 4) + (u8 *)&data_00669400) * (f32) arg0;
 }
+
+/* Synthesized from m2c (0x001FE0B8) */
+typedef struct UnkObj1FE0B8_temp_t3
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj1FE0B8_temp_t3;
+
+void func_001FE0B8(s32 arg0)
+{
+    s32 var_s0;
+
+    var_s0 = arg0;
+    func_002CFD50(0);
+    if (var_s0 > 0)
+    {
+        do
+        {
+            var_s0 -= 1;
+            func_001FDF68(((UnkObj1FE0B8_temp_t3 *)data_0061ED4C)->mField00, ((UnkObj1FE0B8_temp_t3 *)data_0061ED4C)->mField14, ((UnkObj1FE0B8_temp_t3 *)data_0061ED4C)->mField04 + 1, ((UnkObj1FE0B8_temp_t3 *)data_0061ED4C)->mField18 + 1, 0xE);
+        } while (var_s0 != 0);
+    }
+}

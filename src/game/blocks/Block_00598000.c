@@ -765,3 +765,26 @@ void func_0059BED0(s32 *arg0)
     } while (var_s1 != -1);
     *arg0 = -1;
 }
+
+void func_00572570(s32);
+
+/* Synthesized from m2c (0x005983E8) */
+typedef struct UnkObj5983E8
+{
+    void *mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj5983E8;
+
+void func_005983E8(UnkObj5983E8 *arg0)
+{
+    s32 temp_t2;
+
+    arg0->mField00 = &data_0070BEA8;
+    temp_t2 = arg0->mField04;
+    if (temp_t2 >= 0)
+    {
+        func_00572570(temp_t2);
+    }
+    func_005ABEF8(arg0);
+    return;
+}

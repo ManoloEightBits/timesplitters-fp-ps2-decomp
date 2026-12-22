@@ -67,3 +67,14 @@ void func_001BAF10(void)
         var_t2 = (s32 *)((u8 *)var_t2 + 4);
     } while (var_t3 >= 0);
 }
+
+void func_0018F3D0();
+
+/* Synthesized from m2c (0x001BB688) */
+void func_001BB688(s32 arg0)
+{
+    if (arg0 != 0)
+    {
+        func_0018F3D0();
+    }
+}

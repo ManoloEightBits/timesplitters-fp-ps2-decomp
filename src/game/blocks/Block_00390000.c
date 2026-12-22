@@ -125,3 +125,28 @@ s32 func_003927F0(s32 arg0)
 {
     return ((UnkObj3927F0_elem *)(u8 *)(((arg0 * 0x5C) + &data_006A2368)))->mField58;
 }
+
+/* Synthesized from m2c (0x00391068) */
+void func_00391068(s32 arg0, s32 arg1, f32 fparg0)
+{
+    if ((func_0038B9B0(arg1) != 0) && (data_00628EA0 & 0x40))
+    {
+        *(f32 *)((arg0 * 4) + (u8 *)&data_006A2338) = fparg0;
+    }
+}
+
+/* Synthesized from m2c (0x00391270) */
+f32 func_00391270(s32 arg0, s32 arg1)
+{
+    f32 var_f0;
+
+    if ((func_0038B9B0(arg1) != 0) && (data_00628EA0 & 0x40))
+    {
+        var_f0 = *(f32 *)((arg0 * 4) + (u8 *)&data_006A2338);
+    }
+    else
+    {
+        var_f0 = 0.0f;
+    }
+    return var_f0;
+}

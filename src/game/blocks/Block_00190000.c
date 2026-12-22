@@ -91,3 +91,18 @@ void func_00191D70(UnkObj191D70 *arg0, UnkObj191D70_arg1 *arg1)
     }
 }
 
+void func_002DDA90(s32);
+void func_001229F0();
+
+/* Synthesized from m2c (0x00193BB8) */
+typedef struct UnkObj193BB8_data_00653A50
+{
+    char pad00[0x204];
+    s32 mField204; /* 0x204 */
+} UnkObj193BB8_data_00653A50;
+
+void func_00193BB8(void)
+{
+    func_001229F0();
+    func_002DDA90(((UnkObj193BB8_data_00653A50 *)data_00653A50)->mField204);
+}

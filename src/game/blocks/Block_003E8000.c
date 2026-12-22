@@ -20,3 +20,39 @@ void func_003EA440(UnkObj3EA440 *arg0)
     arg0->mField10 = (f32) 0.01f;
     arg0->mField20 = (f32) 0.01f;
 }
+
+void func_0012DEC8(s32, s32, f32);
+void func_0012E250(s32, s32, s32);
+
+/* Synthesized from m2c (0x003EA480) */
+typedef struct UnkObj3EA480
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x74];
+    void *mField7C; /* 0x7C */
+} UnkObj3EA480;
+typedef struct UnkObj3EA480_temp_t1
+{
+    char pad00[0x9EC];
+    s32 mField9EC; /* 0x9EC */
+} UnkObj3EA480_temp_t1;
+
+void func_003EA480(UnkObj3EA480 *arg0, s32 arg1)
+{
+    void *temp_t1;
+
+    temp_t1 = arg0->mField7C;
+    switch (arg1)
+    {
+    case 0:
+        ((UnkObj3EA480_temp_t1 *)temp_t1)->mField9EC = 0;
+        func_0012DEC8(arg0->mField04, 1, 0.4f);
+        break;
+    case 1:
+        ((UnkObj3EA480_temp_t1 *)temp_t1)->mField9EC = arg1;
+        func_0012DEC8(arg0->mField04, 2, 0.4f);
+        func_0012E250(arg0->mField04, 0x3C000000, 0x1A9);
+        break;
+    }
+}

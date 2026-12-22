@@ -137,3 +137,13 @@ void func_002DE498(void)
     ((UnkObj2DE498_temp_t2 *)temp_t2)->mField0C = 0;
 }
 
+void func_002DE5A8();
+
+/* Synthesized from m2c (0x002DE668) */
+void func_002DE668(void)
+{
+    func_002DE5A8();
+    func_002DDA10();
+    data_00672DB0 = 0;
+    data_00672E54 = data_0081DEB0;
+}

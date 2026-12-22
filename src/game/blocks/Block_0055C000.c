@@ -159,3 +159,12 @@ s32 func_0055FC98(s32 arg0, s32 arg1, s32 arg2)
     }
     return var_v0;
 }
+
+void func_0056EC58();
+
+/* Synthesized from m2c (0x0055F6F0) */
+s32 func_0055F6F0(void)
+{
+    func_0056EC58();
+    return 0;
+}

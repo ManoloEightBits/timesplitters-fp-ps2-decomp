@@ -593,3 +593,99 @@ void func_0014F248(f32 fparg0)
     func_001508A8();
     func_0014E538(0xA, 0x44, 0.0f, fparg0);
 }
+
+/* Synthesized from m2c (0x0014CD88) */
+typedef struct UnkObj14CD88
+{
+    char pad00[0x1C];
+    void *mField1C; /* 0x1C */
+} UnkObj14CD88;
+typedef struct UnkObj14CD88_temp_t3
+{
+    char pad00[0x44];
+    s32 mField44; /* 0x44 */
+    s32 mField48; /* 0x48 */
+} UnkObj14CD88_temp_t3;
+typedef struct UnkObj14CD88_elem
+{
+    char pad00[0x4C];
+    s32 mField4C; /* 0x4C */
+} UnkObj14CD88_elem;
+
+s32 func_0014CD88(UnkObj14CD88 *arg0, s32 arg1)
+{
+    s32 var_v0;
+
+    if (arg1 & 0x100)
+    {
+        var_v0 = ((UnkObj14CD88_elem *)(u8 *)(arg0->mField1C))->mField4C;
+    }
+    else
+    {
+        if (arg1 & 0x200)
+        {
+            var_v0 = ((UnkObj14CD88_temp_t3 *)arg0->mField1C)->mField44;
+        }
+        else
+        {
+            var_v0 = ((UnkObj14CD88_temp_t3 *)arg0->mField1C)->mField48;
+        }
+    }
+    return var_v0;
+}
+
+extern s32 data_00643E24;
+
+/* Synthesized from m2c (0x0014E248) */
+typedef struct UnkObj14E248_data_00643674
+{
+    char pad00[0x1E8];
+    s32 mField1E8; /* 0x1E8 */
+    s32 mField1EC; /* 0x1EC */
+} UnkObj14E248_data_00643674;
+typedef struct UnkObj14E248_data_00643E1C
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj14E248_data_00643E1C;
+
+void func_0014E248(void)
+{
+    func_001508A8();
+    if (((UnkObj14E248_data_00643674 *)data_00643674)->mField1E8 != 0)
+    {
+        ((UnkObj14E248_data_00643674 *)data_00643674)->mField1EC = (s32) data_00643E24;
+    }
+    ((UnkObj14E248_data_00643E1C *)data_00643E1C)->mField10 = 0;
+}
+
+void func_001582D8(void *, f32);
+void func_00157FB0(void *);
+void func_00158030(void *);
+s32 func_001601A8();
+
+/* Synthesized from m2c (0x0014F668) */
+typedef struct UnkObj14F668
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+} UnkObj14F668;
+
+void func_0014F668(UnkObj14F668 *arg0)
+{
+    f32 var_f20;
+
+    if (func_001601A8() & 0x400)
+    {
+        var_f20 = 38.75f - (arg0->mField64 * 0.5f);
+        if (var_f20 < 7.5f)
+        {
+            var_f20 = 7.5f;
+        }
+        func_00157FB0(arg0);
+        func_001582D8(arg0, var_f20);
+        return;
+    }
+    func_00158030(arg0);
+    return;
+}

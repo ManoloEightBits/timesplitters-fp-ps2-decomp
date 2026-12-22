@@ -176,3 +176,20 @@ block_5:
     }
     return var_v0;
 }
+
+extern s32 data_006EC7D4;
+void func_00512540();
+s32 func_001079D8(s32, s32);
+s32 func_005124E0();
+void func_00518C48();
+
+/* Synthesized from m2c (0x005125F0) */
+void func_005125F0(void)
+{
+    if (func_005124E0() != 0)
+    {
+        data_006EC7D4 = func_001079D8(0xAC0, 1);
+        func_00518C48();
+    }
+    func_00512540();
+}

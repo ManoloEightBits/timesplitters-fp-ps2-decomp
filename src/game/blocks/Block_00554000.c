@@ -287,3 +287,52 @@ void func_00557C98(s32 arg0)
     func_00157FF0(data_00643674);
     func_00152078();
 }
+
+void func_0014E8F0(const char *, s32, s32, s32, s32, f32);
+void func_00159B80(s32, f32);
+
+/* Synthesized from m2c (0x00557B30) */
+void func_00557B30(s32 arg0)
+{
+
+    func_00151C98(0x2000, "Applying Patch", func_00557AE0, 0, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_0014E8F0("Applying Patch", 0x1E0, 0x33004, 0, 0, (2e+01f));
+    func_00159B80(0x20000, (2e+01f));
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}
+
+/* Synthesized from m2c (0x00557D90) */
+void func_00557D90(s32 arg0)
+{
+    func_00151C98(0x2000, "Patch Downloaded Successfully", func_00557D40, 0, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_0014E8F0("The patch has been downloaded successfully.  Please reboot to apply the patch.", 0x1E3, 0x27804, 0, 0, 0);
+    func_00159B80(0x20000, 0);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}
+
+void func_00557E68();
+void func_0014F3F8();
+
+/* Synthesized from m2c (0x00557F18) */
+void func_00557F18(s32 arg0)
+{
+    func_00151C98(0x2000, "Patch Downloaded Failed", func_00557E68, 0, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_0014E8F0("The patch downloaded has failed.", 0x1E4, 0x27804, 0, 0, 0);
+    func_00159B80(0x20000, 0);
+    func_0014F3F8();
+    func_0014E8F0("Disconnect and Continue Offline", 0x1E6, 0x33000, 0, 0, 0);
+    func_00159B80(0x20000, 0);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}

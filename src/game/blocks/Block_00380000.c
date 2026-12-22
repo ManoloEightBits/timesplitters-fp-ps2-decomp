@@ -221,3 +221,93 @@ void func_00382240(void)
         *temp_t1 += data_00669380;
     }
 }
+
+void func_00274D68(const char *, void *);
+void func_00380FF0(void *, s32, u16);
+void *func_003812B0();
+
+/* Synthesized from m2c (0x00381200) */
+typedef struct UnkObj381200_elem
+{
+    char pad00[0x2];
+    u16 mField02; /* 0x02 */
+} UnkObj381200_elem;
+
+void func_00381200(s32 arg0, s32 arg1)
+{
+    char sp[0x100];
+    func_00380FF0(sp, arg1, ((UnkObj381200_elem *)(u8 *)(func_003812B0()))->mField02);
+    func_00274D68("%s", sp);
+}
+
+void *func_00381318();
+
+/* Synthesized from m2c (0x00381258) */
+typedef struct UnkObj381258_elem
+{
+    char pad00[0x2];
+    u16 mField02; /* 0x02 */
+} UnkObj381258_elem;
+
+void func_00381258(s32 arg0, s32 arg1)
+{
+    char sp[0x100];
+    func_00380FF0(sp, arg1, ((UnkObj381258_elem *)(u8 *)(func_00381318()))->mField02);
+    func_00274D68("%s", sp);
+}
+
+void func_002491E0(s32, s32, s32, f32, s32);
+void func_00249290(s32, s32, s32, f32, s32);
+s32 func_00104B28(s32);
+
+/* Synthesized from m2c (0x00380008) */
+typedef struct UnkObj380008
+{
+    char pad00[0x60];
+    s32 mField60; /* 0x60 */
+} UnkObj380008;
+typedef struct UnkObj380008_arg1
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj380008_arg1;
+typedef struct UnkObj380008_temp_s0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj380008_temp_s0;
+typedef struct UnkObj380008_temp_s0_2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj380008_temp_s0_2;
+
+void func_00380008(UnkObj380008 *arg0, UnkObj380008_arg1 *arg1)
+{
+    void *temp_s0;
+    void *temp_s0_2;
+
+    if (arg0->mField60 == 0x53505247)
+    {
+        temp_s0 = currentplayer;
+        func_002491E0(((UnkObj380008_temp_s0 *)temp_s0)->mField04, func_00104B28(0x15EF), arg1->mField08, 0.0f, 0);
+        return;
+    }
+    temp_s0_2 = currentplayer;
+    func_00249290(((UnkObj380008_temp_s0_2 *)temp_s0_2)->mField04, func_00104B28(0x15EF), arg1->mField08, 0.0f, 0);
+}
+
+s32 func_0013B400();
+
+/* Synthesized from m2c (0x00383B78) */
+s32 func_00383B78(void)
+{
+    s32 var_t3;
+
+    var_t3 = 0;
+    if (func_0013B400() == 0)
+    {
+        var_t3 = (u32) (data_00628EB8 - 6) < 3U;
+    }
+    return var_t3;
+}

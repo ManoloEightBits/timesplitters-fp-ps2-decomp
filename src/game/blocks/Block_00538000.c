@@ -339,3 +339,30 @@ void func_0053AD68(UnkObj53AD68 *arg0)
     arg0->mField9C = 0.0f;
     arg0->mFieldA0 = 0.0f;
 }
+
+extern s32 data_006F0160;
+
+/* Synthesized from m2c (0x0053A298) */
+void func_0053A298(void)
+{
+    s32 temp_a7;
+    s32 temp_t1;
+    s32 temp_t2;
+
+    temp_a7 = data_006F0154 - 0xA;
+    if (data_006F0148 == 2)
+    {
+        data_006F0160 = 1;
+        temp_t2 = (temp_a7 >= 1) ? temp_a7 : 1;
+        temp_t1 = data_006F0154 ^ temp_t2;
+        data_006F0154 = temp_t2;
+        if (temp_t1 == 0)
+        {
+            data_006F0148 = data_006F0148;
+        }
+        else
+        {
+            data_006F0148 = 0;
+        }
+    }
+}

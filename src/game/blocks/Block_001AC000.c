@@ -81,3 +81,11 @@ void func_001ACDC8(void **arg0)
     func_001ACE08(func_001ACB50(((UnkObj1ACDC8_elem *)(u8 *)(*arg0))->mField44), (s32)players->prop);
 }
 
+void func_00111F70(s32);
+s32 func_001ADEA0();
+
+/* Synthesized from m2c (0x001AE048) */
+void func_001AE048(void)
+{
+    func_00111F70(func_001ADEA0());
+}

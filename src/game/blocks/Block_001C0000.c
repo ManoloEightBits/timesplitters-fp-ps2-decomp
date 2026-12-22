@@ -63,3 +63,22 @@ void func_001C3478(UnkObj1C3478 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
         arg0->mField3A0 = fparg2;
     }
 }
+
+/* Synthesized from m2c (0x001C3448) */
+typedef struct UnkObj1C3448
+{
+    char pad00[0x398];
+    f32 mField398; /* 0x398 */
+    f32 mField39C; /* 0x39C */
+    f32 mField3A0; /* 0x3A0 */
+} UnkObj1C3448;
+
+void func_001C3448(UnkObj1C3448 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    if (arg0 != ((void *)0))
+    {
+        arg0->mField398 = fparg0;
+        arg0->mField39C = fparg1;
+        arg0->mField3A0 = fparg2;
+    }
+}

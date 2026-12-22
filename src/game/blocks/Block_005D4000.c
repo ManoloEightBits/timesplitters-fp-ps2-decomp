@@ -78,3 +78,22 @@ void func_005D7070(s32 arg0, s32 arg1)
 {
     func_005D7098(data_00707460, arg0, arg1);
 }
+
+extern s32 data_007078C0;
+extern s32 data_007078C4;
+s32 func_00573030();
+s32 func_0057C3E0();
+
+/* Synthesized from m2c (0x005D7FC8) */
+void func_005D7FC8(void)
+{
+
+    if (func_00573030() != 1)
+    {
+        if (data_007078C0 == 0)
+        {
+            data_007078C4 = func_0057C3E0();
+        }
+        data_007078C0 = (data_007078C0 + 1);
+    }
+}

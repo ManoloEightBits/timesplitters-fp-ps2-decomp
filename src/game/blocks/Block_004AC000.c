@@ -194,3 +194,162 @@ void func_004AFE40(s32 arg0, s32 arg1, s32 arg2)
 {
     func_004AFC68(arg0, arg1, arg2, 1);
 }
+
+void *func_004AC7D8();
+
+/* Synthesized from m2c (0x004AC880) */
+typedef struct UnkObj4AC880_temp_v0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj4AC880_temp_v0;
+
+s32 func_004AC880(void)
+{
+    s32 var_t3;
+    void *temp_v0;
+
+    temp_v0 = func_004AC7D8();
+    var_t3 = 0;
+    if (temp_v0 != ((void *)0))
+    {
+        var_t3 = ((UnkObj4AC880_temp_v0 *)temp_v0)->mField08;
+    }
+    return var_t3;
+}
+
+void func_0049E048();
+s32 func_00104B28(s32);
+void func_00159508(s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x004AE248) */
+typedef struct UnkObj4AE248_data_006C3E60
+{
+    char pad00[0x11854];
+    s8 mField11854; /* 0x11854 */
+} UnkObj4AE248_data_006C3E60;
+
+void func_004AE248(s32 arg0)
+{
+    if (((UnkObj4AE248_data_006C3E60 *)data_006C3E60)->mField11854 == 1)
+    {
+        func_0049E048(arg0, 1);
+        return;
+    }
+    func_00159508(arg0, 0, func_00104B28(0x19C7), 0, 0);
+    return;
+}
+
+s32 func_004AEF08();
+
+/* Synthesized from m2c (0x004AEF90) */
+s32 func_004AEF90(void)
+{
+    return func_004AEF08() + 1;
+}
+
+/* Synthesized from m2c (0x004AF4F8) */
+typedef struct UnkObj4AF4F8
+{
+    char pad00[0xAC];
+    s32 mFieldAC; /* 0xAC */
+} UnkObj4AF4F8;
+typedef struct UnkObj4AF4F8_var_a6
+{
+    char pad00[0x3C];
+    void *mField3C; /* 0x3C */
+    void *mField40; /* 0x40 */
+} UnkObj4AF4F8_var_a6;
+typedef struct UnkObj4AF4F8_var_t2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x10];
+    void *mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj4AF4F8_var_t2;
+
+void func_004AF4F8(UnkObj4AF4F8 *arg0)
+{
+    s32 temp_t0;
+    s32 temp_t1;
+    void *var_a6;
+    void *var_t2;
+
+    var_a6 = data_006C42C4;
+    if (var_a6 != ((void *)0))
+    {
+        do
+        {
+            var_t2 = ((UnkObj4AF4F8_var_a6 *)var_a6)->mField3C;
+            if (var_t2 != ((void *)0))
+            {
+                do
+                {
+                    if ((u32) (((UnkObj4AF4F8_var_t2 *)var_t2)->mField00 - 5) < 2U)
+                    {
+                        temp_t1 = ((UnkObj4AF4F8_var_t2 *)var_t2)->mField18;
+                        temp_t0 = arg0->mFieldAC;
+                        if (temp_t0 < temp_t1)
+                        {
+                            ((UnkObj4AF4F8_var_t2 *)var_t2)->mField18 = (s32) (temp_t1 - 1);
+                        }
+                        else if (temp_t1 == temp_t0)
+                        {
+                            ((UnkObj4AF4F8_var_t2 *)var_t2)->mField18 = -1;
+                        }
+                    }
+                    var_t2 = ((UnkObj4AF4F8_var_t2 *)var_t2)->mField14;
+                } while (var_t2 != ((void *)0));
+            }
+            var_a6 = ((UnkObj4AF4F8_var_a6 *)var_a6)->mField40;
+        } while (var_a6 != ((void *)0));
+    }
+}
+
+extern void * data_0082F434;
+
+/* Synthesized from m2c (0x004AF6B8) */
+typedef struct UnkObj4AF6B8_data_006C3E60
+{
+    char pad00[0x81A4];
+    s32 mField81A4; /* 0x81A4 */
+} UnkObj4AF6B8_data_006C3E60;
+typedef struct UnkObj4AF6B8_data_0082F434
+{
+    char pad00[0xAC];
+    s32 mFieldAC; /* 0xAC */
+} UnkObj4AF6B8_data_0082F434;
+
+s32 func_004AF6B8(void)
+{
+    s32 *var_t1;
+    s32 temp_a6;
+    s32 temp_t3;
+    s32 temp_t3_2;
+    s32 var_a7;
+    s32 var_t0;
+
+    var_a7 = 0;
+    temp_t3 = ((UnkObj4AF6B8_data_006C3E60 *)data_006C3E60)->mField81A4;
+    temp_a6 = ((UnkObj4AF6B8_data_0082F434 *)data_0082F434)->mFieldAC;
+    if (temp_t3 > 0)
+    {
+        var_t0 = temp_t3;
+        var_t1 = data_006C3E60 + 0x8254;
+        do
+        {
+            var_t0 -= 1;
+            temp_t3_2 = *var_t1 ^ temp_a6;
+            var_t1 = (s32 *)((u8 *)var_t1 + 0xB4);
+            if (temp_t3_2 == 0)
+            {
+                var_a7 = (var_a7 + 1);
+            }
+            else
+            {
+                var_a7 = var_a7;
+            }
+        } while (var_t0 != 0);
+    }
+    return (var_a7 >= 2) ? temp_a6 : 0;
+}

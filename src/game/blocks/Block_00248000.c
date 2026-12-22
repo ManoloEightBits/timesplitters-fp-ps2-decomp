@@ -173,3 +173,52 @@ void func_0024B098(s32 arg0, s32 arg1)
         }
     }
 }
+
+extern s32 data_0066EBAC;
+void func_00466E80(s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_00248210();
+s32 func_005D01F8(f32);
+
+/* Synthesized from m2c (0x0024A510) */
+typedef struct UnkObj24A510
+{
+    char pad00[0x144];
+    f32 mField144; /* 0x144 */
+    f32 mField148; /* 0x148 */
+    char pad14C[0x4];
+    f32 mField150; /* 0x150 */
+    char pad154[0x10];
+    s32 mField164; /* 0x164 */
+} UnkObj24A510;
+
+void func_0024A510(UnkObj24A510 *arg0)
+{
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f2;
+    f32 var_f3;
+    s32 temp_a3;
+    s32 temp_a5;
+    s32 temp_s1;
+    s32 temp_v0;
+
+    temp_f2 = arg0->mField148;
+    temp_f0 = arg0->mField144;
+    var_f3 = 1.0f;
+    if (temp_f2 < temp_f0)
+    {
+        temp_f0_2 = (temp_f0 - temp_f2) / (arg0->mField150 - temp_f2);
+        var_f3 -= temp_f0_2 * temp_f0_2;
+    }
+    temp_s1 = func_005D01F8(var_f3 * 127.0f);
+    temp_v0 = func_00248210();
+    temp_a3 = temp_v0;
+    temp_a5 = temp_v0;
+    if (data_0066EBAC != 0x200)
+    {
+        func_00466E80(arg0->mField164, 0, 0x55, temp_a3, data_0066EBAC - 0x55, temp_a5, temp_s1, 1);
+        return;
+    }
+    func_00466E80(arg0->mField164, 0, 0x55, temp_v0, 0x1AD, temp_v0, temp_s1, 1);
+    return;
+}

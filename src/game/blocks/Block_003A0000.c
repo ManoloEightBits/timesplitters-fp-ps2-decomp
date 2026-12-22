@@ -110,3 +110,43 @@ void func_003A3E48(void)
     ((UnkObj3A3E48_elem *)(u8 *)(&data_006AB4E0))->mField6C = 0;
     ((UnkObj3A3E48_elem *)(u8 *)(&data_006AB4E0))->mField64 = 0xA;
 }
+
+extern s32 data_006AAB24;
+extern s32 * data_006AAB40;
+
+/* Synthesized from m2c (0x003A1DF0) */
+s32 func_003A1DF0(void)
+{
+    s32 *var_t1;
+    s32 var_a7;
+    s32 var_t0;
+    s32 var_t3;
+    u32 temp_t3;
+
+    var_a7 = 0;
+    var_t3 = 0;
+    if (func_003A26D8() != 0)
+    {
+        if (data_006AAB24 > 0)
+        {
+            var_t0 = data_006AAB24;
+            var_t1 = data_006AAB40;
+            do
+            {
+                var_t0 -= 1;
+                temp_t3 = *var_t1 - 1;
+                var_t1 = (s32 *)((u8 *)var_t1 + 0x140);
+                if (temp_t3 >= 2U)
+                {
+                    var_a7 = (var_a7 + 1);
+                }
+                else
+                {
+                    var_a7 = var_a7;
+                }
+            } while (var_t0 != 0);
+        }
+        var_t3 = var_a7;
+    }
+    return var_t3;
+}

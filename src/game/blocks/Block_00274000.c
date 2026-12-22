@@ -585,3 +585,50 @@ void func_00277FC8(void)
         var_s1 = (f32 *)((u8 *)var_s1 + 4);
     } while (var_s0 < 0x800);
 }
+
+void func_00275BF0(f32, f32, f32, f32, f32, f32, f32, f32, f32);
+
+/* Synthesized from m2c (0x00275DA8) */
+typedef struct UnkObj275DA8_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj275DA8_arg1;
+typedef struct UnkObj275DA8_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj275DA8_arg2;
+typedef struct UnkObj275DA8_arg3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj275DA8_arg3;
+
+void func_00275DA8(s32 arg0, UnkObj275DA8_arg1 *arg1, UnkObj275DA8_arg2 *arg2, UnkObj275DA8_arg3 *arg3)
+{
+    f32 temp_f1;
+    f32 temp_f2;
+
+    temp_f1 = arg1->mField00;
+    temp_f2 = arg1->mField04;
+    func_00275BF0(temp_f1, temp_f2, arg1->mField08, arg2->mField00 - temp_f1, arg2->mField04 - temp_f2, arg2->mField08 - arg1->mField08, arg3->mField00, arg3->mField04, arg3->mField08);
+}
+
+extern s32 data_006693C8;
+f32 func_00277820();
+
+/* Synthesized from m2c (0x00277AE0) */
+typedef struct UnkObj277AE0_elem
+{
+    char pad00[0x10];
+    f32 mField10; /* 0x10 */
+} UnkObj277AE0_elem;
+
+void func_00277AE0(void)
+{
+    ((UnkObj277AE0_elem *)(u8 *)(&data_006693C8))->mField10 = func_00277820();
+}

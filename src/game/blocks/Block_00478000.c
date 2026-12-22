@@ -302,3 +302,20 @@ void func_00479750(UnkObj479750 *arg0)
     func_00158030(data_00643674);
     arg0->mField20C = (f32) 2.5f;
 }
+
+extern s32 data_006B68F0;
+extern s32 data_0082E9D0;
+void func_00159008(s32, void *);
+void func_00479408();
+s32 func_004612A0();
+
+/* Synthesized from m2c (0x00478C30) */
+void func_00478C30(void)
+{
+    if (func_004612A0() != 0)
+    {
+        func_00159008(data_0082E9D0, &data_006B68F0);
+        return;
+    }
+    func_00479408();
+}

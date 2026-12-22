@@ -380,3 +380,76 @@ void func_003057F8(void)
     func_00104BA0(&data_008273A0, temp_s1, "s", func_003056F8());
     func_0014E8F0(&data_008273A0, -1, 0x30E04, 0, 0, 0);
 }
+
+/* Synthesized from m2c (0x00305918) */
+void func_00305918(void)
+{
+    s32 temp_s1;
+
+    temp_s1 = func_00104B28(0x1A5E);
+    func_00104BA0(&data_008273A0, temp_s1, "s", func_003056F8());
+    func_0014E8F0(&data_008273A0, -1, 0x30E04, 0, 0, 0);
+}
+
+extern s32 data_006B3EF0;
+void func_0043F238();
+
+/* Synthesized from m2c (0x00304018) */
+void func_00304018(void)
+{
+    func_0043F238();
+    func_00159008(data_006B3CD4, &data_006B3EF0);
+}
+
+extern s32 data_0066EBAC;
+void func_0010AAA8(s32);
+f32 func_0010B208(void *);
+void func_0010D158(void *, s32, s32, f32, f32);
+void func_002D0960(s32);
+
+/* Synthesized from m2c (0x00304308) */
+void func_00304308(void)
+{
+    char sp[0x70];
+    f32 temp_f20;
+    s32 temp_s0;
+    s32 temp_s1;
+    s32 temp_t3;
+
+    if (data_00685EA4 >= 0)
+    {
+        temp_f20 = (f32) ((s32) data_0066EBAC / 2);
+        temp_t3 = (s32) ((f32) (data_0066EBA8 - ((s32) data_00685EA4 % (s32) data_0066EBA8)) * 1.2f) & 0xFF;
+        temp_s1 = (-0x4C - temp_t3) & 0xFF;
+        temp_s0 = (s32) (127.0f - (((f32) temp_t3 / 72.0f) * 32.0f));
+        func_00104BA0(sp, func_00104B28(0x1B40), "d", (s32) data_00685EA4 / (s32) data_0066EBA8);
+        func_002D0960(1);
+        func_0010AAA8(9);
+        func_0010D158(sp, ((temp_s0 & 0xFF) << 8) | temp_s1 | 0x4F4F0000, temp_s1 | 0x0F0F0F00, (f32) (s32) (temp_f20 - (func_0010B208(sp) * 0.5f)), 5e+01f);
+    }
+}
+
+extern s32 data_00685EC0;
+extern s32 data_00685EC4;
+void func_00159748();
+s32 func_00502150();
+s32 func_00502210();
+
+/* Synthesized from m2c (0x003053A0) */
+void func_003053A0(s32 arg0)
+{
+    s32 temp_s0;
+    s32 temp_s1;
+
+    if (data_00685EAC == 1)
+    {
+        temp_s0 = func_00502150();
+        temp_s1 = func_00502210();
+        func_00159748(arg0, 0x135, temp_s0 - 2);
+        func_00159748(arg0, 0x136, temp_s1 + 7);
+        data_00685EAC = 0;
+        return;
+    }
+    func_00159748(arg0, 0x135, data_00685EC4 - 2);
+    func_00159748(arg0, 0x136, data_00685EC0 + 7);
+}

@@ -146,7 +146,7 @@ s32 func_002E9FD0(chrgun_s *arg0)
     chrdata_s *chr = (chrdata_s *)currentplayer->prop->chrdata;
 
     if (func_002E93F8((void *)chr, 0) != 0 && arg0->mField44 != 0 &&
-        chr->mField210 == data_006834A8[chr->mField94].gunType)
+        chr->mField1E0.gunType == data_006834A8[chr->mField94].gunType)
     {
         return 1;
     }
@@ -194,4 +194,77 @@ typedef struct UnkObj2EA2E0_elem
 s16 func_002EA2E0(s32 arg0, s32 arg1)
 {
     return ((UnkObj2EA2E0_elem *)(u8 *)(((arg1 * 2) + arg0)))->mField38;
+}
+
+s32 func_002E6A78();
+
+/* Synthesized from m2c (0x002EB950) */
+s32 func_002EB950(void)
+{
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_v0 = func_002E6A78();
+    if (((u32) (temp_v0 - 0xA) < 3U) || (var_v0 = 0, (temp_v0 == 0x1B)))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}
+
+extern void * data_00653A50;
+void func_001F8108(s32, s32, s32, s32, void *, void *, void *, s32);
+void func_002EB4D0(void *, s32, void *);
+s32 func_002EEFA8();
+
+/* Synthesized from m2c (0x002EAD90) */
+typedef struct UnkObj2EAD90
+{
+    char pad00[0x54];
+    s32 mField54; /* 0x54 */
+} UnkObj2EAD90;
+typedef struct UnkObj2EAD90_arg2
+{
+    char pad00[0x1EC];
+    s32 mField1EC; /* 0x1EC */
+    s32 mField1F0; /* 0x1F0 */
+} UnkObj2EAD90_arg2;
+typedef struct UnkObj2EAD90_arg3
+{
+    char pad00[0x54];
+    s32 mField54; /* 0x54 */
+} UnkObj2EAD90_arg3;
+typedef struct UnkObj2EAD90_currentplayer
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    void *mField14; /* 0x14 */
+} UnkObj2EAD90_currentplayer;
+typedef struct UnkObj2EAD90_data_00653A50
+{
+    char pad00[0x21C];
+    s32 mField21C; /* 0x21C */
+} UnkObj2EAD90_data_00653A50;
+typedef struct UnkObj2EAD90_elem
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj2EAD90_elem;
+
+void func_002EAD90(UnkObj2EAD90 *arg0, s32 arg1, UnkObj2EAD90_arg2 *arg2, UnkObj2EAD90_arg3 *arg3)
+{
+    s32 temp_s0;
+
+    if ((arg3->mField54 != -1) && (func_002EEFA8() != 0) && (arg0->mField54 != 0) && (((UnkObj2EAD90_currentplayer *)currentplayer)->mField04 >= 0) && (((UnkObj2EAD90_data_00653A50 *)data_00653A50)->mField21C & 4) && (arg2->mField1EC != -1) && (arg2->mField1F0 != -1))
+    {
+        temp_s0 = ((UnkObj2EAD90_elem *)(u8 *)(((UnkObj2EAD90_currentplayer *)currentplayer)->mField14))->mField7C;
+        if (func_002EEFA8(arg0) != 0)
+        {
+            func_002EB4D0(arg0, arg2->mField1EC, ((u8 *)arg0) + 0x10);
+            func_002EB4D0(arg0, arg2->mField1F0, ((u8 *)arg0) + 0x20);
+        }
+        func_001F8108(((UnkObj2EAD90_currentplayer *)currentplayer)->mField00, 1, arg3->mField54, arg1, arg0, arg2, arg3, temp_s0);
+    }
+    return;
 }

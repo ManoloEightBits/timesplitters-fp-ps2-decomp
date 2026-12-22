@@ -127,3 +127,145 @@ void func_0046AF20(UnkObj46AF20 *arg0)
     func_00152078();
     arg0->mField20C = (f32) 1.5f;
 }
+
+/* Synthesized from m2c (0x00468950) */
+typedef struct UnkObj468950
+{
+    char pad00[0x174];
+    void *mField174; /* 0x174 */
+} UnkObj468950;
+typedef struct UnkObj468950_var_t2
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0xC];
+    s32 mField14; /* 0x14 */
+    char pad18[0xA0];
+    s32 mFieldB8; /* 0xB8 */
+    char padBC[0xC];
+    s32 mFieldC8; /* 0xC8 */
+    s32 mFieldCC; /* 0xCC */
+} UnkObj468950_var_t2;
+
+void func_00468950(UnkObj468950 *arg0, s32 arg1, s32 arg2)
+{
+    s32 var_t1;
+    void *var_t2;
+
+    var_t2 = arg0->mField174;
+    if (arg2 < 0x11)
+    {
+        var_t1 = ((UnkObj468950_var_t2 *)var_t2)->mField14;
+        if (var_t1 < 0x11)
+        {
+            do
+            {
+                if ((((UnkObj468950_var_t2 *)var_t2)->mFieldCC == arg1) && (var_t1 != arg2))
+                {
+                    ((UnkObj468950_var_t2 *)var_t2)->mFieldC8 = 0;
+                    ((UnkObj468950_var_t2 *)var_t2)->mFieldCC = 0;
+                    ((UnkObj468950_var_t2 *)var_t2)->mFieldB8 = (s32) (((UnkObj468950_var_t2 *)var_t2)->mFieldB8 & ~0x10);
+                }
+                var_t2 = ((UnkObj468950_var_t2 *)var_t2)->mField04;
+                var_t1 = ((UnkObj468950_var_t2 *)var_t2)->mField14;
+            } while (var_t1 < 0x11);
+        }
+    }
+}
+
+extern s32 data_006B6808;
+extern s32 data_00687670;
+extern char data_0082E9D0;
+void func_00159008(s32, void *);
+void func_00441A08();
+void func_00469AD0();
+
+/* Synthesized from m2c (0x0046BB50) */
+typedef struct UnkObj46BB50
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj46BB50;
+
+void func_0046BB50(UnkObj46BB50 *arg0)
+{
+    if (data_00687670 < 0x65)
+    {
+        func_00469AD0();
+        func_00159008(*(s32 *)((arg0->mField38 * 4) + (u8 *)&data_0082E9D0), &data_006B6808);
+        return;
+    }
+    func_00441A08();
+    return;
+}
+
+void func_0010AAA8(s32);
+f32 func_0010B208(s32);
+f32 func_0010B288(s32);
+void func_001614B0(s32, s32, s32, s32, s32, s32, s32, s32, f32);
+s32 func_00279C78(s32, f32);
+f32 func_00465128(f32);
+
+/* Synthesized from m2c (0x0046BBD8) */
+typedef struct UnkObj46BBD8
+{
+    char pad00[0xF0];
+    f32 mFieldF0; /* 0xF0 */
+    char padF4[0x94];
+    s32 mField188; /* 0x188 */
+} UnkObj46BBD8;
+typedef struct UnkObj46BBD8_arg1
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    char pad18[0x4];
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+} UnkObj46BBD8_arg1;
+typedef struct UnkObj46BBD8_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj46BBD8_arg2;
+typedef struct UnkObj46BBD8_elem
+{
+    char pad00[0x180];
+    f32 mField180; /* 0x180 */
+} UnkObj46BBD8_elem;
+
+void func_0046BBD8(UnkObj46BBD8 *arg0, UnkObj46BBD8_arg1 *arg1, UnkObj46BBD8_arg2 *arg2)
+{
+    f32 temp_f20;
+    f32 temp_f21;
+    f32 temp_f22;
+    f32 var_f20;
+    f32 var_f20_2;
+    s32 temp_s0;
+    s32 temp_s1;
+    s32 temp_s2;
+
+    temp_f22 = ((UnkObj46BBD8_elem *)(u8 *)(((data_00643670 * 0x1E8) + &data_00643678)))->mField180;
+    if (arg0->mField188 == arg1->mField14)
+    {
+        var_f20 = func_00465128(arg0->mFieldF0);
+    }
+    else
+    {
+        var_f20 = arg0->mFieldF0;
+    }
+    temp_s2 = func_00279C78(0x11193C7F, var_f20);
+    temp_s1 = func_00279C78(0x11193C7F, var_f20);
+    temp_s0 = func_00279C78(0x69737F7F, var_f20);
+    temp_f21 = func_0010B288(arg1->mField20);
+    func_0010AAA8(arg1->mField1C);
+    temp_f20 = arg2->mField08 - arg2->mField00;
+    var_f20_2 = (temp_f20 - func_0010B208(arg1->mField20)) - 25.0f;
+    if (2e+02f < var_f20_2)
+    {
+        var_f20_2 = 2e+02f;
+    }
+    func_001614B0((s32) ((arg2->mField08 - var_f20_2) - 5.0f), (s32) (arg2->mField04 + (((arg2->mField0C - arg2->mField04) - temp_f21) * 0.5f)), (s32) var_f20_2, (s32) temp_f21, temp_s2, temp_s1, temp_s0, 0, temp_f22);
+    return;
+}

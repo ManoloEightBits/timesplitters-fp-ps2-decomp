@@ -15,11 +15,11 @@ SHA-1 checksum of the target binary.
 <!-- progress:begin -->
 | Metric | Matched | Total | Share | Progress |
 | :--- | ---: | ---: | ---: | :--- |
-| **EE code bytes** (`.text`, `.obInstGfx`, linkonce functions) | **302,368 B** | 5,208,592 B | **5.805%** | `██░░░░░░░░░░░░░░░░░░` |
-| **Game code** | **271,868 B** | 4,671,360 B | **5.820%** | `██░░░░░░░░░░░░░░░░░░` |
-| **Libraries (C/C++ runtime, Sony SDK, Fesl, ...)** | **30,500 B** | 537,232 B | **5.677%** | `██░░░░░░░░░░░░░░░░░░` |
-| **Matched functions (`verify.py`)** | **4889** | ~15,576 | **31.388%** | `███████░░░░░░░░░░░░░` |
-| **Rebuild (`rebuild.py`)** | **4,889 C/C++ functions linked** | `08282131...4303` | **SHA-1 MATCH** | `████████████████████` |
+| **EE code bytes** (`.text`, `.obInstGfx`, linkonce functions) | **364,764 B** | 5,208,592 B | **7.003%** | `██░░░░░░░░░░░░░░░░░░` |
+| **Game code** | **330,636 B** | 4,671,360 B | **7.078%** | `██░░░░░░░░░░░░░░░░░░` |
+| **Libraries (C/C++ runtime, Sony SDK, Fesl, ...)** | **34,128 B** | 537,232 B | **6.353%** | `██░░░░░░░░░░░░░░░░░░` |
+| **Matched functions (`verify.py`)** | **5423** | ~15,576 | **34.816%** | `███████░░░░░░░░░░░░░` |
+| **Rebuild (`rebuild.py`)** | **5,423 C/C++ functions linked** | `08282131...4303` | **SHA-1 MATCH** | `████████████████████` |
 <!-- progress:end -->
 
 ---
@@ -42,7 +42,7 @@ Details in [docs/BINARY.md](docs/BINARY.md).
 - **Target binary:** ELF32 MIPS R5900 (`SLUS_211.48`, entry `0x0010001C`), stripped. 5.1 MB of `.text` (about 11 to 13
   thousand functions), a 1.2 MB overlay (`.ouroverlay`, loaded at run time at `0x01CC2280`), 86 KB of VU microcode
   (`.vutext` and ~150 `.DVP.overlay` pieces), and a section of the game's own code (`.obInstGfx`).
-- **Compiler & flags (provisional):** `ee-gcc 3.2-ee-030926` with `-O2 -G0 -fno-rtti -fno-exceptions`, plus
+- **Compiler & flags (provisional):** `ee-gcc 3.2-ee-030926` with `-O2 -g -G0 -fno-rtti -fno-exceptions`, plus
   `-fno-omit-frame-pointer` in the game's own code (every function sets up `$fp`, even an empty one) and not in the
   libraries. It is the only public EE GCC 3.2 build that reproduces all the probe functions so far
   ([docs/MATCHING.md](docs/MATCHING.md)).

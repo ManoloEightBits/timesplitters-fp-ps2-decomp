@@ -160,3 +160,23 @@ void func_002CFC20(s32 arg0)
     ((UnkObj2CFC20_temp_t2 *)temp_t2)->mField0C = 0x8000;
     data_0076E90C = temp_t2 + 0x10;
 }
+
+void func_00122738(void *, s32, s32, s32, s32);
+void func_002CDE70();
+
+/* Synthesized from m2c (0x002CDF10) */
+typedef struct UnkObj2CDF10_arg2
+{
+    char pad00[0x21C];
+    s32 mField21C; /* 0x21C */
+    s32 mField220; /* 0x220 */
+} UnkObj2CDF10_arg2;
+
+void func_002CDF10(s32 arg0, s32 arg1, UnkObj2CDF10_arg2 *arg2, s32 *arg3)
+{
+    func_002CDE70(arg0, arg1, arg3);
+    arg2->mField21C = (s32) ((arg2->mField21C | 8) & ~0x10);
+    arg2->mField220 = (s32) *arg3;
+    func_00122738(((u8 *)arg2) + 0x224, 0, 0, arg0 - 1, arg1 - 1);
+    return;
+}

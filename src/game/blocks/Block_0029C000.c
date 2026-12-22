@@ -47,3 +47,30 @@ void func_0029C690(UnkObj29C690 *arg0, s32 arg1, s32 arg2)
     ((UnkObj29C690_elem *)(u8 *)((arg1 * 4) + arg0->mField7C))->mField504 = arg2;
 }
 
+/* Synthesized from m2c (0x0029E950) */
+typedef struct UnkObj29E950
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj29E950;
+typedef struct UnkObj29E950_temp_v0
+{
+    char pad00[0x148];
+    s32 mField148; /* 0x148 */
+} UnkObj29E950_temp_v0;
+
+void *func_0029E950(UnkObj29E950 *arg0, s32 *arg1)
+{
+    s32 temp_t2;
+    s32 temp_t2_3;
+    s32 temp_t3;
+    void *temp_v0;
+
+    temp_v0 = arg0->mField7C;
+    temp_t3 = ((UnkObj29E950_temp_v0 *)temp_v0)->mField148 - 1;
+    temp_t2_3 = ((*arg1) < 0) ? 0 : (*arg1);
+    temp_t2 = (temp_t3 < temp_t2_3) ? temp_t3 : temp_t2_3;
+    *arg1 = temp_t2;
+    *arg1 = (s32) (temp_t2 + 1) % (s32) ((UnkObj29E950_temp_v0 *)temp_v0)->mField148;
+    return temp_v0 + (temp_t2 * 0x34) + 0x78;
+}

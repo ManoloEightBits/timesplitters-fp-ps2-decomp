@@ -375,3 +375,11 @@ s32 func_0018B6C8(s32 arg0, s32 arg1)
 {
     return *(s32 *)((((func_0018B628() * 6) + arg1) * 4) + (u8 *)&data_007DDC00) != 0;
 }
+
+s32 func_00185F38();
+
+/* Synthesized from m2c (0x0018B4E0) */
+void func_0018B4E0(void)
+{
+    func_0018B510(func_00185F38());
+}

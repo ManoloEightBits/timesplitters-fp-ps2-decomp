@@ -248,3 +248,13 @@ s32 func_004C96B0(UnkObj4C96B0 *arg0)
     }
     return var_v0;
 }
+
+void func_00489E80(s32, s32);
+void func_004CB390();
+
+/* Synthesized from m2c (0x004CB700) */
+void func_004CB700(void)
+{
+    func_004CB390();
+    func_00489E80(data_00831170, 1);
+}

@@ -275,3 +275,22 @@ void func_0056E4A0(UnkObj56E4A0 *arg0, s32 arg1)
     arg0->mField48 = "platform";
     arg0->mField4C = "PS2";
 }
+
+extern s32 data_0066EBA8;
+extern s32 data_006FEBD4;
+extern s32 data_006FEBD8;
+extern u16 data_006FEC50;
+
+/* Synthesized from m2c (0x0056C060) */
+s32 func_0056C060(void)
+{
+    s32 var_v0;
+
+    data_006FEC50 = data_006FEC50 + 1;
+    var_v0 = -1;
+    if (((data_0066EBA8 * 0x1E) >= (data_006FEC50 & 0xFFFF)) && ((data_006FEBD4 == 0) || (var_v0 = 2, (data_006FEBD8 == 0))))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}

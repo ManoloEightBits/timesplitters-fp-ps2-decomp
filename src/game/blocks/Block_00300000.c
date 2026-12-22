@@ -421,3 +421,21 @@ void func_00303138(void)
     func_0014CE88(0, 0.6f, 0.25f, 0.25f);
     func_00303180();
 }
+
+extern s32 data_006F6900;
+
+/* Synthesized from m2c (0x00302D48) */
+void func_00302D48(void)
+{
+    func_00302C50();
+    func_00159008(data_006B3CD4, &data_006F6900);
+}
+
+extern s32 data_006F6D30;
+
+/* Synthesized from m2c (0x00302D88) */
+void func_00302D88(void)
+{
+    func_00302C50();
+    func_00159008(data_006B3CD4, &data_006F6D30);
+}

@@ -1,145 +1,74 @@
 #include "common/types.h"
 
-// Functions of 0x0058C000..0x0058FFFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
+void func_0058AF30();
 
-/* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
-   are literals, variables are data_<addr> in config/symbols.txt. */
-
-void func_0058F5D8(s32, s32); // 0x0058F5D8
-void func_0058FBE0();         // 0x0058FBE0
-void func_0058FC78();         // 0x0058FC78
-void func_005C8640();         // 0x005C8640
-extern s32 data_0070B8D8;
-extern s32 data_0070B978;
-
-void func_0058F9C8()
+/* Synthesized from m2c (0x0058D130) */
+void func_0058D130(void)
 {
-    func_0058F5D8(1, 0xFFFF);
+    func_0058AF30();
 }
 
-void func_0058FA28(s32 **arg0)
+extern s32 data_00702490;
+void func_0057E510(s32);
+void func_005754E8(s32);
+
+/* Synthesized from m2c (0x0058EAC0) */
+void func_0058EAC0(void)
 {
-    *arg0 = &data_0070B8D8;
+    data_00702490 = 0;
+    func_005754E8(0x80000018);
+    func_0057E510(0x80000014);
 }
 
-void func_0058FA38(s32 **arg0)
+/* Synthesized from m2c (0x0058EB98) */
+typedef struct UnkObj58EB98
 {
-    *arg0 = &data_0070B8D8;
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    char pad14[0x4];
+    s32 mField18; /* 0x18 */
+} UnkObj58EB98;
+
+void func_0058EB98(UnkObj58EB98 *arg0)
+{
+    arg0->mField18 = 0;
+    arg0->mField10 = (s32) (arg0->mField10 & 0xFFFFFFFE);
 }
 
-void func_0058FA48(s32 **arg0)
+void func_005886A0();
+
+/* Synthesized from m2c (0x0058CD00) */
+void func_0058CD00(s32 arg0)
 {
-    *arg0 = &data_0070B8D8;
-    func_005C8640();
+    func_005886A0(arg0, "_sequenceScalableExtension() is not implemented");
 }
 
-void func_0058FBB0()
+/* Synthesized from m2c (0x0058CD10) */
+void func_0058CD10(s32 arg0)
 {
-    func_0058FBE0();
+    func_005886A0(arg0, "Unknown Extension");
 }
 
-void func_0058FBC8()
+/* Synthesized from m2c (0x0058CF08) */
+void func_0058CF08(s32 arg0)
 {
-    func_0058FC78();
+    func_005886A0(arg0, "_pictureSpatialScalableExtension is not supported");
 }
 
-s32 func_0058FD88()
+/* Synthesized from m2c (0x0058CF18) */
+void func_0058CF18(s32 arg0)
 {
-    return 0;
+    func_005886A0(arg0, "_pictureTemporalScalableExtension is not supported");
 }
 
-s32 func_0058FD90()
+void func_00575158();
+
+/* Synthesized from m2c (0x0058EA98) */
+void func_0058EA98(s32 arg0)
 {
-    return 0;
-}
-
-void func_0058FFC8(s32 **arg0)
-{
-    *arg0 = &data_0070B978;
-}
-
-void func_0058FFD8(s32 **arg0)
-{
-    *arg0 = &data_0070B978;
-}
-
-void func_0058FFE8(s32 **arg0)
-{
-    *arg0 = &data_0070B978;
-    func_005C8640();
-}
-
-/* Synthesized from m2c (0x0058FD18) */
-typedef struct UnkObj58FD18
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj58FD18;
-
-void func_0058FD18(UnkObj58FD18 *arg0, s32 arg1)
-{
-    arg0->mField04 = arg1;
-}
-
-/* Synthesized from m2c (0x0058FD20) */
-typedef struct UnkObj58FD20
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj58FD20;
-
-void func_0058FD20(UnkObj58FD20 *arg0, s32 arg1)
-{
-    arg0->mField08 = arg1;
-}
-
-void func_005D7260();
-
-/* Synthesized from m2c (0x0058FDD8) */
-void func_0058FDD8(void)
-{
-    func_005D7260();
-}
-
-void func_005D7280();
-
-/* Synthesized from m2c (0x0058FDF0) */
-void func_0058FDF0(void)
-{
-    func_005D7280();
-}
-
-/* Synthesized from m2c (0x0058F9E8) */
-typedef struct UnkObj58F9E8
-{
-    void *mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-} UnkObj58F9E8;
-
-void func_0058F9E8(UnkObj58F9E8 *arg0)
-{
-    arg0->mField08 = 0;
-    arg0->mField0C = 0;
-    arg0->mField04 = 0;
-    arg0->mField00 = &data_0070B8D8;
-}
-
-/* Synthesized from m2c (0x0058FA08) */
-typedef struct UnkObj58FA08
-{
-    void *mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-} UnkObj58FA08;
-
-void func_0058FA08(UnkObj58FA08 *arg0)
-{
-    arg0->mField08 = 0;
-    arg0->mField0C = 0;
-    arg0->mField04 = 0;
-    arg0->mField00 = &data_0070B8D8;
+    if (arg0 == 1)
+    {
+        data_00702490 = 0;
+        func_00575158(1, 0);
+    }
 }

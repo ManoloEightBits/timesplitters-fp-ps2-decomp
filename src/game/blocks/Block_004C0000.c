@@ -151,3 +151,41 @@ void func_004C3C40(void)
     ((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField10 = (f32) ((UnkObj4C3C40_data_006D12B4 *)data_006D12B4)->mField48;
     ((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField14 = (f32) ((UnkObj4C3C40_data_006D12B4 *)data_006D12B4)->mField4C;
 }
+
+/* Synthesized from m2c (0x004C0A90) */
+typedef struct UnkObj4C0A90_data_006D12B4
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    char pad14[0x10];
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+} UnkObj4C0A90_data_006D12B4;
+
+void func_004C0A90(void)
+{
+    s32 temp_a5;
+    s32 temp_t0;
+    s32 temp_t1_2;
+
+    if (((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField00 != 0)
+    {
+        temp_a5 = ((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField34;
+        if (temp_a5 > 0)
+        {
+            temp_t0 = ((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField04;
+            ((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField04 = (s32) (temp_t0 + ((s32) (((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField24 - temp_t0) / temp_a5));
+            ((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField08 = (s32) ((((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField08) + ((s32) (((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField28 - (((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField08)) / temp_a5));
+            temp_t1_2 = ((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField10;
+            ((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField0C = (s32) ((((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField0C) + ((s32) (((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField2C - (((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField0C)) / temp_a5));
+            ((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField10 = (s32) (temp_t1_2 + ((s32) (((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField30 - temp_t1_2) / temp_a5));
+            ((UnkObj4C0A90_data_006D12B4 *)data_006D12B4)->mField34 = (s32) (temp_a5 - 1);
+        }
+    }
+}

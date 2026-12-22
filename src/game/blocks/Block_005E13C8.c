@@ -29,3 +29,15 @@ void func_005E1418()
         data_006460D0 = 0;
     }
 }
+
+s32 func_002D0130();
+s32 func_002D08C8();
+s32 func_002D0938();
+
+/* Synthesized from m2c (0x005E13C8) */
+void func_005E13C8(void)
+{
+    data_006460D8 = func_002D0130();
+    data_006460DC = func_002D0938();
+    data_006460E0 = func_002D08C8();
+}

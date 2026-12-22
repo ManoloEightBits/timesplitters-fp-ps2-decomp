@@ -172,3 +172,21 @@ void func_00473F58(s32 arg0)
 {
     func_001591B8(*(s32 *)((arg0 * 4) + (u8 *)&data_0082E9D0));
 }
+
+extern s32 data_00628F8C;
+extern s32 * data_0082D8A8;
+void func_00466AF0(s32);
+void func_00466E10();
+void func_004718C0();
+
+/* Synthesized from m2c (0x00472670) */
+void func_00472670(void)
+{
+    func_004718C0();
+    if ((data_00628F8C == 7) || (data_00628F8C == 5))
+    {
+        *data_0082D8A8 |= 8;
+        func_00466E10();
+        func_00466AF0(0);
+    }
+}

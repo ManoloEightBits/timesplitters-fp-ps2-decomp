@@ -63,3 +63,82 @@ void func_00199728(void)
     func_0018B668(0x80, 0, func_0019D0B0);
     func_0018B668(0x80, 1, func_00199970);
 }
+
+/* Synthesized from m2c (0x00198160) */
+typedef struct UnkObj198160
+{
+    char pad00[0xAC];
+    f32 mFieldAC; /* 0xAC */
+    char padB0[0x168];
+    f32 mField218; /* 0x218 */
+} UnkObj198160;
+
+s32 func_00198160(UnkObj198160 *arg0)
+{
+    f32 temp_f1;
+    s32 var_v0;
+
+    temp_f1 = arg0->mFieldAC;
+    if (!(arg0->mField218 <= temp_f1) || (var_v0 = 1, !(temp_f1 < (arg0->mField218 + 0.05f))))
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+void func_0018C060(void *, s32, s32);
+void func_0018F328(void *);
+void func_001B3F60();
+
+/* Synthesized from m2c (0x00198380) */
+typedef struct UnkObj198380
+{
+    char pad00[0x68];
+    f32 mField68; /* 0x68 */
+    char pad6C[0x4];
+    f32 mField70; /* 0x70 */
+    char pad74[0x44];
+    f32 mFieldB8; /* 0xB8 */
+    char padBC[0x4];
+    f32 mFieldC0; /* 0xC0 */
+    char padC4[0x100];
+    f32 mField1C4; /* 0x1C4 */
+    char pad1C8[0x50];
+    f32 mField218; /* 0x218 */
+} UnkObj198380;
+
+void func_00198380(UnkObj198380 *arg0)
+{
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 temp_f6;
+    f32 temp_f7;
+
+    temp_f7 = arg0->mField68;
+    temp_f2 = arg0->mField1C4;
+    temp_f1 = arg0->mField218;
+    if (temp_f1 < (temp_f7 - temp_f2))
+    {
+        temp_f6 = arg0->mFieldB8;
+        temp_f0 = data_00669388 * 5.0f;
+        arg0->mField68 = (f32) (temp_f7 - (temp_f6 * data_00669388));
+        arg0->mField70 = (f32) (arg0->mField70 + temp_f0);
+        arg0->mFieldC0 = (f32) (arg0->mFieldC0 + temp_f0);
+        arg0->mFieldB8 = (f32) (temp_f6 + (data_00669388 * (0.5f / (f32) data_0066EBA8)));
+    }
+    else
+    {
+        arg0->mField68 = (f32) (temp_f1 + temp_f2 + 0.1f);
+        func_001B3F60();
+        func_0018C060(arg0, 3, 0);
+        func_0018F328(arg0);
+    }
+    return;
+}
+
+extern char data_007F7178;
+extern s32 data_007F719C;
+void func_005D7F08(s32, s32, s32);

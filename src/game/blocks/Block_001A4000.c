@@ -363,3 +363,25 @@ void func_001A7450(void)
         data_007FA7F4 = (s32) data_007FA7F4 / func_003071D8();
     }
 }
+
+/* Synthesized from m2c (0x001A7E50) */
+void func_001A7E50(s32 arg0)
+{
+    s32 *var_t1;
+    s32 var_t2;
+
+    if (data_007FA7F4 > 0)
+    {
+        var_t2 = data_007FA7F4;
+        var_t1 = &data_0064DCA0;
+        do
+        {
+            if (*var_t1 == arg0)
+            {
+                *var_t1 = 0;
+            }
+            var_t2 -= 1;
+            var_t1 = (s32 *)((u8 *)var_t1 + 4);
+        } while (var_t2 != 0);
+    }
+}

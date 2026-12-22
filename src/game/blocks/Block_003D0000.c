@@ -78,3 +78,19 @@ s32 func_003D1AB0(UnkObj3D1AB0 *arg0, s32 arg1)
     }
     return var_v0;
 }
+
+void func_003D3EF0(s32);
+
+/* Synthesized from m2c (0x003D3F30) */
+void func_003D3F30(s32 arg0)
+{
+    func_003D3EF0((arg0 == 1) ? 2 : 1);
+}
+
+s32 *func_003D04E8();
+
+/* Synthesized from m2c (0x003D04B8) */
+s32 func_003D04B8(void)
+{
+    return *func_003D04E8();
+}

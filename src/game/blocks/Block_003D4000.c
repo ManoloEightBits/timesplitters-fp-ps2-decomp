@@ -157,3 +157,64 @@ void func_003D68E8(void)
     } while (var_t2 >= 0);
     data_006B0940 = func_001079D8(0x190, 1);
 }
+
+void func_003D4048(s32);
+
+/* Synthesized from m2c (0x003D40B8) */
+void func_003D40B8(s32 arg0)
+{
+    func_003D4048((arg0 == 1) ? 2 : 1);
+}
+
+void func_003D40F0(s32);
+
+/* Synthesized from m2c (0x003D4128) */
+void func_003D4128(s32 arg0)
+{
+    func_003D40F0((arg0 == 1) ? 2 : 1);
+}
+
+/* Synthesized from m2c (0x003D4190) */
+void func_003D4190(s32 arg0)
+{
+    func_003D4160((arg0 == 1) ? 2 : 1);
+}
+
+void func_003D41C8(s32);
+
+/* Synthesized from m2c (0x003D4270) */
+void func_003D4270(s32 arg0)
+{
+    func_003D41C8((arg0 == 1) ? 2 : 1);
+}
+
+extern void * data_0066B914;
+
+/* Synthesized from m2c (0x003D6948) */
+typedef struct UnkObj3D6948_data_0066B914
+{
+    char pad00[0x3C];
+    s32 mField3C; /* 0x3C */
+    s32 mField40; /* 0x40 */
+} UnkObj3D6948_data_0066B914;
+
+void func_003D6948(void)
+{
+    s16 *var_t3;
+    s32 var_t2;
+
+    if (data_0066B914 != ((void *)0))
+    {
+        var_t2 = ((UnkObj3D6948_data_0066B914 *)data_0066B914)->mField40;
+        if (var_t2 > 0)
+        {
+            var_t3 = ((UnkObj3D6948_data_0066B914 *)data_0066B914)->mField3C + 0x3E;
+            do
+            {
+                *var_t3 = 0;
+                var_t2 -= 1;
+                var_t3 = (s16 *)((u8 *)var_t3 + 0x48);
+            } while (var_t2 != 0);
+        }
+    }
+}

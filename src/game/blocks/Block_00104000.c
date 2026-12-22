@@ -146,3 +146,41 @@ s32 func_00107FD8()
 {
     return 0x131800;
 }
+
+/* Synthesized from m2c (0x00104558) */
+void func_00104558(void)
+{
+    func_00104758();
+    func_001048B0();
+}
+
+s32 func_001057A8(s32);
+s32 func_001056D8();
+
+/* Synthesized from m2c (0x00105AD0) */
+s32 func_00105AD0(void)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_001056D8();
+    if (temp_v0 != 0)
+    {
+        return func_001057A8(temp_v0 + 2);
+    }
+    return -1;
+}
+
+extern s32 data_00614DD0;
+s32 func_00108190();
+
+/* Synthesized from m2c (0x00107960) */
+void func_00107960(void)
+{
+    data_00614DD0 = func_00108190();
+}
+
+/* Synthesized from m2c (0x00107998) */
+s32 func_00107998(void)
+{
+    return data_00614DD0 != func_00108190();
+}

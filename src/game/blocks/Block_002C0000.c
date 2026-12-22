@@ -373,3 +373,96 @@ s32 func_002C0388(s32 arg0, f32 fparg0)
 {
     return (s32) ((f32) *(u16 *)((((UnkObj2C0388_elem *)(u8 *)(((arg0 * 0x14) + data_0061772C)))->mField04 * 2) + (u8 *)&data_00617730) * fparg0);
 }
+
+void func_002C3E60();
+
+/* Synthesized from m2c (0x002C2A58) */
+void func_002C2A58(s32 arg0)
+{
+    s32 var_a0;
+
+    var_a0 = arg0;
+    if (var_a0 == 0)
+    {
+        func_002C3E60();
+        var_a0 = 1;
+    }
+    func_002C3E60(var_a0);
+}
+
+void func_002C3DD8(s32, s32);
+
+/* Synthesized from m2c (0x002C2C50) */
+typedef struct UnkObj2C2C50_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj2C2C50_elem;
+
+void func_002C2C50(void)
+{
+    func_002C3DD8(((UnkObj2C2C50_elem *)(u8 *)(&data_00816F90))->mField00, 0);
+    func_002C3DD8(((UnkObj2C2C50_elem *)(u8 *)(&data_00816F90))->mField04, 0);
+    func_002C4F78(0);
+    return;
+}
+
+extern s32 data_0066F920;
+void func_002C4ED0(s32, s32, s32);
+
+/* Synthesized from m2c (0x002C2CA8) */
+typedef struct UnkObj2C2CA8_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj2C2CA8_elem;
+
+void func_002C2CA8(void)
+{
+    if (data_0066F920 != 0)
+    {
+        func_002C4ED0(((UnkObj2C2CA8_elem *)(u8 *)(&data_00816F90))->mField00, ((UnkObj2C2CA8_elem *)(u8 *)(&data_00816F90))->mField04, data_0066F920);
+        func_002C4F78(0);
+    }
+    return;
+}
+
+s32 func_002C3700(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_002C5BD8(s32);
+void func_002C5C38(s32);
+
+/* Synthesized from m2c (0x002C39E8) */
+s32 func_002C39E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    s32 temp_s0;
+    s32 var_v0;
+
+    func_002C6A08();
+    if ((arg0 != 0x7E) && (arg0 != 0x7B) && (arg0 != 0x7D) && (arg0 != 0x7F))
+    {
+        func_002C6A98();
+        var_v0 = -2;
+    }
+    else
+    {
+        if (arg3 != 0)
+        {
+            if (arg0 == 0x7E)
+            {
+                func_002C5BD8(arg3);
+            }
+            else if (arg0 == 0x7F)
+            {
+                func_002C4510(arg3);
+            }
+            else if (arg0 == 0x7D)
+            {
+                func_002C5C38(arg3);
+            }
+        }
+        temp_s0 = func_002C3700(arg2, arg1, 0, 0, 0, 0, arg0, 0, 0);
+        func_002C6A98();
+        var_v0 = temp_s0;
+    }
+    return var_v0;
+}

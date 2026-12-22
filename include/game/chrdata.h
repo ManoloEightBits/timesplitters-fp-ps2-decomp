@@ -2,6 +2,7 @@
 #define TSFP_GAME_CHRDATA_H
 
 #include "common/types.h"
+#include "game/gun.h"
 
 struct prop_s;
 
@@ -31,9 +32,9 @@ typedef struct chrdata_s
     u8 pad98[0x04];
     s32 mField9C;               /* 0x009C: another (func_002E7A88) */
     s32 mFieldA0;               /* 0x00A0: another (func_002F1498) */
-    u8 padA4[0x16C];
-    s32 mField210;              /* 0x0210: a weapon type (func_002E9FD0) */
-    u8 pad214[0x344];
+    u8 padA4[0x13C];
+    chrgun_s mField1E0;         /* 0x01E0: the weapon in use; code passes its address as a chrgun_s */
+    u8 pad2F0[0x268];
     u8 gunsheld[0x46];          /* 0x0558: indexed as data_006834A8 */
     u8 pad59E[0x8C];
     u16 ammo[1];                /* 0x062A: indexed by ammo type */
@@ -51,12 +52,13 @@ typedef struct chrdata_s
     s32 mFieldC78;              /* 0x0C78: flags */
 } chrdata_s;
 
+STATIC_ASSERT(sizeof(chrgun_s) == 0x110, chrgun_size);
 STATIC_ASSERT(sizeof(u16) == 2, chrdata_u16_size);
 STATIC_ASSERT(((u32)&(((chrdata_s *)0)->id)) == 0x08, chrdata_id_off);
 STATIC_ASSERT(((u32)&(((chrdata_s *)0)->armour)) == 0x78, chrdata_armour_off);
 STATIC_ASSERT(((u32)&(((chrdata_s *)0)->maxArmour)) == 0x7C, chrdata_maxArmour_off);
 STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mField94)) == 0x94, chrdata_94_off);
-STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mField210)) == 0x210, chrdata_210_off);
+STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mField1E0)) == 0x1E0, chrdata_1E0_off);
 STATIC_ASSERT(((u32)&(((chrdata_s *)0)->ammo)) == 0x62A, chrdata_ammo_off);
 STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mField684)) == 0x684, chrdata_684_off);
 STATIC_ASSERT(((u32)&(((chrdata_s *)0)->curstate)) == 0x20, chrdata_curstate_off);

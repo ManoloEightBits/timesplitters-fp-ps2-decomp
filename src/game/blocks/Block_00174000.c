@@ -237,3 +237,72 @@ void func_001777E0(UnkObj1777E0 *arg0, s32 arg1)
         func_0018C060(temp_t2, 2, 0);
     }
 }
+
+extern s32 data_00627BFC;
+s32 func_00135A68(void *, s32);
+void func_002CE0A0(s32, s32 *, s32 *);
+s32 func_002CF2D8(s32);
+void func_005D9A18(void *, const char *, s32, const char *);
+
+/* Synthesized from m2c (0x00175018) */
+void func_00175018(s32 arg0, s32 arg1)
+{
+    char sp[0x100];
+    s32 *temp_s1;
+    s32 temp_v0;
+    s32 temp_v0_2;
+
+    temp_s1 = (arg0 * 0x10) + arg1;
+    func_005D9A18(sp, "textures/%06x%s", *temp_s1, ".raw");
+    temp_v0 = func_00135A68(sp, data_00627BFC);
+    temp_v0_2 = func_002CF2D8(temp_v0);
+    if (temp_v0_2 > 0)
+    {
+        *temp_s1 = temp_v0_2;
+    }
+    else
+    {
+        func_002CE0A0(temp_v0, temp_s1, temp_s1);
+    }
+}
+
+s32 func_00138890();
+
+/* Synthesized from m2c (0x001753A0) */
+void func_001753A0(s32 arg0)
+{
+    char sp[0xd0];
+    func_005D9A18(sp, "assets/ts/models/%s/ps2/output/%s.raw", arg0, func_00138890());
+    func_00135A68(sp, data_00627BFC);
+}
+
+void func_002759A8(f32, f32, f32);
+void func_00580750();
+
+/* Synthesized from m2c (0x00175950) */
+typedef struct UnkObj175950_arg1
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x1C];
+    f32 mField2C; /* 0x2C */
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+} UnkObj175950_arg1;
+
+s32 func_00175950(s32 arg0, UnkObj175950_arg1 *arg1)
+{
+    s32 var_v0;
+
+    if (arg1->mField0C & 0x10)
+    {
+        func_002759A8(arg1->mField2C, arg1->mField30, arg1->mField34);
+        var_v0 = 1;
+    }
+    else
+    {
+        func_00580750();
+        var_v0 = 0;
+    }
+    return var_v0;
+}

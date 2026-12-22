@@ -161,3 +161,27 @@ void func_0025FFC0(s32 arg0, UnkObj25FFC0_arg1 *arg1)
     ((UnkObj25FFC0_temp_s1 *)temp_s1)->mField00 = (f32) (func_005CB530(arg1->mField00, arg1->mField08) - ((players[arg0].dirx * 3.1415927f) / 1.8e+02f));
 }
 
+extern char data_00662908;
+void func_004E0528();
+
+/* Synthesized from m2c (0x0025DF10) */
+typedef struct UnkObj25DF10_currentplayer
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj25DF10_currentplayer;
+
+void func_0025DF10(void)
+{
+    s32 temp_t3;
+
+    if (currentplayer != ((void *)0))
+    {
+        temp_t3 = ((UnkObj25DF10_currentplayer *)currentplayer)->mField04;
+        if ((temp_t3 >= 0) && (*(s32 *)((temp_t3 * 0x177C) + (u8 *)&data_00662908) == 0x11))
+        {
+            func_004E0528();
+        }
+    }
+    return;
+}

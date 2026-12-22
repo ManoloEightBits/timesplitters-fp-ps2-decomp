@@ -67,3 +67,36 @@ void func_001E7BC8(s32 arg0)
 {
     func_001141B0(0xDAF, arg0, 4e+01f, data_0061E60C);
 }
+
+void func_00111CB0(s32);
+void func_001E42F8(void *, void *);
+void func_004FA110(void *, s32);
+
+/* Synthesized from m2c (0x001E4278) */
+typedef struct UnkObj1E4278
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x1B0];
+    s32 mField1B4; /* 0x1B4 */
+} UnkObj1E4278;
+
+void func_001E4278(UnkObj1E4278 *arg0, s32 arg1)
+{
+    s32 temp_t3;
+
+    if (arg0->mField00 == 0x13)
+    {
+        temp_t3 = arg0->mField1B4;
+        if (temp_t3 >= 0)
+        {
+            func_00111CB0(temp_t3);
+            arg0->mField1B4 = -1;
+        }
+    }
+    if (arg1 != 0)
+    {
+        func_004FA110(arg0, arg1);
+    }
+    func_001E42F8(arg0, ((u8 *)arg0) + 0x20);
+    return;
+}

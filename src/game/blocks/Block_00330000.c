@@ -110,3 +110,95 @@ void func_00333988(void)
         }
     }
 }
+
+extern s32 data_0064A188;
+void *func_003DBD88();
+
+/* Synthesized from m2c (0x00332D10) */
+typedef struct UnkObj332D10_temp_s0
+{
+    char pad00[0x684];
+    s32 mField684; /* 0x684 */
+} UnkObj332D10_temp_s0;
+
+void func_00332D10(void)
+{
+    s32 temp_t0;
+    s32 var_v0;
+    void *temp_s0;
+
+    temp_s0 = func_003DBD88();
+    temp_t0 = func_00286218(0x4F494C58);
+    var_v0 = -1;
+    if (temp_s0 != ((void *)0))
+    {
+        var_v0 = *(s32 *)((((UnkObj332D10_temp_s0 *)temp_s0)->mField684 << 5) + data_0064A188);
+    }
+    if ((var_v0 == 0x404) && (temp_t0 == 0))
+    {
+        func_00375BF8(0x1B, 0);
+    }
+    return;
+}
+
+/* Synthesized from m2c (0x00332D98) */
+typedef struct UnkObj332D98_temp_s0
+{
+    char pad00[0x684];
+    s32 mField684; /* 0x684 */
+} UnkObj332D98_temp_s0;
+
+void func_00332D98(void)
+{
+    s32 temp_s1;
+    s32 temp_t0;
+    s32 var_v0;
+    void *temp_s0;
+
+    temp_s0 = func_003DBD88();
+    temp_s1 = func_00286218(0x46424E32);
+    temp_t0 = func_00286218(0x46424E4E);
+    var_v0 = -1;
+    if (temp_s0 != ((void *)0))
+    {
+        var_v0 = *(s32 *)((((UnkObj332D98_temp_s0 *)temp_s0)->mField684 << 5) + data_0064A188);
+    }
+    if (((u32) (var_v0 - 0x5CD) < 2U) && (temp_s1 == 0) && (temp_t0 == 0))
+    {
+        func_00375BF8(0x24, 0);
+    }
+    return;
+}
+
+extern s32 data_008285EC;
+void func_00375FC0(s32, f32);
+
+/* Synthesized from m2c (0x00332E40) */
+typedef struct UnkObj332E40_temp_v0
+{
+    char pad00[0x684];
+    s32 mField684; /* 0x684 */
+} UnkObj332E40_temp_v0;
+
+void func_00332E40(void)
+{
+    s32 var_t2;
+    void *temp_v0;
+
+    temp_v0 = func_003DBD88();
+    var_t2 = -1;
+    if (temp_v0 != ((void *)0))
+    {
+        var_t2 = *(s32 *)((((UnkObj332E40_temp_v0 *)temp_v0)->mField684 << 5) + data_0064A188);
+    }
+    if (var_t2 == 0x558)
+    {
+        if (data_008285EC == 0)
+        {
+            func_00375BF8(0x1F, 0);
+            return;
+        }
+        func_00375FC0(0x1F, 0.0f);
+    }
+    return;
+}

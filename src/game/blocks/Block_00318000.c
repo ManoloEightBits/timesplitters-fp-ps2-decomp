@@ -156,3 +156,142 @@ void func_003180F8(void)
         var_t3 = (s32 *)((u8 *)var_t3 + 4);
     } while (var_t2 >= 0);
 }
+
+void func_002E8248(void *, s32, s32);
+s32 func_00133DA8(void *, s32);
+void *func_00286218(s32);
+
+/* Synthesized from m2c (0x003184A0) */
+typedef struct UnkObj3184A0_temp_t2
+{
+    char pad00[0x94];
+    s32 mField94; /* 0x94 */
+    char pad98[0x4C0];
+    s8 mField558; /* 0x558 */
+} UnkObj3184A0_temp_t2;
+typedef struct UnkObj3184A0_temp_t2_2
+{
+    char pad00[0x94];
+    s32 mField94; /* 0x94 */
+    char pad98[0x4C0];
+    s8 mField558; /* 0x558 */
+} UnkObj3184A0_temp_t2_2;
+typedef struct UnkObj3184A0_temp_t2_3
+{
+    char pad00[0x94];
+    s32 mField94; /* 0x94 */
+    char pad98[0x4C0];
+    s8 mField558; /* 0x558 */
+} UnkObj3184A0_temp_t2_3;
+typedef struct UnkObj3184A0_temp_t3
+{
+    char pad00[0x94];
+    s32 mField94; /* 0x94 */
+    char pad98[0x4FE];
+    s8 mField596; /* 0x596 */
+} UnkObj3184A0_temp_t3;
+typedef struct UnkObj3184A0_temp_t3_2
+{
+    char pad00[0x94];
+    s32 mField94; /* 0x94 */
+    char pad98[0x4F5];
+    s8 mField58D; /* 0x58D */
+} UnkObj3184A0_temp_t3_2;
+typedef struct UnkObj3184A0_temp_t3_3
+{
+    char pad00[0x94];
+    s32 mField94; /* 0x94 */
+    char pad98[0x4F5];
+    s8 mField58D; /* 0x58D */
+} UnkObj3184A0_temp_t3_3;
+typedef struct UnkObj3184A0_temp_v0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj3184A0_temp_v0;
+
+void func_003184A0(void)
+{
+    s32 *temp_s1;
+    void *temp_t2;
+    void *temp_t2_2;
+    void *temp_t2_3;
+    void *temp_t3;
+    void *temp_t3_2;
+    void *temp_t3_3;
+    void *temp_v0;
+
+    temp_v0 = func_00286218(0x4A425448);
+    if ((temp_v0 != ((void *)0)) && (temp_s1 = func_0012F7A8(temp_v0), (func_00133DA8(temp_v0, 1) != 0)))
+    {
+        if (*temp_s1 == 0x17F)
+        {
+            temp_t2 = ((UnkObj3184A0_temp_v0 *)temp_v0)->mField7C;
+            ((UnkObj3184A0_temp_t2 *)temp_t2)->mField94 = 0x3E;
+            ((UnkObj3184A0_temp_t2 *)temp_t2)->mField558 = 0;
+        }
+        if (*temp_s1 == 0x187)
+        {
+            temp_t3 = ((UnkObj3184A0_temp_v0 *)temp_v0)->mField7C;
+            ((UnkObj3184A0_temp_t3 *)temp_t3)->mField596 = 0;
+            ((UnkObj3184A0_temp_t3 *)temp_t3)->mField94 = 0;
+        }
+        if (*temp_s1 == 0x13F)
+        {
+            temp_t2_2 = ((UnkObj3184A0_temp_v0 *)temp_v0)->mField7C;
+            ((UnkObj3184A0_temp_t2_2 *)temp_t2_2)->mField94 = 0x35;
+            ((UnkObj3184A0_temp_t2_2 *)temp_t2_2)->mField558 = 0;
+            func_002E8248(temp_t2_2, 9, 0x3E8);
+        }
+        if (*temp_s1 == 0x140)
+        {
+            temp_t3_2 = ((UnkObj3184A0_temp_v0 *)temp_v0)->mField7C;
+            ((UnkObj3184A0_temp_t3_2 *)temp_t3_2)->mField58D = 0;
+            ((UnkObj3184A0_temp_t3_2 *)temp_t3_2)->mField94 = 0;
+        }
+        if (*temp_s1 == 0x191)
+        {
+            temp_t3_3 = ((UnkObj3184A0_temp_v0 *)temp_v0)->mField7C;
+            ((UnkObj3184A0_temp_t3_3 *)temp_t3_3)->mField58D = 0;
+            ((UnkObj3184A0_temp_t3_3 *)temp_t3_3)->mField94 = 0;
+        }
+        if (*temp_s1 == 0x190)
+        {
+            temp_t2_3 = ((UnkObj3184A0_temp_v0 *)temp_v0)->mField7C;
+            ((UnkObj3184A0_temp_t2_3 *)temp_t2_3)->mField94 = 0x35;
+            ((UnkObj3184A0_temp_t2_3 *)temp_t2_3)->mField558 = 0;
+            func_002E8248(temp_t2_3, 9, 0x3E8);
+        }
+    }
+}
+
+extern void * data_00827B90;
+void func_004DCDD8(s32, f32);
+
+/* Synthesized from m2c (0x00319838) */
+typedef struct UnkObj319838_data_00827B90
+{
+    char pad00[0x4FC];
+    s32 mField4FC; /* 0x4FC */
+} UnkObj319838_data_00827B90;
+
+void func_00319838(void)
+{
+    func_004DCDD8(((UnkObj319838_data_00827B90 *)data_00827B90)->mField4FC, 0.5f);
+    return;
+}
+
+void func_004DCE78(s32, f32);
+
+/* Synthesized from m2c (0x00319878) */
+typedef struct UnkObj319878_data_00827B90
+{
+    char pad00[0x4FC];
+    s32 mField4FC; /* 0x4FC */
+} UnkObj319878_data_00827B90;
+
+void func_00319878(void)
+{
+    func_004DCE78(((UnkObj319878_data_00827B90 *)data_00827B90)->mField4FC, 0.5f);
+    return;
+}

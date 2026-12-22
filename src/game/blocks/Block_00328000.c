@@ -218,3 +218,64 @@ void func_0032A4F8(UnkObj32A4F8 *arg0)
     func_001C5EA8(func_001BF4C8(0x4E4D5657), 1e+01f);
     func_001146C8(0x3B6, 0, 1, 0.0f, 1.0f, 1.0f);
 }
+
+extern void * currentplayer;
+void func_001CCB98(s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00328008) */
+typedef struct UnkObj328008_currentplayer
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj328008_currentplayer;
+typedef struct UnkObj328008_temp_s0
+{
+    char pad00[0x150];
+    s32 mField150; /* 0x150 */
+} UnkObj328008_temp_s0;
+
+void func_00328008(void)
+{
+    void *temp_s0;
+
+    temp_s0 = ((UnkObj328008_currentplayer *)currentplayer)->mField14;
+    func_001CCB98(((UnkObj328008_temp_s0 *)temp_s0)->mField150, func_001BF4C8(0x4352434D), 0, 4, 0xB, 0);
+    return;
+}
+
+s32 func_001ACB50(s32);
+void func_001AD410(s32, s32);
+
+/* Synthesized from m2c (0x00328068) */
+typedef struct UnkObj328068
+{
+    char pad00[0x44];
+    s32 mField44; /* 0x44 */
+} UnkObj328068;
+
+void func_00328068(UnkObj328068 *arg0)
+{
+    func_001AD410(func_001ACB50(0x50455231), arg0->mField44);
+    return;
+}
+
+/* Synthesized from m2c (0x003282D0) */
+typedef struct UnkObj3282D0_currentplayer
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj3282D0_currentplayer;
+typedef struct UnkObj3282D0_temp_s0
+{
+    char pad00[0x150];
+    s32 mField150; /* 0x150 */
+} UnkObj3282D0_temp_s0;
+
+void func_003282D0(void)
+{
+    void *temp_s0;
+
+    temp_s0 = ((UnkObj3282D0_currentplayer *)currentplayer)->mField14;
+    func_001CCB98(((UnkObj3282D0_temp_s0 *)temp_s0)->mField150, func_001BF4C8(0x42525343), 0, 4, 0xB, 0);
+    return;
+}

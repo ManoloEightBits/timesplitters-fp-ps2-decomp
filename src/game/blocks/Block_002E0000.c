@@ -207,3 +207,11 @@ void func_002E2B90(UnkObj2E2B90 *arg0, u32 arg1)
     arg0->mField38 = (s32) (arg0->mField38 + var_a1);
     arg0->mField40 = (s32) (arg0->mField40 + var_a1);
 }
+
+s32 func_005C8000();
+
+/* Synthesized from m2c (0x002E2848) */
+void func_002E2848(void)
+{
+    func_002E27D0(func_005C8000());
+}

@@ -208,3 +208,69 @@ void func_0048B428(void)
     temp_t3 = ((UnkObj48B428_data_006C3E60 *)data_006C3E60)->mField264;
     ((UnkObj48B428_data_006C3E60 *)data_006C3E60)->mField268 = (s32) ((temp_t3 >= -1) ? (temp_t3 - 1) : -2);
 }
+
+/* Synthesized from m2c (0x00489180) */
+typedef struct UnkObj489180_var_a6
+{
+    char pad00[0x3C];
+    void *mField3C; /* 0x3C */
+    void *mField40; /* 0x40 */
+} UnkObj489180_var_a6;
+typedef struct UnkObj489180_var_t2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x10];
+    void *mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj489180_var_t2;
+
+s32 func_00489180(s32 arg0, s32 arg1)
+{
+    s32 temp_t1;
+    s32 temp_t1_2;
+    s32 var_a7;
+    s32 var_v0;
+    void *var_a6;
+    void *var_t2;
+
+    var_a7 = arg0;
+    var_a6 = data_006C42C4;
+    var_v0 = 0;
+    if (arg0 != -1)
+    {
+        if (var_a6 != ((void *)0))
+        {
+            do
+            {
+                var_t2 = ((UnkObj489180_var_a6 *)var_a6)->mField3C;
+                if (var_t2 != ((void *)0))
+                {
+                    do
+                    {
+                        switch (arg1)               /* irregular */
+                        {
+                        case 3:
+                            temp_t1 = ((UnkObj489180_var_t2 *)var_t2)->mField18;
+                            if (((u32) (((UnkObj489180_var_t2 *)var_t2)->mField00 - 5) < 2U) && (temp_t1 != -1))
+                            {
+                                var_a7 = (var_a7 >= temp_t1) ? temp_t1 : var_a7;
+                            }
+                            break;
+                        case 7:
+                            temp_t1_2 = ((UnkObj489180_var_t2 *)var_t2)->mField18;
+                            if ((u32) (((UnkObj489180_var_t2 *)var_t2)->mField00 - 7) < 2U)
+                            {
+                                var_a7 = (var_a7 >= temp_t1_2) ? temp_t1_2 : var_a7;
+                            }
+                            break;
+                        }
+                        var_t2 = ((UnkObj489180_var_t2 *)var_t2)->mField14;
+                    } while (var_t2 != ((void *)0));
+                }
+                var_a6 = ((UnkObj489180_var_a6 *)var_a6)->mField40;
+            } while (var_a6 != ((void *)0));
+        }
+        var_v0 = (var_a7 ^ arg0) == 0;
+    }
+    return var_v0;
+}

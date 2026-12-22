@@ -73,3 +73,19 @@ void func_003AE9A0(void)
 {
 
 }
+
+extern s32 data_006AB7D8;
+void func_003ADEC0();
+
+/* Synthesized from m2c (0x003ADE88) */
+typedef struct UnkObj3ADE88_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj3ADE88_elem;
+
+void func_003ADE88(s32 arg0, s32 arg1)
+{
+    func_003ADEC0(arg0, arg1, ((UnkObj3ADE88_elem *)(u8 *)(&data_006AB7D8))->mField00, ((UnkObj3ADE88_elem *)(u8 *)(&data_006AB7D8))->mField04);
+    return;
+}

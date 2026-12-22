@@ -80,3 +80,84 @@ void func_00287328(s32 arg0)
         *temp_t1 = temp_t2 + 1;
     }
 }
+
+/* Synthesized from m2c (0x00287628) */
+typedef struct UnkObj287628_temp_t2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x24];
+    s32 mField2C; /* 0x2C */
+} UnkObj287628_temp_t2;
+
+void func_00287628(s32 arg0)
+{
+    s32 var_t1;
+    void **var_t0;
+    void *temp_t2;
+
+    if (data_0066B924 > 0)
+    {
+        var_t1 = data_0066B924;
+        var_t0 = &data_0066BF80;
+        do
+        {
+            temp_t2 = *var_t0;
+            var_t0 = (void **)((u8 *)var_t0 + 4);
+            if ((temp_t2 != ((void *)0)) && (((UnkObj287628_temp_t2 *)temp_t2)->mField04 == arg0))
+            {
+                ((UnkObj287628_temp_t2 *)temp_t2)->mField04 = 0;
+                ((UnkObj287628_temp_t2 *)temp_t2)->mField2C = (s32) (((UnkObj287628_temp_t2 *)temp_t2)->mField2C & ~0x80);
+            }
+            var_t1 -= 1;
+        } while (var_t1 != 0);
+    }
+}
+
+extern void * players;
+extern s32 data_00653B00;
+extern s32 data_0066BA00;
+s32 func_00283C00(s32, s32, s32);
+
+/* Synthesized from m2c (0x00287698) */
+typedef struct UnkObj287698_players
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj287698_players;
+typedef struct UnkObj287698_temp_s0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x24];
+    s32 mField2C; /* 0x2C */
+} UnkObj287698_temp_s0;
+
+void func_00287698(s32 arg0)
+{
+    s32 temp_a0;
+    s32 var_s1;
+    s32 var_s2;
+    void *temp_s0;
+
+    var_s2 = data_00687674;
+    if (var_s2 < (data_0066BA00 + var_s2))
+    {
+        var_s1 = var_s2 * 0xEB0;
+        do
+        {
+            temp_s0 = data_00653B00 + var_s1;
+            var_s1 += 0xEB0;
+            if (temp_s0 != ((void *)0))
+            {
+                temp_a0 = ((UnkObj287698_temp_s0 *)temp_s0)->mField00;
+                if ((temp_a0 != 0) && (((UnkObj287698_temp_s0 *)temp_s0)->mField04 == arg0))
+                {
+                    ((UnkObj287698_temp_s0 *)temp_s0)->mField04 = func_00283C00(temp_a0, ((UnkObj287698_players *)players)->mField14, 0);
+                    ((UnkObj287698_temp_s0 *)temp_s0)->mField2C = (s32) (((UnkObj287698_temp_s0 *)temp_s0)->mField2C & ~0x80);
+                }
+            }
+            var_s2 += 1;
+        } while (var_s2 < (data_0066BA00 + data_00687674));
+    }
+}

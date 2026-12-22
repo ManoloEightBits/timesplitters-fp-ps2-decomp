@@ -267,3 +267,6 @@ s32 func_004EDCA0(u32 arg0)
     }
     return var_v0;
 }
+
+extern char data_008361D8;
+extern s32 data_008361E4;

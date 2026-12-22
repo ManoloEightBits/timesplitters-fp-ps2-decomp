@@ -144,3 +144,19 @@ s32 func_00527A00(s32 arg0)
 {
     return *(s32 *)((arg0 * 4) + (u8 *)&data_006EEC50);
 }
+
+extern s32 data_00838F90;
+
+/* Synthesized from m2c (0x00527E48) */
+void func_00527E48(void)
+{
+    s32 *var_t3;
+    s32 var_t2;
+
+    var_t3 = &data_00838F90;
+    for (var_t2 = 0; var_t2 < 0x4; var_t2++)
+    {
+        *var_t3 = -6;
+        var_t3 = (s32 *)((u8 *)var_t3 + 4);
+    }
+}

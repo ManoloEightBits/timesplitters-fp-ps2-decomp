@@ -791,3 +791,84 @@ void func_00549C28(UnkObj549C28 *arg0)
     func_00159588(1, func_00104B28(0x1A07), 0, 0);
     func_00152078();
 }
+
+void func_00534840(s32);
+void func_00539D70(s32);
+
+/* Synthesized from m2c (0x00549D90) */
+void func_00549D90(s32 arg0)
+{
+    func_00151C98(0x2000, func_00104B28(0x12A), func_00549D10, 0, 8e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_00534840(arg0);
+    func_00539D70(arg0);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00159588(0, func_00104B28(0x1A39), 0, 0);
+    func_00159588(1, func_00104B28(0x1A07), 0, 0);
+    func_00152078();
+}
+
+void func_0053A1B8(void *);
+
+/* Synthesized from m2c (0x00549EF0) */
+typedef struct UnkObj549EF0
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj549EF0;
+
+void func_00549EF0(UnkObj549EF0 *arg0)
+{
+    func_00151C98(0, func_00104B28(0x1A75), func_00549E78, func_00549E98, 8e+01f);
+    arg0->mField40 = (s32) (arg0->mField40 | 0x100);
+    func_0014DF50(0, 57.0f);
+    func_0053A1B8(arg0);
+    func_0014E008();
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00159588(0, func_00104B28(0x1A39), 0, 0);
+    func_00159588(1, func_00104B28(0x1A07), 0, 0);
+    func_00152078();
+}
+
+/* Synthesized from m2c (0x0054A610) */
+void func_0054A610(s32 arg0)
+{
+    func_00151C98(0x2000, func_00104B28(0x1B55), func_0054A568, 0, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_0014CDF8(arg0);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}
+
+/* Synthesized from m2c (0x0054B200) */
+void func_0054B200(s32 arg0)
+{
+    func_00151C98(0, func_00104B28(0x1B59), func_0054B158, 0, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_0014CDF8(arg0);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}
+
+void func_00532DE8(s32);
+
+/* Synthesized from m2c (0x0054B770) */
+void func_0054B770(s32 arg0)
+{
+    func_00151C98(0x2000, func_00104B28(0x1A04), func_0054B6C8, 0, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_00532DE8(arg0);
+    func_0014CDF8(arg0);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}

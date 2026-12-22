@@ -50,3 +50,35 @@ s32 func_004E59A0(s32 arg0)
     return ((UnkObj4E59A0_temp_s0 *)temp_s0)->mField44;
 }
 
+extern void * currentplayer;
+s32 func_00461DF8(s32);
+void func_004E6A58(s32);
+void func_004E8068();
+
+/* Synthesized from m2c (0x004E69D0) */
+typedef struct UnkObj4E69D0_currentplayer
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4E69D0_currentplayer;
+typedef struct UnkObj4E69D0_temp_t1
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+    s32 mField40; /* 0x40 */
+} UnkObj4E69D0_temp_t1;
+
+void func_004E69D0(void)
+{
+    s32 temp_a0;
+    void *temp_t1;
+
+    temp_a0 = ((UnkObj4E69D0_currentplayer *)currentplayer)->mField04;
+    temp_t1 = (temp_a0 * 0x68) + &data_006D6D28;
+    if ((((UnkObj4E69D0_temp_t1 *)temp_t1)->mField40 != 2) && !(((UnkObj4E69D0_temp_t1 *)temp_t1)->mField00 & 2) && (func_00461DF8(temp_a0) == 0))
+    {
+        func_004E6A58(0);
+        func_004E8068();
+    }
+    return;
+}

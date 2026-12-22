@@ -83,3 +83,24 @@ s32 func_002F1498()
     }
     return -1;
 }
+
+extern s32 data_00628EA0;
+s32 func_0010E7E8(s32);
+void func_002F0120(s32);
+
+/* Synthesized from m2c (0x002F02F0) */
+typedef struct UnkObj2F02F0_currentplayer
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4C];
+    s32 mField50; /* 0x50 */
+} UnkObj2F02F0_currentplayer;
+
+void func_002F02F0(s32 arg0)
+{
+    if (!(data_00628EA0 & 0x4000) && (func_0010E7E8(((UnkObj2F02F0_currentplayer *)currentplayer)->mField00) & ((UnkObj2F02F0_currentplayer *)currentplayer)->mField50))
+    {
+        func_002F0120(arg0);
+    }
+    return;
+}

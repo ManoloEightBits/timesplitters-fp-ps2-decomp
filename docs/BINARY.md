@@ -69,7 +69,7 @@ libraries' code does not (`docs/MATCHING.md`), so `find_pattern.py 'daddu \$fp, 
 | Range | Frame pointer | What |
 | :--- | :--- | :--- |
 | `.text` `0x00100000..0x005701C8` | yes: about 13,000 functions (13,004 setups and 13,461 `jr $ra` in all of `.text`) | the game. Four stretches of 12.6 to 16.7 KB have no setup: `0x001DB19C..0x001DF244`, `0x0038CC8C..0x00390F7C`, `0x003CA5F8..0x003CDAF8`, `0x003D6AE0..0x003D9D64` (large functions or other code, to look at) |
-| `.text` `0x005701C8..0x005E1388` | no, except one function at `0x005D164C` that needs a frame | libraries, to be mapped (Sony's SDK, the C/C++ runtime, the out-of-line code of Fesl and others). The first function extends its `short` parameters with `sll 16` |
+| `.text` `0x005701C8..0x005E1388` | no, except one function at `0x005D164C` that needs a frame | libraries (Sony's SDK in four stretches with an older compiler, `docs/MATCHING.md`; the C/C++ runtime, the out-of-line code of Fesl and others). The first function extends its `short` parameters with `sll 16` |
 | `.obInstGfx` `0x005E13C8..0x005E2D80` | yes: 9 of 9 | the game |
 | linkonce `0x005F8050..0x005FAC50` | yes: 63 | sections the game's TUs emitted: the listener classes, `FeslPacketSenderImpl`, `ClanAmIAnApprovedMember`, and 10 inline Fesl members (`Fesl::InternetAddress::~InternetAddress`, constructors and getters of the Messenger result classes) that a game TU instantiated first |
 | linkonce `0x005FAC50..0x0060CCE0` | no: 1,035 | the C++ runtime and Fesl |
@@ -144,6 +144,8 @@ own data at `+0x7C`, so a read through it does not prove a character. Names from
 - `team` (`+0x84`): drafts compare it between two characters, for equality.
 - `gunsheld` (`+0x558`, 0x46 bytes): `func_0034D910` stores 0x41 in `+0x94` and 1 in `+0x599`, which is `gunsheld[0x41]`; so
   `+0x94`, an index into `data_006834A8`, indexes this array too.
+- The weapon in use is a `chrgun_s` at `+0x1E0`: that address goes to functions that read `gunType` and the ammo
+  (`func_002EA2E0`, `func_002E59B8`), and `+0x210`, long known as a weapon type, is its `gunType` (`+0x30`).
 
 ## Anchors from community cheat codes
 

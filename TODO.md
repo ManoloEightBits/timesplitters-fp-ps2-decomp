@@ -21,10 +21,18 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    that do not match as m2c wrote them (`--status regs`, `--status diff`), over those that need no struct, and over
    1,121 functions the sweep had merged with the one before (a function can end in a branch back to its epilogue or in
    a tail call; `inspect_tu.parse_func_boundaries` now finds the next one when it opens a stack frame).
-   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 4,889 match,
+   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 5,423 match,
    SHA identical. Next:
-   - More causes from `near --status regs` and `near --status diff`: registers swapped in `lui`/`lw` pairs of the SDK
-     (`005B8D80`), empty functions with a bigger frame (`0022F950`), saved registers restored in another order (`00594F48`).
+   - The game was built with `-g`, and Sony's code lies in four stretches with the older compiler (`docs/MATCHING.md`; both
+     found on 2026-12-22). The next two steps, in this order (the owner's choice, 2026-12-22):
+     1. **Try again what was given up before `-g`:** everything under `NON_MATCHING`, starting with
+        `gameConvertRankToString` (`Block_0013C000.c`) and `func_003889E8` (`Block_00388000.c`), and then the functions
+        whose notes say "tried, does not match". Try an explicit `return;` first.
+     2. **Sweep the game again with `-g`:** `m2c_sweep.py run --region game --redo`, so that `results.tsv` says which drafts
+        are closest now; then `near` and `emit` over `regs`, `match` and `diff`.
+   - More causes from `near --status regs` and `near --status diff --max-diffs 6`.
+   - Doubtful spots of the compiler map: `func_0059AA70` matches only with the older compiler, alone among Fesl's
+     functions; the C library's string functions (`0x005D7BE0`, `0x005D9DB8`) look like the older one too.
    - What the converter still skips: `scan --status diff` lists the reasons (tables in `.rodata`, struct bases that are
      expressions, calls to named library functions).
    - By hand, with types: `func_002EF3E8` (11 of 34 words differ), `func_00148FA8` (27 of 44), `func_002EA060`,
@@ -33,7 +41,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      known. C1 was compiled with the game's flags and C2 with the library's, so no single file gives both, and the rule
      for spare copies does not apply (both have an address). It needs the inline constructor and the code that uses it.
    - `chrdata_s` (`docs/BINARY.md`): not named yet are the timers at +0xB38/+0xB3C, the pointer at +0xBF8 (its fields do not
-     fit TS2's `setupNPC_s`) and the weapons embedded before +0x210.
+     fit TS2's `setupNPC_s`) and whether the weapon at +0x1E0 is TS2's `gunright` or a single one.
    - Function starts: 37 old ones (from the split or an early `jr $ra`) have a branch that crosses them, such as
      `0x0015BB08`; and a function without a frame after a backward branch is not found (after `func_0055FC98` and
      `func_00561DA0`).
@@ -68,7 +76,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
 ## Snapshot (2026-12-21)
 
 - Repository skeleton, rules and docs in place; `check_repo.py` and the pre-commit hook.
-- **Compiler chosen, provisionally:** `ee-gcc3.2-030926`, `-O2 -G0 -fno-rtti -fno-exceptions` plus
+- **Compiler chosen, provisionally:** `ee-gcc3.2-030926`, `-O2 -g -G0 -fno-rtti -fno-exceptions` plus
   `-fno-omit-frame-pointer` in the game's code. It is the only build that matches all 11 probes in `tools/probes/`
   (040921 matches the 6 of the game but not the 5 of Fesl, and the game shows none of its 8-bit habits;
   `docs/MATCHING.md`).

@@ -180,3 +180,57 @@ s32 func_002BEFB8(s32 arg0)
 {
     return *(s32 *)((arg0 * 4) + (u8 *)&data_0066EE40);
 }
+
+extern s32 data_0066EB88;
+void func_002BCA58(s32);
+void func_005758E8(s32);
+void func_00577448();
+s32 func_0057BA08();
+s32 func_0057BA58(const char *);
+void func_005C6C88(s32);
+void func_005C7188(s32);
+void func_005C77C8(s32);
+
+/* Synthesized from m2c (0x002BCCA8) */
+void func_002BCCA8(void)
+{
+    do
+    {
+
+    } while (func_0057BA58("cdrom0:\\MODULES\\DNAS300.IMG;1") == 0);
+    do
+    {
+
+    } while (func_0057BA08() == 0);
+    func_005758E8(0);
+    func_005C6C88(0);
+    func_005C77C8((data_0066EB88 != 0) ? 2 : 1);
+    func_00577448();
+    func_005C7188(0);
+    func_002BCA58(1);
+}
+
+void *func_003960C0();
+
+/* Synthesized from m2c (0x002BC9B8) */
+typedef struct UnkObj2BC9B8_temp_v0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj2BC9B8_temp_v0;
+typedef struct UnkObj2BC9B8_elem
+{
+    char pad00[0x114];
+    s32 mField114; /* 0x114 */
+} UnkObj2BC9B8_elem;
+
+void func_002BC9B8(void)
+{
+    void *temp_v0;
+
+    temp_v0 = func_003960C0();
+    if (temp_v0 != ((void *)0))
+    {
+        ((UnkObj2BC9B8_elem *)(u8 *)(((UnkObj2BC9B8_temp_v0 *)temp_v0)->mField7C))->mField114 = 1;
+    }
+}

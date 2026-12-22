@@ -328,3 +328,24 @@ void func_00132560(void)
         data_0063CA10 = -1;
     }
 }
+
+void func_0012C4F8(void *, s32, s32);
+void func_005D9A18(void *, const char *, const char *, s32);
+
+/* Synthesized from m2c (0x001339A0) */
+s32 func_001339A0(s32 arg0, s32 arg1)
+{
+    char sp[0x200];
+    s32 temp_s0;
+
+    temp_s0 = arg1 + 5;
+    func_005D9A18(sp, "%s%s", "assets/ts/cutscenes/", arg0);
+    func_0012C4F8(sp, temp_s0, 0);
+    return temp_s0;
+}
+
+/* Synthesized from m2c (0x00130F10) */
+void func_00130F10(void)
+{
+    func_00130E78(func_0012F7A8());
+}

@@ -46,3 +46,11 @@ void func_005B2DE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     func_005B2D48(arg0, arg1, arg2, arg3, 0x22);
 }
+
+void func_005B26D8();
+
+/* Synthesized from m2c (0x005B2EE0) */
+void func_005B2EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    func_005B26D8(arg0, arg1, arg2, 9, arg3, 0x10);
+}

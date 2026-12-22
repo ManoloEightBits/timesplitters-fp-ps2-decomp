@@ -128,3 +128,40 @@ block_5:
     }
     return var_v0;
 }
+
+void func_00160E20(s32);
+
+/* Synthesized from m2c (0x002F9970) */
+typedef struct UnkObj2F9970_arg1
+{
+    char pad00[0xE8];
+    s32 mFieldE8; /* 0xE8 */
+} UnkObj2F9970_arg1;
+
+s32 func_002F9970(s32 arg0, UnkObj2F9970_arg1 *arg1, s32 arg2)
+{
+    s32 temp_a1;
+
+    switch (arg0)
+    {
+    case 0:
+        func_00111F70(0xCA6);
+        func_00160E20(0xCF);
+        break;
+    case 17:
+        temp_a1 = arg1->mFieldE8;
+        if (temp_a1 != 9)
+        {
+            if (temp_a1 == 0x15)
+            {
+                func_002F0F50(0xCBB, arg2, 1);
+            }
+        }
+        else
+        {
+            func_002F0FE0(0xCA6, arg2, 1, 0.45f);
+        }
+        break;
+    }
+    return 0;
+}

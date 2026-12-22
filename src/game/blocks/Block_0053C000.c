@@ -235,3 +235,12 @@ void func_0053E240(void)
     data_006F04F8 = 0;
     func_00503BE8();
 }
+
+void func_0014E8F0(s32, s32, s32, f32, s32, s32);
+s32 func_00563BF8();
+
+/* Synthesized from m2c (0x0053E4B0) */
+void func_0053E4B0(void)
+{
+    func_0014E8F0(func_00563BF8(), 0, 0xC04, 0.0f, 0, 0);
+}
