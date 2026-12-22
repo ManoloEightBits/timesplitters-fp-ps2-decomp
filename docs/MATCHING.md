@@ -282,6 +282,11 @@ five by itself, the rest is for `draft_lab.py try`.
   dropped; the converter's `result` rule gives `s32` to the callees that need it and leaves the others `void`. Which type they
   return is not known from this. It was found by compiling tiny functions that differ in one thing and by counting, over the
   whole game, which calls go with each order; both are quicker than trying forms on a real function.
+- **One call with a variable that the branches choose** (`v = 7; if (a == 0) { v = 9; } g(v);`) is a call in each branch when the
+  game has a real branch there: the compiler joins the equal ends itself. With one call and a variable it uses `movz`/`movn`.
+- **`((x ^ 8) != 0) ? a : b`** is `(x == 8) ? b : a` (`movn` against `movz`).
+- **A last argument `0` may be `0.0f`:** m2c gives an integer where a block had no prototype yet; `mtc1 $zero, $f12` before the call
+  tells. The converter takes the type from the other blocks (`known_float_zeros`).
 - **Writes that never mix with the ones after them** point to types that alias: the compiler keeps the order of two stores only
   when their types may name the same memory (`func_002D0960`, still open).
 - **Two result variables, one of them only a copy** (`var_v0 = 0;` in one branch, `var_v0 = var_s1;` in the other) are one variable

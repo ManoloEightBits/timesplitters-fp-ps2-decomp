@@ -302,6 +302,66 @@ def one_result(body):
     return closed(top, clean(drop(nodes, set(empty_labels(nodes)))))
 
 
+def calls_per_branch(body):
+    """A statement whose operands the branches before it choose, written in each branch: the compiler joins equal ends, and
+    m2c shows one statement with variables. Two forms where one of the values is set before the `if`."""
+    found = opened(body)
+    if not found:
+        return
+    top, nodes = found
+    simple = lambda n: isinstance(n, str) and re.fullmatch(r'(\w+) = ([^;]*);', n)
+
+    def last_sets(items):
+        """The assignments to locals at the end of a branch, and what is before them."""
+        k = len(items)
+        while k and simple(items[k - 1]):
+            k -= 1
+        return items[:k], {simple(n)[1]: simple(n)[2] for n in items[k:]}
+
+    def put(statement, values):
+        return re.sub(r'\b(' + '|'.join(values) + r')\b', lambda m: values[m[1]], statement)
+
+    for back, items in each_list(nodes):
+        for i, n in enumerate(items[:-1]):
+            after = items[i + 1]
+            if isinstance(n, str) or not n[0].startswith('if ') or not isinstance(after, str) or '(' not in after:
+                continue
+            rest = '\n'.join(x if isinstance(x, str) else show([x]) for x in items[i + 2:])
+            head, one = last_sets(n[1])
+            other_head, two = last_sets(n[2] or [])
+            begin = i
+            if not n[2]:
+                while begin and simple(items[begin - 1]) and simple(items[begin - 1])[1] in one:
+                    begin -= 1
+                    two.setdefault(*simple(items[begin]).groups())
+            names = [v for v in one if v in two and len(re.findall(rf'\b{v}\b', after)) == 1 and not re.search(rf'\b{v}\b', rest)]
+            if not names or set(one) - set(names) or (n[2] and set(two) - set(names)):
+                continue
+            yes, no = head + [put(after, one)], other_head + [put(after, {v: two[v] for v in names})]
+            c = condition(n[0])
+            for new in ([[f'if ({c})', yes, no]], [[f'if ({negate(c)})', no, yes]]):
+                text = closed(top, back(items[:begin] + new + items[i + 2:]))
+                for v in names:
+                    if len(re.findall(rf'\b{v}\b', text)) == 1:
+                        text = re.sub(rf'(?m)^    (?!return\b)[\w ]+?\**{v};\n', '', text)
+                yield text
+
+
+def byte_sums(body):
+    """`(i * 4) + p` with p a pointer to something wider than a byte: the offset m2c writes is in bytes."""
+    for p in re.findall(r'(?m)^    (?:s16|u16|s32|u32|s64|f32|void \*) ?\*(\w+);', body):
+        body = re.sub(rf'(\w+ (?:\*|<<) \w+\) \+ ){p}\b(?!\s*(?:->|\[))', rf'\1(u8 *){p}', body)
+    return body
+
+
+def compared(body):
+    """`(a ^ b) != 0` as `a != b`, and with the two values of a `?:` exchanged."""
+    pat = r'\(\(([^()?;]*(?:\([^()]*\)[^()?;]*)*) \^ (\w+)\) != 0\) \? ([^:;()]+) : ([^:;()]+)(?=[),;])'
+    if re.search(pat, body):
+        yield re.sub(pat, r'(\1 != \2) ? \3 : \4', body)
+        yield re.sub(pat, r'(\1 == \2) ? \4 : \3', body)
+
+
 def folded(body):
     """`V = X; f = V;` as `f = X;` for the locals whose every assignment is read just once, by the next statement."""
     for var in re.findall(r'(?m)^    (?!return\b)[\w ]+?\**(\w+);$', body):

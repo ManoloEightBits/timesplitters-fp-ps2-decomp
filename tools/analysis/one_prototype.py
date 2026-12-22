@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Give a function the same parameters in the prototype of every block.
+
+m2c guesses a prototype from the calls of one function, so blocks disagree: `(s32, s32, s32, f32, s32, s32)` in one and
+`(s32, s32, s32, s32, s32, f32)` in another are the same registers, since integers and floats are counted apart. A draft
+that calls the function the other way then does not compile in that block.
+
+  one_prototype.py "func_0014E8F0(s32, s32, s32, s32, s32, f32)" ...   rewrite the prototypes, and the calls to the new order
+  one_prototype.py --dry-run "..."                                    only say which files would change
+
+The result type stays as each block has it: `void` or not changes the code of the callers (docs/MATCHING.md). A block whose
+prototype has other counts of integers and floats is left alone and listed. Every changed file is checked with verify.py and
+put back if it stops matching.
+"""
+import argparse
+import re
+from concurrent.futures import ThreadPoolExecutor
+
+import synth_struct_batch as ssb
+import use_types
+import verify
+
+
+def reorder(text, name, want):
+    """(text with the prototype and the calls in the order of `want`, None), or (text, why not)."""
+    pat = re.compile(rf'(?m)^(\w[\w ]*?[ *]+{name}\()([^;{{)]*)(\);)')
+    found = pat.findall(text)
+    if not found:
+        return text, None
+    if re.search(rf'(?m)^\w[\w ]*?[ *]+{name}\([^;{{]*\)\n\{{', text):
+        return text, 'defined here'
+    orders = set()
+    for _a, params, _b in found:
+        have = ['f32' if re.sub(r'\s+\w+$', '', p) == 'f32' or p == 'f32' else 'int' for p in ssb._arguments(params)]
+        if sorted(have) != sorted('f32' if w == 'f32' else 'int' for w in want):
+            return text, f'({params})'
+        orders.add(tuple(have))
+    if len(orders) != 1:
+        return text, 'two orders in one file'
+    have = orders.pop()
+    ints, floats = [k for k, h in enumerate(have) if h != 'f32'], [k for k, h in enumerate(have) if h == 'f32']
+    order = [(floats if w == 'f32' else ints).pop(0) for w in want]
+    out = pat.sub(lambda m: m[1] + ', '.join(want) + m[3], text)
+    if order != sorted(order):
+        at = 0
+        while (call := re.compile(rf'(?<=[^\w]){name}\(').search(out, at)):
+            at = call.end()
+            if out[out.rfind('\n', 0, call.start()) + 1] != ' ':  # a prototype
+                continue
+            end = ssb._balanced_end(out, call.end() - 1)
+            args = ssb._arguments(out[call.end():end - 1])
+            if len(args) != len(want):
+                return text, 'a call with another number of arguments'
+            out = out[:call.end()] + ', '.join(args[k] for k in order) + out[end - 1:]
+    return out, None
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('prototypes', nargs='+', metavar='NAME(TYPES)')
+    ap.add_argument('--dry-run', action='store_true')
+    args = ap.parse_args()
+    for proto in args.prototypes:
+        name, params = re.fullmatch(r'(\w+)\((.*)\)', proto).groups()
+        want, before = ssb._arguments(params), {}
+        for path in sorted((verify.ROOT / 'src' / 'game').rglob('*.c')):
+            old = path.read_text()
+            new, why = reorder(old, name, want)
+            if why:
+                print(f'{path.name}: {name} left alone: {why}')
+            elif new != old:
+                before[path] = old
+                if not args.dry_run:
+                    path.write_text(new)
+        back = 0
+        if not args.dry_run:
+            with ThreadPoolExecutor(max_workers=verify.JOBS) as pool:
+                for path, problem in zip(before, pool.map(use_types.check, before)):
+                    if problem:
+                        path.write_text(before[path])
+                        back += 1
+                        print(f'{path.name}: put back\n{problem}')
+        print(f'{name}: {len(before) - back} files changed, {back} put back')
+
+
+if __name__ == '__main__':
+    main()

@@ -8,6 +8,7 @@ Usage:
 """
 import os
 import argparse
+import collections
 import functools
 import itertools
 import re
@@ -1653,6 +1654,43 @@ def closest_of(k, forms, name):
     return None
 
 
+@functools.lru_cache(maxsize=None)
+def float_signatures():
+    """{function: [parameter types]} for the functions some block declares or defines with a float, the most common form
+    of each: m2c shows a float argument that is zero as one more integer."""
+    seen = collections.defaultdict(collections.Counter)
+    for f in BLOCKS.glob('*.c'):
+        for name, params in re.findall(r'(?m)^[\w ]+?[ *]+(func_[0-9A-F]{8})\(([^;{)]+)\)(?:;|\n\{)', address_names(f.read_text())):
+            types = tuple('void *' if '*' in q else re.sub(r' \w+$', '', q) for q in _arguments(params))
+            if 'f32' in types:
+                seen[name][types] += 1
+    return {name: list(c.most_common(1)[0][0]) for name, c in seen.items()}
+
+
+def known_float_zeros(body, decls):
+    """Calls that pass a literal 0 where the callee is known to take a float, with 0.0f and that prototype."""
+    decls = list(decls)
+    for i, d in enumerate(decls):
+        m = re.match(r'(?:extern )?([\w ]+?[ *]+)(func_[0-9A-F]{8})\((.*)\);', d)
+        want = m and float_signatures().get(m[2])
+        have = _arguments(m[3]) if want else []
+        if not want or len(have) != len(want) or 'f32' in have:
+            continue
+        out, at = body, 0
+        while (call := re.compile(rf'\b{m[2]}\(').search(out, at)):
+            end = _balanced_end(out, call.end() - 1)
+            args = _arguments(out[call.end():end - 1]) if end > 0 else []
+            if len(args) != len(want) or any(w == 'f32' and a != '0' for a, w in zip(args, want)):
+                break
+            args = ['0.0f' if w == 'f32' else a for a, w in zip(args, want)]
+            out = out[:call.end()] + ', '.join(args) + out[end - 1:]
+            at = call.end()
+        else:
+            body = out
+            decls[i] = f"{m[1]}{m[2]}({', '.join(want)});"
+    return body, decls
+
+
 def dropped_results(body, decls, ctx):
     """{function: `name(parameters)`} of the calls written as statements to functions declared void: one that returns a
     value, which the caller drops, changes the order in which the compiler loads the arguments."""
@@ -1665,6 +1703,17 @@ def dropped_results(body, decls, ctx):
     return out
 
 
+def used_results(body, decls, ctx):
+    """The declarations with s32 as the result of the functions declared void whose value the draft uses."""
+    text = '\n'.join(decls) + '\n' + ctx
+    protos = {}
+    for f in sorted(set(re.findall(r'(?m)^.*[=(!]\s*(func_[0-9A-F]{8})\(', body))):
+        m = re.search(rf'(?m)^(?:extern )?void ({f}\([^;{{]*\));', text)
+        if m:
+            protos[f] = m[1]
+    return with_returns(decls, protos, set(protos)) if protos else decls
+
+
 def with_returns(decls, protos, chosen):
     """The declarations with s32 as the result of the chosen functions."""
     return [d for d in decls if not any(re.search(rf'\b{f}\(', d) for f in chosen)] + [f's32 {protos[f]};' for f in sorted(chosen)]
@@ -1675,6 +1724,7 @@ def search_from(k, body):
     addr, _sz, sdef, _body, decls, _ds = SEARCH['cands'][k]
     ctx = block_externs(addr)
     names = set(re.findall(rf'\b({SYM_NAME})\b', ctx)) | header_names(ctx)
+    decls = used_results(body, decls, ctx)
     done = set()
     RESULTS[:] = decls
 
@@ -1705,10 +1755,27 @@ def search_from(k, body):
             return 'known', v, dd
         if r and len(r['diffs']) <= words:
             best, body, decls, words = r, v, dd, len(r['diffs'])
+    v, dd = known_float_zeros(body, decls)
+    if v != body:
+        r = probe(v, dd)
+        if r is None:
+            return 'float0', v, dd
+        if r and len(r['diffs']) <= words:
+            best, body, decls, words = r, v, dd, len(r['diffs'])
     protos = dropped_results(body, decls, ctx) if best else {}
     if protos and len(protos) <= 24:
+        ended = next(explicit_returns(body), None) if re.search(r'\);\s*\}\s*$', body) else None
+        if ended:  # both change the last call; each alone may look worse
+            tries = [(probe(b, dd), b, dd) for b in (ended,) for dd in (decls, with_returns(decls, protos, set(protos)))]
+            r, v, dd = min(tries, key=lambda x: 0 if x[0] is None else len(x[0]['diffs']) if x[0] else 999)
+            if r is None and dd is decls:
+                return 'return', v, dd
+            if r is None or (r and len(r['diffs']) < words):
+                body = v
+                r = probe(body, decls)
+                best, words = r, len(r['diffs']) if r else 999
         # All of them, then one at a time from both ends; the ones that make no difference stay void.
-        chosen, base, now = set(), decls, best
+        chosen, base, now = set(), decls, best or {}
         r = probe(body, with_returns(base, protos, set(protos)))
         if r is None or (r and len(r['diffs']) < words):
             chosen, now = set(protos), r
@@ -1723,8 +1790,9 @@ def search_from(k, body):
             decls = with_returns(base, protos, chosen)
             if now is None:
                 return 'result', body, decls
-            best, words = now, len(now['diffs'])
-    for kind, make in (('width', lambda b: [typed_loads(b)]), ('u8', lambda b: [byte_pointers(b)]), ('step', lambda b: [element_steps(b)]),
+            best, words = now, len(now['diffs']) if now else 999
+    for kind, make in (('split', branch_forms.calls_per_branch), ('sums', lambda b: [branch_forms.byte_sums(b)]), ('compare', branch_forms.compared),
+                       ('width', lambda b: [typed_loads(b)]), ('u8', lambda b: [byte_pointers(b)]), ('step', lambda b: [element_steps(b)]),
                        ('buffer', lambda b: [buffer_size(b, best)] if best else []),
                        ('shared', lambda b: [shared_addresses(b)]), ('flag', lambda b: [flag_updates(b)]),
                        ('goto', copied_jumps), ('while', lambda b: [while_loops(b)])):

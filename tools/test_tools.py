@@ -10,6 +10,7 @@ import struct
 import subprocess
 import sys
 import unittest
+import unittest.mock
 from unittest import mock
 from pathlib import Path
 
@@ -35,6 +36,7 @@ import struct_fields  # noqa: E402
 import draft_lab  # noqa: E402
 import branch_forms  # noqa: E402
 import loop_forms  # noqa: E402
+import one_prototype  # noqa: E402
 import synth_struct_batch  # noqa: E402
 import ts2_match  # noqa: E402
 import use_types  # noqa: E402
@@ -752,6 +754,24 @@ class TestBranchForms(unittest.TestCase):
         other = text.replace('v = 0;', 'v = 5;')
         self.assertEqual(branch_forms.one_result(other), other)
 
+    def test_calls_per_branch(self):
+        text = 'void f(s32 a)\n{\n    s32 v;\n\n    v = 7;\n    if (a == 0)\n    {\n        v = 9;\n    }\n    g(v);\n}'
+        forms = [' '.join(f.split()) for f in branch_forms.calls_per_branch(text)]
+        self.assertIn('void f(s32 a) { if (a == 0) { g(9); } else { g(7); } }', forms)
+        self.assertEqual(len(forms), 2)
+        used_later = text.replace('g(v);', 'g(v);\n    h(v);')
+        self.assertEqual(list(branch_forms.calls_per_branch(used_later)), [])
+
+    def test_byte_sums(self):
+        text = 'void f(s32 a)\n{\n    s32 *p;\n\n    p = g();\n    h((a * 4) + p);\n}'
+        self.assertIn('h((a * 4) + (u8 *)p);', branch_forms.byte_sums(text))
+        text = text.replace('s32 *p', 'u8 *p')
+        self.assertEqual(branch_forms.byte_sums(text), text)
+
+    def test_compared(self):
+        self.assertEqual(list(branch_forms.compared('f(((g(x) ^ 8) != 0) ? 1 : 2);')),
+                         ['f((g(x) != 8) ? 1 : 2);', 'f((g(x) == 8) ? 2 : 1);'])
+
     def test_folded(self):
         text = 'void f(s32 a)\n{\n    s32 v;\n\n    v = a + 1;\n    data_00200000 = v;\n}'
         self.assertIn('data_00200000 = a + 1;', branch_forms.folded(text))
@@ -774,6 +794,27 @@ class TestDroppedResults(unittest.TestCase):
         out = synth_struct_batch.with_returns(['void func_00100010(s32);', 'extern s32 data_00200000;'],
                                               {'func_00100010': 'func_00100010(s32)'}, {'func_00100010'})
         self.assertEqual(out, ['extern s32 data_00200000;', 's32 func_00100010(s32);'])
+
+
+class TestOnePrototype(unittest.TestCase):
+    def test_reorder(self):
+        want = ['s32', 's32', 'f32']
+        text = 's32 f(s32, f32, void *);\n\nvoid g(void)\n{\n    f(1, 2.0f, h(3, 4));\n}\n'
+        self.assertEqual(one_prototype.reorder(text, 'f', want),
+                         ('s32 f(s32, s32, f32);\n\nvoid g(void)\n{\n    f(1, h(3, 4), 2.0f);\n}\n', None))
+        other = 'void f(s32, f32);\n'
+        self.assertEqual(one_prototype.reorder(other, 'f', want), (other, '(s32, f32)'))
+        defined = 'void f(s32 a, s32 b, f32 c)\n{\n}\nvoid f(s32, s32, f32);\n'
+        self.assertEqual(one_prototype.reorder(defined, 'f', want)[1], 'defined here')
+
+
+class TestKnownFloatZeros(unittest.TestCase):
+    def test_zero_where_the_callee_takes_a_float(self):
+        with unittest.mock.patch.object(synth_struct_batch, 'float_signatures', lambda: {'func_00100010': ['s32', 'f32']}):
+            body, decls = synth_struct_batch.known_float_zeros('    func_00100010(5, 0);', ['void func_00100010(s32, s32);'])
+            self.assertEqual((body, decls), ('    func_00100010(5, 0.0f);', ['void func_00100010(s32, f32);']))
+            same = ('    func_00100010(5, 3);', ['void func_00100010(s32, s32);'])
+            self.assertEqual(synth_struct_batch.known_float_zeros(*same), same)
 
 
 class TestJoinedAddresses(unittest.TestCase):
