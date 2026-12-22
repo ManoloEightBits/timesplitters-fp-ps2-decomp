@@ -368,12 +368,12 @@ void func_0018B5B0(s32 arg0, s32 arg1)
 }
 
 extern char data_007DDC00;
-s32 func_0018B628();
+s32 func_0018B628(s32 arg0);
 
 /* Synthesized from m2c (0x0018B6C8) */
 s32 func_0018B6C8(s32 arg0, s32 arg1)
 {
-    return *(s32 *)((((func_0018B628() * 6) + arg1) * 4) + (u8 *)&data_007DDC00) != 0;
+    return *(s32 *)((((func_0018B628(arg0) * 6) + arg1) * 4) + (u8 *)&data_007DDC00) != 0;
 }
 
 s32 func_00185F38();
@@ -456,7 +456,7 @@ f32 func_00188488(s32 arg0, s32 arg1)
 /* Synthesized from m2c (0x0018B668) */
 void func_0018B668(s32 arg0, s32 arg1, s32 arg2)
 {
-    *(s32 *)((((func_0018B628() * 6) + arg1) * 4) + (u8 *)&data_007DDC00) = arg2;
+    *(s32 *)((((func_0018B628(arg0) * 6) + arg1) * 4) + (u8 *)&data_007DDC00) = arg2;
 }
 
 /* Synthesized from m2c (0x0018B720) */
@@ -691,4 +691,31 @@ void func_0018B128(UnkObj18B128 *arg0, UnkObj18B128_arg1 *arg1)
     arg1->mField54 *= len;
     arg1->mField58 *= len;
     arg1->mField5C *= len;
+}
+
+/* Synthesized from m2c (0x0018B628) */
+s32 func_0018B628(s32 arg0)
+{
+    s32 var_a0;
+    s32 var_t2;
+    s32 var_v0;
+
+    var_a0 = arg0;
+    var_t2 = 0;
+    while (1)
+    {
+        if (var_a0 == 1)
+        {
+            var_v0 = var_t2;
+            break;
+        }
+        var_t2 += 1;
+        var_a0 = var_a0 >> 1;
+        if (var_t2 >= 0x20)
+        {
+            var_v0 = -1;
+            break;
+        }
+    }
+    return var_v0;
 }

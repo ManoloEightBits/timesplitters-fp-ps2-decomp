@@ -428,3 +428,40 @@ block_4:
         } while (var_s3 < ((UnkObj133248_var_t0 *)arg0->mField00)->mField20);
     }
 }
+
+extern char data_007A0598;
+
+/* Synthesized from m2c (0x00133F10) */
+typedef struct UnkObj133F10_temp_a1
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+} UnkObj133F10_temp_a1;
+
+s32 func_00133F10(s32 arg0, s32 arg1)
+{
+    s32 temp_t1;
+    s32 var_t2;
+    s32 var_v0;
+    void *temp_a1;
+
+    var_v0 = -1;
+    temp_a1 = (arg1 * 4) + &data_007A0598;
+    temp_t1 = ((UnkObj133F10_temp_a1 *)temp_a1)->mField0C;
+    var_t2 = 0;
+    if (temp_t1 > 0)
+    {
+        do
+        {
+            if (arg0 == *((s32 *)((u8 *)(((UnkObj133F10_temp_a1 *)temp_a1)->mField04) + var_t2 * 0x18)))
+            {
+                var_v0 = var_t2;
+                break;
+            }
+            var_t2 += 1;
+        } while (var_t2 < temp_t1);
+    }
+    return var_v0;
+}

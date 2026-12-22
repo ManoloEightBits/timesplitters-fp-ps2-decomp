@@ -408,7 +408,7 @@ void func_004D6858(s32 arg0, s32 arg1, s32 arg2)
     func_004D6748(arg0, arg2, sp, func_004D67A8(arg1, arg2, sp, 0x10));
 }
 
-void *func_004D5340(s32);
+s32 *func_004D5340(s32 arg0);
 
 /* Synthesized from m2c (0x004D5390) */
 typedef struct UnkObj4D5390
@@ -532,4 +532,75 @@ void func_004D6C58(UnkObj4D6C58 *arg0)
         }
         func_004D47F0();
     }
+}
+
+extern s32 data_00687670;
+void *func_001441D8(s32);
+
+/* Synthesized from m2c (0x004D4488) */
+typedef struct UnkObj4D4488_temp_v0
+{
+    char pad00[0x12C];
+    s32 mField12C; /* 0x12C */
+    void *mField130; /* 0x130 */
+    char pad134[0x4];
+    s32 mField138; /* 0x138 */
+} UnkObj4D4488_temp_v0;
+typedef struct UnkObj4D4488_var_t2
+{
+    char pad00[0xA4];
+    s32 mFieldA4; /* 0xA4 */
+    char padA8[0x4];
+    s32 mFieldAC; /* 0xAC */
+} UnkObj4D4488_var_t2;
+
+s32 func_004D4488(s32 arg0)
+{
+    s32 temp_a7;
+    s32 var_t0;
+    s32 var_t1;
+    void *temp_v0;
+    void *var_t2;
+
+    temp_v0 = func_001441D8(data_00687670);
+    temp_a7 = ((UnkObj4D4488_temp_v0 *)temp_v0)->mField12C;
+    var_t0 = 0;
+    var_t1 = 0;
+    if (temp_a7 > 0)
+    {
+        var_t2 = ((UnkObj4D4488_temp_v0 *)temp_v0)->mField130;
+        do
+        {
+            if (((UnkObj4D4488_var_t2 *)var_t2)->mFieldAC == arg0)
+            {
+                var_t1 = ((UnkObj4D4488_temp_v0 *)temp_v0)->mField138 + (((UnkObj4D4488_var_t2 *)var_t2)->mFieldA4 * 0x220);
+                break;
+            }
+            var_t0 += 1;
+            var_t2 += 0xB4;
+        } while (var_t0 < temp_a7);
+    }
+    return var_t1;
+}
+
+extern s32 data_006D1940;
+
+/* Synthesized from m2c (0x004D5340) */
+s32 *func_004D5340(s32 arg0)
+{
+    s32 *var_t2;
+    s32 *var_v0;
+
+    var_t2 = &data_006D1940;
+    var_v0 = NULL;
+    do
+    {
+        if (*var_t2 == arg0)
+        {
+            var_v0 = var_t2;
+            break;
+        }
+        var_t2 = (s32 *)((u8 *)var_t2 + 0xC);
+    } while (!((s32) var_t2 >= (s32) ((u8 *)&data_006D1940 + 0x60)));
+    return var_v0;
 }

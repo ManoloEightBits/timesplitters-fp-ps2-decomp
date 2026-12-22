@@ -410,3 +410,20 @@ s32 func_0056F6F0(s32 *arg0, s64 *arg1)
     *arg1 = data_0084FB10;
     return data_0084FB18;
 }
+
+void func_0056DBC0();
+void **func_00595ED8(s32);
+
+/* Synthesized from m2c (0x0056DC08) */
+void func_0056DC08(s32 arg0)
+{
+    void **temp_v0;
+    void **temp_v0_2;
+    void **temp_v0_3;
+
+    temp_v0 = func_00595ED8(data_006FEE04);
+    (*(void (**)(void **, s32 *, s32))((u8 *)(*temp_v0) + 0x10))(temp_v0, &data_006FF610, arg0);
+    temp_v0_2 = func_00595ED8(data_006FEE04);
+    temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF610, func_0056DBC0, 0, 0x2710);
+}

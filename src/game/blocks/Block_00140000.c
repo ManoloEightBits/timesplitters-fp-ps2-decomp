@@ -727,3 +727,36 @@ s32 func_00143948(void)
     }
     return var_v0;
 }
+
+s32 func_005DA074(void *, s32);
+
+/* Synthesized from m2c (0x001428A0) */
+s32 func_001428A0(u8 *arg0, s32 arg1)
+{
+    s32 var_s1;
+    s32 var_t3;
+
+    var_s1 = 0;
+    if (*arg0 != 0)
+    {
+        while (1)
+        {
+            if (!(func_005DA074((((void *)((u8 *)(arg0 + 1) + var_s1 * 0x1F))), arg1) != 0))
+            {
+                var_t3 = var_s1;
+                break;
+            }
+            var_s1 += 1;
+            if (var_s1 >= (s32) *arg0)
+            {
+                goto block_4;
+            }
+        }
+    }
+    else
+    {
+block_4:
+        var_t3 = -1;
+    }
+    return var_t3;
+}

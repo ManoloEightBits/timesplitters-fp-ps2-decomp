@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/view.h"
 
 // Functions of 0x00460000..0x00463FFF whose class and translation unit are not known yet.
@@ -173,3 +174,38 @@ void func_00463060(s32 arg0, s32 arg1, f32 fparg0)
     return;
 }
 
+extern f32 data_00645110;
+void func_00150908(void *);
+
+/* Synthesized from m2c (0x00460F20) */
+typedef struct UnkObj460F20
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+    char pad44[0x1C];
+    f32 mField60; /* 0x60 */
+    f32 mField64; /* 0x64 */
+} UnkObj460F20;
+typedef struct UnkObj460F20_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj460F20_elem;
+
+void func_00460F20(UnkObj460F20 *arg0)
+{
+    f32 temp_f20;
+    f32 var_f21;
+
+    if (!(arg0->mField40 & 0x40000000))
+    {
+        var_f21 = func_00460DD0(currentplayer->localnum) * data_00645110;
+    }
+    else
+    {
+        var_f21 = 0.0f;
+    }
+    temp_f20 = (1e+02f - (func_00460E78(((UnkObj460F20_elem *)(u8 *)(currentplayer))->mField04) * data_00645110)) - var_f21;
+    func_00150908(arg0);
+    arg0->mField60 = (f32) (var_f21 + ((temp_f20 - arg0->mField64) * 0.5f));
+}

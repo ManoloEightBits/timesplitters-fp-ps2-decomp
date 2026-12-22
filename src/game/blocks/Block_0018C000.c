@@ -383,3 +383,60 @@ void func_0018D880(void)
         } while (var_t3 != ((void *)0));
     }
 }
+
+s32 *memAlloc(s32, s32);
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x0018D900) */
+typedef struct UnkObj18D900_temp_v0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj18D900_temp_v0;
+typedef struct UnkObj18D900_var_s1
+{
+    void *mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj18D900_var_s1;
+
+void *func_0018D900(s32 arg0)
+{
+    s32 *temp_t3;
+    u8 *temp_v0;
+    u8 *var_s1;
+    s32 temp_t2;
+    void *temp_s0;
+    void *var_v0;
+
+    var_s1 = &data_007DDF08;
+    var_v0 = ((void *)0);
+    if (arg0 <= 0x19000)
+    {
+        while (1)
+        {
+            temp_t2 = ((UnkObj18D900_var_s1 *)var_s1)->mField04;
+            if ((0x19000 - temp_t2) >= arg0)
+            {
+                break;
+            }
+            temp_t3 = ((UnkObj18D900_var_s1 *)var_s1)->mField00;
+            if (temp_t3 != ((void *)0))
+            {
+                var_s1 = temp_t3;
+            }
+            else
+            {
+                temp_v0 = memAlloc(0x19010, 1);
+                ((UnkObj18D900_var_s1 *)var_s1)->mField00 = temp_v0;
+                ((UnkObj18D900_temp_v0 *)temp_v0)->mField04 = 0;
+                ((UnkObj18D900_temp_v0 *)temp_v0)->mField00 = 0;
+                var_s1 = temp_v0;
+            }
+        }
+        temp_s0 = var_s1 + temp_t2 + 8;
+        ((UnkObj18D900_var_s1 *)var_s1)->mField04 = (s32) (temp_t2 + arg0);
+        func_005D7F08(temp_s0, 0, arg0);
+        var_v0 = temp_s0;
+    }
+    return var_v0;
+}

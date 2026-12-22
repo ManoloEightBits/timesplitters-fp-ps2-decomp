@@ -362,3 +362,33 @@ block_10:
     func_002CD300(temp_v0, arg0, arg1);
     *arg2 = temp_v0;
 }
+
+extern s32 data_0081DD98;
+
+/* Synthesized from m2c (0x002CC008) */
+typedef struct UnkObj2CC008_var_t2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+} UnkObj2CC008_var_t2;
+
+void func_002CC008(s32 arg0)
+{
+    s32 var_t1;
+
+    var_t1 = 0;
+    if (data_0081DE98 > 0)
+    {
+        do
+        {
+            if (((UnkObj2CC008_var_t2 *)((s32 *)((u8 *)(&data_0081DD98) + var_t1 * 0x10)))->mField04 == arg0)
+            {
+                ((UnkObj2CC008_var_t2 *)((s32 *)((u8 *)(&data_0081DD98) + var_t1 * 0x10)))->mField0C = 0;
+                break;
+            }
+            var_t1 += 1;
+        } while (var_t1 < data_0081DE98);
+    }
+}

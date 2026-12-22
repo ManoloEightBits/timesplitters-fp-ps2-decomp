@@ -56,3 +56,31 @@ void func_003EA480(UnkObj3EA480 *arg0, s32 arg1)
         break;
     }
 }
+
+extern s32 data_006B0A00;
+
+/* Synthesized from m2c (0x003EB128) */
+s32 func_003EB128(s32 arg0)
+{
+    s32 temp_t3;
+    s32 var_t1;
+    s32 var_v0;
+
+    var_t1 = 0;
+    while (1)
+    {
+        temp_t3 = *((s32 *)((u8 *)(&data_006B0A00) + var_t1 * 4));
+        if (temp_t3 == arg0)
+        {
+            var_v0 = var_t1;
+            break;
+        }
+        var_t1 += 1;
+        if (var_t1 >= 8)
+        {
+            var_v0 = 0;
+            break;
+        }
+    }
+    return var_v0;
+}

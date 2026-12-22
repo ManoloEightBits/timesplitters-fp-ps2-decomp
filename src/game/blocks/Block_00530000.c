@@ -631,7 +631,8 @@ void func_00530FD8(s32 arg0, s32 arg1, s32 arg2)
 
 extern char data_006F00E8;
 extern s32 data_006F00F8;
-void func_00533708(void *);
+struct UnkObj533708;
+void func_00533708(struct UnkObj533708 *arg0);
 s32 func_00563460(s32);
 void func_00567690(s32);
 
@@ -1069,4 +1070,45 @@ void func_005306F8(void)
         func_005312F8(0);
         data_006EFFDC = 1;
     }
+}
+
+s32 func_00563438(s32);
+void func_005671B0(s32);
+
+/* Synthesized from m2c (0x00533708) */
+typedef struct UnkObj533708
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj533708;
+
+void func_00533708(UnkObj533708 *arg0)
+{
+    s32 temp_t2;
+    s32 var_s1;
+
+    var_s1 = 0;
+    temp_t2 = arg0->mField38;
+    data_006F00F8 = temp_t2;
+    if (temp_t2 == -1)
+    {
+        if (func_00563438(-1) == 0)
+        {
+            data_006F00F8 = arg0->mField38;
+        }
+        else
+        {
+            do
+            {
+                if (func_00563438(var_s1) == 0)
+                {
+                    data_006F00F8 = var_s1;
+                    break;
+                }
+                var_s1 += 1;
+            } while (var_s1 < 4);
+        }
+    }
+    func_005671B0(data_006F00F8);
+    func_0055BE48(arg0, 0x71);
 }

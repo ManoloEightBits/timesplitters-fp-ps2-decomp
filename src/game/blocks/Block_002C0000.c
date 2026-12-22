@@ -529,3 +529,41 @@ s32 func_002C3098(void)
     }
     return var_v0;
 }
+
+extern char data_00818CC8;
+extern s32 data_006705D4;
+
+/* Synthesized from m2c (0x002C3B58) */
+s32 func_002C3B58(s32 arg0, s32 arg1)
+{
+    s32 var_v0;
+    s8 temp_t3;
+
+    var_v0 = -1;
+    if (arg1 < data_006705D4)
+    {
+        var_v0 = arg0;
+        if (arg1 >= arg0)
+        {
+            while (1)
+            {
+                temp_t3 = *(var_v0 + &data_00818CC8);
+                if (!((temp_t3 != 0) && (temp_t3 != 3)))
+                {
+                    break;
+                }
+                var_v0 += 1;
+                if (arg1 < var_v0)
+                {
+                    goto block_6;
+                }
+            }
+        }
+        else
+        {
+block_6:
+            var_v0 = -1;
+        }
+    }
+    return var_v0;
+}

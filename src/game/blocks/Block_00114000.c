@@ -278,3 +278,28 @@ void func_00114660(void)
         var_s0 = (s32 *)((u8 *)var_s0 + 0xC);
     } while ((s32) var_s0 < (s32) (&data_0079E560 + 0x30));
 }
+
+/* Synthesized from m2c (0x001145C8) */
+typedef struct UnkObj1145C8_var_s0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj1145C8_var_s0;
+
+void func_001145C8(s32 arg0, s32 arg1)
+{
+    u8 *var_s0;
+
+    if (arg0 >= 0)
+    {
+        var_s0 = &data_0079E560;
+        do
+        {
+            if (!((((UnkObj1145C8_var_s0 *)var_s0)->mField00 != arg0) || (func_00111CB0(((UnkObj1145C8_var_s0 *)var_s0)->mField04), ((UnkObj1145C8_var_s0 *)var_s0)->mField00 = -1, (arg1 != 0))))
+            {
+                break;
+            }
+            var_s0 += 0xC;
+        } while ((s32) var_s0 < (s32) (&data_0079E560 + 0x30));
+    }
+}

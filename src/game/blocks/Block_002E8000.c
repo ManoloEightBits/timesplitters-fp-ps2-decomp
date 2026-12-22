@@ -421,3 +421,31 @@ s32 func_002E9590(UnkObj2E9590 *arg0)
     }
     return var_v0;
 }
+
+extern s32 data_00685C08;
+
+/* Synthesized from m2c (0x002E96D0) */
+s32 func_002E96D0(s32 arg0)
+{
+    s32 temp_t3;
+    s32 var_t1;
+    s32 var_v0;
+
+    var_t1 = 0;
+    while (1)
+    {
+        temp_t3 = *((s32 *)((u8 *)(&data_00685C08) + var_t1 * 4));
+        if (temp_t3 == arg0)
+        {
+            var_v0 = var_t1;
+            break;
+        }
+        var_t1 += 1;
+        if (var_t1 >= 0x46)
+        {
+            var_v0 = 0;
+            break;
+        }
+    }
+    return var_v0;
+}

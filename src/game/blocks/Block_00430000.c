@@ -251,3 +251,39 @@ s32 func_00431970(s32 arg0)
     }
     return var_v0;
 }
+
+extern s32 data_006B3CD4;
+void func_00112920();
+void func_001591B8(s32);
+void func_00432730();
+void func_00433190();
+s32 func_00461108(s32);
+
+/* Synthesized from m2c (0x00433E60) */
+typedef struct UnkObj433E60
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj433E60;
+typedef struct UnkObj433E60_elem
+{
+    char pad00[0x2EE0];
+    s32 mField2EE0; /* 0x2EE0 */
+} UnkObj433E60_elem;
+
+void func_00433E60(UnkObj433E60 *arg0)
+{
+    func_00433190();
+    func_00112920();
+    func_00432730();
+    if (data_00687670 < 0x65)
+    {
+        func_001591B8(func_00461108(arg0->mField38));
+        ((UnkObj433E60_elem *)(u8 *)(&data_006B3CD4))->mField2EE0 = 0;
+    }
+    else
+    {
+        func_001591B8(data_006B3CD4);
+    }
+    return;
+}

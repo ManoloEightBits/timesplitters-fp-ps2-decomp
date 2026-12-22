@@ -307,3 +307,44 @@ loop_2:
         var_t1 += 1;
     } while (var_t1 < 3);
 }
+
+/* Synthesized from m2c (0x0029B438) */
+typedef struct UnkObj29B438_var_t2
+{
+    char pad00[0x60];
+    s32 mField60; /* 0x60 */
+    char pad64[0x1C];
+    s32 mField80; /* 0x80 */
+} UnkObj29B438_var_t2;
+
+s32 func_0029B438(s32 arg0)
+{
+    s32 var_t1;
+    s32 var_v0;
+    void *var_t2;
+
+    var_t1 = 0;
+    if (data_0081455C != 0)
+    {
+        var_t2 = data_00814558;
+        while (1)
+        {
+            if (!((((UnkObj29B438_var_t2 *)var_t2)->mField60 == 0) || (var_v0 = var_t1, (((UnkObj29B438_var_t2 *)var_t2)->mField80 != arg0))))
+            {
+                break;
+            }
+            var_t1 += 1;
+            var_t2 += 0x90;
+            if ((var_t1 >= 0x5D) || (data_0081455C == 0))
+            {
+                goto block_6;
+            }
+        }
+    }
+    else
+    {
+block_6:
+        var_v0 = -1;
+    }
+    return var_v0;
+}

@@ -141,7 +141,7 @@ block_4:
 }
 
 s32 func_00185D78(s32 arg0);
-s32 func_00185E20(s32);
+s32 func_00185E20(s32 arg0);
 extern s32 data_0064A188;
 extern s32 data_0064A190;
 s32 func_00185EA0(s32 arg0)
@@ -433,4 +433,124 @@ s32 func_00185F38(s32 arg0)
         return 0;
     }
     return s0;
+}
+
+/* Synthesized from m2c (0x00185448) */
+typedef struct UnkObj185448_var_v0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj185448_var_v0;
+
+void *func_00185448(s32 arg0, s32 arg1)
+{
+    s32 temp_t2;
+    s32 var_t1;
+    void *var_v0;
+
+    var_t1 = 0;
+    if (data_0064A1C8 > 0)
+    {
+        var_v0 = data_0064A18C;
+        while (1)
+        {
+            temp_t2 = ((UnkObj185448_var_v0 *)var_v0)->mField04;
+            if (!(((temp_t2 != arg0) || (((UnkObj185448_var_v0 *)var_v0)->mField08 != arg1)) && ((temp_t2 != arg1) || (((UnkObj185448_var_v0 *)var_v0)->mField08 != arg0))))
+            {
+                break;
+            }
+            var_t1 += 1;
+            var_v0 += 0x14;
+            if (var_t1 >= data_0064A1C8)
+            {
+                goto block_7;
+            }
+        }
+    }
+    else
+    {
+block_7:
+        var_v0 = ((void *)0);
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x00185B28) */
+s32 func_00185B28(s32 arg0, s32 *arg1, s32 arg2)
+{
+    s32 *var_a1;
+    s32 temp_t3;
+    s32 var_t1;
+    s32 var_v0;
+
+    var_a1 = arg1;
+    var_t1 = 0;
+    if (arg2 > 0)
+    {
+        while (1)
+        {
+            temp_t3 = *var_a1;
+            if (arg0 == temp_t3)
+            {
+                var_v0 = var_t1;
+                break;
+            }
+            var_t1 += 1;
+            var_a1 = (s32 *)((u8 *)var_a1 + 4);
+            if (var_t1 >= arg2)
+            {
+                goto block_3;
+            }
+        }
+    }
+    else
+    {
+block_3:
+        var_v0 = -1;
+    }
+    return var_v0;
+}
+
+extern s32 data_0064A1CC;
+
+/* Synthesized from m2c (0x00185E20) */
+s32 func_00185E20(s32 arg0)
+{
+    s32 temp_t2;
+    s32 temp_t3;
+    s32 var_a6;
+    s32 var_t0;
+    s32 var_t1;
+    s32 var_v0;
+
+    var_t0 = 0;
+    var_t1 = -1;
+    var_a6 = data_0064A1CC;
+    while (1)
+    {
+        temp_t2 = var_t1;
+        var_v0 = -1;
+        var_t1 = var_t0 + ((s32) (var_a6 - var_t0) >> 1);
+        if (var_t1 != temp_t2)
+        {
+            temp_t3 = *(s32 *)((var_t1 << 5) + data_0064A190);
+            if (arg0 < temp_t3)
+            {
+                var_a6 = var_t1;
+                continue;
+            }
+            var_t0 = var_t1;
+            if (temp_t3 >= arg0)
+            {
+                var_v0 = var_t1 + 0x1F40;
+            }
+            else
+            {
+                continue;
+            }
+        }
+        break;
+    }
+    return var_v0;
 }

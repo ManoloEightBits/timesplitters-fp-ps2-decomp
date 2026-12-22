@@ -252,3 +252,54 @@ void func_00473AA8(UnkObj473AA8 *arg0)
     func_00159588(1, func_00104B28(0x19C8), 0, 0);
     arg0->mField20C = temp_f20;
 }
+
+extern void * data_006E6350;
+s32 func_004F07C0();
+
+/* Synthesized from m2c (0x00471840) */
+typedef struct UnkObj471840_data_006E6350
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj471840_data_006E6350;
+typedef struct UnkObj471840_elem
+{
+    char pad00[0x120];
+    s32 mField120; /* 0x120 */
+} UnkObj471840_elem;
+
+s32 func_00471840(void)
+{
+    s32 var_a7;
+    s32 var_t0;
+    s32 var_v0;
+
+    var_a7 = 1;
+    if (func_004F07C0() == 0)
+    {
+        var_a7 = ((UnkObj471840_data_006E6350 *)data_006E6350)->mField20;
+    }
+    var_t0 = 0;
+    if (var_a7 > 0)
+    {
+        while (1)
+        {
+            if (((UnkObj471840_elem *)(u8 *)(*((void **)((u8 *)(data_006E6350 + 0xC) + var_t0 * 4))))->mField120 == 0)
+            {
+                break;
+            }
+            var_t0 += 1;
+            if (var_t0 >= var_a7)
+            {
+                goto block_6;
+            }
+        }
+        var_v0 = 0;
+    }
+    else
+    {
+block_6:
+        var_v0 = 1;
+    }
+    return var_v0;
+}

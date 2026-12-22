@@ -728,3 +728,54 @@ void func_0038A430(s32 *arg0, UnkObj38A430_arg1 *arg1, s32 arg2)
         func_003889C0(var_t1);
     }
 }
+
+extern s32 data_0066B924;
+extern char data_0066BF80;
+s32 func_001D2978(s16);
+
+/* Synthesized from m2c (0x0038A600) */
+typedef struct UnkObj38A600_elem
+{
+    char pad00[0x48];
+    s16 mField48; /* 0x48 */
+} UnkObj38A600_elem;
+
+s32 func_0038A600(void)
+{
+    s16 temp_a0;
+    s32 var_s1;
+    s32 var_s2;
+    s32 var_v0;
+    void **var_s0;
+
+    var_s1 = data_00687674;
+    var_s2 = 0;
+    if (var_s1 < data_0066B924)
+    {
+        var_s0 = (var_s1 * 4) + &data_0066BF80;
+        do
+        {
+            var_s1 += 1;
+            temp_a0 = ((UnkObj38A600_elem *)(u8 *)(*var_s0))->mField48;
+            var_s0 += 1;
+            if (func_001D2978(temp_a0) != 0)
+            {
+                var_s2 = (var_s2 + 1);
+            }
+            else
+            {
+                var_s2 = var_s2;
+            }
+            var_v0 = var_s2 < 2;
+            if (var_s1 >= data_0066B924)
+            {
+                break;
+            }
+        } while (var_v0 != 0);
+    }
+    else
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}

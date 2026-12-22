@@ -421,3 +421,65 @@ void func_005659C0(s32 arg0)
         data_006FEA00 -= 1;
     }
 }
+
+void func_00564870();
+extern s32 data_006FF610;
+void **func_00595E38(s32);
+
+/* Synthesized from m2c (0x00564968) */
+void func_00564968(void)
+{
+    void **temp_s0;
+    void **temp_v0;
+    void **temp_v0_2;
+    void *temp_t1;
+
+    temp_v0 = func_00595E38(data_006FEE04);
+    temp_t1 = *temp_v0;
+    temp_s0 = temp_v0;
+    data_0084C7F8 = 1;
+    (*(void (**)(void **, s32 *))((u8 *)temp_t1 + 0x48))(temp_v0, &data_006FF610);
+    temp_v0_2 = (*(void **(**)(void **))((u8 *)(*temp_s0) + 8))(temp_s0);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_2) + 0xC))(temp_v0_2, &data_006FF610, func_00564870, 0, 0x2710);
+}
+
+void func_00564A30();
+s32 func_0052FEF0();
+void func_005DA918(void *, s32, s32);
+
+/* Synthesized from m2c (0x00564B10) */
+void func_00564B10(s32 arg0)
+{
+    s32 temp_s0;
+    s32 temp_s0_2;
+    void **temp_s2;
+    void **temp_v0;
+
+    temp_s0 = func_0052FEF0();
+    temp_s2 = func_00595E38(data_006FEE04);
+    data_0084C7FC = 1;
+    temp_s0_2 = temp_s0 + (arg0 * 0xE) + 0x31;
+    func_005DA918(&data_0084C7D0, temp_s0_2, 0x1E);
+    (*(void (**)(void **, s32 *, s32))((u8 *)(*temp_s2) + 0x40))(temp_s2, &data_006FF610, temp_s0_2);
+    temp_v0 = (*(void **(**)(void **))((u8 *)(*temp_s2) + 8))(temp_s2);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, func_00564A30, 0, 0x2710);
+}
+
+void func_00564FD8();
+
+/* Synthesized from m2c (0x00565028) */
+void func_00565028(s32 arg0)
+{
+    void **temp_s0;
+    void **temp_v0;
+    void **temp_v0_2;
+    void *temp_t1;
+
+    temp_v0 = func_00595E38(data_006FEE04);
+    temp_t1 = *temp_v0;
+    temp_s0 = temp_v0;
+    data_0084C810 = 1;
+    (*(void (**)(void **, s32 *, s32))((u8 *)temp_t1 + 0x1C))(temp_v0, &data_006FF610, arg0);
+    temp_v0_2 = (*(void **(**)(void **))((u8 *)(*temp_s0) + 8))(temp_s0);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_2) + 0xC))(temp_v0_2, &data_006FF610, func_00564FD8, 0, 0x2710);
+}

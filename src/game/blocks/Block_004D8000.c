@@ -680,3 +680,67 @@ block_8:
     }
     return var_s4;
 }
+
+/* Synthesized from m2c (0x004D8AD8) */
+s32 *func_004D8AD8(s32 arg0)
+{
+    s32 *var_t2;
+    s32 *var_v0;
+
+    var_t2 = &data_006D1A30;
+    var_v0 = NULL;
+    do
+    {
+        if (arg0 == *var_t2)
+        {
+            var_v0 = var_t2;
+            break;
+        }
+        var_t2 += 19;
+    } while (!((s32) var_t2 >= (s32) (&data_006D1A30 + 0x2F8)));
+    return var_v0;
+}
+
+extern s32 data_006D19B8;
+
+/* Synthesized from m2c (0x004D87E8) */
+s32 *func_004D87E8(s32 arg0)
+{
+    s32 *var_t2;
+    s32 *var_v0;
+
+    var_t2 = &data_006D19B8;
+    var_v0 = NULL;
+    do
+    {
+        if (arg0 == *var_t2)
+        {
+            var_v0 = var_t2;
+            break;
+        }
+        var_t2 = (s32 *)((u8 *)var_t2 + 0x18);
+    } while (!((s32) var_t2 >= (s32) ((u8 *)&data_006D19B8 + 0x78)));
+    return var_v0;
+}
+
+extern s32 data_006D1D28;
+
+/* Synthesized from m2c (0x004DA0B8) */
+s32 *func_004DA0B8(s32 arg0)
+{
+    s32 *var_t2;
+    s32 *var_v0;
+
+    var_t2 = &data_006D1D28;
+    var_v0 = NULL;
+    do
+    {
+        if (arg0 == *var_t2)
+        {
+            var_v0 = var_t2;
+            break;
+        }
+        var_t2 = (s32 *)((u8 *)var_t2 + 0x68);
+    } while (!((s32) var_t2 >= (s32) ((u8 *)&data_006D1D28 + 0x1A0)));
+    return var_v0;
+}

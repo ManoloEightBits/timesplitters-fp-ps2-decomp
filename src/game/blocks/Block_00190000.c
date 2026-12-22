@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/view.h"
 
 // Functions of 0x00190000..0x00193FFF whose class and translation unit are not known yet.
@@ -95,4 +96,34 @@ void func_00193BB8(void)
 {
     func_001229F0();
     func_002DDA90(currentview->perspmtx);
+}
+
+void func_0038A4B8(void *);
+void func_004F9C30();
+
+/* Synthesized from m2c (0x00191410) */
+typedef struct UnkObj191410_arg1
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj191410_arg1;
+typedef struct UnkObj191410_temp_s1
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    char pad18[0x13FC];
+    s32 mField1414; /* 0x1414 */
+} UnkObj191410_temp_s1;
+
+void func_00191410(s32 arg0, UnkObj191410_arg1 *arg1)
+{
+    s32 temp_s2;
+    void *temp_s1;
+
+    temp_s1 = (s32)players + (arg0 * 0x1430);
+    temp_s2 = ((UnkObj191410_temp_s1 *)temp_s1)->mField14;
+    func_004F9C30(arg0, arg1->mField2C);
+    (*(void (**)(void *, s32))((u8 *)arg1 + 0x154))(arg1, temp_s2);
+    ((UnkObj191410_temp_s1 *)temp_s1)->mField1414 = 1;
+    func_0038A4B8(arg1);
 }

@@ -23,7 +23,7 @@ void *func_001ACB18(s32 arg0)
 }
 
 void func_001AD410(s32, s32);
-s32 func_001ACB50(s32);
+s32 func_001ACB50(s32 arg0);
 
 /* Synthesized from m2c (0x001AD370) */
 typedef struct UnkObj1AD370
@@ -173,4 +173,29 @@ void func_001AF010(UnkObj1AF010 *arg0)
     arg0->mField24 = -1;
     arg0->mField44 = -1;
     arg0->mField1C = -1;
+}
+
+/* Synthesized from m2c (0x001ACB50) */
+s32 func_001ACB50(s32 arg0)
+{
+    s32 var_a0;
+
+    var_a0 = 0;
+    if (data_0064F100 > 0)
+    {
+        while (1)
+        {
+            if (*((s32 *)((u8 *)(&data_0064F108) + var_a0 * 0x54)) == arg0)
+            {
+                return func_001ACB18(var_a0);
+            }
+            var_a0 += 1;
+            if (var_a0 >= data_0064F100)
+            {
+                /* Duplicate return node #6. Try simplifying control flow for better match */
+                return 0;
+            }
+        }
+    }
+    return 0;
 }

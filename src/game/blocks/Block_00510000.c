@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/unk_006EC848.h"
 
 // Functions of 0x00510000..0x00513FFF whose class and translation unit are not known yet.
@@ -296,5 +297,85 @@ void func_00512A08(UnkObj512A08 *arg0)
         temp_t3 = ((UnkObj512A08_temp_s0 *)temp_s0)->mField14;
         func_001C0EF8(((UnkObj512A08_temp_t3 *)temp_t3)->mField08, 0, ((UnkObj512A08_temp_t3 *)temp_t3)->mField14);
         func_002E7840(((UnkObj512A08_elem *)(u8 *)((*(void **)((u8 *)(((UnkObj512A08_temp_s0 *)temp_s0)->mField14) + 0x14))))->mField7C);
+    }
+}
+
+extern void * data_006EC86C;
+void func_005122A8(void *);
+void func_00517D10(void *, s32);
+s32 func_0010E7E8(s32);
+
+/* Synthesized from m2c (0x00512AE0) */
+typedef struct UnkObj512AE0_temp_s0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x20];
+    s32 mField24; /* 0x24 */
+} UnkObj512AE0_temp_s0;
+typedef struct UnkObj512AE0_temp_s1
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+    char pad18[0x18];
+    void *mField30; /* 0x30 */
+} UnkObj512AE0_temp_s1;
+typedef struct UnkObj512AE0_temp_t2
+{
+    char pad00[0x70];
+    s32 mField70; /* 0x70 */
+} UnkObj512AE0_temp_t2;
+typedef struct UnkObj512AE0_temp_t2_2
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj512AE0_temp_t2_2;
+typedef struct UnkObj512AE0_temp_v0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj512AE0_temp_v0;
+typedef struct UnkObj512AE0_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj512AE0_elem;
+
+void func_00512AE0(void)
+{
+    s32 temp_t3;
+    void *temp_s0;
+    void *temp_s1;
+    void *temp_t2;
+    void *temp_t2_2;
+    void *temp_v0;
+
+    temp_v0 = func_005129D0(currentplayer);
+    temp_s1 = ((UnkObj512AE0_temp_v0 *)temp_v0)->mField7C;
+    temp_s0 = ((UnkObj512AE0_temp_s1 *)temp_s1)->mField14;
+    if (((UnkObj512AE0_temp_s0 *)temp_s0)->mField24 == func_0010E7E8(((UnkObj512AE0_temp_s0 *)temp_s0)->mField00))
+    {
+        temp_t3 = ((UnkObj512AE0_elem *)(u8 *)(((UnkObj512AE0_temp_s1 *)temp_s1)->mField30))->mField14;
+        if (!(temp_t3 & 1))
+        {
+            if (!(temp_t3 & 2))
+            {
+                temp_t2 = ((UnkObj512AE0_temp_v0 *)temp_v0)->mField7C;
+                if (((UnkObj512AE0_temp_t2 *)temp_t2)->mField70 != 0)
+                {
+                    func_00517D10(temp_t2, 0);
+                    return;
+                }
+                goto block_7;
+            }
+block_7:
+            temp_t2_2 = data_006EC86C;
+            if (!(((UnkObj512AE0_temp_t2_2 *)temp_t2_2)->mField14 & 1))
+            {
+                func_00512A98(temp_t2_2);
+                func_005122A8(((UnkObj512AE0_temp_v0 *)temp_v0)->mField7C);
+                return;
+            }
+            func_00512A08(temp_v0);
+        }
     }
 }

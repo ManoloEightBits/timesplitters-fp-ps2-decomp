@@ -531,3 +531,117 @@ void func_0048C500(void)
     func_00114CA8();
     return;
 }
+
+/* Synthesized from m2c (0x0048FDF0) */
+typedef struct UnkObj48FDF0
+{
+    char pad00[0x60];
+    s32 mField60; /* 0x60 */
+} UnkObj48FDF0;
+
+void func_0048FDF0(UnkObj48FDF0 *arg0)
+{
+    s32 var_s0;
+
+    var_s0 = 0;
+    do
+    {
+        if (func_0048FDB0(var_s0) != 0)
+        {
+            arg0->mField60 = var_s0;
+            break;
+        }
+        var_s0 += 1;
+    } while (var_s0 < 0x32);
+}
+
+extern void * data_0082F144;
+extern s32 data_0082F148;
+
+/* Synthesized from m2c (0x0048EFF0) */
+typedef struct UnkObj48EFF0
+{
+    char pad00[0x3C];
+    void *mField3C; /* 0x3C */
+} UnkObj48EFF0;
+typedef struct UnkObj48EFF0_arg1
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj48EFF0_arg1;
+typedef struct UnkObj48EFF0_var_t2
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj48EFF0_var_t2;
+typedef struct UnkObj48EFF0_var_t3
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj48EFF0_var_t3;
+typedef struct UnkObj48EFF0_var_t3_2
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj48EFF0_var_t3_2;
+
+void func_0048EFF0(UnkObj48EFF0 *arg0, UnkObj48EFF0_arg1 *arg1)
+{
+    void *temp_t3;
+    void *var_t2;
+    void *var_t3;
+    void *var_t3_2;
+
+    var_t3 = data_0082F144;
+    if (var_t3 != ((void *)0))
+    {
+        do
+        {
+            if (var_t3 != arg1)
+            {
+                var_t3 = ((UnkObj48EFF0_var_t3 *)var_t3)->mField14;
+            }
+        } while (var_t3 != ((void *)0));
+    }
+    if (arg0 != ((void *)0))
+    {
+        var_t3_2 = arg0->mField3C;
+        var_t2 = ((void *)0);
+        if (var_t3_2 != ((void *)0))
+        {
+            if (var_t3_2 != arg1)
+            {
+loop_7:
+                var_t2 = var_t3_2;
+                var_t3_2 = ((UnkObj48EFF0_var_t3_2 *)var_t3_2)->mField14;
+                if (var_t3_2 != ((void *)0))
+                {
+                    if (var_t3_2 == arg1)
+                    {
+                        goto block_9;
+                    }
+                    goto loop_7;
+                }
+                goto block_14;
+            }
+            goto block_9;
+        }
+block_14:
+        if (var_t3_2 == arg1)
+        {
+block_9:
+            temp_t3 = arg1->mField14;
+            if (var_t2 != ((void *)0))
+            {
+                ((UnkObj48EFF0_var_t2 *)var_t2)->mField14 = temp_t3;
+            }
+            else
+            {
+                arg0->mField3C = temp_t3;
+            }
+        }
+    }
+    arg1->mField14 = (void *) *&data_0082F144;
+    data_0082F144 = arg1;
+    data_0082F148 += 1;
+}

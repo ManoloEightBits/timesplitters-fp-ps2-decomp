@@ -339,3 +339,38 @@ s32 func_001499D0(void)
 {
     return func_00149998() != 0;
 }
+
+/* Synthesized from m2c (0x0014BFD8) */
+s32 func_0014BFD8(s32 *arg0, s32 arg1)
+{
+    s32 temp_t0;
+    s32 temp_t3;
+    s32 var_t1;
+    s32 var_v0;
+
+    var_v0 = -1;
+    if (arg0 != NULL)
+    {
+        temp_t0 = *arg0;
+        var_t1 = 0;
+        if (temp_t0 > 0)
+        {
+            while (1)
+            {
+                temp_t3 = *((s32 *)((u8 *)((u8 *)arg0 + 4) + var_t1 * 4));
+                if (temp_t3 == arg1)
+                {
+                    var_v0 = var_t1;
+                    break;
+                }
+                var_t1 += 1;
+                if (var_t1 >= temp_t0)
+                {
+                    var_v0 = -1;
+                    break;
+                }
+            }
+        }
+    }
+    return var_v0;
+}

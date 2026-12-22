@@ -413,3 +413,32 @@ void func_0037B3A8(void **arg0)
         }
     }
 }
+
+/* Synthesized from m2c (0x003788D8) */
+s32 func_003788D8(s32 arg0)
+{
+    s32 *var_t2;
+    s32 temp_t3;
+    s32 var_t0;
+    s32 var_v0;
+
+    var_t0 = 0;
+    var_t2 = (s32 *)((u8 *)data_0069C7D4 + 0xC);
+    while (1)
+    {
+        temp_t3 = *var_t2;
+        if (temp_t3 == arg0)
+        {
+            var_v0 = var_t0;
+            break;
+        }
+        var_t0 += 1;
+        var_t2 = (s32 *)((u8 *)var_t2 + 0x58);
+        if (var_t0 >= 0x4B)
+        {
+            var_v0 = -1;
+            break;
+        }
+    }
+    return var_v0;
+}

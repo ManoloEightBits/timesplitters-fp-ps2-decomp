@@ -21,7 +21,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    that do not match as m2c wrote them (`--status regs`, `--status diff`), over those that need no struct, and over
    1,121 functions the sweep had merged with the one before (a function can end in a branch back to its epilogue or in
    a tail call; `inspect_tu.parse_func_boundaries` now finds the next one when it opens a stack frame).
-   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 6,766 match,
+   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 6,870 match,
    SHA identical. Next:
    - **Done 2026-12-22, the two steps the owner chose:** everything under `NON_MATCHING` matches (11 functions, with
      `gameConvertRankToString` and `func_003889E8`; the forms are in `docs/MATCHING.md`), and the game was swept again
@@ -49,6 +49,11 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      signatures unlocked only 3 more drafts; what paid was finding the compiler's own conversions (22 drafts). Next in the
      list: `func_00151C98`, `func_002D0960`, `func_00152078`, `dlSelectTextureKick`, `func_0018C060`. Close and open:
      `func_002D0488` (3 words, order of the first `switch`), `func_002CFD50` (18), `func_00279C78`, `func_00396398`.
+   - **What the compiler and m2c hide** (the owner's choice, 2026-12-22): loops written with `goto` (`loop_forms.py`), addresses
+     split in two halves, calls through a pointer whose result is dropped: 104 functions. The converter's last pass took all it
+     could. About 480 drafts under 300 bytes still have a `goto loop_`, 340 of them 20 words or more away; the next shape to undo is
+     `goto block_N`, in 1,801 drafts. `memcpy` (75 drafts) and `double` arithmetic (11) are few. Close by one word:
+     `func_004A1788`, `func_004A5808`, `func_004A9E90`, `func_00512430`.
    - More causes from `near --status regs` and `near --status diff --max-diffs 6`.
    - Doubtful spots of the compiler map: `func_0059AA70` matches only with the older compiler, alone among Fesl's
      functions; the C library's string functions (`0x005D7BE0`, `0x005D9DB8`) look like the older one too.

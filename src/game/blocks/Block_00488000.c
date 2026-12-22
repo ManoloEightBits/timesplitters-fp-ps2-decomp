@@ -300,3 +300,47 @@ s32 func_00489DF8(s32 *arg0)
     }
     return 0;
 }
+
+/* Synthesized from m2c (0x00489A78) */
+typedef struct UnkObj489A78_var_t2
+{
+    char pad00[0x3C];
+    void *mField3C; /* 0x3C */
+    void *mField40; /* 0x40 */
+} UnkObj489A78_var_t2;
+typedef struct UnkObj489A78_var_t3
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj489A78_var_t3;
+
+void *func_00489A78(s32 arg0)
+{
+    void *var_t2;
+    void *var_t3;
+    void *var_v0;
+
+    var_t2 = data_006C42C4;
+    var_v0 = ((void *)0);
+    if (var_t2 != ((void *)0))
+    {
+        do
+        {
+            var_t3 = ((UnkObj489A78_var_t2 *)var_t2)->mField3C;
+            if (var_t3 != ((void *)0))
+            {
+                do
+                {
+                    if (var_t3 == arg0)
+                    {
+                        var_v0 = var_t2;
+                        break;
+                    }
+                    var_t3 = ((UnkObj489A78_var_t3 *)var_t3)->mField14;
+                } while (var_t3 != ((void *)0));
+            }
+            var_t2 = ((UnkObj489A78_var_t2 *)var_t2)->mField40;
+        } while (var_t2 != ((void *)0));
+    }
+    return var_v0;
+}

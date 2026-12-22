@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x00168000..0x0016BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -138,5 +139,87 @@ void func_0016B260(void)
         }
         func_005D7F08(&data_007CC2A8, 0, 0x20);
     }
+    return;
+}
+
+extern s32 data_00628E50;
+void func_0016B4E8(s32);
+void func_00198550();
+void func_002262D8();
+void func_0022ED68();
+void func_002313F8();
+void func_002D0BF8(s32, s32, s32, s32);
+void func_00309828(s32);
+void func_00383DF8();
+void func_005E2D00(s32);
+
+/* Synthesized from m2c (0x0016B8F0) */
+typedef struct UnkObj16B8F0_currentview
+{
+    char pad00[0x214];
+    s32 mField214; /* 0x214 */
+    char pad218[0x4];
+    s32 mField21C; /* 0x21C */
+    char pad220[0xBE4];
+    s32 mFieldE04; /* 0xE04 */
+} UnkObj16B8F0_currentview;
+typedef struct UnkObj16B8F0_temp_t3
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj16B8F0_temp_t3;
+typedef struct UnkObj16B8F0_elem
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+} UnkObj16B8F0_elem;
+
+void func_0016B8F0(s32 arg0)
+{
+    s32 temp_s3;
+    void *temp_t3;
+
+    temp_s3 = func_002CFD50(0xC);
+    func_002D0960(0);
+    if (!(currentview->flags & 0x8000))
+    {
+        if (((UnkObj16B8F0_currentview *)currentview)->mFieldE04 != 0)
+        {
+            func_00193E18(currentview->num + 0xCF, 0);
+        }
+        func_002D0960(1);
+        func_002CFD50(0xC);
+        if (((UnkObj16B8F0_currentview *)currentview)->mFieldE04 != 0)
+        {
+            func_00193E18(currentview->num + 0xCF, 1);
+        }
+        func_002313F8();
+    }
+    func_0022ED68();
+    func_002CFD50(4);
+    func_00309828(0);
+    if (!(((UnkObj16B8F0_elem *)(u8 *)(&data_00628E50))->mField50 & 0x20000200))
+    {
+        func_0016B870();
+    }
+    func_0016B4E8(arg0);
+    if (((UnkObj16B8F0_elem *)(u8 *)(&data_00628E50))->mField50 & 0x20000200)
+    {
+        func_0016B870();
+    }
+    func_00198550();
+    if (((UnkObj16B8F0_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40)
+    {
+        func_00383DF8();
+    }
+    temp_t3 = currentwindow;
+    func_002D0BF8(((UnkObj16B8F0_temp_t3 *)temp_t3)->mField00, ((UnkObj16B8F0_temp_t3 *)temp_t3)->mField14, ((UnkObj16B8F0_temp_t3 *)temp_t3)->mField04, ((UnkObj16B8F0_temp_t3 *)temp_t3)->mField18);
+    func_002D0960(1);
+    func_002262D8();
+    func_002CFD50(temp_s3);
+    func_005E2D00(0);
     return;
 }

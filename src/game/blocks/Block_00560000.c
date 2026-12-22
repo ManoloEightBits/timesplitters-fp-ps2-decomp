@@ -11,7 +11,7 @@ s32 func_00108190();                    // 0x00108190
 s32 func_0052F748();                    // 0x0052F748
 void func_00560CF0();                   // 0x00560CF0
 void func_005611E8(s32, s32);           // 0x005611E8
-void func_00562940();                   // 0x00562940
+void func_00562940(s64 *arg0, s64 *arg1);                   // 0x00562940
 s32 func_00562A20(s32 *arg0);                   // 0x00562A20
 s32 func_00562B48(s32 *arg0);                   // 0x00562B48
 void func_00562B88(s32, s32, s32, s32); // 0x00562B88
@@ -135,9 +135,9 @@ void func_005621B8(s32 arg0)
     func_00562B48(arg0);
 }
 
-void func_005621E0()
+void func_005621E0(s32 arg0, s32 arg1)
 {
-    func_00562940();
+    func_00562940(arg0, arg1);
 }
 
 void func_00562208(s32 arg0)
@@ -477,7 +477,7 @@ void func_00560CC0(UnkObj560CC0 *arg0)
     arg0->mField10 = 0;
 }
 
-void func_00562A60();
+void func_00562A60(s64 *arg0, s64 *arg1, s32 arg2);
 
 /* Synthesized from m2c (0x00562190) */
 void func_00562190(s32 arg0, s32 arg1)
@@ -722,4 +722,180 @@ s32 func_00562B48(s32 *arg0)
         var_v0 = 1;
     }
     return var_v0;
+}
+
+extern s32 data_006FF610;
+void **func_00595F78(s32);
+
+/* Synthesized from m2c (0x00561CE0) */
+void func_00561CE0(s64 *arg0)
+{
+    void **temp_v0;
+    void **temp_v0_2;
+    void **temp_v0_3;
+
+    data_006FDEA0 = 0;
+    data_006FDEA4 = 0;
+    temp_v0 = func_00595F78(data_006FEE04);
+    (*(void (**)(void **, s32 *, s64))((u8 *)(*temp_v0) + 0x28))(temp_v0, &data_006FF610, *arg0);
+    temp_v0_2 = func_00595F78(data_006FEE04);
+    temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF610, func_00561498, 0, 0x2710);
+}
+
+void func_005616B8();
+extern s32 data_006FDEC0;
+extern s32 data_006FDEC4;
+extern s32 data_006FDEC8;
+
+/* Synthesized from m2c (0x005622F0) */
+void func_005622F0(s64 *arg0)
+{
+    void **temp_v0;
+    void **temp_v0_2;
+    void **temp_v0_3;
+
+    data_006FDEC8 = 0;
+    data_006FDEC0 = 0;
+    data_006FDEC4 = 0;
+    temp_v0 = func_00595F78(data_006FEE04);
+    (*(void (**)(void **, s32 *, s64))((u8 *)(*temp_v0) + 0x30))(temp_v0, &data_006FF610, *arg0);
+    temp_v0_2 = func_00595F78(data_006FEE04);
+    temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF610, func_005616B8, 0, 0x2710);
+}
+
+void func_00561870();
+extern s32 data_006FDECC;
+extern s32 data_006FDED0;
+
+/* Synthesized from m2c (0x005625C0) */
+void func_005625C0(s64 *arg0)
+{
+    void **temp_v0;
+    void **temp_v0_2;
+    void **temp_v0_3;
+
+    data_006FDECC = 0;
+    data_006FDED0 = 0;
+    temp_v0 = func_00595F78(data_006FEE04);
+    (*(void (**)(void **, s32 *, s64, s32))((u8 *)(*temp_v0) + 0x34))(temp_v0, &data_006FF610, *arg0, 0);
+    temp_v0_2 = func_00595F78(data_006FEE04);
+    temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF610, func_00561870, 0, 0x2710);
+}
+
+void func_00561588();
+
+/* Synthesized from m2c (0x00562940) */
+void func_00562940(s64 *arg0, s64 *arg1)
+{
+    s64 var_s2;
+    void **temp_v0;
+    void **temp_v0_2;
+    void **temp_v0_3;
+
+    data_006FDEB0 = 0;
+    data_006FDEB4 = 0;
+    if (arg1 != ((void *)0))
+    {
+        var_s2 = *arg1;
+    }
+    else
+    {
+        var_s2 = data_006FE5E0;
+    }
+    temp_v0 = func_00595F78(data_006FEE04);
+    (*(void (**)(void **, s32 *, s64, s64, s32, s32))((u8 *)(*temp_v0) + 0x14))(temp_v0, &data_006FF610, *arg0, var_s2, 0, 0);
+    temp_v0_2 = func_00595F78(data_006FEE04);
+    temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF610, func_00561588, 0, 0x2710);
+}
+
+/* Synthesized from m2c (0x00562A60) */
+void func_00562A60(s64 *arg0, s64 *arg1, s32 arg2)
+{
+    s64 var_s2;
+    void **temp_v0;
+    void **temp_v0_2;
+    void **temp_v0_3;
+
+    data_006FDEB8 = 0;
+    data_006FDEBC = 0;
+    if (arg1 != ((void *)0))
+    {
+        var_s2 = *arg1;
+    }
+    else
+    {
+        var_s2 = data_006FE5E0;
+    }
+    temp_v0 = func_00595F78(data_006FEE04);
+    (*(void (**)(void **, s32 *, s64, s64, s32))((u8 *)(*temp_v0) + 0x18))(temp_v0, &data_006FF610, *arg0, var_s2, arg2);
+    temp_v0_2 = func_00595F78(data_006FEE04);
+    temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF610, func_00561640, 0, 0x2710);
+}
+
+void func_00563558();
+void **func_00595E38(s32);
+
+/* Synthesized from m2c (0x00563710) */
+void func_00563710(void)
+{
+    void **temp_v0;
+    void **temp_v0_2;
+    void *temp_t2;
+
+    temp_v0 = func_00595E38(data_006FEE04);
+    temp_t2 = *temp_v0;
+    data_006FE5E8 = 0;
+    (*(void (**)(void **, s32 *))((u8 *)temp_t2 + 0x2C))(temp_v0, &data_006FF610);
+    func_00562F78("GetTermsOfService", &data_006FF610, "GetTermsOfService input transaction failure");
+    temp_v0_2 = (*(void **(**)(void **))((u8 *)(*temp_v0) + 8))(temp_v0);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_2) + 0xC))(temp_v0_2, &data_006FF610, func_00563558, 0, 0x7530);
+}
+
+void func_00563830();
+
+/* Synthesized from m2c (0x005638F0) */
+void func_005638F0(void)
+{
+    void **temp_s1;
+    void **temp_v0;
+    void **temp_v0_2;
+    void *temp_t1;
+
+    temp_v0 = func_00595E38(data_006FEE04);
+    temp_t1 = *temp_v0;
+    temp_s1 = temp_v0;
+    data_0084C6EC = 1;
+    (*(void (**)(void **, s32 *))((u8 *)temp_t1 + 0x28))(temp_v0, &data_006FF610);
+    func_00562F78("GetCountryList", &data_006FF610, "Error getting the country list.");
+    temp_v0_2 = (*(void **(**)(void **))((u8 *)(*temp_s1) + 8))(temp_s1);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_2) + 0xC))(temp_v0_2, &data_006FF610, func_00563830, 0, 0x2710);
+}
+
+void func_00563C20();
+extern s32 data_0084C6F4;
+
+/* Synthesized from m2c (0x00563F10) */
+s32 func_00563F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp8)
+{
+    s32 sp20;
+    void **temp_s1;
+    void **temp_v0;
+    void **temp_v0_2;
+    void *temp_t1;
+
+    sp20 = arg0;
+    temp_v0 = func_00595E38(data_006FEE04);
+    temp_t1 = *temp_v0;
+    temp_s1 = temp_v0;
+    data_0084C6F4 = 1;
+    (*(void (**)(void **, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))((u8 *)temp_t1 + 0x14))(temp_v0, &data_006FF610, sp20, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg_sp0 != 0, arg_sp8 != 0);
+    func_00562F78("AddAccount", &data_006FF610, "Error preparing AddAccount");
+    temp_v0_2 = (*(void **(**)(void **))((u8 *)(*temp_s1) + 8))(temp_s1);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_2) + 0xC))(temp_v0_2, &data_006FF610, func_00563C20, 0, 0x2710);
+    return 0;
 }

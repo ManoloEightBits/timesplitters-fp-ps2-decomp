@@ -548,3 +548,16 @@ void func_0051FE78(void)
     var_f1 = (f32) (u32) temp_v0;
     data_0083814C = (s32) ((2.0f * (var_f1 * 2.3283064e-10f)) + 0.5f) + 0x1131;
 }
+
+/* Synthesized from m2c (0x0051D2C0) */
+void func_0051D2C0(void)
+{
+
+    data_006EDC2C = 0;
+    if (data_00837E1C == 0)
+    {
+        func_0028D140(0x1061, 0x100, 0);
+        data_00837E1C = 1;
+    }
+    func_00517418(&data_006EDDE0, 0, 1);
+}

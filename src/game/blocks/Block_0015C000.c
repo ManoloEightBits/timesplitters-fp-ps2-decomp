@@ -357,3 +357,34 @@ void func_0015D9A0(UnkObj15D9A0 *arg0)
         temp_t3(arg0->mField2C);
     }
 }
+
+/* Synthesized from m2c (0x0015CA18) */
+s32 func_0015CA18(u8 *arg0)
+{
+    s32 var_v0;
+    u8 *var_a0;
+    u8 var_t3;
+
+    var_a0 = arg0;
+    var_t3 = *var_a0;
+    var_v0 = 1;
+    if (var_t3 != 0)
+    {
+        while (1)
+        {
+            var_v0 = 0;
+            if ((s8) var_t3 != 0x20)
+            {
+                break;
+            }
+            var_a0 += 1;
+            var_t3 = *var_a0;
+            if (var_t3 == 0)
+            {
+                var_v0 = 1;
+                break;
+            }
+        }
+    }
+    return var_v0;
+}

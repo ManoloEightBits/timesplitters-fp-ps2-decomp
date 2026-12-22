@@ -667,3 +667,61 @@ void func_001A2070(void)
     func_0018B668(0x04000000, 3, func_001A21F0);
     func_0018B668(0x04000000, 1, func_001A21A8);
 }
+
+void func_0018C060();
+f32 func_0019FAC8(void *);
+
+/* Synthesized from m2c (0x001A1188) */
+typedef struct UnkObj1A1188
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x50];
+    void *mField7C; /* 0x7C */
+    char pad80[0x158];
+    f32 mField1D8; /* 0x1D8 */
+    f32 mField1DC; /* 0x1DC */
+} UnkObj1A1188;
+typedef struct UnkObj1A1188_temp_s0
+{
+    char pad00[0x10];
+    f32 mField10; /* 0x10 */
+    char pad14[0x84];
+    f32 mField98; /* 0x98 */
+    f32 mField9C; /* 0x9C */
+    char padA0[0x50];
+    s32 mFieldF0; /* 0xF0 */
+} UnkObj1A1188_temp_s0;
+
+void func_001A1188(UnkObj1A1188 *arg0)
+{
+    f32 temp_f1;
+    f32 temp_f3;
+    s32 temp_t3;
+    void *temp_s0;
+
+    temp_s0 = arg0->mField7C;
+    temp_f3 = ((UnkObj1A1188_temp_s0 *)temp_s0)->mField9C;
+    temp_f1 = ((UnkObj1A1188_temp_s0 *)temp_s0)->mField98 + (((UnkObj1A1188_temp_s0 *)temp_s0)->mField10 * data_00669388 * (1.0f / (f32) data_0066EBA8));
+    ((UnkObj1A1188_temp_s0 *)temp_s0)->mField98 = temp_f1;
+    if (temp_f3 < temp_f1)
+    {
+        ((UnkObj1A1188_temp_s0 *)temp_s0)->mField98 = temp_f3;
+        arg0->mField28 = (s32) (arg0->mField28 & 0xFBFFFFFF);
+        func_0018C060(arg0, (void *)3, 0);
+        temp_t3 = ((UnkObj1A1188_temp_s0 *)temp_s0)->mFieldF0;
+        if (temp_t3 >= 0)
+        {
+            func_00111CB0(temp_t3);
+            ((UnkObj1A1188_temp_s0 *)temp_s0)->mFieldF0 = -1;
+        }
+    }
+    if (((*(s32 (**)(void *, s32))((u8 *)arg0 + 0x158)) != ((void *)0)) && ((func_0019FAC8(arg0) * (arg0->mField1DC / arg0->mField1D8)) < ((UnkObj1A1188_temp_s0 *)temp_s0)->mField98))
+    {
+        (*(void (**)(void *, s32))((u8 *)arg0 + 0x158))(arg0, 0);
+        func_0018C060(arg0, 1, 0);
+        arg0->mField28 = (s32) (arg0->mField28 & 0xFBFFFFFF);
+        func_00111CB0(((UnkObj1A1188_temp_s0 *)temp_s0)->mFieldF0);
+        ((UnkObj1A1188_temp_s0 *)temp_s0)->mFieldF0 = -1;
+    }
+}

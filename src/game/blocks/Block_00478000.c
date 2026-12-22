@@ -429,3 +429,35 @@ void func_00479558(void)
     func_0010D158(temp_s2, 0x40787880, 0x5080, (f32) temp_f20 - (func_0010B208(temp_s2) * 0.5f), (f32) (currentwindow->midy - 0x14));
     return;
 }
+
+extern s32 data_006B6A38;
+
+/* Synthesized from m2c (0x00479260) */
+typedef struct UnkObj479260
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj479260;
+
+s32 func_00479260(UnkObj479260 *arg0)
+{
+    s32 var_t2;
+    s32 var_v0;
+
+    var_t2 = 0;
+    while (1)
+    {
+        if (arg0->mField04 == ((s32 *)((u8 *)(&data_006B6A38) + var_t2 * 0x10)))
+        {
+            var_v0 = var_t2;
+            break;
+        }
+        var_t2 += 1;
+        if (var_t2 >= 4)
+        {
+            var_v0 = 0;
+            break;
+        }
+    }
+    return var_v0;
+}
