@@ -22,7 +22,7 @@ s32 func_00324748(void)
     s32 var_v0;
     u32 temp_t2;
 
-    temp_t2 = data_00653AB0->mFieldDF8;
+    temp_t2 = currentplayer->mFieldDF8;
     switch (temp_t2)
     {
     case 0x3E:

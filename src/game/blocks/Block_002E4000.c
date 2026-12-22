@@ -217,7 +217,7 @@ f32 func_002E7048(chrgun_s *arg0)
     {
         if (func_002E5770() != 0)
         {
-            var_a0 = data_00653AB0->heatPtr->value;
+            var_a0 = currentplayer->heatPtr->value;
         }
         else
         {
@@ -282,7 +282,7 @@ void func_002E76E8(UnkObj2E76E8 *arg0)
     arg0->mField98 = 0;
     if ((arg0 != ((void *)0)) && (temp_a0 = arg0->mField08, ((temp_a0 < data_00687674) != 0)))
     {
-        temp_s0 = &data_00653AAC[temp_a0];
+        temp_s0 = &players[temp_a0];
         if (((UnkObj2E76E8_temp_s0 *)temp_s0)->mField1D4 != 3)
         {
             func_002E5138(temp_s0 + 0x190, 3);
@@ -344,7 +344,7 @@ s32 func_002E6FC8(chrgun_s *arg0)
     {
         if (func_002E5770() != 0)
         {
-            var_a0 = data_00653AB0->heatPtr->value;
+            var_a0 = currentplayer->heatPtr->value;
         }
         else
         {

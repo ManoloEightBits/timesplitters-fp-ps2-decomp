@@ -216,7 +216,7 @@ s32 func_00286A38(s32, s32);
 s32 func_003BA568(s32);
 
 /* 0x003889E8 (968 B): switch on the condition type of a record, 18 cases with a jump table. The draft
-   matches the game's shape (frame, the arg checks, the loop over data_00653AAC) but not yet the order
+   matches the game's shape (frame, the arg checks, the loop over players) but not yet the order
    of the case bodies and the register use: 225 of 248 instructions differ in place (the game has 242).
    Left out of the build until it matches. Types: prop_s and chrdata_s (game/prop.h, game/chrdata.h). */
 #ifdef NON_MATCHING
@@ -262,7 +262,7 @@ void func_003889E8(UnkArg3889E8 *arg0, s32 arg1)
         case 1:
             for (i = 0; i < data_00687674; i++)
             {
-                prop_s *p = data_00653AAC[i].prop;
+                prop_s *p = players[i].prop;
                 if (p->health > 0.0f)
                 {
                     v = func_00186000(p->chrdata->mField684);
@@ -364,7 +364,7 @@ void func_003889E8(UnkArg3889E8 *arg0, s32 arg1)
                     {
                         for (i = 0; i < data_00687674; i++)
                         {
-                            prop_s *q = data_00653AAC[i].prop;
+                            prop_s *q = players[i].prop;
                             if (q != NULL && q->type == 8)
                             {
                                 if (func_00286A38(q->chrdata->id, p->chrdata->id) == 0)

@@ -42,6 +42,6 @@ s32 func_005D7CC0(s32, void *, s32);
 
 s32 func_0046B7E0(void)
 {
-    return func_005D7CC0((s32)data_00653AB0->mField13A4, (data_00643670 * 0x1E8) + &data_0064377C, 0x80) != 0;
+    return func_005D7CC0((s32)currentplayer->mField13A4, (data_00643670 * 0x1E8) + &data_0064377C, 0x80) != 0;
 }
 

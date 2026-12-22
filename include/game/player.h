@@ -5,8 +5,8 @@
 #include "game/gun.h"
 #include "game/prop.h"
 
-/* State of one player, 0x1430 bytes: func_001C9490 allocates data_00687674 of them at data_00653AAC, and
-   data_00653AB0 points to the current one (func_004E5EB0: data_00653AAC + i * 0x1430).
+/* State of one player, 0x1430 bytes: func_001C9490 allocates data_00687674 of them at players, and
+   currentplayer points to the current one (func_004E5EB0: players + i * 0x1430).
    name: TS2 OPM53 SCUS-97176 STABS player_s (player/player.c), whose globals `players` and `currentplayer` are two
    adjacent words like ours, and whose first fields have the same kinds (two ints, a pointer, flags).
    The offsets are the ones our matching functions read; the size and the later fields differ from TS2. */
@@ -41,8 +41,10 @@ STATIC_ASSERT(((u32)&(((player_s *)0)->mFieldE98)) == 0xE98, player_E98_off);
 STATIC_ASSERT(((u32)&(((player_s *)0)->mField13A4)) == 0x13A4, player_13A4_off);
 STATIC_ASSERT(sizeof(player_s) == 0x1430, player_size);
 
-extern player_s *data_00653AAC; /* name: TS2 OPM53 `players` */
-extern player_s *data_00653AB0; /* name: TS2 OPM53 `currentplayer` */
+// name: TS2 OPM53 SCUS-97176 symtab players (player/player.c)
+extern player_s *players;       /* 0x00653AAC */
+// name: TS2 OPM53 SCUS-97176 symtab currentplayer (player/player.c)
+extern player_s *currentplayer; /* 0x00653AB0 */
 extern s32 data_00687674;       /* number of players */
 
 #endif /* TSFP_GAME_PLAYER_H */

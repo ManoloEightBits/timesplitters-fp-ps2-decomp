@@ -14,7 +14,7 @@ void func_001CCF30()
 
 void func_001CEA38()
 {
-    data_00653AB0 = 0;
+    currentplayer = 0;
 }
 
 /* Synthesized from m2c (0x001CEA60) */
@@ -49,6 +49,6 @@ typedef struct UnkObj1CCEF8_elem
 
 void func_001CCEF8(void)
 {
-    func_0031A0E8(((UnkObj1CCEF8_elem *)(u8 *)(data_00653AB0->mField08))->mField26C, data_00653AB0);
+    func_0031A0E8(((UnkObj1CCEF8_elem *)(u8 *)(currentplayer->mField08))->mField26C, currentplayer);
 }
 

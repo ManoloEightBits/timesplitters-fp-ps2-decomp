@@ -155,6 +155,6 @@ typedef struct UnkObj4DAD78_elem
 
 s32 func_004DAD78(void)
 {
-    return ((UnkObj4DAD78_elem *)(u8 *)(*(s32 *)((data_00653AB0->mFieldDF8 * 4) + data_0064606C)))->mField8C == 0x16;
+    return ((UnkObj4DAD78_elem *)(u8 *)(*(s32 *)((currentplayer->mFieldDF8 * 4) + data_0064606C)))->mField8C == 0x16;
 }
 

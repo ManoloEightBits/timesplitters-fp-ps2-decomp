@@ -94,7 +94,7 @@ s32 func_002E83F8(chrgun_s *arg0)
     s32 *temp_t0;
     s32 var_v0;
 
-    if ((arg0->mField44 == 0) || ((temp_t0 = func_002E50F0(&data_00682F2C[arg0->gunType], 0), var_v0 = 1, ((data_00653AB0->flags & 0x4000) == 0)) && ((data_00628E9D != 0xA) || !(*temp_t0 & 0x40))))
+    if ((arg0->mField44 == 0) || ((temp_t0 = func_002E50F0(&data_00682F2C[arg0->gunType], 0), var_v0 = 1, ((currentplayer->flags & 0x4000) == 0)) && ((data_00628E9D != 0xA) || !(*temp_t0 & 0x40))))
     {
         var_v0 = 0;
     }
@@ -134,7 +134,7 @@ s32 func_002E9510(UnkObj2E9510 *arg0)
     void *temp_t1;
     void *temp_t2;
 
-    if ((arg0 == ((void *)0)) || (temp_t0 = arg0->mField08, ((temp_t0 < data_00687674) == 0)) || (temp_t1 = &data_00653AAC[temp_t0], (arg0->mField94 != 0)) || ((temp_t2 = ((UnkObj2E9510_temp_t1 *)temp_t1)->mField544, var_v0 = 0, (temp_t2 != ((void *)0))) && (((UnkObj2E9510_temp_t1 *)temp_t1)->mField59C != 0) && (var_v0 = 1, ((((UnkObj2E9510_elem *)(u8 *)(((UnkObj2E9510_temp_t2 *)temp_t2)->mField04))->mField40 & 0x8000) == 0))))
+    if ((arg0 == ((void *)0)) || (temp_t0 = arg0->mField08, ((temp_t0 < data_00687674) == 0)) || (temp_t1 = &players[temp_t0], (arg0->mField94 != 0)) || ((temp_t2 = ((UnkObj2E9510_temp_t1 *)temp_t1)->mField544, var_v0 = 0, (temp_t2 != ((void *)0))) && (((UnkObj2E9510_temp_t1 *)temp_t1)->mField59C != 0) && (var_v0 = 1, ((((UnkObj2E9510_elem *)(u8 *)(((UnkObj2E9510_temp_t2 *)temp_t2)->mField04))->mField40 & 0x8000) == 0))))
     {
         var_v0 = 0;
     }

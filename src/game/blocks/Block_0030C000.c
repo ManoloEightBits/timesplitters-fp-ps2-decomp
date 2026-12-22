@@ -11,7 +11,7 @@ void func_0030C180();       // 0x0030C180
 
 void func_0030C130()
 {
-    if (data_00653AB0->mField00 == 0)
+    if (currentplayer->mField00 == 0)
     {
         func_0030C180();
     }

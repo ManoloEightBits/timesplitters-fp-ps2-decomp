@@ -243,7 +243,7 @@ void func_001D0828(s32 arg0)
     s32 var_t1;
     void *var_t2;
 
-    var_t2 = data_00653AAC;
+    var_t2 = players;
     if ((var_t2 != ((void *)0)) && (data_00687674 > 0))
     {
         var_t1 = data_00687674;

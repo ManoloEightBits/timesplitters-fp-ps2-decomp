@@ -56,7 +56,7 @@ s32 func_00358F28(s32 arg0, s32 arg1)
 {
     if ((arg1 == 3) || (arg1 == 5))
     {
-        data_00653AB0->mFieldE98 = 0;
+        currentplayer->mFieldE98 = 0;
     }
     return 0;
 }

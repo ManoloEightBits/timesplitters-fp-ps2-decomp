@@ -216,7 +216,7 @@ typedef struct UnkObj51EDA0
 
 void func_0051EDA0(UnkObj51EDA0 *arg0)
 {
-    data_00653AB0 = (player_s *)arg0->mField14;
+    currentplayer = (player_s *)arg0->mField14;
     func_00525580(0);
     data_00837E34 = 1;
 }

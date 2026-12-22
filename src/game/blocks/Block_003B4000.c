@@ -7,10 +7,10 @@ void func_003B4130(s32);
 
 void func_003B5EB8(void)
 {
-    data_00653AB0->mFieldE00 = 0;
-    if ((data_00653AB0->flags & 0x20) && !(data_00653AB0->mField118 & 0x650))
+    currentplayer->mFieldE00 = 0;
+    if ((currentplayer->flags & 0x20) && !(currentplayer->mField118 & 0x650))
     {
-        data_00653AB0->mFieldE00 = 1;
+        currentplayer->mFieldE00 = 1;
     }
 }
 
@@ -21,7 +21,7 @@ s32 func_003B7278(s32 arg0, s32 arg1, s32 arg2)
     s32 var_v0;
 
     var_v0 = 0;
-    if (data_00653AB0->mField118 == 0x200)
+    if (currentplayer->mField118 == 0x200)
     {
         func_003B4130(arg2);
         var_v0 = 1;

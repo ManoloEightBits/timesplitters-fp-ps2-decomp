@@ -24,8 +24,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    with a field of its own). `func_00512260` is in too: see
    `data_006EC848` under "Decided".
    Shared globals now have their type in `include/game/` (table in `docs/BINARY.md`): players, current player, weapon
-   types. Next of the kind: `data_00643674`, and more `player_s` fields (329 drafts read the current player). Open: give
-   `data_00653AAC`, `data_00653AB0` the names TS2 uses (`players`, `currentplayer`).
+   types. Next of the kind: `data_00643674`, and more `player_s` fields (329 drafts read the current player).
 3. Each converter run is one commit (the owner's choice); tools go in a commit of their own before it.
 4. The research of 2026-12-21 on external sources led to four decisions ("Decided") and leads (step 5 of "Next,
    in order"). The game's blocks are C since that day (`docs/MATCHING.md`, "From m2c's drafts to C"). Agents must not fetch tcrf.net (it bans AI clients).
@@ -198,6 +197,8 @@ Decided (every decision of the owner goes here, or in the doc it concerns with a
   it. Commits and pushes only when the owner says so (`AGENTS.md`).
 - **Type of `data_006EC848` (2026-12-22, the owner left it to the agent):** a pointer to a struct, `UnkObj6EC848 *`,
   declared once in `include/game/unk_006EC848.h`; no block declares it by hand. Eight functions match with it.
+- **Names of the player globals (2026-12-22):** `0x00653AAC` is `players` and `0x00653AB0` `currentplayer`, as in *TimeSplitters 2*
+  (evidence in `docs/BINARY.md`). The converter takes any name from `config/symbols.txt`.
 
 ## Porting the tools from Whirl Tour
 

@@ -303,7 +303,7 @@ typedef struct UnkObj34EE90_elem
 
 void func_0034EE90(UnkObj34EE90 *arg0)
 {
-    func_003BA858(func_003BA568(((UnkObj34EE90_elem *)(u8 *)(arg0->mField2E4))->mField28), 1, (s32)data_00653AB0->prop);
+    func_003BA858(func_003BA568(((UnkObj34EE90_elem *)(u8 *)(arg0->mField2E4))->mField28), 1, (s32)currentplayer->prop);
 }
 
 void *func_001ACB50(s32);

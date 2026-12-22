@@ -135,7 +135,7 @@ void func_002E77E8(s32, s32);
 
 void func_0037F6C0(void)
 {
-    func_002E77E8((s32)data_00653AAC->prop->chrdata, 0);
+    func_002E77E8((s32)players->prop->chrdata, 0);
     data_008292BC = 0;
     data_008292C0 = 0;
 }

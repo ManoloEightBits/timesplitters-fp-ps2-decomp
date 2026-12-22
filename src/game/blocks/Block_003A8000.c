@@ -64,7 +64,7 @@ void func_003A99B8(UnkObj3A99B8 *arg0)
     func_003A8B98(0xA, 0);
     func_001137D8(0);
     temp_t3 = arg0->mField22C;
-    data_00653AB0->mFieldE98 = 0;
+    currentplayer->mFieldE98 = 0;
     if (temp_t3 >= 0)
     {
         func_00111CB0(temp_t3);

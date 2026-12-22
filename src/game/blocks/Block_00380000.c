@@ -127,7 +127,7 @@ void func_00381AC0(s8 **arg0, s8 **arg1, s32 arg2)
     {
         *arg0 = temp_t3;
     }
-    temp_t1 = (data_00653AB0->mField04 * 0x1FE) + temp_t0 + &data_008289A0;
+    temp_t1 = (currentplayer->mField04 * 0x1FE) + temp_t0 + &data_008289A0;
     if (*temp_t1 != 0)
     {
         *arg1 = temp_t1;

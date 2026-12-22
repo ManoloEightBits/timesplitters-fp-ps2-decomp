@@ -118,7 +118,7 @@ s32 func_0010F730(void)
     s32 var_v0;
 
     var_v0 = 0;
-    if (!(data_00628EA0 & 0xE0000200) && ((data_00687670 >= 0x65) || (data_00653AAC == ((void *)0)) || (data_00653AAC->mField118 != 0x100)))
+    if (!(data_00628EA0 & 0xE0000200) && ((data_00687670 >= 0x65) || (players == ((void *)0)) || (players->mField118 != 0x100)))
     {
         var_v0 = 1;
     }

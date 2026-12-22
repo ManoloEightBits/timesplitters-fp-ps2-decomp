@@ -78,6 +78,6 @@ typedef struct UnkObj1ACDC8_elem
 
 void func_001ACDC8(void **arg0)
 {
-    func_001ACE08(func_001ACB50(((UnkObj1ACDC8_elem *)(u8 *)(*arg0))->mField44), (s32)data_00653AAC->prop);
+    func_001ACE08(func_001ACB50(((UnkObj1ACDC8_elem *)(u8 *)(*arg0))->mField44), (s32)players->prop);
 }
 

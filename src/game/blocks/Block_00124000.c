@@ -65,7 +65,7 @@ s32 func_00127260()
 
 void func_00127368()
 {
-    func_001C8868((s32)data_00653AAC);
+    func_001C8868((s32)players);
 }
 
 void func_00127398()

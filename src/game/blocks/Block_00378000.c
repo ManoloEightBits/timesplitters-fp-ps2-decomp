@@ -69,7 +69,7 @@ void func_00378838(void)
     func_005D7F08((char *)data_0069C7D4 + 0xC, 0, 0x19C8);
     if (data_00628EB8 == 4)
     {
-        data_00653AAC->flags = (s32) (data_00653AAC->flags | 0x8000);
+        players->flags = (s32) (players->flags | 0x8000);
     }
 }
 
