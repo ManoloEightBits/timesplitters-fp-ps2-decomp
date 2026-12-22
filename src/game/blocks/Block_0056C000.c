@@ -205,3 +205,18 @@ void func_0056F640(s32 arg0)
 {
     func_005D7D54(arg0, data_0084FAD0, 0x8000);
 }
+
+extern s32 data_006FEC04;
+extern s32 data_006FEDF8;
+extern s32 data_0084DF24;
+void func_0056C3B0()
+{
+    if (data_0084DF24 != 0)
+    {
+        data_006FEC04 = 1;
+    }
+    else
+    {
+        data_006FEDF8 = 1;
+    }
+}

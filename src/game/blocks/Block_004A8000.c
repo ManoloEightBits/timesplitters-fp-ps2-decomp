@@ -12,7 +12,7 @@ s32 func_004AA1D8();       // 0x004AA1D8
 s32 func_004AA238(s32);    // 0x004AA238
 s32 func_004AA360(s32);    // 0x004AA360
 void func_004AAE38(s32);   // 0x004AAE38
-void func_004AB0C8();      // 0x004AB0C8
+s32 func_004AB0C8();       // 0x004AB0C8
 s32 func_004B36E8(s32);    // 0x004B36E8
 extern char data_006C5B90;
 extern s32 data_006C5B80;
@@ -264,3 +264,22 @@ void func_004AA118(void)
     data_006D1208 = ((UnkObj4AA118_data_006C3E60 *)data_006C3E60)->mFieldDD10 + ((UnkObj4AA118_data_006C3E60 *)data_006C3E60)->mField280;
 }
 
+s32 func_004AB140(s32 arg0)
+{
+    s32 var_v0;
+
+    var_v0 = func_004AB0C8();
+    switch (arg0)
+    {
+    case 7:
+block_3:
+        var_v0 += 0x40;
+        break;
+    case 9:
+        goto block_3;
+    case 14:
+        var_v0 += 0xC8;
+        break;
+    }
+    return var_v0;
+}

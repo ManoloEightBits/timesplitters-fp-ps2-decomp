@@ -183,3 +183,36 @@ s32 func_0014E2A0(UnkObj14E2A0 *arg0)
 {
     return arg0->mField1F0;
 }
+
+extern s32 data_00643E28;
+void func_001508A8();
+
+/* Synthesized from m2c (0x0014EA20) */
+typedef struct UnkObj14EA20_data_00643674
+{
+    char pad00[0x17C];
+    s32 mField17C; /* 0x17C */
+} UnkObj14EA20_data_00643674;
+typedef struct UnkObj14EA20_data_00643E1C
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj14EA20_data_00643E1C;
+typedef struct UnkObj14EA20_data_00643E20
+{
+    char pad00[0xB0];
+    s32 mFieldB0; /* 0xB0 */
+} UnkObj14EA20_data_00643E20;
+
+#ifdef NON_MATCHING
+// 0x0014EA20: still differs from the game.
+void func_0014EA20(void)
+{
+    ((UnkObj14EA20_data_00643E1C *)data_00643E1C)->mField14 = 0;
+    ((UnkObj14EA20_data_00643E20 *)data_00643E20)->mFieldB0 = 1;
+    func_001508A8();
+    data_00643E28 = 0;
+    ((UnkObj14EA20_data_00643674 *)data_00643674)->mField17C = (s32) (((UnkObj14EA20_data_00643674 *)data_00643674)->mField17C + 1);
+}
+#endif
+

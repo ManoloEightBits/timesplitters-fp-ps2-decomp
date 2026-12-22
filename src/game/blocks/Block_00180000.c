@@ -121,3 +121,22 @@ void func_00183310()
     func_00149888();
     func_00134D88();
 }
+
+extern s32 data_0064A164;
+
+/* Synthesized from m2c (0x00183278) */
+typedef struct UnkObj183278_data_0064A160
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj183278_data_0064A160;
+
+void func_00183278(s32 arg0)
+{
+    if (data_0064A160 != 0)
+    {
+        ((UnkObj183278_data_0064A160 *)data_0064A160)->mField1C = 1;
+        data_0064A164 &= arg0;
+    }
+}
+

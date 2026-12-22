@@ -140,3 +140,26 @@ s32 func_004D0D80(s32 arg0)
     return ((UnkObj4D0D80_data_0083138C *)data_0083138C)->mFieldB0 + (arg0 * 0x58);
 }
 
+s32 func_0039A798();
+void func_0039A7C8(s32);
+void func_0039A870(s32);
+typedef struct UnkObj4D02E8
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj4D02E8;
+s32 func_004D02E8(UnkObj4D02E8 *arg0)
+{
+    s32 temp_s0;
+
+    temp_s0 = arg0->mField7C;
+    if (func_0039A798() != 0)
+    {
+        func_0039A870(temp_s0);
+    }
+    else
+    {
+        func_0039A7C8(temp_s0);
+    }
+    return 0;
+}

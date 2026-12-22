@@ -89,3 +89,24 @@ void func_00157FF0(UnkObj157FF0 *arg0)
     arg0->mField60 = func_00157F28(arg0);
 }
 
+extern f32 data_00645108;
+
+/* Synthesized from m2c (0x00154458) */
+typedef struct UnkObj154458
+{
+    char pad00[0x80];
+    f32 mField80; /* 0x80 */
+    f32 mField84; /* 0x84 */
+    char pad88[0x34];
+    f32 mFieldBC; /* 0xBC */
+} UnkObj154458;
+
+void func_00154458(UnkObj154458 *arg0)
+{
+    f32 temp_f1;
+
+    temp_f1 = arg0->mField84;
+    arg0->mField80 = temp_f1;
+    arg0->mFieldBC = (f32) (temp_f1 * data_00645108);
+}
+

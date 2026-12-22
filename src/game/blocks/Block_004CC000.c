@@ -522,3 +522,14 @@ s32 func_004CE868(void)
     return ((UnkObj4CE868_data_0083138C *)data_0083138C)->mFieldA8;
 }
 
+s32 func_004BCCE8(s32, s32);
+extern s32 data_006C3EAC;
+void func_004CD1A0(s32 arg0, s32 arg1)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_004BCCE8(data_006C3EAC, 0xC77668);
+    func_004CD178(temp_v0 + 0x62, arg0, arg1);
+    func_004CD178(temp_v0 + 0x82, arg0, arg1);
+    func_004CD178(temp_v0 + 0x162, arg0, arg1);
+}

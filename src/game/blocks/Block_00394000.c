@@ -39,3 +39,18 @@ s32 func_00397098()
 void func_003970B8()
 {
 }
+
+extern s32 data_006A7C70;
+typedef struct UnkObj3966E8
+{
+    char pad00[0x230];
+    s32 mField230; /* 0x230 */
+} UnkObj3966E8;
+void func_003966E8(UnkObj3966E8 *arg0)
+{
+    if (arg0 != ((void *)0))
+    {
+        arg0->mField230 = (s32) data_006A7C70;
+        data_006A7C70 += 1;
+    }
+}

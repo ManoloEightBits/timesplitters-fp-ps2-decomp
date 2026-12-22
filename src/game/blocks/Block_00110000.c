@@ -234,3 +234,8 @@ s32 func_001135F8(s32 arg0, UnkObj1135F8_arg1 *arg1)
     return var_v0;
 }
 
+extern u32 data_006182DC;
+u32 func_00112EA8(u32 arg0)
+{
+    return (data_006182DC & (1 << arg0)) != 0;
+}

@@ -371,3 +371,39 @@ void *func_00563BF8()
 {
     return &data_006FE5F8;
 }
+
+s32 func_00598700(s32);
+void func_00598710(s32);
+s32 func_00562F78(s32 arg0, s32 arg1)
+{
+    s32 var_v0;
+
+    if (func_00598700(arg1) != 0)
+    {
+        func_00598710(arg1);
+        var_v0 = 1;
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+
+extern s32 data_006FDEA8;
+extern s32 data_006FDEAC;
+s32 func_00561F60(s32 *arg0)
+{
+    s32 var_v0;
+
+    if (data_006FDEA8 != 0)
+    {
+        var_v0 = 2;
+        *arg0 = data_006FDEAC;
+    }
+    else
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}

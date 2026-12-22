@@ -135,3 +135,11 @@ s32 func_0027C290(UnkObj27C290 *arg0)
     return arg0->mField0C;
 }
 
+s32 func_0027C190(s32 *arg0)
+{
+    s32 temp_s0;
+
+    temp_s0 = *arg0;
+    func_005D7F08(arg0, 0, 0x10);
+    return temp_s0;
+}

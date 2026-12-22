@@ -94,3 +94,26 @@ void func_002DE700(void)
     data_00672DA0 = 0;
 }
 
+extern s32 * data_00672DB4;
+extern void * data_00672DB8;
+extern s32 data_0081DEB0;
+extern char data_0081DEC0;
+
+/* Synthesized from m2c (0x002DE528) */
+typedef struct UnkObj2DE528
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj2DE528;
+
+void func_002DE528(UnkObj2DE528 *arg0, s32 arg1)
+{
+    data_00672DB4 = (s32 *)&data_0081DEC0;
+    data_00672DB8 = &data_0081DEC0 + 0x3FF0;
+    func_002DD9E0((s32)&data_0081DEC0);
+    arg0->mField04 = 0;
+    data_00672DB0 = (s32)arg0;
+    data_0081DEB0 = data_00672E54;
+    data_00672E54 = arg1;
+}
+

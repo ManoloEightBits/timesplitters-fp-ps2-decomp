@@ -139,3 +139,30 @@ void func_00381AC0(s8 **arg0, s8 **arg1, s32 arg2)
     }
 }
 
+/* Synthesized from m2c (0x00380340) */
+typedef struct UnkObj380340_arg1
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x9B8];
+    s32 mField9DC; /* 0x9DC */
+} UnkObj380340_arg1;
+
+void func_00380340(s32 arg0, UnkObj380340_arg1 *arg1)
+{
+    data_00828798 += 0x19;
+    if (arg1->mField20 != 1)
+    {
+        arg1->mField9DC = 1;
+    }
+}
+
+typedef struct UnkObj383C18
+{
+    char pad00[0xA0];
+    u32 mFieldA0; /* 0xA0 */
+} UnkObj383C18;
+u32 func_00383C18(UnkObj383C18 *arg0, u32 arg1)
+{
+    return (arg0->mFieldA0 & (1 << arg1)) != 0;
+}
