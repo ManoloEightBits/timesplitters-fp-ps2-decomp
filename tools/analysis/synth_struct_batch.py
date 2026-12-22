@@ -102,9 +102,7 @@ def _strip_draft_header(draft_text, addr, conv):
             if lit is None:
                 return None, None, None, 'non-finite double'
             body = re.sub(rf'\b{g}\b', lit, body)
-        elif sec == '.rodata':
-            return None, None, None, f'rodata {typ.strip()}'
-        else:
+        else:  # a table or constant of .rodata too: only its address matters to the caller
             if typ == 'char' and not re.search(rf'(?<!&)\b{g}\b|&{g}\s*[-+]|[-+]\s*&{g}\b', body):
                 typ = 's32'
             sym = conv.a2n.get(ga)
@@ -116,7 +114,7 @@ def _strip_draft_header(draft_text, addr, conv):
             if nm not in conv.n2a:
                 datasyms[nm] = ga
     for cname, (pret, pparams) in protos.items():
-        if not dtc.DRAFT_FUNC.match(cname):
+        if not dtc.DRAFT_FUNC.match(cname) and (cname.startswith('_') or cname not in conv.n2a):
             return None, None, None, f'callee {cname}'
         calls = dtc.call_args(cname, body)
         ptypes_c = [] if pparams.strip() in ('', 'void') else [
@@ -808,6 +806,41 @@ def explicit_returns(body):
         yield body[:m.end()] + f'{m[1]}return;\n' + body[m.end():]
 
 
+def appended_elements(body):
+    """Variants of adding an element to a table (`n += 1; p = offset + &table; p->b = y; p->a = x;`) with the fields
+    first and the counter last, as the source has it: the scheduler moves the counter up."""
+    m = re.search(r'(?m)^( +)(\w+) (?:\+= 1;|= \(?s?3?2?\)? ?\(?\2 \+ 1\)?;)\n\1(temp_\w+) = ([^;\n]+);\n((?:\1[^\n]*\b\3\b[^\n]* = [^;\n]+;\n)+)', body)
+    if not m:
+        return
+    ind, count, ptr, where, stores = m.groups()
+    off = re.search(r'\btemp_\w+\b', where)
+    if off:  # the offset was computed before the counter changed: write it in place
+        d = re.search(rf'(?m)^ +{off[0]} = ([^;\n]*\b{count}\b[^;\n]*);\n', body[:m.start()])
+        if not d or len(re.findall(rf'\b{off[0]}\b', body)) != 3:
+            return
+        head = body[:d.start()] + body[d.end():m.start()]
+        head = re.sub(rf'(?m)^ +\w[\w *]*\b{off[0]};\n', '', head)
+        where = where.replace(off[0], f'({d[1]})')
+    else:
+        head = body[:m.start()]
+    lines = stores.splitlines(True)
+    rank = lambda l: int((re.search(r'mField([0-9A-F]+) =|\+ 0x([0-9A-F]+)\)* =', l) or [0, '0', None])[1] or '0', 16)
+    for order in dict.fromkeys((tuple(sorted(lines, key=rank)), tuple(lines), tuple(reversed(lines)))):
+        yield f'{head}{ind}{ptr} = {where};\n{"".join(order)}{ind}{count} += 1;\n{body[m.end():]}'
+
+
+def returned_calls(body, decls):
+    """Variants of a void function whose last calls are its result (`return func_X(...);`). m2c cannot see that a
+    result is passed on; Sony's compiler (2.9) makes a jump of a last call only when nothing is returned."""
+    if not re.match(r'void \w+\(', body):
+        return
+    calls = list(re.finditer(r'(?m)^( +)(func_[0-9A-F]{8})(\([^;]*\);)(?=\n(?: *\}\n?)+\s*$)', body))
+    for m in calls:
+        out = 's32' + body[4:m.start()] + f'{m[1]}return {m[2]}{m[3]}' + body[m.end():]
+        out = re.sub(r'(?m)^( +)return;$', r'\1return 0;', out)
+        yield out, [re.sub(rf'^void (?={m[2]}\()', 's32 ', d) for d in decls]
+
+
 def bigger_frame(body, probe):
     """Variants with the stack frame of the game's size: a larger local array, or one more that nothing uses."""
     ours, theirs = probe['ours'][0], probe['theirs'][0]
@@ -1009,12 +1042,15 @@ def guided_variants(body, decls, probe, ctx=''):
             yield 'table', v, decls
     for v, dd in lost_arguments(body, decls, ctx):
         yield 'lost', v, dd
+    if any(a >> 26 == 2 for a in probe['ours']):  # j
+        for v, dd in returned_calls(body, decls):
+            yield 'result', v, dd
     for kind, make in (('return', explicit_returns), ('frame', lambda b: bigger_frame(b, probe)), ('cond', conditional_forms), ('ternary', swapped_ternaries),
                        ('loop', counted_loops), ('switch', small_switches), ('inline', inlined_locals),
                        ('compare', swapped_comparisons)):
         for v in make(body):
             yield kind, v, decls
-    for kind, make in (('ternary', plain_ternaries), ('return', direct_returns)):
+    for kind, make in (('ternary', plain_ternaries), ('return', direct_returns), ('append', appended_elements)):
         for v in make(body):
             yield kind, v, decls
     for make in (absolute_addresses, literal_addresses):

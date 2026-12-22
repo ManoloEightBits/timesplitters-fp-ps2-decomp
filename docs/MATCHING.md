@@ -90,6 +90,9 @@ Consequences for the source:
   `func_X(arg0, 0)`, and `func_X()` is `func_X(arg0)`. It also writes the address of a string as an integer
   (`return 0x714960;`): an address is `lui`/`addiu`, an integer `lui`/`ori`.
 
+- Adding an element to a table: write the fields in order and the counter last (`t[n].a = x; t[n].b = y; n++;`). m2c shows
+  the counter first, because the scheduler moved it up (`func_002888E8`).
+
 ### Sony's libraries in four stretches (2026-12-22)
 
 `verify.SDK_RANGES` are built with `ee-gcc2.9-991111-01`; Fesl and the rest, between them, with 3.2:
@@ -101,6 +104,10 @@ Two independent tests agree on them:
 
 The limits are the first function with the marks of the next compiler; functions that look the same with both may lie on
 the wrong side. In the game's own region no draft matches only with 2.9.
+
+In this compiler (2.9) the last call of a function is a jump (`j`) when nothing is returned, with or without
+`return;`, and a normal call in `return func_X(...);`. A Sony function that ends in a normal call returns its
+result, although m2c writes it as `void` (found 2026-12-22; no compiler option was needed).
 
 ## Candidate builds
 

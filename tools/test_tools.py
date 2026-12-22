@@ -480,6 +480,24 @@ class TestLostForms(unittest.TestCase):
         self.assertEqual(decls, ['void func_00000002();'])
 
 
+class TestReturnedCalls(unittest.TestCase):
+    def test_last_call_is_the_result(self):
+        body = 'void func_00000001(s32 arg0)\n{\n    func_00000002(arg0);\n}'
+        out = list(synth_struct_batch.returned_calls(body, ['void func_00000002(s32);']))
+        self.assertEqual(out, [('s32 func_00000001(s32 arg0)\n{\n    return func_00000002(arg0);\n}',
+                                ['s32 func_00000002(s32);'])])
+
+
+class TestAppendedElements(unittest.TestCase):
+    def test_counter_goes_last_and_fields_in_order(self):
+        body = ('void f(s32 arg0, s32 arg1)\n{\n    s32 temp_t1;\n    void *temp_t3;\n\n    temp_t1 = n * 8;\n    if (n < 4)\n    {\n'
+                '        n += 1;\n        temp_t3 = temp_t1 + &t;\n        ((T *)temp_t3)->mField04 = arg0;\n'
+                '        ((T *)temp_t3)->mField00 = arg1;\n    }\n}')
+        self.assertEqual(next(synth_struct_batch.appended_elements(body)),
+                         'void f(s32 arg0, s32 arg1)\n{\n    void *temp_t3;\n\n    if (n < 4)\n    {\n        temp_t3 = (n * 8) + &t;\n'
+                         '        ((T *)temp_t3)->mField00 = arg1;\n        ((T *)temp_t3)->mField04 = arg0;\n        n += 1;\n    }\n}')
+
+
 class TestCompilerRanges(unittest.TestCase):
     def test_sdk_and_fesl(self):
         self.assertEqual(verify.pick_compiler(addr=0x005B8D80), verify.SDK_COMPILER)
