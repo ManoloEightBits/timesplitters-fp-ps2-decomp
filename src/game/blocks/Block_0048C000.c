@@ -468,3 +468,65 @@ void func_0048EC90(s32 arg0)
     func_0048E7A8(arg0);
     return;
 }
+
+s32 func_0048E018();       // 0x0048E018
+
+extern s32 data_006C3EAC;
+s32 func_001079D8(s32, s32);
+void func_004CB310();
+
+/* Synthesized from m2c (0x0048C4B0) */
+void func_0048C4B0(void)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_001079D8(0x8000, 2);
+    data_006C3EAC = temp_v0;
+    func_005D7F08(temp_v0, 0, 0x8000);
+    func_004CB310();
+    return;
+}
+
+/* Synthesized from m2c (0x0048E760) */
+void func_0048E760(void)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_001079D8(0x9600, 1);
+    data_006C42D0 = temp_v0;
+    func_005D7F08(temp_v0, 0, 0x9600);
+    return;
+}
+
+extern char data_00684510;
+
+/* Synthesized from m2c (0x0048E060) */
+void *func_0048E060(s32 arg0)
+{
+    return (func_0048E018(arg0) * 0x54) + &data_00684510;
+}
+
+extern char data_006B6F48;
+s32 func_0048DE98(s32);
+
+/* Synthesized from m2c (0x0048DF60) */
+void func_0048DF60(s32 *arg0)
+{
+    if (func_0048DE98(*arg0) == 0)
+    {
+        func_00104B28(*(s16 *)((*arg0 * 0xC4) + (u8 *)&data_006B6F48));
+    }
+    return;
+}
+
+/* Synthesized from m2c (0x0048FE58) */
+typedef struct UnkObj48FE58_elem
+{
+    char pad00[0x2E8];
+    s32 mField2E8; /* 0x2E8 */
+} UnkObj48FE58_elem;
+
+s32 func_0048FE58(s32 arg0)
+{
+    return *(s32 *)((((UnkObj48FE58_elem *)(u8 *)(((arg0 * 0xE4) + data_006C3E60)))->mField2E8 * 4) + (u8 *)&data_006C43A8);
+}

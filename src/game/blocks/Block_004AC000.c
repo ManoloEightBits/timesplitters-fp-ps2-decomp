@@ -353,3 +353,36 @@ s32 func_004AF6B8(void)
     }
     return (var_a7 >= 2) ? temp_a6 : 0;
 }
+
+void func_0049EA58();
+
+/* Synthesized from m2c (0x004ADEF8) */
+typedef struct UnkObj4ADEF8_data_006C3E60
+{
+    char pad00[0x11854];
+    s8 mField11854; /* 0x11854 */
+} UnkObj4ADEF8_data_006C3E60;
+
+s32 func_004ADEF8(void)
+{
+    if (((UnkObj4ADEF8_data_006C3E60 *)data_006C3E60)->mField11854 == 1)
+    {
+        func_0049EA58();
+        return 0;
+    }
+    return 1;
+}
+
+s32 func_001079D8(s32, s32);
+void func_005D7D54(s32, s32, s32);
+
+/* Synthesized from m2c (0x004AC9B0) */
+void func_004AC9B0(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_001079D8(0x40, 0);
+    data_006C5B88 = temp_v0;
+    func_005D7D54(temp_v0, arg0, 0x40);
+    return;
+}

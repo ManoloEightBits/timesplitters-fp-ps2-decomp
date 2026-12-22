@@ -89,3 +89,30 @@ void func_001AE048(void)
 {
     func_00111F70(func_001ADEA0());
 }
+
+/* Synthesized from m2c (0x001ACAE8) */
+void func_001ACAE8(void)
+{
+    func_001ACAA8();
+    return;
+}
+
+void func_001AE078();
+
+/* Synthesized from m2c (0x001AE100) */
+typedef struct UnkObj1AE100
+{
+    char pad00[0x20];
+    f32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+} UnkObj1AE100;
+
+void func_001AE100(UnkObj1AE100 *arg0)
+{
+    if (arg0->mField20 <= 0.0f)
+    {
+        arg0->mField24 = 0;
+        arg0->mField20 = (f32) 5.0f;
+        func_001AE078(arg0);
+    }
+}

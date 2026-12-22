@@ -168,3 +168,25 @@ s32 func_0055F6F0(void)
     func_0056EC58();
     return 0;
 }
+
+void func_005B5210(s32);
+void func_005B66A0(s32 *);
+void func_005B8598(void *);
+
+/* Synthesized from m2c (0x0055F8F0) */
+void func_0055F8F0(s32 **arg0)
+{
+    s32 *temp_s0;
+
+    if (arg0 != NULL)
+    {
+        temp_s0 = *arg0;
+        if (temp_s0 != NULL)
+        {
+            func_005B5210(*temp_s0);
+            func_005B8598((u8 *)temp_s0 + 4);
+            func_005B66A0(temp_s0);
+            *arg0 = NULL;
+        }
+    }
+}

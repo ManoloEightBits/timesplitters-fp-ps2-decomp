@@ -223,3 +223,58 @@ void func_0033BE58(void)
     func_001ACE08(temp_v0, ((player_s *)*(s32 *)&players)->prop);
     func_00375BF8(3, 0.0f);
 }
+
+/* Synthesized from m2c (0x0033B388) */
+typedef struct UnkObj33B388
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x4C];
+    f32 mField68; /* 0x68 */
+    char pad6C[0x40];
+    f32 mFieldAC; /* 0xAC */
+    char padB0[0x8];
+    f32 mFieldB8; /* 0xB8 */
+    char padBC[0xE8];
+    f32 mField1A4; /* 0x1A4 */
+} UnkObj33B388;
+
+void func_0033B388(UnkObj33B388 *arg0)
+{
+    f32 temp_f0;
+    f32 temp_f2;
+    f32 temp_f3;
+    f32 temp_f3_2;
+    f32 temp_f4;
+    f32 temp_f6;
+    f32 var_f0;
+
+    temp_f3 = arg0->mField1A4;
+    temp_f4 = data_00669388 * (1.0f / (f32) data_0066EBA8);
+    if (temp_f3 > 0.0f)
+    {
+        arg0->mField1A4 = (f32) (temp_f3 - temp_f4);
+    }
+    else
+    {
+        temp_f2 = arg0->mField68;
+        temp_f6 = arg0->mFieldAC;
+        temp_f3_2 = temp_f2 - temp_f6;
+        temp_f0 = temp_f4 * arg0->mFieldB8 * fabsf(temp_f3_2);
+        arg0->mField18 = (s32) (arg0->mField18 | 0x40);
+        if (0.001f < temp_f0)
+        {
+            var_f0 = temp_f2 + temp_f0;
+        }
+        else
+        {
+            var_f0 = temp_f2 + 0.001f;
+        }
+        arg0->mField68 = var_f0;
+        if (temp_f3_2 >= 0.0f)
+        {
+            arg0->mField68 = temp_f6;
+            func_0018C060(arg0, 3, 0);
+        }
+    }
+}

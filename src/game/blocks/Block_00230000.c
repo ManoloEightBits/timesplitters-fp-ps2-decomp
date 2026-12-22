@@ -265,3 +265,45 @@ void func_00231E68(void)
     func_00231EB0();
     data_0066106C = func_00522778(func_00232F68, 1);
 }
+
+extern s32 data_00660FC8;
+void func_00138C30(const char *, s32);
+s32 func_00143948();
+
+/* Synthesized from m2c (0x00230BD8) */
+void func_00230BD8(void)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00143948();
+    if (temp_v0 >= 0)
+    {
+        func_0018C410(temp_v0);
+    }
+    if ((data_00660FC8 != 0) && (data_00805BD8 == 0))
+    {
+        func_00138C30("textures/misc/clouds256x256.raw", 0);
+    }
+    return;
+}
+
+void func_00230A18();
+s32 func_002CFD50(s32);
+s32 func_002D0960(s32);
+
+/* Synthesized from m2c (0x002313F8) */
+void func_002313F8(void)
+{
+    s32 temp_s0;
+    s32 temp_s1;
+
+    if (data_00660FC8 != 0)
+    {
+        temp_s1 = func_002D0960(1);
+        temp_s0 = func_002CFD50(0);
+        func_00230A18();
+        func_002D0960(temp_s1);
+        func_002CFD50(temp_s0);
+    }
+    return;
+}

@@ -411,3 +411,10 @@ s32 func_0028C7E0(void)
 {
     return (!(data_00687670 != 4)) ? 7 : 8;
 }
+
+/* Synthesized from m2c (0x0028E9F0) */
+void func_0028E9F0(void)
+{
+    func_0028E9C8();
+    return;
+}

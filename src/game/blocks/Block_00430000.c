@@ -226,3 +226,33 @@ void func_00430DB8(void)
         ((UnkObj430DB8_elem *)(u8 *)(func_00142138()))->mField6A8 = 1;
     }
 }
+
+/* Synthesized from m2c (0x00431938) */
+s32 func_00431938(s32 arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 8;
+    if (!(arg0 & 0x10))
+    {
+        var_v0 = (arg0 & 0x20) ? 2 : 5;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x00431970) */
+s32 func_00431970(s32 arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 8;
+    if (!(arg0 & 2))
+    {
+        var_v0 = 6;
+        if (!(arg0 & 4))
+        {
+            var_v0 = (arg0 & 8) ? 2 : 5;
+        }
+    }
+    return var_v0;
+}

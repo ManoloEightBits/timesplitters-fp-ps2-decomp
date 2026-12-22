@@ -106,3 +106,20 @@ void func_005AEE30(UnkObj5AEE30 *arg0)
     } while (var_t2 >= 0);
     arg0->mField180 = 0;
 }
+
+void func_005AB130(s32, s32, s32, s32);
+s32 func_005B13C0(s32, s32);
+
+/* Synthesized from m2c (0x005AFE98) */
+typedef struct UnkObj5AFE98
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x50];
+    s32 mField58; /* 0x58 */
+} UnkObj5AFE98;
+
+void func_005AFE98(UnkObj5AFE98 *arg0, s32 arg1, s32 arg2)
+{
+    func_005AB130(arg0->mField04, 0x504C5654, arg1, (func_005B13C0(arg0->mField58, arg2) != 0) ? 0 : 0x6E74666E);
+}

@@ -165,3 +165,30 @@ void func_004F2440(UnkObj4F2440 *arg0)
         }
     }
 }
+
+s32 func_00108098(s32);            // 0x00108098
+void func_004F0248();              // 0x004F0248
+void func_004F5948();              // 0x004F5948
+void func_004F68E8();              // 0x004F68E8
+void func_00502370();              // 0x00502370
+void func_00560DC0();              // 0x00560DC0
+void func_005D7F08(s32, s32, s32); // 0x005D7F08
+extern s32 data_006E3E9C;
+extern s32 data_006EFE20;
+extern s32 data_008362F0;
+extern s32 data_00836308;
+extern s32 data_0083630C;
+
+void func_004F04F0()
+{
+    func_004F0248();
+    data_006E3E9C = 1;
+}
+
+void func_004F2100()
+{
+    func_004F68E8();
+    func_004F5948();
+    data_006E64AC = 2;
+    data_006E64B0 = 0;
+}

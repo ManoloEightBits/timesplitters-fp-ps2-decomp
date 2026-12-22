@@ -349,3 +349,22 @@ void func_00130F10(void)
 {
     func_00130E78(func_0012F7A8());
 }
+
+extern s32 data_00622150;
+extern s32 data_00622154;
+extern s32 data_00622164;
+extern s32 data_007A0568;
+extern s32 data_007A056C;
+void func_001306E0();
+void func_00130960(s32);
+
+/* Synthesized from m2c (0x00130680) */
+void func_00130680(void)
+{
+    data_00622150 = data_00622154;
+    data_007A0568 = data_007A056C;
+    data_00622164 = 0;
+    func_00130960(0);
+    func_001306E0();
+    return;
+}

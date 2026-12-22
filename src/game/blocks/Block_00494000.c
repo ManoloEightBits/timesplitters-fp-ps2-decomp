@@ -149,3 +149,6 @@ void func_00495BC8(void)
     func_0048FFD0(temp_s0, temp_f21, ((UnkObj495BC8_data_006C3E60 *)data_006C3E60)->mField2F98, temp_f21, temp_f20);
     func_0048FFD0(temp_s0, ((UnkObj495BC8_data_006C3E60 *)data_006C3E60)->mField2F94, temp_f20, temp_f21, temp_f20);
 }
+
+s32 func_00494E60();     // 0x00494E60
+

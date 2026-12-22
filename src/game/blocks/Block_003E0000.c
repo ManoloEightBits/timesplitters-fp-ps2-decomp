@@ -58,3 +58,17 @@ void func_003E23F8(UnkObj3E23F8 *arg0)
         }
     }
 }
+
+void func_003E0E60();
+
+/* Synthesized from m2c (0x003E1178) */
+void func_003E1178(s32 arg0, s32 arg1)
+{
+    func_003E0E60(arg0, arg1, 0);
+}
+
+/* Synthesized from m2c (0x003E11A0) */
+void func_003E11A0(s32 arg0, s32 arg1)
+{
+    func_003E0E60(arg0, arg1, 1);
+}

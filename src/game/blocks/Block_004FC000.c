@@ -102,3 +102,18 @@ s32 func_004FE270(void)
 {
     return data_006E64A8;
 }
+
+extern char data_006E5A10;
+void func_004FF188(s32, s32);
+
+/* Synthesized from m2c (0x004FF148) */
+typedef struct UnkObj4FF148_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4FF148_elem;
+
+void func_004FF148(s32 arg0, s32 arg1)
+{
+    func_004FF188(((UnkObj4FF148_elem *)(u8 *)(((arg0 * 0x128) + &data_006E5A10)))->mField04, arg1 & 0xFF);
+}

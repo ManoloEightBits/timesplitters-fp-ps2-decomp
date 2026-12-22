@@ -150,3 +150,26 @@ f32 func_00391270(s32 arg0, s32 arg1)
     }
     return var_f0;
 }
+
+extern char data_008292D8;
+
+/* Synthesized from m2c (0x00391BF8) */
+s32 func_00391BF8(u32 arg0, s32 arg1)
+{
+    if ((arg0 < 8U) && (arg1 >= 0) && (arg1 < 3))
+    {
+        return *(s32 *)((((arg0 * 3) + arg1) * 4) + (u8 *)&data_008292D8);
+    }
+    return 0;
+}
+
+extern s32 data_006A2C08;
+
+/* Synthesized from m2c (0x00391D30) */
+void func_00391D30(void)
+{
+    data_008293A8 = -1;
+    data_006A2C10 = 0;
+    data_006A2C08 = 0;
+    data_006A2C0C = -1;
+}

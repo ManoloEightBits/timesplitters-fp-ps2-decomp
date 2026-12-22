@@ -383,3 +383,78 @@ void func_0018B4E0(void)
 {
     func_0018B510(func_00185F38());
 }
+
+extern s32 data_0064A4D8;
+extern s32 data_0064A4D4;
+extern s32 data_0064DC98;
+extern s32 data_0064DCC0;
+extern s32 data_0064DCC4;
+extern s32 data_0076E880;
+void func_0018B5E0(s32, s32);
+void func_001A2110();
+void func_001A2468();
+
+/* Synthesized from m2c (0x0018BF08) */
+void func_0018BF08(void)
+{
+    if (data_0076E880 == 0)
+    {
+        data_0064A4D4 = 0;
+        data_0064DC98 = 0;
+        data_0064DCC0 = 0;
+        data_0064A4D8 = 0;
+        data_0064DCC4 = 0;
+    }
+    func_001A2468();
+    func_0018B5E0(2, 0);
+    func_001A2110();
+    return;
+}
+
+/* Synthesized from m2c (0x0018BFE0) */
+typedef struct UnkObj18BFE0_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj18BFE0_elem;
+
+s32 func_0018BFE0(s32 arg0)
+{
+    return ((UnkObj18BFE0_elem *)(u8 *)(((arg0 * 0x30) + data_00685E90)))->mField10;
+}
+
+/* Synthesized from m2c (0x00188488) */
+typedef struct UnkObj188488_temp_a1
+{
+    char pad00[0xC];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj188488_temp_a1;
+typedef struct UnkObj188488_temp_t2
+{
+    char pad00[0xC];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj188488_temp_t2;
+
+f32 func_00188488(s32 arg0, s32 arg1)
+{
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f2;
+    void *temp_t2;
+
+    temp_t2 = data_0064A188 + (arg0 << 5);
+    temp_f2 = ((UnkObj188488_temp_a1 *)(data_0064A188 + (arg1 << 5)))->mField0C - ((UnkObj188488_temp_t2 *)temp_t2)->mField0C;
+    temp_f1 = ((UnkObj188488_temp_a1 *)(data_0064A188 + (arg1 << 5)))->mField10 - ((UnkObj188488_temp_t2 *)temp_t2)->mField10;
+    temp_f0 = ((UnkObj188488_temp_a1 *)(data_0064A188 + (arg1 << 5)))->mField14 - ((UnkObj188488_temp_t2 *)temp_t2)->mField14;
+    return sqrtf((temp_f2 * temp_f2) + (temp_f1 * temp_f1) + (temp_f0 * temp_f0));
+}
+
+/* Synthesized from m2c (0x0018B668) */
+void func_0018B668(s32 arg0, s32 arg1, s32 arg2)
+{
+    *(s32 *)((((func_0018B628() * 6) + arg1) * 4) + (u8 *)&data_007DDC00) = arg2;
+}

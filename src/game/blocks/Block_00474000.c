@@ -176,3 +176,36 @@ void func_00474C38(void)
 {
     func_00159008(*(s32 *)((data_00643670 * 4) + (u8 *)&data_0082E9D0), &data_006B69E8);
 }
+
+void func_005072A8();
+
+/* Synthesized from m2c (0x00474100) */
+void func_00474100(void)
+{
+    func_005072A8();
+    return;
+}
+
+void func_00506038();
+
+/* Synthesized from m2c (0x004744E0) */
+void func_004744E0(void)
+{
+    func_00506038();
+    return;
+}
+
+void func_00504118();
+
+/* Synthesized from m2c (0x004743C0) */
+void func_004743C0(void)
+{
+    func_00504118();
+    func_001591B8(*(s32 *)((data_00643670 * 4) + (u8 *)&data_0082E9D0));
+}
+
+/* Synthesized from m2c (0x004749A0) */
+void func_004749A0(void)
+{
+    func_001591B8(*(s32 *)((data_00643670 * 4) + (u8 *)&data_0082E9D0));
+}

@@ -244,3 +244,11 @@ void func_00114530(s32 arg0, s32 *arg1, s32 arg2)
     }
     *arg1 = -1;
 }
+
+extern char data_0079EA48;
+
+/* Synthesized from m2c (0x00114C60) */
+s32 func_00114C60(s32 arg0)
+{
+    return (s32) (((*(s32 *)((arg0 * 4) + (u8 *)&data_0079EA48) + 0x3FF) & ~0x3FF) + 0x400) >> 0xA;
+}

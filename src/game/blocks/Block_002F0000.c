@@ -104,3 +104,24 @@ void func_002F02F0(s32 arg0)
     }
     return;
 }
+
+void func_0026A390();
+void func_002E7C48(void *, s32);
+s32 func_002E9720();
+
+/* Synthesized from m2c (0x002F2450) */
+typedef struct UnkObj2F2450
+{
+    char pad00[0x94];
+    s32 mField94; /* 0x94 */
+} UnkObj2F2450;
+
+void func_002F2450(UnkObj2F2450 *arg0)
+{
+    if (arg0->mField94 == 0x21)
+    {
+        func_002E7C48(arg0, func_002E9720(arg0, 0x21, 1));
+        func_0026A390();
+    }
+    return;
+}

@@ -44,3 +44,19 @@ void func_001E2698(void)
         data_007FD310 = data_00628F80 + 0xA;
     }
 }
+
+extern u8 data_00628E9D;
+void func_001E37E8();
+void func_001E3668();
+
+/* Synthesized from m2c (0x001E39E0) */
+void func_001E39E0(void)
+{
+    if (data_00628E9D == 0xA)
+    {
+        func_001E37E8();
+        return;
+    }
+    func_001E3668();
+    return;
+}

@@ -452,3 +452,44 @@ s32 func_0056A720(void)
     }
     return var_v0;
 }
+
+void func_00562F78(const char *, s32, const char *);
+s32 func_00598700();
+s32 func_00598710(s32);
+
+/* Synthesized from m2c (0x00568F90) */
+void func_00568F90(s32 arg0, u8 *arg1)
+{
+    if (func_00598700() != 0)
+    {
+        func_00562F78("DelMutelist", arg0, "Problem with MESSENGER_TXN_DEL_ROSTER");
+        func_005687B8(func_00598710(arg0));
+        *arg1 &= 0xFE;
+    }
+    else
+    {
+        func_005D7F08(arg1, 0, 0x28);
+    }
+    return;
+}
+
+extern s32 data_0084E3D0;
+extern s32 data_0084E57C;
+extern s32 data_006FEDE0;
+
+/* Synthesized from m2c (0x0056AB90) */
+void func_0056AB90(void)
+{
+    data_006FEBE4 = 0;
+    data_006FEBE8 = 0;
+    if (data_006FEC14 == 0xA)
+    {
+        data_006FEDE0 = data_0084E3D0 + 1;
+        data_0084E57C = 1;
+    }
+    else
+    {
+        data_0084E57C = 3;
+    }
+    data_006FEC14 = 0;
+}

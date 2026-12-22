@@ -74,3 +74,11 @@ void *func_0029E950(UnkObj29E950 *arg0, s32 *arg1)
     *arg1 = (s32) (temp_t2 + 1) % (s32) ((UnkObj29E950_temp_v0 *)temp_v0)->mField148;
     return temp_v0 + (temp_t2 * 0x34) + 0x78;
 }
+
+s32 func_001079D8(s32, s32);       // 0x001079D8
+void func_005D7F08(s32, s32, s32); // 0x005D7F08
+extern s32 data_00814570;
+extern s32 data_00814574;
+extern s32 data_00814578;
+extern s32 data_0081457C;
+

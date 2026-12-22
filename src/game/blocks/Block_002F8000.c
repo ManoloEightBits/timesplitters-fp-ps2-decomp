@@ -165,3 +165,14 @@ s32 func_002F9970(s32 arg0, UnkObj2F9970_arg1 *arg1, s32 arg2)
     }
     return 0;
 }
+
+void func_002E51F8();
+
+/* Synthesized from m2c (0x002FAF40) */
+void func_002FAF40(s32 arg0, s32 arg1)
+{
+    func_002E51F8(arg0, 7, arg1);
+    func_002E51F8(arg0, 8, arg1);
+    func_002E51F8(arg0, 9, arg1);
+    return;
+}

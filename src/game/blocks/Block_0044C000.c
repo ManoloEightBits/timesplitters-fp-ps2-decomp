@@ -137,3 +137,17 @@ void func_0044C7C0(void)
     func_00158500(data_006B3CD4, 0);
     return;
 }
+
+extern s32 data_006B4D80;
+
+/* Synthesized from m2c (0x0044C8C8) */
+typedef struct UnkObj44C8C8_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj44C8C8_elem;
+
+void func_0044C8C8(s32 arg0)
+{
+    ((UnkObj44C8C8_elem *)(u8 *)(&data_006B4D80))->mField04 = (s32) (((UnkObj44C8C8_elem *)(u8 *)(&data_006B4D80))->mField04 | arg0);
+}

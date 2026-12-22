@@ -417,3 +417,16 @@ void func_0051F4D0(void)
     func_00507C98();
     func_00507E48(1);
 }
+
+extern s32 data_00687670;
+s32 func_003927A0();
+
+/* Synthesized from m2c (0x0051F8F8) */
+s32 func_0051F8F8(void)
+{
+    if (data_00687670 == 0x16)
+    {
+        return ~func_003927A0() == 0;
+    }
+    return 0;
+}

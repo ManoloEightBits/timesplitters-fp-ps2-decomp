@@ -366,3 +366,73 @@ void func_00517F20(void)
 {
     func_001C5FB0(func_00517E50);
 }
+
+extern s32 data_0066EBA8;
+
+/* Synthesized from m2c (0x00516C78) */
+typedef struct UnkObj516C78
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+} UnkObj516C78;
+typedef struct UnkObj516C78_data_006EC848
+{
+    char pad00[0x54];
+    f32 mField54; /* 0x54 */
+} UnkObj516C78_data_006EC848;
+
+void func_00516C78(UnkObj516C78 *arg0)
+{
+    arg0->mField50 = (s32) (((UnkObj516C78_data_006EC848 *)(*(void **)data_006EC848))->mField54 * (f32) data_0066EBA8);
+}
+
+/* Synthesized from m2c (0x00515C98) */
+void func_00515C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    s32 temp_s5;
+    s32 temp_s7;
+
+    temp_s5 = arg1 + 1;
+    temp_s7 = arg0 + 1;
+    func_002D19D0(temp_s7, temp_s5, arg2 - 1, arg3 - 1, (arg4 & 0xFF) | ~0xFF);
+    func_002D29A0(arg0, arg1, arg2, arg1, (((arg4 + 0x3C) & 0xFF) | ~0xFF));
+    func_002D29A0(temp_s7, arg3, arg2 + 1, arg3, ((arg4 + 0x3C) & 0xFF));
+    func_002D29A0(arg0, temp_s5, arg0, arg3, (((arg4 + 0x3C) & 0xFF) | ~0xFF));
+    func_002D29A0(arg2, temp_s5, arg2, arg3, ((arg4 + 0x3C) & 0xFF));
+}
+
+/* Synthesized from m2c (0x005173C8) */
+typedef struct UnkObj5173C8
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    char pad10[0x10];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+} UnkObj5173C8;
+
+void func_005173C8(UnkObj5173C8 *arg0, f32 fparg0, f32 fparg1)
+{
+    arg0->mField00 = (f32) (arg0->mField20 + fparg0);
+    arg0->mField08 = (f32) (arg0->mField28 + fparg0);
+    arg0->mField04 = (f32) (arg0->mField24 + fparg1);
+    arg0->mField0C = (f32) (arg0->mField2C + fparg1);
+}
+
+/* Synthesized from m2c (0x00517418) */
+typedef struct UnkObj517418
+{
+    char pad00[0x58];
+    s32 mField58; /* 0x58 */
+    s32 mField5C; /* 0x5C */
+} UnkObj517418;
+
+void func_00517418(UnkObj517418 *arg0, s32 arg1, s32 arg2)
+{
+    arg0->mField58 = arg1;
+    arg0->mField5C = arg2;
+}

@@ -326,3 +326,35 @@ void func_00372A90(UnkObj372A90 *arg0)
     ((UnkObj372A90_temp_s0 *)temp_s0)->mFieldD0 = (f32) 3.0f;
     ((UnkObj372A90_temp_v0 *)temp_v0)->mField40 = 0.0f;
 }
+
+void func_003705E8(); // 0x003705E8
+void func_00371F88(); // 0x00371F88
+
+void func_00370800()
+{
+    func_00371F88();
+    func_003705E8();
+}
+
+extern u8 data_00628E9D;
+void func_00372F90();
+
+/* Synthesized from m2c (0x00373048) */
+void func_00373048(void)
+{
+    if (data_00628E9D == 0xD)
+    {
+        func_00372F90();
+    }
+    return;
+}
+
+extern s32 data_0069B388;
+void func_001148F8(s32, void *, void *, f32);
+
+/* Synthesized from m2c (0x00373630) */
+void func_00373630(void)
+{
+    func_001148F8(0x37, &data_00828760, &data_0069B388, 1.0f);
+    return;
+}

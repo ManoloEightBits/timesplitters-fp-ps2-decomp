@@ -136,3 +136,37 @@ void func_005DBA98(s32 arg0, s32 arg1)
 {
     func_005DBAB8(arg0, arg1, data_00707460 + 0x5C);
 }
+
+void func_005D0AE8(s32);
+s32 func_005DAC10(s32, s32, s32);
+
+/* Synthesized from m2c (0x005DBA60) */
+void func_005DBA60(s32 arg0, s32 arg1)
+{
+    func_005D0AE8(func_005DAC10(data_00707460, arg0, arg1));
+    return;
+}
+
+/* Synthesized from m2c (0x005DBA38) */
+void func_005DBA38(s32 arg0, s32 arg1)
+{
+    func_005DAC10(data_00707460, arg0, arg1);
+}
+
+s32 func_005D5700();
+
+/* Synthesized from m2c (0x005D9378) */
+typedef struct UnkObj5D9378
+{
+    char pad00[0xC];
+    u16 mField0C; /* 0x0C */
+} UnkObj5D9378;
+
+s32 func_005D9378(UnkObj5D9378 *arg0)
+{
+    if ((arg0->mField0C & 9) == 9)
+    {
+        return func_005D5700(arg0);
+    }
+    return 0;
+}

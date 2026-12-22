@@ -762,3 +762,17 @@ void func_0021E140(UnkObj21E140 *arg0, f32 fparg0, f32 fparg1)
         arg0->mField6C = fparg1;
     }
 }
+
+extern s32 data_00660190;
+extern s32 data_006601A4;
+s32 func_001079D8(s32, s32);
+void func_0021CAB0();
+
+/* Synthesized from m2c (0x0021CA68) */
+void func_0021CA68(void)
+{
+    data_006601A4 = 0xFA;
+    data_00660190 = func_001079D8(0xF230, 1);
+    func_0021CAB0();
+    return;
+}

@@ -199,3 +199,10 @@ s32 func_0027CC18(UnkObj27CC18 *arg0)
     }
     return var_v0;
 }
+
+s32 func_00277EC0(); // 0x00277EC0
+
+s32 func_0027DA20()
+{
+    return func_00277EC0() & 0x1F;
+}

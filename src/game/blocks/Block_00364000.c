@@ -394,3 +394,34 @@ void func_00366590(void)
     }
     return;
 }
+
+extern u8 data_00628E9D;
+void func_00375BF8(s32, f32);
+s32 func_003B9828(s32, s32);
+
+/* Synthesized from m2c (0x00364DC8) */
+void func_00364DC8(void)
+{
+    s32 temp_t0;
+    s32 var_v0;
+
+    temp_t0 = func_003B9828(0x4F4D4248, 0);
+    var_v0 = 0xA;
+    switch (data_00628E9D)                          /* irregular */
+    {
+    case 0:
+        var_v0 = 7;
+        break;
+    case 2:
+        var_v0 = 0x19;
+        break;
+    case 1:
+        var_v0 = 0xF;
+        break;
+    }
+    if (temp_t0 >= var_v0)
+    {
+        func_00375BF8(5, 0.0f);
+    }
+    return;
+}

@@ -82,3 +82,22 @@ void func_004E69D0(void)
     }
     return;
 }
+
+/* Synthesized from m2c (0x004E5A10) */
+typedef struct UnkObj4E5A10_temp_t2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+    s32 mField40; /* 0x40 */
+} UnkObj4E5A10_temp_t2;
+
+void func_004E5A10(s32 arg0)
+{
+    void *temp_t2;
+
+    temp_t2 = (arg0 * 0x68) + &data_006D6D28;
+    ((UnkObj4E5A10_temp_t2 *)temp_t2)->mField40 = 2;
+    ((UnkObj4E5A10_temp_t2 *)temp_t2)->mField00 = (s32) (((UnkObj4E5A10_temp_t2 *)temp_t2)->mField00 & ~2);
+    func_004E5770(arg0);
+    return;
+}

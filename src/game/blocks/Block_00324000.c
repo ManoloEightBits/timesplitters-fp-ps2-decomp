@@ -137,3 +137,16 @@ void func_00327F58(s32 arg0, s32 arg1)
         break;
     }
 }
+
+void func_00375BF8(s32, f32);
+s32 func_003960C0(s32);
+
+/* Synthesized from m2c (0x00326270) */
+void func_00326270(void)
+{
+    if (func_003960C0(0x53525432) == 0)
+    {
+        func_00375BF8(0xC, 0.0f);
+    }
+    return;
+}

@@ -145,3 +145,134 @@ void func_004421C0(UnkObj4421C0 *arg0)
     func_00159008(data_006B3CD4, &data_006B3D18);
     return;
 }
+
+void func_0042BAC8();
+
+/* Synthesized from m2c (0x00440E98) */
+void func_00440E98(void)
+{
+    func_0042BAC8();
+    return;
+}
+
+extern s32 data_0066EBAC;
+extern s32 data_0066EBB0;
+extern s32 data_0082BFB4;
+void func_002D0960(s32);
+void func_00435E70(s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00441168) */
+void func_00441168(void)
+{
+    func_002D0960(1);
+    if (data_0082BFB4 != 0)
+    {
+        func_00435E70(data_0082BFB4, 0, 0, data_0066EBAC, data_0066EBB0);
+    }
+    return;
+}
+
+void func_00441960();
+
+/* Synthesized from m2c (0x00441AE8) */
+void func_00441AE8(void)
+{
+    func_00441960();
+    return;
+}
+
+/* Synthesized from m2c (0x00441B18) */
+void func_00441B18(void)
+{
+    func_001591B8(data_006B3CD4);
+    return;
+}
+
+/* Synthesized from m2c (0x00441B48) */
+void func_00441B48(void)
+{
+    func_00441960();
+    return;
+}
+
+extern s32 data_006B3DB8;
+void func_00433190();
+
+/* Synthesized from m2c (0x00441B78) */
+void func_00441B78(void)
+{
+    func_00433190();
+    func_00159008(data_006B3CD4, &data_006B3DB8);
+    return;
+}
+
+extern s32 data_006B3F78;
+
+/* Synthesized from m2c (0x00441BB8) */
+void func_00441BB8(void)
+{
+    func_00159008(data_006B3CD4, &data_006B3F78);
+    return;
+}
+
+void func_0052DEC0(s32);
+
+/* Synthesized from m2c (0x00441CA0) */
+void func_00441CA0(void)
+{
+    func_0052DEC0(data_006B3CD4);
+    return;
+}
+
+extern s32 data_006B4BF8;
+void func_0052D628(s32, void *);
+
+/* Synthesized from m2c (0x00441ED8) */
+void func_00441ED8(void)
+{
+    data_006B4D94 = 0;
+    func_0052D628(data_006B3CD4, &data_006B4BF8);
+    return;
+}
+
+extern s32 data_006B4AF8;
+
+/* Synthesized from m2c (0x00442B50) */
+void func_00442B50(void)
+{
+    func_00159008(data_006B3CD4, &data_006B4AF8);
+    return;
+}
+
+extern s32 data_006B4AC0;
+void func_004438B8(s32);
+
+/* Synthesized from m2c (0x00442B88) */
+void func_00442B88(void)
+{
+    func_004438B8(data_006B4D94);
+    func_00159008(data_006B3CD4, &data_006B4AC0);
+    return;
+}
+
+extern s32 data_006B4AD0;
+
+/* Synthesized from m2c (0x00442BD0) */
+void func_00442BD0(void)
+{
+    func_00159008(data_006B3CD4, &data_006B4AD0);
+    return;
+}
+
+extern s32 data_006B6808;
+void func_00468868();
+void func_00469A40();
+
+/* Synthesized from m2c (0x00441A08) */
+void func_00441A08(void)
+{
+    func_00469A40();
+    func_00468868();
+    func_00159008(data_006B3CD4, &data_006B6808);
+    return;
+}

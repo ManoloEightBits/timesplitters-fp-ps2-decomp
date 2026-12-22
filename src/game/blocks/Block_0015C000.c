@@ -182,3 +182,36 @@ void func_0015F5F0(UnkObj15F5F0 *arg0)
     func_00150970(temp_a0, 1 - ((UnkObj15F5F0_temp_a0 *)temp_a0)->mFieldC8);
     return;
 }
+
+void func_00158990();
+
+/* Synthesized from m2c (0x0015C760) */
+typedef struct UnkObj15C760
+{
+    char pad00[0x224];
+    s32 mField224; /* 0x224 */
+} UnkObj15C760;
+
+void func_0015C760(UnkObj15C760 *arg0)
+{
+    arg0->mField224 = (s32) ((arg0->mField224 ^ 2) & ~8);
+    func_00158990(arg0);
+    return;
+}
+
+void func_0015F7A8();
+
+/* Synthesized from m2c (0x0015FA08) */
+typedef struct UnkObj15FA08
+{
+    char pad00[0xB4];
+    s32 mFieldB4; /* 0xB4 */
+} UnkObj15FA08;
+
+void func_0015FA08(UnkObj15FA08 *arg0)
+{
+    if (arg0->mFieldB4 == 7)
+    {
+        func_0015F7A8(arg0);
+    }
+}

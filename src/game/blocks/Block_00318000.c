@@ -295,3 +295,12 @@ void func_00319878(void)
     func_004DCE78(((UnkObj319878_data_00827B90 *)data_00827B90)->mField4FC, 0.5f);
     return;
 }
+
+void func_0031B9C0(s32);
+
+/* Synthesized from m2c (0x0031BBF0) */
+void func_0031BBF0(void)
+{
+    func_0031B9C0(0);
+    return;
+}

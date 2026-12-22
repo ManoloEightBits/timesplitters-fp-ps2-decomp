@@ -10,7 +10,7 @@ void func_00290408(s32, s32, s32); // 0x00290408
 void func_00295648(s32, s32);      // 0x00295648
 void func_0029A8E0(s32);           // 0x0029A8E0
 
-void func_00322308(s32 arg0, s32 arg1)
+void func_00322308(s32 arg0, s32 arg1, s32 arg2)
 {
     func_00295648(arg1, 0x800100);
     func_0029A8E0(arg0);
@@ -47,8 +47,6 @@ typedef struct UnkObj322368_temp_s1
     s32 mField80; /* 0x80 */
 } UnkObj322368_temp_s1;
 
-#ifdef NON_MATCHING
-// 0x00322368: still differs from the game.
 void func_00322368(UnkObj322368 *arg0)
 {
     s32 temp_v0;
@@ -60,10 +58,56 @@ void func_00322368(UnkObj322368 *arg0)
         temp_v0 = func_0029B438(((UnkObj322368_temp_s1 *)temp_s1)->mField60);
         if (temp_v0 >= 0)
         {
-            func_00322308(temp_v0, ((UnkObj322368_temp_s1 *)temp_s1)->mField80);
+            func_00322308(temp_v0, ((UnkObj322368_temp_s1 *)temp_s1)->mField80, 0);
         }
         func_00295AB0(arg0);
+        return;
     }
 }
-#endif
 
+extern s32 data_00827B90;
+s32 func_001079D8(s32, s32);
+void func_00111F70(s32);
+void func_0018C410(s32);
+
+/* Synthesized from m2c (0x003236A8) */
+void func_003236A8(void)
+{
+    data_00827B90 = func_001079D8(0x7D0, 1);
+    func_0018C410(0x24D);
+    func_0018C410(0x24E);
+    func_00111F70(0x19C);
+    func_00111F70(0xC6F);
+    func_0018C410(0x26F);
+    func_0018C410(0x270);
+    func_0018C410(0x282);
+    func_0018C410(0x283);
+    func_0018C410(0x285);
+    func_0018C410(0x286);
+    func_0018C410(0x287);
+    func_0018C410(0x743);
+    func_0018C410(0x288);
+    func_0018C410(0x289);
+    func_0018C410(0x28A);
+    func_0018C410(0x28B);
+    func_0018C410(0x28C);
+    func_0018C410(0x28D);
+    func_0018C410(0x28E);
+    func_0018C410(0x28F);
+    func_0018C410(0x290);
+    func_0018C410(0x291);
+    func_0018C410(0x273);
+    func_0018C410(0x2AB);
+    func_0018C410(0x295);
+    func_0018C410(0x297);
+    func_0018C410(0x298);
+    func_0018C410(0x281);
+    func_0018C410(0x272);
+    func_0018C410(0x25C);
+    func_00111F70(0x1A7);
+    func_00111F70(0x1A6);
+    func_00111F70(0x1E6);
+    func_00111F70(0xC6B);
+    func_00111F70(0xC47);
+    return;
+}

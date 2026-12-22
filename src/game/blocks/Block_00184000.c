@@ -315,3 +315,33 @@ s32 func_001842A0(void)
     data_0064A16C = temp_t3;
     return temp_t3;
 }
+
+/* Synthesized from m2c (0x00187BC0) */
+typedef struct UnkObj187BC0_temp_a1
+{
+    char pad00[0xC];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj187BC0_temp_a1;
+typedef struct UnkObj187BC0_temp_t2
+{
+    char pad00[0xC];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj187BC0_temp_t2;
+
+f32 func_00187BC0(s32 arg0, s32 arg1)
+{
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f2;
+    void *temp_t2;
+
+    temp_t2 = data_0064A188 + (arg0 << 5);
+    temp_f2 = ((UnkObj187BC0_temp_a1 *)(data_0064A188 + (arg1 << 5)))->mField0C - ((UnkObj187BC0_temp_t2 *)temp_t2)->mField0C;
+    temp_f1 = ((UnkObj187BC0_temp_a1 *)(data_0064A188 + (arg1 << 5)))->mField10 - ((UnkObj187BC0_temp_t2 *)temp_t2)->mField10;
+    temp_f0 = ((UnkObj187BC0_temp_a1 *)(data_0064A188 + (arg1 << 5)))->mField14 - ((UnkObj187BC0_temp_t2 *)temp_t2)->mField14;
+    return sqrtf((temp_f2 * temp_f2) + (temp_f1 * temp_f1) + (temp_f0 * temp_f0));
+}

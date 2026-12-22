@@ -37,3 +37,24 @@ s32 func_003A6A00(UnkObj3A6A00 *arg0)
     return var_t3;
 }
 
+extern s32 data_0082B778;
+void func_0018F328(s32);
+s32 func_0021D038(s32);
+void func_0021D180(s32);
+
+/* Synthesized from m2c (0x003A6990) */
+void func_003A6990(void)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_003960C0(0x54524350);
+    if (temp_v0 != 0)
+    {
+        if (func_0021D038(data_0082B778) != 0)
+        {
+            func_0021D180(data_0082B778);
+        }
+        func_0018F328(temp_v0);
+    }
+    return;
+}

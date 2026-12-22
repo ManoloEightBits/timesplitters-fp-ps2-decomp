@@ -311,3 +311,31 @@ s32 func_00383B78(void)
     }
     return var_t3;
 }
+
+s32 func_00382950(); // 0x00382950
+
+s32 func_00381B38()
+{
+    s32 temp_v0;
+    s32 var_t2;
+
+    temp_v0 = func_00382950();
+    var_t2 = 0;
+    if (temp_v0 != 0)
+    {
+        var_t2 = 1;
+        if (temp_v0 != 0x100000)
+        {
+            var_t2 = 2;
+            if (temp_v0 != 0x200000)
+            {
+                var_t2 = 3;
+                if (temp_v0 != 0x400000)
+                {
+                    var_t2 = ((temp_v0 ^ 0x800000) != 0) ? 0 : 4;
+                }
+            }
+        }
+    }
+    return var_t2;
+}

@@ -277,3 +277,15 @@ u8 func_001DB0A0(void)
     }
     return var_t1;
 }
+
+extern s32 data_007FD314;
+s32 func_001079D8(s32, s32);
+void func_001D8720();
+
+/* Synthesized from m2c (0x001D8898) */
+void func_001D8898(void)
+{
+    data_007FD314 = func_001079D8(0xB9F0, 1);
+    func_001D8720();
+    return;
+}

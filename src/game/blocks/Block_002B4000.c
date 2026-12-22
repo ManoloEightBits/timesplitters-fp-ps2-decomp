@@ -269,3 +269,22 @@ void func_002B4970(UnkObj2B4970 *arg0, s32 arg1)
     arg0->mField00 = 0;
     arg0->mField04 = 0;
 }
+
+void func_002B4CF8();
+void func_005D7F08(s32, s32, s32);
+
+/* Synthesized from m2c (0x002B4AE0) */
+void func_002B4AE0(void)
+{
+    s32 *var_t3;
+    s32 var_t2;
+
+    func_005D7F08(data_0066EB48, 0, 0x194);
+    var_t3 = data_0066EB48 + 4;
+    for (var_t2 = 0; var_t2 < 0xa; var_t2++)
+    {
+        *var_t3 = -1;
+        var_t3 = (s32 *)((u8 *)var_t3 + 0x28);
+    }
+    func_002B4CF8();
+}

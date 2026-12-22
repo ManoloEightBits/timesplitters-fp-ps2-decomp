@@ -160,3 +160,85 @@ void func_00527E48(void)
         var_t3 = (s32 *)((u8 *)var_t3 + 4);
     }
 }
+
+extern s32 data_006EEBB8;
+s32 func_00116460(s32, s32);
+void func_005D7F08(s32, s32, s32);
+
+/* Synthesized from m2c (0x00527E90) */
+void func_00527E90(void)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00116460(0x211CC, 0);
+    data_006EEBB8 = temp_v0;
+    func_005D7F08(temp_v0, 0, 0x211CC);
+    return;
+}
+
+extern void * currentplayer;
+void func_001D07A0(void *, s32);
+void *func_00286218(s32);
+s32 func_00518A78();
+
+/* Synthesized from m2c (0x00525580) */
+typedef struct UnkObj525580_currentplayer
+{
+    char pad00[0x4];
+    u8 mField04; /* 0x04 */
+} UnkObj525580_currentplayer;
+typedef struct UnkObj525580_temp_s0
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+    s32 mField54; /* 0x54 */
+    char pad58[0x44];
+    u8 mField9C; /* 0x9C */
+} UnkObj525580_temp_s0;
+typedef struct UnkObj525580_temp_s1
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x9B8];
+    s32 mField9DC; /* 0x9DC */
+    char pad9E0[0xC8];
+    void *mFieldAA8; /* 0xAA8 */
+} UnkObj525580_temp_s1;
+typedef struct UnkObj525580_temp_v0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj525580_temp_v0;
+
+void func_00525580(void)
+{
+    void *temp_s0;
+    void *temp_s1;
+    void *temp_v0;
+
+    temp_v0 = func_00286218(func_00518A78());
+    if (temp_v0 != ((void *)0))
+    {
+        temp_s1 = ((UnkObj525580_temp_v0 *)temp_v0)->mField7C;
+        temp_s0 = ((UnkObj525580_temp_s1 *)temp_s1)->mFieldAA8;
+        if (temp_s0 != ((void *)0))
+        {
+            ((UnkObj525580_temp_s0 *)temp_s0)->mField9C = (u8) ((UnkObj525580_currentplayer *)currentplayer)->mField04;
+            func_001D07A0(currentplayer, 0x8000);
+            if (((UnkObj525580_temp_s1 *)temp_s1)->mField20 != 5)
+            {
+                ((UnkObj525580_temp_s1 *)temp_s1)->mField9DC = 5;
+            }
+            ((UnkObj525580_temp_s0 *)temp_s0)->mField54 = 1;
+            ((UnkObj525580_temp_s0 *)temp_s0)->mField50 = 1;
+        }
+    }
+}
+
+extern char data_00838EF0;
+
+/* Synthesized from m2c (0x00527A78) */
+void func_00527A78(s32 arg0, s32 arg1)
+{
+    *(s32 *)((arg0 * 4) + (u8 *)&data_00838EF0) = arg1;
+}

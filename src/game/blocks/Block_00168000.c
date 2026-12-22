@@ -106,3 +106,37 @@ void func_00168640(UnkObj168640 *arg0)
         } while (var_a6 < arg0->mField14);
     }
 }
+
+extern s32 data_00646060;
+extern s32 data_007CC280;
+extern s32 data_007CC2A8;
+extern s32 data_00645FF8;
+extern s32 data_00646008;
+extern s32 data_00646034;
+extern s32 data_0064605C;
+extern s32 data_0064606C;
+extern s32 data_00646070;
+extern s32 data_0076E880;
+void func_002C7E20(s32);
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x0016B260) */
+void func_0016B260(void)
+{
+    if (data_0076E880 == 0)
+    {
+        data_00646008 = 0;
+        data_007CC280 = 0;
+        data_00645FF8 = 0;
+        data_0064606C = 0;
+        data_00646060 = 0;
+        data_0064605C = 0;
+        if ((data_00646070 != 0) && (data_00646034 != -1))
+        {
+            func_002C7E20(data_00646034);
+            data_00646034 = -1;
+        }
+        func_005D7F08(&data_007CC2A8, 0, 0x20);
+    }
+    return;
+}

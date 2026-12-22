@@ -168,14 +168,12 @@ typedef struct UnkObj4BB2A8_temp_a0
     s32 mField426C; /* 0x426C */
 } UnkObj4BB2A8_temp_a0;
 
-#ifdef NON_MATCHING
-// 0x004BB2A8: still differs from the game.
 s32 func_004BB2A8(s32 arg0)
 {
     s32 var_v0;
     void *temp_a0;
 
-    temp_a0 = (arg0 * 0x220) + data_006C3E60;
+    temp_a0 = (void *)(arg0 * 0x220 + (s32)data_006C3E60);
     var_v0 = 0;
     if ((((UnkObj4BB2A8_temp_a0 *)temp_a0)->mField426C <= 0) || (((UnkObj4BB2A8_temp_a0 *)temp_a0)->mField4234 <= 0))
     {
@@ -183,7 +181,6 @@ s32 func_004BB2A8(s32 arg0)
     }
     return var_v0;
 }
-#endif
 
 /* Synthesized from m2c (0x004BA768) */
 typedef struct UnkObj4BA768
@@ -341,4 +338,28 @@ void func_004BB7A0(void)
             var_t2 += 0xE4;
         } while (var_t3 != 0);
     }
+}
+
+void func_004B8130(s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x004BA6F0) */
+void func_004BA6F0(void)
+{
+    func_004B8130(8, 0x13, -1, -1);
+    return;
+}
+
+/* Synthesized from m2c (0x004B8E98) */
+typedef struct UnkObj4B8E98
+{
+    char pad00[0x76];
+    u8 mField76; /* 0x76 */
+} UnkObj4B8E98;
+
+s32 func_004B8E98(UnkObj4B8E98 *arg0)
+{
+    u8 temp_s0;
+
+    temp_s0 = arg0->mField76;
+    return temp_s0 * func_004B8E38(arg0);
 }

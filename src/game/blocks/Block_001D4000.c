@@ -280,3 +280,16 @@ void func_001D7488(u32 arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x001D6928) */
+typedef struct UnkObj1D6928
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj1D6928;
+
+void func_001D6928(UnkObj1D6928 *arg0)
+{
+    func_001D7048(arg0->mField7C + 0x310);
+    return;
+}

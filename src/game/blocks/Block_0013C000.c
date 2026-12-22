@@ -17,12 +17,9 @@ void func_0013F890()
     data_00628CE0 = -1;
 }
 
-#ifdef NON_MATCHING
 // name: TS2 OPM53 SCUS-97176 symtab gameConvertRankToString (game/game.c)
-// 0x0013DF60 (460 B): D_00628BE8 is a table of rank suffix strings (char*[6][5]).
-// Remaining diffs: callee-saved register assignment ($s0-$s3) and final jal vs tail-call j to func_005D9A18.
 extern int data_0060CD0C;
-extern const char* D_00628BE8[][5];
+extern const char* data_00628BE8[][5]; /* rank suffixes */
 extern char* func_00104B28(int);
 extern int func_0013DE48(void);
 extern int func_005D9A18(char*, const char*, ...);
@@ -33,32 +30,31 @@ void gameConvertRankToString(char* dst, int arg1, int arg2, int arg3)
 
     if (arg1 == 1 && func_0013DE48() != 0)
     {
-        if (arg3 != 1)
+        switch (arg3)
         {
-            if (arg3 < 2 && arg3 == 0)
-            {
-                func_005D9A18(dst, "%s", func_00104B28(0x1660));
-            }
-            else
-            {
-                func_005D9A18(dst, "%s", D_00628BE8[mode][1]);
-            }
-        }
-        else
-        {
-            func_005D9A18(dst, "%s=", D_00628BE8[mode][1]);
+        case 0:
+            func_005D9A18(dst, "%s", func_00104B28(0x1660));
+            break;
+case 1:
+            func_005D9A18(dst, "%s=", data_00628BE8[mode][1]);
+            break;
+case 2:
+        default:
+            func_005D9A18(dst, "%s", data_00628BE8[mode][1]);
+            break;
+
         }
         return;
     }
 
-    if (mode == 0 && arg2 != 0)
+    if (data_0060CD0C == 0 && arg2 != 0)
     {
         mode = 5;
     }
 
     if ((u32)arg1 < 4U)
     {
-        func_005D9A18(dst, "%s", D_00628BE8[mode][arg1]);
+        func_005D9A18(dst, "%s", data_00628BE8[mode][arg1]);
         return;
     }
 
@@ -68,9 +64,9 @@ void gameConvertRankToString(char* dst, int arg1, int arg2, int arg3)
         return;
     }
 
-    func_005D9A18(dst, "%d%s", arg1, D_00628BE8[mode][4]);
+    func_005D9A18(dst, "%d%s", arg1, data_00628BE8[mode][4]);
+    return;
 }
-#endif
 
 extern s32 data_00628BDC;
 extern s32 data_0076E880;
@@ -113,6 +109,51 @@ void func_0013CA98(void)
     {
         ((UnkObj13CA98_elem *)(u8 *)(&data_00628E50))->mField54 = (s32) (((UnkObj13CA98_elem *)(u8 *)(&data_00628E50))->mField54 | 0x8000);
         func_0013C8B8(0);
+    }
+    return;
+}
+
+/* Synthesized from m2c (0x0013CAF0) */
+void func_0013CAF0(void)
+{
+    if (func_0013BB60() != 0)
+    {
+        func_0013C8B8(0);
+    }
+    return;
+}
+
+extern s32 data_00628EA4;
+void *func_00142F40();
+
+/* Synthesized from m2c (0x0013C760) */
+typedef struct UnkObj13C760_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj13C760_elem;
+
+void func_0013C760(void)
+{
+    data_00628BDC = func_004F5550() != 0;
+    data_0076E880 = 0;
+    if ((func_00142F40() != ((void *)0)) && (data_00628EA4 & 0x10000))
+    {
+        ((UnkObj13C760_elem *)(u8 *)(func_00142F40()))->mField0C = 0;
+    }
+    func_00130BF0();
+    func_0013C640();
+}
+
+extern s32 data_00628F8C;
+void func_0013BB80(s32);
+
+/* Synthesized from m2c (0x0013C640) */
+void func_0013C640(void)
+{
+    if ((u32) (data_00628F8C - 9) >= 3U)
+    {
+        func_0013BB80(9);
     }
     return;
 }

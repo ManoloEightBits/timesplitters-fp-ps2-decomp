@@ -126,3 +126,19 @@ void func_002AE608(s32 arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x002ADEF8) */
+typedef struct UnkObj2ADEF8_elem
+{
+    char pad00[0x2];
+    s16 mField02; /* 0x02 */
+} UnkObj2ADEF8_elem;
+
+void func_002ADEF8(s32 arg0)
+{
+    {
+        UnkObj2ADEF8_elem *elem0 = (UnkObj2ADEF8_elem *)(data_008147F0 + (arg0 * 0x18));
+
+        elem0->mField02 = 1;
+    }
+}

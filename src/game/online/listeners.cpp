@@ -7,8 +7,8 @@ struct PlayerRef { s32 mId; };
 }
 
 extern "C" void func_0056A268();
-extern "C" void func_00502888(s32, s32);
-extern "C" void func_0055BE48(s32, s32, s32);
+extern "C" void func_00502888(s32);
+extern "C" void func_0055BE48(s32, s32);
 
 extern s32 data_006B3CD4;
 extern s32 data_006FDE38;
@@ -159,7 +159,6 @@ public:
     virtual void OnStateChange(s32, void *, void *);
 };
 
-#ifdef NON_MATCHING
 void AccountListener::OnStateChange(s32 state, void *, void *arg3)
 {
     if (state == 0)
@@ -168,19 +167,26 @@ void AccountListener::OnStateChange(s32 state, void *, void *arg3)
         if (arg3 != NULL)
         {
             s32 code = *(s32 *)arg3;
-            if (code == -0xCC)
+
+            if (code != -0xCC)
             {
-                func_00502888(1, code);
+                if (code >= -0xCB)
+                {
+                    if (code < -0xC8)
+                    {
+                        func_0055BE48(data_006B3CD4, 0xB0);
+                    }
+                }
             }
-            else if (code >= -0xCB && code < -0xC8)
+            else
             {
-                func_0055BE48(data_006B3CD4, 0xB0, code);
+                func_00502888(1);
             }
         }
         else if (data_0084C6E0 != 0)
         {
             data_006FE548 = -1;
-            func_00502888(2, 0);
+            func_00502888(2);
         }
     }
     if (state == 4)
@@ -189,4 +195,3 @@ void AccountListener::OnStateChange(s32 state, void *, void *arg3)
     }
     data_0084C6E0 = state;
 }
-#endif

@@ -830,3 +830,219 @@ void func_00552DD8(s32 arg0)
     func_00157FF0(data_00643674);
     func_00152078();
 }
+
+void func_0053AF20(s32);
+
+/* Synthesized from m2c (0x005534E8) */
+void func_005534E8(s32 arg0)
+{
+    func_00151C98(0, func_00104B28(0x1AA6), func_00553440, 0, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_0053AF20(arg0);
+    func_0014CDF8(arg0);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}
+
+void func_00543318(s32);
+
+/* Synthesized from m2c (0x00553BB8) */
+void func_00553BB8(s32 arg0)
+{
+    func_00151C98(0x2000, func_00104B28(0x1C1B), func_00553B10, 0, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_00543318(arg0);
+    func_0014CDF8(arg0);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}
+
+void func_005432B0(s32);
+
+/* Synthesized from m2c (0x00553D10) */
+void func_00553D10(s32 arg0)
+{
+    func_00151C98(0x2000, func_00104B28(0x1C1D), func_00553C68, 0, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_005432B0(arg0);
+    func_0014CDF8(arg0);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}
+
+/* Synthesized from m2c (0x00550648) */
+void func_00550648(void)
+{
+    func_00158BA8();
+    return;
+}
+
+/* Synthesized from m2c (0x00551448) */
+void func_00551448(void)
+{
+    func_00158BA8();
+    return;
+}
+
+void func_00304C30();
+void func_00304C70();
+
+/* Synthesized from m2c (0x005513E0) */
+typedef struct UnkObj5513E0
+{
+    char pad00[0x188];
+    s32 mField188; /* 0x188 */
+} UnkObj5513E0;
+
+void func_005513E0(UnkObj5513E0 *arg0)
+{
+    s32 temp_t1;
+
+    temp_t1 = arg0->mField188;
+    switch (temp_t1)
+    {
+    case 0x132:
+        func_00304C30();
+        break;
+    case 0x133:
+        func_00304C70(arg0);
+        break;
+    }
+}
+
+/* Synthesized from m2c (0x00551BC0) */
+void func_00551BC0(void)
+{
+    func_00158BA8();
+    return;
+}
+
+void func_00304FF8();
+
+/* Synthesized from m2c (0x00553598) */
+typedef struct UnkObj553598
+{
+    char pad00[0x188];
+    s32 mField188; /* 0x188 */
+} UnkObj553598;
+
+void func_00553598(UnkObj553598 *arg0)
+{
+    s32 temp_t1;
+
+    temp_t1 = arg0->mField188;
+    switch (temp_t1)                                /* irregular */
+    {
+    case 0x16B:
+        func_00304FF8(arg0);
+        return;
+    case 0x16A:
+        return;
+    }
+}
+
+void func_0053E4F8();
+
+/* Synthesized from m2c (0x00553DC0) */
+typedef struct UnkObj553DC0
+{
+    char pad00[0x188];
+    s32 mField188; /* 0x188 */
+} UnkObj553DC0;
+
+void func_00553DC0(UnkObj553DC0 *arg0)
+{
+    s32 temp_t1;
+
+    temp_t1 = arg0->mField188;
+    switch (temp_t1)                                /* irregular */
+    {
+    case 0x17B:
+        func_0053E4F8(arg0);
+        return;
+    case 0x175:
+        return;
+    }
+}
+
+void func_005347E8();
+
+/* Synthesized from m2c (0x00550800) */
+void func_00550800(void)
+{
+    func_005347E8();
+    return;
+}
+
+void func_003044C0();
+
+/* Synthesized from m2c (0x00551D40) */
+void func_00551D40(void)
+{
+    func_003044C0();
+    return;
+}
+
+void func_00304188();
+
+/* Synthesized from m2c (0x00552018) */
+void func_00552018(void)
+{
+    func_00304188();
+    return;
+}
+
+/* Synthesized from m2c (0x005527E8) */
+void func_005527E8(void)
+{
+    func_00158BA8();
+    return;
+}
+
+/* Synthesized from m2c (0x00552A30) */
+void func_00552A30(void)
+{
+    func_00158BA8();
+    return;
+}
+
+/* Synthesized from m2c (0x00552F60) */
+void func_00552F60(void)
+{
+    func_00158BA8();
+    return;
+}
+
+/* Synthesized from m2c (0x005535E8) */
+void func_005535E8(void)
+{
+    func_00158BA8();
+    return;
+}
+
+/* Synthesized from m2c (0x005537C8) */
+void func_005537C8(void)
+{
+    func_00158BA8();
+    return;
+}
+
+/* Synthesized from m2c (0x005539A8) */
+void func_005539A8(void)
+{
+    func_00158BA8();
+    return;
+}
+
+/* Synthesized from m2c (0x00553E10) */
+void func_00553E10(void)
+{
+    func_00158BA8();
+    return;
+}

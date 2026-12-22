@@ -120,3 +120,48 @@ void func_001F48F8(UnkObj1F48F8 *arg0)
     func_00204240(temp_v0_4, 35.0f);
     return;
 }
+
+extern s32 data_00800D68;
+void func_0021D570(s32, void *, s32, s32, s32);
+
+/* Synthesized from m2c (0x001F7738) */
+void func_001F7738(s32 arg0)
+{
+    func_0021D570(arg0 + 0xEC, &data_00800D68, 0, arg0 + 0x2C, arg0 + 0x74);
+    return;
+}
+
+extern s32 data_00800DF0;
+
+/* Synthesized from m2c (0x001F7780) */
+void func_001F7780(s32 arg0)
+{
+    func_0021D570(arg0 + 0xEC, &data_00800DF0, 0, arg0 + 0x2C, arg0 + 0x74);
+    return;
+}
+
+extern s32 data_00656EF0;
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x001F7F20) */
+void func_001F7F20(void)
+{
+    func_005D7F08(&data_00656EF0, 0, 0x7A0);
+    return;
+}
+
+/* Synthesized from m2c (0x001F7F58) */
+void func_001F7F58(void)
+{
+    func_001F7F20();
+    return;
+}
+
+void func_00288A60();
+
+/* Synthesized from m2c (0x001F59A0) */
+void func_001F59A0(void)
+{
+    func_00288A60();
+    return;
+}

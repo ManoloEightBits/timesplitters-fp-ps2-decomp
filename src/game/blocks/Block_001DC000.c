@@ -50,3 +50,21 @@ void func_001DF5A0(s32 arg0, UnkObj1DF5A0_arg1 *arg1)
     }
     return;
 }
+
+extern s32 data_007FD364;
+void func_0021D570(s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x001DF500) */
+void func_001DF500(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    if (data_007FD364 < (data_00628F80 - 3))
+    {
+        data_007FD364 = data_00628F80;
+        func_0021D570(0, arg0, 0, arg2, arg3);
+        if (arg1 != 0)
+        {
+            func_0021D570(0, arg1, 0, arg2, arg3);
+        }
+    }
+    return;
+}

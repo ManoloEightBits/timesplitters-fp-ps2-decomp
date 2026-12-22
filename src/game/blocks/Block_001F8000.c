@@ -191,3 +191,21 @@ void func_001FB858(s32 arg0)
     func_002D19D0(((UnkObj1FB858_data_0061ED4C *)data_0061ED4C)->mField00, ((UnkObj1FB858_data_0061ED4C *)data_0061ED4C)->mField14, ((UnkObj1FB858_data_0061ED4C *)data_0061ED4C)->mField04 + 1, ((UnkObj1FB858_data_0061ED4C *)data_0061ED4C)->mField18 + 1, arg0 & 0xFF);
     return;
 }
+
+void func_001FACA0();
+
+/* Synthesized from m2c (0x001FAC70) */
+void func_001FAC70(void)
+{
+    func_001FACA0();
+    return;
+}
+
+void func_001F8CA0(s32);
+
+/* Synthesized from m2c (0x001F8C70) */
+void func_001F8C70(void)
+{
+    func_001F8CA0(-1);
+    return;
+}

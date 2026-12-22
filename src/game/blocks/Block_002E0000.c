@@ -215,3 +215,27 @@ void func_002E2848(void)
 {
     func_002E27D0(func_005C8000());
 }
+
+void func_0057A660();
+
+/* Synthesized from m2c (0x002E31F0) */
+void func_002E31F0(void)
+{
+    func_0057A660();
+    return;
+}
+
+s32 func_00107B28(s32, s32, s32);
+void func_00107C90(s32);
+void func_002E32C0(s32, s32, s32);
+
+/* Synthesized from m2c (0x002E3248) */
+void func_002E3248(s32 arg0, s32 arg1)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00107B28(0x80, 0x28F0C0, 0);
+    func_002E32C0(arg0, temp_v0, arg1);
+    func_00107C90(temp_v0);
+    return;
+}

@@ -334,3 +334,18 @@ void func_001D0A80(void)
     func_0018B668(8, 3, func_001D66C0);
     func_0018B668(8, 4, func_001D6928);
 }
+
+s32 func_001D28F0();    // 0x001D28F0
+
+/* Synthesized from m2c (0x001D29A0) */
+s32 func_001D29A0(s32 arg0)
+{
+    s32 var_s1;
+
+    var_s1 = 0;
+    if ((func_001D28F0(arg0) == 0) && (arg0 != 0x4D) && (arg0 != 0x4F))
+    {
+        var_s1 = arg0 != 0x64;
+    }
+    return var_s1;
+}

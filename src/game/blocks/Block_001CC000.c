@@ -142,3 +142,14 @@ void func_001CF268(void)
         ((UnkObj1CF268_currentplayer *)currentplayer)->mFieldE60 = (((UnkObj1CF268_currentplayer *)currentplayer)->mFieldE60);
     }
 }
+
+void func_001CEC80();
+void func_001CF150();
+
+/* Synthesized from m2c (0x001CED28) */
+void func_001CED28(void)
+{
+    func_001CEC80();
+    func_001CF150();
+    return;
+}

@@ -127,3 +127,12 @@ block_4:
     func_0042ADB8((arg0 * 0x16C) + &data_006B5438);
     return;
 }
+
+void func_00109108(s32, s32, s32);
+
+/* Synthesized from m2c (0x004346D0) */
+void func_004346D0(void)
+{
+    func_00109108(0, 8, 0x4B000);
+    return;
+}

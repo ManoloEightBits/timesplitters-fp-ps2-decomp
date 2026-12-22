@@ -229,3 +229,10 @@ void func_001456B8(UnkObj1456B8 *arg0, UnkObj1456B8_arg1 *arg1)
         }
     }
 }
+
+/* Synthesized from m2c (0x00145DC8) */
+void func_00145DC8(s32 arg0)
+{
+    func_0018C410(func_001D6DB0(arg0));
+    return;
+}

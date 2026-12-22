@@ -319,3 +319,102 @@ s32 func_004BC398(UnkObj4BC398 *arg0)
     }
     return var_v0;
 }
+
+s32 func_004BD0B8()
+{
+    return func_004BD098() + 0x140000;
+}
+
+extern s32 data_0082F588;
+extern f32 data_00645100;
+extern f32 data_00645110;
+void func_004510B0(s32);
+void func_001582D8(s32, f32);
+extern f32 data_00645108;
+
+/* Synthesized from m2c (0x004BC960) */
+void func_004BC960(void)
+{
+    f32 temp_f12;
+
+    if (data_0082F588 & 1)
+    {
+        func_00158030(data_00643674);
+        func_004510B0(data_00643674);
+        return;
+    }
+    temp_f12 = data_00645108;
+    func_001582D8(data_00643674, ((data_00645100 + (temp_f12 * 5.0f) + (temp_f12 * 0.1f) + (temp_f12 * 6.0f)) - data_00645100) * data_00645110);
+    return;
+}
+
+/* Synthesized from m2c (0x004BD520) */
+void func_004BD520(void)
+{
+    func_004BC820();
+    func_004858F0();
+    return;
+}
+
+extern s8 data_0082F544;
+
+/* Synthesized from m2c (0x004BDFF0) */
+void func_004BDFF0(void)
+{
+    data_0082F54C = 1;
+    data_0082F544 = 0;
+    func_00159008(data_0082F560, &data_006D1278);
+    return;
+}
+
+extern s32 data_0082F558;
+extern s32 data_0082F5B8;
+extern s32 data_006C3E58;
+
+/* Synthesized from m2c (0x004BFB00) */
+void func_004BFB00(void)
+{
+    data_0082F5B8 = 1;
+    data_0082F588 = 0;
+    data_0082F55C = 0;
+    data_0082F558 = 0;
+    data_0082F560 = data_006C3E58;
+    func_004BD418(data_006C3E58);
+    return;
+}
+
+/* Synthesized from m2c (0x004BFB60) */
+void func_004BFB60(void)
+{
+    data_0082F588 = 0;
+    data_0082F5B8 = 1;
+    data_0082F558 = 1;
+    data_0082F55C = 0;
+    data_0082F560 = data_006C3E58;
+    func_004BD418(data_006C3E58);
+    return;
+}
+
+/* Synthesized from m2c (0x004BD398) */
+typedef struct UnkObj4BD398
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj4BD398;
+
+void func_004BD398(UnkObj4BD398 *arg0)
+{
+    arg0->mField40 = (s32) (arg0->mField40 | 0x20002);
+    func_00151B60(arg0);
+    if (data_0082F55C == 0)
+    {
+        func_002C91C0(2);
+        data_0082F54C = 0;
+    }
+    else
+    {
+        data_0082F54C = 1;
+    }
+    func_00159008(data_0082F560, &data_006D1278);
+    return;
+}

@@ -398,3 +398,94 @@ f32 func_0012FA38(void)
     }
     return var_f0;
 }
+
+void func_0012F630(s32, s32);
+
+/* Synthesized from m2c (0x0012F5C8) */
+void func_0012F5C8(s32 arg0)
+{
+    func_0012F630(data_0079FBA0 + (arg0 << 6), 2);
+    return;
+}
+
+extern char data_0079EF60;
+void func_00580458(void *, void *, s32);
+void func_005806E8(void *, s32, s32);
+
+/* Synthesized from m2c (0x0012F630) */
+void func_0012F630(s32 arg0, s32 arg1)
+{
+    s32 temp_a0;
+    s32 temp_a0_2;
+
+    if (arg1 & 2)
+    {
+        if ((arg1 & 1) != 0)
+        {
+            temp_a0 = data_00622148 << 6;
+            func_00580458(temp_a0 + &data_0079EF60, temp_a0 + (&data_0079EF60 - 0x40), arg0);
+            goto block_3;
+        }
+        temp_a0_2 = data_00622148 << 6;
+        func_00580458(temp_a0_2 + &data_0079EF60, temp_a0_2 + (&data_0079EF60 - 0x40), arg0);
+        data_0062214C = 1;
+    }
+    else if ((arg1 & 1) != 0)
+    {
+        func_005806E8((data_00622148 << 6) + &data_0079EF60, arg0, arg0);
+block_3:
+        data_0062214C = 0;
+        data_00622148 += 1;
+    }
+    else
+    {
+        func_005806E8((data_00622148 << 6) + &data_0079EF20, arg0, arg0);
+    }
+    return;
+}
+
+/* Synthesized from m2c (0x0012F7A8) */
+typedef struct UnkObj12F7A8
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj12F7A8;
+typedef struct UnkObj12F7A8_temp_t3
+{
+    char pad00[0x194];
+    f32 mField194; /* 0x194 */
+} UnkObj12F7A8_temp_t3;
+
+void *func_0012F7A8(UnkObj12F7A8 *arg0)
+{
+    void *temp_t3;
+    void *var_v0;
+
+    temp_t3 = arg0->mField04;
+    var_v0 = temp_t3 + 0x128;
+    if (!(((UnkObj12F7A8_temp_t3 *)temp_t3)->mField194 > 0.0f))
+    {
+        var_v0 = temp_t3 + 0xD0;
+    }
+    return var_v0;
+}
+
+extern char data_00624520;
+
+/* Synthesized from m2c (0x0012C990) */
+s32 func_0012C990(s32 arg0)
+{
+    s16 temp_t2;
+    s32 var_v0;
+
+    temp_t2 = *(s16 *)((arg0 * 2) + (u8 *)&data_00624520);
+    if (temp_t2 >= 0)
+    {
+        var_v0 = *(s32 *)((temp_t2 * 4) + data_006227BC);
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}

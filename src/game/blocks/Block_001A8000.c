@@ -208,3 +208,23 @@ void func_001A8820(void)
     func_0018B668(0x200, 2, func_00397360);
     func_0018B668(0x200, 4, func_00397270);
 }
+
+/* Synthesized from m2c (0x001A84A0) */
+typedef struct UnkObj1A84A0
+{
+    char pad00[0x208];
+    void *mField208; /* 0x208 */
+} UnkObj1A84A0;
+typedef struct UnkObj1A84A0_elem
+{
+    char pad00[0x208];
+    s32 mField208; /* 0x208 */
+} UnkObj1A84A0_elem;
+
+void func_001A84A0(UnkObj1A84A0 *arg0)
+{
+    if (arg0 != ((void *)0))
+    {
+        ((UnkObj1A84A0_elem *)(u8 *)(arg0->mField208))->mField208 = 0;
+    }
+}

@@ -179,3 +179,4 @@ void func_00463060(s32 arg0, s32 arg1, f32 fparg0)
     func_0010A328(1.0f, 1.0f, 1.0f);
     return;
 }
+

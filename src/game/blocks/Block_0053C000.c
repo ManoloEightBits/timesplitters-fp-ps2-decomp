@@ -244,3 +244,91 @@ void func_0053E4B0(void)
 {
     func_0014E8F0(func_00563BF8(), 0, 0xC04, 0.0f, 0, 0);
 }
+
+s32 func_0044AC68();          // 0x0044AC68
+void func_00561B90(s32, s32); // 0x00561B90
+
+void func_0053F738()
+{
+    s32 temp_s0;
+
+    temp_s0 = func_0044AC68();
+    func_00561B90(temp_s0, func_0044AC68());
+}
+
+extern char data_006F23E0;
+extern s64 data_008415F8;
+extern s64 data_008415F0;
+
+/* Synthesized from m2c (0x0053F9D8) */
+typedef struct UnkObj53F9D8
+{
+    char pad00[0x194];
+    void *mField194; /* 0x194 */
+} UnkObj53F9D8;
+typedef struct UnkObj53F9D8_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj53F9D8_elem;
+
+void func_0053F9D8(UnkObj53F9D8 *arg0)
+{
+    s64 temp_t0;
+
+    temp_t0 = *(s64 *)((((UnkObj53F9D8_elem *)(u8 *)(arg0->mField194))->mField14 * 0x328) + (u8 *)&data_006F23E0);
+    data_008415F0 = temp_t0;
+    data_008415F8 = temp_t0;
+    func_0055BE48(arg0, 0x54);
+}
+
+void func_0053D998(void *, s32, s32, s32, s32);
+void func_0010AAA8(s32);
+void func_002D0960(s32);
+void func_0053D5C0(void *, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x0053E160) */
+typedef struct UnkObj53E160
+{
+    char pad00[0xA4];
+    f32 mFieldA4; /* 0xA4 */
+    f32 mFieldA8; /* 0xA8 */
+    f32 mFieldAC; /* 0xAC */
+    f32 mFieldB0; /* 0xB0 */
+} UnkObj53E160;
+
+void func_0053E160(UnkObj53E160 *arg0)
+{
+    s32 temp_s0;
+    s32 temp_s2;
+    s32 temp_s4;
+    s32 temp_s5;
+
+    temp_s2 = (s32) arg0->mFieldA4;
+    temp_s0 = (s32) arg0->mFieldA8;
+    temp_s4 = (s32) ((f32) temp_s2 + arg0->mFieldAC);
+    temp_s5 = (s32) ((f32) temp_s0 + arg0->mFieldB0);
+    func_002D0960(1);
+    func_0010AAA8(0x16);
+    func_0053D5C0(arg0, temp_s0, temp_s2, (temp_s0 + 0x4B), temp_s4);
+    func_0053D998(arg0, (temp_s0 + 0x4B), temp_s2, temp_s5, temp_s4);
+}
+
+/* Synthesized from m2c (0x0053E788) */
+void func_0053E788(s32 arg0)
+{
+    func_0055BE48(arg0, 0x1E);
+}
+
+/* Synthesized from m2c (0x0053E968) */
+void func_0053E968(s32 arg0)
+{
+    data_006F23DC = &data_006B4B60;
+    func_0055BE48(arg0, 0x1D);
+}
+
+/* Synthesized from m2c (0x0053FCF0) */
+void func_0053FCF0(s32 arg0)
+{
+    func_0055BE48(arg0, 0x69);
+}

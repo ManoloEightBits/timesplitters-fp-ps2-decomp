@@ -148,3 +148,11 @@ void func_0019E470(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     func_0019E498(arg0, arg1, arg2, arg3, 0);
 }
+
+void func_0018F328(s32);  // 0x0018F328
+extern s32 data_007F71A8;
+
+void func_0019EA60()
+{
+    func_0018F328(data_007F71A8);
+}

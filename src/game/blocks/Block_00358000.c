@@ -86,3 +86,22 @@ void func_0035B400(s32 arg0, void **arg1)
         }
     }
 }
+
+extern s32 data_00828714;
+void func_004DCDD8(s32, f32);
+
+/* Synthesized from m2c (0x00359160) */
+void func_00359160(void)
+{
+    func_004DCDD8(data_00828714, 0.5f);
+    return;
+}
+
+void func_004DCE78(s32, f32);
+
+/* Synthesized from m2c (0x003591A0) */
+void func_003591A0(void)
+{
+    func_004DCE78(data_00828714, 0.5f);
+    return;
+}

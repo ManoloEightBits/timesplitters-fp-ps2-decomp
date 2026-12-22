@@ -228,3 +228,21 @@ void func_003AA070(UnkObj3AA070 *arg0)
     func_003AD8D8(arg0);
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
 }
+
+/* Synthesized from m2c (0x003A8B98) */
+typedef struct UnkObj3A8B98_elem
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+    char pad38[0x8];
+    s32 mField40; /* 0x40 */
+    char pad44[0x1C];
+    s32 mField60; /* 0x60 */
+} UnkObj3A8B98_elem;
+
+void func_003A8B98(s32 arg0, s32 arg1)
+{
+    ((UnkObj3A8B98_elem *)(u8 *)(&data_006AB7E0))->mField34 = arg0;
+    ((UnkObj3A8B98_elem *)(u8 *)(&data_006AB7E0))->mField40 = arg1;
+    ((UnkObj3A8B98_elem *)(u8 *)(&data_006AB7E0))->mField60 = 0;
+}

@@ -974,3 +974,317 @@ void func_002FFF98()
 {
     func_002FFF10(0);
 }
+
+void func_0012C3E0(const char *, s32);
+void func_0012C440(s32, const char *, s32);
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FC600) */
+void func_002FC600(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("", 0x15);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "", 0x15);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FC970) */
+void func_002FC970(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("", 0x14);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "", 0x14);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FCAD0) */
+void func_002FCAD0(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("", 0x1B);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "", 0x1B);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FCB80) */
+void func_002FCB80(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("H,r", 2);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "H,r", 2);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FD050) */
+void func_002FD050(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("`5r", 0x33);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "`5r", 0x33);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FD1B0) */
+void func_002FD1B0(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("@Ar", 0x49);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "@Ar", 0x49);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FD260) */
+void func_002FD260(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("P8r", 0x22);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "P8r", 0x22);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FD310) */
+void func_002FD310(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("xOr", 0x13);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "xOr", 0x13);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FD520) */
+void func_002FD520(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("`br", 3);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "`br", 3);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FD680) */
+void func_002FD680(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("0fr", 0x19);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "0fr", 0x19);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FDD60) */
+void func_002FDD60(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("`br", 3);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "`br", 3);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FE020) */
+void func_002FE020(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("0|r", 0x14);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "0|r", 0x14);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FE390) */
+void func_002FE390(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("Xrr", 0xA);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "Xrr", 0xA);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FE910) */
+void func_002FE910(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("`5r", 0x17);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "`5r", 0x17);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FE9C0) */
+void func_002FE9C0(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("`5r", 6);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "`5r", 6);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FEA70) */
+void func_002FEA70(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("8Is", 0x10);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "8Is", 0x10);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FED30) */
+void func_002FED30(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("", 0x12);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "", 0x12);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FEDE0) */
+void func_002FEDE0(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("HVs", 1);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "HVs", 1);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FEF40) */
+void func_002FEF40(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("H^s", 0x13);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "H^s", 0x13);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FEFF0) */
+void func_002FEFF0(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("xbr", 0xB);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "xbr", 0xB);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FF0A0) */
+void func_002FF0A0(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("xbs", 0x66);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "xbs", 0x66);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FF150) */
+void func_002FF150(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("(ts", 0xB);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "(ts", 0xB);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FFA40) */
+void func_002FFA40(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("", 0x1B);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "", 0x1B);
+}
+
+extern u8 data_007200C8[];
+
+/* Synthesized from m2c (0x002FFFC0) */
+void func_002FFFC0(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_0012C3E0("pWs", 0x11);
+        return;
+    }
+    func_0012C440((s32)data_007200C8, "pWs", 0x11);
+}

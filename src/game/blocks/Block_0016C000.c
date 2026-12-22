@@ -489,3 +489,16 @@ void func_0016FC40(UnkObj16FC40 *arg0, f32 fparg0)
         }
     }
 }
+
+void func_001659B0();
+void func_00165D88();
+void func_00166A90();
+
+/* Synthesized from m2c (0x0016F800) */
+void func_0016F800(void)
+{
+    func_00165D88();
+    func_001659B0();
+    func_00166A90();
+    return;
+}

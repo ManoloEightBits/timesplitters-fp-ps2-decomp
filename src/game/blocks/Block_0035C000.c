@@ -116,3 +116,18 @@ void func_0035DCD0(void)
 {
     func_00375BF8(9, 0.0f);
 }
+
+void func_00295AB0(); // 0x00295AB0
+void func_0035DCD0(); // 0x0035DCD0
+
+void func_0035DD50()
+{
+    func_00295AB0();
+    func_0035DCD0();
+}
+
+/* Synthesized from m2c (0x0035EA38) */
+void func_0035EA38(s32 arg0)
+{
+    func_003E6088(arg0, 1);
+}

@@ -242,3 +242,21 @@ void func_005209A0(UnkObj5209A0 *arg0)
     arg0->mField0C = (s32) (temp_f2 - (f32) arg0->mField20);
     func_0010AAA8(temp_v0);
 }
+
+void func_0021D180(s32);
+
+/* Synthesized from m2c (0x00523F08) */
+void func_00523F08(s32 *arg0)
+{
+    s32 *var_s0;
+    s32 var_s1;
+
+    var_s0 = arg0;
+    var_s1 = 3;
+    do
+    {
+        var_s1 -= 1;
+        func_0021D180(*var_s0);
+        var_s0 = (s32 *)((u8 *)var_s0 + 4);
+    } while (var_s1 >= 0);
+}

@@ -360,3 +360,29 @@ void func_005738A8(UnkObj5738A8 *arg0)
         arg0->mField08 = (void *) (((u8 *)arg0) + 0x10);
     }
 }
+
+void func_00573D88();
+
+/* Synthesized from m2c (0x00573E70) */
+void func_00573E70(s32 arg0)
+{
+    if (arg0 == 0xA)
+    {
+        func_00573D88(0xD);
+        func_00573D88(0xA);
+        return;
+    }
+    func_00573D88();
+}
+
+extern char data_00700850;
+
+/* Synthesized from m2c (0x00571968) */
+s32 func_00571968(u32 arg0)
+{
+    if (arg0 < 0xAU)
+    {
+        return *(s32 *)((arg0 * 4) + (u8 *)&data_00700850);
+    }
+    return 0;
+}

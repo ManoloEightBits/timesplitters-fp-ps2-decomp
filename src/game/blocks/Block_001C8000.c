@@ -97,3 +97,27 @@ void func_001CB9E8(void)
         ((UnkObj1CB9E8_temp_s0 *)temp_s0)->mField6C = (f32) ((UnkObj1CB9E8_temp_t1 *)currentplayer)->mFieldB4;
     }
 }
+
+extern s32 data_00653AC0;
+extern s32 data_00687674;
+extern s32 data_006B0000;
+extern s32 players;
+s32 func_001079D8(s32, s32);
+void func_001C8970();
+void func_003B91F8();
+void func_005D7F08(s32, s32, s32);
+
+/* Synthesized from m2c (0x001C9490) */
+void func_001C9490(void)
+{
+    s32 temp_v0;
+
+    players = func_001079D8(data_00687674 * 0x1430, 1);
+    temp_v0 = func_001079D8(((data_00687674 * 0x238) + 0xF) & ~0xF, 1);
+    data_006B0000 = temp_v0;
+    func_005D7F08(temp_v0, 0, ((data_00687674 * 0x238) + 0xF) & ~0xF);
+    data_00653AC0 = func_001079D8(((data_00687674 * 0x3E0) + 0xF) & ~0xF, 1);
+    func_003B91F8();
+    func_001C8970();
+    return;
+}

@@ -94,3 +94,15 @@ s32 func_003D04B8(void)
 {
     return *func_003D04E8();
 }
+
+/* Synthesized from m2c (0x003D1348) */
+typedef struct UnkObj3D1348_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj3D1348_elem;
+
+s32 func_003D1348(s32 arg0)
+{
+    return ((UnkObj3D1348_elem *)(u8 *)(func_003D1378(arg0)))->mField08;
+}

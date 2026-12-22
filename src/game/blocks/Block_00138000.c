@@ -209,9 +209,7 @@ extern s32 data_0066EBA8;
 const char *func_00104B28(s32);
 s32 func_005D9A18(char *, const char *, ...);
 
-#ifdef NON_MATCHING
 // name: TS2 OPM53 SCUS-97176 symtab gameFormatBagTagTime (game/game.c)
-/* 44/50 instructions match (exact body; only the final else sprintf is a jal instead of a tail call). */
 void gameFormatBagTagTime(char *arg0, s32 arg1)
 {
     s32 secs = arg1 / data_0066EBA8;
@@ -230,6 +228,7 @@ void gameFormatBagTagTime(char *arg0, s32 arg1)
     {
         func_005D9A18(arg0, "%d:%02d.%d", mins, secs % 60, tenths);
     }
+    return;
 }
 
 extern s32 data_0060CD0C;
@@ -237,7 +236,6 @@ char *func_00274D68(const char *, ...);
 char *func_005D9DB8(char *, const char *);
 
 // name: TS2 OPM53 SCUS-97176 symtab gameFormatTime (game/game.c)
-/* 159/160 instructions (same -0x50 frame and $s0..$s6 allocation; 1-insn scheduling diff around *arg0 = 0 / div). */
 void gameFormatTime(char *arg0, s32 arg1)
 {
     s32 isMode3 = data_0060CD0C == 3;
@@ -252,11 +250,11 @@ void gameFormatTime(char *arg0, s32 arg1)
         func_005D9A18(arg0, "%s", func_00104B28(0xE38));
     }
     secs = arg1 / data_0066EBA8;
-    tenths = ((arg1 % data_0066EBA8) * 100) / (data_0066EBA8 * 10);
     mins = secs / 60;
     rem_secs = secs % 60;
-    *arg0 = 0;
     hours = mins / 60;
+    tenths = ((arg1 % data_0066EBA8) * 100) / (data_0066EBA8 * 10);
+    *arg0 = 0;
     if (hours >= 100)
     {
         hours = 99;
@@ -286,7 +284,6 @@ void gameFormatTime(char *arg0, s32 arg1)
         func_005D9DB8(arg0, func_00274D68(" %d.%d %s", rem_secs, tenths, func_00104B28(0x1696)));
     }
 }
-#endif
 
 typedef struct UnkObj628E50
 {
@@ -348,3 +345,22 @@ void func_00139528(void)
     }
 }
 
+s32 func_0013B438();       // 0x0013B438
+extern char data_00627F18;
+
+void *func_0013B488()
+{
+    s32 temp_v0;
+    void *var_v0;
+
+    temp_v0 = func_0013B438();
+    if (temp_v0 >= 0)
+    {
+        var_v0 = (temp_v0 * 0x44) + &data_00627F18;
+    }
+    else
+    {
+        var_v0 = NULL;
+    }
+    return var_v0;
+}

@@ -234,3 +234,17 @@ void func_002BC9B8(void)
         ((UnkObj2BC9B8_elem *)(u8 *)(((UnkObj2BC9B8_temp_v0 *)temp_v0)->mField7C))->mField114 = 1;
     }
 }
+
+/* Synthesized from m2c (0x002BF238) */
+s32 func_002BF238(void)
+{
+    return (!(data_00687670 != 0x65)) ? 0x1A000 : 0x1000;
+}
+
+extern char data_008155E0;
+
+/* Synthesized from m2c (0x002BF910) */
+void func_002BF910(s32 arg0)
+{
+    *(s32 *)((arg0 * 4) + (u8 *)&data_008155E0) = 0;
+}

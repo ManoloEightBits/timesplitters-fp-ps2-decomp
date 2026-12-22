@@ -138,3 +138,14 @@ s32 func_00263CC8(void)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x00263BA0) */
+s32 func_00263BA0(void)
+{
+    if (data_006627E8 == 6)
+    {
+        data_006627E8 = 0;
+        return 1;
+    }
+    return 0;
+}

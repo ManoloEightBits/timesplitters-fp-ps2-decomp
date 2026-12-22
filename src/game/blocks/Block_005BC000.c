@@ -186,3 +186,15 @@ void func_005BE890(UnkObj5BE890 *arg0, s16 arg1, s32 arg2)
         }
     }
 }
+
+/* Synthesized from m2c (0x005BDD28) */
+typedef struct UnkObj5BDD28
+{
+    char pad00[0x3C];
+    f32 mField3C; /* 0x3C */
+} UnkObj5BDD28;
+
+void func_005BDD28(UnkObj5BDD28 *arg0, f32 fparg0)
+{
+    arg0->mField3C = fparg0;
+}

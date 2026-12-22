@@ -28,7 +28,6 @@ s32 func_004CE058();                 // 0x004CE058
 void func_004CE298();                // 0x004CE298
 void func_004CE2D0();                // 0x004CE2D0
 void func_004CE340();                // 0x004CE340
-void func_004D3CB0(s32);             // 0x004D3CB0
 void func_004D4078(s32);             // 0x004D4078
 void func_004D6C58(s32);             // 0x004D6C58
 void func_005D7F08(s32, s32, s32);   // 0x005D7F08
@@ -764,4 +763,82 @@ s32 func_004CE1B8();
 s32 func_004CE1F8(void)
 {
     return func_004CE1B8() == 0;
+}
+
+void func_004D3CB0();     // 0x004D3CB0
+extern s32 data_006A7C78;
+
+void func_004CE298()
+{
+    func_0027E388();
+    func_004D3CB0(&data_006A7C78);
+}
+
+void func_004D69D0();
+
+/* Synthesized from m2c (0x004CE6C8) */
+void func_004CE6C8(s32 arg0, u16 *arg1)
+{
+    if (data_00628E9D == 3)
+    {
+        func_004D69D0(arg0, *arg1);
+        return;
+    }
+    func_00104B28(arg0);
+}
+
+extern char data_006B6F48;
+s32 func_0047A850(u8);
+
+/* Synthesized from m2c (0x004CC0C0) */
+typedef struct UnkObj4CC0C0_data_006C3E60
+{
+    char pad00[0x2F1C];
+    s32 mField2F1C; /* 0x2F1C */
+    char pad2F20[0x58];
+    s32 mField2F78; /* 0x2F78 */
+} UnkObj4CC0C0_data_006C3E60;
+typedef struct UnkObj4CC0C0_temp_t1
+{
+    char pad00[0x7];
+    u8 mField07; /* 0x07 */
+} UnkObj4CC0C0_temp_t1;
+
+s32 func_004CC0C0(void)
+{
+    s32 temp_t0;
+    s32 var_v0;
+    void *temp_t1;
+
+    var_v0 = 0;
+    temp_t0 = ((UnkObj4CC0C0_data_006C3E60 *)data_006C3E60)->mField2F1C;
+    temp_t1 = data_006C3E60 + (((UnkObj4CC0C0_data_006C3E60 *)data_006C3E60)->mField2F78 * 0xC) + 0x3070;
+    if (temp_t0 != 0)
+    {
+        var_v0 = func_0048DF60(temp_t0);
+    }
+    else if (temp_t1 != ((void *)0))
+    {
+        var_v0 = func_00104B28(*(s16 *)((func_0047A850(((UnkObj4CC0C0_temp_t1 *)temp_t1)->mField07) * 0xC4) + (u8 *)&data_006B6F48));
+    }
+    return var_v0;
+}
+
+s32 func_00483E70();
+
+/* Synthesized from m2c (0x004CC518) */
+s32 func_004CC518(void)
+{
+    return (!(func_00483E70() < 2)) ? 0xCF5 : 0xCF6;
+}
+
+/* Synthesized from m2c (0x004CE718) */
+void func_004CE718(s32 arg0)
+{
+    if (data_00628E9D == 3)
+    {
+        func_004D69D0(3, -1);
+        return;
+    }
+    func_00104B28(arg0, -1);
 }

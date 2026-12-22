@@ -298,8 +298,6 @@ typedef struct UnkObj4A8830_temp_t1
     s32 mField2E4; /* 0x2E4 */
 } UnkObj4A8830_temp_t1;
 
-#ifdef NON_MATCHING
-// 0x004A8830: still differs from the game.
 void func_004A8830(UnkObj4A8830 *arg0)
 {
     s32 temp_t2;
@@ -308,11 +306,10 @@ void func_004A8830(UnkObj4A8830 *arg0)
     temp_t2 = arg0->mField188;
     if (temp_t2 >= 0)
     {
-        temp_t1 = (temp_t2 * 0xE4) + data_006C3E60;
+        temp_t1 = (void *)(temp_t2 * 0xE4 + (s32)data_006C3E60);
         ((UnkObj4A8830_temp_t1 *)temp_t1)->mField2E4 = (s32) ((((UnkObj4A8830_temp_t1 *)temp_t1)->mField2E4 + 1) % 2);
     }
 }
-#endif
 
 /* Synthesized from m2c (0x004AAF40) */
 typedef struct UnkObj4AAF40_temp_a1
@@ -561,4 +558,80 @@ s32 func_004AAB38(void)
 s32 func_004AB1B0(void)
 {
     return func_004AB0C8() + 0x14;
+}
+
+s32 func_004AA3B0();    // 0x004AA3B0
+s32 func_004AA848();    // 0x004AA848
+
+s32 func_001079D8(s32, s32);
+void func_005D7D54(s32, s32, s32);
+
+/* Synthesized from m2c (0x004A8B80) */
+void func_004A8B80(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_001079D8(0x20, 0);
+    data_0082F404 = temp_v0;
+    func_005D7D54(temp_v0, arg0, 0x20);
+    return;
+}
+
+void func_00152AC8();
+
+/* Synthesized from m2c (0x004AB250) */
+void func_004AB250(s32 arg0)
+{
+    func_00152AC8(arg0, arg0 + 0xE0);
+    return;
+}
+
+/* Synthesized from m2c (0x004AA970) */
+s32 func_004AA970(s32 arg0)
+{
+    return func_004AA848(arg0) == 0;
+}
+
+s32 func_004AAF90(s32);
+
+/* Synthesized from m2c (0x004AB398) */
+s32 func_004AB398(s32 arg0)
+{
+    s32 var_s1;
+
+    var_s1 = 0;
+    if (func_004AA3B0(arg0) != 0)
+    {
+        var_s1 = func_004AAF90(arg0) != 0;
+    }
+    return var_s1;
+}
+
+s32 func_004A9F38();
+
+/* Synthesized from m2c (0x004A9FC8) */
+typedef struct UnkObj4A9FC8_temp_s0
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj4A9FC8_temp_s0;
+
+s32 func_004A9FC8(s32 arg0)
+{
+    s32 var_v0;
+    void *temp_s0;
+
+    temp_s0 = (arg0 * 0x4C) + &data_006C5B90;
+    var_v0 = 1;
+    if (((UnkObj4A9FC8_temp_s0 *)temp_s0)->mField40 != -1)
+    {
+        var_v0 = ((UnkObj4A9FC8_temp_s0 *)temp_s0)->mField40 >= (func_004A9F38(arg0) + 1);
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x004AB0C8) */
+s32 func_004AB0C8(s32 arg0, s32 arg1)
+{
+    return (!(arg1 == 0)) ? 0x160 : 0xC8;
 }

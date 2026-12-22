@@ -197,3 +197,74 @@ void func_0023E2B8(UnkObj23E2B8 *arg0, s32 arg1)
         arg0->mField18C = (f32) 8.0f;
     }
 }
+
+void func_0023C400();
+
+/* Synthesized from m2c (0x0023C3D0) */
+void func_0023C3D0(s32 **arg0, s32 arg1)
+{
+    func_0023C400(arg0, arg1, **arg0);
+    return;
+}
+
+void func_0023E7A8();
+
+/* Synthesized from m2c (0x0023E800) */
+void func_0023E800(void)
+{
+    func_0023E7A8();
+    return;
+}
+
+void func_00161168(s32);
+s32 func_0023F1A8();
+void func_002C9D90();
+
+/* Synthesized from m2c (0x0023F220) */
+void func_0023F220(void)
+{
+    if (func_0023F1A8() != 0)
+    {
+        func_00161168(0x02000000);
+        func_002C9D90();
+    }
+    return;
+}
+
+extern s32 data_0080A1A4;
+extern s32 data_0080A1AC;
+extern s32 data_0080A350;
+s32 func_001079D8(s32, s32);
+void func_0023F338();
+void func_002C9DE8(s32, s32);
+
+/* Synthesized from m2c (0x0023F268) */
+void func_0023F268(void)
+{
+    s32 temp_a0;
+    s32 temp_v0;
+    s32 var_s0;
+    s32 var_s1;
+
+    data_006612CC = 0;
+    data_0080A1A4 = 0;
+    temp_v0 = func_0023F1A8();
+    data_0080A350 = temp_v0;
+    if (temp_v0 != 0)
+    {
+        data_006612CC = func_001079D8(0x5F0, 1);
+        var_s1 = 0;
+        var_s0 = 0;
+        data_0080A1A4 = func_001079D8(0x1B0, 1);
+        do
+        {
+            temp_a0 = var_s0;
+            var_s0 += 1;
+            func_002C9DE8(temp_a0, data_0080A1A4 + var_s1);
+            var_s1 += 0x54;
+        } while (var_s0 < 5);
+        data_0080A1AC = func_001079D8(0x1A94, 1);
+    }
+    func_0023F338();
+    return;
+}

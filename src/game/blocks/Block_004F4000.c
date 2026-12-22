@@ -321,3 +321,12 @@ void func_004F5038(UnkObj4F5038 *arg0)
         func_004F61F0();
     }
 }
+
+void func_004F7018(); // 0x004F7018
+void func_005307E8(); // 0x005307E8
+
+void func_004F7038()
+{
+    func_004F7018();
+    func_005307E8();
+}

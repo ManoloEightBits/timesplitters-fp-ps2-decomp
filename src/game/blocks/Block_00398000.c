@@ -96,3 +96,20 @@ s32 func_0039BC58(void)
 {
     return (!(data_00687670 != 4)) ? -1 : 0xBFA;
 }
+
+/* Synthesized from m2c (0x0039A798) */
+typedef struct UnkObj39A798
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj39A798;
+typedef struct UnkObj39A798_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj39A798_elem;
+
+s32 func_0039A798(UnkObj39A798 *arg0)
+{
+    return ((UnkObj39A798_elem *)(u8 *)(arg0->mField7C))->mField10 == 1;
+}

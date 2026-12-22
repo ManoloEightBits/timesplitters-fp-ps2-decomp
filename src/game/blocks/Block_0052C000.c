@@ -385,3 +385,99 @@ s32 func_0052E8B0(void)
     }
     return temp_v0;
 }
+
+extern s32 data_00839320;
+extern s32 data_006EEC34;
+void func_00159008(s32, s32);
+void func_00163440();
+
+/* Synthesized from m2c (0x0052DF58) */
+void func_0052DF58(void)
+{
+    func_00163440();
+    func_00159008(data_006EEC34, data_00839320);
+    return;
+}
+
+extern s32 data_00839324;
+
+/* Synthesized from m2c (0x0052DF98) */
+void func_0052DF98(void)
+{
+    func_00163440();
+    func_00159008(data_006EEC34, data_00839324);
+    return;
+}
+
+extern s32 data_006EEC48;
+extern s32 data_00643674;
+void func_00158030(s32);
+s32 func_00104B28(s32);
+void func_0014E8F0(s32, s32, s32, s32, s32, f32);
+void func_00151C98(s32, s32, s32, s32, f32);
+void func_00152078();
+void func_002C9B50(s32);
+
+/* Synthesized from m2c (0x0052E378) */
+void func_0052E378(void)
+{
+    func_002C9B50(0);
+    if (data_006EEC48 != 0)
+    {
+        func_00151C98(0, 0, 0, 0, 5e+01f);
+        func_0014E8F0(func_00104B28(0xE0D), -1, 0x30C04, 0, 0, 2.0f);
+        func_00152078();
+        func_00158030(data_00643674);
+        return;
+    }
+    func_00151C98(0x40000000, 0, 0, 0, 0.0f);
+    return;
+}
+
+void func_0052E440();
+
+/* Synthesized from m2c (0x0052E4C8) */
+void func_0052E4C8(void)
+{
+    data_006EEC48 = 0;
+    func_0052E440();
+    return;
+}
+
+/* Synthesized from m2c (0x0052E4F8) */
+void func_0052E4F8(void)
+{
+    data_006EEC48 = 1;
+    func_0052E440();
+    return;
+}
+
+/* Synthesized from m2c (0x0052F9B0) */
+typedef struct UnkObj52F9B0_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj52F9B0_elem;
+
+void func_0052F9B0(void)
+{
+    ((UnkObj52F9B0_elem *)(u8 *)(&data_0083B140))->mField04 = (s32) (((UnkObj52F9B0_elem *)(u8 *)(&data_0083B140))->mField04 + 1);
+}
+
+void func_00564768();
+
+/* Synthesized from m2c (0x0052FD18) */
+typedef struct UnkObj52FD18_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj52FD18_elem;
+
+void func_0052FD18(void)
+{
+    ((UnkObj52FD18_elem *)(u8 *)(&data_0083B140))->mField00 = 2;
+    ((UnkObj52FD18_elem *)(u8 *)(&data_0083B140))->mField04 = 0;
+    ((UnkObj52FD18_elem *)(u8 *)(&data_0083B140))->mField08 = 0;
+    func_00564768();
+}

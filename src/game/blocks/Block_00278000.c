@@ -137,3 +137,21 @@ void func_00279EF8(void)
         var_t3 = (s32 *)((u8 *)var_t3 + 4);
     } while (var_t2 >= 0);
 }
+
+extern s32 data_00812AE8;
+
+/* Synthesized from m2c (0x00279F50) */
+void func_00279F50(void)
+{
+    s32 *var_t1;
+    s32 var_t2;
+
+    var_t2 = 0;
+    var_t1 = &data_00812AE8;
+    do
+    {
+        *var_t1 = var_t2 + 0x162F;
+        var_t2 += 1;
+        var_t1 = (s32 *)((u8 *)var_t1 + 4);
+    } while (var_t2 < 0x18);
+}

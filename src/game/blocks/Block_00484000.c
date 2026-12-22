@@ -261,3 +261,12 @@ block_3:
         }
     }
 }
+
+void func_00109108(s32, s32, s32);
+
+/* Synthesized from m2c (0x004857A0) */
+void func_004857A0(void)
+{
+    func_00109108(1, 6, 0x3E800);
+    return;
+}

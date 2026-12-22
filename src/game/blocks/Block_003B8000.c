@@ -65,3 +65,21 @@ s32 func_003B9180(s32 arg0)
     return var_v0;
 }
 
+/* Synthesized from m2c (0x003B9140) */
+typedef struct UnkObj3B9140_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj3B9140_elem;
+
+s32 func_003B9140(s32 arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (data_006B0000 != 0)
+    {
+        var_v0 = ((UnkObj3B9140_elem *)(u8 *)(((arg0 * 0x238) + data_006B0000)))->mField04;
+    }
+    return var_v0;
+}

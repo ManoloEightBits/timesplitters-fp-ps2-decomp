@@ -61,3 +61,20 @@ void func_00122CF8(UnkObj122CF8 *arg0, UnkObj122CF8_arg1 *arg1)
     arg0->mField08 = (f32) arg1->mField08;
 }
 
+void func_00122558();
+
+/* Synthesized from m2c (0x00122670) */
+void func_00122670(void)
+{
+    func_00122558();
+    return;
+}
+
+void func_00122738(s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x001226E8) */
+void func_001226E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    func_00122738(data_0061ED4C, arg0, arg1, arg2, arg3);
+    return;
+}

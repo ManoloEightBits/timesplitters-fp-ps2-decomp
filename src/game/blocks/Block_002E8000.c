@@ -268,3 +268,18 @@ void func_002EAD90(UnkObj2EAD90 *arg0, s32 arg1, UnkObj2EAD90_arg2 *arg2, UnkObj
     }
     return;
 }
+
+s32 func_002E9440();
+
+/* Synthesized from m2c (0x002E94B8) */
+s32 func_002E94B8(s32 arg0)
+{
+    s32 var_t3;
+
+    var_t3 = 0;
+    if (func_002E9440(arg0, 0) != 0)
+    {
+        var_t3 = func_002E9440(arg0, 1) != 0;
+    }
+    return var_t3;
+}

@@ -51,3 +51,13 @@ s32 func_00170578(void)
 {
     return 0;
 }
+
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x001708B8) */
+void func_001708B8(void)
+{
+    data_006460C0 = 0;
+    func_005D7F08(&data_006463E0, 0, 0x3CF0);
+    return;
+}

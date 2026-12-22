@@ -231,3 +231,9 @@ There are no `GCC`, `SN Systems` or `ProDG` strings and no `.comment` section. W
   `.rodata` and `.data`, which only found false positives such as animation names (`11_chokedeath`).
 - These were one-off commands. Anything used again becomes a tool in `tools/analysis/` (docs/STANDARDS.md), starting
   with reading the linkonce section names to seed `config/symbols.txt`.
+
+## Assembly source in Sony's code (2026-12-22)
+
+A function whose next one starts at 4 mod 8 was not compiled: the compilers align every function to 8 bytes. `func_005C9478`
+(28 bytes, then `0x005C9494`) matches in C, but its object is padded to 32 bytes and would cover the next word, so
+it stays in assembly; `synth_struct_batch.py` skips such functions.

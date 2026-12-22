@@ -270,3 +270,14 @@ void func_0032FD18(void **arg0)
         ((UnkObj32FD18_elem *)(u8 *)(((UnkObj32FD18_temp_v0 *)temp_v0)->mField04))->mField40 = (s32) ((UnkObj32FD18_elem *)(u8 *)(*arg0))->mField0C;
     }
 }
+
+void func_00375BF8(s32, f32);
+
+/* Synthesized from m2c (0x0032F768) */
+void func_0032F768(s32 arg0)
+{
+    if (func_00389528(arg0) != 0)
+    {
+        func_00375BF8(0xA, 0.0f);
+    }
+}

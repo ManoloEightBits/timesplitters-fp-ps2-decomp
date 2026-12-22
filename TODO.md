@@ -21,15 +21,14 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    that do not match as m2c wrote them (`--status regs`, `--status diff`), over those that need no struct, and over
    1,121 functions the sweep had merged with the one before (a function can end in a branch back to its epilogue or in
    a tail call; `inspect_tu.parse_func_boundaries` now finds the next one when it opens a stack frame).
-   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 5,423 match,
+   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 6,181 match,
    SHA identical. Next:
-   - The game was built with `-g`, and Sony's code lies in four stretches with the older compiler (`docs/MATCHING.md`; both
-     found on 2026-12-22). The next two steps, in this order (the owner's choice, 2026-12-22):
-     1. **Try again what was given up before `-g`:** everything under `NON_MATCHING`, starting with
-        `gameConvertRankToString` (`Block_0013C000.c`) and `func_003889E8` (`Block_00388000.c`), and then the functions
-        whose notes say "tried, does not match". Try an explicit `return;` first.
-     2. **Sweep the game again with `-g`:** `m2c_sweep.py run --region game --redo`, so that `results.tsv` says which drafts
-        are closest now; then `near` and `emit` over `regs`, `match` and `diff`.
+   - **Done 2026-12-22, the two steps the owner chose:** everything under `NON_MATCHING` matches (11 functions, with
+     `gameConvertRankToString` and `func_003889E8`; the forms are in `docs/MATCHING.md`), and the game was swept again
+     with `-g` (`results.tsv` is current for the game, not for the libraries: `m2c_sweep.py run --region libraries --redo`).
+     The converter then took most of the new ones; it had been skipping, without a word, drafts that needed a `return;`
+     and no struct, functions already in `config/symbols.txt` because something calls them, and callees declared with
+     another return type in the block.
    - More causes from `near --status regs` and `near --status diff --max-diffs 6`.
    - Doubtful spots of the compiler map: `func_0059AA70` matches only with the older compiler, alone among Fesl's
      functions; the C library's string functions (`0x005D7BE0`, `0x005D9DB8`) look like the older one too.
@@ -65,13 +64,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    name a function only with that evidence and the citation of `docs/STANDARDS.md`.
 7. **Done 2026-12-21:** the TU `src/game/front/frontOnline.c` is extracted from `Block_00534000.c` (6 functions,
    `func_00534120` to `func_005348D0`, 412 B, all matching; the block file is gone). `gameConvertRankToString`
-   (0x0013DF60, 460 B) is in `src/game/blocks/Block_0013C000.c` under `#ifdef NON_MATCHING`: the rank table is
-   `D_00628BE8` (a direct `char*[][5]`), 107 vs 112 instructions, left: `$s0`-`$s3` allocation and `jal` vs `j` to
-   `func_005D9A18`. Tried 2026-12-22: loading `data_0060CD0C` lazily in each branch gives a 0x30 frame against the game's
-   0x40 (the game keeps one more value live across the calls) and does not match; kept the committed form. `func_003889E8` (0x003889E8, 968 B) is in `src/game/blocks/Block_00388000.c` under `#ifdef NON_MATCHING`, with
-   types from `include/game/prop.h` and `include/game/chrdata.h`. Not matched: the case bodies are in the wrong
-   order, the loop is not the game's (`$s1` byte offset, `$s4`), and the registers differ; 225 of 248 instructions
-   differ in place. Next: rewrite the switch cases one by one against `diff_func.py --align`.
+   and `func_003889E8` match since 2026-12-22.
 
 ## Snapshot (2026-12-21)
 

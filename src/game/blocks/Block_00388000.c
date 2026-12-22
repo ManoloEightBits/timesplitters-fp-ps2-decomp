@@ -197,13 +197,25 @@ typedef struct UnkCond3889E8
 
 extern u8 *data_006A21F4;
 extern s32 data_0069C2C8;
-extern s32 data_006A0000;
-extern s32 data_006A0064;
-extern u8 data_0066C110[];
-extern u8 data_006B00B0[];
+typedef struct UnkObj66C110
+{
+    s32 mField00;
+    s32 mField04;
+    u8 pad08[0x58];
+} UnkObj66C110;
+
+typedef struct UnkObj6B00B0
+{
+    u8 pad00[0x14];
+    s32 mField14;
+    u8 pad18[0x08];
+} UnkObj6B00B0;
+
+extern UnkObj66C110 data_0066C110[];
+extern UnkObj6B00B0 data_006B00B0[];
 
 s32 func_00134AE8(void *);
-void func_00375BF8(s32, s32);
+void func_00375BF8(s32, f32);
 s32 func_00186000(s32);
 s32 func_00375A08(s32);
 void *func_00286218(s32);
@@ -212,35 +224,34 @@ s32 func_001A4B60(s32);
 s32 func_003B9828(s32, s32 *);
 void *func_003960C0(s32);
 s32 *func_002A74D8(void *);
-s32 func_00286A38(s32, s32);
+s8 *func_00286A38(s32, s32);
 s32 func_003BA568(s32);
 
-/* 0x003889E8 (968 B): switch on the condition type of a record, 18 cases with a jump table. The draft
-   matches the game's shape (frame, the arg checks, the loop over players) but not yet the order
-   of the case bodies and the register use: 225 of 248 instructions differ in place (the game has 242).
-   Left out of the build until it matches. Types: prop_s and chrdata_s (game/prop.h, game/chrdata.h). */
-#ifdef NON_MATCHING
+/* Tests the condition of a record when its event is 3; when it holds, passes data_0069C2C8 to func_00375BF8. */
 void func_003889E8(UnkArg3889E8 *arg0, s32 arg1)
 {
     UnkRec3889E8 *rec;
     UnkSlot3889E8 *slot;
-    UnkCond3889E8 *s0;
-    s32 sp0;
-    s32 v;
+    UnkCond3889E8 *cond;
+    s32 out;
+    s32 value;
     s32 i;
+    prop_s *prop;
+    prop_s *other;
+    chrdata_s *target;
+    s32 j;
 
     rec = (UnkRec3889E8 *)(data_006A21F4 + arg0->mField2A * 0x48);
     if (rec->mField0C == arg0->mField00)
     {
         slot = &rec->mField04;
-        s0 = (UnkCond3889E8 *)((u8 *)rec->mField00 + 0x40);
+        cond = (UnkCond3889E8 *)((u8 *)rec->mField00 + 0x40);
     }
     else
     {
         slot = &rec->mField10;
-        s0 = (UnkCond3889E8 *)rec->mField00;
+        cond = (UnkCond3889E8 *)((u8 *)rec->mField00 + 0x64);
     }
-
     if (arg1 == 4)
     {
         if (slot->mField04 == 0)
@@ -250,156 +261,122 @@ void func_003889E8(UnkArg3889E8 *arg0, s32 arg1)
     }
     else if (arg1 == 3)
     {
-        switch (s0->mField00)
+        switch (cond->mField00)
         {
         case 18:
-            v = func_00134AE8(slot);
-            if (v != 0)
+            if (func_00134AE8(slot) != 0)
             {
-                func_00375BF8(data_0069C2C8, 0);
+                func_00375BF8(data_0069C2C8, 0.0f);
             }
             break;
         case 1:
             for (i = 0; i < data_00687674; i++)
             {
-                prop_s *p = players[i].prop;
-                if (p->health > 0.0f)
+                player_s *player = &players[i];
+
+                if (player->prop->health > 0.0f)
                 {
-                    v = func_00186000(p->chrdata->mField684);
-                    if (v == s0->mField08 || v == s0->mField0C || v == s0->mField10)
+                    value = func_00186000(player->prop->chrdata->mField684);
+                    if (value == cond->mField08 || value == cond->mField0C || value == cond->mField10 || value == cond->mField14)
                     {
-                        func_00375BF8(data_006A0000, 0);
-                        break;
-                    }
-                    if (v == s0->mField14)
-                    {
-                        func_00375BF8(data_0069C2C8, 0);
+                        func_00375BF8(data_0069C2C8, 0.0f);
                         break;
                     }
                 }
             }
             break;
         case 4:
-            v = func_00389528(slot->mField00);
-            if (v != 0)
+            if (func_00389528(slot->mField00) != 0)
             {
-                func_00375BF8(data_0069C2C8, 0);
+                func_00375BF8(data_0069C2C8, 0.0f);
             }
             break;
         case 6:
+            prop = func_00286218(cond->mField04);
+            if (prop != NULL)
             {
-                prop_s *p = func_00286218(s0->mField04);
-                if (p != NULL)
+                value = func_00186000(prop->chrdata->mField684);
+                if (value == cond->mField08 || value == cond->mField0C || value == cond->mField10 || value == cond->mField14)
                 {
-                    v = func_00186000(p->chrdata->mField684);
-                    if (v != s0->mField08 && v != s0->mField0C && v != s0->mField10)
-                    {
-                        if (v == s0->mField14)
-                        {
-                            func_00375BF8(data_006A0000, 0);
-                        }
-                    }
-                    else
-                    {
-                        func_00375BF8(data_006A0000, 0);
-                    }
+                    func_00375BF8(data_0069C2C8, 0.0f);
                 }
             }
             break;
         case 8:
-            if (*(s32 *)(data_0066C110 + s0->mField08 * 0x60 - 0x5C) != 0)
+            if (data_0066C110[cond->mField08 - 1].mField04 != 0)
             {
-                func_00375BF8(data_006A0000, 0);
+                func_00375BF8(data_0069C2C8, 0.0f);
             }
             break;
         case 9:
-            v = func_00375A08(s0->mField08);
-            if (v != 0)
+            if (func_00375A08(cond->mField08) != 0)
             {
-                func_00375BF8(data_0069C2C8, 0);
+                func_00375BF8(data_0069C2C8, 0.0f);
             }
             break;
         case 10:
-            v = func_001A6E78(s0->mField04);
-            if (v != 0)
+            value = func_001A6E78(cond->mField04);
+            if (value != 0 && func_001A4B60(value) != 0)
             {
-                v = func_001A4B60(v);
-                if (v != 0)
-                {
-                    func_00375BF8(data_0069C2C8, 0);
-                }
+                func_00375BF8(data_0069C2C8, 0.0f);
             }
             break;
         case 11:
-            sp0 = 0;
-            v = func_003B9828(s0->mField04, &sp0);
-            if (sp0 != 0)
+            out = 0;
+            value = func_003B9828(cond->mField04, &out);
+            if (out != 0 && value == out)
             {
-                if (v == sp0)
-                {
-                    func_00375BF8(data_006A0000, 0);
-                }
+                func_00375BF8(data_0069C2C8, 0.0f);
             }
             break;
         case 15:
+            prop = func_003960C0(cond->mField04);
+            if (prop != NULL && prop->type == 0x400000)
             {
-                prop_s *p = func_003960C0(s0->mField04);
-                if (p != NULL && p->type == 0x400000)
+                value = func_00186000(*func_002A74D8(prop));
+                if (value == cond->mField08 || value == cond->mField0C || value == cond->mField10 || value == cond->mField14)
                 {
-                    s32 *q = func_002A74D8(p);
-                    v = func_00186000(*q);
-                    if (v == s0->mField08 || v == s0->mField0C || v == s0->mField10)
-                    {
-                        func_00375BF8(data_006A0000, 0);
-                    }
+                    func_00375BF8(data_0069C2C8, 0.0f);
                 }
             }
             break;
         case 16:
+            prop = func_00286218(cond->mField08);
+            if (prop != NULL && prop->type == 8)
             {
-                prop_s *p = func_00286218(s0->mField08);
-                if (p != NULL && p->type == 8)
+                chrdata_s *chr = prop->chrdata;
+
+                if (cond->mField0C < 0)
                 {
-                    if (s0->mField0C < 0)
+                    for (j = 0; j < data_00687674; j++)
                     {
-                        for (i = 0; i < data_00687674; i++)
+                        other = (players - cond->mField0C)[-1].prop;
+                        if (other != NULL && other->type == 8 && (target = other->chrdata, *func_00286A38(target->id, chr->id) != 0))
                         {
-                            prop_s *q = players[i].prop;
-                            if (q != NULL && q->type == 8)
-                            {
-                                if (func_00286A38(q->chrdata->id, p->chrdata->id) == 0)
-                                {
-                                    break;
-                                }
-                                func_00375BF8(data_006A0000, 0);
-                                break;
-                            }
+                            func_00375BF8(data_0069C2C8, 0.0f);
+                            break;
                         }
                     }
-                    else
+                }
+                else
+                {
+                    other = func_00286218(cond->mField0C);
+                    if (other != NULL && other->type == 8 && (target = other->chrdata, *func_00286A38(target->id, chr->id) != 0))
                     {
-                        prop_s *q = func_00286218(s0->mField0C);
-                        if (q != NULL && q->type == 8)
-                        {
-                            if (func_00286A38(q->chrdata->id, p->chrdata->id) != 0)
-                            {
-                                func_00375BF8(data_006A0000, 0);
-                            }
-                        }
+                        func_00375BF8(data_0069C2C8, 0.0f);
                     }
                 }
             }
             break;
         case 17:
-            if (*(s32 *)(data_006B00B0 + func_003BA568(s0->mField08) * 0x20 + 0x14) == 0)
+            if ((data_006B00B0[func_003BA568(cond->mField08)].mField14 ^ 1) == 0)
             {
-                func_00375BF8(data_006A0064, 0);
+                func_00375BF8(data_0069C2C8, 0.0f);
             }
             break;
         }
     }
 }
-#endif /* NON_MATCHING */
 
 /* Synthesized from m2c (0x0038B730) */
 typedef struct UnkObj38B730_temp_v0
@@ -591,3 +568,4 @@ void func_0038B7F0(void)
         func_00386918(temp_v0);
     }
 }
+

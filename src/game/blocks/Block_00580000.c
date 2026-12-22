@@ -469,3 +469,29 @@ s32 func_005827C8(s32 arg0, s32 arg1)
     data_00702010 = 0x11;
     return 0;
 }
+
+extern s32 data_00857B40;
+extern s32 data_00857B80;
+void func_0057FF78(const char *);
+
+/* Synthesized from m2c (0x005803C0) */
+s32 func_005803C0(void)
+{
+    if (func_00576270(&data_00857B40, 5, 0, &data_00857B80, 0x80, &data_00857B80, 0x80, 0, 0) < 0)
+    {
+        func_0057FF78("sceMtapGetModVersion: rpc error\n");
+        return 0;
+    }
+    return data_00857B80;
+}
+
+void func_005806D8();
+
+/* Synthesized from m2c (0x00580BD0) */
+void func_00580BD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    func_005806D8(arg0, arg1);
+    func_005806D8(arg0 + 0x10, arg2);
+    func_005806D8(arg0 + 0x20, arg3);
+    func_005806D8(arg0 + 0x30, arg4);
+}
