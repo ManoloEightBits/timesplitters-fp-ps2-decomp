@@ -453,6 +453,59 @@ def probe_compile(c_text, addr, game, addresses, extra_ctx=''):
             p.unlink(missing_ok=True)
 
 
+def block_text(blk):
+    bp = BLOCKS / f'Block_{blk:08X}.c'
+    return bp.read_text().rstrip('\n') + '\n\n' if bp.exists() else '#include "common/types.h"\n\n'
+
+
+def append_functions(cur, items):
+    """The text of a block with the functions of `items` ((addr, symbol, code, declarations)) added at the end."""
+    existing_syms = set(re.findall(
+        r'^(?:extern\s+[^;]+?\b(\w+)|(?:\w+(?:\s+\*+|\s+))\*?(\w+)\s*\([^;\n]*)\s*(?:;|\{)',
+        cur, re.M))
+    declared_names = {a or b for a, b in existing_syms if (a or b)} | header_names(cur)
+    extra_decls = []
+    for _a, _s, _c, decls in items:
+        for d in decls:
+            m_sym = re.search(rf'\b({SYM_NAME})\b', d)
+            sname = m_sym.group(1) if m_sym else None
+            if sname and sname in declared_names:
+                continue
+            if sname:
+                declared_names.add(sname)
+            extra_decls.append(d)
+    if extra_decls:
+        # Forward-declare synthesized structs in case externs reference them before the typedef.
+        for d in extra_decls:
+            m_st = re.match(r'^extern\s+(UnkObj\w+)\s+\*', d)
+            if m_st:
+                cur += f'typedef struct {m_st.group(1)} {m_st.group(1)};\n'
+        cur += '\n'.join(extra_decls) + '\n\n'
+    for addr, _sym, code, _decls in items:
+        cur += f'/* Synthesized from m2c (0x{addr:08X}) */\n{code}\n\n'
+    return cur
+
+
+def compiles_in_block(text, addr, sym, game, addresses):
+    """True if the whole block, as --apply would write it, compiles and the function still matches there. The probe
+    alone does not see the functions the block defines, so a call that disagrees with one of them passes it."""
+    work = verify.BUILD
+    src, obj, asm = (work / f'_synth_block.{e}' for e in ('c', 'o', 's'))
+    src.write_text(text)
+    try:
+        verify.compile_source(src.relative_to(REPO), obj.relative_to(REPO), compiler=verify.pick_compiler(addr=addr),
+                              cflags=verify.cflags_for_addr(addr), cwd=REPO)
+        for name, _sec, words, notes in verify.object_functions(obj):
+            if name == sym:
+                return not verify.compare_function(game, addr, words, notes, addresses)[0]
+        return False
+    except verify.VerifyError:
+        return False
+    finally:
+        for p in (src, obj, asm):
+            p.unlink(missing_ok=True)
+
+
 def reverse_simple_stores(body):
     """If body is 2-4 simple store lines inside {}, return a variant with those lines reversed."""
     m = re.match(r'^([\s\S]*?\{\n)([\s\S]*?)(\n\})\s*$', body)
@@ -467,6 +520,50 @@ def reverse_simple_stores(body):
     return head + '\n'.join(reversed(st_lines)) + tail
 
 
+ELEM_ACCESS = re.compile(r'\(\((UnkObj[0-9A-F]{6}_elem) \*\)\(u8 \*\)\(')
+
+
+def element_pointers(body, swap=False):
+    """Variant with the address of each array element (`EXPR` with a `* SIZE` in it) in a local pointer of the
+    statement that reads it, or None if there is nothing to change. GCC then adds the scaled index to the base, where
+    the direct access adds the base to the index (docs/MATCHING.md). swap: also exchange the two terms of the sum.
+    Conditions are left alone: only assignments, returns and calls that take one line."""
+    lines = body.split('\n')
+    changed = False
+    for k, line in enumerate(lines):
+        s = line.strip()
+        if not s.endswith(';') or re.match(r'(?:if|for|while|do|else|\}|case|switch|goto)\b', s) or re.match(r'\w[\w *]*\s\**\w+;$', s):
+            continue
+        ptrs = {}
+        pos = 0
+        while True:
+            m = ELEM_ACCESS.search(line, pos)
+            if not m:
+                break
+            end = _balanced_end(line, m.end() - 1)
+            expr = line[m.end():end - 1]
+            if end < 0 or line[end:end + 1] != ')' or ' * 0x' not in expr:
+                pos = m.end(); continue
+            while expr.startswith('(') and _balanced_end(expr, 0) == len(expr):
+                expr = expr[1:-1].strip()
+            if swap:
+                depth = 0
+                for i, c in enumerate(expr):
+                    depth += (c == '(') - (c == ')')
+                    if depth == 0 and expr.startswith(' + ', i):
+                        expr = f'{expr[i + 3:]} + {expr[:i]}'
+                        break
+            name = ptrs.setdefault((m.group(1), expr), f'elem{len(ptrs)}')
+            line = line[:m.start()] + name + line[end + 1:]
+            pos = m.start() + len(name)
+        if ptrs:
+            ind = line[:len(line) - len(line.lstrip())]
+            decl = [f'{ind}    {ty} *{nm} = ({ty} *)({ex});' for (ty, ex), nm in ptrs.items()]
+            lines[k] = '\n'.join([ind + '{'] + decl + ['', '    ' + line, ind + '}'])
+            changed = True
+    return '\n'.join(lines) if changed else None
+
+
 def emit_matches(args):
     verify.enter_sandbox()
     conv = dtc.Converter()
@@ -476,6 +573,7 @@ def emit_matches(args):
     game = verify.GameImage(SLUS)
     addresses = verify.load_symbols()
     matches = []
+    blocks = {}  # block -> its text with the matches accepted so far
     accepted_decls = {}  # block -> declarations of the matches already accepted into it, which later probes see
     for addr, sz, sdef, body, decls, datasyms in ok_cands:
         blk_key = verify.block_start(addr)
@@ -484,6 +582,10 @@ def emit_matches(args):
         rbody = reverse_simple_stores(body)
         if rbody:
             variants.append(('free-rev', sdef, rbody))
+        for kind, swap in (('elem', False), ('elem-swap', True)):
+            ebody = element_pointers(body, swap)
+            if ebody:
+                variants.append((kind, sdef, ebody))
 
         # A global the block already declares keeps its declaration; ours would conflict with it.
         ctx_names = set(re.findall(rf'\b({SYM_NAME})\b', block_externs(addr))) | header_names(block_externs(addr))
@@ -492,7 +594,14 @@ def emit_matches(args):
         matched = False
         for kind, vsdef, vbody in variants:
             ok, sym = probe_compile(vsdef + '\n\n' + hdr + vbody, addr, game, addresses, '\n'.join(accepted_decls.get(blk_key, [])))
+            code = vsdef + '\n\n' + vbody
             if ok:
+                grown = append_functions(blocks.get(blk_key) or block_text(blk_key), [(addr, sym, code, decls)])
+                ok = compiles_in_block(grown, addr, sym, game, addresses)
+                if not ok:
+                    print(f'conflict 0x{addr:08X} matches alone, not with the rest of its block', flush=True)
+            if ok:
+                blocks[blk_key] = grown
                 matches.append((addr, sz, sym, vsdef + '\n\n' + vbody, decls, datasyms, kind))
                 accepted_decls.setdefault(blk_key, []).extend(d for d in decls if d not in accepted_decls.get(blk_key, []))
                 matched = True
@@ -513,36 +622,8 @@ def emit_matches(args):
                     if sm.group(1) not in new_syms and sm.group(1) not in addresses:
                         new_syms[sm.group(1)] = int(sm.group(2), 16)
         verify.add_symbols(new_syms)
-        for blk, items in sorted(by_block.items()):
-            bp = BLOCKS / f'Block_{blk:08X}.c'
-            if bp.exists():
-                cur = bp.read_text().rstrip('\n') + '\n\n'
-            else:
-                cur = '#include "common/types.h"\n\n'
-            existing_syms = set(re.findall(
-                r'^(?:extern\s+[^;]+?\b(\w+)|(?:\w+(?:\s+\*+|\s+))\*?(\w+)\s*\([^;\n]*)\s*(?:;|\{)',
-                cur, re.M))
-            declared_names = {a or b for a, b in existing_syms if (a or b)} | header_names(cur)
-            extra_decls = []
-            for _a, _s, _c, decls in items:
-                for d in decls:
-                    m_sym = re.search(rf'\b({SYM_NAME})\b', d)
-                    sname = m_sym.group(1) if m_sym else None
-                    if sname and sname in declared_names:
-                        continue
-                    if sname:
-                        declared_names.add(sname)
-                    extra_decls.append(d)
-            if extra_decls:
-                # Forward-declare synthesized structs in case externs reference them before the typedef.
-                for d in extra_decls:
-                    m_st = re.match(r'^extern\s+(UnkObj\w+)\s+\*', d)
-                    if m_st:
-                        cur += f'typedef struct {m_st.group(1)} {m_st.group(1)};\n'
-                cur += '\n'.join(extra_decls) + '\n\n'
-            for addr, _sym, code, _decls in items:
-                cur += f'/* Synthesized from m2c (0x{addr:08X}) */\n{code}\n\n'
-            bp.write_text(cur)
+        for blk in by_block:
+            (BLOCKS / f'Block_{blk:08X}.c').write_text(blocks[blk].rstrip('\n') + '\n')  # the text that was confirmed
         print(f'Applied {len(matches)} functions to {len(by_block)} block files + symbols.txt')
 
 
@@ -553,7 +634,7 @@ def main():
         p = sub.add_parser(name)
         p.add_argument('--region', choices=sorted(m2c_sweep.REGIONS), default='game')
         p.add_argument('--range', nargs=2)
-        p.add_argument('--status', default='match')
+        p.add_argument('--status', default='match', help='sweep status of the drafts to try: match, or regs (same length, few words differ)')
         p.add_argument('--min-size', type=int, default=8)
         p.add_argument('--max-size', type=int, default=0)
         if name == 'scan':

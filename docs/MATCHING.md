@@ -163,6 +163,10 @@ section here once it is confirmed (or refuted) on the chosen build.
   `data_006EC848`: declared `s32`, 7 of 17 words differ; declared as a pointer it matches. The likely reason is type-based
   aliasing (an `s32` store may change an `s32` global, not a pointer). When only the order of a global's load differs,
   try its real type, and declare a shared global once, in `include/game/`.
+- **The address of an array element in a local pointer changes the order of the `addu` (2026-12-22).** `return data[i].field;`
+  adds the base to the scaled index; `T *p = &data[i]; return p->field;` adds the index to the base. When only the
+  operands of that `addu` and the register after it differ, try the other form (`func_002F69F8`, `func_002F6248`;
+  `func_002F6B28`, which reads the same table, needs the direct form).
 - Locals get stack slots in declaration order; a `switch` that only returns constants is a function.
 - A value the game reloads and our code keeps in a register means GCC knew less (a call in between, a pointer that may
   alias).

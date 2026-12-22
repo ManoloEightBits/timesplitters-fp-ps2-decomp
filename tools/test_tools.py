@@ -357,5 +357,22 @@ class ToolsUnitTests(unittest.TestCase):
             self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
 
 
+class TestElementPointers(unittest.TestCase):
+    BODY = 's32 f(s32 arg0)\n{\n    return ((UnkObj123456_elem *)(u8 *)((base + (arg0 * 0x29C))))->mField30;\n}'
+
+    def test_hoists_the_element(self):
+        out = synth_struct_batch.element_pointers(self.BODY)
+        self.assertIn('UnkObj123456_elem *elem0 = (UnkObj123456_elem *)(base + (arg0 * 0x29C));', out)
+        self.assertIn('return elem0->mField30;', out)
+
+    def test_swaps_the_terms(self):
+        self.assertIn('(UnkObj123456_elem *)((arg0 * 0x29C) + base);',
+                      synth_struct_batch.element_pointers(self.BODY, swap=True))
+
+    def test_leaves_conditions_alone(self):
+        self.assertIsNone(synth_struct_batch.element_pointers(
+            '    if (((UnkObj123456_elem *)(u8 *)(a + (i * 0x14)))->mField04 != 0) x = 1;'))
+
+
 if __name__ == '__main__':
     unittest.main()
