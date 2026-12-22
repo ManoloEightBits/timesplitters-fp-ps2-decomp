@@ -153,3 +153,27 @@ void func_0044A060(UnkObj44A060 *arg0, s32 arg1)
     func_00158400(arg0->mField2C, (s32)&data_006B4CB0);
 }
 
+void func_004521C8();
+void func_00100970();
+void func_001009B8();
+
+/* Synthesized from m2c (0x0044B050) */
+typedef struct UnkObj44B050_arg1
+{
+    char pad00[0xC8];
+    s32 mFieldC8; /* 0xC8 */
+} UnkObj44B050_arg1;
+
+void func_0044B050(s32 arg0, UnkObj44B050_arg1 *arg1)
+{
+    if (arg1->mFieldC8 == 1)
+    {
+        func_001009B8();
+    }
+    else
+    {
+        func_00100970();
+    }
+    func_004521C8();
+}
+

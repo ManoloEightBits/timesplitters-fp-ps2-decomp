@@ -1,5 +1,7 @@
 # <address> <symbol>: the address in SLUS_211.48 of each symbol the sources define or use (C names; GCC 3 mangling for C++).
 # Sorted by address (tools/verify.py keeps it so); comments only on these two lines.
+0x00100970 func_00100970
+0x001009B8 func_001009B8
 0x00100A00 func_00100A00
 0x00100A28 func_00100A28
 0x00100A50 func_00100A50
@@ -1954,6 +1956,7 @@
 0x0044AD40 func_0044AD40
 0x0044AD88 func_0044AD88
 0x0044AE48 func_0044AE48
+0x0044B050 func_0044B050
 0x0044B1E0 func_0044B1E0
 0x0044B388 func_0044B388
 0x0044B7A0 func_0044B7A0
@@ -1964,6 +1967,7 @@
 0x0044DAE8 func_0044DAE8
 0x0044DB50 func_0044DB50
 0x00452190 func_00452190
+0x004521C8 func_004521C8
 0x00453B68 func_00453B68
 0x00456388 func_00456388
 0x004564E8 func_004564E8
