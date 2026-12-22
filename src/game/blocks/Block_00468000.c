@@ -92,14 +92,14 @@ void func_0046AB20(UnkObj46AB20 *arg0)
 s32 func_0014E360();
 s32 func_00104B28();
 void func_0014E8F0(s32, s32, s32, s32, s32, f32);
-void func_00159B80(f32, s32);
+void func_00159B80(s32, f32);
 void func_00468BE8(s32);
 
 /* Synthesized from m2c (0x00469E18) */
 void func_00469E18(s32 arg0, s32 arg1, s32 arg2)
 {
     func_0014E8F0(func_00104B28(), arg2, 0, 0, 0, 0.2f);
-    func_00159B80(0.0f, 0);
+    func_00159B80(0, 0.0f);
     func_00468BE8(func_0014E360());
     func_0014E360();
 }
@@ -107,7 +107,7 @@ void func_00469E18(s32 arg0, s32 arg1, s32 arg2)
 extern s32 data_006B67F8;
 extern s32 data_006B6BBC;
 void func_0014C798(void *, void *, s32);
-void func_00151C98(s32, f32, s32, s32, s32);
+void func_00151C98(s32, s32, s32, s32, f32);
 void func_00152078();
 
 /* Synthesized from m2c (0x0046AF20) */
@@ -119,7 +119,7 @@ typedef struct UnkObj46AF20
 
 void func_0046AF20(UnkObj46AF20 *arg0)
 {
-    func_00151C98(0x40000000, 0.0f, 0, 0, 0);
+    func_00151C98(0x40000000, 0, 0, 0, 0.0f);
     func_0014C798(arg0, &data_006B67E8, 2);
     func_0014C798(arg0, &data_006B67F8, 2);
     func_00158400(arg0, &data_006B67F8);

@@ -439,3 +439,16 @@ s32 func_001356C0(s32 arg0)
     temp_v0 = func_005DABB8(arg0, "host0:");
     return func_00135530(func_00274388((temp_v0 != 0) ? (temp_v0 + 6) : arg0));
 }
+
+s32 func_002C7930(s32, s32, s32);
+
+/* Synthesized from m2c (0x00136300) */
+void func_00136300(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_002C7610(arg0, 0xE);
+    func_002C7930(temp_v0, arg1, arg2);
+    func_002C79A0(temp_v0);
+    return;
+}

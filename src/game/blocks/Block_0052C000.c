@@ -513,3 +513,24 @@ s32 func_0052FCD0(void)
     }
     return var_t2;
 }
+
+extern s32 data_0083B104;
+s32 func_002C9758();
+
+/* Synthesized from m2c (0x0052EC88) */
+s32 func_0052EC88(void)
+{
+    if (func_002C9758() != 0)
+    {
+        if (func_002C9758() != 1)
+        {
+            func_004F54D8(8);
+        }
+        else
+        {
+            func_004F54D8(data_0083B104);
+        }
+        return 1;
+    }
+    return 0;
+}

@@ -760,3 +760,56 @@ block_4:
     }
     return var_t3;
 }
+
+extern s32 data_0066EBA4;
+void func_00274D68(void *, s32);
+
+/* Synthesized from m2c (0x00142EF8) */
+void func_00142EF8(s32 arg0)
+{
+
+    if (data_0066EBA4 != 0)
+    {
+        func_00274D68("host0:game/demos/paldemo%02d.raw", arg0);
+    }
+    else
+    {
+        func_00274D68("host0:game/demos/demo%02d.raw", arg0);
+    }
+}
+
+/* Synthesized from m2c (0x001439D8) */
+typedef struct UnkObj1439D8_temp_v0
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj1439D8_temp_v0;
+typedef struct UnkObj1439D8_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj1439D8_elem;
+
+s32 func_001439D8(void)
+{
+    s32 var_v0;
+    void *temp_v0;
+
+    temp_v0 = func_00143848();
+    if (temp_v0 != ((void *)0))
+    {
+        var_v0 = ((UnkObj1439D8_elem *)(u8 *)(((((UnkObj1439D8_temp_v0 *)temp_v0)->mField10 * 0x34) + &data_006A2EC0)))->mField0C;
+    }
+    else
+    {
+        if (data_00687670 == 0x65)
+        {
+            var_v0 = 0;
+        }
+        else
+        {
+            var_v0 = 0xFF000080;
+        }
+    }
+    return var_v0;
+}

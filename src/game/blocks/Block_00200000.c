@@ -400,3 +400,32 @@ void func_00200298(void)
         func_001FF288(temp_f12, data_006220A4);
     }
 }
+
+extern s32 data_00628E48;
+extern f32 data_0080360C;
+s32 memAlloc(s32, s32);
+void func_00203BA8();
+void func_0021CA68();
+void func_00245110();
+void func_002461F8();
+void func_004DC8D8();
+
+/* Synthesized from m2c (0x00203D98) */
+void func_00203D98(void)
+{
+
+    if (data_00628E48 == 0)
+    {
+        data_006600F8 = memAlloc(0x5140, 0);
+    }
+    else
+    {
+        data_006600F8 = memAlloc(0x5140, 1);
+    }
+    func_0021CA68();
+    func_00245110();
+    func_002461F8();
+    func_004DC8D8();
+    func_00203BA8();
+    data_0080360C = 1.0f;
+}

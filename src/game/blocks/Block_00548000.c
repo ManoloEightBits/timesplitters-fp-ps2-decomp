@@ -559,7 +559,7 @@ s32 func_00104B28(s32);
 void func_0014CDF8(s32);
 void func_00150908(s32);
 void func_00151568(s32, s32, s32, f32);
-void func_00151C98(s32, s32, void *, void *, f32);
+void func_00151C98(s32, s32, s32, s32, f32);
 void func_00157FB0(s32);
 void func_00157FF0(s32);
 void func_00532758(s32);
@@ -736,7 +736,7 @@ void func_0054B078(s32 arg0)
 
 void func_005336E8();
 void func_0054BF20();
-void func_0014E8F0(s32, s32, s32, s32, void *, f32);
+void func_0014E8F0(s32, s32, s32, s32, s32, f32);
 
 /* Synthesized from m2c (0x0054BFF0) */
 void func_0054BFF0(s32 arg0)

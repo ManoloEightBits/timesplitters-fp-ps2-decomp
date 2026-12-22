@@ -480,7 +480,7 @@ void func_00152078();
 s32 func_00104B28(s32);
 void func_00150908(s32);
 void func_00151568(s32, s32, s32, f32);
-void func_00151C98(s32, s32, void *, s32, f32);
+void func_00151C98(s32, s32, s32, s32, f32);
 void func_00157FB0(s32);
 void func_00157FF0(s32);
 void func_00532FA8(s32);

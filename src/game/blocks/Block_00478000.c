@@ -205,7 +205,7 @@ void func_00159588(s32, s32, s32, s32);
 s32 func_00104B28(s32);
 void func_0014ECE8(s32, void *, f32);
 void func_00151568(s32, s32, s32, f32);
-void func_00151C98(s32, s32, void *, s32, f32);
+void func_00151C98(s32, s32, s32, s32, f32);
 void func_00158030(s32);
 
 /* Synthesized from m2c (0x00478FA8) */

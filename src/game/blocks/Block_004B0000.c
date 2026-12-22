@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_00643674.h"
 #include "game/unk_006C3E60.h"
 
 extern s32 data_0082F430;
@@ -470,4 +471,69 @@ s32 func_004B0240(s32 arg0, s32 arg1, s32 arg2)
         break;
     }
     return var_v0;
+}
+
+void func_004B15F8();
+extern s32 data_006C6460;
+extern f32 data_00645100;
+extern f32 data_00645108;
+extern f32 data_00645110;
+void func_00480338();
+void func_004AB980();
+s32 func_0014C798(void *, void *, s32);
+void func_0014E4D0(s32);
+void func_0014F1C8(f32);
+void func_00151568(s32, s32, s32, f32);
+void func_00151740(s32);
+void func_00151C98(s32, s32, s32, s32, f32);
+void func_00152078();
+void func_001582D8(s32, f32);
+void func_00158320(s32, f32, f32);
+void func_00158378(void *, s32);
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
+
+/* Synthesized from m2c (0x004B1640) */
+typedef struct UnkObj4B1640
+{
+    char pad00[0x214];
+    s32 mField214; /* 0x214 */
+} UnkObj4B1640;
+
+void func_004B1640(UnkObj4B1640 *arg0)
+{
+    f32 temp_f20;
+    f32 temp_f21;
+    f32 temp_f22;
+    s32 *var_s1;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_s0;
+
+    var_s0 = 0;
+    func_00151C98(0x408410, 0, 0, func_00480338, 3e+01f);
+    func_00151568(0, 1, 1, 0.0f);
+    func_00151740(0x30000);
+    var_s1 = &data_006C6178;
+    do
+    {
+        temp_v0 = func_00104B28(*var_s1);
+        var_s1 += 13;
+        func_0014E8F0(temp_v0, var_s0, 0x04000600, func_004B1370, func_004B1588, 0.0f);
+        func_0014E4D0(var_s0 + 0xC3);
+        var_s0 += 1;
+        func_0014F1C8(1.5f);
+    } while (var_s0 < 3);
+    temp_f20 = 5.0f;
+    func_0014E8F0(func_00104B28(0xAE4), -1, 0x04000600, func_004AB980, func_004B15F8, 0);
+    temp_f22 = 0.1f;
+    func_0014E4D0(0xC6);
+    temp_f21 = 6.0f;
+    func_0014F1C8(1.5f);
+    func_00152078();
+    func_001582D8(data_00643674, ((data_00645100 + (data_00645108 * temp_f20) + (data_00645108 * temp_f22) + (data_00645108 * temp_f21)) - data_00645100) * data_00645110);
+    arg0->mField214 = 2;
+    temp_v0_2 = func_0014C798(arg0, &data_006C6460, 2);
+    func_00158320(temp_v0_2, 32.0f, (((data_00645100 + (data_00645108 * temp_f20) + (data_00645108 * temp_f22) + (data_00645108 * temp_f21)) - data_00645100) * data_00645110) + 3.0f);
+    func_00158378(arg0, temp_v0_2);
+    return;
 }

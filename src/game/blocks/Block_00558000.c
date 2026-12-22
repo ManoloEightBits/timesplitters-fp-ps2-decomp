@@ -46,7 +46,7 @@ extern s32 data_006B3CD4;
 extern s32 data_006F6638;
 void func_001519C0();
 void func_00158378(s32, void *);
-void func_00159008(s32, void *);
+s32 func_00159008(s32, void *);
 
 /* Synthesized from m2c (0x00558740) */
 typedef struct UnkObj558740
@@ -1128,7 +1128,7 @@ void func_00151568(s32, s32, s32, f32);
 void func_00151C98(s32, s32, s32, s32, f32);
 void func_00158030(s32);
 void func_00159588(s32, s32, s32, s32);
-s32 func_0014E8F0(s32, s32, s32, void *, s32, f32);
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
 
 /* Synthesized from m2c (0x005587A0) */
 void func_005587A0(void)
@@ -1182,7 +1182,8 @@ void func_00558B80(void)
     func_00152078();
 }
 
-void func_00558C70();
+struct UnkObj558C70;
+void func_00558C70(struct UnkObj558C70 *arg0);
 
 /* Synthesized from m2c (0x00558D38) */
 void func_00558D38(void)
@@ -1644,4 +1645,105 @@ void func_0055BD20(void)
     func_00159588(0, func_00104B28(0x1A39), 0, 0);
     func_00158030(data_00643674);
     func_00152078();
+}
+
+void func_00558028();
+void func_0014F3F8();
+void func_00150908(s32);
+void func_00157FB0(s32);
+void func_00157FF0(s32);
+void func_00159B80(s32, f32);
+
+/* Synthesized from m2c (0x00558138) */
+void func_00558138(s32 arg0)
+{
+    func_00151C98(0, "Update Required", func_00558028, 0, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_0014E8F0("An update is required before you can play TimeSplitters Future Perfect online.", 0x1E7, 0x27804, 0, 0, 0);
+    func_00159B80(0x20000, 0.0f);
+    func_0014F3F8();
+    func_0014E8F0("Update Now", 0x1E9, 0x33000, 0, 0, 0);
+    func_00159B80(0x20000, 0.0f);
+    func_0014E8F0("Disconnect and Continue Offline", 0x1EA, 0x33000, 0, 0, 0);
+    func_00159B80(0x20000, 0.0f);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}
+
+void func_00558278();
+
+/* Synthesized from m2c (0x00558328) */
+void func_00558328(s32 arg0)
+{
+    func_00151C98(0, func_00104B28(0x15), func_00558278, 0, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_0014E8F0(func_00104B28(0x16), 0x1EB, 0x27804, 0, 0, 0);
+    func_00159B80(0x20000, 0.0f);
+    func_0014F3F8();
+    func_0014E8F0(func_00104B28(0x1B4B), 0x1ED, 0x33000, 0, 0, 0);
+    func_00159B80(0x20000, 0.0f);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}
+
+void func_00558440();
+
+/* Synthesized from m2c (0x005584F0) */
+void func_005584F0(s32 arg0)
+{
+    func_00151C98(0, func_00104B28(0x12), func_00558440, 0, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_0014E8F0(func_00104B28(0x14), 0x1EE, 0x27804, 0, 0, 0);
+    func_00159B80(0x20000, 0.0f);
+    func_0014F3F8();
+    func_0014E8F0(func_00104B28(0x1B4B), 0x1F0, 0x33000, 0, 0, 0);
+    func_00159B80(0x20000, 0.0f);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}
+
+/* Synthesized from m2c (0x00558658) */
+void func_00558658(s32 arg0)
+{
+    func_00151C98(0, func_00104B28(0xD), func_00558608, 0, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_0014E8F0(func_00104B28(0xE), 0x1F1, 0x27804, 0, 0, 0);
+    func_00159B80(0x20000, 0);
+    func_0014F3F8();
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}
+
+extern s32 data_006F67F0;
+void func_00158560(s32);
+
+/* Synthesized from m2c (0x00558C70) */
+typedef struct UnkObj558C70
+{
+    char pad00[0x2C];
+    void *mField2C; /* 0x2C */
+} UnkObj558C70;
+typedef struct UnkObj558C70_temp_a1
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj558C70_temp_a1;
+
+void func_00558C70(UnkObj558C70 *arg0)
+{
+    void *temp_a1;
+
+    func_001519C0(arg0, 4);
+    temp_a1 = arg0->mField2C;
+    func_00158378(((UnkObj558C70_temp_a1 *)temp_a1)->mField2C, temp_a1);
+    func_00158560(func_00159008(data_006B3CD4, &data_006F67F0));
+    data_006F6638 = 0;
 }

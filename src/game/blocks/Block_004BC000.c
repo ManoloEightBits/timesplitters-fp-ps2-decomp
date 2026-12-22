@@ -253,7 +253,7 @@ void func_004BDB20(UnkObj4BDB20 *arg0)
 }
 
 extern s32 data_0082F518;
-void func_00151C98(f32, s32, s32, s32, s32);
+void func_00151C98(s32, s32, s32, s32, f32);
 void func_00152078();
 void func_00158030(s32);
 void *func_0015F330(s32, void *, s32, s32, s32, void *, void *, f32);
@@ -269,7 +269,7 @@ void func_004BE108(s32 arg0)
 {
     void *temp_v0;
 
-    func_00151C98(0.0f, 0, 0, 0, 0);
+    func_00151C98(0, 0, 0, 0, 0.0f);
     temp_v0 = func_0015F330(arg0, &data_0082F518, 0x1F, 0, 0, func_004BE0E0, func_004BE0B8, 5e+01f);
     ((UnkObj4BE108_temp_v0 *)temp_v0)->mField224 = (s32) (((UnkObj4BE108_temp_v0 *)temp_v0)->mField224 ^ 2);
     func_00158030(data_00643674);

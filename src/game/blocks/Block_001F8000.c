@@ -120,7 +120,7 @@ void func_001FA870(s32 arg0)
 }
 
 void dlSelectTextureKick(s32);
-void func_002D0960(s32);
+s32 func_002D0960(s32);
 void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x001FB310) */
@@ -178,5 +178,51 @@ void func_001F8CA0(s32);
 void func_001F8C70(void)
 {
     func_001F8CA0(-1);
+    return;
+}
+
+void func_002DC8C8(s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, f32);
+
+/* Synthesized from m2c (0x001FB8C8) */
+void func_001FB8C8(s32 arg0, s32 arg1)
+{
+    s32 temp_a0;
+    s32 temp_a1;
+    s32 temp_a2;
+    s32 temp_s0;
+    s32 temp_s1;
+
+    temp_s0 = (arg0 << 0x18) | 0x7F7F7F;
+    temp_s1 = func_002D0960(arg1);
+    dlSelectTextureKick(-5);
+    func_002CFD50(0);
+    temp_a0 = currentwindow->left;
+    temp_a1 = currentwindow->top;
+    temp_a2 = currentwindow->right;
+    func_002DC8C8(temp_a0 * 0x10, temp_a1 * 0x10, temp_a2 * 0x10, currentwindow->bottom * 0x10, temp_s0, temp_s0, temp_s0, temp_s0, (f32) temp_a0, (f32) temp_a1, (f32) temp_a2, (f32) currentwindow->bottom, 1.0f);
+    func_002D0960(temp_s1);
+    return;
+}
+
+/* Synthesized from m2c (0x001FBD58) */
+void func_001FBD58(s32 arg0)
+{
+    s32 temp_a0;
+    s32 temp_a1;
+    s32 temp_a2;
+    s32 temp_s0;
+    s32 temp_s1;
+    s32 temp_s2;
+
+    temp_s0 = (arg0 << 0x18) | 0x7F7F7F;
+    dlSelectTextureKick(-6);
+    temp_s2 = func_002D0960(2);
+    temp_s1 = func_002CFD50(0);
+    temp_a0 = currentwindow->left;
+    temp_a1 = currentwindow->top;
+    temp_a2 = currentwindow->right;
+    func_002DC8C8(temp_a0 * 0x10, temp_a1 * 0x10, temp_a2 * 0x10, currentwindow->bottom * 0x10, temp_s0, temp_s0, temp_s0, temp_s0, (f32) temp_a0, (f32) temp_a1, (f32) temp_a2, (f32) currentwindow->bottom, 1.0f);
+    func_002CFD50(temp_s1);
+    func_002D0960(temp_s2);
     return;
 }

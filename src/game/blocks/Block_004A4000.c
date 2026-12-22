@@ -639,7 +639,7 @@ extern f32 data_00645110;
 void func_0014EAD0(s32, s32, s32, s32, void *, f32, f32);
 void func_00151568(s32, s32, s32, f32);
 void func_00151740(s32);
-void func_00151C98(s32, s32, s32, void *, f32);
+void func_00151C98(s32, s32, s32, s32, f32);
 void func_001582D8(s32, f32);
 void func_00159588(s32, s32, s32, s32);
 
@@ -726,4 +726,64 @@ void func_004A6E38(s32 arg0, s32 arg1)
     func_0014F508(arg1 + 0x10, func_0014E360());
     func_0014EA20();
     func_0014EEA8();
+}
+
+/* Synthesized from m2c (0x004A66A0) */
+void func_004A66A0(void)
+{
+
+    if (data_006C3E60->mField25C & 0x01000000)
+    {
+        func_00159588(2, func_00104B28(0xA19), 0, 0);
+        func_00159588(3, func_00104B28(0xA1A), 0, 0);
+        func_00159588(1, func_00104B28(0xA1B), 0, 0);
+    }
+    else
+    {
+        func_00159588(0, func_00104B28(0xA43), 0, 0);
+        func_00159588(1, func_00104B28(0xA5D), 0, 0);
+        func_00159588(2, func_00104B28(0xAAC), 0, 0);
+        func_00159588(3, func_00104B28(0xA18), 0, 0);
+    }
+}
+
+void func_0014E8F0(s32, s32, s32, s32, s32, f32);
+void func_0014F290(f32);
+s32 func_00152078();
+
+/* Synthesized from m2c (0x004A74C0) */
+typedef struct UnkObj4A74C0
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    char pad68[0x1AC];
+    s32 mField214; /* 0x214 */
+} UnkObj4A74C0;
+
+void func_004A74C0(UnkObj4A74C0 *arg0)
+{
+    f32 temp_f21;
+    s32 temp_s0;
+    s32 temp_s1;
+
+    temp_s1 = data_006C3E60->mField2F18;
+    func_00151C98(0x8400, 0, 0, func_004806C8, 5e+01f);
+    arg0->mField214 = 1;
+    temp_f21 = 2.0f;
+    func_00151568(1, 1, 1, 0.5f);
+    func_00151740(0x20000);
+    func_0014EF40(func_00104B28(0x96F), -1, 0, 0, 0);
+    func_00159E30(0, 0, 0, 0, 0);
+    func_0014F508(temp_s1 + 0x28, func_0014E360());
+    func_0014EEA8();
+    func_0014EF40(func_00104B28(0x96C), -1, 0, 0, 0);
+    temp_s0 = func_00104B28(0x96D);
+    func_00159E30(0, 0, temp_s0, func_00104B28(0x96E), 0);
+    func_0014F508(temp_s1 + 0x24, func_0014E360());
+    func_0014EEA8();
+    func_0014F290(temp_f21);
+    func_0014E8F0(func_00104B28(0xB03), -1, 0, func_004806C8, 0, temp_f21);
+    func_00152078();
+    func_001582D8(data_00643674, 90.5f - arg0->mField64);
+    return;
 }

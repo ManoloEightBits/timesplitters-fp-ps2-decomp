@@ -101,9 +101,9 @@ void func_00530518()
     func_00531298();
 }
 
-void func_00530540()
+s32 func_00530540()
 {
-    func_005312D0();
+    return func_005312D0();
 }
 
 void func_00530568(s32 arg0, s32 arg1)
@@ -712,13 +712,13 @@ void func_005316A8(void)
     func_01CC2420();
 }
 
-void func_0014E8F0(s32, s32, s32, f32, s32, s32);
+void func_0014E8F0(s32, s32, s32, s32, s32, f32);
 s32 func_01CC2620();
 
 /* Synthesized from m2c (0x00531788) */
 void func_00531788(void)
 {
-    func_0014E8F0(func_01CC2620(), 0, 0x20C04, 0.0f, 0, 0);
+    func_0014E8F0(func_01CC2620(), 0, 0x20C04, 0, 0, 0.0f);
 }
 
 s32 func_00158CE0();
@@ -727,7 +727,7 @@ s32 func_00563330(s32);
 /* Synthesized from m2c (0x00532668) */
 void func_00532668(void)
 {
-    func_0014E8F0(func_00563330(func_00158CE0()), -1, 0x31006, 0.0f, 0, 0);
+    func_0014E8F0(func_00563330(func_00158CE0()), -1, 0x31006, 0, 0, 0.0f);
     data_006F00BC = 0;
 }
 
@@ -1122,4 +1122,72 @@ void func_00530058(s32 arg0)
     func_005DA918(temp_v0 + 0x21, arg0, 0x10);
     *temp_v0 = 1;
     func_005D7F08(temp_v0 + 0x31, 0, 0x38);
+}
+
+void func_00159748(s32, s32, s32);
+s32 func_00568188(s32);
+
+/* Synthesized from m2c (0x00531C30) */
+void func_00531C30(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00158CE0();
+    if (func_00568188(temp_v0) != 0)
+    {
+        func_00159748(arg0, 0x22B, 0);
+    }
+    else
+    {
+        func_00159748(arg0, 0x22B, 1);
+    }
+    func_00159748(arg0, 0x22C, func_00530540(temp_v0) + 1);
+    func_00159748(arg0, 0x69, func_00530970());
+    func_00159748(arg0, 0x70, func_00530A18());
+}
+
+void func_00159488(void *, s32, s32);
+
+/* Synthesized from m2c (0x00531F48) */
+typedef struct UnkObj531F48
+{
+    char pad00[0x194];
+    void *mField194; /* 0x194 */
+} UnkObj531F48;
+typedef struct UnkObj531F48_temp_t3
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj531F48_temp_t3;
+
+void func_00531F48(UnkObj531F48 *arg0)
+{
+    void *temp_t3;
+
+    temp_t3 = arg0->mField194;
+    if ((temp_t3 != ((void *)0)) && ((u32) (((UnkObj531F48_temp_t3 *)temp_t3)->mField14 - 0x39) >= 2U))
+    {
+        func_00159488(arg0, 0, 1);
+    }
+    else
+    {
+        func_00159488(arg0, 0, 0);
+    }
+}
+
+extern s32 data_006F68C0;
+extern s32 data_006F6C40;
+
+/* Synthesized from m2c (0x00533C38) */
+void func_00533C38(void)
+{
+
+    if (data_006F009C & 1)
+    {
+        func_00159008(data_006B3CD4, &data_006F68C0);
+    }
+    else
+    {
+        func_00159008(data_006B3CD4, &data_006F6C40);
+    }
 }

@@ -830,3 +830,44 @@ void func_0051A768(s32 arg0)
     func_00512160(&data_008376D0, arg0, 0, 0x123C, &data_008374A8, 3, 16.0f, 32.0f, 1.5e+02f, 9e+01f);
     func_00512240(func_00512990(arg0, 0), 3);
 }
+
+extern s32 data_006ED528;
+extern s32 data_006ED648;
+
+/* Synthesized from m2c (0x0051A268) */
+void func_0051A268(s32 arg0, s32 arg1)
+{
+
+    if (!(arg1 != func_00512990(arg0, 0xB)))
+    {
+        func_005206C0(&data_006ED528);
+    }
+    else
+    {
+        func_005206C0(&data_006ED648);
+    }
+}
+
+/* Synthesized from m2c (0x0051A2B8) */
+typedef struct UnkObj51A2B8_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj51A2B8_arg1;
+
+void func_0051A2B8(s32 arg0, UnkObj51A2B8_arg1 *arg1, s32 arg2)
+{
+
+    if (arg1 == func_00512990(arg0, 0xB))
+    {
+        func_00521280(&data_006ED528, arg1->mField00 + 5.0f, arg1->mField04 + 5.0f, arg1->mField08, arg1->mField0C - 5.0f);
+        func_00520630(&data_006ED528, arg0, arg2);
+    }
+    else
+    {
+        func_00521280(&data_006ED648, arg1->mField00 + 5.0f, arg1->mField04 + 5.0f, arg1->mField08, arg1->mField0C - 5.0f);
+        func_00520630(&data_006ED648, arg0, arg2);
+    }
+}

@@ -142,9 +142,9 @@ void func_00445D88(UnkObj445D88 *arg0)
     func_00159008(data_006B3CD4, &data_006B4AE8);
 }
 
-void func_0014E8F0(const char *, s32, s32, s32, s32, f32);
+void func_0014E8F0(s32, s32, s32, s32, s32, f32);
 void func_00150908(void *);
-s32 func_00151C98(s32, const char *, s32, s32, f32);
+s32 func_00151C98(s32, s32, s32, s32, f32);
 
 /* Synthesized from m2c (0x00446240) */
 typedef struct UnkObj446240

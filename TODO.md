@@ -21,7 +21,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    that do not match as m2c wrote them (`--status regs`, `--status diff`), over those that need no struct, and over
    1,121 functions the sweep had merged with the one before (a function can end in a branch back to its epilogue or in
    a tail call; `inspect_tu.parse_func_boundaries` now finds the next one when it opens a stack frame).
-   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 7,002 match,
+   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 7,125 match,
    SHA identical. Next:
    - **Done 2026-12-22, the two steps the owner chose:** everything under `NON_MATCHING` matches (11 functions, with
      `gameConvertRankToString` and `func_003889E8`; the forms are in `docs/MATCHING.md`), and the game was swept again
@@ -57,8 +57,13 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `func_004A1788`, `func_004A5808`, `func_004A9E90`, `func_00512430`, `func_0014B390` (cases 6 and 7 of its `switch`),
      `func_0056CAC0`; by two, `func_002A7970`, `func_0056FA80`.
    - **Callees that return a dropped value** (2026-12-22, `docs/MATCHING.md`): 80 functions so far, 67 of them menus in
-     `0x00550000`. Open: `func_0014E8F0` and others are still `void` where they are defined; most of the calls of
-     `func_00104B28` in the menus of `0x00430000`-`0x00530000` have the same sign and other differences too.
+     `0x00550000`.
+   - **The menus of `0x00430000`-`0x00540000`** (the owner's choice, 2026-12-22): 123 functions with the rest of the game that the same
+     rules reached: a call written in each branch, `0.0f` where m2c wrote `0`, `return;` together with a dropped result, and one
+     prototype for the menu functions in every block (`one_prototype.py`). Open: drafts that do not compile for a callee with
+     too many arguments (`func_00104B28`) or too few (`func_0014E8F0`, `func_005D9A18`). Close: `func_0043BD30`,
+     `func_00468618`, `func_004A5990`, `func_00535DC0` (1 word), `func_0043F488`, `func_00447EF8`, `func_005204B8`,
+     `func_00539300` (2). `func_0014E8F0` is still `void` where it is defined.
    - Larger drafts a few words away (2026-12-22): `func_005139E8` (1), `func_0051FCF0`, `func_00569940`,
      `func_0051B228`, `func_0051B588`, `func_001C3318`, `func_0022AE80` (2), `func_0018F3D0`,
      `func_004100D0`, `func_00323858` (4). In several, an offset is multiplied by the size of what the pointer points to.

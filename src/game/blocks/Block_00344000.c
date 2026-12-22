@@ -113,3 +113,44 @@ void func_00346000(UnkObj346000 *arg0)
         arg0->mField04 += 1.0f;
     }
 }
+
+extern s32 data_0066EBA8;
+
+/* Synthesized from m2c (0x00344398) */
+typedef struct UnkObj344398
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x19C];
+    f32 mField1A4; /* 0x1A4 */
+} UnkObj344398;
+typedef struct UnkObj344398_arg1
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj344398_arg1;
+typedef struct UnkObj344398_elem
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj344398_elem;
+
+void func_00344398(UnkObj344398 *arg0, UnkObj344398_arg1 *arg1)
+{
+    f32 temp_f0;
+
+    temp_f0 = arg0->mField1A4 + (data_00669388 * (1.0f / (f32) data_0066EBA8) * 8.0f);
+    arg0->mField1A4 = temp_f0;
+    if (3.6e+02f < temp_f0)
+    {
+        arg0->mField1A4 = (f32) (temp_f0 - 3.6e+02f);
+    }
+    if (arg1->mField18 != 0)
+    {
+        ((UnkObj344398_elem *)(u8 *)(arg0->mField04))->mField40 = 2;
+    }
+    else
+    {
+        ((UnkObj344398_elem *)(u8 *)(arg0->mField04))->mField40 = 5;
+    }
+}

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_00643674.h"
 
 // Functions of 0x00540000..0x00543FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -548,4 +549,67 @@ void func_00541718(s32 arg0)
     {
         func_0055BE48(arg0, var_a1);
     }
+}
+
+void func_0053FFE0();
+void func_00151C98(s32, s32, s32, s32, f32);
+void func_00158030(s32);
+s32 func_0014F1C8(f32);
+
+/* Synthesized from m2c (0x00540008) */
+void func_00540008(void)
+{
+    f32 temp_f20;
+
+    temp_f20 = 2.0f;
+    func_00151C98(0x8000, func_00104B28(0x1B2A), func_0053FFE0, 0, 5e+01f);
+    func_0014F1C8(temp_f20);
+    func_0014E8F0(func_00104B28(0x19FC), -1, 0x30C04, 0, 0, 0);
+    func_0014F1C8(temp_f20);
+    func_00158030(data_00643674);
+    return;
+}
+
+extern s32 data_0084160C;
+
+/* Synthesized from m2c (0x00540CF0) */
+void func_00540CF0(void)
+{
+
+    if (data_0084160C != 0)
+    {
+        func_00561E30(&data_008415F0, func_00501E90(0));
+    }
+    else
+    {
+        func_00561E30(&data_008415F0, (func_00541778() * 0x30) + &data_006F6330);
+    }
+}
+
+extern s32 data_006F056C;
+
+/* Synthesized from m2c (0x00543518) */
+void func_00543518(void)
+{
+
+    if (data_006F056C != 0)
+    {
+        func_0014E8F0(func_00104B28(0x29), -1, 0x804, 0, 0, 0);
+    }
+    else
+    {
+        func_0014E8F0(func_00104B28(0x28), -1, 0x804, 0, 0, 0);
+    }
+    data_006F056C = 0;
+}
+
+void func_0015F330(s32, void *, s32, s32, s32, void *, void *, f32);
+
+/* Synthesized from m2c (0x005411B8) */
+void func_005411B8(s32 arg0)
+{
+    func_00151C98(0, func_00104B28(0x1B2A), 0, 0, 0);
+    func_00151FB8();
+    func_0015F330(arg0, &data_00842C28, 0xC, 0, 0x4000, func_00541190, func_00541168, 0.0f);
+    return;
 }

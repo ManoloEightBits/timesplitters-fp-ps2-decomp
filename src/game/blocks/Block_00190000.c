@@ -127,3 +127,36 @@ void func_00191410(s32 arg0, UnkObj191410_arg1 *arg1)
     ((UnkObj191410_temp_s1 *)temp_s1)->mField1414 = 1;
     func_0038A4B8(arg1);
 }
+
+/* Synthesized from m2c (0x00193190) */
+typedef struct UnkObj193190
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj193190;
+typedef struct UnkObj193190_temp_a0
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj193190_temp_a0;
+
+void func_00193190(UnkObj193190 *arg0, s32 arg1, s32 arg2)
+{
+    void *temp_a0;
+
+    if (arg0 != ((void *)0))
+    {
+        temp_a0 = arg0->mField04;
+        if ((temp_a0 != ((void *)0)) && (arg1 >= 0) && (arg1 < 0x20))
+        {
+            if (arg2 != 0)
+            {
+                ((UnkObj193190_temp_a0 *)temp_a0)->mField40 = ((UnkObj193190_temp_a0 *)temp_a0)->mField40 | (1 << arg1);
+            }
+            else
+            {
+                ((UnkObj193190_temp_a0 *)temp_a0)->mField40 = ((UnkObj193190_temp_a0 *)temp_a0)->mField40 & ~(1 << arg1);
+            }
+        }
+    }
+}
