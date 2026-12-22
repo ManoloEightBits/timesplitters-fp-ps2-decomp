@@ -189,12 +189,24 @@ def fix_draft(draft, err, stderr):
     if m:
         new = re.sub(r'(?m)^(\w[^\n]*?\b%s)\([^\n]*\);' % re.escape(m.group(1)), r'\1();', draft)
         return (new, 'unprototyped ' + m.group(1)) if new != draft else (None, None)
+    if 'called object is not a function' in stderr:
+        clines = {int(n) - prelude(draft).count('\n') for n in re.findall(
+            r'^\S+?:(\d+): called object is not a function', stderr, re.M)}
+        if clines:
+            text = draft.split('\n')
+            for n in clines:
+                if 1 <= n <= len(text):
+                    text[n - 1] = re.sub(r'(?<![\w)])\*(\w+)\(', r'(*\1)(', text[n - 1])
+            new = '\n'.join(text)
+            if new != draft:
+                return new, 'parenthesized function pointer call'
     lines = {int(n) - prelude(draft).count('\n') for n in re.findall(
         r'^\S+?:(\d+): (?:invalid type argument of `unary \*\'|void value not ignored)', stderr, re.M)}
     if lines:
         text = draft.split('\n')
         for n in lines:
             if 1 <= n <= len(text):
+                text[n - 1] = re.sub(r'\*\*\(\s*([^*()]+?)\s*\*\)\(', r'**(\1 **)(', text[n - 1])
                 text[n - 1] = re.sub(r'(?<![\w)\]])\*\((?!s32 \*\))', '*(s32 *)(', text[n - 1])
                 text[n - 1] = text[n - 1].replace('*(void *)', '*(s32 *)')
         new = '\n'.join(text)

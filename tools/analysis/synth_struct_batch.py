@@ -113,19 +113,19 @@ def infer_arg0_struct(addr, draft_text, conv=None):
     if re.search(r'\.(?:L|rodata|data|sdata)[0-9A-Fa-f]*\b', draft_text):
         return None, 'raw section ref', None, None
 
-    # Fold `temp_X = arg0 + OFF;` followed by `M2C_FIELD(temp_X, T *, K)` -> `M2C_FIELD(arg0, T *, OFF + K)`
+    # Fold `temp_X = argN + OFF;` (and `temp_X = argN;`) followed by `M2C_FIELD(temp_X, T *, K)` -> `M2C_FIELD(argN, T *, OFF + K)`
     text = draft_text
-    for tm in re.finditer(r'^\s*(\w+)\s*=\s*arg0\s*\+\s*((?:0x[0-9A-Fa-f]+|\d+))\s*;\s*$', text, re.M):
-        tvar, base_off = tm.group(1), int(tm.group(2), 0)
+    for tm in re.finditer(r'^\s*(\w+)\s*=\s*(arg[0-3])(?:\s*\+\s*((?:0x[0-9A-Fa-f]+|\d+)))?\s*;\s*$', text, re.M):
+        tvar, argn, base_off = tm.group(1), tm.group(2), int(tm.group(3), 0) if tm.group(3) else 0
         text = re.sub(
             rf'M2C_FIELD\(\s*{re.escape(tvar)}\s*,\s*([^,]+?)\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)',
-            lambda m, bo=base_off: f'M2C_FIELD(arg0, {m.group(1)}, 0x{bo + int(m.group(2), 0):X})',
+            lambda m, an=argn, bo=base_off: f'M2C_FIELD({an}, {m.group(1)}, 0x{bo + int(m.group(2), 0):X})',
             text,
         )
         cand = text.replace(tm.group(0) + '\n', '', 1)
         if '{' in cand and not re.search(rf'\b{re.escape(tvar)}\b', cand.split('{', 1)[1]):
             text = cand
-            text = re.sub(rf'^\s*void \*{re.escape(tvar)};\s*\n', '', text, flags=re.M)
+            text = re.sub(rf'^\s*(?:void \*|s32 |u32 ){re.escape(tvar)};\s*\n', '', text, flags=re.M)
 
     # Fold indexed array fields: M2C_FIELD((arg0 + (IDX * 4)), T *, OFF) -> M2C_ARRAY(arg0, T *, OFF, IDX)
     arr_fields = re.findall(
@@ -142,18 +142,21 @@ def infer_arg0_struct(addr, draft_text, conv=None):
     if not fields and not arr_fields:
         return None, 'no M2C_FIELD', None, None
     bases = sorted({b for b, _, _ in fields} | ({'arg0'} if arr_fields else set()))
-    bad_bases = [b for b in bases if not re.match(r'^(?:arg[0-3]|data_[0-9A-Fa-f]{8})$', b)]
+    bad_bases = [b for b in bases if not re.match(r'^(?:arg[0-3]|data_[0-9A-Fa-f]{8}|(?:temp|var)_\w+)$', b)]
     if bad_bases:
         return None, 'other base: ' + ','.join(bad_bases), None, None
     lines = text.splitlines()
     sig_idx = next((i for i, l in enumerate(lines) if f'func_{addr:08X}' in l or '(' in l), 0)
     sig = lines[sig_idx].strip()
-    for b in bases:
-        if b.startswith('arg') and not re.search(rf'\b(?:void \*|s32 |u32 |int ){b}\b', sig):
-            return None, f'{b} not ptr/int', None, None
     body_only = '\n'.join(lines[sig_idx + 1:])
     for b in bases:
-        if re.search(rf'\*\s*{b}\b', body_only):
+        if b.startswith('arg') and not re.search(rf'\b(?:void \* ?|s32 |u32 |int ){b}\b', sig):
+            return None, f'{b} not ptr/int', None, None
+        if re.match(r'^(?:temp|var)_', b) and not re.search(rf'\b(?:void \* ?|s32 |u32 |int ){b}\b', body_only):
+            return None, f'{b} not ptr/int', None, None
+    body_no_decls = re.sub(r'^\s*(?:void|M2C_UNK|[su](?:8|16|32|64)|int|char)\s*\*?\s*\w+\s*;\s*$', '', body_only, flags=re.M)
+    for b in bases:
+        if re.search(rf'\*\s*{b}\b', body_no_decls):
             return None, f'*{b}', None, None
     if '?' in text:
         return None, 'unknown ? type', None, None
@@ -216,8 +219,8 @@ def infer_arg0_struct(addr, draft_text, conv=None):
                     s_lines.append(f'    {typ} {fname}; /* 0x{off:02X} */')
             cur = off + sz
         s_lines.append(f'}} {sname};')
-        if b.startswith('data_'):
-            # Keep `extern s32 data_...;` to avoid conflicting types across functions in the same Block_*.c.
+        if b.startswith('data_') or re.match(r'^(?:temp|var)_', b):
+            # Cast globals and local temp/var pointers so declarations never conflict.
             pass
         else:
             body = re.sub(rf'\b(?:void \*|s32 |u32 |int ){b}\b', f'{sname} *{b}', body)
@@ -227,7 +230,7 @@ def infer_arg0_struct(addr, draft_text, conv=None):
                 lambda m: f'arg0->mArr{int(m.group(1), 16):02X}[{m.group(2)}]',
                 body,
             )
-        target_expr = f'(({sname} *){b})' if b.startswith('data_') else b
+        target_expr = f'(({sname} *){b})' if (b.startswith('data_') or re.match(r'^(?:temp|var)_', b)) else b
         body = re.sub(
             rf'M2C_FIELD\(\s*{b}\s*,\s*[^,]+?\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)',
             lambda m, te=target_expr: f'{te}->mField{int(m.group(1), 0):02X}',
