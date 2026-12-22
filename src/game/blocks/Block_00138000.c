@@ -232,6 +232,61 @@ void gameFormatBagTagTime(char *arg0, s32 arg1)
         func_005D9A18(arg0, "%d:%02d.%d", mins, secs % 60, tenths);
     }
 }
+
+extern s32 data_0060CD0C;
+char *func_00274D68(const char *, ...);
+char *func_005D9DB8(char *, const char *);
+
+// name: TS2 OPM53 SCUS-97176 symtab gameFormatTime (game/game.c)
+/* 159/160 instructions (same -0x50 frame and $s0..$s6 allocation; 1-insn scheduling diff around *arg0 = 0 / div). */
+void gameFormatTime(char *arg0, s32 arg1)
+{
+    s32 isMode3 = data_0060CD0C == 3;
+    s32 secs;
+    s32 tenths;
+    s32 mins;
+    s32 rem_secs;
+    s32 hours;
+
+    if (arg1 == 0)
+    {
+        func_005D9A18(arg0, "%s", func_00104B28(0xE38));
+    }
+    secs = arg1 / data_0066EBA8;
+    tenths = ((arg1 % data_0066EBA8) * 100) / (data_0066EBA8 * 10);
+    mins = secs / 60;
+    rem_secs = secs % 60;
+    *arg0 = 0;
+    hours = mins / 60;
+    if (hours >= 100)
+    {
+        hours = 99;
+    }
+    if (isMode3)
+    {
+        if (hours > 0)
+        {
+            func_005D9A18(arg0, "%d:%02d:%02d.%d", hours, mins % 60, rem_secs, tenths);
+        }
+        else
+        {
+            func_005D9A18(arg0, "%d:%02d.%d", mins % 60, rem_secs, tenths);
+        }
+        return;
+    }
+    if (hours > 0)
+    {
+        func_005D9DB8(arg0, func_00274D68("%d h", hours));
+    }
+    if (hours != 0 || mins > 0)
+    {
+        func_005D9DB8(arg0, func_00274D68(" %d %s", mins % 60, func_00104B28(0x1695)));
+    }
+    if (rem_secs != 0 || tenths != 0)
+    {
+        func_005D9DB8(arg0, func_00274D68(" %d.%d %s", rem_secs, tenths, func_00104B28(0x1696)));
+    }
+}
 #endif
 
 typedef struct UnkObj628E50
