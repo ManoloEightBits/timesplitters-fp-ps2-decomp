@@ -21,6 +21,12 @@ import draft_to_c as dtc  # noqa: E402
 DRAFTS = m2c_sweep.OUT / 'drafts'
 BLOCKS = REPO / 'src' / 'game' / 'blocks'
 
+# Symbols with a real name (`currentplayer`) stand where the others are data_<addr> or func_<addr>.
+DATA_START = 0x0060CCE0  # end of the last linkonce code
+_NAMED = {s: a for s, a in verify.load_symbols().items() if not re.match(r'(?:(?:func|data)_[0-9A-Fa-f]{8}$|_Z)', s)}
+DATA_NAME = '(?:%s)' % '|'.join([r'data_[0-9A-Fa-f]{8}'] + [re.escape(s) for s, a in sorted(_NAMED.items()) if a >= DATA_START])
+SYM_NAME = '(?:%s)' % '|'.join([r'(?:func|data)_[0-9A-Fa-f]{8}'] + [re.escape(s) for s in sorted(_NAMED)])
+
 
 def _strip_draft_header(draft_text, addr, conv):
     """Strip draft prototypes/externs, resolve D_ globals and callees via `draft_to_c`.
@@ -135,8 +141,8 @@ def infer_arg0_struct(addr, draft_text, conv=None):
 
     # A global whose value is the base, `M2C_FIELD(*data_X, T *, K)`: the field is read through the value stored in
     # data_X, so the base is `*data_X` (the load). Rewritten to the plain global here, and the target casts `*data_X`.
-    deref_globals = set(re.findall(r'M2C_FIELD\(\s*\*\s*(data_[0-9A-Fa-f]{8})\s*,', text))
-    text = re.sub(r'M2C_FIELD\(\s*\*\s*(data_[0-9A-Fa-f]{8})\s*,', r'M2C_FIELD(\1,', text)
+    deref_globals = set(re.findall(rf'M2C_FIELD\(\s*\*\s*({DATA_NAME})\s*,', text))
+    text = re.sub(rf'M2C_FIELD\(\s*\*\s*({DATA_NAME})\s*,', r'M2C_FIELD(\1,', text)
 
     # Fold indexed array fields: M2C_FIELD((arg0 + (IDX * 4)), T *, OFF) -> M2C_ARRAY(arg0, T *, OFF, IDX)
     arr_fields = re.findall(
@@ -153,7 +159,7 @@ def infer_arg0_struct(addr, draft_text, conv=None):
     if not fields and not arr_fields:
         return None, 'no M2C_FIELD', None, None
     bases = sorted({b for b, _, _ in fields} | ({'arg0'} if arr_fields else set()))
-    bad_bases = [b for b in bases if not re.match(r'^(?:arg[0-3]|data_[0-9A-Fa-f]{8}|(?:temp|var)_\w+)$', b)]
+    bad_bases = [b for b in bases if not re.match(rf'^(?:arg[0-3]|{DATA_NAME}|(?:temp|var)_\w+)$', b)]
     if bad_bases:
         return None, 'other base: ' + ','.join(bad_bases), None, None
     lines = text.splitlines()
@@ -232,7 +238,7 @@ def infer_arg0_struct(addr, draft_text, conv=None):
                     s_lines.append(f'    {typ} {fname}; /* 0x{off:02X} */')
             cur = off + sz
         s_lines.append(f'}} {sname};')
-        if b.startswith('data_') or re.match(r'^(?:temp|var)_', b):
+        if re.fullmatch(DATA_NAME, b) or re.match(r'^(?:temp|var)_', b):
             # Cast globals and local temp/var pointers so declarations never conflict.
             pass
         else:
@@ -250,7 +256,7 @@ def infer_arg0_struct(addr, draft_text, conv=None):
             # The draft's `*data_X`: the global holds a pointer to the base, so the base is read through its value.
             target_expr = f'(({sname} *)(*(void **){b}))'
         else:
-            target_expr = f'(({sname} *){b})' if (b.startswith('data_') or re.match(r'^(?:temp|var)_', b)) else b
+            target_expr = f'(({sname} *){b})' if (re.fullmatch(DATA_NAME, b) or re.match(r'^(?:temp|var)_', b)) else b
         body = re.sub(
             rf'M2C_FIELD\(\s*{b}\s*,\s*[^,]+?\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)',
             lambda m, te=target_expr: f'{te}->mField{int(m.group(1), 0):02X}',
@@ -480,8 +486,8 @@ def emit_matches(args):
             variants.append(('free-rev', sdef, rbody))
 
         # A global the block already declares keeps its declaration; ours would conflict with it.
-        ctx_names = set(re.findall(r'\b(data_[0-9A-Fa-f]{8}|func_[0-9A-Fa-f]{8})\b', block_externs(addr))) | header_names(block_externs(addr))
-        hdr = ('\n'.join(d for d in decls if not (set(re.findall(r'\b(data_[0-9A-Fa-f]{8}|func_[0-9A-Fa-f]{8})\b', d)) & ctx_names)) + '\n\n') if decls else ''
+        ctx_names = set(re.findall(rf'\b({SYM_NAME})\b', block_externs(addr))) | header_names(block_externs(addr))
+        hdr = ('\n'.join(d for d in decls if not (set(re.findall(rf'\b({SYM_NAME})\b', d)) & ctx_names)) + '\n\n') if decls else ''
 
         matched = False
         for kind, vsdef, vbody in variants:
@@ -520,7 +526,7 @@ def emit_matches(args):
             extra_decls = []
             for _a, _s, _c, decls in items:
                 for d in decls:
-                    m_sym = re.search(r'\b((?:func|data)_[0-9A-Fa-f]{8})\b', d)
+                    m_sym = re.search(rf'\b({SYM_NAME})\b', d)
                     sname = m_sym.group(1) if m_sym else None
                     if sname and sname in declared_names:
                         continue
