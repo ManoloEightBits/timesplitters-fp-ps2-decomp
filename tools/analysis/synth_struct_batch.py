@@ -300,7 +300,11 @@ def block_externs(addr):
     bp = BLOCKS / f'Block_{verify.block_start(addr):08X}.c'
     if not bp.exists():
         return ''
-    return '\n'.join(l for l in bp.read_text(errors='replace').splitlines() if l.startswith('extern '))
+    # Prototypes that use only basic types go in too: a call with fewer arguments than the block's prototype is an
+    # error there and would pass the probe otherwise. Prototypes with the block's own struct types are left out.
+    proto = re.compile(r'^(?:void|s8|u8|s16|u16|s32|u32|int|f32|f64|char|const char)\s*\*?\s*func_[0-9A-Fa-f]{8}\s*\([^{]*\)\s*;\s*(?://.*)?$')
+    return '\n'.join(l for l in bp.read_text(errors='replace').splitlines()
+                     if l.startswith('extern ') or (proto.match(l) and 'Unk' not in l))
 
 
 def block_conflicts(text, addr):
@@ -342,7 +346,11 @@ def probe_compile(c_text, addr, game, addresses, extra_ctx=''):
                 if m:
                     probe_addrs[sname] = int(m.group(1), 16)
         diffs, unchecked, _theirs = verify.compare_function(game, addr, words, notes, probe_addrs)
-        return (not diffs and unchecked == 0), sym
+        # A relocation with no symbol name (a section-relative literal, `.rodata`) has no address to check here;
+        # its word is masked. Everything else must be resolved. --apply is checked again by check_all.
+        named_unresolved = [sn for _k, sn, _a in (notes.get(i) for i in range(len(words)) if i in notes)
+                            if sn and probe_addrs.get(sn) is None]
+        return (not diffs and not named_unresolved), sym
     except verify.VerifyError:
         return False, None
     finally:
