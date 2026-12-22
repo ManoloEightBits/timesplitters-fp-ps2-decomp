@@ -36,39 +36,20 @@ void func_00602700(UnkObj602700 *arg0)
     func_00592EC0(arg0, 0xC);
 }
 
-/* Synthesized from m2c (0x00600318) */
 typedef struct UnkObj600318
 {
     char pad00[0x10];
     s32 mField10; /* 0x10 */
 } UnkObj600318;
 
-void func_00600318(UnkObj600318 *arg0, s32 arg1)
-{
-    arg0->mField10 = arg1;
-}
-
-/* Synthesized from m2c (0x006027F8) */
 typedef struct UnkObj6027F8
 {
     char pad00[0x20];
     s32 mField20; /* 0x20 */
 } UnkObj6027F8;
 
-s32 func_006027F8(UnkObj6027F8 *arg0)
-{
-    return arg0->mField20;
-}
-
-/* Synthesized from m2c (0x00602970) */
 typedef struct UnkObj602970
 {
     char pad00[0x20];
     s32 mField20; /* 0x20 */
 } UnkObj602970;
-
-void func_00602970(UnkObj602970 *arg0)
-{
-    arg0->mField20 = 0;
-}
-
