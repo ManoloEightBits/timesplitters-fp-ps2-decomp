@@ -237,6 +237,9 @@ def infer_arg0_struct(addr, draft_text, conv=None):
             pass
         else:
             body = re.sub(rf'\b(?:void \*|s32 |u32 |int ){b}\b', f'{sname} *{b}', body)
+            # m2c adds byte offsets to the argument (`arg0 + 0x1C`): on a struct pointer C would scale them by the
+            # struct size, so the sum is taken on bytes.
+            body = re.sub(rf'\b{b} \+ ', f'((u8 *){b}) + ', body)
         if b == 'arg0':
             body = re.sub(
                 r'M2C_ARRAY\(\s*arg0\s*,\s*[^,]+?\s*,\s*0x([0-9A-Fa-f]+)\s*,\s*([A-Za-z_]\w*)\s*\)',
@@ -300,14 +303,29 @@ def block_externs(addr):
     return '\n'.join(l for l in bp.read_text(errors='replace').splitlines() if l.startswith('extern '))
 
 
-def probe_compile(c_text, addr, game, addresses):
+def block_conflicts(text, addr):
+    """True if the text calls, with no arguments, a function the target block defines with parameters. The probe
+    does not see that definition, so it would accept a call that the block rejects."""
+    bp = BLOCKS / f'Block_{verify.block_start(addr):08X}.c'
+    if not bp.exists():
+        return False
+    block = bp.read_text(errors='replace')
+    for name in set(re.findall(r'\b(func_[0-9A-Fa-f]{8})\s*\(\s*\)', text)):
+        if re.search(rf'\b{name}\s*\(\s*[^)\s]', block):
+            return True
+    return False
+
+
+def probe_compile(c_text, addr, game, addresses, extra_ctx=''):
     """Compile c_text in verify.BUILD and return (ok, sym_name)."""
     work = verify.BUILD
     work.mkdir(parents=True, exist_ok=True)
     src = work / '_synth_probe.c'
     obj = work / '_synth_probe.o'
     asm = work / '_synth_probe.s'
-    ctx = block_externs(addr)
+    if block_conflicts(c_text, addr):
+        return False, None
+    ctx = '\n'.join(x for x in (block_externs(addr), extra_ctx) if x)
     src.write_text('#include "common/types.h"\n\n' + (ctx + '\n\n' if ctx else '') + c_text + '\n')
     try:
         verify.compile_source(src.relative_to(REPO), obj.relative_to(REPO),
@@ -355,7 +373,9 @@ def emit_matches(args):
     game = verify.GameImage(SLUS)
     addresses = verify.load_symbols()
     matches = []
+    accepted_decls = {}  # block -> declarations of the matches already accepted into it, which later probes see
     for addr, sz, sdef, body, decls, datasyms in ok_cands:
+        blk_key = verify.block_start(addr)
         hdr = ('\n'.join(decls) + '\n\n') if decls else ''
         variants = [('free', sdef, body)]
         rbody = reverse_simple_stores(body)
@@ -368,9 +388,10 @@ def emit_matches(args):
 
         matched = False
         for kind, vsdef, vbody in variants:
-            ok, sym = probe_compile(vsdef + '\n\n' + hdr + vbody, addr, game, addresses)
+            ok, sym = probe_compile(vsdef + '\n\n' + hdr + vbody, addr, game, addresses, '\n'.join(accepted_decls.get(blk_key, [])))
             if ok:
                 matches.append((addr, sz, sym, vsdef + '\n\n' + vbody, decls, datasyms, kind))
+                accepted_decls.setdefault(blk_key, []).extend(d for d in decls if d not in accepted_decls.get(blk_key, []))
                 matched = True
                 break
         if matched:
