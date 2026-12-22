@@ -243,6 +243,19 @@ section here once it is confirmed (or refuted) on the chosen build.
 - With `-ffast-math`, GCC may invert float comparisons; statement and comparison form, early return against nested `if`,
   and `this` left in `$a0` (the callee is a method) are the usual first suspects.
 
+## Vertices written through inline functions (2026-12-22)
+
+Two signs in the game's code: all the arguments are loaded before the first store, and the pointer advances by 4 for each
+word (`addiu $t7, $t7, 4`) although one offset would do. Both come from an inline function that copies the global
+pointer to a local, writes with `*p++` and stores it back (`include/game/vertex.h`).
+
+- `func_002E1018`: 42 words apart with `*data_00672E24++ = x`, 1 with the inline function, 0 with the loop as
+  `for (i = 0; i < n; i++)`.
+- `func_003F1838`: 62 of 94 words apart with the pointers in locals around the loop, 11 with the globals used directly
+  inside it through the inline function, 7 now. When the addresses of globals stay in registers across a loop, the
+  source uses the globals in the loop and GCC moves them out: do not write the locals m2c shows (`var_t0 = data_00672E24` before and
+  `data_00672E24 = var_t0` after).
+
 ## Packets of the DMA chain (2026-12-22)
 
 How a packet is written through `data_0076E90C` (`docs/BINARY.md`) is open. What was tried, by `packet_forms.py` and by
@@ -257,6 +270,8 @@ searches over five or six small functions at once (about 230,000 forms):
 - In the game the pointer is stored just before `+0x0C` in all but the first. In `func_00123FA8` the address and the codes
   are loaded before the first store, as the arguments of an inline function would be. Its two packets (the matrix
   `currentview->modelviewmtx`, then a cnt tag) are repeated in many functions: solving that one should unlock the most.
+- With one local pointer that advances over both packets inside an inline function (as for the vertices, above),
+  `func_00123FA8` goes from 32 words apart to 15.
 - `-fno-strict-aliasing` is not the game's flag: with it `func_002DDCF8` matches, but 230 of the game's matching functions
   stop doing so and none is gained.
 

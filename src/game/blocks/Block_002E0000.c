@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/vertex.h"
 
 // Functions of 0x002E0000..0x002E3FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -309,4 +310,20 @@ void func_002E0F48(void)
     }
     data_00671E28 = 0;
     data_00671E0C = -1;
+}
+
+/* 0x002E1018: adds a vertex with integer coordinates, its colour and arg3 texture coordinates. */
+void func_002E1018(u16 *arg0, u32 *arg1, s32 *arg2, s32 arg3)
+{
+    s32 i;
+    s32 *p;
+
+    vertexPutInt(arg0[0], arg0[1], arg0[2]);
+    *data_00672E28++ = *arg1;
+    p = (s32 *)data_00672E2C;
+    for (i = 0; i < arg3; i++)
+    {
+        *p++ = arg2[i];
+    }
+    data_00672E2C = (f32 *)p;
 }

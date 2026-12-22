@@ -122,6 +122,12 @@ Declared once, in `include/game/`; a block includes the header and never declare
 `+0xD28` (`heatPtr`) belongs to `player_s`: it was in `chrdata_s` by mistake, because `func_002E7048` reads it through
 `currentplayer`. The two structs differ at `+0x08` (a pointer in the player, the id in `chrdata_s`).
 
+### The vertices of a primitive (`include/game/vertex.h`)
+
+`func_002E0B58` starts a primitive and `func_002E0F48` ends it. Between them, positions go through `data_00672E24` (four
+words), colours through `data_00672E28` and texture coordinates through `data_00672E2C`; the fourth word of a position is read from a
+linked list of {value, next} at `data_00672E30`. `func_002E1018` also counts the vertices in `data_00672E20`. 86 unmatched drafts use them.
+
 ### The DMA chain (`data_0076E90C`)
 
 Points to where the next packet of a DMA chain goes (145 drafts of the sweep use it). A packet is one quadword: a DMAtag as the hardware

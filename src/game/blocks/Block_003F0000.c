@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/vertex.h"
 
 void func_00180308(s32, s32);
 
@@ -220,3 +221,49 @@ void func_003F1EB0(UnkObj3F1EB0 *arg0)
         ((UnkObj3F1EB0_temp_t1 *)temp_t1)->mField68 = (f32) (arg0->mField68 + 2.75f);
     }
 }
+
+#ifdef NON_MATCHING
+/* 0x003F1838, 376 bytes: a closed strip of five pairs of vertices around a point, a square tube of radius 0.1 and height
+   arg1. 7 of 94 words differ: the constant 325.95 is loaded after the address of the sine table and not before, and the
+   operands of the two products by the radius are swapped. Tried: the radius and the step as literals, locals of the
+   function or of the loop, and parameters of an inline function; the index in a local or in the subscript; both orders of
+   the products and sums. */
+extern f32 data_00669400[];
+void func_002E0B58(s32, s32, s32, s32, s32);
+void func_002E0F48(void);
+
+static inline f32 sine3F1838(f32 angle)
+{
+    return data_00669400[(s32)(angle * 325.9493103027344f + 0.5f) & 0x7FF];
+}
+
+static inline f32 cosine3F1838(f32 angle)
+{
+    return data_00669400[((s32)(angle * 325.9493103027344f + 0.5f) + 0x200) & 0x7FF];
+}
+
+void func_003F1838(Vertex *arg0, f32 arg1)
+{
+    s32 i;
+    f32 angle;
+    f32 x;
+    f32 z;
+
+    angle = 0.0f;
+    func_002E0B58(2, 0x81, 0, 0xA, 0);
+    for (i = 0; i < 5; i++)
+    {
+        f32 step = 1.5707961320877075f;
+        f32 radius = 0.1f;
+
+        x = arg0->x + radius * cosine3F1838(angle);
+        z = arg0->z + radius * sine3F1838(angle);
+        vertexPut(x, arg0->y, z);
+        *data_00672E28++ = 0x7F080808;
+        vertexPut(x, arg0->y + arg1, z);
+        *data_00672E28++ = 0x7F080808;
+        angle += step;
+    }
+    func_002E0F48();
+}
+#endif
