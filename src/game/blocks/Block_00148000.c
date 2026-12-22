@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/gun.h"
 #include "game/view.h"
 
 // Functions of 0x00148000..0x0014BFFF whose class and translation unit are not known yet.
@@ -190,14 +191,14 @@ s32 func_0014A6D0(s32 arg0)
     return var_v0;
 }
 
-void func_001359C8(void *, s32);
+s32 func_001359C8(void *, s32);
 
 /* Synthesized from m2c (0x00149998) */
-void func_00149998(void)
+s32 func_00149998(void)
 {
     char sp[0x200];
     func_00149940(sp);
-    func_001359C8(sp, 0);
+    return func_001359C8(sp, 0);
 }
 
 extern s8 data_00628EE3;
@@ -293,4 +294,48 @@ void func_00149888(void)
     data_0063BF50 = 0;
     data_0063BF88 = 0;
     data_0063BF54 = 0;
+}
+
+extern u8 data_00628E9D;
+extern u8 data_00628E9F;
+extern char data_0063BAC8;
+
+/* Synthesized from m2c (0x00148FA8) */
+typedef struct UnkObj148FA8_elem
+{
+    char pad00[0x10];
+    u32 mField10; /* 0x10 */
+} UnkObj148FA8_elem;
+
+void *func_00148FA8(u32 arg0, u32 arg1)
+{
+    u32 temp_a0;
+    void *var_v0;
+
+    if ((arg1 == -1U) && (arg0 < 0x46U) && (temp_a0 = ((UnkObj148FA8_elem *)(u8 *)(((arg0 * 0x3C) + (u8 *)&data_006834A8)))->mField10, ((temp_a0 < 0x42U) != 0)))
+    {
+        if (data_00628E9D == 0xA)
+        {
+            var_v0 = (s32)data_00682F2C + (temp_a0 * 0x29C) + 0x24;
+        }
+        else
+        {
+            var_v0 = (s32)data_00682F2C + (temp_a0 * 0x29C) + 0x28;
+        }
+    }
+    else if (arg1 < 8U)
+    {
+        var_v0 = (((arg1 * 3) + data_00628E9F) * 4) + &data_0063BAC8;
+    }
+    else
+    {
+        var_v0 = ((void *)0);
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x001499D0) */
+s32 func_001499D0(void)
+{
+    return func_00149998() != 0;
 }

@@ -90,3 +90,10 @@ void func_00170928(void)
         } while (var_t2 != 0);
     }
 }
+
+/* Synthesized from m2c (0x001708F8) */
+void func_001708F8(void)
+{
+    func_001708B8();
+    return;
+}

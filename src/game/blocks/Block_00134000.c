@@ -146,7 +146,7 @@ s32 func_002C7610(s32, s32);
 void func_002C79A0(s32);
 extern s32 * data_007A0990;
 s32 func_002C7A08(s32, s32);
-void *func_001356C0();
+s32 func_001356C0(s32 arg0);
 
 /* Synthesized from m2c (0x00135928) */
 typedef struct UnkObj135928_temp_v0
@@ -186,14 +186,14 @@ typedef struct UnkObj136CB0_temp_v0
     s32 mField04; /* 0x04 */
 } UnkObj136CB0_temp_v0;
 
-s32 func_00136CB0(void)
+s32 func_00136CB0(s32 arg0)
 {
     s32 temp_t1;
     void *temp_v0;
 
     if (data_007A063C != 0)
     {
-        temp_v0 = func_001356C0();
+        temp_v0 = func_001356C0(arg0);
         if (temp_v0 != ((void *)0))
         {
             temp_t1 = *data_007A0990;
@@ -404,4 +404,38 @@ void func_00136368(void)
     data_007A063C = 0;
     func_001358F8();
     return;
+}
+
+extern s32 data_007A05D8;
+s32 func_00135E98();
+s32 func_00135F68(s32, s32);
+void func_005D9A18(void *, const char *, s32, void *, s32, s32);
+
+/* Synthesized from m2c (0x00136068) */
+s32 *func_00136068(s32 arg0, s32 arg1)
+{
+    s32 *var_s3;
+    s32 temp_s2;
+
+    temp_s2 = func_00135E98();
+    var_s3 = "";
+    if ((arg1 == 1) && (func_00135E50() != 0))
+    {
+        var_s3 = "/halfres";
+    }
+    func_005D9A18(&data_007A05D8, "pak/%s%s/l_%d%s.pak", temp_s2, var_s3, arg0, func_00135F68(arg0, arg1));
+    return &data_007A05D8;
+}
+
+s32 func_00135530(s32);
+s32 func_00274388(s32);
+s32 func_005DABB8();
+
+/* Synthesized from m2c (0x001356C0) */
+s32 func_001356C0(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_005DABB8(arg0, "host0:");
+    return func_00135530(func_00274388((temp_v0 != 0) ? (temp_v0 + 6) : arg0));
 }

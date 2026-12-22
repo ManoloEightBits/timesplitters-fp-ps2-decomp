@@ -686,3 +686,26 @@ void func_00111B00(UnkObj111B00 *arg0)
     arg0->mField14 = (f32) 1.0f;
     arg0->mField2C = (f32) 5e+01f;
 }
+
+extern s32 data_0061E5C8;
+extern s32 data_0061E5D8;
+
+/* Synthesized from m2c (0x00113640) */
+s32 func_00113640(s32 *arg0)
+{
+    s32 var_v0;
+
+    if (arg0 != NULL)
+    {
+        var_v0 = func_001135F8(arg0, &data_0061E5C8);
+        if (var_v0 == -1)
+        {
+            var_v0 = func_001135F8(arg0, &data_0061E5D8);
+        }
+    }
+    else
+    {
+        var_v0 = -1;
+    }
+    return var_v0;
+}

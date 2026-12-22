@@ -657,3 +657,13 @@ void func_001A3F08(UnkObj1A3F08 *arg0)
         ((UnkObj1A3F08_temp_t2 *)temp_t2)->mField04 |= 0x20;
     }
 }
+
+void func_0018B668(s32, s32, void *);
+
+/* Synthesized from m2c (0x001A2070) */
+void func_001A2070(void)
+{
+    func_0018B668(0x04000000, 0, func_001A2140);
+    func_0018B668(0x04000000, 3, func_001A21F0);
+    func_0018B668(0x04000000, 1, func_001A21A8);
+}

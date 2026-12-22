@@ -226,3 +226,29 @@ void func_00473FC8(void)
 {
     func_00159008(*(s32 *)((data_00643670 * 4) + (u8 *)&data_0082E9D0), &data_006B6998);
 }
+
+void func_004739A8();
+void func_0043EEA0(void *, s32, void *);
+
+/* Synthesized from m2c (0x00473AA8) */
+typedef struct UnkObj473AA8
+{
+    char pad00[0x20C];
+    f32 mField20C; /* 0x20C */
+} UnkObj473AA8;
+
+void func_00473AA8(UnkObj473AA8 *arg0)
+{
+    f32 temp_f20;
+
+    temp_f20 = 2.0f;
+    func_00151C98(0x200, 0, 0, func_00473A68, 45.0f);
+    func_00151568(1, 1, 1, temp_f20);
+    func_0014DF90(5, 0);
+    func_0043EEA0(arg0, 0, func_004739A8);
+    func_0014E008();
+    func_00158030(data_00643674);
+    func_00159588(0, func_00104B28(0x19C7), 0, 0);
+    func_00159588(1, func_00104B28(0x19C8), 0, 0);
+    arg0->mField20C = temp_f20;
+}

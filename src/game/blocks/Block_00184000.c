@@ -345,3 +345,23 @@ f32 func_00187BC0(s32 arg0, s32 arg1)
     temp_f0 = ((UnkObj187BC0_temp_a1 *)(data_0064A188 + (arg1 << 5)))->mField14 - ((UnkObj187BC0_temp_t2 *)temp_t2)->mField14;
     return sqrtf((temp_f2 * temp_f2) + (temp_f1 * temp_f1) + (temp_f0 * temp_f0));
 }
+
+/* Synthesized from m2c (0x00185548) */
+s32 func_00185548(s32 arg0, s32 arg1)
+{
+    s32 temp_s1;
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_s1 = func_00185EA0(arg0);
+    temp_v0 = func_001854C0(temp_s1, func_00185EA0(arg1));
+    if (temp_v0 != 0)
+    {
+        var_v0 = ((s32) (temp_v0 - data_0064A18C) >> 2) * 0xCCCCCCCD;
+    }
+    else
+    {
+        var_v0 = -1;
+    }
+    return var_v0;
+}

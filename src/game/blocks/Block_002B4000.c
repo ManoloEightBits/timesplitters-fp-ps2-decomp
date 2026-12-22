@@ -288,3 +288,21 @@ void func_002B4AE0(void)
     }
     func_002B4CF8();
 }
+
+void func_0018C3A8(void *, void *);
+
+/* Synthesized from m2c (0x002B5A58) */
+typedef struct UnkObj2B5A58_arg1
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x174];
+    s32 mField1A0; /* 0x1A0 */
+} UnkObj2B5A58_arg1;
+
+void func_002B5A58(s32 arg0, UnkObj2B5A58_arg1 *arg1)
+{
+    arg1->mField28 = (s32) (arg1->mField28 | 0x10);
+    func_0018C3A8(arg1, func_002B59C8);
+    arg1->mField1A0 = arg0;
+}

@@ -59,9 +59,9 @@ void func_0027CB38(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     }
 }
 
-void func_0027CC88(s32 arg0)
+s32 func_0027CC88(s32 arg0)
 {
-    memAlloc(arg0 + 0x10, 0);
+    return memAlloc(arg0 + 0x10, 0);
 }
 
 void func_0027CCB8()
@@ -247,4 +247,15 @@ s32 *func_0027C1D0(UnkObj27C1D0 *arg0)
         arg0->mField08 = (s32) (arg0->mField08 - 1);
     }
     return temp_t2;
+}
+
+/* Synthesized from m2c (0x0027CCE0) */
+s32 func_0027CCE0(s32 arg0)
+{
+    s32 *temp_v0;
+
+    temp_v0 = func_0027CC88(arg0 + 0x10);
+    *temp_v0 = data_0066B770;
+    data_0066B770 = temp_v0;
+    return (u8 *)temp_v0 + 0x10;
 }

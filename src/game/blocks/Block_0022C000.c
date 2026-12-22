@@ -209,3 +209,29 @@ block_8:
     func_0022E848();
     return;
 }
+
+void func_00229FE0();
+void func_0022A8C8();
+void func_0022EA88();
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x0022EB40) */
+void func_0022EB40(void)
+{
+
+    func_005D7F08(&data_00660F38, 0, 0x74);
+    if (data_00805210 != 0)
+    {
+        func_0022A8C8();
+    }
+    if (data_00805214 != 0)
+    {
+        func_00229FE0();
+    }
+    if (data_00805220 != 0)
+    {
+        func_0022D0F8();
+    }
+    func_0022EA88();
+    return;
+}

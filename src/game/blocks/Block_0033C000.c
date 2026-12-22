@@ -195,3 +195,11 @@ void func_0033D560(void)
         }
     }
 }
+
+/* Synthesized from m2c (0x0033E1E0) */
+void func_0033E1E0(s32 arg0)
+{
+    func_0033E180(arg0, 0);
+    func_0033E180(arg0, 1);
+    func_0033E180(arg0, 2);
+}

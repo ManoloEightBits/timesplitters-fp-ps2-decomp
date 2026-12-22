@@ -175,3 +175,12 @@ void func_002DE8A0(void)
     func_002DE868();
     return;
 }
+
+/* Synthesized from m2c (0x002DE750) */
+void func_002DE750(void)
+{
+    data_00671E0C = 4;
+    data_00671E28 = func_001042B0(4);
+    func_002DE700();
+    return;
+}

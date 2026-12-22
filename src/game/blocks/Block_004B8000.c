@@ -428,3 +428,18 @@ void func_004B95F8(UnkObj4B95F8 *arg0)
 {
     func_004B9548((s32)data_006C3E60 + (arg0->mField0C * 0x8C) + 0xDD14, data_0082F434 + 0x20, ((u8 *)arg0) + 0x20);
 }
+
+/* Synthesized from m2c (0x004B9088) */
+typedef struct UnkObj4B9088
+{
+    char pad00[0x74];
+    s16 mField74; /* 0x74 */
+} UnkObj4B9088;
+
+void func_004B9088(UnkObj4B9088 *arg0)
+{
+    if (arg0->mField74 == -1)
+    {
+        func_004B8670(arg0);
+    }
+}

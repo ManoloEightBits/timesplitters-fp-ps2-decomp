@@ -99,7 +99,7 @@ typedef struct UnkObj236C38
     s32 mField04; /* 0x04 */
 } UnkObj236C38;
 
-void func_00236C38(UnkObj236C38 *arg0)
+void func_00236C38(UnkObj236C38 *arg0, s32 arg1)
 {
     s32 temp_t3;
 
@@ -351,4 +351,11 @@ void func_00235628(s32 arg0)
     char sp[0x10];
     func_005D7F08(sp, 0, 0xC);
     func_0021D570(0, &data_00806180, 0, arg0, sp);
+}
+
+/* Synthesized from m2c (0x00236B90) */
+void func_00236B90(s32 arg0)
+{
+    func_00236C38(arg0, 0x3F);
+    return;
 }

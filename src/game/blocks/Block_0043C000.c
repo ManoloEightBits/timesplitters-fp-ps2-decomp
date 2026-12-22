@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_00643674.h"
 
 // Functions of 0x0043C000..0x0043FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -177,5 +178,45 @@ void func_0043D240(void)
     func_0042BA40(1);
     func_00434828();
     func_00159008(data_006B3CD4, &data_006B3E38);
+    return;
+}
+
+void func_0043DDA8();
+s32 func_00104B28(s32);
+void func_0014DF50(s32, f32);
+void func_0014E008();
+void func_001516F0(s32, f32, f32);
+void func_00151C98(s32, s32, s32, void *, f32);
+void func_00152078();
+void func_00158030(s32);
+void func_0043E2B0(void *, s32, void *);
+
+/* Synthesized from m2c (0x0043E788) */
+typedef struct UnkObj43E788
+{
+    char pad00[0x200];
+    s32 mField200; /* 0x200 */
+    char pad204[0x10];
+    s32 mField214; /* 0x214 */
+} UnkObj43E788;
+
+void func_0043E788(UnkObj43E788 *arg0)
+{
+    s32 var_a0;
+
+    var_a0 = 0xC000;
+    if ((data_006B4D8C != 0xB) && (data_006B4D8C != 0xD))
+    {
+        var_a0 = ((data_006B4D8C ^ 0xC) != 0) ? 0x0800C000 : 0xC000;
+    }
+    func_00151C98(var_a0, 0, 0, func_0043E708, 72.0f);
+    arg0->mField200 = func_00104B28(0x35E);
+    arg0->mField214 = 0x21;
+    func_001516F0(1, 4.0f, 9.0f);
+    func_0014DF50(3, 0.0f);
+    func_0043E2B0(arg0, 0, func_0043DDA8);
+    func_0014E008();
+    func_00158030(data_00643674);
+    func_00152078();
     return;
 }

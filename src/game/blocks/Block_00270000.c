@@ -67,8 +67,11 @@ void func_00272D40(s32 arg0)
     }
 }
 
-void func_00270DB8(s32);
-void func_00270DF8(void *);
+struct UnkObj270DB8;
+struct UnkObj270DB8;
+void func_00270DB8(struct UnkObj270DB8 *arg0);
+struct UnkObj270DF8;
+void func_00270DF8(struct UnkObj270DF8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00270E20(void *);
 
 /* Synthesized from m2c (0x00270E80) */
@@ -109,7 +112,7 @@ typedef struct UnkObj270F88
 
 void func_00270F88(UnkObj270F88 *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    func_00270DF8(((u8 *)arg0) + (arg0->mFieldE0 * 0x1C));
+    func_00270DF8(((u8 *)arg0) + (arg0->mFieldE0 * 0x1C), arg1, arg2, arg3);
 }
 
 /* Synthesized from m2c (0x00270FC0) */
@@ -156,7 +159,9 @@ void func_002710D0(void)
     } while (var_t2 >= 0);
 }
 
-void func_00270EE8(s32);
+struct UnkObj270EE8;
+struct UnkObj270EE8;
+void func_00270EE8(struct UnkObj270EE8 *arg0);
 
 /* Synthesized from m2c (0x00271078) */
 void func_00271078(void)
@@ -232,4 +237,53 @@ void func_00272B50(s32 arg0, s32 arg1)
             }
         }
     }
+}
+
+/* Synthesized from m2c (0x00270DB8) */
+typedef struct UnkObj270DB8
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj270DB8;
+
+void func_00270DB8(UnkObj270DB8 *arg0)
+{
+    func_00270D90(arg0);
+    arg0->mField0C = -1;
+}
+
+/* Synthesized from m2c (0x00270DF8) */
+typedef struct UnkObj270DF8
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj270DF8;
+
+void func_00270DF8(UnkObj270DF8 *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    arg0->mField00 = arg1;
+    arg0->mField04 = arg2;
+    arg0->mField08 = arg3;
+}
+
+/* Synthesized from m2c (0x00270EE8) */
+typedef struct UnkObj270EE8
+{
+    char pad00[0xE4];
+    s32 mFieldE4; /* 0xE4 */
+    s32 mFieldE8; /* 0xE8 */
+    s32 mFieldEC; /* 0xEC */
+    s32 mFieldF0; /* 0xF0 */
+    s32 mFieldF4; /* 0xF4 */
+} UnkObj270EE8;
+
+void func_00270EE8(UnkObj270EE8 *arg0)
+{
+    arg0->mFieldE4 = 0;
+    arg0->mFieldE8 = 0;
+    arg0->mFieldEC = 0;
+    arg0->mFieldF0 = 0;
+    arg0->mFieldF4 = 0;
+    func_00270E80(arg0);
 }

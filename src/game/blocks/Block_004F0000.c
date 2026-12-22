@@ -250,3 +250,94 @@ block_9:
         }
     }
 }
+
+extern void * data_006E3D18;
+extern s32 data_006E3D1C;
+extern s32 data_006E3D20;
+extern s32 data_008362F8;
+void func_0027C138(void *, s32, void *, s32);
+void func_004F5368();
+
+/* Synthesized from m2c (0x004F0390) */
+typedef struct UnkObj4F0390_data_006E3D18
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj4F0390_data_006E3D18;
+
+void func_004F0390(void)
+{
+    data_006E3D20 = 1;
+    data_006E3D1C = 0;
+    func_005D7F08(&data_008362F8, 0, 0x10);
+    func_005D7F08(data_00836308, 0, 0xC4E0);
+    func_0027C138(&data_008362F8, 0xFC, data_00836308, 0xC8);
+    func_005D7F08(data_008362F0, 0, 0x45000);
+    func_004F5368();
+    ((void (*)())((UnkObj4F0390_data_006E3D18 *)data_006E3D18)->mField08)();
+}
+
+/* Synthesized from m2c (0x004F2148) */
+typedef struct UnkObj4F2148_data_006E3D18
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+} UnkObj4F2148_data_006E3D18;
+
+void func_004F2148(s32 arg0)
+{
+    func_004F68E8();
+    data_006E64B0 = 0;
+    data_006E64AC = 2;
+    ((void (*)())((UnkObj4F2148_data_006E3D18 *)data_006E3D18)->mField30)(arg0);
+}
+
+void func_004F5410();
+void func_0027C190(void *);
+
+/* Synthesized from m2c (0x004F05B8) */
+typedef struct UnkObj4F05B8_data_006E3D18
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj4F05B8_data_006E3D18;
+
+void func_004F05B8(void)
+{
+    if ((data_006E3D24 != 0) && (data_006E3D28 == 0))
+    {
+        data_006E3D28 = 1;
+        data_006E3D1C = 0;
+        func_0027C190(&data_008362F8);
+        ((void (*)())((UnkObj4F05B8_data_006E3D18 *)data_006E3D18)->mField10)();
+        func_004F5410();
+    }
+}
+
+/* Synthesized from m2c (0x004F1450) */
+typedef struct UnkObj4F1450_data_006E3D18
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj4F1450_data_006E3D18;
+
+void func_004F1450(void)
+{
+    if (data_006E3D18 != ((void *)0))
+    {
+        ((void (*)())((UnkObj4F1450_data_006E3D18 *)data_006E3D18)->mField1C)();
+    }
+}
+
+/* Synthesized from m2c (0x004F2088) */
+typedef struct UnkObj4F2088_data_006E3D18
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj4F2088_data_006E3D18;
+
+void func_004F2088(void)
+{
+    func_004F5948();
+    ((void (*)())((UnkObj4F2088_data_006E3D18 *)data_006E3D18)->mField28)();
+}

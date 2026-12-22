@@ -338,3 +338,18 @@ void func_001D7160(void **arg0)
     *arg0 = ((void *)0);
     ((UnkObj1D7160_temp_t3 *)temp_t3)->mField08 = 0;
 }
+
+void func_001D6ED8(s32, s32);
+
+/* Synthesized from m2c (0x001D7000) */
+void func_001D7000(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_001D6FB0(arg0, arg1, arg2);
+    if (temp_v0 != 0)
+    {
+        func_001D6ED8(arg0, temp_v0);
+    }
+    return;
+}

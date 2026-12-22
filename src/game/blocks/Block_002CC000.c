@@ -6,7 +6,8 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_002CDE08(s32, s32); // 0x002CDE08
+struct UnkObj2CDE08_arg1;
+void func_002CDE08(s32 arg0, struct UnkObj2CDE08_arg1 *arg1, s32 *arg2); // 0x002CDE08
 extern char data_00671AD8;
 extern void * data_00671420;
 
@@ -35,9 +36,9 @@ void setDMAfromIPU(s32 arg0, s32 arg1)
     *(s32 *)0x1000B000 = 0x100;
 }
 
-void func_002CE0A0(s32 arg0, s32 arg1)
+void func_002CE0A0(s32 arg0, s32 arg1, s32 arg2)
 {
-    func_002CDE08(arg1, arg0);
+    func_002CDE08(arg1, arg0, arg2);
 }
 
 void func_002CF5F8()
@@ -291,4 +292,73 @@ void func_002CFC88(void)
         var_s0 = (s32 *)((u8 *)var_s0 + 0x18);
         func_002D01A0(temp_a0, ((u32) (data_0066EBAC * ((data_0066EBB0 + 0x1F) & ~0x1F) * 4) >> 0xD) * 2, temp_a2, temp_a3, temp_a4, temp_a5, temp_a6, temp_a7);
     } while ((s32) var_s0 < (s32) (&data_006727B0 + 0x150));
+}
+
+void func_002CDD98(s32, void *);
+void func_002CDA50(s32, s32, s32, s32, s32, s32 *, s32);
+
+/* Synthesized from m2c (0x002CDE08) */
+typedef struct UnkObj2CDE08_arg1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj2CDE08_arg1;
+
+void func_002CDE08(s32 arg0, UnkObj2CDE08_arg1 *arg1, s32 *arg2)
+{
+    func_002CDA50(arg1->mField08, arg1->mField0C, arg1->mField00, arg1->mField04, arg0, arg2, 0);
+    func_002CDD98(*arg2, arg1);
+}
+
+void func_002CD6F8(s32, void *, s32 *);
+s32 func_00135C88(s32, s32, s32);
+s32 func_00135D08(s32);
+void func_002CD300(s32, s32, void *);
+s32 func_002CD868(s32);
+s32 func_005D7CC0(s32, const char *, s32);
+s32 func_005DA340();
+
+/* Synthesized from m2c (0x002CE0D0) */
+typedef struct UnkObj2CE0D0_arg1
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj2CE0D0_arg1;
+
+void func_002CE0D0(s32 arg0, UnkObj2CE0D0_arg1 *arg1, s32 *arg2)
+{
+    s32 temp_v0;
+    s32 var_v0;
+
+    if (func_005D7CC0((arg0 + func_005DA340()) - 3, "ipu", 4) == 0)
+    {
+        func_002CD6F8(arg0, arg1, arg2);
+        return;
+    }
+    if (func_005D7CC0((arg0 + func_005DA340(arg0, arg1, arg2)) - 3, "raw", 4) == 0)
+    {
+        if (arg1 != ((void *)0))
+        {
+            if (arg1->mField0C & 0x20000)
+            {
+                var_v0 = func_00135D08(arg0);
+            }
+            else
+            {
+                goto block_10;
+            }
+        }
+        else
+        {
+block_10:
+            var_v0 = func_00135C88(arg0, 1, 0);
+        }
+        func_002CDE08(arg1, var_v0, arg2);
+        return;
+    }
+    temp_v0 = func_002CD868(0);
+    func_002CD300(temp_v0, arg0, arg1);
+    *arg2 = temp_v0;
 }

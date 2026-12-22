@@ -342,3 +342,13 @@ void func_001B5280(void)
     func_00145DC8(&data_00650FF8);
     func_00145DC8(&data_00651050);
 }
+
+s32 memAlloc(s32, s32);
+
+/* Synthesized from m2c (0x001B5450) */
+void func_001B5450(void)
+{
+    data_00650420 = memAlloc(0x6540, 1);
+    func_001B53C0();
+    return;
+}

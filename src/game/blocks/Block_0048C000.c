@@ -505,3 +505,29 @@ s32 func_0048FE58(s32 arg0)
 {
     return *(s32 *)((((UnkObj48FE58_elem *)(u8 *)(((arg0 * 0xE4) + (u8 *)data_006C3E60)))->mField2E8 * 4) + (u8 *)&data_006C43A8);
 }
+
+/* Synthesized from m2c (0x0048C480) */
+void func_0048C480(void)
+{
+    func_0048C5E8();
+    return;
+}
+
+void func_00114CA8();
+void func_00161048();
+void func_004BCAC8();
+void func_004BFEC8();
+
+/* Synthesized from m2c (0x0048C500) */
+void func_0048C500(void)
+{
+    if (data_006C3EAC == 0)
+    {
+        func_0048C4B0();
+    }
+    func_004BFEC8();
+    func_00161048();
+    func_004BCAC8();
+    func_00114CA8();
+    return;
+}

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_00643674.h"
 #include "game/unk_006C3E60.h"
 
 // Functions of 0x0042C000..0x0042FFFF whose class and translation unit are not known yet.
@@ -53,7 +54,7 @@ s32 func_0042EAF0(s32 arg0)
 extern s32 data_006B3D48;
 void func_00158400(s32, void *);
 s32 func_0042D860(s32);
-s32 func_0042ECA0();
+s32 func_0042ECA0(s32 arg0);
 
 /* Synthesized from m2c (0x0042D8C0) */
 typedef struct UnkObj42D8C0
@@ -64,7 +65,7 @@ typedef struct UnkObj42D8C0
 
 void func_0042D8C0(UnkObj42D8C0 *arg0)
 {
-    if (func_0042D860(func_0042ECA0()) != 0)
+    if (func_0042D860(func_0042ECA0(arg0)) != 0)
     {
         func_00158400(arg0->mField2C, &data_006B3D48);
     }
@@ -597,5 +598,119 @@ void func_0042FBA0(UnkObj42FBA0 *arg0, UnkObj42FBA0_arg1 *arg1, UnkObj42FBA0_arg
             func_0042AE78((s32) arg2->mField00, (s32) (arg2->mField08 - 2.0f), (s32) arg2->mField04, (s32) arg2->mField0C);
         }
     }
+    return;
+}
+
+s32 func_0049D0A0();
+
+/* Synthesized from m2c (0x0042ECF0) */
+s32 func_0042ECF0(void)
+{
+    s32 temp_a0;
+    s32 temp_s0;
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_v0 = func_0042EC08();
+    temp_s0 = temp_v0;
+    temp_a0 = temp_v0;
+    if ((data_00687670 == 0x66) || (func_0042D818(temp_a0) != 0))
+    {
+        var_v0 = func_0049D0A0();
+    }
+    else
+    {
+        var_v0 = (func_00142138() + (temp_s0 * 0x44)) - 0x174;
+    }
+    return var_v0;
+}
+
+void *func_00151020();
+
+/* Synthesized from m2c (0x0042EBB8) */
+typedef struct UnkObj42EBB8_elem
+{
+    char pad00[0xC8];
+    s32 mFieldC8; /* 0xC8 */
+} UnkObj42EBB8_elem;
+
+s32 func_0042EBB8(s32 arg0)
+{
+    s32 var_v0;
+
+    if (data_00687670 == 0x66)
+    {
+        var_v0 = func_0042EB68();
+    }
+    else
+    {
+        var_v0 = ((UnkObj42EBB8_elem *)(u8 *)(func_00151020(arg0, -2)))->mFieldC8;
+    }
+    return var_v0;
+}
+
+void func_0014ECE8(s32, void *, f32);
+void func_00151C98(s32, s32, s32, s32, f32);
+void func_00152078();
+void func_00158290(s32, f32);
+void func_001582D8(s32, f32);
+
+/* Synthesized from m2c (0x0042E090) */
+void func_0042E090(void)
+{
+    func_00151C98(0x20010, 0, 0, 0, 4e+01f);
+    func_0014ECE8(0, func_0042DEF0, 32.0f);
+    func_00158290(data_00643674, 5.0f);
+    func_001582D8(data_00643674, 48.1f);
+    func_00152078();
+    return;
+}
+
+/* Synthesized from m2c (0x0042ECA0) */
+typedef struct UnkObj42ECA0_elem
+{
+    char pad00[0xC8];
+    s32 mFieldC8; /* 0xC8 */
+} UnkObj42ECA0_elem;
+
+s32 func_0042ECA0(s32 arg0)
+{
+    s32 var_v0;
+
+    if (data_00687670 == 0x66)
+    {
+        var_v0 = func_0042EC08();
+    }
+    else
+    {
+        var_v0 = ((UnkObj42ECA0_elem *)(u8 *)(func_00151020(arg0, -5)))->mFieldC8;
+    }
+    return var_v0;
+}
+
+extern s32 data_006B3D28;
+extern s32 data_006B3D38;
+extern f32 data_0082C5BC;
+void func_0014C798(s32, void *, s32);
+void func_0014CDD8(s32, void *);
+void func_00434708(s32);
+
+/* Synthesized from m2c (0x0042E870) */
+void func_0042E870(s32 arg0)
+{
+    func_00151C98(0x40100000, func_00104B28(0x365), 0, 0, 0);
+    func_0014C798(arg0, &data_006B3D28, 2);
+    func_0014C798(arg0, &data_006B3D48, 2);
+    if (data_00687670 != 0x66)
+    {
+        func_0014C798(arg0, &data_006B3D38, 2);
+    }
+    func_00158400(arg0, &data_006B3D28);
+    func_00152078();
+    data_0082C5BC = 0.0f;
+    data_006B61A8 = 0;
+    func_0042BAC8();
+    func_00434708(4);
+    func_0014CDD8(arg0, func_0042E560);
     return;
 }

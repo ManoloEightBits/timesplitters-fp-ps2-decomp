@@ -86,9 +86,9 @@ s32 func_0042BB28()
     return 5;
 }
 
-void func_0042BC98()
+s32 func_0042BC98()
 {
-    func_0042BBF8(data_006B4DAC);
+    return func_0042BBF8(data_006B4DAC);
 }
 
 void *func_00142138();
@@ -397,6 +397,21 @@ s32 func_0042BBF8(s32 arg0)
             break;
         }
         var_v0 = ((UnkObj42BBF8_elem *)(u8 *)(((((arg0 * 0xF) + var_t0) * 4) + &data_006287E0)))->mField14;
+    }
+    return var_v0;
+}
+
+extern s32 data_006B3CD0;
+
+/* Synthesized from m2c (0x0042BCC8) */
+s32 func_0042BCC8(void)
+{
+    s32 var_v0;
+
+    var_v0 = 0xA;
+    if (data_00687670 != 0x66)
+    {
+        var_v0 = func_0042BC98() - data_006B3CD0;
     }
     return var_v0;
 }

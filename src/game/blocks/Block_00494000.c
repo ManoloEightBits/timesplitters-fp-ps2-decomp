@@ -146,3 +146,8 @@ void func_00495BC8(void)
 
 s32 func_00494E60();     // 0x00494E60
 
+/* Synthesized from m2c (0x00494EC0) */
+void func_00494EC0(s32 arg0, s32 arg1)
+{
+    func_00494E90(func_00494E60(arg0, arg1));
+}

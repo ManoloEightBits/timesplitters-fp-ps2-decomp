@@ -599,3 +599,10 @@ void func_0046D068()
     func_0013C688(func_003B9140(currentplayer->mField00));
     return;
 }
+
+/* Synthesized from m2c (0x0046E230) */
+void func_0046E230(void)
+{
+    func_0046DF38(0x174B, 0x1753, func_0046E190, func_0046E050, 0);
+    return;
+}

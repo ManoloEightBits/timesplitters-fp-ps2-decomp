@@ -12,8 +12,8 @@ s32 func_0052F748();                    // 0x0052F748
 void func_00560CF0();                   // 0x00560CF0
 void func_005611E8(s32, s32);           // 0x005611E8
 void func_00562940();                   // 0x00562940
-void func_00562A20();                   // 0x00562A20
-void func_00562B48();                   // 0x00562B48
+s32 func_00562A20(s32 *arg0);                   // 0x00562A20
+s32 func_00562B48(s32 *arg0);                   // 0x00562B48
 void func_00562B88(s32, s32, s32, s32); // 0x00562B88
 s32 func_00564160();                    // 0x00564160
 void func_005641A0();                   // 0x005641A0
@@ -125,14 +125,14 @@ void func_00561330()
     func_005611E8(0, 0xFFFF);
 }
 
-void func_00562168()
+void func_00562168(s32 arg0)
 {
-    func_00562B48();
+    func_00562B48(arg0);
 }
 
-void func_005621B8()
+void func_005621B8(s32 arg0)
 {
-    func_00562B48();
+    func_00562B48(arg0);
 }
 
 void func_005621E0()
@@ -140,19 +140,19 @@ void func_005621E0()
     func_00562940();
 }
 
-void func_00562208()
+void func_00562208(s32 arg0)
 {
-    func_00562A20();
+    func_00562A20(arg0);
 }
 
-void func_00562268()
+void func_00562268(s32 arg0)
 {
-    func_00562B48();
+    func_00562B48(arg0);
 }
 
-void func_005622C8()
+void func_005622C8(s32 arg0)
 {
-    func_00562B48();
+    func_00562B48(arg0);
 }
 
 void func_00562770(s32 arg0)
@@ -679,4 +679,47 @@ void func_00561640(s32 arg0)
         func_00562D50(temp_v0);
     }
     data_006FDEB8 = 1;
+}
+
+/* Synthesized from m2c (0x00562918) */
+void func_00562918(s32 arg0, s32 arg1, s32 arg2)
+{
+    func_00562CB0(arg0, arg1, arg2);
+}
+
+extern s32 data_006FDEB0;
+extern s32 data_006FDEB4;
+
+/* Synthesized from m2c (0x00562A20) */
+s32 func_00562A20(s32 *arg0)
+{
+    s32 var_v0;
+
+    if (data_006FDEB0 != 0)
+    {
+        var_v0 = 2;
+        *arg0 = data_006FDEB4;
+    }
+    else
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x00562B48) */
+s32 func_00562B48(s32 *arg0)
+{
+    s32 var_v0;
+
+    if (data_006FDEB8 != 0)
+    {
+        var_v0 = 2;
+        *arg0 = data_006FDEBC;
+    }
+    else
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
 }

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_00643674.h"
 #include "game/unk_006C3E60.h"
 
 // Functions of 0x004A4000..0x004A7FFF whose class and translation unit are not known yet.
@@ -627,4 +628,45 @@ void func_004A6550(void)
         ((UnkObj4A6550_temp_s0 *)temp_s0)->mField7C = 1;
     }
     func_00159008(data_006C3E58, &data_006C6510);
+}
+
+void func_004A4218();
+void func_004A4A48();
+extern s32 data_006C59F0;
+extern char data_0082F3EC;
+extern f32 data_00645100;
+extern f32 data_00645110;
+void func_0014EAD0(s32, s32, s32, s32, void *, f32, f32);
+void func_00151568(s32, s32, s32, f32);
+void func_00151740(s32);
+void func_00151C98(s32, s32, s32, void *, f32);
+void func_001582D8(s32, f32);
+void func_00159588(s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x004A4B20) */
+void func_004A4B20(void)
+{
+    func_00151C98(0x10400, 0, 0, func_004A4A48, 5e+01f);
+    func_00151568(1, 1, 1, 0.5f);
+    func_00151740(0x20000);
+    func_00159588(1, func_00104B28(0xA5D), 0, 0);
+    func_0014EAD0(0, 0, 4, 0, func_004A4218, 3e+01f, 3e+01f);
+    func_0014EF40(func_00104B28(0xA37), 1, 0, 0, NULL);
+    func_00159E30(0, 0, 0, 0, 0);
+    func_0014F508(&data_0082F3EC, func_0014E360());
+    func_0014EEA8();
+    func_0014EF40(func_00104B28(0xA38), 2, 0, 0, NULL);
+    func_00159E30(0, 0, 0, 0, 0);
+    func_0014F508(&data_0082F3EC + 4, func_0014E360());
+    func_0014EEA8();
+    func_0014EF40(func_00104B28(0xA39), 3, 0, 0, NULL);
+    func_00159E30(0, 0, 0, 0, 0);
+    func_0014F508(&data_0082F3EC + 8, func_0014E360());
+    func_0014EEA8();
+    func_0014EF40(func_00104B28(0xA3A), 4, 0, 0, func_004A49F0);
+    func_00159E30(0, 0, 0, 0, 0);
+    func_0014F508(&data_006C59F0, func_0014E360());
+    func_0014EEA8();
+    func_001582D8(data_00643674, ((data_00645100 + (data_00645108 * 5.0f) + (data_00645108 * 0.1f) + (data_00645108 * 6.0f)) - data_00645100) * data_00645110);
+    return;
 }

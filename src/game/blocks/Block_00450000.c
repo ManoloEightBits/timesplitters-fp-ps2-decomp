@@ -144,3 +144,44 @@ void func_004539B0(void)
     func_002D3698(0, 0, data_0066EBAC, data_0066EBB0, 0, 0, ((UnkObj4539B0_temp_t1 *)((data_006B6228 * 0x68) + *data_00671420))->mField4C * 0x10, ((UnkObj4539B0_temp_t1 *)((data_006B6228 * 0x68) + *data_00671420))->mField52 * 0x10, 0x7F7F7F7F);
     func_001FB698(0, 0, data_0066EBAC, data_0066EBB0, 0x2828647F);
 }
+
+extern char data_00627F18;
+extern s32 data_006B4DA8;
+extern s32 data_00687670;
+void func_00135380(const char *, s32, s32);
+s32 func_00135BE8(void *, s32, s32);
+s32 miscTextureGetNum(s32);
+s32 func_00160BA0(s32);
+void func_002CE0A0(s32, s32, s32 *);
+void func_005D9A18(void *, const char *, s32);
+
+/* Synthesized from m2c (0x004524A0) */
+typedef struct UnkObj4524A0_elem
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj4524A0_elem;
+
+void func_004524A0(void)
+{
+    char sp[0x80];
+    s32 temp_v0;
+    s32 var_a0;
+
+    func_00135380("pak/loadbar.pak", 0, 1);
+    var_a0 = 0x18E;
+    if (data_00687670 != 0x6B)
+    {
+        var_a0 = ((UnkObj4524A0_elem *)(u8 *)(((data_006B4DA8 * 0x44) + &data_00627F18)))->mField18;
+    }
+    func_005D9A18(sp, "assets/ts/textures/ps2/%s.raw", func_00160BA0(var_a0));
+    temp_v0 = func_00135BE8(sp, 0, 0);
+    if (temp_v0 != 0)
+    {
+        func_002CE0A0(temp_v0, 0, &data_006B6228);
+    }
+    else
+    {
+        data_006B6228 = miscTextureGetNum(0x331);
+    }
+}

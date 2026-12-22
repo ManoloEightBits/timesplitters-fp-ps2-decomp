@@ -470,3 +470,106 @@ void func_0049A518(void)
         }
     } while (var_s1 < 0x1D);
 }
+
+extern s32 data_00643670;
+extern char data_00643678;
+s32 func_0014D3F8(s32);
+s32 func_001589D8(s32);
+s32 func_0049EB38(void);
+s32 func_004CBD40();
+s32 func_004CBD70();
+void func_004CCE68(s32);
+
+/* Synthesized from m2c (0x00499FB8) */
+typedef struct UnkObj499FB8
+{
+    char pad00[0xC0];
+    s32 mFieldC0; /* 0xC0 */
+    char padC4[0xC4];
+    s32 mField188; /* 0x188 */
+    char pad18C[0x30];
+    s32 mField1BC; /* 0x1BC */
+} UnkObj499FB8;
+typedef struct UnkObj499FB8_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj499FB8_elem;
+
+void func_00499FB8(UnkObj499FB8 *arg0)
+{
+    s32 temp_s1;
+
+    temp_s1 = arg0 == func_001589D8(((UnkObj499FB8_elem *)(u8 *)(((data_00643670 * 0x1E8) + &data_00643678)))->mField0C);
+    if (arg0->mField188 == 2)
+    {
+        if (func_004CBD40() == 0)
+        {
+            goto block_3;
+        }
+        goto block_5;
+    }
+block_3:
+    if ((arg0->mField188 == 3) && (func_004CBD70() != 0))
+    {
+block_5:
+        if (temp_s1 != 0)
+        {
+            func_004CCE68(arg0);
+        }
+        else
+        {
+            goto block_14;
+        }
+    }
+    else
+    {
+block_14:
+        func_004CA018(8);
+    }
+    if ((arg0->mFieldC0 & 0x100000) && (func_0014D3F8(((u8 *)arg0) + 0xE0) == 0) && (func_0049EB38() != 0) && !(data_006C3E60->mField238 & 0x2000))
+    {
+        ((void (*)())arg0->mField1BC)(arg0);
+    }
+    func_00158560(arg0);
+}
+
+void func_004853F8();
+void func_0049AD30();
+s32 func_0049CC00();
+s32 func_0049CCB0();
+
+/* Synthesized from m2c (0x0049ADB0) */
+void func_0049ADB0(s32 arg0)
+{
+    func_004853F8();
+    data_006C3E60->mField25C = (s32) (data_006C3E60->mField25C & ~0x100);
+    if ((func_00150C60(arg0, 1) == 0) && (func_0049AD78() == 0))
+    {
+        if (func_0049CC00() == 0)
+        {
+            if (func_0049CCB0() != 0)
+            {
+                goto block_4;
+            }
+        }
+        else
+        {
+            goto block_5;
+        }
+    }
+    else
+    {
+block_4:
+block_5:
+        if (!(data_006C3E60->mField238 & 0x20))
+        {
+            func_004CCDF8(0x1A);
+            data_006C3E60->mField238 = (s32) (data_006C3E60->mField238 | 0x20);
+        }
+    }
+    func_0049AD30();
+    func_00159190(arg0);
+    func_004858F0();
+    return;
+}

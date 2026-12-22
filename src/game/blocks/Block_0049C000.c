@@ -620,3 +620,22 @@ void func_0049E048(UnkObj49E048 *arg0, s32 arg1)
         func_0049DF78(arg0, 0, 0);
     }
 }
+
+void func_00154CB8();
+
+/* Synthesized from m2c (0x0049E5D0) */
+void func_0049E5D0(void)
+{
+    if ((func_0049E4F0() == 0) && !(data_006C3E60->mField238 & 2))
+    {
+        if (data_006C3E60->mField11854 == 1)
+        {
+            func_0049DE00();
+        }
+        else
+        {
+            func_0049DE40();
+        }
+        func_00154CB8();
+    }
+}

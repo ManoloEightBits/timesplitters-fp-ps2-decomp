@@ -499,7 +499,8 @@ void func_00151448(UnkObj151448 *arg0)
     arg0->mField17C = 0;
 }
 
-void *func_00150F88(s32);
+struct UnkObj150F88;
+s32 func_00150F88(struct UnkObj150F88 *arg0);
 s32 func_00151020();
 
 /* Synthesized from m2c (0x00150F20) */
@@ -700,4 +701,75 @@ void func_001513D0(UnkObj1513D0 *arg0)
     }
     func_00151448(arg0);
     arg0->mField00 = 0;
+}
+
+/* Synthesized from m2c (0x00150F88) */
+typedef struct UnkObj150F88
+{
+    char pad00[0xB8];
+    s32 mFieldB8; /* 0xB8 */
+    char padBC[0xC];
+    s32 mFieldC8; /* 0xC8 */
+} UnkObj150F88;
+
+s32 func_00150F88(UnkObj150F88 *arg0)
+{
+    if (arg0 != ((void *)0))
+    {
+        if (!(arg0->mFieldB8 & 0x200000))
+        {
+            return func_00150FE0(arg0, arg0->mFieldC8);
+        }
+        /* Duplicate return node #5. Try simplifying control flow for better match */
+        return 0;
+    }
+    return 0;
+}
+
+/* Synthesized from m2c (0x001512B8) */
+typedef struct UnkObj1512B8
+{
+    char pad00[0x194];
+    s32 mField194; /* 0x194 */
+} UnkObj1512B8;
+typedef struct UnkObj1512B8_data_00643E1C
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x54];
+    s32 mField5C; /* 0x5C */
+    s32 mField60; /* 0x60 */
+} UnkObj1512B8_data_00643E1C;
+
+s32 func_001512B8(UnkObj1512B8 *arg0)
+{
+    s32 temp_v0;
+    s32 var_t3;
+
+    if ((data_00643E1C == ((void *)0)) || (((UnkObj1512B8_data_00643E1C *)data_00643E1C)->mField04 != 0) || (data_00643674 != arg0) || (temp_v0 = func_00151068(arg0, ((UnkObj1512B8_data_00643E1C *)data_00643E1C)->mField5C, ((UnkObj1512B8_data_00643E1C *)data_00643E1C)->mField60), var_t3 = temp_v0, (temp_v0 == 0)))
+    {
+        return arg0->mField194;
+    }
+    return var_t3;
+}
+
+/* Synthesized from m2c (0x00150BF0) */
+typedef struct UnkObj150BF0
+{
+    char pad00[0xC4];
+    s32 mFieldC4; /* 0xC4 */
+} UnkObj150BF0;
+
+s32 func_00150BF0(UnkObj150BF0 *arg0, s32 arg1)
+{
+    s32 temp_s0;
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (arg0->mFieldC4 > 0)
+    {
+        temp_s0 = func_00150948(arg0);
+        var_v0 = temp_s0 != func_00150BB8(arg1, arg0);
+    }
+    return var_v0;
 }

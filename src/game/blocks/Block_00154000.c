@@ -315,3 +315,29 @@ f32 func_00157EE8(UnkObj157EE8 *arg0)
 {
     return (1e+02f - arg0->mField4C) * 0.5f;
 }
+
+extern f32 data_00615DD8;
+extern f32 data_00645110;
+f32 func_0010B3A0(s32, f32);
+
+/* Synthesized from m2c (0x00157CF0) */
+f32 func_00157CF0(s32 arg0, s32 arg1, f32 fparg0)
+{
+    f32 var_f1;
+    f32 var_f20;
+    s32 temp_s1;
+
+    temp_s1 = func_0010AAA8();
+    var_f1 = 1.0f;
+    if (arg1 != 0)
+    {
+        var_f1 = func_0010B3A0(arg1, fparg0 * data_00645104);
+    }
+    var_f20 = data_00615DD8;
+    if (!(var_f1 < 1.0f))
+    {
+        var_f20 *= var_f1;
+    }
+    func_0010AAA8(temp_s1);
+    return var_f20 * data_00645110;
+}

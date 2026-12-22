@@ -358,3 +358,15 @@ void func_0039F400(void)
     ((UnkObj39F400_elem *)(u8 *)(&data_006AAAC8))->mField20 = (f32) 6.0f;
     ((UnkObj39F400_elem *)(u8 *)(&data_006AAAC8))->mField18 = 0;
 }
+
+void func_0039D928();
+void func_0039E0D8();
+void func_0018B668(s32, s32, void *);
+
+/* Synthesized from m2c (0x0039CEA8) */
+void func_0039CEA8(void)
+{
+    func_0018B668(0x10000000, 3, func_0039D928);
+    func_0018B668(0x10000000, 0, func_0039E0D8);
+    func_0018B668(0x10000000, 1, func_0039E2C0);
+}

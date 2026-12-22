@@ -472,3 +472,30 @@ void func_0010F390(void)
         var_t2 = (s32 *)((u8 *)var_t2 + 0x54);
     } while ((s32) var_t2 < (s32) (&data_00781B68 + 0x2A0));
 }
+
+f32 func_0010EB90(s32, s32);
+
+/* Synthesized from m2c (0x0010ED70) */
+f32 func_0010ED70(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 var_f0;
+
+    temp_f20 = func_0010ECC0(arg0, arg2, arg3);
+    temp_f20_2 = temp_f20 + func_0010EB90(arg0, arg1);
+    var_f0 = 0.0f;
+    if (data_00617670 == 0)
+    {
+        var_f0 = 1.0f;
+        if (!(var_f0 < temp_f20_2))
+        {
+            var_f0 = -1.0f;
+            if (!(temp_f20_2 < var_f0))
+            {
+                var_f0 = temp_f20_2;
+            }
+        }
+    }
+    return var_f0;
+}

@@ -281,3 +281,19 @@ void func_00477260(UnkObj477260 *arg0, s32 arg1, s32 arg2)
     char sp[0x10];
     func_00476CE8(arg2, 1, sp, arg0->mFieldF0);
 }
+
+void func_00506F90(s32);
+
+/* Synthesized from m2c (0x004742C8) */
+void func_004742C8(s32 arg0)
+{
+    func_00151C98(0x20000, 0, 0, func_00474288, 9e+01f);
+    func_00151568(1, 1, 1, 1.0f);
+    func_0014DF50(0, 7e+01f);
+    func_00506F90(arg0);
+    func_0014E008();
+    func_00159588(0, func_00104B28(0x19C7), 0, 0);
+    func_00159588(1, func_00104B28(0x19C8), 0, 0);
+    func_00158030(data_00643674);
+    return;
+}

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x00140000..0x00143FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -9,7 +10,7 @@
 s32 func_00134378(s32);               // 0x00134378
 void func_00134E18(s32, s32);         // 0x00134E18
 s32 func_00141FF8();                  // 0x00141FF8
-void func_001437E0(s32);              // 0x001437E0
+s32 func_001437E0(s32);              // 0x001437E0
 void func_001858C8();                 // 0x001858C8
 s32 func_00274200();                  // 0x00274200
 void func_005D5378();                 // 0x005D5378
@@ -166,9 +167,9 @@ s32 func_00142F68()
     return data_0063B778 + 0x130;
 }
 
-void func_00143848()
+s32 func_00143848()
 {
-    func_001437E0(data_00687670);
+    return func_001437E0(data_00687670);
 }
 
 void func_00143878()
@@ -607,4 +608,122 @@ typedef struct UnkObj142FD8_elem
 void func_00142FD8(s32 arg0)
 {
     ((UnkObj142FD8_elem *)(u8 *)(func_00142F40()))->mField0C = arg0;
+}
+
+extern s32 data_00628D88;
+s32 func_0010E7E8(s32);
+void func_0010E970(s32);
+void func_001C0840(void *, void *, s32);
+
+/* Synthesized from m2c (0x00141638) */
+typedef struct UnkObj141638_temp_s1
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj141638_temp_s1;
+typedef struct UnkObj141638_elem
+{
+    char pad00[0x2A0];
+    s32 mField2A0; /* 0x2A0 */
+} UnkObj141638_elem;
+
+void func_00141638(void)
+{
+    void *temp_s1;
+
+    temp_s1 = *data_00653B00;
+    func_001BF710(1);
+    func_001C0840(players->view, &data_00628D88, 0);
+    ((UnkObj141638_elem *)(u8 *)(players->view))->mField2A0 = 1;
+    ((UnkObj141638_temp_s1 *)temp_s1)->mField28 = (s32) (((UnkObj141638_temp_s1 *)temp_s1)->mField28 & ~1);
+    data_0062202C = 0;
+    if ((func_0010E7E8(0) & 0x4000) || (func_0010E7E8(0) & 0x1000))
+    {
+        data_007BA728 = 1 - data_007BA728;
+    }
+    if (func_0010E7E8(0) & 0x40)
+    {
+        func_00141580();
+    }
+    func_0010E970(0);
+    return;
+}
+
+/* Synthesized from m2c (0x00143A48) */
+typedef struct UnkObj143A48_temp_v0
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj143A48_temp_v0;
+
+void *func_00143A48(void)
+{
+    void *temp_v0;
+    void *var_v0;
+
+    temp_v0 = func_00143848();
+    if (temp_v0 != ((void *)0))
+    {
+        var_v0 = (((UnkObj143A48_temp_v0 *)temp_v0)->mField10 * 0x34) + &data_006A2EC0;
+    }
+    else
+    {
+        var_v0 = ((void *)0);
+    }
+    return var_v0;
+}
+
+extern char data_006A3C90;
+
+/* Synthesized from m2c (0x00143A98) */
+typedef struct UnkObj143A98_temp_v0
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj143A98_temp_v0;
+
+void *func_00143A98(void)
+{
+    void *temp_v0;
+    void *var_v0;
+
+    temp_v0 = func_00143848();
+    if (temp_v0 != ((void *)0))
+    {
+        var_v0 = (((UnkObj143A98_temp_v0 *)temp_v0)->mField14 * 0x3C) + &data_006A3C90;
+    }
+    else
+    {
+        var_v0 = ((void *)0);
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x00143948) */
+typedef struct UnkObj143948_temp_v0
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj143948_temp_v0;
+typedef struct UnkObj143948_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj143948_elem;
+
+s32 func_00143948(void)
+{
+    s32 var_v0;
+    void *temp_v0;
+
+    temp_v0 = func_00143848();
+    if (temp_v0 != ((void *)0))
+    {
+        var_v0 = ((UnkObj143948_elem *)(u8 *)(((((UnkObj143948_temp_v0 *)temp_v0)->mField10 * 0x34) + &data_006A2EC0)))->mField04;
+    }
+    else
+    {
+        var_v0 = -1;
+    }
+    return var_v0;
 }

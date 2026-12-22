@@ -176,3 +176,22 @@ void func_001B3958(UnkObj1B3958 *arg0)
     func_001AF1C8(arg0);
     return;
 }
+
+/* Synthesized from m2c (0x001B3C58) */
+typedef struct UnkObj1B3C58
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj1B3C58;
+
+void func_001B3C58(UnkObj1B3C58 *arg0)
+{
+    arg0->mField20 = 0;
+    if (data_00628E9D == 0xA)
+    {
+        func_001AF0C8(arg0);
+        return;
+    }
+    func_001AF1C8();
+    return;
+}
