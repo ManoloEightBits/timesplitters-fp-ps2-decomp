@@ -265,6 +265,15 @@ five by itself, the rest is for `draft_lab.py try`.
 - **A last call, once more**: `func_00307BF8`, `func_0042FBA0` and `func_0025FCA8` needed only the explicit `return;`.
 - The order of the declarations changes nothing: 915 close drafts with every local moved gave no match.
 - Prototypes: `void f();` is not the same as `void f(s32);`; the block's prototype must have the real parameters.
+- **Conversions the compiler writes out.** `func_005D01F8` is its library's `fptoui` (the compiler emits that name for `(u32) f`)
+  and `func_005D01B8` is `fptodp` (a float passed to a function like printf). `if (x >= 0) f = (f32) x; else f = 2.0f * (f32)
+  ((x & 1) | (x >> 1));` is `(f32) (u32) x`: 1,515 places in the drafts.
+- **`char sp[0x40]; f32 sp4;` with both addresses passed** is an array, or the addresses of two float parameters
+  (`func_0010D118`: `f(&x, &y, ...)`). An inline function called several times leaves a pair for each call (`func_0010D158`).
+- **`0` where the callee takes a float** is `0.0f` (`func_0014E8F0`).
+- **Offset inside an element**: `*(T *)(&table + i * SIZE + 4)` puts the 4 in the address; `((S *)&table)[i].field` leaves it in the
+  load (`func_00159008`).
+- **A value loaded first and never used** is the result (`func_001086F0` returns the counter from before).
 - **"Too few arguments" in a block**: the caller takes the missing arguments itself and passes them on; they never leave their
   registers, so m2c shows neither. Give the caller those parameters (`passed_parameters`; not done for floats).
 - **"Void value not ignored" in a block**: the callee ends in a call and returns its result (`returned_result`), or the block

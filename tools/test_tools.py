@@ -32,6 +32,7 @@ import draft_to_c  # noqa: E402
 import lang_diff  # noqa: E402
 import pnach  # noqa: E402
 import struct_fields  # noqa: E402
+import draft_lab  # noqa: E402
 import synth_struct_batch  # noqa: E402
 import ts2_match  # noqa: E402
 import use_types  # noqa: E402
@@ -622,6 +623,51 @@ class TestBlockRepairs(unittest.TestCase):
         out = synth_struct_batch.returned_result(text, 'x.c:10: void value not ignored as it ought to be')
         self.assertIn('s32 func_00100000(void)\n{\n    return func_00100020();\n}', out)
         self.assertIn('s32 func_00100020(void);', out)
+
+
+class TestSameData(unittest.TestCase):
+    class Game:
+        def __init__(self, data):
+            self.data = data
+
+        def read(self, address, size):
+            return self.data[address:address + size]
+
+    def test_float_whose_bytes_look_like_text(self):
+        ours = struct.pack('<ff', 48.1, 127.0)
+        same = lambda game, is_float: rebuild.same_data(ours, {}, [], 0, self.Game(game), 0, 1, 0, is_float)
+        self.assertTrue(same(struct.pack('<ff', 48.1, 0.1), True))
+        self.assertFalse(same(struct.pack('<ff', 48.1, 0.1), False))
+        self.assertFalse(same(struct.pack('<ff', 48.2, 127.0), True))
+
+    def test_register_followed_to_its_load(self):
+        addiu, lwc1, lw = 0x25EF0034, 0xC5EC0000, 0x8DEC0000  # all through $t7
+        self.assertTrue(rebuild.loads_float([addiu, 0, lwc1], 0))
+        self.assertFalse(rebuild.loads_float([addiu, 0, lw, lwc1], 0))
+        self.assertFalse(rebuild.loads_float([addiu, 0x3C0F0000, lwc1], 0))
+
+
+class TestCompilerHelpers(unittest.TestCase):
+    def test_unsigned_to_float(self):
+        text = ('    if ((s32) temp_v0 >= 0)\n    {\n        var_f1 = (f32) temp_v0;\n    }\n    else\n    {\n'
+                '        var_f1 = 2.0f * (f32) ((temp_v0 & 1) | (temp_v0 >> 1));\n    }\n')
+        self.assertEqual(synth_struct_batch.compiler_helpers(text), '    var_f1 = (f32) (u32) temp_v0;\n')
+
+    def test_another_value_in_the_second_branch_is_left_alone(self):
+        text = ('    if (a >= 0)\n    {\n        v = (f32) a;\n    }\n    else\n    {\n'
+                '        v = 2.0f * (f32) ((b & 1) | ((u32) c >> 1));\n    }\n')
+        self.assertEqual(synth_struct_batch.compiler_helpers(text), text)
+
+    def test_float_to_unsigned_and_to_double(self):
+        text = 's32 func_005D01F8(f32);\nvoid f(f32 a)\n{\n    g(func_005D01F8(a), func_005D01B8(a));\n}\n'
+        self.assertEqual(synth_struct_batch.compiler_helpers(text), 'void f(f32 a)\n{\n    g((u32) (a), (double) (a));\n}\n')
+
+
+class TestCallees(unittest.TestCase):
+    def test_counts_drafts_and_skips_known(self):
+        cands = [(0x100000, 32, '', 'func_00100020(); func_00100020(); func_00100040();'), (0x100010, 16, '', 'func_00100020();'),
+                 (0x100020, 64, '', 'func_00100020();')]
+        self.assertEqual(draft_lab.callees(cands, {'func_00100040'}), [('func_00100020', 2, 64)])
 
 
 class TestAppendFunctions(unittest.TestCase):

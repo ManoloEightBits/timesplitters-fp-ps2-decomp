@@ -108,9 +108,28 @@ def sext16(value):
     return value - 0x10000 if value & 0x8000 else value
 
 
-def same_data(ro_bytes, ro_relocs, symbols, ours, game, theirs, text_index, base):
+def loads_float(words, offset):
+    """Whether the address completed at `offset` is read by `lwc1`: there, or by the first load or store through the
+    register that `addiu` leaves it in."""
+    word = words[offset // 4]
+    if word >> 26 != 0x09:
+        return word >> 26 == 0x31
+    reg = word >> 16 & 31
+    for w in words[offset // 4 + 1:]:
+        op = w >> 26
+        if op >= 0x1A and w >> 21 & 31 == reg:
+            return op == 0x31 and w & 0xFFFF == 0
+        if op in (0x09, 0x0F) and w >> 16 & 31 == reg:
+            return False  # the register holds something else from here on
+    return False
+
+
+def same_data(ro_bytes, ro_relocs, symbols, ours, game, theirs, text_index, base, is_float=False):
     """Whether the object's .rodata at `ours` is the game's data at `theirs`: a jump table of the function (each
-    entry an R_MIPS_32 to its own section, equal to the game's target), a string, or an 8- or 4-byte constant."""
+    entry an R_MIPS_32 to its own section, equal to the game's target), a string, or an 8- or 4-byte constant.
+    `is_float`: `lwc1` reads it (loads_float()), so it is a 4-byte constant even if its bytes look like text (48.1f is "ff@B")."""
+    if is_float:
+        return 0 <= ours <= len(ro_bytes) - 4 and game.read(theirs, 4) == ro_bytes[ours:ours + 4]
     if ours in ro_relocs:
         first = ours
         while ours in ro_relocs:
@@ -165,6 +184,7 @@ def resolve_local_data(source, dest, addresses, game):
             if not sites or any(kind not in (R_MIPS_HI16, R_MIPS_LO16) for _, _, kind, _ in sites):
                 continue
             ours = lambda offset: struct.unpack_from('<I', data, target['offset'] + offset)[0]
+            words_of = [ours(o) for o in range(0, target['size'] & ~3, 4)]
             words = {offset: game.read(base + offset, 4) for _, offset, _, _ in sites}
             if None in words.values():
                 continue
@@ -177,7 +197,7 @@ def resolve_local_data(source, dest, addresses, game):
                     continue
                 fits = {t for t in ((h << 16) + sext16(theirs[offset] & 0xFFFF) for h in highs)
                         if same_data(ro_bytes, ro_relocs, symbols, start + sext16(ours(offset) & 0xFFFF), game, t,
-                                     rel_sec['info'], base)}
+                                     rel_sec['info'], base, is_float=loads_float(words_of, offset))}
                 ok = ok and len(fits) == 1
                 targets |= fits
             ok = ok and all(any((t + 0x8000) >> 16 & 0xFFFF == theirs[o] & 0xFFFF for t in targets)

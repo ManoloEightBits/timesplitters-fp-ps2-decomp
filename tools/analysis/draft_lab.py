@@ -3,11 +3,12 @@
 
   draft_lab.py rank [--min-size 240] [--max-size 1000] [--top 40]   the drafts closest to the game by instruction names
   draft_lab.py errors                                                why the converted drafts do not compile, by kind
+  draft_lab.py callees [--top 40]                                    functions not written yet that most drafts call
   draft_lab.py body ADDRESS ...                                      the converted C of some functions
   draft_lab.py try FILE.py [--apply]                                 test forms written by hand
 
 FILE.py (kept outside the repository) defines FORMS = {address: function}; the function takes the converted body and
-returns or yields bodies to try, or (body, [extra declarations]). The first that matches is reported; with --apply it is
+returns or yields bodies to try, or (body, [declarations]); these replace the draft's for the same names. The first that matches is reported; with --apply it is
 added to its block, if the whole block still matches. For the others it prints the closest form and where it differs.
 Paths from tsfp_paths.py; the game is read at run time and nothing of it is stored.
 """
@@ -103,6 +104,14 @@ def text_of(word):
     return re.sub(' +', ' ', rabbitizer.Instruction(word, category=rabbitizer.InstrCategory.R5900).disassemble())
 
 
+def callees(cands, known):
+    """(name, drafts that call it, size of its own draft) of the functions no block defines yet, most called first."""
+    count, sizes = Counter(), {f'func_{c[0]:08X}': c[1] for c in cands}
+    for addr, _size, _sdef, body, *_ in cands:
+        count.update(set(re.findall(r'\b(func_[0-9A-F]{8})\(', body)) - known - {f'func_{addr:08X}'})
+    return [(name, n, sizes.get(name)) for name, n in count.most_common()]
+
+
 def try_forms(path, apply):
     forms = runpy.run_path(path)['FORMS']
     for cand in W['cands']:
@@ -112,6 +121,8 @@ def try_forms(path, apply):
         best = None
         for i, form in enumerate(forms[addr](body.rstrip())):
             form, extra = form if isinstance(form, tuple) else (form, [])
+            own = set(re.findall(rf'\b({ssb.SYM_NAME})\b', '\n'.join(extra)))
+            decls = [d for d in cand[4] if not own & set(re.findall(rf'\b({ssb.SYM_NAME})\b', d))]
             ok, sym, found = probe(cand, form, decls + extra)
             if ok:
                 block = verify.block_start(addr)
@@ -146,6 +157,7 @@ def main():
     p.add_argument('--max-size', type=int, default=1000)
     p.add_argument('--top', type=int, default=40)
     sub.add_parser('errors')
+    sub.add_parser('callees').add_argument('--top', type=int, default=40)
     sub.add_parser('body').add_argument('address', nargs='+', type=lambda x: int(x, 16))
     p = sub.add_parser('try')
     p.add_argument('file')
@@ -158,6 +170,9 @@ def main():
         for addr, size, _sdef, body, *_ in W['cands']:
             if addr in args.address:
                 print(f'/* {addr:08X}, {size} bytes */\n{body}')
+    elif args.cmd == 'callees':
+        for name, n, size in callees(W['cands'], set(ssb.load_known()))[:args.top]:
+            print(f"{name} {ssb._REAL.get(name, '')} called by {n} drafts, {size or 'no'} bytes in the drafts")
     elif args.cmd == 'try':
         try_forms(args.file, args.apply)
     else:

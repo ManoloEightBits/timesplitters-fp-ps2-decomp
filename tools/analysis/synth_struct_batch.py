@@ -56,6 +56,23 @@ def load_addresses():
     return out
 
 
+_AS_FLOAT = re.compile(
+    r'(?m)^( *)if \((?:\(s32\) )?(?P<x>\w+) >= 0\)\n *\{\n *(?P<v>\w+) = \(f32\) (?P=x);\n *\}\n *else\n *\{\n'
+    r' *(?P=v) = 2\.0f \* \(f32\) \(\((?P<y>\w+) & 1\) \| \((?:\(u32\) )?(?P=x) >> 1\)\);\n *\}$')
+
+
+def compiler_helpers(text):
+    """The conversions the compiler writes out itself, back as casts: `f32` to `u32` is a call to its library's `fptoui`
+    (func_005D01F8), `f32` to `double` (an argument of a function like printf) a call to `fptodp` (func_005D01B8), and
+    `u32` to `f32` tests the sign and halves the number."""
+    text = _AS_FLOAT.sub(r'\1\g<v> = (f32) (u32) \g<x>;', text)
+    text = re.sub(r'(?m)^\w+ func_005D01F8\(.*\);.*\n', '', text)
+    text = re.sub(r'(?<=[(,])( ?)func_005D01B8\(', r'\1(double) (', text)
+    if '\nu32 func_005D01F8(' in '\n' + text:
+        return text
+    return re.sub(r'\bfunc_005D01F8\(', '(u32) (', text)
+
+
 @functools.lru_cache(maxsize=1)
 def function_starts():
     game = verify.GameImage(SLUS)
@@ -489,7 +506,7 @@ def load_candidates(args, conv=None):
         dp = DRAFTS / f'{addr:08X}.c'
         if not dp.exists():
             continue
-        sdef, body, decls, datasyms = infer_arg0_struct(addr, address_names(dp.read_text()), conv=conv)
+        sdef, body, decls, datasyms = infer_arg0_struct(addr, compiler_helpers(address_names(dp.read_text())), conv=conv)
         if sdef is not None:
             sdef, body, decls = with_header_types(sdef, body, decls)
             # A callee the block already declares keeps that declaration: another return type would be an error.
