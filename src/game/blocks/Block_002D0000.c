@@ -240,3 +240,41 @@ s32 func_002D0960(s32 arg0)
     return temp_s1;
 }
 #endif
+
+/* A packet of the DMA chain (docs/BINARY.md). */
+typedef struct UnkObj2D0018_packet
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    void *mField04; /* 0x04: a pointer, like data_0076E90C, so that the store to that one comes after */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj2D0018_packet;
+
+extern void *data_0076E90C;
+void *func_002CF978(s32);
+void func_002CE698(s32, s32);
+void func_002D01A0(void *, u32, s32, s32, s32, s32, s32, s32);
+u32 func_002D0D60(s32);
+
+s32 func_002D0018(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6)
+{
+    s32 sp0;
+    s32 sp4;
+    void *temp_v0;
+
+    sp0 = arg6;
+    sp4 = data_006726B0;
+    temp_v0 = func_002CF978(0x30);
+    data_006726B0 = -1;
+    ((UnkObj2D0018_packet *)data_0076E90C)->mField03 = 0x30;
+    ((UnkObj2D0018_packet *)data_0076E90C)->mField00 = 3;
+    ((UnkObj2D0018_packet *)data_0076E90C)->mField04 = temp_v0;
+    ((UnkObj2D0018_packet *)data_0076E90C)->mField08 = 0x6C038008;
+    ((UnkObj2D0018_packet *)data_0076E90C)->mField0C = 0x8002;
+    data_0076E90C += 0x10;
+    func_002CE698(arg0, 0);
+    func_002D01A0(temp_v0, func_002D0D60(arg0) >> 5, arg1, arg2, arg3, arg4, arg5, sp0);
+    return sp4;
+}

@@ -243,6 +243,23 @@ section here once it is confirmed (or refuted) on the chosen build.
 - With `-ffast-math`, GCC may invert float comparisons; statement and comparison form, early return against nested `if`,
   and `this` left in `$a0` (the callee is a method) are the usual first suspects.
 
+## Packets of the DMA chain (2026-12-22)
+
+How a packet is written through `data_0076E90C` (`docs/BINARY.md`) is open. What was tried, by `packet_forms.py` and by
+searches over five or six small functions at once (about 230,000 forms):
+
+- The type decides where the store to the pointer falls. With a `union`, GCC 3.2 keeps it after every field
+  (`func_002DDCF8` matches only so). With a plain struct whose address field is a pointer like the global, only the
+  address comes before it (`func_002CFC20`, `func_002D0018`). `func_002DE498` matches with its pointer stored before `+0x0C`.
+- No form matched more than one of `func_002DDCF8`, `func_002CFC20`, `func_002CF618`, `func_002DE498` and
+  `func_002DDDB8`. Tried: the 24 orders, the increment at each place, a local copy, `(p++)->field`, words through a cast,
+  inline functions with the pointer, its address or a returned pointer, `volatile` fields.
+- In the game the pointer is stored just before `+0x0C` in all but the first. In `func_00123FA8` the address and the codes
+  are loaded before the first store, as the arguments of an inline function would be. Its two packets (the matrix
+  `currentview->modelviewmtx`, then a cnt tag) are repeated in many functions: solving that one should unlock the most.
+- `-fno-strict-aliasing` is not the game's flag: with it `func_002DDCF8` matches, but 230 of the game's matching functions
+  stop doing so and none is gained.
+
 ## What m2c hides in medium functions
 
 Found on 2026-12-22 on functions of 250 to 700 bytes whose drafts had the right instructions; the converter tries the first

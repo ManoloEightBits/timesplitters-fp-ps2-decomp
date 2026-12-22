@@ -184,3 +184,37 @@ void func_002DE750(void)
     func_002DE700();
     return;
 }
+
+/* A packet of the DMA chain (docs/BINARY.md). Only as a union do its stores stay before the one to data_0076E90C. */
+typedef union UnkObj2DDCF8_packet
+{
+    struct
+    {
+        s16 mField00; /* 0x00 */
+        char pad02[0x1];
+        s8 mField03; /* 0x03 */
+        s32 mField04; /* 0x04 */
+        s32 mField08; /* 0x08 */
+        s32 mField0C; /* 0x0C */
+    } t;
+    s32 w[4];
+} UnkObj2DDCF8_packet;
+
+extern s32 data_00672710;
+void func_002DDBC0(s32, s32, s32, s32, s32);
+void func_005E2D00(s32);
+
+void func_002DDCF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    UnkObj2DDCF8_packet *temp_t2;
+
+    func_005E2D00(0);
+    func_002DDBC0(arg0, arg1, arg2, arg3, arg4);
+    ((UnkObj2DDCF8_packet *)data_0076E90C)->t.mField03 = 0x30;
+    temp_t2 = (UnkObj2DDCF8_packet *)data_0076E90C;
+    temp_t2->t.mField00 = 6;
+    temp_t2->t.mField04 = (s32)&data_00672710;
+    temp_t2->t.mField08 = 0x11000000;
+    temp_t2->t.mField0C = 0;
+    data_0076E90C = (s32)(temp_t2 + 1);
+}

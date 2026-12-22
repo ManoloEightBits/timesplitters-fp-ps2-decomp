@@ -122,6 +122,14 @@ Declared once, in `include/game/`; a block includes the header and never declare
 `+0xD28` (`heatPtr`) belongs to `player_s`: it was in `chrdata_s` by mistake, because `func_002E7048` reads it through
 `currentplayer`. The two structs differ at `+0x08` (a pointer in the player, the id in `chrdata_s`).
 
+### The DMA chain (`data_0076E90C`)
+
+Points to where the next packet of a DMA chain goes (145 drafts of the sweep use it). A packet is one quadword: a DMAtag as the hardware
+reads it (`+0x00` count of quadwords, `+0x03` kind of tag, `+0x04` address) and two VIF codes (`+0x08`, `+0x0C`). The
+kind 0x30 (ref) is stored as a byte and the pointer is then read again; the others are stored with the count as one word
+(0x10000000 cnt, 0x60000000 ret, 0x70000000 end). `func_002DD9E0` and `func_002DDA10` replace the pointer and put it back.
+It has no header yet: no single type gives the game's code everywhere (`docs/MATCHING.md`, "Packets of the DMA chain").
+
 ### `player_s`
 
 The names come from the STABS of *TimeSplitters 2* (OPM 53 demo), where the struct has 0x410 bytes; ours has 0x1430. A
