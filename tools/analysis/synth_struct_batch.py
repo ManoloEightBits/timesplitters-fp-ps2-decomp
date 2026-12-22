@@ -35,6 +35,26 @@ _NAMED = {s: a for s, a in verify.load_symbols().items() if not re.match(r'(?:(?
 DATA_NAME = '(?:%s)' % '|'.join([r'data_[0-9A-Fa-f]{8}'] + [re.escape(s) for s, a in sorted(_NAMED.items()) if a >= DATA_START])
 SYM_NAME = '(?:%s)' % '|'.join([r'(?:func|data)_[0-9A-Fa-f]{8}'] + [re.escape(s) for s in sorted(_NAMED)])
 
+# The rewrites know a function by its address name. Game functions with a real name get it back when a block is written.
+_REAL = {f'func_{a:08X}': s for s, a in _NAMED.items() if a < 0x005701C8}
+_TO_ADDRESS = re.compile(r'\b(%s)\b' % '|'.join(sorted(map(re.escape, _REAL.values()))) if _REAL else r'(?!)')
+_BY_NAME = {s: a for a, s in _REAL.items()}
+
+
+def address_names(text):
+    return _TO_ADDRESS.sub(lambda m: _BY_NAME[m[1]], text)
+
+
+def real_names(text):
+    return re.sub(r'\bfunc_[0-9A-F]{8}\b', lambda m: _REAL.get(m[0], m[0]), text)
+
+
+def load_addresses():
+    """config/symbols.txt with the address names of the functions in _REAL too."""
+    out = verify.load_symbols()
+    out.update({a: _NAMED[s] for a, s in _REAL.items()})
+    return out
+
 
 @functools.lru_cache(maxsize=1)
 def function_starts():
@@ -426,7 +446,7 @@ def _header_types():
 
 
 def load_candidates(args, conv=None):
-    sym_to_addr = verify.load_symbols()
+    sym_to_addr = load_addresses()
     addr_to_sym = {a: s for s, a in sym_to_addr.items()}
     matched = tsfp_paths.matched_addresses(addr_to_sym)
     rows = m2c_sweep.load_results()
@@ -458,7 +478,7 @@ def load_candidates(args, conv=None):
         dp = DRAFTS / f'{addr:08X}.c'
         if not dp.exists():
             continue
-        sdef, body, decls, datasyms = infer_arg0_struct(addr, dp.read_text(), conv=conv)
+        sdef, body, decls, datasyms = infer_arg0_struct(addr, address_names(dp.read_text()), conv=conv)
         if sdef is not None:
             sdef, body, decls = with_header_types(sdef, body, decls)
             # A callee the block already declares keeps that declaration: another return type would be an error.
@@ -490,7 +510,7 @@ def block_externs(addr):
     # Prototypes that use only basic types go in too: a call with fewer arguments than the block's prototype is an
     # error there and would pass the probe otherwise. Prototypes with the block's own struct types are left out.
     proto = re.compile(r'^(?:void|s8|u8|s16|u16|s32|u32|int|f32|f64|char|const char)\s*\*?\s*func_[0-9A-Fa-f]{8}\s*\([^{]*\)\s*;\s*(?://.*)?$')
-    text = bp.read_text(errors='replace')
+    text = address_names(bp.read_text(errors='replace'))
     kept = [l for l in text.splitlines() if (l.startswith(('extern ', '#include "game/')) or (proto.match(l) and 'Unk' not in l))
             and not re.search(rf'\bfunc_{addr:08X}\(', l)]
     types = set(re.findall(r'(?m)^extern (\w+) \**\w+(?:\[\w*\])*;', '\n'.join(kept)))
@@ -556,7 +576,7 @@ def probe_compile(c_text, addr, game, addresses, extra_ctx=''):
 
 def block_text(blk):
     bp = BLOCKS / f'Block_{blk:08X}.c'
-    return bp.read_text().rstrip('\n') + '\n\n' if bp.exists() else '#include "common/types.h"\n\n'
+    return address_names(bp.read_text()).rstrip('\n') + '\n\n' if bp.exists() else '#include "common/types.h"\n\n'
 
 
 def append_functions(cur, items):
@@ -788,7 +808,8 @@ SIMPLE_STORE = re.compile(r'^\s+\S.* = [^;{}]+;$')
 
 
 def store_orders(body, longest=5):
-    """Variants with each run of 2 to `longest` consecutive field or global stores in every other order."""
+    """Variants with each run of 2 to `longest` consecutive field or global stores in every other order; in a
+    longer run, one store moved at a time (the rounds of the search add up)."""
     lines = body.split('\n')
     is_store = [bool(SIMPLE_STORE.match(l)) and bool(re.match(r'\s+(?:\(|\*|\w+->|data_)', l)) and not re.search(r'\bfunc_\w+\(', l)
                 for l in lines]
@@ -801,6 +822,12 @@ def store_orders(body, longest=5):
             for order in itertools.permutations(range(i, j)):
                 if list(order) != list(range(i, j)):
                     yield '\n'.join(lines[:i] + [lines[k] for k in order] + lines[j:])
+        elif longest < j - i <= 16:
+            for k in range(i, j):
+                rest = lines[i:k] + lines[k + 1:j]
+                for at in range(len(rest) + 1):
+                    if at not in (k - i, k - i - 1):  # moving down by one is the next store moving up
+                        yield '\n'.join(lines[:i] + rest[:at] + [lines[k]] + rest[at:] + lines[j:])
         i = max(j, i + 1)
 
 
@@ -1230,6 +1257,52 @@ def guided_variants(body, decls, probe, ctx=''):
             yield 'forward', v, dd
 
 
+KNOWN = {}  # function -> (return type, parameter types) as defined in the blocks
+
+
+def load_known():
+    """The signatures of the functions the blocks define; pointers to per-function types become `void *`."""
+    if not KNOWN:
+        for f in BLOCKS.glob('*.c'):
+            for ret, name, params in re.findall(r'(?m)^([\w ]+?[ *]+)(func_[0-9A-F]{8})\(([^;{)]*)\)\n\{', address_names(f.read_text())):
+                types = []
+                for q in _arguments(params) if params.strip() not in ('', 'void') else []:
+                    typ = re.sub(r'\w+$', '', q.strip()).strip()
+                    types.append('void *' if '*' in typ else typ)
+                KNOWN[name] = ('void *' if '*' in ret else ret.strip(), types)
+        KNOWN.setdefault('', ('', []))
+    return KNOWN
+
+
+def known_signatures(body, decls):
+    """Calls and prototypes as the definition of each callee says, where m2c passes more: what was left in an argument
+    register looks to it like one more argument. Integer and float arguments are counted apart."""
+    known, decls = load_known(), list(decls)
+    for i, d in enumerate(decls):
+        m = re.match(r'(?:extern )?([\w ]+?[ *]+)(func_[0-9A-F]{8})\((.*)\);', d)
+        if not m or m[2] not in known:
+            continue
+        have = [] if m[3].strip() in ('', 'void') else [x.strip() for x in _arguments(m[3])]
+        ret, want = known[m[2]]
+        floats = [k for k, x in enumerate(have) if x == 'f32']
+        others = [k for k, x in enumerate(have) if x != 'f32']
+        if len(have) <= len(want) or len(floats) < want.count('f32') or len(others) < len(want) - want.count('f32'):
+            continue
+        keep = [floats.pop(0) if x == 'f32' else others.pop(0) for x in want]
+        out, at = body, 0
+        while (call := re.compile(rf'\b{m[2]}\(').search(out, at)):
+            end = _balanced_end(out, call.end() - 1)
+            args = _arguments(out[call.end():end - 1]) if end > 0 else []
+            if len(args) != len(have):
+                break
+            out = out[:call.end()] + ', '.join(args[k].strip() for k in keep) + out[end - 1:]
+            at = call.end()
+        else:
+            body = out
+            decls[i] = f"{m[1]}{m[2]}({', '.join(want) or 'void'});"
+    return body, decls
+
+
 def typed_loads(body):
     """`x = *(s32 *)(EXPR);` with the type `x` is declared with: m2c drops the width of a load through a sum."""
     types = dict((m[2], m[1]) for m in re.finditer(r'(?m)^    (s8|u8|s16|u16|f32) (\w+);', body))
@@ -1250,6 +1323,14 @@ def element_steps(body):
     return body
 
 
+def byte_pointers(body):
+    """Pointers m2c declares as `s32 *` although they walk over structs, as `u8 *`: their steps are in bytes."""
+    for name in re.findall(r'(?m)^    (?:s32|void \*) ?\*(\w+);', body):
+        if re.search(rf'\(\(UnkObj\w+ \*\){name}\)->', body) and not re.search(rf'(?<![\w)\]] )\*{name}\b(?!;)', body):
+            body = re.sub(rf'(?m)^    (?:s32|void \*) ?\*{name};', f'    u8 *{name};', body)
+    return body
+
+
 def shared_addresses(body):
     """Reads through a variable that holds the address of a global in one branch and only its upper half (`(T *)0x740000`)
     in another, where the compiler shares the end of both: they read the global."""
@@ -1263,6 +1344,16 @@ def shared_addresses(body):
         if not re.search(rf'\b{name}\b', out):
             body = out
     return body
+
+
+def buffer_size(body, probe):
+    """The local array m2c shows as `char sp[0x40]` with the size that makes the stack frame as large as the game's."""
+    frame = [next((0x10000 - (w & 0xFFFF) for w in probe[k][:12] if w >> 16 == 0x27BD), None) for k in ('ours', 'theirs')]
+    m = re.search(r'(?m)^(    char sp\w*\[)(0x[0-9A-F]+)(\];)', body)
+    if not m or None in frame or frame[0] == frame[1]:
+        return body
+    size = int(m[2], 16) + frame[1] - frame[0]
+    return f'{body[:m.start()]}{m[1]}0x{size:X}{m[3]}{body[m.end():]}' if size > 0 else body
 
 
 def while_loops(body):
@@ -1359,7 +1450,15 @@ def search_worker(k):
                 best, body, decls = r, v, dd
                 break
     words = len(best['diffs']) if best else 999
-    for kind, make in (('width', lambda b: [typed_loads(b)]), ('step', lambda b: [element_steps(b)]),
+    v, dd = known_signatures(body, decls)
+    if v != body:
+        r = probe(v, dd)
+        if r is None:
+            return 'known', v, dd
+        if r and len(r['diffs']) <= words:
+            best, body, decls, words = r, v, dd, len(r['diffs'])
+    for kind, make in (('width', lambda b: [typed_loads(b)]), ('u8', lambda b: [byte_pointers(b)]), ('step', lambda b: [element_steps(b)]),
+                       ('buffer', lambda b: [buffer_size(b, best)] if best else []),
                        ('shared', lambda b: [shared_addresses(b)]), ('flag', lambda b: [flag_updates(b)]),
                        ('goto', copied_jumps), ('while', lambda b: [while_loops(b)])):
         for v in make(body):
@@ -1407,7 +1506,7 @@ def emit_matches(args):
     ok_cands = [c for c in cands if c[2] is not None]
     verify.check_target(SLUS)
     game = verify.GameImage(SLUS)
-    addresses = verify.load_symbols()
+    addresses = load_addresses()
     matches = []
     blocks = {}  # block -> its text with the matches accepted so far
     accepted_decls = {}  # block -> declarations of the matches already accepted into it, which later probes see
@@ -1460,7 +1559,7 @@ def emit_matches(args):
                         new_syms[sm.group(1)] = int(sm.group(2), 16)
         verify.add_symbols(new_syms)
         for blk in by_block:
-            (BLOCKS / f'Block_{blk:08X}.c').write_text(blocks[blk].rstrip('\n') + '\n')  # the text that was confirmed
+            (BLOCKS / f'Block_{blk:08X}.c').write_text(real_names(blocks[blk]).rstrip('\n') + '\n')  # the text that was confirmed
         print(f'Applied {len(matches)} functions to {len(by_block)} block files + symbols.txt')
 
 
@@ -1507,7 +1606,7 @@ def cmd_near(args):
     from collections import defaultdict
     verify.enter_sandbox()
     NEAR.update(cands=[c for c in load_candidates(args, conv=dtc.Converter()) if c[2] is not None],
-                max_diffs=args.max_diffs, game=verify.GameImage(SLUS), addresses=verify.load_symbols())
+                max_diffs=args.max_diffs, game=verify.GameImage(SLUS), addresses=load_addresses())
     groups = defaultdict(list)
     with multiprocessing.get_context('fork').Pool(verify.default_jobs()) as pool:
         for r in pool.imap(near_worker, range(len(NEAR['cands'])), chunksize=4):

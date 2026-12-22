@@ -33,6 +33,7 @@ import lang_diff  # noqa: E402
 import pnach  # noqa: E402
 import struct_fields  # noqa: E402
 import synth_struct_batch  # noqa: E402
+import ts2_match  # noqa: E402
 import use_types  # noqa: E402
 import ts2_symbols  # noqa: E402
 import body_variants  # noqa: E402
@@ -556,6 +557,51 @@ class TestDraftForms(unittest.TestCase):
         out = synth_struct_batch.unused_parameters(text, 'g', 'void f(void)\n{\n    g(1, 2);\n}')
         self.assertEqual(out, 'void g(s32 arg0, s32 arg1);\nvoid g(s32 arg0, s32 arg1)\n{\n}\n')
         self.assertIsNone(synth_struct_batch.unused_parameters(text, 'g', 'void f(void)\n{\n    g(1, 2.0f);\n}'))
+
+
+class TestKnownFacts(unittest.TestCase):
+    def test_buffer_takes_the_size_of_the_frame(self):
+        body = 'void f(void)\n{\n    char sp[0x40];\n}'
+        probe = {'ours': [0x27BDFF90], 'theirs': [0x27BDFF60]}
+        self.assertIn('char sp[0x70];', synth_struct_batch.buffer_size(body, probe))
+        self.assertEqual(synth_struct_batch.buffer_size(body, {'ours': [0x27BDFF90], 'theirs': [0x27BDFF90]}), body)
+
+    def test_invented_argument(self):
+        old = dict(synth_struct_batch.KNOWN)
+        synth_struct_batch.KNOWN.clear()
+        synth_struct_batch.KNOWN['func_00100000'] = ('void', ['void *', 'f32'])
+        try:
+            body, decls = synth_struct_batch.known_signatures(
+                'func_00100000(sp, temp_a1, x * 2.0f);', ['void func_00100000(void *, void *, f32);'])
+        finally:
+            synth_struct_batch.KNOWN.clear()
+            synth_struct_batch.KNOWN.update(old)
+        self.assertEqual(body, 'func_00100000(sp, x * 2.0f);')
+        self.assertEqual(decls, ['void func_00100000(void *, f32);'])
+
+    def test_one_store_moves_in_a_long_run(self):
+        body = '\n'.join(f'    data_{k:08X} = 0;' for k in range(6))
+        forms = list(synth_struct_batch.store_orders(body))
+        self.assertEqual(len(forms), len(set(forms)))
+        self.assertIn('\n'.join(f'    data_{k:08X} = 0;' for k in (1, 2, 3, 4, 5, 0)), forms)
+
+    def test_pointer_over_structs_steps_in_bytes(self):
+        body = '    s32 *p;\n\n    ((UnkObj1_p *)p)->mField00 = 0;\n    p += 0x24;\n'
+        self.assertIn('    u8 *p;', synth_struct_batch.byte_pointers(body))
+
+
+class TestAlign(unittest.TestCase):
+    def test_neighbours_carry_a_function_without_constants(self):
+        from collections import Counter
+        same = {10: (Counter({('i', 111): 1, ('i', 222): 1}), [90]), 20: (Counter(), [90, 91]),
+                30: (Counter({('i', 333): 1, ('i', 444): 1}), [92])}
+        theirs = {k: same[k] for k in (10, 20, 30)}
+        ours = {100: same[10], 200: same[20], 300: same[30], 400: (Counter(), [])}
+        weight = {('i', n): 6.0 for n in (111, 222, 333, 444)}
+        sizes = {10: 76, 20: 176, 30: 76, 100: 100, 200: 200, 300: 100, 400: 40}
+        pairs = {10: (100, 0.9, 0, ()), 30: (300, 0.9, 0, ())}
+        rows = ts2_match.align(ours, theirs, {}, sizes, pairs, [10, 20, 30], weight)
+        self.assertEqual([(t, a) for t, a, _s, _w in rows], [(10, 100), (20, 200), (30, 300)])
 
 
 class TestAppendFunctions(unittest.TestCase):

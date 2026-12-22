@@ -258,5 +258,10 @@ five by itself, the rest is for `draft_lab.py try`.
 - **Table read one element back**: `p = &table[f()]; p[-1]` keeps the `-4` in the load; `table[f() - 1]` folds it into the
   address (`func_00247DD0`).
 - **Early exit**: a flag set to 1 and tested right away is `{ g(); return; }` or an `if`/`else` (`func_0012DEC8`).
+- **`char sp[0x40]`** is a guess: the real size is 0x40 plus the difference between the two stack frames.
+- **An argument too many**: what was left in a register looks like an argument. The definition of the callee, if we have
+  it, says how many there are; integers and floats are counted apart.
+- **Runs of stores**: with more than five, move one at a time (`func_003FDEE8`: nine).
+- **A last call, once more**: `func_00307BF8`, `func_0042FBA0` and `func_0025FCA8` needed only the explicit `return;`.
 - The order of the declarations changes nothing: 915 close drafts with every local moved gave no match.
 - Prototypes: `void f();` is not the same as `void f(s32);`; the block's prototype must have the real parameters.

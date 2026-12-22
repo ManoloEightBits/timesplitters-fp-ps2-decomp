@@ -122,12 +122,20 @@ def draft_struct(address, size, arrays):
 
 
 def rename(pairs):
-    """Give globals their real names in src/ and config/symbols.txt."""
+    """Give globals and functions their real names in src/ and config/symbols.txt. `OLD=NEW:SOURCE` puts the citation
+    `// name: SOURCE` above the definition of a function."""
+    cites = {}
+    for i, (a, b) in enumerate(pairs):
+        b, _, cite = b.partition(':')
+        pairs[i] = (a, b)
+        cites[b] = cite.strip()
     for path in [*(REPO / 'src').rglob('*.c'), *(REPO / 'src').rglob('*.cpp'), verify.SYMBOLS]:
         old = text = path.read_text()
         for a, b in pairs:
             text = re.sub(rf'\b{a}\b', b, text)
             text = re.sub(rf'(\bUnkObj\w*_){a}\b', rf'\g<1>{b}', text)
+            if cites[b]:
+                text = re.sub(rf'(?m)^(?=(?!//)[\w ]+?[ *]+{b}\([^;{{]*\)\n\{{)', f'// name: {cites[b]}\n', text, count=1)
         if text != old:
             path.write_text(text)
 
@@ -144,7 +152,7 @@ def main():
         print(draft_struct(int(args.draft[0], 16), int(args.draft[1], 0), args.array))
         return
     if args.rename and not args.dry_run:
-        rename([r.split('=') for r in args.rename])
+        rename([r.split('=', 1) for r in args.rename])
     globs = typed_globals()
     files = [f.resolve() for f in args.files] or sorted((REPO / 'src' / 'game').rglob('*.c'))
     before = {}

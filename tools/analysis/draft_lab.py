@@ -37,7 +37,10 @@ def load(min_size=0, max_size=2000):
         args = argparse.Namespace(region='game', range=None, status=status, named=False, min_size=min_size,
                                   max_size=max_size, max_near=24)
         out += [c for c in ssb.load_candidates(args, conv=conv) if c[2] is not None]
-    return out
+    # build/matched.txt is from the last full check; what was added since is in the blocks.
+    done = {int(a, 16) for f in ssb.BLOCKS.glob('*.c')
+            for a in re.findall(r'(?m)^/\* Synthesized from m2c \(0x([0-9A-F]{8})\)', f.read_text())}
+    return [c for c in out if c[0] not in done]
 
 
 def probe(cand, body, decls):
@@ -121,7 +124,7 @@ def try_forms(path, apply):
                             new[m[1]] = int(m[2], 16)
                     verify.add_symbols(new)
                     W['addresses'].update(new)
-                    (ssb.BLOCKS / f'Block_{block:08X}.c').write_text(text.rstrip('\n') + '\n')
+                    (ssb.BLOCKS / f'Block_{block:08X}.c').write_text(ssb.real_names(text).rstrip('\n') + '\n')
                 break
             if not found:
                 print(f'{addr:08X} form {i} does not compile')
@@ -148,7 +151,7 @@ def main():
     p.add_argument('--apply', action='store_true')
     args = ap.parse_args()
     verify.enter_sandbox()
-    W.update(game=verify.GameImage(ssb.SLUS), addresses=verify.load_symbols(),
+    W.update(game=verify.GameImage(ssb.SLUS), addresses=ssb.load_addresses(),
              cands=load(args.min_size, args.max_size) if args.cmd == 'rank' else load())
     if args.cmd == 'body':
         for addr, size, _sdef, body, *_ in W['cands']:
