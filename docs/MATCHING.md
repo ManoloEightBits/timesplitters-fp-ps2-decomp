@@ -159,6 +159,10 @@ section here once it is confirmed (or refuted) on the chosen build.
 - A series of independent stores comes out with the last first; two stores come out in reverse source order.
 - `case` bodies come out in source order; `case 0:` next to `default:` changes the comparisons of a small switch; a chain
   of comparisons in source order is an `if`/`else if`, not a `switch`.
+- **The declared type of a global changes the schedule.** `func_00512260` stores `s32` fields and then reads
+  `data_006EC848`: declared `s32`, 7 of 17 words differ; declared as a pointer it matches. The likely reason is type-based
+  aliasing (an `s32` store may change an `s32` global, not a pointer). When only the order of a global's load differs,
+  try its real type, and declare a shared global once, in `include/game/`.
 - Locals get stack slots in declaration order; a `switch` that only returns constants is a function.
 - A value the game reloads and our code keeps in a register means GCC knew less (a call in between, a pointer that may
   alias).

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_006EC848.h"
 
 // Functions of 0x00514000..0x00517FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -105,7 +106,6 @@ extern s32 * data_00671420;
 s32 func_00160B68(s32);
 void func_002CFAC0(s32);
 void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void * data_006EC848;
 void func_005161D8(s32, void *);
 void func_00516238(s32, s32);
 void func_00516C78();
@@ -132,11 +132,6 @@ void func_005144A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 }
 
 /* Synthesized from m2c (0x00516328) */
-typedef struct UnkObj516328_data_006EC848
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-} UnkObj516328_data_006EC848;
 typedef struct UnkObj516328_temp_s0
 {
     char pad00[0x14];
@@ -156,7 +151,7 @@ s32 func_00516328(s32 arg0, s32 arg1)
     void *temp_s1;
 
     temp_s1 = (arg1 * 4) + arg0;
-    temp_s0 = ((UnkObj516328_data_006EC848 *)data_006EC848)->mField0C + (((UnkObj516328_temp_s1 *)temp_s1)->mFieldB4 * 0x4C);
+    temp_s0 = data_006EC848->mField0C + (((UnkObj516328_temp_s1 *)temp_s1)->mFieldB4 * 0x4C);
     temp_s2 = ((UnkObj516328_temp_s0 *)temp_s0)->mField14;
     func_00516C78();
     ((UnkObj516328_temp_s0 *)temp_s0)->mField14 = (s32) (((UnkObj516328_temp_s0 *)temp_s0)->mField14 | 2);
@@ -215,11 +210,6 @@ void func_002DB640(s32, s32, s32, s32, s32, f32, f32, f32, f32);
 extern void * data_006EC86C;
 
 /* Synthesized from m2c (0x005143C0) */
-typedef struct UnkObj5143C0_data_006EC848
-{
-    char pad00[0x28];
-    s32 mField28; /* 0x28 */
-} UnkObj5143C0_data_006EC848;
 typedef struct UnkObj5143C0_temp_s0
 {
     char pad00[0x4C];
@@ -240,7 +230,7 @@ void func_005143C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0)
     temp_f12 = (f32) arg0;
     temp_f13 = (f32) arg1;
     temp_s0 = (temp_v0 * 0x68) + *data_00671420;
-    func_002DB640(0, ((UnkObj5143C0_temp_s0 *)temp_s0)->mField52 * 0x10, ((UnkObj5143C0_temp_s0 *)temp_s0)->mField4C * 0x10, 0, (((UnkObj5143C0_data_006EC848 *)(*(void **)data_006EC848))->mField28 & ~0xFF) | arg3, temp_f12 - fparg0, temp_f13 - fparg0, temp_f12 + fparg0, temp_f13 + fparg0);
+    func_002DB640(0, ((UnkObj5143C0_temp_s0 *)temp_s0)->mField52 * 0x10, ((UnkObj5143C0_temp_s0 *)temp_s0)->mField4C * 0x10, 0, (data_006EC848->mField00->mField28 & ~0xFF) | arg3, temp_f12 - fparg0, temp_f13 - fparg0, temp_f12 + fparg0, temp_f13 + fparg0);
 }
 
 /* Synthesized from m2c (0x00514928) */
@@ -250,11 +240,6 @@ typedef struct UnkObj514928
     f32 mField38; /* 0x38 */
     f32 mField3C; /* 0x3C */
 } UnkObj514928;
-typedef struct UnkObj514928_data_006EC848
-{
-    char pad00[0x30];
-    s32 mField30; /* 0x30 */
-} UnkObj514928_data_006EC848;
 typedef struct UnkObj514928_var_v0
 {
     f32 mField00; /* 0x00 */
@@ -271,7 +256,7 @@ void *func_00514928(UnkObj514928 *arg0)
 
     temp_f1 = arg0->mField38;
     var_v0 = data_006EC86C;
-    if (!(((UnkObj514928_var_v0 *)var_v0)->mField00 <= temp_f1) || !(temp_f1 <= ((UnkObj514928_var_v0 *)var_v0)->mField08) || (temp_f2 = arg0->mField3C, !((((UnkObj514928_var_v0 *)var_v0)->mField04 - (f32) ((UnkObj514928_data_006EC848 *)(*(void **)data_006EC848))->mField30) <= temp_f2)) || !(temp_f2 <= ((UnkObj514928_var_v0 *)var_v0)->mField0C))
+    if (!(((UnkObj514928_var_v0 *)var_v0)->mField00 <= temp_f1) || !(temp_f1 <= ((UnkObj514928_var_v0 *)var_v0)->mField08) || (temp_f2 = arg0->mField3C, !((((UnkObj514928_var_v0 *)var_v0)->mField04 - (f32) data_006EC848->mField00->mField30) <= temp_f2)) || !(temp_f2 <= ((UnkObj514928_var_v0 *)var_v0)->mField0C))
     {
         var_v0 = ((void *)0);
     }
@@ -284,11 +269,6 @@ typedef struct UnkObj5154E8
     char pad00[0x20];
     s32 mField20; /* 0x20 */
 } UnkObj5154E8;
-typedef struct UnkObj5154E8_data_006EC848
-{
-    char pad00[0x48];
-    s32 mField48; /* 0x48 */
-} UnkObj5154E8_data_006EC848;
 
 s32 func_005154E8(UnkObj5154E8 *arg0)
 {
@@ -297,7 +277,7 @@ s32 func_005154E8(UnkObj5154E8 *arg0)
     var_v0 = 0;
     if (arg0->mField20 >= 0x7D1)
     {
-        var_v0 = ((UnkObj5154E8_data_006EC848 *)(*(void **)data_006EC848))->mField48 != 0;
+        var_v0 = data_006EC848->mField00->mField48 != 0;
     }
     return var_v0;
 }
