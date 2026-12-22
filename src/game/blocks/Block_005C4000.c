@@ -78,3 +78,71 @@ s8 *func_005C7F50(void)
     }
     return &data_00704D10;
 }
+
+s32 func_005C6460();
+
+/* Synthesized from m2c (0x005C6760) */
+s32 func_005C6760(s32 arg0, s32 arg1)
+{
+    return func_005C6460(arg0, arg1, 0);
+}
+
+extern s32 data_00704CF4;
+extern s32 data_00863918;
+s32 func_005C7DE8();
+
+/* Synthesized from m2c (0x005C7A70) */
+s32 func_005C7A70(s32 arg0, s32 arg1, s32 arg2)
+{
+    data_00704CF4 = 0;
+    return func_005C7DE8(arg0, arg1, arg2, 5, &data_00863918);
+}
+
+/* Synthesized from m2c (0x005C7AA0) */
+s32 func_005C7AA0(s32 arg0, s32 arg1)
+{
+    data_00704CF4 = 1;
+    return func_005C7DE8(arg0, 0, 0, 1, arg1);
+}
+
+/* Synthesized from m2c (0x005C7AD8) */
+s32 func_005C7AD8(s32 arg0)
+{
+    return func_005C7DE8(arg0, 0, 0, 9, &data_00863918);
+}
+
+/* Synthesized from m2c (0x005C7B08) */
+s32 func_005C7B08(s32 arg0)
+{
+    return func_005C7DE8(arg0, 0, 0, 4, &data_00863918);
+}
+
+/* Synthesized from m2c (0x005C7B38) */
+s32 func_005C7B38(void)
+{
+    data_00704CF4 = 0;
+    return func_005C7DE8(0, 0, 0, 3, &data_00863918);
+}
+
+extern s32 data_00703150;
+
+/* Synthesized from m2c (0x005C7CF8) */
+s32 func_005C7CF8(void)
+{
+    data_00704CF4 = 0;
+    if (data_00703150 > 0)
+    {
+        func_00575010("sceCdStPause call\n");
+    }
+    return func_005C7DE8(0, 0, 0, 7, &data_00863918);
+}
+
+/* Synthesized from m2c (0x005C7DA0) */
+s32 func_005C7DA0(void)
+{
+    if (data_00703150 > 0)
+    {
+        func_00575010("sceCdStStat call\n");
+    }
+    return func_005C7DE8(0, 0, 0, 6, &data_00863918);
+}

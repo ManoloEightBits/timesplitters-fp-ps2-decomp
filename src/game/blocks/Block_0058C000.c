@@ -128,3 +128,26 @@ void func_0058D2E8(UnkObj58D2E8 *arg0)
     func_0058ADB8(arg0, 1);
     arg0->mField15C = func_0058ADB8(arg0, 0xE);
 }
+
+/* Synthesized from m2c (0x0058D378) */
+s32 func_0058D378(s32 arg0)
+{
+    func_0058ADB8(arg0, 1);
+    func_0058ADB8(arg0, 8);
+    func_0058ADB8(arg0, 1);
+    func_0058ADB8(arg0, 7);
+    func_0058ADB8(arg0, 1);
+    func_0058ADB8(arg0, 0x14);
+    func_0058ADB8(arg0, 1);
+    func_0058ADB8(arg0, 0x16);
+    func_0058ADB8(arg0, 1);
+    return func_0058ADB8(arg0, 0x16);
+}
+
+s32 func_0058ED00();
+
+/* Synthesized from m2c (0x0058ECD8) */
+s32 func_0058ECD8(s32 arg0, s32 arg1, s32 arg2)
+{
+    return func_0058ED00(arg0, arg1, arg2, 0x800, 0x2000, 0x20);
+}

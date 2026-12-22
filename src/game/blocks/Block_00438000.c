@@ -100,3 +100,26 @@ void func_0043BF80(void)
     func_004BF8D8(data_006B3CD4, 0, 0, 1);
     return;
 }
+
+extern s32 data_0074E4D8;
+extern f32 data_0064510C;
+void func_0010AAA8(s32);
+f32 func_0010B208(void *);
+
+/* Synthesized from m2c (0x0043AA18) */
+typedef struct UnkObj43AA18
+{
+    char pad00[0x1C];
+    void *mField1C; /* 0x1C */
+} UnkObj43AA18;
+typedef struct UnkObj43AA18_elem
+{
+    char pad00[0x48];
+    s32 mField48; /* 0x48 */
+} UnkObj43AA18_elem;
+
+f32 func_0043AA18(UnkObj43AA18 *arg0)
+{
+    func_0010AAA8(((UnkObj43AA18_elem *)(u8 *)(arg0->mField1C))->mField48);
+    return func_0010B208(&data_0074E4D8) * data_0064510C;
+}

@@ -495,3 +495,11 @@ void func_00580BD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     func_005806D8(arg0 + 0x20, arg3);
     func_005806D8(arg0 + 0x30, arg4);
 }
+
+s32 func_0057FFA0(s32);
+
+/* Synthesized from m2c (0x00580100) */
+s32 func_00580100(void)
+{
+    return func_0057FFA0(0);
+}

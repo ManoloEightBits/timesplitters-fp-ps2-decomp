@@ -136,3 +136,17 @@ void func_005D5AE0(s32 arg0)
 {
     func_005D6C20(arg0, func_005D5700);
 }
+
+extern char data_0076DBB0;
+
+/* Synthesized from m2c (0x005D6EF0) */
+s32 func_005D6EF0(s32 arg0)
+{
+    return *(arg0 + &data_0076DBB0) & 0x17;
+}
+
+/* Synthesized from m2c (0x005D6F08) */
+s32 func_005D6F08(s32 arg0)
+{
+    return *(arg0 + &data_0076DBB0) & 0x97;
+}

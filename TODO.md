@@ -21,19 +21,20 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    that do not match as m2c wrote them (`--status regs`, `--status diff`), over those that need no struct, and over
    1,121 functions the sweep had merged with the one before (a function can end in a branch back to its epilogue or in
    a tail call; `inspect_tu.parse_func_boundaries` now finds the next one when it opens a stack frame).
-   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 6,181 match,
+   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 6,305 match,
    SHA identical. Next:
    - **Done 2026-12-22, the two steps the owner chose:** everything under `NON_MATCHING` matches (11 functions, with
      `gameConvertRankToString` and `func_003889E8`; the forms are in `docs/MATCHING.md`), and the game was swept again
-     with `-g` (`results.tsv` is current for the game, not for the libraries: `m2c_sweep.py run --region libraries --redo`).
+     with `-g` (the libraries too, the same day).
      The converter then took most of the new ones; it had been skipping, without a word, drafts that needed a `return;`
      and no struct, functions already in `config/symbols.txt` because something calls them, and callees declared with
      another return type in the block.
    - More causes from `near --status regs` and `near --status diff --max-diffs 6`.
    - Doubtful spots of the compiler map: `func_0059AA70` matches only with the older compiler, alone among Fesl's
      functions; the C library's string functions (`0x005D7BE0`, `0x005D9DB8`) look like the older one too.
-   - What the converter still skips: `scan --status diff` lists the reasons (tables in `.rodata`, struct bases that are
-     expressions, calls to named library functions).
+   - What the converter still skips: `scan --status diff` lists the reasons (631 drafts: struct bases that are
+     expressions or later parameters, negative offsets, calls to C++ methods). About 180 drafts are within 6 words, almost
+     every one with a cause of its own.
    - By hand, with types: `func_002EF3E8` (11 of 34 words differ), `func_00148FA8` (27 of 44), `func_002EA060`,
      `func_002E7A88`, `func_002E7640`.
    - `MessengerRosterResult`'s constructor is still `func_005F9890` (C1) and `func_005FC348` (C2) in C, with its real name

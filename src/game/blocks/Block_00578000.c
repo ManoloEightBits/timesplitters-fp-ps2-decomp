@@ -84,3 +84,65 @@ s32 func_0057BA08(void)
     }
     return 0;
 }
+
+s32 func_00578798();
+
+/* Synthesized from m2c (0x00578948) */
+s32 func_00578948(s32 arg0)
+{
+    return func_00578798(arg0, 6);
+}
+
+/* Synthesized from m2c (0x00578B20) */
+s32 func_00578B20(s32 arg0)
+{
+    return func_00578798(arg0, 8);
+}
+
+/* Synthesized from m2c (0x00578EF0) */
+s32 func_00578EF0(s32 arg0)
+{
+    return func_00578798(arg0, 0x10);
+}
+
+/* Synthesized from m2c (0x005798A8) */
+s32 func_005798A8(s32 arg0)
+{
+    return func_00578798(arg0, 0x12);
+}
+
+/* Synthesized from m2c (0x00579CF8) */
+s32 func_00579CF8(s32 arg0)
+{
+    return func_00578798(arg0, 0x15);
+}
+
+s32 func_0057ACF0();
+
+/* Synthesized from m2c (0x0057B2E0) */
+s32 func_0057B2E0(void)
+{
+    return func_0057ACF0();
+}
+
+s32 func_0057B300();
+
+/* Synthesized from m2c (0x0057B548) */
+s32 func_0057B548(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    return func_0057B300(arg0, arg1, arg2, arg3, 0);
+}
+
+s32 func_0057B568();
+
+/* Synthesized from m2c (0x0057B670) */
+s32 func_0057B670(s32 arg0, s32 arg1, s32 arg2)
+{
+    return func_0057B568(arg0, arg1, arg2, 1);
+}
+
+/* Synthesized from m2c (0x0057B690) */
+s32 func_0057B690(s32 arg0, s32 arg1)
+{
+    return func_0057B568(arg0, "all", arg1, 1);
+}

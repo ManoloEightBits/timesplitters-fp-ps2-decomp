@@ -768,3 +768,20 @@ void func_0014F4B8(s32 *arg0)
     func_00150AD8(data_00643E20, *arg0);
     return;
 }
+
+/* Synthesized from m2c (0x0014F508) */
+typedef struct UnkObj14F508_arg1
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x18];
+    void *mField48; /* 0x48 */
+} UnkObj14F508_arg1;
+
+void func_0014F508(f32 *arg0, UnkObj14F508_arg1 *arg1)
+{
+    arg1->mField48 = arg0;
+    arg1->mField2C = (s32) (arg1->mField2C | 0x80);
+    func_00150970(arg1, (s32) (*arg0 * 1e+02f));
+    return;
+}

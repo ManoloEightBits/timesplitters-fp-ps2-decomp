@@ -301,3 +301,94 @@ void func_00288A18(s32 arg0)
         data_0066C090 += 1;
     }
 }
+
+extern s32 data_0066B978;
+extern char data_0066BA08;
+
+/* Synthesized from m2c (0x00288708) */
+typedef struct UnkObj288708_temp_t3
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj288708_temp_t3;
+
+void func_00288708(s32 arg0, s32 arg1)
+{
+    void *temp_t3;
+
+    if (data_0066B978 < 0x37)
+    {
+        temp_t3 = (data_0066B978 * 8) + &data_0066BA08;
+        ((UnkObj288708_temp_t3 *)temp_t3)->mField00 = arg1;
+        ((UnkObj288708_temp_t3 *)temp_t3)->mField04 = arg0;
+        data_0066B978 += 1;
+    }
+}
+
+extern s32 data_0066B944;
+extern char data_0066BD58;
+
+/* Synthesized from m2c (0x00288898) */
+typedef struct UnkObj288898_temp_t3
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj288898_temp_t3;
+
+void func_00288898(s32 arg0, s32 arg1)
+{
+    void *temp_t3;
+
+    if (data_0066B944 < 0x14)
+    {
+        temp_t3 = (data_0066B944 * 8) + &data_0066BD58;
+        ((UnkObj288898_temp_t3 *)temp_t3)->mField00 = arg1;
+        ((UnkObj288898_temp_t3 *)temp_t3)->mField04 = arg0;
+        data_0066B944 += 1;
+    }
+}
+
+extern s32 data_0066B93C;
+extern char data_0066BBF0;
+
+/* Synthesized from m2c (0x002888E8) */
+typedef struct UnkObj2888E8_temp_t3
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj2888E8_temp_t3;
+
+void func_002888E8(s32 arg0, s32 arg1)
+{
+    void *temp_t3;
+
+    if (data_0066B93C < 0x19)
+    {
+        temp_t3 = (data_0066B93C * 8) + &data_0066BBF0;
+        ((UnkObj2888E8_temp_t3 *)temp_t3)->mField00 = arg1;
+        ((UnkObj2888E8_temp_t3 *)temp_t3)->mField04 = arg0;
+        data_0066B93C += 1;
+    }
+}
+
+extern char data_0066BCB8;
+
+/* Synthesized from m2c (0x00288938) */
+typedef struct UnkObj288938_temp_t3
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj288938_temp_t3;
+
+void func_00288938(s32 arg0, s32 arg1)
+{
+    void *temp_t3;
+
+    if (data_0066B940 < 0x14)
+    {
+        temp_t3 = (data_0066B940 * 8) + &data_0066BCB8;
+        ((UnkObj288938_temp_t3 *)temp_t3)->mField00 = arg1;
+        ((UnkObj288938_temp_t3 *)temp_t3)->mField04 = arg0;
+        data_0066B940 += 1;
+    }
+}

@@ -225,3 +225,19 @@ s32 func_005B9978(s32 arg0)
     }
     return 0;
 }
+
+s32 func_005B6B48();
+
+/* Synthesized from m2c (0x005B8338) */
+s32 func_005B8338(s32 arg0, s32 arg1)
+{
+    return func_005B6B48(arg0, arg1, 0);
+}
+
+s32 func_005C1978();
+
+/* Synthesized from m2c (0x005BAB00) */
+s32 func_005BAB00(void)
+{
+    return func_005C1978();
+}

@@ -56,3 +56,28 @@ void func_005C8340(UnkObj5C8340 *arg0)
     arg0->mField02 = func_005C8288(arg0->mField02);
     arg0->mField01 = func_005C8288(arg0->mField01);
 }
+
+extern u8 data_00704D0A;
+void GetOsdConfigParam(u32 *);
+s32 func_005C7FC0();
+
+/* Synthesized from m2c (0x005C8080) */
+u8 func_005C8080(void)
+{
+    u32 sp0;
+
+    if (func_005C7FC0() != 0)
+    {
+        return data_00704D0A;
+    }
+    GetOsdConfigParam(&sp0);
+    return (sp0 >> 1) & 3;
+}
+
+s32 func_005C8640();
+
+/* Synthesized from m2c (0x005C8668) */
+s32 func_005C8668(void)
+{
+    return func_005C8640();
+}

@@ -198,3 +198,12 @@ void func_005BDD28(UnkObj5BDD28 *arg0, f32 fparg0)
 {
     arg0->mField3C = fparg0;
 }
+
+extern s32 data_0076A6D0;
+s32 func_005BA368(void *, s32, s32);
+
+/* Synthesized from m2c (0x005BEA20) */
+s32 func_005BEA20(s32 arg0)
+{
+    return func_005BA368(&data_0076A6D0, 0x40, arg0);
+}

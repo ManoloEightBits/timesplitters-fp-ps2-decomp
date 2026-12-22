@@ -141,3 +141,18 @@ void func_0058FA08(UnkObj58FA08 *arg0)
     arg0->mField04 = 0;
     arg0->mField00 = &data_0070B8D8;
 }
+
+void func_005FEA10(s32, s32, s32);
+
+/* Synthesized from m2c (0x0058FAE8) */
+typedef struct UnkObj58FAE8
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj58FAE8;
+
+void func_0058FAE8(UnkObj58FAE8 *arg0, s32 arg1, s32 arg2)
+{
+    func_005FEA10(((u8 *)arg0) + 0x10, 0x1C, arg1);
+    arg0->mField08 = arg2;
+}
