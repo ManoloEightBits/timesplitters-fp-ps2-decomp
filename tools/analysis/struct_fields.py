@@ -48,8 +48,11 @@ def parse_all_structs(game_dir=GAME_DIR):
     structs: {name: {'size': int, 'align': int, 'fields': {offset: (type_str, field_name)}}}
     globals_map: {global_name: (struct_name, is_ptr)}
     """
+    # The shared headers (include/game/*.h: prop.h, chrdata.h, ...) hold the structs the code uses.
+    headers = sorted((game_dir.parent.parent / 'include' / 'game').glob('*.h'))
     files = (
-        sorted(game_dir.glob('*.h'))
+        headers
+        + sorted(game_dir.glob('*.h'))
         + sorted(game_dir.glob('*.c'))
         + sorted(game_dir.glob('*.cpp'))
         + sorted((game_dir / 'blocks').glob('*.c'))
@@ -89,7 +92,8 @@ def _try_layout(body, known):
     fields = {}
     depth = 0
     for raw_line in body.splitlines():
-        line = raw_line.split('//')[0].strip()
+        # Drop comments first: a '(' inside one ("/* 0x0020 (8 = player) */") is not a function.
+        line = re.sub(r'/\*.*?\*/', '', raw_line.split('//')[0]).strip()
         if not line:
             continue
         if depth > 0:
