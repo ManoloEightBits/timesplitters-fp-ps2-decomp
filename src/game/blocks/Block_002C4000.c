@@ -16,7 +16,7 @@ void func_002C67D0(s32, s32); // 0x002C67D0
 void func_002C6A08();         // 0x002C6A08
 void func_002C6A98();         // 0x002C6A98
 s32 func_004F5550();          // 0x004F5550
-void func_00572490(s32);      // 0x00572490
+void WakeupThread(s32);      // 0x00572490
 s32 func_0057C3E0();          // 0x0057C3E0
 void func_0057C430();         // 0x0057C430
 extern char data_00670640;
@@ -176,7 +176,7 @@ void func_002C6A98()
         data_006708F5 += 1;
         temp_s0 = *temp_t1;
         func_0057C430();
-        func_00572490(temp_s0);
+        WakeupThread(temp_s0);
     }
     data_006708F0 = -1;
 }

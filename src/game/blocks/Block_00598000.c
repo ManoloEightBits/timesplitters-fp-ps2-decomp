@@ -406,7 +406,7 @@ void func_0059AF78(s32 arg0)
 
 extern s32 data_0070BEA8;
 void func_005C8640(void *);
-void func_00572570(s32);
+void DeleteSema(s32);
 void func_005ABEF8(void *);
 extern s32 data_007715C8;
 s32 func_0059D1D8(s32);
@@ -430,7 +430,7 @@ void func_00598478(UnkObj598478 *arg0)
     temp_t2 = arg0->mField04;
     if (temp_t2 >= 0)
     {
-        func_00572570(temp_t2);
+        DeleteSema(temp_t2);
     }
     func_005ABEF8(arg0);
     func_005C8640(arg0);

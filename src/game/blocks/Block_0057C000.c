@@ -6,7 +6,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_00572990(s32, s32 *);      // 0x00572990
+void Deci2Call(s32, s32 *);      // 0x00572990
 void func_00573338();                // 0x00573338
 void func_0057BCB8();                // 0x0057BCB8
 void func_0057C448();                // 0x0057C448
@@ -35,7 +35,7 @@ void func_0057E658(s32 arg0)
     s32 sp0;
 
     sp0 = arg0;
-    func_00572990(2, &sp0);
+    Deci2Call(2, &sp0);
 }
 
 void func_0057E6B0(s32 arg0)
@@ -43,7 +43,7 @@ void func_0057E6B0(s32 arg0)
     s32 sp0;
 
     sp0 = arg0;
-    func_00572990(4, &sp0);
+    Deci2Call(4, &sp0);
 }
 
 void func_0057E708(s32 arg0)
@@ -51,7 +51,7 @@ void func_0057E708(s32 arg0)
     s32 sp0;
 
     sp0 = arg0;
-    func_00572990(0x21, &sp0);
+    Deci2Call(0x21, &sp0);
 }
 
 void func_0057E7D0(s32 arg0)
@@ -59,7 +59,7 @@ void func_0057E7D0(s32 arg0)
     s32 sp0;
 
     sp0 = arg0;
-    func_00572990(-8, &sp0);
+    Deci2Call(-8, &sp0);
 }
 
 void func_0057E7F8(s32 arg0)
@@ -67,7 +67,7 @@ void func_0057E7F8(s32 arg0)
     s32 sp0;
 
     sp0 = arg0;
-    func_00572990(-9, &sp0);
+    Deci2Call(-9, &sp0);
 }
 
 void func_0057E820(s32 arg0)
@@ -75,7 +75,7 @@ void func_0057E820(s32 arg0)
     s32 sp0;
 
     sp0 = arg0;
-    func_00572990(0x10, &sp0);
+    Deci2Call(0x10, &sp0);
 }
 
 extern s32 data_00700FC4;
@@ -94,18 +94,18 @@ s32 func_0057C550(s32 arg0)
     return sp0;
 }
 
-void func_00572600(u32 *);
-void func_00572610(u32 *);
+void SetOsdConfigParam(u32 *);
+void GetOsdConfigParam(u32 *);
 s32 func_0057C758()
 {
     u32 sp0;
     u32 sp4;
 
-    func_00572610(&sp0);
+    GetOsdConfigParam(&sp0);
     sp4 = (sp0 & 0xFFFF1FFF) | 0x2000;
-    func_00572600(&sp4);
-    func_00572610(&sp4);
-    func_00572600(&sp0);
+    SetOsdConfigParam(&sp4);
+    GetOsdConfigParam(&sp4);
+    SetOsdConfigParam(&sp0);
     return ((sp4 >> 0xD) & 7) == 0;
 }
 
@@ -139,7 +139,7 @@ void func_0057C9D8()
     func_0057BE40();
 }
 
-void func_005721A0(s32, s32, s32);
+void LoadExecPS2(s32, s32, s32);
 s32 func_0057C8C0();
 void func_0057C9D8();
 extern s32 data_00700CD0;
@@ -149,15 +149,15 @@ void func_0057CA50(s32 arg0, s32 arg1)
 
     temp_s0 = func_0057C8C0();
     func_0057C9D8();
-    func_005721A0(temp_s0, arg1, data_00700CD0 + 4);
+    LoadExecPS2(temp_s0, arg1, data_00700CD0 + 4);
 }
 
-void func_00572180(s32);
+void Exit(s32);
 void func_0057C9D8();
 void func_0057CA98(s32 arg0)
 {
     func_0057C9D8();
-    func_00572180(arg0);
+    Exit(arg0);
 }
 
 s32 func_0057C3E0();

@@ -186,14 +186,14 @@ void func_00571EB8(UnkObj571EB8 *arg0, s32 arg1, s32 arg2)
     arg0->mField00 = (s32) ((((arg0->mField00 & ~0xC) | 8) & ~1) | 0x100);
 }
 
-s32 func_00572880();
-void func_005728A0(s32);
+s32 GsGetIMR();
+void GsPutIMR(s32);
 s32 func_00570DA0(s32 arg0)
 {
     s32 temp_s1;
 
-    temp_s1 = func_00572880();
-    func_005728A0(arg0);
+    temp_s1 = GsGetIMR();
+    GsPutIMR(arg0);
     return temp_s1;
 }
 

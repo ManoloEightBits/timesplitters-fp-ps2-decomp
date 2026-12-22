@@ -109,13 +109,13 @@ s32 func_00575F80(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     return (func_005756B0(0x80000008, arg3, 0x40, 0, 0, 0) != 0) ? 0 : 0x800;
 }
 
-void func_005725A0(s32);
+void WaitSema(s32);
 void func_00577030();
 extern s32 data_0070093C;
 s32 func_00577088()
 {
     func_00577030();
-    func_005725A0(data_0070093C);
+    WaitSema(data_0070093C);
     return 0;
 }
 
