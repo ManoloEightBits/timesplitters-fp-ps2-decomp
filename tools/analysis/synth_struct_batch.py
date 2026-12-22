@@ -11,6 +11,7 @@ import argparse
 import functools
 import itertools
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -23,6 +24,7 @@ import rabbitizer
 import inspect_tu as itu  # noqa: E402
 import m2c_sweep  # noqa: E402
 import draft_to_c as dtc  # noqa: E402
+import branch_forms  # noqa: E402
 import loop_forms  # noqa: E402
 import struct_fields  # noqa: E402
 import use_types  # noqa: E402
@@ -1185,11 +1187,11 @@ def small_switches(body):
 
 def inlined_locals(body):
     """Variants without one local: each use reads the field or global it was loaded from again."""
-    for v in dict.fromkeys(re.findall(r'^    [\w ]+?\**(\w+);$', body, re.M)):
+    for v in dict.fromkeys(re.findall(r'^    (?!return\b)[\w ]+?\**(\w+);$', body, re.M)):
         sets = re.findall(rf'^ +{v} = ([^;]+);\n', body, re.M)
         if not sets or len(set(sets)) != 1 or len(sets[0]) > 90 or re.search(rf'func_\w+\(|\b{v}\b', sets[0]):
             continue
-        decl = rf'^    [\w ]+?\**{v};\n'
+        decl = rf'^    (?!return\b)[\w ]+?\**{v};\n'
         stored = re.search(rf'^( +)(\S+) = {v};\n', body, re.M)
         if stored and len(sets) == 1:  # `v = E; G = v; ... v` as `G = E; ... G`
             first = re.sub(decl, '', re.sub(rf'^ +{v} = [^;]+;\n', '', body, flags=re.M), flags=re.M)
@@ -1335,6 +1337,11 @@ def guided_variants(body, decls, probe, ctx=''):
     for kind, make in (('ternary', plain_ternaries), ('return', direct_returns), ('append', appended_elements)):
         for v in make(body):
             yield kind, v, decls
+    if any(a & 0xFFE0003F == 0x46800020 for a in probe['ours']):  # cvt.s.w
+        for v in float_loads(body):
+            yield 'float', v, decls
+    for v in repeated_locals(body):
+        yield 'repeat', v, decls
     for make in (absolute_addresses, literal_addresses):
         for v, dd in make(body, decls):
             yield 'address', v, dd
@@ -1447,7 +1454,6 @@ def joined_addresses(body):
         name = whole.pop()[1:]
         body = re.sub(rf'(?m)^    [\w ]+?\*+{var};\n', '', body)
         body = re.sub(rf'(?m)^ +{var} = .*;\n', '', body)
-        body = re.sub(rf'(?<![\w)\]] )\*{var}\b', name, body)
         body = re.sub(rf'\b{var}\b', f'&{name}', body)
     for typ, high in set(re.findall(r'\*\((\w+) \*\)0x([0-9A-F]{2,3})0000\b', body)):
         page = int(high, 16)
@@ -1455,6 +1461,25 @@ def joined_addresses(body):
         if len(near) == 1:
             body = body.replace(f'*({typ} *)0x{high}0000', near.pop())
     return body
+
+
+def float_loads(body):
+    """Values m2c read as integers and put in a float, read as floats: for when only our code converts (cvt.s.w)."""
+    floats = '|'.join(re.findall(r'(?m)^    f32 (\w+);', body)) or '(?!)'
+    start = rf'(?:(?:{floats}) = ' + (r'|return ' if body.startswith('f32 ') else '') + ')'
+    out = re.sub(rf'(?m)^( +{start})\*\(s32 \*\)', r'\1*(f32 *)', body)
+    if out != body:
+        yield out
+
+
+def repeated_locals(body):
+    """Variants with a local that is set once, to a sum of plain operands, written out wherever it is read."""
+    for var in re.findall(r'(?m)^    (?!return\b)[\w ]+?\**(\w+);$', body):
+        sets = re.findall(rf'(?m)^ +{var} = ([^;()]*);$', body)
+        if len(sets) != 1 or len(re.findall(rf'\b{var}\b', body)) < 4 or re.search(rf'&{var}\b', body):
+            continue
+        out = re.sub(rf'(?m)^    (?!return\b)[\w ]+?\**{var};\n|^ +{var} = [^;]*;\n', '', body)
+        yield re.sub(rf'\b{var}\b', lambda _m, v=sets[0]: f'({v})', out)
 
 
 def swapped_sums(body):
@@ -1563,27 +1588,69 @@ def search_worker(k):
     body = body.rstrip()  # the rewrites that look at the last line expect the closing brace there
     joined = joined_addresses(body)
     if joined != body:
-        found = search_from(k, joined)
+        found = search_from(k, tidy(joined))
         if found:
             return f'joined+{found[0]}', *found[1:]
+    if len(re.findall(r'(?m)^ +(?:else )?if \(', joined)) > 1 and 'goto loop_' not in joined:
+        # Every form of the jumps, and each one's switches; the search goes on from the three that come closest.
+        shapes = dict.fromkeys(tidy(c) for a in (joined, branch_forms.one_result(joined), branch_forms.joined_conditions(joined), *copied_jumps(joined))
+                               for b in (a, branch_forms.pointed_values(a)) for c in (branch_forms.folded(b), b))
+        forms = dict.fromkeys(f for a in shapes for f in (*itertools.islice(branch_forms.switches(a), 24), a) if f != body)
+        if 'goto block_' not in joined:
+            forms = [f for f in forms if f.count('switch (') > joined.count('switch (')]
+        found = closest_of(k, list(forms)[:60], 'branch')
+        if found:
+            return found
     if 'goto loop_' in body:
-        body = joined
-        ctx = block_externs(addr)
-        names = set(re.findall(rf'\b({SYM_NAME})\b', ctx)) | header_names(ctx)
-        hdr = '\n'.join(d for d in decls if not set(re.findall(rf'\b({SYM_NAME})\b', d)) & names)
-        RESULTS[:] = decls
-        scored = []
-        for n, form in enumerate(loop_forms.loop_forms(body)):
-            LAST_PROBE.clear()
-            ok, _ = probe_compile(f'{sdef}\n\n{hdr}\n\n{form}', addr, SEARCH['game'], SEARCH['addresses'])
-            if ok:
-                return 'loops', form, decls
-            scored.append((len(LAST_PROBE['diffs']) if LAST_PROBE else 999, n, form))
-        for _diffs, _n, form in sorted(scored)[:3]:
-            found = search_from(k, form)
-            if found:
-                return f'loops+{found[0]}', *found[1:]
+        body = tidy(joined)
+        found = closest_of(k, loop_forms.loop_forms(body), 'loops')
+        if found:
+            return found
     return search_from(k, body)
+
+
+@functools.lru_cache(maxsize=None)
+def float_at(addr):
+    """The float of .rodata at this address as C, or None."""
+    image = float_at.image = getattr(float_at, 'image', None) or dtc.Image(SLUS)
+    sec, off = image.section_of(addr) or (None, None)
+    if sec != '.rodata':
+        return None
+    return dtc.f32_literal(struct.unpack_from('<I', image.data, off)[0])
+
+
+def tidy(body):
+    """The addresses that joined_addresses() and pointed_values() leave: a literal if the draft reads a float, else the global."""
+    if '*&' not in body:
+        return body
+    floats = {n for n in re.findall(r'\(f32\) \*&data_([0-9A-F]{8})\b', body)}
+    for var in re.findall(r'(?m)^    f32 (\w+);', body):
+        floats |= set(re.findall(rf'(?m)^ +{var} = [^;]*?\*&data_([0-9A-F]{{8}})\b[^;]*;', body))
+    if re.match(r'f32 ', body):
+        floats |= set(re.findall(r'(?m)^ +return [^;]*?\*&data_([0-9A-F]{8})\b[^;]*;', body))
+    body = branch_forms.literals(body, lambda a: float_at(a) if f'{a:08X}' in floats else None)
+    return re.sub(r'\*&(data_[0-9A-F]{8}|current\w+)\b', r'\1', body)
+
+
+def closest_of(k, forms, name):
+    """The first of these bodies that matches, or what search_from() gives for the three that come closest."""
+    addr, _sz, sdef, _body, decls, _ds = SEARCH['cands'][k]
+    ctx = block_externs(addr)
+    names = set(re.findall(rf'\b({SYM_NAME})\b', ctx)) | header_names(ctx)
+    hdr = '\n'.join(d for d in decls if not set(re.findall(rf'\b({SYM_NAME})\b', d)) & names)
+    RESULTS[:] = decls
+    scored = []
+    for n, form in enumerate(forms):
+        LAST_PROBE.clear()
+        ok, _ = probe_compile(f'{sdef}\n\n{hdr}\n\n{form}', addr, SEARCH['game'], SEARCH['addresses'])
+        if ok:
+            return name, form, decls
+        scored.append((len(LAST_PROBE['diffs']) if LAST_PROBE else 999, n, form))
+    for _diffs, _n, form in sorted(scored)[:3]:
+        found = search_from(k, form)
+        if found:
+            return f'{name}+{found[0]}', *found[1:]
+    return None
 
 
 def search_from(k, body):

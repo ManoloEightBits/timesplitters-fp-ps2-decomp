@@ -273,6 +273,14 @@ five by itself, the rest is for `draft_lab.py try`.
   `while (1)`, returns from inside, turns stepping pointers into indexes, and counts steps in bytes.
 - **`p = (s32 *)0x670000;` in one branch, `p = &data_00671420;` in the other** (710 drafts) is that address in both, its high half set
   early (`joined_addresses`).
+- **Nested `if` on one variable with `==` and `<`** is a `switch`: GCC writes few cases as a tree of comparisons, and m2c shows the
+  tree, with `goto block_N` where cases end alike. `branch_forms.py` runs the tree for every value and writes the `switch`. A
+  comparison like `x < 2` with nothing special below it means the source has a case there that does the same as the default.
+- **Two result variables, one of them only a copy** (`var_v0 = 0;` in one branch, `var_v0 = var_s1;` in the other) are one variable
+  in the source, returned at the end (`one_result`). Writing the copy as `var_v0 = var_s1` does not help: the compiler knows
+  the value and loads the constant.
+- **Address of a float used through a pointer**: `lui`/`addiu`/`lwc1 0(reg)` is a literal (`-1.0f`); a global has its low half in the
+  load.
 - **A call through a pointer whose result is dropped** is `void (*)()`: with `s32` the address goes in another register.
 - **`(u8 *)base + i * K`** and `i * K + (u8 *)base` give the two orders of `addu` (`swapped_sums`).
 - **`char sp[0x40]; f32 sp4;` with both addresses passed** is an array, or the addresses of two float parameters

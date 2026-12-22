@@ -33,6 +33,7 @@ import lang_diff  # noqa: E402
 import pnach  # noqa: E402
 import struct_fields  # noqa: E402
 import draft_lab  # noqa: E402
+import branch_forms  # noqa: E402
 import loop_forms  # noqa: E402
 import synth_struct_batch  # noqa: E402
 import ts2_match  # noqa: E402
@@ -698,12 +699,76 @@ loop_1:
         self.assertEqual(list(loop_forms.loop_forms('void f(void)\n{\n    g();\n}')), [])
 
 
+class TestBranchForms(unittest.TestCase):
+    TREE = """s32 func_00100000(s32 arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 7;
+    if (arg0 != 1)
+    {
+        if (arg0 >= 2)
+        {
+            var_v0 = 9;
+            if (arg0 != 2)
+            {
+                var_v0 = -1;
+            }
+        }
+        else
+        {
+            var_v0 = 5;
+            if (arg0 != 0)
+            {
+                var_v0 = -1;
+            }
+        }
+    }
+    return var_v0;
+}"""
+
+    def test_tree_of_comparisons_is_a_switch(self):
+        forms = [' '.join(f.split()) for f in branch_forms.switches(self.TREE)]
+        self.assertTrue(any('case 0: return 5; case 1: return 7; case 2: return 9; default: return -1;' in f for f in forms), forms)
+
+    def test_values_between_the_cases_must_agree(self):
+        text = self.TREE.replace('arg0 != 0', 'arg0 == -4')  # 0 and -1 do one thing, -4 another
+        self.assertFalse(any('case 0:' in f and 'case -4:' not in f for f in branch_forms.switches(text)))
+
+    def test_run_follows_the_tree(self):
+        nodes = branch_forms.opened(self.TREE)[1]
+        got = [branch_forms.alive(branch_forms.run(nodes[1:2], 'arg0', v)) for v in (-1, 0, 1, 2, 3)]
+        self.assertEqual(got, [['var_v0 = -1;'], ['var_v0 = 5;'], [], ['var_v0 = 9;'], ['var_v0 = -1;']])
+
+    def test_test_on_mixed_variables(self):
+        self.assertIsNone(branch_forms.test_on('a == 1 || b == 2'))
+        self.assertEqual(branch_forms.test_on('(a >= 2) && (a == 2)')[2], {2})
+
+    def test_one_result(self):
+        text = ('s32 f(s32 a)\n{\n    s32 r;\n    s32 v;\n\n    r = 0;\n    if (a != 0)\n    {\n        v = 0;\n        if (g(a) == 2)\n        {\n'
+                '            r = 1;\n            goto block_2;\n        }\n    }\n    else\n    {\nblock_2:\n        v = r;\n    }\n    return v;\n}')
+        self.assertEqual(' '.join(branch_forms.one_result(text).split()),
+                         's32 f(s32 a) { s32 r; r = 0; if (a != 0) { if (g(a) == 2) { r = 1; } } return r; }')
+        other = text.replace('v = 0;', 'v = 5;')
+        self.assertEqual(branch_forms.one_result(other), other)
+
+    def test_folded(self):
+        text = 'void f(s32 a)\n{\n    s32 v;\n\n    v = a + 1;\n    data_00200000 = v;\n}'
+        self.assertIn('data_00200000 = a + 1;', branch_forms.folded(text))
+        twice = text.replace('= v;', '= v * v;')
+        self.assertEqual(branch_forms.folded(twice), twice)
+
+    def test_literals(self):
+        self.assertEqual(branch_forms.literals('x = *&data_00700000;', lambda a: '0.5f'), 'x = 0.5f;')
+        self.assertEqual(branch_forms.literals('x = *&data_00700000;', lambda a: None), 'x = *&data_00700000;')
+
+
 class TestJoinedAddresses(unittest.TestCase):
     def test_high_half_and_address_are_one_global(self):
         text = ('void f(s32 a)\n{\n    s32 *p;\n\n    if (a)\n    {\n        p = (s32 *)0x670000;\n    }\n    else\n    {\n'
                 '        p = &data_00671420;\n    }\n    *p = 1;\n}')
         out = synth_struct_batch.joined_addresses(text)
-        self.assertIn('    data_00671420 = 1;', out)
+        self.assertIn('    data_00671420 = 1;', synth_struct_batch.tidy(out))
         self.assertNotIn('0x670000', out)
 
     def test_two_globals_are_left_alone(self):
