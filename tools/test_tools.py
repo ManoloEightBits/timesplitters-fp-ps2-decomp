@@ -330,6 +330,11 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertIn('typedef struct UnkObj100004_temp_s0', sdef_t)
         self.assertIn('((UnkObj100004_temp_s0 *)temp_s0)->mField08 = 3;', body_t)
 
+        draft_64 = 'void func_00100008(void *arg0, s64 arg1)\n{\n    M2C_FIELD(arg0, s64 *, 8) = arg1;\n}\n'
+        sdef_64, body_64, _, _ = synth_struct_batch.infer_arg0_struct(0x00100008, draft_64)
+        self.assertIn('s64 mField08;', sdef_64)
+        self.assertIn('arg0->mField08 = arg1;', body_64)
+
         self.assertEqual(store_perms.longest_run(['    a = 1;', '    b = 2;', '    return a;']), (0, 2))
         self.assertIsNotNone(variant_sweep.rw_wrap('', 'void f(void)\n{\n    x = 1;\n}\n', {}))
 

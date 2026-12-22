@@ -55,13 +55,19 @@ def _strip_draft_header(draft_text, addr, conv):
                 return None, None, None, 'string used without &'
             body = re.sub(rf'&{g}\b', lambda _: dtc.c_string(s), body)
         elif typ == 'f32' and sec == '.rodata':
-            if re.search(rf'&{g}\b', body):
-                return None, None, None, 'float address'
             import struct
             lit = dtc.f32_literal(struct.unpack_from('<I', conv.image.data, off)[0])
             if lit is None:
-                return None, None, None, 'non-finite float'
-            body = re.sub(rf'\b{g}\b', lit, body)
+                return None, 'non-finite float', None, None
+            if re.search(rf'&{g}\b', body):
+                sym = conv.a2n.get(ga)
+                nm = sym or f'data_{ga:08X}'
+                body = re.sub(rf'\b{g}\b', nm, body)
+                decls.append(f'extern f32 {nm};')
+                if nm not in conv.n2a:
+                    datasyms[nm] = ga
+            else:
+                body = re.sub(rf'\b{g}\b', lit, body)
         elif typ == 'f64' and sec == '.rodata':
             if re.search(rf'&{g}\b', body):
                 return None, None, None, 'double address'
@@ -354,6 +360,10 @@ def emit_matches(args):
             by_block.setdefault(blk, []).append((addr, sym, code, decls))
             new_syms[sym] = addr
             new_syms.update(datasyms)
+            for d in decls:
+                for sm in re.finditer(r'\b((?:func|data)_([0-9A-Fa-f]{8}))\b', d):
+                    if sm.group(1) not in new_syms and sm.group(1) not in addresses:
+                        new_syms[sm.group(1)] = int(sm.group(2), 16)
         verify.add_symbols(new_syms)
         for blk, items in sorted(by_block.items()):
             bp = BLOCKS / f'Block_{blk:08X}.c'
@@ -361,13 +371,20 @@ def emit_matches(args):
                 cur = bp.read_text().rstrip('\n') + '\n\n'
             else:
                 cur = '#include "common/types.h"\n\n'
-            existing_decls = set(cur.splitlines())
+            existing_syms = set(re.findall(
+                r'^(?:extern\s+[^;]+?\b(\w+)|(?:\w+(?:\s+\*+|\s+))\*?(\w+)\s*\([^;\n]*)\s*(?:;|\{)',
+                cur, re.M))
+            declared_names = {a or b for a, b in existing_syms if (a or b)}
             extra_decls = []
             for _a, _s, _c, decls in items:
                 for d in decls:
-                    if d not in existing_decls:
-                        existing_decls.add(d)
-                        extra_decls.append(d)
+                    m_sym = re.search(r'\b((?:func|data)_[0-9A-Fa-f]{8})\b', d)
+                    sname = m_sym.group(1) if m_sym else None
+                    if sname and sname in declared_names:
+                        continue
+                    if sname:
+                        declared_names.add(sname)
+                    extra_decls.append(d)
             if extra_decls:
                 # Forward-declare synthesized structs in case externs reference them before the typedef.
                 for d in extra_decls:
@@ -389,7 +406,7 @@ def main():
         p.add_argument('--region', choices=sorted(m2c_sweep.REGIONS), default='game')
         p.add_argument('--range', nargs=2)
         p.add_argument('--status', default='match')
-        p.add_argument('--min-size', type=int, default=16)
+        p.add_argument('--min-size', type=int, default=8)
         p.add_argument('--max-size', type=int, default=0)
         if name == 'scan':
             p.add_argument('--show', type=int, default=0, help='print synthesized C for top N')
