@@ -119,6 +119,7 @@ Analysis (`tools/analysis/`, the venv; paths from `tsfp_paths.py`):
 | `unwrap_nonmatching.py FILE ADDR\|NAME...` | Inverse of `wrap_nonmatching.py`: removes `#ifdef NON_MATCHING` and its note comments around a matching function. |
 | `check_nonmatching_build.py [-v] [NAME...]` | Compiles every `.c`/`.cpp` under `src/` with `-DNON_MATCHING` into `build/NON_MATCHING/` in parallel and reports failures. |
 | `format_bodies.py [FILE...] [--all] [--check]` | Reformats one-line function bodies (such as those written by `diff_func.py --bodies --apply`) into Allman 4-space layout without changing compiled code. |
+| `name_evidence.py {syscalls\|strings\|callers\|linkonce} ...` | Lists naming evidence from `SLUS_211.48`: EE kernel syscall stubs (`syscalls`), string literals loaded by address-named functions (`strings`), caller counts (`callers`), and `.gnu.linkonce.t` names for matched/symbolized functions (`linkonce`). |
 | `cc_diff.py FILE.cpp... [--a B1] [--b B2] [-I DIR]... [--show SUBSTR]` | Compiles any C++ corpus with two Linux builds and lists the functions whose code differs: where to aim probes. |
 
 Probe sources live in `tools/probes/` (our own C++, written from the game's behaviour; they are the evidence for the
