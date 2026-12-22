@@ -372,6 +372,16 @@ def load_candidates(args, conv=None):
     return out
 
 
+def header_names(block_text):
+    """Globals declared by the game headers a block includes (include/game/*.h): the block must not declare them again."""
+    names = set()
+    for h in re.findall(r'^#include "(game/[^"]+)"', block_text, re.M):
+        hp = REPO / 'include' / h
+        if hp.exists():
+            names |= set(re.findall(r'^extern\s[^;]*?\b(\w+)\s*(?:\[[^\]]*\])?;', hp.read_text(), re.M))
+    return names
+
+
 def block_externs(addr):
     """The extern declarations of the block the function will be written into: the probe sees them too, because
     the same global may be declared with another type there (a conflict is a real mismatch, found here and not
@@ -383,7 +393,7 @@ def block_externs(addr):
     # error there and would pass the probe otherwise. Prototypes with the block's own struct types are left out.
     proto = re.compile(r'^(?:void|s8|u8|s16|u16|s32|u32|int|f32|f64|char|const char)\s*\*?\s*func_[0-9A-Fa-f]{8}\s*\([^{]*\)\s*;\s*(?://.*)?$')
     return '\n'.join(l for l in bp.read_text(errors='replace').splitlines()
-                     if l.startswith('extern ') or (proto.match(l) and 'Unk' not in l))
+                     if l.startswith(('extern ', '#include "game/')) or (proto.match(l) and 'Unk' not in l))
 
 
 def block_conflicts(text, addr):
@@ -470,7 +480,7 @@ def emit_matches(args):
             variants.append(('free-rev', sdef, rbody))
 
         # A global the block already declares keeps its declaration; ours would conflict with it.
-        ctx_names = set(re.findall(r'\b(data_[0-9A-Fa-f]{8}|func_[0-9A-Fa-f]{8})\b', block_externs(addr)))
+        ctx_names = set(re.findall(r'\b(data_[0-9A-Fa-f]{8}|func_[0-9A-Fa-f]{8})\b', block_externs(addr))) | header_names(block_externs(addr))
         hdr = ('\n'.join(d for d in decls if not (set(re.findall(r'\b(data_[0-9A-Fa-f]{8}|func_[0-9A-Fa-f]{8})\b', d)) & ctx_names)) + '\n\n') if decls else ''
 
         matched = False
@@ -506,7 +516,7 @@ def emit_matches(args):
             existing_syms = set(re.findall(
                 r'^(?:extern\s+[^;]+?\b(\w+)|(?:\w+(?:\s+\*+|\s+))\*?(\w+)\s*\([^;\n]*)\s*(?:;|\{)',
                 cur, re.M))
-            declared_names = {a or b for a, b in existing_syms if (a or b)}
+            declared_names = {a or b for a, b in existing_syms if (a or b)} | header_names(cur)
             extra_decls = []
             for _a, _s, _c, decls in items:
                 for d in decls:
