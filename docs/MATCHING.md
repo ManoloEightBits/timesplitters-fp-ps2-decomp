@@ -242,3 +242,21 @@ section here once it is confirmed (or refuted) on the chosen build.
   label of a loop; after a `b` (start of an `else`) a `do { } while (0)` in the `if` branch causes it.
 - With `-ffast-math`, GCC may invert float comparisons; statement and comparison form, early return against nested `if`,
   and `this` left in `$a0` (the callee is a method) are the usual first suspects.
+
+## What m2c hides in medium functions
+
+Found on 2026-12-22 on functions of 250 to 700 bytes whose drafts had the right instructions; the converter tries the first
+five by itself, the rest is for `draft_lab.py try`.
+
+- **Joined branch ends.** `goto block_N;`, or a variable set in each branch and stored after the label, is usually the same
+  statement written in every branch: write it out again. The compiler joins the copies.
+- **`p = (f32 *)0x740000;` in one branch and `p = &data_X;` in the other** is one constant used after the branches join.
+- **`FIELD |= BIT;`** shows as two locals, one set inside the `if` and one before it.
+- **`while (C)`** shows as `if (C) { do ... while (C); }`; the plain form gives other registers when the loop variable is
+  used again afterwards. Two loops that count with the same variable must share it (`func_005206C0`).
+- **A call with more arguments than the callee uses**: the callee has parameters it ignores (`func_00270F88`).
+- **Table read one element back**: `p = &table[f()]; p[-1]` keeps the `-4` in the load; `table[f() - 1]` folds it into the
+  address (`func_00247DD0`).
+- **Early exit**: a flag set to 1 and tested right away is `{ g(); return; }` or an `if`/`else` (`func_0012DEC8`).
+- The order of the declarations changes nothing: 915 close drafts with every local moved gave no match.
+- Prototypes: `void f();` is not the same as `void f(s32);`; the block's prototype must have the real parameters.

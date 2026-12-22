@@ -376,6 +376,36 @@ def _in_ranges(addr, ranges):
     return any(lo <= addr < hi for lo, hi in ranges)
 
 
+def legal_c(sdef, body, decls, ctx):
+    """What m2c left that is not C: its placeholder types, fields read through an expression (`M2C_FIELD(EXPR, T *,
+    OFF)`), bits read as another type, `void *` fields read through `*`, and arithmetic on the address of a global the
+    block declares as an array or a struct."""
+    out, pos = body, 0
+    while True:  # the inner ones first, so that no argument still holds one
+        starts = [m for m in re.finditer(r'\bM2C_FIELD\(', out)]
+        if not starts:
+            break
+        m = starts[-1]
+        end = _balanced_end(out, m.end() - 1)
+        args = _arguments(out[m.end():end - 1]) if end > 0 else []
+        if len(args) != 3:
+            break
+        base, typ, off = args
+        where = f'(u8 *)({base})' if not re.fullmatch(r'&?\w+', base) else f'(u8 *){base}'
+        off = '' if off in ('0', '0x0') else f' - {off[1:]}' if off.startswith('-') else f' + {off}'
+        out = f'{out[:m.start()]}(*({typ})({where}{off})){out[end:]}'
+    out = re.sub(r'\bM2C_BITWISE\((\w+), (\w+)\)', r'(*(\1 *)&\2)', out)
+    out, sdef = dtc.ctype(out), dtc.ctype(sdef)
+    decls = [dtc.ctype(d) for d in decls]
+    voids = set(re.findall(r'(?m)^    void \*(mField\w+);', sdef))
+    out = re.sub(r'(?<![\w)\]] )(?<![\w)\]])\*((?:arg\d|\(\(\w+ \*\)\w+\))->(mField\w+))\b',
+                 lambda m: f'*(s32 *){m[1]}' if m[2] in voids else m[0], out)
+    for name in set(re.findall(rf'&({DATA_NAME})\b', out)):
+        if re.search(rf'(?m)^extern \w+ {name}\[|^extern Unk\w+ {name};', ctx + '\n' + '\n'.join(decls)):
+            out = re.sub(rf'(?<!\(u8 \*\))&{name}\b(?!\[|\.)', f'(u8 *)&{name}', out)
+    return sdef, out, decls
+
+
 def with_header_types(sdef, body, decls):
     """A converted draft written with the globals of include/game/ that have a type (use_types.py): their headers
     come first in the declarations, as #include lines."""
@@ -433,6 +463,7 @@ def load_candidates(args, conv=None):
             sdef, body, decls = with_header_types(sdef, body, decls)
             # A callee the block already declares keeps that declaration: another return type would be an error.
             ctx = block_externs(addr)
+            sdef, body, decls = legal_c(sdef, body, decls, ctx)
             declared = set(re.findall(r'(?m)^(?!extern )\w[\w *]*\b(func_[0-9A-F]{8})\([^;{}]*\)\s*;', ctx))
             decls = [d for d in decls if not declared & set(re.findall(r'\b(func_[0-9A-F]{8})\(', d))]
         out.append((addr, sz, sdef, body, decls, datasyms))
@@ -459,8 +490,13 @@ def block_externs(addr):
     # Prototypes that use only basic types go in too: a call with fewer arguments than the block's prototype is an
     # error there and would pass the probe otherwise. Prototypes with the block's own struct types are left out.
     proto = re.compile(r'^(?:void|s8|u8|s16|u16|s32|u32|int|f32|f64|char|const char)\s*\*?\s*func_[0-9A-Fa-f]{8}\s*\([^{]*\)\s*;\s*(?://.*)?$')
-    return '\n'.join(l for l in bp.read_text(errors='replace').splitlines()
-                     if l.startswith(('extern ', '#include "game/')) or (proto.match(l) and 'Unk' not in l))
+    text = bp.read_text(errors='replace')
+    kept = [l for l in text.splitlines() if (l.startswith(('extern ', '#include "game/')) or (proto.match(l) and 'Unk' not in l))
+            and not re.search(rf'\bfunc_{addr:08X}\(', l)]
+    types = set(re.findall(r'(?m)^extern (\w+) \**\w+(?:\[\w*\])*;', '\n'.join(kept)))
+    defs = [m[0] for m in use_types.TYPEDEF.finditer(text) if m[1] in types]
+    includes = [l for l in kept if l.startswith('#include')]
+    return '\n'.join(includes + defs + [l for l in kept if not l.startswith('#include')])
 
 
 def block_conflicts(text, addr):
@@ -551,30 +587,124 @@ def append_functions(cur, items):
             if m_st:
                 cur += f'typedef struct {m_st.group(1)} {m_st.group(1)};\n'
         cur += '\n'.join(extra_decls) + '\n\n'
-    for addr, _sym, code, _decls in items:
+    for addr, sym, code, _decls in items:
+        # An earlier prototype of the function takes the real parameters. An empty list would not do: a call through it as
+        # the last statement of a caller becomes a jump. The types defined further down are named by their struct tag.
+        head = re.search(rf'(?m)^([\w ]+?\**) ?\b{sym}\(([^;{{]*?)\)\n\{{', code)
+        if head:
+            params = re.sub(r'(?<!struct )\b(UnkObj\w+)', r'struct \1', head[2])
+            tags = ''.join(f'struct {n};\n' for n in dict.fromkeys(re.findall(r'struct (\w+)', params)))
+            proto = f"{head[1]}{'' if head[1].endswith('*') else ' '}{sym}({params});"
+            old = re.compile(rf'(?m)^(?!extern "C"|[ \t])(?:extern )?[\w ]+?[ *]*\b{sym}\([^;{{]*\);')
+            if old.search(cur):
+                cur = old.sub(lambda m: tags + proto, cur, count=1)
+                first = cur.index(proto) + len(proto)
+                cur = cur[:first] + old.sub('', cur[first:])
         code = re.sub(r'\n{3,}', '\n\n', code.strip('\n'))
         cur += f'/* Synthesized from m2c (0x{addr:08X}) */\n{code}\n\n'
     return cur
 
 
-def compiles_in_block(text, addr, sym, game, addresses):
-    """True if the whole block, as --apply would write it, compiles and the function still matches there. The probe
-    alone does not see the functions the block defines, so a call that disagrees with one of them passes it."""
+def broken_in_block(text, addr, sym, game, addresses):
+    """What fails when the whole block, as --apply would write it, is compiled: a list of function names (empty if all
+    match), or the compiler's first error as text. The probe alone does not see the functions the block defines, so a
+    call that disagrees with one of them passes it; and a changed prototype can reach other functions of the block."""
     work = verify.BUILD
     src, obj, asm = (work / f'_synth_block_{os.getpid()}.{e}' for e in ('c', 'o', 's'))
     src.write_text(text)
     try:
         verify.compile_source(src.relative_to(REPO), obj.relative_to(REPO), compiler=verify.pick_compiler(addr=addr),
                               cflags=verify.cflags_for_addr(addr), cwd=REPO)
+        bad, found = [], False
         for name, _sec, words, notes in verify.object_functions(obj):
-            if name == sym:
-                return not verify.compare_function(game, addr, words, notes, addresses)[0]
-        return False
-    except verify.VerifyError:
-        return False
+            m = re.fullmatch(r'func_([0-9A-F]{8})', name)
+            at = addr if name == sym else addresses.get(name) or (int(m[1], 16) if m else None)
+            if at is None or verify.compare_function(game, at, words, notes, addresses)[0]:
+                bad.append(name)
+            found = found or name == sym
+        return bad if found else bad + [sym]
+    except verify.VerifyError as e:
+        errors = [l for l in str(e).splitlines() if re.search(r':\d+: (?!warning)', l)]
+        return errors[0] if errors else str(e)
     finally:
         for p in (src, obj, asm):
             p.unlink(missing_ok=True)
+
+
+def unused_parameters(text, callee, caller):
+    """The block with the definition and prototypes of `callee` given as many parameters as its longest call in `caller`
+    has arguments; None if one of the extra ones may be a float (another register file)."""
+    longest = []
+    for call in re.finditer(rf'\b{callee}\(', caller):
+        args = _arguments(caller[call.end():_balanced_end(caller, call.end() - 1) - 1])
+        longest = max(longest, args, key=len)
+    head = re.search(rf'(?m)^([\w ]+?[ *]+{callee}\()([^;{{]*)(\)\n\{{)', text)
+    params = [] if head[2].strip() in ('', 'void') else _arguments(head[2])
+    extra = longest[len(params):]
+    floats = set(re.findall(r'(?m)^    f32 (\w+);|\bf32 (fparg\d+)', caller))
+    if any(re.search(r'\d\.|\d[eE][+-]|f32', a) or a in {x for pair in floats for x in pair} for a in extra):
+        return None
+    if any('f32' in p for p in params):
+        return None
+    names = ', '.join(params + [f's32 arg{len(params) + i}' for i in range(len(extra))])
+    text = text[:head.start()] + head[1] + names + head[3] + text[head.end():]
+    protos = re.sub(r'(?<!struct )\b(UnkObj\w+)', r'struct \1', names)
+    tags = ''.join(f'struct {n};\n' for n in dict.fromkeys(re.findall(r'struct (\w+)', protos)))
+    return re.sub(rf'(?m)^(?![ \t])((?:extern )?[\w ]+?[ *]+{callee}\()[^;{{]*\);', lambda m: f'{tags}{m[1]}{protos});', text)
+
+
+def fit_in_block(text, addr, sym, game, addresses):
+    """The text of the block if every function in it matches, or after the two repairs that need no guess; else None.
+
+    - A caller written when this function had no known result: its last call changes form with the return type, and an
+      explicit `return;` more or less puts it back.
+    - A call with more arguments than the function the block defines takes: either the extra ones were already in their
+      registers, or the caller sets them and the function has parameters it does not use."""
+    for _ in range(4):
+        bad = broken_in_block(text, addr, sym, game, addresses)
+        if not bad:
+            return text
+        if isinstance(bad, str):
+            m = re.search(r"too many arguments to function `(\w+)'", bad)
+            head = m and re.search(rf'(?m)^[\w ]+?[ *]+{m[1]}\(([^;{{]*)\)\n\{{', text)
+            own = re.search(rf'(?m)^[\w ]+?[ *]+{sym}\([^;{{]*\)\n\{{.*?^\}}', text, re.S)
+            if not head or not own:
+                return None
+            count = 0 if head[1].strip() in ('', 'void') else len(_arguments(head[1]))
+            body, at = own[0], 0
+            while (call := re.compile(rf'\b{m[1]}\(').search(body, at)):
+                end = _balanced_end(body, call.end() - 1)
+                args = _arguments(body[call.end():end - 1])
+                body = body[:call.end()] + ', '.join(args[:count]) + body[end - 1:]
+                at = call.end()
+            if body == own[0]:
+                return None
+            trial = text.replace(own[0], body)
+            if sym in broken_in_block(trial, addr, sym, game, addresses):  # the extra ones are set: unused parameters
+                trial = unused_parameters(text, m[1], own[0])
+                if not trial:
+                    return None
+            text = trial
+            continue
+        if sym in bad:
+            return None
+        for name in bad:
+            own = re.search(rf'(?m)^[\w ]+?[ *]+{name}\([^;{{]*\)\n\{{.*?^\}}', text, re.S)
+            if not own:
+                return None
+            options = list(explicit_returns(own[0]))[:3]
+            if own[0].endswith('    return;\n}'):
+                options.append(own[0][:-len('    return;\n}')] + '}')
+            for option in options:
+                option = option.rstrip('\n')
+                trial = text.replace(own[0], option)
+                left = broken_in_block(trial, addr, sym, game, addresses)
+                if isinstance(left, list) and name not in left:
+                    text = trial
+                    break
+            else:
+                return None
+    return None
 
 
 def reverse_simple_stores(body):
@@ -1100,6 +1230,104 @@ def guided_variants(body, decls, probe, ctx=''):
             yield 'forward', v, dd
 
 
+def typed_loads(body):
+    """`x = *(s32 *)(EXPR);` with the type `x` is declared with: m2c drops the width of a load through a sum."""
+    types = dict((m[2], m[1]) for m in re.finditer(r'(?m)^    (s8|u8|s16|u16|f32) (\w+);', body))
+    return re.sub(r'(?m)^( +)(\w+) = \*\(s32 \*\)',
+                  lambda m: f'{m[1]}{m[2]} = *({types[m[2]]} *)' if m[2] in types else m[0], body)
+
+
+def element_steps(body):
+    """`p += 4;` on a pointer to words as `p += 1;`: m2c counts the step in bytes."""
+    sizes = {'s8 *': 1, 'u8 *': 1, 's16 *': 2, 'u16 *': 2, 's32 *': 4, 'u32 *': 4, 'f32 *': 4, 'void **': 4, 's64 *': 8}
+    for typ, name in re.findall(r'(?m)^    (\w+ \*+)(\w+);', body):
+        size = sizes.get(typ, 0)
+        if size > 1:
+            def step(m):
+                n = int(m[2], 0)
+                return f'{name} {m[1]}= {n // size};' if n % size == 0 else m[0]
+            body = re.sub(rf'\b{name} ([+-])= (0x[0-9A-F]+|\d+);', step, body)
+    return body
+
+
+def shared_addresses(body):
+    """Reads through a variable that holds the address of a global in one branch and only its upper half (`(T *)0x740000`)
+    in another, where the compiler shares the end of both: they read the global."""
+    for name in dict.fromkeys(re.findall(r'(?m)^ +(\w+) = \(\w+ \*\)0x[0-9A-F]+0000;', body)):
+        whole = set(re.findall(rf'(?m)^ +{name} = &(\w+);', body))
+        if len(whole) != 1:
+            continue
+        out = re.sub(rf'(?m)^ +{name} = (?:\(\w+ \*\)0x[0-9A-F]+0000|&\w+);\n', '', body)
+        out = re.sub(rf'(?m)^    \w+ \*{name};\n', '', out)
+        out = re.sub(rf'(?<![\w)\]])\*{name}\b', whole.pop(), out)
+        if not re.search(rf'\b{name}\b', out):
+            body = out
+    return body
+
+
+def while_loops(body):
+    """`if (C) { do { ... } while (C); }` as `while (C) { ... }`."""
+    pat = re.compile(r'(?m)^( +)if \((.*)\)\n\1\{\n\1    do\n\1    \{\n((?:\1     .*\n|\n)*)\1    \} while \((.*)\);\n\1\}\n')
+    def loop(m):
+        if m[2] != m[4]:
+            return m[0]
+        inner = re.sub(r'(?m)^    ', '', m[3])
+        return f'{m[1]}while ({m[2]})\n{m[1]}{{\n{inner}{m[1]}}}\n'
+    while (out := pat.sub(loop, body)) != body:
+        body = out
+    return body
+
+
+def flag_updates(body):
+    """A field read into a local, tested, and written back with a bit more in two branches, as `FIELD |= BIT;` after the
+    test: `t = F; v = t | N; if (!(t & N)) { ...; v = F | N; } F = v;`."""
+    for m in re.finditer(r'(?m)^ +(\w+) = (\(\(\w+ \*\)\w+\)->\w+|\w+->\w+);\n +(\w+) = \1 \| (\w+);\n', body):
+        old, field, new, bit = m.groups()
+        out = body.replace(m[0], '')
+        out = re.sub(rf'(?m)^ +{new} = {re.escape(field)} \| {bit};\n', '', out)
+        out = out.replace(f'{field} = {new};', f'{field} |= {bit};')
+        out = re.sub(rf'(?m)^    \w+ (?:{old}|{new});\n', '', out)
+        out = re.sub(rf'\b{old}\b', lambda _m: field, out)
+        if not re.search(rf'\b{new}\b', out):
+            body = out
+    return body
+
+
+def copied_jumps(body, longest=12):
+    """Each `goto block_N;` replaced by the statements at the label, up to the end of the braces that hold them: the
+    compiler joins equal ends of branches, and m2c shows the join as a jump. Two forms: as they are, and with a
+    `return;` after the copy where the label's statements end the function. Whether that is the same code is for the
+    comparison with the game to say."""
+    for ending in (False, True):
+        lines = body.split('\n')
+        for _ in range(12):
+            jump = next((i for i, l in enumerate(lines) if re.fullmatch(r' +goto block_\w+;', l)), None)
+            if jump is None:
+                break
+            label = lines[jump].split()[1][:-1] + ':'
+            if label not in lines:
+                break
+            at = lines.index(label) + 1
+            depth = len(lines[at]) - len(lines[at].lstrip())
+            stop = at
+            while stop < len(lines) and (not lines[stop].strip() or re.match(r'\w+:$', lines[stop])
+                                         or len(lines[stop]) - len(lines[stop].lstrip()) >= depth):
+                stop += 1
+            copy = [l for l in lines[at:stop] if not re.match(r'\w+:$', l)]
+            if not copy or len(copy) > longest:
+                break
+            shift = len(lines[jump]) - len(lines[jump].lstrip()) - depth
+            copy = [' ' * max(0, len(l) - len(l.lstrip()) + shift) + l.lstrip() for l in copy]
+            if ending and depth == 4 and not copy[-1].lstrip().startswith('return'):
+                copy.append(' ' * (depth + shift) + 'return;')
+            lines[jump:jump + 1] = copy
+            if not any(f'goto {label[:-1]};' in l for l in lines):
+                lines.remove(label)
+        out = '\n'.join(lines)
+        if out != body:
+            yield out
+
+
 SEARCH = {}  # what the worker processes of emit_matches() inherit
 
 
@@ -1131,6 +1359,17 @@ def search_worker(k):
                 best, body, decls = r, v, dd
                 break
     words = len(best['diffs']) if best else 999
+    for kind, make in (('width', lambda b: [typed_loads(b)]), ('step', lambda b: [element_steps(b)]),
+                       ('shared', lambda b: [shared_addresses(b)]), ('flag', lambda b: [flag_updates(b)]),
+                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)])):
+        for v in make(body):
+            if v == body:
+                continue
+            r = probe(v, decls)
+            if r is None:
+                return kind, v, decls
+            if r and len(r['diffs']) <= words:
+                best, body, words = r, v, len(r['diffs'])
     steps = [('bytes', byte_arithmetic(body)), ('free-rev', reverse_simple_stores(body)), ('elem', element_pointers(body)),
              ('elem-swap', element_pointers(body, True))]
     for kind, v in steps:
@@ -1193,7 +1432,8 @@ def emit_matches(args):
             if not ok:
                 return False
             grown = append_functions(blocks.get(blk_key) or block_text(blk_key), [(addr, sym, code, vdecls)])
-            if not compiles_in_block(grown, addr, sym, game, addresses):
+            grown = fit_in_block(grown, addr, sym, game, addresses)
+            if not grown:
                 print(f'conflict 0x{addr:08X} matches alone, not with the rest of its block', flush=True)
                 return False
             blocks[blk_key] = grown

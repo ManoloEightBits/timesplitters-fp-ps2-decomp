@@ -499,6 +499,75 @@ class TestAppendedElements(unittest.TestCase):
                          '        ((T *)temp_t3)->mField00 = arg1;\n        ((T *)temp_t3)->mField04 = arg0;\n        n += 1;\n    }\n}')
 
 
+class TestLegalDrafts(unittest.TestCase):
+    def legal(self, body, sdef='', ctx=''):
+        return synth_struct_batch.legal_c(sdef, body, [], ctx)[1]
+
+    def test_field_of_an_expression(self):
+        self.assertEqual(self.legal('x = M2C_FIELD((i * 8) + p, s32 *, 0x10);'), 'x = (*(s32 *)((u8 *)((i * 8) + p) + 0x10));')
+        self.assertEqual(self.legal('x = M2C_FIELD(M2C_FIELD(p, void **, 4), s32 *, -8);'),
+                         'x = (*(s32 *)((u8 *)((*(void **)((u8 *)p + 4))) - 8));')
+
+    def test_placeholder_types_and_bits(self):
+        self.assertEqual(self.legal('M2C_UNK x;'), 's32 x;')
+        self.assertEqual(self.legal('y = M2C_BITWISE(f32, arg2);'), 'y = (*(f32 *)&arg2);')
+
+    def test_pointer_field_read_through(self):
+        sdef = 'typedef struct UnkObj1\n{\n    void *mField28;\n} UnkObj1;'
+        self.assertEqual(self.legal('x = *arg0->mField28;', sdef), 'x = *(s32 *)arg0->mField28;')
+
+    def test_address_of_an_array_in_bytes(self):
+        ctx = 'extern UnkObj9 data_006834A8[];'
+        self.assertEqual(self.legal('x = (i * 0x3C) + &data_006834A8;', ctx=ctx), 'x = (i * 0x3C) + (u8 *)&data_006834A8;')
+
+
+class TestDraftForms(unittest.TestCase):
+    def test_load_width_and_pointer_step(self):
+        body = 'void f(void)\n{\n    s8 t;\n    s32 *p;\n\n    t = *(s32 *)(a + b);\n    p += 4;\n}'
+        self.assertIn('t = *(s8 *)(a + b);', synth_struct_batch.typed_loads(body))
+        self.assertIn('p += 1;', synth_struct_batch.element_steps(body))
+
+    def test_shared_address(self):
+        body = ('void f(void)\n{\n    f32 *p;\n\n    if (a)\n    {\n        p = &data_007505DC;\n    }\n    else\n    {\n'
+                '        g();\n        p = (f32 *)0x750000;\n    }\n    h(*p);\n}')
+        out = synth_struct_batch.shared_addresses(body)
+        self.assertIn('h(data_007505DC);', out)
+        self.assertNotIn(' p', out)
+
+    def test_copied_jump(self):
+        body = ('void f(void)\n{\n    if (a)\n    {\n        x = 1;\n        goto block_2;\n    }\n    if (b)\n    {\n'
+                '        x = 2;\nblock_2:\n        g(x);\n    }\n}')
+        out = next(synth_struct_batch.copied_jumps(body))
+        self.assertNotIn('block_2', out)
+        self.assertEqual(out.count('        g(x);'), 2)
+
+    def test_while(self):
+        body = '    if (n != 0)\n    {\n        do\n        {\n            n -= 1;\n        } while (n != 0);\n    }\n'
+        self.assertEqual(synth_struct_batch.while_loops(body), '    while (n != 0)\n    {\n        n -= 1;\n    }\n')
+
+    def test_flag(self):
+        body = ('    s32 t;\n    s32 v;\n\n    t = p->f;\n    v = t | 2;\n    if (!(t & 2))\n    {\n        g();\n'
+                '        v = p->f | 2;\n    }\n    p->f = v;\n')
+        self.assertEqual(synth_struct_batch.flag_updates(body),
+                         '\n    if (!(p->f & 2))\n    {\n        g();\n    }\n    p->f |= 2;\n')
+
+    def test_unused_parameters(self):
+        text = 'void g(s32);\nvoid g(s32 arg0)\n{\n}\n'
+        out = synth_struct_batch.unused_parameters(text, 'g', 'void f(void)\n{\n    g(1, 2);\n}')
+        self.assertEqual(out, 'void g(s32 arg0, s32 arg1);\nvoid g(s32 arg0, s32 arg1)\n{\n}\n')
+        self.assertIsNone(synth_struct_batch.unused_parameters(text, 'g', 'void f(void)\n{\n    g(1, 2.0f);\n}'))
+
+
+class TestAppendFunctions(unittest.TestCase):
+    def test_prototype_takes_the_real_parameters_and_calls_stay(self):
+        cur = ('#include "common/types.h"\n\nvoid func_00100010(void *);\nvoid func_00100000(void)\n{\n'
+               '    func_00100010(0);\n}\n\n')
+        code = 'void func_00100010(UnkObj1 *arg0)\n{\n}'
+        out = synth_struct_batch.append_functions(cur, [(0x100010, 'func_00100010', code, [])])
+        self.assertIn('struct UnkObj1;\nvoid func_00100010(struct UnkObj1 *arg0);\nvoid func_00100000', out)
+        self.assertIn('\n    func_00100010(0);\n', out)
+
+
 class TestUseTypes(unittest.TestCase):
     STRUCTS = {'view': {'size': 8, 'fields': {0: ('s32', 'num'), 4: ('f32', 'pos[0]')}}}
 
