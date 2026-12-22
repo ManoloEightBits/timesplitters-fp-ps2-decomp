@@ -126,3 +126,27 @@ s32 func_0037F710(void)
     return ((UnkObj37F710_data_0069E698 *)data_0069E698)->mField11C;
 }
 
+extern void * data_00653AAC;
+extern s32 data_008292BC;
+extern s32 data_008292C0;
+void func_002E77E8(s32, s32);
+
+/* Synthesized from m2c (0x0037F6C0) */
+typedef struct UnkObj37F6C0_data_00653AAC
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj37F6C0_data_00653AAC;
+typedef struct UnkObj37F6C0_elem
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj37F6C0_elem;
+
+void func_0037F6C0(void)
+{
+    func_002E77E8(((UnkObj37F6C0_elem *)(u8 *)(((UnkObj37F6C0_data_00653AAC *)data_00653AAC)->mField14))->mField7C, 0);
+    data_008292BC = 0;
+    data_008292C0 = 0;
+}
+

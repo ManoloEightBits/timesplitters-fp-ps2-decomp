@@ -143,3 +143,23 @@ void func_004DBED0(void)
     func_002D19D0(0, 0, data_0066EBAC, data_0066EBB0, 0xF);
 }
 
+extern s32 data_0064606C;
+extern void * data_00653AB0;
+
+/* Synthesized from m2c (0x004DAD78) */
+typedef struct UnkObj4DAD78_data_00653AB0
+{
+    char pad00[0xDF8];
+    s32 mFieldDF8; /* 0xDF8 */
+} UnkObj4DAD78_data_00653AB0;
+typedef struct UnkObj4DAD78_elem
+{
+    char pad00[0x8C];
+    s32 mField8C; /* 0x8C */
+} UnkObj4DAD78_elem;
+
+s32 func_004DAD78(void)
+{
+    return ((UnkObj4DAD78_elem *)(u8 *)(*(s32 *)((((UnkObj4DAD78_data_00653AB0 *)data_00653AB0)->mFieldDF8 * 4) + data_0064606C)))->mField8C == 0x16;
+}
+

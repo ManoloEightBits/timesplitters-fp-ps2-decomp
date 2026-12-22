@@ -100,3 +100,20 @@ void func_0042C9B0(UnkObj42C9B0 *arg0, s32 arg1, s32 arg2)
     func_002D3698((s32) arg0->mField00, (s32) arg0->mField04, (s32) arg0->mField08, (s32) arg0->mField0C, 0, 0, ((UnkObj42C9B0_temp_s0 *)temp_s0)->mField4C * 0x10, ((UnkObj42C9B0_temp_s0 *)temp_s0)->mField52 * 0x10, arg2);
 }
 
+/* Synthesized from m2c (0x0042DB90) */
+typedef struct UnkObj42DB90_arg1
+{
+    char pad00[0xC8];
+    s32 mFieldC8; /* 0xC8 */
+} UnkObj42DB90_arg1;
+typedef struct UnkObj42DB90_elem
+{
+    char pad00[0x6A4];
+    s32 mField6A4; /* 0x6A4 */
+} UnkObj42DB90_elem;
+
+void func_0042DB90(s32 arg0, UnkObj42DB90_arg1 *arg1)
+{
+    ((UnkObj42DB90_elem *)(u8 *)(func_00142138()))->mField6A4 = (s32) arg1->mFieldC8;
+}
+

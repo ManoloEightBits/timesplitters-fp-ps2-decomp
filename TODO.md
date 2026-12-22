@@ -15,14 +15,12 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    `draft_to_c.json` of the last batch); `m2c_sweep.py report --region all` shows what is left once
    `build/matched.txt` is current (a full `verify.py` writes it).
 2. Next step: the two tools are ported and checked. `synth_struct_batch.py emit --apply` has applied 4 functions
-   (commit `8e49674`), 23 (`1790051`), 9 (`fe4f208`) and, uncommitted (2026-12-22), 39 more: 9 with a field of an
-   element of an array (`M2C_FIELD((base + i * 0x14), T, OFF)`, folded to a struct per function), 29 with a field of a
-   pointer field of the argument (`M2C_FIELD(arg0->mFieldX, T, OFF)`), 1 by the same rule. `check_all.py` 3,790 match,
-   SHA identical. What unlocked the rest: byte arithmetic on the argument (`u8 *`), the block's externs and basic
-   prototypes in the probe, section relocations masked (checked only by the full rebuild), and the element folding.
-   Left: about 110 candidates. The main shape is `M2C_FIELD(*temp_v0, ...)` (a deref of a local, 24 in one
-   function), `*argN`, and globals of a few types. `func_00512260` is not applied: Block_00510000.c declares
-   `data_006EC848` as `s32`, the draft as `void **`. Decide the type with the owner.
+   (commit `8e49674`), 23 (`1790051`), 9 (`fe4f208`), 39 (`71fdc90`) and, uncommitted (2026-12-22), 25 more: the element
+   fold now takes any expression before a top-level comma, so loads through a pointer (`*(s32 *)(EXPR)`, the m2c
+   `M2C_FIELD(*temp_v0, ...)` form) fold too. `check_all.py` 3,815 match, SHA identical. Left: 86 candidates, with
+   shapes of one or two each (`func_NCN(N)` calls through a field, `argN->mFieldN * N + argN`, a struct of a global
+   with a field of its own). `func_00512260` is not applied: Block_00510000.c declares `data_006EC848` as `s32`, the
+   draft as `void **`. Decide the type with the owner.
 3. Each converter run is one commit (the owner's choice); tools go in a commit of their own before it.
 4. The research of 2026-12-21 on external sources led to four decisions ("Decided") and leads (step 5 of "Next,
    in order"). The game's blocks are C since that day (`docs/MATCHING.md`, "From m2c's drafts to C"). Agents must not fetch tcrf.net (it bans AI clients).

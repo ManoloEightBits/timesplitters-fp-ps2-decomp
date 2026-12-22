@@ -426,3 +426,77 @@ s32 func_0014C110(UnkObj14C110 *arg0, s32 arg1)
     return ((UnkObj14C110_elem *)(u8 *)((arg1 * 4) + arg0->mField90))->mField28;
 }
 
+/* Synthesized from m2c (0x0014E3B0) */
+typedef struct UnkObj14E3B0
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x4];
+    s32 mField30; /* 0x30 */
+    char pad34[0x8];
+    f32 mField3C; /* 0x3C */
+    char pad40[0x2C];
+    f32 mField6C; /* 0x6C */
+} UnkObj14E3B0;
+typedef struct UnkObj14E3B0_data_00643674
+{
+    char pad00[0x1C];
+    void *mField1C; /* 0x1C */
+    char pad20[0xFC];
+    f32 mField11C; /* 0x11C */
+    f32 mField120; /* 0x120 */
+} UnkObj14E3B0_data_00643674;
+typedef struct UnkObj14E3B0_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj14E3B0_elem;
+
+void func_0014E3B0(UnkObj14E3B0 *arg0)
+{
+    s32 temp_a7;
+
+    temp_a7 = arg0->mField28;
+    arg0->mField30 = (s32) ((UnkObj14E3B0_elem *)(u8 *)(((UnkObj14E3B0_data_00643674 *)data_00643674)->mField1C))->mField04;
+    if (temp_a7 & 0x1C000)
+    {
+        if (temp_a7 & 0x4000)
+        {
+            arg0->mField30 = 0;
+        }
+        else if (temp_a7 & 0x8000)
+        {
+            arg0->mField30 = 1;
+        }
+        else if (temp_a7 & 0x10000)
+        {
+            arg0->mField30 = 2;
+        }
+        arg0->mField28 = (s32) (temp_a7 & 0xFFFE3FFF);
+    }
+    arg0->mField3C = (f32) ((UnkObj14E3B0_data_00643674 *)data_00643674)->mField11C;
+    if (arg0->mField30 == 1)
+    {
+        arg0->mField3C = (f32) (arg0->mField6C - ((UnkObj14E3B0_data_00643674 *)data_00643674)->mField120);
+    }
+}
+
+void func_0014F1C8(f32);
+
+/* Synthesized from m2c (0x0014F210) */
+typedef struct UnkObj14F210_data_00643674
+{
+    char pad00[0x1C];
+    void *mField1C; /* 0x1C */
+} UnkObj14F210_data_00643674;
+typedef struct UnkObj14F210_elem
+{
+    char pad00[0x2C];
+    f32 mField2C; /* 0x2C */
+} UnkObj14F210_elem;
+
+void func_0014F210(void)
+{
+    func_0014F1C8(((UnkObj14F210_elem *)(u8 *)(((UnkObj14F210_data_00643674 *)data_00643674)->mField1C))->mField2C);
+}
+

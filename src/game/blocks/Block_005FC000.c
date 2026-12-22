@@ -1346,3 +1346,90 @@ void func_005FCEB8(UnkObj5FCEB8 *arg0, s32 arg1)
     func_005FCF70(arg0);
 }
 
+void func_005FD200(void *);
+s8 func_00598878(s32, const char *, s32);
+extern s32 data_0076EA98;
+extern s32 data_0076EAA0;
+extern s32 data_0076EAA8;
+void func_005FD3F0(void *);
+
+/* Synthesized from m2c (0x005FD178) */
+typedef struct UnkObj5FD178
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s8 mField08; /* 0x08 */
+} UnkObj5FD178;
+
+void func_005FD178(UnkObj5FD178 *arg0, s32 arg1)
+{
+    arg0->mField00 = arg1;
+    arg0->mField08 = func_00598878(arg1, "nextChunkFlag", 0);
+    func_005FD200(arg0);
+}
+
+/* Synthesized from m2c (0x005FD1B8) */
+typedef struct UnkObj5FD1B8
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s8 mField08; /* 0x08 */
+} UnkObj5FD1B8;
+
+void func_005FD1B8(UnkObj5FD1B8 *arg0, s32 arg1)
+{
+    arg0->mField00 = arg1;
+    arg0->mField08 = func_00598878(arg1, "nextChunkFlag", 0);
+    func_005FD200(arg0);
+}
+
+/* Synthesized from m2c (0x005FD208) */
+typedef struct UnkObj5FD208
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s64 mField08; /* 0x08 */
+    s64 mField10; /* 0x10 */
+    s32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+} UnkObj5FD208;
+
+void func_005FD208(UnkObj5FD208 *arg0, s32 arg1)
+{
+    arg0->mField00 = arg1;
+    arg0->mField08 = func_00598808(arg1, &data_0076EA90, 0);
+    func_00598988(arg0->mField00, &data_0076EA98, ((u8 *)arg0) + 0x28, 0x40);
+    func_00598988(arg0->mField00, "Description", ((u8 *)arg0) + 0x68, 0xFF);
+    arg0->mField18 = func_00598768(arg0->mField00, &data_0076EAA0, 0);
+    arg0->mField1C = func_00598768(arg0->mField00, &data_0076EA80, 0);
+    arg0->mField10 = func_00598808(arg0->mField00, &data_0076EAA8, 0);
+    arg0->mField20 = func_00598768(arg0->mField00, "MemberCount", 0);
+    func_005FD3F0(arg0);
+}
+
+/* Synthesized from m2c (0x005FD2D8) */
+typedef struct UnkObj5FD2D8
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s64 mField08; /* 0x08 */
+    s64 mField10; /* 0x10 */
+    s32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+} UnkObj5FD2D8;
+
+void func_005FD2D8(UnkObj5FD2D8 *arg0, s32 arg1)
+{
+    arg0->mField00 = arg1;
+    arg0->mField08 = func_00598808(arg1, &data_0076EA90, 0);
+    func_00598988(arg0->mField00, &data_0076EA98, ((u8 *)arg0) + 0x28, 0x40);
+    func_00598988(arg0->mField00, "Description", ((u8 *)arg0) + 0x68, 0xFF);
+    arg0->mField18 = func_00598768(arg0->mField00, &data_0076EAA0, 0);
+    arg0->mField1C = func_00598768(arg0->mField00, &data_0076EA80, 0);
+    arg0->mField10 = func_00598808(arg0->mField00, &data_0076EAA8, 0);
+    arg0->mField20 = func_00598768(arg0->mField00, "MemberCount", 0);
+    func_005FD3F0(arg0);
+}
+
