@@ -2,7 +2,7 @@
 """Migrate matched Fesl C block functions into C++ classes under src/fesl/.
 
 Usage:
-  migrate_fesl.py [--apply]
+  migrate_fesl.py [--from-sweep [--status match,regs,diff]] [--verbose] [--apply]
 
 Reads the matched functions in src/game/blocks/Block_005FA000..Block_0060C000.c whose address
 matches a .gnu.linkonce.t section in SLUS_211.48, groups them by Fesl class, emits C++ method
@@ -134,7 +134,7 @@ def translate_param_list(c_params, cpp_params):
         # Map primitive types cleanly; pointer/ref Fesl types stay as Fesl::T* / const Fesl::T&
         out_params.append(f'{ptype} {pname}')
         if idx < len(c_parts):
-            c_t, c_name = c_parts[idx].rsplit(' ', 1)
+            c_t, c_name = re.match(r'(.*?)\s*(\w+)$', c_parts[idx]).groups()
             c_t, c_name = c_t.strip(), c_name.strip()
             if c_name.startswith('fparg'):
                 out_params[-1] = f'{ptype} {c_name}'
@@ -142,6 +142,8 @@ def translate_param_list(c_params, cpp_params):
             if ptype != c_t and ('*' in ptype or '&' in ptype or ptype == 'bool'):
                 if c_t in ('s32', 'u32') and ('*' in ptype or '&' in ptype):
                     casts.append((pname, f'((s32){pname})'))
+                elif c_t.startswith('UnkObj'):
+                    casts.append((pname, f'(({c_t}){pname})'))
     return ', '.join(out_params), fwd_classes, casts
 
 
@@ -178,7 +180,8 @@ def build_group_cpp(group_items, all_decls):
             sym = dm.group(1)
             for d in item['decls']:
                 if re.search(rf'\b{sym}\b', d):
-                    used_decls.add(d)
+                    # C++ does not convert a string literal to `void *`: the callee takes `const void *` here.
+                    used_decls.add(re.sub(r'(?<!const )\bvoid \*(?=[,)])', 'const void *', d) if '(' in d else d)
         ret = '' if kind in ('ctor1', 'dtor1') else item['ret'] + ' '
         cqual = ' const' if is_const else ''
         classes[cls].append((method, pstr, cqual, ret, body, item))
@@ -216,7 +219,18 @@ def build_group_cpp(group_items, all_decls):
     return '\n'.join(lines)
 
 
-def probe_group(cpp_text, group_items, game, addresses):
+def twin(mangled):
+    """The complete-object constructor or destructor (C1, D1) whose definition also emits this base one (C2, D2)."""
+    return re.sub(r'(?<=[a-z0-9A-Z_])([CD])2E', r'\g<1>1E', mangled, count=1) if re.search(r'[CD]2E', mangled) else None
+
+
+def resolved(words, notes, addresses):
+    """True if every relocation that names a symbol has an address (a literal's section symbol has no name; its
+    word is masked, as in synth_struct_batch.py)."""
+    return all(not s or s in addresses for _k, s, _a in notes.values())
+
+
+def probe_group(cpp_text, group_items, game, addresses, linkonce_syms=None, found=None):
     """Compile cpp_text in verify.BUILD and return set of matched addresses."""
     work = verify.BUILD
     work.mkdir(parents=True, exist_ok=True)
@@ -230,11 +244,15 @@ def probe_group(cpp_text, group_items, game, addresses):
         verify.compile_source(src.relative_to(verify.ROOT), obj.relative_to(verify.ROOT),
                               compiler=verify.COMPILER, cflags=verify.LIBRARY_CFLAGS, cwd=verify.ROOT)
         for sym, _sec, words, notes in verify.object_functions(obj):
+            if found is not None and sym in linkonce_syms and sym not in by_mangled:
+                diffs, _, _ = verify.compare_function(game, linkonce_syms[sym], words, notes, addresses)
+                if not diffs and resolved(words, notes, addresses):
+                    found.add(sym)
             if sym not in by_mangled:
                 continue
             addr = by_mangled[sym]
-            diffs, unchecked, _ = verify.compare_function(game, addr, words, notes, addresses)
-            if not diffs and unchecked == 0:
+            diffs, _, _ = verify.compare_function(game, addr, words, notes, addresses)
+            if not diffs and resolved(words, notes, addresses):
                 matched_addrs.add(addr)
         return matched_addrs
     except verify.VerifyError:
@@ -244,7 +262,7 @@ def probe_group(cpp_text, group_items, game, addresses):
             p.unlink(missing_ok=True)
 
 
-def load_sweep_candidates(by_addr, matched_set):
+def load_sweep_candidates(by_addr, matched_set, status=('match',)):
     """Build candidate dicts from unmatched Fesl match drafts in $TSFP_SWEEP/drafts/."""
     conv = dtc.Converter()
     rows = m2c_sweep.load_results()
@@ -252,7 +270,7 @@ def load_sweep_candidates(by_addr, matched_set):
     for addr in sorted(rows):
         if not (0x005FA000 <= addr < 0x0060CCE0) or addr in matched_set or addr not in by_addr:
             continue
-        if rows[addr]['status'] != 'match':
+        if rows[addr]['status'] not in status:
             continue
         dp = tsfp_paths.SWEEP / 'drafts' / f'{addr:08X}.c'
         if not dp.exists():
@@ -263,7 +281,7 @@ def load_sweep_candidates(by_addr, matched_set):
             if sdef is None:
                 continue
         else:
-            if 'M2C_ERROR' in raw or '?' in raw:
+            if 'M2C_ERROR' in raw:
                 continue
             func_txt, decls, datasyms, err = ssb._strip_draft_header(raw, addr, conv=conv)
             if err is not None or re.search(r'\bD_[0-9A-Fa-f]{6,8}\b', func_txt):
@@ -297,6 +315,8 @@ def load_sweep_candidates(by_addr, matched_set):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--from-sweep', action='store_true', help='also try unmatched Fesl match drafts from $TSFP_SWEEP')
+    ap.add_argument('--status', default='match', help='with --from-sweep: sweep statuses to try, e.g. match,regs,diff')
+    ap.add_argument('--verbose', action='store_true', help='list the methods that do not match as C++')
     ap.add_argument('--apply', action='store_true', help='write src/fesl/*.cpp and update Block_*.c and symbols.txt')
     args = ap.parse_args()
 
@@ -308,7 +328,7 @@ def main():
     matched_set = tsfp_paths.matched_addresses({a: s for s, a in addresses.items()})
 
     if args.from_sweep:
-        candidates = load_sweep_candidates(by_addr, matched_set)
+        candidates = load_sweep_candidates(by_addr, matched_set, args.status.split(','))
     else:
         block_files = sorted(p for p in (verify.SRC / 'game' / 'blocks').glob(BLOCKS_GLOB)
                              if int(p.stem[6:], 16) >= 0x005FA000)
@@ -329,6 +349,13 @@ def main():
             c['demangled'] = d
             c['parsed'] = parsed
             groups[group_file(parsed[1])].append(c)
+
+    # C2/D2 candidates: the C++ definition of their C1/D1 emits them too, so they leave their block with it.
+    companions = defaultdict(list)
+    for c in candidates:
+        if 'parsed' not in c and twin(c['mangled']):
+            companions[twin(c['mangled'])].append(c)
+    linkonce_syms = {n: a for a, n in by_addr.items()}
 
     total_matched = 0
     migrated_items = []
@@ -355,17 +382,27 @@ def main():
         if not ok_items:
             continue
         full_cpp = build_group_cpp(ok_items, {})
-        m = probe_group(full_cpp, ok_items, game, addresses)
+        found = set()
+        m = probe_group(full_cpp, ok_items, game, addresses, linkonce_syms, found)
         ok_items = [it for it in ok_items if it['addr'] in m]
         if not ok_items:
             continue
         total_matched += len(ok_items)
         migrated_items.extend(ok_items)
-        print(f'{gname}: {len(ok_items)}/{len(items)} methods matched C++')
+        pairs = [c for it in ok_items for c in companions.get(it['mangled'], ()) if c['mangled'] in found]
+        total_matched += len(pairs)
+        migrated_items.extend(pairs)
+        print(f'{gname}: {len(ok_items)}/{len(items)} methods matched C++, and {len(pairs)} C2/D2 twins')
+        if args.verbose:
+            for it in items:
+                if it not in ok_items:
+                    print('  left:', it['demangled'])
         if args.apply:
             out_path = FESL_DIR / gname
+            base, n = out_path.stem, 2
             while out_path.exists():
-                out_path = FESL_DIR / (out_path.stem + ('_sweep.cpp' if args.from_sweep and '_sweep' not in out_path.stem else '_extra.cpp'))
+                out_path = FESL_DIR / f'{base}_{n}.cpp'
+                n += 1
             out_path.write_text(build_group_cpp(ok_items, {}))
 
     print(f'Total migrated: {total_matched}/{len(candidates)} linkonce candidates')

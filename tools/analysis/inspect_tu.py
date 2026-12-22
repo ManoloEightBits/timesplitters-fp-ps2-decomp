@@ -69,6 +69,16 @@ class Code:
         return offset + address - lo
 
 
+def backward_target(w, pc):
+    """If instruction w at pc is a backward PC-relative branch, return its target; else 0."""
+    op = w >> 26
+    if (w & 0x8000) and (op in (4, 5, 6, 7, 20, 21, 22, 23)
+                         or (op == 1 and ((w >> 16) & 0x1F) in (0, 1, 2, 3, 16, 17, 18, 19))
+                         or (op == 17 and ((w >> 21) & 0x1F) == 8)):
+        return pc + 4 + (((w & 0xFFFF) - 0x10000) << 2)
+    return 0
+
+
 def is_forward_branch(w, pc):
     """If instruction w at pc is a forward PC-relative branch, return its target; else 0."""
     op = w >> 26
@@ -111,7 +121,9 @@ def split_starts():
 def parse_func_boundaries(code, known=()):
     """Sorted function starts in the code: the split's glabels, `known` addresses, `jal` targets and the code after
     each `jr $ra`, leaving out false splits where a forward branch (beql/bnel, an if-return) jumps over an early
-    `jr $ra`."""
+    `jr $ra`. A function can also end in a branch back to its epilogue or in a tail call (`j`): the code after one
+    is a start only if it opens a stack frame at an address multiple of 8, because the cases of a switch can follow
+    such a branch too."""
     starts = set(split_starts() or ())
     known = {a for a in known if code.piece(a)} | set(starts)
     starts |= known
@@ -119,6 +131,7 @@ def parse_func_boundaries(code, known=()):
         words = struct.unpack_from('<%dI' % (len(data) // 4), data)
         starts.add(lo)
         max_branch = 0
+        framed = []  # starts found after a function that does not end in `jr $ra`, in address order
         for i in range(len(words) - 2):
             w = words[i]
             pc = lo + i * 4
@@ -127,9 +140,24 @@ def parse_func_boundaries(code, known=()):
                 if code.piece(t):
                     known.add(t)
                     starts.add(t)
+            back = backward_target(w, pc)
+            while back and framed and back < framed[-1]:  # a branch back over it: still the same function
+                cand = framed.pop()
+                if cand not in known:
+                    starts.discard(cand)
             bt = is_forward_branch(w, pc)
             if bt > max_branch:
                 max_branch = bt
+            ends_back = (w >> 16) == 0x1000 and (w & 0x8000)  # b, backwards
+            if ends_back or (w >> 26) == 2:
+                k = i + 2
+                while k < len(words) and words[k] == 0:
+                    k += 1
+                if k < len(words) and (words[k] >> 16) == 0x27BD and (words[k] & 0x8000):
+                    cand = lo + k * 4
+                    if cand > max_branch and cand % 8 == 0 and cand not in starts:
+                        starts.add(cand)
+                        framed.append(cand)
             if w == JR_RA:
                 k = i + 2
                 while k < len(words) and words[k] == 0:

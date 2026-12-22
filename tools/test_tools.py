@@ -6,9 +6,11 @@ Usage:
 
 Needs neither the game nor a compiler, except find_pattern's import of rabbitizer (the analysis venv).
 """
+import struct
 import subprocess
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -372,6 +374,37 @@ class TestElementPointers(unittest.TestCase):
     def test_leaves_conditions_alone(self):
         self.assertIsNone(synth_struct_batch.element_pointers(
             '    if (((UnkObj123456_elem *)(u8 *)(a + (i * 0x14)))->mField04 != 0) x = 1;'))
+
+
+class TestFunctionEnds(unittest.TestCase):
+    B_BACK, NOP, JR, FRAME = 0x1000FFFC, 0, 0x03E00008, 0x27BDFFF0
+
+    def starts(self, words):
+        data = struct.pack('<%dI' % len(words), *words)
+
+        class Code:
+            pieces = [(0x100000, 0x100000 + len(data), 0, data)]
+
+            @staticmethod
+            def piece(a):
+                return 0x100000 <= a < 0x100000 + len(data)
+        with mock.patch.object(inspect_tu, 'split_starts', return_value=None):
+            return inspect_tu.parse_func_boundaries(Code)
+
+    def test_frame_after_a_backward_branch(self):
+        words = [self.FRAME, 0x24020001, self.JR, self.NOP, 0x24020001, self.B_BACK, self.NOP, self.NOP,
+                 self.FRAME, self.JR, self.NOP, self.NOP]
+        self.assertIn(0x100020, self.starts(words))
+
+    def test_no_start_without_a_frame(self):
+        words = [self.FRAME, 0x24020001, 0x24020001, 0x24020001, 0x24020001, self.B_BACK, self.NOP, self.NOP,
+                 0x24020001, self.JR, self.NOP, self.NOP]
+        self.assertNotIn(0x100020, self.starts(words))
+
+    def test_a_branch_back_over_it_undoes_the_start(self):
+        words = [self.FRAME, 0x24020001, 0x24020001, 0x24020001, 0x24020001, self.B_BACK, self.NOP, self.NOP,
+                 self.FRAME, 0x1440FFF8, self.NOP, self.JR, self.NOP, self.NOP]
+        self.assertNotIn(0x100020, self.starts(words))
 
 
 if __name__ == '__main__':

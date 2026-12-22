@@ -7,6 +7,7 @@ Usage:
   synth_struct_batch.py emit [--region game|libraries|all] [--range A B] [--min-size N] [--max-size N] [--apply]
 """
 import argparse
+import functools
 import re
 import sys
 from pathlib import Path
@@ -15,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tsfp_paths  # noqa: E402
 from tsfp_paths import REPO, SLUS  # noqa: E402
 import verify  # noqa: E402
+import inspect_tu as itu  # noqa: E402
 import m2c_sweep  # noqa: E402
 import draft_to_c as dtc  # noqa: E402
 
@@ -26,6 +28,12 @@ DATA_START = 0x0060CCE0  # end of the last linkonce code
 _NAMED = {s: a for s, a in verify.load_symbols().items() if not re.match(r'(?:(?:func|data)_[0-9A-Fa-f]{8}$|_Z)', s)}
 DATA_NAME = '(?:%s)' % '|'.join([r'data_[0-9A-Fa-f]{8}'] + [re.escape(s) for s, a in sorted(_NAMED.items()) if a >= DATA_START])
 SYM_NAME = '(?:%s)' % '|'.join([r'(?:func|data)_[0-9A-Fa-f]{8}'] + [re.escape(s) for s in sorted(_NAMED)])
+
+
+@functools.lru_cache(maxsize=1)
+def function_starts():
+    game = verify.GameImage(SLUS)
+    return frozenset(itu.parse_func_boundaries(itu.Code(game.elf.data), verify.addresses_for(game).values()))
 
 
 def _strip_draft_header(draft_text, addr, conv):
@@ -54,7 +62,16 @@ def _strip_draft_header(draft_text, addr, conv):
             return None, None, None, f'global {g}'
         sec, off = conv.image.section_of(ga)
         if sec in ('.text', '.obInstGfx', '.init', '.fini') or sec.startswith('.gnu.linkonce.t'):
-            return None, None, None, f'text address {g}'
+            # A function passed as a value: `&D_X` is written `func_X`. Only an address that starts a function.
+            if ga not in function_starts() or re.search(rf'(?<!&)\b{g}\b|&{g}\s*[-+]|[-+]\s*&{g}\b', body):
+                return None, None, None, f'text address {g}'
+            nm = conv.a2n.get(ga) or f'func_{ga:08X}'
+            if not re.fullmatch(r'func_[0-9A-F]{8}', nm):
+                return None, None, None, f'text address of the named {nm}'
+            body = re.sub(rf'&{g}\b', nm, body)
+            if nm not in protos and f'func_{addr:08X}' != nm:
+                decls.append(f'void {nm}();')
+            continue
         s = conv.image.string_at(off) if typ == 'char' and sec == '.rodata' else None
         if s is not None:
             if re.search(rf'(?<!&)\b{g}\b', body):
@@ -100,8 +117,11 @@ def _strip_draft_header(draft_text, addr, conv):
         calls = dtc.call_args(cname, body)
         ptypes_c = [] if pparams.strip() in ('', 'void') else [
             'void *' if p.strip() == 'M2C_UNK *' else dtc.ctype(p) for p in pparams.split(',')]
-        if not pparams.strip() and any(calls):
-            return None, None, None, f'unprototyped callee {cname}'
+        if not pparams.strip() and any(calls):  # m2c knows no parameters but the calls pass some: no prototype
+            used = bool(re.search(rf'(?<![\w.]){cname}\(', re.sub(rf'(?m)^\s*{cname}\(', '', body)))
+            r = dtc.ctype(pret) if pret != 'M2C_UNK' else ('s32' if used else 'void')
+            decls.append(f"{r}{'' if r.endswith('*') else ' '}{cname}();")
+            continue
         for k, t in enumerate(ptypes_c):
             if any(len(c) > k and c[k].startswith('"') for c in calls) and (t.endswith('*') or t == 's32'):
                 ptypes_c[k] = 'const char *'
@@ -156,8 +176,8 @@ def infer_arg0_struct(addr, draft_text, conv=None):
     )
 
     fields = re.findall(r'M2C_FIELD\(\s*([A-Za-z_]\w*)\s*,\s*([^,]+?)\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)', text)
-    if not fields and not arr_fields:
-        return None, 'no M2C_FIELD', None, None
+    if not fields and not arr_fields and 'M2C_FIELD' not in text:
+        return '', text, decls, datasyms  # no struct needed (draft_to_c.py's case): only the probe is left
     bases = sorted({b for b, _, _ in fields} | ({'arg0'} if arr_fields else set()))
     bad_bases = [b for b in bases if not re.match(rf'^(?:arg[0-3]|{DATA_NAME}|(?:temp|var)_\w+)$', b)]
     if bad_bases:
@@ -166,17 +186,19 @@ def infer_arg0_struct(addr, draft_text, conv=None):
     sig_idx = next((i for i, l in enumerate(lines) if f'func_{addr:08X}' in l or '(' in l), 0)
     sig = lines[sig_idx].strip()
     body_only = '\n'.join(lines[sig_idx + 1:])
+    cast_bases = set()  # arguments that keep the draft's type (`s32 *arg0`) and are cast where a field is read
     for b in bases:
-        if b.startswith('arg') and not re.search(rf'\b(?:void \* ?|s32 |u32 |int ){b}\b', sig):
-            return None, f'{b} not ptr/int', None, None
-        if re.match(r'^(?:temp|var)_', b) and not re.search(rf'\b(?:void \* ?|s32 |u32 |int ){b}\b', body_only):
-            return None, f'{b} not ptr/int', None, None
+        where = sig if b.startswith('arg') else body_only
+        if re.fullmatch(DATA_NAME, b):
+            continue
+        if not re.search(rf'\b(?:void \* ?|s32 |u32 |int ){b}\b', where):
+            if not re.search(rf'\b\w+ \*+ ?{b}\b', where):
+                return None, f'{b} not ptr/int', None, None
+            cast_bases.add(b)
     body_no_decls = re.sub(r'^\s*(?:void|M2C_UNK|[su](?:8|16|32|64)|int|char)\s*\*?\s*\w+\s*;\s*$', '', body_only, flags=re.M)
     for b in bases:
-        if re.search(rf'\*\s*{b}\b', body_no_decls):
+        if b not in cast_bases and re.search(rf'\*\s*{b}\b', body_no_decls):
             return None, f'*{b}', None, None
-    if '?' in text:
-        return None, 'unknown ? type', None, None
 
     type_map = {
         'f32 *': ('f32', 4, 4),
@@ -238,7 +260,7 @@ def infer_arg0_struct(addr, draft_text, conv=None):
                     s_lines.append(f'    {typ} {fname}; /* 0x{off:02X} */')
             cur = off + sz
         s_lines.append(f'}} {sname};')
-        if re.fullmatch(DATA_NAME, b) or re.match(r'^(?:temp|var)_', b):
+        if b in cast_bases or re.fullmatch(DATA_NAME, b) or re.match(r'^(?:temp|var)_', b):
             # Cast globals and local temp/var pointers so declarations never conflict.
             pass
         else:
@@ -256,7 +278,7 @@ def infer_arg0_struct(addr, draft_text, conv=None):
             # The draft's `*data_X`: the global holds a pointer to the base, so the base is read through its value.
             target_expr = f'(({sname} *)(*(void **){b}))'
         else:
-            target_expr = f'(({sname} *){b})' if (re.fullmatch(DATA_NAME, b) or re.match(r'^(?:temp|var)_', b)) else b
+            target_expr = f'(({sname} *){b})' if (b in cast_bases or re.fullmatch(DATA_NAME, b) or re.match(r'^(?:temp|var)_', b)) else b
         body = re.sub(
             rf'M2C_FIELD\(\s*{b}\s*,\s*[^,]+?\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)',
             lambda m, te=target_expr: f'{te}->mField{int(m.group(1), 0):02X}',
@@ -358,10 +380,15 @@ def load_candidates(args, conv=None):
     else:
         ranges = m2c_sweep.REGIONS[args.region]
 
+    # A linkonce function has a real name: it goes in its class (migrate_fesl.py --from-sweep), not in a block.
+    named = set() if args.named else {a for a, _ in verify.GameImage(SLUS).linkonce('t').values()}
+
     out = []
     for addr in sorted(rows):
+        if addr in named:
+            continue
         row = rows[addr]
-        if addr in matched or not _in_ranges(addr, ranges):
+        if addr in matched or not _in_ranges(addr, ranges) or addr % 8:  # 4 mod 8: a piece of a function
             continue
         if row['status'] != args.status:
             continue
@@ -635,6 +662,7 @@ def main():
         p.add_argument('--region', choices=sorted(m2c_sweep.REGIONS), default='game')
         p.add_argument('--range', nargs=2)
         p.add_argument('--status', default='match', help='sweep status of the drafts to try: match, or regs (same length, few words differ)')
+        p.add_argument('--named', action='store_true', help='also the functions that have a linkonce name')
         p.add_argument('--min-size', type=int, default=8)
         p.add_argument('--max-size', type=int, default=0)
         if name == 'scan':
