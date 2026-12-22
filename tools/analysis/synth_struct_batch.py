@@ -133,6 +133,11 @@ def infer_arg0_struct(addr, draft_text, conv=None):
             text = cand
             text = re.sub(rf'^\s*(?:void \*|s32 |u32 ){re.escape(tvar)};\s*\n', '', text, flags=re.M)
 
+    # A global whose value is the base, `M2C_FIELD(*data_X, T *, K)`: the field is read through the value stored in
+    # data_X, so the base is `*data_X` (the load). Rewritten to the plain global here, and the target casts `*data_X`.
+    deref_globals = set(re.findall(r'M2C_FIELD\(\s*\*\s*(data_[0-9A-Fa-f]{8})\s*,', text))
+    text = re.sub(r'M2C_FIELD\(\s*\*\s*(data_[0-9A-Fa-f]{8})\s*,', r'M2C_FIELD(\1,', text)
+
     # Fold indexed array fields: M2C_FIELD((arg0 + (IDX * 4)), T *, OFF) -> M2C_ARRAY(arg0, T *, OFF, IDX)
     arr_fields = re.findall(
         r'M2C_FIELD\(\s*\(\s*arg0\s*\+\s*\(\s*([A-Za-z_]\w*)\s*\*\s*4\s*\)\s*\)\s*,\s*([^,]+?)\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)',
@@ -238,7 +243,11 @@ def infer_arg0_struct(addr, draft_text, conv=None):
                 lambda m: f'arg0->mArr{int(m.group(1), 16):02X}[{m.group(2)}]',
                 body,
             )
-        target_expr = f'(({sname} *){b})' if (b.startswith('data_') or re.match(r'^(?:temp|var)_', b)) else b
+        if b in deref_globals:
+            # The draft's `*data_X`: the global holds a pointer to the base, so the base is read through its value.
+            target_expr = f'(({sname} *)(*(void **){b}))'
+        else:
+            target_expr = f'(({sname} *){b})' if (b.startswith('data_') or re.match(r'^(?:temp|var)_', b)) else b
         body = re.sub(
             rf'M2C_FIELD\(\s*{b}\s*,\s*[^,]+?\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)',
             lambda m, te=target_expr: f'{te}->mField{int(m.group(1), 0):02X}',
@@ -281,6 +290,16 @@ def load_candidates(args, conv=None):
     return out
 
 
+def block_externs(addr):
+    """The extern declarations of the block the function will be written into: the probe sees them too, because
+    the same global may be declared with another type there (a conflict is a real mismatch, found here and not
+    after --apply)."""
+    bp = BLOCKS / f'Block_{verify.block_start(addr):08X}.c'
+    if not bp.exists():
+        return ''
+    return '\n'.join(l for l in bp.read_text(errors='replace').splitlines() if l.startswith('extern '))
+
+
 def probe_compile(c_text, addr, game, addresses):
     """Compile c_text in verify.BUILD and return (ok, sym_name)."""
     work = verify.BUILD
@@ -288,7 +307,8 @@ def probe_compile(c_text, addr, game, addresses):
     src = work / '_synth_probe.c'
     obj = work / '_synth_probe.o'
     asm = work / '_synth_probe.s'
-    src.write_text('#include "common/types.h"\n\n' + c_text + '\n')
+    ctx = block_externs(addr)
+    src.write_text('#include "common/types.h"\n\n' + (ctx + '\n\n' if ctx else '') + c_text + '\n')
     try:
         verify.compile_source(src.relative_to(REPO), obj.relative_to(REPO),
                               compiler=verify.pick_compiler(addr=addr),
@@ -341,6 +361,10 @@ def emit_matches(args):
         rbody = reverse_simple_stores(body)
         if rbody:
             variants.append(('free-rev', sdef, rbody))
+
+        # A global the block already declares keeps its declaration; ours would conflict with it.
+        ctx_names = set(re.findall(r'\b(data_[0-9A-Fa-f]{8}|func_[0-9A-Fa-f]{8})\b', block_externs(addr)))
+        hdr = ('\n'.join(d for d in decls if not (set(re.findall(r'\b(data_[0-9A-Fa-f]{8}|func_[0-9A-Fa-f]{8})\b', d)) & ctx_names)) + '\n\n') if decls else ''
 
         matched = False
         for kind, vsdef, vbody in variants:
