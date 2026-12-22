@@ -357,3 +357,37 @@ void func_004A3A00(UnkObj4A3A00 *arg0)
     func_00152078();
     func_001582D8(data_00643674, 90.5f - arg0->mField64);
 }
+
+/* Synthesized from m2c (0x004A0E58) */
+typedef struct UnkObj4A0E58_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4A0E58_arg1;
+
+void func_004A0E58(u32 arg0, UnkObj4A0E58_arg1 *arg1)
+{
+    f32 var_f1;
+    f32 var_f1_2;
+    f32 var_f1_3;
+    s32 temp_t3_2;
+    u32 temp_a0;
+    u32 temp_t1;
+    u32 temp_t2;
+    u32 temp_t3;
+    u32 temp_t3_3;
+
+    temp_t3 = arg0 >> 0x18;
+    temp_t3_2 = temp_t3 & 0xFF;
+    var_f1 = (f32) (u32) temp_t3_2;
+    temp_t3_3 = arg0 >> 0x10;
+    temp_t1 = temp_t3_3 & 0xFF;
+    arg1->mField00 = (f32) (var_f1 / 255.0f);
+    var_f1_2 = (f32) (u32) temp_t1;
+    temp_t2 = arg0 >> 8;
+    temp_a0 = temp_t2 & 0xFF;
+    arg1->mField04 = (f32) (var_f1_2 / 255.0f);
+    var_f1_3 = (f32) (u32) temp_a0;
+    arg1->mField08 = (f32) (var_f1_3 / 255.0f);
+}

@@ -173,3 +173,14 @@ void func_00391D30(void)
     data_006A2C08 = 0;
     data_006A2C0C = -1;
 }
+
+/* Synthesized from m2c (0x00393A78) */
+f32 func_00393A78(s32 arg0)
+{
+    f32 var_f1;
+    u32 temp_t3;
+
+    temp_t3 = 8 - arg0;
+    var_f1 = (f32) (u32) temp_t3;
+    return var_f1 * 45.0f;
+}

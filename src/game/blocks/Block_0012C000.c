@@ -566,3 +566,26 @@ void func_0012DEC8(UnkObj12DEC8 *arg0, s32 arg1, f32 fparg0)
     }
     func_0012E030(arg0, arg1, -1, var_f20);
 }
+
+/* Synthesized from m2c (0x0012F7E0) */
+typedef struct UnkObj12F7E0
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj12F7E0;
+typedef struct UnkObj12F7E0_temp_t2
+{
+    char pad00[0xD0];
+    s32 mFieldD0; /* 0xD0 */
+    char padD4[0x54];
+    s32 mField128; /* 0x128 */
+} UnkObj12F7E0_temp_t2;
+
+s32 func_0012F7E0(UnkObj12F7E0 *arg0, s32 arg1)
+{
+    if (((UnkObj12F7E0_temp_t2 *)arg0->mField04)->mFieldD0 == arg1 || ((UnkObj12F7E0_temp_t2 *)arg0->mField04)->mField128 == arg1)
+    {
+        return 1;
+    }
+    return 0;
+}

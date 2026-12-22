@@ -126,7 +126,6 @@ f32 func_004610A8(s32 arg0)
 
 extern char data_00628290;
 s32 func_00279C78(s32, f32);
-s32 func_005D01F8(f32);
 
 /* Synthesized from m2c (0x004627D8) */
 typedef struct UnkObj4627D8_elem
@@ -137,7 +136,7 @@ typedef struct UnkObj4627D8_elem
 
 void func_004627D8(s32 arg0, s32 *arg1, s32 *arg2, f32 fparg0)
 {
-    *arg2 = func_005D01F8(fparg0 * 127.0f) & 0xFF;
+    *arg2 = (u32) (fparg0 * 127.0f) & 0xFF;
     *arg1 = func_00279C78(((UnkObj4627D8_elem *)(u8 *)(((arg0 * 0x14) + &data_00628290)))->mField04, fparg0);
 }
 

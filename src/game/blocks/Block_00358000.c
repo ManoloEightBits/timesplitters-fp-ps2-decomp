@@ -138,3 +138,43 @@ void func_0035A088(s32 arg0, UnkObj35A088_arg1 *arg1)
     }
     return;
 }
+
+s32 func_00277E40();
+
+/* Synthesized from m2c (0x0035A138) */
+typedef struct UnkObj35A138
+{
+    char pad00[0xC];
+    f32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj35A138;
+
+void func_0035A138(UnkObj35A138 *arg0)
+{
+    f32 var_f0;
+    f32 var_f1;
+    f32 var_f2;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_t3;
+
+    temp_v0 = func_00277E40();
+    var_f2 = (f32) (u32) temp_v0;
+    var_t3 = 1;
+    if (!(((f32) data_00828724 / 6e+02f) < (var_f2 * 2.3283064e-10f)))
+    {
+        var_t3 = 0;
+    }
+    arg0->mField10 = var_t3;
+    if (var_t3 != 0)
+    {
+        temp_v0_2 = func_00277E40();
+        var_f1 = (f32) (u32) temp_v0_2;
+        var_f0 = ((var_f1 * 2.3283064e-10f * 0.5f) + 0.75f) * 4.0f;
+    }
+    else
+    {
+        var_f0 = 4.0f;
+    }
+    arg0->mField0C = var_f0;
+}

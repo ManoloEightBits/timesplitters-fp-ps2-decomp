@@ -418,3 +418,71 @@ void func_0028E9F0(void)
     func_0028E9C8();
     return;
 }
+
+extern s32 data_0066C900;
+extern char data_0066CBF8;
+extern u32 data_00814500;
+extern u32 data_00814504;
+extern s32 data_00628E50;
+extern s32 data_00628F80;
+extern s32 data_00628F8C;
+extern s32 data_0066EBA8;
+s32 func_00111EE8(s32);
+s32 func_00277E40();
+
+/* Synthesized from m2c (0x0028E070) */
+typedef struct UnkObj28E070_temp_s1
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj28E070_temp_s1;
+typedef struct UnkObj28E070_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x45];
+    u8 mField4D; /* 0x4D */
+    char pad4E[0x2];
+    s32 mField50; /* 0x50 */
+} UnkObj28E070_elem;
+
+void func_0028E070(s32 arg0)
+{
+    f32 var_f1;
+    s32 temp_t1;
+    s32 temp_t2;
+    s32 temp_v0;
+    void *temp_s1;
+
+    if (((((UnkObj28E070_elem *)(u8 *)(&data_00628E50))->mField4D != 0xA) || (((UnkObj28E070_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40)) && (arg0 >= 0) && (arg0 < 0x37) && ((data_00628F8C == 5) || (data_0066C900 == 0)) && (data_0081450C <= 0) && ((temp_s1 = (arg0 * 0xC) + &data_0066CBF8, ((((UnkObj28E070_temp_s1 *)temp_s1)->mField04 < 0x32) == 0)) || !((f32) (data_00628F80 - ((UnkObj28E070_temp_s1 *)temp_s1)->mField08) < ((f32) data_0066EBA8 * 3e+01f))) && ((func_00111EE8(data_008144FC) == 0) || ((u32) data_00814500 >= 0x37U) || (((UnkObj28E070_temp_s1 *)temp_s1)->mField04 >= ((UnkObj28E070_elem *)(u8 *)(((data_00814500 * 0xC) + &data_0066CBF8)))->mField04)))
+    {
+        if ((u32) data_00814504 < 0x37U)
+        {
+            temp_t1 = ((UnkObj28E070_temp_s1 *)temp_s1)->mField04;
+            temp_t2 = ((UnkObj28E070_elem *)(u8 *)(((data_00814504 * 0xC) + &data_0066CBF8)))->mField04;
+            if (temp_t1 >= temp_t2)
+            {
+                if ((temp_t1 < 0x32) && (temp_t2 == temp_t1))
+                {
+                    temp_v0 = func_00277E40();
+                    var_f1 = (f32) (u32) temp_v0;
+                    if ((s32) ((var_f1 * 2.3283064e-10f) + 0.5f) != 0)
+                    {
+                        goto block_19;
+                    }
+                }
+                else
+                {
+                    goto block_20;
+                }
+            }
+        }
+        else
+        {
+block_19:
+block_20:
+            data_00814504 = (u32) arg0;
+        }
+    }
+}

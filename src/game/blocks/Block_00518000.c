@@ -758,3 +758,16 @@ void func_0051BA40(UnkObj51BA40 *arg0)
         }
     }
 }
+
+u32 func_00277E40();
+
+/* Synthesized from m2c (0x0051ACE8) */
+void func_0051ACE8(void)
+{
+    f32 var_f1;
+    u32 temp_v0;
+
+    temp_v0 = func_00277E40();
+    var_f1 = (f32) (u32) temp_v0;
+    data_00837D0C = (s32) ((2.0f * (var_f1 * 2.3283064e-10f)) + 0.5f) + 0x1131;
+}

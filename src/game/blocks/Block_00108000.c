@@ -7,7 +7,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_00107B28(s32, s32, s32);     // 0x00107B28
-void func_001086F0(s32);              // 0x001086F0
+s32 func_001086F0(s32 arg0);              // 0x001086F0
 void func_001087A8();                 // 0x001087A8
 void func_00108A88(s32);              // 0x00108A88
 void func_0010A1D0();                 // 0x0010A1D0
@@ -476,4 +476,37 @@ block_7:
         var_v0 = data_00615DA4;
     }
     return var_v0;
+}
+
+void func_0010B6C8(void *, f32 *, s32, s32);
+
+/* Synthesized from m2c (0x0010B288) */
+f32 func_0010B288(s32 arg0)
+{
+    f32 sp[2];
+
+    func_0010B6C8(&sp[0], &sp[1], arg0, 0);
+    return sp[1];
+}
+
+/* Synthesized from m2c (0x0010B208) */
+f32 func_0010B208(s32 arg0)
+{
+    f32 sp[2];
+
+    func_0010B6C8(&sp[0], &sp[1], arg0, 0);
+    return sp[0];
+}
+
+extern s32 data_00614DF4;
+
+/* Synthesized from m2c (0x001086F0) */
+s32 func_001086F0(s32 arg0)
+{
+    s32 old = data_007808F8;
+
+    arg0 = (arg0 + 0xF) & ~0xF;
+    data_007808F8 += arg0;
+    data_00614DF4 += arg0;
+    return old;
 }

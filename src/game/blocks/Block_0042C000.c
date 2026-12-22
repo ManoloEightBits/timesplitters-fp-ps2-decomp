@@ -349,7 +349,6 @@ s32 func_0010AD48(s32);
 s32 func_0010AE18(s32, f32);
 void func_0010D158(s32, s32, s32, f32, f32);
 void func_00435E70(s32, s32, s32, s32, s32);
-s32 func_005D01F8(f32);
 
 /* Synthesized from m2c (0x0042DEF0) */
 typedef struct UnkObj42DEF0
@@ -379,8 +378,8 @@ void func_0042DEF0(UnkObj42DEF0 *arg0, s32 arg1, UnkObj42DEF0_arg2 *arg2)
     s32 temp_s3;
 
     temp_f20 = arg0->mFieldF0;
-    temp_s3 = (func_005D01F8(temp_f20 * 127.0f) & 0xFF) | 0x6E6E6E00;
-    temp_s2 = (func_005D01F8(temp_f20 * 64.0f) & 0xFF) | 0x2000;
+    temp_s3 = ((u32) (temp_f20 * 127.0f) & 0xFF) | 0x6E6E6E00;
+    temp_s2 = ((u32) (temp_f20 * 64.0f) & 0xFF) | 0x2000;
     func_0010AAA8(((UnkObj42DEF0_elem *)(u8 *)(arg0->mField1C))->mField4C);
     if (data_006B61A8 >= 0)
     {
@@ -713,4 +712,26 @@ void func_0042E870(s32 arg0)
     func_00434708(4);
     func_0014CDD8(arg0, func_0042E560);
     return;
+}
+
+/* Synthesized from m2c (0x0042CDC0) */
+typedef struct UnkObj42CDC0_temp_s0_2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj42CDC0_temp_s0_2;
+
+void func_0042CDC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0)
+{
+    s32 temp_s0;
+
+    if (arg0 > 0)
+    {
+        temp_s0 = miscTextureGetNum(*(s32 *)((((arg0 < 5) ? arg0 : 4) * 4) + (u8 *)&data_006B3D00));
+        func_002D0960(1);
+        dlSelectTextureKick(temp_s0);
+        func_002D3698(arg1, arg2, arg1 + arg3, arg2 + arg4, 0, 0, ((UnkObj42CDC0_temp_s0_2 *)((temp_s0 * 0x68) + *data_00671420))->mField4C * 0x10, (((UnkObj42CDC0_temp_s0_2 *)((temp_s0 * 0x68) + *data_00671420))->mField52) * 0x10, ((u32) (fparg0 * 127.0f) & 0xFF) | 0x7F7F7F00);
+    }
 }

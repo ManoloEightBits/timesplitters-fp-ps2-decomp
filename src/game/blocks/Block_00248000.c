@@ -179,7 +179,6 @@ void func_0024B098(s32 arg0, s32 arg1)
 extern s32 data_0066EBAC;
 void func_00466E80(s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_00248210();
-s32 func_005D01F8(f32);
 
 /* Synthesized from m2c (0x0024A510) */
 typedef struct UnkObj24A510
@@ -212,7 +211,7 @@ void func_0024A510(UnkObj24A510 *arg0)
         temp_f0_2 = (temp_f0 - temp_f2) / (arg0->mField150 - temp_f2);
         var_f3 -= temp_f0_2 * temp_f0_2;
     }
-    temp_s1 = func_005D01F8(var_f3 * 127.0f);
+    temp_s1 = (u32) (var_f3 * 127.0f);
     temp_v0 = func_00248210();
     temp_a3 = temp_v0;
     temp_a5 = temp_v0;
@@ -290,7 +289,7 @@ void func_0024AD18(s32 *arg0)
         var_f21 = (f32) temp_f20_2 + ((temp_f21 - func_0010B208(sp)) * 0.5f);
     }
     temp_f20_3 = (f32) *arg0;
-    func_0010D118(sp, (temp_s2 & ~0xFF) | func_005D01F8(temp_f22 * 48.0f), var_f21, temp_f20_3);
+    func_0010D118(sp, (temp_s2 & ~0xFF) | (u32) (temp_f22 * 48.0f), var_f21, temp_f20_3);
     temp_f20_4 = (f32) *arg0;
     *arg0 = (s32) (temp_f20_4 + func_0010B288(sp));
     func_0010A328(1.0f, 1.0f, 1.0f);

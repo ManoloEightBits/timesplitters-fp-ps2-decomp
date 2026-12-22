@@ -499,3 +499,38 @@ f32 func_0010ED70(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     }
     return var_f0;
 }
+
+void func_0010CEB8(f32 *, f32 *, s32, s32);
+
+/* Synthesized from m2c (0x0010D118) */
+void func_0010D118(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1)
+{
+    func_0010CEB8(&fparg0, &fparg1, arg0, arg1);
+}
+
+extern s32 data_007818C0;
+
+/* Synthesized from m2c (0x0010D158) */
+void func_0010D158(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1)
+{
+    f32 x;
+    f32 y;
+
+    data_007818C0 = 1;
+    x = fparg0 - 2.0f;
+    y = fparg1;
+    func_0010CEB8(&x, &y, arg0, arg2);
+    x = fparg0;
+    y = fparg1 - 1.0f;
+    func_0010CEB8(&x, &y, arg0, arg2);
+    x = fparg0 + 2.0f;
+    y = fparg1;
+    func_0010CEB8(&x, &y, arg0, arg2);
+    x = fparg0;
+    y = fparg1 + 1.0f;
+    func_0010CEB8(&x, &y, arg0, arg2);
+    data_007818C0 = 0;
+    x = fparg0;
+    y = fparg1;
+    func_0010CEB8(&x, &y, arg0, arg1);
+}

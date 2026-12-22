@@ -534,3 +534,17 @@ void func_0051CC88(void)
     func_00517418(&data_006EDC30, 0, 1);
     func_00517840(&data_006EDC90, 0);
 }
+
+u32 func_00277E40();
+extern s32 data_0083814C;
+
+/* Synthesized from m2c (0x0051FE78) */
+void func_0051FE78(void)
+{
+    f32 var_f1;
+    u32 temp_v0;
+
+    temp_v0 = func_00277E40();
+    var_f1 = (f32) (u32) temp_v0;
+    data_0083814C = (s32) ((2.0f * (var_f1 * 2.3283064e-10f)) + 0.5f) + 0x1131;
+}

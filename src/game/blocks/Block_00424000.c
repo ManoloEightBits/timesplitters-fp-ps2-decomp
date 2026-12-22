@@ -108,3 +108,94 @@ void func_004272C0(s32 arg0, s32 arg1)
         var_t1 += 0xC;
     } while ((s32) var_t2_2 < (s32) temp_t0);
 }
+
+s32 func_001D85F0(s32);
+s32 func_00277E40();
+
+/* Synthesized from m2c (0x00424968) */
+typedef struct UnkObj424968
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj424968;
+typedef struct UnkObj424968_temp_s0
+{
+    char pad00[0xA04];
+    f32 mFieldA04; /* 0xA04 */
+} UnkObj424968_temp_s0;
+
+s32 func_00424968(UnkObj424968 *arg0, s32 arg1)
+{
+    f32 var_f1;
+    f32 var_f1_2;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_v0;
+    void *temp_s0;
+
+    temp_s0 = arg0->mField7C;
+    if (func_001D85F0(arg1) != 0)
+    {
+        temp_v0 = func_00277E40();
+        var_f1 = (f32) (u32) temp_v0;
+        var_v0 = 0;
+        if ((s32) ((var_f1 * 2.3283064e-10f) + 0.5f) != 0)
+        {
+            goto block_4;
+        }
+    }
+    else
+    {
+block_4:
+        temp_v0_2 = func_00277E40();
+        var_f1_2 = (f32) (u32) temp_v0_2;
+        var_v0 = 1;
+        if (!(((var_f1_2 * 2.3283064e-10f * fabsf(((UnkObj424968_temp_s0 *)temp_s0)->mFieldA04)) + 0.0f) < 0.02f))
+        {
+            var_v0 = 0;
+        }
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x00424A78) */
+typedef struct UnkObj424A78
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj424A78;
+typedef struct UnkObj424A78_arg1
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+} UnkObj424A78_arg1;
+typedef struct UnkObj424A78_elem
+{
+    char pad00[0x54];
+    s32 mField54; /* 0x54 */
+} UnkObj424A78_elem;
+
+s32 func_00424A78(UnkObj424A78 *arg0, UnkObj424A78_arg1 *arg1)
+{
+    f32 var_f1;
+    s32 var_v0;
+    u32 temp_v0;
+
+    var_v0 = 0;
+    if ((((UnkObj424A78_elem *)(u8 *)((*(void **)((u8 *)(arg0->mField7C) + 0xBF8))))->mField54 & 0x10) && (arg1->mField1C != 0))
+    {
+        var_v0 = 1;
+        if (arg1->mField18 != 0)
+        {
+            temp_v0 = func_00277E40();
+            var_f1 = (f32) (u32) temp_v0;
+            var_v0 = 0;
+            if ((var_f1 * 2.3283064e-10f) < 0.35f)
+            {
+                var_v0 = 1;
+            }
+        }
+    }
+    return var_v0;
+}

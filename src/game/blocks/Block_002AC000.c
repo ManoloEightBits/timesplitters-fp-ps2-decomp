@@ -52,7 +52,6 @@ void func_002AE4A0(s32 arg0, s32 arg1)
 
 void func_002ADF30(s32, s32, s32);
 void func_002ADFC8(s32);
-s32 func_005D01F8(f32);
 
 /* Synthesized from m2c (0x002AE4C8) */
 typedef struct UnkObj2AE4C8_temp_s0
@@ -74,8 +73,8 @@ void func_002AE4C8(s32 arg0)
 
     temp_s0 = data_008147EC + (arg0 * 0x30);
     temp_f20 = 4e+03f;
-    temp_s3 = func_005D01F8(((UnkObj2AE4C8_temp_s0 *)temp_s0)->mField00 + temp_f20) & 0x1F;
-    temp_s2 = func_005D01F8(((UnkObj2AE4C8_temp_s0 *)temp_s0)->mField08 + temp_f20) & 0x1F;
+    temp_s3 = (u32) (((UnkObj2AE4C8_temp_s0 *)temp_s0)->mField00 + temp_f20) & 0x1F;
+    temp_s2 = (u32) (((UnkObj2AE4C8_temp_s0 *)temp_s0)->mField08 + temp_f20) & 0x1F;
     if ((temp_s3 != ((UnkObj2AE4C8_temp_s0 *)temp_s0)->mField1C) || (temp_s2 != ((UnkObj2AE4C8_temp_s0 *)temp_s0)->mField1E))
     {
         func_002ADFC8(arg0);

@@ -184,3 +184,27 @@ s32 func_00107998(void)
 {
     return data_00614DD0 != func_00108190();
 }
+
+extern s32 * data_0060D7BC;
+extern s32 data_0060D7C0;
+
+/* Synthesized from m2c (0x00104B28) */
+s32 *func_00104B28(s32 arg0)
+{
+    if (data_0060D7C0 != 0)
+    {
+        if (arg0 >= 0xD2C)
+        {
+            return ((s32 **)data_0060D7C0)[arg0 - 0xD2C];
+        }
+        if (arg0 == 0)
+        {
+            return (s32 *)"";
+        }
+        if (data_0060D7C8 != 0)
+        {
+            return ((s32 **)data_0060D7C8)[arg0];
+        }
+    }
+    return (s32 *)data_0060D7BC;
+}

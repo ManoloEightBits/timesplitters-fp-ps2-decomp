@@ -344,3 +344,16 @@ void func_00333A58(void)
     }
     func_00392858(4);
 }
+
+u32 func_00277E40();
+
+/* Synthesized from m2c (0x00333BB8) */
+f32 func_00333BB8(void)
+{
+    f32 var_f2;
+    u32 temp_v0;
+
+    temp_v0 = func_00277E40();
+    var_f2 = (f32) (u32) temp_v0;
+    return (var_f2 * 2.3283064e-10f * 0.2f) + 0.2f;
+}

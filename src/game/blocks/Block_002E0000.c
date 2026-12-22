@@ -272,3 +272,41 @@ void func_002E2A80(UnkObj2E2A80 *arg0)
     arg0->mField4C = 0;
     arg0->mField50 = 0;
 }
+
+extern s32 data_00671E0C;
+extern s32 data_00672D44;
+extern s32 data_00671E28;
+void func_00104418(s32);
+void func_00104478(s32, s32);
+void func_002DE798();
+void func_002DE8F8();
+void func_002E0D38();
+void func_002E0DC0();
+
+/* Synthesized from m2c (0x002E0F48) */
+void func_002E0F48(void)
+{
+    if (data_00671E0C >= 3)
+    {
+        switch (data_00671E0C)
+        {
+        case 3:
+            func_002E0DC0();
+            break;
+        case 4:
+            func_002DE798();
+            break;
+        case 5:
+            func_002DE8F8();
+            break;
+        }
+        func_00104418(data_00671E28);
+    }
+    else
+    {
+        func_002E0D38();
+        func_00104478(data_00671E28, data_00672D44);
+    }
+    data_00671E28 = 0;
+    data_00671E0C = -1;
+}

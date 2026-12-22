@@ -9,7 +9,8 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 void func_00159190();     // 0x00159190
-u8 *func_004BCCE8();      // 0x004BCCE8
+struct UnkObj4BCCE8;
+u8 *func_004BCCE8(struct UnkObj4BCCE8 *arg0, s32 arg1);      // 0x004BCCE8
 s32 func_004BD098();      // 0x004BD098
 void func_004BE040();     // 0x004BE040
 extern s32 data_006C3EAC;
@@ -523,4 +524,45 @@ void func_004BD4D0(s32 arg0)
     ((UnkObj4BD4D0_data_006D1288 *)data_006D1288)->mField04 = 1;
     func_004BD468(arg0);
     return;
+}
+
+/* Synthesized from m2c (0x004BCCE8) */
+typedef struct UnkObj4BCCE8
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj4BCCE8;
+typedef struct UnkObj4BCCE8_var_t2
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj4BCCE8_var_t2;
+
+u8 *func_004BCCE8(UnkObj4BCCE8 *arg0, s32 arg1)
+{
+    u8 *p = (u8 *)arg0;
+    u8 *end;
+
+    if (arg0->mField00 != 0xC77667 || arg0->mField04 != 0x12D)
+    {
+        return 0;
+    }
+    p += 8;
+    end = (u8 *)arg0 + 0x7FFC;
+    while (p < end)
+    {
+        UnkObj4BCCE8_var_t2 *h = (UnkObj4BCCE8_var_t2 *)p;
+
+        p += 8;
+        if (h->mField00 == arg1)
+        {
+            return p;
+        }
+        if (h->mField00 == 0xC7766A)
+        {
+            return 0;
+        }
+        p += h->mField04;
+    }
+    return 0;
 }

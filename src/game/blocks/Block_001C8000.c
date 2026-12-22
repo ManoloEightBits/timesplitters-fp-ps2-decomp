@@ -136,3 +136,40 @@ void func_001CA380(UnkObj1CA380 *arg0, s32 arg1)
     }
     return;
 }
+
+extern s32 data_00628E50;
+s32 func_00104B28(s32);
+void func_002491E0(s32, s32, s32, f32, s32);
+
+/* Synthesized from m2c (0x001C9980) */
+typedef struct UnkObj1C9980
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x8];
+    void *mField14; /* 0x14 */
+} UnkObj1C9980;
+typedef struct UnkObj1C9980_arg1
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj1C9980_arg1;
+typedef struct UnkObj1C9980_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x41];
+    u8 mField4D; /* 0x4D */
+    char pad4E[0x2];
+    s32 mField50; /* 0x50 */
+} UnkObj1C9980_elem;
+
+void func_001C9980(UnkObj1C9980 *arg0, UnkObj1C9980_arg1 *arg1)
+{
+    if ((((UnkObj1C9980_elem *)(u8 *)(&data_00628E50))->mField4D != 0xA) && (arg0->mField08 != 0) && (arg1->mField08 != ((UnkObj1C9980_elem *)(u8 *)((*(void **)((u8 *)(arg0->mField14) + 0x7C))))->mField08) && !(((UnkObj1C9980_elem *)(u8 *)(&data_00628E50))->mField50 & 0x800000))
+    {
+        func_002491E0(arg0->mField04, func_00104B28(0x15EF), arg1->mField08, 0.0f, 0);
+    }
+    return;
+}
