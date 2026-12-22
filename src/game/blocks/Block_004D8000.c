@@ -158,3 +158,61 @@ s32 func_004DAD78(void)
     return ((UnkObj4DAD78_elem *)(u8 *)(*(s32 *)((currentplayer->mFieldDF8 * 4) + data_0064606C)))->mField8C == 0x16;
 }
 
+s32 func_004DB220(s32);
+
+s32 func_004DB370(void *arg0)
+{
+    s32 ammoType = 0;
+    s32 item = func_004DB220(((s16 *)arg0)[7] - 0x17);
+
+    if (item != 0)
+    {
+        ammoType = data_00682F2C[data_006834A8[item].gunType].ammoType;
+    }
+    return ammoType != 0;
+}
+
+extern void * data_0083138C;
+
+/* Synthesized from m2c (0x004DBB98) */
+typedef struct UnkObj4DBB98_data_0083138C
+{
+    char pad00[0xA0];
+    s32 mFieldA0; /* 0xA0 */
+} UnkObj4DBB98_data_0083138C;
+typedef struct UnkObj4DBB98_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj4DBB98_elem;
+
+s32 func_004DBB98(s32 arg0)
+{
+    {
+        UnkObj4DBB98_elem *elem0 = (UnkObj4DBB98_elem *)(((UnkObj4DBB98_data_0083138C *)data_0083138C)->mFieldA0 + (arg0 * 0x10));
+
+        return (((s32) elem0->mField08 >> 3) ^ 1) & 1;
+    }
+}
+
+/* Synthesized from m2c (0x004DBBD8) */
+typedef struct UnkObj4DBBD8_data_0083138C
+{
+    char pad00[0x98];
+    s32 mField98; /* 0x98 */
+} UnkObj4DBBD8_data_0083138C;
+typedef struct UnkObj4DBBD8_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj4DBBD8_elem;
+
+s32 func_004DBBD8(s32 arg0)
+{
+    {
+        UnkObj4DBBD8_elem *elem0 = (UnkObj4DBBD8_elem *)(((UnkObj4DBBD8_data_0083138C *)data_0083138C)->mField98 + (arg0 * 0x10));
+
+        return (((s32) elem0->mField08 >> 3) ^ 1) & 1;
+    }
+}
+

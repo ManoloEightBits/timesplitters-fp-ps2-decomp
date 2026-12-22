@@ -355,3 +355,45 @@ s32 func_002E6FC8(chrgun_s *arg0)
     return 0;
 }
 
+extern s32 data_0066EBA8;
+extern char data_00673758;
+
+/* Synthesized from m2c (0x002E5810) */
+typedef struct UnkObj2E5810_temp_v0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+} UnkObj2E5810_temp_v0;
+
+s32 func_002E5810(s32 arg0)
+{
+    s32 var_v0;
+    void *temp_v0;
+
+    temp_v0 = (arg0 * 0xE0) + &data_00673758;
+    if (((UnkObj2E5810_temp_v0 *)temp_v0)->mField08 & 1)
+    {
+        var_v0 = (s32) (((f32) ((UnkObj2E5810_temp_v0 *)temp_v0)->mField00 * (f32) data_0066EBA8) / 6e+01f);
+    }
+    else
+    {
+        var_v0 = ((UnkObj2E5810_temp_v0 *)temp_v0)->mField00;
+    }
+    return var_v0;
+}
+
+s32 func_0012F7E0(void *, s32);
+
+s32 func_002E6F28(chrgun_s *arg0, s32 arg1, s32 arg2)
+{
+    if (arg0->heat != NULL)
+    {
+        if (func_002E5770() != 0)
+        {
+            return func_0012F7E0(currentplayer->heatPtr, arg2);
+        }
+        return func_0012F7E0(arg0->heat, arg1);
+    }
+    return 0;
+}

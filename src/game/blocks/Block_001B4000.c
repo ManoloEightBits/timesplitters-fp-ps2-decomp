@@ -61,3 +61,94 @@ s32 func_001B5E98(UnkObj1B5E98 *arg0)
     return 1;
 }
 
+void func_001802B0(s32, s32, s32, s32, f32);
+
+/* Synthesized from m2c (0x001B61C8) */
+typedef struct UnkObj1B61C8
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x20];
+    s32 mField28; /* 0x28 */
+} UnkObj1B61C8;
+
+void func_001B61C8(UnkObj1B61C8 *arg0)
+{
+    arg0->mField28 = (s32) (arg0->mField28 & ~1);
+    func_001802B0(arg0->mField04, 0x7F, 0x7F, 0x7F, 1.0f);
+}
+
+extern s32 data_0064A188;
+extern s32 data_00669380;
+extern s32 data_0066EBA8;
+void func_00180278(s32, s32, s32, s32, s32);
+void func_0018F328(void *);
+void func_0041FA98(void *);
+
+/* Synthesized from m2c (0x001B6220) */
+typedef struct UnkObj1B6220
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x74];
+    void *mField7C; /* 0x7C */
+    char pad80[0x120];
+    s32 mField1A0; /* 0x1A0 */
+    s32 mField1A4; /* 0x1A4 */
+} UnkObj1B6220;
+typedef struct UnkObj1B6220_temp_s1
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x8C];
+    s32 mField9C; /* 0x9C */
+} UnkObj1B6220_temp_s1;
+typedef struct UnkObj1B6220_temp_t2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj1B6220_temp_t2;
+
+s32 func_001B6220(UnkObj1B6220 *arg0)
+{
+    f32 temp_f1;
+    f32 temp_f2;
+    s32 temp_t3;
+    s32 var_v0;
+    void *temp_s1;
+    void *temp_t2;
+
+    temp_s1 = arg0->mField7C;
+    if (arg0->mField1A0 != 0)
+    {
+        temp_f1 = (f32) data_0066EBA8 * 1.5f;
+        temp_t3 = arg0->mField1A4 - data_00669380;
+        temp_f2 = (f32) temp_t3;
+        arg0->mField1A4 = temp_t3;
+        if (temp_f2 <= temp_f1)
+        {
+            func_00180278(arg0->mField04, 0xF, -1, -1, (s32) ((temp_f2 * 127.0f) / temp_f1) & 0xFF);
+            if (((UnkObj1B6220_temp_s1 *)temp_s1)->mField0C == 2)
+            {
+                temp_t2 = (((UnkObj1B6220_temp_s1 *)temp_s1)->mField9C << 5) + data_0064A188;
+                ((UnkObj1B6220_temp_t2 *)temp_t2)->mField04 = (s32) (((UnkObj1B6220_temp_t2 *)temp_t2)->mField04 & 0xFFDFFFFF);
+            }
+        }
+        var_v0 = 0;
+        if (arg0->mField1A4 <= 0)
+        {
+            if (((UnkObj1B6220_temp_s1 *)temp_s1)->mField0C == 0x400)
+            {
+                func_0041FA98(arg0);
+            }
+            func_0018F328(arg0);
+            var_v0 = 1;
+        }
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+

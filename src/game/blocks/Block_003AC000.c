@@ -43,3 +43,28 @@ void func_003AFC38()
     data_006AC0E0 = 0;
     data_006AC0E4 = -1;
 }
+
+extern s32 data_006AB7E0;
+
+/* Synthesized from m2c (0x003ACDF0) */
+typedef struct UnkObj3ACDF0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj3ACDF0;
+typedef struct UnkObj3ACDF0_elem
+{
+    char pad00[0x20];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+} UnkObj3ACDF0_elem;
+
+void func_003ACDF0(UnkObj3ACDF0 *arg0)
+{
+    ((UnkObj3ACDF0_elem *)(u8 *)(&data_006AB7E0))->mField20 = (f32) arg0->mField00;
+    ((UnkObj3ACDF0_elem *)(u8 *)(&data_006AB7E0))->mField24 = (f32) arg0->mField04;
+    ((UnkObj3ACDF0_elem *)(u8 *)(&data_006AB7E0))->mField28 = (f32) arg0->mField08;
+}
+

@@ -160,3 +160,22 @@ void func_004B3D60(UnkObj4B3D60 *arg0, s32 arg1, s32 arg2, s32 arg3)
     func_004B3CC0(arg0->mField2C);
 }
 
+extern char data_006C5B90;
+
+/* Synthesized from m2c (0x004B29D8) */
+typedef struct UnkObj4B29D8
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4B29D8;
+typedef struct UnkObj4B29D8_elem
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj4B29D8_elem;
+
+s32 func_004B29D8(UnkObj4B29D8 *arg0)
+{
+    return (((s32) ((UnkObj4B29D8_elem *)(u8 *)(((arg0->mField04 * 0x4C) + &data_006C5B90)))->mField20 >> 4) ^ 1) & 1;
+}
+

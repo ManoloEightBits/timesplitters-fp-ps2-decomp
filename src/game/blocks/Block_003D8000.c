@@ -100,3 +100,42 @@ s32 func_003DBE50(UnkObj3DBE50 *arg0)
 block_5:
     return 0;
 }
+
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+
+/* Synthesized from m2c (0x003DBF68) */
+typedef struct UnkObj3DBF68
+{
+    char pad00[0x1D8];
+    f32 mField1D8; /* 0x1D8 */
+} UnkObj3DBF68;
+
+f32 func_003DBF68(UnkObj3DBF68 *arg0)
+{
+    f32 var_f3;
+
+    var_f3 = 1.0f;
+    switch (data_00687670)
+    {
+    case 0x1:
+    case 0x4:
+    case 0x5:
+    case 0x6:
+    case 0x9:
+    case 0xB:
+    case 0xE:
+    case 0x11:
+    case 0x12:
+    case 0x16:
+    case 0x51:
+        var_f3 = 3.0f;
+        break;
+    }
+    if (var_f3 == 0.0f)
+    {
+        var_f3 = 1e-05f;
+    }
+    return ((1.0f / (f32) data_0066EBA8) * data_00669388 * arg0->mField1D8) / var_f3;
+}
+

@@ -49,3 +49,87 @@ void func_00318310(void)
     }
 }
 
+s32 func_00113AC8(s32, s32, s32, s32, f32, f32, f32);
+s32 func_00199580();
+
+/* Synthesized from m2c (0x00318A10) */
+typedef struct UnkObj318A10
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj318A10;
+
+void func_00318A10(UnkObj318A10 *arg0)
+{
+    if (func_00113AC8(((u8 *)arg0) + 0x22C, func_00199580(), 0x180, 0, 1.3f, 5.0f, 1.0f) != 0)
+    {
+        arg0->mField18 = (s32) (arg0->mField18 | 0x40);
+    }
+}
+
+extern s32 data_00669380;
+void func_0019CCB0(void *);
+void func_00276BC8(s32, s32, f32);
+
+/* Synthesized from m2c (0x003191F0) */
+typedef struct UnkObj3191F0
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x74];
+    void *mField7C; /* 0x7C */
+} UnkObj3191F0;
+typedef struct UnkObj3191F0_temp_s2
+{
+    char pad00[0xD4];
+    f32 mFieldD4; /* 0xD4 */
+} UnkObj3191F0_temp_s2;
+typedef struct UnkObj3191F0_var_t1
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj3191F0_var_t1;
+typedef struct UnkObj3191F0_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj3191F0_elem;
+
+void func_003191F0(UnkObj3191F0 *arg0)
+{
+    f32 temp_f20;
+    f32 temp_f21;
+    s32 temp_t3;
+    s32 var_s0;
+    s32 var_s0_2;
+    void *temp_s2;
+    void *var_t1;
+
+    var_s0 = 0;
+    temp_s2 = arg0->mField7C;
+    if (data_00669380 > 0)
+    {
+        do
+        {
+            var_s0 += 1;
+            func_0019CCB0(arg0);
+        } while (var_s0 < data_00669380);
+    }
+    var_t1 = arg0->mField04;
+    var_s0_2 = 0;
+    if (((UnkObj3191F0_elem *)(u8 *)(((UnkObj3191F0_var_t1 *)var_t1)->mField04))->mField04 > 0)
+    {
+        temp_f21 = 3.1415927f;
+        temp_f20 = 1.8e+02f;
+        do
+        {
+            temp_t3 = var_s0_2 << 6;
+            var_s0_2 += 1;
+            func_00276BC8(((UnkObj3191F0_var_t1 *)var_t1)->mField10 + temp_t3, temp_s2 + 0xA4, (((UnkObj3191F0_temp_s2 *)temp_s2)->mFieldD4 * temp_f21) / temp_f20);
+            var_t1 = arg0->mField04;
+        } while (var_s0_2 < ((UnkObj3191F0_elem *)(u8 *)(((UnkObj3191F0_var_t1 *)var_t1)->mField04))->mField04);
+    }
+}
+

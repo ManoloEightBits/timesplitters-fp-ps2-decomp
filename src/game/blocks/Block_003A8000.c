@@ -78,3 +78,26 @@ void func_003A99B8(UnkObj3A99B8 *arg0)
     }
 }
 
+/* Synthesized from m2c (0x003AAEF0) */
+typedef struct UnkObj3AAEF0_data_006AB830
+{
+    char pad00[0x68];
+    f32 mField68; /* 0x68 */
+} UnkObj3AAEF0_data_006AB830;
+
+s32 func_003AAEF0(void)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (data_006AB830 != ((void *)0))
+    {
+        var_v0 = 1;
+        if (!(((UnkObj3AAEF0_data_006AB830 *)data_006AB830)->mField68 < -1.0f))
+        {
+            var_v0 = 0;
+        }
+    }
+    return var_v0;
+}
+

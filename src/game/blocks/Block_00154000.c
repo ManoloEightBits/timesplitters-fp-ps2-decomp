@@ -133,3 +133,30 @@ s32 func_00155D58(s32 arg0, s32 arg1)
     return var_v0;
 }
 
+void func_00152278(void *);
+f32 func_00157BE0();
+f32 func_00157D98();
+
+/* Synthesized from m2c (0x00157E48) */
+typedef struct UnkObj157E48
+{
+    char pad00[0x6C];
+    f32 mField6C; /* 0x6C */
+} UnkObj157E48;
+
+f32 func_00157E48(UnkObj157E48 *arg0)
+{
+    return (arg0->mField6C - func_00157BE0()) * 0.5f;
+}
+
+/* Synthesized from m2c (0x00157E98) */
+typedef struct UnkObj157E98
+{
+    char pad00[0x74];
+    f32 mField74; /* 0x74 */
+} UnkObj157E98;
+
+f32 func_00157E98(UnkObj157E98 *arg0)
+{
+    return (arg0->mField74 - func_00157D98()) * 0.5f;
+}

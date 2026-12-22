@@ -30,3 +30,26 @@ void func_00313258(void)
     }
 }
 
+extern s32 data_00688428;
+
+/* Synthesized from m2c (0x00310638) */
+typedef struct UnkObj310638
+{
+    char pad00[0x60];
+    s32 mField60; /* 0x60 */
+} UnkObj310638;
+typedef struct UnkObj310638_elem
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+} UnkObj310638_elem;
+
+void func_00310638(UnkObj310638 *arg0)
+{
+    {
+        UnkObj310638_elem *elem0 = (UnkObj310638_elem *)(data_00688428 + (arg0->mField60 * 0x450) + 0x6D131CB0);
+
+        elem0->mField24 = 4;
+    }
+}
+

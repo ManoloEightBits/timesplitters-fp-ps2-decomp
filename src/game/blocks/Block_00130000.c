@@ -220,3 +220,76 @@ void func_00133498(s32 arg0, UnkObj133498_arg1 *arg1, UnkObj133498_arg2 *arg2, f
     }
 }
 
+extern f32 data_00622144;
+
+/* Synthesized from m2c (0x00133548) */
+typedef struct UnkObj133548
+{
+    char pad00[0x8];
+    f32 mField08; /* 0x08 */
+} UnkObj133548;
+typedef struct UnkObj133548_temp_s0
+{
+    char pad00[0x20];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+} UnkObj133548_temp_s0;
+typedef struct UnkObj133548_temp_v0
+{
+    char pad00[0x20];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+} UnkObj133548_temp_v0;
+
+void func_00133548(UnkObj133548 *arg0, s32 arg1, f32 *arg2, f32 *arg3, s32 *arg4, s32 *arg5, f32 *arg6)
+{
+    f32 temp_f0_2;
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 temp_f2;
+    f32 var_f20;
+    s32 temp_f0;
+    void *temp_s0;
+    void *temp_v0;
+
+    temp_f2 = arg0->mField08;
+    temp_f0 = (s32) (temp_f2 * data_00622144);
+    temp_f0_2 = (f32) temp_f0 / data_00622144;
+    var_f20 = (temp_f2 - temp_f0_2) / (((f32) (arg1 + 1) / data_00622144) - temp_f0_2);
+    if (var_f20 < 0.0f)
+    {
+        var_f20 = 0.0f;
+    }
+    if (1.0f < var_f20)
+    {
+        var_f20 = 1.0f;
+    }
+    temp_s0 = func_001333F8(arg1);
+    temp_v0 = func_001333F8(temp_f0);
+    if (arg2 != ((void *)0))
+    {
+        temp_f1 = ((UnkObj133548_temp_s0 *)temp_s0)->mField20;
+        *arg2 = temp_f1 + ((((UnkObj133548_temp_v0 *)temp_v0)->mField20 - temp_f1) * var_f20);
+    }
+    if (arg3 != ((void *)0))
+    {
+        temp_f1_2 = ((UnkObj133548_temp_s0 *)temp_s0)->mField24;
+        *arg3 = temp_f1_2 + ((((UnkObj133548_temp_v0 *)temp_v0)->mField24 - temp_f1_2) * var_f20);
+    }
+    if (arg4 != ((void *)0))
+    {
+        *arg4 = ((UnkObj133548_temp_s0 *)temp_s0)->mField2C;
+    }
+    if (arg5 != ((void *)0))
+    {
+        *arg5 = ((UnkObj133548_temp_s0 *)temp_s0)->mField30;
+    }
+    if (arg6 != ((void *)0))
+    {
+        *arg6 = ((UnkObj133548_temp_s0 *)temp_s0)->mField28;
+    }
+}
+

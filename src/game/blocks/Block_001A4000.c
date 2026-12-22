@@ -204,3 +204,80 @@ s32 func_001A7070(UnkObj1A7070 *arg0)
     return var_v0;
 }
 
+extern char data_006DC1D0;
+
+/* Synthesized from m2c (0x001A5B38) */
+typedef struct UnkObj1A5B38
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj1A5B38;
+typedef struct UnkObj1A5B38_arg1
+{
+    char pad00[0x48];
+    s16 mField48; /* 0x48 */
+} UnkObj1A5B38_arg1;
+typedef struct UnkObj1A5B38_arg2
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x148];
+    f32 mField1B8; /* 0x1B8 */
+    char pad1BC[0x8];
+    f32 mField1C4; /* 0x1C4 */
+} UnkObj1A5B38_arg2;
+typedef struct UnkObj1A5B38_arg3
+{
+    char pad00[0x4C];
+    f32 mField4C; /* 0x4C */
+} UnkObj1A5B38_arg3;
+typedef struct UnkObj1A5B38_elem
+{
+    char pad00[0x1C];
+    f32 mField1C; /* 0x1C */
+} UnkObj1A5B38_elem;
+
+s32 func_001A5B38(UnkObj1A5B38 *arg0, UnkObj1A5B38_arg1 *arg1, UnkObj1A5B38_arg2 *arg2, UnkObj1A5B38_arg3 *arg3)
+{
+    f32 temp_f2;
+    f32 temp_f3;
+    f32 temp_f4;
+    f32 temp_f5;
+    s32 var_v0;
+
+    temp_f5 = arg3->mField4C;
+    var_v0 = 0;
+    if (fabsf(arg0->mField64 - arg2->mField64) <= temp_f5)
+    {
+        temp_f4 = arg0->mField68;
+        temp_f3 = arg2->mField68 + arg2->mField1B8;
+        temp_f2 = arg2->mField1C4;
+        if (((temp_f3 - temp_f2) < (temp_f4 + ((UnkObj1A5B38_elem *)(u8 *)(((arg1->mField48 * 0x30) + &data_006DC1D0)))->mField1C)) && (temp_f4 < (temp_f3 + temp_f2)) && (fabsf(arg0->mField6C - arg2->mField6C) <= temp_f5))
+        {
+            var_v0 = 1;
+        }
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x001A41A0) */
+typedef struct UnkObj1A41A0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj1A41A0;
+typedef struct UnkObj1A41A0_elem
+{
+    char pad00[0xA8];
+    f32 mFieldA8; /* 0xA8 */
+} UnkObj1A41A0_elem;
+
+void func_001A41A0(UnkObj1A41A0 *arg0)
+{
+    ((UnkObj1A41A0_elem *)(u8 *)(arg0->mField7C))->mFieldA8 = (f32) 3.0f;
+}
+

@@ -140,3 +140,38 @@ void func_0037F6C0(void)
     data_008292C0 = 0;
 }
 
+extern s32 data_00628E50;
+
+/* Synthesized from m2c (0x0037FF38) */
+typedef struct UnkObj37FF38_data_0069E878
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj37FF38_data_0069E878;
+typedef struct UnkObj37FF38_elem
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+    char pad54[0x14];
+    s32 mField68; /* 0x68 */
+} UnkObj37FF38_elem;
+
+s32 func_0037FF38(void)
+{
+    s32 var_v0;
+
+    if (((UnkObj37FF38_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40)
+    {
+        var_v0 = 0;
+        if (((UnkObj37FF38_elem *)(u8 *)(&data_00628E50))->mField68 == 0x13)
+        {
+            var_v0 = ((UnkObj37FF38_data_0069E878 *)data_0069E878)->mField10;
+        }
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+

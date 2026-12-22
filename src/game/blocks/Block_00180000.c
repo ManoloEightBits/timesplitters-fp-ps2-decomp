@@ -166,3 +166,32 @@ void func_00180278(UnkObj180278 *arg0, s8 arg1, s32 arg2, s8 arg3, s8 arg4)
     ((UnkObj180278_temp_t2 *)temp_t2)->mField18 = (s32) (((UnkObj180278_temp_t2 *)temp_t2)->mField18 | 4);
 }
 
+/* Synthesized from m2c (0x001802B0) */
+typedef struct UnkObj1802B0
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x7F];
+    s8 mField83; /* 0x83 */
+    char pad84[0x173];
+    s8 mField1F7; /* 0x1F7 */
+    s8 mField1F8; /* 0x1F8 */
+    s8 mField1F9; /* 0x1F9 */
+} UnkObj1802B0;
+typedef struct UnkObj1802B0_temp_t1
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj1802B0_temp_t1;
+
+void func_001802B0(UnkObj1802B0 *arg0, s8 arg1, s8 arg2, s8 arg3, f32 fparg0)
+{
+    void *temp_t1;
+
+    arg0->mField1F7 = arg1;
+    arg0->mField1F8 = arg2;
+    arg0->mField1F9 = arg3;
+    temp_t1 = arg0->mField00;
+    arg0->mField83 = (s8) (s32) (fparg0 * 255.0f);
+    ((UnkObj1802B0_temp_t1 *)temp_t1)->mField18 = (s32) (((UnkObj1802B0_temp_t1 *)temp_t1)->mField18 | 4);
+}
+

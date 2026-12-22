@@ -241,3 +241,67 @@ void func_0051F500(void)
     }
 }
 
+void func_00520630(void *, s32, s32);
+void func_00521280(void *, f32, f32, f32, f32);
+extern s32 data_006EE7F8;
+void func_00520F20(void *, s32, s32, void *);
+
+/* Synthesized from m2c (0x0051E870) */
+typedef struct UnkObj51E870_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    char pad10[0x2C];
+    f32 mField3C; /* 0x3C */
+    f32 mField40; /* 0x40 */
+} UnkObj51E870_arg1;
+
+void func_0051E870(s32 arg0, UnkObj51E870_arg1 *arg1, s32 arg2)
+{
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f21;
+    f32 temp_f21_2;
+
+    temp_f21 = arg1->mField00;
+    temp_f20 = arg1->mField04;
+    temp_f21_2 = temp_f21 - arg1->mField3C;
+    temp_f20_2 = temp_f20 - arg1->mField40;
+    func_00521280(&data_006EE768, temp_f21 + 2e+01f, temp_f20 + 2e+01f, arg1->mField08 - 2e+01f, (arg1->mField0C - 35.0f) - 5.0f);
+    func_005177F0(&data_006EE708, temp_f21_2, temp_f20_2);
+    func_005177F0(&data_006EE738, temp_f21_2, temp_f20_2);
+    func_00520630(&data_006EE768, arg0, arg2);
+}
+
+/* Synthesized from m2c (0x0051EAD0) */
+typedef struct UnkObj51EAD0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj51EAD0_arg1;
+
+void func_0051EAD0(s32 arg0, UnkObj51EAD0_arg1 *arg1, s32 arg2)
+{
+    func_00521280(&data_006EE7F8, arg1->mField00 + 2e+01f, arg1->mField04 + 15.0f, arg1->mField08 - 25.0f, arg1->mField0C - 2e+01f);
+    func_00520F20(&data_006EE7F8, arg0, arg2, &data_006EE888);
+}
+
+/* Synthesized from m2c (0x0051EBB0) */
+typedef struct UnkObj51EBB0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj51EBB0_arg1;
+
+void func_0051EBB0(s32 arg0, UnkObj51EBB0_arg1 *arg1, s32 arg2)
+{
+    func_00521280(&data_006EE888, arg1->mField00 + 2e+01f, arg1->mField04 + 15.0f, arg1->mField08 - 25.0f, arg1->mField0C - 2e+01f);
+    func_00520630(&data_006EE888, arg0, arg2);
+}
+

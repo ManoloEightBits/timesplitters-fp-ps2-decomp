@@ -111,6 +111,8 @@ Declared once, in `include/game/`; a block includes the header and never declare
 | `currentplayer` (`0x00653AB0`) | `player_s *`, the current player | `func_004E5EB0` sets it to `players + i * 0x1430`. *TimeSplitters 2*: `currentplayer`, also the next word after `players`. |
 | `data_00687674` | `s32`, the number of players | The count of that allocation and of the loops over it. |
 | `data_00682F2C` | `gunInfo_s *`, the weapon types (`gun.h`) | Elements of 0x29C bytes, indexed by `+0x30` of a weapon (`chrgun_s.gunType` in *TimeSplitters 2*), with fire modes of 0x7C bytes from `+0x68` (`func_002E50F0`). |
+| `data_006834A8` | `UnkObj6834A8[0x46]` (`gun.h`) | Elements of 0x3C bytes; `+0x10` is a weapon type below 0x42 (`func_002F6B28`). A character holds indexes into it. |
+| `data_00643674` | `UnkObj643674 *` (`unk_00643674.h`) | Top of a stack of up to five (`func_0014C9F8` pushes, `func_0014CB10` pops); 342 drafts use it. Its purpose is not known. |
 | `data_006EC848` | `UnkObj6EC848 *` (`unk_006EC848.h`) | Eight matching functions; its purpose is not known. |
 
 `+0xD28` (`heatPtr`) belongs to `player_s`: it was in `chrdata_s` by mistake, because `func_002E7048` reads it through

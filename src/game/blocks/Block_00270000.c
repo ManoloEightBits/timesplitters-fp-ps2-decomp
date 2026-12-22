@@ -121,3 +121,13 @@ void func_00270FC0(UnkObj270FC0 *arg0)
     func_00270E20(((u8 *)arg0) + (arg0->mFieldE0 * 0x1C));
 }
 
+extern s32 * data_0061ED4C;
+extern s32 players;
+extern f32 data_00661CFC;
+extern s32 data_00668718;
+extern char data_00668F00;
+void func_00272D88(void *, s32);
+s32 func_0013B400();
+void func_00270F20(void *, s32, s32, s32, s32);
+void func_00270FF8(void *, s32, s32, s32);
+void *func_0039F310(s32);

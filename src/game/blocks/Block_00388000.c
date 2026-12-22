@@ -447,3 +447,31 @@ void func_0038B770(void **arg0)
     }
 }
 
+extern s32 data_006A21F0;
+void func_00512790(s32, s32);
+
+/* Synthesized from m2c (0x0038B950) */
+typedef struct UnkObj38B950_players
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj38B950_players;
+typedef struct UnkObj38B950_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj38B950_elem;
+
+void func_0038B950(void **arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_003960C0(((UnkObj38B950_elem *)(u8 *)(*arg0))->mField14);
+    if (temp_v0 != 0)
+    {
+        data_006A21F0 = 1;
+        func_00512790(temp_v0, ((UnkObj38B950_players *)players)->mField14);
+        data_006A21F0 = 0;
+    }
+}
+

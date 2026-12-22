@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "game/player.h"
+#include "game/chrdata.h"
 
 s32 func_002F14F0();
 s32 func_002F15D8(void *);
@@ -68,3 +70,16 @@ void func_002F2368(UnkObj2F2368 *arg0)
     }
 }
 
+s32 func_002F15D8(void *arg0)
+{
+    return data_006834A8[((chrdata_s *)currentplayer->prop->chrdata)->mField94].mField0C != -1;
+}
+
+s32 func_002F1498()
+{
+    if (currentplayer->prop != NULL)
+    {
+        return data_006834A8[((chrdata_s *)currentplayer->prop->chrdata)->mFieldA0].gunType;
+    }
+    return -1;
+}

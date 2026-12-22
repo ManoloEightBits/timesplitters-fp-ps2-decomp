@@ -125,3 +125,37 @@ void func_0055E5F0(UnkObj55E5F0 *arg0)
     arg0->mField902 = 7;
 }
 
+extern char data_006FCD88;
+extern char data_006FFF00;
+extern s32 data_006FFFB4;
+s32 func_005B2468(void *, s32, s32, s32, s32, s32, void *, s32, s32);
+
+/* Synthesized from m2c (0x0055FC98) */
+typedef struct UnkObj55FC98_temp_a6
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj55FC98_temp_a6;
+typedef struct UnkObj55FC98_elem
+{
+    char pad00[0x105C];
+    s32 mField105C; /* 0x105C */
+    s32 mField1060; /* 0x1060 */
+} UnkObj55FC98_elem;
+
+s32 func_0055FC98(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 var_v0;
+    void *temp_a6;
+
+    if (((UnkObj55FC98_elem *)(u8 *)(&data_006FCD88))->mField1060 != 0)
+    {
+        temp_a6 = (arg0 * 0x14) + &data_006FFF00;
+        var_v0 = func_005B2468(&data_006FCD88 + 0x1020, data_006FFFB4, ((UnkObj55FC98_elem *)(u8 *)(&data_006FCD88))->mField105C, arg1, arg2, 0, temp_a6, ((UnkObj55FC98_temp_a6 *)temp_a6)->mField10, 0);
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}

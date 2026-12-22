@@ -117,3 +117,24 @@ void func_002DE528(UnkObj2DE528 *arg0, s32 arg1)
     data_00672E54 = arg1;
 }
 
+/* Synthesized from m2c (0x002DE498) */
+typedef struct UnkObj2DE498_temp_t2
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj2DE498_temp_t2;
+
+void func_002DE498(void)
+{
+    void *temp_t2;
+
+    temp_t2 = data_0076E90C;
+    ((UnkObj2DE498_temp_t2 *)temp_t2)->mField00 = 0x70000000;
+    ((UnkObj2DE498_temp_t2 *)temp_t2)->mField04 = 0;
+    ((UnkObj2DE498_temp_t2 *)temp_t2)->mField08 = 0;
+    data_0076E90C = temp_t2 + 0x10;
+    ((UnkObj2DE498_temp_t2 *)temp_t2)->mField0C = 0;
+}
+

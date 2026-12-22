@@ -93,3 +93,71 @@ void func_0025F3B8(hudHealthArmourData_s *arg0, prop_s *arg1)
         }
     }
 }
+
+extern void * data_0061ED4C;
+extern s32 data_00661CE4;
+extern f32 data_00661CE8;
+void func_002D19D0(s32, s32, s32, s32, s32);
+void func_002CFD50(s32);
+void func_002D0488(s32);
+void func_002D0960(s32);
+extern s32 players;
+extern char data_006686F8;
+f32 func_005CB530(f32, f32);
+
+/* Synthesized from m2c (0x0025CA28) */
+typedef struct UnkObj25CA28_data_0061ED4C
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj25CA28_data_0061ED4C;
+
+void func_0025CA28(void)
+{
+    s32 temp_a1;
+    s32 temp_a1_2;
+    s32 temp_s0;
+
+    if ((data_00661CE4 == 0) && (data_00661CE8 > 0.0f))
+    {
+        temp_s0 = (s32) (data_00661CE8 * 7e+01f);
+        func_002CFD50(0);
+        func_002D0960(1);
+        func_002D0488(1);
+        temp_a1 = ((UnkObj25CA28_data_0061ED4C *)data_0061ED4C)->mField18;
+        func_002D19D0(((UnkObj25CA28_data_0061ED4C *)data_0061ED4C)->mField00, temp_a1 - temp_s0, ((UnkObj25CA28_data_0061ED4C *)data_0061ED4C)->mField04 + 1, temp_a1 + 1, 0x80);
+        temp_a1_2 = ((UnkObj25CA28_data_0061ED4C *)data_0061ED4C)->mField14;
+        func_002D19D0(((UnkObj25CA28_data_0061ED4C *)data_0061ED4C)->mField00, temp_a1_2, ((UnkObj25CA28_data_0061ED4C *)data_0061ED4C)->mField04 + 1, temp_a1_2 + temp_s0 + 1, 0x80);
+    }
+}
+
+/* Synthesized from m2c (0x0025FFC0) */
+typedef struct UnkObj25FFC0_arg1
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+} UnkObj25FFC0_arg1;
+typedef struct UnkObj25FFC0_temp_s1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj25FFC0_temp_s1;
+typedef struct UnkObj25FFC0_elem
+{
+    char pad00[0x104];
+    f32 mField104; /* 0x104 */
+} UnkObj25FFC0_elem;
+
+void func_0025FFC0(s32 arg0, UnkObj25FFC0_arg1 *arg1)
+{
+    void *temp_s1;
+
+    temp_s1 = (arg0 * 8) + &data_006686F8;
+    ((UnkObj25FFC0_temp_s1 *)temp_s1)->mField04 = (f32) 1.0f;
+    ((UnkObj25FFC0_temp_s1 *)temp_s1)->mField00 = (f32) (func_005CB530(arg1->mField00, arg1->mField08) - ((((UnkObj25FFC0_elem *)(u8 *)(((arg0 * 0x1430) + players)))->mField104 * 3.1415927f) / 1.8e+02f));
+}
+

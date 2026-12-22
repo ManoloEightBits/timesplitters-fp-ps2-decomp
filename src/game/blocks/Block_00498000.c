@@ -176,3 +176,44 @@ void func_00499B40(UnkObj499B40 *arg0)
     func_0010E8E8(3, 0x100);
     ((UnkObj499B40_data_006C3E60 *)data_006C3E60)->mField238 = (s32) (((UnkObj499B40_data_006C3E60 *)data_006C3E60)->mField238 | 0x4000);
 }
+
+extern s32 data_0066EBB0;
+void func_002D2DF0(s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00499338) */
+typedef struct UnkObj499338
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj499338;
+
+void func_00499338(UnkObj499338 *arg0, s32 arg1, f32 fparg0, f32 fparg1)
+{
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f0_3;
+    f32 temp_f20;
+    f32 temp_f2;
+    f32 temp_f3;
+
+    temp_f2 = arg0->mField04;
+    if (temp_f2 >= 0.0f)
+    {
+        temp_f0 = (f32) data_0066EBB0;
+        if (temp_f2 <= temp_f0)
+        {
+            temp_f3 = arg0->mField0C;
+            if ((temp_f3 >= 0.0f) && (temp_f3 <= temp_f0))
+            {
+                temp_f0_2 = arg0->mField00;
+                temp_f20 = 1.0f;
+                func_002D2DF0((s32) ((temp_f0_2 + fparg0) - fparg1), (s32) (temp_f2 + temp_f20), (s32) ((temp_f0_2 - fparg0) - fparg1), (s32) (temp_f3 + temp_f20), arg1);
+                temp_f0_3 = arg0->mField08;
+                func_002D2DF0((s32) (temp_f0_3 + fparg0 + fparg1 + temp_f20), (s32) (arg0->mField04 + temp_f20), (s32) ((temp_f0_3 - fparg0) + fparg1 + temp_f20), (s32) (arg0->mField0C + temp_f20), arg1);
+            }
+        }
+    }
+}
+

@@ -122,4 +122,3 @@ s32 func_001493C0(s32 arg0)
     }
     return var_v0;
 }
-

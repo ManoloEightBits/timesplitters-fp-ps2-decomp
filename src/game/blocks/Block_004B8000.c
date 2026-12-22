@@ -185,3 +185,32 @@ s32 func_004BB2A8(s32 arg0)
 }
 #endif
 
+/* Synthesized from m2c (0x004BA768) */
+typedef struct UnkObj4BA768
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x218];
+    s32 mField21C; /* 0x21C */
+} UnkObj4BA768;
+typedef struct UnkObj4BA768_data_006C3E60
+{
+    char pad00[0x41D8];
+    s32 mField41D8; /* 0x41D8 */
+} UnkObj4BA768_data_006C3E60;
+typedef struct UnkObj4BA768_elem
+{
+    char pad00[0xA8];
+    s32 mFieldA8; /* 0xA8 */
+} UnkObj4BA768_elem;
+
+void func_004BA768(UnkObj4BA768 *arg0)
+{
+    arg0->mField21C = 0;
+    {
+        UnkObj4BA768_elem *elem0 = (UnkObj4BA768_elem *)(data_006C3E60 + (arg0->mField00 * 0xB4) + 0x81A8);
+
+        elem0->mFieldA8 = 0;
+    }
+    ((UnkObj4BA768_data_006C3E60 *)data_006C3E60)->mField41D8 = (s32) (((UnkObj4BA768_data_006C3E60 *)data_006C3E60)->mField41D8 - 1);
+}
+

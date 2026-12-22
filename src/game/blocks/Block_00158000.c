@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_00643674.h"
 
 // Functions of 0x00158000..0x0015BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -218,8 +219,6 @@ f32 func_0015A018(UnkObj15A018 *arg0)
     return var_f2;
 }
 
-extern void * data_00643674;
-
 /* Synthesized from m2c (0x00159998) */
 typedef struct UnkObj159998
 {
@@ -234,25 +233,12 @@ typedef struct UnkObj159998
     char padC4[0x18];
     f32 mFieldDC; /* 0xDC */
 } UnkObj159998;
-typedef struct UnkObj159998_data_00643674
-{
-    char pad00[0x1C];
-    void *mField1C; /* 0x1C */
-    char pad20[0xFC];
-    f32 mField11C; /* 0x11C */
-    f32 mField120; /* 0x120 */
-} UnkObj159998_data_00643674;
-typedef struct UnkObj159998_elem
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj159998_elem;
 
 void func_00159998(UnkObj159998 *arg0)
 {
     s32 temp_t1;
 
-    arg0->mFieldC0 = (s32) ((UnkObj159998_elem *)(u8 *)(((UnkObj159998_data_00643674 *)data_00643674)->mField1C))->mField08;
+    arg0->mFieldC0 = (s32) data_00643674->mField1C->mField08;
     if (arg0->mField28 & 0x20000)
     {
         arg0->mFieldB8 = (s32) (arg0->mFieldB8 | 0x20000);
@@ -271,10 +257,27 @@ void func_00159998(UnkObj159998 *arg0)
         arg0->mFieldC0 = 2;
     }
     arg0->mFieldB8 = (s32) (temp_t1 & 0xFFFE3FFF);
-    arg0->mFieldDC = (f32) ((UnkObj159998_data_00643674 *)data_00643674)->mField11C;
+    arg0->mFieldDC = (f32) data_00643674->mField11C;
     if (arg0->mFieldC0 == 1)
     {
-        arg0->mFieldDC = (f32) (arg0->mField6C - ((UnkObj159998_data_00643674 *)data_00643674)->mField120);
+        arg0->mFieldDC = (f32) (arg0->mField6C - data_00643674->mField120);
     }
+}
+
+extern f32 data_00615DD8;
+extern f32 data_00645110;
+void func_0010AAA8(s32);
+
+/* Synthesized from m2c (0x0015B4B8) */
+typedef struct UnkObj15B4B8
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj15B4B8;
+
+f32 func_0015B4B8(UnkObj15B4B8 *arg0)
+{
+    func_0010AAA8(arg0->mField1C);
+    return (data_00615DD8 * data_00645110) - 1.0f;
 }
 

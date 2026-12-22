@@ -109,3 +109,32 @@ s32 func_00204398(UnkObj204398 *arg0, s32 arg1)
     return var_v0;
 }
 
+extern char data_0065B450;
+
+/* Synthesized from m2c (0x00204320) */
+typedef struct UnkObj204320
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x14];
+    s32 mField1C; /* 0x1C */
+} UnkObj204320;
+typedef struct UnkObj204320_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj204320_elem;
+
+s32 func_00204320(UnkObj204320 *arg0)
+{
+    s32 temp_t2;
+    s32 var_v0;
+
+    var_v0 = 1;
+    if ((arg0 != ((void *)0)) && ((temp_t2 = arg0->mField00, (((u32) (temp_t2 - 0x13) < 2U) != 0)) || (temp_t2 == 0x26) || (temp_t2 == 0x13)))
+    {
+        var_v0 = arg0->mField1C >= ((UnkObj204320_elem *)(u8 *)(((arg0->mField04 * 0x90) + &data_0065B450)))->mField08;
+    }
+    return var_v0;
+}
+

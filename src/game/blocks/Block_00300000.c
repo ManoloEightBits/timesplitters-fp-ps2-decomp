@@ -400,3 +400,18 @@ void func_003037A8(UnkObj3037A8 *arg0)
     func_00159008(data_006B3CD4, &data_006F6650);
 }
 
+void func_0014CE88(f32, f32, f32, f32);
+
+/* Synthesized from m2c (0x00303078) */
+typedef struct UnkObj303078
+{
+    char pad00[0x200];
+    void *mField200; /* 0x200 */
+} UnkObj303078;
+
+void func_00303078(UnkObj303078 *arg0)
+{
+    arg0->mField200 = "";
+    func_0014CE88(3.0f, 0.25f, 0.15f, 0.5f);
+}
+

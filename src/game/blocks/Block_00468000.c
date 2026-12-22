@@ -45,3 +45,24 @@ s32 func_0046B7E0(void)
     return func_005D7CC0((s32)currentplayer->mField13A4, (data_00643670 * 0x1E8) + &data_0064377C, 0x80) != 0;
 }
 
+extern char data_00643678;
+void func_00150970(s32, s32);
+
+/* Synthesized from m2c (0x00469B08) */
+typedef struct UnkObj469B08
+{
+    char pad00[0x174];
+    s32 mField174; /* 0x174 */
+} UnkObj469B08;
+typedef struct UnkObj469B08_elem
+{
+    char pad00[0x104];
+    s16 mField104; /* 0x104 */
+} UnkObj469B08_elem;
+
+void func_00469B08(UnkObj469B08 *arg0)
+{
+    ((UnkObj469B08_elem *)(u8 *)(((data_00643670 * 0x1E8) + &data_00643678)))->mField104 = 0;
+    func_00150970(arg0->mField174, 0);
+}
+

@@ -31,3 +31,50 @@ s32 func_002F6298(u32 arg0)
     }
     return var_v0;
 }
+
+s32 func_002F6B28(s32 arg0)
+{
+    if ((u32)arg0 < 0x46 && (u32)data_006834A8[arg0].gunType < 0x42)
+    {
+        return data_00682F2C[data_006834A8[arg0].gunType].ammoType;
+    }
+    return 0;
+}
+
+s32 func_002F6B90(s32 arg0)
+{
+    if ((u32)arg0 < 0x46 && (u32)data_006834A8[arg0].gunType < 0x42)
+    {
+        return data_00682F2C[data_006834A8[arg0].gunType].ammoTypeSecondary;
+    }
+    return 0;
+}
+
+s32 func_002F69F8(u32 arg0)
+{
+    if (arg0 < 0x42)
+    {
+        gunInfo_s *info = &data_00682F2C[arg0];
+
+        return info->mField24C;
+    }
+    return -1;
+}
+
+s32 func_002F6A40(u32 arg0)
+{
+    if (arg0 < 0x42)
+    {
+        gunInfo_s *info = &data_00682F2C[arg0];
+
+        return info->mField250;
+    }
+    return -1;
+}
+
+s32 func_002F6248(s32 arg0)
+{
+    gunInfo_s *info = &data_00682F2C[data_006834A8[arg0].gunType];
+
+    return info->mField30;
+}

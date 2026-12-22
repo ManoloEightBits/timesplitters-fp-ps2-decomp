@@ -200,3 +200,36 @@ s32 func_00185AE0(s32 arg0, void **arg1)
     return ((UnkObj185AE0_temp_t3 *)temp_t3)->mField04;
 }
 
+f32 func_00187BC0(s32, s32);
+
+/* Synthesized from m2c (0x00187C30) */
+typedef struct UnkObj187C30
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj187C30;
+
+f32 func_00187C30(UnkObj187C30 *arg0)
+{
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 var_f0;
+    f32 var_f20;
+
+    var_f0 = 5e+05f;
+    if (!(arg0->mField00 & 0x20000))
+    {
+        temp_f20 = arg0->mField0C;
+        temp_f20_2 = temp_f20 * temp_f20;
+        var_f20 = temp_f20_2 * func_00187BC0(arg0->mField04, arg0->mField08);
+        if (arg0->mField00 & 0x40)
+        {
+            var_f20 *= 3.0f;
+        }
+        var_f0 = var_f20;
+    }
+    return var_f0;
+}
+

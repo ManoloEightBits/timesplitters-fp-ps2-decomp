@@ -108,3 +108,32 @@ s32 func_0015FF98(void)
     return var_s1;
 }
 
+extern void * data_00643E1C;
+
+/* Synthesized from m2c (0x0015E910) */
+typedef struct UnkObj15E910
+{
+    char pad00[0x1C];
+    void *mField1C; /* 0x1C */
+} UnkObj15E910;
+typedef struct UnkObj15E910_data_00643E1C
+{
+    char pad00[0x30];
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+} UnkObj15E910_data_00643E1C;
+typedef struct UnkObj15E910_temp_t3
+{
+    char pad00[0x1C];
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+} UnkObj15E910_temp_t3;
+
+f32 func_0015E910(UnkObj15E910 *arg0)
+{
+    void *temp_t3;
+
+    temp_t3 = arg0->mField1C;
+    return ((((((UnkObj15E910_data_00643E1C *)data_00643E1C)->mField34 - ((UnkObj15E910_data_00643E1C *)data_00643E1C)->mField30) - 0.8f) - 0.8f) - (((UnkObj15E910_temp_t3 *)temp_t3)->mField1C + 0.8f)) - (((UnkObj15E910_temp_t3 *)temp_t3)->mField20 + 0.8f);
+}
+

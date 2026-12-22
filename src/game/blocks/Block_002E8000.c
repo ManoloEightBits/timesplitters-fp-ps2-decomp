@@ -141,3 +141,46 @@ s32 func_002E9510(UnkObj2E9510 *arg0)
     return var_v0;
 }
 
+s32 func_002E9FD0(chrgun_s *arg0)
+{
+    chrdata_s *chr = (chrdata_s *)currentplayer->prop->chrdata;
+
+    if (func_002E93F8((void *)chr, 0) != 0 && arg0->mField44 != 0 &&
+        chr->mField210 == data_006834A8[chr->mField94].gunType)
+    {
+        return 1;
+    }
+    return 0;
+}
+
+/* Synthesized from m2c (0x002E9368) */
+typedef struct UnkObj2E9368
+{
+    char pad00[0x44];
+    s32 mField44; /* 0x44 */
+    char pad48[0xA8];
+    f32 mFieldF0; /* 0xF0 */
+} UnkObj2E9368;
+
+f32 func_002E9368(UnkObj2E9368 *arg0)
+{
+    f32 var_f0;
+    s32 temp_t2;
+
+    temp_t2 = arg0->mField44;
+    var_f0 = 1.0f;
+    if ((u32) (temp_t2 - 3) < 3U)
+    {
+        var_f0 = 0.0f;
+    }
+    if (temp_t2 == 2)
+    {
+        var_f0 = 1.0f - arg0->mFieldF0;
+    }
+    if (temp_t2 == 6)
+    {
+        var_f0 = arg0->mFieldF0;
+    }
+    return var_f0;
+}
+

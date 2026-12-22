@@ -343,3 +343,22 @@ u8 func_004AAF40(s32 arg0, s32 arg1)
     return var_v0;
 }
 
+extern char data_006C6178;
+
+/* Synthesized from m2c (0x004AAA18) */
+typedef struct UnkObj4AAA18_data_006C3E60
+{
+    char pad00[0x248];
+    s32 mField248; /* 0x248 */
+} UnkObj4AAA18_data_006C3E60;
+typedef struct UnkObj4AAA18_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4AAA18_elem;
+
+s32 func_004AAA18(void)
+{
+    return ((UnkObj4AAA18_elem *)(u8 *)(((((UnkObj4AAA18_data_006C3E60 *)data_006C3E60)->mField248 * 4) + &data_006C6178)))->mField04;
+}
+

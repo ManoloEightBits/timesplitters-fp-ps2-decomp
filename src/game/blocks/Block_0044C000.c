@@ -35,3 +35,18 @@ void func_0044DB50()
     }
 }
 
+void func_00151C98(s32, s32, s32, s32, f32);
+
+/* Synthesized from m2c (0x0044DD60) */
+typedef struct UnkObj44DD60
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj44DD60;
+
+void func_0044DD60(UnkObj44DD60 *arg0)
+{
+    func_00151C98(0, 0, 0, 0, 7e+01f);
+    arg0->mField40 = (s32) ((arg0->mField40 & ~2) | 0x40);
+}
+

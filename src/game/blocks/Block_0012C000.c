@@ -226,3 +226,91 @@ s32 func_0012FC00(UnkObj12FC00 *arg0, f32 fparg0)
     return var_v0;
 }
 
+extern s32 players;
+extern s32 data_00687674;
+
+/* Synthesized from m2c (0x0012E278) */
+typedef struct UnkObj12E278
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x1C];
+    s32 mField28; /* 0x28 */
+    char pad2C[0xAE4];
+    f32 mFieldB10; /* 0xB10 */
+} UnkObj12E278;
+typedef struct UnkObj12E278_temp_t1
+{
+    char pad00[0x84];
+    f32 mField84; /* 0x84 */
+    f32 mField88; /* 0x88 */
+    char pad8C[0x4];
+    f32 mField90; /* 0x90 */
+    f32 mField94; /* 0x94 */
+} UnkObj12E278_temp_t1;
+
+void func_0012E278(UnkObj12E278 *arg0, f32 fparg0)
+{
+    s32 temp_t0;
+    void *temp_t1;
+
+    temp_t0 = arg0->mField08;
+    arg0->mFieldB10 = fparg0;
+    arg0->mField28 = (s32) (arg0->mField28 | 0x20);
+    if (temp_t0 < data_00687674)
+    {
+        temp_t1 = (temp_t0 * 0x1430) + players;
+        ((UnkObj12E278_temp_t1 *)temp_t1)->mField84 = (f32) (fparg0 * 1.8f);
+        ((UnkObj12E278_temp_t1 *)temp_t1)->mField88 = (f32) arg0->mFieldB10;
+        ((UnkObj12E278_temp_t1 *)temp_t1)->mField90 = (f32) (arg0->mFieldB10 * 0.2f);
+        if (((UnkObj12E278_temp_t1 *)temp_t1)->mField94 < 1.05f)
+        {
+            ((UnkObj12E278_temp_t1 *)temp_t1)->mField94 = (f32) 1.05f;
+        }
+    }
+}
+
+/* Synthesized from m2c (0x0012E320) */
+typedef struct UnkObj12E320
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x1C];
+    s32 mField28; /* 0x28 */
+    char pad2C[0xAE4];
+    f32 mFieldB10; /* 0xB10 */
+    f32 mFieldB14; /* 0xB14 */
+} UnkObj12E320;
+typedef struct UnkObj12E320_temp_t3
+{
+    char pad00[0x84];
+    f32 mField84; /* 0x84 */
+    f32 mField88; /* 0x88 */
+    char pad8C[0x4];
+    f32 mField90; /* 0x90 */
+    f32 mField94; /* 0x94 */
+} UnkObj12E320_temp_t3;
+
+void func_0012E320(UnkObj12E320 *arg0)
+{
+    f32 temp_f1;
+    s32 temp_t0;
+    void *temp_t3;
+
+    temp_f1 = arg0->mFieldB14;
+    temp_t0 = arg0->mField08;
+    arg0->mFieldB10 = temp_f1;
+    arg0->mField28 = (s32) (arg0->mField28 & ~0x20);
+    if (temp_t0 < data_00687674)
+    {
+        temp_t3 = (temp_t0 * 0x1430) + players;
+        ((UnkObj12E320_temp_t3 *)temp_t3)->mField84 = (f32) (temp_f1 * 1.8f);
+        ((UnkObj12E320_temp_t3 *)temp_t3)->mField88 = (f32) arg0->mFieldB14;
+        ((UnkObj12E320_temp_t3 *)temp_t3)->mField90 = (f32) (arg0->mFieldB14 * 0.2f);
+        if (((UnkObj12E320_temp_t3 *)temp_t3)->mField94 < 1.05f)
+        {
+            ((UnkObj12E320_temp_t3 *)temp_t3)->mField94 = (f32) 1.05f;
+        }
+    }
+}
+

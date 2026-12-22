@@ -142,3 +142,24 @@ void func_00445D88(UnkObj445D88 *arg0)
     func_00159008(data_006B3CD4, &data_006B4AE8);
 }
 
+void func_0014E8F0(const char *, s32, s32, s32, s32, f32);
+void func_00150908(void *);
+void func_00151C98(s32, const char *, s32, s32, f32);
+
+/* Synthesized from m2c (0x00446240) */
+typedef struct UnkObj446240
+{
+    char pad00[0x5C];
+    f32 mField5C; /* 0x5C */
+    f32 mField60; /* 0x60 */
+} UnkObj446240;
+
+void func_00446240(UnkObj446240 *arg0)
+{
+    func_00151C98(0x20000, "", 0, 0, 45.0f);
+    func_00150908(arg0);
+    func_0014E8F0("", -1, 0x4000, 0, 0, 77.0f);
+    arg0->mField5C = (f32) 12.0f;
+    arg0->mField60 = (f32) -1e+02f;
+}
+

@@ -360,3 +360,27 @@ void func_0021E1C8(f32 fparg0)
     }
 }
 
+/* Synthesized from m2c (0x0021E050) */
+typedef struct UnkObj21E050
+{
+    char pad00[0x58];
+    f32 mField58; /* 0x58 */
+    char pad5C[0x4];
+    f32 mField60; /* 0x60 */
+} UnkObj21E050;
+
+f32 func_0021E050(UnkObj21E050 *arg0)
+{
+    f32 var_f0;
+
+    if (arg0 != ((void *)0))
+    {
+        var_f0 = arg0->mField58 / arg0->mField60;
+    }
+    else
+    {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
+

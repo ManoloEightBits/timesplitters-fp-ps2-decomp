@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_00643674.h"
 
 // Functions of 0x00150000..0x00153FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -139,7 +140,6 @@ s32 func_00150BB8(s32 arg0, UnkObj150BB8_arg1 *arg1)
 }
 
 extern void * data_00643E1C;
-extern void * data_00643674;
 extern void * data_00643E20;
 
 /* Synthesized from m2c (0x00151768) */
@@ -156,11 +156,6 @@ f32 func_00151768(void)
 }
 
 /* Synthesized from m2c (0x00151C60) */
-typedef struct UnkObj151C60_data_00643674
-{
-    char pad00[0x4C];
-    f32 mField4C; /* 0x4C */
-} UnkObj151C60_data_00643674;
 typedef struct UnkObj151C60_data_00643E1C
 {
     char pad00[0x34];
@@ -169,44 +164,26 @@ typedef struct UnkObj151C60_data_00643E1C
 
 void func_00151C60(f32 fparg0)
 {
-    ((UnkObj151C60_data_00643674 *)data_00643674)->mField4C = fparg0;
+    data_00643674->mField4C = fparg0;
     ((UnkObj151C60_data_00643E1C *)data_00643E1C)->mField34 = fparg0;
 }
 
 /* Synthesized from m2c (0x00151F68) */
-typedef struct UnkObj151F68_data_00643674
-{
-    char pad00[0x1DC];
-    s32 mField1DC; /* 0x1DC */
-} UnkObj151F68_data_00643674;
-
 void func_00151F68(void)
 {
-    ((UnkObj151F68_data_00643674 *)data_00643674)->mField1DC = 0;
+    data_00643674->mField1DC = 0;
 }
 
 /* Synthesized from m2c (0x00151F90) */
-typedef struct UnkObj151F90_data_00643674
-{
-    char pad00[0x1E0];
-    s32 mField1E0; /* 0x1E0 */
-} UnkObj151F90_data_00643674;
-
 void func_00151F90(void)
 {
-    ((UnkObj151F90_data_00643674 *)data_00643674)->mField1E0 = 0;
+    data_00643674->mField1E0 = 0;
 }
 
 /* Synthesized from m2c (0x00151FE8) */
-typedef struct UnkObj151FE8_data_00643674
-{
-    char pad00[0x1DC];
-    s32 mField1DC; /* 0x1DC */
-} UnkObj151FE8_data_00643674;
-
 void func_00151FE8(s32 arg0)
 {
-    ((UnkObj151FE8_data_00643674 *)data_00643674)->mField1DC = arg0;
+    data_00643674->mField1DC = arg0;
 }
 
 /* Synthesized from m2c (0x00152048) */
@@ -222,17 +199,10 @@ void func_00152048(void)
 }
 
 /* Synthesized from m2c (0x00151FB8) */
-typedef struct UnkObj151FB8_data_00643674
-{
-    char pad00[0x1DC];
-    s32 mField1DC; /* 0x1DC */
-    s32 mField1E0; /* 0x1E0 */
-} UnkObj151FB8_data_00643674;
-
 void func_00151FB8(void)
 {
-    ((UnkObj151FB8_data_00643674 *)data_00643674)->mField1DC = 0;
-    ((UnkObj151FB8_data_00643674 *)data_00643674)->mField1E0 = 0;
+    data_00643674->mField1DC = 0;
+    data_00643674->mField1E0 = 0;
 }
 
 extern void * data_00643E1C;
@@ -397,5 +367,70 @@ f32 func_00152178(UnkObj152178 *arg0)
         var_f2 += ((UnkObj152178_temp_t2 *)temp_t2)->mField68 - ((UnkObj152178_temp_t2 *)temp_t2)->mField80;
     }
     return var_f2;
+}
+
+void func_00152010(void)
+{
+    s32 temp = data_00643674->mField1DC;
+
+    data_00643674->mField1DC = data_00643674->mField1E0;
+    data_00643674->mField1E0 = temp;
+}
+
+s32 func_0014C798(void *, s32, s32);
+void func_0014C9F8(s32);
+void func_0014CB10();
+void func_0014DF50(s32, f32);
+void func_0014E008();
+void *func_0014E360();
+void func_0014E8F0(s32, s32, s32, s32, s32, f32);
+void func_0014F430(s32);
+void func_00151C98(s32, const char *, s32, s32, f32);
+void func_00154CB8();
+void func_00158230(s32, f32, f32, f32, f32);
+void func_00158378(void *, s32);
+s32 func_001600F0(s32);
+
+/* Synthesized from m2c (0x001504F0) */
+typedef struct UnkObj1504F0
+{
+    char pad00[0x1C];
+    void *mField1C; /* 0x1C */
+} UnkObj1504F0;
+typedef struct UnkObj1504F0_elem
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+    char pad20[0x28];
+    s32 mField48; /* 0x48 */
+} UnkObj1504F0_elem;
+
+s32 func_001504F0(UnkObj1504F0 *arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4)
+{
+    s32 temp_s4;
+    s32 temp_v0;
+
+    temp_s4 = func_001600F0(5);
+    temp_v0 = func_0014C798(arg0, 0, 2);
+    func_0014C9F8(temp_v0);
+    func_00151C98(0x100, "", 0, 0, fparg0);
+    func_0014DF50(0, 8e+01f);
+    func_0014E8F0(arg1, -1, 0x30C04, 0, 0, 2.0f);
+    if (arg0 != ((void *)0))
+    {
+        ((UnkObj1504F0_elem *)(u8 *)(func_0014E360()))->mField1C = (s32) ((UnkObj1504F0_elem *)(u8 *)(arg0->mField1C))->mField48;
+    }
+    if (arg2 != 0)
+    {
+        func_0014F430(1);
+        func_0014E8F0(arg2, -1, 0x30404, 0, 0, 1.0f);
+    }
+    func_0014E008();
+    func_0014CB10();
+    func_00158230(temp_v0, fparg1, fparg2, fparg3, fparg4);
+    func_00158378(arg0, temp_v0);
+    func_001600F0(temp_s4);
+    func_00154CB8();
+    return temp_v0;
 }
 

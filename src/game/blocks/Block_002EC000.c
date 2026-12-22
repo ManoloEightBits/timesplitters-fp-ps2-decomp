@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/gun.h"
 
 // Functions of 0x002EC000..0x002EFFFF whose class and translation unit are not known yet.

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_00643674.h"
 
 // Functions of 0x00538000..0x0053BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -264,3 +265,19 @@ void func_00538FA0(UnkObj538FA0 *arg0)
     func_0055BE48(arg0, 0x27);
 }
 
+void func_0043EEA0(void *, s32, void (*)());
+void func_0043E2B0(void *, s32, void (*)());
+void func_00539DF8();
+void func_00539E78();
+
+void func_00539E30(void *arg0)
+{
+    data_00643674->flags |= 0x4000;
+    func_0043EEA0(arg0, 1, func_00539DF8);
+}
+
+void func_0053A1B8(void *arg0)
+{
+    data_00643674->flags |= 0x4000;
+    func_0043E2B0(arg0, 1, func_00539E78);
+}

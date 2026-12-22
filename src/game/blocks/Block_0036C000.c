@@ -199,3 +199,165 @@ void func_0036C990(void)
     ((UnkObj36C990_temp_v0_8 *)temp_v0_8)->mField04 = (s32) (((UnkObj36C990_temp_v0_8 *)temp_v0_8)->mField04 | 0x20000);
 }
 
+/* Synthesized from m2c (0x0036F680) */
+typedef struct UnkObj36F680_data_00828750
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+} UnkObj36F680_data_00828750;
+
+void func_0036F680(void)
+{
+    func_005D7F08(data_00828750, 0, 8);
+    ((UnkObj36F680_data_00828750 *)data_00828750)->mField04 = (f32) 6.0f;
+}
+
+extern f32 data_00669388;
+f32 func_005CB300(f32);
+s32 func_0036DD50(s32, f32);
+
+/* Synthesized from m2c (0x0036D298) */
+typedef struct UnkObj36D298
+{
+    char pad00[0x70];
+    f32 mField70; /* 0x70 */
+    char pad74[0x5C];
+    f32 mFieldD0; /* 0xD0 */
+} UnkObj36D298;
+
+void func_0036D298(UnkObj36D298 *arg0)
+{
+    f32 temp_f20;
+    f32 temp_f21;
+
+    temp_f21 = 3.6e+02f;
+    temp_f20 = arg0->mField70 + (arg0->mFieldD0 * data_00669388);
+    arg0->mField70 = (f32) (temp_f20 - (func_005CB300(temp_f20 / temp_f21) * temp_f21));
+}
+
+/* Synthesized from m2c (0x0036DDB8) */
+typedef struct UnkObj36DDB8
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj36DDB8;
+
+void func_0036DDB8(UnkObj36DDB8 *arg0)
+{
+    s32 temp_s0;
+    s32 temp_s0_2;
+
+    temp_s0 = func_0036DD50(data_00698530 + 0x20, 4.0f) & 1;
+    temp_s0_2 = temp_s0 & func_0036DD50(data_00698530 + 0x28, 3.5f);
+    if (!(temp_s0_2 & func_0036DD50(data_00698530 + 0x30, 1.0f)))
+    {
+        arg0->mField18 = (s32) (arg0->mField18 | 0x40);
+    }
+}
+
+extern s32 data_0066EBA8;
+extern f32 data_0069868C;
+void func_00275448(s32, s32);
+void func_0036DA30(void *, s32, s32, s32, f32, f32);
+extern f32 data_00747050;
+extern f32 data_00747054;
+extern f32 data_00747058;
+extern f32 data_0074705C;
+
+/* Synthesized from m2c (0x0036DBC0) */
+typedef struct UnkObj36DBC0
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x20];
+    s32 mField28; /* 0x28 */
+} UnkObj36DBC0;
+typedef struct UnkObj36DBC0_temp_t2
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj36DBC0_temp_t2;
+typedef struct UnkObj36DBC0_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj36DBC0_elem;
+
+void func_0036DBC0(UnkObj36DBC0 *arg0)
+{
+    f32 temp_f20;
+    f32 temp_f21;
+    f32 temp_f22;
+    f32 temp_f23;
+    f32 temp_f2;
+    void *temp_t2;
+
+    temp_f23 = 1.0f;
+    temp_f2 = data_0069868C + (data_00669388 * (temp_f23 / (f32) data_0066EBA8));
+    data_0069868C = temp_f2;
+    if (3.1415927f < temp_f2)
+    {
+        data_0069868C = temp_f2 - 6.2831855f;
+    }
+    temp_t2 = arg0->mField04;
+    temp_f20 = 0.2f;
+    temp_f21 = 3.25f;
+    temp_f22 = 0.1f;
+    func_00275448(((UnkObj36DBC0_temp_t2 *)temp_t2)->mField10, ((UnkObj36DBC0_elem *)(u8 *)(((UnkObj36DBC0_temp_t2 *)temp_t2)->mField04))->mField04);
+    func_0036DA30(arg0, 9, 0x90000, data_00698530 + 0x28, temp_f20, temp_f21);
+    func_0036DA30(arg0, 7, 0x70000, data_00698530 + 0x20, temp_f20, temp_f21);
+    func_0036DA30(arg0, 0xA, 0xA0000, data_00698530 + 0x30, temp_f22, temp_f23);
+    func_0036DA30(arg0, 8, 0x80000, data_00698530 + 0x30, temp_f22, temp_f23);
+    arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
+}
+
+/* Synthesized from m2c (0x0036FA90) */
+typedef struct UnkObj36FA90
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj36FA90;
+typedef struct UnkObj36FA90_elem
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+} UnkObj36FA90_elem;
+
+f32 func_0036FA90(UnkObj36FA90 *arg0)
+{
+    f32 *var_t3;
+    f32 var_f0;
+    s32 temp_t2;
+
+    temp_t2 = ((UnkObj36FA90_elem *)(u8 *)(arg0->mField14))->mField34;
+    switch (temp_t2)
+    {
+    case 0x31:
+    case 0x32:
+    case 0x33:
+    case 0x34:
+        var_t3 = &data_00747050;
+block_3:
+        var_f0 = *var_t3;
+        break;
+    default:
+        var_f0 = 0.0f;
+        break;
+    case 0x28:
+    case 0x2C:
+        var_t3 = &data_0074705C;
+        goto block_3;
+    case 0x2D:
+    case 0x2F:
+        var_t3 = &data_00747058;
+        goto block_3;
+    case 0x2E:
+    case 0x30:
+        var_t3 = &data_00747054;
+        goto block_3;
+    }
+    return var_f0;
+}
+
