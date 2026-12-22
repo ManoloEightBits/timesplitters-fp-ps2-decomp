@@ -204,7 +204,7 @@ void func_00529840(void)
     return;
 }
 
-s32 func_001079D8(s32, s32);
+s32 memAlloc(s32, s32);
 void func_005D7F08(s32, s32, s32);
 
 /* Synthesized from m2c (0x00529A68) */
@@ -214,7 +214,7 @@ void func_00529A68(void)
 
     if (data_00839258 == 0)
     {
-        temp_v0 = func_001079D8(0x211D0, 0);
+        temp_v0 = memAlloc(0x211D0, 0);
         data_00839258 = temp_v0;
         func_005D7F08(temp_v0, 0, 0x211D0);
     }

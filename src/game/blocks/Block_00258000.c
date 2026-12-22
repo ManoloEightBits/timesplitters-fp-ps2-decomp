@@ -10,8 +10,8 @@ void func_00258918(void)
 extern f32 data_00661CF8;
 extern f32 data_00661CFC;
 extern s32 * data_00671420;
-s32 func_00160B68(s32);
-void func_002CFAC0(s32);
+s32 miscTextureGetNum(s32);
+void dlSelectTextureKick(s32);
 void func_002D0960(s32);
 void func_002DB640(s32, s32, s32, s32, s32, f32, f32, f32, f32);
 
@@ -42,8 +42,8 @@ void func_002596D8(f32 fparg0, f32 fparg1)
     if ((temp_t3 != ((void *)0)) && (((UnkObj2596D8_temp_t3 *)temp_t3)->mField94 == 0))
     {
         temp_f20 = 15.0f;
-        temp_v0 = func_00160B68(0x119);
-        func_002CFAC0(temp_v0);
+        temp_v0 = miscTextureGetNum(0x119);
+        dlSelectTextureKick(temp_v0);
         func_002D0960(2);
         temp_f12 = data_00661CF8 * temp_f20;
         temp_f13 = data_00661CFC * temp_f20;

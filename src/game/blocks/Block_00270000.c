@@ -8,7 +8,8 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_00273DD8(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab bcd2int (util/rtc.c)
+s32 bcd2int(s32 arg0)
 {
     return ((arg0 >> 4) * 0xA) + (arg0 & 0xF);
 }

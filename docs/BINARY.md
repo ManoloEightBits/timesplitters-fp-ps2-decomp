@@ -135,6 +135,27 @@ field takes its TS2 name only when our code uses it that way:
   (`eyedist`), and moves `+0x94` (`eyeheight`) towards it. `func_0012E278` sets those four from the character's scale.
 - `movementtype` is where TS2 has it, 8 bytes after `numframes`.
 
+### Functions named from *TimeSplitters 2*
+
+Source of every name: `TS2 OPM53 SCUS-97176 symtab`, the file in the first column. Found on 2026-12-22 with
+`ts2_match.py align`, which lays each TS2 file along our code and asks for constants, strings, calls or size that agree and
+for neighbours that agree too; each was then read by hand. In every file our functions follow the TS2 order.
+
+| TS2 file | Functions | What supports them |
+| --- | --- | --- |
+| `em/em.c` | `setToIPUtags` (`0x002CD5D8`), `setDMAtoIPU` (`0x002CD660`), `setDMAfromIPU` (`0x002CD6A8`), `getFlags` (`0x002CEEB0`), `DecodeMovieToMem` (`0x002CEF38`) | The two DMA helpers write the same IPU registers (`0x1000B400`, `0x1000B000`) with the same modes; the movie decoder calls nine functions in the same places. |
+| `em/image.c` | `MakeCSM1Palette` (`0x002E1930`), `OpenXPM` (`0x002E1A80`), `OpenRGB` (`0x002E1F90`), `GetFormat` (`0x002E23C0`), `ImageMakePalette` (`0x002E2740`) | The four `sscanf` formats of the XPM reader, the magic number of the SGI format (0x01DA) and the five format codes `GetFormat` compares; the palette maker calls the allocator, a clear and `MakeCSM1Palette`. |
+| `em/dl.c` | `dlSelectTextureKick` (`0x002CFAC0`), `dlFillRectangleFloat` (`0x002D1C28`), `dlFillRectangleColFloat` (`0x002D1E90`), `dlDrawAALine` (`0x002D2DF0`), `dlDrawTriangleStrip` (`0x002D2FE8`) | The GIF tag and register constants of each primitive; `dlSelectTextureKick` is called at the same place by eight of the pairs below and never contradicted. |
+| `front/gui.c` | `miscTextureGetNum` (`0x00160B68`), `guiAmountBarGfx` (`0x001614B0`), `guiDrawButton` (`0x001619B8`), `guiDrawBlueDPad` (`0x00161A90`), `guiDrawBlueDPadButton` (`0x00161B88`), `guiDrawBlueButton` (`0x00161C90`), `guiDrawArrowRight` (`0x00161DD0`), `guiDrawArrowLeft` (`0x00161E68`), `guiDrawCircle` (`0x00161F98`), `guiHGradient` (`0x001622A8`), `guiVGradient` (`0x00162330`), `guiTriGradient` (`0x001623B8`), `guiDrawRoundBox` (`0x00162440`) | The texture coordinates of each icon and the calls in the same places. The fourth arrow (`func_00161F00`) is not named: `guiDrawArrowUp` and `guiDrawArrowDown` look the same from outside, and we have only one of them. |
+| `mcard/mcard.c` | `makeIconSys` (`0x00114A40`), `mcardIconClusters` (`0x00114C60`), `mcardReset` (`0x00114CE8`), `mcardTick` (`0x00114DA8`), `mcardFileExists` (`0x00116278`), `mcardFileRead` (`0x001162C0`), `mcardFileWrite` (`0x00116348`) | The `host0:mcard/` file names, and the command each one stores: 10, 0x20 and 0x28. |
+| `file/inflate.c` | `huft_build` (`0x00136E28`), `inflate_codes` (`0x00137398`), `inflate_fixed` (`0x00137AE8`), `inflate_dynamic` (`0x00137C70`), `FlushOut` (`0x00138458`) | The code lengths of the fixed tables (144, 255, 280, 288), the 30 distances, and which calls which. |
+| `mem/mem.c` | `memAlloc` (`0x001079D8`) | The two marks of a block (0x41434F4C and 0x4D454D4C), a size and a period as arguments, and its place in `ImageMakePalette`. |
+| `util/rtc.c` | `bcd2int` (`0x00273DD8`), `clock2u32` (`0x00273E58`) | BCD to integer called six times; the seconds in a minute, an hour, a day, 31 days and 372 days. |
+
+Looked at and not named: `func_002D3698` and `func_002DB640` (both stand where TS2 calls `dlTextureRectangle`),
+`func_00135C88` (`fileLoad` returns a buffer, ours takes one), `func_00136DB8` (`AllocMem` has a check ours lacks), and the C
+library (`func_005D7F08`, `func_005DA1B8`): with their real names GCC would replace calls by its own code.
+
 ### `ViewDef_s`
 
 The fields of TS2's `ViewDef_s` and `window_s` in the same order. Up to `particleScale` (`+0x268`) the offsets are the same;

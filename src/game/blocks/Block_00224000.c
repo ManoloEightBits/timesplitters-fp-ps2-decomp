@@ -209,13 +209,13 @@ void func_00224188(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 extern s32 data_00660364;
 extern s32 data_00628E48;
 extern s32 data_0064605C;
-s32 func_001079D8(s32, s32);
+s32 memAlloc(s32, s32);
 void func_002270C8();
 
 /* Synthesized from m2c (0x00227368) */
 void func_00227368(void)
 {
-    data_00660360 = func_001079D8(((data_0064605C * 0x28) + 0x37) & ~0xF, data_00628E48 != 0);
+    data_00660360 = memAlloc(((data_0064605C * 0x28) + 0x37) & ~0xF, data_00628E48 != 0);
     data_00660364 = 0;
     func_002270C8();
     return;

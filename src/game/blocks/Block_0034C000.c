@@ -287,7 +287,7 @@ void func_0034DDC0(void)
 }
 
 extern s32 data_008286F0;
-s32 func_001079D8(s32, s32);
+s32 memAlloc(s32, s32);
 void func_0018C410(s32);
 
 /* Synthesized from m2c (0x0034DD10) */
@@ -303,7 +303,7 @@ void func_0034DD10(void)
     func_00111F70(0x3B4);
     func_00111F70(0x649);
     func_00111F70(0x64A);
-    data_008286F0 = func_001079D8(0x580, 1);
+    data_008286F0 = memAlloc(0x580, 1);
 }
 
 void func_0038B7A8(s32);
@@ -374,7 +374,7 @@ s32 func_0034E128()
 /* Synthesized from m2c (0x0034D3D0) */
 void func_0034D3D0(void)
 {
-    data_008286A0 = func_001079D8(0x10, 1);
+    data_008286A0 = memAlloc(0x10, 1);
     func_00111F70(0xC73);
     return;
 }

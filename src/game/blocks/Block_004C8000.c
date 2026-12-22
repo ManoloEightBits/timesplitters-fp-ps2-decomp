@@ -7,7 +7,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_001079D8(s32, s32); // 0x001079D8
+s32 memAlloc(s32, s32); // 0x001079D8
 s32 func_004CBD18(s32);      // 0x004CBD18
 void func_005D7F08();        // 0x005D7F08
 extern s32 data_00831170;
@@ -31,7 +31,7 @@ void func_004CB310()
 {
     s32 temp_v0;
 
-    temp_v0 = func_001079D8(0x10000, 2);
+    temp_v0 = memAlloc(0x10000, 2);
     data_00831174 = temp_v0;
     func_005D7F08(temp_v0, 0, 0x10000);
     data_00831178 = 0;
@@ -310,9 +310,9 @@ void func_004CB390(void)
 {
     s32 *temp_v0;
 
-    data_00831180 = func_001079D8(0x1FFF0, 1);
+    data_00831180 = memAlloc(0x1FFF0, 1);
     func_005D7F08(&data_00831188, 0, 0x200);
-    temp_v0 = func_001079D8(0x8000, 1);
+    temp_v0 = memAlloc(0x8000, 1);
     data_00831170 = temp_v0;
     func_005D7F08(temp_v0, 0, 0x8000);
     return;
@@ -343,4 +343,48 @@ s32 func_004CB408(s32 arg0)
         var_v0 = var_t0;
     }
     return var_v0;
+}
+
+extern char data_006D1358;
+
+/* Synthesized from m2c (0x004C9718) */
+typedef struct UnkObj4C9718_temp_a0
+{
+    s32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    char pad24[0x8];
+    s32 mField2C; /* 0x2C */
+    f32 mField30; /* 0x30 */
+    char pad34[0x8];
+    s32 mField3C; /* 0x3C */
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+} UnkObj4C9718_temp_a0;
+
+void func_004C9718(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, f32 fparg5, f32 fparg6, f32 fparg7)
+{
+    void *temp_a0;
+
+    temp_a0 = (arg0 * 0x48) + &data_006D1358;
+    ((UnkObj4C9718_temp_a0 *)temp_a0)->mField08 = fparg1;
+    ((UnkObj4C9718_temp_a0 *)temp_a0)->mField0C = fparg2;
+    ((UnkObj4C9718_temp_a0 *)temp_a0)->mField30 = (f32) 1.0f;
+    ((UnkObj4C9718_temp_a0 *)temp_a0)->mField10 = fparg3;
+    ((UnkObj4C9718_temp_a0 *)temp_a0)->mField14 = fparg4;
+    ((UnkObj4C9718_temp_a0 *)temp_a0)->mField18 = fparg5;
+    ((UnkObj4C9718_temp_a0 *)temp_a0)->mField1C = fparg6;
+    ((UnkObj4C9718_temp_a0 *)temp_a0)->mField20 = fparg7;
+    ((UnkObj4C9718_temp_a0 *)temp_a0)->mField00 = 0;
+    ((UnkObj4C9718_temp_a0 *)temp_a0)->mField40 = 0;
+    ((UnkObj4C9718_temp_a0 *)temp_a0)->mField44 = 0;
+    ((UnkObj4C9718_temp_a0 *)temp_a0)->mField3C = 0;
+    ((UnkObj4C9718_temp_a0 *)temp_a0)->mField2C = 0;
+    ((UnkObj4C9718_temp_a0 *)temp_a0)->mField04 = fparg0;
 }

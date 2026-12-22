@@ -7,7 +7,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_001079D8(s32, s32);                                               // 0x001079D8
+s32 memAlloc(s32, s32);                                               // 0x001079D8
 void func_001F8C70();                                                      // 0x001F8C70
 void func_002D9A38(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); // 0x002D9A38
 extern char data_00802560;
@@ -24,7 +24,7 @@ void func_001F8C08()
 void func_001F8C28()
 {
     data_008016B4 = 0xC8;
-    data_008016B0 = func_001079D8(0x5780, 1);
+    data_008016B0 = memAlloc(0x5780, 1);
     func_001F8C70();
 }
 
@@ -119,7 +119,7 @@ void func_001FA870(s32 arg0)
     }
 }
 
-void func_002CFAC0(s32);
+void dlSelectTextureKick(s32);
 void func_002D0960(s32);
 void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -134,7 +134,7 @@ void func_001FB310(s32 arg0, f32 fparg0)
     s32 var_s0;
 
     var_s0 = 0;
-    func_002CFAC0(-6);
+    dlSelectTextureKick(-6);
     func_002D0960(1);
     func_002CFD50(0);
     if (arg0 > 0)

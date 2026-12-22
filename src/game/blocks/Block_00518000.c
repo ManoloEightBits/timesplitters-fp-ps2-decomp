@@ -641,3 +641,81 @@ s32 func_00519908(UnkObj519908 *arg0, s32 *arg1)
     }
     return var_v0;
 }
+
+extern s32 data_006ED168;
+extern s32 data_006ED2D0;
+extern s32 data_008374A0;
+extern s32 data_008374A4;
+extern f32 data_00837D28;
+extern s32 data_00837D2C;
+void func_001A6A40(s32, s32);
+void func_001A6BA0(s32, s32);
+s32 func_001A6ED8(s32);
+void func_0028D140(s32, s32, s32);
+void func_00375E78(s32, f32);
+s32 func_005162D8();
+void func_00518B18(void *, s32);
+
+/* Synthesized from m2c (0x0051BFD0) */
+typedef struct UnkObj51BFD0_temp_t2
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x2C];
+    s32 mField38; /* 0x38 */
+} UnkObj51BFD0_temp_t2;
+typedef struct UnkObj51BFD0_temp_v0
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0xC];
+    void *mField7C; /* 0x7C */
+} UnkObj51BFD0_temp_v0;
+typedef struct UnkObj51BFD0_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj51BFD0_elem;
+
+void func_0051BFD0(s32 arg0)
+{
+    void *temp_t2;
+    void *temp_v0;
+
+    if (data_008374A0 != 0)
+    {
+        if (func_005162D8(arg0, 0x11) == 0)
+        {
+            if (data_008374A4 == 0)
+            {
+                func_00375E78(3, 6.5f);
+                func_00518B18(&data_006ED2D0, arg0);
+                func_001A6A40(func_001A6ED8(0x4C544431), 2);
+                func_001A6BA0(func_001A6ED8(0x4C544431), 1);
+                temp_v0 = func_003960C0(0x5A4C4654);
+                temp_t2 = ((UnkObj51BFD0_temp_v0 *)temp_v0)->mField7C;
+                ((UnkObj51BFD0_temp_t2 *)temp_t2)->mField08 = 4;
+                ((UnkObj51BFD0_temp_t2 *)temp_t2)->mField38 = 0;
+                data_008374A4 = 1;
+                ((UnkObj51BFD0_elem *)(u8 *)(&data_006ED168))->mField14 = (s32) (((UnkObj51BFD0_elem *)(u8 *)(&data_006ED168))->mField14 | 1);
+                ((UnkObj51BFD0_temp_v0 *)temp_v0)->mField68 = (f32) -32.182873f;
+                ((UnkObj51BFD0_temp_v0 *)temp_v0)->mField6C = (f32) 98.6495f;
+                ((UnkObj51BFD0_temp_v0 *)temp_v0)->mField64 = (f32) -9.101978f;
+            }
+        }
+    }
+    if (data_008374A0 != 0)
+    {
+        if (data_008374A4 != 0)
+        {
+            data_00837D28 -= data_00669388 * (1.0f / (f32) data_0066EBA8);
+        }
+    }
+    if ((data_00837D28 < 0.0f) && (data_00837D2C == 0))
+    {
+        func_0028D140(0x1204, 0x100, 0);
+        data_00837D2C = 1;
+    }
+}

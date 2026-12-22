@@ -90,7 +90,7 @@ void func_001CB9E8(void)
 extern s32 data_00653AC0;
 extern s32 data_00687674;
 extern s32 data_006B0000;
-s32 func_001079D8(s32, s32);
+s32 memAlloc(s32, s32);
 void func_001C8970();
 void func_003B91F8();
 void func_005D7F08(s32, s32, s32);
@@ -100,12 +100,39 @@ void func_001C9490(void)
 {
     s32 temp_v0;
 
-    players = func_001079D8(data_00687674 * 0x1430, 1);
-    temp_v0 = func_001079D8(((data_00687674 * 0x238) + 0xF) & ~0xF, 1);
+    players = memAlloc(data_00687674 * 0x1430, 1);
+    temp_v0 = memAlloc(((data_00687674 * 0x238) + 0xF) & ~0xF, 1);
     data_006B0000 = temp_v0;
     func_005D7F08(temp_v0, 0, ((data_00687674 * 0x238) + 0xF) & ~0xF);
-    data_00653AC0 = func_001079D8(((data_00687674 * 0x3E0) + 0xF) & ~0xF, 1);
+    data_00653AC0 = memAlloc(((data_00687674 * 0x3E0) + 0xF) & ~0xF, 1);
     func_003B91F8();
     func_001C8970();
+    return;
+}
+
+void func_00249340(u32, s32);
+void func_00248CC0(s32, s32, s32, f32);
+
+/* Synthesized from m2c (0x001CA380) */
+typedef struct UnkObj1CA380
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj1CA380;
+
+void func_001CA380(UnkObj1CA380 *arg0, s32 arg1)
+{
+    s32 temp_a0;
+
+    temp_a0 = arg0->mField04;
+    if (temp_a0 >= 0)
+    {
+        if (arg1 == 0)
+        {
+            func_00249340(temp_a0, -1);
+            return;
+        }
+        func_00248CC0(temp_a0, 3, arg1, 0.0f);
+    }
     return;
 }

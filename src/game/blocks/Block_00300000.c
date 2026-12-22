@@ -802,3 +802,66 @@ void func_00302E00(s32 arg0)
         data_00827398 = -1;
     }
 }
+
+void func_002755B0(void *, f32);
+void func_00580458(s32, s32, void *);
+
+/* Synthesized from m2c (0x00302910) */
+typedef struct UnkObj302910
+{
+    void *mField00; /* 0x00 */
+    char pad04[0xE98];
+    void *mFieldE9C; /* 0xE9C */
+} UnkObj302910;
+typedef struct UnkObj302910_temp_a7
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj302910_temp_a7;
+typedef struct UnkObj302910_temp_t2
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    char pad14[0x74];
+    void *mField88; /* 0x88 */
+} UnkObj302910_temp_t2;
+typedef struct UnkObj302910_temp_t3
+{
+    char pad00[0x10];
+    f32 mField10; /* 0x10 */
+    u8 mField14; /* 0x14 */
+    char pad15[0x3];
+    f32 mField18; /* 0x18 */
+    u8 mField1C; /* 0x1C */
+} UnkObj302910_temp_t3;
+typedef struct UnkObj302910_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x50];
+    s32 mField58; /* 0x58 */
+} UnkObj302910_elem;
+
+void func_00302910(UnkObj302910 *arg0)
+{
+    char sp[0x40];
+    f32 temp_f0;
+    f32 temp_f3;
+    s32 temp_a0;
+    void *temp_a7;
+    void *temp_t2;
+    void *temp_t3;
+
+    temp_a7 = arg0->mFieldE9C;
+    if ((temp_a7 != ((void *)0)) && (((UnkObj302910_elem *)(u8 *)((*(void **)((u8 *)((*(void **)((u8 *)(arg0->mField00) + 4))) + 0x84))))->mField04 == 0x7C))
+    {
+        temp_t3 = temp_a7 + (((UnkObj302910_temp_a7 *)temp_a7)->mField04 * 8);
+        temp_f0 = ((UnkObj302910_temp_t3 *)temp_t3)->mField10;
+        temp_f3 = (((UnkObj302910_temp_a7 *)temp_a7)->mField08 - temp_f0) / (((UnkObj302910_temp_t3 *)temp_t3)->mField18 - temp_f0);
+        func_002755B0(sp, ((temp_f3 * ((f32) ((UnkObj302910_temp_t3 *)temp_t3)->mField1C / 255.0f)) + ((1.0f - temp_f3) * ((f32) ((UnkObj302910_temp_t3 *)temp_t3)->mField14 / 255.0f))) * 0.5f);
+        temp_t2 = (*(void **)((u8 *)(arg0->mField00) + 4));
+        temp_a0 = ((UnkObj302910_temp_t2 *)temp_t2)->mField10 + (((UnkObj302910_elem *)(u8 *)(((UnkObj302910_temp_t2 *)temp_t2)->mField88))->mField58 << 6);
+        func_00580458(temp_a0, temp_a0, sp);
+    }
+}

@@ -7,7 +7,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_001079D8(s32, s32);       // 0x001079D8
+s32 memAlloc(s32, s32);       // 0x001079D8
 void func_00111F70(s32);           // 0x00111F70
 void func_0018C410(s32);           // 0x0018C410
 void func_005D7F08(s32, s32, s32); // 0x005D7F08
@@ -17,7 +17,7 @@ extern s32 data_0069E878;
 
 void func_0037D590()
 {
-    data_0069E374 = func_001079D8(0x140, 1);
+    data_0069E374 = memAlloc(0x140, 1);
     func_0018C410(0x111);
     func_0018C410(0x112);
     func_0018C410(0x113);
@@ -31,7 +31,7 @@ void func_0037D590()
 
 void func_0037F738()
 {
-    data_0069E698 = func_001079D8(0x130, 1);
+    data_0069E698 = memAlloc(0x130, 1);
     func_00111F70(0xD82);
 }
 
@@ -189,7 +189,7 @@ s32 func_0037F1C0(void)
 /* Synthesized from m2c (0x0037FEC8) */
 void func_0037FEC8(void)
 {
-    data_0069E878 = func_001079D8(0x20, 1);
+    data_0069E878 = memAlloc(0x20, 1);
 }
 
 void *func_003960C0(s32);

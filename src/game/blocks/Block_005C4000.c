@@ -19,7 +19,7 @@ extern s32 data_008635C0;
 extern s32 data_00863600;
 extern s32 data_00863618;
 void func_00576960(void *);
-s32 func_00572450();
+s32 GetThreadId();
 void func_005758E8(s32);
 void func_005764B0(void *, s32);
 void func_00576548(void *, s32, void *, void *, s32, s32, void *);
@@ -28,7 +28,7 @@ void func_00576548(void *, s32, void *, void *, s32, s32, void *);
 void func_005C5CF0(void)
 {
     func_005758E8(0);
-    func_005764B0(&data_00863600, func_00572450());
+    func_005764B0(&data_00863600, GetThreadId());
     func_00576548(&data_00863618, 0x80000704, func_005C5D60, &data_008635C0, 0, 0, &data_00863600);
     func_00576960(&data_00863600);
 }

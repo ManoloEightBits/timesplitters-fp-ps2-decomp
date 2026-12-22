@@ -52,10 +52,10 @@ void func_0016BD08()
     func_002D0488(temp_s0);
 }
 
-void func_001079D8(s32, s32);
+void memAlloc(s32, s32);
 void func_0016AFB8(s32 arg0)
 {
-    func_001079D8(arg0, 1);
+    memAlloc(arg0, 1);
 }
 
 /* Synthesized from m2c (0x00168640) */

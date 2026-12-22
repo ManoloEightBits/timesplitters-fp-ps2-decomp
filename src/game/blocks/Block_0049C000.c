@@ -497,7 +497,7 @@ void func_0049E6E0(void)
     }
 }
 
-void func_00160B68(s32);
+void miscTextureGetNum(s32);
 void func_00162030(s32);
 
 /* Synthesized from m2c (0x0049F668) */
@@ -515,7 +515,7 @@ void func_0049F668(s32 arg0)
     temp_a0 = (arg0 * 0xC4) + &data_006B6F48;
     if (((UnkObj49F668_temp_a0 *)temp_a0)->mFieldB8 & 0x400)
     {
-        func_00160B68((((UnkObj49F668_temp_a0 *)temp_a0)->mFieldB4));
+        miscTextureGetNum((((UnkObj49F668_temp_a0 *)temp_a0)->mFieldB4));
         return;
     }
     func_00162030((((UnkObj49F668_temp_a0 *)temp_a0)->mFieldB4));

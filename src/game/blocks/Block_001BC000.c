@@ -86,7 +86,7 @@ extern s32 data_00653048;
 extern s32 data_0065304C;
 extern f32 data_00653050;
 extern f32 data_00653A78;
-void *func_001079D8(s32, s32);
+void *memAlloc(s32, s32);
 void func_001BF550();
 void func_005D7F08(void *, s32, s32);
 
@@ -108,7 +108,7 @@ void func_001BF608(void)
     void *temp_v0;
     void *var_t2;
 
-    temp_v0 = func_001079D8(0x6000, 1);
+    temp_v0 = memAlloc(0x6000, 1);
     camAllViews = temp_v0;
     func_005D7F08(temp_v0, 0, 0x6000);
     var_t2 = camAllViews;

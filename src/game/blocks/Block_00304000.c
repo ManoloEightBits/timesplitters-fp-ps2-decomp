@@ -769,3 +769,130 @@ void func_00305B70(void)
     }
     func_00159008(data_006B3CD4, &data_006F6850);
 }
+
+extern s32 data_0076E880;
+void func_001078D0();
+void func_001088A8();
+void func_00109498();
+void func_0010A1B0();
+void func_00111670();
+void func_00112318();
+void func_001128C0();
+void func_001226A0();
+void func_00134D88();
+void func_001366F8();
+void func_001633F8();
+void func_0016B260();
+void func_00174590();
+void func_00185120();
+void func_0018BF08();
+void func_00199950();
+void func_001B5490();
+void func_001CEA38();
+void func_001D0C60();
+void func_001D88D8();
+void func_001F7F88();
+void func_001F8E58();
+void func_001FB2F0();
+void func_00203E20();
+void func_00222378();
+void func_002273D0();
+void func_0022EBC8();
+void func_00230F50();
+void func_0023E830();
+void func_0023F5E8();
+void func_00261408();
+void func_0027F520();
+void func_0028EC60();
+void func_002CAF90();
+void func_002F6228();
+void func_00376758();
+void func_00388F30();
+void func_0044C8A8();
+void func_00466068();
+void func_0048D218();
+void func_004DBE48();
+void func_004E5840();
+void func_004F04B0();
+
+/* Synthesized from m2c (0x00307BF8) */
+void func_00307BF8(void)
+{
+    switch (data_00687670)
+    {
+    case 0x65:
+        func_001128C0();
+        func_001CEA38();
+        func_0044C8A8();
+        func_00109498();
+        break;
+    case 0x66:
+        func_001128C0();
+        func_001CEA38();
+        func_0048D218();
+        func_00203E20();
+        break;
+    case 0x67:
+        func_001128C0();
+        /* fallthrough */
+    case 0x69:
+        func_001CEA38();
+        break;
+    case 0x68:
+        func_001128C0();
+        func_001CEA38();
+        func_004DBE48();
+        break;
+    case 0x6A:
+    case 0x6B:
+        func_001CEA38();
+        func_0044C8A8();
+        break;
+    default:
+        func_00109498();
+        func_001128C0();
+        func_001F7F88();
+        func_00199950();
+        func_001CEA38();
+        func_001D88D8();
+        func_002F6228();
+        func_001F8E58();
+        func_00261408();
+        func_00185120();
+        func_00111670();
+        func_002273D0();
+        func_0016B260();
+        func_00466068();
+        func_00222378();
+        func_0022EBC8();
+        func_0023E830();
+        if (data_0076E880 == 0)
+        {
+            func_004F04B0();
+        }
+        break;
+    }
+    func_00134D88();
+    func_00230F50();
+    func_0027F520();
+    func_001226A0();
+    func_0023F5E8();
+    func_001B5490();
+    func_001D0C60();
+    func_0018BF08();
+    func_00174590();
+    func_004E5840();
+    func_00203E20();
+    func_001FB2F0();
+    func_0028EC60();
+    func_002CAF90();
+    func_00112318();
+    func_001633F8();
+    func_00376758();
+    func_00388F30();
+    func_0010A1B0();
+    func_001366F8();
+    func_001088A8();
+    func_001078D0();
+    return;
+}

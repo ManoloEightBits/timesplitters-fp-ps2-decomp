@@ -18,14 +18,14 @@ void func_002D8500(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     return;
 }
 
-void func_002CFAC0();
+void dlSelectTextureKick();
 void func_002D0710(s32, s32);
 void func_002D85C0(s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x002D8A60) */
 void func_002D8A60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
-    func_002CFAC0();
+    dlSelectTextureKick();
     func_002D0710(arg1, -1);
     func_002D85C0(arg2, arg3, arg4, arg5);
     return;

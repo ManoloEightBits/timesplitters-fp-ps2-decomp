@@ -202,7 +202,7 @@ void func_0046BB50(UnkObj46BB50 *arg0)
 void func_0010AAA8(s32);
 f32 func_0010B208(s32);
 f32 func_0010B288(s32);
-void func_001614B0(s32, s32, s32, s32, s32, s32, s32, s32, f32);
+void guiAmountBarGfx(s32, s32, s32, s32, s32, s32, s32, s32, f32);
 s32 func_00279C78(s32, f32);
 f32 func_00465128(f32);
 
@@ -266,7 +266,7 @@ void func_0046BBD8(UnkObj46BBD8 *arg0, UnkObj46BBD8_arg1 *arg1, UnkObj46BBD8_arg
     {
         var_f20_2 = 2e+02f;
     }
-    func_001614B0((s32) ((arg2->mField08 - var_f20_2) - 5.0f), (s32) (arg2->mField04 + (((arg2->mField0C - arg2->mField04) - temp_f21) * 0.5f)), (s32) var_f20_2, (s32) temp_f21, temp_s2, temp_s1, temp_s0, 0, temp_f22);
+    guiAmountBarGfx((s32) ((arg2->mField08 - var_f20_2) - 5.0f), (s32) (arg2->mField04 + (((arg2->mField0C - arg2->mField04) - temp_f21) * 0.5f)), (s32) var_f20_2, (s32) temp_f21, temp_s2, temp_s1, temp_s0, 0, temp_f22);
     return;
 }
 

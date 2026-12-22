@@ -6,10 +6,10 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_00114C60(s32);                    // 0x00114C60
+s32 mcardIconClusters(s32);                    // 0x00114C60
 s32 func_00116438(s32);                    // 0x00116438
 void func_00116490(s32, s32, s32);         // 0x00116490
-s32 func_00160B68(s32);                    // 0x00160B68
+s32 miscTextureGetNum(s32);                    // 0x00160B68
 void func_00164368(s32);                   // 0x00164368
 void func_002C8ED0(void *, s32, s32, s32); // 0x002C8ED0
 void func_002C8F68(void *, s32, s32, s32); // 0x002C8F68
@@ -58,7 +58,7 @@ s32 func_002C8CB0()
 {
     s32 temp_s0;
 
-    temp_s0 = func_00114C60(1) + 3;
+    temp_s0 = mcardIconClusters(1) + 3;
     return temp_s0 + ((u32) (func_004BD0B8() + 0x3FF) >> 0xA) + 1;
 }
 
@@ -66,7 +66,7 @@ s32 func_002C8D00()
 {
     s32 temp_s0;
 
-    temp_s0 = func_00114C60(0) + 3;
+    temp_s0 = mcardIconClusters(0) + 3;
     return temp_s0 + ((u32) (func_00116438(0x211CC) + 0x3FF) >> 0xA) + 1;
 }
 
@@ -74,7 +74,7 @@ s32 func_002C8D58()
 {
     s32 temp_s0;
 
-    temp_s0 = func_00114C60(2) + 3;
+    temp_s0 = mcardIconClusters(2) + 3;
     return temp_s0 + ((u32) (func_00545118() + 0x3FF) >> 0xA) + 1;
 }
 
@@ -178,7 +178,7 @@ void func_002CBE48()
 
 void func_002CBE68()
 {
-    data_006713B0 = func_00160B68(0);
+    data_006713B0 = miscTextureGetNum(0);
 }
 
 s32 func_002CBEA0()
@@ -488,7 +488,7 @@ void func_002C9810(void)
 extern s32 data_0066EBB0;
 void func_00103528();
 void func_00103688(s32, s32, s32, s32, s32, s32);
-void func_002CFAC0(s32);
+void dlSelectTextureKick(s32);
 void func_002CFD50(s32);
 void func_002D0488(s32);
 void func_002D0710(s32, s32);
@@ -502,7 +502,7 @@ void func_002CAAC0(void)
     func_002D0BF8(0, 0, data_0066EBAC, data_0066EBB0);
     func_002D0710(-2, 5);
     func_002D0488(2);
-    func_002CFAC0(-2);
+    dlSelectTextureKick(-2);
     func_002D0960(0xE);
     func_002CFD50(0);
     func_002D3698(0, 0, (s32) data_0066EBAC >> 2, (s32) data_0066EBB0 >> 2, 0, 0, data_0066EBAC * 0x10, data_0066EBB0 * 0x10, 0x80808080);

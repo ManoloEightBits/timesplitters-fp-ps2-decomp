@@ -358,7 +358,7 @@ s32 func_004ADEF8(void)
     return 1;
 }
 
-s32 func_001079D8(s32, s32);
+s32 memAlloc(s32, s32);
 void func_005D7D54(s32, s32, s32);
 
 /* Synthesized from m2c (0x004AC9B0) */
@@ -366,7 +366,7 @@ void func_004AC9B0(s32 arg0)
 {
     s32 temp_v0;
 
-    temp_v0 = func_001079D8(0x40, 0);
+    temp_v0 = memAlloc(0x40, 0);
     data_006C5B88 = temp_v0;
     func_005D7D54(temp_v0, arg0, 0x40);
     return;

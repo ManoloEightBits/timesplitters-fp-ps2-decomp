@@ -8,7 +8,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_00104B28();               // 0x00104B28
-s32 func_001079D8(s32, s32);       // 0x001079D8
+s32 memAlloc(s32, s32);       // 0x001079D8
 void func_00111F70(s32);           // 0x00111F70
 void func_0018C410(s32);           // 0x0018C410
 void func_00295AD8(s32, s32);      // 0x00295AD8
@@ -36,7 +36,7 @@ void func_003749D0()
     func_0018C410(0x14);
     func_0018C410(0x15);
     func_0018C410(0x16);
-    data_00828768 = func_001079D8(0x10, 1);
+    data_00828768 = memAlloc(0x10, 1);
 }
 
 void func_00374EF0(s32 arg0)
@@ -106,7 +106,7 @@ void func_003779C8()
 
 void func_00377A28()
 {
-    data_0069C3A8 = func_001079D8(0x50, 1);
+    data_0069C3A8 = memAlloc(0x50, 1);
     func_00111F70(0xD4A);
     func_0018C410(0x1DA);
     if (data_00628EB8 == 1)
@@ -603,11 +603,11 @@ s32 func_00388EF8();
 /* Synthesized from m2c (0x00376788) */
 void func_00376788(void)
 {
-    data_0069C2CC = func_001079D8(((func_00388EF8() * 0x4C) + 0xD6B) & ~0xF, 1);
-    data_00828784 = func_001079D8(((func_00388EF8() * 4) + 0xC3) & ~0xF, 1);
-    data_0069C2D0 = func_001079D8(0x15D0, 1);
-    data_00828770 = func_001079D8(((func_00388EF8() * 8) + 0x177) & ~0xF, 1);
-    data_00828790 = func_001079D8(0x200, 1);
+    data_0069C2CC = memAlloc(((func_00388EF8() * 0x4C) + 0xD6B) & ~0xF, 1);
+    data_00828784 = memAlloc(((func_00388EF8() * 4) + 0xC3) & ~0xF, 1);
+    data_0069C2D0 = memAlloc(0x15D0, 1);
+    data_00828770 = memAlloc(((func_00388EF8() * 8) + 0x177) & ~0xF, 1);
+    data_00828790 = memAlloc(0x200, 1);
     func_00376850();
     func_00377310();
     return;

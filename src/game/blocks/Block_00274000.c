@@ -702,3 +702,25 @@ void func_002759A8(UnkObj2759A8 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
     arg0->mField34 = fparg1;
     arg0->mField38 = fparg2;
 }
+
+s32 clock2u32(void *);
+s32 func_005C78C0(void *);
+void func_005C85F8(void *);
+
+/* Synthesized from m2c (0x00274200) */
+s32 func_00274200(void)
+{
+    char sp[0x10];
+    s32 var_v0;
+
+    if (func_005C78C0(sp) != 0)
+    {
+        func_005C85F8(sp);
+        var_v0 = clock2u32(sp);
+    }
+    else
+    {
+        var_v0 = -1;
+    }
+    return var_v0;
+}

@@ -174,3 +174,14 @@ void func_00399BF0(UnkObj399BF0 *arg0, s32 arg1, UnkObj399BF0_arg2 *arg2)
     }
     func_0039A590(arg0, arg2);
 }
+
+void func_00399CE0();
+void func_00399FE0(s32, void *, s32);
+
+/* Synthesized from m2c (0x00399F88) */
+void func_00399F88(s32 arg0, s32 arg1)
+{
+    char sp[0x10];
+    func_00399CE0(arg0, sp);
+    func_00399FE0(arg0, sp, arg1);
+}

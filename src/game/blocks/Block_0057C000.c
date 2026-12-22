@@ -437,14 +437,14 @@ s32 func_0057CB30(s32 *arg0, s32 *arg1, u32 arg2)
     return 0;
 }
 
-s32 func_005721B0(s32, s32, s32, s32);
+s32 ExecPS2(s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x0057C9E0) */
 s32 func_0057C9E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     func_0057C8C0("", arg2, arg3);
     func_0057C9D8();
-    return func_005721B0(arg0, arg1, arg2, data_00700CD0 + 4);
+    return ExecPS2(arg0, arg1, arg2, data_00700CD0 + 4);
 }
 
 s32 func_005CE360(f32);

@@ -261,10 +261,10 @@ void func_001C4CC0(void)
 }
 
 extern s32 * data_00671420;
-s32 func_00160B68(s32);
+s32 miscTextureGetNum(s32);
 u32 func_00277EC0();
 void func_002CDFA8(s32);
-void func_002CFAC0(s32);
+void dlSelectTextureKick(s32);
 s32 func_002D0488(s32);
 void func_002D0960(s32);
 void func_002D0BF8(s32, s32, s32, s32);
@@ -299,7 +299,7 @@ void func_001C6100(void)
     if ((func_001C5E28() != 0) && !(((UnkObj1C6100_data_006538D4 *)data_006538D4)->mField21C & 1) && (data_007FAB74 == 1))
     {
         temp_s5 = func_002D0488(2);
-        temp_v0 = func_00160B68(0x331);
+        temp_v0 = miscTextureGetNum(0x331);
         temp_s3 = temp_v0;
         temp_s0 = ((UnkObj1C6100_temp_t3 *)((temp_v0 * 0x68) + *data_00671420))->mField4C;
         temp_s1 = ((UnkObj1C6100_temp_t3 *)((temp_v0 * 0x68) + *data_00671420))->mField52 << 5;
@@ -307,7 +307,7 @@ void func_001C6100(void)
         temp_s4 = func_00277EC0() % temp_s0_2;
         temp_s2 = func_00277EC0() % temp_s1;
         func_002D0BF8(0, 0, 0xFF, 0xFF);
-        func_002CFAC0(temp_s3);
+        dlSelectTextureKick(temp_s3);
         func_002D0960(1);
         func_002D19D0(0, 0, 0x100, 0x100, 0);
         func_002D3698(0, 0, 0x100, 0x100, temp_s4, temp_s2, temp_s0_2 + temp_s4, temp_s1 + temp_s2, 0x5A5A5A7F);

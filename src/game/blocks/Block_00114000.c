@@ -6,7 +6,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_001079D8(s32);         // 0x001079D8
+void memAlloc(s32);         // 0x001079D8
 void func_005DA1B8(void *, s32); // 0x005DA1B8
 extern s32 data_0061E610;
 extern s32 data_0061E614;
@@ -75,14 +75,16 @@ void func_001160A0(s32 arg0, s32 arg1)
     data_0061E610 = 0;
 }
 
-void func_00116278(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab mcardFileExists (mcard/mcard.c)
+void mcardFileExists(s32 arg0)
 {
     func_005DA1B8(&data_0079ED98, arg0);
     data_0061E614 = 0xA;
     data_0061E610 = 0;
 }
 
-void func_001162C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+// name: TS2 OPM53 SCUS-97176 symtab mcardFileRead (mcard/mcard.c)
+void mcardFileRead(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     func_005DA1B8(&data_0079EC88, arg0);
     data_0061E844 = arg1;
@@ -92,7 +94,8 @@ void func_001162C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     data_0061E614 = 0x20;
 }
 
-void func_00116348(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+// name: TS2 OPM53 SCUS-97176 symtab mcardFileWrite (mcard/mcard.c)
+void mcardFileWrite(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     func_005DA1B8(&data_0079ED10, arg0);
     data_0061E850 = arg1;
@@ -120,7 +123,7 @@ s32 func_00116438(s32 arg0)
 
 void func_00116460(s32 arg0)
 {
-    func_001079D8((arg0 + 0x17) & ~0xF);
+    memAlloc((arg0 + 0x17) & ~0xF);
 }
 
 /* Synthesized from m2c (0x00116A90) */
@@ -248,7 +251,8 @@ void func_00114530(s32 arg0, s32 *arg1, s32 arg2)
 extern char data_0079EA48;
 
 /* Synthesized from m2c (0x00114C60) */
-s32 func_00114C60(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab mcardIconClusters (mcard/mcard.c)
+s32 mcardIconClusters(s32 arg0)
 {
     return (s32) (((*(s32 *)((arg0 * 4) + (u8 *)&data_0079EA48) + 0x3FF) & ~0x3FF) + 0x400) >> 0xA;
 }

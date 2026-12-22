@@ -6,14 +6,14 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_001079D8(s32, s32);               // 0x001079D8
+s32 memAlloc(s32, s32);               // 0x001079D8
 s32 func_00107B28(s32, s32, s32);          // 0x00107B28
 void func_00111CB0(s32);                   // 0x00111CB0
 void func_0027C138(void *, s32, s32, s32); // 0x0027C138
 void func_0027C190(void *);                // 0x0027C190
 s32 func_0039C9C0(s32);                    // 0x0039C9C0
 void func_0039D418();                      // 0x0039D418
-void func_0039F400();                      // 0x0039F400
+void func_0039F400(void);                      // 0x0039F400
 void func_005D7F08(s32, s32, s32);         // 0x005D7F08
 extern s32 data_006AA94C;
 extern s32 data_006AAA30;
@@ -62,7 +62,7 @@ void func_0039CF08()
 {
     s32 temp_v0;
 
-    temp_v0 = func_001079D8(0x170, 1);
+    temp_v0 = memAlloc(0x170, 1);
     data_006AAA30 = temp_v0;
     func_0027C138(&data_006AAA78, 0x5C, temp_v0, 4);
     func_0039D418();
@@ -320,4 +320,41 @@ block_5:
         }
     }
     ((UnkObj39E5A0_temp_s0 *)temp_s0)->mField10 = ((void *)0);
+}
+
+extern s32 data_006AAAC8;
+
+/* Synthesized from m2c (0x0039F400) */
+typedef struct UnkObj39F400_elem
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    char pad30[0x4];
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    char pad3C[0xC];
+    s32 mField48; /* 0x48 */
+    char pad4C[0x18];
+    s32 mField64; /* 0x64 */
+} UnkObj39F400_elem;
+
+void func_0039F400(void)
+{
+    func_005D7F08(data_006AAB40, 0, 0x640);
+    func_005D7F08(&data_006AAAC8, 0, 0x78);
+    ((UnkObj39F400_elem *)(u8 *)(&data_006AAAC8))->mField64 = -1;
+    ((UnkObj39F400_elem *)(u8 *)(&data_006AAAC8))->mField24 = 0;
+    ((UnkObj39F400_elem *)(u8 *)(&data_006AAAC8))->mField28 = 0;
+    ((UnkObj39F400_elem *)(u8 *)(&data_006AAAC8))->mField2C = 0;
+    ((UnkObj39F400_elem *)(u8 *)(&data_006AAAC8))->mField34 = 0;
+    ((UnkObj39F400_elem *)(u8 *)(&data_006AAAC8))->mField1C = (f32) 0.5f;
+    ((UnkObj39F400_elem *)(u8 *)(&data_006AAAC8))->mField38 = 0;
+    ((UnkObj39F400_elem *)(u8 *)(&data_006AAAC8))->mField48 = 0;
+    ((UnkObj39F400_elem *)(u8 *)(&data_006AAAC8))->mField20 = (f32) 6.0f;
+    ((UnkObj39F400_elem *)(u8 *)(&data_006AAAC8))->mField18 = 0;
 }

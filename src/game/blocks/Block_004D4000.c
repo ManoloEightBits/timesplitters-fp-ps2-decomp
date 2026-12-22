@@ -458,7 +458,7 @@ s32 func_004D53D8(UnkObj4D53D8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 
 extern s32 data_00628E50;
 void func_004D47F0();
-s32 func_001079D8(s32, s32);
+s32 memAlloc(s32, s32);
 void func_00107C90(s32);
 void func_004D4510(s32, s32, s32, s32);
 s32 func_004D4918(void *, s32, s32);
@@ -511,8 +511,8 @@ void func_004D6C58(UnkObj4D6C58 *arg0)
                     if (temp_v0 != 0)
                     {
                         temp_s0 = ((temp_v0 * 4) + 0xF) & ~0xF;
-                        temp_s1 = func_001079D8(temp_s0, 0);
-                        temp_s0_2 = func_001079D8(temp_s0, 0);
+                        temp_s1 = memAlloc(temp_s0, 0);
+                        temp_s0_2 = memAlloc(temp_s0, 0);
                         func_004D4918(arg0, (var_s6 + 1), temp_s1);
                         func_004D4510(temp_s1, temp_s0_2, temp_v0, (var_s6 + 1));
                         func_00107C90(temp_s0_2);

@@ -113,7 +113,7 @@ void func_0022A8C8(void)
     data_00660DE4 = 0;
 }
 
-s32 func_001079D8(s32, s32);
+s32 memAlloc(s32, s32);
 
 /* Synthesized from m2c (0x0022B008) */
 typedef struct UnkObj22B008_elem
@@ -124,7 +124,7 @@ typedef struct UnkObj22B008_elem
 
 void func_0022B008(void)
 {
-    ((UnkObj22B008_elem *)(u8 *)(&data_00660F38))->mField24 = func_001079D8(0x900, 1);
+    ((UnkObj22B008_elem *)(u8 *)(&data_00660F38))->mField24 = memAlloc(0x900, 1);
     func_0022AFD0();
     return;
 }

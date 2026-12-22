@@ -271,3 +271,18 @@ void func_00507EC8(void)
     func_00509970();
     func_00509E30();
 }
+
+void func_005315B8(void *, s32);
+void func_00567D60(s32, s32, void *);
+
+/* Synthesized from m2c (0x00504DF0) */
+void func_00504DF0(s32 arg0)
+{
+    char sp[0x10];
+    s32 temp_v0;
+
+    temp_v0 = func_005040E0(arg0);
+    func_00567D60(temp_v0, func_00504060(temp_v0), sp);
+    func_005315B8(sp, func_00504090(temp_v0));
+    func_0055BE48(arg0, 0x4E);
+}

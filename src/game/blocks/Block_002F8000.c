@@ -176,3 +176,46 @@ void func_002FAF40(s32 arg0, s32 arg1)
     func_002E51F8(arg0, 9, arg1);
     return;
 }
+
+extern f32 data_0061E60C;
+void func_00113AC8(s32, void *, s32, s32, f32, f32, f32);
+void func_002F0DF0(s32, void *, s32);
+
+/* Synthesized from m2c (0x002F9F40) */
+typedef struct UnkObj2F9F40
+{
+    char pad00[0x54];
+    s32 mField54; /* 0x54 */
+    char pad58[0x88];
+    f32 mFieldE0; /* 0xE0 */
+    char padE4[0x4];
+    s32 mFieldE8; /* 0xE8 */
+    char padEC[0x268];
+    s32 mField354; /* 0x354 */
+} UnkObj2F9F40;
+
+void func_002F9F40(UnkObj2F9F40 *arg0)
+{
+    char sp[0x10];
+    f32 temp_f0;
+    f32 temp_f14;
+    f32 var_f20;
+
+    var_f20 = -1.0f;
+    if (arg0->mField54 != 0)
+    {
+        func_002F0DF0(arg0->mField354, sp, 0);
+        if ((u32) (arg0->mFieldE8 - 4) < 2U)
+        {
+            var_f20 = 1.0f;
+        }
+        temp_f0 = (arg0->mFieldE0 * 0.97f) + (var_f20 * 0.03f);
+        arg0->mFieldE0 = temp_f0;
+        if (temp_f0 <= 0.0f)
+        {
+            arg0->mFieldE0 = (f32) -0.0f;
+        }
+        temp_f14 = arg0->mFieldE0;
+        func_00113AC8(arg0->mField54 + 0x22C, sp, 0xC94, 1, data_0061E60C * (sqrtf(temp_f14) - 0.01f), 5e+01f, (temp_f14 * temp_f14) + 0.6f);
+    }
+}

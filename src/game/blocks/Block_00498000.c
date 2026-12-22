@@ -158,7 +158,7 @@ void func_00499B40(UnkObj499B40 *arg0)
 }
 
 extern s32 data_0066EBB0;
-void func_002D2DF0(s32, s32, s32, s32, s32);
+void dlDrawAALine(s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x00499338) */
 typedef struct UnkObj499338
@@ -189,9 +189,9 @@ void func_00499338(UnkObj499338 *arg0, s32 arg1, f32 fparg0, f32 fparg1)
             {
                 temp_f0_2 = arg0->mField00;
                 temp_f20 = 1.0f;
-                func_002D2DF0((s32) ((temp_f0_2 + fparg0) - fparg1), (s32) (temp_f2 + temp_f20), (s32) ((temp_f0_2 - fparg0) - fparg1), (s32) (temp_f3 + temp_f20), arg1);
+                dlDrawAALine((s32) ((temp_f0_2 + fparg0) - fparg1), (s32) (temp_f2 + temp_f20), (s32) ((temp_f0_2 - fparg0) - fparg1), (s32) (temp_f3 + temp_f20), arg1);
                 temp_f0_3 = arg0->mField08;
-                func_002D2DF0((s32) (temp_f0_3 + fparg0 + fparg1 + temp_f20), (s32) (arg0->mField04 + temp_f20), (s32) ((temp_f0_3 - fparg0) + fparg1 + temp_f20), (s32) (arg0->mField0C + temp_f20), arg1);
+                dlDrawAALine((s32) (temp_f0_3 + fparg0 + fparg1 + temp_f20), (s32) (arg0->mField04 + temp_f20), (s32) ((temp_f0_3 - fparg0) + fparg1 + temp_f20), (s32) (arg0->mField0C + temp_f20), arg1);
             }
         }
     }

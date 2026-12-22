@@ -369,3 +369,19 @@ void func_004B2CD0(UnkObj4B2CD0 *arg0)
     func_00159008(arg0->mField2C, func_004B76D8(temp_s2));
     return;
 }
+
+void func_004B13E8(s32, void *, s32, void *, s32);
+
+/* Synthesized from m2c (0x004B1588) */
+typedef struct UnkObj4B1588_arg1
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj4B1588_arg1;
+
+void func_004B1588(s32 arg0, UnkObj4B1588_arg1 *arg1, s32 arg2)
+{
+    char sp[0x10];
+    func_004B13A8(arg1->mField14, sp);
+    func_004B13E8(arg0, arg1, arg2, sp, 1);
+}

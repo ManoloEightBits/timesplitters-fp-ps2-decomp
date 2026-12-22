@@ -234,7 +234,7 @@ void func_0023F220(void)
 extern s32 data_0080A1A4;
 extern s32 data_0080A1AC;
 extern s32 data_0080A350;
-s32 func_001079D8(s32, s32);
+s32 memAlloc(s32, s32);
 void func_0023F338();
 void func_002C9DE8(s32, s32);
 
@@ -252,10 +252,10 @@ void func_0023F268(void)
     data_0080A350 = temp_v0;
     if (temp_v0 != 0)
     {
-        data_006612CC = func_001079D8(0x5F0, 1);
+        data_006612CC = memAlloc(0x5F0, 1);
         var_s1 = 0;
         var_s0 = 0;
-        data_0080A1A4 = func_001079D8(0x1B0, 1);
+        data_0080A1A4 = memAlloc(0x1B0, 1);
         do
         {
             temp_a0 = var_s0;
@@ -263,7 +263,7 @@ void func_0023F268(void)
             func_002C9DE8(temp_a0, data_0080A1A4 + var_s1);
             var_s1 += 0x54;
         } while (var_s0 < 5);
-        data_0080A1AC = func_001079D8(0x1A94, 1);
+        data_0080A1AC = memAlloc(0x1A94, 1);
     }
     func_0023F338();
     return;

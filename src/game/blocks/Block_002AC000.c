@@ -6,7 +6,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_001079D8(s32, s32); // 0x001079D8
+s32 memAlloc(s32, s32); // 0x001079D8
 void func_002ADB88();        // 0x002ADB88
 extern char data_0066D820;
 extern s32 data_008147E4;
@@ -27,18 +27,18 @@ void func_002ADAA0()
     s32 var_s1;
 
     var_s1 = 0;
-    data_008147E8 = func_001079D8(0x80, 1);
+    data_008147E8 = memAlloc(0x80, 1);
     do
     {
         temp_s0 = (var_s1 * 4) + data_008147E8;
         var_s1 += 1;
-        *temp_s0 = func_001079D8(0x40, 1);
+        *temp_s0 = memAlloc(0x40, 1);
     } while (var_s1 < 0x20);
-    data_008147EC = func_001079D8(0x2580, 1);
-    data_008147E4 = func_001079D8(0x15E0, 1);
-    data_008147F0 = func_001079D8(0x2D0, 1);
-    data_008147F4 = func_001079D8(0xA00, 1);
-    data_008147F8 = func_001079D8(0x30, 1);
+    data_008147EC = memAlloc(0x2580, 1);
+    data_008147E4 = memAlloc(0x15E0, 1);
+    data_008147F0 = memAlloc(0x2D0, 1);
+    data_008147F4 = memAlloc(0xA00, 1);
+    data_008147F8 = memAlloc(0x30, 1);
     func_002ADB88();
 }
 

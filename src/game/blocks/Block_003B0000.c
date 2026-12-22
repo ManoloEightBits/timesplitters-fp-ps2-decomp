@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x003B0000..0x003B3FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -222,4 +223,112 @@ void func_003B17A8(s32 arg0, s32 arg1)
     func_003B15A0(arg0, arg1);
     func_003B1738(arg1);
     return;
+}
+
+extern f32 data_00653AB4;
+extern f32 data_00653AB8;
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+f32 func_001BF6C0(void *);
+f32 func_00278650(f32, f32, f32);
+
+/* Synthesized from m2c (0x003B27C8) */
+typedef struct UnkObj3B27C8
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj3B27C8;
+typedef struct UnkObj3B27C8_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj3B27C8_arg1;
+typedef struct UnkObj3B27C8_temp_s1
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x10];
+    f32 mField1C; /* 0x1C */
+    char pad20[0x4];
+    f32 mField24; /* 0x24 */
+    char pad28[0x4];
+    f32 mField2C; /* 0x2C */
+    char pad30[0x4];
+    f32 mField34; /* 0x34 */
+    f32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+    f32 mField40; /* 0x40 */
+    f32 mField44; /* 0x44 */
+    f32 mField48; /* 0x48 */
+    char pad4C[0x10];
+    f32 mField5C; /* 0x5C */
+} UnkObj3B27C8_temp_s1;
+
+void func_003B27C8(UnkObj3B27C8 *arg0, UnkObj3B27C8_arg1 *arg1)
+{
+    f32 temp_f0;
+    f32 temp_f12;
+    f32 temp_f13;
+    f32 temp_f13_2;
+    f32 temp_f13_3;
+    f32 temp_f14;
+    f32 temp_f14_2;
+    f32 temp_f14_3;
+    f32 temp_f2;
+    f32 var_f6;
+    f32 var_f7;
+    f32 var_f8;
+    void *temp_s1;
+
+    temp_s1 = arg0->mField7C;
+    if (currentview != ((void *)0))
+    {
+        var_f8 = currentview->fovy / func_001BF6C0(currentview);
+    }
+    else
+    {
+        var_f8 = 1.0f;
+    }
+    var_f6 = arg1->mField04;
+    var_f7 = arg1->mField00;
+    if (((UnkObj3B27C8_temp_s1 *)temp_s1)->mField08 & 0x01000000)
+    {
+        temp_f0 = ((UnkObj3B27C8_temp_s1 *)temp_s1)->mField5C;
+        var_f6 *= temp_f0;
+        var_f7 *= temp_f0;
+    }
+    temp_f13 = ((UnkObj3B27C8_temp_s1 *)temp_s1)->mField34;
+    temp_f14 = ((UnkObj3B27C8_temp_s1 *)temp_s1)->mField38;
+    temp_f2 = 1.0f / (f32) data_0066EBA8;
+    temp_f12 = ((UnkObj3B27C8_temp_s1 *)temp_s1)->mField1C - (var_f6 * (data_00653AB4 * temp_f2) * var_f8 * data_00669388);
+    ((UnkObj3B27C8_temp_s1 *)temp_s1)->mField1C = temp_f12;
+    ((UnkObj3B27C8_temp_s1 *)temp_s1)->mField24 = (f32) (((UnkObj3B27C8_temp_s1 *)temp_s1)->mField24 + (var_f7 * (data_00653AB8 * temp_f2) * var_f8 * data_00669388));
+    if (temp_f13 == temp_f14)
+    {
+        ((UnkObj3B27C8_temp_s1 *)temp_s1)->mField1C = temp_f13;
+    }
+    else
+    {
+        ((UnkObj3B27C8_temp_s1 *)temp_s1)->mField1C = func_00278650(temp_f12, temp_f13, temp_f14);
+    }
+    temp_f13_2 = ((UnkObj3B27C8_temp_s1 *)temp_s1)->mField3C;
+    temp_f14_2 = ((UnkObj3B27C8_temp_s1 *)temp_s1)->mField40;
+    if (temp_f13_2 == temp_f14_2)
+    {
+        ((UnkObj3B27C8_temp_s1 *)temp_s1)->mField24 = temp_f13_2;
+    }
+    else
+    {
+        ((UnkObj3B27C8_temp_s1 *)temp_s1)->mField24 = func_00278650(((UnkObj3B27C8_temp_s1 *)temp_s1)->mField24, temp_f13_2, temp_f14_2);
+    }
+    temp_f13_3 = ((UnkObj3B27C8_temp_s1 *)temp_s1)->mField44;
+    temp_f14_3 = ((UnkObj3B27C8_temp_s1 *)temp_s1)->mField48;
+    if (temp_f13_3 == temp_f14_3)
+    {
+        ((UnkObj3B27C8_temp_s1 *)temp_s1)->mField2C = temp_f13_3;
+    }
+    else
+    {
+        ((UnkObj3B27C8_temp_s1 *)temp_s1)->mField2C = func_00278650(((UnkObj3B27C8_temp_s1 *)temp_s1)->mField2C, temp_f13_3, temp_f14_3);
+    }
 }

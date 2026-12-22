@@ -87,3 +87,14 @@ void func_0017CA38(UnkObj17CA38 *arg0, s32 arg1, s32 arg2)
 {
     func_0017B7B0(arg0, arg1, arg0->mField04 + 0x2C, arg2);
 }
+
+void func_0017DD40(s32, s32, void *, s32, s32, s32, s32, s32, f32);
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x0017E380) */
+void func_0017E380(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 fparg0)
+{
+    char sp[0x10];
+    func_005D7F08(sp, 0, 0xC);
+    func_0017DD40(arg0, arg1, sp, arg2, arg3, arg4, arg5, arg6, fparg0);
+}

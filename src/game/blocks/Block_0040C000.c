@@ -6,14 +6,14 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_001079D8(s32, s32); // 0x001079D8
+s32 memAlloc(s32, s32); // 0x001079D8
 extern s32 data_006B0D20;
 extern s32 data_006B0D34;
 extern s32 data_006B0E40;
 
 void func_0040CBD8()
 {
-    data_006B0D20 = func_001079D8(0x7D00, 1);
+    data_006B0D20 = memAlloc(0x7D00, 1);
 }
 
 void func_0040CC10(s32 arg0)

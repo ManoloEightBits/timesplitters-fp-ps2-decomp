@@ -495,3 +495,21 @@ s32 func_0052EFF8(s32 arg0)
 {
     return ((UnkObj52EFF8_elem *)(u8 *)(((arg0 * 0xC8) + &data_006EED00)))->mField34 == 4;
 }
+
+s32 func_00564A08(void *);
+
+/* Synthesized from m2c (0x0052FCD0) */
+s32 func_0052FCD0(void)
+{
+    char sp[0x10];
+    s32 temp_v0;
+    s32 var_t2;
+
+    temp_v0 = func_00564A08(sp);
+    var_t2 = 2;
+    if (temp_v0 != -1)
+    {
+        var_t2 = temp_v0 != 2;
+    }
+    return var_t2;
+}

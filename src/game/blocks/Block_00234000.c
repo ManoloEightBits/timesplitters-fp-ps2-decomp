@@ -340,3 +340,15 @@ void func_00237FD0(UnkObj237FD0 *arg0)
         arg0->mField04 = (s32) (arg0->mField04 & ~1);
     }
 }
+
+extern s32 data_00806180;
+void func_0021D570(s32, void *, s32, s32, void *);
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x00235628) */
+void func_00235628(s32 arg0)
+{
+    char sp[0x10];
+    func_005D7F08(sp, 0, 0xC);
+    func_0021D570(0, &data_00806180, 0, arg0, sp);
+}

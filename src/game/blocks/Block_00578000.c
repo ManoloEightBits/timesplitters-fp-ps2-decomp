@@ -68,14 +68,14 @@ s32 func_0057A750(s32 arg0)
     return data_00853B80;
 }
 
-s32 func_00572970(s32);
+s32 sceSifGetReg(s32);
 void func_005729E0();
 void func_0057E568(s32, s32);
 
 /* Synthesized from m2c (0x0057BA08) */
 s32 func_0057BA08(void)
 {
-    if (func_00572970(4) & 0x40000)
+    if (sceSifGetReg(4) & 0x40000)
     {
         func_005729E0();
         func_0057E568(1, 1);

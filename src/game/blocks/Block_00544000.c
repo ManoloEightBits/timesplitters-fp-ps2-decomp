@@ -762,13 +762,13 @@ s32 func_00545118()
     return (func_005450C8() + 0x13) & ~0xF;
 }
 
-s32 func_001079D8(s32, s32);
+s32 memAlloc(s32, s32);
 void func_005D7F08(s32, s32, s32);
 
 /* Synthesized from m2c (0x00545150) */
 void func_00545150(void)
 {
-    data_00842EA4 = func_001079D8(func_00545118(), 1);
+    data_00842EA4 = memAlloc(func_00545118(), 1);
     func_005D7F08(data_00842EA4, 0xFF, func_00545118());
     return;
 }

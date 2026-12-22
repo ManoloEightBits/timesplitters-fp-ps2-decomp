@@ -291,7 +291,7 @@ s32 func_00136970(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     return var_v0;
 }
 
-s32 func_001079D8(s32, s32);
+s32 memAlloc(s32, s32);
 s32 func_00134EE8();
 void func_005DA1B8(s32, s32);
 s32 func_005DA340(s32);
@@ -313,7 +313,7 @@ s32 func_00134F90(s32 arg0, s32 arg1)
     temp_v0 = func_00134EE8();
     temp_s2 = temp_v0;
     temp_s0 = (temp_v0 * 0x1C) + &data_007A0648;
-    temp_v0_2 = func_001079D8(func_005DA340(arg0) + 1, arg1);
+    temp_v0_2 = memAlloc(func_005DA340(arg0) + 1, arg1);
     ((UnkObj134F90_temp_s0 *)temp_s0)->mField14 = temp_v0_2;
     func_005DA1B8(temp_v0_2, arg0);
     return temp_s2;

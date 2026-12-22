@@ -553,3 +553,142 @@ void func_0018BC78(void)
     func_00193848();
     return;
 }
+
+/* Synthesized from m2c (0x0018B128) */
+typedef struct UnkObj18B128
+{
+    char pad00[0x20C];
+    void *mField20C; /* 0x20C */
+} UnkObj18B128;
+typedef struct UnkObj18B128_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+    f32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+    f32 mField40; /* 0x40 */
+    f32 mField44; /* 0x44 */
+    f32 mField48; /* 0x48 */
+    f32 mField4C; /* 0x4C */
+    f32 mField50; /* 0x50 */
+    f32 mField54; /* 0x54 */
+    f32 mField58; /* 0x58 */
+    f32 mField5C; /* 0x5C */
+} UnkObj18B128_arg1;
+typedef struct UnkObj18B128_temp_t3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+    f32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+} UnkObj18B128_temp_t3;
+
+void func_0018B128(UnkObj18B128 *arg0, UnkObj18B128_arg1 *arg1)
+{
+    void *temp_t3;
+    f32 len;
+
+    temp_t3 = arg0->mField20C;
+    arg1->mField00 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField0C - ((UnkObj18B128_temp_t3 *)temp_t3)->mField00;
+    arg1->mField04 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField1C - ((UnkObj18B128_temp_t3 *)temp_t3)->mField10;
+    arg1->mField08 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField2C - ((UnkObj18B128_temp_t3 *)temp_t3)->mField20;
+    arg1->mField0C = ((UnkObj18B128_temp_t3 *)temp_t3)->mField3C - ((UnkObj18B128_temp_t3 *)temp_t3)->mField30;
+    len = sqrtf((arg1->mField00 * arg1->mField00) + (arg1->mField04 * arg1->mField04) + (arg1->mField08 * arg1->mField08));
+    if (len > 0.0f)
+    {
+        len = 1.0f / len;
+    }
+    arg1->mField00 *= len;
+    arg1->mField04 *= len;
+    arg1->mField08 *= len;
+    arg1->mField0C *= len;
+    arg1->mField10 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField0C + ((UnkObj18B128_temp_t3 *)temp_t3)->mField00;
+    arg1->mField14 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField1C + ((UnkObj18B128_temp_t3 *)temp_t3)->mField10;
+    arg1->mField18 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField2C + ((UnkObj18B128_temp_t3 *)temp_t3)->mField20;
+    arg1->mField1C = ((UnkObj18B128_temp_t3 *)temp_t3)->mField3C + ((UnkObj18B128_temp_t3 *)temp_t3)->mField30;
+    len = sqrtf((arg1->mField10 * arg1->mField10) + (arg1->mField14 * arg1->mField14) + (arg1->mField18 * arg1->mField18));
+    if (len > 0.0f)
+    {
+        len = 1.0f / len;
+    }
+    arg1->mField10 *= len;
+    arg1->mField14 *= len;
+    arg1->mField18 *= len;
+    arg1->mField1C *= len;
+    arg1->mField20 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField0C + ((UnkObj18B128_temp_t3 *)temp_t3)->mField04;
+    arg1->mField24 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField1C + ((UnkObj18B128_temp_t3 *)temp_t3)->mField14;
+    arg1->mField28 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField2C + ((UnkObj18B128_temp_t3 *)temp_t3)->mField24;
+    arg1->mField2C = ((UnkObj18B128_temp_t3 *)temp_t3)->mField3C + ((UnkObj18B128_temp_t3 *)temp_t3)->mField34;
+    len = sqrtf((arg1->mField20 * arg1->mField20) + (arg1->mField24 * arg1->mField24) + (arg1->mField28 * arg1->mField28));
+    if (len > 0.0f)
+    {
+        len = 1.0f / len;
+    }
+    arg1->mField20 *= len;
+    arg1->mField24 *= len;
+    arg1->mField28 *= len;
+    arg1->mField2C *= len;
+    arg1->mField30 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField0C - ((UnkObj18B128_temp_t3 *)temp_t3)->mField04;
+    arg1->mField34 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField1C - ((UnkObj18B128_temp_t3 *)temp_t3)->mField14;
+    arg1->mField38 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField2C - ((UnkObj18B128_temp_t3 *)temp_t3)->mField24;
+    arg1->mField3C = ((UnkObj18B128_temp_t3 *)temp_t3)->mField3C - ((UnkObj18B128_temp_t3 *)temp_t3)->mField34;
+    len = sqrtf((arg1->mField30 * arg1->mField30) + (arg1->mField34 * arg1->mField34) + (arg1->mField38 * arg1->mField38));
+    if (len > 0.0f)
+    {
+        len = 1.0f / len;
+    }
+    arg1->mField30 *= len;
+    arg1->mField34 *= len;
+    arg1->mField38 *= len;
+    arg1->mField3C *= len;
+    arg1->mField40 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField0C - ((UnkObj18B128_temp_t3 *)temp_t3)->mField08;
+    arg1->mField44 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField1C - ((UnkObj18B128_temp_t3 *)temp_t3)->mField18;
+    arg1->mField48 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField2C - ((UnkObj18B128_temp_t3 *)temp_t3)->mField28;
+    arg1->mField4C = ((UnkObj18B128_temp_t3 *)temp_t3)->mField3C - ((UnkObj18B128_temp_t3 *)temp_t3)->mField38;
+    len = sqrtf((arg1->mField40 * arg1->mField40) + (arg1->mField44 * arg1->mField44) + (arg1->mField48 * arg1->mField48));
+    if (len > 0.0f)
+    {
+        len = 1.0f / len;
+    }
+    arg1->mField40 *= len;
+    arg1->mField44 *= len;
+    arg1->mField48 *= len;
+    arg1->mField4C *= len;
+    arg1->mField50 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField0C + ((UnkObj18B128_temp_t3 *)temp_t3)->mField08;
+    arg1->mField54 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField1C + ((UnkObj18B128_temp_t3 *)temp_t3)->mField18;
+    arg1->mField58 = ((UnkObj18B128_temp_t3 *)temp_t3)->mField2C + ((UnkObj18B128_temp_t3 *)temp_t3)->mField28;
+    arg1->mField5C = ((UnkObj18B128_temp_t3 *)temp_t3)->mField3C + ((UnkObj18B128_temp_t3 *)temp_t3)->mField38;
+    len = sqrtf((arg1->mField50 * arg1->mField50) + (arg1->mField54 * arg1->mField54) + (arg1->mField58 * arg1->mField58));
+    if (len > 0.0f)
+    {
+        len = 1.0f / len;
+    }
+    arg1->mField50 *= len;
+    arg1->mField54 *= len;
+    arg1->mField58 *= len;
+    arg1->mField5C *= len;
+}

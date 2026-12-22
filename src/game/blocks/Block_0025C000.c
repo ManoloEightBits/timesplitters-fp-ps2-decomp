@@ -324,3 +324,44 @@ f32 func_0025FEC0(s32 arg0, s32 arg1)
     }
     return var_f0;
 }
+
+void func_00260070(void *, s32, s32, s32, s32, f32, f32, f32);
+s32 func_005D01F8(f32);
+
+/* Synthesized from m2c (0x0025FCA8) */
+typedef struct UnkObj25FCA8_temp_s3
+{
+    char pad00[0x140];
+    f32 mField140; /* 0x140 */
+} UnkObj25FCA8_temp_s3;
+
+void func_0025FCA8(void)
+{
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f20;
+    f32 temp_f21;
+    f32 var_f22;
+    s32 temp_s0;
+    s32 temp_s1;
+    s32 temp_s2;
+    void *temp_s3;
+
+    temp_s3 = (*(void **)((u8 *)(currentplayer->prop) + 0x268));
+    if (temp_s3 != ((void *)0))
+    {
+        temp_f1 = ((UnkObj25FCA8_temp_s3 *)temp_s3)->mField140;
+        if (temp_f1 > 0.0f)
+        {
+            temp_f0 = sqrtf(temp_f1 * 0.5f) * 1.2f;
+            var_f22 = (temp_f0 > 1.0f) ? 1.0f : temp_f0;
+            temp_f20 = (f32) currentwindow->left;
+            temp_f21 = (f32) currentwindow->top;
+            temp_s2 = func_005D01F8(var_f22 * 127.0f);
+            temp_s1 = func_005D01F8(var_f22 * 5e+01f);
+            temp_s0 = func_005D01F8(var_f22 * 6e+01f);
+            func_00260070(temp_s3, temp_s2, temp_s1, temp_s0, func_005D01F8(var_f22 * 2e+01f), temp_f20, temp_f21, 1.0f);
+        }
+    }
+    return;
+}

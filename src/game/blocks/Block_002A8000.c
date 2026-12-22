@@ -6,7 +6,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_001079D8(s32, s32); // 0x001079D8
+s32 memAlloc(s32, s32); // 0x001079D8
 void func_002AAB28();        // 0x002AAB28
 extern s32 data_00814744;
 extern s32 data_00814748;
@@ -15,10 +15,10 @@ extern s32 data_00814754;
 
 void func_002AAAB0()
 {
-    data_00814748 = func_001079D8(0x2600, 1);
-    data_00814744 = func_001079D8(0x10, 1);
-    data_00814750 = func_001079D8(0x170, 1);
-    data_00814754 = func_001079D8(0x170, 1);
+    data_00814748 = memAlloc(0x2600, 1);
+    data_00814744 = memAlloc(0x10, 1);
+    data_00814750 = memAlloc(0x170, 1);
+    data_00814754 = memAlloc(0x170, 1);
     func_002AAB28();
 }
 
@@ -136,4 +136,40 @@ void func_002AAE48(s32 arg0)
         func_0018C410(0x54E);
         func_0018C410(0x54F);
     }
+}
+
+/* Synthesized from m2c (0x002A8420) */
+typedef struct UnkObj2A8420
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj2A8420;
+typedef struct UnkObj2A8420_temp_t3
+{
+    char pad00[0x570];
+    s32 mField570; /* 0x570 */
+    s32 mField574; /* 0x574 */
+    s32 mField578; /* 0x578 */
+    s32 mField57C; /* 0x57C */
+    s32 mField580; /* 0x580 */
+    s32 mField584; /* 0x584 */
+    s32 mField588; /* 0x588 */
+    s32 mField58C; /* 0x58C */
+    s32 mField590; /* 0x590 */
+} UnkObj2A8420_temp_t3;
+
+void func_002A8420(UnkObj2A8420 *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    void *temp_t3;
+
+    temp_t3 = arg0->mField7C;
+    ((UnkObj2A8420_temp_t3 *)temp_t3)->mField57C = 1;
+    ((UnkObj2A8420_temp_t3 *)temp_t3)->mField574 = arg1;
+    ((UnkObj2A8420_temp_t3 *)temp_t3)->mField580 = arg2;
+    ((UnkObj2A8420_temp_t3 *)temp_t3)->mField584 = arg3;
+    ((UnkObj2A8420_temp_t3 *)temp_t3)->mField588 = 0x12;
+    ((UnkObj2A8420_temp_t3 *)temp_t3)->mField570 = 0;
+    ((UnkObj2A8420_temp_t3 *)temp_t3)->mField578 = -1;
+    ((UnkObj2A8420_temp_t3 *)temp_t3)->mField58C = -1;
+    ((UnkObj2A8420_temp_t3 *)temp_t3)->mField590 = -1;
 }

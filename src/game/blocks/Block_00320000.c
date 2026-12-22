@@ -66,14 +66,14 @@ void func_00322368(UnkObj322368 *arg0)
 }
 
 extern s32 data_00827B90;
-s32 func_001079D8(s32, s32);
+s32 memAlloc(s32, s32);
 void func_00111F70(s32);
 void func_0018C410(s32);
 
 /* Synthesized from m2c (0x003236A8) */
 void func_003236A8(void)
 {
-    data_00827B90 = func_001079D8(0x7D0, 1);
+    data_00827B90 = memAlloc(0x7D0, 1);
     func_0018C410(0x24D);
     func_0018C410(0x24E);
     func_00111F70(0x19C);

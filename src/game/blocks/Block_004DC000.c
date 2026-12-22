@@ -119,7 +119,7 @@ void func_004DCD40(UnkObj4DCD40 *arg0, s32 arg1, s32 arg2, f32 fparg0)
     }
 }
 
-s32 func_00160B68(s32);
+s32 miscTextureGetNum(s32);
 void func_004DEA10();
 
 /* Synthesized from m2c (0x004DCDD8) */
@@ -152,7 +152,7 @@ void func_004DCDD8(UnkObj4DCDD8 *arg0, f32 fparg0)
             }
             arg0->mField04 = 1;
             arg0->mField0C = fparg0;
-            func_004DCD40(arg0, func_00160B68(0x316), 0x7F7F7F7F, 0.0f);
+            func_004DCD40(arg0, miscTextureGetNum(0x316), 0x7F7F7F7F, 0.0f);
         }
     }
     return;

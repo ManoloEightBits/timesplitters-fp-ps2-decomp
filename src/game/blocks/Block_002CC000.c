@@ -19,14 +19,16 @@ void func_002CC550(s32 arg0)
     data_00671420 = (arg0 * 0x2C8) + &data_00671AD8;
 }
 
-void func_002CD660(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab setDMAtoIPU (em/em.c)
+void setDMAtoIPU(s32 arg0)
 {
     *(s32 *)0x1000B430 = arg0;
     *(s32 *)0x1000B420 = 0;
     *(s32 *)0x1000B400 = 0x105;
 }
 
-void func_002CD6A8(s32 arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab setDMAfromIPU (em/em.c)
+void setDMAfromIPU(s32 arg0, s32 arg1)
 {
     *(s32 *)0x1000B010 = arg0;
     *(u32 *)0x1000B020 = (u32) (arg1 << 0xA) >> 4;
@@ -54,7 +56,7 @@ u16 func_002CF2D8(UnkObj2CF2D8 *arg0)
     return arg0->mField02;
 }
 
-s32 func_001079D8(s32, s32);
+s32 memAlloc(s32, s32);
 
 /* Synthesized from m2c (0x002CC350) */
 typedef struct UnkObj2CC350_temp_s0
@@ -77,10 +79,10 @@ void func_002CC350(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     ((UnkObj2CC350_temp_s0 *)temp_s0)->mField10 = arg1;
     ((UnkObj2CC350_temp_s0 *)temp_s0)->mField14 = arg2;
     ((UnkObj2CC350_temp_s0 *)temp_s0)->mField18 = arg3;
-    ((UnkObj2CC350_temp_s0 *)temp_s0)->mField00 = func_001079D8(((arg3 * 0x68) + 0xF) & ~0xF, 2);
-    ((UnkObj2CC350_temp_s0 *)temp_s0)->mField04 = func_001079D8(((((UnkObj2CC350_temp_s0 *)temp_s0)->mField14 * 0x70) + 0xF) & ~0xF, 2);
-    ((UnkObj2CC350_temp_s0 *)temp_s0)->mField08 = func_001079D8((((UnkObj2CC350_temp_s0 *)temp_s0)->mField18 + 0xF) & ~0xF, 2);
-    ((UnkObj2CC350_temp_s0 *)temp_s0)->mField1C = func_001079D8(((((UnkObj2CC350_temp_s0 *)temp_s0)->mField14 * 0x14) + 0xF) & ~0xF, 2);
+    ((UnkObj2CC350_temp_s0 *)temp_s0)->mField00 = memAlloc(((arg3 * 0x68) + 0xF) & ~0xF, 2);
+    ((UnkObj2CC350_temp_s0 *)temp_s0)->mField04 = memAlloc(((((UnkObj2CC350_temp_s0 *)temp_s0)->mField14 * 0x70) + 0xF) & ~0xF, 2);
+    ((UnkObj2CC350_temp_s0 *)temp_s0)->mField08 = memAlloc((((UnkObj2CC350_temp_s0 *)temp_s0)->mField18 + 0xF) & ~0xF, 2);
+    ((UnkObj2CC350_temp_s0 *)temp_s0)->mField1C = memAlloc(((((UnkObj2CC350_temp_s0 *)temp_s0)->mField14 * 0x14) + 0xF) & ~0xF, 2);
 }
 
 /* Synthesized from m2c (0x002CC4A0) */
@@ -236,7 +238,7 @@ s32 func_002CF978(s32 arg0)
     case 2:
         var_a1 = 2;
 block_11:
-        var_v0 = func_001079D8(arg0, var_a1);
+        var_v0 = memAlloc(arg0, var_a1);
         break;
     case 1:
         var_a1 = 1;

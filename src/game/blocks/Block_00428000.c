@@ -319,7 +319,7 @@ loop_1:
 }
 
 extern s32 data_0060CD0C;
-s32 func_00160B68(s32);
+s32 miscTextureGetNum(s32);
 
 /* Synthesized from m2c (0x00429FC8) */
 typedef struct UnkObj429FC8
@@ -348,15 +348,15 @@ void func_00429FC8(UnkObj429FC8 *arg0)
     arg0->mField04 = (f32) 0.71099997f;
     if (data_0060CD0C == 4)
     {
-        arg0->mField14 = func_00160B68(6);
+        arg0->mField14 = miscTextureGetNum(6);
         var_a0 = 8;
     }
     else
     {
-        arg0->mField14 = func_00160B68(5);
+        arg0->mField14 = miscTextureGetNum(5);
         var_a0 = 4;
     }
-    arg0->mField18 = func_00160B68(var_a0);
+    arg0->mField18 = miscTextureGetNum(var_a0);
 }
 
 extern char data_006287E0;

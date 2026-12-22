@@ -9,7 +9,7 @@
 s32 func_00135B70();                         // 0x00135B70
 s32 func_00136138(s32, s32, s32);            // 0x00136138
 void func_002E0B58(s32, s32, s32, s32, s32); // 0x002E0B58
-void func_002E23C0(s32);                     // 0x002E23C0
+void GetFormat(s32);                     // 0x002E23C0
 void func_002E29D8();                        // 0x002E29D8
 void func_0057A7C8();                        // 0x0057A7C8
 void func_005C5730(s32, s32, s32, s32);      // 0x005C5730
@@ -43,7 +43,7 @@ void func_002E2458(s32 arg0)
     data_00673160 = data_0060CD08;
     data_00673164 = data_0060CD08 + 0x10480;
     func_00136138(arg0, data_00673160, func_00135B70());
-    func_002E23C0(data_00673160);
+    GetFormat(data_00673160);
 }
 
 void func_002E2A58()
@@ -76,8 +76,8 @@ s32 func_002E2C20(UnkObj2E2C20 *arg0)
     return arg0->mField54 >= arg0->mField48;
 }
 
-void func_002E1930(s32, s32);
-s32 func_001079D8(s32, s32);
+void MakeCSM1Palette(s32, s32);
+s32 memAlloc(s32, s32);
 void func_005D7F08(s32, s32, s32);
 
 /* Synthesized from m2c (0x002E2740) */
@@ -87,16 +87,17 @@ typedef struct UnkObj2E2740
     s32 mField18; /* 0x18 */
 } UnkObj2E2740;
 
-void func_002E2740(UnkObj2E2740 *arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab ImageMakePalette (em/image.c)
+void ImageMakePalette(UnkObj2E2740 *arg0, s32 arg1)
 {
     s32 temp_a0;
 
-    temp_a0 = (func_001079D8(0x480, 1) + 0x7F) & ~0x7F;
+    temp_a0 = (memAlloc(0x480, 1) + 0x7F) & ~0x7F;
     arg0->mField18 = temp_a0;
     func_005D7F08(temp_a0, 0x3F, 0x400);
     if (arg1 != 0)
     {
-        func_002E1930(arg1, arg0->mField18);
+        MakeCSM1Palette(arg1, arg0->mField18);
     }
 }
 
@@ -238,4 +239,36 @@ void func_002E3248(s32 arg0, s32 arg1)
     func_002E32C0(arg0, temp_v0, arg1);
     func_00107C90(temp_v0);
     return;
+}
+
+void func_002E2928();
+
+/* Synthesized from m2c (0x002E2A80) */
+typedef struct UnkObj2E2A80
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x28];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x4];
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    char pad3C[0x4];
+    s32 mField40; /* 0x40 */
+    char pad44[0x8];
+    s32 mField4C; /* 0x4C */
+    s32 mField50; /* 0x50 */
+    s32 mField54; /* 0x54 */
+} UnkObj2E2A80;
+
+void func_002E2A80(UnkObj2E2A80 *arg0)
+{
+    func_002E2928();
+    arg0->mField00 = 0;
+    arg0->mField2C = 0;
+    arg0->mField34 = 0;
+    arg0->mField38 = 0;
+    arg0->mField40 = 0;
+    arg0->mField54 = 0;
+    arg0->mField4C = 0;
+    arg0->mField50 = 0;
 }

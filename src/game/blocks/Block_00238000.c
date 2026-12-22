@@ -120,7 +120,7 @@ void func_00239DD0(UnkObj239DD0 *arg0)
 
 extern s32 * data_00671420;
 void func_002CD908(s32);
-void func_002CFAC0(s32);
+void dlSelectTextureKick(s32);
 void func_002D0960(s32);
 void func_002D85C0(s32, s32, s32, s32);
 void func_002D9600(s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -145,12 +145,12 @@ void func_0023A898(UnkObj23A898 *arg0)
     temp_t1 = (arg0->mField04 * 0x68) + *data_00671420;
     *temp_t1 |= 0x80000;
     func_002D0960(0xE);
-    func_002CFAC0(-2);
+    dlSelectTextureKick(-2);
     func_002D0710(arg0->mField04, -1);
     func_002D85C0(arg0->mField38, arg0->mField3C, arg0->mField40, arg0->mField44);
     func_002D9600(1, arg0->mField00, -2, arg0->mField38, arg0->mField3C, arg0->mField40, arg0->mField44, 0x7F7F7F7F, 0x7F);
     func_002D0710(-2, -1);
-    func_002CFAC0(arg0->mField04);
+    dlSelectTextureKick(arg0->mField04);
     func_002D85C0(arg0->mField38, arg0->mField3C, arg0->mField40, arg0->mField44);
     temp_t1_2 = (arg0->mField04 * 0x68) + *data_00671420;
     *temp_t1_2 &= 0xFFF7FFFF;

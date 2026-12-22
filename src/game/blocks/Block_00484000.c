@@ -269,3 +269,34 @@ s32 func_004876D8(UnkObj4876D8 *arg0, UnkObj4876D8_arg1 *arg1)
     }
     return var_v0;
 }
+
+s32 func_004AD0C8(s32);
+s32 func_004AD2D0(s32, s32);
+s32 func_004AD3D8(s32);
+
+/* Synthesized from m2c (0x004842F8) */
+s32 func_004842F8(void)
+{
+    s32 sp[0x8];
+    s32 temp_s2;
+    s32 i;
+    s32 n;
+
+    n = 0;
+    temp_s2 = func_004AD3D8(data_006C3E60->mField11858);
+    for (i = 0; i < data_006C3E60->mField41E0; i++)
+    {
+        if (func_004AD2D0(temp_s2, i) != 0)
+        {
+            sp[n++] = i;
+        }
+    }
+    for (i = 0; i < n; i++)
+    {
+        if (func_004AD0C8(sp[i]) >= 0xA)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}

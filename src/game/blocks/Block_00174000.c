@@ -310,7 +310,7 @@ s32 func_00175950(s32 arg0, UnkObj175950_arg1 *arg1)
 extern s32 data_006460B8;
 extern s32 data_006460BC;
 extern s32 data_00687670;
-s32 func_001079D8(s32, s32);
+s32 memAlloc(s32, s32);
 void func_001744A0();
 
 /* Synthesized from m2c (0x00174520) */
@@ -320,7 +320,7 @@ void func_00174520(void)
 
     temp_t1 = (!(data_00687670 != 0x65)) ? 0x14 : 0x226;
     data_006460B8 = temp_t1;
-    data_006460BC = func_001079D8(((temp_t1 * 0x1FC) + 0xF) & ~0xF, 1);
+    data_006460BC = memAlloc(((temp_t1 * 0x1FC) + 0xF) & ~0xF, 1);
     func_001744A0();
     return;
 }

@@ -158,8 +158,8 @@ extern s32 data_00702014;
 extern s32 data_00857C80;
 extern s32 data_00857D00;
 extern s32 data_00859240;
-void func_00572580(s32);
-s32 func_005725B0(s32);
+void SignalSema(s32);
+s32 PollSema(s32);
 s32 func_00576270(void *, s32, s32, void *, s32, s32 *, s32, s32, s32);
 
 /* Synthesized from m2c (0x005814C0) */
@@ -177,17 +177,17 @@ s32 func_005814C0(s32 arg0)
     {
         return -0x64;
     }
-    if (func_005725B0(data_00702014) < 0)
+    if (PollSema(data_00702014) < 0)
     {
         return -0xC8;
     }
     ((UnkObj5814C0_elem *)(u8 *)(&data_00857D00))->mField04 = arg0;
     if (func_00576270(&data_00857C80, 0x15, 0, &data_00857D00, 0x30, &data_00859240, 4, 0, 0) != 0)
     {
-        func_00572580(data_00702014);
+        SignalSema(data_00702014);
         return -0x5B;
     }
-    func_00572580(data_00702014);
+    SignalSema(data_00702014);
     return data_00859240;
 }
 
@@ -222,14 +222,14 @@ s32 func_00581400(s32 arg0)
     {
         return -0x64;
     }
-    if (func_005725B0(data_00702014) < 0)
+    if (PollSema(data_00702014) < 0)
     {
         return -0xC8;
     }
     ((UnkObj581400_elem *)(u8 *)(&data_00857D00))->mField14 = arg0;
     if (func_00576270(&data_00857C80, 0x14, 1, &data_00857D00, 0x30, &data_00859240, 4, func_005813F0, 0) != 0)
     {
-        func_00572580(data_00702014);
+        SignalSema(data_00702014);
         return -0x5B;
     }
     data_00702010 = 0x14;
@@ -334,14 +334,14 @@ s32 func_005816E0(s32 arg0)
     {
         return -0x64;
     }
-    if (func_005725B0(data_00702014) < 0)
+    if (PollSema(data_00702014) < 0)
     {
         return -0xC8;
     }
     data_00857D00 = arg0;
     if (func_00576270(&data_00857C80, 3, 1, &data_00857D00, 0x30, &data_00859240, 4, func_005813F0, 0) != 0)
     {
-        func_00572580(data_00702014);
+        SignalSema(data_00702014);
         return -0x5B;
     }
     data_00702010 = 3;
@@ -365,7 +365,7 @@ s32 func_005817A0(s32 arg0, s32 arg1, s32 arg2)
     {
         return -0x64;
     }
-    if (func_005725B0(data_00702014) < 0)
+    if (PollSema(data_00702014) < 0)
     {
         return -0xC8;
     }
@@ -374,7 +374,7 @@ s32 func_005817A0(s32 arg0, s32 arg1, s32 arg2)
     ((UnkObj5817A0_elem *)(u8 *)(&data_00857D00))->mField14 = arg2;
     if (func_00576270(&data_00857C80, 4, 1, &data_00857D00, 0x30, &data_00859240, 4, func_005813F0, 0) != 0)
     {
-        func_00572580(data_00702014);
+        SignalSema(data_00702014);
         return -0x5B;
     }
     data_00702010 = 4;
@@ -397,7 +397,7 @@ s32 func_005821F0(s32 arg0, s32 arg1)
     {
         return -0x64;
     }
-    if (func_005725B0(data_00702014) < 0)
+    if (PollSema(data_00702014) < 0)
     {
         return -0xC8;
     }
@@ -405,7 +405,7 @@ s32 func_005821F0(s32 arg0, s32 arg1)
     ((UnkObj5821F0_elem *)(u8 *)(&data_00857D00))->mField08 = arg1;
     if (func_00576270(&data_00857C80, 0x10, 1, &data_00857D00, 0x30, &data_00859240, 4, func_005813F0, 0) != 0)
     {
-        func_00572580(data_00702014);
+        SignalSema(data_00702014);
         return -0x5B;
     }
     data_00702010 = 0x10;
@@ -425,14 +425,14 @@ s32 func_005823E0(s32 arg0)
     {
         return -0x64;
     }
-    if (func_005725B0(data_00702014) < 0)
+    if (PollSema(data_00702014) < 0)
     {
         return -0xC8;
     }
     data_00857D00 = arg0;
     if (func_00576270(&data_00857C80, 0xA, 1, &data_00857D00, 0x30, &data_00859240, 4, func_005813F0, 0) != 0)
     {
-        func_00572580(data_00702014);
+        SignalSema(data_00702014);
         return -0x5B;
     }
     data_00702010 = 0xA;
@@ -455,7 +455,7 @@ s32 func_005827C8(s32 arg0, s32 arg1)
     {
         return -0x64;
     }
-    if (func_005725B0(data_00702014) < 0)
+    if (PollSema(data_00702014) < 0)
     {
         return -0xC8;
     }
@@ -463,7 +463,7 @@ s32 func_005827C8(s32 arg0, s32 arg1)
     ((UnkObj5827C8_elem *)(u8 *)(&data_00857D00))->mField08 = arg1;
     if (func_00576270(&data_00857C80, 0x11, 1, &data_00857D00, 0x30, &data_00859240, 4, func_005813F0, 0) != 0)
     {
-        func_00572580(data_00702014);
+        SignalSema(data_00702014);
         return -0x5B;
     }
     data_00702010 = 0x11;

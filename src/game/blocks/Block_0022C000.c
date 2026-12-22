@@ -89,13 +89,13 @@ s32 func_0022F428(void)
 }
 
 extern s32 data_00660F30;
-s32 func_001079D8(s32, s32);
+s32 memAlloc(s32, s32);
 void func_0022B008();
 
 /* Synthesized from m2c (0x0022D0F8) */
 void func_0022D0F8(void)
 {
-    data_00660F30 = func_001079D8(0x1C20, 1);
+    data_00660F30 = memAlloc(0x1C20, 1);
     func_0022B008();
     return;
 }

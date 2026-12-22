@@ -71,7 +71,7 @@ void func_0042D8C0(UnkObj42D8C0 *arg0)
 }
 
 extern s32 * data_00671420;
-void func_002CFAC0(s32);
+void dlSelectTextureKick(s32);
 void func_002D0960(s32);
 void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -95,7 +95,7 @@ void func_0042C9B0(UnkObj42C9B0 *arg0, s32 arg1, s32 arg2)
 {
     void *temp_s0;
 
-    func_002CFAC0(arg1);
+    dlSelectTextureKick(arg1);
     func_002D0960(1);
     temp_s0 = (arg1 * 0x68) + *data_00671420;
     func_002D3698((s32) arg0->mField00, (s32) arg0->mField04, (s32) arg0->mField08, (s32) arg0->mField0C, 0, 0, ((UnkObj42C9B0_temp_s0 *)temp_s0)->mField4C * 0x10, ((UnkObj42C9B0_temp_s0 *)temp_s0)->mField52 * 0x10, arg2);
@@ -225,7 +225,7 @@ s32 func_0042E968(s32 arg0)
 }
 
 extern char data_006B3D00;
-s32 func_00160B68(s32);
+s32 miscTextureGetNum(s32);
 void func_002DBD58(s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x0042CEE8) */
@@ -244,9 +244,9 @@ void func_0042CEE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 
     if (arg0 > 0)
     {
-        temp_s0 = func_00160B68(*(s32 *)((((arg0 < 5) ? arg0 : 4) * 4) + (u8 *)&data_006B3D00));
+        temp_s0 = miscTextureGetNum(*(s32 *)((((arg0 < 5) ? arg0 : 4) * 4) + (u8 *)&data_006B3D00));
         func_002D0960(1);
-        func_002CFAC0(temp_s0);
+        dlSelectTextureKick(temp_s0);
         temp_s0_2 = (temp_s0 * 0x68) + *data_00671420;
         func_002DBD58(0, 0, ((UnkObj42CEE8_temp_s0_2 *)temp_s0_2)->mField4C * 0x10, ((UnkObj42CEE8_temp_s0_2 *)temp_s0_2)->mField52 * 0x10, 0x7F7F7F7F, 0x7F7F7F7F, 0x7F7F7F7F, 0x7F7F7F7F, (f32) arg1, (f32) arg2, (f32) (arg1 + arg3), (f32) (arg2 + arg4), arg5, arg6, arg7, arg_sp0);
     }
@@ -283,16 +283,16 @@ void func_0042CA70(UnkObj42CA70 *arg0, s32 arg1, s32 arg2, s32 arg3)
     s32 temp_s0;
     void *temp_t3;
 
-    temp_s0 = func_00160B68(0x134);
+    temp_s0 = miscTextureGetNum(0x134);
     func_002D0488(1);
     func_002CFD50(0);
-    func_002CFAC0(temp_s0);
+    dlSelectTextureKick(temp_s0);
     func_002D0960(2);
     func_002D3698((s32) arg0->mField00, (s32) arg0->mField04, (s32) arg0->mField08, (s32) arg0->mField0C, 0, 0, ((UnkObj42CA70_temp_s0_2 *)((temp_s0 * 0x68) + *data_00671420))->mField4C * 0x10, ((UnkObj42CA70_temp_s0_2 *)((temp_s0 * 0x68) + *data_00671420))->mField52 * 0x10, arg2);
     func_002D0960(1);
     if (arg1 >= 0)
     {
-        func_002CFAC0(arg1);
+        dlSelectTextureKick(arg1);
         temp_t3 = (arg1 * 0x68) + *data_00671420;
         func_002D3698((s32) arg0->mField00, (s32) arg0->mField04, (s32) arg0->mField08, (s32) arg0->mField0C, 0, 0, ((UnkObj42CA70_temp_t3 *)temp_t3)->mField4C * 0x10, ((UnkObj42CA70_temp_t3 *)temp_t3)->mField52 * 0x10, arg3);
     }
@@ -506,4 +506,96 @@ s32 func_0042DB28(s32 arg0)
         var_v0 = var_t3;
     }
     return var_v0;
+}
+
+extern char data_00628290;
+s32 func_001512B8(void *);
+s32 func_00158BA8(void *);
+void guiTriGradient(s32, s32, s32, s32, s32, s32, s32);
+s32 func_00279C78(s32, f32);
+void func_0042AE78(s32, s32, s32, s32);
+s32 func_0042BCC8();
+
+/* Synthesized from m2c (0x0042FBA0) */
+typedef struct UnkObj42FBA0
+{
+    char pad00[0xF0];
+    f32 mFieldF0; /* 0xF0 */
+} UnkObj42FBA0;
+typedef struct UnkObj42FBA0_arg1
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj42FBA0_arg1;
+typedef struct UnkObj42FBA0_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj42FBA0_arg2;
+typedef struct UnkObj42FBA0_temp_s0_3
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj42FBA0_temp_s0_3;
+typedef struct UnkObj42FBA0_temp_s1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj42FBA0_temp_s1;
+typedef struct UnkObj42FBA0_temp_s1_2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj42FBA0_temp_s1_2;
+
+void func_0042FBA0(UnkObj42FBA0 *arg0, UnkObj42FBA0_arg1 *arg1, UnkObj42FBA0_arg2 *arg2)
+{
+    s32 sp10;
+    f32 temp_f2;
+    s32 temp_a0;
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 temp_s1_3;
+    s32 temp_s5;
+    s32 temp_s6;
+    s32 temp_s7;
+    void *temp_s0_3;
+    void *temp_s1;
+    void *temp_s1_2;
+
+    temp_s0 = arg1->mField14;
+    func_002D0960(1);
+    temp_s1 = (temp_s0 * 0x1C) + &data_0082BFC8;
+    if ((((UnkObj42FBA0_temp_s1 *)temp_s1)->mField00 >= 0) && (temp_s0 < func_0042BCC8()))
+    {
+        temp_s5 = (s32) (arg2->mField00 + 4.0f);
+        temp_s7 = (s32) (arg2->mField08 - 4.0f);
+        temp_s6 = (s32) (arg2->mField04 + 2.0f);
+        sp10 = (s32) (arg2->mField0C - 2.0f);
+        temp_s1_2 = (((s32) ((UnkObj42FBA0_temp_s1 *)temp_s1)->mField04 % func_0042BD18()) * 0x14) + &data_00628290;
+        temp_a0 = ((UnkObj42FBA0_temp_s1_2 *)temp_s1_2)->mField08;
+        if (temp_a0 == -1)
+        {
+            temp_f2 = arg0->mFieldF0;
+            guiTriGradient(temp_s5, temp_s6, temp_s7, sp10, ((UnkObj42FBA0_temp_s1_2 *)temp_s1_2)->mField04, (s32) (temp_f2 * 127.0f) & 0xFF, (s32) (temp_f2 * 64.0f) & 0xFF);
+        }
+        else
+        {
+            temp_s0_2 = miscTextureGetNum(temp_a0);
+            temp_s1_3 = func_00279C78(((UnkObj42FBA0_temp_s1_2 *)temp_s1_2)->mField04, arg0->mFieldF0);
+            dlSelectTextureKick(temp_s0_2);
+            temp_s0_3 = (temp_s0_2 * 0x68) + *data_00671420;
+            func_002D3698(temp_s5, temp_s6, temp_s7, sp10, 0, 0, ((UnkObj42FBA0_temp_s0_3 *)temp_s0_3)->mField4C * 0x10, ((UnkObj42FBA0_temp_s0_3 *)temp_s0_3)->mField52 * 0x10, temp_s1_3);
+        }
+        if ((func_00158BA8(arg0) != 0) && (func_001512B8(arg0) == arg1))
+        {
+            func_0042AE78((s32) arg2->mField00, (s32) (arg2->mField08 - 2.0f), (s32) arg2->mField04, (s32) arg2->mField0C);
+        }
+    }
+    return;
 }

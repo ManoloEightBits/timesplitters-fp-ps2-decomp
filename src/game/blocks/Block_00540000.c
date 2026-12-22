@@ -532,3 +532,20 @@ void func_00542958(s32 arg0)
     func_0014E008();
     func_00151FB8();
 }
+
+s32 func_005650D8(void *);
+
+/* Synthesized from m2c (0x00541718) */
+void func_00541718(s32 arg0)
+{
+    char sp[0x10];
+    s32 var_a1;
+    s32 temp_v0;
+
+    temp_v0 = func_005650D8(sp);
+    var_a1 = 0xA1;
+    if ((temp_v0 == 2) || (var_a1 = 0x18, (temp_v0 == -1)))
+    {
+        func_0055BE48(arg0, var_a1);
+    }
+}

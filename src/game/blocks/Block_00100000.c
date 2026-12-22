@@ -181,7 +181,7 @@ s32 func_00102240(s32 arg0)
 }
 
 extern s32 data_0066EBBC;
-void func_00572580(s32);
+void SignalSema(s32);
 void func_00103E10();
 void func_002C65F0();
 void func_002C68B0();
@@ -198,7 +198,7 @@ void func_00100910(void)
     func_002CB030();
     func_00103E10();
     func_0057EAD8();
-    func_00572580(data_0066EBBC);
+    SignalSema(data_0066EBBC);
 }
 
 extern s8 data_0060CD5C;
@@ -356,4 +356,81 @@ s32 func_00100440(void)
         var_v0 = 0;
     }
     return var_v0;
+}
+
+extern s32 data_0066EB8C;
+extern s32 data_0066EB88;
+void func_00111E40();
+void func_00112258();
+void func_001122C8();
+void func_00112898();
+void func_001129A8(s32, s32);
+s32 func_00112CC8();
+void func_001131A8();
+void func_00135928();
+void func_002BCA58(s32);
+void func_002BE650(s32);
+void func_002C2688();
+void func_002C28C0();
+void func_002C4FA0(s32);
+void func_002C6968();
+void func_00575408();
+void func_005758E8(s32);
+void func_00577448();
+void func_0057AEF8(s32, s32, s32, void *);
+void func_0057B100(s32);
+s32 func_0057BA08();
+s32 func_0057BA58(const char *);
+void func_0058EAC0();
+void func_005C6C88(s32);
+void func_005C7188(s32);
+void func_005C77C8(s32);
+
+/* Synthesized from m2c (0x00100720) */
+void func_00100720(s32 arg0)
+{
+    char sp[0x10];
+    s32 var_s2;
+
+    var_s2 = -1;
+    if (arg0 == 0)
+    {
+        var_s2 = func_00112CC8();
+        func_002C2688();
+        func_002C68B0();
+        func_002C6968();
+        func_002C4FA0(0);
+        func_0057AEF8(data_0066EB8C, 0, 0, sp);
+        func_0057B100(data_0066EB8C);
+        func_0057EAD8();
+        func_0058EAC0();
+        func_00575408();
+    }
+    do
+    {
+
+    } while (func_0057BA58("cdrom0:\\MODULES\\DNAS300.IMG;1") == 0);
+    do
+    {
+
+    } while (func_0057BA08() == 0);
+    func_005758E8(0);
+    func_005C6C88(0);
+    func_005C77C8((data_0066EB88 != 0) ? 2 : 1);
+    func_00577448();
+    func_005C7188(0);
+    func_002BCA58(arg0);
+    if (arg0 == 0)
+    {
+        func_002BE650(1);
+        func_00112228();
+        func_00112258();
+        func_002C28C0();
+        func_00135928();
+        func_00111E40();
+        func_001122C8();
+        func_00112898();
+        func_001131A8();
+        func_001129A8(var_s2, 1);
+    }
 }

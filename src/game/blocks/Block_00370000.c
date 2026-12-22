@@ -184,12 +184,12 @@ block_5:
 }
 
 extern s32 data_00828758;
-s32 func_001079D8(s32, s32);
+s32 memAlloc(s32, s32);
 
 /* Synthesized from m2c (0x003732D0) */
 void func_003732D0(void)
 {
-    data_00828758 = func_001079D8(0x10, 1);
+    data_00828758 = memAlloc(0x10, 1);
     func_00111F70(0x1B);
     func_00111F70(0x19);
 }

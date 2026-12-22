@@ -177,7 +177,7 @@ void func_00199658(void)
 extern s32 data_007F70F0;
 extern s32 data_007F70F4;
 extern s32 data_007F7198;
-s32 func_001079D8(s32, s32);
+s32 memAlloc(s32, s32);
 void func_00199770();
 
 /* Synthesized from m2c (0x001998D8) */
@@ -185,9 +185,9 @@ void func_001998D8(void)
 {
     s32 temp_v0;
 
-    data_007F70F4 = func_001079D8(0x27D8, 1);
-    data_007F7198 = func_001079D8(0x160, 1);
-    temp_v0 = func_001079D8(0xF0, 1);
+    data_007F70F4 = memAlloc(0x27D8, 1);
+    data_007F7198 = memAlloc(0x160, 1);
+    temp_v0 = memAlloc(0xF0, 1);
     data_007F70F0 = temp_v0;
     func_005D7F08(temp_v0, 0, 0xF0);
     func_00199770();

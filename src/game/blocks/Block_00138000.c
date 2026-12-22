@@ -32,7 +32,8 @@ extern s32 data_007A09B0;
 extern s32 data_007A09B4;
 extern s32 data_007BA1A8;
 
-void func_00138458()
+// name: TS2 OPM53 SCUS-97176 symtab FlushOut (file/inflate.c)
+void FlushOut()
 {
     s32 temp_t3;
 

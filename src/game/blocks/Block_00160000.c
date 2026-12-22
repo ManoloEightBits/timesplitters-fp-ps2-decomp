@@ -605,8 +605,8 @@ void func_00162658(s32 arg0, s32 arg1, s32 arg2)
     func_001628A8(arg0, arg1, arg2, 0, 0);
 }
 
-s32 func_00160B68(s32);
-void func_002CFAC0(s32);
+s32 miscTextureGetNum(s32);
+void dlSelectTextureKick(s32);
 void func_002DC440(s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, f32);
 
 /* Synthesized from m2c (0x00162930) */
@@ -624,10 +624,10 @@ void func_00162930(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
     s32 temp_v0;
     u16 temp_s0;
 
-    temp_v0 = func_00160B68(0x10F);
+    temp_v0 = miscTextureGetNum(0x10F);
     temp_s0 = ((UnkObj162930_temp_t3 *)((temp_v0 * 0x68) + *data_00671420))->mField4C;
     temp_s1 = ((UnkObj162930_temp_t3 *)((temp_v0 * 0x68) + *data_00671420))->mField52 * 0x10;
-    func_002CFAC0(temp_v0);
+    dlSelectTextureKick(temp_v0);
     func_002DC440(0, 0, temp_s0 * 0x10, temp_s1, arg0, arg0, arg0, arg0, fparg0, fparg1, fparg2, fparg3, 0.0f);
     return;
 }
@@ -647,10 +647,10 @@ void func_00162A10(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 f
     s32 temp_v0;
     u16 temp_s0;
 
-    temp_v0 = func_00160B68(0x10F);
+    temp_v0 = miscTextureGetNum(0x10F);
     temp_s0 = ((UnkObj162A10_temp_t3 *)((temp_v0 * 0x68) + *data_00671420))->mField4C;
     temp_s1 = ((UnkObj162A10_temp_t3 *)((temp_v0 * 0x68) + *data_00671420))->mField52 * 0x10;
-    func_002CFAC0(temp_v0);
+    dlSelectTextureKick(temp_v0);
     func_002DC440(0, 0, temp_s0 * 0x10, temp_s1, arg0, arg1, arg0, arg1, fparg0, fparg1, fparg2, fparg3, 0);
     return;
 }
@@ -793,7 +793,8 @@ typedef struct UnkObj160B68_elem
     s32 mField14; /* 0x14 */
 } UnkObj160B68_elem;
 
-s32 func_00160B68(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab miscTextureGetNum (front/gui.c)
+s32 miscTextureGetNum(s32 arg0)
 {
     return ((UnkObj160B68_elem *)(u8 *)(((arg0 * 0x18) + &data_0063D2D8)))->mField14;
 }
@@ -872,4 +873,67 @@ void func_00161340(s32 arg0, s32 arg1)
         }
         var_t2 = (s32 *)((u8 *)var_t2 + 0x18);
     } while ((s32) var_t2 < (s32) (&data_0063D2D8 + 0x5F40));
+}
+
+/* Synthesized from m2c (0x00160A08) */
+typedef struct UnkObj160A08_data_007CB1A4
+{
+    char pad00[0x60];
+    s32 mField60; /* 0x60 */
+    s32 mField64; /* 0x64 */
+    s32 mField68; /* 0x68 */
+    s32 mField6C; /* 0x6C */
+    s32 mField70; /* 0x70 */
+    char pad74[0xC];
+    f32 mField80; /* 0x80 */
+} UnkObj160A08_data_007CB1A4;
+
+void func_00160A08(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0)
+{
+    ((UnkObj160A08_data_007CB1A4 *)data_007CB1A4)->mField60 = arg0;
+    ((UnkObj160A08_data_007CB1A4 *)data_007CB1A4)->mField64 = arg1;
+    ((UnkObj160A08_data_007CB1A4 *)data_007CB1A4)->mField68 = arg2;
+    ((UnkObj160A08_data_007CB1A4 *)data_007CB1A4)->mField6C = arg3;
+    ((UnkObj160A08_data_007CB1A4 *)data_007CB1A4)->mField70 = arg4;
+    ((UnkObj160A08_data_007CB1A4 *)data_007CB1A4)->mField80 = fparg0;
+}
+
+extern f32 data_006450FC;
+extern f32 data_00645100;
+extern f32 data_00645104;
+extern f32 data_00645108;
+extern f32 data_0064510C;
+extern f32 data_00645110;
+
+/* Synthesized from m2c (0x00160AA8) */
+void func_00160AA8(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+{
+    data_00645100 = fparg1;
+    data_006450FC = fparg0;
+    data_00645104 = fparg2;
+    data_00645108 = fparg3;
+    data_0064510C = 1.0f / fparg2;
+    data_00645110 = 1.0f / fparg3;
+}
+
+/* Synthesized from m2c (0x00160620) */
+typedef struct UnkObj160620_data_007CB19C
+{
+    char pad00[0xC4];
+    s32 mFieldC4; /* 0xC4 */
+    s32 mFieldC8; /* 0xC8 */
+    s32 mFieldCC; /* 0xCC */
+    s32 mFieldD0; /* 0xD0 */
+    s32 mFieldD4; /* 0xD4 */
+    s32 mFieldD8; /* 0xD8 */
+} UnkObj160620_data_007CB19C;
+
+void func_00160620(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+{
+    ((UnkObj160620_data_007CB19C *)data_007CB19C)->mFieldD4 = arg0;
+    ((UnkObj160620_data_007CB19C *)data_007CB19C)->mFieldC4 = arg1;
+    ((UnkObj160620_data_007CB19C *)data_007CB19C)->mFieldC8 = arg2;
+    ((UnkObj160620_data_007CB19C *)data_007CB19C)->mFieldCC = arg3;
+    ((UnkObj160620_data_007CB19C *)data_007CB19C)->mFieldD0 = arg4;
+    ((UnkObj160620_data_007CB19C *)data_007CB19C)->mFieldD8 = arg5;
 }

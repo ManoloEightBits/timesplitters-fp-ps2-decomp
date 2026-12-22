@@ -209,3 +209,75 @@ void func_004749A0(void)
 {
     func_001591B8(*(s32 *)((data_00643670 * 4) + (u8 *)&data_0082E9D0));
 }
+
+extern f32 data_00615DD8;
+extern char data_00628E50;
+extern f32 data_00645108;
+void func_0010AAA8(s32);
+f32 func_0010B208(void *);
+void func_0010D158(void *, s32, s32, f32, f32);
+s32 func_0013A188(s32);
+void func_004627D8(s32, s32 *, s32 *, f32);
+void func_005D9A18(void *, const char *, s32);
+
+/* Synthesized from m2c (0x00475350) */
+typedef struct UnkObj475350
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+    char pad08[0x8];
+    f32 mField10; /* 0x10 */
+} UnkObj475350;
+typedef struct UnkObj475350_elem
+{
+    char pad00[0x70];
+    u8 mField70; /* 0x70 */
+} UnkObj475350_elem;
+
+f32 func_00475350(UnkObj475350 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0, f32 fparg1)
+{
+    char sp[0x10];
+    s32 sp10;
+    s32 sp14;
+    s32 sp18;
+    f32 var_f20;
+    s32 temp_s1;
+    s32 var_s0;
+
+    var_s0 = 0;
+    sp18 = arg1;
+    func_0010AAA8(3);
+    var_f20 = fparg0 + data_00645108;
+    do
+    {
+        temp_s1 = var_s0 + 1;
+        if (((UnkObj475350_elem *)(u8 *)((var_s0 + &data_00628E50)))->mField70 == 1)
+        {
+            if (arg3 != 0)
+            {
+                func_004627D8(var_s0, &sp10, &sp14, fparg1);
+                func_0010D158(func_00104B28(var_s0 + 0x18A3), sp10, sp14, arg0->mField04, var_f20);
+                func_005D9A18(sp, "%d", func_0013A188(temp_s1));
+                func_0010D158(sp, sp18, arg2, arg0->mField10 - func_0010B208(sp), var_f20);
+            }
+            var_f20 += data_00615DD8;
+        }
+        var_s0 = temp_s1;
+    } while (temp_s1 < 4);
+    return var_f20 + (data_00645108 * 2.5f);
+}
+
+void func_00476CE8(s32, s32, void *, f32);
+
+/* Synthesized from m2c (0x00477260) */
+typedef struct UnkObj477260
+{
+    char pad00[0xF0];
+    f32 mFieldF0; /* 0xF0 */
+} UnkObj477260;
+
+void func_00477260(UnkObj477260 *arg0, s32 arg1, s32 arg2)
+{
+    char sp[0x10];
+    func_00476CE8(arg2, 1, sp, arg0->mFieldF0);
+}

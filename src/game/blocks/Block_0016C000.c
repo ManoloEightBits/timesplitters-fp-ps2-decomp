@@ -482,3 +482,14 @@ void func_0016F800(void)
     func_00166A90();
     return;
 }
+
+void func_0016F598();
+
+/* Synthesized from m2c (0x0016F6E8) */
+void func_0016F6E8(s32 arg0, s32 arg1)
+{
+    char sp[0x10];
+    s32 sp10;
+
+    func_0016F598(arg0, arg1, sp, &sp10);
+}

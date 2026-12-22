@@ -295,14 +295,14 @@ extern s32 data_008193B0;
 extern s32 data_008193C8;
 extern s32 data_00819480;
 void func_00576960(void *);
-s32 func_00572450();
+s32 GetThreadId();
 void func_005764B0(void *, s32);
 void func_00576548(void *, s32, void *, void *, s32, s32, void *);
 
 /* Synthesized from m2c (0x002C6278) */
 void func_002C6278(void)
 {
-    func_005764B0(&data_008193B0, func_00572450());
+    func_005764B0(&data_008193B0, GetThreadId());
     func_00576548(&data_008193C8, 0x12344321, func_002C63B8, &data_00819480, 0, 0, &data_008193B0);
     func_00576960(&data_008193B0);
 }
@@ -465,7 +465,7 @@ void func_002C7238(UnkObj2C7238 *arg0)
     data_00671188 = ((data_00671188 ^ (s32) arg0) == 0) ? 0 : data_00671188;
 }
 
-void func_00572480();
+void SleepThread();
 
 /* Synthesized from m2c (0x002C6A08) */
 void func_002C6A08(void)
@@ -474,7 +474,7 @@ void func_002C6A08(void)
     s32 temp_s0;
     s32 temp_v0;
 
-    temp_v0 = func_00572450();
+    temp_v0 = GetThreadId();
     temp_s0 = temp_v0;
     if (data_006708F0 != -1)
     {
@@ -485,7 +485,7 @@ void func_002C6A08(void)
             data_006708F4 += 1;
             *temp_t1 = temp_s0;
             func_0057C430();
-            func_00572480();
+            SleepThread();
             goto block_3;
         }
     }
