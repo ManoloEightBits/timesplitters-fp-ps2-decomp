@@ -30,3 +30,20 @@ s32 func_0029E920(UnkObj29E920 *arg0, s32 arg1)
     return arg0->mField7C + (arg1 * 0x34) + 0x78;
 }
 
+/* Synthesized from m2c (0x0029C690) */
+typedef struct UnkObj29C690
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj29C690;
+typedef struct UnkObj29C690_elem
+{
+    char pad00[0x504];
+    s32 mField504; /* 0x504 */
+} UnkObj29C690_elem;
+
+void func_0029C690(UnkObj29C690 *arg0, s32 arg1, s32 arg2)
+{
+    ((UnkObj29C690_elem *)(u8 *)((arg1 * 4) + arg0->mField7C))->mField504 = arg2;
+}
+

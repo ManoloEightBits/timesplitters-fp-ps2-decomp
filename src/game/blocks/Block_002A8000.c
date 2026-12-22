@@ -70,3 +70,20 @@ void func_002AAF00(UnkObj2AAF00 *arg0)
     }
 }
 
+/* Synthesized from m2c (0x002ABC10) */
+typedef struct UnkObj2ABC10
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj2ABC10;
+typedef struct UnkObj2ABC10_elem
+{
+    char pad00[0x170];
+    s32 mField170; /* 0x170 */
+} UnkObj2ABC10_elem;
+
+void func_002ABC10(UnkObj2ABC10 *arg0, s32 arg1, s32 arg2)
+{
+    ((UnkObj2ABC10_elem *)(u8 *)((arg2 * 4) + arg0->mField7C))->mField170 = arg1;
+}
+

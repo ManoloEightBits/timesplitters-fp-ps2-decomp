@@ -86,3 +86,78 @@ s32 func_002A5810(UnkObj2A5810 *arg0, UnkObj2A5810_arg1 *arg1)
     return func_00275350(arg1->mField64, arg1->mField6C, ((UnkObj2A5810_temp_v0 *)temp_v0)->mField00, ((UnkObj2A5810_temp_v0 *)temp_v0)->mField04, ((UnkObj2A5810_temp_v0 *)temp_v0)->mField08, ((UnkObj2A5810_temp_v0 *)temp_v0)->mField0C, ((UnkObj2A5810_temp_v0 *)temp_v0)->mField10, ((UnkObj2A5810_temp_v0 *)temp_v0)->mField14, ((UnkObj2A5810_temp_v0 *)temp_v0)->mField18, ((UnkObj2A5810_temp_v0 *)temp_v0)->mField1C) == 0;
 }
 
+extern s32 data_0064A4D4;
+
+/* Synthesized from m2c (0x002A5D08) */
+typedef struct UnkObj2A5D08
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj2A5D08;
+typedef struct UnkObj2A5D08_arg1
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x2];
+    s8 mField32; /* 0x32 */
+} UnkObj2A5D08_arg1;
+typedef struct UnkObj2A5D08_temp_a6
+{
+    char pad00[0x78];
+    u32 mField78; /* 0x78 */
+} UnkObj2A5D08_temp_a6;
+typedef struct UnkObj2A5D08_var_t1
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj2A5D08_var_t1;
+typedef struct UnkObj2A5D08_elem
+{
+    char pad00[0x78];
+    s32 mField78; /* 0x78 */
+} UnkObj2A5D08_elem;
+
+void func_002A5D08(UnkObj2A5D08 *arg0, UnkObj2A5D08_arg1 *arg1, s32 arg2)
+{
+    s32 temp_a2;
+    u32 temp_t0;
+    void *temp_a6;
+    void *var_t1;
+
+    var_t1 = ((void *)0);
+    temp_a2 = arg0->mField7C;
+    temp_a6 = temp_a2 + (arg2 * 0x34);
+    temp_t0 = ((UnkObj2A5D08_temp_a6 *)temp_a6)->mField78;
+    if (temp_t0 != 0)
+    {
+        var_t1 = data_0064A4D4 + ((temp_t0 >> 0x16) * 0x300);
+        if (((UnkObj2A5D08_var_t1 *)var_t1)->mField2C != temp_t0)
+        {
+            ((UnkObj2A5D08_temp_a6 *)temp_a6)->mField78 = 0U;
+            var_t1 = ((void *)0);
+        }
+    }
+    if (var_t1 == ((void *)0))
+    {
+        ((UnkObj2A5D08_elem *)(u8 *)((arg2 * 0x34) + temp_a2))->mField78 = (s32) arg1->mField2C;
+        arg1->mField32 = 2;
+    }
+}
+
+/* Synthesized from m2c (0x002A7560) */
+typedef struct UnkObj2A7560
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj2A7560;
+typedef struct UnkObj2A7560_elem
+{
+    char pad00[0x60];
+    s32 mField60; /* 0x60 */
+} UnkObj2A7560_elem;
+
+s32 func_002A7560(UnkObj2A7560 *arg0)
+{
+    return ((UnkObj2A7560_elem *)(u8 *)(arg0->mField7C))->mField60;
+}
+

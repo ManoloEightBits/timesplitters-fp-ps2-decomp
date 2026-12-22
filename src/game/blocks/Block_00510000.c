@@ -61,3 +61,20 @@ s32 func_00512C08(void)
     return ((UnkObj512C08_data_006EC848 *)(*(void **)data_006EC848))->mField10;
 }
 
+/* Synthesized from m2c (0x00512990) */
+typedef struct UnkObj512990_data_006EC848
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj512990_data_006EC848;
+typedef struct UnkObj512990_elem
+{
+    char pad00[0xB4];
+    s32 mFieldB4; /* 0xB4 */
+} UnkObj512990_elem;
+
+s32 func_00512990(s32 arg0, s32 arg1)
+{
+    return ((UnkObj512990_data_006EC848 *)data_006EC848)->mField0C + (((UnkObj512990_elem *)(u8 *)((arg1 * 4) + arg0))->mFieldB4 * 0x4C);
+}
+

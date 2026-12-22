@@ -131,3 +131,36 @@ void func_002B5CF0(UnkObj2B5CF0 *arg0)
     func_0021D180(((UnkObj2B5CF0_temp_s0 *)temp_s0)->mField80);
 }
 
+/* Synthesized from m2c (0x002B5AB8) */
+typedef struct UnkObj2B5AB8
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj2B5AB8;
+typedef struct UnkObj2B5AB8_elem
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+} UnkObj2B5AB8_elem;
+
+s32 func_002B5AB8(UnkObj2B5AB8 *arg0)
+{
+    s32 temp_a0;
+    s32 var_v0;
+
+    if (arg0 != ((void *)0))
+    {
+        temp_a0 = ((UnkObj2B5AB8_elem *)(u8 *)(arg0->mField7C))->mField34;
+        var_v0 = 0;
+        if ((temp_a0 == 2) || (temp_a0 == 5) || (temp_a0 == 7) || (temp_a0 == 3))
+        {
+            var_v0 = 1;
+        }
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+

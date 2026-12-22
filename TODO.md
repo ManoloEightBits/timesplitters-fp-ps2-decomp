@@ -15,16 +15,14 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    `draft_to_c.json` of the last batch); `m2c_sweep.py report --region all` shows what is left once
    `build/matched.txt` is current (a full `verify.py` writes it).
 2. Next step: the two tools are ported and checked. `synth_struct_batch.py emit --apply` has applied 4 functions
-   (0x00514928, 0x005154E8, 0x005143C0, 0x00512C08, commit `8e49674`), 23 more (commit `1790051`) and 9 more
-   (2026-12-22, uncommitted: relocations with no symbol name are masked, prototypes of basic types join the probe's
-   context, and the probe is stricter about prototypes with a trailing comment). `check_all.py` 3,751 match, SHA identical. The fixes that unlocked them: (a) m2c's `arg0 + K` on a struct pointer is byte
-   arithmetic, so the sum is cast to `u8 *` (before, C scaled it by the struct size: 1 word wrong in 0x001119B0 and
-   others); (b) the probe sees the block's own `extern` lines and the prototypes of the matches already accepted
-   into that block, so a conflict is a mismatch before `--apply`; (c) a call with no arguments to a function the
-   block defines with parameters is rejected. Left: 150 candidates. About 96 still have `M2C_` forms the converter
-   does not fold (a field of a field, `*arg0`, `*temp_v0`, arithmetic indexes); about 40 compile with section relocations
-   that the probe masks (no symbol name), not yet checked by an independent means; 12 differ in code. `func_00512260` is not applied: Block_00510000.c
-   declares `data_006EC848` as `s32`, the draft as `void **`. Decide the type with the owner.
+   (commit `8e49674`), 23 (`1790051`), 9 (`fe4f208`) and, uncommitted (2026-12-22), 39 more: 9 with a field of an
+   element of an array (`M2C_FIELD((base + i * 0x14), T, OFF)`, folded to a struct per function), 29 with a field of a
+   pointer field of the argument (`M2C_FIELD(arg0->mFieldX, T, OFF)`), 1 by the same rule. `check_all.py` 3,790 match,
+   SHA identical. What unlocked the rest: byte arithmetic on the argument (`u8 *`), the block's externs and basic
+   prototypes in the probe, section relocations masked (checked only by the full rebuild), and the element folding.
+   Left: about 110 candidates. The main shape is `M2C_FIELD(*temp_v0, ...)` (a deref of a local, 24 in one
+   function), `*argN`, and globals of a few types. `func_00512260` is not applied: Block_00510000.c declares
+   `data_006EC848` as `s32`, the draft as `void **`. Decide the type with the owner.
 3. Each converter run is one commit (the owner's choice); tools go in a commit of their own before it.
 4. The research of 2026-12-21 on external sources led to four decisions ("Decided") and leads (step 5 of "Next,
    in order"). The game's blocks are C since that day (`docs/MATCHING.md`, "From m2c's drafts to C"). Agents must not fetch tcrf.net (it bans AI clients).

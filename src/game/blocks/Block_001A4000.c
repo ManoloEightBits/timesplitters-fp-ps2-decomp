@@ -105,3 +105,102 @@ void func_001A4240(UnkObj1A4240 *arg0, s32 arg1)
     }
 }
 
+s32 func_001D6FB0(s32, s32, s32);
+
+/* Synthesized from m2c (0x001A43D8) */
+typedef struct UnkObj1A43D8_arg1
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj1A43D8_arg1;
+typedef struct UnkObj1A43D8_elem
+{
+    char pad00[0x78];
+    s32 mField78; /* 0x78 */
+} UnkObj1A43D8_elem;
+
+s32 func_001A43D8(s32 arg0, UnkObj1A43D8_arg1 *arg1)
+{
+    s32 temp_t3;
+    s32 var_t3;
+
+    temp_t3 = ((UnkObj1A43D8_elem *)(u8 *)(arg1->mField7C))->mField78;
+    if ((temp_t3 < 0) || (var_t3 = 1, (func_001D6FB0(arg0 + 0x310, 0x200, temp_t3) == 0)))
+    {
+        var_t3 = 0;
+    }
+    return var_t3;
+}
+
+/* Synthesized from m2c (0x001A7008) */
+typedef struct UnkObj1A7008
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj1A7008;
+typedef struct UnkObj1A7008_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj1A7008_elem;
+
+s32 func_001A7008(UnkObj1A7008 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (arg0 != ((void *)0))
+    {
+        var_v0 = (u32) (((UnkObj1A7008_elem *)(u8 *)(arg0->mField7C))->mField10 - 1) < 2U;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x001A7040) */
+typedef struct UnkObj1A7040
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj1A7040;
+typedef struct UnkObj1A7040_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj1A7040_elem;
+
+s32 func_001A7040(UnkObj1A7040 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (arg0 != ((void *)0))
+    {
+        var_v0 = ((UnkObj1A7040_elem *)(u8 *)(arg0->mField7C))->mField10 == 0;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x001A7070) */
+typedef struct UnkObj1A7070
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj1A7070;
+typedef struct UnkObj1A7070_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj1A7070_elem;
+
+s32 func_001A7070(UnkObj1A7070 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (arg0 != ((void *)0))
+    {
+        var_v0 = ((UnkObj1A7070_elem *)(u8 *)(arg0->mField7C))->mField10 == 0;
+    }
+    return var_v0;
+}
+

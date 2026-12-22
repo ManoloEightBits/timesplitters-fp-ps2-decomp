@@ -593,3 +593,37 @@ void func_004CEC08(UnkObj4CEC08 *arg0, UnkObj4CEC08_arg1 *arg1, UnkObj4CEC08_arg
     }
 }
 
+/* Synthesized from m2c (0x004CFCB8) */
+typedef struct UnkObj4CFCB8
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj4CFCB8;
+typedef struct UnkObj4CFCB8_elem
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj4CFCB8_elem;
+
+s32 func_004CFCB8(UnkObj4CFCB8 *arg0)
+{
+    return ((UnkObj4CFCB8_elem *)(u8 *)(arg0->mField7C))->mField18;
+}
+
+/* Synthesized from m2c (0x004CFCE0) */
+typedef struct UnkObj4CFCE0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj4CFCE0;
+typedef struct UnkObj4CFCE0_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj4CFCE0_elem;
+
+s32 func_004CFCE0(UnkObj4CFCE0 *arg0)
+{
+    return ((UnkObj4CFCE0_elem *)(u8 *)(arg0->mField7C))->mField10 != 1;
+}
+

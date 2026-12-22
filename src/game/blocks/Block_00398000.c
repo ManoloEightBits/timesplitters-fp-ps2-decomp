@@ -41,3 +41,28 @@ void func_0039A960(UnkObj39A960 *arg0)
     data_0064DCC8 -= 1;
 }
 
+/* Synthesized from m2c (0x0039BC18) */
+typedef struct UnkObj39BC18
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj39BC18;
+typedef struct UnkObj39BC18_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj39BC18_elem;
+
+s32 func_0039BC18(UnkObj39BC18 *arg0)
+{
+    s32 temp_t1;
+    s32 var_v0;
+
+    temp_t1 = ((UnkObj39BC18_elem *)(u8 *)(arg0->mField7C))->mField0C;
+    if ((temp_t1 == 7) || (var_v0 = 1, (temp_t1 == 9)))
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+

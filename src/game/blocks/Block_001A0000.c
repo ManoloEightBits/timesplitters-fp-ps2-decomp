@@ -128,3 +128,20 @@ void func_001A06C0(UnkObj1A06C0 *arg0)
     }
 }
 
+/* Synthesized from m2c (0x001A2A98) */
+typedef struct UnkObj1A2A98
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj1A2A98;
+typedef struct UnkObj1A2A98_elem
+{
+    char pad00[0x74];
+    s32 mField74; /* 0x74 */
+} UnkObj1A2A98_elem;
+
+s32 func_001A2A98(UnkObj1A2A98 *arg0)
+{
+    return ((UnkObj1A2A98_elem *)(u8 *)(arg0->mField7C))->mField74;
+}
+

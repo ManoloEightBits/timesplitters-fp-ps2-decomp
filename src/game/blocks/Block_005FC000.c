@@ -1291,3 +1291,58 @@ void func_005FCAA8(UnkObj5FCAA8 *arg0, s32 arg1)
     arg0->mField84 = func_00598768(arg0->mField00, &data_0076EA58, 0);
 }
 
+/* Synthesized from m2c (0x005FCB00) */
+typedef struct UnkObj5FCB00
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x80];
+    s32 mField84; /* 0x84 */
+} UnkObj5FCB00;
+
+void func_005FCB00(UnkObj5FCB00 *arg0, s32 arg1)
+{
+    arg0->mField00 = arg1;
+    func_00598988(arg1, &data_0076EA10, ((u8 *)arg0) + 4, 8);
+    arg0->mField84 = func_00598768(arg0->mField00, &data_0076EA58, 0);
+}
+
+extern s32 data_0076EA80;
+extern s32 data_0076EA88;
+void func_005FCF70(void *);
+
+/* Synthesized from m2c (0x005FCE40) */
+typedef struct UnkObj5FCE40
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x20];
+    s32 mField24; /* 0x24 */
+    s64 mField28; /* 0x28 */
+} UnkObj5FCE40;
+
+void func_005FCE40(UnkObj5FCE40 *arg0, s32 arg1)
+{
+    arg0->mField00 = arg1;
+    func_00598988(arg1, "LastModified", ((u8 *)arg0) + 4, 0x20);
+    arg0->mField24 = func_00598768(arg0->mField00, &data_0076EA80, 0);
+    arg0->mField28 = func_00598768(arg0->mField00, &data_0076EA88, 0);
+    func_005FCF70(arg0);
+}
+
+/* Synthesized from m2c (0x005FCEB8) */
+typedef struct UnkObj5FCEB8
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x20];
+    s32 mField24; /* 0x24 */
+    s64 mField28; /* 0x28 */
+} UnkObj5FCEB8;
+
+void func_005FCEB8(UnkObj5FCEB8 *arg0, s32 arg1)
+{
+    arg0->mField00 = arg1;
+    func_00598988(arg1, "LastModified", ((u8 *)arg0) + 4, 0x20);
+    arg0->mField24 = func_00598768(arg0->mField00, &data_0076EA80, 0);
+    arg0->mField28 = func_00598768(arg0->mField00, &data_0076EA88, 0);
+    func_005FCF70(arg0);
+}
+

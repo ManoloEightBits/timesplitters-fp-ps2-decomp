@@ -103,3 +103,20 @@ void func_00189258(s32 arg0)
     ((UnkObj189258_temp_a0 *)temp_a0)->mField04 = (s32) (((UnkObj189258_temp_a0 *)temp_a0)->mField04 & ~1);
 }
 
+/* Synthesized from m2c (0x0018BF80) */
+typedef struct UnkObj18BF80
+{
+    char pad00[0x24];
+    void *mField24; /* 0x24 */
+} UnkObj18BF80;
+typedef struct UnkObj18BF80_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj18BF80_elem;
+
+s32 func_0018BF80(UnkObj18BF80 *arg0)
+{
+    return ((UnkObj18BF80_elem *)(u8 *)(arg0->mField24))->mField0C;
+}
+
