@@ -39,9 +39,11 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    `func_00534120` to `func_005348D0`, 412 B, all matching; the block file is gone). `gameConvertRankToString`
    (0x0013DF60, 460 B) is in `src/game/blocks/Block_0013C000.c` under `#ifdef NON_MATCHING`: the rank table is
    `D_00628BE8` (a direct `char*[][5]`), 107 vs 112 instructions, left: `$s0`-`$s3` allocation and `jal` vs `j` to
-   `func_005D9A18`. `func_003889E8` (0x003889E8, 968 B) is still open: a draft with `include/game/prop.h` and
-   `include/game/chrdata.h` gives the same stack frame and 238 vs 242 instructions; `arg0->unk00` and `a0->unk04` are
-   `u16`. Not yet in the repo.
+   `func_005D9A18`. Tried 2026-12-22: loading `data_0060CD0C` lazily in each branch gives a 0x30 frame against the game's
+   0x40 (the game keeps one more value live across the calls) and does not match; kept the committed form. `func_003889E8` (0x003889E8, 968 B) is in `src/game/blocks/Block_00388000.c` under `#ifdef NON_MATCHING`, with
+   types from `include/game/prop.h` and `include/game/chrdata.h`. Not matched: the case bodies are in the wrong
+   order, the loop is not the game's (`$s1` byte offset, `$s4`), and the registers differ; 225 of 248 instructions
+   differ in place. Next: rewrite the switch cases one by one against `diff_func.py --align`.
 
 ## Snapshot (2026-12-21)
 

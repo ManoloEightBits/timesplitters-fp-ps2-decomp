@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "game/prop.h"
+#include "game/chrdata.h"
 
 // Functions of 0x00388000..0x0038BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -156,3 +158,253 @@ void func_00388968(UnkObj388968 *arg0)
     }
 }
 
+typedef struct UnkArg3889E8
+{
+    u16 mField00;
+    u8 pad02[0x02];
+    u16 mField04;
+    u8 pad06[0x06];
+    s32 mField0C;
+    u8 pad10[0x1A];
+    u16 mField2A;
+} UnkArg3889E8;
+
+typedef struct UnkSlot3889E8
+{
+    void *mField00;
+    u16 mField04;
+} UnkSlot3889E8;
+
+typedef struct UnkRec3889E8
+{
+    void *mField00;
+    UnkSlot3889E8 mField04;
+    s32 mField0C;
+    UnkSlot3889E8 mField10;
+    u8 pad18[0x30];
+} UnkRec3889E8;
+
+typedef struct UnkCond3889E8
+{
+    s32 mField00;
+    s32 mField04;
+    s32 mField08;
+    s32 mField0C;
+    s32 mField10;
+    s32 mField14;
+} UnkCond3889E8;
+
+typedef struct UnkEnt3889E8
+{
+    u8 pad00[0x14];
+    prop_s *mField14;
+    u8 pad18[0x1430 - 0x18];
+} UnkEnt3889E8;
+
+extern u8 *data_006A21F4;
+extern u8 *data_00653AAC;
+extern s32 data_00687674;
+extern s32 data_0069C2C8;
+extern s32 data_006A0000;
+extern s32 data_006A0064;
+extern u8 data_0066C110[];
+extern u8 data_006B00B0[];
+
+s32 func_00134AE8(void *);
+void func_00375BF8(s32, s32);
+s32 func_00186000(s32);
+s32 func_00375A08(s32);
+void *func_00286218(s32);
+s32 func_001A6E78(s32);
+s32 func_001A4B60(s32);
+s32 func_003B9828(s32, s32 *);
+void *func_003960C0(s32);
+s32 *func_002A74D8(void *);
+s32 func_00286A38(s32, s32);
+s32 func_003BA568(s32);
+
+/* 0x003889E8 (968 B): switch on the condition type of a record, 18 cases with a jump table. The draft
+   matches the game's shape (frame, the arg checks, the loop over data_00653AAC) but not yet the order
+   of the case bodies and the register use: 225 of 248 instructions differ in place (the game has 242).
+   Left out of the build until it matches. Types: prop_s and chrdata_s (game/prop.h, game/chrdata.h). */
+#ifdef NON_MATCHING
+void func_003889E8(UnkArg3889E8 *arg0, s32 arg1)
+{
+    UnkRec3889E8 *rec;
+    UnkSlot3889E8 *slot;
+    UnkCond3889E8 *s0;
+    s32 sp0;
+    s32 v;
+    s32 i;
+
+    rec = (UnkRec3889E8 *)(data_006A21F4 + arg0->mField2A * 0x48);
+    if (rec->mField0C == arg0->mField00)
+    {
+        slot = &rec->mField04;
+        s0 = (UnkCond3889E8 *)((u8 *)rec->mField00 + 0x40);
+    }
+    else
+    {
+        slot = &rec->mField10;
+        s0 = (UnkCond3889E8 *)rec->mField00;
+    }
+
+    if (arg1 == 4)
+    {
+        if (slot->mField04 == 0)
+        {
+            func_003889C0((UnkObj3889C0 *)slot);
+        }
+    }
+    else if (arg1 == 3)
+    {
+        switch (s0->mField00)
+        {
+        case 18:
+            v = func_00134AE8(slot);
+            if (v != 0)
+            {
+                func_00375BF8(data_0069C2C8, 0);
+            }
+            break;
+        case 1:
+            for (i = 0; i < data_00687674; i++)
+            {
+                prop_s *p = ((UnkEnt3889E8 *)(data_00653AAC + i * 0x1430))->mField14;
+                if (p->health > 0.0f)
+                {
+                    v = func_00186000(p->chrdata->mField684);
+                    if (v == s0->mField08 || v == s0->mField0C || v == s0->mField10)
+                    {
+                        func_00375BF8(data_006A0000, 0);
+                        break;
+                    }
+                    if (v == s0->mField14)
+                    {
+                        func_00375BF8(data_0069C2C8, 0);
+                        break;
+                    }
+                }
+            }
+            break;
+        case 4:
+            v = func_00389528(slot->mField00);
+            if (v != 0)
+            {
+                func_00375BF8(data_0069C2C8, 0);
+            }
+            break;
+        case 6:
+            {
+                prop_s *p = func_00286218(s0->mField04);
+                if (p != NULL)
+                {
+                    v = func_00186000(p->chrdata->mField684);
+                    if (v != s0->mField08 && v != s0->mField0C && v != s0->mField10)
+                    {
+                        if (v == s0->mField14)
+                        {
+                            func_00375BF8(data_006A0000, 0);
+                        }
+                    }
+                    else
+                    {
+                        func_00375BF8(data_006A0000, 0);
+                    }
+                }
+            }
+            break;
+        case 8:
+            if (*(s32 *)(data_0066C110 + s0->mField08 * 0x60 - 0x5C) != 0)
+            {
+                func_00375BF8(data_006A0000, 0);
+            }
+            break;
+        case 9:
+            v = func_00375A08(s0->mField08);
+            if (v != 0)
+            {
+                func_00375BF8(data_0069C2C8, 0);
+            }
+            break;
+        case 10:
+            v = func_001A6E78(s0->mField04);
+            if (v != 0)
+            {
+                v = func_001A4B60(v);
+                if (v != 0)
+                {
+                    func_00375BF8(data_0069C2C8, 0);
+                }
+            }
+            break;
+        case 11:
+            sp0 = 0;
+            v = func_003B9828(s0->mField04, &sp0);
+            if (sp0 != 0)
+            {
+                if (v == sp0)
+                {
+                    func_00375BF8(data_006A0000, 0);
+                }
+            }
+            break;
+        case 15:
+            {
+                prop_s *p = func_003960C0(s0->mField04);
+                if (p != NULL && p->type == 0x400000)
+                {
+                    s32 *q = func_002A74D8(p);
+                    v = func_00186000(*q);
+                    if (v == s0->mField08 || v == s0->mField0C || v == s0->mField10)
+                    {
+                        func_00375BF8(data_006A0000, 0);
+                    }
+                }
+            }
+            break;
+        case 16:
+            {
+                prop_s *p = func_00286218(s0->mField08);
+                if (p != NULL && p->type == 8)
+                {
+                    if (s0->mField0C < 0)
+                    {
+                        for (i = 0; i < data_00687674; i++)
+                        {
+                            prop_s *q = ((UnkEnt3889E8 *)(data_00653AAC + i * 0x1430))->mField14;
+                            if (q != NULL && q->type == 8)
+                            {
+                                if (func_00286A38(q->chrdata->id, p->chrdata->id) == 0)
+                                {
+                                    break;
+                                }
+                                func_00375BF8(data_006A0000, 0);
+                                break;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        prop_s *q = func_00286218(s0->mField0C);
+                        if (q != NULL && q->type == 8)
+                        {
+                            if (func_00286A38(q->chrdata->id, p->chrdata->id) != 0)
+                            {
+                                func_00375BF8(data_006A0000, 0);
+                            }
+                        }
+                    }
+                }
+            }
+            break;
+        case 17:
+            if (*(s32 *)(data_006B00B0 + func_003BA568(s0->mField08) * 0x20 + 0x14) == 0)
+            {
+                func_00375BF8(data_006A0064, 0);
+            }
+            break;
+        }
+    }
+}
+#endif /* NON_MATCHING */
