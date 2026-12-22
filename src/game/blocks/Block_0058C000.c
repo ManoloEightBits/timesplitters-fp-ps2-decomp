@@ -69,3 +69,28 @@ void func_0058FFE8(s32 **arg0)
     *arg0 = &data_0070B978;
     func_005C8640();
 }
+
+/* Synthesized from m2c (0x0058FD18) */
+typedef struct UnkObj58FD18
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj58FD18;
+
+void func_0058FD18(UnkObj58FD18 *arg0, s32 arg1)
+{
+    arg0->mField04 = arg1;
+}
+
+/* Synthesized from m2c (0x0058FD20) */
+typedef struct UnkObj58FD20
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj58FD20;
+
+void func_0058FD20(UnkObj58FD20 *arg0, s32 arg1)
+{
+    arg0->mField08 = arg1;
+}
+

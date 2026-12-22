@@ -255,3 +255,39 @@ void func_00597290(UnkObj597290 *arg0, s32 arg1)
     arg0->mField04 = func_00598768(arg1, &data_00770FC0, 0);
 }
 
+/* Synthesized from m2c (0x00596288) */
+typedef struct UnkObj596288
+{
+    char pad00[0x374];
+    s32 mField374; /* 0x374 */
+} UnkObj596288;
+
+s32 func_00596288(UnkObj596288 *arg0)
+{
+    return arg0->mField374;
+}
+
+/* Synthesized from m2c (0x00596290) */
+typedef struct UnkObj596290
+{
+    char pad00[0x38C];
+    s32 mField38C; /* 0x38C */
+} UnkObj596290;
+
+s32 func_00596290(UnkObj596290 *arg0)
+{
+    return arg0->mField38C;
+}
+
+/* Synthesized from m2c (0x00596298) */
+typedef struct UnkObj596298
+{
+    char pad00[0x3A8];
+    s32 mField3A8; /* 0x3A8 */
+} UnkObj596298;
+
+s32 func_00596298(UnkObj596298 *arg0)
+{
+    return arg0->mField3A8;
+}
+

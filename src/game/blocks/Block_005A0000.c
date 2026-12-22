@@ -263,3 +263,15 @@ void func_005A2938(UnkObj5A2938 *arg0, s32 arg1)
     arg0->mField04 = func_00598768(arg1, &data_00772D40, 0);
 }
 
+/* Synthesized from m2c (0x005A39E0) */
+typedef struct UnkObj5A39E0
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj5A39E0;
+
+void func_005A39E0(UnkObj5A39E0 *arg0, s32 arg1)
+{
+    arg0->mField1C = arg1;
+}
+

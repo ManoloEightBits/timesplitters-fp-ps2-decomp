@@ -275,3 +275,459 @@ void func_00592C38(UnkObj592C38 *arg0, s32 arg1)
     func_0059A798(arg1, &data_0076FB40, arg0->mField10);
 }
 
+/* Synthesized from m2c (0x00591670) */
+typedef struct UnkObj591670
+{
+    char pad00[0x8];
+    s64 mField08; /* 0x08 */
+} UnkObj591670;
+
+void func_00591670(UnkObj591670 *arg0, s64 arg1)
+{
+    arg0->mField08 = arg1;
+}
+
+/* Synthesized from m2c (0x00591678) */
+typedef struct UnkObj591678
+{
+    char pad00[0x8];
+    s64 mField08; /* 0x08 */
+} UnkObj591678;
+
+s64 func_00591678(UnkObj591678 *arg0)
+{
+    return arg0->mField08;
+}
+
+/* Synthesized from m2c (0x00591680) */
+typedef struct UnkObj591680
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj591680;
+
+void func_00591680(UnkObj591680 *arg0, s32 arg1)
+{
+    arg0->mField10 = arg1;
+}
+
+/* Synthesized from m2c (0x00591688) */
+typedef struct UnkObj591688
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj591688;
+
+s32 func_00591688(UnkObj591688 *arg0)
+{
+    return arg0->mField10;
+}
+
+/* Synthesized from m2c (0x00591690) */
+typedef struct UnkObj591690
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj591690;
+
+void func_00591690(UnkObj591690 *arg0, s32 arg1)
+{
+    arg0->mField14 = arg1;
+}
+
+/* Synthesized from m2c (0x00591698) */
+typedef struct UnkObj591698
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj591698;
+
+s32 func_00591698(UnkObj591698 *arg0)
+{
+    return arg0->mField14;
+}
+
+/* Synthesized from m2c (0x005916A0) */
+typedef struct UnkObj5916A0
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj5916A0;
+
+void func_005916A0(UnkObj5916A0 *arg0, s32 arg1)
+{
+    arg0->mField18 = arg1;
+}
+
+/* Synthesized from m2c (0x005916A8) */
+typedef struct UnkObj5916A8
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj5916A8;
+
+s32 func_005916A8(UnkObj5916A8 *arg0)
+{
+    return arg0->mField18;
+}
+
+/* Synthesized from m2c (0x005916B0) */
+typedef struct UnkObj5916B0
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj5916B0;
+
+void func_005916B0(UnkObj5916B0 *arg0, s32 arg1)
+{
+    arg0->mField1C = arg1;
+}
+
+/* Synthesized from m2c (0x005916B8) */
+typedef struct UnkObj5916B8
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj5916B8;
+
+s32 func_005916B8(UnkObj5916B8 *arg0)
+{
+    return arg0->mField1C;
+}
+
+/* Synthesized from m2c (0x005916C0) */
+typedef struct UnkObj5916C0
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj5916C0;
+
+void func_005916C0(UnkObj5916C0 *arg0, s32 arg1)
+{
+    arg0->mField20 = arg1;
+}
+
+/* Synthesized from m2c (0x005916C8) */
+typedef struct UnkObj5916C8
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj5916C8;
+
+s32 func_005916C8(UnkObj5916C8 *arg0)
+{
+    return arg0->mField20;
+}
+
+/* Synthesized from m2c (0x005916D0) */
+typedef struct UnkObj5916D0
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+} UnkObj5916D0;
+
+void func_005916D0(UnkObj5916D0 *arg0, s32 arg1)
+{
+    arg0->mField24 = arg1;
+}
+
+/* Synthesized from m2c (0x005916D8) */
+typedef struct UnkObj5916D8
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+} UnkObj5916D8;
+
+s32 func_005916D8(UnkObj5916D8 *arg0)
+{
+    return arg0->mField24;
+}
+
+/* Synthesized from m2c (0x005916F0) */
+typedef struct UnkObj5916F0
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj5916F0;
+
+s32 func_005916F0(UnkObj5916F0 *arg0)
+{
+    return arg0->mField28;
+}
+
+/* Synthesized from m2c (0x005916F8) */
+typedef struct UnkObj5916F8
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj5916F8;
+
+s32 func_005916F8(UnkObj5916F8 *arg0)
+{
+    return arg0->mField2C;
+}
+
+/* Synthesized from m2c (0x005919F0) */
+typedef struct UnkObj5919F0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj5919F0;
+
+void func_005919F0(UnkObj5919F0 *arg0, s32 arg1)
+{
+    arg0->mField04 = arg1;
+}
+
+/* Synthesized from m2c (0x005919F8) */
+typedef struct UnkObj5919F8
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj5919F8;
+
+s32 func_005919F8(UnkObj5919F8 *arg0)
+{
+    return arg0->mField04;
+}
+
+/* Synthesized from m2c (0x00591A00) */
+typedef struct UnkObj591A00
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj591A00;
+
+void func_00591A00(UnkObj591A00 *arg0, s32 arg1)
+{
+    arg0->mField08 = arg1;
+}
+
+/* Synthesized from m2c (0x00591A08) */
+typedef struct UnkObj591A08
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj591A08;
+
+s32 func_00591A08(UnkObj591A08 *arg0)
+{
+    return arg0->mField08;
+}
+
+/* Synthesized from m2c (0x00591A10) */
+typedef struct UnkObj591A10
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj591A10;
+
+void func_00591A10(UnkObj591A10 *arg0, s32 arg1)
+{
+    arg0->mField0C = arg1;
+}
+
+/* Synthesized from m2c (0x00591A18) */
+typedef struct UnkObj591A18
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj591A18;
+
+s32 func_00591A18(UnkObj591A18 *arg0)
+{
+    return arg0->mField0C;
+}
+
+/* Synthesized from m2c (0x00591A20) */
+typedef struct UnkObj591A20
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj591A20;
+
+void func_00591A20(UnkObj591A20 *arg0, s32 arg1)
+{
+    arg0->mField10 = arg1;
+}
+
+/* Synthesized from m2c (0x00591A28) */
+typedef struct UnkObj591A28
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj591A28;
+
+s32 func_00591A28(UnkObj591A28 *arg0)
+{
+    return arg0->mField10;
+}
+
+/* Synthesized from m2c (0x00591A30) */
+typedef struct UnkObj591A30
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj591A30;
+
+void func_00591A30(UnkObj591A30 *arg0, s32 arg1)
+{
+    arg0->mField14 = arg1;
+}
+
+/* Synthesized from m2c (0x00591A38) */
+typedef struct UnkObj591A38
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj591A38;
+
+s32 func_00591A38(UnkObj591A38 *arg0)
+{
+    return arg0->mField14;
+}
+
+/* Synthesized from m2c (0x00591A40) */
+typedef struct UnkObj591A40
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj591A40;
+
+void func_00591A40(UnkObj591A40 *arg0, s32 arg1)
+{
+    arg0->mField18 = arg1;
+}
+
+/* Synthesized from m2c (0x00591A48) */
+typedef struct UnkObj591A48
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj591A48;
+
+s32 func_00591A48(UnkObj591A48 *arg0)
+{
+    return arg0->mField18;
+}
+
+/* Synthesized from m2c (0x00591A50) */
+typedef struct UnkObj591A50
+{
+    char pad00[0x1C];
+    s8 mField1C; /* 0x1C */
+} UnkObj591A50;
+
+void func_00591A50(UnkObj591A50 *arg0, s8 arg1)
+{
+    arg0->mField1C = arg1;
+}
+
+/* Synthesized from m2c (0x00591A58) */
+typedef struct UnkObj591A58
+{
+    char pad00[0x1C];
+    u8 mField1C; /* 0x1C */
+} UnkObj591A58;
+
+u8 func_00591A58(UnkObj591A58 *arg0)
+{
+    return arg0->mField1C;
+}
+
+/* Synthesized from m2c (0x00591A60) */
+typedef struct UnkObj591A60
+{
+    char pad00[0x1D];
+    s8 mField1D; /* 0x1D */
+} UnkObj591A60;
+
+void func_00591A60(UnkObj591A60 *arg0, s8 arg1)
+{
+    arg0->mField1D = arg1;
+}
+
+/* Synthesized from m2c (0x00591A68) */
+typedef struct UnkObj591A68
+{
+    char pad00[0x1D];
+    u8 mField1D; /* 0x1D */
+} UnkObj591A68;
+
+u8 func_00591A68(UnkObj591A68 *arg0)
+{
+    return arg0->mField1D;
+}
+
+/* Synthesized from m2c (0x00591A70) */
+typedef struct UnkObj591A70
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj591A70;
+
+void func_00591A70(UnkObj591A70 *arg0, s32 arg1)
+{
+    arg0->mField20 = arg1;
+}
+
+/* Synthesized from m2c (0x00591A78) */
+typedef struct UnkObj591A78
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj591A78;
+
+s32 func_00591A78(UnkObj591A78 *arg0)
+{
+    return arg0->mField20;
+}
+
+/* Synthesized from m2c (0x00591A80) */
+typedef struct UnkObj591A80
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+} UnkObj591A80;
+
+void func_00591A80(UnkObj591A80 *arg0, s32 arg1)
+{
+    arg0->mField24 = arg1;
+}
+
+/* Synthesized from m2c (0x00591A88) */
+typedef struct UnkObj591A88
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+} UnkObj591A88;
+
+s32 func_00591A88(UnkObj591A88 *arg0)
+{
+    return arg0->mField24;
+}
+
+/* Synthesized from m2c (0x00591AA0) */
+typedef struct UnkObj591AA0
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj591AA0;
+
+s32 func_00591AA0(UnkObj591AA0 *arg0)
+{
+    return arg0->mField28;
+}
+
+/* Synthesized from m2c (0x00591AA8) */
+typedef struct UnkObj591AA8
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj591AA8;
+
+s32 func_00591AA8(UnkObj591AA8 *arg0)
+{
+    return arg0->mField2C;
+}
+
