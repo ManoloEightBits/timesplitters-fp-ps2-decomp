@@ -258,3 +258,31 @@ void func_003D44B8(s32 arg0)
         }
     }
 }
+
+extern s32 data_0064A340;
+extern s32 data_006B0628;
+extern f32 data_0074B624;
+
+/* Synthesized from m2c (0x003D6820) */
+f32 func_003D6820(s32 arg0, s32 arg1)
+{
+    f32 var_f0;
+
+    if (arg0 < data_0064A340)
+    {
+        if ((arg1 < data_0064A340) && (data_006B0628 != 0))
+        {
+            var_f0 = *(f32 *)((arg1 * 4) + *(s32 *)((arg0 * 4) + data_006B0628));
+        }
+        else
+        {
+            goto block_6;
+        }
+    }
+    else
+    {
+block_6:
+        var_f0 = -1.0f;
+    }
+    return var_f0;
+}

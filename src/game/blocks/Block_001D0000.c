@@ -373,3 +373,19 @@ s32 func_001D36D8(s32 arg0, s32 arg1, u32 arg2)
         return -1;
     }
 }
+
+/* Synthesized from m2c (0x001D2820) */
+s32 func_001D2820(s32 arg0)
+{
+    switch (arg0)
+    {
+    case 0x5D:
+    case 0x5E:
+    case 0x5F:
+    case 0x65:
+    case 0x9B:
+        return 1;
+    default:
+        return 0;
+    }
+}

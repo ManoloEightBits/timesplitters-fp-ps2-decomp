@@ -247,3 +247,24 @@ s32 func_00456A10(void)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x00454348) */
+typedef struct UnkObj454348
+{
+    char pad00[0x10];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj454348;
+
+void func_00454348(UnkObj454348 *arg0, f32 fparg0)
+{
+    arg0->mField10 += (arg0->mField14 * fparg0);
+    if (arg0->mField10 > 3.6e+02f)
+    {
+        arg0->mField10 -= 3.6e+02f;
+    }
+    else if (arg0->mField10 < -3.6e+02f)
+    {
+        arg0->mField10 += 3.6e+02f;
+    }
+}

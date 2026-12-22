@@ -645,3 +645,21 @@ block_9:
     data_0082F144 = arg1;
     data_0082F148 += 1;
 }
+
+/* Synthesized from m2c (0x0048F3F8) */
+u16 func_0048F3F8(s32 arg0)
+{
+    u16 var_v0;
+
+    var_v0 = 0;
+    switch (arg0)
+    {
+    case 70:
+        var_v0 = data_006C3E60->mField3068;
+        break;
+    case 71:
+        var_v0 = data_006C3E60->mField306A;
+        break;
+    }
+    return var_v0;
+}

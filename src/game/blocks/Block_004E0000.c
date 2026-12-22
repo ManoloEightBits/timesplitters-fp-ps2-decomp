@@ -7,7 +7,8 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_003DBE50(s32);   // 0x003DBE50
-s32 func_004E0A68();      // 0x004E0A68
+struct UnkObj4E0A68;
+s32 func_004E0A68(struct UnkObj4E0A68 *arg0);      // 0x004E0A68
 void func_004E1898();     // 0x004E1898
 void func_004E1DD0();     // 0x004E1DD0
 void func_004E3D90(s32);  // 0x004E3D90
@@ -22,7 +23,7 @@ s32 func_004E0B18(s32 arg0)
     s32 var_s1;
 
     var_s1 = 0;
-    if (func_004E0A68() != 0)
+    if (func_004E0A68(arg0) != 0)
     {
         var_s1 = func_003DBE50(arg0) == 0;
     }
@@ -360,4 +361,48 @@ void func_004E0FA0(UnkObj4E0FA0 *arg0)
         }
     }
     return;
+}
+
+s32 func_001D29A0(s16);
+
+/* Synthesized from m2c (0x004E0A68) */
+typedef struct UnkObj4E0A68
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x3C];
+    s16 mField48; /* 0x48 */
+    s16 mField4A; /* 0x4A */
+    char pad4C[0xBAC];
+    void *mFieldBF8; /* 0xBF8 */
+    char padBFC[0x7C];
+    s32 mFieldC78; /* 0xC78 */
+} UnkObj4E0A68;
+typedef struct UnkObj4E0A68_elem
+{
+    char pad00[0x58];
+    s32 mField58; /* 0x58 */
+} UnkObj4E0A68_elem;
+
+s32 func_004E0A68(UnkObj4E0A68 *arg0)
+{
+    s16 temp_t2;
+    s32 var_s1;
+
+    var_s1 = 0;
+    if ((arg0 == ((void *)0)) || (arg0->mField08 >= data_00687674) || (((data_00687674 < 2) == 0)))
+    {
+        if ((func_001D29A0(arg0->mField4A) != 0) && !(arg0->mFieldC78 & 0x40000) && (temp_t2 = arg0->mField48, (temp_t2 != 0x1C)))
+        {
+            if (temp_t2 != 0x35)
+            {
+                {
+                    s32 value = (((UnkObj4E0A68_elem *)(u8 *)(arg0->mFieldBF8))->mField58 & 0x40000);
+
+                    var_s1 = value == 0;
+                }
+            }
+        }
+    }
+    return var_s1;
 }

@@ -11,7 +11,7 @@ void func_00107C90(s32);   // 0x00107C90
 void func_00158560();      // 0x00158560
 s32 func_004AA1D8();       // 0x004AA1D8
 s32 func_004AA238(s32);    // 0x004AA238
-s32 func_004AA360(s32);    // 0x004AA360
+s32 func_004AA360(s32 arg0);    // 0x004AA360
 void func_004AAE38(s32);   // 0x004AAE38
 s32 func_004AB0C8();       // 0x004AB0C8
 s32 func_004B36E8(s32);    // 0x004B36E8
@@ -788,4 +788,104 @@ block_8:
     func_004A7850();
     func_00159190(arg0);
     return;
+}
+
+/* Synthesized from m2c (0x004A9D80) */
+typedef struct UnkObj4A9D80
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+} UnkObj4A9D80;
+
+s32 func_004A9D80(UnkObj4A9D80 *arg0)
+{
+    s32 temp_t2;
+    s32 var_v0;
+
+    temp_t2 = arg0->mField34;
+    switch (temp_t2)
+    {
+    case 1:
+    case 3:
+    case 5:
+        var_v0 = 1;
+        break;
+    default:
+        var_v0 = 0;
+        break;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x004AA360) */
+s32 func_004AA360(s32 arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0x32;
+    switch (arg0)
+    {
+    case 0:
+        return 0x1E;
+    case 1:
+        return var_v0;
+    case 2:
+        return 0x32;
+    default:
+        return 0;
+    }
+}
+
+s32 func_004AA4D0(s32, s32);
+
+/* Synthesized from m2c (0x004AA790) */
+s32 func_004AA790(s32 arg0, s32 arg1)
+{
+    s32 var_a1;
+    s32 var_v0;
+
+    var_a1 = 1;
+    var_v0 = -1;
+    switch (arg0)
+    {
+    case 1:
+        var_v0 = func_004AA4D0(arg1, var_a1);
+        break;
+    case 2:
+        var_a1 = 2;
+        var_v0 = func_004AA4D0(arg1, var_a1);
+        break;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x004AA608) */
+typedef struct UnkObj4AA608
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x6];
+    s16 mField0E; /* 0x0E */
+} UnkObj4AA608;
+typedef struct UnkObj4AA608_elem
+{
+    char pad00[0x2BC];
+    s32 mField2BC; /* 0x2BC */
+} UnkObj4AA608_elem;
+
+s32 func_004AA608(UnkObj4AA608 *arg0)
+{
+    s32 temp_a0;
+    s32 var_s1;
+
+    var_s1 = 0;
+    if (func_004AA5D0(arg0->mField00, arg0->mField04) != 0)
+    {
+        temp_a0 = ((UnkObj4AA608_elem *)(u8 *)(((arg0->mField0E * 0xE4) + (s32)data_006C3E60)))->mField2BC;
+        if ((temp_a0 == 2) || (temp_a0 == 4) || ((temp_a0 == 3)))
+        {
+            var_s1 = 1;
+        }
+    }
+    return var_s1;
 }

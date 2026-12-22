@@ -1,8 +1,10 @@
 #include "common/types.h"
+#include "game/gun.h"
 #include "game/player.h"
 #include "game/chrdata.h"
 
-s32 func_002F14F0();
+struct UnkObj2F14F0;
+s32 func_002F14F0(struct UnkObj2F14F0 *arg0);
 s32 func_002F15D8(void *);
 
 /* Synthesized from m2c (0x002F1628) */
@@ -19,7 +21,7 @@ s32 func_002F1628(UnkObj2F1628 *arg0)
     s32 var_s1;
 
     var_s1 = 0;
-    if (func_002F14F0() == arg0->mField30)
+    if (func_002F14F0(arg0) == arg0->mField30)
     {
         var_s1 = func_002F15D8(arg0) == arg0->mField40;
     }
@@ -124,4 +126,83 @@ void func_002F2450(UnkObj2F2450 *arg0)
         func_0026A390();
     }
     return;
+}
+
+s32 func_002E6A78();
+
+/* Synthesized from m2c (0x002F00D0) */
+s32 func_002F00D0(void)
+{
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_v0 = func_002E6A78();
+    var_v0 = 1;
+    switch (temp_v0)
+    {
+    case 21:
+        return var_v0;
+    case 22:
+        return 2;
+    default:
+        return 0;
+    }
+}
+
+s32 func_002E6AD8(s32, s32, s32);
+s32 func_002E93F8(void *, s32);
+
+/* Synthesized from m2c (0x002F14F0) */
+typedef struct UnkObj2F14F0
+{
+    char pad00[0x3C];
+    s32 mField3C; /* 0x3C */
+} UnkObj2F14F0;
+typedef struct UnkObj2F14F0_currentplayer
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+    char pad18[0x508];
+    s32 mField520; /* 0x520 */
+} UnkObj2F14F0_currentplayer;
+typedef struct UnkObj2F14F0_temp_s0
+{
+    char pad00[0x94];
+    s32 mField94; /* 0x94 */
+} UnkObj2F14F0_temp_s0;
+typedef struct UnkObj2F14F0_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj2F14F0_elem;
+
+s32 func_002F14F0(UnkObj2F14F0 *arg0)
+{
+    s32 temp_t2;
+    s32 temp_t2_2;
+    s32 var_s2;
+    void *temp_s0;
+
+    var_s2 = -1;
+    temp_t2 = arg0->mField3C;
+    temp_s0 = (*(void **)((u8 *)(currentplayer->prop) + 0x7C));
+    if (temp_t2 == 2)
+    {
+        temp_t2_2 = ((UnkObj2F14F0_currentplayer *)currentplayer)->mField520;
+        if (temp_t2_2 != -1)
+        {
+            if (func_002E6AD8((s32)data_00682F2C + (temp_t2_2 * 0x29C), 0x27, 1) != 0)
+            {
+                var_s2 = func_002F1498();
+            }
+        }
+    }
+    else
+    {
+        if (func_002E93F8(temp_s0, temp_t2) != 0)
+        {
+            var_s2 = ((UnkObj2F14F0_elem *)(u8 *)(((((((UnkObj2F14F0_temp_s0 *)temp_s0)->mField94 * 0xF) + arg0->mField3C) * 4) + (u8 *)&data_006834A8)))->mField0C;
+        }
+    }
+    return var_s2;
 }

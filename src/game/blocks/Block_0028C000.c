@@ -231,7 +231,7 @@ extern f32 data_008144D8;
 s32 func_0028D328();
 extern s32 data_008144D4;
 extern f32 data_008144DC;
-s32 func_0028DAE8();
+s32 func_0028DAE8(void);
 
 /* Synthesized from m2c (0x0028DA90) */
 typedef struct UnkObj28DA90
@@ -484,5 +484,22 @@ block_19:
 block_20:
             data_00814504 = (u32) arg0;
         }
+    }
+}
+
+/* Synthesized from m2c (0x0028DAE8) */
+s32 func_0028DAE8(void)
+{
+    s32 var_v0;
+
+    var_v0 = 0x1AC5;
+    switch (data_00687670)
+    {
+    case 4:
+        return var_v0;
+    case 6:
+        return 0x108D;
+    default:
+        return 0;
     }
 }

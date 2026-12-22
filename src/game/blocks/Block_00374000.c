@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/view.h"
 
 // Functions of 0x00374000..0x00377FFF whose class and translation unit are not known yet.
@@ -777,4 +778,74 @@ void func_00375F68(s32 arg0)
         func_00375AC8(temp_a0);
     }
     return;
+}
+
+extern f32 data_0069C364;
+extern f32 data_0069C37C;
+extern f32 data_0069C394;
+
+/* Synthesized from m2c (0x00377AD0) */
+s32 func_00377AD0(s32 arg0)
+{
+    s32 var_v0;
+
+    switch (arg0)
+    {
+    case 0:
+        var_v0 = 1;
+        if (!(data_0069C364 < currentplayer->feetpos[1]))
+        {
+            {
+                s32 value = ((u32) (currentplayer->mFieldDF8 - 1) < 2U);
+
+                var_v0 = value == 0;
+            }
+        }
+        break;
+    case 1:
+        var_v0 = 1;
+        if (!(data_0069C37C < currentplayer->feetpos[1]))
+        {
+            var_v0 = currentplayer->mFieldDF8 != 0x10;
+        }
+        break;
+    case 2:
+        var_v0 = 1;
+        if (!(data_0069C394 < currentplayer->feetpos[1]))
+        {
+            var_v0 = 0;
+        }
+        break;
+    default:
+        var_v0 = 0;
+        break;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x00377BE0) */
+typedef struct UnkObj377BE0
+{
+    char pad00[0x94];
+    u16 mField94; /* 0x94 */
+} UnkObj377BE0;
+
+s32 func_00377BE0(UnkObj377BE0 *arg0)
+{
+    s32 var_v0;
+    u16 temp_t2;
+
+    temp_t2 = arg0->mField94;
+    switch (temp_t2)
+    {
+    case 1479:
+    case 1490:
+    case 1505:
+        var_v0 = 0x64;
+        break;
+    default:
+        var_v0 = 0x4B;
+        break;
+    }
+    return var_v0;
 }

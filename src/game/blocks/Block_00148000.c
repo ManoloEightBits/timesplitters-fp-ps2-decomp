@@ -8,7 +8,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_0014A340();                                                    // 0x0014A340
+s32 func_0014A340(void);                                                    // 0x0014A340
 void func_005D9A18(s32, const char *, const char *, s32, const char *); // 0x005D9A18
 extern s32 data_0063BF58;
 extern s32 data_0063BF5C;
@@ -373,4 +373,34 @@ s32 func_0014BFD8(s32 *arg0, s32 arg1)
         }
     }
     return var_v0;
+}
+
+void func_0014A2D8();
+
+/* Synthesized from m2c (0x0014A340) */
+s32 func_0014A340(void)
+{
+
+    if (data_0063BF58 == 0)
+    {
+        if (data_00628EE3 != -1)
+        {
+            func_0014A2D8();
+        }
+    }
+    return data_0063BF58;
+}
+
+/* Synthesized from m2c (0x0014A398) */
+s32 func_0014A398(void)
+{
+
+    if (data_0063BF5C == 0)
+    {
+        if (data_00628EE3 != -1)
+        {
+            func_0014A2D8();
+        }
+    }
+    return data_0063BF5C;
 }

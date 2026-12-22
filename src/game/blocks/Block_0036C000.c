@@ -1259,3 +1259,33 @@ void func_0036DA30(UnkObj36DA30 *arg0, s32 arg1, s32 arg2, UnkObj36DA30_arg3 *ar
     temp_a0_3 = ((UnkObj36DA30_elem *)(u8 *)(arg0->mField04))->mField10 + temp_s2;
     func_00580458(temp_a0_3, temp_a0_3, sp);
 }
+
+extern f32 data_006989A0;
+void *func_0028C638(s32);
+
+/* Synthesized from m2c (0x0036E0A8) */
+typedef struct UnkObj36E0A8_temp_v0
+{
+    char pad00[0x1CC];
+    f32 mField1CC; /* 0x1CC */
+} UnkObj36E0A8_temp_v0;
+
+void func_0036E0A8(s32 arg0, s32 arg1)
+{
+    void *temp_v0;
+
+    if (arg1 == 1)
+    {
+    }
+    else if (arg1 == 2)
+    {
+        temp_v0 = func_0028C638(0x5054435A);
+        if (temp_v0 != ((void *)0))
+        {
+            data_006989A0 = ((UnkObj36E0A8_temp_v0 *)temp_v0)->mField1CC;
+        }
+    }
+    else if (arg1 == 0)
+    {
+    }
+}

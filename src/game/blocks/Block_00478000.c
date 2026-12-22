@@ -461,3 +461,26 @@ s32 func_00479260(UnkObj479260 *arg0)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x0047A850) */
+s32 func_0047A850(s32 arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0x47;
+    switch (arg0)
+    {
+    case 0:
+        var_v0 = 0x46;
+        break;
+    case 1:
+        break;
+    case 2:
+        var_v0 = -1;
+        break;
+    default:
+        var_v0 = -1;
+        break;
+    }
+    return var_v0;
+}

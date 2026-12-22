@@ -106,3 +106,30 @@ s32 func_003D1348(s32 arg0)
 {
     return ((UnkObj3D1348_elem *)(u8 *)(func_003D1378(arg0)))->mField08;
 }
+
+/* Synthesized from m2c (0x003D1240) */
+typedef struct UnkObj3D1240_data_0066B960
+{
+    char pad00[0x960];
+    s32 mField960; /* 0x960 */
+    s32 mField964; /* 0x964 */
+} UnkObj3D1240_data_0066B960;
+
+s32 func_003D1240(s32 arg0, void **arg1)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    switch (arg0)
+    {
+    case 1:
+        *arg1 = data_0066B960;
+        var_v0 = ((UnkObj3D1240_data_0066B960 *)data_0066B960)->mField960;
+        break;
+    case 2:
+        var_v0 = ((UnkObj3D1240_data_0066B960 *)data_0066B960)->mField964;
+        *arg1 = data_0066B960 + 0x4B0;
+        break;
+    }
+    return var_v0;
+}

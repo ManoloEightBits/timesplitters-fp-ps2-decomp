@@ -427,3 +427,92 @@ void func_0056DC08(s32 arg0)
     temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
     (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF610, func_0056DBC0, 0, 0x2710);
 }
+
+void **func_00594F48(s32);
+
+/* Synthesized from m2c (0x0056E8E0) */
+void func_0056E8E0(s64 *arg0)
+{
+    void **temp_v0;
+    void **temp_v0_2;
+    void **temp_v0_3;
+
+    data_0084FAC0 = 1;
+    data_0084FAC4 = 0;
+    temp_v0 = func_00594F48(data_006FEE04);
+    (*(void (**)(void **, s32 *, s64))((u8 *)(*temp_v0) + 0x14))(temp_v0, &data_006FF680, *arg0);
+    temp_v0_2 = func_00594F48(data_006FEE04);
+    temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF680, func_0056E378, 0, 0x2710);
+}
+
+/* Synthesized from m2c (0x0056E9E0) */
+void func_0056E9E0(s64 *arg0, s32 arg1)
+{
+    void **temp_v0;
+    void **temp_v0_2;
+    void **temp_v0_3;
+
+    data_0084FAC8 = 1;
+    data_0084FACC = 0;
+    temp_v0 = func_00594F48(data_006FEE04);
+    (*(void (**)(void **, s32 *, s64, s32))((u8 *)(*temp_v0) + 0x20))(temp_v0, &data_006FF680, *arg0, arg1);
+    temp_v0_2 = func_00594F48(data_006FEE04);
+    temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF680, func_0056E310, 0, 0x2710);
+}
+
+void **func_00594FE8(s32);
+
+/* Synthesized from m2c (0x0056EC58) */
+void func_0056EC58(void)
+{
+    void **temp_v0;
+    void **temp_v0_2;
+    void **temp_v0_3;
+
+    temp_v0 = func_00594FE8(data_006FEE04);
+    (*(void (**)(void **, s32 *))((u8 *)(*temp_v0) + 0x14))(temp_v0, &data_006FF648);
+    temp_v0_2 = func_00594FE8(data_006FEE04);
+    temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF648, func_0056EC38, 0, 0x2710);
+}
+
+extern s32 data_006FFEE0;
+extern s32 data_006FFEE4;
+extern s32 data_0084F2E8;
+
+/* Synthesized from m2c (0x0056DB40) */
+s32 func_0056DB40(s32 arg0, s32 arg1, s32 arg2, s32 *arg3)
+{
+    s32 temp_s0;
+    s32 temp_t1;
+
+    if (data_006FFEE0 == 0)
+    {
+        temp_t1 = *arg3;
+        temp_s0 = (temp_t1 < data_006FFEE4) ? temp_t1 : data_006FFEE4;
+        func_005D7D54(arg1, &data_0084F2E8, temp_s0 * 0x78);
+        *arg3 = temp_s0;
+    }
+    return data_006FFEE0;
+}
+
+void func_0056E260();
+
+/* Synthesized from m2c (0x0056F510) */
+void func_0056F510(s64 *arg0, s32 arg1)
+{
+    void **temp_v0;
+    void **temp_v0_2;
+    void **temp_v0_3;
+
+    data_0084FAD8 = 1;
+    data_0084FADC = 0;
+    data_0084FAD4 = 0;
+    temp_v0 = func_00594F48(data_006FEE04);
+    (*(void (**)(void **, s32 *, s64))((u8 *)(*temp_v0) + 0x28))(temp_v0, &data_006FF680, *arg0);
+    temp_v0_2 = func_00594F48(data_006FEE04);
+    temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF680, func_0056E260, arg1, 0xEA60);
+}

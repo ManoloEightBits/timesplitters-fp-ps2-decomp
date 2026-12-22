@@ -90,3 +90,26 @@ void func_00345F90(UnkObj345F90 *arg0, UnkObj345F90_arg1 *arg1)
     func_00180648(arg0->mField04, arg1->mField00, temp_v0);
     return;
 }
+
+extern f32 data_00669388;
+
+/* Synthesized from m2c (0x00346000) */
+typedef struct UnkObj346000
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj346000;
+
+void func_00346000(UnkObj346000 *arg0)
+{
+    arg0->mField04 += (data_00669388 * arg0->mField08);
+    if (arg0->mField04 > 1.0f)
+    {
+        arg0->mField04 -= 1.0f;
+    }
+    else if (arg0->mField04 < 0.0f)
+    {
+        arg0->mField04 += 1.0f;
+    }
+}

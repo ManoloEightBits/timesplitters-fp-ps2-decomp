@@ -735,3 +735,27 @@ void func_0042CDC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0)
         func_002D3698(arg1, arg2, arg1 + arg3, arg2 + arg4, 0, 0, ((UnkObj42CDC0_temp_s0_2 *)((temp_s0 * 0x68) + *data_00671420))->mField4C * 0x10, (((UnkObj42CDC0_temp_s0_2 *)((temp_s0 * 0x68) + *data_00671420))->mField52) * 0x10, ((u32) (fparg0 * 127.0f) & 0xFF) | 0x7F7F7F00);
     }
 }
+
+/* Synthesized from m2c (0x0042EA88) */
+s32 func_0042EA88(s32 arg0)
+{
+    s32 var_t2;
+
+    if (data_006B4D8C != 9)
+    {
+        var_t2 = 0;
+        if (func_0042EA18(arg0) == 0)
+        {
+            if (arg0 != 0xB)
+            {
+                goto block_3;
+            }
+        }
+    }
+    else
+    {
+block_3:
+        var_t2 = 1;
+    }
+    return var_t2;
+}

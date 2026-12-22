@@ -451,3 +451,23 @@ s32 func_004B3D00(s32 arg0)
     }
     return var_v0;
 }
+
+s32 func_004AF040(s32);
+
+/* Synthesized from m2c (0x004B0240) */
+s32 func_004B0240(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    switch (arg2)
+    {
+    case 0:
+        var_v0 = (s32)data_006C3E60 + (arg0 * 0x220) + 0x41E4;
+        break;
+    case 1:
+        var_v0 = func_004AF040(arg1 + 1);
+        break;
+    }
+    return var_v0;
+}

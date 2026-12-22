@@ -398,3 +398,31 @@ void func_0053F7F8(void)
     func_005D9A18(sp, "*%s*", &data_00841600);
     func_005628E8(sp, 0x14);
 }
+
+extern s32 data_00840C88;
+extern s32 data_008415E8;
+s32 func_005675D8(s32, void *, void *);
+
+/* Synthesized from m2c (0x0053F6C8) */
+void func_0053F6C8(s32 arg0)
+{
+    char sp[0x10];
+    s32 var_a1;
+    s32 temp_v0;
+
+    temp_v0 = func_005675D8(0, &data_00840C88, sp);
+    var_a1 = 0x3B;
+    switch (temp_v0)
+    {
+    case -1:
+        func_0055BE48(arg0, var_a1);
+        break;
+    case 0:
+        break;
+    default:
+        data_008415E8 = temp_v0;
+        var_a1 = 0x3A;
+        func_0055BE48(arg0, var_a1);
+        break;
+    }
+}

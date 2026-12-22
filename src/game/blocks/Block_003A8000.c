@@ -399,3 +399,42 @@ void func_003AB310(UnkObj3AB310 *arg0, UnkObj3AB310_arg1 *arg1)
     func_00180648(arg0->mField04, arg1->mField08, temp_v0);
     return;
 }
+
+extern f32 data_00749E30;
+extern s32 data_0066EBA8;
+
+/* Synthesized from m2c (0x003A8BC8) */
+typedef struct UnkObj3A8BC8_elem
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+    char pad38[0x4];
+    s32 mField3C; /* 0x3C */
+} UnkObj3A8BC8_elem;
+
+f32 func_003A8BC8(void)
+{
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 var_f0;
+
+    if (((UnkObj3A8BC8_elem *)(u8 *)(&data_006AB7E0))->mField34 == 9)
+    {
+        temp_f2 = (f32) ((UnkObj3A8BC8_elem *)(u8 *)(&data_006AB7E0))->mField3C;
+        temp_f1 = (f32) data_0066EBA8 * 12.0f;
+        if (temp_f2 < temp_f1)
+        {
+            var_f0 = 1.0f - (temp_f2 / temp_f1);
+        }
+        else
+        {
+            goto block_5;
+        }
+    }
+    else
+    {
+block_5:
+        var_f0 = -1.0f;
+    }
+    return var_f0;
+}

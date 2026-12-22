@@ -176,7 +176,7 @@ block_5:
 extern s32 data_006EC7D4;
 void func_00512540();
 s32 memAlloc(s32, s32);
-s32 func_005124E0();
+s32 func_005124E0(void);
 void func_00518C48();
 
 /* Synthesized from m2c (0x005125F0) */
@@ -378,4 +378,23 @@ block_7:
             func_00512A08(temp_v0);
         }
     }
+}
+
+/* Synthesized from m2c (0x005124E0) */
+s32 func_005124E0(void)
+{
+    s32 var_v0;
+
+    switch (data_00687670)
+    {
+    case 6:
+    case 17:
+    case 22:
+        var_v0 = 1;
+        break;
+    default:
+        var_v0 = 0;
+        break;
+    }
+    return var_v0;
 }

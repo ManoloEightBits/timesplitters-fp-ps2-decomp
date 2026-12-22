@@ -820,3 +820,22 @@ void func_00113DD8(s32 *arg0, UnkObj113DD8_arg1 *arg1, f32 fparg0, f32 fparg1)
         *arg0 = -1;
     }
 }
+
+extern char data_006D8FD8;
+
+/* Synthesized from m2c (0x00113160) */
+s32 func_00113160(s32 arg0)
+{
+    s32 var_v0;
+
+    var_v0 = -1;
+    switch (arg0)
+    {
+    case -1:
+        return var_v0;
+    case 0:
+        return 0;
+    default:
+        return *(s32 *)((arg0 * 8) + (u8 *)&data_006D8FD8);
+    }
+}

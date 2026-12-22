@@ -677,3 +677,33 @@ block_3:
         func_0049E048(temp_s0, 0);
     }
 }
+
+extern s32 data_006C55B8;
+extern s32 data_006C5688;
+s32 func_0049F768(void *, s32, s32);
+
+/* Synthesized from m2c (0x0049F7D8) */
+s32 func_0049F7D8(s32 arg0)
+{
+    s32 var_a1;
+    s32 temp_t2;
+    s32 var_v0;
+
+    temp_t2 = data_006C3E60->mField200;
+    var_v0 = 0;
+    switch (temp_t2)
+    {
+    case 0:
+        var_a1 = 9;
+        var_v0 = func_0049F768((&data_006C5688), var_a1, arg0);
+        break;
+    case 1:
+        var_a1 = 0x11;
+        var_v0 = func_0049F768((&data_006C55B8), var_a1, arg0);
+        break;
+    default:
+        var_a1 = 0x11;
+        break;
+    }
+    return var_v0;
+}
