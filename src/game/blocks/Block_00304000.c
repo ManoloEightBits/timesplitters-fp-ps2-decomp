@@ -86,20 +86,6 @@ void func_00304290()
     }
 }
 
-void func_00304578()
-{
-}
-
-void func_003045C0()
-{
-    func_004F65F8("front/data/frontNetwork.c", 0x3C2, 1);
-}
-
-void func_003045F8()
-{
-    func_004F65F8("front/data/frontNetwork.c", 0x3C7, 1);
-}
-
 void func_003049F0()
 {
     func_00304A18(0);
