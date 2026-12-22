@@ -32,8 +32,6 @@ extern f32 data_006C4510;
 extern f32 data_006C4514;
 
 /* Synthesized from m2c (0x004906A0) */
-
-
 void func_004906A0(f32 fparg0, f32 fparg1)
 {
     data_006C450C = fparg1;
@@ -46,8 +44,6 @@ extern s32 data_006C44E8;
 extern s32 data_006C44EC;
 
 /* Synthesized from m2c (0x00490370) */
-
-
 void func_00490370(void)
 {
     f32 temp_f0;

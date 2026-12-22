@@ -118,6 +118,33 @@ Declared once, in `include/game/`; a block includes the header and never declare
 `+0xD28` (`heatPtr`) belongs to `player_s`: it was in `chrdata_s` by mistake, because `func_002E7048` reads it through
 `currentplayer`. The two structs differ at `+0x08` (a pointer in the player, the id in `chrdata_s`).
 
+### `player_s`
+
+The names come from the STABS of *TimeSplitters 2* (OPM 53 demo), where the struct has 0x410 bytes; ours has 0x1430. A
+field takes its TS2 name only when our code uses it that way:
+
+- `func_001CDDA0` keeps last frame's values in the order of TS2's `last*` fields: `numframes` to `lastnumframes`,
+  `feetpos` to `lastfeetpos`, `eyepos` to `lasteyepos`, `dirx` and `diry` to `lastdirx` and `lastdiry`. It then stores
+  the length of the move at `+0x170` (`lastmovedist`) and the length without the vertical at `+0x174`
+  (`lastmovedistxz`). From `numframes` to `lastnumframes` there are 0x3C bytes in both games.
+- The same function sets `+0x98` (`desteyeheight`) to `+0x84` (`height`) or `+0x88` (`crouchheight`) less `+0x90`
+  (`eyedist`), and moves `+0x94` (`eyeheight`) towards it. `func_0012E278` sets those four from the character's scale.
+- `movementtype` is where TS2 has it, 8 bytes after `numframes`.
+
+### `chrdata_s`
+
+The character's state, at `+0x7C` of a prop that is a character (`include/game/chrdata.h`). Other types of prop keep their
+own data at `+0x7C`, so a read through it does not prove a character. Names from TS2's STABS, where the struct has
+0x15F0 bytes in another layout:
+
+- `curstate` (`+0x20`) and `laststate` (`+0x9E0`): `func_003C6970` takes the state to change to from `+0x9DC`, moves
+  `curstate` to `laststate`, sets `curstate`, clears `+0x9E4` and puts -1 in `+0x9DC`. Dozens of drafts repeat it.
+- `chrtype` (`+0x48`) and `chrtypeoriginal` (`+0x4A`): two `s16` in a row, as in TS2. Both go to the same functions, which
+  test a type against lists (`func_001D2878`, `func_001D28F0`, `func_001D2978`); `chrtype` indexes a table of 0x30-byte entries.
+- `team` (`+0x84`): drafts compare it between two characters, for equality.
+- `gunsheld` (`+0x558`, 0x46 bytes): `func_0034D910` stores 0x41 in `+0x94` and 1 in `+0x599`, which is `gunsheld[0x41]`; so
+  `+0x94`, an index into `data_006834A8`, indexes this array too.
+
 ## Anchors from community cheat codes
 
 GameHacking.org's code list for SLUS-21148 (a `.pnach` file by Codejunkies, Code Master and MadCatz, kept outside the

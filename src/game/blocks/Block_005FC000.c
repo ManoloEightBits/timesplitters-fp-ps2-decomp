@@ -12,18 +12,6 @@ typedef struct UnkObj5FCA58
     s8 mField44; /* 0x44 */
 } UnkObj5FCA58;
 
-/* Synthesized from m2c (0x005FF098) */
-typedef struct UnkObj5FF098
-{
-    char pad00[0xA0];
-    s32 mFieldA0; /* 0xA0 */
-} UnkObj5FF098;
-
-void func_005FF098(UnkObj5FF098 *arg0, s32 arg1)
-{
-    arg0->mFieldA0 = (s32) ((arg0->mFieldA0 & ~0x100) | ((arg1 & 1) << 8));
-}
-
 typedef struct UnkObj5FF108
 {
     char pad00[0x28];
@@ -117,21 +105,6 @@ typedef struct UnkObj5FEB90
     void *mField00; /* 0x00 */
     s32 mField04; /* 0x04 */
 } UnkObj5FEB90;
-
-/* Synthesized from m2c (0x005FFF18) */
-typedef struct UnkObj5FFF18
-{
-    void *mField00; /* 0x00 */
-    void *mField04; /* 0x04 */
-} UnkObj5FFF18;
-
-void func_005FFF18(UnkObj5FFF18 *arg0)
-{
-    arg0->mField00 = &data_0070B7E0;
-    arg0->mField04 = (void *) (&data_0070B7E0 + 0x64);
-    func_0058F2C8();
-    func_00592EC0(arg0, 0xC);
-}
 
 extern s32 data_0076EA90;
 s64 func_00598808(s32, void *, s32);
@@ -953,18 +926,6 @@ typedef struct UnkObj5FF100
     s32 mField0C; /* 0x0C */
 } UnkObj5FF100;
 
-/* Synthesized from m2c (0x005FF120) */
-typedef struct UnkObj5FF120
-{
-    char pad00[0x30];
-    s32 mField30; /* 0x30 */
-} UnkObj5FF120;
-
-void func_005FF120(UnkObj5FF120 *arg0, s32 arg1)
-{
-    arg0->mField30 = arg1;
-}
-
 extern s32 data_0076E960;
 extern s32 data_0076E9B8;
 extern s32 data_0076E9F0;
@@ -1027,46 +988,6 @@ typedef struct UnkObj5FC690
     s8 mField04; /* 0x04 */
 } UnkObj5FC690;
 
-/* Synthesized from m2c (0x005FEB18) */
-typedef struct UnkObj5FEB18
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-    s8 mField10; /* 0x10 */
-} UnkObj5FEB18;
-
-void func_005FEB18(UnkObj5FEB18 *arg0)
-{
-    arg0->mField00 = 0;
-    arg0->mField04 = 0;
-    arg0->mField08 = 0;
-    arg0->mField0C = 0;
-    arg0->mField10 = 0;
-    func_005FAE88(((u8 *)arg0) + 0x14);
-}
-
-/* Synthesized from m2c (0x005FEB48) */
-typedef struct UnkObj5FEB48
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-    s8 mField10; /* 0x10 */
-} UnkObj5FEB48;
-
-void func_005FEB48(UnkObj5FEB48 *arg0)
-{
-    arg0->mField00 = 0;
-    arg0->mField04 = 0;
-    arg0->mField08 = 0;
-    arg0->mField0C = 0;
-    arg0->mField10 = 0;
-    func_005FAE88(((u8 *)arg0) + 0x14);
-}
-
 extern s32 data_0076E980;
 extern s32 data_0076E988;
 void func_005D9DB8(void *, const char *);
@@ -1075,44 +996,6 @@ extern s32 data_0076EA30;
 extern s32 data_0076EA38;
 extern s32 data_0076EA40;
 extern s32 data_0076EA58;
-
-/* Synthesized from m2c (0x005FC348) */
-typedef struct UnkObj5FC348
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x84];
-    s64 mField88; /* 0x88 */
-    char pad90[0x80];
-    s8 mField110; /* 0x110 */
-    char pad111[0x7F];
-    s8 mField190; /* 0x190 */
-} UnkObj5FC348;
-
-void func_005FC348(UnkObj5FC348 *arg0, s32 arg1)
-{
-    void *temp_s0;
-
-    arg0->mField00 = arg1;
-    temp_s0 = ((u8 *)arg0) + 0x90;
-    func_00598988(arg1, &data_0076E960, ((u8 *)arg0) + 4, 0x80);
-    arg0->mField88 = func_00598808(arg0->mField00, &data_0076E9F0, 0);
-    if (func_00598988(arg0->mField00, &data_0076E980, temp_s0, 0x80) == 0)
-    {
-        func_005D9DB8(temp_s0, "messaging.ea.com");
-    }
-    if (func_00598988(arg0->mField00, &data_0076E988, ((u8 *)arg0) + 0x110, 0x80) == 0)
-    {
-        arg0->mField110 = 0;
-    }
-    if (func_00598988(arg0->mField00, &data_0076E9F8, ((u8 *)arg0) + 0x190, 0x100) == 0)
-    {
-        arg0->mField190 = 0;
-    }
-    if (func_00598988(arg0->mField00, &data_0076E9B8, ((u8 *)arg0) + 0x290, 8) == 0)
-    {
-        arg0->mField190 = 0;
-    }
-}
 
 typedef struct UnkObj5FC6E8
 {
@@ -1409,3 +1292,41 @@ typedef struct UnkObj5FE748
     s64 mField00; /* 0x00 */
     s32 mField08; /* 0x08 */
 } UnkObj5FE748;
+
+/* Synthesized from m2c (0x005FC348) */
+typedef struct UnkObj5FC348
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x84];
+    s64 mField88; /* 0x88 */
+    char pad90[0x80];
+    s8 mField110; /* 0x110 */
+    char pad111[0x7F];
+    s8 mField190; /* 0x190 */
+} UnkObj5FC348;
+
+void func_005FC348(UnkObj5FC348 *arg0, s32 arg1)
+{
+    void *temp_s0;
+
+    arg0->mField00 = arg1;
+    temp_s0 = ((u8 *)arg0) + 0x90;
+    func_00598988(arg1, &data_0076E960, ((u8 *)arg0) + 4, 0x80);
+    arg0->mField88 = func_00598808(arg0->mField00, &data_0076E9F0, 0);
+    if (func_00598988(arg0->mField00, &data_0076E980, temp_s0, 0x80) == 0)
+    {
+        func_005D9DB8(temp_s0, "messaging.ea.com");
+    }
+    if (func_00598988(arg0->mField00, &data_0076E988, ((u8 *)arg0) + 0x110, 0x80) == 0)
+    {
+        arg0->mField110 = 0;
+    }
+    if (func_00598988(arg0->mField00, &data_0076E9F8, ((u8 *)arg0) + 0x190, 0x100) == 0)
+    {
+        arg0->mField190 = 0;
+    }
+    if (func_00598988(arg0->mField00, &data_0076E9B8, ((u8 *)arg0) + 0x290, 8) == 0)
+    {
+        arg0->mField190 = 0;
+    }
+}

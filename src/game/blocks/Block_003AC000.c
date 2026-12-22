@@ -69,8 +69,6 @@ void func_003ACDF0(UnkObj3ACDF0 *arg0)
 }
 
 /* Synthesized from m2c (0x003AE9A0) */
-
-
 void func_003AE9A0(void)
 {
 

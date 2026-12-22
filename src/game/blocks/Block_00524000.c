@@ -136,3 +136,11 @@ void func_00525C18(s32 arg0)
         func_0010E8E8(((UnkObj525C18_temp_t3 *)temp_t3)->mField00, ((UnkObj525C18_temp_t3 *)temp_t3)->mField24);
     }
 }
+
+extern char data_006EEC50;
+
+/* Synthesized from m2c (0x00527A00) */
+s32 func_00527A00(s32 arg0)
+{
+    return *(s32 *)((arg0 * 4) + (u8 *)&data_006EEC50);
+}

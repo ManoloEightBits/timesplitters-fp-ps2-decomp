@@ -36,8 +36,6 @@ extern s32 data_007FD310;
 void func_00113C40(s32, f32, f32, f32);
 
 /* Synthesized from m2c (0x001E2698) */
-
-
 void func_001E2698(void)
 {
     if (data_00628F80 >= data_007FD310)

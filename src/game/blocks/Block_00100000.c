@@ -154,3 +154,28 @@ void func_00100690(void)
     func_001040C0();
     func_0010257C(1);
 }
+
+extern s32 data_0060CDC4;
+s32 func_005D7CC0();
+
+/* Synthesized from m2c (0x00101EC8) */
+s32 func_00101EC8(s32 arg0)
+{
+    if (func_005D7CC0(arg0, "server", 7) == 0)
+    {
+        data_0060CDC4 = 1;
+    }
+    else
+    {
+        data_0060CDC4 = 0;
+    }
+    return 1;
+}
+
+extern char data_00780030;
+
+/* Synthesized from m2c (0x00102240) */
+s32 func_00102240(s32 arg0)
+{
+    return *(s32 *)((arg0 * 4) + (u8 *)&data_00780030);
+}

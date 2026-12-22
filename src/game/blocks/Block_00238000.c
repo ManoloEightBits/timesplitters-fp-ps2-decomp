@@ -88,8 +88,6 @@ void func_0023A300(s32 arg0, s32 arg1)
 }
 
 /* Synthesized from m2c (0x00239CC8) */
-
-
 void func_00239CC8(void)
 {
 

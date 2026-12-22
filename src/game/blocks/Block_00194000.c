@@ -18,3 +18,11 @@ s32 func_00197E30(s32 arg0)
 {
     return ((data_0064AEB4 - data_0064AEB8) + arg0 + 4) < data_0064A4D0;
 }
+
+void func_00196A00();
+
+/* Synthesized from m2c (0x00196CC0) */
+void func_00196CC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+{
+    func_00196A00(arg0, arg1, arg2, arg3, arg4, arg5, 0);
+}

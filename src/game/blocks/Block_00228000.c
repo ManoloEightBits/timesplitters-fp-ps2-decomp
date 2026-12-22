@@ -39,3 +39,46 @@ f32 func_00228020(UnkObj228020 *arg0)
     return (arg0->mField00 / ((UnkObj228020_elem *)(u8 *)(&data_00660F38))->mField14) + (arg0->mField04 / ((UnkObj228020_elem *)(u8 *)(&data_00660F38))->mField18) + (arg0->mField08 / ((UnkObj228020_elem *)(u8 *)(&data_00660F38))->mField1C);
 }
 
+extern s32 data_00660DE8;
+
+/* Synthesized from m2c (0x0022BBF0) */
+s32 *func_0022BBF0(s32 arg0)
+{
+    s32 *var_t0;
+    s32 *var_t2;
+    s32 *var_v0;
+    s32 temp_t3;
+    s32 var_t1;
+    u32 var_a7;
+
+    var_t0 = &data_00660DE8;
+    var_a7 = 0;
+loop_1:
+    var_t1 = 0;
+    var_t2 = var_t0;
+loop_2:
+    temp_t3 = *var_t2;
+    var_t2 = (s32 *)((u8 *)var_t2 + 4);
+    if ((temp_t3 == 0) || (var_v0 = var_t0, (arg0 != temp_t3)))
+    {
+        var_t1 += 1;
+        if (var_t1 >= 4)
+        {
+            var_a7 += 1;
+            var_t0 = (s32 *)((u8 *)var_t0 + 0x44);
+            if (var_a7 >= 4U)
+            {
+                var_v0 = NULL;
+            }
+            else
+            {
+                goto loop_1;
+            }
+        }
+        else
+        {
+            goto loop_2;
+        }
+    }
+    return var_v0;
+}

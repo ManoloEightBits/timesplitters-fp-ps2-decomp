@@ -76,7 +76,6 @@ s32 func_002DFBE0(s32 arg0)
     return temp_v0;
 }
 
-
 /* Synthesized from m2c (0x002DE700) */
 typedef struct UnkObj2DE700_data_00671E28
 {

@@ -68,13 +68,10 @@ void func_003488F0(UnkObj3488F0 *arg0)
 }
 
 /* Synthesized from m2c (0x003488D0) */
-
-
 void func_003488D0(void)
 {
 
 }
-
 
 void func_002759A8(s32, f32, f32, f32);
 void func_00580750(s32);

@@ -328,3 +328,17 @@ void func_0051E960(void)
     }
     func_005204B8(&data_006EE768, ((UnkObj51E960_elem *)(u8 *)(((data_00837E30 * 8) + &data_006EE518)))->mField04);
 }
+
+extern f32 data_00837E14;
+extern s32 data_00837E1C;
+extern s32 data_00837E24;
+
+/* Synthesized from m2c (0x0051E770) */
+void func_0051E770(void)
+{
+    data_00837E24 = 0;
+    data_00837E14 = 17.0f;
+    data_00837E18 = 0;
+    data_00837E20 = 0;
+    data_00837E1C = 0;
+}

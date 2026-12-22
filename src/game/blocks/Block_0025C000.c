@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x0025C000..0x0025FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -101,7 +102,6 @@ void func_002D19D0(s32, s32, s32, s32, s32);
 void func_002CFD50(s32);
 void func_002D0488(s32);
 void func_002D0960(s32);
-extern s32 players;
 extern char data_006686F8;
 f32 func_005CB530(f32, f32);
 
@@ -158,6 +158,6 @@ void func_0025FFC0(s32 arg0, UnkObj25FFC0_arg1 *arg1)
 
     temp_s1 = (arg0 * 8) + &data_006686F8;
     ((UnkObj25FFC0_temp_s1 *)temp_s1)->mField04 = (f32) 1.0f;
-    ((UnkObj25FFC0_temp_s1 *)temp_s1)->mField00 = (f32) (func_005CB530(arg1->mField00, arg1->mField08) - ((((UnkObj25FFC0_elem *)(u8 *)(((arg0 * 0x1430) + players)))->mField104 * 3.1415927f) / 1.8e+02f));
+    ((UnkObj25FFC0_temp_s1 *)temp_s1)->mField00 = (f32) (func_005CB530(arg1->mField00, arg1->mField08) - ((players[arg0].dirx * 3.1415927f) / 1.8e+02f));
 }
 

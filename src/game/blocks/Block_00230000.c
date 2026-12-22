@@ -157,8 +157,6 @@ void func_00231538(UnkObj231538 *arg0)
 }
 
 /* Synthesized from m2c (0x00231CB0) */
-
-
 void func_00231CB0(void)
 {
 
@@ -167,8 +165,6 @@ void func_00231CB0(void)
 void func_00232798(f32);
 
 /* Synthesized from m2c (0x00232690) */
-
-
 void func_00232690(void)
 {
     func_00232798(1.0f);
@@ -177,8 +173,6 @@ void func_00232690(void)
 extern s32 data_00805BD8;
 
 /* Synthesized from m2c (0x00230658) */
-
-
 f32 func_00230658(s32 arg0)
 {
     f32 var_f0;
@@ -205,4 +199,37 @@ block_3:
         var_f0 = var_f1;
     }
     return var_f0;
+}
+
+extern void * data_00806140;
+void func_00180308(s32, s32);
+s32 func_00231ED8();
+
+/* Synthesized from m2c (0x00232010) */
+typedef struct UnkObj232010_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj232010_elem;
+
+void func_00232010(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 temp_a0;
+    s32 temp_v0;
+    s32 var_s0;
+    void **var_s1;
+
+    temp_v0 = func_00231ED8();
+    if (temp_v0 > 0)
+    {
+        var_s0 = temp_v0;
+        var_s1 = &data_00806140;
+        do
+        {
+            var_s0 -= 1;
+            temp_a0 = ((UnkObj232010_elem *)(u8 *)(*var_s1))->mField04;
+            var_s1 = (void **)((u8 *)var_s1 + 4);
+            func_00180308(temp_a0, arg2);
+        } while (var_s0 != 0);
+    }
 }

@@ -198,28 +198,20 @@ void func_00543BE0(UnkObj543BE0 *arg0)
 }
 
 /* Synthesized from m2c (0x00541168) */
-
-
 void func_00541168(void)
 {
     func_00159190();
 }
 
-
 /* Synthesized from m2c (0x00542AD0) */
-
-
 void func_00542AD0(void)
 {
     func_00159190();
 }
 
-
 void func_0046E780();
 
 /* Synthesized from m2c (0x00543FB0) */
-
-
 void func_00543FB0(void)
 {
     func_0046E780();

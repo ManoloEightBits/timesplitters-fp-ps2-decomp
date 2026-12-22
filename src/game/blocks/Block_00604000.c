@@ -28,69 +28,6 @@ extern s32 data_0070BFF8;
 void func_005A2410(void *);
 void func_005AD450(s32);
 
-/* Synthesized from m2c (0x006050F0) */
-typedef struct UnkObj6050F0
-{
-    void *mField00; /* 0x00 */
-    void *mField04; /* 0x04 */
-} UnkObj6050F0;
-
-void func_006050F0(UnkObj6050F0 *arg0)
-{
-    arg0->mField00 = &data_0070BBF0;
-    arg0->mField04 = (void *) (&data_0070BBF0 + 0x78);
-    func_00593470();
-    func_00592EC0(arg0, 0xC);
-}
-
-/* Synthesized from m2c (0x00605D58) */
-typedef struct UnkObj605D58
-{
-    void *mField00; /* 0x00 */
-    void *mField04; /* 0x04 */
-} UnkObj605D58;
-
-void func_00605D58(UnkObj605D58 *arg0)
-{
-    arg0->mField00 = &data_0070BCF0;
-    arg0->mField04 = (void *) (&data_0070BCF0 + 0x40);
-    func_00594198();
-    func_00592EC0(arg0, 0xC);
-}
-
-/* Synthesized from m2c (0x006072B8) */
-typedef struct UnkObj6072B8
-{
-    void *mField00; /* 0x00 */
-    void *mField04; /* 0x04 */
-} UnkObj6072B8;
-
-void func_006072B8(UnkObj6072B8 *arg0)
-{
-    arg0->mField00 = &data_0070BDB8;
-    arg0->mField04 = (void *) (&data_0070BDB8 + 0x70);
-    func_005971A8();
-    func_00592EC0(arg0, 0xC);
-}
-
-/* Synthesized from m2c (0x00607A30) */
-typedef struct UnkObj607A30
-{
-    void *mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-} UnkObj607A30;
-
-void func_00607A30(UnkObj607A30 *arg0)
-{
-    arg0->mField00 = &data_0070BFF8;
-    func_005AD450(arg0->mField08);
-    arg0->mField08 = 0;
-    arg0->mField04 = 0;
-    func_005A2410(arg0);
-    func_00592EC0(arg0, 0x28);
-}
-
 typedef struct UnkObj605130
 {
     char pad00[0x8];

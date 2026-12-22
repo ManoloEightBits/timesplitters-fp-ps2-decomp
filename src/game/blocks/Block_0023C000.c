@@ -152,8 +152,6 @@ void func_0023E058(UnkObj23E058 *arg0)
 extern s32 data_0080A1A8;
 
 /* Synthesized from m2c (0x0023F150) */
-
-
 s32 func_0023F150(void)
 {
     return data_0080A1A8;
@@ -162,9 +160,40 @@ s32 func_0023F150(void)
 extern f32 data_0080A194;
 
 /* Synthesized from m2c (0x0023E920) */
-
-
 void func_0023E920(void)
 {
     data_0080A194 += data_00669388 * (1.0f / (f32) data_0066EBA8);
+}
+
+/* Synthesized from m2c (0x0023E2B8) */
+typedef struct UnkObj23E2B8
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x184];
+    f32 mField18C; /* 0x18C */
+    s32 mField190; /* 0x190 */
+    f32 mField194; /* 0x194 */
+    s32 mField198; /* 0x198 */
+} UnkObj23E2B8;
+
+void func_0023E2B8(UnkObj23E2B8 *arg0, s32 arg1)
+{
+    s32 temp_t3;
+
+    temp_t3 = arg0->mField04;
+    if (temp_t3 & 0x08000000)
+    {
+        arg0->mField198 = arg1;
+        arg0->mField18C = (f32) (arg0->mField18C * 0.8f);
+        arg0->mField194 = (f32) (arg0->mField194 + 0.6f);
+    }
+    else
+    {
+        arg0->mField198 = arg1;
+        arg0->mField04 = (s32) (temp_t3 | 0x08000000);
+        arg0->mField190 = 0;
+        arg0->mField194 = (f32) 0.3f;
+        arg0->mField18C = (f32) 8.0f;
+    }
 }

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x0012C000..0x0012FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -226,7 +227,6 @@ s32 func_0012FC00(UnkObj12FC00 *arg0, f32 fparg0)
     return var_v0;
 }
 
-extern s32 players;
 extern s32 data_00687674;
 
 /* Synthesized from m2c (0x0012E278) */
@@ -239,33 +239,22 @@ typedef struct UnkObj12E278
     char pad2C[0xAE4];
     f32 mFieldB10; /* 0xB10 */
 } UnkObj12E278;
-typedef struct UnkObj12E278_temp_t1
-{
-    char pad00[0x84];
-    f32 mField84; /* 0x84 */
-    f32 mField88; /* 0x88 */
-    char pad8C[0x4];
-    f32 mField90; /* 0x90 */
-    f32 mField94; /* 0x94 */
-} UnkObj12E278_temp_t1;
 
 void func_0012E278(UnkObj12E278 *arg0, f32 fparg0)
 {
     s32 temp_t0;
-    void *temp_t1;
 
     temp_t0 = arg0->mField08;
     arg0->mFieldB10 = fparg0;
     arg0->mField28 = (s32) (arg0->mField28 | 0x20);
     if (temp_t0 < data_00687674)
     {
-        temp_t1 = (temp_t0 * 0x1430) + players;
-        ((UnkObj12E278_temp_t1 *)temp_t1)->mField84 = (f32) (fparg0 * 1.8f);
-        ((UnkObj12E278_temp_t1 *)temp_t1)->mField88 = (f32) arg0->mFieldB10;
-        ((UnkObj12E278_temp_t1 *)temp_t1)->mField90 = (f32) (arg0->mFieldB10 * 0.2f);
-        if (((UnkObj12E278_temp_t1 *)temp_t1)->mField94 < 1.05f)
+        players[temp_t0].height = (f32) (fparg0 * 1.8f);
+        players[temp_t0].crouchheight = (f32) arg0->mFieldB10;
+        players[temp_t0].eyedist = (f32) (arg0->mFieldB10 * 0.2f);
+        if (players[temp_t0].eyeheight < 1.05f)
         {
-            ((UnkObj12E278_temp_t1 *)temp_t1)->mField94 = (f32) 1.05f;
+            players[temp_t0].eyeheight = (f32) 1.05f;
         }
     }
 }
@@ -281,21 +270,11 @@ typedef struct UnkObj12E320
     f32 mFieldB10; /* 0xB10 */
     f32 mFieldB14; /* 0xB14 */
 } UnkObj12E320;
-typedef struct UnkObj12E320_temp_t3
-{
-    char pad00[0x84];
-    f32 mField84; /* 0x84 */
-    f32 mField88; /* 0x88 */
-    char pad8C[0x4];
-    f32 mField90; /* 0x90 */
-    f32 mField94; /* 0x94 */
-} UnkObj12E320_temp_t3;
 
 void func_0012E320(UnkObj12E320 *arg0)
 {
     f32 temp_f1;
     s32 temp_t0;
-    void *temp_t3;
 
     temp_f1 = arg0->mFieldB14;
     temp_t0 = arg0->mField08;
@@ -303,13 +282,12 @@ void func_0012E320(UnkObj12E320 *arg0)
     arg0->mField28 = (s32) (arg0->mField28 & ~0x20);
     if (temp_t0 < data_00687674)
     {
-        temp_t3 = (temp_t0 * 0x1430) + players;
-        ((UnkObj12E320_temp_t3 *)temp_t3)->mField84 = (f32) (temp_f1 * 1.8f);
-        ((UnkObj12E320_temp_t3 *)temp_t3)->mField88 = (f32) arg0->mFieldB14;
-        ((UnkObj12E320_temp_t3 *)temp_t3)->mField90 = (f32) (arg0->mFieldB14 * 0.2f);
-        if (((UnkObj12E320_temp_t3 *)temp_t3)->mField94 < 1.05f)
+        players[temp_t0].height = (f32) (temp_f1 * 1.8f);
+        players[temp_t0].crouchheight = (f32) arg0->mFieldB14;
+        players[temp_t0].eyedist = (f32) (arg0->mFieldB14 * 0.2f);
+        if (players[temp_t0].eyeheight < 1.05f)
         {
-            ((UnkObj12E320_temp_t3 *)temp_t3)->mField94 = (f32) 1.05f;
+            players[temp_t0].eyeheight = (f32) 1.05f;
         }
     }
 }
@@ -344,4 +322,50 @@ void func_0012E6F8(s32 arg0, s32 arg1, s32 arg2, UnkObj12E6F8_arg3 *arg3)
     arg3->mField00 = (f32) (arg3->mField00 * 0.01f);
     arg3->mField04 = (f32) (arg3->mField04 * 0.01f);
     arg3->mField08 = (f32) (arg3->mField08 * 0.01f);
+}
+
+extern s32 data_00628E50;
+extern f32 data_00628F88;
+void *func_001BF528();
+
+/* Synthesized from m2c (0x0012FC60) */
+typedef struct UnkObj12FC60
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x100];
+    f32 mField104; /* 0x104 */
+    char pad108[0x54];
+    f32 mField15C; /* 0x15C */
+} UnkObj12FC60;
+typedef struct UnkObj12FC60_temp_t3
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj12FC60_temp_t3;
+typedef struct UnkObj12FC60_elem
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+    s32 mField54; /* 0x54 */
+    char pad58[0x1C0];
+    s32 mField218; /* 0x218 */
+} UnkObj12FC60_elem;
+
+void func_0012FC60(UnkObj12FC60 *arg0, f32 fparg0)
+{
+    f32 var_f20;
+    void *temp_t3;
+
+    var_f20 = fparg0;
+    if ((((UnkObj12FC60_elem *)(u8 *)(&data_00628E50))->mField50 & 0x800) && !(((UnkObj12FC60_elem *)(u8 *)(&data_00628E50))->mField54 & 0x02000000) && (func_001BF528() != ((void *)0)) && (((UnkObj12FC60_elem *)(u8 *)(func_001BF528()))->mField218 != 0x1B))
+    {
+        var_f20 *= data_00628F88;
+    }
+    temp_t3 = arg0->mField00;
+    if ((temp_t3 != ((void *)0)) && (((UnkObj12FC60_temp_t3 *)temp_t3)->mField20 == 8) && (var_f20 < 0.0f))
+    {
+        var_f20 = 0.0f;
+    }
+    arg0->mField104 = var_f20;
+    arg0->mField15C = var_f20;
 }

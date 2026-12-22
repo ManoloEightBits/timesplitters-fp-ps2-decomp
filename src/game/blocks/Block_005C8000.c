@@ -155,9 +155,44 @@ extern s32 data_00873950;
 s32 func_005CAA60(void *, void *);
 
 /* Synthesized from m2c (0x005CA790) */
-
-
 void func_005CA790(void)
 {
     data_00704D30 = func_005CAA60(&data_00873950, func_005CA6D0) == 0;
+}
+
+/* Synthesized from m2c (0x005C9FC0) */
+typedef struct UnkObj5C9FC0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj5C9FC0;
+typedef struct UnkObj5C9FC0_arg1
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj5C9FC0_arg1;
+typedef struct UnkObj5C9FC0_arg3
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+} UnkObj5C9FC0_arg3;
+
+s32 func_005C9FC0(UnkObj5C9FC0 *arg0, UnkObj5C9FC0_arg1 *arg1, s32 arg2, UnkObj5C9FC0_arg3 *arg3)
+{
+    if (arg0->mField04 == arg1->mField04)
+    {
+        arg3->mField00 = arg2;
+        arg3->mField0C = 8;
+        arg3->mField04 = 6;
+        return 1;
+    }
+    return 0;
+}
+
+/* Synthesized from m2c (0x005C98A0) */
+s32 func_005C98A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    return (!(arg4 != arg2)) ? 6 : 1;
 }

@@ -41,3 +41,11 @@ void func_002ADAA0()
     data_008147F8 = func_001079D8(0x30, 1);
     func_002ADB88();
 }
+
+void func_002AE078();
+
+/* Synthesized from m2c (0x002AE4A0) */
+void func_002AE4A0(s32 arg0, s32 arg1)
+{
+    func_002AE078(arg0, arg1, 0);
+}

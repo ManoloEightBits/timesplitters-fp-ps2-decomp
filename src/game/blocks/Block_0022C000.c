@@ -41,8 +41,6 @@ extern f32 data_00805224;
 extern f32 data_00805228;
 
 /* Synthesized from m2c (0x0022DCA8) */
-
-
 void func_0022DCA8(void)
 {
     data_00805224 = 1.0f;

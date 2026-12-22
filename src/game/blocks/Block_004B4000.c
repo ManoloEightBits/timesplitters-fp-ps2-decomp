@@ -164,8 +164,6 @@ extern s32 data_006C3E58;
 void func_004B4768(s32, void *, s32, s32, s32);
 
 /* Synthesized from m2c (0x004B4570) */
-
-
 void func_004B4570(s32 arg0)
 {
     func_004B4768(0, func_004B4518, data_006C3E58, arg0, 1);
@@ -174,9 +172,95 @@ void func_004B4570(s32 arg0)
 void func_004B45B0();
 
 /* Synthesized from m2c (0x004B45F0) */
-
-
 void func_004B45F0(s32 arg0)
 {
     func_004B4768(func_004B45B0, 0, arg0, -1, 0);
+}
+
+void func_004B4630();
+
+/* Synthesized from m2c (0x004B4670) */
+void func_004B4670(s32 arg0)
+{
+    func_004B4768(func_004B4630, 0, arg0, -1, 0);
+}
+
+void func_004B4830();
+
+/* Synthesized from m2c (0x004B4898) */
+void func_004B4898(s32 arg0)
+{
+    func_004B4768(func_004B4830, 0, arg0, -1, 1);
+}
+
+/* Synthesized from m2c (0x004B4CE8) */
+typedef struct UnkObj4B4CE8
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+} UnkObj4B4CE8;
+
+s32 func_004B4CE8(UnkObj4B4CE8 *arg0)
+{
+    s32 temp_t2;
+    s32 var_v0;
+
+    temp_t2 = arg0->mField00;
+    var_v0 = 0;
+    if (temp_t2 == 1)
+    {
+        {
+            s32 value = ((temp_t2 >> arg0->mField08) & 1);
+
+            var_v0 = value == 0;
+        }
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x004B5A50) */
+typedef struct UnkObj4B5A50_data_006C3E60
+{
+    char pad00[0x11858];
+    void *mField11858; /* 0x11858 */
+} UnkObj4B5A50_data_006C3E60;
+typedef struct UnkObj4B5A50_temp_t3
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4B5A50_temp_t3;
+
+s32 func_004B5A50(void)
+{
+    s32 var_v0;
+    void *temp_t3;
+
+    temp_t3 = ((UnkObj4B5A50_data_006C3E60 *)data_006C3E60)->mField11858;
+    var_v0 = -1;
+    if (temp_t3 != ((void *)0))
+    {
+        var_v0 = 0x45;
+        if ((((UnkObj4B5A50_temp_t3 *)temp_t3)->mField04 ^ 3) != 0)
+        {
+            var_v0 = -1;
+        }
+    }
+    return var_v0;
+}
+
+void func_004B48D8();
+
+/* Synthesized from m2c (0x004B4948) */
+void func_004B4948(s32 arg0)
+{
+    func_004B4768(func_004B48D8, 0, arg0, -1, 0);
+}
+
+void func_004B4988();
+
+/* Synthesized from m2c (0x004B49E0) */
+void func_004B49E0(s32 arg0)
+{
+    func_004B4768(func_004B4988, 0, arg0, -1, 0);
 }

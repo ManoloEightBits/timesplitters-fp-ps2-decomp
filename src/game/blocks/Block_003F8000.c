@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x003F8000..0x003FBFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -44,3 +45,74 @@ void func_003FA060(void)
     }
 }
 
+/* Synthesized from m2c (0x003FB5D0) */
+typedef struct UnkObj3FB5D0
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x8];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x10];
+    f32 mField20; /* 0x20 */
+} UnkObj3FB5D0;
+typedef struct UnkObj3FB5D0_data_006B0A3C
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+    f32 mField40; /* 0x40 */
+} UnkObj3FB5D0_data_006B0A3C;
+typedef struct UnkObj3FB5D0_temp_t3
+{
+    char pad00[0x1CC];
+    f32 mField1CC; /* 0x1CC */
+} UnkObj3FB5D0_temp_t3;
+
+void func_003FB5D0(UnkObj3FB5D0 *arg0)
+{
+    f32 temp_f0;
+    void *temp_t3;
+
+    temp_t3 = arg0->mField00;
+    temp_f0 = ((UnkObj3FB5D0_temp_t3 *)temp_t3)->mField1CC - arg0->mField20;
+    ((UnkObj3FB5D0_temp_t3 *)temp_t3)->mField1CC = temp_f0;
+    if (temp_f0 < 0.0f)
+    {
+        ((UnkObj3FB5D0_temp_t3 *)temp_t3)->mField1CC = 0.0f;
+    }
+    if (arg0->mField0C == players->prop)
+    {
+        ((UnkObj3FB5D0_data_006B0A3C *)data_006B0A3C)->mField3C = 0.0f;
+        ((UnkObj3FB5D0_data_006B0A3C *)data_006B0A3C)->mField38 = 1;
+        ((UnkObj3FB5D0_data_006B0A3C *)data_006B0A3C)->mField40 = (f32) 1.5f;
+    }
+}
+
+void func_003FADB0();
+
+/* Synthesized from m2c (0x003FB550) */
+typedef struct UnkObj3FB550_data_006B0A3C
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+    char pad38[0x4];
+    f32 mField3C; /* 0x3C */
+} UnkObj3FB550_data_006B0A3C;
+
+s32 func_003FB550(void)
+{
+    s32 var_v0;
+
+    ((UnkObj3FB550_data_006B0A3C *)data_006B0A3C)->mField3C = (f32) (((UnkObj3FB550_data_006B0A3C *)data_006B0A3C)->mField3C + 0.0075f);
+    func_003FADB0();
+    var_v0 = 1;
+    if (1.0f < ((UnkObj3FB550_data_006B0A3C *)data_006B0A3C)->mField3C)
+    {
+        ((UnkObj3FB550_data_006B0A3C *)data_006B0A3C)->mField3C = 0.0f;
+        ((UnkObj3FB550_data_006B0A3C *)data_006B0A3C)->mField34 = 0;
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}

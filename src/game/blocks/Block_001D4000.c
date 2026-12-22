@@ -151,9 +151,32 @@ void func_001D7048(UnkObj1D7048 *arg0)
 }
 
 /* Synthesized from m2c (0x001D6A80) */
-
-
 void func_001D6A80(void)
 {
 
+}
+
+extern s32 data_0066B924;
+extern s32 * data_0066BF80;
+void func_00184400(s32);
+
+/* Synthesized from m2c (0x001D6338) */
+void func_001D6338(void)
+{
+    s32 **var_s0;
+    s32 temp_a0;
+    s32 var_s1;
+
+    var_s1 = 0;
+    if (data_0066B924 > 0)
+    {
+        var_s0 = &data_0066BF80;
+        do
+        {
+            var_s1 += 1;
+            temp_a0 = **var_s0;
+            var_s0 = (s32 **)((u8 *)var_s0 + 4);
+            func_00184400(temp_a0);
+        } while (var_s1 < data_0066B924);
+    }
 }

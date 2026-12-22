@@ -132,7 +132,6 @@ extern s32 data_008292C0;
 void func_002E77E8(s32, s32);
 
 /* Synthesized from m2c (0x0037F6C0) */
-
 void func_0037F6C0(void)
 {
     func_002E77E8((s32)players->prop->chrdata, 0);
@@ -188,13 +187,10 @@ s32 func_0037F1C0(void)
 }
 
 /* Synthesized from m2c (0x0037FEC8) */
-
-
 void func_0037FEC8(void)
 {
     data_0069E878 = func_001079D8(0x20, 1);
 }
-
 
 void *func_003960C0(s32);
 

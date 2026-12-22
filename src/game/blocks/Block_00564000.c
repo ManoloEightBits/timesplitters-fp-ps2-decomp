@@ -261,8 +261,6 @@ void func_00567D60(s32 arg0, s32 arg1, s32 arg2)
 }
 
 /* Synthesized from m2c (0x00565180) */
-
-
 s32 func_00565180(u32 arg0)
 {
     s32 var_v0;
@@ -305,14 +303,36 @@ s32 func_00565180(u32 arg0)
     return var_v0;
 }
 
-
 void func_00562F78(const char *, s32, const char *);
 
 /* Synthesized from m2c (0x00565210) */
-
-
 void func_00565210(s32 arg0)
 {
     func_00562F78("SendFeedback", arg0, "Failed to send feedback");
     data_0084C818 = 2;
+}
+
+extern s32 data_006FEA00;
+
+/* Synthesized from m2c (0x005672A8) */
+s32 func_005672A8(void)
+{
+    s32 var_v0;
+
+    if (data_006FE9FC != 0)
+    {
+        if (data_006FEA00 != 0)
+        {
+            var_v0 = data_006FEA00;
+        }
+        else
+        {
+            var_v0 = -1;
+        }
+    }
+    else
+    {
+        var_v0 = -1;
+    }
+    return var_v0;
 }

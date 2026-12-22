@@ -197,3 +197,12 @@ s32 func_004B3968(s32 arg0, s32 arg1, s32 arg2)
     }
     return var_v0;
 }
+
+void func_004B7DA0();
+void func_004B1878();
+
+/* Synthesized from m2c (0x004B1980) */
+void func_004B1980(s32 arg0)
+{
+    func_004B1878(arg0, 1, func_004B7DA0);
+}

@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "game/prop.h"
+#include "game/chrdata.h"
 
 // Functions of 0x00370000..0x00373FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -88,30 +90,18 @@ void func_00371220(s32 arg0, s32 arg1)
 }
 
 /* Synthesized from m2c (0x00371F88) */
-typedef struct UnkObj371F88_temp_t2
-{
-    char pad00[0x94];
-    s32 mField94; /* 0x94 */
-    char pad98[0x4C0];
-    s8 mField558; /* 0x558 */
-} UnkObj371F88_temp_t2;
-typedef struct UnkObj371F88_temp_v0
-{
-    char pad00[0x7C];
-    void *mField7C; /* 0x7C */
-} UnkObj371F88_temp_v0;
 
 void func_00371F88(void)
 {
-    void *temp_t2;
-    void *temp_v0;
+    chrdata_s *temp_t2;
+    prop_s *temp_v0;
 
     temp_v0 = func_00286218(0x574F524B);
     if ((temp_v0 != ((void *)0)) && (func_00133DA8(temp_v0, 1) != 0) && (*func_0012F7A8(temp_v0) == 0x6E1))
     {
-        temp_t2 = ((UnkObj371F88_temp_v0 *)temp_v0)->mField7C;
-        ((UnkObj371F88_temp_t2 *)temp_t2)->mField94 = 5;
-        ((UnkObj371F88_temp_t2 *)temp_t2)->mField558 = 0;
+        temp_t2 = temp_v0->chrdata;
+        temp_t2->mField94 = 5;
+        temp_t2->gunsheld[0] = 0;
         func_002E8248(temp_t2, 2, 0x3E8);
     }
 }
@@ -163,8 +153,6 @@ extern f32 data_0074744C;
 extern f32 data_00747450;
 
 /* Synthesized from m2c (0x00373088) */
-
-
 f32 func_00373088(s32 arg0)
 {
     f32 *var_t3;
@@ -195,13 +183,10 @@ block_5:
     return var_f0;
 }
 
-
 extern s32 data_00828758;
 s32 func_001079D8(s32, s32);
 
 /* Synthesized from m2c (0x003732D0) */
-
-
 void func_003732D0(void)
 {
     data_00828758 = func_001079D8(0x10, 1);
@@ -261,4 +246,39 @@ void func_00371C90(UnkObj371C90 *arg0)
     func_00275530(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0x100, (arg0->mFieldD0 * temp_f20) / temp_f21);
     func_00580750(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0x140);
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
+}
+
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x00373318) */
+typedef struct UnkObj373318_data_00828758
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj373318_data_00828758;
+
+void func_00373318(void)
+{
+    func_005D7F08(data_00828758, 0, 0xC);
+    ((UnkObj373318_data_00828758 *)data_00828758)->mField04 = -1;
+    ((UnkObj373318_data_00828758 *)data_00828758)->mField08 = -1;
+}
+
+void func_001B3100();
+void func_0018C3A8();
+
+/* Synthesized from m2c (0x00373390) */
+typedef struct UnkObj373390
+{
+    char pad00[0x94];
+    u16 mField94; /* 0x94 */
+} UnkObj373390;
+
+void func_00373390(UnkObj373390 *arg0)
+{
+    if (arg0->mField94 == 0xA0)
+    {
+        func_0018C3A8(arg0, func_001B3100);
+    }
 }

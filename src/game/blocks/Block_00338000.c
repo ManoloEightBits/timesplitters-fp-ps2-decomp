@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x00338000..0x0033BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -135,8 +136,6 @@ void func_00111F70(s32);
 void func_0018C410(s32);
 
 /* Synthesized from m2c (0x00338BD8) */
-
-
 void func_00338BD8(void)
 {
     func_0018C410(0x454);
@@ -147,10 +146,7 @@ void func_00338BD8(void)
     func_001D63B8();
 }
 
-
 /* Synthesized from m2c (0x0033A800) */
-
-
 void func_0033A800(void)
 {
 
@@ -159,8 +155,6 @@ void func_0033A800(void)
 void func_0033A940(f32);
 
 /* Synthesized from m2c (0x0033AB90) */
-
-
 void func_0033AB90(void)
 {
     func_0033A940(0.02f);
@@ -187,4 +181,45 @@ s32 func_003381E0(s32 arg0)
     }
     ((UnkObj3381E0_elem *)(u8 *)(&data_0068CD68))->mField18 = func_003A6B90(func_003B9180(0));
     return 1;
+}
+
+void func_0033BBF8();
+void func_0033BC78();
+void func_00375BF8(s32, f32);
+void *func_001ACB50(s32);
+void func_001ACE08(void *, s32);
+
+/* Synthesized from m2c (0x0033BE58) */
+typedef struct UnkObj33BE58_temp_s0
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj33BE58_temp_s0;
+typedef struct UnkObj33BE58_temp_v0
+{
+    char pad00[0x8];
+    void *mField08; /* 0x08 */
+    char pad0C[0x34];
+    s32 mField40; /* 0x40 */
+} UnkObj33BE58_temp_v0;
+typedef struct UnkObj33BE58_elem
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj33BE58_elem;
+
+void func_0033BE58(void)
+{
+    void *temp_s0;
+    void *temp_v0;
+
+    temp_v0 = func_001ACB50(0x42444254);
+    temp_s0 = ((UnkObj33BE58_temp_v0 *)temp_v0)->mField08;
+    ((UnkObj33BE58_temp_v0 *)temp_v0)->mField40 = 0;
+    func_0018C060(temp_s0, 3, func_0033BBF8);
+    func_0018C060(temp_s0, 2, func_0033BC78);
+    ((UnkObj33BE58_elem *)(u8 *)(((UnkObj33BE58_temp_s0 *)temp_s0)->mField04))->mField40 = 1;
+    // The store above comes before the load of players only if both have the same type (docs/MATCHING.md).
+    func_001ACE08(temp_v0, ((player_s *)*(s32 *)&players)->prop);
+    func_00375BF8(3, 0.0f);
 }

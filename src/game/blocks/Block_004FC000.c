@@ -98,8 +98,6 @@ s32 func_004FF8B8(UnkObj4FF8B8 *arg0)
 }
 
 /* Synthesized from m2c (0x004FE270) */
-
-
 s32 func_004FE270(void)
 {
     return data_006E64A8;

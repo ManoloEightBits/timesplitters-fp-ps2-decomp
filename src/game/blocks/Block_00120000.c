@@ -29,7 +29,6 @@ void func_001229F0()
     func_00122A20(data_0061ED4C);
 }
 
-
 /* Synthesized from m2c (0x00122CF8) */
 typedef struct UnkObj122CF8
 {

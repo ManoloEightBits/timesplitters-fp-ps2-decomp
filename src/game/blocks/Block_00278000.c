@@ -115,3 +115,25 @@ void func_0027B8D0(void)
         data_0066B54C = 0;
     }
 }
+
+extern s32 data_0066B560;
+extern s32 data_0066B564;
+extern s32 data_008129A0;
+
+/* Synthesized from m2c (0x00279EF8) */
+void func_00279EF8(void)
+{
+    s32 *var_t3;
+    s32 var_t2;
+
+    data_0066B560 = 0;
+    data_0066B564 = 0;
+    var_t3 = &data_008129A0;
+    var_t2 = 0xE;
+    do
+    {
+        *var_t3 = 0;
+        var_t2 -= 1;
+        var_t3 = (s32 *)((u8 *)var_t3 + 4);
+    } while (var_t2 >= 0);
+}

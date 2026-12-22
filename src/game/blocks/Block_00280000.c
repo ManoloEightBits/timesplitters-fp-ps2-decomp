@@ -20,8 +20,6 @@ void func_00282230(s32 arg0)
 }
 
 /* Synthesized from m2c (0x00283208) */
-
-
 f32 func_00283208(void)
 {
     return 0.5f;

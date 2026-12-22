@@ -108,3 +108,46 @@ void func_004C2CD0(void)
     }
 }
 
+extern s32 data_00653A58;
+extern void * data_006D12B4;
+void func_00275630(void *, f32, f32, f32);
+void func_00276388(void *, void *);
+void func_00580750(void *);
+
+/* Synthesized from m2c (0x004C3C40) */
+typedef struct UnkObj4C3C40_data_006D12B4
+{
+    char pad00[0x38];
+    f32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+    f32 mField40; /* 0x40 */
+    f32 mField44; /* 0x44 */
+    f32 mField48; /* 0x48 */
+    f32 mField4C; /* 0x4C */
+} UnkObj4C3C40_data_006D12B4;
+typedef struct UnkObj4C3C40_elem
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj4C3C40_elem;
+
+void func_004C3C40(void)
+{
+    char sp[0x40];
+    ((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField00 = (f32) ((UnkObj4C3C40_data_006D12B4 *)data_006D12B4)->mField38;
+    ((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField08 = 0.0f;
+    ((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField04 = 0.0f;
+    func_00580750(sp);
+    func_00275630(sp, 0.0f, (((UnkObj4C3C40_data_006D12B4 *)data_006D12B4)->mField3C * 3.1415927f) / 1.8e+02f, (((UnkObj4C3C40_data_006D12B4 *)data_006D12B4)->mField40 * 3.1415927f) / 1.8e+02f);
+    func_00276388(sp, &data_00653A58);
+    ((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField00 = (f32) (((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField00 + ((UnkObj4C3C40_data_006D12B4 *)data_006D12B4)->mField44);
+    ((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField04 = (f32) (((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField04 + ((UnkObj4C3C40_data_006D12B4 *)data_006D12B4)->mField48);
+    ((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField08 = (f32) (((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField08 + ((UnkObj4C3C40_data_006D12B4 *)data_006D12B4)->mField4C);
+    ((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField0C = (f32) ((UnkObj4C3C40_data_006D12B4 *)data_006D12B4)->mField44;
+    ((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField10 = (f32) ((UnkObj4C3C40_data_006D12B4 *)data_006D12B4)->mField48;
+    ((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField14 = (f32) ((UnkObj4C3C40_data_006D12B4 *)data_006D12B4)->mField4C;
+}

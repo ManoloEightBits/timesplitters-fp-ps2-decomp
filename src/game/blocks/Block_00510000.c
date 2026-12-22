@@ -71,7 +71,6 @@ void func_00512260(UnkObj512260 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0,
 }
 
 /* Synthesized from m2c (0x00512C08) */
-
 s32 func_00512C08(void)
 {
     return data_006EC848->mField00->mField10;
@@ -89,3 +88,91 @@ s32 func_00512990(s32 arg0, s32 arg1)
     return data_006EC848->mField0C + (((UnkObj512990_elem *)(u8 *)((arg1 * 4) + arg0))->mFieldB4 * 0x4C);
 }
 
+/* Synthesized from m2c (0x00512358) */
+typedef struct UnkObj512358
+{
+    char pad00[0x154];
+    s32 mField154; /* 0x154 */
+} UnkObj512358;
+typedef struct UnkObj512358_data_006EC848
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj512358_data_006EC848;
+typedef struct UnkObj512358_elem
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj512358_elem;
+
+s32 func_00512358(UnkObj512358 *arg0)
+{
+    s32 *var_a0;
+    s32 temp_t0;
+    s32 temp_t3;
+    s32 var_a4;
+    s32 var_a5;
+    s32 var_t1;
+
+    var_a5 = -1;
+    var_t1 = arg0->mField154;
+    var_a4 = -1;
+    if (var_t1 > 0)
+    {
+        var_a0 = ((u8 *)arg0) + 0x12C;
+        do
+        {
+            temp_t0 = *var_a0;
+            temp_t3 = ((UnkObj512358_elem *)(u8 *)(((temp_t0 * 0x4C) + ((UnkObj512358_data_006EC848 *)data_006EC848)->mField0C)))->mField18;
+            var_a0 = (s32 *)((u8 *)var_a0 + 4);
+            if (var_a5 < temp_t3)
+            {
+                var_a5 = temp_t3;
+                var_a4 = temp_t0;
+            }
+            var_t1 -= 1;
+        } while (var_t1 != 0);
+    }
+    return ((UnkObj512358_data_006EC848 *)data_006EC848)->mField0C + (var_a4 * 0x4C);
+}
+
+extern void * data_006EC858;
+
+/* Synthesized from m2c (0x00512938) */
+typedef struct UnkObj512938_temp_t3
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj512938_temp_t3;
+
+s32 func_00512938(s32 arg0)
+{
+    s32 var_t1;
+    s32 var_v0;
+    void **var_t2;
+    void *temp_t3;
+
+    if (arg0 != 0)
+    {
+        var_t1 = 0;
+        var_t2 = &data_006EC858;
+loop_2:
+        temp_t3 = *var_t2;
+        var_t2 = (void **)((u8 *)var_t2 + 4);
+        if ((temp_t3 == ((void *)0)) || (var_v0 = 1, (((UnkObj512938_temp_t3 *)temp_t3)->mField7C != arg0)))
+        {
+            var_t1 += 1;
+            if (var_t1 >= 2)
+            {
+                goto block_5;
+            }
+            goto loop_2;
+        }
+    }
+    else
+    {
+block_5:
+        var_v0 = 0;
+    }
+    return var_v0;
+}

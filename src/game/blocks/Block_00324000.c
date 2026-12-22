@@ -14,9 +14,7 @@ void func_00326908()
     func_00375A08(5);
 }
 
-
 /* Synthesized from m2c (0x00324748) */
-
 s32 func_00324748(void)
 {
     s32 var_v0;
@@ -87,3 +85,17 @@ s32 func_00324748(void)
     return var_v0;
 }
 
+void func_0018C060();
+
+/* Synthesized from m2c (0x00327408) */
+typedef struct UnkObj327408
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj327408;
+
+void func_00327408(UnkObj327408 *arg0)
+{
+    arg0->mField18 = (s32) (arg0->mField18 | 2);
+    func_0018C060(arg0, 3, 0);
+}

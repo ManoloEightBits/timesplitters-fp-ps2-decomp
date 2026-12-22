@@ -1,0 +1,73 @@
+#include "common/types.h"
+
+namespace Fesl {
+
+/* Growable array. In the game only the members each user needs exist, so only those are instantiated here; the
+   constructor, destructor, Clear and Allocate are linkonce functions too (docs/BINARY.md). */
+template <class T>
+class HeapArray {
+public:
+    HeapArray();
+    s32 NumElements() const;
+    T *ElementAt(int index) const;
+
+private:
+    T *mField00;
+    s32 mField04; /* number of elements */
+};
+
+template <class T>
+HeapArray<T>::HeapArray() : mField00(0), mField04(0)
+{
+}
+
+template <class T>
+s32 HeapArray<T>::NumElements() const
+{
+    return mField04;
+}
+
+template <class T>
+T *HeapArray<T>::ElementAt(int index) const
+{
+    if (index < mField04) {
+        return &mField00[index];
+    }
+    return 0;
+}
+
+/* Elements of 8 bytes: ElementAt scales the index by 8. */
+class HeapString {
+    s32 mField00;
+    s32 mField04;
+};
+
+class NameValuePair {
+    s32 mField00;
+    s32 mField04;
+};
+
+class GameBrowserLobbyTemplateImpl;
+class GameBrowserLobbyImpl;
+class GameBrowserGameImpl;
+class GameBrowserPlayerImpl;
+class GameBrowserHostedPlayerImpl;
+
+/* The game has one copy of each constructor (C1 or C2); verify.py ignores the other (docs/STANDARDS.md). */
+template HeapArray<HeapString>::HeapArray();
+template HeapArray<NameValuePair>::HeapArray();
+template HeapArray<GameBrowserLobbyTemplateImpl>::HeapArray();
+template HeapArray<GameBrowserLobbyImpl>::HeapArray();
+template HeapArray<GameBrowserGameImpl>::HeapArray();
+template HeapArray<GameBrowserPlayerImpl>::HeapArray();
+template HeapArray<GameBrowserHostedPlayerImpl>::HeapArray();
+template HeapString *HeapArray<HeapString>::ElementAt(int) const;
+template NameValuePair *HeapArray<NameValuePair>::ElementAt(int) const;
+template s32 HeapArray<HeapString>::NumElements() const;
+template s32 HeapArray<GameBrowserLobbyTemplateImpl>::NumElements() const;
+template s32 HeapArray<GameBrowserLobbyImpl>::NumElements() const;
+template s32 HeapArray<GameBrowserGameImpl>::NumElements() const;
+template s32 HeapArray<GameBrowserPlayerImpl>::NumElements() const;
+template s32 HeapArray<GameBrowserHostedPlayerImpl>::NumElements() const;
+
+} // namespace Fesl

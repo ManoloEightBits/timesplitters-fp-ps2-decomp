@@ -89,8 +89,6 @@ void func_00157B60(s32, s32);
 void func_00158030(s32);
 
 /* Synthesized from m2c (0x00506B00) */
-
-
 void func_00506B00(s32 arg0)
 {
     func_00151C98(0x01000000, func_00104B28(0x19F9), func_00506AC0, 0, 6e+01f);
@@ -103,4 +101,77 @@ void func_00506B00(s32 arg0)
     func_0014F210();
     func_00158030(data_00643674);
     func_00159588(0, func_00104B28(0x1B4B), 0, 0);
+}
+
+extern char data_006EA418;
+
+/* Synthesized from m2c (0x00504060) */
+s32 func_00504060(s32 arg0)
+{
+    return *(s32 *)((arg0 * 4) + (u8 *)&data_006EA418);
+}
+
+extern char data_008369F0;
+
+/* Synthesized from m2c (0x00504090) */
+void *func_00504090(s32 arg0)
+{
+    void *var_v0;
+
+    var_v0 = NULL;
+    if (*(s32 *)((arg0 * 4) + (u8 *)&data_006EA418) != -1)
+    {
+        var_v0 = (arg0 * 0x37) + &data_008369F0;
+    }
+    return var_v0;
+}
+
+extern s32 data_006EA428;
+s32 func_005040E0();
+void func_00567690(s32);
+
+/* Synthesized from m2c (0x00504118) */
+void func_00504118(s32 arg0)
+{
+    if (data_006EA428 != -1)
+    {
+        func_00567690(func_005040E0());
+        *(s32 *)((func_005040E0(arg0) * 4) + (u8 *)&data_006EA418) = -1;
+    }
+}
+
+void func_00567840(s32, s32, s32);
+
+/* Synthesized from m2c (0x00504340) */
+void func_00504340(s32 arg0)
+{
+    s32 temp_s0;
+
+    temp_s0 = func_005040E0();
+    func_00567840(temp_s0, func_00504090(func_005040E0(arg0)), 1);
+    *(s32 *)((func_005040E0(arg0) * 4) + (u8 *)&data_006EA418) = -1;
+}
+
+void func_00567910(s32, void *);
+
+/* Synthesized from m2c (0x00504510) */
+void func_00504510(s32 arg0)
+{
+    s32 temp_s0;
+
+    temp_s0 = func_005040E0();
+    func_00567910(temp_s0, (func_005040E0(arg0) * 0x37) + &data_008369F0);
+    *(s32 *)((func_005040E0(arg0) * 4) + (u8 *)&data_006EA418) = -1;
+}
+
+void func_00567A08(s32, void *, s32);
+
+/* Synthesized from m2c (0x00505140) */
+void func_00505140(s32 arg0)
+{
+    s32 temp_s0;
+
+    temp_s0 = func_005040E0();
+    func_00567A08(temp_s0, (func_005040E0(arg0) * 0x37) + &data_008369F0, 0);
+    *(s32 *)((func_005040E0(arg0) * 4) + (u8 *)&data_006EA418) = -1;
 }

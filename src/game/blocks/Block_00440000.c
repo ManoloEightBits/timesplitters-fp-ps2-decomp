@@ -74,8 +74,6 @@ s32 func_004409B0(s32);
 s32 func_00440A98(s32);
 
 /* Synthesized from m2c (0x00440B80) */
-
-
 s32 func_00440B80(void)
 {
     s32 temp_s0;
@@ -95,7 +93,6 @@ s32 func_00440B80(void)
     temp_s0 = temp_s0_6 + func_004409B0(temp_s0_6);
     return temp_s0 + func_00440A98(temp_s0);
 }
-
 
 extern s32 data_006B3CD4;
 extern s32 data_006B3F58;

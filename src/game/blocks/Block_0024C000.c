@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x0024C000..0x0024FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -41,18 +42,12 @@ void func_0024C2D8(UnkObj24C2D8 *arg0)
 }
 
 extern s32 data_00653A50;
-extern void * currentplayer;
 f32 func_001BF6C0(s32);
 extern f32 data_00661CF8;
 s32 func_0037EC08();
 s32 func_0037EC30();
 
 /* Synthesized from m2c (0x0024C328) */
-typedef struct UnkObj24C328_currentplayer
-{
-    char pad00[0x8];
-    void *mField08; /* 0x08 */
-} UnkObj24C328_currentplayer;
 typedef struct UnkObj24C328_temp_s0
 {
     char pad00[0x384];
@@ -101,9 +96,9 @@ void func_0024C328(void)
     void *temp_v0_4;
     void *temp_v0_5;
 
-    temp_s0 = ((UnkObj24C328_currentplayer *)currentplayer)->mField08;
+    temp_s0 = currentplayer->mField08;
     temp_f20 = ((UnkObj24C328_temp_s0 *)temp_s0)->mField384 - func_001BF6C0(data_00653A50);
-    temp_s0_2 = ((UnkObj24C328_currentplayer *)currentplayer)->mField08;
+    temp_s0_2 = currentplayer->mField08;
     temp_f20_2 = temp_f20 / (((UnkObj24C328_temp_s0_2 *)temp_s0_2)->mField394 - func_001BF6C0(data_00653A50));
     temp_v0 = func_001FAB90();
     ((UnkObj24C328_temp_v0 *)temp_v0)->mField24 = (s32) ((f32) ((UnkObj24C328_temp_v0 *)temp_v0)->mField24 + (temp_f20_2 * 127.0f));
@@ -150,8 +145,6 @@ void func_0042CDC0(s32, s32, s32, s32, s32, f32);
 s32 func_00381B38();
 
 /* Synthesized from m2c (0x0024D878) */
-
-
 void func_0024D878(s32 *arg0, f32 fparg0)
 {
     f32 temp_f20;

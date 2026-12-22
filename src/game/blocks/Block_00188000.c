@@ -270,31 +270,22 @@ s32 func_00188F50(UnkObj188F50 *arg0, s32 arg1, f32 fparg0)
 }
 
 /* Synthesized from m2c (0x0018A038) */
-
-
 void func_0018A038(void)
 {
 
 }
 
-
 /* Synthesized from m2c (0x0018A1E8) */
-
-
 void func_0018A1E8(void)
 {
 
 }
 
-
 /* Synthesized from m2c (0x0018BC58) */
-
-
 void func_0018BC58(void)
 {
 
 }
-
 
 extern s32 data_00685E90;
 
@@ -308,4 +299,79 @@ typedef struct UnkObj18BFA8_elem
 s32 func_0018BFA8(s32 arg0)
 {
     return ((UnkObj18BFA8_elem *)(u8 *)(((arg0 * 0x30) + data_00685E90)))->mField0C;
+}
+
+extern s32 data_007DDA70;
+extern s32 data_007DDA78;
+extern s32 data_007DDA80;
+extern s32 data_007DDA84;
+
+/* Synthesized from m2c (0x00188228) */
+void func_00188228(void)
+{
+    data_007DDA80 = -1;
+    data_007DDA78 = -1;
+    data_007DDA84 = 0;
+    data_007DDA70 = -1;
+}
+
+/* Synthesized from m2c (0x00189110) */
+s32 func_00189110(s32 arg0, void **arg1)
+{
+    s32 *temp_t3;
+
+    temp_t3 = *(s32 *)((arg0 * 4) + data_0064A344);
+    *arg1 = (u8 *)temp_t3 + 0x18;
+    return *temp_t3;
+}
+
+extern char data_0064A390;
+
+/* Synthesized from m2c (0x0018B510) */
+typedef struct UnkObj18B510
+{
+    char pad00[0x1C];
+    u32 mField1C; /* 0x1C */
+} UnkObj18B510;
+
+f32 func_0018B510(UnkObj18B510 *arg0)
+{
+    f32 var_f0;
+    u32 temp_t3;
+
+    var_f0 = 0.0f;
+    if (arg0 != ((void *)0))
+    {
+        temp_t3 = arg0->mField1C;
+        if (temp_t3 < 0x14U)
+        {
+            var_f0 = *(f32 *)((temp_t3 * 4) + (u8 *)&data_0064A390);
+        }
+    }
+    return var_f0;
+}
+
+extern char data_007DDAA0;
+
+/* Synthesized from m2c (0x0018B580) */
+s32 func_0018B580(s32 arg0)
+{
+    return *(s32 *)((arg0 * 4) + (u8 *)&data_007DDAA0);
+}
+
+extern char data_007DDBF0;
+
+/* Synthesized from m2c (0x0018B5B0) */
+void func_0018B5B0(s32 arg0, s32 arg1)
+{
+    *(s32 *)((arg0 * 4) + (u8 *)&data_007DDBF0) = arg1;
+}
+
+extern char data_007DDC00;
+s32 func_0018B628();
+
+/* Synthesized from m2c (0x0018B6C8) */
+s32 func_0018B6C8(s32 arg0, s32 arg1)
+{
+    return *(s32 *)((((func_0018B628() * 6) + arg1) * 4) + (u8 *)&data_007DDC00) != 0;
 }

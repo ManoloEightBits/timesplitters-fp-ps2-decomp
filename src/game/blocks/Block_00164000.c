@@ -229,3 +229,46 @@ s32 func_00164528(u32 arg0)
     }
     return var_v0;
 }
+
+void func_005D9A18();
+
+/* Synthesized from m2c (0x00165000) */
+void func_00165000(s32 arg0, s32 arg1, s32 arg2)
+{
+    func_005D9A18(arg0, "assets/ts/models/level%d/level%d/ps2/output/block%03d.raw", arg1, arg1, arg2);
+}
+
+s32 func_002C99F0(s32);
+
+/* Synthesized from m2c (0x001646D8) */
+s32 func_001646D8(void)
+{
+    s32 temp_v0;
+    s32 var_s0;
+    s32 var_s1;
+
+    var_s0 = 0;
+    var_s1 = 0;
+    do
+    {
+        temp_v0 = func_002C99F0(var_s0);
+        var_s0 += 1;
+        if (temp_v0 != 0)
+        {
+            var_s1 = (var_s1 + 1);
+        }
+        else
+        {
+            var_s1 = var_s1;
+        }
+    } while (var_s0 < 8);
+    return var_s1;
+}
+
+extern char data_007CC2D0;
+
+/* Synthesized from m2c (0x00166A60) */
+s32 func_00166A60(s32 arg0)
+{
+    return *(s32 *)((arg0 * 4) + (u8 *)&data_007CC2D0);
+}

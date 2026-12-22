@@ -49,11 +49,6 @@ void func_0026A288(UnkObj26A288 *arg0)
 }
 
 /* Synthesized from m2c (0x0026A490) */
-typedef struct UnkObj26A490_currentplayer
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj26A490_currentplayer;
 typedef struct UnkObj26A490_elem
 {
     char pad00[0x1750];
@@ -64,7 +59,7 @@ void func_0026A490(void)
 {
     s32 temp_t3;
 
-    temp_t3 = ((UnkObj26A490_currentplayer *)currentplayer)->mField04;
+    temp_t3 = currentplayer->localnum;
     if (temp_t3 >= 0)
     {
         ((UnkObj26A490_elem *)(u8 *)(((temp_t3 * 0x177C) + &data_00662908)))->mField1750 = 3;

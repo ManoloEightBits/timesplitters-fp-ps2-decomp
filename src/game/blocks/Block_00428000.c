@@ -133,3 +133,50 @@ void func_0042B240(s32 arg0)
 {
     func_00104B28(((UnkObj42B240_elem *)(u8 *)(((arg0 * 8) + &data_006D8FD8)))->mField04);
 }
+
+/* Synthesized from m2c (0x0042B480) */
+typedef struct UnkObj42B480
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x2];
+    s32 mField04; /* 0x04 */
+} UnkObj42B480;
+
+void func_0042B480(UnkObj42B480 *arg0, u8 *arg1)
+{
+    s16 *var_t2;
+    s32 *var_a0;
+    s32 var_t1;
+
+    arg0->mField00 = 0;
+    arg0->mField04 = (s32) *arg1;
+    var_t1 = 0;
+    if (*arg1 != 0)
+    {
+        var_a0 = ((u8 *)arg0) + 8;
+        var_t2 = arg1 + 2;
+        do
+        {
+            var_t1 += 1;
+            *var_a0 = (s32) *var_t2;
+            var_t2 = (s16 *)((u8 *)var_t2 + 2);
+            var_a0 = (s32 *)((u8 *)var_a0 + 4);
+        } while (var_t1 < (s32) *arg1);
+    }
+}
+
+extern char data_0082C520;
+
+/* Synthesized from m2c (0x0042B278) */
+s32 func_0042B278(s32 arg0)
+{
+    return *(s32 *)((arg0 * 4) + (u8 *)&data_0082C520);
+}
+
+extern char data_0082C568;
+
+/* Synthesized from m2c (0x0042B2A8) */
+s32 func_0042B2A8(s32 arg0)
+{
+    return *(s32 *)((arg0 * 4) + (u8 *)&data_0082C568);
+}

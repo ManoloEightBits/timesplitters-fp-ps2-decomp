@@ -293,3 +293,38 @@ void func_00133548(UnkObj133548 *arg0, s32 arg1, f32 *arg2, f32 *arg3, s32 *arg4
     }
 }
 
+extern s32 data_00627B88;
+extern s32 data_00627B98;
+extern s32 data_00627B9C;
+extern s32 data_00627BA0;
+extern s32 data_00627BA4;
+extern s32 data_00627BA8;
+extern s32 data_0063CA10;
+extern s32 data_00687670;
+void func_00135710(s32);
+void func_002C7E20(s32);
+s32 func_00309A48(s32);
+
+/* Synthesized from m2c (0x00132560) */
+void func_00132560(void)
+{
+    if (data_00627B88 != -1)
+    {
+        func_002C7E20(data_00627B88);
+        data_00627B88 = -1;
+    }
+    data_00627B98 = -0x3E8;
+    data_00627B9C = -0x3E8;
+    data_00627BA4 = -0x3E8;
+    data_00627BA0 = 0;
+    data_00627BA8 = 0;
+    func_001320D0();
+    if (data_0063CA10 != -1)
+    {
+        if (func_00309A48(data_00687670) == 0)
+        {
+            func_00135710(data_0063CA10);
+        }
+        data_0063CA10 = -1;
+    }
+}

@@ -49,9 +49,7 @@ void func_00359DF0(s32 arg0, UnkObj359DF0_arg1 *arg1)
     }
 }
 
-
 /* Synthesized from m2c (0x00358F28) */
-
 s32 func_00358F28(s32 arg0, s32 arg1)
 {
     if ((arg1 == 3) || (arg1 == 5))

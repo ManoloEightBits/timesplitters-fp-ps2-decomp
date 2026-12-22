@@ -47,8 +47,6 @@ void func_00170E70(s32 arg0)
 }
 
 /* Synthesized from m2c (0x00170578) */
-
-
 s32 func_00170578(void)
 {
     return 0;

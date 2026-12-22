@@ -239,3 +239,21 @@ void func_00109018(void)
     ((UnkObj109018_elem *)(u8 *)(&data_00780900))->mField08 = 0;
     ((UnkObj109018_elem *)(u8 *)(&data_00780900))->mField0C = 0;
 }
+
+extern s32 data_00614DEC;
+extern s32 data_007808F0;
+extern s32 data_007808F4;
+
+/* Synthesized from m2c (0x00108698) */
+void func_00108698(void)
+{
+    s32 temp_a7;
+    s32 temp_t2;
+
+    temp_t2 = data_007808F8 - data_007808F0;
+    temp_a7 = data_007808F4;
+    data_007808F4 = data_007808F0;
+    data_00614DEC = (data_00614DEC < temp_t2) ? temp_t2 : data_00614DEC;
+    data_007808F0 = temp_a7;
+    data_007808F8 = temp_a7;
+}

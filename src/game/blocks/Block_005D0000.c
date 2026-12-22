@@ -101,8 +101,6 @@ void func_005D37E0(s32 *, s32);
 s32 func_005D7260(s32);
 
 /* Synthesized from m2c (0x005D3800) */
-
-
 void func_005D3800(s32 *arg0)
 {
     if (*arg0 != 0)
@@ -111,17 +109,13 @@ void func_005D3800(s32 *arg0)
     }
 }
 
-
 void func_005D38C0(s32, s32);
 
 /* Synthesized from m2c (0x005D38E0) */
-
-
 void func_005D38E0(s32 arg0)
 {
     func_005D38C0(arg0, func_005D7260(0x20));
 }
-
 
 /* Synthesized from m2c (0x005D3BC0) */
 typedef struct UnkObj5D3BC0_arg1

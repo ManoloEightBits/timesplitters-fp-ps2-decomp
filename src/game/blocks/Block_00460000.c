@@ -106,8 +106,6 @@ s32 func_00460D88(s32 arg0)
 }
 
 /* Synthesized from m2c (0x00461388) */
-
-
 s32 func_00461388(void)
 {
     return 0;
@@ -117,8 +115,6 @@ f32 func_00460DD0();
 f32 func_00460E78(s32);
 
 /* Synthesized from m2c (0x004610A8) */
-
-
 f32 func_004610A8(s32 arg0)
 {
     f32 temp_f20;
@@ -142,4 +138,12 @@ void func_004627D8(s32 arg0, s32 *arg1, s32 *arg2, f32 fparg0)
 {
     *arg2 = func_005D01F8(fparg0 * 127.0f) & 0xFF;
     *arg1 = func_00279C78(((UnkObj4627D8_elem *)(u8 *)(((arg0 * 0x14) + &data_00628290)))->mField04, fparg0);
+}
+
+extern char data_0082E9D0;
+
+/* Synthesized from m2c (0x00461108) */
+s32 func_00461108(s32 arg0)
+{
+    return *(s32 *)((arg0 * 4) + (u8 *)&data_0082E9D0);
 }

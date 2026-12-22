@@ -55,3 +55,25 @@ s32 func_004FABE0(UnkObj4FABE0 *arg0)
     return 1;
 }
 
+/* Synthesized from m2c (0x004F96F0) */
+typedef struct UnkObj4F96F0
+{
+    char pad00[0x94];
+    u16 mField94; /* 0x94 */
+} UnkObj4F96F0;
+
+s32 func_004F96F0(UnkObj4F96F0 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 1;
+    if (arg0 != ((void *)0))
+    {
+        {
+            s32 value = ((u32) (arg0->mField94 - 0x14) < 3U);
+
+            var_v0 = value == 0;
+        }
+    }
+    return var_v0;
+}

@@ -84,3 +84,26 @@ void func_004810A8(void)
         }
     }
 }
+
+/* Synthesized from m2c (0x00483EB8) */
+typedef struct UnkObj483EB8
+{
+    char pad00[0x70];
+    s32 mField70; /* 0x70 */
+} UnkObj483EB8;
+
+void func_00483EB8(UnkObj483EB8 *arg0)
+{
+    s32 *var_t3;
+    s32 var_t2;
+
+    var_t2 = 9;
+    var_t3 = ((u8 *)arg0) + 0x20;
+    do
+    {
+        *var_t3 = 0;
+        var_t2 -= 1;
+        arg0->mField70 = 0;
+        var_t3 = (s32 *)((u8 *)var_t3 + 8);
+    } while (var_t2 >= 0);
+}

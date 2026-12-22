@@ -74,3 +74,16 @@ void func_0017CB40(UnkObj17CB40 *arg0)
     arg0->mField1C = (s32) ((UnkObj17CB40_elem *)(u8 *)(&data_007D3F70))->mField1C;
 }
 
+void func_0017B7B0();
+
+/* Synthesized from m2c (0x0017CA38) */
+typedef struct UnkObj17CA38
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj17CA38;
+
+void func_0017CA38(UnkObj17CA38 *arg0, s32 arg1, s32 arg2)
+{
+    func_0017B7B0(arg0, arg1, arg0->mField04 + 0x2C, arg2);
+}

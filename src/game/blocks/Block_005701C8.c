@@ -288,3 +288,17 @@ s32 func_00572D18(s32 arg0, UnkObj572D18_arg1 *arg1)
     return 0;
 }
 
+/* Synthesized from m2c (0x00572058) */
+typedef struct UnkObj572058
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj572058;
+
+void func_00572058(UnkObj572058 *arg0, s32 arg1)
+{
+    arg0->mField08 = 0;
+    arg0->mField04 = arg1;
+    arg0->mField00 = arg1;
+}

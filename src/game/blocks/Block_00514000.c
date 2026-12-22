@@ -362,8 +362,6 @@ void func_00517170(UnkObj517170 *arg0)
 void func_001C5FB0(void *);
 
 /* Synthesized from m2c (0x00517F20) */
-
-
 void func_00517F20(void)
 {
     func_001C5FB0(func_00517E50);

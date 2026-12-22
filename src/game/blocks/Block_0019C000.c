@@ -141,3 +141,10 @@ block_5:
     return var_v0;
 }
 
+void func_0019E498();
+
+/* Synthesized from m2c (0x0019E470) */
+void func_0019E470(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    func_0019E498(arg0, arg1, arg2, arg3, 0);
+}

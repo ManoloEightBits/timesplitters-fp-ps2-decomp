@@ -320,8 +320,6 @@ void func_001A5BE8();
 void func_0018B668(s32, s32, void *);
 
 /* Synthesized from m2c (0x001A44A8) */
-
-
 void func_001A44A8(void)
 {
     func_0018B668(4, 0, func_001A4648);
@@ -329,15 +327,39 @@ void func_001A44A8(void)
     func_0018B668(4, 3, func_001A5BE8);
 }
 
-
 void func_001A7EA0();
 void func_001A84A0();
 
 /* Synthesized from m2c (0x001A73E8) */
-
-
 void func_001A73E8(void)
 {
     func_0018B668(0x1000, 1, func_001A7EA0);
     func_0018B668(0x100000, 1, func_001A84A0);
+}
+
+extern s32 data_0064DCA0;
+extern s32 data_007FA7F0;
+extern s32 data_007FA7F4;
+s32 func_003071D8();
+
+/* Synthesized from m2c (0x001A7450) */
+void func_001A7450(void)
+{
+    s32 *var_t3;
+    s32 var_t2;
+
+    var_t2 = 7;
+    var_t3 = &data_0064DCA0;
+    do
+    {
+        *var_t3 = 0;
+        var_t2 -= 1;
+        var_t3 = (s32 *)((u8 *)var_t3 + 4);
+    } while (var_t2 >= 0);
+    data_007FA7F0 = 0;
+    data_007FA7F4 = 8;
+    if (func_003071D8() >= 2)
+    {
+        data_007FA7F4 = (s32) data_007FA7F4 / func_003071D8();
+    }
 }

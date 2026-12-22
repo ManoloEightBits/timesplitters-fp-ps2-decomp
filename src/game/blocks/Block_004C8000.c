@@ -82,7 +82,6 @@ void func_004C96E8(s32 arg0)
     func_005D7F08(arg0, 0, 8);
 }
 
-
 /* Synthesized from m2c (0x004CB288) */
 typedef struct UnkObj4CB288_data_00831178
 {
@@ -225,4 +224,27 @@ void func_004C9F00(void)
 {
     ((UnkObj4C9F00_elem *)(u8 *)(&data_006D15E0))->mField00 = 0;
     ((UnkObj4C9F00_elem *)(u8 *)(&data_006D15E0))->mField2C = 0;
+}
+
+/* Synthesized from m2c (0x004C96B0) */
+typedef struct UnkObj4C96B0
+{
+    u16 mField00; /* 0x00 */
+    u16 mField02; /* 0x02 */
+} UnkObj4C96B0;
+
+s32 func_004C96B0(UnkObj4C96B0 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if ((u16) arg0->mField00 >= 0x3E9U)
+    {
+        {
+            s32 value = ((u16) arg0->mField02 < 0x3E9U);
+
+            var_v0 = value == 0;
+        }
+    }
+    return var_v0;
 }

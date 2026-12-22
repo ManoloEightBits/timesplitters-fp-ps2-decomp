@@ -377,8 +377,6 @@ s32 func_00592E40(s32);
 void func_00594D00(s32, s32, s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x00594EB0) */
-
-
 s32 func_00594EB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
     s32 temp_v0;
@@ -386,4 +384,38 @@ s32 func_00594EB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     temp_v0 = func_00592E40(0x3D0);
     func_00594D00(temp_v0, arg0, arg1, arg2, arg3, arg4, arg5);
     return temp_v0;
+}
+
+void func_00598988(s32, const char *, void *, s32);
+
+/* Synthesized from m2c (0x00594220) */
+void func_00594220(s32 *arg0, s32 arg1)
+{
+    *arg0 = arg1;
+    func_00598988(arg1, "sessionId", (u8 *)arg0 + 4, 0x40);
+}
+
+/* Synthesized from m2c (0x00594250) */
+void func_00594250(s32 *arg0, s32 arg1)
+{
+    *arg0 = arg1;
+    func_00598988(arg1, "sessionId", (u8 *)arg0 + 4, 0x40);
+}
+
+extern s32 data_007709A0;
+
+/* Synthesized from m2c (0x00594658) */
+void func_00594658(s32 *arg0, s32 arg1)
+{
+    *arg0 = arg1;
+    func_00598988(arg1, "startDate", (u8 *)arg0 + 4, 0x20);
+    func_00598988(*arg0, &data_007709A0, (u8 *)arg0 + 0x24, 0x20);
+}
+
+/* Synthesized from m2c (0x005946B0) */
+void func_005946B0(s32 *arg0, s32 arg1)
+{
+    *arg0 = arg1;
+    func_00598988(arg1, "startDate", (u8 *)arg0 + 4, 0x20);
+    func_00598988(*arg0, &data_007709A0, (u8 *)arg0 + 0x24, 0x20);
 }

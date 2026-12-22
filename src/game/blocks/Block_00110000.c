@@ -327,3 +327,39 @@ void func_00113088(void)
 {
     func_00499720(((UnkObj113088_elem *)(u8 *)(func_004BCCE8(data_006C3EAC, 0xC77668)))->mField0A);
 }
+
+extern char data_006D6FD0;
+
+/* Synthesized from m2c (0x00112CF0) */
+s32 func_00112CF0(s32 arg0)
+{
+    s32 var_v0;
+
+    if (arg0 >= 0)
+    {
+        var_v0 = *(s32 *)((arg0 * 4) + (u8 *)&data_006D6FD0);
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+
+extern char data_006D7620;
+
+/* Synthesized from m2c (0x00112D30) */
+s32 func_00112D30(s32 arg0)
+{
+    s32 var_v0;
+
+    if (arg0 >= 0)
+    {
+        var_v0 = *(s32 *)((arg0 * 4) + (u8 *)&data_006D7620);
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}

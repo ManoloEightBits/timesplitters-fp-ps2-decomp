@@ -216,12 +216,22 @@ void func_00151C98(s32, const char *, s32, s32, f32);
 void func_00152078();
 
 /* Synthesized from m2c (0x0053E8C8) */
-
-
 void func_0053E8C8(s32 arg0)
 {
     func_00151C98(0, "", 0, 0, 1e+01f);
     func_0014CDF8(arg0);
     func_00152078();
     func_004F0140(0);
+}
+
+extern f32 data_006F04F4;
+extern s32 data_006F04F8;
+void func_00503BE8();
+
+/* Synthesized from m2c (0x0053E240) */
+void func_0053E240(void)
+{
+    data_006F04F4 = 2e+02f;
+    data_006F04F8 = 0;
+    func_00503BE8();
 }

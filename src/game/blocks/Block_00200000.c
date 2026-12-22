@@ -147,3 +147,39 @@ void func_00203B08(UnkObj203B08 *arg0)
     }
 }
 
+extern char data_00803330;
+
+/* Synthesized from m2c (0x00203FB0) */
+typedef struct UnkObj203FB0_var_t2
+{
+    char pad00[0x64];
+    void *mField64; /* 0x64 */
+} UnkObj203FB0_var_t2;
+typedef struct UnkObj203FB0_var_v0
+{
+    char pad00[0x64];
+    void *mField64; /* 0x64 */
+} UnkObj203FB0_var_v0;
+
+void *func_00203FB0(s32 arg0)
+{
+    void *temp_t3;
+    void *var_t2;
+    void *var_v0;
+
+    var_v0 = *(s32 *)((arg0 * 4) + (u8 *)&data_00803330);
+    if (var_v0 != ((void *)0))
+    {
+        var_t2 = ((UnkObj203FB0_var_v0 *)var_v0)->mField64;
+        if (var_t2 != ((void *)0))
+        {
+            do
+            {
+                temp_t3 = ((UnkObj203FB0_var_t2 *)var_t2)->mField64;
+                var_v0 = var_t2;
+                var_t2 = temp_t3;
+            } while (temp_t3 != ((void *)0));
+        }
+    }
+    return var_v0;
+}

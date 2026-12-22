@@ -17,8 +17,6 @@ void func_004273E0(s32 arg0, s32 arg1)
 }
 
 /* Synthesized from m2c (0x00425330) */
-
-
 void func_00425330(void)
 {
 

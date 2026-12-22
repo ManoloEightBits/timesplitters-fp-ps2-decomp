@@ -104,8 +104,6 @@ s32 func_001079D8(s32, s32);
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x00396F70) */
-
-
 void func_00396F70(void)
 {
     data_006A7DE0 = 0;
@@ -118,12 +116,9 @@ void func_00396F70(void)
     func_00396B38();
 }
 
-
 extern char data_006A9270;
 
 /* Synthesized from m2c (0x00397230) */
-
-
 void *func_00397230(u32 arg0)
 {
     void *var_v0;

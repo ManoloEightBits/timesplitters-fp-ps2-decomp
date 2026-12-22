@@ -16,21 +16,6 @@ extern char data_0070C780;
 void func_00592EC0(void *, s32);
 void func_005ABC08();
 
-/* Synthesized from m2c (0x0060C258) */
-typedef struct UnkObj60C258
-{
-    void *mField00; /* 0x00 */
-    void *mField04; /* 0x04 */
-} UnkObj60C258;
-
-void func_0060C258(UnkObj60C258 *arg0)
-{
-    arg0->mField00 = &data_0070C780;
-    arg0->mField04 = (void *) (&data_0070C780 + 0x24);
-    func_005ABC08();
-    func_00592EC0(arg0, 0xC);
-}
-
 typedef struct UnkObj60C410
 {
     char pad00[0x4];

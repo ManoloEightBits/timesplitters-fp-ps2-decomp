@@ -156,8 +156,6 @@ extern s32 data_006FEDF8;
 void func_004F65F8(const char *, s32, s32);
 
 /* Synthesized from m2c (0x0056C3F0) */
-
-
 void func_0056C3F0(void)
 {
     if (data_006FEDF8 != 0)
@@ -168,13 +166,10 @@ void func_0056C3F0(void)
     }
 }
 
-
 s32 func_00598700();
 s32 func_00598710(s32);
 
 /* Synthesized from m2c (0x0056E310) */
-
-
 void func_0056E310(s32 arg0)
 {
     if (func_00598700() != 0)
@@ -188,10 +183,7 @@ void func_0056E310(s32 arg0)
     }
 }
 
-
 /* Synthesized from m2c (0x0056E378) */
-
-
 void func_0056E378(s32 arg0)
 {
     if (func_00598700() != 0)
@@ -205,10 +197,7 @@ void func_0056E378(s32 arg0)
     }
 }
 
-
 /* Synthesized from m2c (0x0056F4F0) */
-
-
 s32 func_0056F4F0(void)
 {
     return 0;
@@ -234,4 +223,55 @@ void func_0056C5A0(void)
     func_005D7F08(temp_v0, 0, 0x4B000);
     ((UnkObj56C5A0_elem *)(u8 *)(&data_006FF680))->mField10 = (s32) data_006FF608;
     ((UnkObj56C5A0_elem *)(u8 *)(&data_006FF680))->mField14 = 0x4B000;
+}
+
+void func_0056E460(s32, s32, void *);
+
+/* Synthesized from m2c (0x0056E4A0) */
+typedef struct UnkObj56E4A0
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x4];
+    void *mField08; /* 0x08 */
+    char pad0C[0x4];
+    void *mField10; /* 0x10 */
+    char pad14[0x4];
+    void *mField18; /* 0x18 */
+    char pad1C[0x4];
+    void *mField20; /* 0x20 */
+    char pad24[0x4];
+    void *mField28; /* 0x28 */
+    char pad2C[0x4];
+    void *mField30; /* 0x30 */
+    char pad34[0x4];
+    void *mField38; /* 0x38 */
+    char pad3C[0x4];
+    void *mField40; /* 0x40 */
+    char pad44[0x4];
+    void *mField48; /* 0x48 */
+    void *mField4C; /* 0x4C */
+} UnkObj56E4A0;
+
+void func_0056E4A0(UnkObj56E4A0 *arg0, s32 arg1)
+{
+    arg0->mField00 = "bagtag";
+    func_0056E460(arg1, 1, arg0);
+    arg0->mField08 = "ctf";
+    func_0056E460(arg1, 2, ((u8 *)arg0) + 8);
+    arg0->mField10 = "deathmatch";
+    func_0056E460(arg1, 4, ((u8 *)arg0) + 0x10);
+    arg0->mField18 = "zones";
+    func_0056E460(arg1, 8, ((u8 *)arg0) + 0x18);
+    arg0->mField20 = "assault";
+    func_0056E460(arg1, 0x10, ((u8 *)arg0) + 0x20);
+    arg0->mField28 = "escort";
+    func_0056E460(arg1, 0x20, ((u8 *)arg0) + 0x28);
+    arg0->mField30 = "flametag";
+    func_0056E460(arg1, 0x40, ((u8 *)arg0) + 0x30);
+    arg0->mField38 = "story";
+    func_0056E460(arg1, 0x200, ((u8 *)arg0) + 0x38);
+    arg0->mField40 = "mmtest";
+    func_0056E460(arg1, 0x100, ((u8 *)arg0) + 0x40);
+    arg0->mField48 = "platform";
+    arg0->mField4C = "PS2";
 }

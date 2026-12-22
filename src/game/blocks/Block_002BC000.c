@@ -132,8 +132,6 @@ extern s32 data_00815390;
 void func_002BD800(const char *, s32, void *);
 
 /* Synthesized from m2c (0x002BE458) */
-
-
 void func_002BE458(void)
 {
     func_002BD800("host0:testtex.raw.gz", 0x01B13370, &data_00815390);
@@ -175,4 +173,10 @@ s32 func_002BF168(void)
         var_v0 = 1;
     }
     return var_v0;
+}
+
+/* Synthesized from m2c (0x002BEFB8) */
+s32 func_002BEFB8(s32 arg0)
+{
+    return *(s32 *)((arg0 * 4) + (u8 *)&data_0066EE40);
 }

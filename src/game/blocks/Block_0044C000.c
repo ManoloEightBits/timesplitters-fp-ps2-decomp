@@ -71,3 +71,23 @@ s32 func_0044C8F8(s32 arg0, s32 arg1)
     }
     return var_v0;
 }
+
+extern s32 data_006B6230;
+extern s32 data_006B638C;
+
+/* Synthesized from m2c (0x0044DBB8) */
+void func_0044DBB8(void)
+{
+    s32 *var_t3;
+    s32 var_t2;
+
+    var_t2 = 0x56;
+    var_t3 = &data_006B6230;
+    do
+    {
+        *var_t3 = 0;
+        var_t2 -= 1;
+        var_t3 = (s32 *)((u8 *)var_t3 + 4);
+    } while (var_t2 >= 0);
+    data_006B638C = -0x40;
+}

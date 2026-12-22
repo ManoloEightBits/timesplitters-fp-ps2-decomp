@@ -179,3 +179,13 @@ void func_001FE418(s32 arg0, f32 fparg0)
     data_00803070 = 1;
     ((UnkObj1FE418_elem *)(u8 *)(((arg0 * 0x1D8) + &data_00802560)))->mField14 = (s32) (fparg0 * 127.0f);
 }
+
+extern s32 data_00628F80;
+extern char data_00669400;
+extern s32 data_0066EBA8;
+
+/* Synthesized from m2c (0x001FE950) */
+f32 func_001FE950(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    return *(f32 *)((((s32) (((((f32) data_00628F80 * ((1.0f / (f32) data_0066EBA8) * fparg2)) + (fparg0 - fparg1)) * 325.9493f) + 0.5f) & 0x7FF) * 4) + (u8 *)&data_00669400) * (f32) arg0;
+}

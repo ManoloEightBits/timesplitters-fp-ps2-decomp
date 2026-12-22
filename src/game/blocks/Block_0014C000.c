@@ -517,3 +517,79 @@ void func_0014D040(void)
 {
     ((UnkObj14D040_elem *)(u8 *)(((data_00643670 * 0x1E8) + &data_00643678)))->mField10 = 0;
 }
+
+/* Synthesized from m2c (0x0014CEB8) */
+typedef struct UnkObj14CEB8_temp_a0
+{
+    char pad00[0xF8];
+    s32 mFieldF8; /* 0xF8 */
+    s32 mFieldFC; /* 0xFC */
+} UnkObj14CEB8_temp_a0;
+
+void func_0014CEB8(s32 arg0, s32 arg1, s32 arg2)
+{
+    void *temp_a0;
+
+    temp_a0 = (arg0 * 0x1E8) + &data_00643678;
+    ((UnkObj14CEB8_temp_a0 *)temp_a0)->mFieldF8 = arg1;
+    ((UnkObj14CEB8_temp_a0 *)temp_a0)->mFieldFC = arg2;
+}
+
+/* Synthesized from m2c (0x0014CF70) */
+typedef struct UnkObj14CF70_temp_t2
+{
+    char pad00[0x58];
+    f32 mField58; /* 0x58 */
+    f32 mField5C; /* 0x5C */
+    f32 mField60; /* 0x60 */
+    f32 mField64; /* 0x64 */
+} UnkObj14CF70_temp_t2;
+
+void func_0014CF70(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+{
+    void *temp_t2;
+
+    temp_t2 = (data_00643670 * 0x1E8) + &data_00643678;
+    ((UnkObj14CF70_temp_t2 *)temp_t2)->mField58 = fparg0;
+    ((UnkObj14CF70_temp_t2 *)temp_t2)->mField5C = fparg1;
+    ((UnkObj14CF70_temp_t2 *)temp_t2)->mField60 = fparg2;
+    ((UnkObj14CF70_temp_t2 *)temp_t2)->mField64 = fparg3;
+}
+
+/* Synthesized from m2c (0x0014CFB8) */
+typedef struct UnkObj14CFB8_temp_t2
+{
+    char pad00[0x68];
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    f32 mField70; /* 0x70 */
+    f32 mField74; /* 0x74 */
+} UnkObj14CFB8_temp_t2;
+
+void func_0014CFB8(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+{
+    void *temp_t2;
+
+    temp_t2 = (data_00643670 * 0x1E8) + &data_00643678;
+    ((UnkObj14CFB8_temp_t2 *)temp_t2)->mField68 = fparg0;
+    ((UnkObj14CFB8_temp_t2 *)temp_t2)->mField6C = fparg1;
+    ((UnkObj14CFB8_temp_t2 *)temp_t2)->mField70 = fparg2;
+    ((UnkObj14CFB8_temp_t2 *)temp_t2)->mField74 = fparg3;
+}
+
+void func_0014EAD0(f32, f32);
+
+/* Synthesized from m2c (0x0014E980) */
+void func_0014E980(f32 fparg0)
+{
+    func_0014EAD0(0.0f, fparg0);
+}
+
+void func_0014E538(s32, s32, f32, f32);
+
+/* Synthesized from m2c (0x0014F248) */
+void func_0014F248(f32 fparg0)
+{
+    func_001508A8();
+    func_0014E538(0xA, 0x44, 0.0f, fparg0);
+}

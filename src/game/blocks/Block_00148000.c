@@ -124,19 +124,14 @@ s32 func_001493C0(s32 arg0)
 }
 
 /* Synthesized from m2c (0x0014A598) */
-
-
 s32 func_0014A598(void)
 {
     return 1;
 }
 
-
 extern s32 data_007C0928;
 
 /* Synthesized from m2c (0x0014BEE0) */
-
-
 s32 func_0014BEE0(void)
 {
     return data_007C0928;

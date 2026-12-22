@@ -46,8 +46,6 @@ extern s32 data_0068C384;
 void func_00111CB0(s32);
 
 /* Synthesized from m2c (0x00337E18) */
-
-
 void func_00337E18(void)
 {
     if (data_0068C384 >= 0)
@@ -63,8 +61,6 @@ extern s32 data_0068C388;
 void func_00113AC8(void *, s32, s32, s32, f32, f32, f32);
 
 /* Synthesized from m2c (0x00336830) */
-
-
 void func_00336830(void)
 {
     f32 temp_f20;

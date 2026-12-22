@@ -355,3 +355,72 @@ void func_0049DC00(UnkObj49DC00 *arg0)
     arg0->mField214 = (s32) (arg0->mField214 | 0x10);
     arg0->mField60 = (f32) (arg0->mField60 - 1.5f);
 }
+
+/* Synthesized from m2c (0x0049CFC8) */
+s32 func_0049CFC8(s32 arg0)
+{
+    s32 var_v0;
+
+    {
+        s32 value = (arg0 < 2);
+
+        var_v0 = value == 0;
+    }
+    if (arg0 >= 0xC)
+    {
+        var_v0 = (((arg0 - 0xC) ^ 5) != 0) ? 0 : var_v0;
+    }
+    return var_v0;
+}
+
+void func_0014F4B8(void *);
+void func_0014F118(s32, s32);
+void func_00159BB8(s32, f32);
+s32 func_0042B2A8(s32);
+
+/* Synthesized from m2c (0x0049D210) */
+void func_0049D210(void)
+{
+    s32 var_s0;
+
+    var_s0 = 0;
+    func_00159BB8(0x30C00, 0.0f);
+    do
+    {
+        if (func_0049D1D8(var_s0) != 0)
+        {
+            func_0014F118(func_0042B2A8(var_s0), var_s0);
+        }
+        var_s0 += 1;
+    } while (var_s0 < 0x10);
+    func_0014F4B8(&data_006C3E70);
+}
+
+void *func_0014E360();
+s32 func_00306598(s32);
+s32 func_0042B278(s32);
+
+/* Synthesized from m2c (0x0049D000) */
+typedef struct UnkObj49D000_elem
+{
+    char pad00[0xE0];
+    f32 mFieldE0; /* 0xE0 */
+} UnkObj49D000_elem;
+
+void func_0049D000(void)
+{
+    s32 var_s0;
+
+    var_s0 = 0;
+    ((UnkObj49D000_elem *)(u8 *)(func_0014E360()))->mFieldE0 = (f32) 6.9f;
+    func_00159BB8(0x30C00, 0);
+    do
+    {
+        if ((func_00306598(var_s0) != 0) && (func_0049CFC8(var_s0) != 0))
+        {
+            func_0014F118(func_0042B278(var_s0), var_s0);
+        }
+        var_s0 += 1;
+    } while (var_s0 < 0x12);
+    func_0014F4B8(&data_006C3E6C);
+}

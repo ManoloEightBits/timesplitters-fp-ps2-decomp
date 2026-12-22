@@ -216,86 +216,137 @@ s32 func_005A7B48(UnkObj5A7B48 *arg0)
 void func_005A41D0(s32, s32);
 
 /* Synthesized from m2c (0x005A4290) */
-
-
 void func_005A4290(s32 arg0, s32 arg1)
 {
     func_005A41D0(arg1, arg0);
 }
 
-
 void func_005A4470(s32, s32);
 
 /* Synthesized from m2c (0x005A4528) */
-
-
 void func_005A4528(s32 arg0, s32 arg1)
 {
     func_005A4470(arg1, arg0);
 }
 
-
 void func_005A4660(s32, s32);
 
 /* Synthesized from m2c (0x005A4718) */
-
-
 void func_005A4718(s32 arg0, s32 arg1)
 {
     func_005A4660(arg1, arg0);
 }
 
-
 void func_005A4E00(s32, s32);
 
 /* Synthesized from m2c (0x005A4FB0) */
-
-
 void func_005A4FB0(s32 arg0, s32 arg1)
 {
     func_005A4E00(arg1, arg0);
 }
 
-
 void func_005A4FD0(s32, s32);
 
 /* Synthesized from m2c (0x005A5048) */
-
-
 void func_005A5048(s32 arg0, s32 arg1)
 {
     func_005A4FD0(arg1, arg0);
 }
 
-
 void func_005A5068(s32, s32);
 
 /* Synthesized from m2c (0x005A50E0) */
-
-
 void func_005A50E0(s32 arg0, s32 arg1)
 {
     func_005A5068(arg1, arg0);
 }
 
-
 void func_005A58F8(s32, s32);
 
 /* Synthesized from m2c (0x005A5A68) */
-
-
 void func_005A5A68(s32 arg0, s32 arg1)
 {
     func_005A58F8(arg1, arg0);
 }
 
-
 void func_005A6E38(s32, s32);
 
 /* Synthesized from m2c (0x005A6F28) */
-
-
 void func_005A6F28(s32 arg0, s32 arg1)
 {
     func_005A6E38(arg1, arg0);
+}
+
+/* Synthesized from m2c (0x005A43E0) */
+typedef struct UnkObj5A43E0
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+    u8 mField34; /* 0x34 */
+} UnkObj5A43E0;
+
+s32 func_005A43E0(UnkObj5A43E0 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (arg0->mField34 != 0)
+    {
+        {
+            s32 value = (arg0->mField30 < 5);
+
+            var_v0 = value == 0;
+        }
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x005A4400) */
+typedef struct UnkObj5A4400
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+    char pad34[0x1];
+    u8 mField35; /* 0x35 */
+} UnkObj5A4400;
+
+s32 func_005A4400(UnkObj5A4400 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (arg0->mField35 != 0)
+    {
+        {
+            s32 value = (arg0->mField30 < 3);
+
+            var_v0 = value == 0;
+        }
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x005A4420) */
+typedef struct UnkObj5A4420
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+    char pad34[0x1];
+    u8 mField35; /* 0x35 */
+} UnkObj5A4420;
+
+s32 func_005A4420(UnkObj5A4420 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (arg0->mField35 != 0)
+    {
+        {
+            s32 value = (arg0->mField30 < 5);
+
+            var_v0 = value == 0;
+        }
+    }
+    return var_v0;
 }

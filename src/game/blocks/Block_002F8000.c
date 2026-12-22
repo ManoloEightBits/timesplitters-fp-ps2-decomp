@@ -76,8 +76,6 @@ void func_00130C58(const char *);
 void func_003008B0();
 
 /* Synthesized from m2c (0x002FB198) */
-
-
 void func_002FB198(void)
 {
     func_00130C58("pak/anim/skelts3.pak");

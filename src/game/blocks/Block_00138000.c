@@ -205,7 +205,6 @@ s16 func_0013AA90(UnkObj13AA90 *arg0)
     return arg0->mFieldA68;
 }
 
-
 extern s32 data_0066EBA8;
 const char *func_00104B28(s32);
 s32 func_005D9A18(char *, const char *, ...);

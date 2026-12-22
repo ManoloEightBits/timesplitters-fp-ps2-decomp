@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x00270000..0x00273FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -122,7 +123,6 @@ void func_00270FC0(UnkObj270FC0 *arg0)
 }
 
 extern s32 * data_0061ED4C;
-extern s32 players;
 extern f32 data_00661CFC;
 extern s32 data_00668718;
 extern char data_00668F00;
@@ -131,3 +131,26 @@ s32 func_0013B400();
 void func_00270F20(void *, s32, s32, s32, s32);
 void func_00270FF8(void *, s32, s32, s32);
 void *func_0039F310(s32);
+
+extern u8 data_00628E9D;
+extern s32 data_00687674;
+
+/* Synthesized from m2c (0x002710D0) */
+void func_002710D0(void)
+{
+    s32 *var_t3;
+    s32 var_t2;
+
+    var_t3 = &data_00668F00;
+    var_t2 = 3;
+    do
+    {
+        *var_t3 = 0;
+        if ((data_00628E9D == 0xA) && (data_00687674 >= 2))
+        {
+            *var_t3 = 0xFFFF;
+        }
+        var_t2 -= 1;
+        var_t3 = (s32 *)((u8 *)var_t3 + 4);
+    } while (var_t2 >= 0);
+}

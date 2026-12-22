@@ -62,3 +62,208 @@ void func_004EDDB8(s32 arg0)
 {
     func_005DA1B8(arg0, ((UnkObj4EDDB8_elem *)(u8 *)(((func_004EDCE0() * 8) + &data_006D91A8)))->mField04);
 }
+
+extern char data_006E1A90;
+void func_00294960(s32);
+
+/* Synthesized from m2c (0x004EF8E8) */
+typedef struct UnkObj4EF8E8
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4EF8E8;
+typedef struct UnkObj4EF8E8_elem
+{
+    char pad00[0x80];
+    s32 mField80; /* 0x80 */
+} UnkObj4EF8E8_elem;
+
+void func_004EF8E8(UnkObj4EF8E8 *arg0)
+{
+    s32 *temp_s2;
+    s32 temp_t2;
+    s32 var_s1;
+    void **var_s0;
+
+    temp_s2 = (arg0->mField04 * 0x4E0) + &data_006E1A90;
+    var_s1 = 0;
+    if (*temp_s2 > 0)
+    {
+        var_s0 = ((u8 *)arg0) + 8;
+        do
+        {
+            temp_t2 = ((UnkObj4EF8E8_elem *)(u8 *)(*var_s0))->mField80;
+            var_s0 = (void **)((u8 *)var_s0 + 4);
+            if (temp_t2 != 0)
+            {
+                func_00294960(temp_t2);
+            }
+            var_s1 += 1;
+        } while (var_s1 < *temp_s2);
+    }
+}
+
+void func_002948A8(s32);
+
+/* Synthesized from m2c (0x004EF980) */
+typedef struct UnkObj4EF980
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4EF980;
+typedef struct UnkObj4EF980_elem
+{
+    char pad00[0x80];
+    s32 mField80; /* 0x80 */
+} UnkObj4EF980_elem;
+
+void func_004EF980(UnkObj4EF980 *arg0)
+{
+    s32 *temp_s2;
+    s32 temp_t2;
+    s32 var_s1;
+    void **var_s0;
+
+    temp_s2 = (arg0->mField04 * 0x4E0) + &data_006E1A90;
+    var_s1 = 0;
+    if (*temp_s2 > 0)
+    {
+        var_s0 = ((u8 *)arg0) + 8;
+        do
+        {
+            temp_t2 = ((UnkObj4EF980_elem *)(u8 *)(*var_s0))->mField80;
+            var_s0 = (void **)((u8 *)var_s0 + 4);
+            if (temp_t2 != 0)
+            {
+                func_002948A8(temp_t2);
+            }
+            var_s1 += 1;
+        } while (var_s1 < *temp_s2);
+    }
+}
+
+void func_00290C10(s32, s32);
+
+/* Synthesized from m2c (0x004EFF68) */
+typedef struct UnkObj4EFF68
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4EFF68;
+typedef struct UnkObj4EFF68_elem
+{
+    char pad00[0x80];
+    s32 mField80; /* 0x80 */
+} UnkObj4EFF68_elem;
+
+void func_004EFF68(UnkObj4EFF68 *arg0, s32 arg1)
+{
+    s32 *temp_s2;
+    s32 temp_t2;
+    s32 var_s1;
+    void **var_s0;
+
+    var_s1 = 0;
+    temp_s2 = (arg0->mField04 * 0x4E0) + &data_006E1A90;
+    if (*temp_s2 > 0)
+    {
+        var_s0 = ((u8 *)arg0) + 8;
+        do
+        {
+            temp_t2 = ((UnkObj4EFF68_elem *)(u8 *)(*var_s0))->mField80;
+            var_s0 = (void **)((u8 *)var_s0 + 4);
+            if (temp_t2 != 0)
+            {
+                func_00290C10(temp_t2, arg1);
+            }
+            var_s1 += 1;
+        } while (var_s1 < *temp_s2);
+    }
+}
+
+void func_004EB008();
+void func_0018C060();
+
+/* Synthesized from m2c (0x004ECA18) */
+typedef struct UnkObj4ECA18
+{
+    char pad00[0x16C];
+    s32 mField16C; /* 0x16C */
+} UnkObj4ECA18;
+
+void func_004ECA18(UnkObj4ECA18 *arg0)
+{
+    if (arg0->mField16C == 0)
+    {
+        func_0018C060(arg0, 6, func_004EB008);
+    }
+}
+
+void func_004EB2B0();
+
+/* Synthesized from m2c (0x004ECA68) */
+typedef struct UnkObj4ECA68
+{
+    char pad00[0x16C];
+    s32 mField16C; /* 0x16C */
+} UnkObj4ECA68;
+
+void func_004ECA68(UnkObj4ECA68 *arg0)
+{
+    if (arg0->mField16C == 0)
+    {
+        func_0018C060(arg0, 6, func_004EB2B0);
+    }
+}
+
+void func_004EC060();
+
+/* Synthesized from m2c (0x004ECAB8) */
+typedef struct UnkObj4ECAB8
+{
+    char pad00[0x16C];
+    s32 mField16C; /* 0x16C */
+} UnkObj4ECAB8;
+
+void func_004ECAB8(UnkObj4ECAB8 *arg0)
+{
+    if (arg0->mField16C == 0)
+    {
+        func_0018C060(arg0, 6, func_004EC060);
+    }
+}
+
+void func_004EC858();
+
+/* Synthesized from m2c (0x004ECDD0) */
+typedef struct UnkObj4ECDD0
+{
+    char pad00[0x16C];
+    s32 mField16C; /* 0x16C */
+} UnkObj4ECDD0;
+
+void func_004ECDD0(UnkObj4ECDD0 *arg0)
+{
+    if (arg0->mField16C == 0)
+    {
+        func_0018C060(arg0, 6, func_004EC858);
+    }
+}
+
+extern char data_006D7948;
+
+/* Synthesized from m2c (0x004EDCA0) */
+s32 func_004EDCA0(u32 arg0)
+{
+    s32 var_v0;
+
+    if (arg0 < 0xCAU)
+    {
+        var_v0 = *(s32 *)((arg0 * 4) + (u8 *)&data_006D7948);
+    }
+    else
+    {
+        var_v0 = 0xAC44;
+    }
+    return var_v0;
+}

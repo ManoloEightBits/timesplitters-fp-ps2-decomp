@@ -48,3 +48,23 @@ void func_0040CB68(UnkObj40CB68 *arg0)
     arg0->mField04 = (f32) (((data_006B0D6C - ((((UnkObj40CB68_elem *)(u8 *)(&data_006B0D60))->mField00 * arg0->mField00) + (((UnkObj40CB68_elem *)(u8 *)(&data_006B0D60))->mField08 * arg0->mField08))) / ((UnkObj40CB68_elem *)(u8 *)(&data_006B0D60))->mField04) - 0.1f);
 }
 
+s32 func_0040C6D8();
+
+/* Synthesized from m2c (0x0040C4D8) */
+typedef struct UnkObj40C4D8_arg2
+{
+    char pad00[0x48];
+    s32 mField48; /* 0x48 */
+} UnkObj40C4D8_arg2;
+
+s32 func_0040C4D8(s32 arg0, s32 arg1, UnkObj40C4D8_arg2 *arg2)
+{
+    s32 var_t2;
+
+    var_t2 = 0;
+    if (arg1 == 4)
+    {
+        var_t2 = (func_0040C6D8(arg0, arg2->mField48) == 0) ? 0 : -1;
+    }
+    return var_t2;
+}

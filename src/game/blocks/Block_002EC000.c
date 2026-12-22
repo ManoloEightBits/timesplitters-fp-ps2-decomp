@@ -97,3 +97,25 @@ s32 func_002EF390(chrgun_s *arg0)
     return var_v0;
 }
 
+/* Synthesized from m2c (0x002EE710) */
+typedef struct UnkObj2EE710_temp_a0
+{
+    char pad00[0x54];
+    s32 mField54; /* 0x54 */
+    char pad58[0x10];
+    s32 mField68; /* 0x68 */
+} UnkObj2EE710_temp_a0;
+
+s32 func_002EE710(s32 arg0, s32 arg1)
+{
+    s32 var_v0;
+    void *temp_a0;
+
+    temp_a0 = (!(arg1 != 0)) ? (arg0 + 0x190) : (arg0 + 0x4F0);
+    var_v0 = 0;
+    if (((UnkObj2EE710_temp_a0 *)temp_a0)->mField54 != 0)
+    {
+        var_v0 = ((UnkObj2EE710_temp_a0 *)temp_a0)->mField68;
+    }
+    return var_v0;
+}

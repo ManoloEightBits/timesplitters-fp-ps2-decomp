@@ -18,8 +18,6 @@ void func_005701A8()
 }
 
 /* Synthesized from m2c (0x00570068) */
-
-
 s32 func_00570068(void)
 {
     return 0x14;

@@ -64,3 +64,32 @@ s32 func_004C6190(UnkObj4C6190 *arg0)
     return var_v0;
 }
 
+/* Synthesized from m2c (0x004C6460) */
+typedef struct UnkObj4C6460
+{
+    s16 mField00; /* 0x00 */
+    s16 mField02; /* 0x02 */
+    s16 mField04; /* 0x04 */
+} UnkObj4C6460;
+
+void func_004C6460(UnkObj4C6460 *arg0)
+{
+    arg0->mField00 = -0x7FF8;
+    arg0->mField02 = -0x7FF8;
+    arg0->mField04 = -0x7FF8;
+}
+
+/* Synthesized from m2c (0x004C5F40) */
+s32 func_004C5F40(s32 arg0)
+{
+    s32 temp_a0;
+    s32 var_v0;
+
+    temp_a0 = arg0 & 0x09000000;
+    var_v0 = 5;
+    if (temp_a0 != 0x09000000)
+    {
+        var_v0 = (!(temp_a0 == 0)) ? 4 : 1;
+    }
+    return var_v0;
+}

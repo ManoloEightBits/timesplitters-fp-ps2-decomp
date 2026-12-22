@@ -174,8 +174,6 @@ s32 func_00116A90(UnkObj116A90 *arg0, UnkObj116A90_arg1 *arg1, UnkObj116A90_arg2
 void func_00136118(const char *, s32);
 
 /* Synthesized from m2c (0x00114CA8) */
-
-
 void func_00114CA8(void)
 {
     func_00136118("host0:mcard/tssave.ico", 0);
@@ -195,8 +193,6 @@ void func_00581170();
 void func_005D9A18();
 
 /* Synthesized from m2c (0x00116548) */
-
-
 void func_00116548(void)
 {
     func_005D9A18(&data_0061E910, "/%s%s%s%s", &data_0066EBD0, &data_0066EBD8, &data_0066EBE0, "-TS3-OPT");
@@ -206,4 +202,22 @@ void func_00116548(void)
     func_005D9A18(&data_0061EA10, "/%s%s%s%s", &data_0066EBD0, &data_0066EBD8, &data_0066EBE0, "-TS3-PAT");
     func_005D9A18(&data_0061EB90, "%s%s", &data_0061EA10, &data_0061EA10);
     func_00581170();
+}
+
+s32 func_002743C8(s32, s32, s32);
+
+/* Synthesized from m2c (0x001164E8) */
+typedef struct UnkObj1164E8_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj1164E8_elem;
+
+s32 func_001164E8(s32 *arg0, s32 arg1, s32 arg2)
+{
+    if (*arg0 == arg1)
+    {
+        return func_002743C8((u8 *)arg0 + 4, arg2, ((UnkObj1164E8_elem *)(u8 *)(((u8 *)arg0 + arg2)))->mField04);
+    }
+    return 0;
 }

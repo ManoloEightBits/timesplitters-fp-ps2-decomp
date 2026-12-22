@@ -401,3 +401,20 @@ s32 func_004AA468(s32 arg0, s32 arg1)
     }
     return var_v0;
 }
+
+void func_004A9358();
+void func_004A94A8();
+
+/* Synthesized from m2c (0x004A9B50) */
+void func_004A9B50(s32 arg0)
+{
+    func_004A94A8(arg0, func_004A9358, 4);
+}
+
+void func_004806C8();
+
+/* Synthesized from m2c (0x004A9B80) */
+void func_004A9B80(s32 arg0)
+{
+    func_004A94A8(arg0, func_004806C8, 5);
+}

@@ -17,3 +17,44 @@ void func_003E2310()
 void func_003E2330()
 {
 }
+
+void func_0012D3F0(void *, s32, f32, f32);
+void func_003E24B0();
+s32 func_0012F7E0();
+
+/* Synthesized from m2c (0x003E23F8) */
+typedef struct UnkObj3E23F8
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj3E23F8;
+typedef struct UnkObj3E23F8_temp_t2
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+    char pad28[0xC50];
+    s32 mFieldC78; /* 0xC78 */
+} UnkObj3E23F8_temp_t2;
+
+void func_003E23F8(UnkObj3E23F8 *arg0)
+{
+    s32 temp_t3;
+    void *temp_t2;
+
+    temp_t2 = arg0->mField7C;
+    if (!(((UnkObj3E23F8_temp_t2 *)temp_t2)->mFieldC78 & 1))
+    {
+        temp_t3 = ((UnkObj3E23F8_temp_t2 *)temp_t2)->mField24;
+        if (temp_t3 & 4)
+        {
+            if (func_0012F7E0(arg0, 0x112) == 0)
+            {
+                func_0012D3F0(arg0, 0x112, 0.333f, 1.0f);
+            }
+        }
+        else if (temp_t3 & 1)
+        {
+            func_003E24B0();
+        }
+    }
+}

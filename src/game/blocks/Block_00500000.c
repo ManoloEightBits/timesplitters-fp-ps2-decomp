@@ -318,3 +318,25 @@ u8 func_00502998(s32 arg0)
 {
     return ((UnkObj502998_elem *)(u8 *)(((arg0 * 0x2C) + &data_006E6510)))->mField04;
 }
+
+void func_00502A38();
+
+/* Synthesized from m2c (0x00502BD0) */
+void func_00502BD0(s32 arg0, s32 arg1, s32 arg2)
+{
+    func_00502A38(arg0, arg1, arg2, 0);
+}
+
+/* Synthesized from m2c (0x00501968) */
+void func_00501968(s32 arg0)
+{
+    *(s32 *)((arg0 * 4) + (u8 *)&data_008364A0) = 0;
+}
+
+void func_00104B28(s32);
+
+/* Synthesized from m2c (0x005028E8) */
+void func_005028E8(s32 arg0)
+{
+    func_00104B28(*(s32 *)((arg0 * 0x2C) + (u8 *)&data_006E6510));
+}

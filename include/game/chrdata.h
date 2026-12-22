@@ -3,27 +3,52 @@
 
 #include "common/types.h"
 
-/* Character runtime state (TS2 OPM53 SCUS-97176 symtab chrdata_s).
-   Field offsets below are verified directly against SLUS_211.48 (func_0025F3B8,
-   func_002E8378, func_003889E8). */
+struct prop_s;
+
+/* Character runtime state (TS2 OPM53 SCUS-97176 symtab and STABS chrdata_s). The evidence for each name is in
+   docs/BINARY.md ("chrdata_s"); offsets come from the code that reads them. A prop keeps it at +0x7C only when it is a
+   character: other types of prop have their own data there. */
 typedef struct chrdata_s
 {
-    u8 pad00[0x08];
+    struct prop_s *mField00;    /* 0x0000: a prop (func_0034D910) */
+    u8 pad04[0x04];
     s32 id;                     /* 0x0008 */
-    u8 pad0C[0x6C];
+    u8 pad0C[0x14];
+    s32 curstate;               /* 0x0020 */
+    u8 pad24[0x04];
+    s32 mField28;               /* 0x0028: flags */
+    s32 mField2C;               /* 0x002C: flags */
+    u8 pad30[0x18];
+    s16 chrtype;                /* 0x0048 */
+    s16 chrtypeoriginal;        /* 0x004A */
+    u8 pad4C[0x2C];
     f32 armour;                 /* 0x0078 */
     f32 maxArmour;              /* 0x007C */
-    u8 pad80[0x14];
-    s32 mField94;               /* 0x0094: index in data_006834A8 (func_002F15D8) */
+    u8 pad80[0x04];
+    s32 team;                   /* 0x0084 */
+    u8 pad88[0x0C];
+    s32 mField94;               /* 0x0094: index in data_006834A8 and gunsheld (func_002F15D8) */
     u8 pad98[0x04];
     s32 mField9C;               /* 0x009C: another (func_002E7A88) */
     s32 mFieldA0;               /* 0x00A0: another (func_002F1498) */
     u8 padA4[0x16C];
     s32 mField210;              /* 0x0210: a weapon type (func_002E9FD0) */
-    u8 pad214[0x416];
+    u8 pad214[0x344];
+    u8 gunsheld[0x46];          /* 0x0558: indexed as data_006834A8 */
+    u8 pad59E[0x8C];
     u16 ammo[1];                /* 0x062A: indexed by ammo type */
     u8 pad62C[0x58];
     s32 mField684;              /* 0x0684 */
+    u8 pad688[0x08];
+    s32 mField690;              /* 0x0690: compared with mField684, often copied from the player's */
+    u8 pad694[0x348];
+    s32 mField9DC;              /* 0x09DC: the state to change to, -1 for none */
+    s32 laststate;              /* 0x09E0 */
+    s32 mField9E4;              /* 0x09E4: 0 on each change of state; other states use it as an f32 */
+    u8 pad9E8[0xB0];
+    f32 mFieldA98;              /* 0x0A98: grows with time while mField2C has 0x80 (func_003C6970) */
+    u8 padA9C[0x1DC];
+    s32 mFieldC78;              /* 0x0C78: flags */
 } chrdata_s;
 
 STATIC_ASSERT(sizeof(u16) == 2, chrdata_u16_size);
@@ -34,5 +59,12 @@ STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mField94)) == 0x94, chrdata_94_off);
 STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mField210)) == 0x210, chrdata_210_off);
 STATIC_ASSERT(((u32)&(((chrdata_s *)0)->ammo)) == 0x62A, chrdata_ammo_off);
 STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mField684)) == 0x684, chrdata_684_off);
+STATIC_ASSERT(((u32)&(((chrdata_s *)0)->curstate)) == 0x20, chrdata_curstate_off);
+STATIC_ASSERT(((u32)&(((chrdata_s *)0)->chrtype)) == 0x48, chrdata_chrtype_off);
+STATIC_ASSERT(((u32)&(((chrdata_s *)0)->team)) == 0x84, chrdata_team_off);
+STATIC_ASSERT(((u32)&(((chrdata_s *)0)->gunsheld)) == 0x558, chrdata_gunsheld_off);
+STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mField690)) == 0x690, chrdata_690_off);
+STATIC_ASSERT(((u32)&(((chrdata_s *)0)->laststate)) == 0x9E0, chrdata_laststate_off);
+STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mFieldC78)) == 0xC78, chrdata_C78_off);
 
 #endif /* TSFP_GAME_CHRDATA_H */

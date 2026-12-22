@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x001BC000..0x001BFFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -129,9 +130,39 @@ void func_001BF608(void)
 }
 
 /* Synthesized from m2c (0x001BECD8) */
-
-
 void func_001BECD8(void)
 {
 
+}
+
+void func_001BE2B0();
+
+/* Synthesized from m2c (0x001BE280) */
+void func_001BE280(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+{
+    func_001BE2B0(arg0, arg1, arg2, arg3, arg4, arg5, 0, 0);
+}
+
+void func_001414E8();
+void func_001BF7C0();
+void func_001C7C68(s32);
+
+/* Synthesized from m2c (0x001BF838) */
+typedef struct UnkObj1BF838
+{
+    char pad00[0x21C];
+    s32 mField21C; /* 0x21C */
+    char pad220[0xDB0];
+    s32 mFieldFD0; /* 0xFD0 */
+    s32 mFieldFD4; /* 0xFD4 */
+} UnkObj1BF838;
+
+void func_001BF838(UnkObj1BF838 *arg0, s32 arg1, s32 arg2)
+{
+    func_001BF7C0(arg0, 0x1B);
+    func_001414E8();
+    func_001C7C68(players);
+    arg0->mFieldFD0 = arg1;
+    arg0->mFieldFD4 = 0;
+    arg0->mField21C = (s32) ((arg0->mField21C & 0xFE4FFFFF) | arg2);
 }

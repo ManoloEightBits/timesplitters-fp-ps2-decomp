@@ -94,8 +94,6 @@ void func_002AB148();
 void func_0018B668(s32, s32, void *);
 
 /* Synthesized from m2c (0x002AAA40) */
-
-
 void func_002AAA40(void)
 {
     func_0018B668(0x400000, 2, func_002A1938);

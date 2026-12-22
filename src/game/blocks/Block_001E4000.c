@@ -38,13 +38,10 @@ void func_001E6758(UnkObj1E6758 *arg0, f32 fparg0)
 }
 
 /* Synthesized from m2c (0x001E6E48) */
-
-
 void func_001E6E48(void)
 {
 
 }
-
 
 s32 func_002057E0(s32, s32, void *, void *, s32, f32);
 
@@ -66,8 +63,6 @@ extern f32 data_0061E60C;
 void func_001141B0(s32, s32, f32, f32);
 
 /* Synthesized from m2c (0x001E7BC8) */
-
-
 void func_001E7BC8(s32 arg0)
 {
     func_001141B0(0xDAF, arg0, 4e+01f, data_0061E60C);

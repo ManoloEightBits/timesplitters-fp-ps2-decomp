@@ -134,9 +134,25 @@ void func_003191F0(UnkObj3191F0 *arg0)
 }
 
 /* Synthesized from m2c (0x00318480) */
-
-
 void func_00318480(void)
 {
 
+}
+
+extern s32 data_008275F8;
+
+/* Synthesized from m2c (0x003180F8) */
+void func_003180F8(void)
+{
+    s32 *var_t3;
+    s32 var_t2;
+
+    var_t2 = 0xB;
+    var_t3 = &data_008275F8;
+    do
+    {
+        *var_t3 = 0;
+        var_t2 -= 1;
+        var_t3 = (s32 *)((u8 *)var_t3 + 4);
+    } while (var_t2 >= 0);
 }

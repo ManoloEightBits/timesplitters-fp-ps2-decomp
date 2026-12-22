@@ -21,14 +21,19 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    that do not match as m2c wrote them (`--status regs`, `--status diff`), over those that need no struct, and over
    1,121 functions the sweep had merged with the one before (a function can end in a branch back to its epilogue or in
    a tail call; `inspect_tu.parse_func_boundaries` now finds the next one when it opens a stack frame).
-   `check_all.py` 4,509 match, SHA identical. Next:
+   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 4,889 match,
+   SHA identical. Next:
+   - More causes from `near --status regs` and `near --status diff`: registers swapped in `lui`/`lw` pairs of the SDK
+     (`005B8D80`), empty functions with a bigger frame (`0022F950`), saved registers restored in another order (`00594F48`).
    - What the converter still skips: `scan --status diff` lists the reasons (tables in `.rodata`, struct bases that are
      expressions, calls to named library functions).
-   - The local-pointer rewrite inside conditions; by hand, with types: `func_002EF3E8` (11 of 34 words differ),
-     `func_00148FA8` (27 of 44), `func_002EA060`, `func_002E7A88`, `func_002E7640`.
-   - 34 matching functions of `Block_005F8050.c` to `Block_0060C000.c` have a linkonce name but are still
-     `func_<addr>` in C: `HeapArray<T>` methods, `*ServiceImpl` destructors and a few more. `migrate_fesl.py
-     --verbose` lists the ones it tries; templates and destructors need classes written by hand.
+   - By hand, with types: `func_002EF3E8` (11 of 34 words differ), `func_00148FA8` (27 of 44), `func_002EA060`,
+     `func_002E7A88`, `func_002E7640`.
+   - `MessengerRosterResult`'s constructor is still `func_005F9890` (C1) and `func_005FC348` (C2) in C, with its real name
+     known. C1 was compiled with the game's flags and C2 with the library's, so no single file gives both, and the rule
+     for spare copies does not apply (both have an address). It needs the inline constructor and the code that uses it.
+   - `chrdata_s` (`docs/BINARY.md`): not named yet are the timers at +0xB38/+0xB3C, the pointer at +0xBF8 (its fields do not
+     fit TS2's `setupNPC_s`) and the weapons embedded before +0x210.
    - Function starts: 37 old ones (from the split or an early `jr $ra`) have a branch that crosses them, such as
      `0x0015BB08`; and a function without a frame after a backward branch is not found (after `func_0055FC98` and
      `func_00561DA0`).
@@ -171,6 +176,8 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
 
 Decided (every decision of the owner goes here, or in the doc it concerns with a line here, the day it is taken):
 
+- **Constructor and destructor copies the game lacks (2026-12-22):** ignored when another copy of the same one matches in
+  the same file. The rule, the risks accepted and how to undo it are in `docs/STANDARDS.md`.
 - **Compiler and flags (2026-12-21, provisional):** `docs/MATCHING.md`.
 - **Platform and version (2026-12-21):** PS2 NTSC-U `SLUS_211.48` v1.00 (README, "Why this version").
 - **Language (2026-12-21):** code, commits and docs in English.

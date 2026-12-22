@@ -56,8 +56,6 @@ void func_005AF090(UnkObj5AF090 *arg0, s32 arg1)
 s8 *func_005D9EE4(s32, s8);
 
 /* Synthesized from m2c (0x005AF5F0) */
-
-
 s32 func_005AF5F0(s8 arg0, s32 *arg1)
 {
     s32 temp_s1;
@@ -75,4 +73,54 @@ s32 func_005AF5F0(s8 arg0, s32 *arg1)
         *arg1 = temp_v0 + 1;
     }
     return temp_s1;
+}
+
+/* Synthesized from m2c (0x005AEE30) */
+typedef struct UnkObj5AEE30
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    char pad18[0x40];
+    s32 mField58; /* 0x58 */
+    char pad5C[0x4];
+    s64 mField60; /* 0x60 */
+    char pad68[0x8];
+    s32 mField70; /* 0x70 */
+    char pad74[0x100];
+    s8 mField174; /* 0x174 */
+    char pad175[0x3];
+    s32 mField178; /* 0x178 */
+    s32 mField17C; /* 0x17C */
+    s8 mField180; /* 0x180 */
+} UnkObj5AEE30;
+
+void func_005AEE30(UnkObj5AEE30 *arg0)
+{
+    s32 *var_t3;
+    s32 var_t2;
+
+    arg0->mField08 = 0;
+    var_t2 = 0xF;
+    arg0->mField04 = 0;
+    var_t3 = ((u8 *)arg0) + 0x18;
+    arg0->mField0C = 0;
+    arg0->mField10 = 0;
+    arg0->mField14 = 0;
+    arg0->mField58 = 0;
+    arg0->mField60 = 0;
+    arg0->mField70 = 0;
+    arg0->mField174 = 0;
+    arg0->mField178 = 0;
+    arg0->mField17C = 0;
+    do
+    {
+        *var_t3 = 0;
+        var_t2 -= 1;
+        var_t3 = (s32 *)((u8 *)var_t3 + 4);
+    } while (var_t2 >= 0);
+    arg0->mField180 = 0;
 }

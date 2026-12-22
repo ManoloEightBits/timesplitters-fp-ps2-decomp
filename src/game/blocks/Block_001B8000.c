@@ -42,10 +42,28 @@ void func_001BBE30();
 void func_0018B668(s32, s32, void *);
 
 /* Synthesized from m2c (0x001BB5C8) */
-
-
 void func_001BB5C8(void)
 {
     func_0018B668(0x800, 1, func_001BBB00);
     func_0018B668(0x800, 4, func_001BBE30);
+}
+
+extern s32 data_007FA8C8;
+extern s32 data_007FA918;
+
+/* Synthesized from m2c (0x001BAF10) */
+void func_001BAF10(void)
+{
+    s32 *var_t2;
+    s32 var_t3;
+
+    data_007FA918 = 0;
+    var_t2 = &data_007FA8C8;
+    var_t3 = 9;
+    do
+    {
+        *var_t2 = 0;
+        var_t3 -= 1;
+        var_t2 = (s32 *)((u8 *)var_t2 + 4);
+    } while (var_t3 >= 0);
 }

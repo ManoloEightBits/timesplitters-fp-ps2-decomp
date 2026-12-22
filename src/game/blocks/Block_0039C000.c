@@ -137,3 +137,27 @@ void func_0039E2C0(UnkObj39E2C0 *arg0)
     ((UnkObj39E2C0_temp_a1 *)temp_a1)->mField04 = 0;
     func_0027C210(&data_006AAA78, temp_a1);
 }
+
+u32 func_00277E40();
+
+/* Synthesized from m2c (0x0039C770) */
+typedef struct UnkObj39C770
+{
+    u32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj39C770;
+
+void func_0039C770(UnkObj39C770 *arg0)
+{
+    s32 temp_t3;
+    u32 temp_hi;
+
+    temp_hi = func_00277E40() % 10U;
+    arg0->mField04 = 0;
+    temp_t3 = temp_hi * 0x24;
+    arg0->mField00 = temp_hi;
+    arg0->mField0C = temp_t3;
+    arg0->mField08 = temp_t3;
+}

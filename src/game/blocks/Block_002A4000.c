@@ -162,8 +162,6 @@ s32 func_002A7560(UnkObj2A7560 *arg0)
 }
 
 /* Synthesized from m2c (0x002A4EE0) */
-
-
 void func_002A4EE0(void)
 {
 

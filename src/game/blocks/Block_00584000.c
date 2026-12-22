@@ -260,3 +260,88 @@ s32 func_00584180(UnkObj584180 *arg0)
     return ((UnkObj584180_elem *)(u8 *)(arg0->mField40))->mFieldE4;
 }
 
+/* Synthesized from m2c (0x005842A8) */
+typedef struct UnkObj5842A8
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj5842A8;
+
+void func_005842A8(UnkObj5842A8 *arg0, s32 arg1, s32 arg2)
+{
+    arg0->mField04 = arg2;
+    arg0->mField00 = arg1;
+    arg0->mField08 = arg1;
+    arg0->mField0C = arg1;
+}
+
+/* Synthesized from m2c (0x00584130) */
+typedef struct UnkObj584130
+{
+    char pad00[0x40];
+    void *mField40; /* 0x40 */
+} UnkObj584130;
+typedef struct UnkObj584130_temp_v1
+{
+    char pad00[0x8C];
+    s32 mField8C; /* 0x8C */
+    s64 mField90; /* 0x90 */
+} UnkObj584130_temp_v1;
+
+s32 func_00584130(UnkObj584130 *arg0, s64 arg1)
+{
+    void *temp_v1;
+
+    temp_v1 = arg0->mField40;
+    ((UnkObj584130_temp_v1 *)temp_v1)->mField8C = 1;
+    ((UnkObj584130_temp_v1 *)temp_v1)->mField90 = arg1;
+    return 1;
+}
+
+/* Synthesized from m2c (0x00584148) */
+typedef struct UnkObj584148
+{
+    char pad00[0x40];
+    void *mField40; /* 0x40 */
+} UnkObj584148;
+typedef struct UnkObj584148_temp_v1
+{
+    char pad00[0x8C];
+    s32 mField8C; /* 0x8C */
+    s64 mField90; /* 0x90 */
+} UnkObj584148_temp_v1;
+
+s32 func_00584148(UnkObj584148 *arg0)
+{
+    void *temp_v1;
+
+    temp_v1 = arg0->mField40;
+    ((UnkObj584148_temp_v1 *)temp_v1)->mField8C = 0;
+    ((UnkObj584148_temp_v1 *)temp_v1)->mField90 = 0;
+    return 1;
+}
+
+/* Synthesized from m2c (0x005841C0) */
+typedef struct UnkObj5841C0
+{
+    char pad00[0x40];
+    void *mField40; /* 0x40 */
+} UnkObj5841C0;
+typedef struct UnkObj5841C0_temp_a2
+{
+    char pad00[0x100];
+    s64 mField100; /* 0x100 */
+    s32 mField108; /* 0x108 */
+} UnkObj5841C0_temp_a2;
+
+s32 func_005841C0(UnkObj5841C0 *arg0, s64 arg1)
+{
+    void *temp_a2;
+
+    temp_a2 = arg0->mField40;
+    ((UnkObj5841C0_temp_a2 *)temp_a2)->mField100 = arg1;
+    ((UnkObj5841C0_temp_a2 *)temp_a2)->mField108 = 1;
+    return 1;
+}

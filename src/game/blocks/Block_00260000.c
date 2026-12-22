@@ -28,3 +28,30 @@ void func_00262D18()
     data_006627E8 = 0;
     data_006627EC = 0;
 }
+
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+
+/* Synthesized from m2c (0x00261240) */
+typedef struct UnkObj261240
+{
+    char pad00[0x1708];
+    s32 mField1708; /* 0x1708 */
+    f32 mField170C; /* 0x170C */
+} UnkObj261240;
+
+void func_00261240(UnkObj261240 *arg0)
+{
+    f32 temp_f2;
+
+    if (arg0->mField1708 != 0)
+    {
+        temp_f2 = arg0->mField170C + (data_00669388 * 4.8f * (1.0f / (f32) data_0066EBA8));
+        arg0->mField170C = temp_f2;
+        if (1.0f <= temp_f2)
+        {
+            arg0->mField1708 = 0;
+            arg0->mField170C = 0.0f;
+        }
+    }
+}

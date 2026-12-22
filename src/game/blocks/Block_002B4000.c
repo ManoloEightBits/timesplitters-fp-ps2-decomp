@@ -167,8 +167,6 @@ s32 func_002B5AB8(UnkObj2B5AB8 *arg0)
 void func_002B47F8(s32, s32 *, s32, s32);
 
 /* Synthesized from m2c (0x002B4780) */
-
-
 void func_002B4780(s32 arg0, s32 arg1, s32 arg2)
 {
     s32 *temp_v0;
@@ -179,17 +177,12 @@ void func_002B4780(s32 arg0, s32 arg1, s32 arg2)
 }
 
 /* Synthesized from m2c (0x002B4A50) */
-
-
 s32 func_002B4A50(s32 *arg0)
 {
     return *arg0;
 }
 
-
 /* Synthesized from m2c (0x002B5978) */
-
-
 s32 func_002B5978(s32 arg0)
 {
     s32 var_v0;
@@ -212,7 +205,6 @@ s32 func_002B5978(s32 arg0)
     }
     return var_v0;
 }
-
 
 void func_002B5648(s32, s32, s32);
 
@@ -243,8 +235,6 @@ void func_001CA470(s32 *, s32, s32, f32, f32);
 s32 func_00199580(s32);
 
 /* Synthesized from m2c (0x002B5D40) */
-
-
 void func_002B5D40(s32 *arg0)
 {
     func_001CA470(arg0, func_00199580(*arg0), 1, 3e+02f, 3e+02f);
@@ -253,8 +243,6 @@ void func_002B5D40(s32 *arg0)
 f32 func_002B40B0();
 
 /* Synthesized from m2c (0x002B4128) */
-
-
 f32 func_002B4128(s32 arg0)
 {
     f32 temp_f20;
@@ -265,4 +253,19 @@ f32 func_002B4128(s32 arg0)
     temp_f20_2 = func_002B40B0() * 0.5f;
     temp_f20 = temp_f20_2 + (func_002B40B0(arg0 - 1) * temp_f21);
     return temp_f20 + (func_002B40B0(arg0 + 1) * temp_f21);
+}
+
+/* Synthesized from m2c (0x002B4970) */
+typedef struct UnkObj2B4970
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj2B4970;
+
+void func_002B4970(UnkObj2B4970 *arg0, s32 arg1)
+{
+    arg0->mField08 = arg1;
+    arg0->mField00 = 0;
+    arg0->mField04 = 0;
 }

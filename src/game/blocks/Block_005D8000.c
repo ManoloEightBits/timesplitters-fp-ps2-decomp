@@ -128,3 +128,11 @@ void func_005D9CF8(UnkObj5D9CF8 *arg0)
 {
     func_005DE998(arg0->mField54, arg0->mField0E);
 }
+
+void func_005DBAB8();
+
+/* Synthesized from m2c (0x005DBA98) */
+void func_005DBA98(s32 arg0, s32 arg1)
+{
+    func_005DBAB8(arg0, arg1, data_00707460 + 0x5C);
+}

@@ -28,3 +28,37 @@ void func_001C9B80(UnkObj1C9B80 *arg0)
     arg0->mField28 = (s32) (arg0->mField28 & ~1);
 }
 
+/* Synthesized from m2c (0x001C8908) */
+typedef struct UnkObj1C8908
+{
+    char pad00[0xE18];
+    void *mFieldE18; /* 0xE18 */
+    char padE1C[0xB0];
+    s32 mFieldECC; /* 0xECC */
+} UnkObj1C8908;
+
+void func_001C8908(UnkObj1C8908 *arg0)
+{
+    s32 *var_t3;
+    s32 *var_t3_2;
+    s32 var_t2;
+    s32 var_t2_2;
+
+    var_t3 = arg0->mFieldE18;
+    var_t2 = 0x3D;
+    do
+    {
+        *var_t3 = 0;
+        var_t2 -= 1;
+        var_t3 = (s32 *)((u8 *)var_t3 + 0x10);
+    } while (var_t2 >= 0);
+    var_t3_2 = ((u8 *)arg0) + 0xED4;
+    var_t2_2 = 5;
+    do
+    {
+        *var_t3_2 = 0;
+        var_t2_2 -= 1;
+        var_t3_2 = (s32 *)((u8 *)var_t3_2 + 0xCC);
+    } while (var_t2_2 >= 0);
+    arg0->mFieldECC = 0;
+}

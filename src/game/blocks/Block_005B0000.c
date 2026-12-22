@@ -22,8 +22,6 @@ void func_005B1480(s32, s32);
 s32 func_005AF0B8();
 
 /* Synthesized from m2c (0x005B0BF8) */
-
-
 void func_005B0BF8(s32 arg0, s32 arg1)
 {
     s32 temp_v0;
@@ -33,4 +31,18 @@ void func_005B0BF8(s32 arg0, s32 arg1)
     {
         func_005B1480(temp_v0, arg1);
     }
+}
+
+void func_005B2D48();
+
+/* Synthesized from m2c (0x005B2DD0) */
+void func_005B2DD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    func_005B2D48(arg0, arg1, arg2, arg3, 0x21);
+}
+
+/* Synthesized from m2c (0x005B2DE8) */
+void func_005B2DE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    func_005B2D48(arg0, arg1, arg2, arg3, 0x22);
 }

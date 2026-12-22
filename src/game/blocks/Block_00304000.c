@@ -272,8 +272,6 @@ void func_00306998(s32 arg0)
 extern s32 data_006F6640;
 
 /* Synthesized from m2c (0x00304FF8) */
-
-
 void func_00304FF8(void)
 {
     func_004F65F8("front/data/frontNetwork.c", 0x590, 1);
@@ -297,30 +295,22 @@ s32 func_00306248(s32 arg0)
 extern char data_006834C4;
 
 /* Synthesized from m2c (0x003065B8) */
-
-
 void func_003065B8(s32 arg0)
 {
     func_00306998((arg0 * 0x3C) + &data_006834C4);
 }
 
-
 extern char data_00628650;
 
 /* Synthesized from m2c (0x00306D68) */
-
-
 void func_00306D68(s32 arg0)
 {
     func_00306998((arg0 * 0x14) + &data_00628650);
 }
 
-
 extern char data_006875F0;
 
 /* Synthesized from m2c (0x00306DE0) */
-
-
 void func_00306DE0(s32 arg0)
 {
     func_00306998((arg0 * 0x14) + &data_006875F0);
@@ -350,4 +340,43 @@ void func_003044C0(s32 arg0)
         }
         func_00159008(data_006B3CD4, &data_006B3D18);
     }
+}
+
+extern s32 data_008273A0;
+void func_0014E8F0(void *, s32, s32, f32, s32, s32);
+void func_00104BA0(void *, s32, const char *, s32);
+s32 func_003056F8();
+
+/* Synthesized from m2c (0x00305778) */
+void func_00305778(void)
+{
+    s32 temp_s1;
+
+    temp_s1 = func_00104B28(0x1A8B);
+    func_00104BA0(&data_008273A0, temp_s1, "s", func_003056F8());
+    func_0014E8F0(&data_008273A0, -1, 0x30E04, 0.0f, 0, 0);
+}
+
+s32 func_00274D68(const char *, s32, s32);
+
+/* Synthesized from m2c (0x00305878) */
+void func_00305878(void)
+{
+    s32 temp_s0;
+    s32 temp_s1;
+
+    temp_s1 = func_00104B28(0xE11);
+    temp_s0 = func_00104B28(0xE0A);
+    func_00104BA0(&data_008273A0, temp_s1, "s", func_00274D68("%s %s", temp_s0, func_003056F8()));
+    func_0014E8F0(&data_008273A0, -1, 0x30E04, 0, 0, 0);
+}
+
+/* Synthesized from m2c (0x003057F8) */
+void func_003057F8(void)
+{
+    s32 temp_s1;
+
+    temp_s1 = func_00104B28(0x125);
+    func_00104BA0(&data_008273A0, temp_s1, "s", func_003056F8());
+    func_0014E8F0(&data_008273A0, -1, 0x30E04, 0, 0, 0);
 }

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x0028C000..0x0028FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -268,8 +269,6 @@ extern s32 data_0066C8F8;
 extern s32 data_00653B00;
 
 /* Synthesized from m2c (0x0028CD18) */
-
-
 s32 *func_0028CD18(void)
 {
     s32 *temp_v0;
@@ -277,7 +276,6 @@ s32 *func_0028CD18(void)
     temp_v0 = data_00653B00 + (data_0066C8F8 * 0xEB0);
     return (*temp_v0 == 0) ? NULL : temp_v0;
 }
-
 
 /* Synthesized from m2c (0x0028EDC8) */
 typedef struct UnkObj28EDC8_elem
@@ -289,4 +287,127 @@ typedef struct UnkObj28EDC8_elem
 s32 func_0028EDC8(s32 arg0)
 {
     return ((UnkObj28EDC8_elem *)(u8 *)((data_00814580 + ((arg0 & 0xFFFF) << 9))))->mField1D0 > 0;
+}
+
+extern s32 data_0066B924;
+extern void * data_0066BF80;
+extern s32 data_00687674;
+s8 *func_00286A38(s32, s32);
+
+/* Synthesized from m2c (0x0028C4C0) */
+typedef struct UnkObj28C4C0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj28C4C0;
+typedef struct UnkObj28C4C0_temp_s0
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x3C];
+    s16 mField48; /* 0x48 */
+} UnkObj28C4C0_temp_s0;
+typedef struct UnkObj28C4C0_temp_s3
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x3C];
+    s16 mField48; /* 0x48 */
+} UnkObj28C4C0_temp_s3;
+typedef struct UnkObj28C4C0_temp_t2_2
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj28C4C0_temp_t2_2;
+typedef struct UnkObj28C4C0_temp_t3_2
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj28C4C0_temp_t3_2;
+
+void *func_0028C4C0(UnkObj28C4C0 *arg0)
+{
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 var_f20;
+    s32 temp_t2;
+    s32 temp_t3;
+    s32 var_s2;
+    void **var_s1;
+    void *temp_s0;
+    void *temp_s3;
+    void *temp_t2_2;
+    void *temp_t3_2;
+    void *var_s5;
+    void *var_v0;
+
+    temp_s3 = arg0->mField7C;
+    if (func_0028C498() != 0)
+    {
+        var_v0 = players->prop;
+    }
+    else
+    {
+        var_s2 = 0;
+        var_f20 = 3.4028235e+38f;
+        var_s5 = players->prop;
+        if (data_0066B924 > 0)
+        {
+            var_s1 = &data_0066BF80;
+            do
+            {
+                temp_s0 = *var_s1;
+                temp_t2 = ((UnkObj28C4C0_temp_s3 *)temp_s3)->mField08;
+                temp_t3 = ((UnkObj28C4C0_temp_s0 *)temp_s0)->mField08;
+                var_s1 = (void **)((u8 *)var_s1 + 4);
+                if ((temp_t3 != temp_t2) && (*func_00286A38(temp_t2, temp_t3) != 0))
+                {
+                    if ((((UnkObj28C4C0_temp_s3 *)temp_s3)->mField48 != 0x4D) && (((UnkObj28C4C0_temp_s0 *)temp_s0)->mField48 != 0x4D))
+                    {
+                        if (temp_s0 != ((void *)0))
+                        {
+                            if (((UnkObj28C4C0_temp_s0 *)temp_s0)->mField08 < data_00687674)
+                            {
+                                goto block_11;
+                            }
+                        }
+                    }
+                    else
+                    {
+block_11:
+                        temp_t2_2 = ((UnkObj28C4C0_temp_s0 *)temp_s0)->mField00;
+                        temp_t3_2 = ((UnkObj28C4C0_temp_s3 *)temp_s3)->mField00;
+                        temp_f2 = ((UnkObj28C4C0_temp_t2_2 *)temp_t2_2)->mField64 - ((UnkObj28C4C0_temp_t3_2 *)temp_t3_2)->mField64;
+                        temp_f1 = ((UnkObj28C4C0_temp_t2_2 *)temp_t2_2)->mField68 - ((UnkObj28C4C0_temp_t3_2 *)temp_t3_2)->mField68;
+                        temp_f0 = ((UnkObj28C4C0_temp_t2_2 *)temp_t2_2)->mField6C - ((UnkObj28C4C0_temp_t3_2 *)temp_t3_2)->mField6C;
+                        temp_f0_2 = (temp_f2 * temp_f2) + (temp_f1 * temp_f1) + (temp_f0 * temp_f0);
+                        if (temp_f0_2 < var_f20)
+                        {
+                            var_f20 = temp_f0_2;
+                            var_s5 = temp_t2_2;
+                        }
+                    }
+                }
+                var_s2 += 1;
+            } while (var_s2 < data_0066B924);
+        }
+        var_v0 = var_s5;
+    }
+    return var_v0;
+}
+
+extern s32 data_00687670;
+
+/* Synthesized from m2c (0x0028C7E0) */
+s32 func_0028C7E0(void)
+{
+    return (!(data_00687670 != 4)) ? 7 : 8;
 }

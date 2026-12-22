@@ -134,3 +134,37 @@ void func_003B02D8(UnkObj3B02D8 *arg0)
         arg0->mField28 = (s32) (arg0->mField28 | 0x10);
     }
 }
+
+/* Synthesized from m2c (0x003B1738) */
+typedef struct UnkObj3B1738
+{
+    char pad00[0x3C];
+    s32 mField3C; /* 0x3C */
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+    s32 mField48; /* 0x48 */
+    s32 mField4C; /* 0x4C */
+    s32 mField50; /* 0x50 */
+    s32 mField54; /* 0x54 */
+    s32 mField58; /* 0x58 */
+} UnkObj3B1738;
+
+void func_003B1738(UnkObj3B1738 *arg0)
+{
+    s32 temp_t0;
+    s32 temp_t1;
+    s32 temp_t2;
+
+    temp_t1 = arg0->mField44;
+    temp_t0 = arg0->mField3C;
+    temp_t2 = arg0->mField48;
+    arg0->mField50 = (s32) arg0->mField40;
+    arg0->mField4C = temp_t0;
+    arg0->mField54 = temp_t1;
+    arg0->mField58 = temp_t2;
+    if (((temp_t2 == 3) && (temp_t1 == 2)) || ((temp_t2 == 1) && (temp_t1 == 4)))
+    {
+        arg0->mField54 = temp_t0;
+        arg0->mField4C = temp_t1;
+    }
+}

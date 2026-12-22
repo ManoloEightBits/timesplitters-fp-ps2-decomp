@@ -88,8 +88,6 @@ void func_002B3FF0()
 }
 
 /* Synthesized from m2c (0x002B3C30) */
-
-
 void func_002B3C30(void)
 {
 
@@ -139,8 +137,6 @@ void func_002B0F70(s32 arg0)
 void func_002B0850(f32);
 
 /* Synthesized from m2c (0x002B0820) */
-
-
 void func_002B0820(void)
 {
     func_002B0850(1.5f);

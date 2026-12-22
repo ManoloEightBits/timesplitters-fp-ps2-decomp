@@ -112,7 +112,6 @@ extern char data_008287A0;
 extern char data_008289A0;
 
 /* Synthesized from m2c (0x00381AC0) */
-
 void func_00381AC0(s8 **arg0, s8 **arg1, s32 arg2)
 {
     s32 temp_t0;
@@ -127,7 +126,7 @@ void func_00381AC0(s8 **arg0, s8 **arg1, s32 arg2)
     {
         *arg0 = temp_t3;
     }
-    temp_t1 = (currentplayer->mField04 * 0x1FE) + temp_t0 + &data_008289A0;
+    temp_t1 = (currentplayer->localnum * 0x1FE) + temp_t0 + &data_008289A0;
     if (*temp_t1 != 0)
     {
         *arg1 = temp_t1;
@@ -163,12 +162,62 @@ u32 func_00383C18(UnkObj383C18 *arg0, u32 arg1)
 }
 
 /* Synthesized from m2c (0x003826D0) */
-
-
 s32 func_003826D0(s32 arg0)
 {
     f32 temp_f2;
 
     temp_f2 = (f32) data_0066EBA8;
     return (s32) (((f32) (s32) (((f32) arg0 * 1e+01f) / temp_f2) * temp_f2) / 1e+01f);
+}
+
+extern s32 data_00628E50;
+void func_00161168(s32);
+void func_00381380();
+
+/* Synthesized from m2c (0x003814E0) */
+typedef struct UnkObj3814E0_elem
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+    char pad54[0x14];
+    s32 mField68; /* 0x68 */
+} UnkObj3814E0_elem;
+
+void func_003814E0(void)
+{
+    s32 temp_s2;
+    s32 temp_s3;
+    s32 var_s0;
+
+    var_s0 = 0;
+    temp_s2 = ((UnkObj3814E0_elem *)(u8 *)(&data_00628E50))->mField50;
+    temp_s3 = ((UnkObj3814E0_elem *)(u8 *)(&data_00628E50))->mField68;
+    ((UnkObj3814E0_elem *)(u8 *)(&data_00628E50))->mField50 = (s32) (temp_s2 | 0x40);
+    do
+    {
+        ((UnkObj3814E0_elem *)(u8 *)(&data_00628E50))->mField68 = var_s0;
+        var_s0 += 1;
+        func_00381380();
+    } while (var_s0 < 0x15);
+    ((UnkObj3814E0_elem *)(u8 *)(&data_00628E50))->mField50 = temp_s2;
+    ((UnkObj3814E0_elem *)(u8 *)(&data_00628E50))->mField68 = temp_s3;
+    func_00161168(0x400000);
+}
+
+extern s32 data_00628EA0;
+extern s32 data_00628F8C;
+extern char data_00662908;
+extern s32 data_00669380;
+extern char data_008292A8;
+
+/* Synthesized from m2c (0x00382240) */
+void func_00382240(void)
+{
+    s32 *temp_t1;
+
+    if ((data_00628F8C != 5) && (*(s32 *)((players->localnum * 0x177C) + (u8 *)&data_00662908) != 0xB) && !(data_00628EA0 & 0x40000000))
+    {
+        temp_t1 = (currentplayer->localnum * 4) + &data_008292A8;
+        *temp_t1 += data_00669380;
+    }
 }

@@ -336,8 +336,6 @@ void *func_0057D258(UnkObj57D258 *arg0)
 void func_00572990(s32, s32 *);
 
 /* Synthesized from m2c (0x0057E6D8) */
-
-
 void func_0057E6D8(s32 arg0, s32 arg1, s32 arg2)
 {
     s32 sp[7];
@@ -351,11 +349,90 @@ void func_0057E6D8(s32 arg0, s32 arg1, s32 arg2)
 void func_00572980(s32, s32);
 
 /* Synthesized from m2c (0x0057CAC0) */
-
-
 void func_0057CAC0(s32 arg0, s32 arg1)
 {
     func_0057C8C0("", arg0, arg1);
     func_0057C9D8();
     func_00572980(arg0, data_00700CD0 + 4);
+}
+
+/* Synthesized from m2c (0x0057C4C8) */
+s32 func_0057C4C8(s32 *arg0, s32 *arg1, u32 arg2)
+{
+    s32 *var_a0;
+    s32 *var_a1;
+    s32 temp_v1;
+    u32 temp_a2;
+    u32 var_a3;
+
+    var_a0 = arg0;
+    var_a1 = arg1;
+    temp_a2 = arg2 >> 2;
+    var_a3 = 0;
+    if (temp_a2 != 0)
+    {
+        do
+        {
+            temp_v1 = *var_a1;
+            var_a3 += 1;
+            var_a1 = (s32 *)((u8 *)var_a1 + 4);
+            *var_a0 = temp_v1;
+            var_a0 = (s32 *)((u8 *)var_a0 + 4);
+        } while (var_a3 < temp_a2);
+    }
+    return 0;
+}
+
+/* Synthesized from m2c (0x0057C710) */
+s32 func_0057C710(s32 *arg0, s32 *arg1, u32 arg2)
+{
+    s32 *var_a0;
+    s32 *var_a1;
+    s32 temp_v1;
+    u32 temp_a2;
+    u32 var_a3;
+
+    var_a0 = arg0;
+    var_a1 = arg1;
+    temp_a2 = arg2 >> 2;
+    var_a3 = 0;
+    if (temp_a2 != 0)
+    {
+        do
+        {
+            temp_v1 = *var_a1;
+            var_a3 += 1;
+            var_a1 = (s32 *)((u8 *)var_a1 + 4);
+            *var_a0 = temp_v1;
+            var_a0 = (s32 *)((u8 *)var_a0 + 4);
+        } while (var_a3 < temp_a2);
+    }
+    return 0;
+}
+
+/* Synthesized from m2c (0x0057CB30) */
+s32 func_0057CB30(s32 *arg0, s32 *arg1, u32 arg2)
+{
+    s32 *var_a0;
+    s32 *var_a1;
+    s32 temp_v1;
+    u32 temp_a2;
+    u32 var_a3;
+
+    var_a0 = arg0;
+    var_a1 = arg1;
+    temp_a2 = arg2 >> 2;
+    var_a3 = 0;
+    if (temp_a2 != 0)
+    {
+        do
+        {
+            temp_v1 = *var_a1;
+            var_a3 += 1;
+            var_a1 = (s32 *)((u8 *)var_a1 + 4);
+            *var_a0 = temp_v1;
+            var_a0 = (s32 *)((u8 *)var_a0 + 4);
+        } while (var_a3 < temp_a2);
+    }
+    return 0;
 }

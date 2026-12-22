@@ -34,8 +34,6 @@ s32 func_0038C480(s32 arg0, s32 arg1)
 }
 
 /* Synthesized from m2c (0x0038C3C8) */
-
-
 s32 func_0038C3C8(s32 arg0, s32 arg1)
 {
     f32 var_f20;
