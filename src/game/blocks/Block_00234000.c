@@ -268,3 +268,25 @@ f32 func_00236118(UnkObj236118 *arg0)
     return var_f2;
 }
 
+extern s32 data_00669380;
+
+/* Synthesized from m2c (0x00237F48) */
+typedef struct UnkObj237F48
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x54];
+    f32 mField5C; /* 0x5C */
+} UnkObj237F48;
+
+void func_00237F48(UnkObj237F48 *arg0)
+{
+    f32 temp_f2;
+
+    temp_f2 = arg0->mField5C + ((f32) data_00669380 * (1.0f / (f32) data_0066EBA8) * 0.5f);
+    arg0->mField5C = temp_f2;
+    if (1.0f <= temp_f2)
+    {
+        arg0->mField04 = (s32) (arg0->mField04 & ~1);
+    }
+}

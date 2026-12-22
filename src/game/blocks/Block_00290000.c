@@ -48,3 +48,24 @@ void func_00291090()
     data_0066D5C0 = 0x1F4;
     data_0081456C = data_00814568;
 }
+
+extern s32 data_00814580;
+
+/* Synthesized from m2c (0x00291DB8) */
+typedef struct UnkObj291DB8_elem
+{
+    char pad00[0x1C9];
+    u8 mField1C9; /* 0x1C9 */
+} UnkObj291DB8_elem;
+
+s32 func_00291DB8(s32 arg0, s32 arg1)
+{
+    s32 var_v0;
+
+    var_v0 = 1;
+    if ((arg1 != 0) && (arg0 != 0))
+    {
+        var_v0 = arg0 & ((UnkObj291DB8_elem *)(u8 *)((data_00814580 + ((arg1 & 0xFFFF) << 9))))->mField1C9;
+    }
+    return var_v0;
+}

@@ -54,3 +54,35 @@ void func_005D5360(s32 arg0)
 {
     func_005DBA38(arg0, 0);
 }
+
+void func_005D54B0(s32, s32, s32);
+
+/* Synthesized from m2c (0x005D5488) */
+
+
+void func_005D5488(s32 arg0, s32 arg1)
+{
+    func_005D54B0(data_00707460, arg0, arg1);
+}
+
+
+void func_005D5BA0(s32, s32, s32);
+
+/* Synthesized from m2c (0x005D5C88) */
+
+
+void func_005D5C88(s32 arg0, s32 arg1)
+{
+    func_005D5BA0(data_00707460, arg0, arg1);
+}
+
+
+void func_005D7098(s32, s32, s32);
+
+/* Synthesized from m2c (0x005D7070) */
+
+
+void func_005D7070(s32 arg0, s32 arg1)
+{
+    func_005D7098(data_00707460, arg0, arg1);
+}

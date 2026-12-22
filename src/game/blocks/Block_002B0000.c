@@ -86,3 +86,62 @@ void func_002B3FD0()
 void func_002B3FF0()
 {
 }
+
+/* Synthesized from m2c (0x002B3C30) */
+
+
+void func_002B3C30(void)
+{
+
+}
+
+extern char data_0066E040;
+extern char data_0066E860;
+extern s32 data_008147D8;
+extern s32 data_008147E0;
+extern s32 data_008147E4;
+
+/* Synthesized from m2c (0x002B0F70) */
+typedef struct UnkObj2B0F70_elem
+{
+    char pad00[0x20];
+    s16 mField20; /* 0x20 */
+} UnkObj2B0F70_elem;
+
+void func_002B0F70(s32 arg0)
+{
+    s32 *temp_a0;
+    s32 *temp_t1_2;
+    s32 temp_t1;
+    s32 temp_t3;
+
+    temp_t1 = data_008147E0 - 1;
+    data_008147E0 = temp_t1;
+    {
+        UnkObj2B0F70_elem *elem0 = (UnkObj2B0F70_elem *)(data_008147E4 + (arg0 * 0x38));
+
+        elem0->mField20 = -1;
+    }
+    if (temp_t1 == 0)
+    {
+        data_008147D8 = 1;
+    }
+    temp_a0 = (arg0 * 4) + &data_0066E860;
+    temp_t3 = *temp_a0;
+    if (temp_t3 != -1)
+    {
+        *temp_a0 = -1;
+        temp_t1_2 = (temp_t3 * 0x68) + &data_0066E040;
+        *temp_t1_2 -= 1;
+    }
+}
+
+void func_002B0850(f32);
+
+/* Synthesized from m2c (0x002B0820) */
+
+
+void func_002B0820(void)
+{
+    func_002B0850(1.5f);
+}

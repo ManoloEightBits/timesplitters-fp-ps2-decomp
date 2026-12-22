@@ -179,3 +179,21 @@ s32 func_004B29D8(UnkObj4B29D8 *arg0)
     return (((s32) ((UnkObj4B29D8_elem *)(u8 *)(((arg0->mField04 * 0x4C) + &data_006C5B90)))->mField20 >> 4) ^ 1) & 1;
 }
 
+/* Synthesized from m2c (0x004B3968) */
+typedef struct UnkObj4B3968_elem
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj4B3968_elem;
+
+s32 func_004B3968(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if ((((UnkObj4B3968_elem *)(u8 *)(((arg1 * 0x4C) + &data_006C5B90)))->mField20 & arg2) || (arg2 == 0))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}

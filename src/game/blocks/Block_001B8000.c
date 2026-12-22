@@ -36,3 +36,16 @@ void func_001BB610()
     data_00653010 = func_001079D8(0x1680, 1);
     func_001BB648();
 }
+
+void func_001BBB00();
+void func_001BBE30();
+void func_0018B668(s32, s32, void *);
+
+/* Synthesized from m2c (0x001BB5C8) */
+
+
+void func_001BB5C8(void)
+{
+    func_0018B668(0x800, 1, func_001BBB00);
+    func_0018B668(0x800, 4, func_001BBE30);
+}

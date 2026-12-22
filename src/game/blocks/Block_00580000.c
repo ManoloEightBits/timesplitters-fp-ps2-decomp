@@ -154,3 +154,86 @@ s32 func_00583F40(UnkObj583F40 *arg0)
     return ((UnkObj583F40_elem *)(u8 *)(arg0->mField40))->mField87C;
 }
 
+extern s32 data_00702014;
+extern s32 data_00857C80;
+extern s32 data_00857D00;
+extern s32 data_00859240;
+void func_00572580(s32);
+s32 func_005725B0(s32);
+s32 func_00576270(void *, s32, s32, void *, s32, s32 *, s32, s32, s32);
+
+/* Synthesized from m2c (0x005814C0) */
+typedef struct UnkObj5814C0_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x1C];
+    s32 mField24; /* 0x24 */
+} UnkObj5814C0_elem;
+
+s32 func_005814C0(s32 arg0)
+{
+    if (((UnkObj5814C0_elem *)(u8 *)(&data_00857C80))->mField24 == 0)
+    {
+        return -0x64;
+    }
+    if (func_005725B0(data_00702014) < 0)
+    {
+        return -0xC8;
+    }
+    ((UnkObj5814C0_elem *)(u8 *)(&data_00857D00))->mField04 = arg0;
+    if (func_00576270(&data_00857C80, 0x15, 0, &data_00857D00, 0x30, &data_00859240, 4, 0, 0) != 0)
+    {
+        func_00572580(data_00702014);
+        return -0x5B;
+    }
+    func_00572580(data_00702014);
+    return data_00859240;
+}
+
+void func_005813F0();
+void func_00575010(const char *);
+
+/* Synthesized from m2c (0x00581E60) */
+
+
+s32 func_00581E60(void)
+{
+    if (func_00576270(&data_00857C80, 0x35, 0, &data_00857D00, 0x30, &data_00859240, 4, func_005813F0, 0) != 0)
+    {
+        func_00575010("sceMcUdCheckNewCard RPC faild\n");
+        return -0x5B;
+    }
+    return data_00859240;
+}
+
+extern s32 data_00702010;
+
+/* Synthesized from m2c (0x00581400) */
+typedef struct UnkObj581400_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    char pad18[0xC];
+    s32 mField24; /* 0x24 */
+} UnkObj581400_elem;
+
+s32 func_00581400(s32 arg0)
+{
+    if (((UnkObj581400_elem *)(u8 *)(&data_00857C80))->mField24 == 0)
+    {
+        return -0x64;
+    }
+    if (func_005725B0(data_00702014) < 0)
+    {
+        return -0xC8;
+    }
+    ((UnkObj581400_elem *)(u8 *)(&data_00857D00))->mField14 = arg0;
+    if (func_00576270(&data_00857C80, 0x14, 1, &data_00857D00, 0x30, &data_00859240, 4, func_005813F0, 0) != 0)
+    {
+        func_00572580(data_00702014);
+        return -0x5B;
+    }
+    data_00702010 = 0x14;
+    return 0;
+}

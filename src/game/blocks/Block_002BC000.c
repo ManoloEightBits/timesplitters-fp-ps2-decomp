@@ -128,3 +128,51 @@ void func_002BE5E8(s32 arg0)
     func_0057ECA0(((UnkObj2BE5E8_temp_t1 *)temp_t1)->mField100, ((UnkObj2BE5E8_temp_t1 *)temp_t1)->mField104, temp_t1);
 }
 
+extern s32 data_00815390;
+void func_002BD800(const char *, s32, void *);
+
+/* Synthesized from m2c (0x002BE458) */
+
+
+void func_002BE458(void)
+{
+    func_002BD800("host0:testtex.raw.gz", 0x01B13370, &data_00815390);
+}
+
+extern s32 data_0066EE40;
+s32 func_0057FCE8(s32);
+
+/* Synthesized from m2c (0x002BF030) */
+typedef struct UnkObj2BF030_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj2BF030_elem;
+
+void func_002BF030(void)
+{
+    ((UnkObj2BF030_elem *)(u8 *)(&data_0066EE40))->mField00 = func_0057FCE8(0);
+    ((UnkObj2BF030_elem *)(u8 *)(&data_0066EE40))->mField04 = func_0057FCE8(1);
+}
+
+extern s32 data_00617678;
+extern u16 data_006176A0;
+
+/* Synthesized from m2c (0x002BF168) */
+typedef struct UnkObj2BF168_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj2BF168_elem;
+
+s32 func_002BF168(void)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if ((data_006176A0 != 0) || (((UnkObj2BF168_elem *)(u8 *)(&data_00617678))->mField00 != 0) || (((UnkObj2BF168_elem *)(u8 *)(&data_00617678))->mField04 != 0))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}

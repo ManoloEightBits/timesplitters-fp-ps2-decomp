@@ -128,3 +128,10 @@ void func_001BF608(void)
     data_0065304C = 0;
 }
 
+/* Synthesized from m2c (0x001BECD8) */
+
+
+void func_001BECD8(void)
+{
+
+}

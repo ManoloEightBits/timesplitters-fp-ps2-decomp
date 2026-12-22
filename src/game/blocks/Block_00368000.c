@@ -12,3 +12,11 @@ s32 func_0036B568()
 {
     return data_00697780;
 }
+
+/* Synthesized from m2c (0x0036A9F0) */
+
+
+void func_0036A9F0(void)
+{
+
+}

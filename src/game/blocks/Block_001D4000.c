@@ -150,3 +150,10 @@ void func_001D7048(UnkObj1D7048 *arg0)
     }
 }
 
+/* Synthesized from m2c (0x001D6A80) */
+
+
+void func_001D6A80(void)
+{
+
+}

@@ -305,3 +305,26 @@ void func_0051EBB0(s32 arg0, UnkObj51EBB0_arg1 *arg1, s32 arg2)
     func_00520630(&data_006EE888, arg0, arg2);
 }
 
+extern char data_006EE518;
+extern s32 data_00837E30;
+void func_005204B8(void *, s32);
+
+/* Synthesized from m2c (0x0051E960) */
+typedef struct UnkObj51E960_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj51E960_elem;
+
+void func_0051E960(void)
+{
+    s32 temp_t3;
+
+    temp_t3 = data_00837E30 - 1;
+    data_00837E30 = temp_t3;
+    if (temp_t3 < 0)
+    {
+        data_00837E30 = 1;
+    }
+    func_005204B8(&data_006EE768, ((UnkObj51E960_elem *)(u8 *)(((data_00837E30 * 8) + &data_006EE518)))->mField04);
+}

@@ -53,3 +53,26 @@ void func_005AF090(UnkObj5AF090 *arg0, s32 arg1)
     func_0059A798(arg1, &data_007749E0, arg0->mField10);
 }
 
+s8 *func_005D9EE4(s32, s8);
+
+/* Synthesized from m2c (0x005AF5F0) */
+
+
+s32 func_005AF5F0(s8 arg0, s32 *arg1)
+{
+    s32 temp_s1;
+    s8 *temp_v0;
+
+    temp_s1 = *arg1;
+    temp_v0 = func_005D9EE4(temp_s1, arg0);
+    if (temp_v0 == NULL)
+    {
+        *arg1 = 0;
+    }
+    else
+    {
+        *temp_v0 = 0;
+        *arg1 = temp_v0 + 1;
+    }
+    return temp_s1;
+}

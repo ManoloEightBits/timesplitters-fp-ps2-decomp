@@ -313,3 +313,32 @@ s32 func_001D12E0(UnkObj1D12E0 *arg0, UnkObj1D12E0_arg1 *arg1, f32 *arg2)
     return var_v0;
 }
 
+/* Synthesized from m2c (0x001D0A60) */
+
+
+void func_001D0A60(void)
+{
+
+}
+
+
+/* Synthesized from m2c (0x001D3618) */
+
+
+s32 func_001D3618(void)
+{
+    return -1;
+}
+
+void func_001D66C0();
+void func_001D6928();
+void func_0018B668(s32, s32, void *);
+
+/* Synthesized from m2c (0x001D0A80) */
+
+
+void func_001D0A80(void)
+{
+    func_0018B668(8, 3, func_001D66C0);
+    func_0018B668(8, 4, func_001D6928);
+}

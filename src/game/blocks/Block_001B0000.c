@@ -17,3 +17,25 @@ s32 func_001B3DA8()
     }
     return 0;
 }
+
+extern char data_0064F810;
+f32 func_001B14F0();
+
+/* Synthesized from m2c (0x001B2460) */
+typedef struct UnkObj1B2460_elem
+{
+    char pad00[0x30];
+    f32 mField30; /* 0x30 */
+} UnkObj1B2460_elem;
+
+f32 func_001B2460(s32 arg0)
+{
+    f32 var_f0;
+
+    var_f0 = 0.0f;
+    if (arg0 != -1)
+    {
+        var_f0 = ((UnkObj1B2460_elem *)(u8 *)(((arg0 * 0x3C) + &data_0064F810)))->mField30 * func_001B14F0();
+    }
+    return var_f0;
+}

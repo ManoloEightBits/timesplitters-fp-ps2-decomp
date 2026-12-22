@@ -171,3 +171,39 @@ s32 func_00116A90(UnkObj116A90 *arg0, UnkObj116A90_arg1 *arg1, UnkObj116A90_arg2
     return var_v0;
 }
 
+void func_00136118(const char *, s32);
+
+/* Synthesized from m2c (0x00114CA8) */
+
+
+void func_00114CA8(void)
+{
+    func_00136118("host0:mcard/tssave.ico", 0);
+    func_00136118("host0:mcard/tsmaps.ico", 0);
+}
+
+extern s32 data_0061E910;
+extern s32 data_0061E990;
+extern s32 data_0061EA10;
+extern s32 data_0061EA90;
+extern s32 data_0061EB10;
+extern s32 data_0061EB90;
+extern s32 data_0066EBD0;
+extern s32 data_0066EBD8;
+extern s32 data_0066EBE0;
+void func_00581170();
+void func_005D9A18();
+
+/* Synthesized from m2c (0x00116548) */
+
+
+void func_00116548(void)
+{
+    func_005D9A18(&data_0061E910, "/%s%s%s%s", &data_0066EBD0, &data_0066EBD8, &data_0066EBE0, "-TS3-OPT");
+    func_005D9A18(&data_0061EA90, "%s%s", &data_0061E910, &data_0061E910);
+    func_005D9A18(&data_0061E990, "/%s%s%s%s", &data_0066EBD0, &data_0066EBD8, &data_0066EBE0, "-TS3-MAP");
+    func_005D9A18(&data_0061EB10, "%s%s", &data_0061E990, &data_0061E990);
+    func_005D9A18(&data_0061EA10, "/%s%s%s%s", &data_0066EBD0, &data_0066EBD8, &data_0066EBE0, "-TS3-PAT");
+    func_005D9A18(&data_0061EB90, "%s%s", &data_0061EA10, &data_0061EA10);
+    func_00581170();
+}

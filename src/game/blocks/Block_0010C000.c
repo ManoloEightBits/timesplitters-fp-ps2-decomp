@@ -125,3 +125,32 @@ s32 func_0010F730(void)
     return var_v0;
 }
 
+extern s32 data_00617670;
+s32 func_0010E760();
+
+/* Synthesized from m2c (0x0010ECC0) */
+
+
+f32 func_0010ECC0(s32 arg0, s32 arg1, s32 arg2)
+{
+    f32 var_f0;
+    f32 var_f20;
+    f32 var_f21;
+
+    var_f20 = 0.0f;
+    var_f21 = 0.0f;
+    var_f0 = 0.0f;
+    if (data_00617670 == 0)
+    {
+        if (func_0010E760() & arg1)
+        {
+            var_f20 = 1.0f;
+        }
+        if (func_0010E760(arg0) & arg2)
+        {
+            var_f21 = 1.0f;
+        }
+        var_f0 = var_f20 - var_f21;
+    }
+    return var_f0;
+}

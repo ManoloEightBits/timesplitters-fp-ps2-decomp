@@ -333,3 +333,29 @@ void *func_0057D258(UnkObj57D258 *arg0)
     return temp_v1;
 }
 
+void func_00572990(s32, s32 *);
+
+/* Synthesized from m2c (0x0057E6D8) */
+
+
+void func_0057E6D8(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 sp[7];
+
+    sp[1] = arg1;
+    sp[0] = arg0 & 0xFF;
+    sp[2] = arg2;
+    func_00572990(0x20, &sp[0]);
+}
+
+void func_00572980(s32, s32);
+
+/* Synthesized from m2c (0x0057CAC0) */
+
+
+void func_0057CAC0(s32 arg0, s32 arg1)
+{
+    func_0057C8C0("", arg0, arg1);
+    func_0057C9D8();
+    func_00572980(arg0, data_00700CD0 + 4);
+}

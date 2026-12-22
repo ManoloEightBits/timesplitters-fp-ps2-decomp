@@ -161,3 +161,14 @@ u32 func_00383C18(UnkObj383C18 *arg0, u32 arg1)
 {
     return (arg0->mFieldA0 & (1 << arg1)) != 0;
 }
+
+/* Synthesized from m2c (0x003826D0) */
+
+
+s32 func_003826D0(s32 arg0)
+{
+    f32 temp_f2;
+
+    temp_f2 = (f32) data_0066EBA8;
+    return (s32) (((f32) (s32) (((f32) arg0 * 1e+01f) / temp_f2) * temp_f2) / 1e+01f);
+}

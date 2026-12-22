@@ -172,3 +172,30 @@ void func_0027F358(UnkObj27F358 *arg0, s32 arg1, s32 arg2)
     }
 }
 
+/* Synthesized from m2c (0x0027CC18) */
+typedef struct UnkObj27CC18
+{
+    char pad00[0x10];
+    void *mField10; /* 0x10 */
+} UnkObj27CC18;
+
+s32 func_0027CC18(UnkObj27CC18 *arg0)
+{
+    s32 temp_s0;
+    s32 temp_v0;
+    s32 var_v0;
+    void *temp_t3;
+
+    temp_t3 = arg0->mField10;
+    if (temp_t3 != ((void *)0))
+    {
+        temp_s0 = func_0027CC18(temp_t3);
+        temp_v0 = func_0027CC18(arg0->mField10 + 0x2C);
+        var_v0 = ((temp_v0 >= temp_s0) ? temp_v0 : temp_s0) + 1;
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}

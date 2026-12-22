@@ -87,3 +87,19 @@ void func_002ABC10(UnkObj2ABC10 *arg0, s32 arg1, s32 arg2)
     ((UnkObj2ABC10_elem *)(u8 *)((arg2 * 4) + arg0->mField7C))->mField170 = arg1;
 }
 
+void func_0029D1F8();
+void func_0029DEC0();
+void func_002A1938();
+void func_002AB148();
+void func_0018B668(s32, s32, void *);
+
+/* Synthesized from m2c (0x002AAA40) */
+
+
+void func_002AAA40(void)
+{
+    func_0018B668(0x400000, 2, func_002A1938);
+    func_0018B668(0x400000, 3, func_0029D1F8);
+    func_0018B668(0x400000, 4, func_0029DEC0);
+    func_0018B668(0x400000, 1, func_002AB148);
+}

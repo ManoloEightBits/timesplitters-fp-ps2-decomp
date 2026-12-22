@@ -335,3 +335,12 @@ void func_005A2EF8(UnkObj5A2EF8 *arg0)
     arg0->mField08 = 0;
 }
 
+void func_005A2A70(s32, s32);
+
+/* Synthesized from m2c (0x005A2A50) */
+
+
+void func_005A2A50(s32 arg0, s32 arg1)
+{
+    func_005A2A70(arg1, arg0);
+}

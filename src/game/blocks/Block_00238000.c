@@ -87,3 +87,10 @@ void func_0023A300(s32 arg0, s32 arg1)
     ((UnkObj23A300_temp_s0 *)temp_s0)->mField154 = func_00277F18();
 }
 
+/* Synthesized from m2c (0x00239CC8) */
+
+
+void func_00239CC8(void)
+{
+
+}

@@ -361,3 +361,115 @@ block_3:
     return var_f0;
 }
 
+/* Synthesized from m2c (0x0036CE80) */
+
+
+void func_0036CE80(void)
+{
+    data_00828748 = func_001079D8(0x10, 1);
+    func_00111F70(0x18);
+}
+
+void func_0036CFF8();
+
+/* Synthesized from m2c (0x0036D1D0) */
+
+
+void func_0036D1D0(void)
+{
+    func_0036CFF8();
+}
+
+
+void func_0036D650(s32, s32, s32);
+
+/* Synthesized from m2c (0x0036D760) */
+typedef struct UnkObj36D760
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x24];
+    s32 mField28; /* 0x28 */
+    char pad2C[0xC];
+    void *mField38; /* 0x38 */
+} UnkObj36D760;
+typedef struct UnkObj36D760_temp_t2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj36D760_temp_t2;
+
+void func_0036D760(UnkObj36D760 *arg0)
+{
+    s32 temp_t3;
+    void *temp_t2;
+
+    temp_t2 = arg0->mField38;
+    if (temp_t2 != ((void *)0))
+    {
+        temp_t3 = arg0->mField28;
+        if (temp_t3 != 0)
+        {
+            func_0036D650(arg0->mField00, ((UnkObj36D760_temp_t2 *)temp_t2)->mField04, temp_t3);
+        }
+    }
+}
+
+/* Synthesized from m2c (0x0036E058) */
+
+
+void func_0036E058(void)
+{
+    func_005D7F08(data_00698530, 0, 0x38);
+    func_005D7F08(data_00698530, -1, 0x20);
+}
+
+/* Synthesized from m2c (0x0036EAD8) */
+typedef struct UnkObj36EAD8
+{
+    char pad00[0x70];
+    f32 mField70; /* 0x70 */
+    char pad74[0x5C];
+    f32 mFieldD0; /* 0xD0 */
+} UnkObj36EAD8;
+
+void func_0036EAD8(UnkObj36EAD8 *arg0)
+{
+    f32 temp_f20;
+    f32 temp_f21;
+
+    temp_f21 = 3.6e+02f;
+    temp_f20 = arg0->mField70 + (arg0->mFieldD0 * data_00669388);
+    arg0->mField70 = (f32) (temp_f20 - (func_005CB300(temp_f20 / temp_f21) * temp_f21));
+}
+
+/* Synthesized from m2c (0x0036F1C0) */
+
+
+void func_0036F1C0(void)
+{
+
+}
+
+
+void func_00129D40();
+
+/* Synthesized from m2c (0x0036F5B8) */
+typedef struct UnkObj36F5B8
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x38];
+    f32 mFieldA8; /* 0xA8 */
+    f32 mFieldAC; /* 0xAC */
+    f32 mFieldB0; /* 0xB0 */
+} UnkObj36F5B8;
+
+void func_0036F5B8(UnkObj36F5B8 *arg0)
+{
+    func_00129D40();
+    arg0->mField64 = (f32) (arg0->mField64 + arg0->mFieldA8);
+    arg0->mField68 = (f32) (arg0->mField68 + arg0->mFieldAC);
+    arg0->mField6C = (f32) (arg0->mField6C + arg0->mFieldB0);
+}

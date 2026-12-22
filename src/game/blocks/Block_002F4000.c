@@ -78,3 +78,21 @@ s32 func_002F6248(s32 arg0)
 
     return info->mField30;
 }
+
+void func_00111F70(s32);
+void func_00160E20(s32);
+void func_00161168(s32);
+
+/* Synthesized from m2c (0x002F7F88) */
+
+
+s32 func_002F7F88(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        func_00111F70(0xD5F);
+        func_00161168(0x40000);
+        func_00160E20(0xCA);
+    }
+    return 0;
+}

@@ -155,3 +155,16 @@ s32 func_00576470(UnkObj576470 *arg0)
     return 1;
 }
 
+/* Synthesized from m2c (0x00575CB8) */
+typedef struct UnkObj575CB8_arg3
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+} UnkObj575CB8_arg3;
+
+s32 func_00575CB8(s32 arg0, s32 arg1, s32 arg2, UnkObj575CB8_arg3 *arg3)
+{
+    return (func_005756B0(0x80000008, arg3, 0x40, arg3->mField24, arg3->mField28, arg3->mField2C) != 0) ? 0 : 0x800;
+}

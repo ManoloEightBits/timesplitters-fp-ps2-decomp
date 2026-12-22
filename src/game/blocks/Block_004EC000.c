@@ -48,3 +48,17 @@ void func_004EDEF0(UnkObj4EDEF0 *arg0)
     func_004EDF18(arg0->mField48);
 }
 
+extern char data_006D91A8;
+void func_005DA1B8(s32, s32);
+
+/* Synthesized from m2c (0x004EDDB8) */
+typedef struct UnkObj4EDDB8_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4EDDB8_elem;
+
+void func_004EDDB8(s32 arg0)
+{
+    func_005DA1B8(arg0, ((UnkObj4EDDB8_elem *)(u8 *)(((func_004EDCE0() * 8) + &data_006D91A8)))->mField04);
+}

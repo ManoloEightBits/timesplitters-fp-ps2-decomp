@@ -468,3 +468,182 @@ void func_005520B8(UnkObj5520B8 *arg0)
     }
 }
 
+void func_00304598(s32);
+
+/* Synthesized from m2c (0x00550FF8) */
+
+
+void func_00550FF8(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_00304598(arg0);
+    }
+}
+
+
+void func_0053ADF0(s32);
+
+/* Synthesized from m2c (0x00553238) */
+
+
+void func_00553238(s32 arg0)
+{
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0))
+    {
+        func_0053ADF0(arg0);
+    }
+}
+
+void func_0054FF88();
+void func_0054FFA8();
+extern s32 data_00643674;
+void func_00152078();
+s32 func_00104B28(s32);
+void func_0014CDF8(s32);
+void func_00150908(s32);
+void func_00151568(s32, s32, s32, f32);
+void func_00151C98(s32, s32, void *, void *, f32);
+void func_00157FB0(s32);
+void func_00157FF0(s32);
+void func_00533B70(s32);
+
+/* Synthesized from m2c (0x005500A8) */
+
+
+void func_005500A8(s32 arg0)
+{
+    func_00151C98(0x2000, func_00104B28(0x1A2F), func_0054FF88, func_0054FFA8, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_00533B70(arg0);
+    func_0014CDF8(arg0);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}
+
+
+void func_00550178();
+void func_00534840(s32);
+
+/* Synthesized from m2c (0x00550278) */
+
+
+void func_00550278(s32 arg0)
+{
+    func_00151C98(0x2000, func_00104B28(0x24), func_00550158, func_00550178, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_00534840(arg0);
+    func_0014CDF8(arg0);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}
+
+
+void func_00550348();
+void func_00534120(s32);
+
+/* Synthesized from m2c (0x00550448) */
+
+
+void func_00550448(s32 arg0)
+{
+    func_00151C98(0x2000, func_00104B28(0x47C), func_00550328, func_00550348, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_00534120(arg0);
+    func_0014CDF8(arg0);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}
+
+
+/* Synthesized from m2c (0x00550BD8) */
+
+
+void func_00550BD8(s32 arg0)
+{
+    func_00151C98(0, func_00104B28(0x1B7E), func_00550B08, func_00550B28, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_00534840(arg0);
+    func_0014CDF8(arg0);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}
+
+
+void func_00550E30();
+
+/* Synthesized from m2c (0x00550F30) */
+
+
+void func_00550F30(s32 arg0)
+{
+    func_00151C98(0, func_00104B28(0x1AAE), func_00550E10, func_00550E30, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_0014CDF8(arg0);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00152078();
+}
+
+
+void func_00159588(s32, s32, s32, s32);
+void func_00533910(s32);
+
+/* Synthesized from m2c (0x00552660) */
+
+
+void func_00552660(s32 arg0)
+{
+    func_00151C98(0x20000, func_00104B28(0x1A15), func_00552580, func_005525A0, 8e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_00533910(arg0);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    func_00157FF0(data_00643674);
+    func_00159588(0, func_00104B28(0x1A39), 0, 0);
+    func_00159588(1, func_00104B28(0x1A07), 0, 0);
+    func_00152078();
+}
+
+void func_005379C8();
+void func_00537B28();
+void func_00550800();
+void func_00550830();
+void func_0014E8F0(s32, s32, s32, s32, void *, f32);
+void func_0014F3F8();
+void func_005348D0(void *);
+
+/* Synthesized from m2c (0x00550990) */
+typedef struct UnkObj550990
+{
+    char pad00[0x60];
+    f32 mField60; /* 0x60 */
+} UnkObj550990;
+
+void func_00550990(UnkObj550990 *arg0)
+{
+    func_00151C98(0, func_00104B28(0x1BC0), func_00550800, func_00550830, 94.0f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_00534840(arg0);
+    func_0014E8F0(0, 0x124, 0x1004, 0, func_005379C8, 16.0f);
+    func_0014F3F8();
+    func_0014E8F0(0, 0x126, 0x1004, 0, func_00537B28, 52.0f);
+    func_005348D0(arg0);
+    func_00150908(arg0);
+    func_00157FB0(data_00643674);
+    arg0->mField60 = (f32) 8.0f;
+    func_00159588(0, func_00104B28(0x1A77), 0, 0);
+    func_00159588(1, func_00104B28(0x1A07), 0, 0);
+    func_00159588(2, func_00104B28(0x1A33), 0, 0);
+    func_00159588(3, func_00104B28(0x1A34), 0, 0);
+    func_00152078();
+}

@@ -133,3 +133,10 @@ void func_003191F0(UnkObj3191F0 *arg0)
     }
 }
 
+/* Synthesized from m2c (0x00318480) */
+
+
+void func_00318480(void)
+{
+
+}

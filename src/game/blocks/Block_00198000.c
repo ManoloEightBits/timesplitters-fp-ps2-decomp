@@ -53,3 +53,15 @@ s32 func_001995D8(UnkObj1995D8 *arg0)
     return var_v0;
 }
 
+void func_00199970();
+void func_0019D0B0();
+void func_0018B668(s32, s32, void *);
+
+/* Synthesized from m2c (0x00199728) */
+
+
+void func_00199728(void)
+{
+    func_0018B668(0x80, 0, func_0019D0B0);
+    func_0018B668(0x80, 1, func_00199970);
+}

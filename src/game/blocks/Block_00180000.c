@@ -195,3 +195,28 @@ void func_001802B0(UnkObj1802B0 *arg0, s8 arg1, s8 arg2, s8 arg3, f32 fparg0)
     ((UnkObj1802B0_temp_t1 *)temp_t1)->mField18 = (s32) (((UnkObj1802B0_temp_t1 *)temp_t1)->mField18 | 4);
 }
 
+/* Synthesized from m2c (0x00180F08) */
+typedef struct UnkObj180F08_elem
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj180F08_elem;
+
+s32 func_00180F08(s32 arg0, s32 arg1)
+{
+    s32 var_v0;
+
+    if (arg1 >= 0)
+    {
+        {
+            UnkObj180F08_elem *elem0 = (UnkObj180F08_elem *)(arg0 + (arg1 * 0x30));
+
+            var_v0 = elem0->mField20 != 0;
+        }
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}

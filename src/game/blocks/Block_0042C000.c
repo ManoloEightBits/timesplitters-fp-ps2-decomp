@@ -117,3 +117,83 @@ void func_0042DB90(s32 arg0, UnkObj42DB90_arg1 *arg1)
     ((UnkObj42DB90_elem *)(u8 *)(func_00142138()))->mField6A4 = (s32) arg1->mFieldC8;
 }
 
+extern s32 data_006C3EAC;
+s32 func_0049D160();
+void *func_004BCCE8(s32, s32);
+
+/* Synthesized from m2c (0x0042EC08) */
+typedef struct UnkObj42EC08_elem
+{
+    char pad00[0x40];
+    s16 mField40; /* 0x40 */
+    char pad42[0x662];
+    s32 mField6A4; /* 0x6A4 */
+} UnkObj42EC08_elem;
+
+s32 func_0042EC08(void)
+{
+    s32 var_v0;
+
+    if (data_00687670 == 0x66)
+    {
+        var_v0 = func_0049D160();
+    }
+    else if ((data_00687670 == 0x64) && (data_006B4D8C != 9) && (data_006B4D8C != 0xC) && (data_006B4D8C != 0xD) && (data_006B4D8C != 0xB))
+    {
+        var_v0 = (s32) ((UnkObj42EC08_elem *)(u8 *)(func_004BCCE8(data_006C3EAC, 0xC77668)))->mField40;
+    }
+    else
+    {
+        var_v0 = ((UnkObj42EC08_elem *)(u8 *)(func_00142138()))->mField6A4;
+    }
+    return var_v0;
+}
+
+extern char data_006DC1D0;
+
+/* Synthesized from m2c (0x0042E9C8) */
+typedef struct UnkObj42E9C8_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj42E9C8_elem;
+
+s32 func_0042E9C8(s32 arg0)
+{
+    return (s32) (0xF - ((UnkObj42E9C8_elem *)(u8 *)(((arg0 * 0x30) + &data_006DC1D0)))->mField14) / 3;
+}
+
+extern char data_0082BFC8;
+s32 func_0042BD18();
+
+/* Synthesized from m2c (0x0042FE08) */
+typedef struct UnkObj42FE08
+{
+    char pad00[0x194];
+    void *mField194; /* 0x194 */
+} UnkObj42FE08;
+typedef struct UnkObj42FE08_temp_s1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj42FE08_temp_s1;
+typedef struct UnkObj42FE08_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj42FE08_elem;
+
+void func_0042FE08(UnkObj42FE08 *arg0)
+{
+    s32 temp_s0;
+    void *temp_s1;
+
+    temp_s1 = (((UnkObj42FE08_elem *)(u8 *)(arg0->mField194))->mField14 * 0x1C) + &data_0082BFC8;
+    if ((((UnkObj42FE08_temp_s1 *)temp_s1)->mField00 >= 0) && (((UnkObj42FE08_temp_s1 *)temp_s1)->mField10 == -1))
+    {
+        temp_s0 = ((UnkObj42FE08_temp_s1 *)temp_s1)->mField04;
+        ((UnkObj42FE08_temp_s1 *)temp_s1)->mField04 = (s32) ((s32) (temp_s0 + 1) % func_0042BD18());
+    }
+}

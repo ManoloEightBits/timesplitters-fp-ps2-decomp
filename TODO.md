@@ -17,17 +17,21 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
 2. Next step: the two tools are ported and checked. `synth_struct_batch.py emit --apply` has applied 4 functions
    (commit `8e49674`), 23 (`1790051`), 9 (`fe4f208`), 39 (`71fdc90`) and 25 (`9aeb646`): the element
    fold now takes any expression before a top-level comma, so loads through a pointer (`*(s32 *)(EXPR)`, the m2c
-   `M2C_FIELD(*temp_v0, ...)` form) fold too. On 2026-12-22 the converter
-   also ran over the drafts that do not match as m2c wrote them (`--status regs` and `--status diff`): with typed
-   fields 155 more functions match. Runs over `match`, `regs` and `diff` now give 0. `check_all.py` 4,010 match, SHA
-   identical. `data_006EC848`, `data_00643674`, `data_006834A8`, `data_00682F2C` and the players have their type in
-   `include/game/` (table in `docs/BINARY.md`). Next: the same local-pointer rewrite inside conditions; the drafts
-   the converter skips (5,054 of `diff`; `scan --status diff` lists the reasons); by hand with types,
-   `func_002F69F8`-like cases: `func_002EF3E8` (11 of 34 words differ), `func_00148FA8` (27 of 44), `func_002EA060`,
-   `func_002E7A88`, `func_002E7640`.
-   The sweep merges a function with the next one when it ends in a backward branch instead of `jr $ra`: 21 matched
-   functions are shorter than their sweep size for that reason, so the function after each has no draft yet (fix the
-   function starts in the sweep, then draft them).
+   `M2C_FIELD(*temp_v0, ...)` form) fold too. On 2026-12-22 it also ran over the drafts
+   that do not match as m2c wrote them (`--status regs`, `--status diff`), over those that need no struct, and over
+   1,121 functions the sweep had merged with the one before (a function can end in a branch back to its epilogue or in
+   a tail call; `inspect_tu.parse_func_boundaries` now finds the next one when it opens a stack frame).
+   `check_all.py` 4,509 match, SHA identical. Next:
+   - What the converter still skips: `scan --status diff` lists the reasons (tables in `.rodata`, struct bases that are
+     expressions, calls to named library functions).
+   - The local-pointer rewrite inside conditions; by hand, with types: `func_002EF3E8` (11 of 34 words differ),
+     `func_00148FA8` (27 of 44), `func_002EA060`, `func_002E7A88`, `func_002E7640`.
+   - 34 matching functions of `Block_005F8050.c` to `Block_0060C000.c` have a linkonce name but are still
+     `func_<addr>` in C: `HeapArray<T>` methods, `*ServiceImpl` destructors and a few more. `migrate_fesl.py
+     --verbose` lists the ones it tries; templates and destructors need classes written by hand.
+   - Function starts: 37 old ones (from the split or an early `jr $ra`) have a branch that crosses them, such as
+     `0x0015BB08`; and a function without a frame after a backward branch is not found (after `func_0055FC98` and
+     `func_00561DA0`).
 3. Each converter run is one commit (the owner's choice); tools go in a commit of their own before it.
 4. The research of 2026-12-21 on external sources led to four decisions ("Decided") and leads (step 5 of "Next,
    in order"). The game's blocks are C since that day (`docs/MATCHING.md`, "From m2c's drafts to C"). Agents must not fetch tcrf.net (it bans AI clients).

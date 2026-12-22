@@ -197,3 +197,30 @@ void func_00543BE0(UnkObj543BE0 *arg0)
     func_00565518(arg0->mField38, func_0055CE58(), data_00842E9C, 0);
 }
 
+/* Synthesized from m2c (0x00541168) */
+
+
+void func_00541168(void)
+{
+    func_00159190();
+}
+
+
+/* Synthesized from m2c (0x00542AD0) */
+
+
+void func_00542AD0(void)
+{
+    func_00159190();
+}
+
+
+void func_0046E780();
+
+/* Synthesized from m2c (0x00543FB0) */
+
+
+void func_00543FB0(void)
+{
+    func_0046E780();
+}

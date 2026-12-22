@@ -180,3 +180,31 @@ void func_004F61B8(s32 arg0)
 {
     func_004F3470(arg0, 0x30, data_006C3EAC, 0x8000, 1);
 }
+
+extern char data_006E5A10;
+
+/* Synthesized from m2c (0x004F5E78) */
+typedef struct UnkObj4F5E78_elem
+{
+    char pad00[0x4C];
+    s32 mField4C; /* 0x4C */
+} UnkObj4F5E78_elem;
+
+s32 func_004F5E78(s32 arg0)
+{
+    return ((UnkObj4F5E78_elem *)(u8 *)(((arg0 * 0x128) + &data_006E5A10)))->mField4C & 1;
+}
+
+extern char data_006E41B0;
+
+/* Synthesized from m2c (0x004F7DD8) */
+typedef struct UnkObj4F7DD8_elem
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj4F7DD8_elem;
+
+void func_004F7DD8(s32 *arg0)
+{
+    ((UnkObj4F7DD8_elem *)(u8 *)(((*arg0 * 0x30C) + &data_006E41B0)))->mField1C = 7;
+}

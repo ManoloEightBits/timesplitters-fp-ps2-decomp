@@ -145,3 +145,92 @@ s32 func_001A2A98(UnkObj1A2A98 *arg0)
     return ((UnkObj1A2A98_elem *)(u8 *)(arg0->mField7C))->mField74;
 }
 
+extern s32 data_00669380;
+void func_0018F328(void *);
+void func_00180278(s32, s32, s32, s32, u8);
+void func_00224E10(void *);
+void func_0028F0E0(void *);
+s32 func_00294A60(s32);
+
+/* Synthesized from m2c (0x001A1348) */
+typedef struct UnkObj1A1348
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x8];
+    u16 mField10; /* 0x10 */
+    char pad12[0x6];
+    s32 mField18; /* 0x18 */
+    char pad1C[0xC];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x54];
+    s32 mField80; /* 0x80 */
+    char pad84[0x11C];
+    s32 mField1A0; /* 0x1A0 */
+    s32 mField1A4; /* 0x1A4 */
+} UnkObj1A1348;
+
+void func_001A1348(UnkObj1A1348 *arg0)
+{
+    s32 temp_a0;
+    s32 temp_t0;
+    s32 temp_t1;
+    s32 temp_t2;
+    s32 temp_t2_2;
+
+    temp_t1 = arg0->mField1A0;
+    arg0->mField18 = (s32) (arg0->mField18 | 0x40);
+    if (temp_t1 & 1)
+    {
+        if (temp_t1 & 4)
+        {
+            if (arg0->mField10 == 0)
+            {
+                arg0->mField1A0 = (s32) (temp_t1 & ~4);
+                goto block_4;
+            }
+        }
+        else
+        {
+block_4:
+            temp_a0 = arg0->mField80;
+            if ((temp_a0 != 0) && (arg0->mField1A0 & 2))
+            {
+                if (func_00294A60(temp_a0) != 0)
+                {
+                    arg0->mField1A0 = (s32) (arg0->mField1A0 & ~2);
+                    func_0028F0E0(arg0);
+                    goto block_8;
+                }
+            }
+            else
+            {
+                goto block_8;
+            }
+        }
+    }
+    else
+    {
+block_8:
+        temp_t2 = arg0->mField28;
+        if (!(temp_t2 & 0x400))
+        {
+            arg0->mField28 = (s32) (temp_t2 | 0x400);
+            func_00224E10(arg0);
+        }
+        temp_t0 = arg0->mField1A4;
+        if (temp_t0 > 0)
+        {
+            temp_t2_2 = temp_t0 - ((data_00669380 >= temp_t0) ? temp_t0 : data_00669380);
+            arg0->mField1A4 = temp_t2_2;
+            if (temp_t2_2 < 0x7F)
+            {
+                func_00180278(arg0->mField04, 0xF, -1, -1, (u8) arg0->mField1A4);
+            }
+        }
+        if (!(arg0->mField1A0 & 1) || (arg0->mField1A4 <= 0))
+        {
+            func_0018F328(arg0);
+        }
+    }
+}

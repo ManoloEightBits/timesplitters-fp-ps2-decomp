@@ -335,3 +335,10 @@ void func_00221F38(s32 arg0)
     ((UnkObj221F38_data_006601AC *)data_006601AC)->mField10 = arg0;
 }
 
+/* Synthesized from m2c (0x00220F30) */
+
+
+void func_00220F30(void)
+{
+
+}

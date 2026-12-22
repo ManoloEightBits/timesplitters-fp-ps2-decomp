@@ -415,3 +415,11 @@ void func_00303078(UnkObj303078 *arg0)
     func_0014CE88(3.0f, 0.25f, 0.15f, 0.5f);
 }
 
+/* Synthesized from m2c (0x00303138) */
+
+
+void func_00303138(void)
+{
+    func_0014CE88(0, 0.6f, 0.25f, 0.25f);
+    func_00303180();
+}

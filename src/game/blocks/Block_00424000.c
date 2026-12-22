@@ -15,3 +15,11 @@ void func_004273E0(s32 arg0, s32 arg1)
     data_006B1688 = func_001079D8(0xD818, 1);
     func_004272C0(arg0, arg1);
 }
+
+/* Synthesized from m2c (0x00425330) */
+
+
+void func_00425330(void)
+{
+
+}

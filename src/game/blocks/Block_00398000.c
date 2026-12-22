@@ -66,3 +66,25 @@ s32 func_0039BC18(UnkObj39BC18 *arg0)
     return var_v0;
 }
 
+extern s32 data_0082AFE8;
+
+/* Synthesized from m2c (0x0039BCB8) */
+typedef struct UnkObj39BCB8_elem
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+    char pad38[0x10];
+    s32 mField48; /* 0x48 */
+    char pad4C[0x4];
+    s32 mField50; /* 0x50 */
+} UnkObj39BCB8_elem;
+
+void func_0039BCB8(s32 arg0)
+{
+    ((UnkObj39BCB8_elem *)(u8 *)(&data_0082AFE8))->mField48 = arg0;
+    ((UnkObj39BCB8_elem *)(u8 *)(&data_0082AFE8))->mField50 = 1;
+    if (((UnkObj39BCB8_elem *)(u8 *)(&data_0082AFE8))->mField34 == 0)
+    {
+        ((UnkObj39BCB8_elem *)(u8 *)(&data_0082AFE8))->mField34 = 1;
+    }
+}

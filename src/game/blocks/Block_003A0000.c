@@ -72,3 +72,19 @@ void func_003A1FF8(UnkObj3A1FF8 *arg0)
     arg0->mField3C = (f32) (temp_f4 + ((UnkObj3A1FF8_temp_v0 *)temp_v0)->mField1B0 + ((UnkObj3A1FF8_temp_v0 *)temp_v0)->mField1C8);
 }
 
+extern s32 data_006AAAC8;
+
+/* Synthesized from m2c (0x003A26A0) */
+typedef struct UnkObj3A26A0_elem
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+} UnkObj3A26A0_elem;
+
+void func_003A26A0(void)
+{
+    if (((UnkObj3A26A0_elem *)(u8 *)(&data_006AAAC8))->mField34 == 0)
+    {
+        ((UnkObj3A26A0_elem *)(u8 *)(&data_006AAAC8))->mField34 = 1;
+    }
+}

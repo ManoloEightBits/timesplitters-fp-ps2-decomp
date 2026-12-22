@@ -259,3 +259,60 @@ void func_00567D60(s32 arg0, s32 arg1, s32 arg2)
     }
     func_005D7F08(arg2, 0, 8);
 }
+
+/* Synthesized from m2c (0x00565180) */
+
+
+s32 func_00565180(u32 arg0)
+{
+    s32 var_v0;
+
+    switch (arg0)
+    {
+    case 1:
+        var_v0 = 0x15;
+        break;
+    default:
+        var_v0 = 1;
+        break;
+    case 4:
+        var_v0 = 0x14;
+        break;
+    case 5:
+        var_v0 = 0xC;
+        break;
+    case 6:
+        var_v0 = 0xB;
+        break;
+    case 7:
+        var_v0 = 0xD;
+        break;
+    case 8:
+        var_v0 = 0x3C;
+        break;
+    case 9:
+        var_v0 = 0x32;
+        break;
+    case 2:
+    case 10:
+        var_v0 = 0xE;
+        break;
+    case 0:
+    case 11:
+        var_v0 = 0xA;
+        break;
+    }
+    return var_v0;
+}
+
+
+void func_00562F78(const char *, s32, const char *);
+
+/* Synthesized from m2c (0x00565210) */
+
+
+void func_00565210(s32 arg0)
+{
+    func_00562F78("SendFeedback", arg0, "Failed to send feedback");
+    data_0084C818 = 2;
+}

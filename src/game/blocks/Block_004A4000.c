@@ -326,3 +326,16 @@ s32 func_004A6A28(void)
     return ((UnkObj4A6A28_data_006C3E60 *)data_006C3E60)->mField2F18 != ((void *)0);
 }
 
+extern s32 data_006C59C8;
+
+/* Synthesized from m2c (0x004A6370) */
+typedef struct UnkObj4A6370
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj4A6370;
+
+void func_004A6370(UnkObj4A6370 *arg0)
+{
+    func_00159008(arg0->mField2C, &data_006C59C8);
+}

@@ -347,3 +347,24 @@ void func_00516DE0(UnkObj516DE0 *arg0)
     func_00515C98(arg0->mField00 + 2, temp_s1 + 2, arg0->mField08 - 2, (temp_s1 + arg0->mField20) - 2, 0x46);
 }
 
+/* Synthesized from m2c (0x00517170) */
+typedef struct UnkObj517170
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj517170;
+
+void func_00517170(UnkObj517170 *arg0)
+{
+    arg0->mField20 = 0;
+}
+
+void func_001C5FB0(void *);
+
+/* Synthesized from m2c (0x00517F20) */
+
+
+void func_00517F20(void)
+{
+    func_001C5FB0(func_00517E50);
+}

@@ -112,3 +112,16 @@ void func_00392758(f32 fparg0)
     }
 }
 
+extern char data_006A2368;
+
+/* Synthesized from m2c (0x003927F0) */
+typedef struct UnkObj3927F0_elem
+{
+    char pad00[0x58];
+    s32 mField58; /* 0x58 */
+} UnkObj3927F0_elem;
+
+s32 func_003927F0(s32 arg0)
+{
+    return ((UnkObj3927F0_elem *)(u8 *)(((arg0 * 0x5C) + &data_006A2368)))->mField58;
+}

@@ -94,3 +94,23 @@ void func_0058FD20(UnkObj58FD20 *arg0, s32 arg1)
     arg0->mField08 = arg1;
 }
 
+void func_005D7260();
+
+/* Synthesized from m2c (0x0058FDD8) */
+
+
+void func_0058FDD8(void)
+{
+    func_005D7260();
+}
+
+
+void func_005D7280();
+
+/* Synthesized from m2c (0x0058FDF0) */
+
+
+void func_0058FDF0(void)
+{
+    func_005D7280();
+}

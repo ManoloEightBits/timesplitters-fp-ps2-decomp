@@ -225,3 +225,17 @@ s32 func_0010AB98(s32 arg0)
     data_00615DE8 = arg0;
     return temp_v0;
 }
+
+/* Synthesized from m2c (0x00109018) */
+typedef struct UnkObj109018_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj109018_elem;
+
+void func_00109018(void)
+{
+    ((UnkObj109018_elem *)(u8 *)(&data_00780900))->mField08 = 0;
+    ((UnkObj109018_elem *)(u8 *)(&data_00780900))->mField0C = 0;
+}

@@ -168,3 +168,42 @@ void func_002E27D0(u32 arg0)
     func_00575010("%s unsupported language %d\n", "ezNetCtlSetLanguage", arg0);
 }
 
+/* Synthesized from m2c (0x002E2B90) */
+typedef struct UnkObj2E2B90
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x28];
+    u32 mField2C; /* 0x2C */
+    char pad30[0x4];
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    s32 mField3C; /* 0x3C */
+    s32 mField40; /* 0x40 */
+} UnkObj2E2B90;
+
+void func_002E2B90(UnkObj2E2B90 *arg0, u32 arg1)
+{
+    u32 temp_t2;
+    u32 temp_t2_2;
+    u32 temp_t3;
+    u32 temp_t3_2;
+    u32 var_a1;
+
+    var_a1 = arg1;
+    if (arg0->mField00 == 0)
+    {
+        temp_t3 = arg0->mField2C;
+        temp_t2 = 0x28 - temp_t3;
+        temp_t2_2 = (var_a1 < temp_t2) ? var_a1 : temp_t2;
+        temp_t3_2 = temp_t3 + temp_t2_2;
+        arg0->mField2C = temp_t3_2;
+        var_a1 -= temp_t2_2;
+        if (temp_t3_2 >= 0x28U)
+        {
+            arg0->mField00 = 1;
+        }
+    }
+    arg0->mField34 = (s32) ((s32) (arg0->mField34 + var_a1) % (s32) arg0->mField3C);
+    arg0->mField38 = (s32) (arg0->mField38 + var_a1);
+    arg0->mField40 = (s32) (arg0->mField40 + var_a1);
+}

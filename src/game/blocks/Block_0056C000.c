@@ -150,3 +150,88 @@ void func_0056F640(s32 arg0)
 {
     func_005D7D54(arg0, data_0084FAD0, 0x8000);
 }
+
+extern s32 data_006E64AC;
+extern s32 data_006FEDF8;
+void func_004F65F8(const char *, s32, s32);
+
+/* Synthesized from m2c (0x0056C3F0) */
+
+
+void func_0056C3F0(void)
+{
+    if (data_006FEDF8 != 0)
+    {
+        data_006FEDF8 = 0;
+        func_004F65F8("online/fesl_match.cpp", 0x920, 1);
+        data_006E64AC = 0;
+    }
+}
+
+
+s32 func_00598700();
+s32 func_00598710(s32);
+
+/* Synthesized from m2c (0x0056E310) */
+
+
+void func_0056E310(s32 arg0)
+{
+    if (func_00598700() != 0)
+    {
+        data_0084FAC8 = -1;
+        data_0084FACC = func_00598710(arg0);
+    }
+    else
+    {
+        data_0084FAC8 = 2;
+    }
+}
+
+
+/* Synthesized from m2c (0x0056E378) */
+
+
+void func_0056E378(s32 arg0)
+{
+    if (func_00598700() != 0)
+    {
+        data_0084FAC0 = -1;
+        data_0084FAC4 = func_00598710(arg0);
+    }
+    else
+    {
+        data_0084FAC0 = 2;
+    }
+}
+
+
+/* Synthesized from m2c (0x0056F4F0) */
+
+
+s32 func_0056F4F0(void)
+{
+    return 0;
+}
+
+extern s32 data_006FF608;
+extern s32 data_006FF680;
+
+/* Synthesized from m2c (0x0056C5A0) */
+typedef struct UnkObj56C5A0_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+} UnkObj56C5A0_elem;
+
+void func_0056C5A0(void)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00108098(0x4B000);
+    data_006FF608 = temp_v0;
+    func_005D7F08(temp_v0, 0, 0x4B000);
+    ((UnkObj56C5A0_elem *)(u8 *)(&data_006FF680))->mField10 = (s32) data_006FF608;
+    ((UnkObj56C5A0_elem *)(u8 *)(&data_006FF680))->mField14 = 0x4B000;
+}

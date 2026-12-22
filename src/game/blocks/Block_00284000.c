@@ -57,3 +57,26 @@ void func_00286840(UnkObj286840 *arg0)
     *temp_t1 = arg0->mField7C;
 }
 
+extern char data_0066C008;
+extern s32 data_0066C060;
+
+/* Synthesized from m2c (0x00287328) */
+typedef struct UnkObj287328_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj287328_elem;
+
+void func_00287328(s32 arg0)
+{
+    s32 *temp_t1;
+    s32 temp_t2;
+
+    temp_t1 = (data_0066C060 * 0x2C) + &data_0066C008;
+    temp_t2 = *temp_t1;
+    ((UnkObj287328_elem *)(u8 *)(((((data_0066C060 * 0xB) + temp_t2) * 4) + &data_0066C008)))->mField04 = arg0;
+    if (temp_t2 < 0xA)
+    {
+        *temp_t1 = temp_t2 + 1;
+    }
+}

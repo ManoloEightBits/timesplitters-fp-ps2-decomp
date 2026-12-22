@@ -194,3 +194,19 @@ void func_001A8728(UnkObj1A8728 *arg0)
     }
 }
 
+void func_00397270();
+void func_00397360();
+void func_0039A960();
+void func_0039A9B8();
+void func_0018B668(s32, s32, void *);
+
+/* Synthesized from m2c (0x001A8820) */
+
+
+void func_001A8820(void)
+{
+    func_0018B668(0x200, 0, func_0039A9B8);
+    func_0018B668(0x200, 1, func_0039A960);
+    func_0018B668(0x200, 2, func_00397360);
+    func_0018B668(0x200, 4, func_00397270);
+}

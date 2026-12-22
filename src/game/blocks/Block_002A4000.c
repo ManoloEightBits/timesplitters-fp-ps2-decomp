@@ -161,3 +161,10 @@ s32 func_002A7560(UnkObj2A7560 *arg0)
     return ((UnkObj2A7560_elem *)(u8 *)(arg0->mField7C))->mField60;
 }
 
+/* Synthesized from m2c (0x002A4EE0) */
+
+
+void func_002A4EE0(void)
+{
+
+}

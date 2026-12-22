@@ -50,3 +50,24 @@ void func_0044DD60(UnkObj44DD60 *arg0)
     arg0->mField40 = (s32) ((arg0->mField40 & ~2) | 0x40);
 }
 
+extern char data_006283D0;
+extern u8 data_00628E9D;
+
+/* Synthesized from m2c (0x0044C8F8) */
+typedef struct UnkObj44C8F8_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj44C8F8_elem;
+
+s32 func_0044C8F8(s32 arg0, s32 arg1)
+{
+    s32 var_v0;
+
+    var_v0 = ((data_00628E9D ^ 0xA) == 0) ? 0 : 0x20000;
+    if (((UnkObj44C8F8_elem *)(u8 *)(((arg1 << 5) + &data_006283D0)))->mField10 == 0)
+    {
+        var_v0 |= 0x02000000;
+    }
+    return var_v0;
+}

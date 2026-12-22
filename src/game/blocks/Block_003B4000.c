@@ -103,3 +103,46 @@ void func_003B62E8(void)
     }
 }
 
+void func_001B3618();
+extern u8 data_00628E9D;
+void func_001D43A0(s32, s32);
+void func_001D43E0(s32);
+void func_0018C3A8(void *, void *);
+
+/* Synthesized from m2c (0x003B6238) */
+typedef struct UnkObj3B6238
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj3B6238;
+typedef struct UnkObj3B6238_elem
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj3B6238_elem;
+
+void func_003B6238(UnkObj3B6238 *arg0)
+{
+    s32 temp_s0;
+
+    temp_s0 = ((UnkObj3B6238_elem *)(u8 *)(arg0->mField14))->mField7C;
+    switch (data_00628E9D)
+    {
+    case 10:
+        func_001D43A0(temp_s0, 1);
+        return;
+    case 5:
+        func_0018C3A8(arg0->mField14, func_001B3618);
+        /* fallthrough */
+    case 1:
+    case 2:
+    case 3:
+    case 6:
+    case 7:
+    case 9:
+        func_001D43E0(temp_s0);
+        return;
+    default:
+        return;
+    }
+}

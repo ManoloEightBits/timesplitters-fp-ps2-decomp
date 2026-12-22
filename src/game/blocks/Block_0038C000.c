@@ -32,3 +32,30 @@ s32 func_0038C480(s32 arg0, s32 arg1)
     }
     return var_s3;
 }
+
+/* Synthesized from m2c (0x0038C3C8) */
+
+
+s32 func_0038C3C8(s32 arg0, s32 arg1)
+{
+    f32 var_f20;
+    s32 var_s0;
+    s32 var_s3;
+
+    var_s0 = 0;
+    var_s3 = -1;
+    var_f20 = -1.0f;
+    if (arg1 > 0)
+    {
+        do
+        {
+            if ((func_004F6C18(var_s0) != 0) && (var_f20 < func_003912D8(arg0, var_s0)))
+            {
+                var_s3 = var_s0;
+                var_f20 = func_003912D8(arg0, var_s0);
+            }
+            var_s0 += 1;
+        } while (var_s0 < arg1);
+    }
+    return var_s3;
+}

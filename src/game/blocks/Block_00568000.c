@@ -290,3 +290,10 @@ void func_00569690(s32 arg0)
     ((UnkObj569690_temp_a0 *)temp_a0)->mField17F = (u8) (((UnkObj569690_temp_a0 *)temp_a0)->mField17F | 4);
 }
 
+/* Synthesized from m2c (0x0056AF48) */
+
+
+s32 func_0056AF48(void)
+{
+    return 0;
+}

@@ -97,3 +97,21 @@ void func_00279710(UnkObj279710 *arg0, UnkObj279710_arg1 *arg1)
     arg0->mField08 = var_f0;
 }
 
+extern s32 data_00628EE8;
+
+/* Synthesized from m2c (0x0027B8D0) */
+typedef struct UnkObj27B8D0_elem
+{
+    char pad00[0x4C];
+    s8 mField4C; /* 0x4C */
+    char pad4D[0x3];
+    s32 mField50; /* 0x50 */
+} UnkObj27B8D0_elem;
+
+void func_0027B8D0(void)
+{
+    if ((((UnkObj27B8D0_elem *)(u8 *)(&data_00628EE8))->mField4C != 0x67) && (((UnkObj27B8D0_elem *)(u8 *)(&data_00628EE8))->mField4C != 0x6A) && !(((UnkObj27B8D0_elem *)(u8 *)(&data_00628EE8))->mField50 & 0x100000))
+    {
+        data_0066B54C = 0;
+    }
+}

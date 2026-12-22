@@ -279,3 +279,79 @@ void func_0049E328(void)
     }
 }
 
+s32 func_0049D0A0();
+
+/* Synthesized from m2c (0x0049D188) */
+typedef struct UnkObj49D188_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj49D188_elem;
+
+void func_0049D188(s32 arg0, s32 arg1)
+{
+    ((UnkObj49D188_elem *)(u8 *)(((arg0 * 4) + func_0049D0A0())))->mField08 = arg1;
+}
+
+/* Synthesized from m2c (0x0049E8B0) */
+typedef struct UnkObj49E8B0_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj49E8B0_elem;
+
+void func_0049E8B0(void)
+{
+    func_001589D8(((UnkObj49E8B0_elem *)(u8 *)(((data_00643670 * 0x1E8) + &data_00643678)))->mField0C);
+}
+
+void func_0049BCC0();
+extern char data_006C49D0;
+extern u8 data_006C4CE8;
+void func_0014F8D0(s32, s32, void *, s32);
+void func_00479CB8(s32);
+
+/* Synthesized from m2c (0x0049C790) */
+typedef struct UnkObj49C790_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj49C790_elem;
+
+void func_0049C790(s32 arg0)
+{
+    func_00479CB8(0x1575);
+    func_0014F8D0(arg0, func_00104B28(((UnkObj49C790_elem *)(u8 *)(((data_006C4CE8 * 0x24) + &data_006C49D0)))->mField0C), func_0049BCC0, 0);
+}
+
+extern s32 data_00643674;
+extern f32 data_00645104;
+extern f32 data_00645108;
+extern s32 data_006C5228;
+void func_0014CE58(void *);
+void func_00151C98(s32, s32, s32, void *, f32);
+void func_00151FB8();
+void func_00158030(s32);
+void func_0045BC08(void *, s32, s32, s32, f32, f32);
+void func_0049D740(void *);
+
+/* Synthesized from m2c (0x0049DC00) */
+typedef struct UnkObj49DC00
+{
+    char pad00[0x60];
+    f32 mField60; /* 0x60 */
+    char pad64[0x1B0];
+    s32 mField214; /* 0x214 */
+} UnkObj49DC00;
+
+void func_0049DC00(UnkObj49DC00 *arg0)
+{
+    func_0045BC08(&data_006C5228, 1, 2, 0, data_00645104 * 5.5f, data_00645108 * 15.0f);
+    func_00151C98(0, 0, 0, func_0049EC58, 95.0f);
+    func_0014CE58(arg0);
+    func_00151FB8();
+    func_0049D740(arg0);
+    func_00158030(data_00643674);
+    arg0->mField214 = (s32) (arg0->mField214 | 0x10);
+    arg0->mField60 = (f32) (arg0->mField60 - 1.5f);
+}

@@ -433,3 +433,16 @@ void func_00276CF8(s32 arg0, s32 arg1, UnkObj276CF8_arg2 *arg2, f32 fparg0)
     func_00580458(arg0, arg0, sp);
 }
 
+void func_00276FC8(s32, s32, f32, f32);
+f32 func_00278288(f32);
+
+/* Synthesized from m2c (0x002770C0) */
+
+
+void func_002770C0(s32 arg0, s32 arg1, f32 fparg0)
+{
+    f32 temp_f21;
+
+    temp_f21 = func_00278288(fparg0 - 1.5707964f);
+    func_00276FC8(arg0, arg1, temp_f21, func_00278288(fparg0));
+}

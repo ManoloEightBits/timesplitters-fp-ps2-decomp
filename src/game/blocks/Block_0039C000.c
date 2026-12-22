@@ -113,3 +113,27 @@ void func_0039D658(UnkObj39D658 *arg0, UnkObj39D658_arg1 *arg1)
     arg1->mField08 = (f32) -((UnkObj39D658_temp_v0 *)temp_v0)->mField08;
 }
 
+void func_0027C210(void *, void *);
+void func_0039E5A0();
+
+/* Synthesized from m2c (0x0039E2C0) */
+typedef struct UnkObj39E2C0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj39E2C0;
+typedef struct UnkObj39E2C0_temp_a1
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj39E2C0_temp_a1;
+
+void func_0039E2C0(UnkObj39E2C0 *arg0)
+{
+    void *temp_a1;
+
+    func_0039E5A0();
+    temp_a1 = arg0->mField7C;
+    ((UnkObj39E2C0_temp_a1 *)temp_a1)->mField04 = 0;
+    func_0027C210(&data_006AAA78, temp_a1);
+}

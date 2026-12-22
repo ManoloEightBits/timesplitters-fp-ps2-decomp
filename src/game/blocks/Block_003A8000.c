@@ -101,3 +101,35 @@ s32 func_003AAEF0(void)
     return var_v0;
 }
 
+extern s32 data_006AB82C;
+
+/* Synthesized from m2c (0x003AB3E0) */
+
+
+s32 func_003AB3E0(f32 *arg0, f32 fparg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (fabsf(*arg0 - fparg0) < 2.0f)
+    {
+        var_v0 = data_006AB82C > 0;
+    }
+    return var_v0;
+}
+
+
+/* Synthesized from m2c (0x003AB430) */
+
+
+s32 func_003AB430(f32 *arg0, f32 fparg0)
+{
+    s32 var_v0;
+
+    var_v0 = 1;
+    if (!(fabsf(*arg0 - fparg0) < 15.0f))
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}

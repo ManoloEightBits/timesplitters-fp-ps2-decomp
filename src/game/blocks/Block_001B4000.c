@@ -152,3 +152,13 @@ s32 func_001B6220(UnkObj1B6220 *arg0)
     return var_v0;
 }
 
+void func_001B5F08();
+void func_0018B668(s32, s32, void *);
+
+/* Synthesized from m2c (0x001B5388) */
+
+
+void func_001B5388(void)
+{
+    func_0018B668(0x40, 1, func_001B5F08);
+}

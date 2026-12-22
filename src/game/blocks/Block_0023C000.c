@@ -149,3 +149,22 @@ void func_0023E058(UnkObj23E058 *arg0)
     arg0->mField184 = var_f3;
 }
 
+extern s32 data_0080A1A8;
+
+/* Synthesized from m2c (0x0023F150) */
+
+
+s32 func_0023F150(void)
+{
+    return data_0080A1A8;
+}
+
+extern f32 data_0080A194;
+
+/* Synthesized from m2c (0x0023E920) */
+
+
+void func_0023E920(void)
+{
+    data_0080A194 += data_00669388 * (1.0f / (f32) data_0066EBA8);
+}

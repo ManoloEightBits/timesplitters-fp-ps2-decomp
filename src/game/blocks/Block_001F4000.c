@@ -24,3 +24,34 @@ void func_001F59D0()
 {
     func_002047C8();
 }
+
+/* Synthesized from m2c (0x001F69F8) */
+typedef struct UnkObj1F69F8
+{
+    char pad00[0x20C];
+    s32 mField20C; /* 0x20C */
+} UnkObj1F69F8;
+
+void func_001F69F8(UnkObj1F69F8 *arg0)
+{
+    if (arg0 != ((void *)0))
+    {
+        arg0->mField20C = 0;
+    }
+}
+
+void func_001F59A0();
+void func_00288A18();
+
+/* Synthesized from m2c (0x001F5960) */
+typedef struct UnkObj1F5960
+{
+    char pad00[0x158];
+    void *mField158; /* 0x158 */
+} UnkObj1F5960;
+
+void func_001F5960(UnkObj1F5960 *arg0)
+{
+    func_00288A18();
+    arg0->mField158 = func_001F59A0;
+}

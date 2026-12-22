@@ -149,3 +149,15 @@ s32 func_005C9638(UnkObj5C9638 *arg0, UnkObj5C9638_arg1 *arg1)
     return arg0->mField04 == arg1->mField04;
 }
 
+void func_005CA6D0();
+extern s32 data_00704D30;
+extern s32 data_00873950;
+s32 func_005CAA60(void *, void *);
+
+/* Synthesized from m2c (0x005CA790) */
+
+
+void func_005CA790(void)
+{
+    data_00704D30 = func_005CAA60(&data_00873950, func_005CA6D0) == 0;
+}

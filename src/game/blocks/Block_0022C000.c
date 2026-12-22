@@ -37,3 +37,14 @@ void func_0022F458(s32 arg0)
     data_0080521C = arg0;
 }
 
+extern f32 data_00805224;
+extern f32 data_00805228;
+
+/* Synthesized from m2c (0x0022DCA8) */
+
+
+void func_0022DCA8(void)
+{
+    data_00805224 = 1.0f;
+    data_00805228 = 1.0f;
+}

@@ -233,3 +233,46 @@ f32 func_00187C30(UnkObj187C30 *arg0)
     return var_f0;
 }
 
+s32 func_001851C8(s32, s32, s32, s32);
+s32 func_00186078();
+
+/* Synthesized from m2c (0x001853C0) */
+
+
+s32 func_001853C0(s32 arg0, s32 arg1)
+{
+    s32 temp_s0;
+
+    if (arg0 != 0)
+    {
+        if (arg1 != 0)
+        {
+            temp_s0 = func_00186078();
+            return func_001851C8(temp_s0, func_00186078(arg1), 0x10000, 0);
+        }
+        /* Duplicate return node #5. Try simplifying control flow for better match */
+        return 0;
+    }
+    return 0;
+}
+
+
+/* Synthesized from m2c (0x001854C0) */
+
+
+s32 func_001854C0(s32 arg0, s32 arg1)
+{
+    s32 temp_s0;
+
+    if (arg0 != 0)
+    {
+        if (arg1 != 0)
+        {
+            temp_s0 = func_00186078();
+            return func_001851C8(temp_s0, func_00186078(arg1), 0, 0);
+        }
+        /* Duplicate return node #5. Try simplifying control flow for better match */
+        return 0;
+    }
+    return 0;
+}

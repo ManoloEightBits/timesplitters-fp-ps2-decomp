@@ -42,3 +42,22 @@ void func_0043D850(UnkObj43D850 *arg0)
     }
 }
 
+extern s32 data_006B4BF8;
+
+/* Synthesized from m2c (0x0043C188) */
+
+
+void func_0043C188(void)
+{
+    func_00159008(data_006B3CD4, &data_006B4BF8);
+}
+
+extern s32 data_006B3D18;
+
+/* Synthesized from m2c (0x0043F870) */
+
+
+void func_0043F870(void)
+{
+    func_00159008(data_006B3CD4, &data_006B3D18);
+}

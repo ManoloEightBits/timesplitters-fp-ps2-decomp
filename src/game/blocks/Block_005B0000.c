@@ -18,3 +18,19 @@ void func_005B0DF8()
 {
 }
 
+void func_005B1480(s32, s32);
+s32 func_005AF0B8();
+
+/* Synthesized from m2c (0x005B0BF8) */
+
+
+void func_005B0BF8(s32 arg0, s32 arg1)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_005AF0B8();
+    if (temp_v0 != 0)
+    {
+        func_005B1480(temp_v0, arg1);
+    }
+}

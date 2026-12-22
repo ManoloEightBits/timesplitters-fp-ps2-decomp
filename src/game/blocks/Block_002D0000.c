@@ -94,3 +94,28 @@ void func_002D0B98(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3)
         *arg3 = data_00671E20;
     }
 }
+
+extern s32 data_0066EBAC;
+extern s32 * data_00671420;
+
+/* Synthesized from m2c (0x002D0E60) */
+typedef struct UnkObj2D0E60_elem
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj2D0E60_elem;
+
+s32 func_002D0E60(s32 arg0)
+{
+    s32 var_v0;
+
+    if (arg0 < 0)
+    {
+        var_v0 = data_0066EBAC;
+    }
+    else
+    {
+        var_v0 = ((UnkObj2D0E60_elem *)(u8 *)(((arg0 * 0x68) + *data_00671420)))->mField2C << 6;
+    }
+    return var_v0;
+}

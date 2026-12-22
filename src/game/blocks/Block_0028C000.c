@@ -264,3 +264,29 @@ void func_0028DB28(UnkObj28DB28 *arg0)
     }
 }
 
+extern s32 data_0066C8F8;
+extern s32 data_00653B00;
+
+/* Synthesized from m2c (0x0028CD18) */
+
+
+s32 *func_0028CD18(void)
+{
+    s32 *temp_v0;
+
+    temp_v0 = data_00653B00 + (data_0066C8F8 * 0xEB0);
+    return (*temp_v0 == 0) ? NULL : temp_v0;
+}
+
+
+/* Synthesized from m2c (0x0028EDC8) */
+typedef struct UnkObj28EDC8_elem
+{
+    char pad00[0x1D0];
+    s32 mField1D0; /* 0x1D0 */
+} UnkObj28EDC8_elem;
+
+s32 func_0028EDC8(s32 arg0)
+{
+    return ((UnkObj28EDC8_elem *)(u8 *)((data_00814580 + ((arg0 & 0xFFFF) << 9))))->mField1D0 > 0;
+}

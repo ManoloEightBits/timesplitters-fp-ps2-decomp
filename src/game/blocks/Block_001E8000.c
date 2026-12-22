@@ -54,3 +54,15 @@ s32 func_001EA4A0(UnkObj1EA4A0 *arg0, UnkObj1EA4A0_arg1 *arg1)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x001E8CF8) */
+typedef struct UnkObj1E8CF8_elem
+{
+    char pad00[0x1A0];
+    s32 mField1A0; /* 0x1A0 */
+} UnkObj1E8CF8_elem;
+
+void func_001E8CF8(void **arg0)
+{
+    ((UnkObj1E8CF8_elem *)(u8 *)(*arg0))->mField1A0 = 1;
+}

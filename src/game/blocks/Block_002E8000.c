@@ -184,3 +184,14 @@ f32 func_002E9368(UnkObj2E9368 *arg0)
     return var_f0;
 }
 
+/* Synthesized from m2c (0x002EA2E0) */
+typedef struct UnkObj2EA2E0_elem
+{
+    char pad00[0x38];
+    s16 mField38; /* 0x38 */
+} UnkObj2EA2E0_elem;
+
+s16 func_002EA2E0(s32 arg0, s32 arg1)
+{
+    return ((UnkObj2EA2E0_elem *)(u8 *)(((arg1 * 2) + arg0)))->mField38;
+}

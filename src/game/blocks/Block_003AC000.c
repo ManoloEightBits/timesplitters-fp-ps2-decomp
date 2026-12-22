@@ -68,3 +68,10 @@ void func_003ACDF0(UnkObj3ACDF0 *arg0)
     ((UnkObj3ACDF0_elem *)(u8 *)(&data_006AB7E0))->mField28 = (f32) arg0->mField08;
 }
 
+/* Synthesized from m2c (0x003AE9A0) */
+
+
+void func_003AE9A0(void)
+{
+
+}

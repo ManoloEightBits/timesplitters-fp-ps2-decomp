@@ -34,3 +34,12 @@ void func_00362168(void)
     }
 }
 
+extern f32 data_00828730;
+
+/* Synthesized from m2c (0x00362128) */
+
+
+f32 func_00362128(void)
+{
+    return data_00828730 / 3.0f;
+}

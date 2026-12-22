@@ -88,3 +88,16 @@ s32 func_003D4DD0(UnkObj3D4DD0 *arg0)
     return var_v0;
 }
 
+extern char data_0066BBC0;
+
+/* Synthesized from m2c (0x003D4160) */
+typedef struct UnkObj3D4160_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj3D4160_elem;
+
+s32 func_003D4160(s32 arg0)
+{
+    return ((UnkObj3D4160_elem *)(u8 *)(((arg0 * 8) + &data_0066BBC0)))->mField04;
+}

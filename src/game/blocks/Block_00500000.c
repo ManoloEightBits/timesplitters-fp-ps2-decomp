@@ -280,3 +280,41 @@ s32 func_00503E98()
 {
     return 0;
 }
+
+extern char data_006E6510;
+
+/* Synthesized from m2c (0x00502928) */
+typedef struct UnkObj502928_elem
+{
+    char pad00[0x7];
+    u8 mField07; /* 0x07 */
+} UnkObj502928_elem;
+
+u8 func_00502928(s32 arg0)
+{
+    return ((UnkObj502928_elem *)(u8 *)(((arg0 * 0x2C) + &data_006E6510)))->mField07;
+}
+
+/* Synthesized from m2c (0x00502960) */
+typedef struct UnkObj502960_elem
+{
+    char pad00[0x6];
+    u8 mField06; /* 0x06 */
+} UnkObj502960_elem;
+
+s32 func_00502960(s32 arg0)
+{
+    return ((UnkObj502960_elem *)(u8 *)(((arg0 * 0x2C) + &data_006E6510)))->mField06 == 0;
+}
+
+/* Synthesized from m2c (0x00502998) */
+typedef struct UnkObj502998_elem
+{
+    char pad00[0x4];
+    u8 mField04; /* 0x04 */
+} UnkObj502998_elem;
+
+u8 func_00502998(s32 arg0)
+{
+    return ((UnkObj502998_elem *)(u8 *)(((arg0 * 0x2C) + &data_006E6510)))->mField04;
+}

@@ -347,3 +347,43 @@ void func_00596D38(UnkObj596D38 *arg0, s8 arg1)
     ((UnkObj596D38_elem *)(u8 *)(arg0->mField04))->mField348 = arg1;
 }
 
+void func_00596B70(s32);
+
+/* Synthesized from m2c (0x00596C00) */
+typedef struct UnkObj596C00
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj596C00;
+
+void func_00596C00(UnkObj596C00 *arg0)
+{
+    func_00596B70(arg0->mField04);
+}
+
+/* Synthesized from m2c (0x00597730) */
+typedef struct UnkObj597730
+{
+    char pad00[0x190];
+    s8 mField190; /* 0x190 */
+} UnkObj597730;
+
+void *func_00597730(UnkObj597730 *arg0)
+{
+    return (arg0->mField190 == 0) ? ((void *)0) : (((u8 *)arg0) + 0x190);
+}
+
+s32 func_00592E40(s32);
+void func_00594D00(s32, s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00594EB0) */
+
+
+s32 func_00594EB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00592E40(0x3D0);
+    func_00594D00(temp_v0, arg0, arg1, arg2, arg3, arg4, arg5);
+    return temp_v0;
+}

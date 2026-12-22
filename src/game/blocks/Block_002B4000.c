@@ -164,3 +164,105 @@ s32 func_002B5AB8(UnkObj2B5AB8 *arg0)
     return var_v0;
 }
 
+void func_002B47F8(s32, s32 *, s32, s32);
+
+/* Synthesized from m2c (0x002B4780) */
+
+
+void func_002B4780(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 *temp_v0;
+
+    temp_v0 = func_005D7260(0x18);
+    func_002B47F8(arg0, temp_v0, arg1, arg2);
+    *temp_v0 = 1;
+}
+
+/* Synthesized from m2c (0x002B4A50) */
+
+
+s32 func_002B4A50(s32 *arg0)
+{
+    return *arg0;
+}
+
+
+/* Synthesized from m2c (0x002B5978) */
+
+
+s32 func_002B5978(s32 arg0)
+{
+    s32 var_v0;
+
+    switch (arg0)
+    {
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 32:
+    case 33:
+    case 40:
+        var_v0 = 1;
+        break;
+    default:
+        var_v0 = 0;
+        break;
+    }
+    return var_v0;
+}
+
+
+void func_002B5648(s32, s32, s32);
+
+/* Synthesized from m2c (0x002B59C8) */
+typedef struct UnkObj2B59C8
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x20];
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+} UnkObj2B59C8;
+typedef struct UnkObj2B59C8_elem
+{
+    char pad00[0x1A0];
+    s32 mField1A0; /* 0x1A0 */
+} UnkObj2B59C8_elem;
+
+void func_002B59C8(UnkObj2B59C8 *arg0)
+{
+    if ((data_0066EB48 != 0) && (arg0->mField28 != 0) && (arg0->mField2C != 0) && (func_002B5978(arg0->mField24) != 0))
+    {
+        func_002B5648(((UnkObj2B59C8_elem *)(u8 *)(arg0->mField00))->mField1A0, arg0->mField28, arg0->mField2C);
+    }
+}
+
+void func_001CA470(s32 *, s32, s32, f32, f32);
+s32 func_00199580(s32);
+
+/* Synthesized from m2c (0x002B5D40) */
+
+
+void func_002B5D40(s32 *arg0)
+{
+    func_001CA470(arg0, func_00199580(*arg0), 1, 3e+02f, 3e+02f);
+}
+
+f32 func_002B40B0();
+
+/* Synthesized from m2c (0x002B4128) */
+
+
+f32 func_002B4128(s32 arg0)
+{
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f21;
+
+    temp_f21 = 0.25f;
+    temp_f20_2 = func_002B40B0() * 0.5f;
+    temp_f20 = temp_f20_2 + (func_002B40B0(arg0 - 1) * temp_f21);
+    return temp_f20 + (func_002B40B0(arg0 + 1) * temp_f21);
+}

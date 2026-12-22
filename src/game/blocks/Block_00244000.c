@@ -103,3 +103,19 @@ void func_00246198(UnkObj246198 *arg0, UnkObj246198_arg1 *arg1)
     arg0->mField18 = (f32) arg1->mField1C;
 }
 
+u32 func_002475B0();
+
+/* Synthesized from m2c (0x00247688) */
+
+
+s32 func_00247688(s32 arg0)
+{
+    s32 temp_s1;
+    u32 temp_s0;
+    u32 temp_s1_2;
+
+    temp_s1_2 = func_002475B0() >> 0x18;
+    temp_s1 = temp_s1_2 | (func_002475B0(arg0) << 0x18);
+    temp_s0 = func_002475B0(arg0) >> 8;
+    return temp_s1 | (((temp_s0 & 0xFF) << 0x10) | ((func_002475B0(arg0) >> 8) & 0xFF00));
+}

@@ -26,3 +26,13 @@ s32 func_005B8818(UnkObj5B8818 *arg0)
     return 0x1967;
 }
 
+void func_005B9958();
+
+/* Synthesized from m2c (0x005B97F8) */
+
+
+s32 func_005B97F8(void)
+{
+    func_005B9958();
+    return 0;
+}

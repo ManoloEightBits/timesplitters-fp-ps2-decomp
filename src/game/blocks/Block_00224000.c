@@ -138,3 +138,15 @@ void func_00227660(UnkObj227660 *arg0)
     }
 }
 
+/* Synthesized from m2c (0x00227FC0) */
+typedef struct UnkObj227FC0_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj227FC0_elem;
+
+s32 func_00227FC0(void)
+{
+    return ((UnkObj227FC0_elem *)(u8 *)(&data_00660F38))->mField04 + (((UnkObj227FC0_elem *)(u8 *)(&data_00660F38))->mField08 * 0x28);
+}

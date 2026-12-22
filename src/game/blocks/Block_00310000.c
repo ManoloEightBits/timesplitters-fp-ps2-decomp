@@ -53,3 +53,21 @@ void func_00310638(UnkObj310638 *arg0)
     }
 }
 
+extern s32 data_0068A0A0;
+
+/* Synthesized from m2c (0x00313050) */
+typedef struct UnkObj313050_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0xC];
+    f32 mField10; /* 0x10 */
+} UnkObj313050_elem;
+
+void func_00313050(void)
+{
+    if (((UnkObj313050_elem *)(u8 *)(&data_0068A0A0))->mField00 != 1)
+    {
+        ((UnkObj313050_elem *)(u8 *)(&data_0068A0A0))->mField00 = 1;
+        ((UnkObj313050_elem *)(u8 *)(&data_0068A0A0))->mField10 = (f32) 0.1f;
+    }
+}

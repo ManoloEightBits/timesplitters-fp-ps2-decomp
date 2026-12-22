@@ -55,3 +55,26 @@ s32 func_003D1AF0(UnkObj3D1AF0 *arg0, s32 arg1)
     return var_v0;
 }
 
+/* Synthesized from m2c (0x003D1AB0) */
+typedef struct UnkObj3D1AB0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj3D1AB0;
+typedef struct UnkObj3D1AB0_elem
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj3D1AB0_elem;
+
+s32 func_003D1AB0(UnkObj3D1AB0 *arg0, s32 arg1)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (arg1 == 1)
+    {
+        var_v0 = ((((UnkObj3D1AB0_elem *)(u8 *)(arg0->mField7C))->mField20 ^ 4) != 0) ? 0 : -1;
+    }
+    return var_v0;
+}

@@ -156,3 +156,53 @@ void func_00231538(UnkObj231538 *arg0)
     }
 }
 
+/* Synthesized from m2c (0x00231CB0) */
+
+
+void func_00231CB0(void)
+{
+
+}
+
+void func_00232798(f32);
+
+/* Synthesized from m2c (0x00232690) */
+
+
+void func_00232690(void)
+{
+    func_00232798(1.0f);
+}
+
+extern s32 data_00805BD8;
+
+/* Synthesized from m2c (0x00230658) */
+
+
+f32 func_00230658(s32 arg0)
+{
+    f32 var_f0;
+    f32 var_f1;
+
+    var_f1 = (f32) arg0 * 0.3333333f;
+    if (data_00805BD8 != 0)
+    {
+        if (arg0 == 1)
+        {
+            var_f1 += 0.03333333f;
+            goto block_3;
+        }
+        var_f0 = var_f1;
+        if (arg0 == 2)
+        {
+            var_f1 -= 0.03333333f;
+            goto block_3;
+        }
+    }
+    else
+    {
+block_3:
+        var_f0 = var_f1;
+    }
+    return var_f0;
+}

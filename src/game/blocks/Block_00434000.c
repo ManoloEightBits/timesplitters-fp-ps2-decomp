@@ -23,3 +23,26 @@ void func_00434DA0()
         var_s0 += 1;
     } while (var_s0 < 4);
 }
+
+extern s32 data_006B4D80;
+
+/* Synthesized from m2c (0x00435610) */
+typedef struct UnkObj435610_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x10];
+    s32 mField20; /* 0x20 */
+} UnkObj435610_elem;
+
+s32 func_00435610(void)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (((UnkObj435610_elem *)(u8 *)(&data_006B4D80))->mField0C == 7)
+    {
+        var_v0 = (u32) (((UnkObj435610_elem *)(u8 *)(&data_006B4D80))->mField20 - 6) < 3U;
+    }
+    return var_v0;
+}

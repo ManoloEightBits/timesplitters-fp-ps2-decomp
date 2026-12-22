@@ -66,3 +66,26 @@ void func_00469B08(UnkObj469B08 *arg0)
     func_00150970(arg0->mField174, 0);
 }
 
+extern s32 data_006B67E8;
+void func_00158400(s32, void *);
+
+/* Synthesized from m2c (0x0046AB20) */
+typedef struct UnkObj46AB20
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x144];
+    s32 mField174; /* 0x174 */
+} UnkObj46AB20;
+typedef struct UnkObj46AB20_elem
+{
+    char pad00[0x104];
+    s16 mField104; /* 0x104 */
+} UnkObj46AB20_elem;
+
+void func_0046AB20(UnkObj46AB20 *arg0)
+{
+    ((UnkObj46AB20_elem *)(u8 *)(((data_00643670 * 0x1E8) + &data_00643678)))->mField104 = 0;
+    func_00150970(arg0->mField174, 0);
+    func_00158400(arg0->mField2C, &data_006B67E8);
+}

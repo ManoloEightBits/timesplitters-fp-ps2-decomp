@@ -181,3 +181,10 @@ void func_004AF730(UnkObj4AF730 *arg0)
     }
 }
 
+/* Synthesized from m2c (0x004AD7D8) */
+
+
+s32 func_004AD7D8(void)
+{
+    return 0;
+}

@@ -92,3 +92,86 @@ void func_004BCAC8(void)
     } while (var_s0 < 8);
 }
 
+extern s32 data_006D1244;
+extern s32 data_006D1278;
+extern s32 data_0082F54C;
+extern s32 data_0082F560;
+void func_00151B60(void *);
+void func_00159008(s32, void *);
+
+/* Synthesized from m2c (0x004BD710) */
+typedef struct UnkObj4BD710
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj4BD710;
+
+void func_004BD710(UnkObj4BD710 *arg0)
+{
+    func_00159008(data_0082F560, &data_006D1278);
+    arg0->mField40 = (s32) (arg0->mField40 | 0x20002);
+    func_00151B60(arg0);
+    data_006D1244 = 0;
+    data_0082F54C = 1;
+}
+
+extern s32 data_0082F55C;
+extern s32 data_00643670;
+extern char data_00643678;
+void func_004BD418(void *);
+void func_004BE708(void *);
+void func_00158990(void *);
+s32 func_001589D8(s32);
+s32 func_002C9738();
+
+/* Synthesized from m2c (0x004BE8F8) */
+typedef struct UnkObj4BE8F8
+{
+    char pad00[0x194];
+    void *mField194; /* 0x194 */
+} UnkObj4BE8F8;
+typedef struct UnkObj4BE8F8_temp_s0
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    char pad18[0x10];
+    s32 mField28; /* 0x28 */
+} UnkObj4BE8F8_temp_s0;
+typedef struct UnkObj4BE8F8_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj4BE8F8_elem;
+
+void func_004BE8F8(UnkObj4BE8F8 *arg0)
+{
+    s32 temp_v0;
+    void *temp_s0;
+
+    temp_s0 = arg0->mField194;
+    temp_v0 = (s32) arg0 == func_001589D8(((UnkObj4BE8F8_elem *)(u8 *)(((data_00643670 * 0x1E8) + &data_00643678)))->mField0C);
+    if ((temp_s0 != ((void *)0)) && (((UnkObj4BE8F8_temp_s0 *)temp_s0)->mField14 >= 0) && (temp_v0 != 0) && !(((UnkObj4BE8F8_temp_s0 *)temp_s0)->mField28 & 1))
+    {
+        func_004BE708(arg0);
+        return;
+    }
+    func_00158990(arg0);
+    if ((data_0082F55C == 0) && (func_002C9738() != 1))
+    {
+        func_004BD418(arg0);
+    }
+}
+
+extern char data_006BB528;
+
+/* Synthesized from m2c (0x004BFE10) */
+typedef struct UnkObj4BFE10_elem
+{
+    char pad00[0x10];
+    u8 mField10; /* 0x10 */
+} UnkObj4BFE10_elem;
+
+s32 func_004BFE10(s32 arg0)
+{
+    return ((UnkObj4BFE10_elem *)(u8 *)(((arg0 * 0x140) + &data_006BB528)))->mField10 - 1;
+}

@@ -139,3 +139,16 @@ f32 func_003DBF68(UnkObj3DBF68 *arg0)
     return ((1.0f / (f32) data_0066EBA8) * data_00669388 * arg0->mField1D8) / var_f3;
 }
 
+extern void * players;
+
+/* Synthesized from m2c (0x003DABB0) */
+typedef struct UnkObj3DABB0_players
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj3DABB0_players;
+
+s32 func_003DABB0(void)
+{
+    return ((UnkObj3DABB0_players *)players)->mField14;
+}

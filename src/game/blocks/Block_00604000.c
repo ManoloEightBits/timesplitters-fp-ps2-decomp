@@ -2,7 +2,6 @@
 
 s32 func_005AD9D8(s32, s32, s32, s32, s32);
 
-/* Synthesized from m2c (0x00607DA0) */
 typedef struct UnkObj607DA0
 {
     char pad00[0x8];
@@ -17,15 +16,6 @@ typedef struct UnkObj607DA0_arg1
     s32 mField08; /* 0x08 */
     s32 mField0C; /* 0x0C */
 } UnkObj607DA0_arg1;
-
-s32 func_00607DA0(UnkObj607DA0 *arg0, UnkObj607DA0_arg1 *arg1)
-{
-    if (arg0->mField20 != 0)
-    {
-        return func_005AD9D8(arg0->mField08, arg1->mField00, arg1->mField04, arg1->mField08, arg1->mField0C);
-    }
-    return -0xCD;
-}
 
 extern char data_0070BBF0;
 void func_00592EC0(void *, s32);

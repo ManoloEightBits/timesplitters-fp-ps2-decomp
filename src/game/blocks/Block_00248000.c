@@ -124,3 +124,20 @@ void func_00249340(u32 arg0, s32 arg1)
     }
 }
 
+/* Synthesized from m2c (0x0024B720) */
+typedef struct UnkObj24B720_elem
+{
+    char pad00[0x1710];
+    s32 mField1710; /* 0x1710 */
+} UnkObj24B720_elem;
+
+s32 func_0024B720(s32 arg0)
+{
+    s32 var_v0;
+
+    if ((arg0 < 0) || (var_v0 = 0, (((UnkObj24B720_elem *)(u8 *)(((arg0 * 0x177C) + &data_00662908)))->mField1710 != 1)))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}
