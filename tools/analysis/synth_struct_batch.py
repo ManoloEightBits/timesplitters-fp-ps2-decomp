@@ -274,60 +274,67 @@ def _balanced_end(text, i):
     return -1
 
 
+def _top_comma(text, i):
+    """Index of the first comma at parenthesis depth 0 from text[i], or -1."""
+    depth = 0
+    for j in range(i, len(text)):
+        c = text[j]
+        if c == '(':
+            depth += 1
+        elif c == ')':
+            if depth == 0:
+                return -1
+            depth -= 1
+        elif c == ',' and depth == 0:
+            return j
+    return -1
+
+
 def fold_element_fields(body, addr):
-    """`M2C_FIELD((EXPR), T *, OFF)`: a field of an element at the address EXPR (m2c's array indexing, `base + i * 0x14`).
-    Becomes `((UnkObjADDR_elemN *)(u8 *)(EXPR))->mFieldOFF` with a struct for the element, one per distinct type and
-    offset set. Returns (body, struct definitions)."""
+    """`M2C_FIELD(EXPR, T *, OFF)` where EXPR is not a plain argument: a field of the element at the address EXPR.
+    m2c's array indexing (`base + i * 0x14`), a field of a pointer field of the argument (`arg0->mFieldX`), and a load
+    through a pointer (`*(s32 *)(EXPR)`). Becomes `((UnkObjADDR_elem *)(u8 *)(EXPR))->mFieldOFF`, with one element
+    struct per function that holds each offset read. Returns (body, struct definitions)."""
     fields = {}
     out = []
     pos = 0
-    head = re.compile(r'M2C_FIELD\(\s*(?=\(|arg[0-3]->mField[0-9A-Fa-f]+\s*,)')
+    head = re.compile(r'M2C_FIELD\(')
     while True:
         m = head.search(body, pos)
         if not m:
             out.append(body[pos:])
             break
-        if body[m.end()] == '(':
-            end_expr = _balanced_end(body, m.end())
-            expr = body[m.end() + 1:end_expr - 1] if end_expr > 0 else ''
-        else:
-            fm = re.match(r'arg[0-3]->mField[0-9A-Fa-f]+', body[m.end():])
-            end_expr = m.end() + fm.end()
-            expr = fm.group(0)
-        if end_expr < 0:
-            out.append(body[pos:]); break
-        mm = re.match(r'\s*,\s*([^,]+?)\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)', body[end_expr:])
-        if not mm:
+        comma = _top_comma(body, m.end())
+        if comma < 0:
             out.append(body[pos:m.end()]); pos = m.end(); continue
-        typ = ' '.join(mm.group(1).split())
+        expr = body[m.end():comma].strip()
+        mm = re.match(r'\s*,\s*([^,]+?)\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)', body[comma:])
+        typ = ' '.join(mm.group(1).split()) if mm else ''
+        if (not mm or re.match(r'^\w+$', expr) or typ not in ('s32 *', 'u32 *', 'f32 *', 's16 *', 'u16 *', 's8 *', 'u8 *')):
+            out.append(body[pos:m.end()]); pos = m.end(); continue
         off = int(mm.group(2), 0)
-        if typ not in ('s32 *', 'u32 *', 'f32 *', 's16 *', 'u16 *', 's8 *', 'u8 *'):
-            out.append(body[pos:m.end()]); pos = m.end(); continue
         fields.setdefault(typ, {})[off] = typ.rstrip(' *')
-        name = f'UnkObj{addr:06X}_elem'
         out.append(body[pos:m.start()])
-        out.append(f'(({name} *)(u8 *)({expr}))->mField{off:02X}')
-        pos = end_expr + mm.end()
+        out.append(f'((UnkObj{addr:06X}_elem *)(u8 *)({expr}))->mField{off:02X}')
+        pos = comma + mm.end()
     new_body = ''.join(out)
-    lines = []
-    if fields:
-        # One element struct for the function: each offset takes its type (a clash of types at one offset is left out).
-        by_off = {}
-        for typ, offs in fields.items():
-            for off, base in offs.items():
-                by_off.setdefault(off, base)
-        lines.extend([f'typedef struct UnkObj{addr:06X}_elem', '{'])
-        cur = 0
-        for off in sorted(by_off):
-            ctype = by_off[off]
-            if off < cur:
-                return body, []
-            if off > cur:
-                lines.append(f'    char pad{cur:02X}[0x{off - cur:X}];')
-            lines.append(f'    {ctype} mField{off:02X}; /* 0x{off:02X} */')
-            cur = off + {'s32': 4, 'u32': 4, 'f32': 4, 's16': 2, 'u16': 2, 's8': 1, 'u8': 1}[ctype]
-        lines.append(f'}} UnkObj{addr:06X}_elem;')
-        return new_body, lines
+    if not fields:
+        return new_body, []
+    by_off = {}
+    for typ, offs in fields.items():
+        for off, base in offs.items():
+            by_off.setdefault(off, base)
+    lines = [f'typedef struct UnkObj{addr:06X}_elem', '{']
+    cur = 0
+    for off in sorted(by_off):
+        ctype = by_off[off]
+        if off < cur:
+            return body, []
+        if off > cur:
+            lines.append(f'    char pad{cur:02X}[0x{off - cur:X}];')
+        lines.append(f'    {ctype} mField{off:02X}; /* 0x{off:02X} */')
+        cur = off + {'s32': 4, 'u32': 4, 'f32': 4, 's16': 2, 'u16': 2, 's8': 1, 'u8': 1}[ctype]
+    lines.append(f'}} UnkObj{addr:06X}_elem;')
     return new_body, lines
 
 
