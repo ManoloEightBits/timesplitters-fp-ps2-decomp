@@ -56,7 +56,7 @@ tools/py tools/analysis/cc_table.py tools/probes/fesl_bool.cpp --flags "$G" --fl
   executable has none. Free Radical moved to 3.x between late 2001 and 2005.
 - *Ape Escape 3* (`Open-Ape/ae3-decomp`) matches with the same builds (030926 and 040921): `-Os` for the game, `-O2`
   for its sound engine, the C library and the SDK. The builds produce real games byte for byte.
-- `HAB3X/ps2-decomp-library` (MIT) says Sony's libraries were built with ee-gcc 2.9-991111, 2.9-991111-01 or 2.96 at
+- `HAB3X/ps2-decomp-library` (no licence of its own: an index only, `TODO.md`, "Decided") says Sony's libraries were built with ee-gcc 2.9-991111, 2.9-991111-01 or 2.96 at
   `-O2 -G0`.
   **Checked on the libraries' region (`0x005701C8..`, 2026-12-21):** `cc_table.py` confirms `ee-gcc2.9-991111-01`
   (`-O2 -G0` / `-Os -G0`) matches `func_0057BB68` (`ok`, while 2.96 has 15 diffs and 3.2 has 17 diffs) and matches

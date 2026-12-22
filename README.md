@@ -129,8 +129,11 @@ Static recompilations, a reference for the port:
 
 ## License & Disclaimer
 
-The original build scripts, analysis tools, and documentation in this repository are licensed under the
-[MIT License](LICENSE). No original game code, assets, or third-party proprietary materials are distributed here.
+The original tools, scripts and documentation in this repository are licensed under the [MIT License](LICENSE). The code
+in `src/` and `include/` is a reconstruction of a commercial game, made for research and preservation. The MIT License
+covers only the authors' own contributions to it and grants no rights over the original game, which belong to their
+respective owners. No game assets, original binaries or SDK files are included. This project is not affiliated with or
+endorsed by the rights holders.
 
 *TimeSplitters* is a trademark of its respective owners. This independent educational reverse-engineering project is
 not affiliated with or endorsed by them.

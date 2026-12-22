@@ -180,8 +180,8 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      the player's health and armour (`func_0025F3B8`), ammunition, weapon heat, save data; their offsets feed the
      struct types of step 2.
    - Fesl's Theater codes as immediates (`find_pattern.py`) and the handlers around `AddBlob`/`MemCheck`.
-   - If the owner allows it (open decision), `HAB3X/ps2-decomp-library` functions against the libraries' region with `cc_table.py` and ee-gcc
-     2.9/2.96 (`docs/MATCHING.md`).
+   - `HAB3X/ps2-decomp-library` as an index for the libraries' region ("Decided", 2026-12-22): which public functions exist
+     and with which compiler and flags (ee-gcc 2.9/2.96, `docs/MATCHING.md`). No code is copied from it.
 6. **Sweep again** after each change to `m2c_ee.py` or to the symbols (`run --redo`, then `compare`); work from the
    `match` and `regs` drafts down, as in Whirl. Keep confirming the compiler with each larger match; a construction
    that fails with every flag is a reason to look at it again.
@@ -201,11 +201,9 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
 - **`.obInstGfx`** (6.5 KB of code in its own section, game flags): what it is.
 - **External sources (research of 2026-12-21; full report, in Spanish, in the work folder:
   `reports/Recursos externos para decompilar TSFP.md`).** Decided the same day: the naming rule, the banned material
-  and the prototypes (see "Decided"). Still open:
-  1. whether `github.com/HAB3X/ps2-decomp-library` (MIT, Sony libraries built with ee-gcc 2.9/2.96) may serve as
-     hypotheses for the libraries' region;
-  2. whether to contact the related projects (MoAttic, OpenMonkey, Open-Ape's *Ape Escape 3* decomp with ee-gcc 3.2,
-     rei-nation's Fesl server for TS:FP).
+  and the prototypes (see "Decided"); on 2026-12-22, `HAB3X/ps2-decomp-library`. Still open: whether to contact the
+  related projects (MoAttic, OpenMonkey, Open-Ape's *Ape Escape 3* decomp with ee-gcc 3.2, rei-nation's Fesl server for
+  TS:FP).
 
   Checked by hand by the owner (2026-12-21): decomp.me has no TimeSplitters preset or scratch; TCRF bans automated and
   AI clients (the owner got a temporary ban), so its TS:FP prototype page and TS2 notes stay unread and agents must not
@@ -214,8 +212,17 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
   functions, hand-written code or another library.
 - **The 344 `$gp`-relative accesses:** which region was built with `-G8` (or uses `$gp` by hand).
 
+- **Licence of the tools that use m2c (2026-12-22):** m2c is GPL-3.0, and `tools/analysis/m2c_ee.py` imports and patches it
+  at run time. Whether that file, and those that import it, should be marked GPL-3.0 instead of MIT is open.
+
 Decided (every decision of the owner goes here, or in the doc it concerns with a line here, the day it is taken):
 
+- **`HAB3X/ps2-decomp-library` (2026-12-22):** an index only (function names of the public API, compiler and flags); no code
+  is copied from it. It has no licence of its own, and the Sony files checked do not say which project each function came
+  from, so its licence cannot be traced. If code is ever needed, go to the original project, only under CC0 or MIT, with
+  attribution (first candidate: `GalaxyNostalgia/Outbreak-decomp`, CC0).
+- **Licence (2026-12-22):** MIT stays, for the tools, scripts, docs and our own contributions; the README says that it
+  grants no rights over the original game.
 - **Constructor and destructor copies the game lacks (2026-12-22):** ignored when another copy of the same one matches in
   the same file. The rule, the risks accepted and how to undo it are in `docs/STANDARDS.md`.
 - **Compiler and flags (2026-12-21, provisional):** `docs/MATCHING.md`.
