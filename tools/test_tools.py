@@ -447,6 +447,39 @@ class TestGuidedVariants(unittest.TestCase):
         self.assertIn('data_00000001 = data_00000001 - 1;\n    func_2(data_00000001);', out[0])
 
 
+class TestLostForms(unittest.TestCase):
+    def test_explicit_return_after_a_final_newline(self):
+        out = list(synth_struct_batch.explicit_returns('void func_1(void)\n{\n    func_2();\n}\n'))
+        self.assertIn('void func_1(void)\n{\n    func_2();\n    return;\n}', out)
+
+    def test_literal_address(self):
+        out, decls = next(synth_struct_batch.literal_addresses('s32 f(void)\n{\n    return 0x714960;\n}', []))
+        self.assertIn('return (s32)data_00714960;', out)
+        self.assertEqual(decls, ['extern u8 data_00714960[];'])
+        self.assertEqual(list(synth_struct_batch.literal_addresses('x = 0x20000;', [])), [])
+
+    def test_plain_ternary(self):
+        out = list(synth_struct_batch.plain_ternaries('    x = !(a & 0x20) ? 5 : 2;'))
+        self.assertIn('    x = (a & 0x20) ? 2 : 5;', out)
+
+    def test_direct_return(self):
+        body = ('s32 f(void)\n{\n    s32 var_v0;\n\n    var_v0 = 0;\n    if (a)\n    {\n        var_v0 = 1;\n    }\n'
+                '    return var_v0;\n}')
+        self.assertIn('s32 f(void)\n{\n    if (a)\n    {\n        return 1;\n    }\n    return 0;\n}',
+                      list(synth_struct_batch.direct_returns(body)))
+
+    def test_lost_argument_from_the_declaration_of_the_block(self):
+        body = 'void func_00000001(void)\n{\n    func_00000002();\n}'
+        out, _ = next(synth_struct_batch.lost_arguments(body, [], 'void func_00000002(s32);'))
+        self.assertEqual(out, 'void func_00000001(s32 arg0)\n{\n    func_00000002(arg0);\n}')
+
+    def test_lost_argument_from_another_call(self):
+        body = 'void func_00000001(s32 arg0)\n{\n    func_00000002(0);\n    func_00000002(arg0, 1);\n}'
+        out, decls = next(synth_struct_batch.lost_arguments(body, ['void func_00000002(s32, s32);'], ''))
+        self.assertIn('func_00000002(arg0, 0);\n    func_00000002(arg0, 1);', out)
+        self.assertEqual(decls, ['void func_00000002();'])
+
+
 class TestCompilerRanges(unittest.TestCase):
     def test_sdk_and_fesl(self):
         self.assertEqual(verify.pick_compiler(addr=0x005B8D80), verify.SDK_COMPILER)

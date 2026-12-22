@@ -76,6 +76,20 @@ Consequences for the source:
   keep no local on the stack end that way.
 - The labels go by line, so two statements on one line are not the same as on two.
 
+### What the functions given up before -g needed (2026-12-22)
+
+- **`case 2: default:` in one `switch`** adds a comparison that `default:` alone does not (`gameConvertRankToString`).
+- **A second loop counter.** Two loops of a function that share `i` get one register for both; the game's
+  `func_003889E8` has a counter of its own in each.
+- **A test nested in another** (`if (c >= A) { if (c < B)`) keeps both comparisons; `&&` folds them into one unsigned one, and
+  a `switch` moves the bound when the next value is a case too (`AccountListener::OnStateChange`).
+- **The type of a store decides what may move past it** (`func_0014EA20`: a pointer store, not `s32`).
+- **`index * size + (s32)base`** and `(u8 *)base + index * size` give the operands of `addu` in either order.
+- m2c's `0x6A0000` next to a load is the high half of an address shared by several branches, not another variable.
+- m2c drops leading arguments: when `$a0` still holds the function's own parameter, `func_X(0)` is
+  `func_X(arg0, 0)`, and `func_X()` is `func_X(arg0)`. It also writes the address of a string as an integer
+  (`return 0x714960;`): an address is `lui`/`addiu`, an integer `lui`/`ori`.
+
 ### Sony's libraries in four stretches (2026-12-22)
 
 `verify.SDK_RANGES` are built with `ee-gcc2.9-991111-01`; Fesl and the rest, between them, with 3.2:

@@ -144,6 +144,8 @@ def infer_arg0_struct(addr, draft_text, conv=None):
     draft_text, decls, datasyms, err = _strip_draft_header(draft_text, addr, conv)
     if err is not None:
         return None, err, None, None
+    if draft_text is None:  # the conversion above found a form it cannot write
+        return None, None, None, None
     if re.search(r'\bD_[0-9A-Fa-f]{6,8}\b', draft_text):
         return None, 'raw D_ global', None, None
     if re.search(r'\.(?:L|rodata|data|sdata)[0-9A-Fa-f]*\b', draft_text):
@@ -396,15 +398,23 @@ def load_candidates(args, conv=None):
             continue
         if row['status'] != args.status:
             continue
-        if addr in addr_to_sym:
+        # An address name is there because something calls the function; a real name needs its own definition.
+        if addr_to_sym.get(addr, f'func_{addr:08X}') != f'func_{addr:08X}':
             continue
         sz = int(row['size'])
+        if (addr + sz) % 8 and addr + sz in rows:  # no compiler leaves the next function unaligned: assembly source
+            continue
         if sz < args.min_size or (args.max_size and sz > args.max_size):
             continue
         dp = DRAFTS / f'{addr:08X}.c'
         if not dp.exists():
             continue
         sdef, body, decls, datasyms = infer_arg0_struct(addr, dp.read_text(), conv=conv)
+        if sdef is not None:
+            # A callee the block already declares keeps that declaration: another return type would be an error.
+            ctx = block_externs(addr)
+            declared = set(re.findall(r'(?m)^(?!extern )\w[\w *]*\b(func_[0-9A-F]{8})\([^;{}]*\)\s*;', ctx))
+            decls = [d for d in decls if not declared & set(re.findall(r'\b(func_[0-9A-F]{8})\(', d))]
         out.append((addr, sz, sdef, body, decls, datasyms))
     return out
 
@@ -660,6 +670,58 @@ def passed_through(body, decls, first_reg):
         yield f'{head.group(1)}({sig})\n{rest[:m.start()]}{call}{rest[end:]}', dd
 
 
+def _arguments(text):
+    """The arguments of a call or the parameters of a declaration, split at the top-level commas."""
+    out = []
+    while True:
+        k = _top_comma(text, 0)
+        out.append((text if k < 0 else text[:k]).strip())
+        if k < 0:
+            return [] if out in ([''], ['void']) else out
+        text = text[k + 1:]
+
+
+def lost_arguments(body, decls, ctx):
+    """Variants with the leading arguments m2c dropped from a call because the register still held the function's own
+    parameter: `func_X(0)` is `func_X(arg0, 0)`. First every call that has fewer arguments than its callee takes (by the
+    block's declarations, or another call of the same draft); then, one callee at a time, the calls that pass only
+    constants. Yields (body, declarations)."""
+    head = re.match(r'(.*?\bfunc_[0-9A-F]{8})\(([^()]*)\)\n', body)
+    if not head:
+        return
+    params = _arguments(head[2])
+    if any(x.startswith('f') for x in params):
+        return
+    rest, calls, takes = body[head.end():], [], {}
+    for d in re.finditer(r'(?m)^(?:extern )?\w[\w *]*\b(func_[0-9A-F]{8})\(([^;{}]*)\);', ctx):
+        takes[d[1]] = max(takes.get(d[1], 0), len(_arguments(d[2])))
+    for m in re.finditer(r'\b(func_[0-9A-F]{8})\(', rest):
+        end = _balanced_end(rest, m.end() - 1)
+        if end > 0:
+            args = _arguments(rest[m.end():end - 1])
+            calls.append((m.start(), m.end(), m[1], args))
+            takes[m[1]] = max(takes.get(m[1], 0), len(args))
+
+    def with_missing(missing):  # {position of the call: how many}
+        n = max(missing.values())
+        lead = [re.search(r'(\w+)$', x)[1] for x in params[:n]] + [f'arg{k}' for k in range(len(params), n)]
+        sig = ', '.join(params + [f's32 arg{k}' for k in range(len(params), n)])
+        out, dd = rest, list(decls)
+        for start, inside, name, args in sorted(calls, reverse=True):
+            if start in missing:
+                out = out[:inside] + ', '.join(lead[:missing[start]]) + (', ' if args else '') + out[inside:]
+                dd = [re.sub(rf'\b{name}\([^;]*\);', f'{name}();', d) for d in dd]
+        return f'{head[1]}({sig})\n{out}', dd
+
+    short = {c[0]: takes[c[2]] - len(c[3]) for c in calls if len(c[3]) < takes[c[2]] <= 4}
+    if short:
+        yield with_missing(short)
+    constant = [c for c in calls if c[3] and all(re.fullmatch(r'-?\w+|&\w+', a) and not a.startswith(('arg', 'temp', 'var'))
+                                                for a in c[3]) or not c[3]]
+    for name in dict.fromkeys(c[2] for c in constant):
+        yield with_missing({c[0]: 1 for c in constant if c[2] == name} | {k: v for k, v in short.items()})
+
+
 LOADS = {0x20: 's8', 0x24: 'u8', 0x21: 's16', 0x25: 'u16', 0x23: 's32', 0x31: 'f32', 0x37: 's64',
          0x28: 's8', 0x29: 's16', 0x2B: 's32', 0x39: 'f32', 0x3F: 's64'}
 
@@ -736,6 +798,7 @@ def float_zeros(body, decls):
 def explicit_returns(body):
     """Variants of a void function with `return;` written at its end, or after the last statement of its last block:
     with -g that keeps the last call a normal one instead of a jump."""
+    body = body.rstrip()
     if not re.match(r'void \w+\(', body) or not body.endswith('}'):
         return
     core = body[:body.rindex('}')].rstrip('\n')
@@ -837,6 +900,55 @@ def absolute_addresses(body, decls):
         yield out, dd
 
 
+def literal_addresses(body, decls):
+    """Variant with the integers that are addresses of the game's data (`return 0x714960;`) as `(s32)&data_00714960`:
+    GCC builds an address with lui/addiu and an integer with lui/ori."""
+    found = dict.fromkeys(re.findall(r'(?<![\w)*])0x([67][0-9A-F]{5})\b(?!\w)', body))
+    if found:
+        out, dd = body, list(decls)
+        for a in found:
+            name = f'data_{int(a, 16):08X}'
+            out = re.sub(rf'(?<![\w)*])0x{a}\b', f'(s32)&{name}', out)
+            if not any(name in d for d in dd):
+                dd.append(f'extern u8 {name}[];')
+        yield out.replace('(s32)&', '(s32)'), dd
+
+
+def plain_ternaries(body):
+    """Variants of `x = !(c) ? a : b;`: the condition turned round, and an if/else."""
+    for m in re.finditer(r'(?m)^( *)(\w+) = (!?)(\(.*\)|\w+) \? ([\w.-]+) : ([\w.-]+);$', body):
+        ind, var, neg, c, a, b = m.groups()
+        if c[0] == '(' and _balanced_end(c, 0) != len(c):
+            continue
+        yes, no = (b, a) if neg else (a, b)
+        for q in (f'{ind}{var} = {c} ? {yes} : {no};', f'{ind}{var} = !{c} ? {no} : {yes};',
+                  f'{ind}{var} = {no};\n{ind}if ({c})\n{ind}{{\n{ind}    {var} = {yes};\n{ind}}}',
+                  f'{ind}{var} = {yes};\n{ind}if (!{c})\n{ind}{{\n{ind}    {var} = {no};\n{ind}}}',
+                  f'{ind}if ({c})\n{ind}{{\n{ind}    {var} = {yes};\n{ind}}}\n{ind}else\n{ind}{{\n{ind}    {var} = {no};\n{ind}}}'):
+            yield body[:m.start()] + q + body[m.end():]
+
+
+def direct_returns(body):
+    """Variants of a result kept in a variable (`var = 0; ... var = 1; ... return var;`) with the assignments that end
+    a block written as returns."""
+    m = re.search(r'\n    return (var_\w+);\n\}\s*$', body)
+    if not m:
+        return
+    var = m[1]
+    first = re.search(rf'(?m)^    {var} = ([\w.-]+);\n', body)
+    ends = rf'(?m)^( +){var} = ([^;\n]+);(?=\n +\}})'
+    if not re.search(ends, body):
+        return
+    out = re.sub(ends, r'\1return \2;', body)
+    if first:
+        tail = f'\n    return {first[1]};\n}}'
+        cut = re.sub(rf'(?m)^    {var} = {re.escape(first[1])};\n', '', out, count=1)
+        if len(re.findall(rf'\b{var}\b', cut)) == 2:  # its declaration and the last return
+            end = cut.rindex(f'\n    return {var};')
+            yield re.sub(rf'(?m)^    \w[\w *]*\b{var};\n\n?', '', cut[:end]) + tail
+    yield out
+
+
 def swapped_ternaries(body):
     """Variants of a conditional value anywhere in an expression, with the condition or the comparison turned round."""
     for m in re.finditer(r'\((\([^?:;\n]*\)) \? ([\w.]+) : ([\w.]+)\)', body):
@@ -884,7 +996,7 @@ def written(words):
     return out
 
 
-def guided_variants(body, decls, probe):
+def guided_variants(body, decls, probe, ctx=''):
     """Rewrites chosen from how the last probe differed: (kind, body, declarations)."""
     kinds = [(probe['ours'][i], probe['theirs'][i]) for i in probe['diffs']]
     stores = {0x28, 0x29, 0x2B, 0x39, 0x3F}  # sb, sh, sw, swc1, sd
@@ -895,13 +1007,19 @@ def guided_variants(body, decls, probe):
     for typ in sorted(wanted):
         for v in table_access(body, typ):
             yield 'table', v, decls
+    for v, dd in lost_arguments(body, decls, ctx):
+        yield 'lost', v, dd
     for kind, make in (('return', explicit_returns), ('frame', lambda b: bigger_frame(b, probe)), ('cond', conditional_forms), ('ternary', swapped_ternaries),
                        ('loop', counted_loops), ('switch', small_switches), ('inline', inlined_locals),
                        ('compare', swapped_comparisons)):
         for v in make(body):
             yield kind, v, decls
-    for v, dd in absolute_addresses(body, decls):
-        yield 'address', v, dd
+    for kind, make in (('ternary', plain_ternaries), ('return', direct_returns)):
+        for v in make(body):
+            yield kind, v, decls
+    for make in (absolute_addresses, literal_addresses):
+        for v, dd in make(body, decls):
+            yield 'address', v, dd
     if any(b & 0xFFFF07FF == 0x0000002D and 5 <= b >> 11 & 31 <= 11 for _a, b in kinds):  # daddu $a1.., $zero, $zero
         for v, dd in zero_arguments(body, decls):
             yield 'zeros', v, dd
@@ -926,6 +1044,7 @@ def search_worker(k):
     """(kind, body, declarations) of the first rewrite of draft `k` that matches by itself, or None. A rewrite that
     leaves fewer words different is the start of the next round, up to three."""
     addr, _sz, sdef, body, decls, _ds = SEARCH['cands'][k]
+    body = body.rstrip()  # the rewrites that look at the last line expect the closing brace there
     ctx = block_externs(addr)
     names = set(re.findall(rf'\b({SYM_NAME})\b', ctx)) | header_names(ctx)
     done = set()
@@ -940,6 +1059,14 @@ def search_worker(k):
     best = probe(body, decls)
     if best is None:
         return 'free', body, decls
+    if not best:  # it does not compile in its block: perhaps a call lacks arguments the block's declaration has
+        for v, dd in lost_arguments(body, decls, ctx):
+            r = probe(v, dd)
+            if r is None:
+                return 'lost', v, dd
+            if r:
+                best, body, decls = r, v, dd
+                break
     words = len(best['diffs']) if best else 999
     steps = [('bytes', byte_arithmetic(body)), ('free-rev', reverse_simple_stores(body)), ('elem', element_pointers(body)),
              ('elem-swap', element_pointers(body, True))]
@@ -955,7 +1082,7 @@ def search_worker(k):
         if not best or words > SEARCH['max_near']:
             return None
         better = None
-        for kind, v, dd in itertools.islice(guided_variants(body, decls, best), 150):
+        for kind, v, dd in itertools.islice(guided_variants(body, decls, best, ctx), 150):
             if (v, tuple(dd)) in done:
                 continue
             done.add((v, tuple(dd)))

@@ -625,8 +625,10 @@ def fix_file(item):
                     skipped[a] = 'compile error: calls %s, whose declaration conflicts' % sorted(names)[0]
                     removed += 1
                     hit = True
-            src = '\n'.join(l for l in src.split('\n') if l.split('//')[0].strip() not in info['decls']
+            kept = '\n'.join(l for l in src.split('\n') if l.split('//')[0].strip() not in info['decls']
                              or info['decls'][l.split('//')[0].strip()] not in names)
+            hit = hit or kept != src  # the declaration alone, with no function left that calls it, is progress too
+            src = kept
         if not hit:
             return removed, '%s: error outside the new functions:\n%s' % (fname, '\n'.join(text.splitlines()[-6:]))
         finish_file(path, src, info)
