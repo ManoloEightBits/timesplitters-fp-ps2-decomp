@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x0044C000..0x0044FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -93,7 +94,6 @@ void func_0044DBB8(void)
 }
 
 extern f32 data_0061ECD8;
-extern void * data_0061ED4C;
 extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
 extern s32 data_00687670;
@@ -109,14 +109,6 @@ void func_00453A80();
 void func_00453B68();
 
 /* Synthesized from m2c (0x0044C7C0) */
-typedef struct UnkObj44C7C0_data_0061ED4C
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    char pad08[0xC];
-    s32 mField14; /* 0x14 */
-    s32 mField18; /* 0x18 */
-} UnkObj44C7C0_data_0061ED4C;
 
 void func_0044C7C0(void)
 {
@@ -128,7 +120,7 @@ void func_0044C7C0(void)
     temp_f12 = data_0061ECD8 + 8355841.0f;
     func_00122868(temp_f12, -temp_f12, 256.0f);
     func_001229F0();
-    func_002D0BF8(((UnkObj44C7C0_data_0061ED4C *)data_0061ED4C)->mField00, ((UnkObj44C7C0_data_0061ED4C *)data_0061ED4C)->mField14, ((UnkObj44C7C0_data_0061ED4C *)data_0061ED4C)->mField04, ((UnkObj44C7C0_data_0061ED4C *)data_0061ED4C)->mField18);
+    func_002D0BF8(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
     if ((data_00687670 == 0x65) || (data_00687670 == 0x6A) || (data_00687670 == 0x6B))
     {
         func_00453A80();

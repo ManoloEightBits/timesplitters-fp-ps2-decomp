@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x00374000..0x00377FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -728,15 +729,14 @@ s32 func_00375A08(s32 arg0)
 
 extern s32 data_0060CD68;
 extern s32 data_00628EA8;
-extern void * data_00653A50;
 extern s32 data_00669380;
 
 /* Synthesized from m2c (0x00374948) */
-typedef struct UnkObj374948_data_00653A50
+typedef struct UnkObj374948_currentview
 {
     char pad00[0xE04];
     void *mFieldE04; /* 0xE04 */
-} UnkObj374948_data_00653A50;
+} UnkObj374948_currentview;
 typedef struct UnkObj374948_temp_t1
 {
     char pad00[0x68];
@@ -747,9 +747,9 @@ void func_00374948(void)
 {
     void *temp_t1;
 
-    if ((data_0060CD68 > 0) && (data_00653A50 != ((void *)0)))
+    if ((data_0060CD68 > 0) && (currentview != ((void *)0)))
     {
-        temp_t1 = ((UnkObj374948_data_00653A50 *)data_00653A50)->mFieldE04;
+        temp_t1 = ((UnkObj374948_currentview *)currentview)->mFieldE04;
         if ((temp_t1 != ((void *)0)) && (data_00628EA8 != 0))
         {
             ((UnkObj374948_temp_t1 *)temp_t1)->mField68 = (f32) (((UnkObj374948_temp_t1 *)temp_t1)->mField68 + (((f32) data_00669380 * 63.0f) / (f32) data_0060CD68));

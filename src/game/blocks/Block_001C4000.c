@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x001C4000..0x001C7FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -317,16 +318,10 @@ void func_001C6100(void)
 }
 
 extern u8 data_00628E9D;
-extern void * players;
 extern s32 data_00687674;
 void func_003B63F0(s32, void *);
 
 /* Synthesized from m2c (0x001C7E70) */
-typedef struct UnkObj1C7E70_players
-{
-    char pad00[0x8];
-    void *mField08; /* 0x08 */
-} UnkObj1C7E70_players;
 typedef struct UnkObj1C7E70_temp_a7
 {
     char pad00[0xC];
@@ -353,7 +348,7 @@ void func_001C7E70(void)
 
     if ((data_00628E9D == 0xA) && (data_00687674 >= 2))
     {
-        temp_t1 = ((UnkObj1C7E70_players *)players)->mField08;
+        temp_t1 = players->view;
         ((UnkObj1C7E70_temp_t1 *)temp_t1)->mField21C = (s32) (((UnkObj1C7E70_temp_t1 *)temp_t1)->mField21C | 1);
         func_003B63F0(0, temp_t1 + 0x224);
         temp_t2 = ((UnkObj1C7E70_temp_a7 *)players)->mField1438;
@@ -362,7 +357,7 @@ void func_001C7E70(void)
             ((UnkObj1C7E70_temp_t2 *)temp_t2)->mField21C = (s32) (((UnkObj1C7E70_temp_t2 *)temp_t2)->mField21C | 1);
             func_003B63F0(1, temp_t2 + 0x224);
         }
-        ((UnkObj1C7E70_temp_a7 *)players)->mField0C = (s32) (((UnkObj1C7E70_temp_a7 *)players)->mField0C & ~1);
+        players->flags = (s32) (players->flags & ~1);
         ((UnkObj1C7E70_temp_a7 *)players)->mField143C = (s32) (((UnkObj1C7E70_temp_a7 *)players)->mField143C & ~2);
         data_00653058 = 0;
     }

@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "game/unk_006C3E60.h"
+#include "game/unk_00643674.h"
 
 // Functions of 0x004BC000..0x004BFFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -52,19 +54,13 @@ void func_004BFA18()
 {
 }
 
-extern void * data_006C3E60;
 void func_004BC218();
 
 /* Synthesized from m2c (0x004BC448) */
-typedef struct UnkObj4BC448_data_006C3E60
-{
-    char pad00[0x238];
-    s32 mField238; /* 0x238 */
-} UnkObj4BC448_data_006C3E60;
 
 void func_004BC448(void)
 {
-    ((UnkObj4BC448_data_006C3E60 *)data_006C3E60)->mField238 = (s32) (((UnkObj4BC448_data_006C3E60 *)data_006C3E60)->mField238 & ~0x800);
+    data_006C3E60->mField238 = (s32) (data_006C3E60->mField238 & ~0x800);
     func_004BC218();
 }
 
@@ -255,7 +251,6 @@ void func_004BDB20(UnkObj4BDB20 *arg0)
     return;
 }
 
-extern s32 data_00643674;
 extern s32 data_0082F518;
 void func_00151C98(f32, s32, s32, s32, s32);
 void func_00152078();
@@ -306,11 +301,11 @@ s32 func_004BC398(UnkObj4BC398 *arg0)
     s32 var_t0;
     s32 var_v0;
 
-    temp_s0 = func_005D7CC0(data_006C3E60 + 0x11618, arg0, 0xB4) != 0;
+    temp_s0 = func_005D7CC0((u8 *)data_006C3E60 + 0x11618, arg0, 0xB4) != 0;
     var_t0 = 0;
     if (arg0->mField0C >= 0)
     {
-        var_t0 = func_005D7CC0(data_006C3E60 + 0x116CC, data_006C3E60 + (arg0->mField0C * 0x8C) + 0xDD14, 0x8C) != 0;
+        var_t0 = func_005D7CC0((u8 *)data_006C3E60 + 0x116CC, (u8 *)data_006C3E60 + (arg0->mField0C * 0x8C) + 0xDD14, 0x8C) != 0;
     }
     var_v0 = 0;
     if ((temp_s0 != 0) || (var_t0 != 0))

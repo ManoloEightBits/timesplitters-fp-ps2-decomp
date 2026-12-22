@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/gun.h"
 
 // Functions of 0x002F4000..0x002F7FFF whose class and translation unit are not known yet.
@@ -121,7 +122,6 @@ void func_002F59E8(void)
     }
 }
 
-extern void * data_00653A50;
 void func_002F5A78(s32, s32);
 
 /* Synthesized from m2c (0x002F5F08) */
@@ -131,11 +131,6 @@ typedef struct UnkObj2F5F08
     void *mField78; /* 0x78 */
     s32 mField7C; /* 0x7C */
 } UnkObj2F5F08;
-typedef struct UnkObj2F5F08_data_00653A50
-{
-    char pad00[0x21C];
-    s32 mField21C; /* 0x21C */
-} UnkObj2F5F08_data_00653A50;
 typedef struct UnkObj2F5F08_temp_t1
 {
     char pad00[0x150];
@@ -159,11 +154,63 @@ void func_002F5F08(UnkObj2F5F08 *arg0, s32 arg1)
         if (temp_t3 != ((void *)0))
         {
             temp_t1 = *temp_t3;
-            if ((temp_t1 != ((void *)0)) && (!(((UnkObj2F5F08_data_00653A50 *)data_00653A50)->mField21C & 4) || (temp_t3_2 = ((UnkObj2F5F08_temp_t1 *)temp_t1)->mField150, (temp_t3_2 == ((void *)0))) || (((UnkObj2F5F08_temp_t3_2 *)temp_t3_2)->mField08 != data_00653A50)))
+            if ((temp_t1 != ((void *)0)) && (!(currentview->flags & 4) || (temp_t3_2 = ((UnkObj2F5F08_temp_t1 *)temp_t1)->mField150, (temp_t3_2 == ((void *)0))) || (((UnkObj2F5F08_temp_t3_2 *)temp_t3_2)->mField08 != currentview)))
             {
                 func_002F5A78(0, arg0->mField7C);
             }
         }
     }
     return;
+}
+
+/* Synthesized from m2c (0x002F6A88) */
+typedef struct UnkObj2F6A88_elem
+{
+    char pad00[0x34];
+    f32 mField34; /* 0x34 */
+} UnkObj2F6A88_elem;
+
+f32 func_002F6A88(u32 arg0)
+{
+    f32 var_f0;
+
+    if (arg0 < 0x42U)
+    {
+        {
+            UnkObj2F6A88_elem *elem0 = (UnkObj2F6A88_elem *)((s32)data_00682F2C + (arg0 * 0x29C));
+
+            var_f0 = elem0->mField34;
+        }
+    }
+    else
+    {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
+
+/* Synthesized from m2c (0x002F6AD8) */
+typedef struct UnkObj2F6AD8_elem
+{
+    char pad00[0x38];
+    f32 mField38; /* 0x38 */
+} UnkObj2F6AD8_elem;
+
+f32 func_002F6AD8(u32 arg0)
+{
+    f32 var_f0;
+
+    if (arg0 < 0x42U)
+    {
+        {
+            UnkObj2F6AD8_elem *elem0 = (UnkObj2F6AD8_elem *)((s32)data_00682F2C + (arg0 * 0x29C));
+
+            var_f0 = elem0->mField38;
+        }
+    }
+    else
+    {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
 }

@@ -210,3 +210,23 @@ void func_001984E8(s32 arg0)
     func_002462B0(arg0, 0);
     return;
 }
+
+/* Synthesized from m2c (0x00199AF8) */
+s32 func_00199AF8(void)
+{
+    s32 *temp_t3;
+    s32 temp_s0;
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (data_007F719C != 0)
+    {
+        data_007F719C = data_007F719C - 1;
+        temp_t3 = (data_007F719C * 4) + &data_007F7178;
+        temp_s0 = *temp_t3;
+        *temp_t3 = 0;
+        func_005D7F08(temp_s0, 0, 0x2C);
+        var_v0 = temp_s0;
+    }
+    return var_v0;
+}

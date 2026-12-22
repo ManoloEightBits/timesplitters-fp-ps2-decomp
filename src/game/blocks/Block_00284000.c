@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x00284000..0x00287FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -114,17 +115,11 @@ void func_00287628(s32 arg0)
     }
 }
 
-extern void * players;
 extern s32 data_00653B00;
 extern s32 data_0066BA00;
 s32 func_00283C00(s32, s32, s32);
 
 /* Synthesized from m2c (0x00287698) */
-typedef struct UnkObj287698_players
-{
-    char pad00[0x14];
-    s32 mField14; /* 0x14 */
-} UnkObj287698_players;
 typedef struct UnkObj287698_temp_s0
 {
     s32 mField00; /* 0x00 */
@@ -153,7 +148,7 @@ void func_00287698(s32 arg0)
                 temp_a0 = ((UnkObj287698_temp_s0 *)temp_s0)->mField00;
                 if ((temp_a0 != 0) && (((UnkObj287698_temp_s0 *)temp_s0)->mField04 == arg0))
                 {
-                    ((UnkObj287698_temp_s0 *)temp_s0)->mField04 = func_00283C00(temp_a0, ((UnkObj287698_players *)players)->mField14, 0);
+                    ((UnkObj287698_temp_s0 *)temp_s0)->mField04 = func_00283C00(temp_a0, players->prop, 0);
                     ((UnkObj287698_temp_s0 *)temp_s0)->mField2C = (s32) (((UnkObj287698_temp_s0 *)temp_s0)->mField2C & ~0x80);
                 }
             }

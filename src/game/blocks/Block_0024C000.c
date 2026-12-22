@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/player.h"
 
 // Functions of 0x0024C000..0x0024FFFF whose class and translation unit are not known yet.
@@ -11,7 +12,6 @@ s32 func_00104B28(s32);                               // 0x00104B28
 s32 func_0024CBE0(s32, s32, s32, s32, f32, f32, f32); // 0x0024CBE0
 s32 func_00274D68(const char *, s32);                 // 0x00274D68
 s32 func_0037F1E8();                                  // 0x0037F1E8
-extern s32 * data_0061ED4C;
 extern s32 data_00668718;
 
 void func_0024DBB0(s32 *arg0, f32 fparg0)
@@ -19,7 +19,7 @@ void func_0024DBB0(s32 *arg0, f32 fparg0)
     s32 temp_s1;
 
     temp_s1 = func_00104B28(0x663);
-    *arg0 += func_0024CBE0(temp_s1, func_00274D68("%d", func_0037F1E8()), 0, 0x7F7F7F60, (f32) (data_00668718 + *data_0061ED4C), (f32) *arg0, fparg0);
+    *arg0 += func_0024CBE0(temp_s1, func_00274D68("%d", func_0037F1E8()), 0, 0x7F7F7F60, (f32) (data_00668718 + currentwindow->left), (f32) *arg0, fparg0);
 }
 
 void *func_001FAB90();
@@ -41,7 +41,6 @@ void func_0024C2D8(UnkObj24C2D8 *arg0)
     ((UnkObj24C2D8_elem *)(u8 *)(func_001FAB90()))->mField0C = (f32) (arg0->mField04 * 0.5f);
 }
 
-extern s32 data_00653A50;
 f32 func_001BF6C0(s32);
 extern f32 data_00661CF8;
 s32 func_0037EC08();
@@ -96,10 +95,10 @@ void func_0024C328(void)
     void *temp_v0_4;
     void *temp_v0_5;
 
-    temp_s0 = currentplayer->mField08;
-    temp_f20 = ((UnkObj24C328_temp_s0 *)temp_s0)->mField384 - func_001BF6C0(data_00653A50);
-    temp_s0_2 = currentplayer->mField08;
-    temp_f20_2 = temp_f20 / (((UnkObj24C328_temp_s0_2 *)temp_s0_2)->mField394 - func_001BF6C0(data_00653A50));
+    temp_s0 = currentplayer->view;
+    temp_f20 = ((UnkObj24C328_temp_s0 *)temp_s0)->mField384 - func_001BF6C0(currentview);
+    temp_s0_2 = currentplayer->view;
+    temp_f20_2 = temp_f20 / (((UnkObj24C328_temp_s0_2 *)temp_s0_2)->mField394 - func_001BF6C0(currentview));
     temp_v0 = func_001FAB90();
     ((UnkObj24C328_temp_v0 *)temp_v0)->mField24 = (s32) ((f32) ((UnkObj24C328_temp_v0 *)temp_v0)->mField24 + (temp_f20_2 * 127.0f));
     temp_v0_2 = func_001FAB90();
@@ -113,12 +112,6 @@ void func_0024C328(void)
 }
 
 /* Synthesized from m2c (0x0024DA40) */
-typedef struct UnkObj24DA40_data_0061ED4C
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x10];
-    s32 mField14; /* 0x14 */
-} UnkObj24DA40_data_0061ED4C;
 typedef struct UnkObj24DA40_elem
 {
     s32 mField00; /* 0x00 */
@@ -135,9 +128,9 @@ void func_0024DA40(s32 *arg0, f32 fparg0)
     temp_s0 = func_0037EC30();
     temp_s6 = func_0037EC08();
     temp_s4 = func_00104B28(0x666);
-    func_0024CBE0(temp_s4, func_00274D68("%d", temp_s0), 0, 0x7F7F7F60, (f32) (((UnkObj24DA40_elem *)(u8 *)(&data_00668718))->mField00 + ((UnkObj24DA40_data_0061ED4C *)data_0061ED4C)->mField00) + (data_00661CF8 * 72.0f), (f32) (((UnkObj24DA40_elem *)(u8 *)(&data_00668718))->mField04 + ((UnkObj24DA40_data_0061ED4C *)data_0061ED4C)->mField14), fparg0);
+    func_0024CBE0(temp_s4, func_00274D68("%d", temp_s0), 0, 0x7F7F7F60, (f32) (((UnkObj24DA40_elem *)(u8 *)(&data_00668718))->mField00 + currentwindow->left) + (data_00661CF8 * 72.0f), (f32) (((UnkObj24DA40_elem *)(u8 *)(&data_00668718))->mField04 + currentwindow->top), fparg0);
     temp_s0_2 = func_00104B28(0x664);
-    *arg0 += func_0024CBE0(temp_s0_2, func_00274D68("%d", temp_s6), 0, 0x7F7F7F60, (f32) (((UnkObj24DA40_elem *)(u8 *)(&data_00668718))->mField00 + ((UnkObj24DA40_data_0061ED4C *)data_0061ED4C)->mField00), (f32) *arg0, fparg0);
+    *arg0 += func_0024CBE0(temp_s0_2, func_00274D68("%d", temp_s6), 0, 0x7F7F7F60, (f32) (((UnkObj24DA40_elem *)(u8 *)(&data_00668718))->mField00 + currentwindow->left), (f32) *arg0, fparg0);
 }
 
 extern f32 data_00661CFC;
@@ -155,12 +148,12 @@ void func_0024D878(s32 *arg0, f32 fparg0)
 
     temp_f21 = data_00661CF8 * 16.0f;
     temp_f22 = data_00661CFC * 16.0f;
-    temp_f20 = (f32) (data_00668718 + *data_0061ED4C) + (data_00661CF8 * (64.0f - temp_f21) * 0.5f);
+    temp_f20 = (f32) (data_00668718 + currentwindow->left) + (data_00661CF8 * (64.0f - temp_f21) * 0.5f);
     temp_f23 = (f32) *arg0 + (data_00661CFC * (3e+01f - temp_f22) * 0.5f);
     temp_v0 = func_00381B38();
     if (temp_v0 != 0)
     {
-        *arg0 += func_0024CBE0(func_00104B28(0x657), 0, 0, 0x7F7F7F60, (f32) (data_00668718 + *data_0061ED4C), (f32) *arg0, fparg0);
+        *arg0 += func_0024CBE0(func_00104B28(0x657), 0, 0, 0x7F7F7F60, (f32) (data_00668718 + currentwindow->left), (f32) *arg0, fparg0);
         func_0042CDC0(temp_v0, (s32) temp_f20, (s32) temp_f23, (s32) temp_f21, (s32) temp_f22, fparg0);
     }
 }
@@ -178,7 +171,7 @@ void func_0024D4F8(UnkObj24D4F8 *arg0, s32 *arg1, s32 arg2, f32 fparg0)
 {
     char sp[0x100];
     func_005D9A18(sp, "%d", arg0->mFieldA68);
-    *arg1 += func_0024CBE0(func_00104B28(0x159F), sp, 1, 0x7F7F7F60, (f32) (data_00668718 + *data_0061ED4C + arg2), (f32) *arg1, fparg0);
+    *arg1 += func_0024CBE0(func_00104B28(0x159F), sp, 1, 0x7F7F7F60, (f32) (data_00668718 + currentwindow->left + arg2), (f32) *arg1, fparg0);
 }
 
 /* Synthesized from m2c (0x0024C280) */

@@ -188,16 +188,6 @@ extern s32 data_00643E28;
 void func_001508A8();
 
 /* Synthesized from m2c (0x0014EA20) */
-typedef struct UnkObj14EA20_data_00643E1C
-{
-    char pad00[0x14];
-    s32 mField14; /* 0x14 */
-} UnkObj14EA20_data_00643E1C;
-typedef struct UnkObj14EA20_data_00643E20
-{
-    char pad00[0xB0];
-    s32 mFieldB0; /* 0xB0 */
-} UnkObj14EA20_data_00643E20;
 
 void func_0014EA20(void)
 {

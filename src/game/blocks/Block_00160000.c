@@ -352,12 +352,6 @@ void func_005D7F08(void *, s32, s32);
 void func_005DA918(void *, s32, s32);
 
 /* Synthesized from m2c (0x00160290) */
-typedef struct UnkObj160290_var_t3
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x1C];
-    s32 mField20; /* 0x20 */
-} UnkObj160290_var_t3;
 
 void func_00160290(s32 arg0, s32 arg1, s32 arg2)
 {

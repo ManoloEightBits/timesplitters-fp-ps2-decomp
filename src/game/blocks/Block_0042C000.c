@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_006C3E60.h"
 
 // Functions of 0x0042C000..0x0042FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -297,7 +298,6 @@ void func_0042CA70(UnkObj42CA70 *arg0, s32 arg1, s32 arg2, s32 arg3)
     }
 }
 
-extern void * data_006C3E60;
 s32 func_00158B28();
 void func_00159190(s32);
 
@@ -307,11 +307,6 @@ typedef struct UnkObj42D928
     char pad00[0x2C];
     s32 mField2C; /* 0x2C */
 } UnkObj42D928;
-typedef struct UnkObj42D928_data_006C3E60
-{
-    char pad00[0x238];
-    s32 mField238; /* 0x238 */
-} UnkObj42D928_data_006C3E60;
 
 void func_0042D928(UnkObj42D928 *arg0)
 {
@@ -319,7 +314,7 @@ void func_0042D928(UnkObj42D928 *arg0)
     {
         if (data_00687670 == 0x66)
         {
-            ((UnkObj42D928_data_006C3E60 *)data_006C3E60)->mField238 = (s32) (((UnkObj42D928_data_006C3E60 *)data_006C3E60)->mField238 & ~0x100);
+            data_006C3E60->mField238 = (s32) (data_006C3E60->mField238 & ~0x100);
         }
         func_00159190(arg0->mField2C);
     }

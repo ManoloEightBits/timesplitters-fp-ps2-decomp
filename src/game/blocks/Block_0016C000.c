@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x0016C000..0x0016FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -100,45 +101,29 @@ s32 func_0016F910(s32 arg0)
     return *(s32 *)((arg0 * 4) + data_0064600C);
 }
 
-extern void * data_0061ED4C;
 extern s32 data_0064605C;
-extern void * data_00653A50;
 void func_0016DAD8(s32, s32, s32, s32, s32, s32);
 void func_0016CE08();
 void func_0016CEF0();
 void func_00170058();
 
 /* Synthesized from m2c (0x0016E170) */
-typedef struct UnkObj16E170_data_0061ED4C
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    char pad08[0xC];
-    s32 mField14; /* 0x14 */
-    s32 mField18; /* 0x18 */
-} UnkObj16E170_data_0061ED4C;
-typedef struct UnkObj16E170_data_00653A50
-{
-    char pad00[0x2A0];
-    s32 mField2A0; /* 0x2A0 */
-    s32 mField2A4; /* 0x2A4 */
-} UnkObj16E170_data_00653A50;
 
 void func_0016E170(void)
 {
     s32 var_s0;
 
-    var_s0 = ((UnkObj16E170_data_00653A50 *)data_00653A50)->mField2A0;
+    var_s0 = currentview->room;
     if (var_s0 == 0)
     {
-        var_s0 = ((UnkObj16E170_data_00653A50 *)data_00653A50)->mField2A4;
+        var_s0 = currentview->lastroom;
     }
     if ((var_s0 > 0) && (data_0064605C >= var_s0))
     {
         func_00170058();
         func_0016CEF0();
         func_0016CE08();
-        func_0016DAD8(var_s0, 0, ((UnkObj16E170_data_0061ED4C *)data_0061ED4C)->mField00, ((UnkObj16E170_data_0061ED4C *)data_0061ED4C)->mField04, ((UnkObj16E170_data_0061ED4C *)data_0061ED4C)->mField14, ((UnkObj16E170_data_0061ED4C *)data_0061ED4C)->mField18);
+        func_0016DAD8(var_s0, 0, currentwindow->left, currentwindow->right, currentwindow->top, currentwindow->bottom);
     }
 }
 
@@ -406,11 +391,6 @@ typedef struct UnkObj16FC40
     char pad00[0x12];
     u16 mField12; /* 0x12 */
 } UnkObj16FC40;
-typedef struct UnkObj16FC40_data_00653A50
-{
-    char pad00[0x214];
-    s32 mField214; /* 0x214 */
-} UnkObj16FC40_data_00653A50;
 typedef struct UnkObj16FC40_temp_t1
 {
     char pad00[0x12];
@@ -448,7 +428,7 @@ void func_0016FC40(UnkObj16FC40 *arg0, f32 fparg0)
     void *temp_t2_3;
     void *temp_t3;
 
-    temp_t2 = ((UnkObj16FC40_data_00653A50 *)data_00653A50)->mField214;
+    temp_t2 = currentview->num;
     temp_a7 = (temp_t2 * 4) + &data_007D3D30;
     temp_t0 = *temp_a7;
     if (temp_t0 < 0xA)
@@ -480,7 +460,7 @@ void func_0016FC40(UnkObj16FC40 *arg0, f32 fparg0)
         if (var_f1 < fparg0)
         {
             arg0->mField12 = (u16) (arg0->mField12 | 1);
-            temp_t2_3 = (((UnkObj16FC40_data_00653A50 *)data_00653A50)->mField214 * 0x550) + (var_a7 * 0x88) + &data_007D1D50;
+            temp_t2_3 = (currentview->num * 0x550) + (var_a7 * 0x88) + &data_007D1D50;
             temp_t1 = ((UnkObj16FC40_temp_t2_3 *)temp_t2_3)->mField00;
             ((UnkObj16FC40_temp_t2_3 *)temp_t2_3)->mField04 = fparg0;
             temp_t3_2 = ((UnkObj16FC40_temp_t1 *)temp_t1)->mField12;

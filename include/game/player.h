@@ -13,7 +13,7 @@ typedef struct player_s
 {
     s32 mField00;           /* 0x0000 */
     s32 localnum;           /* 0x0004: index of the player on this console, negative for none (func_0026A490) */
-    void *mField08;         /* 0x0008 */
+    struct ViewDef_s *view; /* 0x0008: becomes currentview (func_001C8970) */
     s32 flags;              /* 0x000C */
     u8 pad10[0x04];
     prop_s *prop;           /* 0x0014: its health and chrdata are read through here */

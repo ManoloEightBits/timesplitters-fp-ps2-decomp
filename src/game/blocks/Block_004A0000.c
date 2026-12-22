@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "game/unk_006C3E60.h"
+#include "game/unk_00643674.h"
 
 // Functions of 0x004A0000..0x004A3FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -99,14 +101,8 @@ block_6:
     return var_v0;
 }
 
-extern void * data_006C3E60;
 
 /* Synthesized from m2c (0x004A1F00) */
-typedef struct UnkObj4A1F00_data_006C3E60
-{
-    char pad00[0x2F78];
-    s32 mField2F78; /* 0x2F78 */
-} UnkObj4A1F00_data_006C3E60;
 typedef struct UnkObj4A1F00_elem
 {
     char pad00[0x3077];
@@ -119,7 +115,7 @@ s32 func_004A1F00(void)
     u8 temp_t2;
 
     {
-        UnkObj4A1F00_elem *elem0 = (UnkObj4A1F00_elem *)(data_006C3E60 + (((UnkObj4A1F00_data_006C3E60 *)data_006C3E60)->mField2F78 * 0xC));
+        UnkObj4A1F00_elem *elem0 = (UnkObj4A1F00_elem *)((u8 *)data_006C3E60 + (data_006C3E60->mField2F78 * 0xC));
 
         temp_t2 = elem0->mField3077;
     }
@@ -138,7 +134,6 @@ s32 func_004A1F00(void)
     return var_v0;
 }
 
-extern s32 data_00643674;
 void func_001582D8(s32, f32);
 s32 func_00104B28(s32);
 void func_0014E4D0(s32);
@@ -160,18 +155,13 @@ typedef struct UnkObj4A3BA8
     char pad68[0x1AC];
     s32 mField214; /* 0x214 */
 } UnkObj4A3BA8;
-typedef struct UnkObj4A3BA8_data_006C3E60
-{
-    char pad00[0x2F1C];
-    s32 mField2F1C; /* 0x2F1C */
-} UnkObj4A3BA8_data_006C3E60;
 
 void func_004A3BA8(UnkObj4A3BA8 *arg0)
 {
     f32 temp_f20;
     s32 temp_s0;
 
-    temp_s0 = ((UnkObj4A3BA8_data_006C3E60 *)data_006C3E60)->mField2F1C + 0x18;
+    temp_s0 = data_006C3E60->mField2F1C + 0x18;
     temp_f20 = 2.0f;
     func_00151C98(0x8400, 0, 0, func_004806C8, 5e+01f);
     arg0->mField214 = 1;
@@ -291,11 +281,6 @@ s32 func_00150B40();
 void func_004A0B78(s32, s32);
 
 /* Synthesized from m2c (0x004A36D8) */
-typedef struct UnkObj4A36D8_data_006C3E60
-{
-    char pad00[0x2F1C];
-    s32 mField2F1C; /* 0x2F1C */
-} UnkObj4A36D8_data_006C3E60;
 
 void func_004A36D8(s32 arg0)
 {
@@ -303,10 +288,10 @@ void func_004A36D8(s32 arg0)
 
     if ((func_00150B40(arg0, 0) != 0) || (func_00150B40(arg0, 1) != 0) || (func_00150B40(arg0, 2) != 0))
     {
-        temp_v0 = func_004A0B08(((UnkObj4A36D8_data_006C3E60 *)data_006C3E60)->mField2F1C);
+        temp_v0 = func_004A0B08(data_006C3E60->mField2F1C);
         if (temp_v0 != 0)
         {
-            func_004A0B78(temp_v0 + 0x18, ((UnkObj4A36D8_data_006C3E60 *)data_006C3E60)->mField2F1C + 0x18);
+            func_004A0B78(temp_v0 + 0x18, data_006C3E60->mField2F1C + 0x18);
         }
         func_00158560(arg0);
     }

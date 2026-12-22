@@ -98,7 +98,7 @@ typedef struct UnkObj2F02F0_currentplayer
 
 void func_002F02F0(s32 arg0)
 {
-    if (!(data_00628EA0 & 0x4000) && (func_0010E7E8(((UnkObj2F02F0_currentplayer *)currentplayer)->mField00) & ((UnkObj2F02F0_currentplayer *)currentplayer)->mField50))
+    if (!(data_00628EA0 & 0x4000) && (func_0010E7E8(currentplayer->mField00) & ((UnkObj2F02F0_currentplayer *)currentplayer)->mField50))
     {
         func_002F0120(arg0);
     }

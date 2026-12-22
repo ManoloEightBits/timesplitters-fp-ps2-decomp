@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/player.h"
 
 // Functions of 0x001D0000..0x001D3FFF whose class and translation unit are not known yet.
@@ -186,7 +187,6 @@ void func_001D07A0(UnkObj1D07A0 *arg0, s32 arg1)
     }
 }
 
-extern s32 data_00653A48;
 extern s32 data_006541B0;
 
 /* Synthesized from m2c (0x001D07E8) */
@@ -204,7 +204,7 @@ s32 func_001D07E8(UnkObj1D07E8 *arg0)
     temp_t1 = arg0->mField08;
     if (temp_t1 != 0)
     {
-        var_v0 = (s32) (temp_t1 - data_00653A48) >> 0xC;
+        var_v0 = (ViewDef_s *)temp_t1 - camAllViews;
     }
     else
     {

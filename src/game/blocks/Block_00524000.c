@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x00524000..0x00527FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -176,7 +177,6 @@ void func_00527E90(void)
     return;
 }
 
-extern void * currentplayer;
 void func_001D07A0(void *, s32);
 void *func_00286218(s32);
 s32 func_00518A78();

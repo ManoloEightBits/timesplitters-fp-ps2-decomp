@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "game/view.h"
+#include "game/gun.h"
 #include "game/player.h"
 
 // Functions of 0x004D8000..0x004DBFFF whose class and translation unit are not known yet.
@@ -112,7 +114,6 @@ void *func_004DBA78(UnkObj4DBA78 *arg0)
     return var_v0;
 }
 
-extern void * data_0061ED4C;
 extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
 extern u8 data_006D6AB0;
@@ -124,18 +125,10 @@ void func_002D0BF8(s32, s32, s32, s32);
 void func_004DC158();
 
 /* Synthesized from m2c (0x004DBED0) */
-typedef struct UnkObj4DBED0_data_0061ED4C
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    char pad08[0xC];
-    s32 mField14; /* 0x14 */
-    s32 mField18; /* 0x18 */
-} UnkObj4DBED0_data_0061ED4C;
 
 void func_004DBED0(void)
 {
-    func_002D0BF8(((UnkObj4DBED0_data_0061ED4C *)data_0061ED4C)->mField00, ((UnkObj4DBED0_data_0061ED4C *)data_0061ED4C)->mField14, ((UnkObj4DBED0_data_0061ED4C *)data_0061ED4C)->mField04, ((UnkObj4DBED0_data_0061ED4C *)data_0061ED4C)->mField18);
+    func_002D0BF8(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
     func_002D0960(1);
     func_002CFD50(0);
     func_004DC158();

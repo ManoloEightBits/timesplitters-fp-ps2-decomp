@@ -1,5 +1,6 @@
 #include "common/types.h"
 #include "game/player.h"
+#include "game/view.h"
 
 // Functions of 0x001CC000..0x001CFFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -40,15 +41,10 @@ s32 func_001CEA60(UnkObj1CEA60 *arg0)
 void func_0031A0E8(s32, void *);
 
 /* Synthesized from m2c (0x001CCEF8) */
-typedef struct UnkObj1CCEF8_elem
-{
-    char pad00[0x26C];
-    s32 mField26C; /* 0x26C */
-} UnkObj1CCEF8_elem;
 
 void func_001CCEF8(void)
 {
-    func_0031A0E8(((UnkObj1CCEF8_elem *)(u8 *)(currentplayer->mField08))->mField26C, currentplayer);
+    func_0031A0E8(currentplayer->view->pCam, currentplayer);
 }
 
 void func_001C3448(void *);
@@ -126,9 +122,9 @@ void func_001CF268(void)
 
     if (0.1f < ((UnkObj1CF268_currentplayer *)currentplayer)->mFieldE60)
     {
-        if ((data_00669380 != 0) && ((((UnkObj1CF268_elem *)(u8 *)(((UnkObj1CF268_currentplayer *)currentplayer)->mField13A4))->mField02 & 0x30) == 0x30))
+        if ((data_00669380 != 0) && ((((UnkObj1CF268_elem *)(u8 *)(currentplayer->mField13A4))->mField02 & 0x30) == 0x30))
         {
-            func_0010EE10(((UnkObj1CF268_currentplayer *)currentplayer)->mField00, (s32) ((f32) func_0010EEF8(((UnkObj1CF268_currentplayer *)currentplayer)->mField00) + (((UnkObj1CF268_currentplayer *)currentplayer)->mFieldE60 * 128.0f)));
+            func_0010EE10(currentplayer->mField00, (s32) ((f32) func_0010EEF8(currentplayer->mField00) + (((UnkObj1CF268_currentplayer *)currentplayer)->mFieldE60 * 128.0f)));
         }
     }
     if (data_00669380 > 0)

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_006C3E60.h"
 
 // Functions of 0x00488000..0x0048BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -160,15 +161,8 @@ void func_00489E38(s32 arg0, s32 arg1)
     ((UnkObj489E38_elem *)(u8 *)(func_004BCCE8(arg1, 0xC77668)))->mField248 = arg0;
 }
 
-extern void * data_006C3E60;
 
 /* Synthesized from m2c (0x0048B428) */
-typedef struct UnkObj48B428_data_006C3E60
-{
-    char pad00[0x264];
-    s32 mField264; /* 0x264 */
-    s32 mField268; /* 0x268 */
-} UnkObj48B428_data_006C3E60;
 typedef struct UnkObj48B428_var_t1
 {
     char pad00[0x8];
@@ -186,27 +180,27 @@ void func_0048B428(void)
     var_t1 = data_006C42C4;
     if (var_t1 != ((void *)0))
     {
-        ((UnkObj48B428_data_006C3E60 *)data_006C3E60)->mField264 = 3;
+        data_006C3E60->mField264 = 3;
         do
         {
             temp_f1 = ((UnkObj48B428_var_t1 *)var_t1)->mField08;
-            if (temp_f1 < (f32) ((UnkObj48B428_data_006C3E60 *)data_006C3E60)->mField264)
+            if (temp_f1 < (f32) data_006C3E60->mField264)
             {
-                ((UnkObj48B428_data_006C3E60 *)data_006C3E60)->mField264 = (s32) temp_f1;
+                data_006C3E60->mField264 = (s32) temp_f1;
             }
             var_t1 = ((UnkObj48B428_var_t1 *)var_t1)->mField40;
         } while (var_t1 != ((void *)0));
-        if (((UnkObj48B428_data_006C3E60 *)data_006C3E60)->mField264 < -2)
+        if (data_006C3E60->mField264 < -2)
         {
-            ((UnkObj48B428_data_006C3E60 *)data_006C3E60)->mField264 = -2;
+            data_006C3E60->mField264 = -2;
         }
     }
     else
     {
-        ((UnkObj48B428_data_006C3E60 *)data_006C3E60)->mField264 = 0;
+        data_006C3E60->mField264 = 0;
     }
-    temp_t3 = ((UnkObj48B428_data_006C3E60 *)data_006C3E60)->mField264;
-    ((UnkObj48B428_data_006C3E60 *)data_006C3E60)->mField268 = (s32) ((temp_t3 >= -1) ? (temp_t3 - 1) : -2);
+    temp_t3 = data_006C3E60->mField264;
+    data_006C3E60->mField268 = (s32) ((temp_t3 >= -1) ? (temp_t3 - 1) : -2);
 }
 
 /* Synthesized from m2c (0x00489180) */

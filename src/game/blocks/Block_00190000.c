@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x00190000..0x00193FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -51,7 +52,6 @@ void func_00193928()
 {
 }
 
-extern void * data_00653A50;
 void func_00276138(s32, void *);
 
 /* Synthesized from m2c (0x00191D70) */
@@ -74,11 +74,6 @@ typedef struct UnkObj191D70_arg1
     f32 mField1AC; /* 0x1AC */
     f32 mField1B0; /* 0x1B0 */
 } UnkObj191D70_arg1;
-typedef struct UnkObj191D70_data_00653A50
-{
-    char pad00[0x210];
-    s32 mField210; /* 0x210 */
-} UnkObj191D70_data_00653A50;
 
 void func_00191D70(UnkObj191D70 *arg0, UnkObj191D70_arg1 *arg1)
 {
@@ -87,7 +82,7 @@ void func_00191D70(UnkObj191D70 *arg0, UnkObj191D70_arg1 *arg1)
     arg0->mField08 = (f32) (arg1->mField6C + arg1->mField1B0);
     if (arg1->mField31 == 1)
     {
-        func_00276138(((UnkObj191D70_data_00653A50 *)data_00653A50)->mField210, arg0);
+        func_00276138(currentview->inv_modelviewmtx, arg0);
     }
 }
 
@@ -95,14 +90,9 @@ void func_002DDA90(s32);
 void func_001229F0();
 
 /* Synthesized from m2c (0x00193BB8) */
-typedef struct UnkObj193BB8_data_00653A50
-{
-    char pad00[0x204];
-    s32 mField204; /* 0x204 */
-} UnkObj193BB8_data_00653A50;
 
 void func_00193BB8(void)
 {
     func_001229F0();
-    func_002DDA90(((UnkObj193BB8_data_00653A50 *)data_00653A50)->mField204);
+    func_002DDA90(currentview->perspmtx);
 }

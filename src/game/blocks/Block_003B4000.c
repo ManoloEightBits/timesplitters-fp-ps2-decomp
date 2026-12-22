@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/chrdata.h"
 #include "game/player.h"
 
@@ -43,16 +44,10 @@ void func_003B76C8(void)
     }
 }
 
-extern void * data_00653A50;
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
 
 /* Synthesized from m2c (0x003B62E8) */
-typedef struct UnkObj3B62E8_data_00653A50
-{
-    char pad00[0x384];
-    f32 mField384; /* 0x384 */
-} UnkObj3B62E8_data_00653A50;
 
 void func_003B62E8(void)
 {
@@ -61,7 +56,7 @@ void func_003B62E8(void)
     f32 temp_f2;
     f32 var_f2;
 
-    temp_f1 = ((UnkObj3B62E8_data_00653A50 *)data_00653A50)->mField384;
+    temp_f1 = currentview->fovy;
     if (currentplayer->flags & 0x40)
     {
         var_f2 = temp_f1 - temp_f1;

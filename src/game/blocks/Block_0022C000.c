@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x0022C000..0x0022FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -54,16 +55,10 @@ void func_0022F950(void)
 
 }
 
-extern void * data_00653A50;
 extern char data_00660F38;
 void func_001FBD58(s32);
 
 /* Synthesized from m2c (0x0022E7A0) */
-typedef struct UnkObj22E7A0_data_00653A50
-{
-    char pad00[0x214];
-    s32 mField214; /* 0x214 */
-} UnkObj22E7A0_data_00653A50;
 typedef struct UnkObj22E7A0_elem
 {
     char pad00[0x44];
@@ -74,9 +69,9 @@ void func_0022E7A0(void)
 {
     s32 temp_f1;
 
-    if ((data_00653A50 != ((void *)0)) && (0.15f < data_00805228))
+    if ((currentview != ((void *)0)) && (0.15f < data_00805228))
     {
-        temp_f1 = (s32) (2.0f * (1.0f - data_00805228) * ((UnkObj22E7A0_elem *)(u8 *)(((((UnkObj22E7A0_data_00653A50 *)data_00653A50)->mField214 * 4) + &data_00660F38)))->mField44 * 4e+01f);
+        temp_f1 = (s32) (2.0f * (1.0f - data_00805228) * ((UnkObj22E7A0_elem *)(u8 *)(((currentview->num * 4) + &data_00660F38)))->mField44 * 4e+01f);
         if (temp_f1 > 0)
         {
             func_001FBD58(temp_f1);

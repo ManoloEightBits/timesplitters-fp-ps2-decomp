@@ -94,11 +94,6 @@ typedef struct UnkObj512358
     char pad00[0x154];
     s32 mField154; /* 0x154 */
 } UnkObj512358;
-typedef struct UnkObj512358_data_006EC848
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-} UnkObj512358_data_006EC848;
 typedef struct UnkObj512358_elem
 {
     char pad00[0x18];
@@ -123,7 +118,7 @@ s32 func_00512358(UnkObj512358 *arg0)
         do
         {
             temp_t0 = *var_a0;
-            temp_t3 = ((UnkObj512358_elem *)(u8 *)(((temp_t0 * 0x4C) + ((UnkObj512358_data_006EC848 *)data_006EC848)->mField0C)))->mField18;
+            temp_t3 = ((UnkObj512358_elem *)(u8 *)(((temp_t0 * 0x4C) + data_006EC848->mField0C)))->mField18;
             var_a0 = (s32 *)((u8 *)var_a0 + 4);
             if (var_a5 < temp_t3)
             {
@@ -133,7 +128,7 @@ s32 func_00512358(UnkObj512358 *arg0)
             var_t1 -= 1;
         } while (var_t1 != 0);
     }
-    return ((UnkObj512358_data_006EC848 *)data_006EC848)->mField0C + (var_a4 * 0x4C);
+    return data_006EC848->mField0C + (var_a4 * 0x4C);
 }
 
 extern void * data_006EC858;

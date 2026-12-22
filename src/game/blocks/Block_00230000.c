@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x00230000..0x00233FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -235,21 +236,20 @@ void func_00232010(s32 arg0, s32 arg1, s32 arg2)
 }
 
 extern s32 data_00628EA0;
-extern void * data_00653A50;
 void func_00230E18();
 
 /* Synthesized from m2c (0x00230DC8) */
-typedef struct UnkObj230DC8_data_00653A50
+typedef struct UnkObj230DC8_currentview
 {
     char pad00[0xE04];
     s32 mFieldE04; /* 0xE04 */
-} UnkObj230DC8_data_00653A50;
+} UnkObj230DC8_currentview;
 
 void func_00230DC8(void)
 {
-    if ((data_00653A50 != ((void *)0)) && !(data_00628EA0 & 0x20000000))
+    if ((currentview != ((void *)0)) && !(data_00628EA0 & 0x20000000))
     {
-        ((UnkObj230DC8_data_00653A50 *)data_00653A50)->mFieldE04 = 0;
+        ((UnkObj230DC8_currentview *)currentview)->mFieldE04 = 0;
     }
     func_00230E18();
     return;

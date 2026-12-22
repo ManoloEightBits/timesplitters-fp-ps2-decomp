@@ -236,11 +236,6 @@ s32 func_00274D68(s32, s32);
 void func_0037C238();
 
 /* Synthesized from m2c (0x0037C740) */
-typedef struct UnkObj37C740_currentplayer
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj37C740_currentplayer;
 typedef struct UnkObj37C740_data_0069DDA0
 {
     s32 mField00; /* 0x00 */
@@ -316,7 +311,7 @@ void func_0037C740(void)
         {
             ((UnkObj37C740_data_0069DDA0 *)data_0069DDA0)->mField18 = (s32) (((UnkObj37C740_data_0069DDA0 *)data_0069DDA0)->mField18 + 3);
         }
-        func_00248CC0(((UnkObj37C740_currentplayer *)currentplayer)->mField04, 3, func_00274D68(func_00104B28(0x681), ((UnkObj37C740_data_0069DDA0 *)data_0069DDA0)->mField10 + 1), 0.0f);
+        func_00248CC0(currentplayer->localnum, 3, func_00274D68(func_00104B28(0x681), ((UnkObj37C740_data_0069DDA0 *)data_0069DDA0)->mField10 + 1), 0.0f);
     }
     temp_f1 = ((UnkObj37C740_data_0069DDA0 *)data_0069DDA0)->mField04 - temp_f20;
     ((UnkObj37C740_data_0069DDA0 *)data_0069DDA0)->mField04 = temp_f1;

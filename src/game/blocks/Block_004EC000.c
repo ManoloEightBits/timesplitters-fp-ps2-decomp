@@ -270,3 +270,44 @@ s32 func_004EDCA0(u32 arg0)
 
 extern char data_008361D8;
 extern s32 data_008361E4;
+
+/* Synthesized from m2c (0x004EF6C0) */
+s32 func_004EF6C0(void)
+{
+    s32 var_v0;
+
+    if (data_008361E4 != 0)
+    {
+        data_008361E4 = data_008361E4 - 1;
+        var_v0 = *(s32 *)((data_008361E4 * 4) + (u8 *)&data_008361D8);
+    }
+    else
+    {
+        var_v0 = -1;
+    }
+    return var_v0;
+}
+
+extern s32 data_00835EB0;
+extern s32 data_00835EC0;
+extern s32 data_008362E8;
+void func_0027C138(void *, s32, void *, s32);
+
+/* Synthesized from m2c (0x004EFC38) */
+void func_004EFC38(void)
+{
+    s32 *var_t2;
+    s32 var_t1;
+
+    func_0027C138(&data_00835EB0, 0x48, &data_00835EC0, 0xB);
+    data_008361E4 = 3;
+    var_t2 = &data_008361D8;
+    var_t1 = 0;
+    do
+    {
+        *var_t2 = var_t1 + 0xE5;
+        var_t1 += 1;
+        var_t2 = (s32 *)((u8 *)var_t2 + 4);
+    } while (var_t1 < 3);
+    data_008362E8 = 8;
+}

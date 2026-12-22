@@ -67,11 +67,6 @@ void func_0026A490(void)
 }
 
 /* Synthesized from m2c (0x0026A2E0) */
-typedef struct UnkObj26A2E0_currentplayer
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj26A2E0_currentplayer;
 typedef struct UnkObj26A2E0_elem
 {
     char pad00[0x1764];
@@ -82,7 +77,7 @@ void func_0026A2E0(void)
 {
     s32 temp_t2;
 
-    temp_t2 = ((UnkObj26A2E0_currentplayer *)currentplayer)->mField04;
+    temp_t2 = currentplayer->localnum;
     if (temp_t2 >= 0)
     {
         ((UnkObj26A2E0_elem *)(u8 *)(((temp_t2 * 0x177C) + &data_00662908)))->mField1764 = 0;
@@ -92,11 +87,6 @@ void func_0026A2E0(void)
 }
 
 /* Synthesized from m2c (0x0026A338) */
-typedef struct UnkObj26A338_currentplayer
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj26A338_currentplayer;
 typedef struct UnkObj26A338_elem
 {
     char pad00[0x1764];
@@ -107,7 +97,7 @@ void func_0026A338(void)
 {
     s32 temp_t2;
 
-    temp_t2 = ((UnkObj26A338_currentplayer *)currentplayer)->mField04;
+    temp_t2 = currentplayer->localnum;
     if (temp_t2 >= 0)
     {
         ((UnkObj26A338_elem *)(u8 *)(((temp_t2 * 0x177C) + &data_00662908)))->mField1764 = 0;
@@ -117,11 +107,6 @@ void func_0026A338(void)
 }
 
 /* Synthesized from m2c (0x0026A390) */
-typedef struct UnkObj26A390_currentplayer
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj26A390_currentplayer;
 typedef struct UnkObj26A390_temp_t2
 {
     char pad00[0x1764];
@@ -135,7 +120,7 @@ void func_0026A390(void)
     s32 temp_t3;
     void *temp_t2;
 
-    temp_t3 = ((UnkObj26A390_currentplayer *)currentplayer)->mField04;
+    temp_t3 = currentplayer->localnum;
     if (temp_t3 >= 0)
     {
         temp_t2 = (temp_t3 * 0x177C) + &data_00662908;
@@ -152,11 +137,6 @@ void func_0026A390(void)
 }
 
 /* Synthesized from m2c (0x0026A410) */
-typedef struct UnkObj26A410_currentplayer
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj26A410_currentplayer;
 typedef struct UnkObj26A410_temp_t2
 {
     char pad00[0x1764];
@@ -170,7 +150,7 @@ void func_0026A410(void)
     s32 temp_t3;
     void *temp_t2;
 
-    temp_t3 = ((UnkObj26A410_currentplayer *)currentplayer)->mField04;
+    temp_t3 = currentplayer->localnum;
     if (temp_t3 >= 0)
     {
         temp_t2 = (temp_t3 * 0x177C) + &data_00662908;

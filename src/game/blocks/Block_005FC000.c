@@ -1,62 +1,12 @@
 #include "common/types.h"
 
-typedef struct UnkObj5FC988
-{
-    char pad00[0x2B0];
-    s32 mField2B0; /* 0x2B0 */
-} UnkObj5FC988;
 
-typedef struct UnkObj5FCA58
-{
-    char pad00[0x44];
-    s8 mField44; /* 0x44 */
-} UnkObj5FCA58;
 
-typedef struct UnkObj5FF108
-{
-    char pad00[0x28];
-    s32 mField28; /* 0x28 */
-    s32 mField2C; /* 0x2C */
-} UnkObj5FF108;
 
-typedef struct UnkObj5FCDE0
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-} UnkObj5FCDE0;
 
-typedef struct UnkObj5FE818
-{
-    s32 mField00; /* 0x00 */
-    s8 mField04; /* 0x04 */
-    char pad05[0x3];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE818;
 
-typedef struct UnkObj5FE830
-{
-    s32 mField00; /* 0x00 */
-    s8 mField04; /* 0x04 */
-    char pad05[0x3];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE830;
 
-typedef struct UnkObj5FE8E0
-{
-    s32 mField00; /* 0x00 */
-    s8 mField04; /* 0x04 */
-    char pad05[0x3];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE8E0;
 
-typedef struct UnkObj5FE8F8
-{
-    s32 mField00; /* 0x00 */
-    s8 mField04; /* 0x04 */
-    char pad05[0x3];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE8F8;
 
 extern s32 data_0076E978;
 s32 func_00598768(s32, void *, s32);
@@ -68,863 +18,149 @@ extern char data_0070B7E0;
 void func_00592EC0(void *, s32);
 void func_0058F2C8();
 
-typedef struct UnkObj5FC2C0
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-} UnkObj5FC2C0;
 
-typedef struct UnkObj5FC300
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-} UnkObj5FC300;
 
-typedef struct UnkObj5FE380
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-} UnkObj5FE380;
 
-typedef struct UnkObj5FE3E0
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-} UnkObj5FE3E0;
 
-typedef struct UnkObj5FEB78
-{
-    void *mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-} UnkObj5FEB78;
 
-typedef struct UnkObj5FEB90
-{
-    void *mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-} UnkObj5FEB90;
 
 extern s32 data_0076EA90;
 s64 func_00598808(s32, void *, s32);
 
-typedef struct UnkObj5FC118
-{
-    char pad00[0x38C];
-    s32 mField38C; /* 0x38C */
-} UnkObj5FC118;
-
-typedef struct UnkObj5FC130
-{
-    char pad00[0x490];
-    s32 mField490; /* 0x490 */
-} UnkObj5FC130;
-
-typedef struct UnkObj5FC2A8
-{
-    char pad00[0x88];
-    s64 mField88; /* 0x88 */
-} UnkObj5FC2A8;
-
-typedef struct UnkObj5FC340
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FC340;
-
-typedef struct UnkObj5FC448
-{
-    char pad00[0x88];
-    s64 mField88; /* 0x88 */
-} UnkObj5FC448;
-
-typedef struct UnkObj5FC630
-{
-    char pad00[0x204];
-    s32 mField204; /* 0x204 */
-} UnkObj5FC630;
-
-typedef struct UnkObj5FC960
-{
-    char pad00[0x18C];
-    s32 mField18C; /* 0x18C */
-} UnkObj5FC960;
-
-typedef struct UnkObj5FCB58
-{
-    char pad00[0x84];
-    s32 mField84; /* 0x84 */
-} UnkObj5FCB58;
-
-typedef struct UnkObj5FCBA0
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FCBA0;
-
-typedef struct UnkObj5FCBA8
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FCBA8;
-
-typedef struct UnkObj5FCBB0
-{
-    char pad00[0x8];
-    f32 mField08; /* 0x08 */
-} UnkObj5FCBB0;
-
-typedef struct UnkObj5FCBB8
-{
-    char pad00[0x8];
-    f32 mField08; /* 0x08 */
-} UnkObj5FCBB8;
-
-typedef struct UnkObj5FCBC0
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-} UnkObj5FCBC0;
-
-typedef struct UnkObj5FCBC8
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-} UnkObj5FCBC8;
-
-typedef struct UnkObj5FCC38
-{
-    s64 mField00; /* 0x00 */
-    s64 mField08; /* 0x08 */
-} UnkObj5FCC38;
-typedef struct UnkObj5FCC38_arg1
-{
-    s64 mField00; /* 0x00 */
-    s64 mField08; /* 0x08 */
-} UnkObj5FCC38_arg1;
-
-typedef struct UnkObj5FCC58
-{
-    char pad00[0x10];
-    s32 mField10; /* 0x10 */
-} UnkObj5FCC58;
-
-typedef struct UnkObj5FCC60
-{
-    char pad00[0x10];
-    s32 mField10; /* 0x10 */
-} UnkObj5FCC60;
-
-typedef struct UnkObj5FCC68
-{
-    char pad00[0x14];
-    s32 mField14; /* 0x14 */
-} UnkObj5FCC68;
-
-typedef struct UnkObj5FCC70
-{
-    char pad00[0x14];
-    s32 mField14; /* 0x14 */
-} UnkObj5FCC70;
-
-typedef struct UnkObj5FCD08
-{
-    char pad00[0x50];
-    f32 mField50; /* 0x50 */
-} UnkObj5FCD08;
-
-typedef struct UnkObj5FCD10
-{
-    char pad00[0x50];
-    f32 mField50; /* 0x50 */
-} UnkObj5FCD10;
-
-typedef struct UnkObj5FCD28
-{
-    char pad00[0x154];
-    s32 mField154; /* 0x154 */
-} UnkObj5FCD28;
-
-typedef struct UnkObj5FCD30
-{
-    char pad00[0x154];
-    s32 mField154; /* 0x154 */
-} UnkObj5FCD30;
-
-typedef struct UnkObj5FCD78
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FCD78;
-
-typedef struct UnkObj5FCF68
-{
-    char pad00[0x28];
-    s64 mField28; /* 0x28 */
-} UnkObj5FCF68;
-
-typedef struct UnkObj5FCF70
-{
-    char pad00[0x30];
-    s32 mField30; /* 0x30 */
-} UnkObj5FCF70;
-
-typedef struct UnkObj5FCF78
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x4];
-    s64 mField08; /* 0x08 */
-} UnkObj5FCF78;
-
-typedef struct UnkObj5FCFB8
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x4];
-    s64 mField08; /* 0x08 */
-} UnkObj5FCFB8;
-
-typedef struct UnkObj5FCFF8
-{
-    char pad00[0x8];
-    s64 mField08; /* 0x08 */
-} UnkObj5FCFF8;
-
-typedef struct UnkObj5FD138
-{
-    char pad00[0x8];
-    s64 mField08; /* 0x08 */
-} UnkObj5FD138;
-
-typedef struct UnkObj5FD160
-{
-    char pad00[0x150];
-    s32 mField150; /* 0x150 */
-} UnkObj5FD160;
-
-typedef struct UnkObj5FD168
-{
-    char pad00[0x154];
-    s32 mField154; /* 0x154 */
-} UnkObj5FD168;
-
-typedef struct UnkObj5FD170
-{
-    char pad00[0x158];
-    s32 mField158; /* 0x158 */
-} UnkObj5FD170;
-
-typedef struct UnkObj5FD1F8
-{
-    char pad00[0x8];
-    u8 mField08; /* 0x08 */
-} UnkObj5FD1F8;
-
-typedef struct UnkObj5FD200
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FD200;
-
-typedef struct UnkObj5FD3A8
-{
-    char pad00[0x8];
-    s64 mField08; /* 0x08 */
-} UnkObj5FD3A8;
-
-typedef struct UnkObj5FD3D0
-{
-    char pad00[0x18];
-    s32 mField18; /* 0x18 */
-} UnkObj5FD3D0;
-
-typedef struct UnkObj5FD3D8
-{
-    char pad00[0x1C];
-    s32 mField1C; /* 0x1C */
-} UnkObj5FD3D8;
-
-typedef struct UnkObj5FD3E0
-{
-    char pad00[0x10];
-    s64 mField10; /* 0x10 */
-} UnkObj5FD3E0;
-
-typedef struct UnkObj5FD3E8
-{
-    char pad00[0x20];
-    s32 mField20; /* 0x20 */
-} UnkObj5FD3E8;
-
-typedef struct UnkObj5FD3F0
-{
-    char pad00[0x24];
-    s32 mField24; /* 0x24 */
-} UnkObj5FD3F0;
-
-typedef struct UnkObj5FD4C0
-{
-    char pad00[0x48];
-    s64 mField48; /* 0x48 */
-} UnkObj5FD4C0;
-
-typedef struct UnkObj5FD4C8
-{
-    char pad00[0x50];
-    s32 mField50; /* 0x50 */
-} UnkObj5FD4C8;
-
-typedef struct UnkObj5FD4D0
-{
-    char pad00[0x58];
-    s32 mField58; /* 0x58 */
-} UnkObj5FD4D0;
-
-typedef struct UnkObj5FD508
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FD508;
-
-typedef struct UnkObj5FD540
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FD540;
-
-typedef struct UnkObj5FD548
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FD548;
-
-typedef struct UnkObj5FD558
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FD558;
-
-typedef struct UnkObj5FD620
-{
-    char pad00[0x44];
-    s32 mField44; /* 0x44 */
-} UnkObj5FD620;
-
-typedef struct UnkObj5FD718
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FD718;
-
-typedef struct UnkObj5FD898
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FD898;
-
-typedef struct UnkObj5FD8A0
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FD8A0;
-
-typedef struct UnkObj5FDB18
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FDB18;
-
-typedef struct UnkObj5FDB20
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FDB20;
-
-typedef struct UnkObj5FDB28
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-} UnkObj5FDB28;
-
-typedef struct UnkObj5FDB40
-{
-    char pad00[0x10];
-    s32 mField10; /* 0x10 */
-} UnkObj5FDB40;
-
-typedef struct UnkObj5FDB48
-{
-    char pad00[0x14];
-    s32 mField14; /* 0x14 */
-} UnkObj5FDB48;
-
-typedef struct UnkObj5FDC78
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FDC78;
-
-typedef struct UnkObj5FDC80
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FDC80;
-
-typedef struct UnkObj5FDC88
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-} UnkObj5FDC88;
-
-typedef struct UnkObj5FDC90
-{
-    char pad00[0x1B0];
-    s32 mField1B0; /* 0x1B0 */
-} UnkObj5FDC90;
-
-typedef struct UnkObj5FDCB8
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-} UnkObj5FDCB8;
-
-typedef struct UnkObj5FDCC0
-{
-    char pad00[0x10];
-    s32 mField10; /* 0x10 */
-} UnkObj5FDCC0;
-
-typedef struct UnkObj5FDCC8
-{
-    char pad00[0x14];
-    s32 mField14; /* 0x14 */
-} UnkObj5FDCC8;
-
-typedef struct UnkObj5FDCE0
-{
-    char pad00[0x128];
-    s64 mField128; /* 0x128 */
-} UnkObj5FDCE0;
-
-typedef struct UnkObj5FDCE8
-{
-    char pad00[0x18];
-    s32 mField18; /* 0x18 */
-} UnkObj5FDCE8;
-
-typedef struct UnkObj5FDD00
-{
-    char pad00[0x1C];
-    s32 mField1C; /* 0x1C */
-} UnkObj5FDD00;
-
-typedef struct UnkObj5FDD08
-{
-    char pad00[0x25];
-    u8 mField25; /* 0x25 */
-} UnkObj5FDD08;
-
-typedef struct UnkObj5FDD10
-{
-    char pad00[0x24];
-    u8 mField24; /* 0x24 */
-} UnkObj5FDD10;
-
-typedef struct UnkObj5FDD18
-{
-    char pad00[0x20];
-    s32 mField20; /* 0x20 */
-} UnkObj5FDD18;
-
-typedef struct UnkObj5FDE30
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-} UnkObj5FDE30;
-
-typedef struct UnkObj5FDE48
-{
-    char pad00[0x90];
-    s64 mField90; /* 0x90 */
-} UnkObj5FDE48;
-
-typedef struct UnkObj5FDFA0
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FDFA0;
-
-typedef struct UnkObj5FDFC8
-{
-    char pad00[0xB4];
-    s32 mFieldB4; /* 0xB4 */
-} UnkObj5FDFC8;
-
-typedef struct UnkObj5FDFD0
-{
-    char pad00[0xB8];
-    s32 mFieldB8; /* 0xB8 */
-} UnkObj5FDFD0;
-
-typedef struct UnkObj5FE0F8
-{
-    char pad00[0x108];
-    s32 mField108; /* 0x108 */
-} UnkObj5FE0F8;
-
-typedef struct UnkObj5FE100
-{
-    char pad00[0x10C];
-    s32 mField10C; /* 0x10C */
-} UnkObj5FE100;
-
-typedef struct UnkObj5FE2C8
-{
-    char pad00[0x8];
-    s64 mField08; /* 0x08 */
-} UnkObj5FE2C8;
-
-typedef struct UnkObj5FE2E0
-{
-    char pad00[0x10];
-    s32 mField10; /* 0x10 */
-} UnkObj5FE2E0;
-
-typedef struct UnkObj5FE300
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE300;
-
-typedef struct UnkObj5FE338
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-} UnkObj5FE338;
-
-typedef struct UnkObj5FE350
-{
-    char pad00[0x10];
-    s32 mField10; /* 0x10 */
-} UnkObj5FE350;
-
-typedef struct UnkObj5FE440
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE440;
-
-typedef struct UnkObj5FE448
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-} UnkObj5FE448;
-
-typedef struct UnkObj5FE768
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE768;
-
-typedef struct UnkObj5FE770
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE770;
-
-typedef struct UnkObj5FE7A8
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FE7A8;
-
-typedef struct UnkObj5FE858
-{
-    char pad00[0x4];
-    s8 mField04; /* 0x04 */
-} UnkObj5FE858;
-
-typedef struct UnkObj5FE860
-{
-    char pad00[0x4];
-    u8 mField04; /* 0x04 */
-} UnkObj5FE860;
-
-typedef struct UnkObj5FE868
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE868;
-
-typedef struct UnkObj5FE870
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE870;
-
-typedef struct UnkObj5FE920
-{
-    char pad00[0x4];
-    s8 mField04; /* 0x04 */
-} UnkObj5FE920;
-
-typedef struct UnkObj5FE928
-{
-    char pad00[0x4];
-    u8 mField04; /* 0x04 */
-} UnkObj5FE928;
-
-typedef struct UnkObj5FE930
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE930;
-
-typedef struct UnkObj5FE938
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE938;
-
-typedef struct UnkObj5FE9B0
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FE9B0;
-
-typedef struct UnkObj5FE9C0
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FE9C0;
-
-typedef struct UnkObj5FEBA8
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FEBA8;
-
-typedef struct UnkObj5FEDF0
-{
-    char pad00[0x20];
-    s32 mField20; /* 0x20 */
-} UnkObj5FEDF0;
-
-typedef struct UnkObj5FEDF8
-{
-    char pad00[0x830];
-    s32 mField830; /* 0x830 */
-} UnkObj5FEDF8;
-
-typedef struct UnkObj5FEE00
-{
-    char pad00[0x28];
-    s32 mField28; /* 0x28 */
-} UnkObj5FEE00;
-
-typedef struct UnkObj5FEE08
-{
-    char pad00[0x28];
-    s32 mField28; /* 0x28 */
-} UnkObj5FEE08;
-
-typedef struct UnkObj5FEE30
-{
-    char pad00[0x484];
-    s32 mField484; /* 0x484 */
-} UnkObj5FEE30;
-
-typedef struct UnkObj5FEE38
-{
-    char pad00[0x488];
-    s32 mField488; /* 0x488 */
-} UnkObj5FEE38;
-
-typedef struct UnkObj5FEE40
-{
-    char pad00[0x490];
-    s64 mField490; /* 0x490 */
-} UnkObj5FEE40;
-
-typedef struct UnkObj5FEE58
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FEE58;
-
-typedef struct UnkObj5FEE70
-{
-    char pad00[0x3C0];
-    s32 mField3C0; /* 0x3C0 */
-} UnkObj5FEE70;
-
-typedef struct UnkObj5FEE78
-{
-    char pad00[0x10];
-    s32 mField10; /* 0x10 */
-} UnkObj5FEE78;
-
-typedef struct UnkObj5FEEA0
-{
-    char pad00[0x34C];
-    s32 mField34C; /* 0x34C */
-} UnkObj5FEEA0;
-
-typedef struct UnkObj5FEEA8
-{
-    char pad00[0x358];
-    s32 mField358; /* 0x358 */
-} UnkObj5FEEA8;
-
-typedef struct UnkObj5FEEB0
-{
-    char pad00[0x35C];
-    s32 mField35C; /* 0x35C */
-} UnkObj5FEEB0;
-
-typedef struct UnkObj5FEEB8
-{
-    char pad00[0x350];
-    s32 mField350; /* 0x350 */
-} UnkObj5FEEB8;
-
-typedef struct UnkObj5FEEC0
-{
-    char pad00[0x354];
-    s32 mField354; /* 0x354 */
-} UnkObj5FEEC0;
-
-typedef struct UnkObj5FEEC8
-{
-    char pad00[0x3A0];
-    s32 mField3A0; /* 0x3A0 */
-} UnkObj5FEEC8;
-
-typedef struct UnkObj5FEED0
-{
-    char pad00[0x3BC];
-    s32 mField3BC; /* 0x3BC */
-} UnkObj5FEED0;
-
-typedef struct UnkObj5FEED8
-{
-    char pad00[0x360];
-    s32 mField360; /* 0x360 */
-} UnkObj5FEED8;
-
-typedef struct UnkObj5FEEF0
-{
-    char pad00[0x364];
-    s32 mField364; /* 0x364 */
-} UnkObj5FEEF0;
-
-typedef struct UnkObj5FEEF8
-{
-    char pad00[0x368];
-    s32 mField368; /* 0x368 */
-} UnkObj5FEEF8;
-
-typedef struct UnkObj5FEF00
-{
-    char pad00[0x36C];
-    s32 mField36C; /* 0x36C */
-} UnkObj5FEF00;
-
-typedef struct UnkObj5FEF38
-{
-    char pad00[0x10];
-    s32 mField10; /* 0x10 */
-} UnkObj5FEF38;
-
-typedef struct UnkObj5FEF40
-{
-    char pad00[0x50];
-    s32 mField50; /* 0x50 */
-} UnkObj5FEF40;
-
-typedef struct UnkObj5FF008
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-} UnkObj5FF008;
-
-typedef struct UnkObj5FF010
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FF010;
-
-typedef struct UnkObj5FF018
-{
-    char pad00[0x20];
-    s32 mField20; /* 0x20 */
-} UnkObj5FF018;
-
-typedef struct UnkObj5FF020
-{
-    char pad00[0x24];
-    s32 mField24; /* 0x24 */
-} UnkObj5FF020;
-
-typedef struct UnkObj5FF028
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-} UnkObj5FF028;
-
-typedef struct UnkObj5FF030
-{
-    char pad00[0x10];
-    s32 mField10; /* 0x10 */
-} UnkObj5FF030;
-
-typedef struct UnkObj5FF038
-{
-    char pad00[0x14];
-    s32 mField14; /* 0x14 */
-} UnkObj5FF038;
-
-typedef struct UnkObj5FF058
-{
-    char pad00[0x74];
-    s32 mField74; /* 0x74 */
-} UnkObj5FF058;
-
-typedef struct UnkObj5FF070
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FF070;
-
-typedef struct UnkObj5FF078
-{
-    char pad00[0x78];
-    s32 mField78; /* 0x78 */
-} UnkObj5FF078;
-
-typedef struct UnkObj5FF0E8
-{
-    char pad00[0x1C];
-    s32 mField1C; /* 0x1C */
-} UnkObj5FF0E8;
-
-typedef struct UnkObj5FF0F0
-{
-    char pad00[0x20];
-    s32 mField20; /* 0x20 */
-} UnkObj5FF0F0;
-
-typedef struct UnkObj5FF0F8
-{
-    char pad00[0x320];
-    s32 mField320; /* 0x320 */
-} UnkObj5FF0F8;
-
-typedef struct UnkObj5FF100
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-} UnkObj5FF100;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 extern s32 data_0076E960;
 extern s32 data_0076E9B8;
@@ -940,53 +176,11 @@ extern s32 data_0076EA18;
 extern s32 data_0076EA20;
 void func_005FAE88(s32);
 
-typedef struct UnkObj5FC138
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x84];
-    s64 mField88; /* 0x88 */
-    s8 mField90; /* 0x90 */
-    char pad91[0x87];
-    s8 mField118; /* 0x118 */
-} UnkObj5FC138;
 
-typedef struct UnkObj5FC1E8
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x84];
-    s64 mField88; /* 0x88 */
-    s8 mField90; /* 0x90 */
-    char pad91[0x87];
-    s8 mField118; /* 0x118 */
-} UnkObj5FC1E8;
 
-typedef struct UnkObj5FC480
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x200];
-    s32 mField204; /* 0x204 */
-    s8 mField208; /* 0x208 */
-} UnkObj5FC480;
 
-typedef struct UnkObj5FC540
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x200];
-    s32 mField204; /* 0x204 */
-    s8 mField208; /* 0x208 */
-} UnkObj5FC540;
 
-typedef struct UnkObj5FC648
-{
-    s32 mField00; /* 0x00 */
-    s8 mField04; /* 0x04 */
-} UnkObj5FC648;
 
-typedef struct UnkObj5FC690
-{
-    s32 mField00; /* 0x00 */
-    s8 mField04; /* 0x04 */
-} UnkObj5FC690;
 
 extern s32 data_0076E980;
 extern s32 data_0076E988;
@@ -997,61 +191,15 @@ extern s32 data_0076EA38;
 extern s32 data_0076EA40;
 extern s32 data_0076EA58;
 
-typedef struct UnkObj5FC6E8
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x108];
-    s8 mField10C; /* 0x10C */
-    char pad10D[0x7F];
-    s32 mField18C; /* 0x18C */
-    char pad190[0x120];
-    s32 mField2B0; /* 0x2B0 */
-} UnkObj5FC6E8;
 
-typedef struct UnkObj5FC7F8
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x108];
-    s8 mField10C; /* 0x10C */
-    char pad10D[0x7F];
-    s32 mField18C; /* 0x18C */
-    char pad190[0x120];
-    s32 mField2B0; /* 0x2B0 */
-} UnkObj5FC7F8;
 
-typedef struct UnkObj5FCAA8
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x80];
-    s32 mField84; /* 0x84 */
-} UnkObj5FCAA8;
 
-typedef struct UnkObj5FCB00
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x80];
-    s32 mField84; /* 0x84 */
-} UnkObj5FCB00;
 
 extern s32 data_0076EA80;
 extern s32 data_0076EA88;
 void func_005FCF70(void *);
 
-typedef struct UnkObj5FCE40
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x20];
-    s32 mField24; /* 0x24 */
-    s64 mField28; /* 0x28 */
-} UnkObj5FCE40;
 
-typedef struct UnkObj5FCEB8
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x20];
-    s32 mField24; /* 0x24 */
-    s64 mField28; /* 0x28 */
-} UnkObj5FCEB8;
 
 void func_005FD200(void *);
 s8 func_00598878(s32, const char *, s32);
@@ -1060,238 +208,53 @@ extern s32 data_0076EAA0;
 extern s32 data_0076EAA8;
 void func_005FD3F0(void *);
 
-typedef struct UnkObj5FD178
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x4];
-    s8 mField08; /* 0x08 */
-} UnkObj5FD178;
 
-typedef struct UnkObj5FD1B8
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x4];
-    s8 mField08; /* 0x08 */
-} UnkObj5FD1B8;
 
-typedef struct UnkObj5FD208
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x4];
-    s64 mField08; /* 0x08 */
-    s64 mField10; /* 0x10 */
-    s32 mField18; /* 0x18 */
-    s32 mField1C; /* 0x1C */
-    s32 mField20; /* 0x20 */
-} UnkObj5FD208;
 
-typedef struct UnkObj5FD2D8
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x4];
-    s64 mField08; /* 0x08 */
-    s64 mField10; /* 0x10 */
-    s32 mField18; /* 0x18 */
-    s32 mField1C; /* 0x1C */
-    s32 mField20; /* 0x20 */
-} UnkObj5FD2D8;
 
 extern s32 data_0076EAB0;
 
-typedef struct UnkObj5FD560
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x40];
-    s32 mField44; /* 0x44 */
-} UnkObj5FD560;
 
-typedef struct UnkObj5FD5B8
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x40];
-    s32 mField44; /* 0x44 */
-} UnkObj5FD5B8;
 
-typedef struct UnkObj5FD698
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-} UnkObj5FD698;
 
-typedef struct UnkObj5FD6D8
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-} UnkObj5FD6D8;
 
 extern s32 data_0076EAB8;
 extern s32 data_0076EAC0;
 extern s32 data_0076EAC8;
 
-typedef struct UnkObj5FD720
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-} UnkObj5FD720;
 
-typedef struct UnkObj5FD7C8
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-} UnkObj5FD7C8;
 
 extern s32 data_0076EAD0;
 extern s32 data_0076EAD8;
 
-typedef struct UnkObj5FD920
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-    s32 mField10; /* 0x10 */
-    s32 mField14; /* 0x14 */
-} UnkObj5FD920;
 
-typedef struct UnkObj5FDA10
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-    s32 mField10; /* 0x10 */
-    s32 mField14; /* 0x14 */
-} UnkObj5FDA10;
 
-typedef struct UnkObj5FDB50
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-} UnkObj5FDB50;
 
-typedef struct UnkObj5FDBE0
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-} UnkObj5FDBE0;
 
 extern s32 data_0076EAE0;
 
-typedef struct UnkObj5FDD30
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-    char pad10[0x80];
-    s64 mField90; /* 0x90 */
-} UnkObj5FDD30;
 
-typedef struct UnkObj5FDDB0
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-    char pad10[0x80];
-    s64 mField90; /* 0x90 */
-} UnkObj5FDDB0;
 
 extern s32 data_0076EAE8;
 extern s32 data_0076EAF0;
 extern s32 data_0076EAF8;
 
-typedef struct UnkObj5FDE50
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-    char pad0C[0xA8];
-    s32 mFieldB4; /* 0xB4 */
-    s32 mFieldB8; /* 0xB8 */
-} UnkObj5FDE50;
 
-typedef struct UnkObj5FDEF8
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-    char pad0C[0xA8];
-    s32 mFieldB4; /* 0xB4 */
-    s32 mFieldB8; /* 0xB8 */
-} UnkObj5FDEF8;
 
 extern s32 data_0076EB00;
 
-typedef struct UnkObj5FDFD8
-{
-    char pad00[0x8];
-    s8 mField08; /* 0x08 */
-    char pad09[0xFF];
-    s32 mField108; /* 0x108 */
-    s32 mField10C; /* 0x10C */
-} UnkObj5FDFD8;
 
-typedef struct UnkObj5FE060
-{
-    char pad00[0x8];
-    s8 mField08; /* 0x08 */
-    char pad09[0xFF];
-    s32 mField108; /* 0x108 */
-    s32 mField10C; /* 0x10C */
-} UnkObj5FE060;
 
 extern s32 data_0076EB18;
 extern s32 data_0076EB20;
 extern s32 data_0076EB28;
 
-typedef struct UnkObj5FE138
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x4];
-    s64 mField08; /* 0x08 */
-    s32 mField10; /* 0x10 */
-} UnkObj5FE138;
 
-typedef struct UnkObj5FE1F8
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x4];
-    s64 mField08; /* 0x08 */
-    s32 mField10; /* 0x10 */
-} UnkObj5FE1F8;
 
-typedef struct UnkObj5FE450
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE450;
 
-typedef struct UnkObj5FE4B0
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE4B0;
 
-typedef struct UnkObj5FD510
-{
-    s64 mField00; /* 0x00 */
-    s32 mField08; /* 0x08 */
-} UnkObj5FD510;
 
-typedef struct UnkObj5FD520
-{
-    s64 mField00; /* 0x00 */
-    s32 mField08; /* 0x08 */
-} UnkObj5FD520;
 
-typedef struct UnkObj5FE748
-{
-    s64 mField00; /* 0x00 */
-    s32 mField08; /* 0x08 */
-} UnkObj5FE748;
 
 /* Synthesized from m2c (0x005FC348) */
 typedef struct UnkObj5FC348

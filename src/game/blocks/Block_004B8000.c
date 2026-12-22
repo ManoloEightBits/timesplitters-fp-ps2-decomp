@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_006C3E60.h"
 
 // Functions of 0x004B8000..0x004BBFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -136,25 +137,17 @@ void *func_004B91B8(UnkObj4B91B8 *arg0, s32 arg1)
     return arg0->mField74 + (arg1 << 6) + (char *)&data_006C6550;
 }
 
-extern void * data_006C3E60;
 
 /* Synthesized from m2c (0x004BB158) */
-typedef struct UnkObj4BB158_data_006C3E60
-{
-    char pad00[0x41D8];
-    s32 mField41D8; /* 0x41D8 */
-    char pad41DC[0x4];
-    s32 mField41E0; /* 0x41E0 */
-} UnkObj4BB158_data_006C3E60;
 
 s32 func_004BB158(void)
 {
     s32 var_v0;
 
     var_v0 = 0;
-    if (((UnkObj4BB158_data_006C3E60 *)data_006C3E60)->mField41D8 < 0xA)
+    if (data_006C3E60->mField41D8 < 0xA)
     {
-        var_v0 = ((UnkObj4BB158_data_006C3E60 *)data_006C3E60)->mField41E0 < 0x1E;
+        var_v0 = data_006C3E60->mField41E0 < 0x1E;
     }
     return var_v0;
 }
@@ -189,11 +182,6 @@ typedef struct UnkObj4BA768
     char pad04[0x218];
     s32 mField21C; /* 0x21C */
 } UnkObj4BA768;
-typedef struct UnkObj4BA768_data_006C3E60
-{
-    char pad00[0x41D8];
-    s32 mField41D8; /* 0x41D8 */
-} UnkObj4BA768_data_006C3E60;
 typedef struct UnkObj4BA768_elem
 {
     char pad00[0xA8];
@@ -204,11 +192,11 @@ void func_004BA768(UnkObj4BA768 *arg0)
 {
     arg0->mField21C = 0;
     {
-        UnkObj4BA768_elem *elem0 = (UnkObj4BA768_elem *)(data_006C3E60 + (arg0->mField00 * 0xB4) + 0x81A8);
+        UnkObj4BA768_elem *elem0 = (UnkObj4BA768_elem *)((u8 *)data_006C3E60 + (arg0->mField00 * 0xB4) + 0x81A8);
 
         elem0->mFieldA8 = 0;
     }
-    ((UnkObj4BA768_data_006C3E60 *)data_006C3E60)->mField41D8 = (s32) (((UnkObj4BA768_data_006C3E60 *)data_006C3E60)->mField41D8 - 1);
+    data_006C3E60->mField41D8 = (s32) (data_006C3E60->mField41D8 - 1);
 }
 
 /* Synthesized from m2c (0x004BB2F8) */
@@ -220,7 +208,7 @@ typedef struct UnkObj4BB2F8_elem
 
 s32 func_004BB2F8(s32 arg0)
 {
-    return ((UnkObj4BB2F8_elem *)(u8 *)(((arg0 * 0x220) + data_006C3E60)))->mField426C > 0;
+    return ((UnkObj4BB2F8_elem *)(u8 *)(((arg0 * 0x220) + (u8 *)data_006C3E60)))->mField426C > 0;
 }
 
 void func_005D9928(s32, s32, s32, s32);
@@ -243,9 +231,9 @@ void func_004BA0D8(UnkObj4BA0D8 *arg0)
     s32 temp_s0;
 
     {
-        UnkObj4BA0D8_elem *elem0 = (UnkObj4BA0D8_elem *)(data_006C3E60 + (arg0->mField0C * 0x8C) + 0xDD14);
+        UnkObj4BA0D8_elem *elem0 = (UnkObj4BA0D8_elem *)((u8 *)data_006C3E60 + (arg0->mField0C * 0x8C) + 0xDD14);
 
-        temp_s0 = data_006C3E60 + (elem0->mField7C * 0xB4) + 0x81A8;
+        temp_s0 = (u8 *)data_006C3E60 + (elem0->mField7C * 0xB4) + 0x81A8;
     }
     func_005D9928(((u8 *)arg0) + 0x20, 0x3F, func_00104B28(0x9CC), temp_s0 + 0x20);
 }
@@ -308,15 +296,10 @@ typedef struct UnkObj4BB268
 void func_004BB268(UnkObj4BB268 *arg0)
 {
     arg0->mFieldA8 = 1;
-    func_004B9960(arg0, data_006C3E60 + 0xDD14);
+    func_004B9960(arg0, (u8 *)data_006C3E60 + 0xDD14);
 }
 
 /* Synthesized from m2c (0x004BB7A0) */
-typedef struct UnkObj4BB7A0_data_006C3E60
-{
-    char pad00[0x280];
-    s32 mField280; /* 0x280 */
-} UnkObj4BB7A0_data_006C3E60;
 
 void func_004BB7A0(void)
 {
@@ -325,10 +308,10 @@ void func_004BB7A0(void)
     void **var_t1;
     void *var_t2;
 
-    if ((((UnkObj4BB7A0_data_006C3E60 *)data_006C3E60)->mField280) > 0)
+    if ((data_006C3E60->mField280) > 0)
     {
-        var_t2 = data_006C3E60 + 0x288;
-        var_t3 = (((UnkObj4BB7A0_data_006C3E60 *)data_006C3E60)->mField280);
+        var_t2 = (u8 *)data_006C3E60 + 0x288;
+        var_t3 = (data_006C3E60->mField280);
         var_t1 = sp;
         do
         {

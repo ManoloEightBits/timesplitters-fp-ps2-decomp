@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/player.h"
 
 // Functions of 0x0025C000..0x0025FFFF whose class and translation unit are not known yet.
@@ -95,7 +96,6 @@ void func_0025F3B8(hudHealthArmourData_s *arg0, prop_s *arg1)
     }
 }
 
-extern void * data_0061ED4C;
 extern s32 data_00661CE4;
 extern f32 data_00661CE8;
 void func_002D19D0(s32, s32, s32, s32, s32);
@@ -106,14 +106,6 @@ extern char data_006686F8;
 f32 func_005CB530(f32, f32);
 
 /* Synthesized from m2c (0x0025CA28) */
-typedef struct UnkObj25CA28_data_0061ED4C
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    char pad08[0xC];
-    s32 mField14; /* 0x14 */
-    s32 mField18; /* 0x18 */
-} UnkObj25CA28_data_0061ED4C;
 
 void func_0025CA28(void)
 {
@@ -127,10 +119,10 @@ void func_0025CA28(void)
         func_002CFD50(0);
         func_002D0960(1);
         func_002D0488(1);
-        temp_a1 = ((UnkObj25CA28_data_0061ED4C *)data_0061ED4C)->mField18;
-        func_002D19D0(((UnkObj25CA28_data_0061ED4C *)data_0061ED4C)->mField00, temp_a1 - temp_s0, ((UnkObj25CA28_data_0061ED4C *)data_0061ED4C)->mField04 + 1, temp_a1 + 1, 0x80);
-        temp_a1_2 = ((UnkObj25CA28_data_0061ED4C *)data_0061ED4C)->mField14;
-        func_002D19D0(((UnkObj25CA28_data_0061ED4C *)data_0061ED4C)->mField00, temp_a1_2, ((UnkObj25CA28_data_0061ED4C *)data_0061ED4C)->mField04 + 1, temp_a1_2 + temp_s0 + 1, 0x80);
+        temp_a1 = currentwindow->bottom;
+        func_002D19D0(currentwindow->left, temp_a1 - temp_s0, currentwindow->right + 1, temp_a1 + 1, 0x80);
+        temp_a1_2 = currentwindow->top;
+        func_002D19D0(currentwindow->left, temp_a1_2, currentwindow->right + 1, temp_a1_2 + temp_s0 + 1, 0x80);
     }
 }
 
@@ -146,11 +138,6 @@ typedef struct UnkObj25FFC0_temp_s1
     f32 mField00; /* 0x00 */
     f32 mField04; /* 0x04 */
 } UnkObj25FFC0_temp_s1;
-typedef struct UnkObj25FFC0_elem
-{
-    char pad00[0x104];
-    f32 mField104; /* 0x104 */
-} UnkObj25FFC0_elem;
 
 void func_0025FFC0(s32 arg0, UnkObj25FFC0_arg1 *arg1)
 {
@@ -165,11 +152,6 @@ extern char data_00662908;
 void func_004E0528();
 
 /* Synthesized from m2c (0x0025DF10) */
-typedef struct UnkObj25DF10_currentplayer
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj25DF10_currentplayer;
 
 void func_0025DF10(void)
 {
@@ -177,7 +159,7 @@ void func_0025DF10(void)
 
     if (currentplayer != ((void *)0))
     {
-        temp_t3 = ((UnkObj25DF10_currentplayer *)currentplayer)->mField04;
+        temp_t3 = currentplayer->localnum;
         if ((temp_t3 >= 0) && (*(s32 *)((temp_t3 * 0x177C) + (u8 *)&data_00662908) == 0x11))
         {
             func_004E0528();

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x0033C000..0x0033FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -154,17 +155,11 @@ void func_0033C4F8(UnkObj33C4F8 *arg0)
 extern s32 data_0068FF18;
 extern s32 data_0068FF1C;
 extern f32 data_00690B44;
-extern void * currentplayer;
 s32 func_002470B0();
 void func_00247100(s32, void *);
 void **func_003DBD88();
 
 /* Synthesized from m2c (0x0033D560) */
-typedef struct UnkObj33D560_currentplayer
-{
-    char pad00[0xE98];
-    void *mFieldE98; /* 0xE98 */
-} UnkObj33D560_currentplayer;
 typedef struct UnkObj33D560_temp_s0
 {
     char pad00[0x1CC];
@@ -185,7 +180,7 @@ void func_0033D560(void)
     if (temp_v0 != ((void *)0))
     {
         temp_s0 = *temp_v0;
-        ((UnkObj33D560_currentplayer *)currentplayer)->mFieldE98 = temp_s0;
+        currentplayer->mFieldE98 = temp_s0;
         if (data_00690B44 == -1.0f)
         {
             temp_v0_2 = func_002470B0();

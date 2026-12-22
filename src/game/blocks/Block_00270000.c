@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/player.h"
 
 // Functions of 0x00270000..0x00273FFF whose class and translation unit are not known yet.
@@ -122,7 +123,6 @@ void func_00270FC0(UnkObj270FC0 *arg0)
     func_00270E20(((u8 *)arg0) + (arg0->mFieldE0 * 0x1C));
 }
 
-extern s32 * data_0061ED4C;
 extern f32 data_00661CFC;
 extern s32 data_00668718;
 extern char data_00668F00;

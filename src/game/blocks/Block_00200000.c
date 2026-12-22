@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x00200000..0x00203FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -206,7 +207,6 @@ void func_00200F38(void)
     }
 }
 
-extern void * data_0061ED4C;
 void func_001FB698(s32, s32, s32, s32, s32);
 void func_001FBD58(s32);
 s32 func_005D01F8(f32);
@@ -217,14 +217,6 @@ typedef struct UnkObj201008
     char pad00[0x1AC];
     f32 mField1AC; /* 0x1AC */
 } UnkObj201008;
-typedef struct UnkObj201008_data_0061ED4C
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    char pad08[0xC];
-    s32 mField14; /* 0x14 */
-    s32 mField18; /* 0x18 */
-} UnkObj201008_data_0061ED4C;
 
 void func_00201008(UnkObj201008 *arg0)
 {
@@ -243,7 +235,7 @@ void func_00201008(UnkObj201008 *arg0)
     {
         var_f20 = 1.0f - ((temp_f0 - 0.2f) / 1.3f);
     }
-    func_001FB698(((UnkObj201008_data_0061ED4C *)data_0061ED4C)->mField00, ((UnkObj201008_data_0061ED4C *)data_0061ED4C)->mField14, ((UnkObj201008_data_0061ED4C *)data_0061ED4C)->mField04 + 1, ((UnkObj201008_data_0061ED4C *)data_0061ED4C)->mField18 + 1, ((s32) (var_f20 * 127.0f) & 0xFF) | 0x7F7F7F00);
+    func_001FB698(currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, ((s32) (var_f20 * 127.0f) & 0xFF) | 0x7F7F7F00);
     return;
 }
 

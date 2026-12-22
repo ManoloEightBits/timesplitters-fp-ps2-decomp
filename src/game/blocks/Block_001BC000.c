@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/player.h"
 
 // Functions of 0x001BC000..0x001BFFFF whose class and translation unit are not known yet.
@@ -7,7 +8,6 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-extern s32 data_00653A48;
 extern s32 data_00653A7C;
 extern s32 data_007FAB50;
 
@@ -18,7 +18,7 @@ void *func_001BEBE8()
 
 s32 func_001BF528()
 {
-    return data_00653A48;
+    return camAllViews;
 }
 
 s32 func_001BF778()
@@ -109,9 +109,9 @@ void func_001BF608(void)
     void *var_t2;
 
     temp_v0 = func_001079D8(0x6000, 1);
-    data_00653A48 = temp_v0;
+    camAllViews = temp_v0;
     func_005D7F08(temp_v0, 0, 0x6000);
-    var_t2 = data_00653A48;
+    var_t2 = camAllViews;
     var_t1 = 0;
     do
     {
@@ -173,4 +173,77 @@ void func_001BE150();
 void func_001BE120(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6)
 {
     func_001BE150(arg0, arg1, arg2, arg3, arg4, arg5, arg6, 0, 0);
+}
+
+void func_001BF1D8(void *, s32);
+void func_00231468();
+
+/* Synthesized from m2c (0x001BF318) */
+typedef struct UnkObj1BF318
+{
+    char pad00[0x200];
+    s32 mField200; /* 0x200 */
+    s32 mField204; /* 0x204 */
+    s32 mField208; /* 0x208 */
+    s32 mField20C; /* 0x20C */
+    s32 mField210; /* 0x210 */
+    char pad214[0x58];
+    s32 mField26C; /* 0x26C */
+    s32 mField270; /* 0x270 */
+    s32 mField274; /* 0x274 */
+    s32 mField278; /* 0x278 */
+    char pad27C[0xB7E];
+    s8 mFieldDFA; /* 0xDFA */
+    char padDFB[0x6];
+    s8 mFieldE01; /* 0xE01 */
+    char padE02[0x6];
+    s16 mFieldE08; /* 0xE08 */
+    s16 mFieldE0A; /* 0xE0A */
+} UnkObj1BF318;
+
+void func_001BF318(UnkObj1BF318 *arg0)
+{
+    s32 temp_s1;
+    s32 var_t0;
+    s32 var_t0_2;
+    s8 *var_t1;
+    s8 *var_t1_2;
+    s8 temp_t3;
+    s8 temp_t3_2;
+
+    arg0->mField200 = 0;
+    arg0->mField204 = 0;
+    arg0->mField208 = 0;
+    arg0->mField20C = 0;
+    arg0->mField210 = 0;
+    temp_s1 = (s32) ((u8 *)arg0 - (s32)camAllViews) >> 0xC;
+    func_00231468();
+    arg0->mFieldE08 = 0;
+    var_t0 = 0;
+    arg0->mFieldE0A = 0;
+    var_t1 = ((u8 *)arg0) + 0xDF6;
+    arg0->mField26C = 0;
+    arg0->mField270 = 0;
+    arg0->mField274 = 0;
+    arg0->mField278 = 0;
+    do
+    {
+        temp_t3 = temp_s1 == var_t0;
+        var_t0 += 1;
+        *var_t1 = temp_t3;
+        var_t1 += 1;
+    } while (var_t0 < 4);
+    var_t0_2 = 0;
+    var_t1_2 = ((u8 *)arg0) + 0xDFB;
+    do
+    {
+        temp_t3_2 = temp_s1 == var_t0_2;
+        var_t0_2 += 1;
+        *var_t1_2 = temp_t3_2;
+        var_t1_2 += 1;
+    } while (var_t0_2 < 6);
+    arg0->mFieldDFA = 0;
+    arg0->mFieldE01 = 1;
+    func_001BF1D8(arg0, 0);
+    return;
 }

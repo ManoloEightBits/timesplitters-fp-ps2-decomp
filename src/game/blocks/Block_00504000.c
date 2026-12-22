@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_00643674.h"
 
 // Functions of 0x00504000..0x00507FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -74,7 +75,6 @@ void func_00506DE0(s32 arg0)
 }
 
 void func_00506AC0();
-extern s32 data_00643674;
 extern s32 data_00836BD8;
 extern s32 * data_00836CD8;
 extern s32 * data_00836CDC;

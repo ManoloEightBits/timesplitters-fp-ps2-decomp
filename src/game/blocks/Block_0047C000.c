@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_006C3E60.h"
 
 /* Synthesized from m2c (0x0047C2E0) */
 typedef struct UnkObj47C2E0
@@ -18,7 +19,6 @@ void func_0047C2E0(UnkObj47C2E0 *arg0)
     }
 }
 
-extern void * data_006C3E60;
 void func_005D7F08(void *, s32, s32);
 void func_0047DE18();
 
@@ -32,21 +32,16 @@ typedef struct UnkObj47D968_data_006C3E60
 
 void func_0047D968(void)
 {
-    ((UnkObj47D968_data_006C3E60 *)data_006C3E60)->mField280 = 0;
+    data_006C3E60->mField280 = 0;
     ((UnkObj47D968_data_006C3E60 *)data_006C3E60)->mField284 = -1;
-    func_005D7F08(data_006C3E60 + 0x288, 0, 0x2C88);
+    func_005D7F08((u8 *)data_006C3E60 + 0x288, 0, 0x2C88);
 }
 
 /* Synthesized from m2c (0x0047E978) */
-typedef struct UnkObj47E978_data_006C3E60
-{
-    char pad00[0x11854];
-    s8 mField11854; /* 0x11854 */
-} UnkObj47E978_data_006C3E60;
 
 void func_0047E978(void)
 {
-    if (((UnkObj47E978_data_006C3E60 *)data_006C3E60)->mField11854 == 0)
+    if (data_006C3E60->mField11854 == 0)
     {
         func_0047DE18();
     }
@@ -85,11 +80,6 @@ void func_0047CB40(s32 arg0)
 }
 
 /* Synthesized from m2c (0x0047CC28) */
-typedef struct UnkObj47CC28_data_006C3E60
-{
-    char pad00[0xDD10];
-    s32 mFieldDD10; /* 0xDD10 */
-} UnkObj47CC28_data_006C3E60;
 typedef struct UnkObj47CC28_var_t0
 {
     char pad00[0x20];
@@ -112,11 +102,11 @@ void func_0047CC28(s32 arg0, s32 arg1)
     void *var_t0;
     void *var_t2;
 
-    temp_t3 = ((UnkObj47CC28_data_006C3E60 *)data_006C3E60)->mFieldDD10;
+    temp_t3 = data_006C3E60->mFieldDD10;
     if (temp_t3 > 0)
     {
         var_a7 = temp_t3;
-        var_t0 = data_006C3E60 + 0xDD14;
+        var_t0 = (u8 *)data_006C3E60 + 0xDD14;
         do
         {
             if (((UnkObj47CC28_var_t0 *)var_t0)->mField80 == 3)

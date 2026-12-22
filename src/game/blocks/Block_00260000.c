@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x00260000..0x00263FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -56,7 +57,6 @@ void func_00261240(UnkObj261240 *arg0)
     }
 }
 
-extern void * data_0061ED4C;
 void func_002D0960(s32);
 void func_002D19D0(s32, s32, s32, s32, s32);
 
@@ -67,16 +67,6 @@ typedef struct UnkObj2612C0
     s32 mField1708; /* 0x1708 */
     f32 mField170C; /* 0x170C */
 } UnkObj2612C0;
-typedef struct UnkObj2612C0_data_0061ED4C
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    char pad08[0xC];
-    s32 mField14; /* 0x14 */
-    s32 mField18; /* 0x18 */
-    char pad1C[0x4];
-    s32 mField20; /* 0x20 */
-} UnkObj2612C0_data_0061ED4C;
 
 void func_002612C0(UnkObj2612C0 *arg0)
 {
@@ -94,15 +84,15 @@ void func_002612C0(UnkObj2612C0 *arg0)
         {
             var_f2 = 2.0f - var_f2;
         }
-        temp_f21 = (f32) ((UnkObj2612C0_data_0061ED4C *)data_0061ED4C)->mField20;
+        temp_f21 = (f32) currentwindow->height;
         temp_f20 = temp_f21 * 0.5f * var_f2;
         temp_f21_2 = temp_f21 - temp_f20;
         temp_s0 = (s32) (var_f2 * 127.0f);
         func_002D0960(1);
-        func_002D19D0(((UnkObj2612C0_data_0061ED4C *)data_0061ED4C)->mField00, ((UnkObj2612C0_data_0061ED4C *)data_0061ED4C)->mField14, ((UnkObj2612C0_data_0061ED4C *)data_0061ED4C)->mField04, ((UnkObj2612C0_data_0061ED4C *)data_0061ED4C)->mField18, temp_s0 | 0x7F7F7F00);
-        temp_a1 = ((UnkObj2612C0_data_0061ED4C *)data_0061ED4C)->mField14;
-        func_002D19D0(((UnkObj2612C0_data_0061ED4C *)data_0061ED4C)->mField00, temp_a1, ((UnkObj2612C0_data_0061ED4C *)data_0061ED4C)->mField04, (s32) ((f32) temp_a1 + temp_f20), 0x7F000000);
-        func_002D19D0(((UnkObj2612C0_data_0061ED4C *)data_0061ED4C)->mField00, (s32) ((f32) ((UnkObj2612C0_data_0061ED4C *)data_0061ED4C)->mField14 + temp_f21_2), ((UnkObj2612C0_data_0061ED4C *)data_0061ED4C)->mField04, ((UnkObj2612C0_data_0061ED4C *)data_0061ED4C)->mField18, 0x7F000000);
+        func_002D19D0(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom, temp_s0 | 0x7F7F7F00);
+        temp_a1 = currentwindow->top;
+        func_002D19D0(currentwindow->left, temp_a1, currentwindow->right, (s32) ((f32) temp_a1 + temp_f20), 0x7F000000);
+        func_002D19D0(currentwindow->left, (s32) ((f32) currentwindow->top + temp_f21_2), currentwindow->right, currentwindow->bottom, 0x7F000000);
     }
     return;
 }

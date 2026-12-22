@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_006C3E60.h"
 
 // Functions of 0x00494000..0x00497FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -108,7 +109,6 @@ void func_00495168(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3)
 extern s32 data_00643670;
 extern char data_00643678;
 extern u8 data_00644FCC;
-extern void * data_006C3E60;
 extern s32 data_006C44E0;
 extern s32 data_006C44E4;
 extern f32 data_006C44F0;
@@ -118,12 +118,6 @@ extern f32 data_006C4514;
 void func_0048FFD0(s32, f32, f32, f32, f32);
 
 /* Synthesized from m2c (0x00495BC8) */
-typedef struct UnkObj495BC8_data_006C3E60
-{
-    char pad00[0x2F94];
-    f32 mField2F94; /* 0x2F94 */
-    f32 mField2F98; /* 0x2F98 */
-} UnkObj495BC8_data_006C3E60;
 typedef struct UnkObj495BC8_temp_t0
 {
     char pad00[0x20];
@@ -143,11 +137,11 @@ void func_00495BC8(void)
     temp_f21 = data_006C44F0 + ((((UnkObj495BC8_temp_t0 *)temp_t0)->mField20 - (f32) data_006C44E0) * data_006C4510);
     temp_f20 = data_006C44F4 + ((((UnkObj495BC8_temp_t0 *)temp_t0)->mField24 - (f32) data_006C44E4) * data_006C4514);
     temp_s0 = data_00644FCC | 0x7F7F0000;
-    func_0048FFD0(temp_s0, ((UnkObj495BC8_data_006C3E60 *)data_006C3E60)->mField2F94, (((UnkObj495BC8_data_006C3E60 *)data_006C3E60)->mField2F98), temp_f21, (((UnkObj495BC8_data_006C3E60 *)data_006C3E60)->mField2F98));
-    temp_f12 = ((UnkObj495BC8_data_006C3E60 *)data_006C3E60)->mField2F94;
-    func_0048FFD0(temp_s0, temp_f12, ((UnkObj495BC8_data_006C3E60 *)data_006C3E60)->mField2F98, temp_f12, temp_f20);
-    func_0048FFD0(temp_s0, temp_f21, ((UnkObj495BC8_data_006C3E60 *)data_006C3E60)->mField2F98, temp_f21, temp_f20);
-    func_0048FFD0(temp_s0, ((UnkObj495BC8_data_006C3E60 *)data_006C3E60)->mField2F94, temp_f20, temp_f21, temp_f20);
+    func_0048FFD0(temp_s0, data_006C3E60->mField2F94, (data_006C3E60->mField2F98), temp_f21, (data_006C3E60->mField2F98));
+    temp_f12 = data_006C3E60->mField2F94;
+    func_0048FFD0(temp_s0, temp_f12, data_006C3E60->mField2F98, temp_f12, temp_f20);
+    func_0048FFD0(temp_s0, temp_f21, data_006C3E60->mField2F98, temp_f21, temp_f20);
+    func_0048FFD0(temp_s0, data_006C3E60->mField2F94, temp_f20, temp_f21, temp_f20);
 }
 
 s32 func_00494E60();     // 0x00494E60

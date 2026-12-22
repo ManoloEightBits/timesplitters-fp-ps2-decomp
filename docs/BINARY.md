@@ -113,6 +113,10 @@ Declared once, in `include/game/`; a block includes the header and never declare
 | `data_00682F2C` | `gunInfo_s *`, the weapon types (`gun.h`) | Elements of 0x29C bytes, indexed by `+0x30` of a weapon (`chrgun_s.gunType` in *TimeSplitters 2*), with fire modes of 0x7C bytes from `+0x68` (`func_002E50F0`). |
 | `data_006834A8` | `UnkObj6834A8[0x46]` (`gun.h`) | Elements of 0x3C bytes; `+0x10` is a weapon type below 0x42 (`func_002F6B28`). A character holds indexes into it. |
 | `data_00643674` | `UnkObj643674 *` (`unk_00643674.h`) | Top of a stack of up to five (`func_0014C9F8` pushes, `func_0014CB10` pops); 342 drafts use it. Its purpose is not known. |
+| `currentview` (`0x00653A50`), `camAllViews` (`0x00653A48`) | `ViewDef_s *` (`view.h`) | `func_001BF608` allocates six of 0x1000 bytes and numbers them; `func_001C8970` sets the current one from `+0x08` of a player. *TimeSplitters 2*: `camAllViews`, `camNumViews` and `currentview` are three consecutive words of `cam/cam.c`, in this order. |
+| `currentwindow` (`0x0061ED4C`) | `window_s *` (`view.h`) | `func_00249620` points it at a window that `func_00122738` has just filled, and puts the old one back. *TimeSplitters 2*: `currentwindow` (`window/window.c`). |
+| `data_006C3E60` | `UnkObj6C3E60 *` (`unk_006C3E60.h`) | `func_0048C728` allocates and clears 0x11948 bytes. Counts followed by their arrays: 30 elements of 0x220 bytes fit exactly between `+0x41E4` and the next count, and the count is compared with 0x1E; 130 of 0xB4 fit between `+0x81A8` and the next. TS2 has loose globals for its map editor, so no names come from there. |
+| `data_006B0A20` | `UnkObj6B0A20 *` (`unk_006B0A20.h`) | Allocated with 0x24A4 bytes; its purpose is not known. |
 | `data_006EC848` | `UnkObj6EC848 *` (`unk_006EC848.h`) | Eight matching functions; its purpose is not known. |
 
 `+0xD28` (`heatPtr`) belongs to `player_s`: it was in `chrdata_s` by mistake, because `func_002E7048` reads it through
@@ -130,6 +134,16 @@ field takes its TS2 name only when our code uses it that way:
 - The same function sets `+0x98` (`desteyeheight`) to `+0x84` (`height`) or `+0x88` (`crouchheight`) less `+0x90`
   (`eyedist`), and moves `+0x94` (`eyeheight`) towards it. `func_0012E278` sets those four from the character's scale.
 - `movementtype` is where TS2 has it, 8 bytes after `numframes`.
+
+### `ViewDef_s`
+
+The fields of TS2's `ViewDef_s` and `window_s` in the same order. Up to `particleScale` (`+0x268`) the offsets are the same;
+`pos` comes 0xC bytes later here and the vectors after it 0xA8 or more. What fixes each one: `func_001C1610` points the four
+matrix pointers at `+0x000`, `+0x080`, `+0x100` and `+0x180`; `func_00122738` computes every field of the window from its four
+edges; `func_001BEC10` stores `pos` and the room it finds for it twice (`room`, `lastroom`); `func_001BF1D8` starts `up` at
+(0, 1, 0) and `right` at (1, 0, 0); `func_001C3318` stores a tangent and then that by the aspect (the half height and half
+width). `lookat`, `lookdir`, `fovy` and `destfovy` follow from the order and from how they are used. Unnamed: `+0x288`,
+`+0x2A8` and what lies after `+0x38C`.
 
 ### `chrdata_s`
 
