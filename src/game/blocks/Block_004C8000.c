@@ -121,3 +121,41 @@ s32 func_004CB2B8(void)
     return var_v0;
 }
 
+/* Synthesized from m2c (0x004CB738) */
+typedef struct UnkObj4CB738
+{
+    char pad00[0x10];
+    void *mField10; /* 0x10 */
+} UnkObj4CB738;
+typedef struct UnkObj4CB738_var_t2
+{
+    char pad00[0x10];
+    void *mField10; /* 0x10 */
+} UnkObj4CB738_var_t2;
+
+void *func_004CB738(UnkObj4CB738 *arg0)
+{
+    void *temp_t3;
+    void *var_a0;
+    void *var_t2;
+    void *var_v0;
+
+    var_a0 = arg0;
+    var_v0 = ((void *)0);
+    if (var_a0 != ((void *)0))
+    {
+        var_t2 = arg0->mField10;
+        if (var_t2 != ((void *)0))
+        {
+            do
+            {
+                temp_t3 = ((UnkObj4CB738_var_t2 *)var_t2)->mField10;
+                var_a0 = var_t2;
+                var_t2 = temp_t3;
+            } while (temp_t3 != ((void *)0));
+        }
+        var_v0 = var_a0;
+    }
+    return var_v0;
+}
+

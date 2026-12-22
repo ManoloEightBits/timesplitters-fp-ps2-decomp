@@ -98,3 +98,33 @@ void func_002BF8A8(UnkObj2BF8A8 *arg0)
         arg0->mField04 = func_002BF550(0x08000000, 0);
     }
 }
+
+extern char data_0066EE80;
+void func_0057ECA0(s32, s32, void *);
+
+/* Synthesized from m2c (0x002BE5E8) */
+typedef struct UnkObj2BE5E8_temp_t1
+{
+    char pad00[0x100];
+    s32 mField100; /* 0x100 */
+    s32 mField104; /* 0x104 */
+} UnkObj2BE5E8_temp_t1;
+
+void func_002BE5E8(s32 arg0)
+{
+    s32 var_t2;
+    s8 *var_t3;
+    void *temp_t1;
+
+    var_t2 = 5;
+    temp_t1 = (arg0 * 0x140) + &data_0066EE80;
+    var_t3 = temp_t1 + 0x11C;
+    do
+    {
+        *var_t3 = 0;
+        var_t2 -= 1;
+        var_t3 += 1;
+    } while (var_t2 >= 0);
+    func_0057ECA0(((UnkObj2BE5E8_temp_t1 *)temp_t1)->mField100, ((UnkObj2BE5E8_temp_t1 *)temp_t1)->mField104, temp_t1);
+}
+

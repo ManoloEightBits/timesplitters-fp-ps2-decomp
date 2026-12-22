@@ -159,3 +159,29 @@ s32 func_004BB158(void)
     return var_v0;
 }
 
+/* Synthesized from m2c (0x004BB2A8) */
+typedef struct UnkObj4BB2A8_temp_a0
+{
+    char pad00[0x4234];
+    s32 mField4234; /* 0x4234 */
+    char pad4238[0x34];
+    s32 mField426C; /* 0x426C */
+} UnkObj4BB2A8_temp_a0;
+
+#ifdef NON_MATCHING
+// 0x004BB2A8: still differs from the game.
+s32 func_004BB2A8(s32 arg0)
+{
+    s32 var_v0;
+    void *temp_a0;
+
+    temp_a0 = (arg0 * 0x220) + data_006C3E60;
+    var_v0 = 0;
+    if ((((UnkObj4BB2A8_temp_a0 *)temp_a0)->mField426C <= 0) || (((UnkObj4BB2A8_temp_a0 *)temp_a0)->mField4234 <= 0))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}
+#endif
+

@@ -110,3 +110,26 @@ void func_00154458(UnkObj154458 *arg0)
     arg0->mFieldBC = (f32) (temp_f1 * data_00645108);
 }
 
+/* Synthesized from m2c (0x00155D58) */
+typedef struct UnkObj155D58_temp_a1
+{
+    char pad00[0x124];
+    s32 mField124; /* 0x124 */
+    char pad128[0x4];
+    s32 mField12C; /* 0x12C */
+} UnkObj155D58_temp_a1;
+
+s32 func_00155D58(s32 arg0, s32 arg1)
+{
+    s32 var_v0;
+    void *temp_a1;
+
+    temp_a1 = (arg1 * 0x10) + arg0;
+    var_v0 = 0;
+    if (((UnkObj155D58_temp_a1 *)temp_a1)->mField124 != -1)
+    {
+        var_v0 = ((UnkObj155D58_temp_a1 *)temp_a1)->mField12C != 2;
+    }
+    return var_v0;
+}
+

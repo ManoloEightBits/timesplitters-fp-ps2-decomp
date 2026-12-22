@@ -68,3 +68,27 @@ void func_004BC448(void)
     func_004BC218();
 }
 
+void func_00138A58(s32, s32);
+void *func_004CD140(s32);
+
+/* Synthesized from m2c (0x004BCAC8) */
+typedef struct UnkObj4BCAC8_temp_v0
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj4BCAC8_temp_v0;
+
+void func_004BCAC8(void)
+{
+    s32 var_s0;
+    void *temp_v0;
+
+    var_s0 = 0;
+    do
+    {
+        temp_v0 = func_004CD140(var_s0);
+        var_s0 += 1;
+        func_00138A58(((UnkObj4BCAC8_temp_v0 *)temp_v0)->mField0C, 0);
+    } while (var_s0 < 8);
+}
+

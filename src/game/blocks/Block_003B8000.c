@@ -38,3 +38,30 @@ void func_003BA6E8(s32 arg0)
 {
     data_006B0014 = arg0;
 }
+
+extern s32 data_006B0000;
+
+/* Synthesized from m2c (0x003B9180) */
+typedef struct UnkObj3B9180_temp_a0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj3B9180_temp_a0;
+
+s32 func_003B9180(s32 arg0)
+{
+    s32 var_v0;
+    void *temp_a0;
+
+    var_v0 = 0;
+    if (data_006B0000 != 0)
+    {
+        temp_a0 = (arg0 * 0x238) + data_006B0000;
+        if (((UnkObj3B9180_temp_a0 *)temp_a0)->mField04 != 0)
+        {
+            var_v0 = ((UnkObj3B9180_temp_a0 *)temp_a0)->mField00 + 1;
+        }
+    }
+    return var_v0;
+}
+

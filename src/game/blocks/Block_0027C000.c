@@ -143,3 +143,32 @@ s32 func_0027C190(s32 *arg0)
     func_005D7F08(arg0, 0, 0x10);
     return temp_s0;
 }
+
+/* Synthesized from m2c (0x0027F358) */
+typedef struct UnkObj27F358
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj27F358;
+typedef struct UnkObj27F358_temp_a7
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+} UnkObj27F358_temp_a7;
+
+void func_0027F358(UnkObj27F358 *arg0, s32 arg1, s32 arg2)
+{
+    s32 temp_t1;
+    void *temp_a7;
+
+    temp_a7 = arg0->mField7C;
+    temp_t1 = ((UnkObj27F358_temp_a7 *)temp_a7)->mField28 & 0xFFFBB7FC;
+    ((UnkObj27F358_temp_a7 *)temp_a7)->mField28 = temp_t1;
+    ((UnkObj27F358_temp_a7 *)temp_a7)->mField2C = (s32) (((UnkObj27F358_temp_a7 *)temp_a7)->mField2C & ~0x421);
+    if ((arg2 & 0x0C000000) && !(arg1 & 0x0C000000))
+    {
+        ((UnkObj27F358_temp_a7 *)temp_a7)->mField28 = (s32) (temp_t1 & ~0x80);
+    }
+}
+

@@ -139,3 +139,72 @@ void func_00136DF8()
 {
     data_007A0998 = data_007A09C0;
 }
+
+extern s32 data_007A063C;
+void *func_00134F58(s32);
+s32 func_002C7610(s32, s32);
+void func_002C79A0(s32);
+extern s32 * data_007A0990;
+s32 func_002C7A08(s32, s32);
+void *func_001356C0();
+
+/* Synthesized from m2c (0x00135928) */
+typedef struct UnkObj135928_temp_v0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x10];
+    s32 mField14; /* 0x14 */
+} UnkObj135928_temp_v0;
+
+void func_00135928(void)
+{
+    s32 temp_t3;
+    s32 var_s1;
+    void *temp_v0;
+
+    var_s1 = 0;
+    if (data_007A063C > 0)
+    {
+        do
+        {
+            temp_v0 = func_00134F58(var_s1);
+            var_s1 += 1;
+            temp_t3 = ((UnkObj135928_temp_v0 *)temp_v0)->mField00;
+            if (temp_t3 != -1)
+            {
+                func_002C79A0(temp_t3);
+                ((UnkObj135928_temp_v0 *)temp_v0)->mField00 = func_002C7610(((UnkObj135928_temp_v0 *)temp_v0)->mField14, 1);
+            }
+        } while (var_s1 < data_007A063C);
+    }
+}
+
+/* Synthesized from m2c (0x00136CB0) */
+typedef struct UnkObj136CB0_temp_v0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj136CB0_temp_v0;
+
+s32 func_00136CB0(void)
+{
+    s32 temp_t1;
+    void *temp_v0;
+
+    if (data_007A063C != 0)
+    {
+        temp_v0 = func_001356C0();
+        if (temp_v0 != ((void *)0))
+        {
+            temp_t1 = *data_007A0990;
+            if (temp_t1 != -1)
+            {
+                return func_002C7A08(temp_t1, ((UnkObj136CB0_temp_v0 *)temp_v0)->mField04);
+            }
+        }
+        /* Duplicate return node #6. Try simplifying control flow for better match */
+        return 0;
+    }
+    return 0;
+}
+

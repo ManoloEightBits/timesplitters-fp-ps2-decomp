@@ -53,3 +53,81 @@ void func_002B4648(s32 arg0, s32 arg1)
 {
     func_002B4698(arg0, func_005D7260(arg1 * 4), arg1);
 }
+
+void func_005D7280(void *);
+void func_0021D180(s32);
+
+/* Synthesized from m2c (0x002B46E8) */
+typedef struct UnkObj2B46E8
+{
+    s32 mField00; /* 0x00 */
+    u32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj2B46E8;
+typedef struct UnkObj2B46E8_var_a0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x10];
+    void *mField14; /* 0x14 */
+} UnkObj2B46E8_var_a0;
+
+void func_002B46E8(UnkObj2B46E8 *arg0)
+{
+    u32 var_s2;
+    u32 var_t1;
+    void *temp_s0;
+    void *var_a0;
+
+    var_t1 = arg0->mField04;
+    var_s2 = 0;
+    if (var_t1 != 0)
+    {
+        do
+        {
+            var_a0 = *(s32 *)((var_s2 * 4) + arg0->mField08);
+            if (var_a0 != ((void *)0))
+            {
+                do
+                {
+                    temp_s0 = ((UnkObj2B46E8_var_a0 *)var_a0)->mField14;
+                    if (((UnkObj2B46E8_var_a0 *)var_a0)->mField00 != 0)
+                    {
+                        func_005D7280(var_a0);
+                    }
+                    var_a0 = temp_s0;
+                } while (temp_s0 != ((void *)0));
+                var_t1 = arg0->mField04;
+            }
+            var_s2 += 1;
+        } while (var_s2 < var_t1);
+    }
+    arg0->mField00 = 0;
+}
+
+/* Synthesized from m2c (0x002B5CF0) */
+typedef struct UnkObj2B5CF0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj2B5CF0;
+typedef struct UnkObj2B5CF0_temp_s0
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+    char pad38[0x40];
+    s32 mField78; /* 0x78 */
+    s32 mField7C; /* 0x7C */
+    s32 mField80; /* 0x80 */
+} UnkObj2B5CF0_temp_s0;
+
+void func_002B5CF0(UnkObj2B5CF0 *arg0)
+{
+    void *temp_s0;
+
+    temp_s0 = arg0->mField7C;
+    ((UnkObj2B5CF0_temp_s0 *)temp_s0)->mField34 = 4;
+    func_0021D180(((UnkObj2B5CF0_temp_s0 *)temp_s0)->mField78);
+    func_0021D180(((UnkObj2B5CF0_temp_s0 *)temp_s0)->mField7C);
+    func_0021D180(((UnkObj2B5CF0_temp_s0 *)temp_s0)->mField80);
+}
+

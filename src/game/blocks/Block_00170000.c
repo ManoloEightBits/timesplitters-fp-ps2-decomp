@@ -9,3 +9,40 @@
 void func_00170148()
 {
 }
+
+extern s32 data_006460C0;
+extern char data_006463E0;
+
+/* Synthesized from m2c (0x00170E70) */
+typedef struct UnkObj170E70_var_t2
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    char pad18[0x4];
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+} UnkObj170E70_var_t2;
+
+void func_00170E70(s32 arg0)
+{
+    s32 var_t1;
+    void *var_t2;
+
+    var_t1 = data_006460C0 - 1;
+    if (var_t1 >= 0)
+    {
+        var_t2 = (var_t1 * 0x30) + &data_006463E0;
+        do
+        {
+            var_t1 -= 1;
+            if (((UnkObj170E70_var_t2 *)var_t2)->mField1C == arg0)
+            {
+                ((UnkObj170E70_var_t2 *)var_t2)->mField14 = 0;
+                ((UnkObj170E70_var_t2 *)var_t2)->mField1C = 0;
+                ((UnkObj170E70_var_t2 *)var_t2)->mField20 = -1;
+            }
+            var_t2 -= 0x30;
+        } while (var_t1 >= 0);
+    }
+}
+

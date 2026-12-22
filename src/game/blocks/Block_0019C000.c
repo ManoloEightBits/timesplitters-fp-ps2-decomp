@@ -37,3 +37,46 @@ f32 func_0019FAC8(UnkObj19FAC8 *arg0)
     return 2.0f * (2.0f * (2.0f * (arg0->mField1C0 * arg0->mField1C4 * arg0->mField1C8)));
 }
 
+/* Synthesized from m2c (0x0019FB08) */
+typedef struct UnkObj19FB08
+{
+    char pad00[0x68];
+    f32 mField68; /* 0x68 */
+    char pad6C[0x10];
+    void *mField7C; /* 0x7C */
+    char pad80[0x12C];
+    f32 mField1AC; /* 0x1AC */
+    char pad1B0[0x10];
+    f32 mField1C0; /* 0x1C0 */
+    f32 mField1C4; /* 0x1C4 */
+    f32 mField1C8; /* 0x1C8 */
+} UnkObj19FB08;
+typedef struct UnkObj19FB08_temp_s1
+{
+    char pad00[0x98];
+    f32 mField98; /* 0x98 */
+    f32 mField9C; /* 0x9C */
+} UnkObj19FB08_temp_s1;
+
+f32 func_0019FB08(UnkObj19FB08 *arg0, f32 fparg0)
+{
+    f32 temp_f0;
+    f32 temp_f20;
+    f32 var_f20;
+    void *temp_s1;
+
+    temp_s1 = arg0->mField7C;
+    temp_f20 = arg0->mField68 + arg0->mField1AC + arg0->mField1C4;
+    temp_f0 = func_0019FAC8((UnkObj19FAC8 *)arg0);
+    var_f20 = 2.0f * (2.0f * ((temp_f20 - fparg0) * arg0->mField1C0 * arg0->mField1C8));
+    if (temp_f0 < var_f20)
+    {
+        var_f20 = temp_f0;
+    }
+    if (((UnkObj19FB08_temp_s1 *)temp_s1)->mField9C < var_f20)
+    {
+        ((UnkObj19FB08_temp_s1 *)temp_s1)->mField9C = var_f20;
+    }
+    return var_f20 - ((UnkObj19FB08_temp_s1 *)temp_s1)->mField98;
+}
+

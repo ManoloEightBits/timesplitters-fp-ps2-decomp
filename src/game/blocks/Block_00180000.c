@@ -140,3 +140,29 @@ void func_00183278(s32 arg0)
     }
 }
 
+/* Synthesized from m2c (0x00180278) */
+typedef struct UnkObj180278
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x1F0];
+    s8 mField1F4; /* 0x1F4 */
+    s8 mField1F5; /* 0x1F5 */
+    s8 mField1F6; /* 0x1F6 */
+} UnkObj180278;
+typedef struct UnkObj180278_temp_t2
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj180278_temp_t2;
+
+void func_00180278(UnkObj180278 *arg0, s8 arg1, s32 arg2, s8 arg3, s8 arg4)
+{
+    void *temp_t2;
+
+    arg0->mField1F4 = arg1;
+    arg0->mField1F5 = arg3;
+    arg0->mField1F6 = arg4;
+    temp_t2 = arg0->mField00;
+    ((UnkObj180278_temp_t2 *)temp_t2)->mField18 = (s32) (((UnkObj180278_temp_t2 *)temp_t2)->mField18 | 4);
+}
+

@@ -13,3 +13,24 @@ void func_003610E8()
 {
     func_003609F0(&data_006954E0, 0xA);
 }
+
+void *func_003960C0(s32);
+
+/* Synthesized from m2c (0x00362168) */
+typedef struct UnkObj362168_temp_v0
+{
+    char pad00[0x1A0];
+    s32 mField1A0; /* 0x1A0 */
+} UnkObj362168_temp_v0;
+
+void func_00362168(void)
+{
+    void *temp_v0;
+
+    temp_v0 = func_003960C0(0x4D544853);
+    if (temp_v0 != ((void *)0))
+    {
+        ((UnkObj362168_temp_v0 *)temp_v0)->mField1A0 = 2;
+    }
+}
+

@@ -36,3 +36,68 @@ void func_001D6958(UnkObj1D6958 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0)
     func_00580458(arg3, arg3, arg1);
 }
 
+void func_001D7160(void *);
+
+/* Synthesized from m2c (0x001D6FB0) */
+typedef struct UnkObj1D6FB0
+{
+    char pad00[0x230];
+    void *mField230; /* 0x230 */
+} UnkObj1D6FB0;
+typedef struct UnkObj1D6FB0_var_t2
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x10];
+    void *mField18; /* 0x18 */
+} UnkObj1D6FB0_var_t2;
+
+void *func_001D6FB0(UnkObj1D6FB0 *arg0, s32 arg1, s32 arg2)
+{
+    void *var_t2;
+    void *var_v0;
+
+    var_t2 = arg0->mField230;
+    var_v0 = ((void *)0);
+    if (var_t2 != ((void *)0))
+    {
+loop_1:
+        if ((((UnkObj1D6FB0_var_t2 *)var_t2)->mField00 != arg1) || (var_v0 = var_t2, (((UnkObj1D6FB0_var_t2 *)var_t2)->mField04 != arg2)))
+        {
+            var_t2 = ((UnkObj1D6FB0_var_t2 *)var_t2)->mField18;
+            if (var_t2 == ((void *)0))
+            {
+                var_v0 = ((void *)0);
+            }
+            else
+            {
+                goto loop_1;
+            }
+        }
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x001D71C8) */
+typedef struct UnkObj1D71C8
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj1D71C8;
+typedef struct UnkObj1D71C8_temp_t3
+{
+    char pad00[0xEA0];
+    s32 mFieldEA0; /* 0xEA0 */
+} UnkObj1D71C8_temp_t3;
+
+void func_001D71C8(UnkObj1D71C8 *arg0)
+{
+    void *temp_t3;
+
+    temp_t3 = arg0->mField7C;
+    if (((UnkObj1D71C8_temp_t3 *)temp_t3)->mFieldEA0 != 0)
+    {
+        func_001D7160(temp_t3 + 0xEA0);
+    }
+}
+

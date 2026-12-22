@@ -81,3 +81,35 @@ void func_0039F3C0()
     data_006AAB40 = func_00107B28(0x20, 0x640, 1);
     func_0039F400();
 }
+
+void *func_00294C28(s32);
+
+/* Synthesized from m2c (0x0039D658) */
+typedef struct UnkObj39D658
+{
+    char pad00[0x80];
+    s32 mField80; /* 0x80 */
+} UnkObj39D658;
+typedef struct UnkObj39D658_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj39D658_arg1;
+typedef struct UnkObj39D658_temp_v0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj39D658_temp_v0;
+
+void func_0039D658(UnkObj39D658 *arg0, UnkObj39D658_arg1 *arg1)
+{
+    void *temp_v0;
+
+    temp_v0 = func_00294C28(arg0->mField80);
+    arg1->mField00 = (f32) -((UnkObj39D658_temp_v0 *)temp_v0)->mField00;
+    arg1->mField04 = (f32) -((UnkObj39D658_temp_v0 *)temp_v0)->mField04;
+    arg1->mField08 = (f32) -((UnkObj39D658_temp_v0 *)temp_v0)->mField08;
+}
+

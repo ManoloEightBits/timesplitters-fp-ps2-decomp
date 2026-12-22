@@ -52,3 +52,94 @@ void func_0047E978(void)
     }
 }
 
+extern void * data_006C42C4;
+void func_0047CA48(void *, s32);
+
+/* Synthesized from m2c (0x0047CB40) */
+typedef struct UnkObj47CB40_var_a0
+{
+    char pad00[0x14];
+    u8 mField14; /* 0x14 */
+    char pad15[0x2B];
+    void *mField40; /* 0x40 */
+} UnkObj47CB40_var_a0;
+
+void func_0047CB40(s32 arg0)
+{
+    void *temp_s0;
+    void *var_a0;
+
+    var_a0 = data_006C42C4;
+    if (var_a0 != ((void *)0))
+    {
+        do
+        {
+            temp_s0 = ((UnkObj47CB40_var_a0 *)var_a0)->mField40;
+            if (((UnkObj47CB40_var_a0 *)var_a0)->mField14 & 2)
+            {
+                func_0047CA48(var_a0, arg0);
+            }
+            var_a0 = temp_s0;
+        } while (temp_s0 != ((void *)0));
+    }
+}
+
+/* Synthesized from m2c (0x0047CC28) */
+typedef struct UnkObj47CC28_data_006C3E60
+{
+    char pad00[0xDD10];
+    s32 mFieldDD10; /* 0xDD10 */
+} UnkObj47CC28_data_006C3E60;
+typedef struct UnkObj47CC28_var_t0
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x5C];
+    s32 mField80; /* 0x80 */
+} UnkObj47CC28_var_t0;
+typedef struct UnkObj47CC28_var_t2
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+} UnkObj47CC28_var_t2;
+
+void func_0047CC28(s32 arg0, s32 arg1)
+{
+    s32 temp_t3;
+    s32 temp_t3_2;
+    s32 var_a7;
+    s32 var_t1;
+    void *var_t0;
+    void *var_t2;
+
+    temp_t3 = ((UnkObj47CC28_data_006C3E60 *)data_006C3E60)->mFieldDD10;
+    if (temp_t3 > 0)
+    {
+        var_a7 = temp_t3;
+        var_t0 = data_006C3E60 + 0xDD14;
+        do
+        {
+            if (((UnkObj47CC28_var_t0 *)var_t0)->mField80 == 3)
+            {
+                temp_t3_2 = ((UnkObj47CC28_var_t0 *)var_t0)->mField20;
+                if (temp_t3_2 > 0)
+                {
+                    var_t1 = temp_t3_2;
+                    var_t2 = var_t0;
+                    do
+                    {
+                        if (((UnkObj47CC28_var_t2 *)var_t2)->mField24 == arg0)
+                        {
+                            ((UnkObj47CC28_var_t2 *)var_t2)->mField24 = arg1;
+                        }
+                        var_t1 -= 1;
+                        var_t2 += 8;
+                    } while (var_t1 != 0);
+                }
+            }
+            var_a7 -= 1;
+            var_t0 += 0x8C;
+        } while (var_a7 != 0);
+    }
+}
+

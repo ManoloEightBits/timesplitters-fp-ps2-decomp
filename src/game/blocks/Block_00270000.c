@@ -40,3 +40,27 @@ void func_00270E58(UnkObj270E58 *arg0, s32 arg1)
     arg0->mField18 = -1;
 }
 
+extern char data_00668AB0;
+
+/* Synthesized from m2c (0x00272D40) */
+typedef struct UnkObj272D40_temp_a0
+{
+    char pad00[0xF4];
+    s32 mFieldF4; /* 0xF4 */
+    s32 mFieldF8; /* 0xF8 */
+} UnkObj272D40_temp_a0;
+
+void func_00272D40(s32 arg0)
+{
+    void *temp_a0;
+
+    if (arg0 >= 0)
+    {
+        temp_a0 = (arg0 * 0x114) + &data_00668AB0;
+        if (((UnkObj272D40_temp_a0 *)temp_a0)->mFieldF4 != 0)
+        {
+            ((UnkObj272D40_temp_a0 *)temp_a0)->mFieldF8 = 3;
+        }
+    }
+}
+

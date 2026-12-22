@@ -22,3 +22,31 @@ void func_004E5748()
 void func_004E5770()
 {
 }
+
+extern char data_006D6D28;
+void func_002CDE70(s32, s32, void *);
+
+/* Synthesized from m2c (0x004E59A0) */
+typedef struct UnkObj4E59A0_temp_s0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    char pad38[0xC];
+    s32 mField44; /* 0x44 */
+} UnkObj4E59A0_temp_s0;
+
+s32 func_004E59A0(s32 arg0)
+{
+    void *temp_s0;
+
+    temp_s0 = (arg0 * 0x68) + &data_006D6D28;
+    if (((UnkObj4E59A0_temp_s0 *)temp_s0)->mField44 == -1)
+    {
+        func_002CDE70(((UnkObj4E59A0_temp_s0 *)temp_s0)->mField30, ((UnkObj4E59A0_temp_s0 *)temp_s0)->mField34, temp_s0 + 0x44);
+    }
+    ((UnkObj4E59A0_temp_s0 *)temp_s0)->mField00 = (s32) (((UnkObj4E59A0_temp_s0 *)temp_s0)->mField00 | 2);
+    return ((UnkObj4E59A0_temp_s0 *)temp_s0)->mField44;
+}
+

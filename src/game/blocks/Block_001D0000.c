@@ -224,3 +224,93 @@ void func_001D37A0(UnkObj1D37A0 *arg0)
     data_006541B0 = arg0->mField2C;
 }
 
+extern void * data_00653AAC;
+extern s32 data_00687674;
+
+/* Synthesized from m2c (0x001D0828) */
+typedef struct UnkObj1D0828_var_t2
+{
+    char pad00[0xE1C];
+    s32 mFieldE1C; /* 0xE1C */
+    s32 mFieldE20; /* 0xE20 */
+    char padE24[0x4];
+    s32 mFieldE28; /* 0xE28 */
+    char padE2C[0x6C];
+    s32 mFieldE98; /* 0xE98 */
+} UnkObj1D0828_var_t2;
+
+void func_001D0828(s32 arg0)
+{
+    s32 var_t1;
+    void *var_t2;
+
+    var_t2 = data_00653AAC;
+    if ((var_t2 != ((void *)0)) && (data_00687674 > 0))
+    {
+        var_t1 = data_00687674;
+        do
+        {
+            if (((UnkObj1D0828_var_t2 *)var_t2)->mFieldE1C == arg0)
+            {
+                ((UnkObj1D0828_var_t2 *)var_t2)->mFieldE1C = 0;
+            }
+            if (((UnkObj1D0828_var_t2 *)var_t2)->mFieldE20 == arg0)
+            {
+                ((UnkObj1D0828_var_t2 *)var_t2)->mFieldE20 = 0;
+            }
+            if (((UnkObj1D0828_var_t2 *)var_t2)->mFieldE28 == arg0)
+            {
+                ((UnkObj1D0828_var_t2 *)var_t2)->mFieldE28 = 0;
+            }
+            if (((UnkObj1D0828_var_t2 *)var_t2)->mFieldE98 == arg0)
+            {
+                ((UnkObj1D0828_var_t2 *)var_t2)->mFieldE98 = 0;
+            }
+            var_t1 -= 1;
+            var_t2 += 0x1430;
+        } while (var_t1 != 0);
+    }
+}
+
+/* Synthesized from m2c (0x001D12E0) */
+typedef struct UnkObj1D12E0
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x44];
+    s16 mField48; /* 0x48 */
+    char pad4A[0x99E];
+    f32 mField9E8; /* 0x9E8 */
+    f32 mField9EC; /* 0x9EC */
+} UnkObj1D12E0;
+typedef struct UnkObj1D12E0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj1D12E0_arg1;
+typedef struct UnkObj1D12E0_temp_t3
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj1D12E0_temp_t3;
+
+s32 func_001D12E0(UnkObj1D12E0 *arg0, UnkObj1D12E0_arg1 *arg1, f32 *arg2)
+{
+    s32 var_v0;
+    void *temp_t3;
+
+    var_v0 = 0;
+    if (arg0->mField48 == 0x46)
+    {
+        var_v0 = 1;
+        temp_t3 = arg0->mField00;
+        *arg2 = arg0->mField9EC;
+        arg1->mField00 = (f32) (((UnkObj1D12E0_temp_t3 *)temp_t3)->mField64 + arg0->mField9E8);
+        arg1->mField04 = (f32) ((UnkObj1D12E0_temp_t3 *)temp_t3)->mField68;
+        arg1->mField08 = (f32) ((UnkObj1D12E0_temp_t3 *)temp_t3)->mField6C;
+    }
+    return var_v0;
+}
+

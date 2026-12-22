@@ -116,3 +116,36 @@ s32 func_00175BB8(UnkObj175BB8 *arg0)
     return var_v0;
 }
 
+void func_001756D0(s32, void *, s32);
+s32 func_001359C8(s32, s32);
+s32 func_00135BE8(s32, s32, s32);
+void *func_00138E78();
+
+/* Synthesized from m2c (0x00175888) */
+typedef struct UnkObj175888_temp_v0
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj175888_temp_v0;
+
+void func_00175888(s32 arg0, s32 arg1)
+{
+    s32 var_v0;
+    void *temp_v0;
+
+    temp_v0 = func_00138E78();
+    if (temp_v0 != ((void *)0))
+    {
+        var_v0 = ((UnkObj175888_temp_v0 *)temp_v0)->mField10;
+    }
+    else
+    {
+        var_v0 = func_001359C8(arg0, 0);
+        if (var_v0 == 0)
+        {
+            var_v0 = func_00135BE8(arg0, 1, 0);
+        }
+    }
+    func_001756D0(var_v0, temp_v0, arg1);
+}
+

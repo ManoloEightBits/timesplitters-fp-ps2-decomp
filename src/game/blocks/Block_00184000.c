@@ -181,3 +181,22 @@ block_4:
     }
     return var_v0;
 }
+
+extern s32 data_0064A344;
+
+/* Synthesized from m2c (0x00185AE0) */
+typedef struct UnkObj185AE0_temp_t3
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj185AE0_temp_t3;
+
+s32 func_00185AE0(s32 arg0, void **arg1)
+{
+    void *temp_t3;
+
+    temp_t3 = *(s32 *)((arg0 * 4) + data_0064A344);
+    *arg1 = temp_t3 + (((UnkObj185AE0_temp_t3 *)temp_t3)->mField00 * 4) + 0x18;
+    return ((UnkObj185AE0_temp_t3 *)temp_t3)->mField04;
+}
+

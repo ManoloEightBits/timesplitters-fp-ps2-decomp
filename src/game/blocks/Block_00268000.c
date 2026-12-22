@@ -9,3 +9,41 @@
 void func_0026A4D8()
 {
 }
+
+extern char data_00662908;
+
+/* Synthesized from m2c (0x0026A288) */
+typedef struct UnkObj26A288
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj26A288;
+typedef struct UnkObj26A288_temp_t2
+{
+    char pad00[0x1750];
+    s32 mField1750; /* 0x1750 */
+    s32 mField1754; /* 0x1754 */
+    char pad1758[0x4];
+    s32 mField175C; /* 0x175C */
+    s32 mField1760; /* 0x1760 */
+} UnkObj26A288_temp_t2;
+
+void func_0026A288(UnkObj26A288 *arg0)
+{
+    s32 temp_t3;
+    void *temp_t2;
+
+    temp_t3 = arg0->mField04;
+    if (temp_t3 >= 0)
+    {
+        temp_t2 = (temp_t3 * 0x177C) + &data_00662908;
+        if (((UnkObj26A288_temp_t2 *)temp_t2)->mField1750 == 0)
+        {
+            ((UnkObj26A288_temp_t2 *)temp_t2)->mField175C = 0;
+            ((UnkObj26A288_temp_t2 *)temp_t2)->mField1760 = 0;
+        }
+        ((UnkObj26A288_temp_t2 *)temp_t2)->mField1754 = 0;
+        ((UnkObj26A288_temp_t2 *)temp_t2)->mField1750 = 1;
+    }
+}
+

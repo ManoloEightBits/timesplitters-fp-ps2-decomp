@@ -185,3 +185,39 @@ s32 func_0049EB38(void)
     return var_v0;
 }
 
+/* Synthesized from m2c (0x0049FDB8) */
+typedef struct UnkObj49FDB8_data_006C3E60
+{
+    char pad00[0x2F7C];
+    void *mField2F7C; /* 0x2F7C */
+} UnkObj49FDB8_data_006C3E60;
+typedef struct UnkObj49FDB8_var_t3
+{
+    char pad00[0x40];
+    void *mField40; /* 0x40 */
+} UnkObj49FDB8_var_t3;
+
+s32 func_0049FDB8(s32 arg0)
+{
+    s32 var_v0;
+    void *var_t3;
+
+    var_t3 = ((UnkObj49FDB8_data_006C3E60 *)data_006C3E60)->mField2F7C;
+    var_v0 = 0;
+    if (var_t3 != ((void *)0))
+    {
+loop_1:
+        var_v0 = 1;
+        if (arg0 != var_t3)
+        {
+            var_t3 = ((UnkObj49FDB8_var_t3 *)var_t3)->mField40;
+            var_v0 = 0;
+            if (var_t3 != ((void *)0))
+            {
+                goto loop_1;
+            }
+        }
+    }
+    return var_v0;
+}
+
