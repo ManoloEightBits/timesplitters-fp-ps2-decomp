@@ -131,9 +131,12 @@ def translate_param_list(c_params, cpp_params):
         # Map primitive types cleanly; pointer/ref Fesl types stay as Fesl::T* / const Fesl::T&
         out_params.append(f'{ptype} {pname}')
         if idx < len(c_parts):
-            c_t = c_parts[idx].rsplit(' ', 1)[0].strip()
+            c_t, c_name = c_parts[idx].rsplit(' ', 1)
+            c_t, c_name = c_t.strip(), c_name.strip()
+            if c_name.startswith('fparg'):
+                out_params[-1] = f'{ptype} {c_name}'
+                pname = c_name
             if ptype != c_t and ('*' in ptype or '&' in ptype or ptype == 'bool'):
-                # Allow body referencing arg{idx} as s32 if C code treated pointer as s32
                 if c_t in ('s32', 'u32') and ('*' in ptype or '&' in ptype):
                     casts.append((pname, f'((s32){pname})'))
     return ', '.join(out_params), fwd_classes, casts
@@ -280,10 +283,15 @@ def main():
         ok_items = []
         for cls, citems in sorted(by_cls.items()):
             cpp = build_group_cpp(citems, {})
-            if not cpp:
-                continue
-            m = probe_group(cpp, citems, game, addresses)
-            ok_items.extend(it for it in citems if it['addr'] in m)
+            if cpp:
+                m = probe_group(cpp, citems, game, addresses)
+                if len(m) == len(citems):
+                    ok_items.extend(citems)
+                    continue
+            for it in citems:
+                scpp = build_group_cpp([it], {})
+                if scpp and it['addr'] in probe_group(scpp, [it], game, addresses):
+                    ok_items.append(it)
         if not ok_items:
             continue
         full_cpp = build_group_cpp(ok_items, {})
@@ -295,7 +303,10 @@ def main():
         migrated_items.extend(ok_items)
         print(f'{gname}: {len(ok_items)}/{len(items)} methods matched C++')
         if args.apply:
-            (FESL_DIR / gname).write_text(build_group_cpp(ok_items, {}))
+            out_path = FESL_DIR / gname
+            if out_path.exists():
+                out_path = FESL_DIR / (out_path.stem + '_extra.cpp')
+            out_path.write_text(build_group_cpp(ok_items, {}))
 
     print(f'Total migrated: {total_matched}/{len(candidates)} linkonce candidates')
     if args.apply and migrated_items:
