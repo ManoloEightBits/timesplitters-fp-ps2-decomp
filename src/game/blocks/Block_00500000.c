@@ -248,64 +248,6 @@ void func_00502318()
     func_005306F8();
 }
 
-void func_005025D8()
-{
-    func_004F65F8("online/shared_online.c", 0x12B, 1);
-    func_005691D8();
-    func_00530400();
-    func_00501F50();
-    func_00501A40();
-    func_0056A268();
-    func_00503378();
-    func_0056CAC0();
-    data_006E6508 = 0;
-    func_004F0760(0);
-}
-
-s32 func_00502658()
-{
-    return data_006E6508 == 0;
-}
-
-s32 func_00502680()
-{
-    return data_006E6508 == 1;
-}
-
-void func_005026B0()
-{
-    if (data_006E6508 == 1)
-    {
-        func_0056CBE8();
-        func_00563100();
-        func_00501F98();
-        func_0056A8C0();
-        func_00565570();
-        func_00530428();
-        func_00568CD8();
-        func_00503EB8();
-        func_00502770();
-        func_005022B0();
-    }
-}
-
-s32 func_00502748()
-{
-    return data_006E64F4;
-}
-
-void func_00502888(s32 arg0)
-{
-    data_006E6500 = arg0;
-}
-
-void func_005028B0()
-{
-    data_006EA13C = 0;
-    data_00836888 = 0;
-    func_0056CF10();
-}
-
 void func_00502CF8(s32 arg0)
 {
     func_00502CD0((data_006EA144 + (arg0 * 0x968)) - 0x968);

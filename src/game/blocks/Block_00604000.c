@@ -113,26 +113,14 @@ typedef struct UnkObj605138
     s8 mField08; /* 0x08 */
 } UnkObj605138;
 
-/* Synthesized from m2c (0x00607A80) */
 typedef struct UnkObj607A80
 {
     char pad00[0x4];
     s32 mField04; /* 0x04 */
 } UnkObj607A80;
 
-void func_00607A80(UnkObj607A80 *arg0, s32 arg1)
-{
-    arg0->mField04 = arg1;
-}
-
-/* Synthesized from m2c (0x00607B88) */
 typedef struct UnkObj607B88
 {
     char pad00[0x21];
     s8 mField21; /* 0x21 */
 } UnkObj607B88;
-
-void func_00607B88(UnkObj607B88 *arg0, s8 arg1)
-{
-    arg0->mField21 = arg1;
-}
