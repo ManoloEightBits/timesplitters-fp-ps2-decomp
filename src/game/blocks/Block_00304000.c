@@ -754,3 +754,18 @@ void func_00305040(s32 arg0)
     func_00157B60(arg0, -1);
     func_00560580();
 }
+
+extern s32 data_006F6850;
+void func_005025D8();
+s32 func_00502680();
+
+/* Synthesized from m2c (0x00305B70) */
+void func_00305B70(void)
+{
+
+    if (func_00502680() != 0)
+    {
+        func_005025D8();
+    }
+    func_00159008(data_006B3CD4, &data_006F6850);
+}

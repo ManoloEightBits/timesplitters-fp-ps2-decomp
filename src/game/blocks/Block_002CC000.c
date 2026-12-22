@@ -201,7 +201,7 @@ void func_002CC630(void)
 }
 
 extern s32 data_00821EC0;
-void func_002CFC88();
+void func_002CFC88(void);
 void func_002DA9D8();
 void func_002DE528(void *, s32);
 void func_002DE668(void *);
@@ -214,4 +214,79 @@ void func_002CF920(void)
     func_002DA9D8();
     func_002DE668(&data_00821EC0);
     return;
+}
+
+extern s32 data_00672E54;
+s32 func_001086F0();
+
+/* Synthesized from m2c (0x002CF978) */
+s32 func_002CF978(s32 arg0)
+{
+    s32 var_a1;
+    s32 var_v0;
+
+    switch (data_00672E54)                          /* irregular */
+    {
+    default:
+        var_v0 = 0;
+        break;
+    case 0:
+        var_v0 = func_001086F0();
+        break;
+    case 2:
+        var_a1 = 2;
+block_11:
+        var_v0 = func_001079D8(arg0, var_a1);
+        break;
+    case 1:
+        var_a1 = 1;
+        goto block_11;
+    }
+    return var_v0;
+}
+
+extern char data_006727B0;
+extern s32 data_00821ED0;
+extern s32 data_0066EBAC;
+extern s32 data_0066EBB0;
+void func_002D01A0(void *, s32, s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x002CFC88) */
+typedef struct UnkObj2CFC88_var_s0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+} UnkObj2CFC88_var_s0;
+
+void func_002CFC88(void)
+{
+    s32 *temp_a0;
+    s32 *var_s0;
+    s32 *var_s1;
+    s32 temp_a2;
+    s32 temp_a3;
+    s32 temp_a4;
+    s32 temp_a5;
+    s32 temp_a6;
+    s32 temp_a7;
+
+    var_s0 = &data_006727B0;
+    var_s1 = &data_00821ED0;
+    do
+    {
+        temp_a0 = var_s1;
+        var_s1 = (s32 *)((u8 *)var_s1 + 0x30);
+        temp_a2 = ((UnkObj2CFC88_var_s0 *)var_s0)->mField00;
+        temp_a3 = ((UnkObj2CFC88_var_s0 *)var_s0)->mField04;
+        temp_a4 = ((UnkObj2CFC88_var_s0 *)var_s0)->mField08;
+        temp_a5 = ((UnkObj2CFC88_var_s0 *)var_s0)->mField0C;
+        temp_a6 = ((UnkObj2CFC88_var_s0 *)var_s0)->mField10;
+        temp_a7 = ((UnkObj2CFC88_var_s0 *)var_s0)->mField14;
+        var_s0 = (s32 *)((u8 *)var_s0 + 0x18);
+        func_002D01A0(temp_a0, ((u32) (data_0066EBAC * ((data_0066EBB0 + 0x1F) & ~0x1F) * 4) >> 0xD) * 2, temp_a2, temp_a3, temp_a4, temp_a5, temp_a6, temp_a7);
+    } while ((s32) var_s0 < (s32) (&data_006727B0 + 0x150));
 }

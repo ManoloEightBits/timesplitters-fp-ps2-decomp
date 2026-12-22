@@ -57,3 +57,9 @@ s32 func_0038C3C8(s32 arg0, s32 arg1)
     }
     return var_s3;
 }
+
+/* Synthesized from m2c (0x0038CC48) */
+s32 func_0038CC48(f32 fparg0)
+{
+    return (*(s32 *)&fparg0);
+}

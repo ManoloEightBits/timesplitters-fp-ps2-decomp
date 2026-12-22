@@ -149,3 +149,45 @@ void func_001CED28(void)
     func_001CF150();
     return;
 }
+
+void func_00194158(s32);
+s32 func_004F5550();
+
+/* Synthesized from m2c (0x001CEEB0) */
+typedef struct UnkObj1CEEB0_temp_s0
+{
+    char pad00[0x80];
+    s32 mField80; /* 0x80 */
+    char pad84[0x114];
+    s32 mField198; /* 0x198 */
+    char pad19C[0x12C];
+    s32 mField2C8; /* 0x2C8 */
+} UnkObj1CEEB0_temp_s0;
+
+void func_001CEEB0(void)
+{
+    s32 temp_t3;
+    s32 temp_t3_2;
+    s32 temp_t3_3;
+    void *temp_s0;
+
+    if (func_004F5550() == 0)
+    {
+        temp_s0 = (*(void **)((u8 *)(currentplayer->prop) + 0x7C));
+        temp_t3 = ((UnkObj1CEEB0_temp_s0 *)temp_s0)->mField2C8;
+        if (temp_t3 != 0)
+        {
+            func_00194158(temp_t3);
+        }
+        temp_t3_2 = ((UnkObj1CEEB0_temp_s0 *)temp_s0)->mField198;
+        if (temp_t3_2 != 0)
+        {
+            func_00194158(temp_t3_2);
+        }
+        temp_t3_3 = ((UnkObj1CEEB0_temp_s0 *)temp_s0)->mField80;
+        if (temp_t3_3 != 0)
+        {
+            func_00194158(temp_t3_3);
+        }
+    }
+}

@@ -223,3 +223,49 @@ void func_004857A0(void)
     func_00109108(1, 6, 0x3E800);
     return;
 }
+
+s32 func_004C5F00(s32);
+
+/* Synthesized from m2c (0x004876D8) */
+typedef struct UnkObj4876D8
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj4876D8;
+typedef struct UnkObj4876D8_arg1
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj4876D8_arg1;
+
+s32 func_004876D8(UnkObj4876D8 *arg0, UnkObj4876D8_arg1 *arg1)
+{
+    s32 var_s2;
+    s32 var_v0;
+
+    var_s2 = 0;
+    if (arg0 != ((void *)0))
+    {
+        var_v0 = 0;
+        if (arg1 != ((void *)0))
+        {
+            var_v0 = 0;
+            if (func_004C5F00(arg0->mField10) != 0)
+            {
+                var_v0 = 0;
+                if ((func_004C5F00(arg1->mField10) != 0) && (arg0->mField10 == arg1->mField10))
+                {
+                    var_s2 = arg0->mField0C == arg1->mField0C;
+                    var_v0 = var_s2;
+                }
+            }
+        }
+    }
+    else
+    {
+        var_v0 = var_s2;
+    }
+    return var_v0;
+}

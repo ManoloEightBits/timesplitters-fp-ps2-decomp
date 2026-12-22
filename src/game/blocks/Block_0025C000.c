@@ -8,8 +8,8 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_0025FE10(s32, s32); // 0x0025FE10
-void func_0025FEC0(s32, s32); // 0x0025FEC0
+f32 func_0025FE10(s32 arg0, s32 arg1); // 0x0025FE10
+f32 func_0025FEC0(s32 arg0, s32 arg1); // 0x0025FEC0
 extern s32 data_00661CEC;
 
 void func_0025C8C8()
@@ -226,4 +226,101 @@ void func_0025F100(void)
 {
     func_0025DF78();
     return;
+}
+
+/* Synthesized from m2c (0x0025FE10) */
+typedef struct UnkObj25FE10_temp_a1
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x9C];
+    f32 mFieldA0; /* 0xA0 */
+} UnkObj25FE10_temp_a1;
+
+f32 func_0025FE10(s32 arg0, s32 arg1)
+{
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 var_f0;
+    void *temp_a1;
+
+    temp_a1 = (arg1 * 4) + arg0;
+    temp_f1 = ((UnkObj25FE10_temp_a1 *)temp_a1)->mFieldA0;
+    if (temp_f1 > 0.0f)
+    {
+        temp_f1_2 = temp_f1 / 0.7f;
+        if (((UnkObj25FE10_temp_a1 *)temp_a1)->mField00 != 0)
+        {
+            var_f0 = 0.0f;
+            if (!(1.0f < temp_f1_2))
+            {
+                var_f0 = 1.0f - temp_f1_2;
+            }
+        }
+        else
+        {
+            var_f0 = 1.0f;
+            if (!(var_f0 < temp_f1_2))
+            {
+                var_f0 = temp_f1_2;
+            }
+        }
+    }
+    else
+    {
+        var_f0 = 1.0f;
+        if (((UnkObj25FE10_temp_a1 *)temp_a1)->mField00 == 0)
+        {
+            var_f0 = 0.0f;
+        }
+    }
+    return var_f0;
+}
+
+/* Synthesized from m2c (0x0025FEC0) */
+typedef struct UnkObj25FEC0_temp_a1
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+    char pad54[0x9C];
+    f32 mFieldF0; /* 0xF0 */
+} UnkObj25FEC0_temp_a1;
+
+f32 func_0025FEC0(s32 arg0, s32 arg1)
+{
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 var_f0;
+    void *temp_a1;
+
+    temp_a1 = (arg1 * 4) + arg0;
+    temp_f1 = ((UnkObj25FEC0_temp_a1 *)temp_a1)->mFieldF0;
+    if (temp_f1 > 0.0f)
+    {
+        temp_f1_2 = temp_f1 / 0.7f;
+        if (((UnkObj25FEC0_temp_a1 *)temp_a1)->mField50 != 0)
+        {
+            var_f0 = 0.0f;
+            if (!(1.0f < temp_f1_2))
+            {
+                var_f0 = 1.0f - temp_f1_2;
+            }
+        }
+        else
+        {
+            var_f0 = 1.0f;
+            if (!(var_f0 < temp_f1_2))
+            {
+                var_f0 = temp_f1_2;
+            }
+        }
+    }
+    else
+    {
+        var_f0 = 1.0f;
+        if (((UnkObj25FEC0_temp_a1 *)temp_a1)->mField50 == 0)
+        {
+            var_f0 = 0.0f;
+        }
+    }
+    return var_f0;
 }

@@ -413,3 +413,62 @@ void func_004BD398(UnkObj4BD398 *arg0)
     func_00159008(data_0082F560, &data_006D1278);
     return;
 }
+
+/* Synthesized from m2c (0x004BCBD8) */
+s32 *func_004BCBD8(s32 arg0)
+{
+    s32 *var_v0;
+
+    switch (arg0)
+    {
+    case -4281895321:
+        var_v0 = "VERSION";
+        break;
+    case -4281895320:
+        var_v0 = "INFO";
+        break;
+    case -4281895319:
+        var_v0 = "TILES";
+        break;
+    case -4281895318:
+        var_v0 = "EOF";
+        break;
+    case -4281895317:
+        var_v0 = "DOORS";
+        break;
+    case -4281895316:
+        var_v0 = "PATROL";
+        break;
+    case -4281895315:
+        var_v0 = "LOGIC";
+        break;
+    case -4281895314:
+        var_v0 = "LOGICOPERATION";
+        break;
+    case -4281895313:
+        var_v0 = "LOGICOBJECT";
+        break;
+    case -4281895312:
+        var_v0 = "LOGICAWARD";
+        break;
+    case -4281895311:
+        var_v0 = "MAPSTATS";
+        break;
+    case -4281895310:
+        var_v0 = "LIGHTPALETTE";
+        break;
+    case -4281895309:
+        var_v0 = "LOGICOBJECTTEXT";
+        break;
+    case -4281895308:
+        var_v0 = "LOGICOBJECTLIGHT";
+        break;
+    case -4281895307:
+        var_v0 = "LOGICOBJECTLOCATION";
+        break;
+    default:
+        var_v0 = "Not known";
+        break;
+    }
+    return var_v0;
+}

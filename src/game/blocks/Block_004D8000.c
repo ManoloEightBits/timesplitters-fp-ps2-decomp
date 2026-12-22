@@ -539,3 +539,25 @@ void func_004DB128(s32 arg0)
     func_00375F68(((UnkObj4DB128_elem *)(u8 *)(((arg0 * 0x8C) + data_0083138C)))->mField138, 0.0f);
     ((UnkObj4DB128_elem *)(u8 *)(((arg0 * 0x8C) + data_0083138C)))->mFieldB4 = 8;
 }
+
+extern s32 data_006C3EAC;
+void *func_00499610(u16);
+void *func_004BCCE8(s32, s32);
+
+/* Synthesized from m2c (0x004DAEB8) */
+typedef struct UnkObj4DAEB8_elem
+{
+    char pad00[0xA];
+    u16 mField0A; /* 0x0A */
+} UnkObj4DAEB8_elem;
+
+void func_004DAEB8(s32 arg0)
+{
+    s32 (*temp_t3)(s32);
+
+    temp_t3 = (*(s32 (**)(s32))((u8 *)(func_00499610(((UnkObj4DAEB8_elem *)(u8 *)(func_004BCCE8(data_006C3EAC, 0xC77668)))->mField0A)) + 0x4C));
+    if (temp_t3 != ((void *)0))
+    {
+        temp_t3(arg0);
+    }
+}

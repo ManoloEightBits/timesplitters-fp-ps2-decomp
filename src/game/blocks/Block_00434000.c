@@ -7,7 +7,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 void func_00114660();     // 0x00114660
-void func_00434C98(s32);  // 0x00434C98
+void func_00434C98(s32 arg0);  // 0x00434C98
 extern s32 data_006B1690;
 
 void func_00434DA0()
@@ -135,4 +135,79 @@ void func_004346D0(void)
 {
     func_00109108(0, 8, 0x4B000);
     return;
+}
+
+void func_0018F328(void *);
+void func_002325E0(void *);
+void func_00286888(void *);
+
+/* Synthesized from m2c (0x00434C98) */
+typedef struct UnkObj434C98_temp_a0
+{
+    char pad00[0x48];
+    s16 mField48; /* 0x48 */
+    char pad4A[0xB82];
+    void *mFieldBCC; /* 0xBCC */
+} UnkObj434C98_temp_a0;
+typedef struct UnkObj434C98_temp_s0
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x4];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x50];
+    void *mField7C; /* 0x7C */
+} UnkObj434C98_temp_s0;
+typedef struct UnkObj434C98_temp_s0_2
+{
+    char pad00[0x140];
+    void *mField140; /* 0x140 */
+    char pad144[0x14];
+    s32 mField158; /* 0x158 */
+} UnkObj434C98_temp_s0_2;
+typedef struct UnkObj434C98_temp_s2
+{
+    char pad00[0x154];
+    void *mField154; /* 0x154 */
+} UnkObj434C98_temp_s2;
+
+void func_00434C98(s32 arg0)
+{
+    void *temp_a0;
+    void *temp_a0_2;
+    void *temp_s0;
+    void *temp_s0_2;
+    void *temp_s2;
+    void *temp_s3;
+
+    temp_s2 = (arg0 * 0x16C) + &data_006B5438;
+    temp_s0 = ((UnkObj434C98_temp_s2 *)temp_s2)->mField154;
+    if ((temp_s0 != ((void *)0)) && (((UnkObj434C98_temp_s0 *)temp_s0)->mField20 == 8) && (((UnkObj434C98_temp_s0 *)temp_s0)->mField28 >= 0))
+    {
+        temp_a0 = ((UnkObj434C98_temp_s0 *)temp_s0)->mField7C;
+        if ((temp_a0 != (void *)-1) && (temp_a0 != ((void *)0)))
+        {
+            temp_s3 = ((UnkObj434C98_temp_a0 *)temp_a0)->mFieldBCC;
+            if (((UnkObj434C98_temp_a0 *)temp_a0)->mField48 == 0xA0)
+            {
+                func_002325E0(temp_a0 + 0xC74);
+            }
+            func_00286888(temp_s0);
+            if (temp_s3 != ((void *)0))
+            {
+                func_0018F328(temp_s3);
+                (*(void **)((u8 *)(((UnkObj434C98_temp_s0 *)temp_s0)->mField7C) + 0xBCC)) = ((void *)0);
+            }
+            func_0018F328(temp_s0);
+            ((UnkObj434C98_temp_s2 *)temp_s2)->mField154 = ((void *)0);
+        }
+    }
+    temp_s0_2 = (arg0 * 0x16C) + &data_006B5438;
+    ((UnkObj434C98_temp_s0_2 *)temp_s0_2)->mField158 = -2;
+    temp_a0_2 = ((UnkObj434C98_temp_s0_2 *)temp_s0_2)->mField140;
+    if (temp_a0_2 != ((void *)0))
+    {
+        func_0018F328(temp_a0_2);
+        ((UnkObj434C98_temp_s0_2 *)temp_s0_2)->mField140 = ((void *)0);
+    }
 }

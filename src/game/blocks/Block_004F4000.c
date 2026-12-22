@@ -330,3 +330,20 @@ void func_004F7038()
     func_004F7018();
     func_005307E8();
 }
+
+extern s32 data_006E3D10;
+void func_004F4D78(s32);
+
+/* Synthesized from m2c (0x004F57F8) */
+void func_004F57F8(void)
+{
+    s32 *var_s0;
+
+    var_s0 = &data_006E41B0;
+    do
+    {
+        func_004F4D78((s32) var_s0);
+        var_s0 = (s32 *)((u8 *)var_s0 + 0x30C);
+    } while ((s32) var_s0 < (s32) (&data_006E41B0 + 0x1860));
+    data_006E3D10 = 0;
+}

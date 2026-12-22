@@ -322,3 +322,21 @@ void func_00237178(UnkObj237178 *arg0)
     }
     return;
 }
+
+s32 func_0012F7E0(s32, s32);
+s32 func_0012F8C0(s32, s32);
+
+/* Synthesized from m2c (0x00237FD0) */
+typedef struct UnkObj237FD0
+{
+    void *mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj237FD0;
+
+void func_00237FD0(UnkObj237FD0 *arg0)
+{
+    if ((func_0012F8C0(*(s32 *)arg0->mField00, 0x201) != 0) || (func_0012F7E0(*(s32 *)arg0->mField00, 0x201) == 0))
+    {
+        arg0->mField04 = (s32) (arg0->mField04 & ~1);
+    }
+}

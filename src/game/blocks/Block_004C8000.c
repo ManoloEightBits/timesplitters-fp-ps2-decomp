@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_006C3E60.h"
 
 // Functions of 0x004C8000..0x004CBFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -250,11 +251,96 @@ s32 func_004C96B0(UnkObj4C96B0 *arg0)
 }
 
 void func_00489E80(s32, s32);
-void func_004CB390();
+void func_004CB390(void);
 
 /* Synthesized from m2c (0x004CB700) */
 void func_004CB700(void)
 {
     func_004CB390();
     func_00489E80(data_00831170, 1);
+}
+
+extern s32 data_008310F8;
+extern s32 data_00831168;
+
+/* Synthesized from m2c (0x004CA080) */
+typedef struct UnkObj4CA080_var_t2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj4CA080_var_t2;
+
+s32 func_004CA080(f32 fparg0, f32 fparg1)
+{
+    s32 *var_t2;
+    s32 temp_a7;
+    s32 var_t1;
+    s32 var_v0;
+
+    temp_a7 = (!(data_006C3E60->mField200 == 0)) ? 5 : 3;
+    if ((data_00831168 != 0) && (var_t1 = 0, (temp_a7 != 0)))
+    {
+        var_t2 = &data_008310F8;
+loop_3:
+        if (!(((UnkObj4CA080_var_t2 *)var_t2)->mField00 <= fparg0) || !(fparg0 <= ((UnkObj4CA080_var_t2 *)var_t2)->mField08) || !(((UnkObj4CA080_var_t2 *)var_t2)->mField04 <= fparg1) || (var_v0 = var_t1, !(fparg1 <= ((UnkObj4CA080_var_t2 *)var_t2)->mField0C)))
+        {
+            var_t1 += 1;
+            var_t2 = (s32 *)((u8 *)var_t2 + 0x10);
+            if (var_t1 >= temp_a7)
+            {
+                goto block_8;
+            }
+            goto loop_3;
+        }
+    }
+    else
+    {
+block_8:
+        var_v0 = -1;
+    }
+    return var_v0;
+}
+
+extern s32 * data_00831180;
+
+/* Synthesized from m2c (0x004CB390) */
+void func_004CB390(void)
+{
+    s32 *temp_v0;
+
+    data_00831180 = func_001079D8(0x1FFF0, 1);
+    func_005D7F08(&data_00831188, 0, 0x200);
+    temp_v0 = func_001079D8(0x8000, 1);
+    data_00831170 = temp_v0;
+    func_005D7F08(temp_v0, 0, 0x8000);
+    return;
+}
+
+/* Synthesized from m2c (0x004CB408) */
+s32 func_004CB408(s32 arg0)
+{
+    s32 *temp_t1;
+    s32 temp_t3;
+    s32 temp_v0;
+    s32 var_t0;
+    s32 var_v0;
+
+    temp_t1 = func_004CB738(data_00831178);
+    temp_v0 = data_00831184 + arg0;
+    var_t0 = 0;
+    if (temp_v0 <= 0x10000)
+    {
+        if ((temp_t1 == NULL) || (temp_t3 = *temp_t1, ((temp_t3 < temp_v0) == 0)) || (var_v0 = 0, ((temp_t3 < data_00831184) != 0)))
+        {
+            var_t0 = 1;
+            var_v0 = var_t0;
+        }
+    }
+    else
+    {
+        var_v0 = var_t0;
+    }
+    return var_v0;
 }

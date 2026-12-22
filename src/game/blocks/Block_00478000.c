@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/unk_006C3E60.h"
 #include "game/unk_00643674.h"
 
@@ -407,4 +408,24 @@ typedef struct UnkObj479C30_elem
 s32 func_00479C30(s32 arg0)
 {
     return ((UnkObj479C30_elem *)(u8 *)(func_004799B8(arg0, data_006C3EAC)))->mField04;
+}
+
+void func_0010AAA8(s32);
+f32 func_0010B208(s32);
+void func_0010D158(s32, s32, s32, f32, f32);
+s32 func_003071D8();
+
+/* Synthesized from m2c (0x00479558) */
+void func_00479558(void)
+{
+    s32 temp_s0;
+    s32 temp_f20;
+    s32 temp_s2;
+
+    temp_s0 = (!(func_003071D8() < 3)) ? 9 : 0xB;
+    temp_s2 = func_00104B28(0x131);
+    func_0010AAA8(temp_s0);
+    temp_f20 = currentwindow->midx;
+    func_0010D158(temp_s2, 0x40787880, 0x5080, (f32) temp_f20 - (func_0010B208(temp_s2) * 0.5f), (f32) (currentwindow->midy - 0x14));
+    return;
 }

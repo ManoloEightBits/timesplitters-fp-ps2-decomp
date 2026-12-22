@@ -258,7 +258,9 @@ void func_0036DDB8(UnkObj36DDB8 *arg0)
 extern s32 data_0066EBA8;
 extern f32 data_0069868C;
 void func_00275448(s32, s32);
-void func_0036DA30(void *, s32, s32, s32, f32, f32);
+struct UnkObj36DA30;
+struct UnkObj36DA30_arg3;
+void func_0036DA30(struct UnkObj36DA30 *arg0, s32 arg1, s32 arg2, struct UnkObj36DA30_arg3 *arg3, f32 fparg0, f32 fparg1);
 extern f32 data_00747050;
 extern f32 data_00747054;
 extern f32 data_00747058;
@@ -1196,4 +1198,64 @@ void func_0036F1E0(void)
 void func_0036E358(s32 arg0)
 {
     data_0082874C = func_00185D78(arg0);
+}
+
+void func_00275630(void *, f32, f32, f32);
+void func_002759A8(void *, f32, f32, f32);
+f32 func_00278288(f32);
+void func_00580458(s32, s32, void *);
+
+/* Synthesized from m2c (0x0036DA30) */
+typedef struct UnkObj36DA30
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj36DA30;
+typedef struct UnkObj36DA30_arg3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj36DA30_arg3;
+typedef struct UnkObj36DA30_temp_s0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj36DA30_temp_s0;
+typedef struct UnkObj36DA30_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    char pad14[0x58];
+    s32 mField6C; /* 0x6C */
+} UnkObj36DA30_elem;
+
+void func_0036DA30(UnkObj36DA30 *arg0, s32 arg1, s32 arg2, UnkObj36DA30_arg3 *arg3, f32 fparg0, f32 fparg1)
+{
+    char sp[0x40];
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f21;
+    s32 *temp_t1;
+    s32 temp_a0;
+    s32 temp_a0_2;
+    s32 temp_a0_3;
+    s32 temp_s2;
+    void *temp_s0;
+
+    temp_s2 = arg1 << 6;
+    temp_f20 = fparg0 * (arg3->mField00 * func_00278288((1.0f - arg3->mField00) * 6.2831855f * fparg1));
+    temp_f21 = temp_f20 * func_00278288(arg3->mField04 - 1.5707964f);
+    temp_f20_2 = temp_f20 * func_00278288(arg3->mField04);
+    temp_t1 = (*(s32 **)((u8 *)(arg0->mField04) + 4));
+    temp_s0 = ((UnkObj36DA30_elem *)(u8 *)((((arg2 >> 0x10) * 0xB0) + ((u8 *)temp_t1 - (*temp_t1 * 0xB0)))))->mField6C + ((arg2 & 0xFFFF) * 0x18);
+    func_002759A8(sp, ((UnkObj36DA30_temp_s0 *)temp_s0)->mField00, ((UnkObj36DA30_temp_s0 *)temp_s0)->mField04, ((UnkObj36DA30_temp_s0 *)temp_s0)->mField08);
+    temp_a0 = ((UnkObj36DA30_elem *)(u8 *)(arg0->mField04))->mField10 + temp_s2;
+    func_00580458(temp_a0, temp_a0, sp);
+    func_00275630(sp, temp_f21, 0.0f, temp_f20_2);
+    temp_a0_2 = ((UnkObj36DA30_elem *)(u8 *)(arg0->mField04))->mField10 + temp_s2;
+    func_00580458(temp_a0_2, temp_a0_2, sp);
+    func_002759A8(sp, -((UnkObj36DA30_temp_s0 *)temp_s0)->mField00, -((UnkObj36DA30_temp_s0 *)temp_s0)->mField04, -((UnkObj36DA30_temp_s0 *)temp_s0)->mField08);
+    temp_a0_3 = ((UnkObj36DA30_elem *)(u8 *)(arg0->mField04))->mField10 + temp_s2;
+    func_00580458(temp_a0_3, temp_a0_3, sp);
 }

@@ -484,3 +484,18 @@ void func_0053AFF0(void)
         func_0014E8F0(func_00104B28(0x1A02), 2, 0x33000, func_0053AF48, 0, 0);
     }
 }
+
+extern s32 data_006F6830;
+s32 func_00527A00(s32);
+void func_005302B8(s32);
+
+/* Synthesized from m2c (0x005394C0) */
+void func_005394C0(void)
+{
+
+    if (func_00527A00(0) == 0)
+    {
+        func_005302B8(func_0052FEA0(data_006F05B4));
+    }
+    func_00159008(data_006B3CD4, &data_006F6830);
+}

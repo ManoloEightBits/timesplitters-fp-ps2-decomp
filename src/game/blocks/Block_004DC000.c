@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x004DC000..0x004DFFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -173,4 +174,60 @@ void func_004DF8B0(UnkObj4DF8B0 *arg0)
         func_004DF8E8(arg0->mField2C);
     }
     return;
+}
+
+extern char data_00831440;
+void func_004DD4C0(void *);
+
+/* Synthesized from m2c (0x004DDA90) */
+typedef struct UnkObj4DDA90_var_s0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj4DDA90_var_s0;
+
+void func_004DDA90(void)
+{
+    s32 *var_s0;
+
+    var_s0 = &data_00831440;
+    do
+    {
+        if ((((UnkObj4DDA90_var_s0 *)var_s0)->mField00 != -1) && (((UnkObj4DDA90_var_s0 *)var_s0)->mField04 != 0))
+        {
+            func_004DD4C0(var_s0);
+        }
+        var_s0 = (s32 *)((u8 *)var_s0 + 0x260);
+    } while ((s32) var_s0 < (s32) (&data_00831440 + 0x720));
+}
+
+void func_004DF2E0(void *, s32);
+
+/* Synthesized from m2c (0x004DF6C8) */
+typedef struct UnkObj4DF6C8_var_s0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj4DF6C8_var_s0;
+typedef struct UnkObj4DF6C8_elem
+{
+    char pad00[0xD2C];
+    u8 mFieldD2C; /* 0xD2C */
+} UnkObj4DF6C8_elem;
+
+void func_004DF6C8(void)
+{
+    s32 *var_s0;
+
+    var_s0 = &data_00831440;
+    do
+    {
+        if ((((UnkObj4DF6C8_var_s0 *)var_s0)->mField00 != -1) && (((UnkObj4DF6C8_var_s0 *)var_s0)->mField04 != 0) && (((UnkObj4DF6C8_elem *)(u8 *)((((UnkObj4DF6C8_var_s0 *)var_s0)->mField10 + (s32)currentview)))->mFieldD2C != 0))
+        {
+            func_004DF2E0(var_s0, 0);
+        }
+        var_s0 = (s32 *)((u8 *)var_s0 + 0x260);
+    } while ((s32) var_s0 < (s32) (&data_00831440 + 0x720));
 }

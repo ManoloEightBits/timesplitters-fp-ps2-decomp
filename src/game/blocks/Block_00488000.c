@@ -8,8 +8,8 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_004898A8();      // 0x004898A8
-s32 func_00489D70(s32);   // 0x00489D70
-s32 func_00489DF8(s32);   // 0x00489DF8
+u8 func_00489D70();   // 0x00489D70
+s32 func_00489DF8();   // 0x00489DF8
 extern s32 data_006C3EAC;
 
 s32 func_004899C8()
@@ -267,4 +267,36 @@ s32 func_00489180(s32 arg0, s32 arg1)
         var_v0 = (var_a7 ^ arg0) == 0;
     }
     return var_v0;
+}
+
+/* Synthesized from m2c (0x00489D70) */
+typedef struct UnkObj489D70_elem
+{
+    char pad00[0x9];
+    u8 mField09; /* 0x09 */
+} UnkObj489D70_elem;
+
+u8 func_00489D70(u8 *arg0)
+{
+    if (*arg0 != 0)
+    {
+        return ((UnkObj489D70_elem *)(u8 *)(func_004BCCE8(arg0, 0xC77668)))->mField09;
+    }
+    return 0;
+}
+
+/* Synthesized from m2c (0x00489DF8) */
+typedef struct UnkObj489DF8_elem
+{
+    char pad00[0x248];
+    s32 mField248; /* 0x248 */
+} UnkObj489DF8_elem;
+
+s32 func_00489DF8(s32 *arg0)
+{
+    if (*arg0 != 0)
+    {
+        return ((UnkObj489DF8_elem *)(u8 *)(func_004BCCE8(arg0, 0xC77668)))->mField248;
+    }
+    return 0;
 }

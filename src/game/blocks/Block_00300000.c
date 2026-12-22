@@ -774,3 +774,31 @@ void func_00301538(s32 arg0)
     }
     func_0012C440((s32)data_007200C8, &data_0073FE60, 0x23);
 }
+
+s32 func_004F20C8(void *);
+
+/* Synthesized from m2c (0x00302E00) */
+void func_00302E00(s32 arg0)
+{
+    s32 temp_s0;
+
+    temp_s0 = func_004F20C8(&data_00685EC8);
+    if (data_00827398 == -1)
+    {
+        data_00827398 = data_00669370;
+        func_004F2088();
+    }
+    else
+    {
+    }
+    if (temp_s0 != 0)
+    {
+        func_0055BE48(arg0, 0x35);
+        data_00827398 = -1;
+    }
+    if ((data_0066EBA8 * 3) < (data_00669370 - data_00827398))
+    {
+        func_0055BE48(arg0, 0xB5);
+        data_00827398 = -1;
+    }
+}

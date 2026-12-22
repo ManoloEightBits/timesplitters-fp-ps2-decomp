@@ -282,3 +282,63 @@ void func_001B5F08(UnkObj1B5F08 *arg0)
         }
     }
 }
+
+extern char data_00650520;
+extern char data_00650910;
+extern char data_00650D00;
+extern char data_00650EA8;
+extern s32 data_00650FF8;
+extern s32 data_00651050;
+extern char data_00651150;
+extern char data_00651250;
+void func_00145DC8(void *);
+
+/* Synthesized from m2c (0x001B5280) */
+void func_001B5280(void)
+{
+    s32 *var_s0;
+    s32 *var_s0_2;
+    s32 *var_s0_3;
+    s32 *var_s0_4;
+    s32 *var_s0_5;
+    s32 *var_s0_6;
+
+    var_s0 = &data_00650520;
+    do
+    {
+        func_00145DC8(var_s0);
+        var_s0 = (s32 *)((u8 *)var_s0 + 0x54);
+    } while ((s32) var_s0 < (s32) (&data_00650520 + 0x3F0));
+    var_s0_2 = &data_00650910;
+    do
+    {
+        func_00145DC8(var_s0_2);
+        var_s0_2 = (s32 *)((u8 *)var_s0_2 + 0x54);
+    } while ((s32) var_s0_2 < (s32) (&data_00650910 + 0x3F0));
+    var_s0_3 = &data_00650D00;
+    do
+    {
+        func_00145DC8(var_s0_3);
+        var_s0_3 = (s32 *)((u8 *)var_s0_3 + 0x54);
+    } while ((s32) var_s0_3 < (s32) (&data_00650D00 + 0x1A4));
+    var_s0_4 = &data_00650EA8;
+    do
+    {
+        func_00145DC8(var_s0_4);
+        var_s0_4 = (s32 *)((u8 *)var_s0_4 + 0x54);
+    } while ((s32) var_s0_4 < (s32) (&data_00650EA8 + 0x150));
+    var_s0_5 = &data_00651150;
+    do
+    {
+        func_00145DC8(var_s0_5);
+        var_s0_5 = (s32 *)((u8 *)var_s0_5 + 0x54);
+    } while ((s32) var_s0_5 < (s32) (&data_00651150 + 0xFC));
+    var_s0_6 = &data_00651250;
+    do
+    {
+        func_00145DC8(var_s0_6);
+        var_s0_6 = (s32 *)((u8 *)var_s0_6 + 0x54);
+    } while ((s32) var_s0_6 < (s32) (&data_00651250 + 0x348));
+    func_00145DC8(&data_00650FF8);
+    func_00145DC8(&data_00651050);
+}

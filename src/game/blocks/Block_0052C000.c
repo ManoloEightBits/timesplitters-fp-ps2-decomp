@@ -9,7 +9,7 @@
 
 s32 func_001422D0(s32);             // 0x001422D0
 s32 func_004F6AA0(s32);             // 0x004F6AA0
-void func_0052EFF8(s32);            // 0x0052EFF8
+s32 func_0052EFF8(s32 arg0);            // 0x0052EFF8
 void func_0052F9B0();               // 0x0052F9B0
 void func_0052FE78(s32);            // 0x0052FE78
 s32 func_0052FEA0(s32);             // 0x0052FEA0
@@ -480,4 +480,18 @@ void func_0052FD18(void)
     ((UnkObj52FD18_elem *)(u8 *)(&data_0083B140))->mField04 = 0;
     ((UnkObj52FD18_elem *)(u8 *)(&data_0083B140))->mField08 = 0;
     func_00564768();
+}
+
+extern char data_006EED00;
+
+/* Synthesized from m2c (0x0052EFF8) */
+typedef struct UnkObj52EFF8_elem
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+} UnkObj52EFF8_elem;
+
+s32 func_0052EFF8(s32 arg0)
+{
+    return ((UnkObj52EFF8_elem *)(u8 *)(((arg0 * 0xC8) + &data_006EED00)))->mField34 == 4;
 }

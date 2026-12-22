@@ -343,3 +343,17 @@ void func_001009B8(void)
     data_0060CDAC = 9;
     data_0060CDB0 = 0.75f;
 }
+
+extern s32 data_00780028;
+
+/* Synthesized from m2c (0x00100440) */
+s32 func_00100440(void)
+{
+    s32 var_v0;
+
+    if ((data_00780028 <= 0) || ((data_00780028 + 1) >= data_0066EBB4) || (var_v0 = 1, (*(*(s8 **)((u8 *)(((data_00780028 * 4) + data_0066EBB8)) + 4)) == 0x2D)))
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}

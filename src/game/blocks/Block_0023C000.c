@@ -268,3 +268,26 @@ void func_0023F268(void)
     func_0023F338();
     return;
 }
+
+void func_004E3FF8(s32, s32, f32);
+void func_00232010();
+
+/* Synthesized from m2c (0x0023E228) */
+typedef struct UnkObj23E228
+{
+    void *mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x54];
+    f32 mField5C; /* 0x5C */
+} UnkObj23E228;
+
+void func_0023E228(UnkObj23E228 *arg0)
+{
+    if (1.0f <= arg0->mField5C)
+    {
+        arg0->mField04 = (s32) (arg0->mField04 & ~1);
+        return;
+    }
+    func_00232010(arg0, 3, 8);
+    func_004E3FF8(1, *(s32 *)arg0->mField00, arg0->mField5C);
+}

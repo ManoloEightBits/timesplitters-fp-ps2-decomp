@@ -48,7 +48,8 @@ void func_0047E978(void)
 }
 
 extern void * data_006C42C4;
-void func_0047CA48(void *, s32);
+struct UnkObj47CA48_arg1;
+void func_0047CA48(s32 arg0, struct UnkObj47CA48_arg1 *arg1);
 
 /* Synthesized from m2c (0x0047CB40) */
 typedef struct UnkObj47CB40_var_a0
@@ -133,3 +134,37 @@ void func_0047CC28(s32 arg0, s32 arg1)
     }
 }
 
+void func_0047A588(s32);
+s32 func_0047C878(s32, void *);
+
+/* Synthesized from m2c (0x0047CA48) */
+typedef struct UnkObj47CA48_arg1
+{
+    char pad00[0x6];
+    u16 mField06; /* 0x06 */
+} UnkObj47CA48_arg1;
+
+void func_0047CA48(s32 arg0, UnkObj47CA48_arg1 *arg1)
+{
+    s32 temp_a0;
+    s32 var_s1;
+    void *var_s0;
+
+    var_s1 = 0;
+    if (arg1->mField06 != 0)
+    {
+        var_s0 = ((u8 *)arg1) + 8;
+        do
+        {
+            temp_a0 = var_s1;
+            if (func_0047C878(arg0, var_s0) != 0)
+            {
+                var_s0 -= 0xC;
+                var_s1 -= 1;
+                func_0047A588(temp_a0);
+            }
+            var_s1 += 1;
+            var_s0 += 0xC;
+        } while (var_s1 < (s32) arg1->mField06);
+    }
+}

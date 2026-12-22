@@ -451,3 +451,29 @@ void func_0010A928(s32 arg0, s32 arg1)
     func_0010A8A8(arg0, arg1, 0);
     return;
 }
+
+extern char data_00615D98;
+extern s32 data_00615DA4;
+
+/* Synthesized from m2c (0x00109F58) */
+s32 func_00109F58(s32 arg0)
+{
+    s32 temp_hi;
+    s32 var_v0;
+
+    if ((u32) (arg0 - 4) < 0x11U)
+    {
+        goto block_7;
+    }
+    temp_hi = arg0 % 10;
+    if (temp_hi != 0)
+    {
+        var_v0 = *(s32 *)(((((temp_hi * 4) - 4) >= 0xD) ? 0xC : ((temp_hi * 4) - 4)) + (u8 *)&data_00615D98);
+    }
+    else
+    {
+block_7:
+        var_v0 = data_00615DA4;
+    }
+    return var_v0;
+}

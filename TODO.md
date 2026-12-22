@@ -21,7 +21,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    that do not match as m2c wrote them (`--status regs`, `--status diff`), over those that need no struct, and over
    1,121 functions the sweep had merged with the one before (a function can end in a branch back to its epilogue or in
    a tail call; `inspect_tu.parse_func_boundaries` now finds the next one when it opens a stack frame).
-   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 6,317 match,
+   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 6,532 match,
    SHA identical. Next:
    - **Done 2026-12-22, the two steps the owner chose:** everything under `NON_MATCHING` matches (11 functions, with
      `gameConvertRankToString` and `func_003889E8`; the forms are in `docs/MATCHING.md`), and the game was swept again
@@ -33,6 +33,8 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `data_006B0A20` (`docs/BINARY.md`, "Shared globals with a known type"). Next by number of unmatched drafts: `data_0076E90C`
      (125), `data_00672E24`, `data_00672E2C` and `data_00672E30` (78, 69, 65), `data_0066B914` (72), `data_0083138C` (44). Start with
      `use_types.py --draft`.
+   - **Medium functions by hand** (the owner's choice, 2026-12-22): `draft_lab.py rank` lists them. Closest and still open:
+     `func_004D4510` and `func_001503A0` (two saved registers swapped), `func_001C4208` (2 words), `func_001A3C50` (5 words).
    - More causes from `near --status regs` and `near --status diff --max-diffs 6`.
    - Doubtful spots of the compiler map: `func_0059AA70` matches only with the older compiler, alone among Fesl's
      functions; the C library's string functions (`0x005D7BE0`, `0x005D9DB8`) look like the older one too.

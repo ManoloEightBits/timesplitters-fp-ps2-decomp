@@ -150,3 +150,21 @@ s32 func_003A1DF0(void)
     }
     return var_t3;
 }
+
+extern char data_006AAA88;
+extern s32 data_006AAAFC;
+void func_003A20B8(s32);
+
+/* Synthesized from m2c (0x003A2640) */
+void func_003A2640(void)
+{
+    s32 *var_s0;
+
+    var_s0 = &data_006AAA88;
+    do
+    {
+        func_003A20B8((s32) var_s0);
+        var_s0 = (s32 *)((u8 *)var_s0 + 0xC);
+    } while ((s32) var_s0 < (s32) (&data_006AAA88 + 0x3C));
+    data_006AAAFC = 1;
+}

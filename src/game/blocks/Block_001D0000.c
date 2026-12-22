@@ -349,3 +349,27 @@ s32 func_001D29A0(s32 arg0)
     }
     return var_s1;
 }
+
+s32 func_001D3570(s32);
+
+/* Synthesized from m2c (0x001D36D8) */
+s32 func_001D36D8(s32 arg0, s32 arg1, u32 arg2)
+{
+    switch (arg2)
+    {
+    case 0:
+        return func_001D3570(arg1);
+    case 1:
+        return func_001D3618();
+    case 2:
+        return func_001D3638(arg1);
+    case 3:
+        return func_001D3658(arg1);
+    case 4:
+        return func_001D3678(arg1);
+    case 5:
+        return func_001D36B8(arg1);
+    default:
+        return -1;
+    }
+}

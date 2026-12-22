@@ -252,3 +252,25 @@ s32 func_00114C60(s32 arg0)
 {
     return (s32) (((*(s32 *)((arg0 * 4) + (u8 *)&data_0079EA48) + 0x3FF) & ~0x3FF) + 0x400) >> 0xA;
 }
+
+extern char data_0079E560;
+
+/* Synthesized from m2c (0x00114660) */
+typedef struct UnkObj114660_var_s0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj114660_var_s0;
+
+void func_00114660(void)
+{
+    s32 *var_s0;
+
+    var_s0 = &data_0079E560;
+    do
+    {
+        func_00111CB0(((UnkObj114660_var_s0 *)var_s0)->mField04);
+        ((UnkObj114660_var_s0 *)var_s0)->mField00 = -1;
+        var_s0 = (s32 *)((u8 *)var_s0 + 0xC);
+    } while ((s32) var_s0 < (s32) (&data_0079E560 + 0x30));
+}

@@ -206,3 +206,45 @@ s32 func_0027DA20()
 {
     return func_00277EC0() & 0x1F;
 }
+
+extern s32 * data_0066B770;
+
+/* Synthesized from m2c (0x0027CD28) */
+void func_0027CD28(void)
+{
+    s32 *temp_s0;
+    s32 *var_a0;
+
+    var_a0 = data_0066B770;
+    if (var_a0 != NULL)
+    {
+        do
+        {
+            temp_s0 = *var_a0;
+            func_0027CCB8(var_a0);
+            var_a0 = temp_s0;
+        } while (temp_s0 != NULL);
+    }
+    data_0066B770 = NULL;
+}
+
+/* Synthesized from m2c (0x0027C1D0) */
+typedef struct UnkObj27C1D0
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj27C1D0;
+
+s32 *func_0027C1D0(UnkObj27C1D0 *arg0)
+{
+    s32 *temp_t2;
+
+    temp_t2 = arg0->mField04;
+    if (temp_t2 != ((void *)0))
+    {
+        arg0->mField04 = (s32 *) *temp_t2;
+        arg0->mField08 = (s32) (arg0->mField08 - 1);
+    }
+    return temp_t2;
+}

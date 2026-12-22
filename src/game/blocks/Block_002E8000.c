@@ -307,3 +307,36 @@ void func_002EB9A0(UnkObj2EB9A0 *arg0)
     }
     arg0->mFieldB8 = 1;
 }
+
+s32 func_002E88D8(s32, s32, s32);
+
+/* Synthesized from m2c (0x002E9DB8) */
+typedef struct UnkObj2E9DB8_var_s1
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj2E9DB8_var_s1;
+
+s32 func_002E9DB8(s32 arg0)
+{
+    s32 *var_s1;
+    s32 var_s0;
+    s32 var_s2;
+    s32 var_s4;
+
+    var_s0 = 0;
+    var_s1 = &data_006834A8;
+    var_s2 = 0x64;
+    var_s4 = 0;
+    do
+    {
+        if ((((UnkObj2E9DB8_var_s1 *)var_s1)->mField08 < var_s2) && (func_002E88D8(arg0, var_s0, 0) != 0))
+        {
+            var_s2 = ((UnkObj2E9DB8_var_s1 *)var_s1)->mField08;
+            var_s4 = var_s0;
+        }
+        var_s0 += 1;
+        var_s1 = (s32 *)((u8 *)var_s1 + 0x3C);
+    } while (var_s0 < 0x46);
+    return var_s4;
+}

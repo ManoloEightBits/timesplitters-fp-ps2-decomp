@@ -381,3 +381,57 @@ void func_00167108(UnkObj167108 *arg0, s32 arg1)
     func_00276388(arg1, ((u8 *)arg0) + 8);
     return;
 }
+
+extern char data_00645250;
+
+/* Synthesized from m2c (0x00164568) */
+s32 *func_00164568(s32 arg0)
+{
+    s32 *var_v0;
+
+    if (arg0 == -1)
+    {
+        var_v0 = "";
+    }
+    else
+    {
+        var_v0 = (arg0 << 6) + &data_00645250;
+    }
+    return var_v0;
+}
+
+extern char data_00645450;
+
+/* Synthesized from m2c (0x00164600) */
+s32 *func_00164600(s32 arg0)
+{
+    s32 *var_v0;
+
+    if (arg0 == -1)
+    {
+        var_v0 = "";
+    }
+    else
+    {
+        var_v0 = (arg0 << 5) + &data_00645450;
+    }
+    return var_v0;
+}
+
+extern char data_00645550;
+
+/* Synthesized from m2c (0x00164640) */
+s32 *func_00164640(s32 arg0)
+{
+    s32 *var_v0;
+
+    if (arg0 == -1)
+    {
+        var_v0 = "";
+    }
+    else
+    {
+        var_v0 = (arg0 << 6) + &data_00645550;
+    }
+    return var_v0;
+}

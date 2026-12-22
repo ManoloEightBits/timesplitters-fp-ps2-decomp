@@ -230,3 +230,86 @@ void func_00355EB8(void)
     }
     ((UnkObj355EB8_temp_t2 *)data_008286F8)->mField470 = 0;
 }
+
+/* Synthesized from m2c (0x00357630) */
+typedef struct UnkObj357630_elem
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj357630_elem;
+
+void func_00357630(void)
+{
+    ((UnkObj357630_elem *)(u8 *)((*(void **)((u8 *)(func_003960C0(0x58464B59)) + 4))))->mField40 = 1;
+}
+
+void func_004EED98(void **);
+void func_004EF8E8(s32);
+void func_0018C060(void *, s32, s32);
+void func_0018C3A8(void *, void *);
+s32 func_001D0CC0();
+void func_0029A8E0(s32);
+s32 func_0029B438(s32);
+
+/* Synthesized from m2c (0x00357F08) */
+typedef struct UnkObj357F08_temp_s0
+{
+    char pad00[0x4C];
+    s32 mField4C; /* 0x4C */
+    char pad50[0xBA8];
+    void *mFieldBF8; /* 0xBF8 */
+} UnkObj357F08_temp_s0;
+typedef struct UnkObj357F08_temp_s1
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x74];
+    void *mField7C; /* 0x7C */
+} UnkObj357F08_temp_s1;
+typedef struct UnkObj357F08_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x50];
+    s32 mField5C; /* 0x5C */
+} UnkObj357F08_elem;
+
+void func_00357F08(void **arg0)
+{
+    s32 temp_a0;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_s2;
+    void *temp_s0;
+    void *temp_s1;
+
+    var_s2 = -1;
+    temp_s1 = *arg0;
+    temp_s0 = ((UnkObj357F08_temp_s1 *)temp_s1)->mField7C;
+    if (((UnkObj357F08_temp_s0 *)temp_s0)->mFieldBF8 != ((void *)0))
+    {
+        temp_v0 = *(s32 *)((func_001D0CC0() * 4) + ((UnkObj357F08_elem *)(u8 *)((*(void **)((u8 *)(((UnkObj357F08_temp_s1 *)temp_s1)->mField04) + 0x88))))->mField5C);
+        if ((((UnkObj357F08_elem *)(u8 *)(((UnkObj357F08_temp_s0 *)temp_s0)->mFieldBF8))->mField08 == 0x48475A31) && (temp_v0 == 4))
+        {
+            temp_v0_2 = func_0029B438(0x7363316A);
+            data_00694170 = 0;
+            var_s2 = temp_v0_2;
+            func_0018C3A8(temp_s1, func_004EED98);
+            func_0018C060(temp_s1, 3, 0);
+        }
+        if (var_s2 >= 0)
+        {
+            func_0029A8E0(var_s2);
+        }
+    }
+    temp_a0 = ((UnkObj357F08_temp_s0 *)temp_s0)->mField4C;
+    if (temp_a0 != 0)
+    {
+        if (var_s2 < 0)
+        {
+            func_004EED98(arg0);
+            return;
+        }
+        func_004EF8E8(temp_a0);
+    }
+}

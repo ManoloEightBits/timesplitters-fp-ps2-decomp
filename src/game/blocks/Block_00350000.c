@@ -229,3 +229,25 @@ void func_00353400(void)
     func_001E7040(0x1E);
     return;
 }
+
+extern s32 data_008286E8;
+void func_002CDE70(s32, s32, void *);
+
+/* Synthesized from m2c (0x003501E8) */
+void func_003501E8(void)
+{
+    s32 *var_a2;
+    s32 *var_s0;
+    s32 var_s1;
+
+    var_s0 = &data_008286E8;
+    var_s1 = 1;
+    var_a2 = &data_008286E8;
+    do
+    {
+        var_s0 = (s32 *)((u8 *)var_s0 + 4);
+        func_002CDE70(0x80, 0x80, var_a2);
+        var_s1 -= 1;
+        var_a2 = var_s0;
+    } while (var_s1 >= 0);
+}

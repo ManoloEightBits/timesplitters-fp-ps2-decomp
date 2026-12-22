@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "game/player.h"
+#include "game/view.h"
 
 /* Synthesized from m2c (0x0024B6D0) */
 typedef struct UnkObj24B6D0
@@ -221,4 +223,76 @@ void func_0024A510(UnkObj24A510 *arg0)
     }
     func_00466E80(arg0->mField164, 0, 0x55, temp_v0, 0x1AD, temp_v0, temp_s1, 1);
     return;
+}
+
+extern s32 data_00662678;
+extern char data_0062827C;
+extern f32 data_00661CF8;
+extern s32 data_00668718;
+void func_0010A328(f32, f32, f32);
+void func_0010A928(void *, s32, f32);
+s32 func_0010AAA8(s32);
+f32 func_0010B208(void *);
+f32 func_0010B288(void *);
+void func_0010D118(void *, s32, f32, f32);
+f32 func_00247038();
+void func_002D0960(s32);
+void func_005D9A18(void *, const char *, s32);
+
+/* Synthesized from m2c (0x0024AD18) */
+typedef struct UnkObj24AD18_temp_s0
+{
+    char pad00[0x70];
+    s32 mField70; /* 0x70 */
+    char pad74[0x10];
+    s32 mField84; /* 0x84 */
+} UnkObj24AD18_temp_s0;
+typedef struct UnkObj24AD18_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj24AD18_elem;
+
+void func_0024AD18(s32 *arg0)
+{
+    char sp[0x100];
+    f32 temp_f0;
+    f32 temp_f20;
+    f32 temp_f20_3;
+    f32 temp_f20_4;
+    f32 temp_f21;
+    f32 temp_f22;
+    f32 var_f21;
+    s32 temp_f20_2;
+    s32 temp_s2;
+    s32 temp_s3;
+    void *temp_s0;
+
+    temp_s3 = func_0010AAA8(data_00662678);
+    temp_f21 = data_00661CF8 * 64.0f;
+    temp_f22 = func_00247038();
+    temp_s0 = (*(void **)((u8 *)(currentplayer->prop) + 0x7C));
+    temp_s2 = ((UnkObj24AD18_elem *)(u8 *)(((((UnkObj24AD18_temp_s0 *)temp_s0)->mField84 * 0x14) + &data_0062827C)))->mField04;
+    func_002D0960(1);
+    func_005D9A18(sp, "%s", ((UnkObj24AD18_temp_s0 *)temp_s0)->mField70);
+    temp_f20 = func_0010B208(sp);
+    func_0010AAA8(0x13);
+    temp_f0 = (temp_f21 * 0.85f) / temp_f20;
+    if (temp_f0 < 0.7f)
+    {
+        func_0010A928(sp, 0, temp_f20 * 0.7f);
+        var_f21 = (f32) (data_00668718 + currentwindow->left);
+    }
+    else
+    {
+        func_0010A928(sp, 0, temp_f0 * temp_f20);
+        temp_f20_2 = data_00668718 + currentwindow->left;
+        var_f21 = (f32) temp_f20_2 + ((temp_f21 - func_0010B208(sp)) * 0.5f);
+    }
+    temp_f20_3 = (f32) *arg0;
+    func_0010D118(sp, (temp_s2 & ~0xFF) | func_005D01F8(temp_f22 * 48.0f), var_f21, temp_f20_3);
+    temp_f20_4 = (f32) *arg0;
+    *arg0 = (s32) (temp_f20_4 + func_0010B288(sp));
+    func_0010A328(1.0f, 1.0f, 1.0f);
+    func_0010AAA8(temp_s3);
 }

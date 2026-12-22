@@ -71,3 +71,36 @@ void func_00313050(void)
         ((UnkObj313050_elem *)(u8 *)(&data_0068A0A0))->mField10 = (f32) 0.1f;
     }
 }
+
+/* Synthesized from m2c (0x00310220) */
+typedef struct UnkObj310220
+{
+    char pad00[0x44C];
+    s32 mField44C; /* 0x44C */
+} UnkObj310220;
+typedef struct UnkObj310220_arg1
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj310220_arg1;
+typedef struct UnkObj310220_temp_t1
+{
+    char pad00[0x34];
+    f32 mField34; /* 0x34 */
+    char pad38[0x1BC];
+    f32 mField1F4; /* 0x1F4 */
+} UnkObj310220_temp_t1;
+
+f32 func_00310220(UnkObj310220 *arg0, UnkObj310220_arg1 *arg1)
+{
+    f32 var_f0;
+    void *temp_t1;
+
+    temp_t1 = (*(void **)((u8 *)(arg1->mField04) + 0x10));
+    var_f0 = ((UnkObj310220_temp_t1 *)temp_t1)->mField1F4;
+    if (arg0->mField44C == 2)
+    {
+        var_f0 = ((UnkObj310220_temp_t1 *)temp_t1)->mField34 + 4.0f;
+    }
+    return var_f0;
+}

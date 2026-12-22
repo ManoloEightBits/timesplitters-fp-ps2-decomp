@@ -489,3 +489,80 @@ s32 func_0012C990(s32 arg0)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x0012F820) */
+typedef struct UnkObj12F820
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj12F820;
+typedef struct UnkObj12F820_elem
+{
+    char pad00[0x18];
+    f32 mField18; /* 0x18 */
+} UnkObj12F820_elem;
+
+f32 func_0012F820(UnkObj12F820 *arg0)
+{
+    return ((UnkObj12F820_elem *)(u8 *)(*(s32 *)(((*(s32 *)((u8 *)(arg0->mField04) + 0xD4)) * 4) + data_006227BC)))->mField18;
+}
+
+void func_0012E030(void *, s32, s32, f32);
+
+/* Synthesized from m2c (0x0012DEC8) */
+typedef struct UnkObj12DEC8
+{
+    char pad00[0x84];
+    void *mField84; /* 0x84 */
+    char pad88[0x3C];
+    f32 mFieldC4; /* 0xC4 */
+    char padC8[0x4];
+    s32 mFieldCC; /* 0xCC */
+    char padD0[0xE0];
+    f32 mField1B0; /* 0x1B0 */
+} UnkObj12DEC8;
+typedef struct UnkObj12DEC8_elem
+{
+    char pad00[0x4];
+    u32 mField04; /* 0x04 */
+    char pad08[0x48];
+    s32 mField50; /* 0x50 */
+    s32 mField54; /* 0x54 */
+    char pad58[0x1C0];
+    s32 mField218; /* 0x218 */
+} UnkObj12DEC8_elem;
+
+void func_0012DEC8(UnkObj12DEC8 *arg0, s32 arg1, f32 fparg0)
+{
+    f32 var_f20;
+    s32 var_t1;
+    u32 temp_t2;
+
+    var_f20 = fparg0;
+    if ((((UnkObj12DEC8_elem *)(u8 *)(&data_00628E50))->mField50 & 0x800) && !(((UnkObj12DEC8_elem *)(u8 *)(&data_00628E50))->mField54 & 0x02000000) && (func_001BF528() != ((void *)0)) && (((UnkObj12DEC8_elem *)(u8 *)(func_001BF528()))->mField218 != 0x1B) && (var_f20 > 0.0f))
+    {
+        arg0->mField1B0 = var_f20;
+        var_f20 *= var_f20 / (var_f20 * data_00628F88);
+    }
+    temp_t2 = ((UnkObj12DEC8_elem *)(u8 *)(arg0->mField84))->mField04;
+    var_t1 = 0;
+    if ((temp_t2 < 2U) || (temp_t2 == 0x15) || (temp_t2 == 0x7C))
+    {
+        var_t1 = 1;
+    }
+    if (var_t1 == 0)
+    {
+        if ((arg1 == 2) && !(arg0->mFieldCC & 6))
+        {
+            arg0->mFieldC4 = var_f20;
+            arg0->mFieldCC = 4;
+        }
+        else if ((arg1 == 1) && !(arg0->mFieldCC & 9))
+        {
+            arg0->mFieldC4 = var_f20;
+            arg0->mFieldCC = 8;
+        }
+        return;
+    }
+    func_0012E030(arg0, arg1, -1, var_f20);
+}

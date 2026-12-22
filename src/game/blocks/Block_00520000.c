@@ -260,3 +260,86 @@ void func_00523F08(s32 *arg0)
         var_s0 = (s32 *)((u8 *)var_s0 + 4);
     } while (var_s1 >= 0);
 }
+
+s32 func_00104B28(s32);
+s32 func_0010AE18(s32, f32);
+void func_0010D118(s32, s32, f32, f32);
+s32 func_00512C08();
+void func_00516DE0(void *);
+f32 func_00516E90(void *);
+
+/* Synthesized from m2c (0x005206C0) */
+typedef struct UnkObj5206C0
+{
+    char pad00[0x18];
+    f32 mField18; /* 0x18 */
+    char pad1C[0xC];
+    f32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+    f32 mField30; /* 0x30 */
+    char pad34[0x4];
+    s32 mField38; /* 0x38 */
+    char pad3C[0x40];
+    s32 mField7C; /* 0x7C */
+    char pad80[0x4];
+    s32 mField84; /* 0x84 */
+} UnkObj5206C0;
+
+void func_005206C0(UnkObj5206C0 *arg0)
+{
+    f32 var_f20;
+    s32 temp_s3;
+    s32 temp_s4;
+    s32 temp_v0;
+    s32 var_s0;
+    s32 var_s1;
+    s32 var_t2;
+    s8 temp_t3;
+    s8 temp_t3_2;
+
+    var_s1 = 0;
+    var_f20 = 0.0f;
+    temp_s4 = func_00512C08();
+    var_s0 = (s32) func_00516E90(arg0);
+    if (arg0->mField18 != -1.0f)
+    {
+        func_00516DE0(arg0);
+        var_f20 = (f32) arg0->mField84;
+    }
+    temp_s3 = func_0010AAA8(0x1A);
+    temp_v0 = func_0010AE18(func_00104B28(arg0->mField38), (arg0->mField30 - arg0->mField28) - var_f20);
+    while (var_s0 != 0)
+    {
+        temp_t3 = *(s8 *)(temp_v0 + var_s1);
+        switch (temp_t3)                        /* switch 1; irregular */
+        {
+        case 0:                                 /* switch 1 */
+            var_s0 = 0;
+            var_s1 -= 1;
+            break;
+        case 10:                                /* switch 1 */
+            var_s0 -= 1;
+            break;
+        }
+        var_s1 += 1;
+    }
+    var_s0 = arg0->mField7C;
+    var_t2 = var_s1;
+    while (var_s0 != 0)
+    {
+        temp_t3_2 = *(s8 *)(temp_v0 + var_t2);
+        switch (temp_t3_2)                      /* switch 2; irregular */
+        {
+        case 0:                                 /* switch 2 */
+            var_s0 = 0;
+            break;
+        case 10:                                /* switch 2 */
+            var_s0 -= 1;
+            break;
+        }
+        var_t2 += 1;
+    }
+    (*(s8 *)((u8 *)((temp_v0 + var_t2)) - 1)) = 0;
+    func_0010D118(temp_v0 + var_s1, temp_s4, arg0->mField28, arg0->mField2C);
+    func_0010AAA8(temp_s3);
+}

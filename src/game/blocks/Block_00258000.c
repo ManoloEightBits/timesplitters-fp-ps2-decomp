@@ -1,7 +1,54 @@
 #include "common/types.h"
+#include "game/player.h"
 
 /* Synthesized from m2c (0x00258918) */
 void func_00258918(void)
 {
 
+}
+
+extern f32 data_00661CF8;
+extern f32 data_00661CFC;
+extern s32 * data_00671420;
+s32 func_00160B68(s32);
+void func_002CFAC0(s32);
+void func_002D0960(s32);
+void func_002DB640(s32, s32, s32, s32, s32, f32, f32, f32, f32);
+
+/* Synthesized from m2c (0x002596D8) */
+typedef struct UnkObj2596D8_temp_s0
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj2596D8_temp_s0;
+typedef struct UnkObj2596D8_temp_t3
+{
+    char pad00[0x94];
+    u16 mField94; /* 0x94 */
+} UnkObj2596D8_temp_t3;
+
+void func_002596D8(f32 fparg0, f32 fparg1)
+{
+    f32 temp_f12;
+    f32 temp_f13;
+    f32 temp_f20;
+    s32 temp_v0;
+    void *temp_s0;
+    void *temp_t3;
+
+    temp_t3 = (*(void **)((u8 *)((*(void **)((u8 *)(currentplayer->prop) + 0x7C))) + 0xC1C));
+    if ((temp_t3 != ((void *)0)) && (((UnkObj2596D8_temp_t3 *)temp_t3)->mField94 == 0))
+    {
+        temp_f20 = 15.0f;
+        temp_v0 = func_00160B68(0x119);
+        func_002CFAC0(temp_v0);
+        func_002D0960(2);
+        temp_f12 = data_00661CF8 * temp_f20;
+        temp_f13 = data_00661CFC * temp_f20;
+        temp_s0 = (temp_v0 * 0x68) + *data_00671420;
+        func_002DB640(0, 0, ((UnkObj2596D8_temp_s0 *)temp_s0)->mField4C * 0x10, ((UnkObj2596D8_temp_s0 *)temp_s0)->mField52 * 0x10, 0x4B141464, fparg0 - temp_f12, fparg1 - temp_f13, fparg0 + temp_f12, fparg1 + temp_f13);
+    }
+    return;
 }

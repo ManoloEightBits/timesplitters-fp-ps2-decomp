@@ -372,7 +372,7 @@ void *func_00563BF8()
     return &data_006FE5F8;
 }
 
-s32 func_00562F78(s32 arg0, s32 arg1)
+s32 func_00562F78(s32 arg0, s32 arg1, s32 arg2)
 {
     s32 var_v0;
 
@@ -631,4 +631,52 @@ s32 func_00563BB8(void)
 
         return elem0->mField84;
     }
+}
+
+/* Synthesized from m2c (0x00561498) */
+void func_00561498(s32 arg0)
+{
+    s32 temp_v0;
+
+    if (func_00598700(arg0) != 0)
+    {
+        func_00562F78("DeleteClanCallback", arg0, "Problem with CLUB_TXN_REMOVE_CLUB");
+        temp_v0 = func_00598710(arg0);
+        data_006FDEA4 = temp_v0;
+        func_00562D50(temp_v0);
+    }
+    data_006FDEA0 = 1;
+}
+
+/* Synthesized from m2c (0x00561510) */
+void func_00561510(s32 arg0)
+{
+    s32 temp_v0;
+
+    if (func_00598700(arg0) != 0)
+    {
+        func_00562F78("RemoveUserCallback", arg0, "Problem with CLUB_TXN_REMOVE_MEMBER");
+        temp_v0 = func_00598710(arg0);
+        data_006FDEAC = temp_v0;
+        func_00562D50(temp_v0);
+    }
+    data_006FDEA8 = 1;
+}
+
+extern s32 data_006FDEB8;
+extern s32 data_006FDEBC;
+
+/* Synthesized from m2c (0x00561640) */
+void func_00561640(s32 arg0)
+{
+    s32 temp_v0;
+
+    if (func_00598700(arg0) != 0)
+    {
+        func_00562F78("ChangeMemberStateGeneralCallback", arg0, "Problem with CLUB_TXN_CHANGE_MEMBER_STATE");
+        temp_v0 = func_00598710(arg0);
+        data_006FDEBC = temp_v0;
+        func_00562D50(temp_v0);
+    }
+    data_006FDEB8 = 1;
 }

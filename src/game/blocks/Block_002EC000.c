@@ -298,3 +298,44 @@ void func_002EF288(UnkObj2EF288 *arg0, UnkObj2EF288_arg1 *arg1)
     }
     return;
 }
+
+/* Synthesized from m2c (0x002EF3E8) */
+typedef struct UnkObj2EF3E8
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+} UnkObj2EF3E8;
+typedef struct UnkObj2EF3E8_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x68];
+    s32 mField78; /* 0x78 */
+} UnkObj2EF3E8_elem;
+
+s32 func_002EF3E8(UnkObj2EF3E8 *arg0)
+{
+    s32 temp_a7;
+    s32 temp_t1;
+    s32 var_v0;
+
+    temp_t1 = arg0->mField30;
+    if (temp_t1 != -1)
+    {
+        {
+            UnkObj2EF3E8_elem *elem0 = (UnkObj2EF3E8_elem *)((s32)data_00682F2C + (temp_t1 * 0x29C));
+
+            temp_a7 = elem0->mField0C;
+        }
+        var_v0 = 0;
+        if (!(temp_a7 & 0x80000) && ((((UnkObj2EF3E8_elem *)(u8 *)(currentplayer->mField13A4))->mField78 != 2) || (temp_a7 & 0x100060)))
+        {
+            var_v0 = 1;
+        }
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}

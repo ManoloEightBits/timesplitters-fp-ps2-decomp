@@ -74,3 +74,60 @@ void func_00309990(s32 arg0)
         func_00328B68(arg0, 1);
     }
 }
+
+void func_0035C0A8();
+void *func_00183250();
+
+/* Synthesized from m2c (0x00309828) */
+typedef struct UnkObj309828_temp_v0
+{
+    char pad00[0xC];
+    u32 mField0C; /* 0x0C */
+} UnkObj309828_temp_v0;
+typedef struct UnkObj309828_temp_v0_3
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj309828_temp_v0_3;
+
+void func_00309828(s32 arg0)
+{
+    void *o;
+    u32 id;
+
+    switch (data_00687670)
+    {
+    case 11:
+        if (arg0 == 0)
+        {
+            func_00328B68(0, 0);
+            func_00328B68(2, 0);
+            func_00328B68(1, 0);
+        }
+        break;
+    case 34:
+        o = func_00183250();
+        if ((o != ((void *)0)) && (arg0 == 0) && ((id = ((UnkObj309828_temp_v0 *)o)->mField0C), ((id < 0x1A6U) || ((u32) (id - 0x39E) < 0x78U) || ((u32) (id - 0x464) < 0xC5U) || ((u32) (id - 0x6D9) < 0x33U) || ((u32) (id - 0x9DF) < 0xB7U))))
+        {
+            func_00328B68(0, 0);
+            func_00328B68(2, 0);
+            func_00328B68(1, 0);
+        }
+        break;
+    case 33:
+        o = func_00183250();
+        if ((o != ((void *)0)) && (arg0 == 0) && ((id = ((UnkObj309828_temp_v0_3 *)o)->mField0C), (((u32) (id - 0x14B) < 0x5AU) || ((u32) (id - 0x2A9) < 0x5A0U))))
+        {
+            func_00328B68(0, 0);
+            func_00328B68(2, 0);
+            func_00328B68(1, 0);
+        }
+        break;
+    case 17:
+        if ("mine cart ride" != ((void *)0))
+        {
+            func_0035C0A8();
+        }
+        break;
+    }
+}

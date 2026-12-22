@@ -195,7 +195,8 @@ void func_004A7CD0(UnkObj4A7CD0 *arg0)
 }
 
 extern void * data_006C42C4;
-void func_004A4190(s32);
+struct UnkObj4A4190;
+void func_004A4190(struct UnkObj4A4190 *arg0);
 s8 func_004999C8();
 void func_004999F0(u8);
 
@@ -535,4 +536,33 @@ s32 func_004A7E78(UnkObj4A7E78 *arg0, s32 arg1)
         var_s1 = ((UnkObj4A7E78_elem *)(u8 *)(((arg1 * 0xE4) + (s32)data_006C3E60)))->mField2E0 > 0;
     }
     return var_s1;
+}
+
+void func_00479EE8();
+void func_00159190();
+void func_00480200();
+
+/* Synthesized from m2c (0x004A4190) */
+typedef struct UnkObj4A4190
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4A4190;
+
+void func_004A4190(UnkObj4A4190 *arg0)
+{
+    s32 temp_t2;
+
+    if (data_006C3E60->mField2F18 != 0)
+    {
+        temp_t2 = arg0->mField04;
+        if ((temp_t2 != &data_006C59A8) && (temp_t2 != &data_006C59B8) && (temp_t2 != &data_006C59C8))
+        {
+            func_00480200();
+            func_00479EE8();
+            return;
+        }
+    }
+    func_00159190(arg0);
+    return;
 }

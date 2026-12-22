@@ -241,7 +241,7 @@ extern s32 data_0081D3AC;
 void func_00115F88(void *, void *, void *);
 void func_00164480(s32, s32);
 s32 func_00164500();
-void func_002C9108();
+void func_002C9108(void);
 
 /* Synthesized from m2c (0x002C9698) */
 typedef struct UnkObj2C9698_elem
@@ -567,4 +567,34 @@ s32 func_002C91C0(s32 arg0)
     data_0081D3A4 = 0;
     data_00671198 = data_00669370;
     return 0;
+}
+
+s32 func_002BEFB8(s32);
+
+/* Synthesized from m2c (0x002C9108) */
+typedef struct UnkObj2C9108_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj2C9108_elem;
+
+void func_002C9108(void)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00164500();
+    if ((u32) (temp_v0 - 1) < 3U)
+    {
+        if (func_002BEFB8(0) == 1)
+        {
+            ((UnkObj2C9108_elem *)(u8 *)(((func_00164500() * 4) + &data_006451B8)))->mField04 = 0;
+        }
+    }
+    else
+    {
+    }
+    if (((temp_v0 - 5) < 3U) && (func_002BEFB8(1) == 1))
+    {
+        ((UnkObj2C9108_elem *)(u8 *)(((func_00164500() * 4) + &data_006451B8)))->mField04 = 0;
+    }
 }

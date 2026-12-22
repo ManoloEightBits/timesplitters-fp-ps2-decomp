@@ -289,7 +289,7 @@ void func_004D3C58(void)
     data_00669380 = temp_s1;
 }
 
-void func_004D2928();
+s32 func_004D2928();
 void func_004CF4F8();
 
 /* Synthesized from m2c (0x004D2960) */
@@ -912,4 +912,18 @@ s32 func_004D2288(UnkObj4D2288 *arg0)
         return 1;
     }
     return 0;
+}
+
+/* Synthesized from m2c (0x004D2928) */
+typedef struct UnkObj4D2928
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj4D2928;
+
+s32 func_004D2928(UnkObj4D2928 *arg0)
+{
+    arg0->mField18 = 1;
+    func_004CFA58(arg0);
+    return 2;
 }

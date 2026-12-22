@@ -415,3 +415,80 @@ void func_00364DC8(void)
     }
     return;
 }
+
+void func_00191DF8(void *, void *, s32, s32);
+void func_002760A0(void *, void *);
+
+/* Synthesized from m2c (0x00366658) */
+typedef struct UnkObj366658
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x68];
+    f32 mField70; /* 0x70 */
+    char pad74[0x4C];
+    f32 mFieldC0; /* 0xC0 */
+    char padC4[0x4];
+    f32 mFieldC8; /* 0xC8 */
+} UnkObj366658;
+typedef struct UnkObj366658_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj366658_arg2;
+typedef struct UnkObj366658_arg3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj366658_arg3;
+typedef struct UnkObj366658_temp_s0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj366658_temp_s0;
+typedef struct UnkObj366658_elem
+{
+    char pad00[0x6C];
+    s32 mField6C; /* 0x6C */
+} UnkObj366658_elem;
+
+void func_00366658(UnkObj366658 *arg0, s32 arg1, UnkObj366658_arg2 *arg2, UnkObj366658_arg3 *arg3)
+{
+    char sp[0x40];
+    s32 *temp_t2;
+    s32 var_a6;
+    void *temp_s0;
+
+    func_00191DF8(sp, arg0, 1, 0);
+    var_a6 = 0;
+    switch (arg1)                                   /* irregular */
+    {
+    case 0:
+        var_a6 = 0xA;
+        break;
+    case 3:
+        var_a6 = 0xD;
+        break;
+    case 2:
+        var_a6 = 0xC;
+        break;
+    case 1:
+        var_a6 = 0xB;
+        break;
+    }
+    temp_t2 = (*(s32 **)((u8 *)(arg0->mField04) + 4));
+    temp_s0 = ((UnkObj366658_elem *)(u8 *)((((var_a6 >> 0x10) * 0xB0) + ((u8 *)temp_t2 - (*temp_t2 * 0xB0)))))->mField6C + (var_a6 * 0x18);
+    arg2->mField00 = (f32) ((UnkObj366658_temp_s0 *)temp_s0)->mField00;
+    arg2->mField04 = (f32) ((UnkObj366658_temp_s0 *)temp_s0)->mField04;
+    arg2->mField08 = (f32) ((UnkObj366658_temp_s0 *)temp_s0)->mField08;
+    func_002760A0(sp, arg2);
+    arg3->mField00 = (f32) (arg0->mFieldC0 + ((UnkObj366658_temp_s0 *)temp_s0)->mField0C);
+    arg3->mField04 = (f32) (arg0->mField70 + ((UnkObj366658_temp_s0 *)temp_s0)->mField10);
+    arg3->mField08 = (f32) (arg0->mFieldC8 + ((UnkObj366658_temp_s0 *)temp_s0)->mField14);
+}

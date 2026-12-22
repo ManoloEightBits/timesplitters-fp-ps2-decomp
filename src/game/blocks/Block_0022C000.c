@@ -146,3 +146,66 @@ s32 func_0022F268(UnkObj22F268 *arg0)
     }
     return var_v0;
 }
+
+void func_0022A018();
+void func_0022A918();
+
+/* Synthesized from m2c (0x0022EBC8) */
+void func_0022EBC8(void)
+{
+
+    if (data_00805210 != 0)
+    {
+        func_0022A918();
+    }
+    if (data_00805214 != 0)
+    {
+        func_0022A018();
+    }
+    return;
+}
+
+extern s32 data_00805220;
+void func_002282E8();
+void func_0022A4F0();
+void func_0022A948();
+void func_0022D3E8();
+void func_0022DCE0();
+
+/* Synthesized from m2c (0x0022EC98) */
+void func_0022EC98(void)
+{
+    s32 *temp_s0;
+
+    temp_s0 = func_00227FC0();
+    func_002282E8();
+    if (data_00805210 != 0)
+    {
+        if ((u32) (*temp_s0 - 1) < 2U)
+        {
+            func_0022A948();
+        }
+        if (*temp_s0 == 2)
+        {
+            func_0022DCE0();
+        }
+    }
+    if (data_00805214 != 0)
+    {
+        if (*temp_s0 == 3)
+        {
+            func_0022A4F0();
+            goto block_8;
+        }
+    }
+    else
+    {
+block_8:
+    }
+    if ((data_00805220 != 0) && (*temp_s0 == 5))
+    {
+        func_0022D3E8();
+    }
+    func_0022E848();
+    return;
+}

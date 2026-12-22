@@ -805,3 +805,71 @@ s32 func_00163468(void)
 {
     return *(s32 *)((data_00643670 * 0x224) + (u8 *)&data_00645768) != 0;
 }
+
+void func_00151B60(void *);
+
+/* Synthesized from m2c (0x00163600) */
+typedef struct UnkObj163600
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj163600;
+typedef struct UnkObj163600_temp_s0
+{
+    s32 mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+    char pad08[0x208];
+    s32 mField210; /* 0x210 */
+} UnkObj163600_temp_s0;
+typedef struct UnkObj163600_temp_t2
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj163600_temp_t2;
+typedef struct UnkObj163600_elem
+{
+    char pad00[0x188];
+    s32 mField188; /* 0x188 */
+} UnkObj163600_elem;
+
+void func_00163600(UnkObj163600 *arg0)
+{
+    s32 (*temp_t3_2)(void *);
+    s32 temp_t3;
+    void *temp_s0;
+    void *temp_t2;
+
+    temp_s0 = (arg0->mField38 * 0x224) + &data_00645768;
+    ((UnkObj163600_temp_s0 *)temp_s0)->mField00 = 0;
+    temp_t2 = (*(void **)((u8 *)(((UnkObj163600_temp_s0 *)temp_s0)->mField04) + 0x2C));
+    ((UnkObj163600_temp_t2 *)temp_t2)->mField40 = (s32) (((UnkObj163600_temp_t2 *)temp_t2)->mField40 | ((UnkObj163600_temp_s0 *)temp_s0)->mField210);
+    func_00151B60(temp_t2);
+    temp_t3 = ((UnkObj163600_elem *)(u8 *)(((UnkObj163600_temp_s0 *)temp_s0)->mField04))->mField188;
+    temp_t3_2 = (*(s32 (**)(void *))((u8 *)(((((temp_t3 < 0) ? 0 : temp_t3) * 4) + temp_s0)) + 0x214));
+    if (temp_t3_2 != ((void *)0))
+    {
+        temp_t3_2(arg0);
+    }
+}
+
+/* Synthesized from m2c (0x00161340) */
+typedef struct UnkObj161340_var_t2
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj161340_var_t2;
+
+void func_00161340(s32 arg0, s32 arg1)
+{
+    s32 *var_t2;
+
+    var_t2 = &data_0063D2D8;
+    do
+    {
+        if (((UnkObj161340_var_t2 *)var_t2)->mField14 == arg0)
+        {
+            ((UnkObj161340_var_t2 *)var_t2)->mField14 = arg1;
+        }
+        var_t2 = (s32 *)((u8 *)var_t2 + 0x18);
+    } while ((s32) var_t2 < (s32) (&data_0063D2D8 + 0x5F40));
+}

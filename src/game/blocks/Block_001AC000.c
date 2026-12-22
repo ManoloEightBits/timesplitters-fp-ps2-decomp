@@ -97,7 +97,8 @@ void func_001ACAE8(void)
     return;
 }
 
-void func_001AE078();
+struct UnkObj1AE078;
+void func_001AE078(struct UnkObj1AE078 *arg0);
 
 /* Synthesized from m2c (0x001AE100) */
 typedef struct UnkObj1AE100
@@ -114,5 +115,37 @@ void func_001AE100(UnkObj1AE100 *arg0)
         arg0->mField24 = 0;
         arg0->mField20 = (f32) 5.0f;
         func_001AE078(arg0);
+    }
+}
+
+void func_001ADFA8(void *);
+void func_001AD710();
+
+/* Synthesized from m2c (0x001AE078) */
+typedef struct UnkObj1AE078
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj1AE078;
+
+void func_001AE078(UnkObj1AE078 *arg0)
+{
+    s32 (*temp_t3)();
+    s32 temp_s1;
+
+    temp_t3 = arg0->mField14;
+    temp_s1 = arg0->mField18;
+    if (temp_t3 != ((void *)0))
+    {
+        temp_t3();
+    }
+    else
+    {
+        func_001AD710();
+    }
+    if (temp_s1 != arg0->mField18)
+    {
+        func_001ADFA8(arg0);
     }
 }

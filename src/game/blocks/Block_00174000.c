@@ -6,7 +6,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_00175AC8(s32, s32); // 0x00175AC8
+s32 func_00175AC8(); // 0x00175AC8
 extern s32 data_006460CC;
 
 void func_00174590()
@@ -375,4 +375,31 @@ void func_00177780(UnkObj177780 *arg0)
     arg0->mField1B4 = 0;
     func_001295D0(arg0);
     return;
+}
+
+/* Synthesized from m2c (0x00175AC8) */
+typedef struct UnkObj175AC8
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x18];
+    s32 mField1C; /* 0x1C */
+} UnkObj175AC8;
+
+s32 func_00175AC8(UnkObj175AC8 *arg0)
+{
+    s32 var_v0;
+
+    var_v0 = -1;
+    if (arg0 != ((void *)0))
+    {
+        if (!(arg0->mField1C & 8))
+        {
+            var_v0 = arg0->mField00;
+        }
+        else
+        {
+            var_v0 = func_001759A8(arg0->mField00);
+        }
+    }
+    return var_v0;
 }

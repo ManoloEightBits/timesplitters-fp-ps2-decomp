@@ -117,3 +117,41 @@ void func_004FF148(s32 arg0, s32 arg1)
 {
     func_004FF188(((UnkObj4FF148_elem *)(u8 *)(((arg0 * 0x128) + &data_006E5A10)))->mField04, arg1 & 0xFF);
 }
+
+extern s32 data_00687674;
+s32 func_004F5550();
+s32 func_004F5858();
+
+/* Synthesized from m2c (0x004FC0A0) */
+typedef struct UnkObj4FC0A0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj4FC0A0;
+typedef struct UnkObj4FC0A0_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj4FC0A0_elem;
+
+s32 func_004FC0A0(UnkObj4FC0A0 *arg0)
+{
+    s32 var_a7;
+    s32 var_v0;
+
+    if (func_004F5550() != 0)
+    {
+        var_v0 = 0;
+        if ((((UnkObj4FC0A0_elem *)(u8 *)(arg0->mField7C))->mField08 - data_00687674) >= 0)
+        {
+            var_a7 = func_004F5858() != 0;
+            var_v0 = var_a7;
+        }
+    }
+    else
+    {
+        var_a7 = 1;
+        var_v0 = var_a7;
+    }
+    return var_v0;
+}

@@ -430,3 +430,37 @@ s32 func_0051F8F8(void)
     }
     return 0;
 }
+
+extern s32 data_006EE628;
+void func_00516328(s32, s32);
+
+/* Synthesized from m2c (0x0051EE08) */
+typedef struct UnkObj51EE08
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj51EE08;
+
+void func_0051EE08(UnkObj51EE08 *arg0, s32 arg1)
+{
+    s32 var_a1;
+    s32 temp_s0;
+
+    temp_s0 = arg0->mField7C;
+    switch (arg1)                                   /* irregular */
+    {
+    case 0x1124:
+        var_a1 = 2;
+        func_00516328(temp_s0, var_a1);
+        return;
+    case 0x1234:
+        var_a1 = 1;
+        /* Duplicate return node #5. Try simplifying control flow for better match */
+        func_00516328(temp_s0, var_a1);
+        return;
+    case 0x112C:
+        func_00518B18(&data_006EE628, temp_s0);
+        func_0051EDA0(temp_s0);
+        return;
+    }
+}

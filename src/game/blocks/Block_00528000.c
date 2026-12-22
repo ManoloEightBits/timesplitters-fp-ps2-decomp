@@ -79,7 +79,7 @@ extern char data_00838F00;
 extern char data_00838F90;
 
 /* Synthesized from m2c (0x0052A8A0) */
-void func_0052A8A0(void)
+void func_0052A8A0(s32 arg0)
 {
     s32 temp_s0;
 
@@ -249,5 +249,27 @@ void func_0052A790(void)
 void func_0052A950(void)
 {
     func_00527A78(data_00643670, 3);
+    return;
+}
+
+void func_0015F058(s32);
+
+/* Synthesized from m2c (0x0052A908) */
+void func_0052A908(s32 arg0)
+{
+    func_0015F058(data_00643670);
+    func_0052A8A0(arg0);
+    return;
+}
+
+/* Synthesized from m2c (0x0052AC20) */
+void func_0052AC20(s32 arg0)
+{
+    s32 temp_s0;
+
+    temp_s0 = data_00643670;
+    func_00142568(temp_s0);
+    *(s32 *)((temp_s0 * 4) + (u8 *)&data_00838F90) = -6;
+    func_0052A8A0(arg0);
     return;
 }

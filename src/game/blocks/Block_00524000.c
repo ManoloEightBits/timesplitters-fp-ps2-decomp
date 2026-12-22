@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/player.h"
 
 // Functions of 0x00524000..0x00527FFF whose class and translation unit are not known yet.
@@ -241,4 +242,111 @@ extern char data_00838EF0;
 void func_00527A78(s32 arg0, s32 arg1)
 {
     *(s32 *)((arg0 * 4) + (u8 *)&data_00838EF0) = arg1;
+}
+
+/* Synthesized from m2c (0x00525538) */
+typedef struct UnkObj525538
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj525538;
+typedef struct UnkObj525538_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj525538_arg1;
+typedef struct UnkObj525538_temp_t3
+{
+    char pad00[0x14];
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+} UnkObj525538_temp_t3;
+
+void func_00525538(UnkObj525538 *arg0, UnkObj525538_arg1 *arg1)
+{
+    void *temp_t3;
+
+    temp_t3 = (*(void **)((u8 *)(arg0->mField7C) + 0xAA8));
+    if (temp_t3 != ((void *)0))
+    {
+        arg1->mField00 = (f32) ((UnkObj525538_temp_t3 *)temp_t3)->mField14;
+        arg1->mField04 = (f32) ((UnkObj525538_temp_t3 *)temp_t3)->mField18;
+        arg1->mField08 = (f32) ((UnkObj525538_temp_t3 *)temp_t3)->mField1C;
+    }
+}
+
+void *func_001C64A0();
+void func_00354808();
+
+/* Synthesized from m2c (0x005257A8) */
+typedef struct UnkObj5257A8_elem
+{
+    char pad00[0xAA8];
+    s32 mFieldAA8; /* 0xAA8 */
+} UnkObj5257A8_elem;
+
+void func_005257A8(void)
+{
+    char unused[0x80];
+    if (((UnkObj5257A8_elem *)(u8 *)((*(void **)((u8 *)((*(void **)((u8 *)(func_001C64A0()) + 0x2AC))) + 0x7C))))->mFieldAA8 != 0)
+    {
+        func_00354808();
+    }
+}
+
+extern s32 data_0066EBAC;
+extern s32 data_0066EBB0;
+void func_002D29A0(s32, s32, s32, s32, s32);
+void func_002CFD50(s32);
+void func_002D0960(s32);
+
+/* Synthesized from m2c (0x005257F0) */
+typedef struct UnkObj5257F0_currentview
+{
+    char pad00[0x2AC];
+    void *mField2AC; /* 0x2AC */
+} UnkObj5257F0_currentview;
+typedef struct UnkObj5257F0_temp_t3
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj5257F0_temp_t3;
+typedef struct UnkObj5257F0_temp_t3_2
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+} UnkObj5257F0_temp_t3_2;
+
+void func_005257F0(f32 fparg0, f32 fparg1)
+{
+    f32 var_f20;
+    f32 var_f21;
+    s32 temp_f0;
+    s32 temp_f0_2;
+    void *temp_t3;
+    void *temp_t3_2;
+
+    var_f21 = fparg0;
+    var_f20 = fparg1;
+    if (currentview != ((void *)0))
+    {
+        temp_t3 = ((UnkObj5257F0_currentview *)currentview)->mField2AC;
+        if (temp_t3 != ((void *)0))
+        {
+            temp_t3_2 = (*(void **)((u8 *)(((UnkObj5257F0_temp_t3 *)temp_t3)->mField7C) + 0xAA8));
+            if ((temp_t3_2 != ((void *)0)) && (((UnkObj5257F0_temp_t3_2 *)temp_t3_2)->mField50 == 0))
+            {
+                var_f21 = (f32) data_0066EBAC * 0.5f;
+                var_f20 = (f32) data_0066EBB0 * 0.5f;
+            }
+        }
+    }
+    func_002D0960(2);
+    func_002CFD50(0);
+    temp_f0 = (s32) var_f20;
+    func_002D29A0(0, temp_f0, data_0066EBAC, temp_f0, 0x7F00007F);
+    temp_f0_2 = (s32) var_f21;
+    func_002D29A0(temp_f0_2, 0, temp_f0_2, data_0066EBB0, 0x7F00007F);
 }

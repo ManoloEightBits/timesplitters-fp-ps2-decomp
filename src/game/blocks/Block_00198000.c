@@ -230,3 +230,75 @@ s32 func_00199AF8(void)
     }
     return var_v0;
 }
+
+extern s32 data_0064B07C;
+extern void * data_007DDB18;
+
+/* Synthesized from m2c (0x001982D0) */
+typedef struct UnkObj1982D0_temp_a0
+{
+    char pad00[0x10];
+    u16 mField10; /* 0x10 */
+    char pad12[0x16];
+    s32 mField28; /* 0x28 */
+} UnkObj1982D0_temp_a0;
+
+void func_001982D0(void)
+{
+    s32 (*temp_t3)(void *, s32);
+    s32 var_s1;
+    void **var_s0;
+    void *temp_a0;
+
+    var_s1 = 0;
+    if (data_0064B07C > 0)
+    {
+        var_s0 = &data_007DDB18;
+        do
+        {
+            temp_a0 = *var_s0;
+            var_s0 = (void **)((u8 *)var_s0 + 4);
+            if (!(((UnkObj1982D0_temp_a0 *)temp_a0)->mField28 & 0x80000000))
+            {
+                if (((UnkObj1982D0_temp_a0 *)temp_a0)->mField10 != 0)
+                {
+                    temp_t3 = (*(s32 (**)(void *, s32))((u8 *)temp_a0 + 0x174));
+                    if (temp_t3 != ((void *)0))
+                    {
+                        temp_t3(temp_a0, 0);
+                    }
+                }
+            }
+            var_s1 += 1;
+        } while (var_s1 < data_0064B07C);
+    }
+}
+
+extern s32 data_007DDA90;
+
+/* Synthesized from m2c (0x00199580) */
+typedef struct UnkObj199580
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x138];
+    f32 mField1A8; /* 0x1A8 */
+    f32 mField1AC; /* 0x1AC */
+    f32 mField1B0; /* 0x1B0 */
+} UnkObj199580;
+typedef struct UnkObj199580_elem
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj199580_elem;
+
+s32 *func_00199580(UnkObj199580 *arg0)
+{
+    ((UnkObj199580_elem *)(u8 *)(&data_007DDA90))->mField00 = (f32) (arg0->mField64 + arg0->mField1A8);
+    ((UnkObj199580_elem *)(u8 *)(&data_007DDA90))->mField04 = (f32) (arg0->mField68 + arg0->mField1AC);
+    ((UnkObj199580_elem *)(u8 *)(&data_007DDA90))->mField08 = (f32) (arg0->mField6C + arg0->mField1B0);
+    return &data_007DDA90;
+}

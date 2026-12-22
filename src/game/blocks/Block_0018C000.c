@@ -7,7 +7,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_0018C3C8();                              // 0x0018C3C8
-void func_0018D880();                             // 0x0018D880
+void func_0018D880(void);                             // 0x0018D880
 void func_0018E768(s32, s32, s32, s32, s32, s32); // 0x0018E768
 extern s32 data_007DDF08;
 
@@ -309,4 +309,77 @@ void func_0018F328(s32 arg0)
 {
     func_0018B720(arg0, 1, 0);
     func_0018F3D0(arg0);
+}
+
+void func_001278D8();
+s32 func_0018B6C8(s32, s32);
+void func_0018C060(void *, s32, void *);
+void *func_0018E100();
+
+/* Synthesized from m2c (0x0018E950) */
+typedef struct UnkObj18E950_temp_v0
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    void *mField24; /* 0x24 */
+    char pad28[0x134];
+    s32 mField15C; /* 0x15C */
+} UnkObj18E950_temp_v0;
+typedef struct UnkObj18E950_elem
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj18E950_elem;
+
+void *func_0018E950(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    s32 (*temp_t2)(void *, s32);
+    s32 var_s1;
+    void *temp_s1;
+    void *temp_v0;
+
+    temp_s1 = data_00685E90 + (*(s16 *)((arg0 * 2) + (u8 *)&data_006A7DE8) * 0x30);
+    temp_v0 = func_0018E100(arg0);
+    ((UnkObj18E950_temp_v0 *)temp_v0)->mField20 = 0x80;
+    if (data_00687670 != 0x66)
+    {
+        func_0018B720(temp_v0, 0, arg3);
+    }
+    temp_t2 = (*(s32 (**)(void *, s32))((u8 *)temp_s1 + 0x2C));
+    if (temp_t2 != ((void *)0))
+    {
+        temp_t2(temp_v0, arg4);
+    }
+    var_s1 = 0;
+    if ((((UnkObj18E950_temp_v0 *)temp_v0)->mField15C != 0) || (func_0018B6C8(((UnkObj18E950_temp_v0 *)temp_v0)->mField20, 2) != 0))
+    {
+        var_s1 = 1;
+    }
+    if ((var_s1 == 0) && (((UnkObj18E950_elem *)(u8 *)(((UnkObj18E950_temp_v0 *)temp_v0)->mField24))->mField1C != -1))
+    {
+        func_0018C060(temp_v0, 2, func_001278D8);
+    }
+    return temp_v0;
+}
+
+/* Synthesized from m2c (0x0018D880) */
+typedef struct UnkObj18D880_var_t3
+{
+    void *mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj18D880_var_t3;
+
+void func_0018D880(void)
+{
+    s32 *var_t3;
+
+    var_t3 = &data_007DDF08;
+    if (&data_007DDF08 != ((void *)0))
+    {
+        do
+        {
+            ((UnkObj18D880_var_t3 *)var_t3)->mField04 = 0;
+            var_t3 = ((UnkObj18D880_var_t3 *)var_t3)->mField00;
+        } while (var_t3 != ((void *)0));
+    }
 }
