@@ -82,3 +82,59 @@ void func_00534780(s32 arg0)
         func_0055BE48(arg0, 0x86);
     }
 }
+
+extern char data_006287E0;
+extern s32 * data_00671420;
+extern s32 data_00672E14;
+extern s32 data_00672E18;
+extern s32 data_00672E1C;
+extern s8 data_006B4E04;
+s32 func_00104B28(s32);
+void func_0010AAA8(s32);
+void func_0010D158(s32, s32, s32, f32, f32);
+s32 func_0013B530(s8);
+s32 func_00279C78(s32, f32);
+void dlSelectTextureKick(s32);
+void func_002D0488(s32);
+void func_002D1048(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_002D0960(s32);
+
+/* Synthesized from m2c (0x00535598) */
+typedef struct UnkObj535598
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj535598;
+typedef struct UnkObj535598_temp_s3
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj535598_temp_s3;
+
+void func_00535598(UnkObj535598 *arg0, s32 arg1, f32 fparg0)
+{
+    s32 temp_s1;
+    s32 temp_s2;
+    void *temp_s3;
+
+    temp_s1 = ((u32) (fparg0 * 127.0f) & 0xFF) | 0x7F7F7F00;
+    func_0010AAA8(9);
+    func_002D1048(8, data_00672E14, data_00672E18, data_00672E1C, (s32) arg0->mField00, (s32) arg0->mField04, (s32) arg0->mField08, (s32) arg0->mField0C, 0);
+    func_002D0488(3);
+    func_002D0960(1);
+    temp_s2 = func_00104B28(*(s32 *)((func_0013B530(data_006B4E04) * 0x3C) + (u8 *)&data_006287E0));
+    func_0010D158(temp_s2, temp_s1, func_00279C78(temp_s1, 0.3f), arg0->mField00, arg0->mField04 + 15.0f);
+    func_002D0488(1);
+    dlSelectTextureKick(arg1);
+    func_002D0960(6);
+    temp_s3 = (arg1 * 0x68) + *data_00671420;
+    func_002D3698((s32) arg0->mField00, (s32) arg0->mField04, (s32) arg0->mField08, (s32) arg0->mField0C, 0, 0, ((UnkObj535598_temp_s3 *)temp_s3)->mField4C * 0x10, ((UnkObj535598_temp_s3 *)temp_s3)->mField52 * 0x10, temp_s1);
+    func_002D0960(1);
+    func_002D0488(1);
+    func_002D1048(8, data_00672E14, data_00672E18, data_00672E1C, (s32) arg0->mField00, (s32) arg0->mField04, (s32) arg0->mField08, (s32) arg0->mField0C, 0);
+}

@@ -302,7 +302,7 @@ s32 func_00565180(u32 arg0)
     return var_v0;
 }
 
-void func_00562F78(const char *, s32, const char *);
+s32 func_00562F78(const char *, s32, const char *);
 
 /* Synthesized from m2c (0x00565210) */
 void func_00565210(s32 arg0)
@@ -367,7 +367,7 @@ void func_00565798(s32 arg0, s32 *arg1, s32 *arg2)
 
 s32 func_00108098(s32);   // 0x00108098
 void func_005023B8();     // 0x005023B8
-void func_005D7F08();     // 0x005D7F08
+s32 func_005D7F08();     // 0x005D7F08
 extern s32 data_0084C834;
 extern s32 data_0084DF10;
 
@@ -482,4 +482,44 @@ void func_00565028(s32 arg0)
     (*(void (**)(void **, s32 *, s32))((u8 *)temp_t1 + 0x1C))(temp_v0, &data_006FF610, arg0);
     temp_v0_2 = (*(void **(**)(void **))((u8 *)(*temp_s0) + 8))(temp_s0);
     (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_2) + 0xC))(temp_v0_2, &data_006FF610, func_00564FD8, 0, 0x2710);
+}
+
+/* Synthesized from m2c (0x00565A60) */
+void func_00565A60(void)
+{
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+
+    temp_v0 = func_00108098(0x2F58);
+    data_006FEA34 = temp_v0;
+    func_005D7F08(temp_v0, 0, 0x2F58);
+    temp_v0_2 = func_00108098(0x960);
+    data_006FEA18 = temp_v0_2;
+    func_005D7F08(temp_v0_2, 0, 0x960);
+    data_0084DF10 = func_00108098(0xFA0);
+    func_005D7F08(data_006FEA18, 0, 0xFA0);
+    temp_v0_3 = func_00108098(0x1F40);
+    data_0084C834 = temp_v0_3;
+    func_005D7F08(temp_v0_3, 0, 0x1F40);
+}
+
+void func_00564448();
+
+/* Synthesized from m2c (0x00564768) */
+void func_00564768(s32 arg0)
+{
+    void **temp_s1;
+    void **temp_v0;
+    void **temp_v0_2;
+    void *temp_t1;
+
+    temp_v0 = func_00595E38(data_006FEE04);
+    temp_t1 = *temp_v0;
+    temp_s1 = temp_v0;
+    data_0084C7F0 = 1;
+    (*(void (**)(void **, s32 *, s32))((u8 *)temp_t1 + 0x18))(temp_v0, &data_006FF610, arg0);
+    func_00562F78("AddAccount", &data_006FF610, "Error preparing AddAccount");
+    temp_v0_2 = (*(void **(**)(void **))((u8 *)(*temp_s1) + 8))(temp_s1);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_2) + 0xC))(temp_v0_2, &data_006FF610, func_00564448, 0, 0x2710);
 }

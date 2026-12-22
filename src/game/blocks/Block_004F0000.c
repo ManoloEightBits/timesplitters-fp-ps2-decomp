@@ -7,7 +7,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 void func_004F0190();                                // 0x004F0190
-void func_004F02C0();                                // 0x004F02C0
+void func_004F02C0(void);                                // 0x004F02C0
 void func_004F3D30(void *, s32, s32, s32, s32, s32); // 0x004F3D30
 void func_004F5EB0();                                // 0x004F5EB0
 void func_00507810();                                // 0x00507810
@@ -172,7 +172,7 @@ void func_004F5948();              // 0x004F5948
 void func_004F68E8();              // 0x004F68E8
 void func_00502370();              // 0x00502370
 void func_00560DC0();              // 0x00560DC0
-void func_005D7F08(s32, s32, s32); // 0x005D7F08
+s32 func_005D7F08(s32, s32, s32); // 0x005D7F08
 extern s32 data_006E3E9C;
 extern s32 data_006EFE20;
 extern s32 data_008362F0;
@@ -340,4 +340,22 @@ void func_004F2088(void)
 {
     func_004F5948();
     ((void (*)())((UnkObj4F2088_data_006E3D18 *)data_006E3D18)->mField28)();
+}
+
+/* Synthesized from m2c (0x004F02C0) */
+void func_004F02C0(void)
+{
+    s32 temp_v0;
+
+    data_008362F0 = func_00108098(0x45000);
+    data_00836308 = func_00108098(0xC4E0);
+    data_0083630C = func_00108098(0x8000);
+    func_005D7F08(data_008362F0, 0, 0x45000);
+    func_005D7F08(data_00836308, 0, 0xC4E0);
+    func_005D7F08(data_0083630C, 0, 0x8000);
+    temp_v0 = func_00108098(0x8400);
+    data_006EFE20 = temp_v0;
+    func_005D7F08(temp_v0, 0, 0x8400);
+    func_00560DC0();
+    func_00502370();
 }

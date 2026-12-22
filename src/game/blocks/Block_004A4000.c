@@ -328,7 +328,7 @@ s32 func_004A7698(s32 arg0)
 
 void func_0014EEA8();
 void func_0014E4D0(s32);
-void func_0014EF40(s32, s32, s32, s32, s32);
+s32 func_0014EF40(s32, s32, s32, s32, s32);
 void func_0014F0B8(s32);
 void func_0014F468(s32);
 void func_00159C10(s32, f32);
@@ -706,4 +706,24 @@ void func_004A6AF0(s32 arg0)
         }
         var_s0 = ((UnkObj4A6AF0_var_s0 *)var_s0)->mField40;
     }
+}
+
+void func_0014E9B0(s32, s32, s32);
+void func_0014EA20();
+
+/* Synthesized from m2c (0x004A6E38) */
+void func_004A6E38(s32 arg0, s32 arg1)
+{
+    f32 temp_f20;
+
+    temp_f20 = 7.0f;
+    func_0014EF40(func_00104B28(0x96F), -1, 0, 0, 0);
+    func_0014E9B0(0, 0, 2);
+    func_0014EAD0(0, 0, 4, 0, func_004A5628, temp_f20, temp_f20);
+    func_0014EAD0(0, 0, 0, 0, NULL, 0.0f, temp_f20);
+    func_00159E30(0, 0xB, 0, 0, 0);
+    func_0014E4D0(0xA8);
+    func_0014F508(arg1 + 0x10, func_0014E360());
+    func_0014EA20();
+    func_0014EEA8();
 }

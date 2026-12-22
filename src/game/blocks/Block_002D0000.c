@@ -8,7 +8,7 @@
 
 void func_002CFD50();                   // 0x002CFD50
 void func_002D05D8(s32, s32, s32, s32); // 0x002D05D8
-void func_002D0960();                   // 0x002D0960
+s32 func_002D0960();                    // 0x002D0960
 extern s32 data_00671E14;
 extern s32 data_00671E18;
 extern s32 data_00671E1C;
@@ -119,3 +119,124 @@ s32 func_002D0E60(s32 arg0)
     }
     return var_v0;
 }
+
+#ifdef NON_MATCHING
+/* 0x002D0960, 568 bytes: adds a packet from the table at data_00672900, or one written word by word
+   with values for the GS registers 0x42, 0x49 and 0x3B. Returns the previous selection.
+   24 of 142 words differ: only registers and the order in which the packet's fields are stored. The game never mixes
+   those stores with the words written through p, so their types must alias. Tried: a temporary for the packet, shared
+   and one per packet; every order of the fields; pointer and integer fields; do { } while (0) around the packet. */
+typedef struct UnkObj2D0960_data_0076E90C
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    void *mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj2D0960_data_0076E90C;
+typedef struct UnkObj2D0960_temp_t2
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x2];
+    void *mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj2D0960_temp_t2;
+
+extern s32 data_006726B8;
+extern char data_00672900;
+extern void * data_0076E90C;
+void *func_002CF978(s32);
+
+s32 func_002D0960(s32 arg0)
+{
+    s32 temp_s1;
+    s32 var_a6;
+    s32 *p;
+
+    temp_s1 = data_006726B4;
+    if ((arg0 != -1) && ((arg0 != temp_s1) || ((temp_s1 >= 0xF) && (temp_s1 < 0x18) && (data_00672E58 != data_006726B8))))
+    {
+        data_006726B4 = arg0;
+        if (arg0 < 0xF)
+        {
+            ((UnkObj2D0960_data_0076E90C *)data_0076E90C)->mField03 = 0x30;
+            ((UnkObj2D0960_temp_t2 *)data_0076E90C)->mField00 = 4;
+            ((UnkObj2D0960_temp_t2 *)data_0076E90C)->mField04 = (void *) ((arg0 << 6) + &data_00672900);
+            ((UnkObj2D0960_temp_t2 *)data_0076E90C)->mField08 = 0x6C048008;
+            ((UnkObj2D0960_temp_t2 *)data_0076E90C)->mField0C = 0x8003;
+            data_0076E90C += 0x10;
+        }
+        else
+        {
+            p = func_002CF978(0x40);
+            data_006726B8 = data_00672E58;
+            var_a6 = data_00672E58;
+            ((UnkObj2D0960_data_0076E90C *)data_0076E90C)->mField03 = 0x30;
+            ((UnkObj2D0960_temp_t2 *)data_0076E90C)->mField00 = 4;
+            ((UnkObj2D0960_temp_t2 *)data_0076E90C)->mField04 = (void *) p;
+            ((UnkObj2D0960_temp_t2 *)data_0076E90C)->mField08 = 0x6C048008;
+            ((UnkObj2D0960_temp_t2 *)data_0076E90C)->mField0C = 0x8003;
+            data_0076E90C += 0x10;
+            *p++ = 0x10000000;
+            *p++ = 0xE;
+            *p++ = 0;
+            switch (arg0)
+            {
+            case 17:
+                *p++ = 0x61;
+                break;
+            case 15:
+                *p++ = 0x64;
+                break;
+            case 16:
+                *p++ = 0x68;
+                break;
+            case 18:
+                *p++ = 0x29;
+                break;
+            case 19:
+                *p++ = 0x69;
+                break;
+            case 20:
+                *p++ = 0x66;
+                break;
+            case 21:
+                *p++ = 0xA9;
+                break;
+            case 22:
+                *p++ = 0x28;
+                break;
+            case 23:
+                *p++ = 0xA1;
+                break;
+            case 24:
+                var_a6 = 0x80;
+                *p++ = 0x68;
+                break;
+            case 25:
+                var_a6 = 0x80;
+                *p++ = 0x64;
+                break;
+            case 26:
+                *p++ = 0x89;
+                break;
+            }
+            *p++ = var_a6;
+            *p++ = 0x42;
+            *p++ = 0;
+            *p++ = 0;
+            *p++ = 0;
+            *p++ = 0x49;
+            *p++ = 0;
+            *p++ = 0;
+            *p++ = 0;
+            *p++ = 0x3B;
+            *p++ = 0;
+            *p++ = 0x14000000;
+        }
+    }
+    return temp_s1;
+}
+#endif
