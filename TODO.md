@@ -14,8 +14,9 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    `tools/py tools/test_tools.py`. The sweep results stay in `$TSFP_SWEEP` (`results.tsv`, `drafts/`,
    `draft_to_c.json` of the last batch); `m2c_sweep.py report --region all` shows what is left once
    `build/matched.txt` is current (a full `verify.py` writes it).
-2. Next step: port Whirl's `synth_struct_batch.py` and `struct_fields.py` (struct types from the offsets the drafts
-   read), then `draft_to_c.py run --region all` again for the 1,499 drafts that read struct fields. After that, the
+2. Next step: (the two tools are ported and checked 2026-12-22: `struct_fields.py` now reads `include/game/`, and
+   skips block comments, which hid `prop_s.type`) run `synth_struct_batch.py` on the offsets the drafts
+   read, then `draft_to_c.py run --region all` again for the 1,499 drafts that read struct fields. After that, the
    named linkonce functions (Fesl, listeners) in their classes, and the rest of "Next, in order".
 3. Each converter run is one commit (the owner's choice); tools go in a commit of their own before it.
 4. The research of 2026-12-21 on external sources led to four decisions ("Decided") and leads (step 5 of "Next,
