@@ -268,6 +268,13 @@ five by itself, the rest is for `draft_lab.py try`.
 - **Conversions the compiler writes out.** `func_005D01F8` is its library's `fptoui` (the compiler emits that name for `(u32) f`)
   and `func_005D01B8` is `fptodp` (a float passed to a function like printf). `if (x >= 0) f = (f32) x; else f = 2.0f * (f32)
   ((x & 1) | (x >> 1));` is `(f32) (u32) x`: 1,515 places in the drafts.
+- **`goto loop_N;` is a loop** with an exit in the middle. To the compiler a backward `goto` is not one: it neither moves code out
+  of it nor reduces its indexes, so 1,016 drafts could not match as m2c wrote them. `loop_forms.py` writes them as `do`, `while` or
+  `while (1)`, returns from inside, turns stepping pointers into indexes, and counts steps in bytes.
+- **`p = (s32 *)0x670000;` in one branch, `p = &data_00671420;` in the other** (710 drafts) is that address in both, its high half set
+  early (`joined_addresses`).
+- **A call through a pointer whose result is dropped** is `void (*)()`: with `s32` the address goes in another register.
+- **`(u8 *)base + i * K`** and `i * K + (u8 *)base` give the two orders of `addu` (`swapped_sums`).
 - **`char sp[0x40]; f32 sp4;` with both addresses passed** is an array, or the addresses of two float parameters
   (`func_0010D118`: `f(&x, &y, ...)`). An inline function called several times leaves a pair for each call (`func_0010D158`).
 - **`0` where the callee takes a float** is `0.0f` (`func_0014E8F0`).

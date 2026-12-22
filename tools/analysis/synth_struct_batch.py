@@ -23,6 +23,7 @@ import rabbitizer
 import inspect_tu as itu  # noqa: E402
 import m2c_sweep  # noqa: E402
 import draft_to_c as dtc  # noqa: E402
+import loop_forms  # noqa: E402
 import struct_fields  # noqa: E402
 import use_types  # noqa: E402
 
@@ -443,6 +444,7 @@ def legal_c(sdef, body, decls, ctx):
     out = re.sub(rf'(?<!\(\*\)\(\)\))({field})\((?!\))', r'((s32 (*)())\1)(', out)
     out = re.sub(rf'({field})\[', lambda m: f"((s32 *){m[1]})[" if m[1].split('->')[1] in voids else m[0], out)
     out = re.sub(r'\*\(void \*\)(?=0x|\()', '*(s32 *)', out)
+    out = re.sub(r'(?m)^( +\(\*\()s32( \(\*\*\)\()', r'\1void\2', out)  # a call through memory whose result is dropped
     shown = ctx + '\n' + '\n'.join(decls)
     for h in set(re.findall(r'#include "(game/\w+\.h)"', shown)):
         shown += '\n' + (REPO / 'include' / h).read_text()
@@ -476,7 +478,8 @@ def _header_types():
 def load_candidates(args, conv=None):
     sym_to_addr = load_addresses()
     addr_to_sym = {a: s for s, a in sym_to_addr.items()}
-    matched = tsfp_paths.matched_addresses(addr_to_sym)
+    # The list of matches is as old as the last verify.py; what --apply wrote since is in the blocks.
+    matched = set(tsfp_paths.matched_addresses(addr_to_sym)) | {int(n[5:], 16) for n in load_known() if re.fullmatch(r'func_[0-9A-F]{8}', n)}
     rows = m2c_sweep.load_results()
     if args.range:
         ranges = [(int(args.range[0], 16), int(args.range[1], 16))]
@@ -1325,7 +1328,7 @@ def guided_variants(body, decls, probe, ctx=''):
         for v, dd in returned_calls(body, decls):
             yield 'result', v, dd
     for kind, make in (('return', explicit_returns), ('frame', lambda b: bigger_frame(b, probe)), ('cond', conditional_forms), ('ternary', swapped_ternaries),
-                       ('loop', counted_loops), ('switch', small_switches), ('inline', inlined_locals),
+                       ('sum', swapped_sums), ('loop', counted_loops), ('switch', small_switches), ('inline', inlined_locals),
                        ('compare', swapped_comparisons)):
         for v in make(body):
             yield kind, v, decls
@@ -1432,6 +1435,36 @@ def byte_pointers(body):
     return body
 
 
+def joined_addresses(body):
+    """`p = (s32 *)0x670000;` in one branch and `p = &data_00671420;` in the other: the high half of one address, set early.
+    The pointer is that address everywhere. The same for `*(s32 *)0x670000` when one global of that page is in the draft."""
+    for var in re.findall(r'(?m)^    [\w ]+?\*+(\w+);', body):
+        values = re.findall(rf'(?m)^ +{var} = (.*);', body)
+        halves = [m for v in values if (m := re.fullmatch(r'\([\w ]+\*+\)0x([0-9A-F]{2,3})0000', v))]
+        whole = {v for v in values if re.fullmatch(rf'&{DATA_NAME}', v)}
+        if not halves or len(whole) != 1 or len(halves) + sum(v in whole for v in values) != len(values):
+            continue
+        name = whole.pop()[1:]
+        body = re.sub(rf'(?m)^    [\w ]+?\*+{var};\n', '', body)
+        body = re.sub(rf'(?m)^ +{var} = .*;\n', '', body)
+        body = re.sub(rf'(?<![\w)\]] )\*{var}\b', name, body)
+        body = re.sub(rf'\b{var}\b', f'&{name}', body)
+    for typ, high in set(re.findall(r'\*\((\w+) \*\)0x([0-9A-F]{2,3})0000\b', body)):
+        page = int(high, 16)
+        near = {n for n in re.findall(r'\bdata_[0-9A-F]{8}\b', body) if (int(n[5:], 16) + 0x8000) >> 16 == page}
+        if len(near) == 1:
+            body = body.replace(f'*({typ} *)0x{high}0000', near.pop())
+    return body
+
+
+def swapped_sums(body):
+    """`(u8 *)BASE + I * K` as `I * K + (u8 *)BASE`: the order of the operands of the addition."""
+    for m in re.finditer(r'\(u8 \*\)(\(\w[\w>-]*\)|\w+(?:->\w+)?) \+ (\(\(\w+ \* \w+\)\)|\(\w+ \* \w+\)|\w+ \* \w+)', body):
+        yield f'{body[:m.start()]}{m[2]} + (u8 *){m[1]}{body[m.end():]}'
+    for m in re.finditer(r'\b(data_[0-9A-F]{8}) \+ (\(\(\w+ \* \w+\)\))', body):
+        yield f'{body[:m.start()]}{m[2]} + {m[1]}{body[m.end():]}'
+
+
 def shared_addresses(body):
     """Reads through a variable that holds the address of a global in one branch and only its upper half (`(T *)0x740000`)
     in another, where the compiler shares the end of both: they read the global."""
@@ -1524,10 +1557,38 @@ SEARCH = {}  # what the worker processes of emit_matches() inherit
 
 
 def search_worker(k):
-    """(kind, body, declarations) of the first rewrite of draft `k` that matches by itself, or None. A rewrite that
-    leaves fewer words different is the start of the next round, up to three."""
+    """(kind, body, declarations) of the first rewrite of draft `k` that matches by itself, or None. A draft with
+    `goto loop_N;` starts from the three loop_forms() that come closest."""
     addr, _sz, sdef, body, decls, _ds = SEARCH['cands'][k]
     body = body.rstrip()  # the rewrites that look at the last line expect the closing brace there
+    joined = joined_addresses(body)
+    if joined != body:
+        found = search_from(k, joined)
+        if found:
+            return f'joined+{found[0]}', *found[1:]
+    if 'goto loop_' in body:
+        body = joined
+        ctx = block_externs(addr)
+        names = set(re.findall(rf'\b({SYM_NAME})\b', ctx)) | header_names(ctx)
+        hdr = '\n'.join(d for d in decls if not set(re.findall(rf'\b({SYM_NAME})\b', d)) & names)
+        RESULTS[:] = decls
+        scored = []
+        for n, form in enumerate(loop_forms.loop_forms(body)):
+            LAST_PROBE.clear()
+            ok, _ = probe_compile(f'{sdef}\n\n{hdr}\n\n{form}', addr, SEARCH['game'], SEARCH['addresses'])
+            if ok:
+                return 'loops', form, decls
+            scored.append((len(LAST_PROBE['diffs']) if LAST_PROBE else 999, n, form))
+        for _diffs, _n, form in sorted(scored)[:3]:
+            found = search_from(k, form)
+            if found:
+                return f'loops+{found[0]}', *found[1:]
+    return search_from(k, body)
+
+
+def search_from(k, body):
+    """The search from one body. A rewrite that leaves fewer words different is the start of the next round, up to three."""
+    addr, _sz, sdef, _body, decls, _ds = SEARCH['cands'][k]
     ctx = block_externs(addr)
     names = set(re.findall(rf'\b({SYM_NAME})\b', ctx)) | header_names(ctx)
     done = set()

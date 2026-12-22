@@ -33,6 +33,7 @@ import lang_diff  # noqa: E402
 import pnach  # noqa: E402
 import struct_fields  # noqa: E402
 import draft_lab  # noqa: E402
+import loop_forms  # noqa: E402
 import synth_struct_batch  # noqa: E402
 import ts2_match  # noqa: E402
 import use_types  # noqa: E402
@@ -645,6 +646,69 @@ class TestSameData(unittest.TestCase):
         self.assertTrue(rebuild.loads_float([addiu, 0, lwc1], 0))
         self.assertFalse(rebuild.loads_float([addiu, 0, lw, lwc1], 0))
         self.assertFalse(rebuild.loads_float([addiu, 0x3C0F0000, lwc1], 0))
+
+
+class TestLoopForms(unittest.TestCase):
+    SEARCH = """s32 *func_00100000(s32 arg0)
+{
+    s32 *var_t2;
+    s32 *var_v0;
+
+    var_t2 = &data_00200000;
+    var_v0 = 0;
+loop_1:
+    if (*var_t2 == arg0)
+    {
+        var_v0 = var_t2;
+    }
+    else
+    {
+        var_t2 += 0xC;
+        if ((s32) var_t2 >= (s32) (&data_00200000 + 0x60))
+        {
+
+        }
+        else
+        {
+            goto loop_1;
+        }
+    }
+    return var_v0;
+}"""
+
+    def test_parse_and_show_give_the_text_back(self):
+        lines = [l for l in self.SEARCH.split('\n') if l.strip()]
+        nodes, end = loop_forms.parse(lines, 2)
+        self.assertEqual(end, len(lines) - 1)
+        self.assertEqual(loop_forms.show(nodes).split('\n'), lines[2:-1])
+
+    def test_search_loop(self):
+        forms = list(loop_forms.loop_forms(self.SEARCH))
+        self.assertTrue(forms)
+        self.assertFalse(any('goto' in f for f in forms))
+        self.assertTrue(any('do\n' in f and 'return var_t2;' in f for f in forms))
+        self.assertTrue(all('((u8 *)var_t2 + 0xC)' in f for f in forms))
+
+    def test_negate(self):
+        self.assertEqual(loop_forms.negate('a < b'), 'a >= b')
+        self.assertEqual(loop_forms.negate('a && b'), '!(a && b)')
+        self.assertEqual(loop_forms.negate('p->x == 0'), 'p->x != 0')
+
+    def test_other_bodies_give_nothing(self):
+        self.assertEqual(list(loop_forms.loop_forms('void f(void)\n{\n    g();\n}')), [])
+
+
+class TestJoinedAddresses(unittest.TestCase):
+    def test_high_half_and_address_are_one_global(self):
+        text = ('void f(s32 a)\n{\n    s32 *p;\n\n    if (a)\n    {\n        p = (s32 *)0x670000;\n    }\n    else\n    {\n'
+                '        p = &data_00671420;\n    }\n    *p = 1;\n}')
+        out = synth_struct_batch.joined_addresses(text)
+        self.assertIn('    data_00671420 = 1;', out)
+        self.assertNotIn('0x670000', out)
+
+    def test_two_globals_are_left_alone(self):
+        text = 'void f(void)\n{\n    s32 *p;\n\n    p = (s32 *)0x670000;\n    p = &data_00671420;\n    p = &data_00671424;\n}'
+        self.assertEqual(synth_struct_batch.joined_addresses(text), text)
 
 
 class TestCompilerHelpers(unittest.TestCase):
