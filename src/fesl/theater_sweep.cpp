@@ -1,0 +1,312 @@
+#include "common/types.h"
+
+extern "C" {
+    void func_00597230();
+}
+
+namespace Fesl {
+class Transaction;
+
+class TheaterConnectResult {
+public:
+    s32 GetProtocolVersion();
+};
+
+s32 TheaterConnectResult::GetProtocolVersion()
+{
+    return ((s32)this) + 4;
+}
+
+class TheaterCreateGameResult {
+public:
+    s32 GetSecret();
+    s32 GetPersistentId();
+};
+
+s32 TheaterCreateGameResult::GetSecret()
+{
+    return ((s32)this) + 0x31;
+}
+
+s32 TheaterCreateGameResult::GetPersistentId()
+{
+    return ((s32)this) + 0xC;
+}
+
+class TheaterDisconnectNoticeResult {
+public:
+    s32 GetType();
+    s32 GetReason();
+};
+
+s32 TheaterDisconnectNoticeResult::GetType()
+{
+    return *((s32 *)this) == 1;
+}
+
+s32 TheaterDisconnectNoticeResult::GetReason()
+{
+    return ((s32)this) + 4;
+}
+
+class TheaterEnterGameHostRequestResult {
+public:
+    s32 GetName();
+    s32 GetIP();
+    s32 GetPlayerId();
+    s32 GetTicket();
+};
+
+s32 TheaterEnterGameHostRequestResult::GetName()
+{
+    return ((s32)this) + 0x14;
+}
+
+s32 TheaterEnterGameHostRequestResult::GetIP()
+{
+    return ((s32)this) + 0x94;
+}
+
+s32 TheaterEnterGameHostRequestResult::GetPlayerId()
+{
+    return *((s32 *)this);
+}
+
+s32 TheaterEnterGameHostRequestResult::GetTicket()
+{
+    return ((s32)this) + 0xB4;
+}
+
+class TheaterEnterGameNoticeResult {
+public:
+    s32 GetTicket();
+    s32 GetReason();
+    s32 GetIP();
+    s32 GetInternalIP();
+    s32 GetPersistentId();
+};
+
+s32 TheaterEnterGameNoticeResult::GetTicket()
+{
+    return ((s32)this) + 0x14;
+}
+
+s32 TheaterEnterGameNoticeResult::GetReason()
+{
+    return ((s32)this) + 0x94;
+}
+
+s32 TheaterEnterGameNoticeResult::GetIP()
+{
+    return ((s32)this) + 0x194;
+}
+
+s32 TheaterEnterGameNoticeResult::GetInternalIP()
+{
+    return ((s32)this) + 0x1B4;
+}
+
+s32 TheaterEnterGameNoticeResult::GetPersistentId()
+{
+    return ((s32)this) + 0x204;
+}
+
+class TheaterEnterGameResult {
+public:
+    s32 GetReason();
+};
+
+s32 TheaterEnterGameResult::GetReason()
+{
+    return ((s32)this) + 8;
+}
+
+class TheaterGameDetailsResult {
+public:
+    s32 GetPersistentId();
+};
+
+s32 TheaterGameDetailsResult::GetPersistentId()
+{
+    return ((s32)this) + 0xC;
+}
+
+class TheaterGameRemovedResult {
+public:
+    s32 GetReason();
+};
+
+s32 TheaterGameRemovedResult::GetReason()
+{
+    return ((s32)this) + 0xC;
+}
+
+class TheaterGameResult {
+public:
+    s32 GetLobbyId();
+};
+
+s32 TheaterGameResult::GetLobbyId()
+{
+    return *((s32 *)this);
+}
+
+class TheaterGetGameDataResult {
+public:
+    s32 GetName();
+    s32 GetVersion();
+    s32 GetHostPlayerName();
+    s32 GetIP();
+};
+
+s32 TheaterGetGameDataResult::GetName()
+{
+    return ((s32)this) + 0x26;
+}
+
+s32 TheaterGetGameDataResult::GetVersion()
+{
+    return ((s32)this) + 0x130;
+}
+
+s32 TheaterGetGameDataResult::GetHostPlayerName()
+{
+    return ((s32)this) + 0xA6;
+}
+
+s32 TheaterGetGameDataResult::GetIP()
+{
+    return ((s32)this) + 0x170;
+}
+
+class TheaterGetGameListResult {
+public:
+    s32 GetGameDataCount();
+};
+
+s32 TheaterGetGameListResult::GetGameDataCount()
+{
+    return *((s32 *)this);
+}
+
+class TheaterGetLobbyListResult {
+public:
+    s32 GetLobbyCount();
+};
+
+s32 TheaterGetLobbyListResult::GetLobbyCount()
+{
+    return *((s32 *)this);
+}
+
+class TheaterLeaveGameResult {
+public:
+    TheaterLeaveGameResult(Fesl::Transaction* arg1);
+};
+
+TheaterLeaveGameResult::TheaterLeaveGameResult(Fesl::Transaction* arg1)
+{
+    func_00597230();
+}
+
+class TheaterLobbyDataResult {
+public:
+    s32 GetLobbyId();
+    s32 GetName();
+    s32 GetLocale();
+};
+
+s32 TheaterLobbyDataResult::GetLobbyId()
+{
+    return *((s32 *)this);
+}
+
+s32 TheaterLobbyDataResult::GetName()
+{
+    return ((s32)this) + 0x18;
+}
+
+s32 TheaterLobbyDataResult::GetLocale()
+{
+    return ((s32)this) + 0x98;
+}
+
+class TheaterLoginResult {
+public:
+    s32 GetName();
+};
+
+s32 TheaterLoginResult::GetName()
+{
+    return ((s32)this) + 4;
+}
+
+class TheaterPlayerDataResult {
+public:
+    s32 GetName();
+};
+
+s32 TheaterPlayerDataResult::GetName()
+{
+    return ((s32)this) + 0x10;
+}
+
+class TheaterPlayerEnteredResult {
+public:
+    s32 GetPlayerId();
+};
+
+s32 TheaterPlayerEnteredResult::GetPlayerId()
+{
+    return *((s32 *)this);
+}
+
+class TheaterRegionDataResult {
+public:
+    s32 GetRegionId();
+    s32 GetName();
+    s32 GetLocale();
+};
+
+s32 TheaterRegionDataResult::GetRegionId()
+{
+    return *((s32 *)this);
+}
+
+s32 TheaterRegionDataResult::GetName()
+{
+    return ((s32)this) + 0xC;
+}
+
+s32 TheaterRegionDataResult::GetLocale()
+{
+    return ((s32)this) + 0x8C;
+}
+
+class TheaterRemovePlayerResult {
+public:
+    s32 GetPlayerId();
+};
+
+s32 TheaterRemovePlayerResult::GetPlayerId()
+{
+    return *((s32 *)this);
+}
+
+class TheaterReserveTuple {
+public:
+    s64 GetUserId();
+    void SetUserId(long arg1);
+};
+
+s64 TheaterReserveTuple::GetUserId()
+{
+    return *((s64 *)this);
+}
+
+void TheaterReserveTuple::SetUserId(long arg1)
+{
+    *((s64 *)this) = arg1;
+}
+
+} // namespace Fesl

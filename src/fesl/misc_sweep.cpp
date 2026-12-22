@@ -1,0 +1,342 @@
+#include "common/types.h"
+
+extern "C" {
+    void func_005FEA10(s32, s32, s32);
+}
+
+namespace Fesl {
+class Transaction;
+
+class AriesUdpImpl {
+public:
+    s32 Idle(unsigned long arg1);
+    s32 GetReceiver();
+};
+
+s32 AriesUdpImpl::Idle(unsigned long arg1)
+{
+    return 0;
+}
+
+s32 AriesUdpImpl::GetReceiver()
+{
+    return ((s32)this) + 4;
+}
+
+class ConfigObjectImpl {
+public:
+    ~ConfigObjectImpl();
+};
+
+ConfigObjectImpl::~ConfigObjectImpl()
+{
+
+}
+
+class FeedbackReputationResult {
+public:
+    void SetUserId(long arg1);
+    s64 GetUserId();
+};
+
+void FeedbackReputationResult::SetUserId(long arg1)
+{
+    *((s64 *)this) = arg1;
+}
+
+s64 FeedbackReputationResult::GetUserId()
+{
+    return *((s64 *)this);
+}
+
+class FeslNamingImpl {
+public:
+    s32 GetDefaultMessengerHostname() const;
+};
+
+s32 FeslNamingImpl::GetDefaultMessengerHostname() const
+{
+    return ((s32)this) + 0x90;
+}
+
+class GameRef {
+public:
+    GameRef();
+    s32 GetGameId() const;
+    void SetGameId(int arg1);
+};
+
+GameRef::GameRef()
+{
+    *((s32 *)this) = 0;
+}
+
+s32 GameRef::GetGameId() const
+{
+    return *((s32 *)this);
+}
+
+void GameRef::SetGameId(int arg1)
+{
+    *((s32 *)this) = arg1;
+}
+
+class GameSortField {
+public:
+    s32 GetType() const;
+};
+
+s32 GameSortField::GetType() const
+{
+    return *((s32 *)this);
+}
+
+class HeapList {
+public:
+    s32 NumElements();
+};
+
+s32 HeapList::NumElements()
+{
+    return *((s32 *)this);
+}
+
+class HeapListBlock {
+public:
+    s32 Next();
+    void SetNext(Fesl::HeapListBlock* arg1);
+    s32 Data();
+};
+
+s32 HeapListBlock::Next()
+{
+    return *((s32 *)this);
+}
+
+void HeapListBlock::SetNext(Fesl::HeapListBlock* arg1)
+{
+    *((s32 *)this) = ((s32)arg1);
+}
+
+s32 HeapListBlock::Data()
+{
+    return ((s32)this) + 4;
+}
+
+class HeapString {
+public:
+    s32 Get() const;
+};
+
+s32 HeapString::Get() const
+{
+    return *((s32 *)this);
+}
+
+class HostedLanGame {
+public:
+    s32 GetGameName();
+    void SetPersistentId(char const* arg1);
+    s32 GetPersistentId();
+};
+
+s32 HostedLanGame::GetGameName()
+{
+    return ((s32)this) + 0xC;
+}
+
+void HostedLanGame::SetPersistentId(char const* arg1)
+{
+    func_005FEA10(((s32)this) + 0x8C, 0x25, ((s32)arg1));
+}
+
+s32 HostedLanGame::GetPersistentId()
+{
+    return ((s32)this) + 0x8C;
+}
+
+class HostedLanPlayer {
+public:
+    s32 GetAddress();
+    s32 GetRemoteIp();
+};
+
+s32 HostedLanPlayer::GetAddress()
+{
+    return ((s32)this);
+}
+
+s32 HostedLanPlayer::GetRemoteIp()
+{
+    return ((s32)this) + 0x18;
+}
+
+class LanGame {
+public:
+    s32 GetAddress();
+};
+
+s32 LanGame::GetAddress()
+{
+    return ((s32)this);
+}
+
+class LobbyRef {
+public:
+    LobbyRef();
+    s32 GetLobbyId() const;
+    void SetLobbyId(int arg1);
+};
+
+LobbyRef::LobbyRef()
+{
+    *((s32 *)this) = 0;
+}
+
+s32 LobbyRef::GetLobbyId() const
+{
+    return *((s32 *)this);
+}
+
+void LobbyRef::SetLobbyId(int arg1)
+{
+    *((s32 *)this) = arg1;
+}
+
+class LobbyTemplateRef {
+public:
+    LobbyTemplateRef();
+    s32 GetLobbyTemplateId() const;
+    void SetLobbyTemplateId(int arg1);
+};
+
+LobbyTemplateRef::LobbyTemplateRef()
+{
+    *((s32 *)this) = 0;
+}
+
+s32 LobbyTemplateRef::GetLobbyTemplateId() const
+{
+    return *((s32 *)this);
+}
+
+void LobbyTemplateRef::SetLobbyTemplateId(int arg1)
+{
+    *((s32 *)this) = arg1;
+}
+
+class NameValuePair {
+public:
+    s32 GetName() const;
+    void SetName(char const* arg1);
+};
+
+s32 NameValuePair::GetName() const
+{
+    return *((s32 *)this);
+}
+
+void NameValuePair::SetName(char const* arg1)
+{
+    *((s32 *)this) = ((s32)arg1);
+}
+
+class TransactorPacketize {
+public:
+    s32 GetErrorString(Fesl::Transaction const* arg1, char* arg2, unsigned int arg3);
+    s32 IsFragment(Fesl::Transaction* arg1);
+    s32 GetFragmentSize(Fesl::Transaction* arg1);
+    s32 ShouldFragment(Fesl::Transaction* arg1);
+};
+
+s32 TransactorPacketize::GetErrorString(Fesl::Transaction const* arg1, char* arg2, unsigned int arg3)
+{
+    return 0;
+}
+
+s32 TransactorPacketize::IsFragment(Fesl::Transaction* arg1)
+{
+    return 0;
+}
+
+s32 TransactorPacketize::GetFragmentSize(Fesl::Transaction* arg1)
+{
+    return 0;
+}
+
+s32 TransactorPacketize::ShouldFragment(Fesl::Transaction* arg1)
+{
+    return 0;
+}
+
+class TransactorPacketizeFeslConn {
+public:
+    void SetTransactionId(Fesl::Transaction* arg1, int arg2);
+    s32 IsIncomingRequest(Fesl::Transaction* arg1);
+};
+
+void TransactorPacketizeFeslConn::SetTransactionId(Fesl::Transaction* arg1, int arg2)
+{
+
+}
+
+s32 TransactorPacketizeFeslConn::IsIncomingRequest(Fesl::Transaction* arg1)
+{
+    return 0;
+}
+
+class TransactorPacketizeMessengerConn {
+public:
+    s32 GetOutgoingCode(Fesl::Transaction* arg1, bool arg2, bool arg3);
+    s32 IsIncomingRequest(Fesl::Transaction* arg1);
+};
+
+s32 TransactorPacketizeMessengerConn::GetOutgoingCode(Fesl::Transaction* arg1, bool arg2, bool arg3)
+{
+    return 0;
+}
+
+s32 TransactorPacketizeMessengerConn::IsIncomingRequest(Fesl::Transaction* arg1)
+{
+    return 0;
+}
+
+class TransactorPacketizeTheaterConn {
+public:
+    s32 GetOutgoingCode(Fesl::Transaction* arg1, bool arg2, bool arg3);
+    s32 IsIncomingRequest(Fesl::Transaction* arg1);
+};
+
+s32 TransactorPacketizeTheaterConn::GetOutgoingCode(Fesl::Transaction* arg1, bool arg2, bool arg3)
+{
+    return 0;
+}
+
+s32 TransactorPacketizeTheaterConn::IsIncomingRequest(Fesl::Transaction* arg1)
+{
+    return 0;
+}
+
+class Utilities {
+public:
+    void SetFlags(int* arg1, int arg2);
+    s32 CheckFlags(int arg1, int arg2);
+    void ClearFlags(int* arg1, int arg2);
+};
+
+void Utilities::SetFlags(int* arg1, int arg2)
+{
+    *((s32 *)this) |= ((s32)arg1);
+}
+
+s32 Utilities::CheckFlags(int arg1, int arg2)
+{
+    return (((s32)this) & arg1) == arg1;
+}
+
+void Utilities::ClearFlags(int* arg1, int arg2)
+{
+    *((s32 *)this) &= ~((s32)arg1);
+}
+
+} // namespace Fesl
