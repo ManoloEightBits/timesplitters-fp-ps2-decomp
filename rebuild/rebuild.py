@@ -256,6 +256,8 @@ def compile_functions(source, addresses, game):
         text = raw.with_suffix('.s').read_bytes().decode('latin-1')
         text = re.sub(r'(?m)^(\t\.(?:globl|ent|end)\t)(%s)(\r?)$' % names, r'\1\2%s\3' % unlinked, text)
         text = re.sub(r'(?m)^(%s)(:\r?)$' % names, r'\1%s\2' % unlinked, text)
+        # the debug lines of -g name the function they are in
+        text = re.sub(r'(?m)^\t\.stab.*$', lambda m: re.sub(r'(?<![\w$.])(%s)(?![\w$.])' % names, r'\1' + unlinked, m[0]), text)
         renamed.write_bytes(text.encode('latin-1'))
         verify.assemble(renamed.relative_to(ROOT), relinked.relative_to(ROOT), compiler)
         resolve_local_data(relinked, settled, addresses, game)

@@ -56,8 +56,10 @@ COMPILER = 'ee-gcc3.2-030926'  # provisional: docs/MATCHING.md
 CPPFLAGS = ['-nostdinc', '-Iinclude', '-Isrc']
 # The game's code sets up a frame pointer in every function, even an empty one; the libraries (the C++
 # runtime, Fesl, Sony's) do not (docs/BINARY.md, "Code regions"). No RTTI anywhere but the C++ runtime.
-CFLAGS = ['-O2', '-G0', '-fno-rtti', '-fno-exceptions', '-fno-omit-frame-pointer']
-LIBRARY_CFLAGS = ['-O2', '-G0', '-fno-rtti', '-fno-exceptions']
+# -g changes code: the labels of the line numbers keep `as` from moving an instruction into the delay slot of the
+# next statement's call (docs/MATCHING.md, "The game was built with -g").
+CFLAGS = ['-O2', '-g', '-G0', '-fno-rtti', '-fno-exceptions', '-fno-omit-frame-pointer']
+LIBRARY_CFLAGS = ['-O2', '-g', '-G0', '-fno-rtti', '-fno-exceptions']
 # Where each kind of code lives: the game's in .text up to 0x005701C8 and in the first 63 linkonce functions;
 # the libraries' after them. Other addresses (the overlay, .obInstGfx) are not decided yet: game flags.
 LIBRARY_RANGES = ((0x005701C8, 0x005E13C8), (0x005FAC50, 0x0060CCE0))  # .init and .fini (crt) with them, as in progress.py
@@ -301,17 +303,19 @@ def compiler_name(spec):
     return name
 
 
-SDK_LIBRARY_RANGE = (0x005701C8, 0x0058C000)
+# The stretches built with the SDK's older compiler; Fesl and the rest of the libraries lie between them. How each limit
+# was found: docs/MATCHING.md, "Sony's libraries in four stretches".
+SDK_RANGES = ((0x005701C8, 0x0058F2C8), (0x0059C2C0, 0x005A2410), (0x005ABF58, 0x005AEAE8), (0x005B4FF8, 0x005C8688))
 SDK_COMPILER = 'ee-gcc2.9-991111-01'
 
 
 def pick_compiler(override=None, addr=None, source=None):
     """The compiler a tool should use: an explicit override first, else ee-gcc2.9-991111-01 for the Sony
-    SDK / runtime region (0x005701C8..0x005E13C8), else the game's ee-gcc3.2-030926 (docs/MATCHING.md)."""
+    SDK (SDK_RANGES), else the game's ee-gcc3.2-030926 (docs/MATCHING.md)."""
     if override:
         return compiler_name(override)
     a = addr if addr is not None else (block_addr(source) if source is not None else None)
-    if a is not None and SDK_LIBRARY_RANGE[0] <= a < SDK_LIBRARY_RANGE[1]:
+    if a is not None and any(lo <= a < hi for lo, hi in SDK_RANGES):
         return SDK_COMPILER
     return COMPILER
 
@@ -323,10 +327,11 @@ def cflags_for_addr(addr):
 
 def block_start(addr):
     """Start of the Block_<address>.c file that holds a function at `addr`: its 16 KB block of the binary, or the
-    last region boundary inside that block before it (where the compiler flags change: LIBRARY_RANGES; and the
-    start of the linkonce functions, another segment), so that one file never mixes game and library code."""
+    last region boundary inside that block before it (where the compiler or its flags change: SDK_RANGES and
+    LIBRARY_RANGES; and the start of the linkonce functions, another segment), so that one file never mixes game and library code or two
+    compilers."""
     start = addr & ~0x3FFF
-    bounds = {b for r in LIBRARY_RANGES for b in r} | {LINKONCE_START}
+    bounds = {b for r in LIBRARY_RANGES + SDK_RANGES for b in r} | {LINKONCE_START}
     return max([start] + [b for b in bounds if start < b <= addr])
 
 
@@ -440,13 +445,13 @@ def object_functions(obj_path):
 
 def resolve(word, kind, target):
     """`word` with the field of relocation `kind` filled in for `target`, or None if it cannot be checked
-    (the addend in the instruction must be 0, except for GPREL16, which adds it)."""
+    (the addend in the instruction must be 0, except for LO16 and GPREL16, which add it)."""
     if kind == R_MIPS_26:
         return (word & ~0x03FFFFFF) | (target >> 2 & 0x03FFFFFF)
     if kind == R_MIPS_HI16 and word & 0xFFFF == 0:
         return (word & ~0xFFFF) | (((target + 0x8000) >> 16) & 0xFFFF)
-    if kind == R_MIPS_LO16 and word & 0xFFFF == 0:
-        return (word & ~0xFFFF) | (target & 0xFFFF)
+    if kind == R_MIPS_LO16:
+        return (word & ~0xFFFF) | ((target + (word & 0xFFFF)) & 0xFFFF)
     if kind == R_MIPS_GPREL16:
         addend = (word & 0xFFFF) - ((word & 0x8000) << 1)
         return (word & ~0xFFFF) | ((target + addend - GP) & 0xFFFF)

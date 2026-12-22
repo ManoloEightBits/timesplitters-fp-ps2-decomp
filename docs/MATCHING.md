@@ -10,8 +10,8 @@ patterns learned on ee-gcc 2.95.3 in `whirl-tour-ps2-decomp` that have to be che
 
 | Code | Flags | Where (`docs/BINARY.md`, "Code regions") |
 | :--- | :--- | :--- |
-| The game's | `-O2 -G0 -fno-rtti -fno-exceptions -fno-omit-frame-pointer` | `.text` `0x00100000..0x005701C8`, linkonce `0x005F8050..0x005FAC50` |
-| The libraries' (C++ runtime, Fesl, Sony's) | `-O2 -G0 -fno-rtti -fno-exceptions` | `.text` `0x005701C8..0x005E1388`, linkonce `0x005FAC50..0x0060CCE0` |
+| The game's | `-O2 -g -G0 -fno-rtti -fno-exceptions -fno-omit-frame-pointer` | `.text` `0x00100000..0x005701C8`, linkonce `0x005F8050..0x005FAC50` |
+| The libraries' (C++ runtime, Fesl) | `-O2 -g -G0 -fno-rtti -fno-exceptions` | `.text` `0x005701C8..0x005E1388`, linkonce `0x005FAC50..0x0060CCE0` |
 
 It is provisional: 11 probe functions so far, all small. Confirm it with larger functions as they are matched,
 and look again if a construction fails with every flag tried.
@@ -20,7 +20,7 @@ and look again if a construction fails with every flag tried.
 build and flag set and compared with the game by `tools/analysis/cc_table.py`:
 
 ```bash
-G="-O2 -G0 -fno-rtti -fno-exceptions -fno-omit-frame-pointer"; L="-O2 -G0 -fno-rtti -fno-exceptions"
+G="-O2 -g -G0 -fno-rtti -fno-exceptions -fno-omit-frame-pointer"; L="-O2 -g -G0 -fno-rtti -fno-exceptions"
 tools/py tools/analysis/cc_table.py tools/probes/listeners.cpp --flags "$G" --flags "$L"
 tools/py tools/analysis/cc_table.py tools/probes/fesl_bool.cpp --flags "$G" --flags "$L"
 ```
@@ -61,6 +61,32 @@ tools/py tools/analysis/cc_table.py tools/probes/fesl_bool.cpp --flags "$G" --fl
   **Checked on the libraries' region (`0x005701C8..`, 2026-12-21):** `cc_table.py` confirms `ee-gcc2.9-991111-01`
   (`-O2 -G0` / `-Os -G0`) matches `func_0057BB68` (`ok`, while 2.96 has 15 diffs and 3.2 has 17 diffs) and matches
   `func_00571C98` (with 16-byte saved-register stack slots and `u32` at `+0x30`, where 3.2 has 19 diffs).
+
+### The game was built with -g (2026-12-22)
+
+In the game's binary no function has the frame pointer's `daddu $fp, $sp, $zero` in the delay slot of its first `jal`; ours
+had it there. `as` moves an instruction into the slot unless a label stands between the two, and the labels come from the
+line numbers of `-g`. `void f(void) { g(); return; }` gives the game's `func_00108510` with `-g` (0 words differ) and never
+without it, whatever the source form. With `-g` all 5,010 functions that matched before still match, and 133 drafts that
+were already right began to. In the libraries five Fesl functions match only with it (`func_005983E8`) and none only without.
+
+Consequences for the source:
+- **A `return;` written at the end of a void function matters.** Without it the last call becomes a jump (`j`); with it, it
+  stays `jal` and the epilogue follows. So does any dead statement after the call. About 900 functions of the game that
+  keep no local on the stack end that way.
+- The labels go by line, so two statements on one line are not the same as on two.
+
+### Sony's libraries in four stretches (2026-12-22)
+
+`verify.SDK_RANGES` are built with `ee-gcc2.9-991111-01`; Fesl and the rest, between them, with 3.2:
+`0x005701C8..0x0058F2C8`, `0x0059C2C0..0x005A2410`, `0x005ABF58..0x005AEAE8` and `0x005B4FF8..0x005C8688`.
+Two independent tests agree on them:
+- Every draft and every matching function there, compiled with both: 30 match only with 2.9 and some 300 only with 3.2,
+  in alternating runs without a contradiction except `func_0059AA70` (left with its neighbours).
+- The first temporary register of each function in the game: `$v1` with 2.9, `$t7` with 3.2.
+
+The limits are the first function with the marks of the next compiler; functions that look the same with both may lie on
+the wrong side. In the game's own region no draft matches only with 2.9.
 
 ## Candidate builds
 
@@ -175,6 +201,10 @@ section here once it is confirmed (or refuted) on the chosen build.
     does not see because nothing touches their registers: `f(a, b) { g(a, b, 7); }`.
   - `lb` for `lw`: a table m2c typed as `char`. `movz` for `movn`: the two values of a conditional are exchanged.
   - `mtc1 $zero` for `daddu`: an argument that is `0.0f`, not `0`.
+  - A bigger stack frame: a larger local array than m2c saw, or one nothing uses.
+  - The counter's constant loaded after the others: `for (i = 0; i < N; i++)`, which the compiler turns to count down, and
+    m2c writes as `i = N - 1; do ... while (i >= 0)`.
+  - Two loads in another register: m2c keeps in a local a field that the source reads again each time.
 - A store and the load of a global keep their order only if their types can alias: `func_0033BE58` stores an `s32` and then
   loads `players`, and matches only when that load is an `s32` too.
 - Locals get stack slots in declaration order; a `switch` that only returns constants is a function.

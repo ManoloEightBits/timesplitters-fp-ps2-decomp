@@ -6,6 +6,7 @@ Usage:
   synth_struct_batch.py scan [--region game|libraries|all] [--range A B] [--min-size N] [--max-size N]
   synth_struct_batch.py emit [--region game|libraries|all] [--range A B] [--min-size N] [--max-size N] [--apply]
 """
+import os
 import argparse
 import functools
 import itertools
@@ -452,9 +453,9 @@ def probe_compile(c_text, addr, game, addresses, extra_ctx=''):
     """Compile c_text in verify.BUILD and return (ok, sym_name)."""
     work = verify.BUILD
     work.mkdir(parents=True, exist_ok=True)
-    src = work / '_synth_probe.c'
-    obj = work / '_synth_probe.o'
-    asm = work / '_synth_probe.s'
+    src = work / f'_synth_probe_{os.getpid()}.c'
+    obj = work / f'_synth_probe_{os.getpid()}.o'
+    asm = work / f'_synth_probe_{os.getpid()}.s'
     if block_conflicts(c_text, addr):
         return False, None
     ctx = '\n'.join(x for x in (block_externs(addr), extra_ctx) if x)
@@ -525,7 +526,7 @@ def compiles_in_block(text, addr, sym, game, addresses):
     """True if the whole block, as --apply would write it, compiles and the function still matches there. The probe
     alone does not see the functions the block defines, so a call that disagrees with one of them passes it."""
     work = verify.BUILD
-    src, obj, asm = (work / f'_synth_block.{e}' for e in ('c', 'o', 's'))
+    src, obj, asm = (work / f'_synth_block_{os.getpid()}.{e}' for e in ('c', 'o', 's'))
     src.write_text(text)
     try:
         verify.compile_source(src.relative_to(REPO), obj.relative_to(REPO), compiler=verify.pick_compiler(addr=addr),
@@ -732,6 +733,157 @@ def float_zeros(body, decls):
                 yield body[:m.start()] + call + body[end:], [proto if e == d else e for e in decls]
 
 
+def explicit_returns(body):
+    """Variants of a void function with `return;` written at its end, or after the last statement of its last block:
+    with -g that keeps the last call a normal one instead of a jump."""
+    if not re.match(r'void \w+\(', body) or not body.endswith('}'):
+        return
+    core = body[:body.rindex('}')].rstrip('\n')
+    if not core.rstrip().endswith('return;'):
+        yield core + '\n    return;\n}'
+    for m in reversed(list(re.finditer(r'^( +)(func_\w+\([^;]*\);)\n(?= *\})', body, re.M))):
+        yield body[:m.end()] + f'{m[1]}return;\n' + body[m.end():]
+
+
+def bigger_frame(body, probe):
+    """Variants with the stack frame of the game's size: a larger local array, or one more that nothing uses."""
+    ours, theirs = probe['ours'][0], probe['theirs'][0]
+    if ours >> 16 != 0x27BD or theirs >> 16 != 0x27BD:  # addiu $sp, $sp, N
+        return
+    delta = (ours & 0xFFFF) - (theirs & 0xFFFF)
+    if delta <= 0:
+        return
+    for m in re.finditer(r'^    (\w+) (\w+)\[(\w+)\];$', body, re.M):
+        size = {'char': 1, 'u8': 1, 's8': 1, 's16': 2, 'u16': 2, 's64': 8, 'u64': 8}.get(m.group(1), 4)
+        for d in (delta, delta - 8, delta + 8):
+            if d > 0 and d % size == 0:
+                yield body[:m.start(3)] + hex(int(m.group(3), 0) + d // size) + body[m.end(3):]
+    k = body.find('{\n') + 2
+    for d in (delta, delta - 8):
+        if d > 0:
+            yield body[:k] + f'    char unused[{hex(d)}];\n' + body[k:]
+
+
+def counted_loops(body):
+    """Variants of `i = N; do {...; i -= 1;...} while (i >= 0);` as for loops, counting down and up."""
+    for m in re.finditer(r'^( +)do\n\1\{\n(.*?)^\1\} while \((\w+) >= 0\);\n', body, re.M | re.S):
+        ind, inner, v = m.groups()
+        step = re.search(rf'^ +{v} -= 1;\n', inner, re.M)
+        init = list(re.finditer(rf'^ +{v} = (\w+);\n', body[:m.start()], re.M))
+        if not step or not init or len(re.findall(rf'\b{v}\b', inner)) != 1:
+            continue
+        init, inner = init[-1], inner[:step.start()] + inner[step.end():]
+        pre = body[:init.start()] + body[init.end():m.start()]
+        try:
+            n = int(init.group(1), 0)
+        except ValueError:
+            continue
+        for head in (f'{v} = 0; {v} < {hex(n + 1)}; {v}++', f'{v} = {hex(n)}; {v} >= 0; {v}--'):
+            yield f'{pre}{ind}for ({head})\n{ind}{{\n{inner}{ind}}}\n{body[m.end():]}'
+
+
+def small_switches(body):
+    """Variants of a `switch` of two or three cases that return as comparisons, in both orders."""
+    for m in re.finditer(r'^( +)switch \((\w+)\)[^\n]*\n\1\{\n(.*?)^\1\}\n', body, re.M | re.S):
+        ind, v, inner = m.groups()
+        cases = re.findall(rf'^{ind}case (\w+):[^\n]*\n((?:(?!{ind}case |{ind}default).*\n)*)', inner, re.M)
+        if not 2 <= len(cases) <= 3 or 'default' in inner or 'case' in ''.join(c[1] for c in cases):
+            continue
+        blocks = [(c, re.sub(r'^ +(?:break|return);\n', '', b, flags=re.M)) for c, b in cases]
+        full = [(c, b) for c, b in blocks if b.strip()]
+        for order in itertools.permutations(blocks):
+            yield body[:m.start()] + f'{ind}switch ({v})\n{ind}{{\n' + ''.join(
+                f'{ind}case {c}:\n{b}{ind}    break;\n' for c, b in order) + f'{ind}}}\n' + body[m.end():]
+            chain = ''
+            for c, b in order:
+                chain += f"{ind}{'else ' if chain else ''}if ({v} == {c})\n{ind}{{\n{b}{ind}}}\n"
+            yield body[:m.start()] + chain + body[m.end():]
+        if len(full) == 1:
+            for c, _b in blocks:
+                if c != full[0][0]:
+                    yield (body[:m.start()] + f'{ind}if ({v} != {c} && {v} == {full[0][0]})\n{ind}{{\n{full[0][1]}{ind}}}\n'
+                           + body[m.end():])
+
+
+def inlined_locals(body):
+    """Variants without one local: each use reads the field or global it was loaded from again."""
+    for v in dict.fromkeys(re.findall(r'^    [\w ]+?\**(\w+);$', body, re.M)):
+        sets = re.findall(rf'^ +{v} = ([^;]+);\n', body, re.M)
+        if not sets or len(set(sets)) != 1 or len(sets[0]) > 90 or re.search(rf'func_\w+\(|\b{v}\b', sets[0]):
+            continue
+        decl = rf'^    [\w ]+?\**{v};\n'
+        stored = re.search(rf'^( +)(\S+) = {v};\n', body, re.M)
+        if stored and len(sets) == 1:  # `v = E; G = v; ... v` as `G = E; ... G`
+            first = re.sub(decl, '', re.sub(rf'^ +{v} = [^;]+;\n', '', body, flags=re.M), flags=re.M)
+            at = first.index(stored[0])
+            yield first[:at] + f'{stored[1]}{stored[2]} = {sets[0]};\n' + re.sub(rf'\b{v}\b', lambda _m: stored[2], first[at + len(stored[0]):])
+        if any(re.search(rf'^ +{re.escape(x)} [-+|&^]?= ', body, re.M) for x in re.findall(r'data_\w+|\w+->\w+', sets[0])):
+            continue  # what it was loaded from changes: a later read would give another value
+        out = re.sub(rf'^ +{v} = [^;]+;\n', '', body, flags=re.M)
+        out = re.sub(decl, '', out, flags=re.M)
+        yield re.sub(rf'\b{v}\b', lambda _m, e=sets[0]: e if re.fullmatch(r'[\w>.-]+', e) else f'({e})', out)
+
+
+def absolute_addresses(body, decls):
+    """Variant with `*(T *)0x70E580` as the global data_0070E580, and its declaration."""
+    found = dict.fromkeys(re.findall(r'\*\((\w+) \*\)0x([0-9A-F]{6,8})\b', body))
+    if found:
+        out, dd = body, list(decls)
+        for typ, a in found:
+            name = f'data_{int(a, 16):08X}'
+            out = re.sub(rf'\*\({typ} \*\)0x{a}\b', name, out)
+            if not any(name in d for d in dd):
+                dd.append(f'extern {typ} {name};')
+        yield out, dd
+
+
+def swapped_ternaries(body):
+    """Variants of a conditional value anywhere in an expression, with the condition or the comparison turned round."""
+    for m in re.finditer(r'\((\([^?:;\n]*\)) \? ([\w.]+) : ([\w.]+)\)', body):
+        c, a, b = m.groups()
+        if _balanced_end(c, 0) != len(c):
+            continue
+        plain = re.fullmatch(r'\(\((\S+) \^ (\w+)\) (!=|==) 0\)|\((\S+) (!=|==) (\w+)\)', c)
+        if plain:
+            x, y, op = (plain[1], plain[2], plain[3]) if plain[1] else (plain[4], plain[6], plain[5])
+            other = '==' if op == '!=' else '!='
+            for q in (f'({x} {op} {y}) ? {a} : {b}', f'({x} {other} {y}) ? {b} : {a}'):
+                yield f'{body[:m.start()]}({q}){body[m.end():]}'
+        yield f'{body[:m.start()]}(!{c} ? {b} : {a}){body[m.end():]}'
+
+
+def swapped_comparisons(body):
+    """Variants of `x == N` as `N == x`."""
+    for m in re.finditer(r'\(([\w>.-]+) (==|!=) (\w+)\)', body):
+        yield f'{body[:m.start()]}({m[3]} {m[2]} {m[1]}){body[m.end():]}'
+
+
+def zero_arguments(body, decls):
+    """Variants of a call with one or two more arguments, 0: m2c drops those it thinks belong to nothing."""
+    for m in re.finditer(r'\b(func_[0-9A-F]{8})\(', body):
+        if re.match(r'[^\n]*\n\{', body[m.start():]):
+            continue  # the function's own header
+        end = _balanced_end(body, m.end() - 1)
+        old = body[m.end():end - 1] if end > 0 else None
+        if old is None:
+            continue
+        dd = [re.sub(rf'\b{m.group(1)}\([^;]*\);', f'{m.group(1)}();', d) for d in decls]
+        for extra in ('0', '0, 0'):
+            yield f"{body[:m.end()]}{old + ', ' if old.strip() else ''}{extra}{body[end - 1:]}", dd
+
+
+def written(words):
+    """The integer registers some immediate or register instructions of `words` write."""
+    out = set()
+    for w in words:
+        op = w >> 26
+        if op == 0 and w & 0x3F in (0x2D, 0x21, 0x25):
+            out.add(w >> 11 & 31)
+        elif 8 <= op <= 15 or op in (0x19, 0x20, 0x21, 0x23, 0x24, 0x25, 0x37):
+            out.add(w >> 16 & 31)
+    return out
+
+
 def guided_variants(body, decls, probe):
     """Rewrites chosen from how the last probe differed: (kind, body, declarations)."""
     kinds = [(probe['ours'][i], probe['theirs'][i]) for i in probe['diffs']]
@@ -743,12 +895,20 @@ def guided_variants(body, decls, probe):
     for typ in sorted(wanted):
         for v in table_access(body, typ):
             yield 'table', v, decls
-    for v in conditional_forms(body):
-        yield 'cond', v, decls
+    for kind, make in (('return', explicit_returns), ('frame', lambda b: bigger_frame(b, probe)), ('cond', conditional_forms), ('ternary', swapped_ternaries),
+                       ('loop', counted_loops), ('switch', small_switches), ('inline', inlined_locals),
+                       ('compare', swapped_comparisons)):
+        for v in make(body):
+            yield kind, v, decls
+    for v, dd in absolute_addresses(body, decls):
+        yield 'address', v, dd
+    if any(b & 0xFFFF07FF == 0x0000002D and 5 <= b >> 11 & 31 <= 11 for _a, b in kinds):  # daddu $a1.., $zero, $zero
+        for v, dd in zero_arguments(body, decls):
+            yield 'zeros', v, dd
     if any(b & 0xFFFF07FF == 0x44800000 for _a, b in kinds):  # mtc1 $zero
         for v, dd in float_zeros(body, decls):
             yield 'fzero', v, dd
-    regs = set()
+    regs = {r for r in range(5, 12) if r in written(probe['theirs']) - written(probe['ours'])}
     for a, b in kinds:
         for shift in (16, 11):  # the destination of an immediate or a register instruction
             ra, rb = a >> shift & 31, b >> shift & 31
@@ -757,6 +917,58 @@ def guided_variants(body, decls, probe):
     for r in sorted(regs):
         for v, dd in passed_through(body, decls, r):
             yield 'forward', v, dd
+
+
+SEARCH = {}  # what the worker processes of emit_matches() inherit
+
+
+def search_worker(k):
+    """(kind, body, declarations) of the first rewrite of draft `k` that matches by itself, or None. A rewrite that
+    leaves fewer words different is the start of the next round, up to three."""
+    addr, _sz, sdef, body, decls, _ds = SEARCH['cands'][k]
+    ctx = block_externs(addr)
+    names = set(re.findall(rf'\b({SYM_NAME})\b', ctx)) | header_names(ctx)
+    done = set()
+
+    def probe(vbody, vdecls):
+        """None if it matches, else the probe's result ({} when it does not compile)."""
+        hdr = '\n'.join(d for d in vdecls if not set(re.findall(rf'\b({SYM_NAME})\b', d)) & names)
+        LAST_PROBE.clear()
+        ok, _ = probe_compile(f'{sdef}\n\n{hdr}\n\n{vbody}', addr, SEARCH['game'], SEARCH['addresses'])
+        return None if ok else dict(LAST_PROBE)
+
+    best = probe(body, decls)
+    if best is None:
+        return 'free', body, decls
+    words = len(best['diffs']) if best else 999
+    steps = [('bytes', byte_arithmetic(body)), ('free-rev', reverse_simple_stores(body)), ('elem', element_pointers(body)),
+             ('elem-swap', element_pointers(body, True))]
+    for kind, v in steps:
+        if v:
+            r = probe(v, decls)
+            if r is None:
+                return kind, v, decls
+            if r and kind == 'bytes' and len(r['diffs']) <= words:
+                best, body, words = r, v, len(r['diffs'])
+    path = []
+    for _round in range(3):
+        if not best or words > SEARCH['max_near']:
+            return None
+        better = None
+        for kind, v, dd in itertools.islice(guided_variants(body, decls, best), 150):
+            if (v, tuple(dd)) in done:
+                continue
+            done.add((v, tuple(dd)))
+            r = probe(v, dd)
+            if r is None:
+                return '+'.join(path + [kind]), v, dd
+            if r and len(r['diffs']) < words:
+                better, words = (kind, v, dd, r), len(r['diffs'])
+        if not better:
+            return None
+        path.append(better[0])
+        _, body, decls, best = better
+    return None
 
 
 def emit_matches(args):
@@ -770,7 +982,14 @@ def emit_matches(args):
     matches = []
     blocks = {}  # block -> its text with the matches accepted so far
     accepted_decls = {}  # block -> declarations of the matches already accepted into it, which later probes see
-    for addr, sz, sdef, body, decls, datasyms in ok_cands:
+    import multiprocessing
+    SEARCH.update(cands=ok_cands, game=game, addresses=addresses, max_near=args.max_near)
+    with multiprocessing.get_context('fork').Pool(verify.default_jobs()) as pool:
+        results = pool.map(search_worker, range(len(ok_cands)), chunksize=2)
+    # The workers look at each draft alone; here each match is tried again with the ones already accepted in its block.
+    for (addr, sz, sdef, _body, _decls, datasyms), found in zip(ok_cands, results):
+        if not found:
+            continue
         blk_key = verify.block_start(addr)
         # A global the block already declares keeps its declaration; ours would conflict with it.
         ctx_names = set(re.findall(rf'\b({SYM_NAME})\b', block_externs(addr))) | header_names(block_externs(addr))
@@ -793,19 +1012,7 @@ def emit_matches(args):
             seen.extend(d for d in vdecls if d not in seen)
             return True
 
-        matched = attempt('free', body, decls)
-        near = dict(LAST_PROBE)
-        bbody = None if matched else byte_arithmetic(body)
-        if bbody:
-            matched = attempt('bytes', bbody, decls)
-            if LAST_PROBE and len(LAST_PROBE['diffs']) <= len(near.get('diffs', range(999))):
-                near, body = dict(LAST_PROBE), bbody
-        if not matched:
-            fixed = [('free-rev', reverse_simple_stores(body)), ('elem', element_pointers(body)),
-                     ('elem-swap', element_pointers(body, True))]
-            matched = any(v and attempt(k, v, decls) for k, v in fixed)
-        if not matched and near and len(near['diffs']) <= args.max_near:
-            matched = any(attempt(k, v, dd) for k, v, dd in guided_variants(body, decls, near))
+        matched = attempt(*found)
         if matched:
             print(f'MATCH 0x{addr:08X} ({sz} B) [{matches[-1][6]}] {matches[-1][2]}', flush=True)
     print(f'Tested {len(ok_cands)}: {len(matches)} matched ({sum(m[1] for m in matches)} B)')
@@ -841,24 +1048,41 @@ def word_kind(ours, theirs, relocated):
     return f'{na} registers'
 
 
+def near_kind(cand, max_diffs, game, addresses):
+    """(kinds of difference, address, size, words that differ) of a draft within `max_diffs` words, else None."""
+    addr, sz, sdef, body, decls, _ds = cand
+    ctx = block_externs(addr)
+    names = set(re.findall(rf'\b({SYM_NAME})\b', ctx)) | header_names(ctx)
+    hdr = '\n'.join(d for d in decls if not set(re.findall(rf'\b({SYM_NAME})\b', d)) & names)
+    LAST_PROBE.clear()
+    ok, _ = probe_compile(f'{sdef}\n\n{hdr}\n\n{body}', addr, game, addresses)
+    p = LAST_PROBE
+    if ok or not p or not 0 < len(p['diffs']) <= max_diffs:
+        return None
+    kinds = sorted({word_kind(p['ours'][i], p['theirs'][i], i in p['notes']) for i in p['diffs']})
+    return '; '.join(kinds), addr, sz, len(p['diffs'])
+
+
+NEAR = {}  # what the worker processes of cmd_near() inherit
+
+
+def near_worker(k):
+    return near_kind(NEAR['cands'][k], NEAR['max_diffs'], NEAR['game'], NEAR['addresses'])
+
+
 def cmd_near(args):
-    """Group the drafts that do not match but differ in few words by the kinds of their differences."""
+    """Group the drafts that do not match but differ in few words by the kinds of their differences. The probes run in
+    parallel processes, each with its own files."""
+    import multiprocessing
     from collections import defaultdict
     verify.enter_sandbox()
-    cands = [c for c in load_candidates(args, conv=dtc.Converter()) if c[2] is not None]
-    game, addresses = verify.GameImage(SLUS), verify.load_symbols()
+    NEAR.update(cands=[c for c in load_candidates(args, conv=dtc.Converter()) if c[2] is not None],
+                max_diffs=args.max_diffs, game=verify.GameImage(SLUS), addresses=verify.load_symbols())
     groups = defaultdict(list)
-    for addr, sz, sdef, body, decls, _ds in cands:
-        ctx = block_externs(addr)
-        names = set(re.findall(rf'\b({SYM_NAME})\b', ctx)) | header_names(ctx)
-        hdr = '\n'.join(d for d in decls if not set(re.findall(rf'\b({SYM_NAME})\b', d)) & names)
-        LAST_PROBE.clear()
-        ok, _ = probe_compile(f'{sdef}\n\n{hdr}\n\n{body}', addr, game, addresses)
-        p = LAST_PROBE
-        if ok or not p or not 0 < len(p['diffs']) <= args.max_diffs:
-            continue
-        kinds = sorted({word_kind(p['ours'][i], p['theirs'][i], i in p['notes']) for i in p['diffs']})
-        groups['; '.join(kinds)].append((addr, sz, len(p['diffs'])))
+    with multiprocessing.get_context('fork').Pool(verify.default_jobs()) as pool:
+        for r in pool.imap(near_worker, range(len(NEAR['cands'])), chunksize=4):
+            if r:
+                groups[r[0]].append(r[1:])
     for kinds, items in sorted(groups.items(), key=lambda g: -len(g[1]))[:args.top]:
         print(f'{len(items):4d}  {kinds}   ' + ' '.join(f'{a:08X}' for a, _s, _n in items[:args.examples]))
     print(f'{sum(map(len, groups.values()))} drafts within {args.max_diffs} words, {len(groups)} groups')

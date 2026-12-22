@@ -449,7 +449,7 @@ def cmd_plan(args):
 
 def block_end(start):
     end = (start & ~0x3FFF) + 0x4000
-    bounds = {b for r in verify.LIBRARY_RANGES for b in r} | {verify.LINKONCE_START}
+    bounds = {b for r in verify.LIBRARY_RANGES + verify.SDK_RANGES for b in r} | {verify.LINKONCE_START}
     return min([end] + [b for b in bounds if start < b < end]) - 1
 
 

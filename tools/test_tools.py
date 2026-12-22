@@ -66,6 +66,7 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual(verify.block_start(0x00105000), 0x00104000)
         self.assertEqual(verify.block_start(0x00570100), 0x00570000)  # game code before the libraries
         self.assertEqual(verify.block_start(0x005701D0), 0x005701C8)  # the libraries' first block
+        self.assertEqual(verify.block_start(0x0058F300), 0x0058F2C8)  # Fesl after Sony's first stretch
         self.assertEqual(verify.block_start(0x005E13D0), 0x005E13C8)  # .obInstGfx, after .init/.fini
         self.assertEqual(verify.block_start(0x005F8100), 0x005F8050)  # the linkonce segment
         self.assertEqual(verify.block_start(0x005FAC60), 0x005FAC50)  # Fesl's linkonce functions
@@ -427,6 +428,33 @@ class TestGuidedVariants(unittest.TestCase):
     def test_float_zero_changes_the_prototype(self):
         out = list(synth_struct_batch.float_zeros('    func_00200000(p, 0);', ['void func_00200000(void *, s32);']))
         self.assertEqual(out, [('    func_00200000(p, 0.0f);', ['void func_00200000(void *, f32);'])])
+
+    def test_explicit_return_only_in_void_functions(self):
+        out = list(synth_struct_batch.explicit_returns('void func_1(void)\n{\n    func_2();\n}'))
+        self.assertEqual(out[0], 'void func_1(void)\n{\n    func_2();\n    return;\n}')
+        self.assertEqual(list(synth_struct_batch.explicit_returns('s32 func_1(void)\n{\n    return 1;\n}')), [])
+
+    def test_counted_loop(self):
+        body = '{\n    s32 i;\n\n    i = 3;\n    do\n    {\n        func_2();\n        i -= 1;\n    } while (i >= 0);\n}'
+        out = list(synth_struct_batch.counted_loops(body))
+        self.assertIn('for (i = 0; i < 0x4; i++)', out[0])
+        self.assertNotIn('i -= 1', out[0])
+
+    def test_a_changed_source_is_not_read_again(self):
+        body = '{\n    s32 v;\n\n    v = data_00000001 - 1;\n    data_00000001 = v;\n    func_2(v);\n}'
+        out = list(synth_struct_batch.inlined_locals(body))
+        self.assertEqual(len(out), 1)
+        self.assertIn('data_00000001 = data_00000001 - 1;\n    func_2(data_00000001);', out[0])
+
+
+class TestCompilerRanges(unittest.TestCase):
+    def test_sdk_and_fesl(self):
+        self.assertEqual(verify.pick_compiler(addr=0x005B8D80), verify.SDK_COMPILER)
+        self.assertEqual(verify.pick_compiler(addr=0x00594F48), verify.COMPILER)
+
+    def test_low_half_adds_its_offset(self):
+        lw = 0x8C420000  # lw $v0, 0($v0)
+        self.assertEqual(verify.resolve(lw | 0xFFFC, verify.R_MIPS_LO16, 0x00707178), lw | 0x7174)
 
 
 class TestSpareCopies(unittest.TestCase):
