@@ -239,3 +239,24 @@ u32 func_00112EA8(u32 arg0)
 {
     return (data_006182DC & (1 << arg0)) != 0;
 }
+
+s32 func_00111928(void *, f32);
+
+/* Synthesized from m2c (0x001119B0) */
+typedef struct UnkObj1119B0
+{
+    char pad00[0x28];
+    u8 mField28; /* 0x28 */
+    char pad29[0x3];
+    f32 mField2C; /* 0x2C */
+} UnkObj1119B0;
+
+s32 func_001119B0(UnkObj1119B0 *arg0)
+{
+    if (arg0->mField28 != 0)
+    {
+        return func_00111928(((u8 *)arg0) + 0x1C, arg0->mField2C);
+    }
+    return 1;
+}
+

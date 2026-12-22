@@ -14,16 +14,16 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    `tools/py tools/test_tools.py`. The sweep results stay in `$TSFP_SWEEP` (`results.tsv`, `drafts/`,
    `draft_to_c.json` of the last batch); `m2c_sweep.py report --region all` shows what is left once
    `build/matched.txt` is current (a full `verify.py` writes it).
-2. Next step: the two tools are ported and checked (2026-12-22). `struct_fields.py` reads `include/game/` and skips block
-   comments. `synth_struct_batch.py emit --apply` now applies its matches: 4 functions (0x00514928, 0x005154E8,
-   0x005143C0, 0x00512C08; 472 B), `check_all.py` 3,719 match, SHA identical. Changes:
-   a global the draft reads through (`M2C_FIELD(*data_X, ...)`) is read as `(*(void **)data_X)`; the probe compiles
-   with the target block's own `extern` lines, so a declaration conflict is a mismatch found before `--apply`.
-   Left (183 candidates, 0 matched by the rules): 96 still have `M2C_` forms the converter does not fold: a field of a
-   field (`M2C_FIELD(arg0->mField7C, s32 *, 0x74)`, 10 of them), `*arg0` and `*temp_v0`, and arithmetic indexes
-   (`M2C_FIELD((arg1 * 4), ...)`); 87 compile but do not match (for example 0x001119B0, one word). Not applied:
-   func_00512260 (0x00512260), because Block_00510000.c declares `data_006EC848` as `s32`, the draft as `void **`.
-   Decide the type of that global with the owner, then apply it.
+2. Next step: the two tools are ported and checked. `synth_struct_batch.py emit --apply` has applied 4 functions
+   (0x00514928, 0x005154E8, 0x005143C0, 0x00512C08, commit `8e49674`) and 23 more (2026-12-22, uncommitted). `check_all.py`
+   3,742 match, SHA identical. The fixes that unlocked them: (a) m2c's `arg0 + K` on a struct pointer is byte
+   arithmetic, so the sum is cast to `u8 *` (before, C scaled it by the struct size: 1 word wrong in 0x001119B0 and
+   others); (b) the probe sees the block's own `extern` lines and the prototypes of the matches already accepted
+   into that block, so a conflict is a mismatch before `--apply`; (c) a call with no arguments to a function the
+   block defines with parameters is rejected. Left: 159 candidates. About 96 still have `M2C_` forms the converter
+   does not fold (a field of a field, `*arg0`, `*temp_v0`, arithmetic indexes); 40 compile but are `unchecked` (a
+   relocation to a symbol the probe cannot resolve); 12 differ in code. `func_00512260` is not applied: Block_00510000.c
+   declares `data_006EC848` as `s32`, the draft as `void **`. Decide the type with the owner.
 3. Each converter run is one commit (the owner's choice); tools go in a commit of their own before it.
 4. The research of 2026-12-21 on external sources led to four decisions ("Decided") and leads (step 5 of "Next,
    in order"). The game's blocks are C since that day (`docs/MATCHING.md`, "From m2c's drafts to C"). Agents must not fetch tcrf.net (it bans AI clients).
