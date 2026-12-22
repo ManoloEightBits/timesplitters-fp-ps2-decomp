@@ -731,3 +731,36 @@ s32 func_00591AA8(UnkObj591AA8 *arg0)
     return arg0->mField2C;
 }
 
+void func_005FB270(void *);
+s8 func_00598878(s32, const char *, s32);
+
+/* Synthesized from m2c (0x00591020) */
+typedef struct UnkObj591020
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s8 mField08; /* 0x08 */
+} UnkObj591020;
+
+void func_00591020(UnkObj591020 *arg0, s32 arg1)
+{
+    arg0->mField00 = arg1;
+    arg0->mField08 = func_00598878(arg1, "nextChunkFlag", 0);
+    func_005FB270(arg0);
+}
+
+/* Synthesized from m2c (0x00591060) */
+typedef struct UnkObj591060
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s8 mField08; /* 0x08 */
+} UnkObj591060;
+
+void func_00591060(UnkObj591060 *arg0, s32 arg1)
+{
+    arg0->mField00 = arg1;
+    arg0->mField08 = func_00598878(arg1, "nextChunkFlag", 0);
+    func_005FB270(arg0);
+}
+

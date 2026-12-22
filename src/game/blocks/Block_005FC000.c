@@ -1161,3 +1161,133 @@ void func_005FEB48(UnkObj5FEB48 *arg0)
     func_005FAE88(((u8 *)arg0) + 0x14);
 }
 
+extern s32 data_0076E980;
+extern s32 data_0076E988;
+void func_005D9DB8(void *, const char *);
+extern s32 data_0076EA28;
+extern s32 data_0076EA30;
+extern s32 data_0076EA38;
+extern s32 data_0076EA40;
+extern s32 data_0076EA58;
+
+/* Synthesized from m2c (0x005FC348) */
+typedef struct UnkObj5FC348
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x84];
+    s64 mField88; /* 0x88 */
+    char pad90[0x80];
+    s8 mField110; /* 0x110 */
+    char pad111[0x7F];
+    s8 mField190; /* 0x190 */
+} UnkObj5FC348;
+
+void func_005FC348(UnkObj5FC348 *arg0, s32 arg1)
+{
+    void *temp_s0;
+
+    arg0->mField00 = arg1;
+    temp_s0 = ((u8 *)arg0) + 0x90;
+    func_00598988(arg1, &data_0076E960, ((u8 *)arg0) + 4, 0x80);
+    arg0->mField88 = func_00598808(arg0->mField00, &data_0076E9F0, 0);
+    if (func_00598988(arg0->mField00, &data_0076E980, temp_s0, 0x80) == 0)
+    {
+        func_005D9DB8(temp_s0, "messaging.ea.com");
+    }
+    if (func_00598988(arg0->mField00, &data_0076E988, ((u8 *)arg0) + 0x110, 0x80) == 0)
+    {
+        arg0->mField110 = 0;
+    }
+    if (func_00598988(arg0->mField00, &data_0076E9F8, ((u8 *)arg0) + 0x190, 0x100) == 0)
+    {
+        arg0->mField190 = 0;
+    }
+    if (func_00598988(arg0->mField00, &data_0076E9B8, ((u8 *)arg0) + 0x290, 8) == 0)
+    {
+        arg0->mField190 = 0;
+    }
+}
+
+/* Synthesized from m2c (0x005FC6E8) */
+typedef struct UnkObj5FC6E8
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x108];
+    s8 mField10C; /* 0x10C */
+    char pad10D[0x7F];
+    s32 mField18C; /* 0x18C */
+    char pad190[0x120];
+    s32 mField2B0; /* 0x2B0 */
+} UnkObj5FC6E8;
+
+void func_005FC6E8(UnkObj5FC6E8 *arg0, s32 arg1)
+{
+    void *temp_s0;
+
+    arg0->mField00 = arg1;
+    temp_s0 = ((u8 *)arg0) + 0x8C;
+    func_00598988(arg1, &data_0076EA10, ((u8 *)arg0) + 4, 8);
+    func_00598988(arg0->mField00, &data_0076E960, ((u8 *)arg0) + 0xC, 0x80);
+    if (func_00598988(arg0->mField00, &data_0076E980, temp_s0, 0x80) == 0)
+    {
+        func_005D9DB8(temp_s0, "messaging.ea.com");
+    }
+    if (func_00598988(arg0->mField00, &data_0076E988, ((u8 *)arg0) + 0x10C, 0x80) == 0)
+    {
+        arg0->mField10C = 0;
+    }
+    arg0->mField18C = func_00598768(arg0->mField00, &data_0076EA28, 1);
+    func_00598988(arg0->mField00, &data_0076EA30, ((u8 *)arg0) + 0x190, 0x20);
+    func_00598988(arg0->mField00, &data_0076EA38, ((u8 *)arg0) + 0x1B0, 0x100);
+    arg0->mField2B0 = func_00598768(arg0->mField00, &data_0076EA40, 1);
+}
+
+/* Synthesized from m2c (0x005FC7F8) */
+typedef struct UnkObj5FC7F8
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x108];
+    s8 mField10C; /* 0x10C */
+    char pad10D[0x7F];
+    s32 mField18C; /* 0x18C */
+    char pad190[0x120];
+    s32 mField2B0; /* 0x2B0 */
+} UnkObj5FC7F8;
+
+void func_005FC7F8(UnkObj5FC7F8 *arg0, s32 arg1)
+{
+    void *temp_s0;
+
+    arg0->mField00 = arg1;
+    temp_s0 = ((u8 *)arg0) + 0x8C;
+    func_00598988(arg1, &data_0076EA10, ((u8 *)arg0) + 4, 8);
+    func_00598988(arg0->mField00, &data_0076E960, ((u8 *)arg0) + 0xC, 0x80);
+    if (func_00598988(arg0->mField00, &data_0076E980, temp_s0, 0x80) == 0)
+    {
+        func_005D9DB8(temp_s0, "messaging.ea.com");
+    }
+    if (func_00598988(arg0->mField00, &data_0076E988, ((u8 *)arg0) + 0x10C, 0x80) == 0)
+    {
+        arg0->mField10C = 0;
+    }
+    arg0->mField18C = func_00598768(arg0->mField00, &data_0076EA28, 1);
+    func_00598988(arg0->mField00, &data_0076EA30, ((u8 *)arg0) + 0x190, 0x20);
+    func_00598988(arg0->mField00, &data_0076EA38, ((u8 *)arg0) + 0x1B0, 0x100);
+    arg0->mField2B0 = func_00598768(arg0->mField00, &data_0076EA40, 1);
+}
+
+/* Synthesized from m2c (0x005FCAA8) */
+typedef struct UnkObj5FCAA8
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x80];
+    s32 mField84; /* 0x84 */
+} UnkObj5FCAA8;
+
+void func_005FCAA8(UnkObj5FCAA8 *arg0, s32 arg1)
+{
+    arg0->mField00 = arg1;
+    func_00598988(arg1, &data_0076EA10, ((u8 *)arg0) + 4, 8);
+    arg0->mField84 = func_00598768(arg0->mField00, &data_0076EA58, 0);
+}
+

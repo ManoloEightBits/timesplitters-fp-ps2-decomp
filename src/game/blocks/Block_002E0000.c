@@ -142,3 +142,29 @@ s32 func_002E2878(UnkObj2E2878 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
     func_002E30B8(0x3FFF);
     return 1;
 }
+
+extern char data_006736E8;
+void func_00575010(const char *, const char *, u32);
+void func_0058E340(s32, s32, s32);
+
+/* Synthesized from m2c (0x002E27D0) */
+typedef struct UnkObj2E27D0_temp_t3
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj2E27D0_temp_t3;
+
+void func_002E27D0(u32 arg0)
+{
+    void *temp_t3;
+
+    if (arg0 < 5U)
+    {
+        temp_t3 = (arg0 * 0xC) + &data_006736E8;
+        func_0058E340(((UnkObj2E27D0_temp_t3 *)temp_t3)->mField00, ((UnkObj2E27D0_temp_t3 *)temp_t3)->mField04, ((UnkObj2E27D0_temp_t3 *)temp_t3)->mField08);
+        return;
+    }
+    func_00575010("%s unsupported language %d\n", "ezNetCtlSetLanguage", arg0);
+}
+
