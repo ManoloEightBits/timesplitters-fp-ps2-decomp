@@ -49,3 +49,15 @@ void func_00512240(UnkObj512240 *arg0, s32 arg1)
     arg0->mField14 = arg1;
 }
 
+/* Synthesized from m2c (0x00512C08) */
+typedef struct UnkObj512C08_data_006EC848
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj512C08_data_006EC848;
+
+s32 func_00512C08(void)
+{
+    return ((UnkObj512C08_data_006EC848 *)(*(void **)data_006EC848))->mField10;
+}
+
