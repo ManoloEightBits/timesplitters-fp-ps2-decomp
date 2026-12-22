@@ -276,6 +276,14 @@ five by itself, the rest is for `draft_lab.py try`.
 - **Nested `if` on one variable with `==` and `<`** is a `switch`: GCC writes few cases as a tree of comparisons, and m2c shows the
   tree, with `goto block_N` where cases end alike. `branch_forms.py` runs the tree for every value and writes the `switch`. A
   comparison like `x < 2` with nothing special below it means the source has a case there that does the same as the default.
+- **A dropped result changes the caller (2026-12-22).** A function that returns a value nobody uses is not the same as a `void` one:
+  the call writes `$v0`, and the arguments around it are loaded in another order. The sign is `add(text(1), 2, 3)` with
+  `$a0 = $v0` in the delay slot, after the other arguments, where ours loads it first. m2c declares `void` whenever the result is
+  dropped; the converter's `result` rule gives `s32` to the callees that need it and leaves the others `void`. Which type they
+  return is not known from this. It was found by compiling tiny functions that differ in one thing and by counting, over the
+  whole game, which calls go with each order; both are quicker than trying forms on a real function.
+- **Writes that never mix with the ones after them** point to types that alias: the compiler keeps the order of two stores only
+  when their types may name the same memory (`func_002D0960`, still open).
 - **Two result variables, one of them only a copy** (`var_v0 = 0;` in one branch, `var_v0 = var_s1;` in the other) are one variable
   in the source, returned at the end (`one_result`). Writing the copy as `var_v0 = var_s1` does not help: the compiler knows
   the value and loads the constant.

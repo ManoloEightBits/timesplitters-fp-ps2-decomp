@@ -763,6 +763,19 @@ class TestBranchForms(unittest.TestCase):
         self.assertEqual(branch_forms.literals('x = *&data_00700000;', lambda a: None), 'x = *&data_00700000;')
 
 
+class TestDroppedResults(unittest.TestCase):
+    BODY = 'void func_00100000(void)\n{\n    func_00100010(1);\n    data_00200000 = func_00100020();\n    func_00100030();\n}'
+
+    def test_only_void_calls_written_as_statements(self):
+        found = synth_struct_batch.dropped_results(self.BODY, ['void func_00100010(s32);', 's32 func_00100020();'], 's32 func_00100030();')
+        self.assertEqual(found, {'func_00100010': 'func_00100010(s32)'})
+
+    def test_with_returns_replaces_the_declaration(self):
+        out = synth_struct_batch.with_returns(['void func_00100010(s32);', 'extern s32 data_00200000;'],
+                                              {'func_00100010': 'func_00100010(s32)'}, {'func_00100010'})
+        self.assertEqual(out, ['extern s32 data_00200000;', 's32 func_00100010(s32);'])
+
+
 class TestJoinedAddresses(unittest.TestCase):
     def test_high_half_and_address_are_one_global(self):
         text = ('void f(s32 a)\n{\n    s32 *p;\n\n    if (a)\n    {\n        p = (s32 *)0x670000;\n    }\n    else\n    {\n'

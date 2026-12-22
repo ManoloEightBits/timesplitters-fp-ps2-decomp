@@ -1653,6 +1653,23 @@ def closest_of(k, forms, name):
     return None
 
 
+def dropped_results(body, decls, ctx):
+    """{function: `name(parameters)`} of the calls written as statements to functions declared void: one that returns a
+    value, which the caller drops, changes the order in which the compiler loads the arguments."""
+    text = '\n'.join(decls) + '\n' + ctx
+    out = {}
+    for f in sorted(set(re.findall(r'(?m)^ +(func_[0-9A-F]{8})\(.*\);$', body))):
+        m = re.search(rf'(?m)^(?:extern )?void ({f}\([^;{{]*\));', text)
+        if m:
+            out[f] = m[1]
+    return out
+
+
+def with_returns(decls, protos, chosen):
+    """The declarations with s32 as the result of the chosen functions."""
+    return [d for d in decls if not any(re.search(rf'\b{f}\(', d) for f in chosen)] + [f's32 {protos[f]};' for f in sorted(chosen)]
+
+
 def search_from(k, body):
     """The search from one body. A rewrite that leaves fewer words different is the start of the next round, up to three."""
     addr, _sz, sdef, _body, decls, _ds = SEARCH['cands'][k]
@@ -1664,6 +1681,7 @@ def search_from(k, body):
     def probe(vbody, vdecls):
         """None if it matches, else the probe's result ({} when it does not compile)."""
         hdr = '\n'.join(d for d in vdecls if not set(re.findall(rf'\b({SYM_NAME})\b', d)) & names)
+        RESULTS[:] = vdecls
         LAST_PROBE.clear()
         ok, _ = probe_compile(f'{sdef}\n\n{hdr}\n\n{vbody}', addr, SEARCH['game'], SEARCH['addresses'])
         return None if ok else dict(LAST_PROBE)
@@ -1687,6 +1705,25 @@ def search_from(k, body):
             return 'known', v, dd
         if r and len(r['diffs']) <= words:
             best, body, decls, words = r, v, dd, len(r['diffs'])
+    protos = dropped_results(body, decls, ctx) if best else {}
+    if protos and len(protos) <= 24:
+        # All of them, then one at a time from both ends; the ones that make no difference stay void.
+        chosen, base, now = set(), decls, best
+        r = probe(body, with_returns(base, protos, set(protos)))
+        if r is None or (r and len(r['diffs']) < words):
+            chosen, now = set(protos), r
+        for f in protos:
+            if now is not None and not chosen and len(now['diffs']) > SEARCH['max_near']:
+                break
+            r = probe(body, with_returns(base, protos, chosen ^ {f}))
+            size = lambda x: 0 if x is None else len(x['diffs']) if x else 999
+            if size(r) < size(now) or (f in chosen and size(r) == size(now)):
+                chosen, now = chosen ^ {f}, r
+        if chosen:
+            decls = with_returns(base, protos, chosen)
+            if now is None:
+                return 'result', body, decls
+            best, words = now, len(now['diffs'])
     for kind, make in (('width', lambda b: [typed_loads(b)]), ('u8', lambda b: [byte_pointers(b)]), ('step', lambda b: [element_steps(b)]),
                        ('buffer', lambda b: [buffer_size(b, best)] if best else []),
                        ('shared', lambda b: [shared_addresses(b)]), ('flag', lambda b: [flag_updates(b)]),
