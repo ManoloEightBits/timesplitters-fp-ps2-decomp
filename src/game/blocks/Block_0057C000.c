@@ -295,3 +295,41 @@ s32 func_0057DD98(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     }
     return temp_s0;
 }
+
+extern void * data_00701F50;
+
+/* Synthesized from m2c (0x0057D258) */
+typedef struct UnkObj57D258
+{
+    void *mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+} UnkObj57D258;
+typedef struct UnkObj57D258_temp_v1
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj57D258_temp_v1;
+
+void *func_0057D258(UnkObj57D258 *arg0)
+{
+    void **temp_v0;
+    void *temp_v1;
+
+    temp_v0 = arg0->mField04;
+    temp_v1 = arg0->mField00;
+    if (temp_v0 != ((void *)0))
+    {
+        *temp_v0 = temp_v1;
+    }
+    else
+    {
+        data_00701F50 = temp_v1;
+    }
+    if (temp_v1 != ((void *)0))
+    {
+        ((UnkObj57D258_temp_v1 *)temp_v1)->mField04 = (void **) arg0->mField04;
+    }
+    arg0->mField04 = ((void *)0);
+    return temp_v1;
+}
+

@@ -38,3 +38,36 @@ void func_005DFF48()
 {
     func_005DFF10(data_00707460);
 }
+
+void func_005DC178(void *, void *, s32, s32);
+void func_005D5B20(void *);
+
+/* Synthesized from m2c (0x005DC100) */
+typedef struct UnkObj5DC100
+{
+    char pad00[0x54];
+    void *mField54; /* 0x54 */
+} UnkObj5DC100;
+typedef struct UnkObj5DC100_var_a0
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj5DC100_var_a0;
+
+void func_005DC100(UnkObj5DC100 *arg0, s32 arg1, s32 arg2)
+{
+    void *var_a0;
+
+    var_a0 = arg0->mField54;
+    if (var_a0 == ((void *)0))
+    {
+        arg0->mField54 = (void *) data_00707460;
+        var_a0 = data_00707460;
+    }
+    if (((UnkObj5DC100_var_a0 *)var_a0)->mField38 == 0)
+    {
+        func_005D5B20(var_a0);
+    }
+    func_005DC178(arg0->mField54, arg0, arg1, arg2);
+}
+

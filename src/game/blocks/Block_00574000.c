@@ -128,3 +128,30 @@ s32 func_00577448()
     func_005D7F08(&data_00853A68, 0, 4);
     return 0;
 }
+
+/* Synthesized from m2c (0x00576470) */
+typedef struct UnkObj576470
+{
+    void *mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj576470;
+typedef struct UnkObj576470_temp_a1
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    char pad14[0x4];
+    s32 mField18; /* 0x18 */
+} UnkObj576470_temp_a1;
+
+s32 func_00576470(UnkObj576470 *arg0)
+{
+    void *temp_a1;
+
+    temp_a1 = arg0->mField00;
+    if ((temp_a1 == ((void *)0)) || (arg0->mField04 != ((UnkObj576470_temp_a1 *)temp_a1)->mField18) || !(((UnkObj576470_temp_a1 *)temp_a1)->mField10 & 1))
+    {
+        return 0;
+    }
+    return 1;
+}
+
