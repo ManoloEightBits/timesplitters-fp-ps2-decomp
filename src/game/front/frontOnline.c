@@ -1,18 +1,15 @@
 #include "common/types.h"
 
-// Functions of 0x00534000..0x00537FFF whose class and translation unit are not known yet.
-// Names are address based; move each function to its file once its TU is identified.
+/* Translation unit identified by assertion/source path at 0x00534280: "front/data/frontOnline.c". */
 
-/* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
-   are literals, variables are data_<addr> in config/symbols.txt. */
+void func_00470FC8(void);
+void func_00534240(void);
+void func_005361B0(void);
+void func_0055BE48(s32, s32);
+void func_0056A8E0(void *);
+void func_0056AB90(void);
+void func_0056B3A8(s32);
 
-void func_00470FC8();         // 0x00470FC8
-void func_00534240();         // 0x00534240
-void func_005361B0();         // 0x005361B0
-void func_0055BE48(s32, s32); // 0x0055BE48
-void func_0056A8E0(void *);   // 0x0056A8E0
-void func_0056AB90();         // 0x0056AB90
-void func_0056B3A8(s32);      // 0x0056B3A8
 extern s32 data_00628F80;
 extern s32 data_0066EBA8;
 extern s32 data_006F011C;
@@ -68,4 +65,3 @@ void func_00534840(UnkObj534840 *arg0)
 {
     arg0->mField40 = (s32) (arg0->mField40 | 0x40000000);
 }
-

@@ -35,6 +35,13 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    name) and the STABS struct definitions. Then cross the four shared modules with our code by the strings each
    function uses, its callers and callees and its constants (TS2 was built by GCC 2.x, so the code differs), and
    name a function only with that evidence and the citation of `docs/STANDARDS.md`.
+7. **Done 2026-12-21:** the TU `src/game/front/frontOnline.c` is extracted from `Block_00534000.c` (6 functions,
+   `func_00534120` to `func_005348D0`, 412 B, all matching; the block file is gone). `gameConvertRankToString`
+   (0x0013DF60, 460 B) is in `src/game/blocks/Block_0013C000.c` under `#ifdef NON_MATCHING`: the rank table is
+   `D_00628BE8` (a direct `char*[][5]`), 107 vs 112 instructions, left: `$s0`-`$s3` allocation and `jal` vs `j` to
+   `func_005D9A18`. `func_003889E8` (0x003889E8, 968 B) is still open: a draft with `include/game/prop.h` and
+   `include/game/chrdata.h` gives the same stack frame and 238 vs 242 instructions; `arg0->unk00` and `a0->unk04` are
+   `u16`. Not yet in the repo.
 
 ## Snapshot (2026-12-21)
 
