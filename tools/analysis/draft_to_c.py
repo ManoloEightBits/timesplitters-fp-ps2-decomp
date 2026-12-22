@@ -269,7 +269,7 @@ class Converter:
         out = {'name': fname, 'ret': ret, 'ptypes': ptypes, 'decls': {}, 'externs': {}, 'datasyms': {},
                'warnings': warnings}
         for typ, g in externs:
-            gm = re.match(r'^D_([0-9A-F]{8})$', g)
+            gm = re.match(r'^(?:D|data)_([0-9A-F]{8})$', g)
             ga = int(gm.group(1), 16) if gm else self.n2a.get(g)
             if ga is None:
                 return None, 'global %s' % g

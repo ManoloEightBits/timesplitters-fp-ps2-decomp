@@ -132,6 +132,9 @@ def _try_layout(body, known):
             max_align = al
         if not fname.startswith(('pad', 'field_')):
             fields[off] = (typ + (' *' if ptr else ''), fname)
+            if d1 and not d2 and typ in BASE_SIZES and count <= 16:  # each element of a short array
+                for k in range(count):
+                    fields[off + k * sz] = (typ + (' *' if ptr else ''), f'{fname}[{k}]')
             if typ in known and not ptr and count == 1:
                 for sub_off, (sub_t, sub_n) in known[typ]['fields'].items():
                     fields[off + sub_off] = (sub_t, f'{fname}.{sub_n}')

@@ -23,6 +23,8 @@ import rabbitizer
 import inspect_tu as itu  # noqa: E402
 import m2c_sweep  # noqa: E402
 import draft_to_c as dtc  # noqa: E402
+import struct_fields  # noqa: E402
+import use_types  # noqa: E402
 
 DRAFTS = m2c_sweep.OUT / 'drafts'
 BLOCKS = REPO / 'src' / 'game' / 'blocks'
@@ -60,7 +62,7 @@ def _strip_draft_header(draft_text, addr, conv):
     decls = []
     datasyms = {}
     for typ, g in externs:
-        gm = re.match(r'^D_([0-9A-F]{8})$', g)
+        gm = re.match(r'^(?:D|data)_([0-9A-F]{8})$', g)
         ga = int(gm.group(1), 16) if gm else conv.n2a.get(g)
         if ga is None:
             return None, None, None, f'global {g}'
@@ -374,6 +376,25 @@ def _in_ranges(addr, ranges):
     return any(lo <= addr < hi for lo, hi in ranges)
 
 
+def with_header_types(sdef, body, decls):
+    """A converted draft written with the globals of include/game/ that have a type (use_types.py): their headers
+    come first in the declarations, as #include lines."""
+    globs, structs = _header_types()
+    if not any(re.search(rf'\b{g}\b', body) for g in globs):
+        return sdef, body, decls
+    text = use_types.convert('#include "common/types.h"\n' + '\n'.join(decls) + '\n/*S*/\n' + sdef + '\n\n/*B*/\n' + body,
+                             structs, globs)
+    head, rest = text.split('/*S*/\n')
+    sdef, body = rest.split('/*B*/\n')
+    return sdef.rstrip('\n'), body, [d for d in head.split('\n')[1:] if d.strip()]
+
+
+@functools.lru_cache(maxsize=1)
+def _header_types():
+    structs, _ = struct_fields.parse_all_structs()
+    return {g: v for g, v in use_types.typed_globals().items() if v[0] in structs}, structs
+
+
 def load_candidates(args, conv=None):
     sym_to_addr = verify.load_symbols()
     addr_to_sym = {a: s for s, a in sym_to_addr.items()}
@@ -409,6 +430,7 @@ def load_candidates(args, conv=None):
             continue
         sdef, body, decls, datasyms = infer_arg0_struct(addr, dp.read_text(), conv=conv)
         if sdef is not None:
+            sdef, body, decls = with_header_types(sdef, body, decls)
             # A callee the block already declares keeps that declaration: another return type would be an error.
             ctx = block_externs(addr)
             declared = set(re.findall(r'(?m)^(?!extern )\w[\w *]*\b(func_[0-9A-F]{8})\([^;{}]*\)\s*;', ctx))
@@ -510,6 +532,11 @@ def append_functions(cur, items):
     extra_decls = []
     for _a, _s, _c, decls in items:
         for d in decls:
+            if d.startswith('#include'):  # a game header goes with the others at the top
+                if d not in cur:
+                    cur = cur.replace('#include "common/types.h"\n', '#include "common/types.h"\n' + d + '\n', 1)
+                    declared_names |= header_names(d)
+                continue
             m_sym = re.search(rf'\b({SYM_NAME})\b', d)
             sname = m_sym.group(1) if m_sym else None
             if sname and sname in declared_names:

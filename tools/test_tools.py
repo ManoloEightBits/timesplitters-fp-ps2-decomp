@@ -33,6 +33,7 @@ import lang_diff  # noqa: E402
 import pnach  # noqa: E402
 import struct_fields  # noqa: E402
 import synth_struct_batch  # noqa: E402
+import use_types  # noqa: E402
 import ts2_symbols  # noqa: E402
 import body_variants  # noqa: E402
 import store_perms  # noqa: E402
@@ -496,6 +497,26 @@ class TestAppendedElements(unittest.TestCase):
         self.assertEqual(next(synth_struct_batch.appended_elements(body)),
                          'void f(s32 arg0, s32 arg1)\n{\n    void *temp_t3;\n\n    if (n < 4)\n    {\n        temp_t3 = (n * 8) + &t;\n'
                          '        ((T *)temp_t3)->mField00 = arg1;\n        ((T *)temp_t3)->mField04 = arg0;\n        n += 1;\n    }\n}')
+
+
+class TestUseTypes(unittest.TestCase):
+    STRUCTS = {'view': {'size': 8, 'fields': {0: ('s32', 'num'), 4: ('f32', 'pos[0]')}}}
+
+    def convert(self, text):
+        return use_types.convert('#include "common/types.h"\n' + text, self.STRUCTS, {'cur': ('view', 'v.h')})
+
+    def test_field_and_unused_type(self):
+        out = self.convert('extern void * cur;\ntypedef struct UnkObj1\n{\n    char pad00[0x4];\n    f32 mField04; /* 0x04 */\n} UnkObj1;\n'
+                           'f32 f(void)\n{\n    return ((UnkObj1 *)cur)->mField04;\n}\n')
+        self.assertEqual(out, '#include "common/types.h"\n#include "game/v.h"\nf32 f(void)\n{\n    return cur->pos[0];\n}\n')
+
+    def test_another_kind_of_field_keeps_its_type(self):
+        text = 'typedef struct UnkObj1\n{\n    s32 mField04; /* 0x04 */\n} UnkObj1;\nx = ((UnkObj1 *)cur)->mField00;\n'
+        self.assertIn('((UnkObj1 *)cur)->mField00', self.convert(text))
+
+    def test_arithmetic_stays_in_bytes(self):
+        self.assertIn('x = i * 4 + (u8 *)cur;', self.convert('extern void * cur;\nx = i * 4 + cur;\n'))
+        self.assertIn('x = (s32)cur + 4;', self.convert('extern s32 cur;\nx = cur + 4;\n'))
 
 
 class TestCompilerRanges(unittest.TestCase):
