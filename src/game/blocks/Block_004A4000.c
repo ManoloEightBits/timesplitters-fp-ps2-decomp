@@ -815,3 +815,24 @@ s32 func_004A4138(s32 arg0)
     }
     return var_v0;
 }
+
+void func_00159488(s32, s32, s32);
+void func_001594C8(s32, s32, s32);
+
+/* Synthesized from m2c (0x004A5D28) */
+void func_004A5D28(s32 arg0, s32 arg1)
+{
+
+    if (data_006C3E60->mField25C & 0x01000000)
+    {
+        func_00159488(arg1, 2, arg0);
+        func_00159488(arg1, 3, arg0);
+        func_00159488(arg1, 1, arg0);
+    }
+    else
+    {
+        func_001594C8(arg1, 0, func_00104B28((arg0 == 1) ? 0xA3C : 0xA43));
+        func_00159488(arg1, 2, arg0);
+        func_00159488(arg1, 3, arg0);
+    }
+}

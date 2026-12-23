@@ -431,3 +431,15 @@ s32 func_004F20C8(void)
 {
     return ((s32 (*)())((UnkObj4F20C8_data_006E3D18 *)data_006E3D18)->mField2C)();
 }
+
+/* Synthesized from m2c (0x004F0280) */
+typedef struct UnkObj4F0280_data_006E3D18
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4F0280_data_006E3D18;
+
+s32 func_004F0280(void)
+{
+    return ((s32 (*)())((UnkObj4F0280_data_006E3D18 *)data_006E3D18)->mField04)() != 0;
+}

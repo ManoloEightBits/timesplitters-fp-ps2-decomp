@@ -9,7 +9,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_0014A340(void);                                                    // 0x0014A340
-void func_005D9A18(s32, const char *, const char *, s32, const char *); // 0x005D9A18
+void func_005D9A18(); // 0x005D9A18
 extern s32 data_0063BF58;
 extern s32 data_0063BF5C;
 extern s32 data_0063CA10;
@@ -204,7 +204,7 @@ s32 func_00149998(void)
 extern s8 data_00628EE3;
 s32 func_00135380(void *, s32, s32);
 void func_0013F530();
-void func_0014A238(void *, s32, s8);
+void func_0014A238(s32 arg0, s32 arg1, s32 arg2);
 void func_0014A3F0();
 
 /* Synthesized from m2c (0x0014A5B8) */
@@ -560,4 +560,25 @@ void func_0014BF30(UnkObj14BF30 *arg0, s32 arg1, s32 arg2, s32 arg3)
     }
     func_0014BF90();
     return;
+}
+
+void func_005DA340(s32);
+
+/* Synthesized from m2c (0x0014A238) */
+typedef struct UnkObj14A238_temp_s0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    s32 mField14; /* 0x14 */
+} UnkObj14A238_temp_s0;
+
+void func_0014A238(s32 arg0, s32 arg1, s32 arg2)
+{
+    void *temp_s0;
+
+    temp_s0 = (arg2 * 0x24) + &data_006AF940;
+    func_005DA340(((UnkObj14A238_temp_s0 *)temp_s0)->mField04);
+    func_005DA340(((UnkObj14A238_temp_s0 *)temp_s0)->mField14);
+    func_005D9A18(arg0, "%s/%s.pak", ((UnkObj14A238_temp_s0 *)temp_s0)->mField04, ((UnkObj14A238_temp_s0 *)temp_s0)->mField14);
 }

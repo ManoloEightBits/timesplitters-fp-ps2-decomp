@@ -638,3 +638,13 @@ void *func_00139C90(s32 arg0)
 {
     return (arg0 * 0x64) + (u8 *)&data_007BA1A8;
 }
+
+/* Synthesized from m2c (0x0013B680) */
+void func_0013B680(s32 arg0, s32 arg1)
+{
+    s32 temp_a1;
+
+    temp_a1 = arg1 + 0xAD0;
+    func_005DA1B8(arg0, func_00104B28(temp_a1));
+    return;
+}

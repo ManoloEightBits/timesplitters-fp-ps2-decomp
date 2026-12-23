@@ -558,3 +558,35 @@ void func_0056F960(s32 arg0)
     temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
     (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF680, func_0056F8C8, 0, 0x2710);
 }
+
+s64 func_00598808(s32, const char *, s32);
+
+/* Synthesized from m2c (0x0056E3E0) */
+void func_0056E3E0(s32 arg0)
+{
+    if (func_00598700() != 0)
+    {
+        data_0084FAAC = -1;
+        data_0084FAB0 = func_00598710(arg0);
+    }
+    else
+    {
+        data_0084FAB8 = func_00598808(arg0, "blobId", 0);
+        data_0084FAAC = 2;
+    }
+}
+
+/* Synthesized from m2c (0x0056F670) */
+void func_0056F670(s32 arg0)
+{
+    if (func_00598700() != 0)
+    {
+        data_0084FB18 = -1;
+        data_0084FB1C = func_00598710(arg0);
+    }
+    else
+    {
+        data_0084FB10 = func_00598808(arg0, "blobId", 0);
+        data_0084FB18 = 2;
+    }
+}

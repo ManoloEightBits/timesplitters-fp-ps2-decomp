@@ -6,7 +6,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_005806E8(s32, s32); // 0x005806E8
+void func_005806E8(); // 0x005806E8
 extern s32 data_00814580;
 
 void func_00294A98()
@@ -146,7 +146,7 @@ void func_00294828(UnkObj294828 *arg0)
 }
 
 f32 func_00294B60(s32);
-void func_00294D28(s32, void *);
+void func_00294D28(s32 arg0, s32 arg1);
 void func_0029BB18(void *, f32 *, f32);
 void *func_003AED10(u8);
 
@@ -482,4 +482,33 @@ void func_00295490(UnkObj295490 *arg0)
     sp0.mField04 = temp_f1 - temp_f2;
     sp0.mField08 = temp_f0 - temp_f8;
     func_002952E8(&sp0);
+}
+
+void func_00276640(s32, s32);
+
+/* Synthesized from m2c (0x00294D28) */
+typedef struct UnkObj294D28_sp0
+{
+    char pad00[0x40];
+} UnkObj294D28_sp0;
+typedef struct UnkObj294D28_sp40
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj294D28_sp40;
+
+void func_00294D28(s32 arg0, s32 arg1)
+{
+    UnkObj294D28_sp0 sp0;
+    UnkObj294D28_sp40 sp40;
+    s32 *temp_s0;
+    void *temp_s1;
+
+    temp_s0 = data_00814580 + ((arg0 & 0xFFFF) << 9);
+    temp_s1 = (u8 *)temp_s0 + 0x80;
+    func_005806E8(temp_s1);
+    func_00276640((u8 *)temp_s0 + 0xC0, arg1);
+    func_00580528(&sp0, temp_s0);
+    func_00580458(&sp40, temp_s0, temp_s1);
+    func_00580458((u8 *)temp_s0 + 0x40, &sp40, &sp0);
 }

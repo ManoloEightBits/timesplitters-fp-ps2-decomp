@@ -165,7 +165,7 @@ void func_002CFC20(s32 arg0)
 }
 
 void func_00122738(void *, s32, s32, s32, s32);
-void func_002CDE70();
+void func_002CDE70(s32 arg0, s32 arg1, s32 *arg2);
 
 /* Synthesized from m2c (0x002CDF10) */
 typedef struct UnkObj2CDF10_arg2
@@ -294,8 +294,8 @@ void func_002CFC88(void)
     } while ((s32) var_s0 < (s32) (&data_006727B0 + 0x150));
 }
 
-void func_002CDD98(s32, void *);
-void func_002CDA50(s32, s32, s32, s32, s32, s32 *, s32);
+void func_002CDD98(s32 arg0, s32 *arg1);
+void func_002CDA50();
 
 /* Synthesized from m2c (0x002CDE08) */
 typedef struct UnkObj2CDE08_arg1
@@ -400,4 +400,211 @@ void func_002CDFF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     func_002CE040(arg0, -6, arg1, arg2, arg3, arg4);
     return;
+}
+
+/* Synthesized from m2c (0x002CDD98) */
+typedef struct UnkObj2CDD98_temp_t0
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    char pad14[0x4];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x46];
+    u8 mField62; /* 0x62 */
+} UnkObj2CDD98_temp_t0;
+
+void func_002CDD98(s32 arg0, s32 *arg1)
+{
+    void *temp_t0;
+
+    temp_t0 = *(s32 *)data_00671420 + (arg0 * 0x68);
+    if (((UnkObj2CDD98_temp_t0 *)temp_t0)->mField62 & 1 & 0xFF)
+    {
+        ((UnkObj2CDD98_temp_t0 *)temp_t0)->mField18 = ((u8 *)arg1 + 0x10);
+        ((UnkObj2CDD98_temp_t0 *)temp_t0)->mField10 = (s32) ((u8 *)arg1 + 0x410);
+    }
+    else
+    {
+        ((UnkObj2CDD98_temp_t0 *)temp_t0)->mField10 = ((u8 *)arg1 + 0x10);
+    }
+    *arg1 |= arg0 << 0x10;
+}
+
+/* Synthesized from m2c (0x002CDFA8) */
+typedef struct UnkObj2CDFA8_temp_t3
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj2CDFA8_temp_t3;
+
+void func_002CDFA8(s32 arg0)
+{
+    void *temp_t3;
+
+    temp_t3 = *(s32 *)data_00671420 + (arg0 * 0x68);
+    func_002CDFF8(arg0, 0, 0, ((UnkObj2CDFA8_temp_t3 *)temp_t3)->mField4C, ((UnkObj2CDFA8_temp_t3 *)temp_t3)->mField52);
+}
+
+extern s32 data_00672DC8;
+
+/* Synthesized from m2c (0x002CF678) */
+typedef struct UnkObj2CF678_elem
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj2CF678_elem;
+
+void func_002CF678(s32 arg0, s32 arg1)
+{
+    f32 temp_f3;
+    f32 var_f2;
+    s32 temp_t1;
+    s32 temp_t3;
+    s32 var_a6;
+
+    var_a6 = 0;
+    temp_f3 = (f32) arg1 / 255.0f;
+    do
+    {
+        var_f2 = ((f32) var_a6 / 255.0f) - temp_f3;
+        if (var_f2 < 0.0f)
+        {
+            var_f2 = 0.0f;
+        }
+        temp_t1 = (var_a6 & 0xE7) | ((var_a6 & 8) * 2);
+        temp_t3 = (s32) (var_a6 & 0x10) >> 1;
+        var_a6 += 1;
+        *(s32 *)(((temp_t1 | temp_t3) * 4) + ((UnkObj2CF678_elem *)(u8 *)(((data_00672DC8 * 0x68) + *(s32 *)data_00671420)))->mField18) = ((s32) (var_f2 * (1.0f / (1.0f - temp_f3)) * 255.0f) << 0x18) | 0x7F7F7F;
+    } while (var_a6 < 0x100);
+}
+
+s32 func_002CBF00(s32, s32);
+
+/* Synthesized from m2c (0x002CDE70) */
+typedef struct UnkObj2CDE70_temp_s0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0xC];
+    s32 mField10; /* 0x10 */
+    char pad14[0x8];
+    s32 mField1C; /* 0x1C */
+    char pad20[0x32];
+    u16 mField52; /* 0x52 */
+    char pad54[0x4];
+    u16 mField58; /* 0x58 */
+} UnkObj2CDE70_temp_s0;
+
+void func_002CDE70(s32 arg0, s32 arg1, s32 *arg2)
+{
+    s32 temp_a0;
+    void *temp_s0;
+
+    func_002CDA50(arg0, arg1, 0, 1, 0, arg2, 1);
+    temp_a0 = *arg2;
+    temp_s0 = *(s32 *)data_00671420 + (temp_a0 * 0x68);
+    ((UnkObj2CDE70_temp_s0 *)temp_s0)->mField1C = 0;
+    ((UnkObj2CDE70_temp_s0 *)temp_s0)->mField10 = func_002CBF00(temp_a0, ((((UnkObj2CDE70_temp_s0 *)temp_s0)->mField58 * ((UnkObj2CDE70_temp_s0 *)temp_s0)->mField52 * 4) + 0xF) & ~0xF);
+    ((UnkObj2CDE70_temp_s0 *)temp_s0)->mField00 = (s32) (((UnkObj2CDE70_temp_s0 *)temp_s0)->mField00 | 0x08000000);
+}
+
+void ImageMakePalette(void *, s32);
+
+/* Synthesized from m2c (0x002CE408) */
+typedef struct UnkObj2CE408_temp_t3
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    char pad14[0x4E];
+    u8 mField62; /* 0x62 */
+} UnkObj2CE408_temp_t3;
+
+void func_002CE408(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 *arg7)
+{
+    void *temp_t3;
+
+    func_002CDA50(arg0, arg1, arg2, arg3, arg4, arg7, 0);
+    temp_t3 = *(s32 *)data_00671420 + (*arg7 * 0x68);
+    ((UnkObj2CE408_temp_t3 *)temp_t3)->mField10 = arg6;
+    if (((UnkObj2CE408_temp_t3 *)temp_t3)->mField62 & 1 & 0xFF)
+    {
+        ImageMakePalette(temp_t3, arg5);
+    }
+}
+
+/* Synthesized from m2c (0x002CE4B8) */
+typedef struct UnkObj2CE4B8_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj2CE4B8_elem;
+
+void func_002CE4B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4)
+{
+    s32 *temp_t1;
+    s32 *temp_t2;
+    s32 temp_a4;
+
+    func_002CE408(arg0, arg1, 0, 1, 0, 0, 0, arg4);
+    temp_a4 = *(s32 *)data_00671420;
+    ((UnkObj2CE4B8_elem *)(u8 *)((temp_a4 + (*arg4 * 0x68))))->mField0C = arg2;
+    temp_t2 = (*arg4 * 0x68) + temp_a4;
+    *temp_t2 |= 0x02000000;
+    if (arg3)
+    {
+        temp_t1 = (*arg4 * 0x68) + temp_a4;
+        *temp_t1 |= 0x20000000;
+    }
+}
+
+/* Synthesized from m2c (0x002CE600) */
+typedef struct UnkObj2CE600_temp_a0
+{
+    char pad00[0x61];
+    u8 mField61; /* 0x61 */
+} UnkObj2CE600_temp_a0;
+
+void func_002CE600(s32 arg0)
+{
+    ((UnkObj2CE600_temp_a0 *)((arg0 * 0x68) + *(s32 *)data_00671420))->mField61 = (u8) (((UnkObj2CE600_temp_a0 *)((arg0 * 0x68) + *(s32 *)data_00671420))->mField61 | 2);
+}
+
+void func_002CE698(s32, s32);
+
+/* Synthesized from m2c (0x002CE640) */
+typedef struct UnkObj2CE640_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj2CE640_elem;
+
+s32 func_002CE640(s32 arg0)
+{
+    func_002CE698(arg0, 0);
+    return ((UnkObj2CE640_elem *)(u8 *)(((arg0 * 0x68) + *(s32 *)data_00671420)))->mField14;
+}
+
+extern s32 data_00671AD0;
+extern char data_0081DD10;
+s32 DecodeMovieToMem(s32);
+
+/* Synthesized from m2c (0x002CF168) */
+void func_002CF168(void)
+{
+    s32 temp_hi;
+
+    data_00671AD0 = 0;
+    if (data_0081DD90 > 0)
+    {
+        do
+        {
+            if (!(DecodeMovieToMem(*(s32 *)data_00671420 + (*(s32 *)((data_00671AD0 * 4) + &data_0081DD10) * 0x68)) == 0))
+            {
+                break;
+            }
+            temp_hi = (s32) (data_00671AD0 + 1) % (s32) data_0081DD90;
+            data_00671AD0 = temp_hi;
+        } while (temp_hi != 0);
+    }
 }

@@ -358,7 +358,7 @@ void func_00305778(void)
     func_0014E8F0(&data_008273A0, -1, 0x30E04, 0, 0, 0.0f);
 }
 
-s32 func_00274D68(const char *, s32, s32);
+s32 func_00274D68();
 
 /* Synthesized from m2c (0x00305878) */
 void func_00305878(void)
@@ -1411,4 +1411,29 @@ s32 func_003067B8(s32 arg0, s32 arg1)
         } while (var_s1 < ((UnkObj3067B8_temp_v0 *)temp_v0)->mField04);
     }
     return var_s3;
+}
+
+extern s32 data_006872E4;
+void func_00111A00(void *);
+void func_00111B00(void *);
+void func_00305C78(s32);
+void func_00306428(s32);
+
+/* Synthesized from m2c (0x00305DE0) */
+typedef struct UnkObj305DE0_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj305DE0_sp0;
+
+void func_00305DE0(void)
+{
+    UnkObj305DE0_sp0 sp0;
+
+    data_006872E4 = 1 - data_006872E4;
+    func_00111B00(&sp0);
+    sp0.mField00 = (!(data_006872E4 == 0)) ? 0xD11 : 0xD13;
+    func_00111A00(&sp0);
+    func_00306428(data_006872E4);
+    func_00305C78(func_00274D68("UNLOCK FEATURES: %d", data_006872E4));
 }

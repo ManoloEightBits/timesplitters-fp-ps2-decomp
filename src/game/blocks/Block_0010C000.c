@@ -500,7 +500,7 @@ f32 func_0010ED70(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     return var_f0;
 }
 
-void func_0010CEB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_0010CEB8();
 
 /* Synthesized from m2c (0x0010D118) */
 void func_0010D118(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1)
@@ -709,4 +709,17 @@ void func_0010D028(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 f
     sp0.mField10 = fparg6;
     func_0010BF20(&sp50, &sp54, arg0, func_0010CF50, &sp0, fparg2);
     func_002CFD50(temp_v0);
+}
+
+/* Synthesized from m2c (0x0010CE38) */
+void func_0010CE38(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3)
+{
+    f32 sp0;
+    f32 sp4;
+
+    sp0 = (f32) *arg0;
+    sp4 = (f32) *arg1;
+    func_0010CEB8(&sp0, &sp4, arg2, arg3);
+    *arg0 = (s32) sp0;
+    *arg1 = (s32) sp4;
 }

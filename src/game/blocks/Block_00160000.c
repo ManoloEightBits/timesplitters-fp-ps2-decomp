@@ -1148,3 +1148,15 @@ void func_00160B18(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
 {
     func_00160AA8(fparg0, fparg1, (fparg2 - fparg0) / 1e+02f, (fparg3 - fparg1) / 1e+02f);
 }
+
+/* Synthesized from m2c (0x001601A8) */
+typedef struct UnkObj1601A8
+{
+    char pad00[0x1C];
+    void *mField1C; /* 0x1C */
+} UnkObj1601A8;
+
+s32 func_001601A8(UnkObj1601A8 *arg0)
+{
+    return *(s32 *)arg0->mField1C;
+}

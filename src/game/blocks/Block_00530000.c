@@ -1274,3 +1274,13 @@ block_4:
         goto block_4;
     }
 }
+
+extern s64 data_0083C480;
+extern s32 data_0083C488;
+
+/* Synthesized from m2c (0x005315B8) */
+void func_005315B8(s64 *arg0, s32 arg1)
+{
+    data_0083C480 = *arg0;
+    func_005DA918(&data_0083C488, arg1, 0x37);
+}

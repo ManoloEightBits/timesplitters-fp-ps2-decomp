@@ -21,7 +21,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    that do not match as m2c wrote them (`--status regs`, `--status diff`), over those that need no struct, and over
    1,121 functions the sweep had merged with the one before (a function can end in a branch back to its epilogue or in
    a tail call; `inspect_tu.parse_func_boundaries` now finds the next one when it opens a stack frame).
-   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 7,628 match,
+   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 7,676 match,
    SHA identical. Next:
    - **Done 2026-12-22, the two steps the owner chose:** everything under `NON_MATCHING` matches (11 functions, with
      `gameConvertRankToString` and `func_003889E8`; the forms are in `docs/MATCHING.md`), and the game was swept again
@@ -53,6 +53,9 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      the parameters they left out (`completed_calls`). The queue of `--near 24` is done: next, start the search from the saved
      form, other seeds and `--near 60`. Causes not solved: the order of stores and of argument setup, addresses written as numbers,
      and `lui` against a register copy before a loop.
+   - **Drafts that do not compile** (2026-12-23): from 549 to 126 (`draft_lab.py errors`), and 48 functions in the pass after it. Left:
+     `M2C_BITWISE` of an expression (29), stack variables without a declaration (19), subtraction of pointers of two types (12).
+     Thirteen functions match alone and clash with their block.
    - **Families** (2026-12-22): 101 groups of game functions with the same opcodes and none matched when counted (268
      functions, 45 KB); the largest, in the menus, were objects on the stack.
    - **Vertices** (`data_00672E20` to `data_00672E30`, 2026-12-22): the inline functions of the source are known and are in

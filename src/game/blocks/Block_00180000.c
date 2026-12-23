@@ -399,3 +399,21 @@ void func_00183D80(s32 arg0)
         }
     }
 }
+
+extern f32 data_00622144;
+
+/* Synthesized from m2c (0x001832B8) */
+f32 func_001832B8(void)
+{
+    f32 var_f0;
+
+    if (data_0064A160 != NULL)
+    {
+        var_f0 = (f32) (*(s32 *)data_0064A160 - 1) / data_00622144;
+    }
+    else
+    {
+        var_f0 = 0.0f;
+    }
+    return var_f0;
+}

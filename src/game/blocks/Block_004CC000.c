@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/unk_006C3E60.h"
 
 // Functions of 0x004CC000..0x004CFFFF whose class and translation unit are not known yet.
@@ -33,7 +34,7 @@ void func_004D4078(s32);             // 0x004D4078
 void func_004D6C58(s32);             // 0x004D6C58
 void func_005D7F08(s32, s32, s32);   // 0x005D7F08
 void func_005D9A18(s32, s32, s32);   // 0x005D9A18
-void func_005DA340(s32);             // 0x005DA340
+s32 func_005DA340(s32);             // 0x005DA340
 void func_005DA918(s32, s32, s32);   // 0x005DA918
 extern char data_006D16B8;
 extern s32 data_00687670;
@@ -750,7 +751,7 @@ void func_004CE298()
     func_004D3CB0(&data_006A7C78);
 }
 
-void func_004D69D0();
+s32 func_004D69D0();
 
 /* Synthesized from m2c (0x004CE6C8) */
 void func_004CE6C8(s32 arg0, u16 *arg1)
@@ -1058,4 +1059,43 @@ s32 func_004CE1B8(UnkObj4CE1B8 *arg0)
 {
     char *tmp1 = (func_00166A60(arg0->mFieldDF8 - 1) & 0x02000000);
     return tmp1 != 0;
+}
+
+s32 func_00375628();
+
+/* Synthesized from m2c (0x004CE768) */
+typedef struct UnkObj4CE768
+{
+    u16 mField00; /* 0x00 */
+    u16 mField02; /* 0x02 */
+} UnkObj4CE768;
+typedef struct UnkObj4CE768_elem
+{
+    char pad00[0x84];
+    s32 mField84; /* 0x84 */
+} UnkObj4CE768_elem;
+
+s32 func_004CE768(UnkObj4CE768 *arg0)
+{
+    switch (data_00628E9D)                          /* irregular */
+    {
+    case 10:
+        return data_0083138C + (arg0->mField02 * 0x8C) + 0xB8;
+    default:
+        return func_00104B28(func_00375628());
+    case 3:
+        return func_004D69D0(((UnkObj4CE768_elem *)(u8 *)((*(void **)((u8 *)(currentplayer->prop) + 0x7C))))->mField84 != 1, arg0->mField00);
+    }
+}
+
+void func_005D7D54(s32, s32, s32);
+
+/* Synthesized from m2c (0x004CCD98) */
+void func_004CCD98(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00104B28(0xCF7);
+    func_005D7D54(arg0, temp_v0, func_005DA340(temp_v0));
+    return;
 }

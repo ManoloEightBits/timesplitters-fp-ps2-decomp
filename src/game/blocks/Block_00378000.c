@@ -442,3 +442,15 @@ s32 func_003788D8(s32 arg0)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x0037AFC0) */
+void func_0037AFC0(void)
+{
+    s32 *temp_t1;
+    s32 temp_s0;
+
+    temp_t1 = (currentplayer->localnum * 4) + &data_008292A8;
+    *temp_t1 += data_0066EBA8 * 5;
+    temp_s0 = func_00104B28(0x672);
+    func_00248CC0(0, 3, func_00274D68("%s +%d %s", temp_s0, 5, func_00104B28(0x1696)), 0);
+}

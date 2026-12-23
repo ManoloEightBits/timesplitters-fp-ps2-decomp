@@ -607,3 +607,11 @@ void func_00133FA0(void)
     data_007A0590 = 0;
     data_00627BF8 = 0;
 }
+
+s32 func_00127460(s32);
+
+/* Synthesized from m2c (0x00133B10) */
+s32 func_00133B10(void)
+{
+    return func_00127460(*(s32 *)func_0012F7A8()) != 0;
+}

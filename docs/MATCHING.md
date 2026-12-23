@@ -303,6 +303,18 @@ Three causes found by grouping the drafts within 6 words of the game by the kind
 - **A function that matches alone but not in its block, "too few arguments".** The mistake is in the caller already in the block, which
   forwards a parameter of its own (`completed_calls`).
 
+## Calls that disagree with the block's prototype (2026-12-23)
+
+Three quarters of the drafts that did not compile had only this. The prototype in the block came from another draft, so neither
+side is evidence by itself; the bytes decide.
+
+- **More arguments than the prototype**: m2c takes what is left in the registers for arguments. They go, integers and floats
+  counted apart (`agreed_calls`).
+- **Fewer**: the prototype loses its parameters (`s32 f();`), which changes no other call when they are only words and pointers.
+  Often the caller forwards the missing one.
+- **The result of a `void` function is used**, in a `return` too: the prototype gets `s32` (`used_results`).
+- **A call through a field, `p->mField08(x)`**: `((s32 (*)())p->mField08)(x)`, or `void` when the result is dropped (`called_fields`).
+
 ## Objects at the bottom of the stack (2026-12-22)
 
 m2c took what a function writes at the bottom of its frame for arguments of the next call, because the address of that

@@ -258,7 +258,7 @@ void func_00108698(void)
     data_007808F8 = temp_a7;
 }
 
-s32 func_00108E98(s32 arg0, s32 arg1);
+s32 func_00108E98();
 void func_00109978(s32, s32);
 s32 func_00135B70(void *);
 s32 func_00136B78(void *, s32, const char *, s32);
@@ -716,4 +716,10 @@ s32 *func_0010AE18(s32 *arg0, f32 fparg0)
         var_v0 = &data_007810F0;
     }
     return var_v0;
+}
+
+/* Synthesized from m2c (0x00109468) */
+s32 func_00109468(s32 arg0, s32 arg1)
+{
+    return *(s32 *)func_00108E98(arg0, arg1);
 }

@@ -9,7 +9,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_00159008(s32, void *); // 0x00159008
-void func_004806C8(s32);        // 0x004806C8
+void func_004806C8();        // 0x004806C8
 void func_004BACB8();           // 0x004BACB8
 void func_004BADD8();           // 0x004BADD8
 extern s32 data_006C3E58;
@@ -640,4 +640,49 @@ s32 func_004A3F78(void)
         var_a7 += 1;
     } while (var_a7 < 0x40);
     return var_v0;
+}
+
+/* Synthesized from m2c (0x004A1E58) */
+s32 func_004A1E58(void)
+{
+    return *(s32 *)data_006C3E60->mField2F1C;
+}
+
+/* Synthesized from m2c (0x004A1E08) */
+void func_004A1E08(void)
+{
+    func_00104B28(*(s16 *)((*(s32 *)data_006C3E60->mField2F1C * 0xC4) + (u8 *)&data_006B6F48));
+}
+
+extern s32 data_006C57D0;
+
+/* Synthesized from m2c (0x004A27E8) */
+void func_004A27E8(void)
+{
+    if (*(s32 *)data_006C3E60->mField2F1C == 0x43)
+    {
+        func_00159008(data_006C3E58, &data_006C57D0);
+        return;
+    }
+    func_004806C8();
+    return;
+}
+
+/* Synthesized from m2c (0x004A2970) */
+typedef struct UnkObj4A2970
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+} UnkObj4A2970;
+
+void func_004A2970(UnkObj4A2970 *arg0)
+{
+    s32 temp_t0;
+
+    temp_t0 = arg0->mField14;
+    arg0->mField1C = (s32) ((temp_t0 >> 3) & 1);
+    arg0->mField18 = (s32) (*(s32 *)data_006C3E60->mField2F1C == 0x36);
+    arg0->mField14 = (s32) (temp_t0 & ~8);
 }

@@ -630,3 +630,17 @@ u8 *func_00569028(s32 arg0)
     }
     return var_v0;
 }
+
+extern void * data_006E3D18;
+
+/* Synthesized from m2c (0x0056BDF8) */
+typedef struct UnkObj56BDF8_data_006E3D18
+{
+    char pad00[0x3C];
+    s32 mField3C; /* 0x3C */
+} UnkObj56BDF8_data_006E3D18;
+
+s32 func_0056BDF8(void)
+{
+    return data_006FEBD8 | ((s32 (*)())((UnkObj56BDF8_data_006E3D18 *)data_006E3D18)->mField3C)();
+}

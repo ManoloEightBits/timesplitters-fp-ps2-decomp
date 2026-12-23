@@ -926,3 +926,9 @@ void func_0048FF10(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
     }
     func_002D1BF0(temp_f1_2, temp_f4, var_f14, var_f15);
 }
+
+/* Synthesized from m2c (0x0048E0D0) */
+void func_0048E0D0(s32 arg0)
+{
+    func_00104B28(*(s32 *)func_0048E060(arg0));
+}
