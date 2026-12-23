@@ -206,3 +206,86 @@ s32 func_002F14F0(UnkObj2F14F0 *arg0)
     }
     return var_s2;
 }
+
+void func_002E68B8(void *, s32, f32);
+s32 func_002F0B00(void *);
+s32 func_002F0B80(void *);
+
+/* Synthesized from m2c (0x002F0C20) */
+typedef struct UnkObj2F0C20_temp_s1
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+} UnkObj2F0C20_temp_s1;
+typedef struct UnkObj2F0C20_temp_s3
+{
+    char pad00[0x1FC];
+    f32 mField1FC; /* 0x1FC */
+} UnkObj2F0C20_temp_s3;
+
+void func_002F0C20(void)
+{
+    f32 var_f20;
+    s32 temp_s2;
+    void *temp_s0;
+    void *temp_s1;
+    void *temp_s3;
+    void *temp_s4;
+
+    var_f20 = 0.0f;
+    temp_s1 = (s32)currentplayer + 0x4F0;
+    temp_s0 = (s32)currentplayer + 0x190;
+    temp_s4 = (s32)currentplayer + 0x850;
+    temp_s0 = (s32)currentplayer + 0x190;
+    temp_s3 = (s32)data_00682F2C + (((UnkObj2F0C20_temp_s1 *)temp_s1)->mField30 * 0x29C);
+    temp_s2 = func_002F0B80(temp_s1);
+    if (func_002F0B00(temp_s1) != 0)
+    {
+        var_f20 = ((UnkObj2F0C20_temp_s3 *)temp_s3)->mField1FC;
+    }
+    func_002E68B8(temp_s0, temp_s2, var_f20);
+    func_002E68B8(temp_s1, temp_s2, var_f20);
+    func_002E68B8(temp_s4, 0x27, var_f20);
+    return;
+}
+
+extern s32 data_00669380;
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+void func_002E5160(s32, s32, void *, void *, s32);
+s32 func_002F18E0();
+
+/* Synthesized from m2c (0x002F22B0) */
+typedef struct UnkObj2F22B0
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+    char pad34[0x14];
+    f32 mField48; /* 0x48 */
+} UnkObj2F22B0;
+typedef struct UnkObj2F22B0_arg1
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+} UnkObj2F22B0_arg1;
+
+void func_002F22B0(UnkObj2F22B0 *arg0, UnkObj2F22B0_arg1 *arg1)
+{
+    s32 var_a1;
+
+    arg0->mField48 = (f32) (arg0->mField48 + (data_00669388 * (1.0f / (f32) data_0066EBA8)));
+    if ((func_002F18E0() != 0) && (data_00669380 > 0))
+    {
+        func_002F02F0(arg0);
+    }
+    if (!(arg0 == ((void *)0)))
+    {
+        var_a1 = arg0->mField30;
+    }
+    else
+    {
+        var_a1 = (arg1->mField30);
+    }
+    func_002E5160(0x14, var_a1, arg0, arg1, 0);
+    return;
+}

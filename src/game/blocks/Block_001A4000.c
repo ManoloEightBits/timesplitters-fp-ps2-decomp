@@ -530,3 +530,46 @@ void func_001A41D0(UnkObj1A41D0 *arg0, s32 arg1)
     }
     func_001A3F08(arg0);
 }
+
+extern s32 data_0064DC9C;
+
+/* Synthesized from m2c (0x001A6E78) */
+typedef struct UnkObj1A6E78_var_t2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj1A6E78_var_t2;
+
+void *func_001A6E78(s32 arg0)
+{
+    s32 var_t1;
+    void *var_t2;
+    void *var_v0;
+
+    var_t1 = 0;
+    if (data_0064DC9C > 0)
+    {
+        var_t2 = data_0064DC98;
+        while (1)
+        {
+            var_v0 = var_t2;
+            UnkObj1A6E78_var_t2 *tmp1 = ((UnkObj1A6E78_var_t2 *)var_t2);
+            var_t2 = var_t2 + 0x98;
+            if (tmp1->mField04 == arg0)
+            {
+                break;
+            }
+            var_t1 += 1;
+            if (var_t1 >= data_0064DC9C)
+            {
+                goto block_4;
+            }
+        }
+    }
+    else
+    {
+block_4:
+        var_v0 = ((void *)0);
+    }
+    return var_v0;
+}

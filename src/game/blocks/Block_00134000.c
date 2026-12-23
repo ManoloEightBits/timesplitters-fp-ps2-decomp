@@ -452,3 +452,12 @@ void func_00136300(s32 arg0, s32 arg1, s32 arg2)
     func_002C79A0(temp_v0);
     return;
 }
+
+extern s32 data_00628EA0;
+
+/* Synthesized from m2c (0x00134EB8) */
+s32 func_00134EB8(void)
+{
+    char *tmp1 = ((data_00628EA0 & 0x100000));
+    return !(!tmp1);
+}

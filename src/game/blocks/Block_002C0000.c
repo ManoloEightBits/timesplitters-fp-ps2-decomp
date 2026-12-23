@@ -567,3 +567,38 @@ block_6:
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x002C3AF0) */
+s32 func_002C3AF0(void)
+{
+    s32 var_v0;
+    s8 *var_t3;
+    s8 temp_t3;
+
+    var_v0 = 0;
+    if (data_006705D4 > 0)
+    {
+        var_t3 = &data_00818CC8;
+        while (1)
+        {
+            var_t3 = &(&data_00818CC8)[var_v0];
+            temp_t3 = *var_t3;
+            if (!((temp_t3 != 0) && (temp_t3 != 3)))
+            {
+                break;
+            }
+            var_v0 += 1;
+            var_t3 = &(&data_00818CC8)[var_v0];
+            if (var_v0 >= data_006705D4)
+            {
+                goto block_5;
+            }
+        }
+    }
+    else
+    {
+block_5:
+        var_v0 = -1;
+    }
+    return var_v0;
+}

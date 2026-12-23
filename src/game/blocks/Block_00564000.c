@@ -523,3 +523,29 @@ void func_00564768(s32 arg0)
     temp_v0_2 = (*(void **(**)(void **))((u8 *)(*temp_s1) + 8))(temp_s1);
     (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_2) + 0xC))(temp_v0_2, &data_006FF610, func_00564448, 0, 0x2710);
 }
+
+extern s32 data_0084C8B8;
+void *func_00565800(s32, void *);
+
+/* Synthesized from m2c (0x00567C60) */
+typedef struct UnkObj567C60_temp_v0
+{
+    char pad00[0x68];
+    s32 mField68; /* 0x68 */
+} UnkObj567C60_temp_v0;
+
+s32 func_00567C60(s32 arg0, s32 arg1)
+{
+    s32 sp0;
+    s32 var_t3;
+    void *temp_v0;
+
+    sp0 = -1;
+    temp_v0 = func_00565800(arg1, &sp0);
+    var_t3 = 0;
+    if (temp_v0 != ((void *)0))
+    {
+        var_t3 = ((UnkObj567C60_temp_v0 *)temp_v0)->mField68 == data_0084C8B8;
+    }
+    return var_t3;
+}

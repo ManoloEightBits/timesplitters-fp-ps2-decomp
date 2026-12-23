@@ -1252,7 +1252,7 @@ extern s32 data_00643264;
 extern s32 data_00643268;
 s32 func_00111A00(void *);
 void func_00111B00(void *);
-void func_0014C318();
+void func_0014C318(void);
 
 /* Synthesized from m2c (0x0014C3E0) */
 typedef struct UnkObj14C3E0_sp0
@@ -1304,4 +1304,68 @@ void func_0014CD38(UnkObj14CD38 *arg0, UnkObj14CD38_arg1 *arg1, f32 fparg0)
         arg0->mField64 = (f32) (arg0->mField64 + fparg0);
     }
     arg1->mField70 = (f32) (arg1->mField70 + fparg0);
+}
+
+void func_00113DD8(void *, s32, f32, f32);
+
+/* Synthesized from m2c (0x0014C318) */
+void func_0014C318(void)
+{
+    s32 sp0;
+
+    if (data_00643268 == 0)
+    {
+        sp0 = data_00643264;
+        func_00113DD8(&sp0, 0, 1.0f, 0.05f);
+        data_00643268 = 1;
+    }
+}
+
+s32 func_0014D4D0(void *, void *);
+
+/* Synthesized from m2c (0x0014D598) */
+typedef struct UnkObj14D598
+{
+    char pad00[0x174];
+    void *mField174; /* 0x174 */
+} UnkObj14D598;
+typedef struct UnkObj14D598_var_s0
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x70];
+    f32 mField78; /* 0x78 */
+    f32 mField7C; /* 0x7C */
+} UnkObj14D598_var_s0;
+
+void *func_0014D598(UnkObj14D598 *arg0)
+{
+    f32 temp_f1;
+    f32 var_f20;
+    f32 var_f21;
+    void *var_a1;
+    void *var_s0;
+    void *var_s1;
+
+    var_s1 = ((void *)0);
+    var_f21 = 3.4028235e+38f;
+    var_s0 = arg0->mField174;
+    var_f20 = var_f21;
+    if (var_s0 != ((void *)0))
+    {
+        var_a1 = var_s0;
+        do
+        {
+            if ((func_0014D4D0(arg0, var_a1) != 0) && ((var_s1 == ((void *)0)) || (temp_f1 = ((UnkObj14D598_var_s0 *)var_s0)->mField78, (temp_f1 < (var_f20 - 0.001f))) || ((temp_f1 <= (var_f20 + 0.001f)) && (((UnkObj14D598_var_s0 *)var_s0)->mField7C < (var_f21 - 0.001f)))))
+            {
+                var_s1 = var_s0;
+                var_f20 = ((UnkObj14D598_var_s0 *)var_s0)->mField78;
+                var_s1 = var_s0;
+                var_f21 = ((UnkObj14D598_var_s0 *)var_s0)->mField7C;
+            }
+            var_s0 = ((UnkObj14D598_var_s0 *)var_s0)->mField04;
+            var_a1 = var_s0;
+        } while (var_s0 != ((void *)0));
+    }
+    return var_s1;
 }

@@ -1300,3 +1300,79 @@ block_8:
     func_00141560();
     return;
 }
+
+extern s32 data_00740FD0;
+extern s32 data_00615DDC;
+s32 func_0010AE18(s32, f32);
+f32 func_0010B288(s32);
+void func_0010CE38(void *, s32 *, s32, s32);
+s32 func_0052F7C8();
+s32 func_005D7CC0(const char *, s32, s32);
+
+/* Synthesized from m2c (0x00305998) */
+typedef struct UnkObj305998
+{
+    char pad00[0xF0];
+    f32 mFieldF0; /* 0xF0 */
+} UnkObj305998;
+typedef struct UnkObj305998_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj305998_arg2;
+
+void func_00305998(UnkObj305998 *arg0, s32 arg1, UnkObj305998_arg2 *arg2)
+{
+    s32 sp0;
+    s32 sp4;
+    f32 temp_f20;
+    f32 temp_f21;
+    f32 temp_f22;
+    f32 temp_f23;
+    s32 temp_s2;
+    s32 temp_v0;
+    s32 temp_v0_2;
+
+    temp_f21 = 0.5f;
+    temp_f23 = (arg2->mField0C + arg2->mField04) * temp_f21;
+    temp_f22 = (arg2->mField00 + arg2->mField08) * temp_f21;
+    temp_s2 = ((s32) (arg0->mFieldF0 * 97.0f) & 0xFF) | 0x61616100;
+    temp_v0 = func_0052F7C8();
+    if ((func_005D7CC0("User authentication error with ISP", temp_v0, 0x22) != 0) && (func_005D7CC0("Erreur d'authentification de l'utilisateur avec le FAI", temp_v0, 0x36) != 0) && (func_005D7CC0(&data_00740FD0, temp_v0, 0x29) != 0) && (func_005D7CC0("ISP-Benutzer-Authentifizierungs-Fehler", temp_v0, 0x26) != 0) && (func_005D7CC0("Errore di autenticazione dell'utente con l'ISP", temp_v0, 0x2E) != 0) && (func_0052F7C8() != 0))
+    {
+        temp_v0_2 = func_0010AE18(func_0052F7C8(), temp_f22 - 2e+01f);
+        temp_f20 = func_0010B288(temp_v0_2);
+        func_002D0960(1);
+        func_0010AAA8(0x15);
+        sp0 = (s32) temp_f22;
+        data_00615DDC = 1;
+        sp4 = (s32) (temp_f23 - (temp_f20 * temp_f21));
+        func_0010CE38(&sp0, &sp4, temp_v0_2, temp_s2);
+        data_00615DDC = 0;
+    }
+}
+
+extern s32 data_006F6D00;
+
+/* Synthesized from m2c (0x003055F8) */
+void func_003055F8(void)
+{
+    s32 *var_a1;
+
+    if (data_006B4D8C == 0xC)
+    {
+        var_a1 = &data_006F6D00;
+        /* Duplicate return node #2. Try simplifying control flow for better match */
+        func_00159008(data_006B3CD4, var_a1);
+        return;
+    }
+    if (func_004F5858() != 0)
+    {
+        func_0043F238();
+        char *tmp1 = var_a1;
+        tmp1 = &data_006B3EF0;
+        func_00159008(data_006B3CD4, tmp1);
+    }
+}

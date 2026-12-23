@@ -378,3 +378,24 @@ s32 *func_001D45A0(s32 arg0, s32 arg1)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x001D6DB0) */
+typedef struct UnkObj1D6DB0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x40];
+    s32 mField48; /* 0x48 */
+} UnkObj1D6DB0;
+
+s32 func_001D6DB0(UnkObj1D6DB0 *arg0)
+{
+    s32 (*temp_t3)(s32);
+
+    temp_t3 = arg0->mField48;
+    if (!(temp_t3 == ((void *)0)))
+    {
+        return temp_t3(arg0->mField04);
+    }
+    return arg0->mField04;
+}

@@ -369,3 +369,42 @@ block_6:
         var_t1 = (s32 *)((u8 *)var_t1 + 0xC);
     } while (!((s32) var_t1 >= (s32) ((u8 *)&data_007BB7F0 + 0x1068)));
 }
+
+extern u8 data_00628E9D;
+void func_0028D548();
+s32 func_001BAB08(s32, s32);
+
+/* Synthesized from m2c (0x00145E00) */
+typedef struct UnkObj145E00_var_t3
+{
+    char pad00[0x4D];
+    u8 mField4D; /* 0x4D */
+    u8 mField4E; /* 0x4E */
+} UnkObj145E00_var_t3;
+
+void func_00145E00(void)
+{
+    s32 var_a1;
+    s32 var_s0;
+
+    if (data_00628E9D == 2)
+    {
+        var_s0 = 0;
+        var_a1 = 0;
+        do
+        {
+            var_a1 = var_s0;
+            var_s0 += 1;
+            func_00145DC8(func_001BAB08(1, var_a1));
+            var_a1 = var_s0;
+        } while (var_s0 < 2);
+    }
+    if (((UnkObj145E00_var_t3 *)&data_00628E50)->mField4E == 0xA)
+    {
+        func_00145DC8(func_001BAB08(0x400, 0));
+    }
+    if (((UnkObj145E00_var_t3 *)&data_00628E50)->mField4D == 0xA)
+    {
+        func_0028D548();
+    }
+}

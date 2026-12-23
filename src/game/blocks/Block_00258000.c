@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/player.h"
 
 /* Synthesized from m2c (0x00258918) */
@@ -50,5 +51,30 @@ void func_002596D8(f32 fparg0, f32 fparg1)
         temp_s0 = (temp_v0 * 0x68) + *data_00671420;
         func_002DB640(0, 0, ((UnkObj2596D8_temp_s0 *)temp_s0)->mField4C * 0x10, ((UnkObj2596D8_temp_s0 *)temp_s0)->mField52 * 0x10, 0x4B141464, fparg0 - temp_f12, fparg1 - temp_f13, fparg0 + temp_f12, fparg1 + temp_f13);
     }
+    return;
+}
+
+void func_002D19D0(s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x0025BF88) */
+void func_0025BF88(void)
+{
+    s32 temp_f0;
+    s32 temp_s0;
+    s32 temp_s1;
+    s32 temp_s3;
+    s32 temp_s4;
+
+    temp_s4 = currentwindow->right;
+    temp_s3 = currentwindow->left;
+    temp_f0 = (s32) ((f32) currentwindow->height * 0.15f);
+    char *tmp1 = currentwindow->bottom;
+    temp_s1 = currentwindow->top + temp_f0;
+    temp_s0 = tmp1 - temp_f0;
+    func_002D0960(1);
+    func_002D19D0(currentwindow->left, currentwindow->top, currentwindow->right + 1, temp_s1, 0x7F);
+    func_002D19D0(currentwindow->left, temp_s0, currentwindow->right + 1, currentwindow->bottom + 1, 0x7F);
+    func_002D19D0(currentwindow->left, temp_s1, temp_s3, temp_s0, 0x7F);
+    func_002D19D0(temp_s4, temp_s1, currentwindow->right + 1, temp_s0, 0x7F);
     return;
 }

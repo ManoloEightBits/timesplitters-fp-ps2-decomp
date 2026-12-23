@@ -334,3 +334,23 @@ void func_00357350(UnkObj357350 *arg0)
     var_f2 = (f32) (u32) temp_v0;
     arg0->mFieldC8 = (f32) ((var_f2 * 2.3283064e-10f * 1e+01f) + arg0->mFieldD0);
 }
+
+/* Synthesized from m2c (0x00357600) */
+typedef struct UnkObj357600
+{
+    char pad00[0x1A0];
+    s32 mField1A0; /* 0x1A0 */
+} UnkObj357600;
+
+void func_00357600(UnkObj357600 *arg0)
+{
+    if (arg0->mField1A0 == 0)
+    {
+        arg0->mField1A0 = 1;
+    }
+    else
+    {
+        arg0->mField1A0 = 0;
+        return;
+    }
+}

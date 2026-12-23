@@ -216,3 +216,42 @@ s32 func_00327CF8(void)
     }
     return var_v0;
 }
+
+extern s32 data_0068AB38;
+extern s32 data_0069C2C8;
+void func_00327D48(s32);
+u8 func_00327B38();
+void func_00327C08(u8);
+s32 func_00375980(void *);
+
+/* Synthesized from m2c (0x00327DA0) */
+typedef struct UnkObj327DA0
+{
+    char pad00[0xA];
+    u8 mField0A; /* 0x0A */
+} UnkObj327DA0;
+
+void func_00327DA0(UnkObj327DA0 *arg0, s32 arg1)
+{
+    switch (arg1)                                   /* irregular */
+    {
+    case 1:
+        func_00327C08(arg0->mField0A);
+        func_00327D48(0);
+        return;
+    case 3:
+        if (func_00375980(&data_0068AB38) != 0)
+        {
+            func_00375BF8(data_0069C2C8, 0);
+            return;
+        }
+        return;
+    case 2:
+        do {
+            char *tmp1 = func_00327B38();
+            arg0->mField0A = tmp1;
+            func_00327CF8();
+        } while (0);
+        break;
+    }
+}

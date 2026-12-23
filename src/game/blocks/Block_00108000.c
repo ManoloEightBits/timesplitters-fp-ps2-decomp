@@ -581,3 +581,110 @@ u8 *func_0010AD48(s32 arg0)
     }
     return &data_00780920;
 }
+
+void func_0010B588(u8 *, void *);
+
+/* Synthesized from m2c (0x0010B448) */
+s32 func_0010B448(u8 *arg0)
+{
+    u8 *sp0;
+    s32 var_s1;
+    s32 var_v0;
+    u8 *var_s0;
+    u8 var_t3;
+
+    var_s0 = arg0;
+    if (data_006150E8 != 0)
+    {
+        var_t3 = *arg0;
+        var_s1 = 0;
+        if (var_t3 != 0)
+        {
+            do
+            {
+                if ((s8) var_t3 == 0x2C)
+                {
+                    sp0 = var_s0;
+                    func_0010B588(var_s0, &sp0);
+                }
+                var_s0 += 1;
+                var_t3 = *var_s0;
+                var_s1 += 1;
+            } while (var_t3 != 0);
+        }
+        var_v0 = var_s1;
+    }
+    else
+    {
+        var_v0 = func_005DA340();
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x001089C0) */
+typedef struct UnkObj1089C0_temp_t2
+{
+    char pad00[0xC];
+    void *mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj1089C0_temp_t2;
+
+void func_001089C0(void *arg0)
+{
+    s32 (*temp_t3)(s32 *);
+    s32 *temp_t3_2;
+    void *temp_t2;
+
+    temp_t2 = arg0 - 0x20;
+    if ((arg0 != ((void *)0)) && ((*(s32 *)((u8 *)arg0 - 0x20)) != 0))
+    {
+        temp_t3 = ((UnkObj1089C0_temp_t2 *)temp_t2)->mField10;
+        if (!(temp_t3 == ((void *)0)))
+        {
+            temp_t3(((UnkObj1089C0_temp_t2 *)temp_t2)->mField0C);
+        }
+        else
+        {
+            temp_t3_2 = ((UnkObj1089C0_temp_t2 *)temp_t2)->mField0C;
+            if (temp_t3_2 != ((void *)0))
+            {
+                *temp_t3_2 = 0;
+            }
+        }
+        func_001088E0(arg0);
+    }
+}
+
+/* Synthesized from m2c (0x0010B4E8) */
+s8 *func_0010B4E8(s8 *arg0, s32 arg1)
+{
+    s8 *sp0;
+    s32 var_s1;
+    s8 *var_s0;
+    s8 *var_v0;
+    s8 var_t3;
+
+    var_v0 = arg0 + arg1;
+    var_s0 = arg0;
+    var_s1 = arg1;
+    if (data_006150E8 != 0)
+    {
+        var_t3 = *arg0;
+        if ((var_t3 != 0) && (arg1 > 0))
+        {
+            do
+            {
+                if (var_t3 == 0x2C)
+                {
+                    sp0 = var_s0;
+                    func_0010B588(var_s0, &sp0);
+                }
+                var_s0 += 1;
+                var_t3 = *var_s0;
+                var_s1 -= 1;
+            } while ((var_t3 != 0) && (var_s1 > 0));
+        }
+        var_v0 = var_s0;
+    }
+    return var_v0;
+}

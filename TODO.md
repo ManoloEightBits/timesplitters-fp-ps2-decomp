@@ -21,7 +21,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    that do not match as m2c wrote them (`--status regs`, `--status diff`), over those that need no struct, and over
    1,121 functions the sweep had merged with the one before (a function can end in a branch back to its epilogue or in
    a tail call; `inspect_tu.parse_func_boundaries` now finds the next one when it opens a stack frame).
-   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 7,319 match,
+   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 7,418 match,
    SHA identical. Next:
    - **Done 2026-12-22, the two steps the owner chose:** everything under `NON_MATCHING` matches (11 functions, with
      `gameConvertRankToString` and `func_003889E8`; the forms are in `docs/MATCHING.md`), and the game was swept again
@@ -36,10 +36,12 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `use_types.py --draft`.
    - **Objects on the stack** (2026-12-22, `docs/MATCHING.md`, "Objects at the bottom of the stack"): m2c lost their first fields.
      Fixed in `m2c_ee.py`, 2,813 drafts swept again, 118 functions so far. 1,304 drafts have such an object: 52 are within 10
-     words and 167 within 30, and 276 do not compile. Next: those errors (82 use `sp` without declaring it, 26 assign a
-     struct to a plain slot, 26 have a parse error), then `draft_permute.py` over the ones that come close.
+     words and 167 within 30, and 276 do not compile. Arrays on the stack and small
+     objects are handled since then, and 164 of the 1,739 open drafts that use the stack do not compile: arguments too many (37) or
+     too few (36) for the callee, results of `void` functions (25), `M2C_BITWISE` of an expression.
    - **Permuter** (the owner's choice, 2026-12-22): `draft_permute.py` over the 712 drafts with a score of 0.95 or more, 20 s each (22
-     minutes): 77 matches, 70 added, 6 clash with their block; 31 more are 1 or 2 words away. Run it again after each change of the
+     minutes): 77 matches, 70 added, 6 clash with their block; 31 more are 1 or 2 words away. A second run with `--near 24`, stopped by the owner
+     after 28 minutes: about 700 searched, 68 matches; the same command goes on with the ones not searched. Run it again after each change of the
      converter, with other seeds or more time, and then for scores of 0.90.
    - **Families** (2026-12-22): 101 groups of game functions with the same opcodes and none matched when counted (268
      functions, 45 KB); the largest, in the menus, were objects on the stack.

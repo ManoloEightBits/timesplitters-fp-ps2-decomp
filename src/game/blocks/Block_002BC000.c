@@ -382,3 +382,36 @@ void func_002BE498(void)
         data_0066EBF0 = 1 - data_0066EBF0;
     } while (var_s2 < 2);
 }
+
+/* Synthesized from m2c (0x002BF1B8) */
+s32 func_002BF1B8(s32 arg0)
+{
+    s32 var_s0;
+    s32 var_s1;
+    s32 var_s2;
+
+    var_s2 = arg0;
+loop_1:
+    var_s1 = 0x5010;
+    var_s0 = 0;
+loop_2:
+    if (var_s0 != var_s2)
+    {
+        if (var_s0 < 2)
+        {
+            var_s1 += func_002BF238();
+        }
+        else
+        {
+            var_s1 += 0x1000;
+        }
+        var_s0 += 1;
+        if (var_s0 >= 9)
+        {
+            var_s2 = 2;
+            goto loop_1;
+        }
+        goto loop_2;
+    }
+    return var_s1;
+}

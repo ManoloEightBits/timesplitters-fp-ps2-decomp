@@ -724,3 +724,92 @@ void func_002C68B0(void)
     func_002C6848();
     func_002C6A98();
 }
+
+extern s32 data_00670188;
+extern s32 data_006705AC;
+extern s32 data_006705FC;
+extern s32 data_008192C0;
+void func_002C5AC8();
+
+/* Synthesized from m2c (0x002C6208) */
+typedef struct UnkObj2C6208
+{
+    char pad00[0xA8];
+    s32 mFieldA8; /* 0xA8 */
+    s32 mFieldAC; /* 0xAC */
+} UnkObj2C6208;
+
+s32 func_002C6208(UnkObj2C6208 *arg0)
+{
+    s32 var_v0;
+
+    func_002C5AC8();
+    var_v0 = -1;
+    if ((data_00670188 == data_008192C0) && (data_006705AC == data_006705FC))
+    {
+        arg0->mFieldA8 = (s32) data_00670188;
+        arg0->mFieldAC = (s32) data_006705AC;
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+
+s32 func_00577F68(s32, s32, s32);
+
+/* Synthesized from m2c (0x002C7930) */
+typedef struct UnkObj2C7930_temp_v0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj2C7930_temp_v0;
+
+s32 func_002C7930(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 temp_t3;
+    s32 var_t2;
+    void *temp_v0;
+
+    var_t2 = -1;
+    temp_v0 = func_002C6E30(arg0);
+    var_t2 = -1;
+    if (((UnkObj2C7930_temp_v0 *)temp_v0)->mField04 == -1)
+    {
+        temp_t3 = ((UnkObj2C7930_temp_v0 *)temp_v0)->mField10;
+        if (temp_t3 != -1)
+        {
+            var_t2 = func_00577F68(temp_t3, arg1, arg2);
+        }
+    }
+    return var_t2;
+}
+
+/* Synthesized from m2c (0x002C7A08) */
+typedef struct UnkObj2C7A08_temp_v0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj2C7A08_temp_v0;
+
+s32 func_002C7A08(s32 arg0, s32 arg1)
+{
+    s32 temp_v0_2;
+    s32 var_v0;
+    void *temp_v0;
+
+    temp_v0 = func_002C6E30(arg0);
+    temp_v0_2 = ((UnkObj2C7A08_temp_v0 *)temp_v0)->mField04;
+    if (temp_v0_2 != -1)
+    {
+        char *tmp1 = ((arg1 < 0) ? (arg1 + 0x7FF) : arg1);
+        var_v0 = temp_v0_2 + ((s32) tmp1 >> 0xB);
+    }
+    else
+    {
+        var_v0 = (((UnkObj2C7A08_temp_v0 *)temp_v0)->mField10 << 0x14) + arg1;
+    }
+    return var_v0;
+}

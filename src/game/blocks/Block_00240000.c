@@ -108,3 +108,22 @@ void func_00243D20(UnkObj243D20 *arg0, UnkObj243D20_arg1 *arg1)
     func_002E0F48();
     return;
 }
+
+extern s32 data_006619E0;
+extern s32 data_0080A3B0;
+extern s32 data_0080A560;
+extern s32 data_0080A564;
+extern s32 data_00669370;
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x00240C98) */
+void func_00240C98(void)
+{
+    func_005D7F08(&data_0080A3B0, 0, 0x1B0);
+    func_005D7F08(&data_006613F0, 0, 0x5F0);
+    data_006619E0 = 1;
+    data_0080A560 = 0;
+    data_0080A564 = data_00669370;
+    data_0080A358 = 0;
+    data_0080A35C = 0;
+}

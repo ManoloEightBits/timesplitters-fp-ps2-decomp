@@ -548,3 +548,14 @@ void func_00501998(s32 arg0)
     }
     func_00501968(arg0);
 }
+
+void func_004FDF40(void *);
+
+/* Synthesized from m2c (0x00501308) */
+void func_00501308(s32 arg0, s32 arg1)
+{
+    s32 sp0;
+
+    sp0 = arg1;
+    func_004FDF40(&sp0);
+}

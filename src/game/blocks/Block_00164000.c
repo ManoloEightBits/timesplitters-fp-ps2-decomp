@@ -435,3 +435,12 @@ s32 *func_00164640(s32 arg0)
     }
     return var_v0;
 }
+
+s32 func_00109220(void *, void *, s32);
+
+/* Synthesized from m2c (0x00165468) */
+s32 func_00165468(s32 arg0)
+{
+    s32 sp0;
+    return (~func_00109220(&sp0, func_001653E8, arg0) == 0) ? 0 : sp0;
+}

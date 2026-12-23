@@ -353,3 +353,93 @@ void func_001E69B0(UnkObj1E69B0 *arg0, f32 fparg0)
         arg0->mField14 = (f32) ((2.0f * (var_f1_3 * 2.3283064e-10f)) - 1.0f);
     }
 }
+
+void func_001E7110();
+void func_001EC7B8();
+extern char data_00655200;
+void func_00111F70(s32);
+
+/* Synthesized from m2c (0x001E7040) */
+typedef struct UnkObj1E7040_elem
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+} UnkObj1E7040_elem;
+
+void func_001E7040(s32 arg0)
+{
+    s32 temp_s1;
+    s32 var_a0;
+    s32 var_s0;
+
+    temp_s1 = arg0 << 6;
+    if (((UnkObj1E7040_elem *)(u8 *)((temp_s1 + &data_00655200)))->mField30 == func_001E7110)
+    {
+        var_s0 = 0;
+        var_a0 = 0xCD6;
+        do
+        {
+            var_a0 = var_s0 + 0xCD6;
+            var_s0 += 1;
+            func_00111F70(var_a0);
+        } while (var_s0 < 4);
+    }
+    if (((UnkObj1E7040_elem *)(u8 *)((temp_s1 + &data_00655200)))->mField34 == func_001EC7B8)
+    {
+        func_00111F70(0xD34);
+        func_00111F70(0xD35);
+        func_00111F70(0xD36);
+        func_00111F70(0xD37);
+    }
+}
+
+void func_001D88F8(void *, s32);
+void func_001D8950(void *, s32);
+void func_0020E250(s32 *, void *);
+
+/* Synthesized from m2c (0x001E7B00) */
+typedef struct UnkObj1E7B00
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0xB4];
+    void *mFieldB8; /* 0xB8 */
+    void *mFieldBC; /* 0xBC */
+} UnkObj1E7B00;
+
+void func_001E7B00(UnkObj1E7B00 *arg0)
+{
+    s32 *temp_a0;
+    s32 *temp_a0_2;
+    s32 var_a1;
+    s32 var_s0;
+
+    if (arg0->mField00 == 0x31)
+    {
+        var_s0 = 0;
+        var_a1 = 0;
+        do
+        {
+            var_a1 = var_s0;
+            func_001D8950(arg0, var_a1);
+            var_s0 += 1;
+            var_a1 = var_s0;
+        } while (var_s0 < 8);
+    }
+    else
+    {
+        temp_a0 = arg0->mFieldB8;
+        if ((temp_a0 != ((void *)0)) && (*temp_a0 == 0xC))
+        {
+            func_0020E250(temp_a0, ((u8 *)arg0) + 0x2C);
+        }
+        temp_a0_2 = arg0->mFieldBC;
+        if ((temp_a0_2 != ((void *)0)) && (*temp_a0_2 == 0xC))
+        {
+            func_0020E250(temp_a0_2, ((u8 *)arg0) + 0x38);
+        }
+        func_001D88F8(arg0, 2);
+        func_001D88F8(arg0, 3);
+    }
+    return;
+}

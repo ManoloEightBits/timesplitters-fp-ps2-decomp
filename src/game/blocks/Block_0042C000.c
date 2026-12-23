@@ -849,3 +849,30 @@ void func_0042E248(UnkObj42E248 *arg0)
         func_00158400(arg0->mField2C, &data_006B3D28);
     }
 }
+
+s32 fptoui(f32);
+void func_002D0B98(void *, s32 *, s32 *, s32 *);
+
+/* Synthesized from m2c (0x0042F630) */
+typedef struct UnkObj42F630
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj42F630;
+
+void func_0042F630(UnkObj42F630 *arg0, f32 fparg0)
+{
+    s32 sp0;
+    s32 sp4;
+    s32 sp8;
+    s32 spC;
+    s32 temp_s0;
+
+    temp_s0 = (fptoui(fparg0 * 1e+02f) & 0xFF) | 0x64646400;
+    func_002D0B98(&sp0, &sp4, &sp8, &spC);
+    func_002D0BF8((s32) arg0->mField00, (s32) arg0->mField04, (s32) arg0->mField08, (s32) arg0->mField0C);
+    func_0042C9B0(arg0, miscTextureGetNum(0x140), temp_s0);
+    func_002D0BF8(sp0, sp4, sp8, spC);
+}

@@ -419,3 +419,18 @@ void func_002452B0(void)
     func_002E0410(2);
     return;
 }
+
+extern char data_00662698;
+
+/* Synthesized from m2c (0x00247ED0) */
+s32 func_00247ED0(s32 arg0)
+{
+    s32 temp_s0;
+    s32 temp_s0_2;
+
+    char *tmp2 = ((((func_003071D8() * 4)) + &data_00662698));
+    temp_s0_2 = func_0010AAA8((*(s32 *)((u8 *)tmp2 - 4)));
+    temp_s0 = (s32) ((f32) (func_00247DD0() - (s32) (data_00661CFC * 4.0f)) - (data_00615DD8 * (f32) arg0));
+    func_0010AAA8(temp_s0_2);
+    return temp_s0;
+}

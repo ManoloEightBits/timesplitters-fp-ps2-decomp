@@ -220,3 +220,26 @@ void func_00227368(void)
     func_002270C8();
     return;
 }
+
+extern s32 data_00660368;
+
+/* Synthesized from m2c (0x002274B8) */
+s32 func_002274B8(s32 arg0, s32 *arg1, s32 *arg2)
+{
+    s32 var_v0;
+    u32 temp_t2;
+
+    if ((data_00660368 != 0) && (data_00687670 != 0x66))
+    {
+        temp_t2 = (*(u32 *)((u8 *)((data_00660368 + (arg0 * 0x1C))) - 8));
+        var_v0 = 1;
+        char *tmp3 = ((arg0 * 0x28) + data_00660360);
+        *arg1 = ((temp_t2 >> 0x19) << 0x18) | (((temp_t2 >> 0x11) & 0xFF) << 0x10) | ((temp_t2 >> 1) & 0xFF00);
+        *arg2 = (s32) (*(u8 *)((u8 *)tmp3 + 0x1C));
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}

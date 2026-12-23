@@ -140,3 +140,20 @@ void func_004F8BC0(s32 arg0, s32 arg1)
         }
     }
 }
+
+extern s32 data_006E6490;
+void func_001B6000(s32);
+
+/* Synthesized from m2c (0x004FBF88) */
+void func_004FBF88(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_004FFA60(&arg0, 0, "net/networkGame.c", 0xB33);
+    if (temp_v0 != 0)
+    {
+        data_006E6490 = 0;
+        func_001B6000(temp_v0);
+        data_006E6490 = 1;
+    }
+}

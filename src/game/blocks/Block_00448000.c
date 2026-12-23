@@ -848,3 +848,21 @@ void func_0044B8D0(UnkObj44B8D0 *arg0)
     data_006B3CCC = 0;
     arg0->mField3C = 1;
 }
+
+extern f32 data_006B4D38;
+
+/* Synthesized from m2c (0x0044B220) */
+void func_0044B220(s32 arg0)
+{
+    data_006B4D38 = 1e+01f;
+    func_00151C98(0, 0, 0, func_0044B1E0, 7e+01f);
+    func_00151568(1, 1, 1, 2.0f);
+    func_0014E8F0(func_00104B28(0x4A4), -1, 0x204, 0, 0, 0);
+    func_0014F430(0);
+    func_0014E8F0(func_00104B28(0x4A6), -1, 0x30804, 0, 0, 0);
+    func_0014F430(0);
+    func_0014E8F0("", 1, 0x30004, 0, 0, 0);
+    func_00158030(data_00643674);
+    func_00159588(1, func_00104B28(0x19C8), 1, 0);
+    func_0014CE88(arg0, 0, 0.25f, 0.15f, 0.5f);
+}

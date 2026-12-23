@@ -333,3 +333,39 @@ block_3:
         }
     }
 }
+
+void func_00381AC0(void *, s32 *, s32);
+
+/* Synthesized from m2c (0x0024D678) */
+void func_0024D678(s32 *arg0, f32 fparg0)
+{
+    s32 sp0;
+    s32 sp4;
+
+    func_00381AC0(&sp0, &sp4, 1);
+    if (sp0 != 0)
+    {
+        *arg0 += func_0024CBE0(sp0, sp4, 0, 0x7F7F7F60, (f32) (data_00668718 + currentwindow->left), (f32) *arg0, fparg0);
+    }
+}
+
+extern s32 data_00687670;
+void func_0024E9D8(void *);
+void func_0024EBF8(void *, f32);
+void func_0024F350(void *, f32);
+void func_0024F600(void *, f32);
+
+/* Synthesized from m2c (0x0024F858) */
+void func_0024F858(s32 arg0, f32 fparg0)
+{
+    s32 sp0;
+
+    sp0 = arg0;
+    func_0024E9D8(&sp0);
+    func_0024EBF8(&sp0, fparg0);
+    func_0024F350(&sp0, fparg0);
+    if (data_00687670 == 0x64)
+    {
+        func_0024F600(&sp0, fparg0);
+    }
+}

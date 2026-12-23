@@ -611,3 +611,37 @@ s32 func_0016ED18(UnkObj16ED18 *arg0, s32 arg1, UnkObj16ED18_arg2 *arg2, s32 arg
     }
     return var_s0;
 }
+
+/* Synthesized from m2c (0x0016C870) */
+typedef struct UnkObj16C870_arg1
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj16C870_arg1;
+typedef struct UnkObj16C870_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    char pad18[0x8];
+} UnkObj16C870_sp0;
+
+void func_0016C870(s32 arg0, UnkObj16C870_arg1 *arg1, s32 arg2, s32 arg3)
+{
+    UnkObj16C870_sp0 sp0;
+
+    sp0.mField00 = arg1->mField00;
+    sp0.mField04 = -3.4028235e+38f;
+    sp0.mField08 = arg1->mField08;
+    sp0.mField0C = arg1->mField0C;
+    sp0.mField10 = arg1->mField10;
+    sp0.mField14 = arg1->mField14;
+    func_0016C528(&sp0, arg2, arg3);
+}

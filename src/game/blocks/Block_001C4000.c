@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/player.h"
 
 // Functions of 0x001C4000..0x001C7FFF whose class and translation unit are not known yet.
@@ -445,4 +446,92 @@ void func_001C5D20(void)
     }
     data_007FAB68 = 0;
     data_007FAB6C = 0;
+}
+
+void func_001226C0(void *);
+void func_001229F0();
+void func_00308ED0();
+
+/* Synthesized from m2c (0x001C40F8) */
+typedef struct UnkObj1C40F8_temp_t3_2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj1C40F8_temp_t3_2;
+
+void func_001C40F8(void)
+{
+    s32 temp_t3;
+    void *temp_t3_2;
+
+    if (currentview != ((void *)0))
+    {
+        temp_t3 = currentview->flags;
+        s32 tmp1 = temp_t3;
+        if ((tmp1 & 1) && !(temp_t3 & 8))
+        {
+            func_001226C0((u8 *)currentview + 0x224);
+            func_001229F0();
+            temp_t3_2 = (u8 *)currentview + 0x224;
+            char *tmp3 = (((UnkObj1C40F8_temp_t3_2 *)temp_t3_2))->mField14;
+            func_002D0BF8(currentview->window.left, tmp3, ((UnkObj1C40F8_temp_t3_2 *)temp_t3_2)->mField04, ((UnkObj1C40F8_temp_t3_2 *)temp_t3_2)->mField18);
+            func_00308ED0();
+        }
+    }
+    return;
+}
+
+extern char data_006539A8;
+
+/* Synthesized from m2c (0x001C7B98) */
+typedef struct UnkObj1C7B98
+{
+    char pad00[0x2E8];
+    f32 mField2E8; /* 0x2E8 */
+    f32 mField2EC; /* 0x2EC */
+    f32 mField2F0; /* 0x2F0 */
+    f32 mField2F4; /* 0x2F4 */
+    f32 mField2F8; /* 0x2F8 */
+    f32 mField2FC; /* 0x2FC */
+    f32 mField300; /* 0x300 */
+    char pad304[0xCD8];
+    f32 mFieldFDC; /* 0xFDC */
+    f32 mFieldFE0; /* 0xFE0 */
+    char padFE4[0x8];
+    f32 mFieldFEC; /* 0xFEC */
+    f32 mFieldFF0; /* 0xFF0 */
+    f32 mFieldFF4; /* 0xFF4 */
+} UnkObj1C7B98;
+typedef struct UnkObj1C7B98_temp_a1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+} UnkObj1C7B98_temp_a1;
+
+void func_001C7B98(UnkObj1C7B98 *arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+{
+    void *temp_a1;
+
+    temp_a1 = (arg1 << 5) + &data_006539A8;
+    arg0->mField2E8 = (f32) ((UnkObj1C7B98_temp_a1 *)temp_a1)->mField08;
+    arg0->mField2EC = (f32) ((UnkObj1C7B98_temp_a1 *)temp_a1)->mField0C;
+    arg0->mField2F0 = (f32) ((UnkObj1C7B98_temp_a1 *)temp_a1)->mField14;
+    arg0->mField2F4 = (f32) ((UnkObj1C7B98_temp_a1 *)temp_a1)->mField10;
+    arg0->mField2F8 = fparg3;
+    arg0->mField2FC = fparg2;
+    arg0->mField300 = (f32) ((UnkObj1C7B98_temp_a1 *)temp_a1)->mField18;
+    arg0->mFieldFEC = (f32) ((UnkObj1C7B98_temp_a1 *)temp_a1)->mField00;
+    arg0->mFieldFF0 = (f32) ((UnkObj1C7B98_temp_a1 *)temp_a1)->mField04;
+    arg0->mFieldFF4 = (f32) ((UnkObj1C7B98_temp_a1 *)temp_a1)->mField1C;
+    arg0->mFieldFE0 = fparg0;
+    arg0->mFieldFDC = fparg1;
 }

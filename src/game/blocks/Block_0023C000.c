@@ -329,3 +329,96 @@ block_3:
     }
     arg0->mField188 = (f32) 45.0f;
 }
+
+/* Synthesized from m2c (0x0023DFB8) */
+typedef struct UnkObj23DFB8
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x174];
+    s32 mField17C; /* 0x17C */
+    char pad180[0x4];
+    f32 mField184; /* 0x184 */
+    f32 mField188; /* 0x188 */
+} UnkObj23DFB8;
+typedef struct UnkObj23DFB8_arg1
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x4];
+    f32 mField20; /* 0x20 */
+} UnkObj23DFB8_arg1;
+
+void func_0023DFB8(UnkObj23DFB8 *arg0, UnkObj23DFB8_arg1 *arg1)
+{
+    s32 temp_t1;
+
+    temp_t1 = arg0->mField04;
+    if ((temp_t1 & 0x200000) && (arg0->mField17C != 2))
+    {
+        arg0->mField184 = (f32) 1.0f;
+    }
+    if (temp_t1 & 0x200000)
+    {
+        if (!(arg1->mField18 != 0x1A))
+        {
+            arg0->mField188 = 0.0f;
+        }
+        else
+        {
+            arg0->mField188 = (f32) (arg0->mField188 - arg1->mField20);
+        }
+        arg1->mField20 = 0.0f;
+        if (arg1->mField20 >= arg0->mField188)
+        {
+            func_0023DF70(arg0);
+        }
+    }
+    return;
+}
+
+s32 miscTextureGetNum(s32);
+s32 func_00180370(s32);
+void func_001805D8(void *, s32, s32);
+
+/* Synthesized from m2c (0x0023E128) */
+typedef struct UnkObj23E128
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x198];
+    f32 mField19C; /* 0x19C */
+} UnkObj23E128;
+typedef struct UnkObj23E128_temp_s3
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj23E128_temp_s3;
+typedef struct UnkObj23E128_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj23E128_elem;
+
+void func_0023E128(UnkObj23E128 *arg0)
+{
+    s32 temp_a1;
+    s32 temp_s2;
+    s32 temp_v0;
+    s32 var_s1;
+    void *temp_s3;
+
+    var_s1 = 0;
+    temp_s3 = *(s32 *)arg0->mField00;
+    temp_v0 = func_00180370(((UnkObj23E128_elem *)(u8 *)(((UnkObj23E128_temp_s3 *)temp_s3)->mField04))->mField04);
+    temp_s2 = temp_v0;
+    arg0->mField19C = (f32) (arg0->mField19C + (data_00669388 * (1.0f / (f32) data_0066EBA8)));
+    if (temp_v0 > 0)
+    {
+        do
+        {
+            temp_a1 = var_s1;
+            func_001805D8(((UnkObj23E128_temp_s3 *)temp_s3)->mField04, temp_a1, miscTextureGetNum(0x315));
+            var_s1 += 1;
+        } while (var_s1 < temp_s2);
+    }
+}

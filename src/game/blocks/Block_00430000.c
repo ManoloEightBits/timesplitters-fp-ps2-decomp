@@ -412,7 +412,8 @@ void func_004325C0(void)
 }
 
 void func_00433BB0();
-void func_00433DC8();
+struct UnkObj433DC8;
+void func_00433DC8(struct UnkObj433DC8 *arg0);
 void func_00461000(void *);
 void func_00151FE8(s32);
 void func_00157B60(void *, s32);
@@ -490,5 +491,84 @@ void func_00431590(UnkObj431590 *arg0)
             func_00111A00(&sp0);
         }
         func_00158400(arg0->mField2C, &data_006B3D68);
+    }
+}
+
+void func_002D0960(s32);
+s32 func_0042BB48();
+s32 func_0042BD18(void);
+void func_004329A0(s32, s32 *, s32, s32, f32);
+void func_00432C28(s32, void *, s32, s32, f32);
+
+/* Synthesized from m2c (0x004330A0) */
+void func_004330A0(s32 arg0, s32 arg1, s32 arg2, f32 fparg0)
+{
+    s32 sp0;
+    s32 sp4;
+    s32 temp_a0;
+    s32 temp_s0;
+    s32 var_s1;
+
+    sp4 = arg0;
+    sp0 = arg1;
+    func_002D0960(1);
+    if (func_0042BB48() == 0)
+    {
+        func_00432C28(0, &sp0, arg2, 0, fparg0);
+        func_004329A0(0, &sp4, arg2, 0, fparg0);
+    }
+    else
+    {
+        var_s1 = func_0042BD18() - 1;
+        if (var_s1 >= 0)
+        {
+            do
+            {
+                temp_s0 = var_s1 + 1;
+                temp_a0 = temp_s0;
+                var_s1 -= 1;
+                func_00432C28(temp_a0, &sp0, arg2, 1, fparg0);
+                func_004329A0(temp_s0, &sp4, arg2, 1, fparg0);
+            } while (var_s1 >= 0);
+        }
+    }
+}
+
+/* Synthesized from m2c (0x00433DC8) */
+typedef struct UnkObj433DC8
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj433DC8;
+typedef struct UnkObj433DC8_data_00644FC4
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj433DC8_data_00644FC4;
+typedef struct UnkObj433DC8_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj433DC8_sp0;
+
+void func_00433DC8(UnkObj433DC8 *arg0)
+{
+    UnkObj433DC8_sp0 sp0;
+    s32 temp_s0;
+
+    if (data_00687670 < 0x65)
+    {
+        if (data_00644FC8 != 0)
+        {
+            temp_s0 = ((UnkObj433DC8_data_00644FC4 *)data_00644FC4)->mField04;
+            func_00111B00(&sp0);
+            sp0.mField00 = temp_s0;
+            func_00111A00(&sp0);
+        }
+        func_001591B8(func_00461108(arg0->mField38));
+    }
+    else
+    {
+        func_001591B8(data_006B3CD4);
     }
 }

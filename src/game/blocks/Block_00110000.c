@@ -904,3 +904,93 @@ block_11:
         }
     }
 }
+
+/* Synthesized from m2c (0x001109A8) */
+s32 *func_001109A8(s32 arg0)
+{
+    s32 *var_t2;
+    s32 *var_v0;
+    s32 var_t1;
+
+    var_t1 = 0;
+    if (data_00617708 > 0)
+    {
+        var_t2 = data_00781E70;
+        while (1)
+        {
+            var_v0 = var_t2;
+            s32 *tmp1 = var_t2;
+            var_t2 = (s32 *)((u8 *)var_t2 + 0x64);
+            if (*tmp1 == arg0)
+            {
+                break;
+            }
+            var_t1 += 1;
+            if (var_t1 >= data_00617708)
+            {
+                goto block_4;
+            }
+        }
+    }
+    else
+    {
+block_4:
+        var_v0 = NULL;
+    }
+    return var_v0;
+}
+
+s32 func_002C07F8();
+
+/* Synthesized from m2c (0x00111E68) */
+typedef struct UnkObj111E68_var_t2
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+    char pad34[0x8];
+    s32 mField3C; /* 0x3C */
+} UnkObj111E68_var_t2;
+
+s32 func_00111E68(s32 arg0)
+{
+    s32 *var_t2;
+    s32 var_t1;
+
+    if (arg0 > 0)
+    {
+        if (arg0 & 0x20000000)
+        {
+            var_t1 = 0;
+            var_t2 = &data_0079DC28;
+            while (1)
+            {
+                if (!((((UnkObj111E68_var_t2 *)((s32 *)((u8 *)(&data_0079DC28) + var_t1 * 0x40)))->mField30 != arg0) || (((UnkObj111E68_var_t2 *)((s32 *)((u8 *)(&data_0079DC28) + var_t1 * 0x40)))->mField3C != 2)))
+                {
+                    break;
+                }
+                var_t1 += 1;
+                if (var_t1 >= 0x19)
+                {
+                    /* Duplicate return node #6. Try simplifying control flow for better match */
+                    return func_002C07F8();
+                }
+            }
+            /* Duplicate return node #9. Try simplifying control flow for better match */
+            return 0;
+        }
+        return func_002C07F8();
+    }
+    return 0;
+}
+
+extern f32 data_0061E5F4;
+
+/* Synthesized from m2c (0x001136A8) */
+void func_001136A8(void)
+{
+    data_0061E5E8 = 0.02f;
+    data_0061E5F0 = data_0061E5EC = 1.0f;
+    data_0061E5F4 = 1e+02f;
+    data_0061E608 = 0;
+    data_0061E5F8 = 1.0f;
+}

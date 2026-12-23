@@ -409,3 +409,179 @@ block_6:
         }
     }
 }
+
+/* Synthesized from m2c (0x001D85F0) */
+typedef struct UnkObj1D85F0_elem
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj1D85F0_elem;
+
+s32 func_001D85F0(s32 arg0)
+{
+    char *tmp8 = (((((UnkObj1D85F0_elem *)(u8 *)((((arg0 << 6) + &data_00655200)))))->mField2C & 2));
+    return !(!tmp8);
+}
+
+/* Synthesized from m2c (0x001D8A20) */
+typedef struct UnkObj1D8A20
+{
+    char pad00[0x108];
+    void *mField108; /* 0x108 */
+    void *mField10C; /* 0x10C */
+} UnkObj1D8A20;
+typedef struct UnkObj1D8A20_temp_a0
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x58];
+    void *mField7C; /* 0x7C */
+} UnkObj1D8A20_temp_a0;
+typedef struct UnkObj1D8A20_temp_v0
+{
+    char pad00[0xE94];
+    s32 mFieldE94; /* 0xE94 */
+} UnkObj1D8A20_temp_v0;
+typedef struct UnkObj1D8A20_elem
+{
+    char pad00[0xD4];
+    s32 mFieldD4; /* 0xD4 */
+} UnkObj1D8A20_elem;
+
+s32 func_001D8A20(UnkObj1D8A20 *arg0)
+{
+    s32 var_v0;
+    void *temp_a0;
+    void *temp_v0;
+
+    temp_v0 = arg0->mField108;
+    if (!(temp_v0 == ((void *)0)))
+    {
+        var_v0 = ((UnkObj1D8A20_temp_v0 *)temp_v0)->mFieldE94;
+    }
+    else
+    {
+        temp_a0 = arg0->mField10C;
+        if (temp_a0 != ((void *)0))
+        {
+            if (!(((UnkObj1D8A20_temp_a0 *)temp_a0)->mField20 != 0x200))
+            {
+                var_v0 = ((UnkObj1D8A20_elem *)(u8 *)(((UnkObj1D8A20_temp_a0 *)temp_a0)->mField7C))->mFieldD4;
+            }
+            else
+            {
+                var_v0 = 0;
+            }
+        }
+        else
+        {
+            var_v0 = 0;
+        }
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x001D8A78) */
+typedef struct UnkObj1D8A78
+{
+    char pad00[0x108];
+    void *mField108; /* 0x108 */
+    void *mField10C; /* 0x10C */
+} UnkObj1D8A78;
+typedef struct UnkObj1D8A78_temp_a0
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x58];
+    void *mField7C; /* 0x7C */
+} UnkObj1D8A78_temp_a0;
+typedef struct UnkObj1D8A78_temp_t3
+{
+    char pad00[0xE94];
+    s32 mFieldE94; /* 0xE94 */
+} UnkObj1D8A78_temp_t3;
+typedef struct UnkObj1D8A78_elem
+{
+    char pad00[0xD4];
+    s32 mFieldD4; /* 0xD4 */
+} UnkObj1D8A78_elem;
+
+void func_001D8A78(UnkObj1D8A78 *arg0, s32 arg1)
+{
+    void *temp_a0;
+    void *temp_t3;
+
+    temp_t3 = arg0->mField108;
+    if (!(temp_t3 == ((void *)0)))
+    {
+        ((UnkObj1D8A78_temp_t3 *)temp_t3)->mFieldE94 = arg1;
+    }
+    else
+    {
+        temp_a0 = arg0->mField10C;
+        if ((temp_a0 != ((void *)0)) && (((UnkObj1D8A78_temp_a0 *)temp_a0)->mField20 == 0x200))
+        {
+            ((UnkObj1D8A78_elem *)(u8 *)(((UnkObj1D8A78_temp_a0 *)temp_a0)->mField7C))->mFieldD4 = arg1;
+        }
+    }
+}
+
+/* Synthesized from m2c (0x001D8F40) */
+typedef struct UnkObj1D8F40_var_t2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x98];
+    f32 mField9C; /* 0x9C */
+    char padA0[0x68];
+    s32 mField108; /* 0x108 */
+} UnkObj1D8F40_var_t2;
+
+void *func_001D8F40(s32 arg0, s32 arg1, s32 arg2)
+{
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 var_f0;
+    s32 temp_f1_2;
+    s32 var_a7;
+    s32 var_t1;
+    void *var_t2;
+    void *var_v0;
+
+    var_a7 = 0x7FFFFFFF;
+    var_v0 = ((void *)0);
+    var_t2 = data_007FD314;
+    var_t1 = 0x54;
+    do
+    {
+        if (((UnkObj1D8F40_var_t2 *)var_t2)->mField00 != arg1)
+        {
+            var_t1 -= 1;
+        }
+        else if (((UnkObj1D8F40_var_t2 *)var_t2)->mField108 != arg0)
+        {
+            var_t1 -= 1;
+        }
+        else
+        {
+            temp_f1 = ((UnkObj1D8F40_var_t2 *)var_t2)->mField9C;
+            temp_f0 = (f32) arg2;
+            if (temp_f1 < temp_f0)
+            {
+                var_f0 = temp_f0 - temp_f1;
+            }
+            else
+            {
+                var_f0 = temp_f1 - temp_f0;
+            }
+            temp_f1_2 = (s32) var_f0;
+            if (temp_f1_2 < var_a7)
+            {
+                var_a7 = temp_f1_2;
+                var_v0 = var_t2;
+            }
+            var_t1 -= 1;
+        }
+        var_t2 += 0x230;
+    } while (var_t1 >= 0);
+    return var_v0;
+}
