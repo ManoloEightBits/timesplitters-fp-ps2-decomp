@@ -7,7 +7,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_002D0960(s32);                                               // 0x002D0960
+s32 dlSetBlend(s32);                                               // 0x002D0960
 void func_002D8A60(s32, s32, s32, s32, s32, s32);                     // 0x002D8A60
 void func_002D8AE8(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); // 0x002D8AE8
 void func_002D8FB8(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); // 0x002D8FB8
@@ -21,15 +21,15 @@ void func_001FDF68(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     temp_s0 = arg0 + ((s32) (arg2 - arg0) >> 1);
     sp10 = arg4;
     temp_s1 = arg1 + ((s32) (arg3 - arg1) >> 1);
-    func_002D0960(0xE);
+    dlSetBlend(0xE);
     func_002D8AE8(-6, -2, arg0, arg1, arg2, arg3, 1, 1, 1, 0x8080807F);
     func_002D8AE8(-2, -6, arg0, arg1, temp_s0, temp_s1, 1, 1, 1, 0x8080807F);
     func_002D8A60(-6, -2, arg0, arg1, temp_s0, temp_s1);
-    func_002D0960(sp10);
+    dlSetBlend(sp10);
     func_002D8FB8(-2, -6, arg0, arg1, arg2, arg3, 2, 2, 1, 0x8080807F);
 }
 
-s32 func_002CFD50(s32);
+s32 dlSetZB(s32);
 void func_001FEDA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_001FF030(s32, s32, s32, s32, s32, s32);
 void func_001FF330(s32, s32, s32, s32, s32, s32, f32, f32);
@@ -38,8 +38,8 @@ void func_001FF330(s32, s32, s32, s32, s32, s32, f32, f32);
 
 void func_001FDE98(void)
 {
-    func_002D0960(0xE);
-    func_002CFD50(0);
+    dlSetBlend(0xE);
+    dlSetZB(0);
     func_002D8AE8(-6, -2, currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, 1, 1, 1, 0x8080807F);
     func_002D8FB8(-2, -6, currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, 1, 1, 1, 0x8080807F);
 }
@@ -51,11 +51,11 @@ void func_001FEED8(s32 arg0)
     s32 temp_s1;
     s32 temp_s2;
 
-    temp_s2 = func_002CFD50(0);
-    temp_s1 = func_002D0960(3);
+    temp_s2 = dlSetZB(0);
+    temp_s1 = dlSetBlend(3);
     func_001FEDA0(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom, 0x3B0, arg0);
-    func_002CFD50(temp_s2);
-    func_002D0960(temp_s1);
+    dlSetZB(temp_s2);
+    dlSetBlend(temp_s1);
 }
 
 /* Synthesized from m2c (0x001FEF60) */
@@ -65,11 +65,11 @@ void func_001FEF60(s32 arg0)
     s32 temp_s1;
     s32 temp_s2;
 
-    temp_s2 = func_002CFD50(0);
-    temp_s1 = func_002D0960(3);
+    temp_s2 = dlSetZB(0);
+    temp_s1 = dlSetBlend(3);
     func_001FEDA0(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom, 0x331, arg0);
-    func_002CFD50(temp_s2);
-    func_002D0960(temp_s1);
+    dlSetZB(temp_s2);
+    dlSetBlend(temp_s1);
 }
 
 /* Synthesized from m2c (0x001FEFE8) */
@@ -86,19 +86,19 @@ void func_001FF288(f32 fparg0, f32 fparg1)
     s32 temp_s0;
     s32 temp_s1;
 
-    temp_s1 = func_002CFD50(0);
-    temp_s0 = func_002D0960(1);
+    temp_s1 = dlSetZB(0);
+    temp_s0 = dlSetBlend(1);
     func_001FF330(currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, 0x20, 0x7F7F7F7F, fparg0, fparg1);
-    func_002CFD50(temp_s1);
-    func_002D0960(temp_s0);
+    dlSetZB(temp_s1);
+    dlSetBlend(temp_s0);
 }
 
 /* Synthesized from m2c (0x001FDDD8) */
 
 void func_001FDDD8(void)
 {
-    func_002D0960(0xE);
-    func_002CFD50(0);
+    dlSetBlend(0xE);
+    dlSetZB(0);
     func_002D8AE8(-6, -2, currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, 2, 2, 0, 0x8080807F);
     func_002D8FB8(-2, -6, currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, 2, 2, 0, 0x8080807F);
 }
@@ -149,7 +149,7 @@ void func_001FE0B8(s32 arg0)
     s32 var_s0;
 
     var_s0 = arg0;
-    func_002CFD50(0);
+    dlSetZB(0);
     if (var_s0 > 0)
     {
         do
@@ -254,7 +254,7 @@ extern u8 data_00628E9D;
 extern s32 data_00687670;
 s32 func_001BF4C8(s32);
 void func_001FB8C8(u8, s32);
-void func_001FBAD8(f32);
+void ipFishEye(f32);
 void func_001FC660();
 void func_001FD1F0(s32 arg0, s32 arg1, f32 fparg0);
 void func_001FD3C0();
@@ -356,7 +356,7 @@ void func_001FE758(void)
     temp_f1 = ((UnkObj1FE758_temp_s2 *)temp_s2)->mField1B4;
     if (temp_f1 > 0.0f)
     {
-        func_001FBAD8(temp_f1 * 1.5f);
+        ipFishEye(temp_f1 * 1.5f);
     }
     if ((data_00628E9D == 0xA) && ((data_00687670 == 0xB) || (data_00687670 == 0x11) || (data_00687670 == 5) || (data_00687670 == 0x1A)))
     {
@@ -381,7 +381,8 @@ typedef struct UnkObj1FC3C8_temp_a1
     f32 mField40; /* 0x40 */
 } UnkObj1FC3C8_temp_a1;
 
-void func_001FC3C8(UnkObj1FC3C8 *arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2)
+// name: TS2 OPM53 SCUS-97176 symtab imageProcAddHeatToPoint (fx/imageproc.c)
+void imageProcAddHeatToPoint(UnkObj1FC3C8 *arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2)
 {
     f32 temp_f0;
     f32 temp_f0_2;
@@ -419,8 +420,8 @@ void func_001FD1F0(s32 arg0, s32 arg1, f32 fparg0)
     s32 temp_s6;
     s32 var_s1;
 
-    temp_s6 = func_002CFD50(0);
-    temp_s5 = func_002D0960(1);
+    temp_s6 = dlSetZB(0);
+    temp_s5 = dlSetBlend(1);
     dlSelectTextureKick(-6);
     for (var_s1 = 1; var_s1 < arg0; var_s1++)
     {
@@ -432,8 +433,8 @@ void func_001FD1F0(s32 arg0, s32 arg1, f32 fparg0)
         temp_a6 = currentwindow->right;
         func_002D3698(currentwindow->left, currentwindow->top, (s32) ((f32) temp_a6 + temp_f20_2), currentwindow->bottom, currentwindow->left * 0x10, currentwindow->top * 0x10, temp_a6 * 0x10, currentwindow->bottom * 0x10, temp_s0);
     }
-    func_002CFD50(temp_s6);
-    func_002D0960(temp_s5);
+    dlSetZB(temp_s6);
+    dlSetBlend(temp_s5);
     return;
 }
 

@@ -6,9 +6,9 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_002CFD50(s32);   // 0x002CFD50
+s32 dlSetZB(s32);   // 0x002CFD50
 void func_002D08A0(s32);  // 0x002D08A0
-s32 func_002D0960(s32);   // 0x002D0960
+s32 dlSetBlend(s32);   // 0x002D0960
 extern s32 data_006460D0;
 extern s32 data_006460D4;
 extern s32 data_006460D8;
@@ -19,13 +19,13 @@ void func_005E1418()
 {
     if (data_006460D4 != 0)
     {
-        func_002CFD50(data_006460D8);
+        dlSetZB(data_006460D8);
         data_006460D4 = 0;
     }
     if (data_006460D0 != 0)
     {
         func_002D08A0(data_006460E0);
-        func_002D0960(data_006460DC);
+        dlSetBlend(data_006460DC);
         data_006460D0 = 0;
     }
 }

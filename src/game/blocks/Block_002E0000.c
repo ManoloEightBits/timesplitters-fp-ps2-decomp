@@ -39,7 +39,8 @@ s32 func_002E1578()
     return 0;
 }
 
-void func_002E2458(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab ImageGetDetails (em/image.c)
+void ImageGetDetails(s32 arg0)
 {
     data_00673160 = data_0060CD08;
     data_00673164 = data_0060CD08 + 0x10480;

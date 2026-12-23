@@ -98,7 +98,7 @@ void dlSelectTextureKick(s32);
 void func_002D0488(s32);
 void func_002D1048(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_002D0960(s32);
+s32 dlSetBlend(s32);
 
 /* Synthesized from m2c (0x00535598) */
 typedef struct UnkObj535598
@@ -126,15 +126,15 @@ void func_00535598(UnkObj535598 *arg0, s32 arg1, f32 fparg0)
     func_0010AAA8(9);
     func_002D1048(8, data_00672E14, data_00672E18, data_00672E1C, (s32) arg0->mField00, (s32) arg0->mField04, (s32) arg0->mField08, (s32) arg0->mField0C, 0);
     func_002D0488(3);
-    func_002D0960(1);
+    dlSetBlend(1);
     temp_s2 = func_00104B28(*(s32 *)((func_0013B530(data_006B4E04) * 0x3C) + (u8 *)&data_006287E0));
     func_0010D158(temp_s2, temp_s1, func_00279C78(temp_s1, 0.3f), arg0->mField00, arg0->mField04 + 15.0f);
     func_002D0488(1);
     dlSelectTextureKick(arg1);
-    func_002D0960(6);
+    dlSetBlend(6);
     temp_s3 = (arg1 * 0x68) + *data_00671420;
     func_002D3698((s32) arg0->mField00, (s32) arg0->mField04, (s32) arg0->mField08, (s32) arg0->mField0C, 0, 0, ((UnkObj535598_temp_s3 *)temp_s3)->mField4C * 0x10, ((UnkObj535598_temp_s3 *)temp_s3)->mField52 * 0x10, temp_s1);
-    func_002D0960(1);
+    dlSetBlend(1);
     func_002D0488(1);
     func_002D1048(8, data_00672E14, data_00672E18, data_00672E1C, (s32) arg0->mField00, (s32) arg0->mField04, (s32) arg0->mField08, (s32) arg0->mField0C, 0);
 }

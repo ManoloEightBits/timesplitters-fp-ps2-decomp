@@ -364,7 +364,7 @@ extern f32 data_0060CDB0;
 extern char data_006FEB08;
 s32 miscTextureGetNum(s32);
 void dlSelectTextureKick(s32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x005688D0) */
@@ -392,7 +392,7 @@ void func_005688D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     temp_s0 = (arg0 * 0x18) + &data_006FEB08;
     temp_s1 = arg1 + ((UnkObj5688D0_temp_s0 *)temp_s0)->mField10;
     temp_s2 = arg2 + ((UnkObj5688D0_temp_s0 *)temp_s0)->mField14;
-    func_002D0960(1);
+    dlSetBlend(1);
     dlSelectTextureKick(temp_s3);
     temp_t2 = ((UnkObj5688D0_temp_s0 *)temp_s0)->mField08;
     temp_a4 = ((UnkObj5688D0_temp_s0 *)temp_s0)->mField00;

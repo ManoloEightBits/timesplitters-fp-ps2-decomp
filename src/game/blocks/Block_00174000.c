@@ -240,7 +240,7 @@ void func_001777E0(UnkObj1777E0 *arg0, s32 arg1)
 
 extern s32 data_00627BFC;
 s32 func_00135A68(void *, s32);
-void func_002CE0A0(s32, s32 *, s32 *);
+void emLoadTextureMem(s32, s32 *, s32 *);
 s32 func_002CF2D8(s32);
 void func_005D9A18(void *, const char *, ...);
 
@@ -262,7 +262,7 @@ void func_00175018(s32 arg0, s32 arg1)
     }
     else
     {
-        func_002CE0A0(temp_v0, temp_s1, temp_s1);
+        emLoadTextureMem(temp_v0, temp_s1, temp_s1);
     }
 }
 

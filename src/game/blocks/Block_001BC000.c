@@ -346,7 +346,7 @@ void func_001BF930(s32 arg0, UnkObj1BF930_arg1 *arg1, UnkObj1BF930_arg2 *arg2)
     arg2->mField08 = var_f0;
 }
 
-s32 func_001BC848(void *, f32, f32);
+s32 moveFindRoom(void *, f32, f32);
 
 /* Synthesized from m2c (0x001BEC10) */
 typedef struct UnkObj1BEC10
@@ -407,7 +407,7 @@ void func_001BEC10(UnkObj1BEC10 *arg0, UnkObj1BEC10_arg1 *arg1, s32 arg2)
     *(f32 *)&arg0->mFieldFD8 = 0.0f;
     if (arg2 == 0)
     {
-        temp_v0 = func_001BC848(arg1, 0.1f, 0.1f);
+        temp_v0 = moveFindRoom(arg1, 0.1f, 0.1f);
         arg0->mField2A4 = temp_v0;
         arg0->mField2A0 = temp_v0;
     }

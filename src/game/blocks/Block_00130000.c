@@ -394,7 +394,8 @@ typedef struct UnkObj133248_elem
     s32 mField04; /* 0x04 */
 } UnkObj133248_elem;
 
-void func_00133248(UnkObj133248 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab cs_fillgfxmtxslots (anim/cs_anim.c)
+void cs_fillgfxmtxslots(UnkObj133248 *arg0)
 {
     f32 *var_s1;
     f32 temp_f20;

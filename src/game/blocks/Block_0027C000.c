@@ -8,7 +8,7 @@
 
 s32 memAlloc(s32, s32);                                // 0x001079D8
 void func_00107C90();                                       // 0x00107C90
-s32 func_00116B20(s32, s32, s32, s32);                      // 0x00116B20
+s32 hittestBoxBox(s32, s32, s32, s32);                      // 0x00116B20
 void func_0027C840(s32, s32, s32, s32, s32, s32, s32, s32); // 0x0027C840
 void func_0027D618(s32);                                    // 0x0027D618
 void func_0027DDC0();                                       // 0x0027DDC0
@@ -53,7 +53,7 @@ void func_0027CB38(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 
     temp_s1 = arg0 + 8;
     temp_s2 = arg0 + 0x14;
-    if (func_00116B20(arg1, arg2, temp_s1, temp_s2) != 0)
+    if (hittestBoxBox(arg1, arg2, temp_s1, temp_s2) != 0)
     {
         func_0027C840(arg0, arg1, arg2, 1, temp_s1, temp_s2, arg3, arg4);
     }

@@ -362,7 +362,8 @@ typedef struct UnkObj167108
     s16 mField14; /* 0x14 */
 } UnkObj167108;
 
-void func_00167108(UnkObj167108 *arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab bgPortalTransform (bg/bg.c)
+void bgPortalTransform(UnkObj167108 *arg0, s32 arg1)
 {
     s32 var_s1;
     void *var_s0;

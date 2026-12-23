@@ -299,8 +299,8 @@ void func_005257A8(void)
 extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
 void func_002D29A0(s32, s32, s32, s32, s32);
-void func_002CFD50(s32);
-void func_002D0960(s32);
+void dlSetZB(s32);
+void dlSetBlend(s32);
 
 /* Synthesized from m2c (0x005257F0) */
 typedef struct UnkObj5257F0_currentview
@@ -343,8 +343,8 @@ void func_005257F0(f32 fparg0, f32 fparg1)
             }
         }
     }
-    func_002D0960(2);
-    func_002CFD50(0);
+    dlSetBlend(2);
+    dlSetZB(0);
     temp_f0 = (s32) var_f20;
     func_002D29A0(0, temp_f0, data_0066EBAC, temp_f0, 0x7F00007F);
     temp_f0_2 = (s32) var_f21;

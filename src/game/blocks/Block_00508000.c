@@ -195,7 +195,7 @@ extern s32 data_0068DE74;
 void func_00136138(void *, s32, s32);
 s32 func_00136C08(void *, s32, s32);
 void func_002C7D30(s32, s32, s32, s32, s32);
-void func_002CE0A0(s32, void *, void *);
+void emLoadTextureMem(s32, void *, void *);
 
 /* Synthesized from m2c (0x0050AEF0) */
 typedef struct UnkObj50AEF0_temp_s0
@@ -262,7 +262,7 @@ void func_0050AEF0(s32 arg0, s32 arg1, s32 arg2)
             temp_s0_2 = arg1 * 0x24;
             temp_s2_2 = temp_s0_2 + &data_00836CE8;
             func_00136138(sp, ((UnkObj50AEF0_temp_s2_2 *)temp_s2_2)->mField10, temp_s2);
-            func_002CE0A0(((UnkObj50AEF0_temp_s2_2 *)temp_s2_2)->mField10, temp_s2_2, temp_s0_2 + (&data_00836CE8 + 0x14));
+            emLoadTextureMem(((UnkObj50AEF0_temp_s2_2 *)temp_s2_2)->mField10, temp_s2_2, temp_s0_2 + (&data_00836CE8 + 0x14));
             ((UnkObj50AEF0_temp_s2_2 *)temp_s2_2)->mField00 = (s32) ((UnkObj50AEF0_temp_s2_2 *)temp_s2_2)->mField14;
         }
     }
@@ -325,11 +325,11 @@ void func_0050B3D8(void)
 extern s32 data_00672E14;
 extern s32 data_00672E18;
 extern s32 data_00672E1C;
-s32 func_002CFD50(s32);
+s32 dlSetZB(s32);
 void func_002CDFA8(s32);
 void dlSelectTextureKick(s32);
 void func_002D0488(s32);
-s32 func_002D0960(s32);
+s32 dlSetBlend(s32);
 void func_002D1048(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_002D19D0(s32, s32, s32, s32, s32);
 void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -342,8 +342,8 @@ void func_00509818(void)
     s32 temp_s6;
     s32 var_s0;
 
-    temp_s6 = func_002D0960(1);
-    temp_s4 = func_002CFD50(0);
+    temp_s6 = dlSetBlend(1);
+    temp_s4 = dlSetZB(0);
     for (var_s0 = 0; var_s0 < 2; var_s0++)
     {
         func_002D0488(2);
@@ -355,6 +355,6 @@ void func_00509818(void)
         func_002CDFA8(temp_a0);
     }
     func_002D1048(0xF, data_00672E14, data_00672E18, data_00672E1C, 0, 0, 0x10, 0x10, 0);
-    func_002D0960(temp_s6);
-    func_002CFD50(temp_s4);
+    dlSetBlend(temp_s6);
+    dlSetZB(temp_s4);
 }

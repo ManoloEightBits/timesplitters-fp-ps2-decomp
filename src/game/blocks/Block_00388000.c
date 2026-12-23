@@ -620,7 +620,7 @@ void func_0038A408(s32 arg0, s32 arg1)
     func_0038A2A8(arg0, arg1, 0);
 }
 
-s32 func_00185D78(s32);
+s32 padNumFromExtref(s32);
 void func_003B8498(s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x0038B480) */
@@ -646,7 +646,7 @@ void func_0038B480(void **arg0)
 
     temp_t2 = *arg0;
     temp_s0 = (!(((UnkObj38B480_temp_t2 *)temp_t2)->mFieldB0 & 0x800000)) ? 1 : 5;
-    func_003B8498(0, func_00185D78(((UnkObj38B480_temp_t2 *)temp_t2)->mField0C), temp_s0, 0, 0);
+    func_003B8498(0, padNumFromExtref(((UnkObj38B480_temp_t2 *)temp_t2)->mField0C), temp_s0, 0, 0);
     ((UnkObj38B480_players *)players)->mFieldE44 = 0;
     ((UnkObj38B480_players *)players)->mFieldE48 = 0;
     ((UnkObj38B480_players *)players)->mFieldE4C = 0;
@@ -688,7 +688,7 @@ void func_0038B500(void **arg0)
         {
             temp_t2 = *arg0;
             temp_s0 = (!(((UnkObj38B500_temp_t2 *)temp_t2)->mFieldB0 & 0x800000)) ? 1 : 5;
-            func_003B8498(1, func_00185D78(((UnkObj38B500_temp_t2 *)temp_t2)->mField0C), temp_s0, 0, 0);
+            func_003B8498(1, padNumFromExtref(((UnkObj38B500_temp_t2 *)temp_t2)->mField0C), temp_s0, 0, 0);
             ((UnkObj38B500_players *)players)->mField2274 = 0;
             ((UnkObj38B500_players *)players)->mField2278 = 0;
             ((UnkObj38B500_players *)players)->mField227C = 0;

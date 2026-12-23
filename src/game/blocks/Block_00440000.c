@@ -159,13 +159,13 @@ void func_00440E98(void)
 extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
 extern s32 data_0082BFB4;
-void func_002D0960(s32);
+void dlSetBlend(s32);
 void func_00435E70(s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x00441168) */
 void func_00441168(void)
 {
-    func_002D0960(1);
+    dlSetBlend(1);
     if (data_0082BFB4 != 0)
     {
         func_00435E70(data_0082BFB4, 0, 0, data_0066EBAC, data_0066EBB0);

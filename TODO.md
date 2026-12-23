@@ -75,9 +75,10 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      those functions. Tried and open, for reasons other than the vertices: `func_003F1838` (7 words) and `func_003483B0` (46 of 328), under `NON_MATCHING`;
      `func_00427E68` (the packing of the colour), `func_00123430` (vectors on the stack), `func_00428540` (which value goes in
      which saved register).
-   - **Name sweep** (asked for by the owner, 2026-12-22): 43 functions named from TS2 (`docs/BINARY.md`, "Functions named
-     from *TimeSplitters 2*") and 6 kernel calls. Run `ts2_match.py align` again when more names or prototypes are known; the
-     game files of TS2 (`game/`, `prop/`, `gun/`) have no run of three pairs in order yet.
+   - **Name sweep** (asked for by the owner, 2026-12-22 and again 2026-12-23): 43 functions named from TS2, then 172 more
+     (`docs/BINARY.md`, "Functions named from *TimeSplitters 2*"), and 6 kernel calls. Next: fifteen likely ones listed there, the
+     gaps with the same number of functions on both sides (`ts2_match.py gaps`), and TS2's names for the fields and globals that the
+     functions now named use, each checked in our code.
    - **Medium functions by hand** (the owner's choice, 2026-12-22): `draft_lab.py rank` lists them. Closest and still open:
      `func_001C4208`, `func_00535598`, `func_00569940` and `func_003584E8` (2 words), `func_001A3C50`, `func_004A74C0` and
      `func_004B9458` (5), `func_001501A0` (6), `func_001503A0` (8), `func_004D4510` (9). `func_00159A60` and `func_0044BA78`
@@ -90,7 +91,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      them `func_00104B28` (called by 519 drafts), `func_00111A00`, `func_0014E8F0`, `func_00159008` and `func_003960C0`. Their real
      signatures unlocked only 3 more drafts; what paid was finding the compiler's own conversions (22 drafts). Next in the
      list: `func_00152078`, `dlSelectTextureKick`, `func_0018C060`. Close and open:
-     `func_002D0960` (24 of 142 words, under `NON_MATCHING`), `func_002D0488` (3 words, order of the first `switch`), `func_002CFD50` (18), `func_00279C78`, `func_00396398`.
+     `dlSetBlend` (24 of 142 words, under `NON_MATCHING`), `func_002D0488` (3 words, order of the first `switch`), `dlSetZB` (18), `func_00279C78`, `func_00396398`.
    - **What the compiler and m2c hide** (the owner's choice, 2026-12-22): loops written with `goto` (`loop_forms.py`), addresses
      split in two halves, calls through a pointer whose result is dropped: 104 functions. The converter's last pass took all it
      could. About 480 drafts under 300 bytes still have a `goto loop_`, 340 of them 20 words or more away; then
@@ -219,7 +220,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    - `readelf` the Future Perfect demos (SCED-53122, `SLED_530.66`) and the 2005 prototypes (allowed): sections,
      `.symtab`, `.mdebug`, linkonce and source paths.
    - The anchors in `docs/BINARY.md`: the `P5CK` reader `func_001350E0` (field names from `tspak`/ValdiaKun, cited),
-     the player's health and armour (`func_0025F3B8`), ammunition, weapon heat, save data; their offsets feed the
+     the player's health and armour (`hudHealthArmourTick`), ammunition, weapon heat, save data; their offsets feed the
      struct types of step 2.
    - Fesl's Theater codes as immediates (`find_pattern.py`) and the handlers around `AddBlob`/`MemCheck`.
    - `HAB3X/ps2-decomp-library` as an index for the libraries' region ("Decided", 2026-12-22): which public functions exist

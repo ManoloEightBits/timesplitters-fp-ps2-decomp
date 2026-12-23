@@ -146,7 +146,8 @@ typedef struct UnkObj227FC0_elem
     s32 mField08; /* 0x08 */
 } UnkObj227FC0_elem;
 
-s32 func_00227FC0(void)
+// name: TS2 OPM53 SCUS-97176 symtab weatherGetCurrentWeatherData (fx/weather.c)
+s32 weatherGetCurrentWeatherData(void)
 {
     return ((UnkObj227FC0_elem *)(u8 *)(&data_00660F38))->mField04 + (((UnkObj227FC0_elem *)(u8 *)(&data_00660F38))->mField08 * 0x28);
 }

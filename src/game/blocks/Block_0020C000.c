@@ -36,7 +36,8 @@ typedef struct UnkObj20CB48_temp_t2
     f32 mField08; /* 0x08 */
 } UnkObj20CB48_temp_t2;
 
-void func_0020CB48(UnkObj20CB48 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab particleGlowTick (fx/particle.c)
+void particleGlowTick(UnkObj20CB48 *arg0)
 {
     void *temp_t2;
 
@@ -47,7 +48,7 @@ void func_0020CB48(UnkObj20CB48 *arg0)
 }
 
 extern s32 data_0066EBA8;
-void func_00203EA8();
+void particleFree();
 
 /* Synthesized from m2c (0x0020DDE8) */
 typedef struct UnkObj20DDE8
@@ -78,7 +79,7 @@ void func_0020DDE8(UnkObj20DDE8 *arg0)
         ((UnkObj20DDE8_temp_t1 *)temp_t1)->mField24 = (f32) (((UnkObj20DDE8_temp_t1 *)temp_t1)->mField24 * 0.98f);
         if (temp_f2 < 0.0f)
         {
-            func_00203EA8();
+            particleFree();
         }
     }
 }
@@ -156,7 +157,7 @@ void func_0020E0C0(UnkObj20E0C0 *arg0)
         ((UnkObj20E0C0_temp_t0 *)temp_t0)->mField38 = (f32) (arg0->mField28 + (((UnkObj20E0C0_temp_t0 *)temp_t0)->mField0C * temp_f3));
         if (temp_f2_3 < 0.0f)
         {
-            func_00203EA8();
+            particleFree();
         }
     }
 }

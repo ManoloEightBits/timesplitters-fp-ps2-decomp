@@ -365,12 +365,12 @@ s32 func_0016D010(s32 arg0)
 }
 
 extern char data_00646080;
-void func_00116B20();
+void hittestBoxBox();
 
 /* Synthesized from m2c (0x0016C4F0) */
 void func_0016C4F0(s32 arg0)
 {
-    func_00116B20(arg0, arg0 + 0xC, &data_00646080, &data_00646080 + 0xC);
+    hittestBoxBox(arg0, arg0 + 0xC, &data_00646080, &data_00646080 + 0xC);
 }
 
 /* Synthesized from m2c (0x0016CCE8) */
@@ -545,7 +545,7 @@ s32 func_0016CC78(s32 arg0, s32 arg1)
 }
 
 extern s32 data_00646060;
-s32 func_0016E8C8(void *, f32 *, s32, s32, s32, void *, f32 *);
+s32 bgPortalCrossed(void *, f32 *, s32, s32, s32, void *, f32 *);
 
 /* Synthesized from m2c (0x0016ED18) */
 typedef struct UnkObj16ED18
@@ -575,7 +575,8 @@ typedef struct UnkObj16ED18_sp10
     char pad0C[0x4];
 } UnkObj16ED18_sp10;
 
-s32 func_0016ED18(UnkObj16ED18 *arg0, s32 arg1, UnkObj16ED18_arg2 *arg2, s32 arg3)
+// name: TS2 OPM53 SCUS-97176 symtab bgLineGetEndRoom (bg/bg.c)
+s32 bgLineGetEndRoom(UnkObj16ED18 *arg0, s32 arg1, UnkObj16ED18_arg2 *arg2, s32 arg3)
 {
     UnkObj16ED18_sp0 sp0;
     UnkObj16ED18_sp10 sp10;
@@ -601,7 +602,7 @@ s32 func_0016ED18(UnkObj16ED18 *arg0, s32 arg1, UnkObj16ED18_arg2 *arg2, s32 arg
             var_a2 = var_s0;
             do
             {
-                temp_v0 = func_0016E8C8(&sp0, &sp10, var_a2, var_a3, arg3, &sp0, &sp10);
+                temp_v0 = bgPortalCrossed(&sp0, &sp10, var_a2, var_a3, arg3, &sp0, &sp10);
                 var_a3 = var_s0;
                 var_s0 = temp_v0;
                 if (temp_v0 == var_a3)

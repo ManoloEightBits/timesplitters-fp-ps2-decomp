@@ -362,7 +362,8 @@ typedef struct UnkObj2CB4C0_temp_t3
     s32 mField08; /* 0x08 */
 } UnkObj2CB4C0_temp_t3;
 
-s32 func_002CB4C0(s32 arg0, s32 arg1, s32 arg2)
+// name: TS2 OPM53 SCUS-97176 symtab zbtestStartAddGlow (fx/zbtest.c)
+s32 zbtestStartAddGlow(s32 arg0, s32 arg1, s32 arg2)
 {
     s32 temp_a7;
     s32 temp_t0;
@@ -416,7 +417,8 @@ extern s32 data_00671350;
 extern s32 data_0076E880;
 
 /* Synthesized from m2c (0x002CAF90) */
-void func_002CAF90(void)
+// name: TS2 OPM53 SCUS-97176 symtab zbtestEnd (fx/zbtest.c)
+void zbtestEnd(void)
 {
     s32 *var_t2;
     s32 var_t3;
@@ -489,10 +491,10 @@ extern s32 data_0066EBB0;
 void func_00103528();
 void func_00103688(s32, s32, s32, s32, s32, s32);
 void dlSelectTextureKick(s32);
-void func_002CFD50(s32);
+void dlSetZB(s32);
 void func_002D0488(s32);
 void func_002D0710(s32, s32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 void func_002D0BF8(s32, s32, s32, s32);
 void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -503,8 +505,8 @@ void func_002CAAC0(void)
     func_002D0710(-2, 5);
     func_002D0488(2);
     dlSelectTextureKick(-2);
-    func_002D0960(0xE);
-    func_002CFD50(0);
+    dlSetBlend(0xE);
+    dlSetZB(0);
     func_002D3698(0, 0, (s32) data_0066EBAC >> 2, (s32) data_0066EBB0 >> 2, 0, 0, data_0066EBAC * 0x10, data_0066EBB0 * 0x10, 0x80808080);
     func_00103688(-2, -1, -1, -1, -1, -1);
     func_00103528();
@@ -513,7 +515,7 @@ void func_002CAAC0(void)
     return;
 }
 
-void func_002CA890(s32, u32, s32, s32, s32, s32, s32, s32);
+void gsExecStoreImage(s32, u32, s32, s32, s32, s32, s32, s32);
 s32 func_002D0D60(s32);
 u32 func_002D0E60(s32);
 
@@ -523,7 +525,7 @@ void func_002CABB0(void)
     s32 temp_s0;
 
     temp_s0 = func_002D0D60(-2);
-    func_002CA890(temp_s0, func_002D0E60(-2) >> 6, 0x30, 0, 0, (s32) data_0066EBAC >> 2, ((s32) data_0066EBB0 >> 2) - 1, data_00671350);
+    gsExecStoreImage(temp_s0, func_002D0E60(-2) >> 6, 0x30, 0, 0, (s32) data_0066EBAC >> 2, ((s32) data_0066EBB0 >> 2) - 1, data_00671350);
     return;
 }
 

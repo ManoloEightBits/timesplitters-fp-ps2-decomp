@@ -371,7 +371,7 @@ five by itself, the rest is for `draft_lab.py try`.
   only the order of the instructions differs, look for another cause.
 - **Loops over a table (2026-12-23).** m2c shows a pointer or an offset that advances and an `if` before the `do`; the source was
   `for (i = 0; i < n; i++)` with `base + i * size`, and the compiler made the rest. Written back, the registers and what comes
-  before the loop come out right (`func_0018C6A0`, `func_0053D060`; 20 of 580 drafts at once). `index_loops.py` does it; it makes
+  before the loop come out right (`propGetAimProp`, `func_0053D060`; 20 of 580 drafts at once). `index_loops.py` does it; it makes
   other drafts worse, so the converter tries it as one more form and does not impose it.
   Also as `for`: loops that count down (`n -= 1; } while (n != 0);`) when nothing else reads the counter, because the compiler turns
   them round itself (9 of 393 drafts at once, one of 1,144 bytes); loops that start at another constant (`func_001FD1F0`); and
@@ -447,7 +447,7 @@ five by itself, the rest is for `draft_lab.py try`.
 - **A last argument `0` may be `0.0f`:** m2c gives an integer where a block had no prototype yet; `mtc1 $zero, $f12` before the call
   tells. The converter takes the type from the other blocks (`known_float_zeros`).
 - **Writes that never mix with the ones after them** point to types that alias: the compiler keeps the order of two stores only
-  when their types may name the same memory (`func_002D0960`, still open).
+  when their types may name the same memory (`dlSetBlend`, still open).
 - **Two result variables, one of them only a copy** (`var_v0 = 0;` in one branch, `var_v0 = var_s1;` in the other) are one variable
   in the source, returned at the end (`one_result`). Writing the copy as `var_v0 = var_s1` does not help: the compiler knows
   the value and loads the constant.

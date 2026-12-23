@@ -97,7 +97,7 @@ void func_0043C440(UnkObj43C440 *arg0)
 
 extern f32 data_00645108;
 void func_0010AAA8(s32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 void func_00383558(s32, s32, void *, void *, s32, s32);
 s32 func_00383E48(s32);
 
@@ -121,7 +121,7 @@ void func_0043D788(s32 arg0, UnkObj43D788_arg1 *arg1, UnkObj43D788_arg2 *arg2)
     temp_s3 = func_00383E48(data_006B4DA0);
     temp_s0 = (s32) (arg2->mField04 + (arg1->mField70 * data_00645108 * 0.1f));
     func_0010AAA8(0xF);
-    func_002D0960(1);
+    dlSetBlend(1);
     func_00383558(temp_s3, arg0, arg1, arg2, temp_s0, 1);
     return;
 }

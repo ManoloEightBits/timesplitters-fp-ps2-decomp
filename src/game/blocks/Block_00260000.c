@@ -57,7 +57,7 @@ void func_00261240(UnkObj261240 *arg0)
     }
 }
 
-void func_002D0960(s32);
+void dlSetBlend(s32);
 void func_002D19D0(s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x002612C0) */
@@ -88,7 +88,7 @@ void func_002612C0(UnkObj2612C0 *arg0)
         temp_f20 = temp_f21 * 0.5f * var_f2;
         temp_f21_2 = temp_f21 - temp_f20;
         temp_s0 = (s32) (var_f2 * 127.0f);
-        func_002D0960(1);
+        dlSetBlend(1);
         func_002D19D0(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom, temp_s0 | 0x7F7F7F00);
         temp_a1 = currentwindow->top;
         func_002D19D0(currentwindow->left, temp_a1, currentwindow->right, (s32) ((f32) temp_a1 + temp_f20), 0x7F000000);

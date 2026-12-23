@@ -11,9 +11,9 @@ void func_00170718();         // 0x00170718
 void func_00193E18(s32, s32); // 0x00193E18
 void func_00220CB0(s32);      // 0x00220CB0
 void func_00244088();         // 0x00244088
-s32 func_002CFD50(s32);       // 0x002CFD50
+s32 dlSetZB(s32);       // 0x002CFD50
 s32 func_002D0488(s32);       // 0x002D0488
-s32 func_002D0960(s32);       // 0x002D0960
+s32 dlSetBlend(s32);       // 0x002D0960
 void func_00309990(s32);      // 0x00309990
 extern s32 data_006460C4;
 
@@ -29,14 +29,14 @@ void func_0016B0F0()
 
 void func_0016B870()
 {
-    func_002D0960(0);
-    func_002CFD50(4);
+    dlSetBlend(0);
+    dlSetZB(4);
     func_00193E18(0xD5, 0);
-    func_002D0960(1);
-    func_002CFD50(5);
+    dlSetBlend(1);
+    dlSetZB(5);
     func_00193E18(0xD5, 2);
-    func_002D0960(1);
-    func_002CFD50(2);
+    dlSetBlend(1);
+    dlSetZB(2);
     func_00193E18(0xD5, 1);
     func_00220CB0(0xD5);
 }
@@ -48,7 +48,7 @@ void func_0016BD08()
     temp_s0 = func_002D0488(0);
     func_00309990(2);
     func_00309990(1);
-    func_002CFD50(4);
+    dlSetZB(4);
     func_00244088();
     func_002D0488(temp_s0);
 }
@@ -182,16 +182,16 @@ void func_0016B8F0(s32 arg0)
     s32 temp_s3;
     void *temp_t3;
 
-    temp_s3 = func_002CFD50(0xC);
-    func_002D0960(0);
+    temp_s3 = dlSetZB(0xC);
+    dlSetBlend(0);
     if (!(currentview->flags & 0x8000))
     {
         if (((UnkObj16B8F0_currentview *)currentview)->mFieldE04 != 0)
         {
             func_00193E18(currentview->num + 0xCF, 0);
         }
-        func_002D0960(1);
-        func_002CFD50(0xC);
+        dlSetBlend(1);
+        dlSetZB(0xC);
         if (((UnkObj16B8F0_currentview *)currentview)->mFieldE04 != 0)
         {
             func_00193E18(currentview->num + 0xCF, 1);
@@ -199,7 +199,7 @@ void func_0016B8F0(s32 arg0)
         func_002313F8();
     }
     func_0022ED68();
-    func_002CFD50(4);
+    dlSetZB(4);
     func_00309828(0);
     if (!(((UnkObj16B8F0_elem *)(u8 *)(&data_00628E50))->mField50 & 0x20000200))
     {
@@ -217,9 +217,9 @@ void func_0016B8F0(s32 arg0)
     }
     temp_t3 = currentwindow;
     func_002D0BF8(((UnkObj16B8F0_temp_t3 *)temp_t3)->mField00, ((UnkObj16B8F0_temp_t3 *)temp_t3)->mField14, ((UnkObj16B8F0_temp_t3 *)temp_t3)->mField04, ((UnkObj16B8F0_temp_t3 *)temp_t3)->mField18);
-    func_002D0960(1);
+    dlSetBlend(1);
     func_002262D8();
-    func_002CFD50(temp_s3);
+    dlSetZB(temp_s3);
     func_005E2D00(0);
     return;
 }

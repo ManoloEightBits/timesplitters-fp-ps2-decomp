@@ -552,7 +552,8 @@ void func_00161018(s32 arg0, s32 arg1)
 extern char data_00644FD0;
 
 /* Synthesized from m2c (0x00162030) */
-s32 func_00162030(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab guiGetIconTexNum (front/gui.c)
+s32 guiGetIconTexNum(s32 arg0)
 {
     return *(s32 *)((arg0 * 4) + (u8 *)&data_00644FD0);
 }
@@ -566,7 +567,8 @@ typedef struct UnkObj162060_elem
     u16 mField4C; /* 0x4C */
 } UnkObj162060_elem;
 
-u16 func_00162060(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab guiGetIconWidth (front/gui.c)
+u16 guiGetIconWidth(s32 arg0)
 {
     return ((UnkObj162060_elem *)(u8 *)(((*(s32 *)((arg0 * 4) + (u8 *)&data_00644FD0) * 0x68) + *data_00671420)))->mField4C;
 }
@@ -578,7 +580,8 @@ typedef struct UnkObj1620B0_elem
     u16 mField52; /* 0x52 */
 } UnkObj1620B0_elem;
 
-u16 func_001620B0(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab guiGetIconHeight (front/gui.c)
+u16 guiGetIconHeight(s32 arg0)
 {
     return ((UnkObj1620B0_elem *)(u8 *)(((*(s32 *)((arg0 * 4) + (u8 *)&data_00644FD0) * 0x68) + *data_00671420)))->mField52;
 }
@@ -743,12 +746,13 @@ s32 func_00162D00(void)
     return (s32)data_00714960;
 }
 
-void func_001611E0();
+void guiRestart();
 
 /* Synthesized from m2c (0x00161410) */
-void func_00161410(void)
+// name: TS2 OPM53 SCUS-97176 symtab guiReset (front/gui.c)
+void guiReset(void)
 {
-    func_001611E0();
+    guiRestart();
     return;
 }
 
@@ -1170,7 +1174,8 @@ typedef struct UnkObj162100_temp_t3
     u16 mField52; /* 0x52 */
 } UnkObj162100_temp_t3;
 
-void func_00162100(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1)
+// name: TS2 OPM53 SCUS-97176 symtab guiDrawIcon (front/gui.c)
+void guiDrawIcon(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1)
 {
     s32 temp_a0;
     u16 temp_s0;

@@ -362,7 +362,7 @@ f32 func_00333BB8(void)
 extern s32 data_0068C18C;
 extern s32 data_008282C8;
 extern s32 data_00628F80;
-s32 func_001BC848(void *, f32, f32);
+s32 moveFindRoom(void *, f32, f32);
 void func_00224288(s32, s32, s32, s32, s32, s32, void *, f32 *, f32);
 void *func_0028ED90();
 s32 miscTextureGetNum(s32);
@@ -448,7 +448,7 @@ s32 func_00330CC0(s32 arg0, UnkObj330CC0_arg1 *arg1)
                 sp0.mField04 = temp_f7 + (temp_f4 * -0.1f);
                 sp10.mField08 = temp_f5;
                 sp0.mField08 = temp_f6 + (temp_f5 * -0.1f);
-                func_00224288(miscTextureGetNum(0x3AF), 1, 0x7F3F3F3F, 0, 1, func_001BC848(&sp0, 0.0f, 0.0f), &sp0, &sp10, 0.55f);
+                func_00224288(miscTextureGetNum(0x3AF), 1, 0x7F3F3F3F, 0, 1, moveFindRoom(&sp0, 0.0f, 0.0f), &sp0, &sp10, 0.55f);
                 ((UnkObj330CC0_elem *)(u8 *)(&data_008282C8))->mField00 = (f32) arg1->mField00;
                 data_0068C18C = data_00628F80;
                 ((UnkObj330CC0_elem *)(u8 *)(&data_008282C8))->mField04 = (f32) arg1->mField04;

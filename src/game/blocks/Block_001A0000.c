@@ -402,7 +402,7 @@ void func_001A38E8(UnkObj1A38E8 *arg0)
 }
 
 extern f32 data_00669388;
-void func_00275B88(s32, f32, f32, f32);
+void matrixScaleSet(s32, f32, f32, f32);
 
 /* Synthesized from m2c (0x001A1F90) */
 typedef struct UnkObj1A1F90
@@ -448,7 +448,7 @@ void func_001A1F90(UnkObj1A1F90 *arg0)
             temp_f12 = ((UnkObj1A1F90_temp_s1 *)temp_s1)->mField10;
             temp_t3 = var_s0 << 6;
             var_s0 += 1;
-            func_00275B88(((UnkObj1A1F90_var_t1 *)var_t1)->mField10 + temp_t3, temp_f12, temp_f12, temp_f12);
+            matrixScaleSet(((UnkObj1A1F90_var_t1 *)var_t1)->mField10 + temp_t3, temp_f12, temp_f12, temp_f12);
             var_t1 = arg0->mField04;
         } while (var_s0 < *(s32 *)((UnkObj1A1F90_var_t1 *)var_t1)->mField04);
     }

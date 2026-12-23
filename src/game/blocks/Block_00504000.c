@@ -382,7 +382,7 @@ void func_0010AAA8(s32);
 f32 func_0010B208(void *);
 f32 func_0010B288(void *);
 void func_0010CE38(s32 *, s32 *, void *, s32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 s32 func_00563330(s32);
 
 /* Synthesized from m2c (0x005060D0) */
@@ -421,7 +421,7 @@ void func_005060D0(UnkObj5060D0 *arg0, s32 arg1, UnkObj5060D0_arg2 *arg2)
     temp_s2 = (fptoui(arg0->mFieldF0 * 127.0f) & 0xFF) | 0x7F7F7F00;
     temp_s0 = func_00104B28(0x1BD5);
     func_00104BA0(&sp0, temp_s0, "s", func_00563330(0));
-    func_002D0960(1);
+    dlSetBlend(1);
     func_0010AAA8(0x15);
     func_0010A8A8(&sp0, 0, 0, (arg2->mField08 - arg2->mField00) - 4e+01f);
     spA0 = (s32) (temp_f20 - (func_0010B208(&sp0) * temp_f22));

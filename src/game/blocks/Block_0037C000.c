@@ -228,7 +228,7 @@ extern char data_0066BF80;
 extern s32 data_0066EBA8;
 extern char data_0069DD90;
 s32 func_00104B28(s32);
-s32 func_00185D78(s32);
+s32 padNumFromExtref(s32);
 void func_0018C060(void *, s32, void *);
 void func_001D31E8(void **, s32, s32);
 void func_00248CC0(s32, s32, s32, f32);
@@ -290,7 +290,7 @@ void func_0037C740(void)
                 }
                 var_s3 += 1;
                 ((UnkObj37C740_temp_s0 *)temp_s0)->mField28 = (s32) (((UnkObj37C740_temp_s0 *)temp_s0)->mField28 & ~0x10);
-                func_001D31E8(temp_s1, func_00185D78(0x41E), 1);
+                func_001D31E8(temp_s1, padNumFromExtref(0x41E), 1);
                 ((UnkObj37C740_data_0069DDA0 *)data_0069DDA0)->mField00 = 1;
             } while (var_s3 < data_0066B924);
         }

@@ -147,7 +147,7 @@ void func_0048B328(UnkObj48B328 *arg0, UnkObj48B328_arg1 *arg1, s32 arg2)
     }
 }
 
-void *func_004BCCE8(s32, s32);
+void *MM_FileGetChunk(s32, s32);
 
 /* Synthesized from m2c (0x00489E38) */
 typedef struct UnkObj489E38_elem
@@ -158,7 +158,7 @@ typedef struct UnkObj489E38_elem
 
 void func_00489E38(s32 arg0, s32 arg1)
 {
-    ((UnkObj489E38_elem *)(u8 *)(func_004BCCE8(arg1, 0xC77668)))->mField248 = arg0;
+    ((UnkObj489E38_elem *)(u8 *)(MM_FileGetChunk(arg1, 0xC77668)))->mField248 = arg0;
 }
 
 
@@ -280,7 +280,7 @@ u8 func_00489D70(u8 *arg0)
 {
     if (*arg0 != 0)
     {
-        return ((UnkObj489D70_elem *)(u8 *)(func_004BCCE8(arg0, 0xC77668)))->mField09;
+        return ((UnkObj489D70_elem *)(u8 *)(MM_FileGetChunk(arg0, 0xC77668)))->mField09;
     }
     return 0;
 }
@@ -296,7 +296,7 @@ s32 func_00489DF8(s32 *arg0)
 {
     if (*arg0 != 0)
     {
-        return ((UnkObj489DF8_elem *)(u8 *)(func_004BCCE8(arg0, 0xC77668)))->mField248;
+        return ((UnkObj489DF8_elem *)(u8 *)(MM_FileGetChunk(arg0, 0xC77668)))->mField248;
     }
     return 0;
 }

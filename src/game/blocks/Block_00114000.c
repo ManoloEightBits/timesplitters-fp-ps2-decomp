@@ -29,7 +29,8 @@ extern s32 data_0079ED10;
 extern s32 data_0079ED90;
 extern s32 data_0079ED98;
 
-void func_00114D88()
+// name: TS2 OPM53 SCUS-97176 symtab mcardEnd (mcard/mcard.c)
+void mcardEnd()
 {
 }
 
@@ -395,7 +396,8 @@ typedef struct UnkObj116B20_arg3
     f32 mField08; /* 0x08 */
 } UnkObj116B20_arg3;
 
-s32 func_00116B20(UnkObj116B20 *arg0, UnkObj116B20_arg1 *arg1, UnkObj116B20_arg2 *arg2, UnkObj116B20_arg3 *arg3)
+// name: TS2 OPM53 SCUS-97176 symtab hittestBoxBox (hittest/hittest.c)
+s32 hittestBoxBox(UnkObj116B20 *arg0, UnkObj116B20_arg1 *arg1, UnkObj116B20_arg2 *arg2, UnkObj116B20_arg3 *arg3)
 {
     s32 var_v0;
 
@@ -499,7 +501,8 @@ extern s32 data_0079EC80;
 void makeIconSys(s32);
 
 /* Synthesized from m2c (0x001160E0) */
-void func_001160E0(s32 arg0, s32 arg1, s32 arg2)
+// name: TS2 OPM53 SCUS-97176 symtab mcardMkdir (mcard/mcard.c)
+void mcardMkdir(s32 arg0, s32 arg1, s32 arg2)
 {
     s32 *var_s1;
 
@@ -528,7 +531,8 @@ void func_001160E0(s32 arg0, s32 arg1, s32 arg2)
 }
 
 /* Synthesized from m2c (0x001161C0) */
-void func_001161C0(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab mcardCheckDir (mcard/mcard.c)
+void mcardCheckDir(s32 arg0)
 {
     s32 *var_s1;
 

@@ -65,7 +65,8 @@ typedef struct UnkObj204420_arg1
     s32 mField44; /* 0x44 */
 } UnkObj204420_arg1;
 
-s32 func_00204420(UnkObj204420 *arg0, UnkObj204420_arg1 *arg1, s32 arg2)
+// name: TS2 OPM53 SCUS-97176 symtab particleCloneIsVisible (fx/particle.c)
+s32 particleCloneIsVisible(UnkObj204420 *arg0, UnkObj204420_arg1 *arg1, s32 arg2)
 {
     s32 temp_t2;
     s32 var_v0;
@@ -90,7 +91,8 @@ typedef struct UnkObj204398
     f32 mField38; /* 0x38 */
 } UnkObj204398;
 
-s32 func_00204398(UnkObj204398 *arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab particleGroupIsVisible (fx/particle.c)
+s32 particleGroupIsVisible(UnkObj204398 *arg0, s32 arg1)
 {
     s32 temp_a7;
     s32 var_v0;
@@ -120,7 +122,8 @@ typedef struct UnkObj204320_elem
     s32 mField08; /* 0x08 */
 } UnkObj204320_elem;
 
-s32 func_00204320(UnkObj204320 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab particleIsTrailFull (fx/particle.c)
+s32 particleIsTrailFull(UnkObj204320 *arg0)
 {
     s32 temp_t2;
     s32 var_v0;
@@ -148,7 +151,8 @@ typedef struct UnkObj2041D8_arg1
     f32 mField08; /* 0x08 */
 } UnkObj2041D8_arg1;
 
-void func_002041D8(UnkObj2041D8 *arg0, UnkObj2041D8_arg1 *arg1)
+// name: TS2 OPM53 SCUS-97176 symtab particleUpdateVelocity (fx/particle.c)
+void particleUpdateVelocity(UnkObj2041D8 *arg0, UnkObj2041D8_arg1 *arg1)
 {
     if (arg0 != ((void *)0))
     {
@@ -173,7 +177,8 @@ typedef struct UnkObj2042E0_arg1
     f32 mField08; /* 0x08 */
 } UnkObj2042E0_arg1;
 
-void func_002042E0(UnkObj2042E0 *arg0, UnkObj2042E0_arg1 *arg1)
+// name: TS2 OPM53 SCUS-97176 symtab particleUpdatePos (fx/particle.c)
+void particleUpdatePos(UnkObj2042E0 *arg0, UnkObj2042E0_arg1 *arg1)
 {
     if (arg0 != ((void *)0))
     {
@@ -185,7 +190,7 @@ void func_002042E0(UnkObj2042E0 *arg0, UnkObj2042E0_arg1 *arg1)
 
 extern f32 data_00660150;
 s32 func_0016C600(s32, void *, void *, s32);
-void *func_00204010(s32, s32);
+void *particleGetGroup(s32, s32);
 f32 func_00277F18();
 s32 func_003071D8();
 
@@ -227,7 +232,8 @@ typedef struct UnkObj205610_temp_v0
     void *mField18; /* 0x18 */
 } UnkObj205610_temp_v0;
 
-void *func_00205610(s32 arg0, UnkObj205610_arg1 *arg1)
+// name: TS2 OPM53 SCUS-97176 symtab particleNewBulletSmoke (fx/particle.c)
+void *particleNewBulletSmoke(s32 arg0, UnkObj205610_arg1 *arg1)
 {
     f32 *var_s0;
     f32 temp_f20;
@@ -240,7 +246,7 @@ void *func_00205610(s32 arg0, UnkObj205610_arg1 *arg1)
     void *temp_v0;
 
     var_s2 = 0;
-    temp_v0 = func_00204010(2, 1);
+    temp_v0 = particleGetGroup(2, 1);
     temp_s3 = ((UnkObj205610_temp_v0 *)temp_v0)->mField18;
     temp_s1 = temp_v0;
     temp_v0_2 = func_003071D8();

@@ -162,7 +162,8 @@ typedef struct UnkObj203FB0_var_v0
     void *mField64; /* 0x64 */
 } UnkObj203FB0_var_v0;
 
-void *func_00203FB0(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab particleGetLastInUsedList (fx/particle.c)
+void *particleGetLastInUsedList(s32 arg0)
 {
     void *temp_t3;
     void *var_t2;
@@ -240,7 +241,7 @@ void func_00201008(UnkObj201008 *arg0)
 
 extern s32 data_006600F8;
 extern s32 data_0076E880;
-void func_00203EA8(s32);
+void particleFree(s32);
 
 /* Synthesized from m2c (0x00203E20) */
 void func_00203E20(void)
@@ -258,7 +259,7 @@ void func_00203E20(void)
             var_s0 -= 1;
             temp_a0_2 = data_006600F8 + var_s1;
             var_s1 += 0xD0;
-            func_00203EA8(temp_a0_2);
+            particleFree(temp_a0_2);
         } while (var_s0 >= 0);
         if (data_0076E880 == 0)
         {

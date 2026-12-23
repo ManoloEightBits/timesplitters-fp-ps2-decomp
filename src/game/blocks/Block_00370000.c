@@ -708,7 +708,7 @@ void func_00373CD8(void)
 }
 
 void func_002759A8(s32, f32, f32, f32);
-void func_00275B88(s32, f32, f32, f32);
+void matrixScaleSet(s32, f32, f32, f32);
 
 /* Synthesized from m2c (0x00373E68) */
 typedef struct UnkObj373E68
@@ -734,7 +734,7 @@ void func_00373E68(UnkObj373E68 *arg0)
 
     temp_f20 = ((UnkObj373E68_elem *)(u8 *)(arg0->mField7C))->mField04;
     func_00580750(((UnkObj373E68_elem *)(u8 *)(arg0->mField04))->mField10);
-    func_00275B88(((UnkObj373E68_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, 1.0f, fabsf(temp_f20 / 0.484f) + 1.0f, 1.0f);
+    matrixScaleSet(((UnkObj373E68_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, 1.0f, fabsf(temp_f20 / 0.484f) + 1.0f, 1.0f);
     func_002759A8(((UnkObj373E68_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80, 0.0f, temp_f20, 0.0f);
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
     return;

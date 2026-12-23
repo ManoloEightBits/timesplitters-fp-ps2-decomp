@@ -103,7 +103,7 @@ void func_001226E8(s32, s32, s32, s32);
 void func_00122868(f32, f32, f32);
 void func_001229F0();
 void func_00158500(s32, s32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 void func_002D0BF8(s32, s32, s32, s32);
 void func_00453A80();
 void func_00453B68();
@@ -114,7 +114,7 @@ void func_0044C7C0(void)
 {
     f32 temp_f12;
 
-    func_002D0960(1);
+    dlSetBlend(1);
     func_001226C0(&data_006B59F0);
     func_001226E8(0, 0, data_0066EBAC, data_0066EBB0);
     temp_f12 = data_0061ECD8 + 8355841.0f;

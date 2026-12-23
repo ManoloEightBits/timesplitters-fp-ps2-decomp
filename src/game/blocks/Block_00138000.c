@@ -8,8 +8,8 @@
 
 void func_00136D50();                 // 0x00136D50
 void func_00136D88();                 // 0x00136D88
-void func_001384D0();                 // 0x001384D0
-void func_00138740();                 // 0x00138740
+void GetHeader();                 // 0x001384D0
+void Inflate();                 // 0x00138740
 void func_001398A8();                 // 0x001398A8
 void func_005D7D54(s32, s32, s32);    // 0x005D7D54
 void func_005D7F08(void *, s32, s32); // 0x005D7F08
@@ -56,8 +56,8 @@ s32 func_001387E0(s32 arg0, s32 arg1, s32 arg2)
     data_007A09A4 = arg1;
     data_007A09AC = 0;
     data_007A09A0 = 0;
-    func_001384D0();
-    func_00138740();
+    GetHeader();
+    Inflate();
     func_00136D88();
     return data_007A09B0;
 }
@@ -327,7 +327,8 @@ typedef struct UnkObj139528_var_s0
     s32 mField10; /* 0x10 */
 } UnkObj139528_var_s0;
 
-void func_00139528(void)
+// name: TS2 OPM53 SCUS-97176 symtab preloadExecAfter (file/preload.c)
+void preloadExecAfter(void)
 {
     void *var_s0;
 
@@ -422,7 +423,8 @@ typedef struct UnkObj138928_var_t2
     s32 mField14; /* 0x14 */
 } UnkObj138928_var_t2;
 
-void func_00138928(void)
+// name: TS2 OPM53 SCUS-97176 symtab preloadReset (file/preload.c)
+void preloadReset(void)
 {
     s32 *var_t2;
 
@@ -445,8 +447,8 @@ void func_00138928(void)
 void func_00136118(s32, s32);
 void func_0027B970(f32);
 void func_0027BA00(s32);
-void func_002CE0D0(s32, s32, s32);
-void func_002CE220(s32, s32, s32);
+void emLoadTextureName(s32, s32, s32);
+void emLoadTextureNum(s32, s32, s32);
 
 /* Synthesized from m2c (0x00139700) */
 typedef struct UnkObj139700_var_s0
@@ -477,12 +479,12 @@ void func_00139700(void)
             temp_t3 = ((UnkObj139700_var_s0 *)var_s0)->mField00;
             if (temp_t3 == 3)
             {
-                func_002CE220(((UnkObj139700_var_s0 *)var_s0)->mField04, ((UnkObj139700_var_s0 *)var_s0)->mField10, ((UnkObj139700_var_s0 *)var_s0)->mField14);
+                emLoadTextureNum(((UnkObj139700_var_s0 *)var_s0)->mField04, ((UnkObj139700_var_s0 *)var_s0)->mField10, ((UnkObj139700_var_s0 *)var_s0)->mField14);
             }
             else if (temp_t3 == 2)
             {
                 func_00136118(((UnkObj139700_var_s0 *)var_s0)->mField08, 0);
-                func_002CE0D0(((UnkObj139700_var_s0 *)var_s0)->mField08, ((UnkObj139700_var_s0 *)var_s0)->mField10, ((UnkObj139700_var_s0 *)var_s0)->mField14);
+                emLoadTextureName(((UnkObj139700_var_s0 *)var_s0)->mField08, ((UnkObj139700_var_s0 *)var_s0)->mField10, ((UnkObj139700_var_s0 *)var_s0)->mField14);
             }
             var_s1 += 1;
             var_s0 = ((UnkObj139700_var_s0 *)var_s0)->mField18;

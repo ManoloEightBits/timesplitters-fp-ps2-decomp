@@ -72,7 +72,7 @@ void *func_001FAB90(void)
 }
 
 void func_001FA350(s32, s32);
-s32 func_002CFD50(s32);
+s32 dlSetZB(s32);
 
 /* Synthesized from m2c (0x001FA2F8) */
 
@@ -80,9 +80,9 @@ void func_001FA2F8(void)
 {
     s32 temp_s0;
 
-    temp_s0 = func_002CFD50(0xB);
+    temp_s0 = dlSetZB(0xB);
     func_001FA350(currentview->modelviewperspmtx, currentview->num);
-    func_002CFD50(temp_s0);
+    dlSetZB(temp_s0);
     return;
 }
 
@@ -120,12 +120,13 @@ void func_001FA870(s32 arg0)
 }
 
 void dlSelectTextureKick(s32);
-s32 func_002D0960(s32);
+s32 dlSetBlend(s32);
 void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x001FB310) */
 
-void func_001FB310(s32 arg0, f32 fparg0)
+// name: TS2 OPM53 SCUS-97176 symtab ipDefocus (fx/imageproc.c)
+void ipDefocus(s32 arg0, f32 fparg0)
 {
     f32 temp_f0;
     f32 temp_f0_2;
@@ -135,8 +136,8 @@ void func_001FB310(s32 arg0, f32 fparg0)
 
     var_s0 = 0;
     dlSelectTextureKick(-6);
-    func_002D0960(1);
-    func_002CFD50(0);
+    dlSetBlend(1);
+    dlSetZB(0);
     if (arg0 > 0)
     {
         do
@@ -157,8 +158,8 @@ void func_002D19D0(s32, s32, s32, s32, s32);
 
 void func_001FB858(s32 arg0)
 {
-    func_002D0960(1);
-    func_002CFD50(0);
+    dlSetBlend(1);
+    dlSetZB(0);
     func_002D19D0(currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, arg0 & 0xFF);
     return;
 }
@@ -193,14 +194,14 @@ void func_001FB8C8(s32 arg0, s32 arg1)
     s32 temp_s1;
 
     temp_s0 = (arg0 << 0x18) | 0x7F7F7F;
-    temp_s1 = func_002D0960(arg1);
+    temp_s1 = dlSetBlend(arg1);
     dlSelectTextureKick(-5);
-    func_002CFD50(0);
+    dlSetZB(0);
     temp_a0 = currentwindow->left;
     temp_a1 = currentwindow->top;
     temp_a2 = currentwindow->right;
     func_002DC8C8(temp_a0 * 0x10, temp_a1 * 0x10, temp_a2 * 0x10, currentwindow->bottom * 0x10, temp_s0, temp_s0, temp_s0, temp_s0, (f32) temp_a0, (f32) temp_a1, (f32) temp_a2, (f32) currentwindow->bottom, 1.0f);
-    func_002D0960(temp_s1);
+    dlSetBlend(temp_s1);
     return;
 }
 
@@ -216,14 +217,14 @@ void func_001FBD58(s32 arg0)
 
     temp_s0 = (arg0 << 0x18) | 0x7F7F7F;
     dlSelectTextureKick(-6);
-    temp_s2 = func_002D0960(2);
-    temp_s1 = func_002CFD50(0);
+    temp_s2 = dlSetBlend(2);
+    temp_s1 = dlSetZB(0);
     temp_a0 = currentwindow->left;
     temp_a1 = currentwindow->top;
     temp_a2 = currentwindow->right;
     func_002DC8C8(temp_a0 * 0x10, temp_a1 * 0x10, temp_a2 * 0x10, currentwindow->bottom * 0x10, temp_s0, temp_s0, temp_s0, temp_s0, (f32) temp_a0, (f32) temp_a1, (f32) temp_a2, (f32) currentwindow->bottom, 1.0f);
-    func_002CFD50(temp_s1);
-    func_002D0960(temp_s2);
+    dlSetZB(temp_s1);
+    dlSetBlend(temp_s2);
     return;
 }
 
@@ -240,15 +241,15 @@ void func_001FBE40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 
     temp_s0 = (arg1 & 0xFF) | (arg4 << 0x18) | (((arg3 & 0xFF) << 0x10) | ((arg2 & 0xFF) << 8));
     dlSelectTextureKick(-6);
-    temp_s2 = func_002CFD50(0);
-    temp_s1 = func_002D0960(arg0);
+    temp_s2 = dlSetZB(0);
+    temp_s1 = dlSetBlend(arg0);
     temp_a0 = currentwindow->left;
     temp_a1 = currentwindow->top;
     temp_a2_2 = currentwindow->right;
     temp_a3_2 = currentwindow->bottom;
     func_002DC8C8(temp_a0 * 0x10, temp_a1 * 0x10, temp_a2_2 * 0x10, temp_a3_2 * 0x10, temp_s0, temp_s0, temp_s0, temp_s0, (f32) temp_a0, (f32) temp_a1, (f32) temp_a2_2, (f32) temp_a3_2, 1.0f);
-    func_002CFD50(temp_s2);
-    func_002D0960(temp_s1);
+    dlSetZB(temp_s2);
+    dlSetBlend(temp_s1);
     return;
 }
 

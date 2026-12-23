@@ -228,9 +228,9 @@ s32 func_001BAC98(UnkObj1BAC98 *arg0)
 extern char data_007FA8F0;
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
-void func_00203EA8(void *);
+void particleFree(void *);
 void func_00275530(void *, f32);
-void func_00275B88(void *, f32, f32, f32);
+void matrixScaleSet(void *, f32, f32, f32);
 void func_00580458(s32, s32, void *);
 
 /* Synthesized from m2c (0x001BB408) */
@@ -266,13 +266,13 @@ void func_001BB408(void)
             temp_s0 = ((UnkObj1BB408_temp_t3 *)((void **)&data_007FA8C8)[i])->mField18;
             func_00275530(&sp0, (temp_f20 * 6e+02f * 3.1415927f) / 1.8e+02f);
             temp_f12 = (temp_f20 * 0.48f) + 1.0f;
-            func_00275B88(&sp40, temp_f12, 1.0f, temp_f12);
+            matrixScaleSet(&sp40, temp_f12, 1.0f, temp_f12);
             func_00580458(temp_s0, temp_s0, &sp40);
             func_00580458(temp_s0, temp_s0, &sp0);
             ((f32 *)&data_007FA8F0)[i] += temp_f20;
             if (((f32 *)&data_007FA8F0)[i] > 3.5f)
             {
-                func_00203EA8(((void **)&data_007FA8C8)[i]);
+                particleFree(((void **)&data_007FA8C8)[i]);
                 ((void **)&data_007FA8C8)[i] = ((void *)0);
             }
         }

@@ -119,8 +119,8 @@ extern s32 data_0066EBB0;
 extern u8 data_006D6AB0;
 void func_002D19D0(s32, s32, s32, s32, s32);
 void func_001FB8C8(u8, s32);
-void func_002CFD50(s32);
-void func_002D0960(s32);
+void dlSetZB(s32);
+void dlSetBlend(s32);
 void func_002D0BF8(s32, s32, s32, s32);
 void func_004DC158();
 
@@ -129,11 +129,11 @@ void func_004DC158();
 void func_004DBED0(void)
 {
     func_002D0BF8(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
-    func_002D0960(1);
-    func_002CFD50(0);
+    dlSetBlend(1);
+    dlSetZB(0);
     func_004DC158();
     func_001FB8C8(data_006D6AB0, 1);
-    func_002D0960(1);
+    dlSetBlend(1);
     func_002D19D0(0, 0, data_0066EBAC, data_0066EBB0, 0xF);
 }
 
@@ -542,7 +542,7 @@ void func_004DB128(s32 arg0)
 
 extern s32 data_006C3EAC;
 void *func_00499610(u16);
-void *func_004BCCE8(s32, s32);
+void *MM_FileGetChunk(s32, s32);
 
 /* Synthesized from m2c (0x004DAEB8) */
 typedef struct UnkObj4DAEB8_elem
@@ -555,7 +555,7 @@ void func_004DAEB8(s32 arg0)
 {
     s32 (*temp_t3)(s32);
 
-    temp_t3 = (*(s32 (**)(s32))((u8 *)(func_00499610(((UnkObj4DAEB8_elem *)(u8 *)(func_004BCCE8(data_006C3EAC, 0xC77668)))->mField0A)) + 0x4C));
+    temp_t3 = (*(s32 (**)(s32))((u8 *)(func_00499610(((UnkObj4DAEB8_elem *)(u8 *)(MM_FileGetChunk(data_006C3EAC, 0xC77668)))->mField0A)) + 0x4C));
     if (temp_t3 != ((void *)0))
     {
         temp_t3(arg0);
@@ -1002,7 +1002,7 @@ s16 func_004DB3E8(s32 arg0, s32 arg1)
 
     if (arg1 == 5)
     {
-        var_v0 = ((UnkObj4DB3E8_elem *)(u8 *)(((arg0 * 4) + func_004BCCE8(data_006C3EAC, 0xC77668))))->mField18;
+        var_v0 = ((UnkObj4DB3E8_elem *)(u8 *)(((arg0 * 4) + MM_FileGetChunk(data_006C3EAC, 0xC77668))))->mField18;
     }
     else
     {

@@ -195,7 +195,7 @@ extern s32 data_0064A4D4;
 struct UnkObj4E2D30;
 void func_004E2D30(struct UnkObj4E2D30 *arg0, s32 arg1);
 void func_00183D10(s32, s32);
-void func_002CFD50(s32);
+void dlSetZB(s32);
 void func_002CFDD8(s32, s32);
 
 /* Synthesized from m2c (0x004E2E00) */
@@ -259,7 +259,7 @@ void func_004E2E00(UnkObj4E2E00 *arg0, s32 arg1)
                 }
                 else
                 {
-                    func_002CFD50(4);
+                    dlSetZB(4);
                 }
                 func_00183D10(temp_s0, 0);
                 func_00183D10(temp_s0, 2);
@@ -498,7 +498,7 @@ void func_004E1160(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0)
 
 void func_00179E08(s32);
 void func_0017A460(s32, s32, s32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 
 /* Synthesized from m2c (0x004E2D30) */
 typedef struct UnkObj4E2D30
@@ -512,16 +512,16 @@ void func_004E2D30(UnkObj4E2D30 *arg0, s32 arg1)
     if (arg1 != 0)
     {
         func_002CFDD8(arg1, 4);
-        func_002D0960(0);
+        dlSetBlend(0);
         func_0017A460(arg0->mField04, 0, 0);
-        func_002D0960(1);
+        dlSetBlend(1);
         func_002CFDD8(arg1, 5);
         func_0017A460(arg0->mField04, 2, 0);
         func_002CFDD8(arg1, 2);
         func_0017A460(arg0->mField04, 1, 0);
         return;
     }
-    func_002CFD50(4);
+    dlSetZB(4);
     func_00179E08(arg0->mField04);
 }
 

@@ -8,7 +8,7 @@
 
 void func_001086F0(s32);      // 0x001086F0
 s32 func_00274328();          // 0x00274328
-void func_00277DE0();         // 0x00277DE0
+void newrnd2();         // 0x00277DE0
 void func_005DA1B8(s32, s32); // 0x005DA1B8
 s32 func_005DA340();          // 0x005DA340
 s32 func_005DABB8();          // 0x005DABB8
@@ -161,7 +161,7 @@ void func_00277DC0()
 void func_00277E40()
 {
     data_006693F0 += 1;
-    func_00277DE0();
+    newrnd2();
 }
 
 void func_00277F80(s32 arg0)
@@ -476,7 +476,8 @@ typedef struct UnkObj275A88
     f32 mField30; /* 0x30 */
 } UnkObj275A88;
 
-void func_00275A88(UnkObj275A88 *arg0, f32 fparg0)
+// name: TS2 OPM53 SCUS-97176 symtab matrixDoScaleX (util/matrix.c)
+void matrixDoScaleX(UnkObj275A88 *arg0, f32 fparg0)
 {
     arg0->mField00 = (f32) (arg0->mField00 * fparg0);
     arg0->mField10 = (f32) (arg0->mField10 * fparg0);
@@ -494,7 +495,8 @@ typedef struct UnkObj275B88
     f32 mField28; /* 0x28 */
 } UnkObj275B88;
 
-void func_00275B88(UnkObj275B88 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
+// name: TS2 OPM53 SCUS-97176 symtab matrixScaleSet (util/matrix.c)
+void matrixScaleSet(UnkObj275B88 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
 {
     func_00580750();
     arg0->mField00 = fparg0;
@@ -566,7 +568,8 @@ extern f32 data_00669400;
 f32 func_005CB3D8(f32);
 
 /* Synthesized from m2c (0x00277FC8) */
-void func_00277FC8(void)
+// name: TS2 OPM53 SCUS-97176 symtab trigMake (util/trig.c)
+void trigMake(void)
 {
     f32 *var_s1;
     f32 temp_f12;
@@ -708,7 +711,8 @@ s32 func_005C78C0(void *);
 void func_005C85F8(void *);
 
 /* Synthesized from m2c (0x00274200) */
-s32 func_00274200(void)
+// name: TS2 OPM53 SCUS-97176 symtab rtcGetTime (util/rtc.c)
+s32 rtcGetTime(void)
 {
     char sp[0x10];
     s32 var_v0;
@@ -1014,7 +1018,8 @@ typedef struct UnkObj275E10
     s32 mField3C; /* 0x3C */
 } UnkObj275E10;
 
-void func_00275E10(UnkObj275E10 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+// name: TS2 OPM53 SCUS-97176 symtab matrixPerspective (util/matrix.c)
+void matrixPerspective(UnkObj275E10 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
 {
     f32 temp_f20;
     f32 temp_f23;
@@ -1065,7 +1070,8 @@ typedef struct UnkObj275F48
     f32 mField3C; /* 0x3C */
 } UnkObj275F48;
 
-void func_00275F48(UnkObj275F48 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, f32 fparg5)
+// name: TS2 OPM53 SCUS-97176 symtab matrixOrtho (util/matrix.c)
+void matrixOrtho(UnkObj275F48 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, f32 fparg5)
 {
     f32 temp_f16;
 

@@ -192,7 +192,8 @@ typedef struct UnkObj24A510
     s32 mField164; /* 0x164 */
 } UnkObj24A510;
 
-void func_0024A510(UnkObj24A510 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab hudObjectiveMessageGfx (hud/hud.c)
+void hudObjectiveMessageGfx(UnkObj24A510 *arg0)
 {
     f32 temp_f0;
     f32 temp_f0_2;
@@ -235,7 +236,7 @@ f32 func_0010B208(void *);
 f32 func_0010B288(void *);
 void func_0010D118(void *, s32, f32, f32);
 f32 func_00247038();
-void func_002D0960(s32);
+void dlSetBlend(s32);
 void func_005D9A18(void *, const char *, ...);
 
 /* Synthesized from m2c (0x0024AD18) */
@@ -272,7 +273,7 @@ void func_0024AD18(s32 *arg0)
     temp_f22 = func_00247038();
     temp_s0 = (*(void **)((u8 *)(currentplayer->prop) + 0x7C));
     temp_s2 = ((UnkObj24AD18_elem *)(u8 *)(((((UnkObj24AD18_temp_s0 *)temp_s0)->mField84 * 0x14) + &data_0062827C)))->mField04;
-    func_002D0960(1);
+    dlSetBlend(1);
     func_005D9A18(sp, "%s", ((UnkObj24AD18_temp_s0 *)temp_s0)->mField70);
     temp_f20 = func_0010B208(sp);
     func_0010AAA8(0x13);
@@ -376,7 +377,7 @@ void func_00249D18(UnkObj249D18 *arg0)
     s32 temp_s0;
 
     var_f20 = 1.0f;
-    func_002D0960(1);
+    dlSetBlend(1);
     temp_f2 = arg0->mField148;
     temp_f1 = arg0->mField144;
     if (temp_f2 < temp_f1)
@@ -564,7 +565,7 @@ void func_00249B80(UnkObj249B80 *arg0)
             }
         } while (((UnkObj249B80_temp_t2 *)temp_t2)->mField04 != 0);
     }
-    func_002D0960(1);
+    dlSetBlend(1);
     temp_f1 = arg0->mField144;
     temp_f2 = arg0->mField148;
     if (temp_f2 < temp_f1)

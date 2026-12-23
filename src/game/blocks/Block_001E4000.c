@@ -43,7 +43,7 @@ void func_001E6E48(void)
 
 }
 
-s32 func_002057E0(s32, s32, void *, void *, s32, f32);
+s32 particleNewTracer(s32, s32, void *, void *, s32, f32);
 
 /* Synthesized from m2c (0x001E6FF0) */
 typedef struct UnkObj1E6FF0
@@ -56,7 +56,7 @@ typedef struct UnkObj1E6FF0
 
 void func_001E6FF0(UnkObj1E6FF0 *arg0)
 {
-    arg0->mFieldB4 = func_002057E0(((u8 *)arg0) + 0xB4, 0, ((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x80, 0xFFFF, arg0->mField8C);
+    arg0->mFieldB4 = particleNewTracer(((u8 *)arg0) + 0xB4, 0, ((u8 *)arg0) + 0x38, ((u8 *)arg0) + 0x80, 0xFFFF, arg0->mField8C);
 }
 
 extern f32 data_0061E60C;
@@ -106,7 +106,7 @@ extern u8 data_00628E9D;
 void func_001D8D68(void *);
 void func_001E2720(s32, s32, s32, void *, s32, s32, s32, f32);
 void func_001E3F60();
-void func_002243A0(s32, s32, s32, s32, s32, s32);
+void decalNewDecal(s32, s32, s32, s32, s32, s32);
 void func_003779E8(void *);
 
 /* Synthesized from m2c (0x001E42F8) */
@@ -136,7 +136,7 @@ void func_001E42F8(UnkObj1E42F8 *arg0, s32 arg1)
         func_001E3F60();
     }
     func_001E2720(var_s1, arg0->mField00, arg1, ((u8 *)arg0) + 0x170, arg0->mField110, 0, 1, 0.0f);
-    func_002243A0(arg0->mField00, 0, arg0->mFieldF4, 0, arg1, 0);
+    decalNewDecal(arg0->mField00, 0, arg0->mFieldF4, 0, arg1, 0);
     if (data_00628E9D == 0xA)
     {
         func_003779E8(arg0);

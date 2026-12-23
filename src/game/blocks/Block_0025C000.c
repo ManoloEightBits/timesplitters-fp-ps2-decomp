@@ -44,7 +44,8 @@ extern s32 data_0066EBA8;
 extern f32 data_00662180[][5];
 extern f32 data_00662328[][5];
 
-void func_0025F3B8(hudHealthArmourData_s *arg0, prop_s *arg1)
+// name: TS2 OPM53 SCUS-97176 symtab hudHealthArmourTick (hud/hud.c)
+void hudHealthArmourTick(hudHealthArmourData_s *arg0, prop_s *arg1)
 {
     f32 dt = data_00669384 * (1.0f / (f32)data_0066EBA8);
     s32 i;
@@ -99,9 +100,9 @@ void func_0025F3B8(hudHealthArmourData_s *arg0, prop_s *arg1)
 extern s32 data_00661CE4;
 extern f32 data_00661CE8;
 void func_002D19D0(s32, s32, s32, s32, s32);
-void func_002CFD50(s32);
+void dlSetZB(s32);
 void func_002D0488(s32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 extern char data_006686F8;
 f32 func_005CB530(f32, f32);
 
@@ -116,8 +117,8 @@ void func_0025CA28(void)
     if ((data_00661CE4 == 0) && (data_00661CE8 > 0.0f))
     {
         temp_s0 = (s32) (data_00661CE8 * 7e+01f);
-        func_002CFD50(0);
-        func_002D0960(1);
+        dlSetZB(0);
+        dlSetBlend(1);
         func_002D0488(1);
         temp_a1 = currentwindow->bottom;
         func_002D19D0(currentwindow->left, temp_a1 - temp_s0, currentwindow->right + 1, temp_a1 + 1, 0x80);
@@ -423,8 +424,8 @@ void func_0025C2E8(void)
         sp0 = 0x16;
         temp_f20 = (f32) data_0066EBB0;
         sp4 = (s32) ((temp_f20 - func_0010B288(var_s1)) - 2e+01f);
-        func_002CFD50(0);
-        func_002D0960(1);
+        dlSetZB(0);
+        dlSetBlend(1);
         func_0010CE38(&sp0, &sp4, var_s1, 0x40);
         sp0 = 0x14;
         temp_f20_2 = (f32) data_0066EBB0;

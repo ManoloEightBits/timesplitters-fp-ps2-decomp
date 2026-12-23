@@ -515,7 +515,7 @@ void func_0048C480(void)
 }
 
 void func_00114CA8();
-void func_00161048();
+void guiPreload();
 void func_004BCAC8();
 void func_004BFEC8();
 
@@ -527,7 +527,7 @@ void func_0048C500(void)
         func_0048C4B0();
     }
     func_004BFEC8();
-    func_00161048();
+    guiPreload();
     func_004BCAC8();
     func_00114CA8();
     return;

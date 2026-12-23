@@ -83,7 +83,7 @@ void func_001F6A20(s32 arg0)
 }
 
 void func_001E5ED8();
-void func_00204240(s32, f32);
+void particleUpdateRate(s32, f32);
 s32 func_00207B18(void *, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x001F48F8) */
@@ -108,16 +108,16 @@ void func_001F48F8(UnkObj1F48F8 *arg0)
     temp_s1 = ((u8 *)arg0) + 0x20;
     temp_v0 = func_00207B18(((u8 *)arg0) + 0xB0, 0x53, 0, temp_s1, 0xFFFF);
     arg0->mFieldB0 = temp_v0;
-    func_00204240(temp_v0, 45.0f);
+    particleUpdateRate(temp_v0, 45.0f);
     temp_v0_2 = func_00207B18(((u8 *)arg0) + 0xB4, 0x53, 0, temp_s1, 0xFFFF);
     arg0->mFieldB4 = temp_v0_2;
-    func_00204240(temp_v0_2, 4e+01f);
+    particleUpdateRate(temp_v0_2, 4e+01f);
     temp_v0_3 = func_00207B18(((u8 *)arg0) + 0xB8, 0x54, 0, temp_s1, 0xFFFF);
     arg0->mFieldB8 = temp_v0_3;
-    func_00204240(temp_v0_3, 37.0f);
+    particleUpdateRate(temp_v0_3, 37.0f);
     temp_v0_4 = func_00207B18(((u8 *)arg0) + 0xBC, 0x55, 0, temp_s1, 0xFFFF);
     arg0->mFieldBC = temp_v0_4;
-    func_00204240(temp_v0_4, 35.0f);
+    particleUpdateRate(temp_v0_4, 35.0f);
     return;
 }
 
@@ -144,16 +144,18 @@ extern s32 data_00656EF0;
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x001F7F20) */
-void func_001F7F20(void)
+// name: TS2 OPM53 SCUS-97176 symtab cartridgeRestart (gun/cartridge.c)
+void cartridgeRestart(void)
 {
     func_005D7F08(&data_00656EF0, 0, 0x7A0);
     return;
 }
 
 /* Synthesized from m2c (0x001F7F58) */
-void func_001F7F58(void)
+// name: TS2 OPM53 SCUS-97176 symtab cartridgeReset (gun/cartridge.c)
+void cartridgeReset(void)
 {
-    func_001F7F20();
+    cartridgeRestart();
     return;
 }
 
@@ -407,7 +409,8 @@ typedef struct UnkObj1F7F88_var_s0
     s32 mField40; /* 0x40 */
 } UnkObj1F7F88_var_s0;
 
-void func_001F7F88(void)
+// name: TS2 OPM53 SCUS-97176 symtab cartridgeEnd (gun/cartridge.c)
+void cartridgeEnd(void)
 {
     s32 temp_t3;
     s32 var_s1;

@@ -6,7 +6,7 @@
 struct chrdata_s;
 
 /* World prop instance (TS2 OPM53 SCUS-97176 symtab prop_s).
-   Field offsets below are verified directly against SLUS_211.48 (func_0025F3B8). */
+   Field offsets below are verified directly against SLUS_211.48 (hudHealthArmourTick). */
 typedef struct prop_s
 {
     u8 pad00[0x20];

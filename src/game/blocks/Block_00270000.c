@@ -303,6 +303,7 @@ typedef struct UnkObj273E58
     u8 mField07; /* 0x07 */
 } UnkObj273E58;
 
+// name: TS2 OPM53 SCUS-97176 symtab clock2u32 (util/rtc.c)
 s32 clock2u32(UnkObj273E58 *arg0)
 {
     s32 temp_s0;

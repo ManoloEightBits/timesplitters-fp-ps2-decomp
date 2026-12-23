@@ -10,7 +10,7 @@
 
 void func_00159190();     // 0x00159190
 struct UnkObj4BCCE8;
-u8 *func_004BCCE8(struct UnkObj4BCCE8 *arg0, s32 arg1);      // 0x004BCCE8
+u8 *MM_FileGetChunk(struct UnkObj4BCCE8 *arg0, s32 arg1);      // 0x004BCCE8
 s32 func_004BD098();      // 0x004BD098
 void func_004BE040();     // 0x004BE040
 extern s32 data_006C3EAC;
@@ -22,7 +22,7 @@ s32 func_004BCDA8()
     var_v0 = 0;
     if (data_006C3EAC != 0)
     {
-        var_v0 = *func_004BCCE8(data_006C3EAC, 0xC77668) != 0;
+        var_v0 = *MM_FileGetChunk(data_006C3EAC, 0xC77668) != 0;
     }
     return var_v0;
 }
@@ -176,7 +176,7 @@ s32 func_004BFE10(s32 arg0)
 /* Synthesized from m2c (0x004BCD78) */
 void func_004BCD78(s32 arg0)
 {
-    func_004BCCE8(arg0, 0xC7766A);
+    MM_FileGetChunk(arg0, 0xC7766A);
 }
 
 extern void * data_006D1288;
@@ -190,7 +190,8 @@ typedef struct UnkObj4BD0F0_data_006D1288
     s32 mField08; /* 0x08 */
 } UnkObj4BD0F0_data_006D1288;
 
-void func_004BD0F0(void)
+// name: TS2 OPM53 SCUS-97176 symtab MM_FileDirReset (mapmaker/mmfile.c)
+void MM_FileDirReset(void)
 {
     func_005D7F08(data_006D1288, 0, func_004BD098());
     ((UnkObj4BD0F0_data_006D1288 *)data_006D1288)->mField04 = 0;
@@ -491,7 +492,7 @@ void func_004BD140(void)
         var_v0 = func_004BD098();
     }
     data_006D1288 = memAlloc(var_v0, 1);
-    func_004BD0F0();
+    MM_FileDirReset();
     return;
 }
 
@@ -503,7 +504,7 @@ void func_002C9810();
 void func_004BD418()
 {
     data_0082F564 = 0;
-    func_004BD0F0();
+    MM_FileDirReset();
     func_002C9810();
     func_00159008(data_0082F560, &data_006D1248);
     return;
@@ -520,7 +521,7 @@ typedef struct UnkObj4BD4D0_data_006D1288
 
 void func_004BD4D0(s32 arg0)
 {
-    func_004BD0F0();
+    MM_FileDirReset();
     ((UnkObj4BD4D0_data_006D1288 *)data_006D1288)->mField04 = 1;
     func_004BD468(arg0);
     return;
@@ -538,7 +539,8 @@ typedef struct UnkObj4BCCE8_var_t2
     s32 mField04; /* 0x04 */
 } UnkObj4BCCE8_var_t2;
 
-u8 *func_004BCCE8(UnkObj4BCCE8 *arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab MM_FileGetChunk (mapmaker/mmfile.c)
+u8 *MM_FileGetChunk(UnkObj4BCCE8 *arg0, s32 arg1)
 {
     u8 *p = (u8 *)arg0;
     u8 *end;
@@ -691,7 +693,7 @@ extern s32 data_0082F568;
 void func_00163738(s32, s32, s32, void *);
 void func_0015F088(void);
 s32 func_00162D80(s32, s32);
-s16 func_004BD1E8();
+s16 MM_FileGetFreeBlock();
 void func_005DA1B8(s8 *, void *);
 
 /* Synthesized from m2c (0x004BE1A8) */
@@ -705,7 +707,7 @@ typedef struct UnkObj4BE1A8_elem
 
 void func_004BE1A8(s32 arg0)
 {
-    if (func_004BD1E8() == 0x28)
+    if (MM_FileGetFreeBlock() == 0x28)
     {
         func_00163738(arg0, -1, func_00162D80(0x20, 0), func_004BC820);
         return;
@@ -720,7 +722,7 @@ void func_004BE1A8(s32 arg0)
         (*(s8 *)((u8 *)&data_0082F568)) = 0;
         ((UnkObj4BE1A8_elem *)(u8 *)(&data_0082F518))->mField00 = 0;
     }
-    ((UnkObj4BE1A8_elem *)(u8 *)(&data_0082F518))->mField24 = func_004BD1E8();
+    ((UnkObj4BE1A8_elem *)(u8 *)(&data_0082F518))->mField24 = MM_FileGetFreeBlock();
     ((UnkObj4BE1A8_elem *)(u8 *)(&data_0082F518))->mField26 = 0;
     if (data_0082F588 & 1)
     {

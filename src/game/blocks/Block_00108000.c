@@ -9,7 +9,7 @@
 s32 func_00107B28(s32, s32, s32);     // 0x00107B28
 s32 func_001086F0(s32 arg0);              // 0x001086F0
 void func_001087A8();                 // 0x001087A8
-void func_00108A88(s32);              // 0x00108A88
+void memDynamicNextFreeNodeMinLength(s32);              // 0x00108A88
 void func_0010A1D0();                 // 0x0010A1D0
 void func_0010A328(f32, f32, f32);    // 0x0010A328
 f32 func_0010A4B8();                  // 0x0010A4B8
@@ -106,9 +106,10 @@ void func_001088A8()
     }
 }
 
-void func_00108C10()
+// name: TS2 OPM53 SCUS-97176 symtab memDynamicNextFreeNode (mem/memdynamic.c)
+void memDynamicNextFreeNode()
 {
-    func_00108A88(0);
+    memDynamicNextFreeNodeMinLength(0);
 }
 
 void func_00108ED8()
@@ -347,13 +348,13 @@ s32 func_00109BF0(s32 arg0, s32 arg1)
     return var_t1;
 }
 
-void func_001088E0(); // 0x001088E0
+void memDynamicFreeInternal(); // 0x001088E0
 
 void func_00108A48(s32 arg0)
 {
     if (arg0 != 0)
     {
-        func_001088E0();
+        memDynamicFreeInternal();
     }
 }
 
@@ -629,7 +630,8 @@ typedef struct UnkObj1089C0_temp_t2
     s32 mField10; /* 0x10 */
 } UnkObj1089C0_temp_t2;
 
-void func_001089C0(void *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab memDynamicEvict (mem/memdynamic.c)
+void memDynamicEvict(void *arg0)
 {
     s32 (*temp_t3)(s32 *);
     s32 *temp_t3_2;
@@ -651,7 +653,7 @@ void func_001089C0(void *arg0)
                 *temp_t3_2 = 0;
             }
         }
-        func_001088E0(arg0);
+        memDynamicFreeInternal(arg0);
     }
 }
 

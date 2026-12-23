@@ -525,7 +525,7 @@ s32 func_0042BD50(void)
 }
 
 extern s32 data_006C3EAC;
-void *func_004BCCE8(s32, s32);
+void *MM_FileGetChunk(s32, s32);
 
 /* Synthesized from m2c (0x0042B340) */
 typedef struct UnkObj42B340_elem
@@ -538,7 +538,7 @@ s32 func_0042B340(void)
 {
     s32 var_v0;
 
-    if ((data_00687670 != 0x64) || (((((UnkObj42B340_elem *)(u8 *)(func_004BCCE8(data_006C3EAC, 0xC77668)))->mField244 & 0x8000) != 0)))
+    if ((data_00687670 != 0x64) || (((((UnkObj42B340_elem *)(u8 *)(MM_FileGetChunk(data_006C3EAC, 0xC77668)))->mField244 & 0x8000) != 0)))
     {
         var_v0 = 1;
     }

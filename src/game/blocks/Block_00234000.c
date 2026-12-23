@@ -402,7 +402,7 @@ void func_00235F60(UnkObj235F60 *arg0, f32 fparg0, f32 fparg1)
     return;
 }
 
-void func_00275B88(void *, f32, f32, f32);
+void matrixScaleSet(void *, f32, f32, f32);
 void func_00580458(s32, s32, void *);
 
 /* Synthesized from m2c (0x002379A0) */
@@ -438,7 +438,7 @@ void func_002379A0(void ***arg0, UnkObj2379A0_arg1 *arg1, f32 fparg0)
     void *temp_s2;
 
     temp_s2 = **arg0;
-    func_00275B88(&sp0, 1.0f, fparg0, fparg0);
+    matrixScaleSet(&sp0, 1.0f, fparg0, fparg0);
     if (!(arg1->mField28 & 0x100))
     {
         for (var_s1 = 0; var_s1 < ((UnkObj2379A0_elem *)(u8 *)((*(void **)((u8 *)(arg1->mField04) + 4))))->mField04; var_s1++)
@@ -662,7 +662,7 @@ void func_00236830(UnkObj236830 *arg0)
 
 extern char data_00669400;
 void func_0018F328(void *);
-void func_00203EA8(void *);
+void particleFree(void *);
 void func_00275530(void *, f32);
 
 /* Synthesized from m2c (0x00237CE8) */
@@ -760,7 +760,7 @@ void func_00237CE8(UnkObj237CE8 *arg0)
         temp_s0 = ((UnkObj237CE8_temp_t3_2 *)temp_t3_2)->mField18;
         func_00275530(&sp0, (temp_f20 * 3e+02f * 3.1415927f) / 1.8e+02f);
         temp_f12 = (temp_f20 * 1.6f) + 1.0f;
-        func_00275B88(&sp40, temp_f12, (temp_f20 * 1.4f) + 1.0f, temp_f12);
+        matrixScaleSet(&sp40, temp_f12, (temp_f20 * 1.4f) + 1.0f, temp_f12);
         func_00580458(temp_s0, temp_s0, &sp40);
         func_00580458(temp_s0, temp_s0, &sp0);
     }
@@ -769,7 +769,7 @@ void func_00237CE8(UnkObj237CE8 *arg0)
         temp_a0 = arg0->mField60;
         if (temp_a0 != ((void *)0))
         {
-            func_00203EA8(temp_a0);
+            particleFree(temp_a0);
             arg0->mField60 = ((void *)0);
         }
         arg0->mField04 = (s32) (arg0->mField04 & ~1);

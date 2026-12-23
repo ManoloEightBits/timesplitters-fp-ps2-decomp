@@ -355,7 +355,7 @@ void func_001B5450(void)
 
 extern s32 data_00628E50;
 s32 *func_00185168(s32);
-s32 func_00185D78(s32);
+s32 padNumFromExtref(s32);
 void *func_00185F38(s32);
 void *func_001B5638(s32, s32, s32, s32, f32 *, void *, s32, s32, s32, s32);
 extern s32 data_006504B4;
@@ -418,7 +418,7 @@ void *func_001B54C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5,
             var_s0 = (s32 *)&data_006504B4;
         }
     }
-    temp_v0_2 = func_00185D78(sp20);
+    temp_v0_2 = padNumFromExtref(sp20);
     temp_v0_3 = func_00185F38(temp_v0_2);
     sp10.mField00 = ((UnkObj1B54C0_temp_v0_3 *)temp_v0_3)->mField0C;
     sp10.mField04 = ((UnkObj1B54C0_temp_v0_3 *)temp_v0_3)->mField10;

@@ -12,7 +12,7 @@ void func_00134E18(s32, s32);         // 0x00134E18
 s32 func_00141FF8();                  // 0x00141FF8
 s32 func_001437E0(s32);              // 0x001437E0
 void func_001858C8();                 // 0x001858C8
-s32 func_00274200();                  // 0x00274200
+s32 rtcGetTime();                  // 0x00274200
 void func_005D5378();                 // 0x005D5378
 void func_005D7F08(void *, s32, s32); // 0x005D7F08
 extern char data_00628FBC;
@@ -134,12 +134,13 @@ void func_001421E0()
     data_007BA738 = 0;
 }
 
-s32 func_00142238()
+// name: TS2 OPM53 SCUS-97176 symtab signonMakeFileId (game/signon.c)
+s32 signonMakeFileId()
 {
     s32 temp_s0;
 
     temp_s0 = (s32) data_0066937C % 60;
-    return (func_00274200() & 0x03FFFFFF) | (temp_s0 << 0x1A);
+    return (rtcGetTime() & 0x03FFFFFF) | (temp_s0 << 0x1A);
 }
 
 void *func_00142790(u32 arg0)
@@ -656,7 +657,8 @@ typedef struct UnkObj143A48_temp_v0
     s32 mField10; /* 0x10 */
 } UnkObj143A48_temp_v0;
 
-void *func_00143A48(void)
+// name: TS2 OPM53 SCUS-97176 symtab lvGetSkySetting (lv/lvsetup.c)
+void *lvGetSkySetting(void)
 {
     void *temp_v0;
     void *var_v0;
@@ -765,7 +767,8 @@ extern s32 data_0066EBA4;
 void func_00274D68(void *, s32);
 
 /* Synthesized from m2c (0x00142EF8) */
-void func_00142EF8(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab demoFileName (game/demo.c)
+void demoFileName(s32 arg0)
 {
 
     if (data_0066EBA4 != 0)
@@ -790,7 +793,8 @@ typedef struct UnkObj1439D8_elem
     s32 mField0C; /* 0x0C */
 } UnkObj1439D8_elem;
 
-s32 func_001439D8(void)
+// name: TS2 OPM53 SCUS-97176 symtab lvGetBgCol (lv/lvsetup.c)
+s32 lvGetBgCol(void)
 {
     s32 var_v0;
     void *temp_v0;

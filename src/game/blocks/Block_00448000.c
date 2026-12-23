@@ -236,12 +236,12 @@ void func_0044AB20(s32 arg0)
 
 extern s32 data_006B504C;
 void func_0044A098(void *, s32);
-s32 func_00274200();
+s32 rtcGetTime();
 
 /* Synthesized from m2c (0x0044A118) */
 void func_0044A118(void)
 {
-    func_0044A098(&data_006B504C, func_00274200());
+    func_0044A098(&data_006B504C, rtcGetTime());
 }
 
 extern s32 data_006F6640;

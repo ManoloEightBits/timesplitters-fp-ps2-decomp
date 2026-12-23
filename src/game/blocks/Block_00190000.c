@@ -8,11 +8,13 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_001937E8()
+// name: TS2 OPM53 SCUS-97176 symtab propDrawLine (prop/prop.c)
+void propDrawLine()
 {
 }
 
-void func_00193808()
+// name: TS2 OPM53 SCUS-97176 symtab propDrawRec (prop/prop.c)
+void propDrawRec()
 {
 }
 
@@ -53,7 +55,7 @@ void func_00193928()
 {
 }
 
-void func_00276138(s32, void *);
+void matrixVecMulAligned(s32, void *);
 
 /* Synthesized from m2c (0x00191D70) */
 typedef struct UnkObj191D70
@@ -83,11 +85,11 @@ void func_00191D70(UnkObj191D70 *arg0, UnkObj191D70_arg1 *arg1)
     arg0->mField08 = (f32) (arg1->mField6C + arg1->mField1B0);
     if (arg1->mField31 == 1)
     {
-        func_00276138(currentview->inv_modelviewmtx, arg0);
+        matrixVecMulAligned(currentview->inv_modelviewmtx, arg0);
     }
 }
 
-void func_002DDA90(s32);
+void dlSetPerspectiveMatrix(s32);
 void func_001229F0();
 
 /* Synthesized from m2c (0x00193BB8) */
@@ -95,7 +97,7 @@ void func_001229F0();
 void func_00193BB8(void)
 {
     func_001229F0();
-    func_002DDA90(currentview->perspmtx);
+    dlSetPerspectiveMatrix(currentview->perspmtx);
 }
 
 void func_0038A4B8(void *);

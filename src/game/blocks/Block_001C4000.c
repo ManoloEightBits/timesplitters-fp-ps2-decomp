@@ -146,7 +146,8 @@ typedef struct UnkObj1C5FD8_data_006538D4
     s32 mField21C; /* 0x21C */
 } UnkObj1C5FD8_data_006538D4;
 
-void func_001C5FD8(void)
+// name: TS2 OPM53 SCUS-97176 symtab camMiniViewTick (cam/cam.c)
+void camMiniViewTick(void)
 {
     f32 temp_f1;
 
@@ -214,7 +215,7 @@ extern s32 data_00653A78;
 extern s32 data_00653A80;
 extern void * data_007FAB30;
 extern s32 data_007FAB34;
-void *func_001942B8(void *, s32);
+void *propGetNext(void *, s32);
 void func_001BF710(s32);
 
 /* Synthesized from m2c (0x001C4CC0) */
@@ -243,15 +244,15 @@ void func_001C4CC0(void)
     data_00653A78 = 0;
     data_007FAB34 = 0;
     func_001BF710(6);
-    temp_v0 = func_001942B8(((void *)0), 1);
+    temp_v0 = propGetNext(((void *)0), 1);
     data_007FAB30 = temp_v0;
-    temp_v0_2 = func_001942B8(temp_v0, 1);
+    temp_v0_2 = propGetNext(temp_v0, 1);
     data_007FAB30 = temp_v0_2;
-    temp_v0_3 = func_001942B8(temp_v0_2, 1);
+    temp_v0_3 = propGetNext(temp_v0_2, 1);
     data_007FAB30 = temp_v0_3;
-    temp_v0_4 = func_001942B8(temp_v0_3, 1);
+    temp_v0_4 = propGetNext(temp_v0_3, 1);
     data_007FAB30 = temp_v0_4;
-    temp_v0_5 = func_001942B8(temp_v0_4, 1);
+    temp_v0_5 = propGetNext(temp_v0_4, 1);
     data_007FAB30 = temp_v0_5;
     if (temp_v0_5 != ((void *)0))
     {
@@ -268,7 +269,7 @@ u32 func_00277EC0();
 void func_002CDFA8(s32);
 void dlSelectTextureKick(s32);
 s32 func_002D0488(s32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 void func_002D0BF8(s32, s32, s32, s32);
 void func_002D19D0(s32, s32, s32, s32, s32);
 void func_002D3698(s32, s32, s32, s32, u32, u32, s32, s32, s32);
@@ -310,7 +311,7 @@ void func_001C6100(void)
         temp_s2 = func_00277EC0() % temp_s1;
         func_002D0BF8(0, 0, 0xFF, 0xFF);
         dlSelectTextureKick(temp_s3);
-        func_002D0960(1);
+        dlSetBlend(1);
         func_002D19D0(0, 0, 0x100, 0x100, 0);
         func_002D3698(0, 0, 0x100, 0x100, temp_s4, temp_s2, temp_s0_2 + temp_s4, temp_s1 + temp_s2, 0x5A5A5A7F);
         func_002D0488(temp_s5);
@@ -409,7 +410,7 @@ extern f32 data_0061ECD8;
 extern s32 data_00628EA0;
 extern s32 data_00687670;
 void func_00122828(void *, f32, f32, f32);
-void *func_001BF3F0(s32);
+void *camCreateView(s32);
 void func_001BF7C0(void *, s32);
 void func_002CDF10(s32, s32, void *, void *);
 
@@ -431,7 +432,7 @@ void func_001C5D20(void)
         {
             if (data_00687670 != 0x64)
             {
-                temp_v0 = func_001BF3F0(0);
+                temp_v0 = camCreateView(0);
                 data_006538D4 = temp_v0;
                 if (temp_v0 != ((void *)0))
                 {
@@ -631,7 +632,7 @@ void func_001C7C68(UnkObj1C7C68 *arg0)
     return;
 }
 
-s32 func_001BC848(void *, f32, f32);
+s32 moveFindRoom(void *, f32, f32);
 
 /* Synthesized from m2c (0x001C4208) */
 typedef struct UnkObj1C4208
@@ -720,7 +721,7 @@ void func_001C4208(UnkObj1C4208 *arg0)
     arg0->mField290 = arg0->mField284 = temp_f0;
     if (0x65 != *(s32 *)&data_00687670)
     {
-        temp_v0 = func_001BC848(((u8 *)arg0) + 0x27C, 1.0f, 0.5f);
+        temp_v0 = moveFindRoom(((u8 *)arg0) + 0x27C, 1.0f, 0.5f);
         if (temp_v0)
         {
             arg0->mField2A0 = arg0->mField2A4 = temp_v0;

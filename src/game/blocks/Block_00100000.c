@@ -258,7 +258,7 @@ void func_001BB5C8();            // 0x001BB5C8
 void func_001D0A80();            // 0x001D0A80
 void func_001FAB10();            // 0x001FAB10
 void func_00277E78(s32);         // 0x00277E78
-void func_00277FC8();            // 0x00277FC8
+void trigMake();            // 0x00277FC8
 void func_0027BF18();            // 0x0027BF18
 void func_002AAA40();            // 0x002AAA40
 void func_002CB8B8();            // 0x002CB8B8
@@ -279,7 +279,7 @@ void func_00100540()
 {
     func_00100508();
     func_00104510();
-    func_00277FC8();
+    trigMake();
     func_00580750(&data_00669330);
     func_00107650(&data_00873A80, 0x01787C00);
     func_002CF920();

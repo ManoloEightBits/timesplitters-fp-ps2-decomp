@@ -13,7 +13,7 @@ extern f32 data_00661CFC;
 extern s32 * data_00671420;
 s32 miscTextureGetNum(s32);
 void dlSelectTextureKick(s32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 void func_002DB640(s32, s32, s32, s32, s32, f32, f32, f32, f32);
 
 /* Synthesized from m2c (0x002596D8) */
@@ -45,7 +45,7 @@ void func_002596D8(f32 fparg0, f32 fparg1)
         temp_f20 = 15.0f;
         temp_v0 = miscTextureGetNum(0x119);
         dlSelectTextureKick(temp_v0);
-        func_002D0960(2);
+        dlSetBlend(2);
         temp_f12 = data_00661CF8 * temp_f20;
         temp_f13 = data_00661CFC * temp_f20;
         temp_s0 = (temp_v0 * 0x68) + *data_00671420;
@@ -71,7 +71,7 @@ void func_0025BF88(void)
     char *tmp1 = currentwindow->bottom;
     temp_s1 = currentwindow->top + temp_f0;
     temp_s0 = tmp1 - temp_f0;
-    func_002D0960(1);
+    dlSetBlend(1);
     func_002D19D0(currentwindow->left, currentwindow->top, currentwindow->right + 1, temp_s1, 0x7F);
     func_002D19D0(currentwindow->left, temp_s0, currentwindow->right + 1, currentwindow->bottom + 1, 0x7F);
     func_002D19D0(currentwindow->left, temp_s1, temp_s3, temp_s0, 0x7F);

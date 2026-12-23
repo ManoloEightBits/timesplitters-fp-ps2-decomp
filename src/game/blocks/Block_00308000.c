@@ -139,7 +139,7 @@ void func_001128F0();
 void func_001226C0(s32);
 void func_0014B478();
 void func_001C1610();
-void func_00211540();
+void particleTick();
 void func_0027C5E8();
 void func_00110E90();
 void func_00112138();
@@ -154,7 +154,7 @@ void func_00196CE8();
 void func_001BB408();
 void func_001D92C0();
 void func_001F9608();
-void func_0022EC98();
+void weatherTick();
 void func_0023E920();
 void func_0023FC60();
 void func_002866E0();
@@ -197,7 +197,7 @@ void func_003080B0(void)
         func_00127398();
         func_00124248();
         func_0027C5E8();
-        func_00211540();
+        particleTick();
         return;
     case 0x66:
         func_001226C0((s32)currentview + 0x224);
@@ -211,7 +211,7 @@ void func_003080B0(void)
         func_00127398();
         func_00124248();
         func_0027C5E8();
-        func_00211540();
+        particleTick();
         return;
     case 0x67:
         func_001226C0((s32)currentview + 0x224);
@@ -241,8 +241,8 @@ void func_003080B0(void)
         {
             func_001D92C0();
             func_0023FC60();
-            func_00211540();
-            func_0022EC98();
+            particleTick();
+            weatherTick();
             func_00196CE8();
             func_00191288();
             func_00112138();
@@ -253,9 +253,9 @@ void func_003080B0(void)
             return;
         }
         func_0023FC60();
-        func_00211540();
+        particleTick();
         func_001BB408();
-        func_0022EC98();
+        weatherTick();
         func_0023E920();
         func_00196CE8();
         func_00191288();

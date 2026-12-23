@@ -160,7 +160,7 @@ void func_0013C640(void)
 
 extern s32 data_00627F08;
 void func_00382D58();
-void func_0013C7D8();
+void gameRankingMessages();
 void func_0013C980();
 s32 func_004F58D8();
 s32 func_004F8050();
@@ -187,7 +187,7 @@ void func_0013C8B8(s32 arg0)
             if ((((UnkObj13C8B8_elem *)(u8 *)(&data_00628E50))->mField4D != 3) && (((UnkObj13C8B8_elem *)(u8 *)(&data_00628E50))->mField4D != 7))
             {
                 data_00627F08 = 1;
-                func_0013C7D8();
+                gameRankingMessages();
             }
         }
         else

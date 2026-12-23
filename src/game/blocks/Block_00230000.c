@@ -90,7 +90,7 @@ void func_002333C0(UnkObj2333C0 *arg0)
 }
 
 extern s32 data_00687670;
-void *func_00143A48();
+void *lvGetSkySetting();
 void func_00374948();
 
 /* Synthesized from m2c (0x00231538) */
@@ -135,7 +135,7 @@ void func_00231538(UnkObj231538 *arg0)
     void *temp_t0;
     void *temp_v0;
 
-    temp_v0 = func_00143A48();
+    temp_v0 = lvGetSkySetting();
     temp_t0 = arg0->mFieldE04;
     temp_s1 = temp_v0;
     if (temp_t0 != ((void *)0))
@@ -288,8 +288,8 @@ void func_00230BD8(void)
 }
 
 void func_00230A18();
-s32 func_002CFD50(s32);
-s32 func_002D0960(s32);
+s32 dlSetZB(s32);
+s32 dlSetBlend(s32);
 
 /* Synthesized from m2c (0x002313F8) */
 void func_002313F8(void)
@@ -299,11 +299,11 @@ void func_002313F8(void)
 
     if (data_00660FC8 != 0)
     {
-        temp_s1 = func_002D0960(1);
-        temp_s0 = func_002CFD50(0);
+        temp_s1 = dlSetBlend(1);
+        temp_s0 = dlSetZB(0);
         func_00230A18();
-        func_002D0960(temp_s1);
-        func_002CFD50(temp_s0);
+        dlSetBlend(temp_s1);
+        dlSetZB(temp_s0);
     }
     return;
 }
@@ -361,7 +361,7 @@ void func_00231468(UnkObj231468 *arg0)
     void *temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = func_00143A48();
+    temp_v0 = lvGetSkySetting();
     temp_t3 = ((UnkObj231468_temp_v0 *)temp_v0)->mField04;
     if (temp_t3 >= 0)
     {

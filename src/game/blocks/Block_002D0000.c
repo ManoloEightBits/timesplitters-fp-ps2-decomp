@@ -6,9 +6,9 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_002CFD50();                   // 0x002CFD50
+void dlSetZB();                   // 0x002CFD50
 void func_002D05D8(s32, s32, s32, s32); // 0x002D05D8
-s32 func_002D0960();                    // 0x002D0960
+s32 dlSetBlend();                    // 0x002D0960
 extern s32 data_00671E14;
 extern s32 data_00671E18;
 extern s32 data_00671E1C;
@@ -32,7 +32,7 @@ s32 func_002D0158()
 
     temp_s0 = data_006726B0;
     data_006726B0 = -1;
-    func_002CFD50();
+    dlSetZB();
     return temp_s0;
 }
 
@@ -66,7 +66,7 @@ s32 func_002D08F0()
 
     temp_s0 = data_006726B4;
     data_006726B4 = -1;
-    func_002D0960();
+    dlSetBlend();
     return temp_s0;
 }
 
@@ -149,7 +149,8 @@ extern char data_00672900;
 extern void * data_0076E90C;
 void *func_002CF978(s32);
 
-s32 func_002D0960(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab dlSetBlend (em/dl.c)
+s32 dlSetBlend(s32 arg0)
 {
     s32 temp_s1;
     s32 var_a6;
@@ -254,7 +255,7 @@ typedef struct UnkObj2D0018_packet
 
 extern void *data_0076E90C;
 void *func_002CF978(s32);
-void func_002CE698(s32, s32);
+void emCheckTextureMain(s32, s32);
 void func_002D01A0(void *, u32, s32, s32, s32, s32, s32, s32);
 u32 func_002D0D60(s32);
 
@@ -274,7 +275,7 @@ s32 func_002D0018(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     ((UnkObj2D0018_packet *)data_0076E90C)->mField08 = 0x6C038008;
     ((UnkObj2D0018_packet *)data_0076E90C)->mField0C = 0x8002;
     data_0076E90C += 0x10;
-    func_002CE698(arg0, 0);
+    emCheckTextureMain(arg0, 0);
     func_002D01A0(temp_v0, func_002D0D60(arg0) >> 5, arg1, arg2, arg3, arg4, arg5, sp0);
     return sp4;
 }

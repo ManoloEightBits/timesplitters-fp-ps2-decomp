@@ -122,7 +122,7 @@ void func_00239DD0(UnkObj239DD0 *arg0)
 extern s32 * data_00671420;
 void func_002CD908(s32);
 void dlSelectTextureKick(s32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 void func_002D85C0(s32, s32, s32, s32);
 void func_002D9600(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -145,7 +145,7 @@ void func_0023A898(UnkObj23A898 *arg0)
 
     temp_t1 = (arg0->mField04 * 0x68) + *data_00671420;
     *temp_t1 |= 0x80000;
-    func_002D0960(0xE);
+    dlSetBlend(0xE);
     dlSelectTextureKick(-2);
     func_002D0710(arg0->mField04, -1);
     func_002D85C0(arg0->mField38, arg0->mField3C, arg0->mField40, arg0->mField44);
@@ -331,7 +331,7 @@ void func_00238510(UnkObj238510 *arg0)
     return;
 }
 
-void func_00203EA8(s32);
+void particleFree(s32);
 
 /* Synthesized from m2c (0x00239D40) */
 typedef struct UnkObj239D40
@@ -361,13 +361,13 @@ void func_00239D40(UnkObj239D40 *arg0)
     var_s1 = 0;
     if (temp_a0 != 0)
     {
-        func_00203EA8(temp_a0);
+        particleFree(temp_a0);
         ((UnkObj239D40_var_s0 *)var_s0)->mField18 = 0;
     }
     temp_a0_2 = ((UnkObj239D40_var_s0 *)var_s0)->mField60;
     if (temp_a0_2 != 0)
     {
-        func_00203EA8(temp_a0_2);
+        particleFree(temp_a0_2);
         ((UnkObj239D40_var_s0 *)var_s0)->mField60 = 0;
     }
     do

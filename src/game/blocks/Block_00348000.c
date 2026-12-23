@@ -182,8 +182,8 @@ extern f32 data_00669400[];
 extern f32 data_00691994;
 extern s32 data_00691998;
 UnkObj3483B0 *func_003960C0(s32);
-void func_002CFD50(s32);
-void func_002D0960(s32);
+void dlSetZB(s32);
+void dlSetBlend(s32);
 s32 miscTextureGetNum(s32);
 void func_002E0B58(s32, s32, s32, s32, s32);
 void func_002E0F48(void);
@@ -236,8 +236,8 @@ void func_003483B0(void)
     }
     twice = obj->mField1A4 * 2.0f;
     fade = (twice < 1.0f) ? 1.0f - twice : 0.0f;
-    func_002CFD50(2);
-    func_002D0960(2);
+    dlSetZB(2);
+    dlSetBlend(2);
     func_002E0B58(2, 0x92, 0, 0x120, miscTextureGetNum(0));
     angle = (s32)(angle / 0.2617993950843811f) * 6.2831854820251465f / 24.0f;
     for (i = 0; i < 0x90; i++)

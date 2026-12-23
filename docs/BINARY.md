@@ -166,6 +166,62 @@ for neighbours that agree too; each was then read by hand. In every file our fun
 | `mem/mem.c` | `memAlloc` (`0x001079D8`) | The two marks of a block (0x41434F4C and 0x4D454D4C), a size and a period as arguments, and its place in `ImageMakePalette`. |
 | `util/rtc.c` | `bcd2int` (`0x00273DD8`), `clock2u32` (`0x00273E58`) | BCD to integer called six times; the seconds in a minute, an hour, a day, 31 days and 372 days. |
 
+**Second sweep (2026-12-23), 172 more**, with `ts2_calls.py lay` and `ts2_match.py gaps`. What supports them: the code itself, reduced
+to its loads, stores, arithmetic and tests, is the closest of all our functions by a clear margin (or of the ones between two
+named neighbours), *and* the function stands where the order of its TS2 file puts it. Where one of the two is weak, the calls (the
+same functions in the same places), the constants or a reading of both side by side decided. Only `weatherBlockPrecalc` and
+`propSwipeTest` lack a call that TS2 has.
+
+| TS2 file | Functions |
+| --- | --- |
+| `anim/cs_anim.c` | `cs_calGlobalMatrices` (`0x00133098`), `cs_calweights` (`0x00133158`), `cs_fillgfxmtxslots` (`0x00133248`) |
+| `bg/bg.c` | `bgPortalTransform` (`0x00167108`), `bgPreloadTextures` (`0x0016A8F0`), `bgWeatherBBGfx` (`0x0016E410`), `bgPortalCrossed` (`0x0016E8C8`), `bgLineGetEndRoom` (`0x0016ED18`) |
+| `boss/boss.c` | `clearvram` (`0x002BD500`) |
+| `cam/cam.c` | `camCreateView` (`0x001BF3F0`), `camMiniViewTick` (`0x001C5FD8`) |
+| `chr/inventory.c` | `inventoryAllocateItem` (`0x001D6E68`), `inventoryFreeItem` (`0x001D6ED8`) |
+| `em/dl.c` | `dlSetClipTag` (`0x002CFC20`), `dlSetZB` (`0x002CFD50`), `dlSetBlend` (`0x002D0960`), `dlSetPerspectiveMatrix` (`0x002DDA90`) |
+| `em/em.c` | `emCreateTexBuffer` (`0x002CC350`), `emLoadTexture` (`0x002CD300`), `emLoadTextureMem` (`0x002CE0A0`), `emLoadTextureName` (`0x002CE0D0`), `emLoadTextureNum` (`0x002CE220`), `emCheckTextureMain` (`0x002CE698`), `DecodeNextMovie` (`0x002CF0B8`), `DecodeFirstMovie` (`0x002CF168`) |
+| `em/image.c` | `FindRawData` (`0x002E1A20`), `RGBGetRow` (`0x002E1E30`), `ImageGetDetails` (`0x002E2458`), `ImageLoad` (`0x002E24D0`), `ImageGetDetailsFromMem` (`0x002E2598`), `ImageLoadFromMem` (`0x002E2670`) |
+| `enemy/enemy.c` | `setDisableLinks` (`0x00288D08`), `enemyGetNPCsPad` (`0x00288DD8`) |
+| `file/inflate.c` | `inflate_block` (`0x001382C0`), `GetHeader` (`0x001384D0`), `Inflate` (`0x00138740`) |
+| `file/preload.c` | `preloadReset` (`0x00138928`), `preloadInsert` (`0x00138998`), `preloadExecAfter` (`0x00139528`) |
+| `front/gui.c` | `guiPreload` (`0x00161048`), `guiRestart` (`0x001611E0`), `guiReset` (`0x00161410`), `guiFlashAlpha` (`0x00161440`), `guiGetIconTexNum` (`0x00162030`), `guiGetIconWidth` (`0x00162060`), `guiGetIconHeight` (`0x001620B0`), `guiDrawIcon` (`0x00162100`) |
+| `fx/decal.c` | `decalReset` (`0x00222280`), `decalNewDecal` (`0x002243A0`) |
+| `fx/imageproc.c` | `ipDefocus` (`0x001FB310`), `ipInvertScreen` (`0x001FB998`), `ipFishEye` (`0x001FBAD8`), `imageProcAddHeatToPoint` (`0x001FC3C8`), `imageProcAddHeat` (`0x001FC448`) |
+| `fx/particle.c` | `particleFree` (`0x00203EA8`), `particleGetLastInUsedList` (`0x00203FB0`), `particleGetGroup` (`0x00204010`), `particleUpdateVelocity` (`0x002041D8`), `particleUpdateRate` (`0x00204240`), `particleUpdatePos` (`0x002042E0`), `particleIsTrailFull` (`0x00204320`), `particleGroupIsVisible` (`0x00204398`), `particleCloneIsVisible` (`0x00204420`), `particleNewBulletSmoke` (`0x00205610`), `particleNewTracer` (`0x002057E0`), `particleTracerTick` (`0x002058E8`), `particleNewSpriteTrail` (`0x00205A48`), `particleStraightTrailTick` (`0x002096A8`), `particleGlowTick` (`0x0020CB48`), `particleTick` (`0x00211540`), `particleTracerGfx` (`0x002127C8`), `particleSpriteManualGfx` (`0x002148C8`) |
+| `fx/sky.c` | `skyMeshTick` (`0x0022FFE0`), `skyCloudsMeshesReset` (`0x002306D8`), `skyCloudsMeshesTick` (`0x00230840`) |
+| `fx/weather.c` | `weatherGetCurrentWeatherData` (`0x00227FC0`), `weatherCalcPositionalTime` (`0x00228020`), `weatherWindTick` (`0x002282E8`), `weatherBlockPrecalc` (`0x002294C0`), `weatherSet` (`0x0022EC20`), `weatherTick` (`0x0022EC98`), `weatherIsInsideWeatherBounds` (`0x0022F2C0`) |
+| `fx/zbtest.c` | `gsExecStoreImage` (`0x002CA890`), `zbtestEnd` (`0x002CAF90`), `zbtestStartAddGlow` (`0x002CB4C0`), `zbtestDrawGlow` (`0x002CB750`) |
+| `game/demo.c` | `demoFileName` (`0x00142EF8`) |
+| `game/game.c` | `gameRankingMessages` (`0x0013C7D8`), `gameEndIntro` (`0x0013F728`) |
+| `game/signon.c` | `signonMakeFileId` (`0x00142238`) |
+| `gun/bullet.c` | `bulletGetBulletColour` (`0x001D94C8`), `bulletGetClosestLight` (`0x001D95A0`), `bulletLaserCoilsTick` (`0x0020D350`), `bulletLaserCoilsGfx` (`0x0020D610`) |
+| `gun/cartridge.c` | `cartridgeRestart` (`0x001F7F20`), `cartridgeReset` (`0x001F7F58`), `cartridgeEnd` (`0x001F7F88`) |
+| `gun/gunfx.c` | `gunfxTickPlayer` (`0x001F9040`), `gunfxGfx` (`0x001F99E0`) |
+| `hittest/hittest.c` | `hittestBoxBox` (`0x00116B20`), `hittestLineBox` (`0x00116BB8`), `hittestLineCyl` (`0x00117CE8`), `HitTestLineSphere` (`0x001189B8`), `HitTestDistanceLineSegmentToPlane` (`0x00118C88`) |
+| `hud/hud.c` | `hudObjectiveMessageGfx` (`0x0024A510`), `hudShowScore` (`0x0024CB80`), `hudHealthArmourTick` (`0x0025F3B8`) |
+| `lv/lvsetup.c` | `lvGetBgCol` (`0x001439D8`), `lvGetSkySetting` (`0x00143A48`), `lvGetRandomPadExtref` (`0x00144D38`), `lvLevelSetPadNumbers` (`0x001455D0`) |
+| `mapmaker/mmfile.c` | `MM_FileGetChunk` (`0x004BCCE8`), `MM_FileDirReset` (`0x004BD0F0`), `MM_FileGetFreeBlock` (`0x004BD1E8`), `MM_FileEntryDelete` (`0x004BD318`) |
+| `mcard/mcard.c` | `mcardEnd` (`0x00114D88`), `mcardMkdir` (`0x001160E0`), `mcardCheckDir` (`0x001161C0`) |
+| `mem/memdynamic.c` | `memDynamicFreeInternal` (`0x001088E0`), `memDynamicEvict` (`0x001089C0`), `memDynamicNextFreeNodeMinLength` (`0x00108A88`), `memDynamicNextFreeNode` (`0x00108C10`), `memDynamicAllocSS` (`0x00108C38`) |
+| `move/move.c` | `moveFindRoom` (`0x001BC848`) |
+| `ob/ob.c` | `bgInsertLightIntoList` (`0x00170ED8`), `bgLightsKeepVisible` (`0x00170F70`), `bgBulletGetClosest` (`0x00171ED0`), `texinfoRelocate` (`0x00175320`) |
+| `pad/pad.c` | `padPreload` (`0x00184740`), `padEnd` (`0x00185120`), `padValid` (`0x00185A60`), `padNumFromExtref` (`0x00185D78`), `padNumFromPlacementExtref` (`0x00185E20`), `linkEnable` (`0x00186110`), `linkDisable` (`0x00186150`), `hr_addroute` (`0x00187928`), `hr_findroute` (`0x00187A38`), `hr_findroutetohall` (`0x00187A90`), `hr_calcestcost` (`0x00187BC0`), `r_addroute` (`0x00188268`), `r_findroute` (`0x00188378`), `r_calcestcost` (`0x00188488`), `r_calclinkcost` (`0x001884F8`), `r_addnewroutes` (`0x00188558`) |
+| `prop/prop.c` | `propIsOverPortal` (`0x0018C620`), `propGetAimProp` (`0x0018C6A0`), `propAlarmInform` (`0x001907C8`), `propDrawLine` (`0x001937E8`), `propDrawRec` (`0x00193808`), `propGetNext` (`0x001942B8`), `propSwipeTest` (`0x00196A00`), `propRoomForMoreProps` (`0x00197E30`), `propSetFloorLevelForAllProps` (`0x00197E78`) |
+| `util/colour.c` | `colourRGBftoHSV` (`0x00278F28`), `colourHSVtoRGBf` (`0x00279068`) |
+| `util/matrix.c` | `matrixDoScaleX` (`0x00275A88`), `matrixScaleSet` (`0x00275B88`), `matrixPerspective` (`0x00275E10`), `matrixOrtho` (`0x00275F48`), `matrixVecMulAligned` (`0x00276138`), `matrixVec3Mul4Aligned` (`0x002762D0`), `matrixToQuaternion` (`0x002768A0`), `calInbetweenMatrix` (`0x00276AD0`) |
+| `util/quaternion.c` | `quaternionToMatrix` (`0x002744D0`) |
+| `util/rnd.c` | `newrnd2` (`0x00277DE0`) |
+| `util/rtc.c` | `int2bcd` (`0x00273E08`), `u322clock` (`0x00273F38`), `getHoursMinutesSeconds` (`0x00274060`), `rtcGetTime` (`0x00274200`), `rtcFormatTime` (`0x00274250`) |
+| `util/trig.c` | `trigMake` (`0x00277FC8`) |
+| `window/window.c` | `windowRestart` (`0x00122558`) |
+
+Likely but not named, for want of a second proof: `bgLineTest` (`0x0016F018`), `camFlyIntroUpdate` (`0x001C4458`), `hittestMoveCircleToPoint`
+(`0x00116688`), `DistFromWallSq` (`0x001BCBA0`), `moveTestDoSlide` (`0x001BE3F0`), `weatherPreload` (`0x0022E8C8`), `weatherCalcWindAtTime`
+(`0x00228088`), `padCreateDynaPlacePad` (`0x00189150`), `ricochetsfx` (`0x001D84C8`), `fileLoadCD` (`0x002C7368`), `creditsTextTick`
+(`0x004DBF90`), `zbtestGfx` (`0x002CB078`), `zbtestAddPoint` (`0x002CB540`), `skyMeshGfx` (`0x00230230`), `GetXOffset` (`0x0010ABC0`). `0x002CF230` is `handler` of `em/em.c`,
+too common a word for a global name. `func_00277F18` stands where TS2 calls `newrnd`, but its code is another.
+
 Looked at and not named: `func_002D3698` and `func_002DB640` (both stand where TS2 calls `dlTextureRectangle`),
 `func_00135C88` (`fileLoad` returns a buffer, ours takes one), `func_00136DB8` (`AllocMem` has a check ours lacks), and the C
 library (`func_005D7F08`, `func_005DA1B8`): with their real names GCC would replace calls by its own code.
@@ -209,7 +265,7 @@ comment uses it.
 
 | Where | What the cheats change there |
 | :--- | :--- |
-| `func_0025F3B8` +0x98..+0xE8 | Health: a float at `+0x1CC` of `$a1`, with the maximum at `+0x1D8`. Armour: a float at `+0x78` of `$t2`, maximum at `+0x7C`. |
+| `hudHealthArmourTick` +0x98..+0xE8 | Health: a float at `+0x1CC` of `$a1`, with the maximum at `+0x1D8`. Armour: a float at `+0x78` of `$t2`, maximum at `+0x7C`. |
 | `func_003889E8` +0x128 | Another read of health (`+0x1CC`), compared with a float. |
 | `func_002E8378` +0x38..+0x74, `func_002EA548` +0xD0..+0xD4 | Ammunition: 16-bit counts subtracted and stored at `+0x8` and `+0xA` of a weapon or inventory record (`subu`, then `sh`). |
 | `func_002E7048`, called at `func_002E70C8` +0x3A8 | Weapon heat: a float at `+0xD8` of `$t2`. |

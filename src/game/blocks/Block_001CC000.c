@@ -193,7 +193,7 @@ void func_001CEEB0(void)
 }
 
 extern s32 data_00622068;
-s32 func_0016ED18(void *, s32, void *, s32);
+s32 bgLineGetEndRoom(void *, s32, void *, s32);
 s32 func_0016EDF8(s32, void *, f32 *);
 
 /* Synthesized from m2c (0x001CF150) */
@@ -264,7 +264,7 @@ void func_001CF150(void)
         sp0.mField00 = ((UnkObj1CF150_temp_s0 *)temp_s0)->mFieldB8 - ((UnkObj1CF150_temp_s0 *)temp_s0)->mField15C;
         sp0.mField04 = ((UnkObj1CF150_temp_s0 *)temp_s0)->mFieldBC - ((UnkObj1CF150_temp_s0 *)temp_s0)->mField160;
         sp0.mField08 = ((UnkObj1CF150_temp_s0 *)temp_s0)->mFieldC0 - ((UnkObj1CF150_temp_s0 *)temp_s0)->mField164;
-        ((UnkObj1CF150_temp_s0 *)temp_s0)->mFieldDF8 = func_0016ED18(temp_s0 + 0x15C, ((((UnkObj1CF150_temp_s0 *)temp_s0)->mFieldDF8) == 0) ? 1 : (((UnkObj1CF150_temp_s0 *)temp_s0)->mFieldDF8), &sp0, 0);
+        ((UnkObj1CF150_temp_s0 *)temp_s0)->mFieldDF8 = bgLineGetEndRoom(temp_s0 + 0x15C, ((((UnkObj1CF150_temp_s0 *)temp_s0)->mFieldDF8) == 0) ? 1 : (((UnkObj1CF150_temp_s0 *)temp_s0)->mFieldDF8), &sp0, 0);
         if (currentplayer->mFieldDF8 == 0)
         {
             currentplayer->mFieldDF8 = (s32) ((UnkObj1CF150_currentplayer *)currentplayer)->mFieldDFC;

@@ -536,9 +536,9 @@ void func_001517D0(s32 arg0, s32 arg1, s32 arg2)
 }
 
 void func_001527E8(s32, s32, s32);
-s32 func_002CFD50(s32);
+s32 dlSetZB(s32);
 s32 func_002D0488(s32);
-s32 func_002D0960(s32);
+s32 dlSetBlend(s32);
 
 /* Synthesized from m2c (0x00152A28) */
 void func_00152A28(s32 arg0, s32 arg1)
@@ -548,12 +548,12 @@ void func_00152A28(s32 arg0, s32 arg1)
     s32 temp_s4;
 
     temp_s4 = func_002D0488(3);
-    temp_s1 = func_002D0960(0xE);
-    temp_s0 = func_002CFD50(0);
+    temp_s1 = dlSetBlend(0xE);
+    temp_s0 = dlSetZB(0);
     func_001527E8(arg0, arg1, 0);
     func_002D0488(temp_s4);
-    func_002D0960(temp_s1);
-    func_002CFD50(temp_s0);
+    dlSetBlend(temp_s1);
+    dlSetZB(temp_s0);
     return;
 }
 

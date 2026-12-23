@@ -21,7 +21,7 @@ void func_003FA028()
 extern u8 data_00628E9D;
 extern s32 data_00687674;
 void func_0040E550(s32, f32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 s32 func_003960C0(s32);
 
 /* Synthesized from m2c (0x003FA060) */
@@ -35,7 +35,7 @@ void func_003FA060(void)
 {
     if ((func_003960C0(0x4D454348) != 0) && (data_006B0A3C != ((void *)0)) && (((UnkObj3FA060_data_006B0A3C *)data_006B0A3C)->mField48 == 1) && ((data_00628E9D != 0xA) || (data_00687674 < 2)))
     {
-        func_002D0960(1);
+        dlSetBlend(1);
         func_0040E550(currentview->modelviewmtx, 2.5f);
     }
 }

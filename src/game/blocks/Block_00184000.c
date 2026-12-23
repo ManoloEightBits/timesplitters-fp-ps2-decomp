@@ -64,7 +64,8 @@ void *func_001846F0()
     return &data_007D5D10;
 }
 
-void func_00185120()
+// name: TS2 OPM53 SCUS-97176 symtab padEnd (pad/pad.c)
+void padEnd()
 {
     if (data_0076E880 == 0)
     {
@@ -81,7 +82,8 @@ void func_00185A28(s32 arg0)
     func_00147278(arg0);
 }
 
-void func_00186110(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab linkEnable (pad/pad.c)
+void linkEnable(s32 arg0)
 {
     s32 *temp_a0;
 
@@ -89,7 +91,8 @@ void func_00186110(s32 arg0)
     *temp_a0 |= 0x10000;
 }
 
-void func_00186150(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab linkDisable (pad/pad.c)
+void linkDisable(s32 arg0)
 {
     s32 *temp_t1;
 
@@ -107,7 +110,8 @@ typedef struct UnkObj185A60
     s32 mField04; /* 0x04 */
 } UnkObj185A60;
 
-s32 func_00185A60(UnkObj185A60 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab padValid (pad/pad.c)
+s32 padValid(UnkObj185A60 *arg0)
 {
     s32 temp_t1;
     s32 var_v0;
@@ -142,8 +146,8 @@ block_4:
     return var_v0;
 }
 
-s32 func_00185D78(s32 arg0);
-s32 func_00185E20(s32 arg0);
+s32 padNumFromExtref(s32 arg0);
+s32 padNumFromPlacementExtref(s32 arg0);
 extern s32 data_0064A188;
 extern s32 data_0064A190;
 s32 func_00185EA0(s32 arg0)
@@ -154,7 +158,7 @@ s32 func_00185EA0(s32 arg0)
 
     if ((u32) (arg0 - 0x3E9) < 0x1F40U)
     {
-        temp_v0 = func_00185D78(arg0);
+        temp_v0 = padNumFromExtref(arg0);
         if (temp_v0 != -1)
         {
             var_v0 = data_0064A188 + (temp_v0 << 5);
@@ -169,7 +173,7 @@ s32 func_00185EA0(s32 arg0)
         var_v0 = 0;
         if (arg0 >= 0x2329)
         {
-            temp_v0_2 = func_00185E20(arg0);
+            temp_v0_2 = padNumFromPlacementExtref(arg0);
             if (temp_v0_2 != -1)
             {
                 var_v0 = data_0064A190 + (temp_v0_2 << 5) + 0xFFFC1800;
@@ -202,7 +206,7 @@ s32 func_00185AE0(s32 arg0, void **arg1)
     return ((UnkObj185AE0_temp_t3 *)temp_t3)->mField04;
 }
 
-f32 func_00187BC0(s32, s32);
+f32 hr_calcestcost(s32, s32);
 
 /* Synthesized from m2c (0x00187C30) */
 typedef struct UnkObj187C30
@@ -225,7 +229,7 @@ f32 func_00187C30(UnkObj187C30 *arg0)
     {
         temp_f20 = arg0->mField0C;
         temp_f20_2 = temp_f20 * temp_f20;
-        var_f20 = temp_f20_2 * func_00187BC0(arg0->mField04, arg0->mField08);
+        var_f20 = temp_f20_2 * hr_calcestcost(arg0->mField04, arg0->mField08);
         if (arg0->mField00 & 0x40)
         {
             var_f20 *= 3.0f;
@@ -334,7 +338,8 @@ typedef struct UnkObj187BC0_temp_t2
     f32 mField14; /* 0x14 */
 } UnkObj187BC0_temp_t2;
 
-f32 func_00187BC0(s32 arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab hr_calcestcost (pad/pad.c)
+f32 hr_calcestcost(s32 arg0, s32 arg1)
 {
     f32 temp_f0;
     f32 temp_f1;
@@ -371,7 +376,8 @@ s32 func_00185548(s32 arg0, s32 arg1)
 extern s32 data_0064A1C4;
 
 /* Synthesized from m2c (0x00185D78) */
-s32 func_00185D78(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab padNumFromExtref (pad/pad.c)
+s32 padNumFromExtref(s32 arg0)
 {
     s32 lo;
     s32 hi;
@@ -381,7 +387,7 @@ s32 func_00185D78(s32 arg0)
 
     if (arg0 >= 0x2329)
     {
-        return func_00185E20(arg0);
+        return padNumFromPlacementExtref(arg0);
     }
     lo = 0;
     hi = data_0064A1C4;
@@ -430,7 +436,7 @@ s32 func_00185F38(s32 arg0)
             s0 = data_0064A188 + arg0 * 0x20;
         }
     }
-    if (func_00185A60(s0) == 0)
+    if (padValid(s0) == 0)
     {
         return 0;
     }
@@ -517,7 +523,8 @@ block_3:
 extern s32 data_0064A1CC;
 
 /* Synthesized from m2c (0x00185E20) */
-s32 func_00185E20(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab padNumFromPlacementExtref (pad/pad.c)
+s32 padNumFromPlacementExtref(s32 arg0)
 {
     s32 temp_t2;
     s32 temp_t3;

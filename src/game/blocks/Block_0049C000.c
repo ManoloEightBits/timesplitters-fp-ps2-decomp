@@ -498,7 +498,7 @@ void func_0049E6E0(void)
 }
 
 void miscTextureGetNum(s32);
-void func_00162030(s32);
+void guiGetIconTexNum(s32);
 
 /* Synthesized from m2c (0x0049F668) */
 typedef struct UnkObj49F668_temp_a0
@@ -518,7 +518,7 @@ void func_0049F668(s32 arg0)
         miscTextureGetNum((((UnkObj49F668_temp_a0 *)temp_a0)->mFieldB4));
         return;
     }
-    func_00162030((((UnkObj49F668_temp_a0 *)temp_a0)->mFieldB4));
+    guiGetIconTexNum((((UnkObj49F668_temp_a0 *)temp_a0)->mFieldB4));
 }
 
 struct UnkObj49E048;
@@ -949,7 +949,7 @@ void func_0049EA88(s32 arg0)
     }
 }
 
-void *func_004BCCE8(s32, s32);
+void *MM_FileGetChunk(s32, s32);
 s32 func_004CB2E8();
 
 /* Synthesized from m2c (0x0049CCB0) */
@@ -975,7 +975,7 @@ s32 func_0049CCB0(void)
     void *temp_v0;
 
     var_s0 = 0;
-    temp_v0 = func_004BCCE8(func_004CB2E8(), 0xC77668);
+    temp_v0 = MM_FileGetChunk(func_004CB2E8(), 0xC77668);
     temp_t1 = (s32)data_006C3E60 + 0x11904;
     if (!(((UnkObj49CCB0_temp_v0 *)temp_v0)->mField42 == ((UnkObj49CCB0_temp_t1 *)temp_t1)->mField04))
     {

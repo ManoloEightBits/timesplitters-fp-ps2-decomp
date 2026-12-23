@@ -406,7 +406,7 @@ extern s32 data_0066EBAC;
 void func_0010AAA8(s32);
 f32 func_0010B208(void *);
 void func_0010D158(void *, s32, s32, f32, f32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 
 /* Synthesized from m2c (0x00304308) */
 void func_00304308(void)
@@ -424,7 +424,7 @@ void func_00304308(void)
         temp_s1 = (-0x4C - temp_t3) & 0xFF;
         temp_s0 = (s32) (127.0f - (((f32) temp_t3 / 72.0f) * 32.0f));
         func_00104BA0(sp, func_00104B28(0x1B40), "d", (s32) data_00685EA4 / (s32) data_0066EBA8);
-        func_002D0960(1);
+        dlSetBlend(1);
         func_0010AAA8(9);
         func_0010D158(sp, ((temp_s0 & 0xFF) << 8) | temp_s1 | 0x4F4F0000, temp_s1 | 0x0F0F0F00, (f32) (s32) (temp_f20 - (func_0010B208(sp) * 0.5f)), 5e+01f);
     }
@@ -473,7 +473,7 @@ void func_00305CD0(void)
     if (data_006872F0 > 0)
     {
         data_006872F0 -= 1;
-        func_002D0960(1);
+        dlSetBlend(1);
         func_0010AAA8(3);
         func_0010D428(&data_008275A0, 0x7F7F7F7F, 0x7F, 2e+01f, 2e+01f);
     }
@@ -501,7 +501,7 @@ void func_001122C8();
 void func_001136A8();
 void func_00113D48();
 void func_001142D8();
-void func_00122558();
+void windowRestart();
 void func_00136398();
 void func_00149838();
 void func_001708B8();
@@ -552,7 +552,7 @@ void func_00307200(void)
     func_00512540();
     func_001708B8();
     func_001BF550();
-    func_00122558();
+    windowRestart();
     func_001122C8();
     func_0028F748();
     func_00391D30();
@@ -566,7 +566,7 @@ void func_00122670();
 void func_00130880(s32);
 void func_00130BF0();
 void func_001364B8();
-void func_00138928();
+void preloadReset();
 void func_00161388();
 void func_00163270();
 void func_001708F8();
@@ -602,7 +602,7 @@ void func_00307308(void)
     func_002B44C8();
     func_00130BF0();
     func_00130880(0);
-    func_00138928();
+    preloadReset();
     func_002CAE10();
     func_00161388();
     func_00230C40();
@@ -653,7 +653,7 @@ void func_001C5D20();
 void func_001C8970();
 void func_001D0AC8();
 void func_001D8720();
-void func_001F7F20();
+void cartridgeRestart();
 void func_001F8C70();
 void func_001FACA0();
 void func_00203BA8();
@@ -705,7 +705,7 @@ void func_00307600(void)
     func_002E6558();
     func_001F8C70();
     func_001D8720();
-    func_001F7F20();
+    cartridgeRestart();
     func_001C8970();
     func_001FACA0();
     func_00465C38();
@@ -786,14 +786,14 @@ void func_001366F8();
 void func_001633F8();
 void func_0016B260();
 void func_00174590();
-void func_00185120();
+void padEnd();
 void func_0018BF08();
 void func_00199950();
 void func_001B5490();
 void func_001CEA38();
 void func_001D0C60();
 void func_001D88D8();
-void func_001F7F88();
+void cartridgeEnd();
 void func_001F8E58();
 void func_001FB2F0();
 void func_00203E20();
@@ -806,7 +806,7 @@ void func_0023F5E8();
 void func_00261408();
 void func_0027F520();
 void func_0028EC60();
-void func_002CAF90();
+void zbtestEnd();
 void func_002F6228();
 void func_00376758();
 void func_00388F30();
@@ -853,14 +853,14 @@ void func_00307BF8(void)
     default:
         func_00109498();
         func_001128C0();
-        func_001F7F88();
+        cartridgeEnd();
         func_00199950();
         func_001CEA38();
         func_001D88D8();
         func_002F6228();
         func_001F8E58();
         func_00261408();
-        func_00185120();
+        padEnd();
         func_00111670();
         func_002273D0();
         func_0016B260();
@@ -887,7 +887,7 @@ void func_00307BF8(void)
     func_00203E20();
     func_001FB2F0();
     func_0028EC60();
-    func_002CAF90();
+    zbtestEnd();
     func_00112318();
     func_001633F8();
     func_00376758();
@@ -1110,22 +1110,22 @@ void func_00122828(s32, f32, f32, f32);
 void func_001272C0();
 void func_00141560();
 void func_0014B390();
-void func_00161410();
+void guiReset();
 void func_0016B138();
 void func_001833D8();
 void func_00184C18();
 void func_001998D8();
 void func_001ACAE8();
 void func_001B5450();
-s32 func_001BF3F0(s32);
+s32 camCreateView(s32);
 void func_001BF7C0(s32, s32);
 void func_001C9490();
 void func_001D8898();
-void func_001F7F58();
+void cartridgeReset();
 void func_001F8C28();
 void func_001FAC70();
 void func_00203D98();
-void func_00222280();
+void decalReset();
 void func_00227368();
 void func_0022EB40();
 void func_00230DC8();
@@ -1157,7 +1157,7 @@ void func_00307760(void)
     s32 temp_s1;
     s32 temp_v0;
 
-    func_00161410();
+    guiReset();
     if (data_00687670 == 0x67)
     {
         func_0010A180();
@@ -1224,7 +1224,7 @@ block_8:
         if (data_00628E48 == 0)
         {
             func_00108510(2);
-            temp_v0 = func_001BF3F0(0);
+            temp_v0 = camCreateView(0);
             func_001BF7C0(temp_v0, 0x10);
             temp_s1 = temp_v0 + 0x224;
             temp_f12 = data_0061ECD8 + 8355841.0f;
@@ -1273,10 +1273,10 @@ block_8:
         func_00141560();
         func_001B5450();
         func_00246FF0();
-        func_00222280();
+        decalReset();
         func_002E65E0();
         func_001D8898();
-        func_001F7F58();
+        cartridgeReset();
         func_001C9490();
         func_00104E68();
         func_001FAC70();
@@ -1344,7 +1344,7 @@ void func_00305998(UnkObj305998 *arg0, s32 arg1, UnkObj305998_arg2 *arg2)
     {
         temp_v0_2 = func_0010AE18(func_0052F7C8(), temp_f22 - 2e+01f);
         temp_f20 = func_0010B288(temp_v0_2);
-        func_002D0960(1);
+        dlSetBlend(1);
         func_0010AAA8(0x15);
         sp0 = (s32) temp_f22;
         data_00615DDC = 1;

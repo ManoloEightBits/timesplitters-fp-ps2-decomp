@@ -80,12 +80,12 @@ void func_0022E7A0(void)
     return;
 }
 
-s32 *func_00227FC0();
+s32 *weatherGetCurrentWeatherData();
 
 /* Synthesized from m2c (0x0022F428) */
 s32 func_0022F428(void)
 {
-    return *func_00227FC0();
+    return *weatherGetCurrentWeatherData();
 }
 
 extern s32 data_00660F30;
@@ -113,7 +113,7 @@ void func_0022DE40();
 /* Synthesized from m2c (0x0022ED68) */
 void func_0022ED68(void)
 {
-    if ((*func_00227FC0() == 2) && (data_00805210 != 0))
+    if ((*weatherGetCurrentWeatherData() == 2) && (data_00805210 != 0))
     {
         func_0022DE40();
     }
@@ -166,19 +166,20 @@ void func_0022EBC8(void)
 }
 
 extern s32 data_00805220;
-void func_002282E8();
+void weatherWindTick();
 void func_0022A4F0();
 void func_0022A948();
 void func_0022D3E8();
 void func_0022DCE0(void);
 
 /* Synthesized from m2c (0x0022EC98) */
-void func_0022EC98(void)
+// name: TS2 OPM53 SCUS-97176 symtab weatherTick (fx/weather.c)
+void weatherTick(void)
 {
     s32 *temp_s0;
 
-    temp_s0 = func_00227FC0();
-    func_002282E8();
+    temp_s0 = weatherGetCurrentWeatherData();
+    weatherWindTick();
     if (data_00805210 != 0)
     {
         if ((u32) (*temp_s0 - 1) < 2U)
@@ -239,7 +240,7 @@ void func_0022EB40(void)
 void func_0022A250();
 void func_0022AB88();
 void func_0022D980();
-s32 func_002CFD50(s32);
+s32 dlSetZB(s32);
 s32 func_005E2D00(s32);
 
 /* Synthesized from m2c (0x0022EDB8) */
@@ -248,8 +249,8 @@ void func_0022EDB8(void)
     s32 *temp_s0;
     s32 temp_s1;
 
-    temp_s0 = func_00227FC0();
-    temp_s1 = func_002CFD50(0xB);
+    temp_s0 = weatherGetCurrentWeatherData();
+    temp_s1 = dlSetZB(0xB);
     func_005E2D00(0);
     func_005E2D00(1);
     if (data_00805210 != 0)
@@ -275,7 +276,7 @@ block_6:
     {
         func_0022D980();
     }
-    func_002CFD50(temp_s1);
+    dlSetZB(temp_s1);
     return;
 }
 

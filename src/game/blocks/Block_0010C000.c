@@ -653,7 +653,7 @@ f32 func_0010EB90(s32 arg0, s32 arg1)
 
 void func_0010CD90();
 void func_0010BF20(s32, s32, s32, void *, void *, f32);
-s32 func_002CFD50(s32);
+s32 dlSetZB(s32);
 
 /* Synthesized from m2c (0x0010CEB8) */
 typedef struct UnkObj10CEB8_sp0
@@ -669,11 +669,11 @@ void func_0010CEB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     UnkObj10CEB8_sp0 sp0;
     s32 temp_v0;
 
-    temp_v0 = func_002CFD50(0xC);
+    temp_v0 = dlSetZB(0xC);
     sp0.mField00 = arg3;
     sp0.mField14 = 0;
     func_0010BF20(arg0, arg1, arg2, func_0010CD90, &sp0, 0.0f);
-    func_002CFD50(temp_v0);
+    dlSetZB(temp_v0);
 }
 
 void func_0010CF50();
@@ -697,7 +697,7 @@ void func_0010D028(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 f
     f32 sp54;
     s32 temp_v0;
 
-    temp_v0 = func_002CFD50(0xC);
+    temp_v0 = dlSetZB(0xC);
     sp0.mField14 = 1;
     sp50 = fparg0;
     sp54 = fparg1;
@@ -708,7 +708,7 @@ void func_0010D028(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 f
     sp0.mField0C = fparg5;
     sp0.mField10 = fparg6;
     func_0010BF20(&sp50, &sp54, arg0, func_0010CF50, &sp0, fparg2);
-    func_002CFD50(temp_v0);
+    dlSetZB(temp_v0);
 }
 
 /* Synthesized from m2c (0x0010CE38) */

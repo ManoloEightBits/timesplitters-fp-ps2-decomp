@@ -196,7 +196,7 @@ void func_00245130(void)
 extern s32 data_00661CDC;
 extern s32 data_0080D130;
 void func_00246618(s32 *);
-s32 func_002D0960(s32);
+s32 dlSetBlend(s32);
 
 /* Synthesized from m2c (0x00246A48) */
 
@@ -206,7 +206,7 @@ void func_00246A48(void)
     s32 var_s1;
 
     var_s1 = 0;
-    func_002D0960(2);
+    dlSetBlend(2);
     if (data_00661CDC > 0)
     {
         var_s0 = &data_0080D130;
@@ -405,7 +405,7 @@ void func_002452B0(void)
     s32 temp_s2;
 
     temp_s2 = func_004E1E80();
-    func_002D0960(1);
+    dlSetBlend(1);
     func_002E03D8(2);
     var_s0 = &data_0080A568;
     do

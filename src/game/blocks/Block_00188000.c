@@ -121,7 +121,7 @@ s32 func_0018BF80(UnkObj18BF80 *arg0)
     return ((UnkObj18BF80_elem *)(u8 *)(arg0->mField24))->mField0C;
 }
 
-f32 func_00188488(s32, s32);
+f32 r_calcestcost(s32, s32);
 
 /* Synthesized from m2c (0x001884F8) */
 typedef struct UnkObj1884F8
@@ -132,14 +132,15 @@ typedef struct UnkObj1884F8
     f32 mField0C; /* 0x0C */
 } UnkObj1884F8;
 
-f32 func_001884F8(UnkObj1884F8 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab r_calclinkcost (pad/pad.c)
+f32 r_calclinkcost(UnkObj1884F8 *arg0)
 {
     f32 var_f0;
 
     var_f0 = 5e+04f;
     if (!(arg0->mField00 & 0x20000))
     {
-        var_f0 = arg0->mField0C * func_00188488(arg0->mField04, arg0->mField08);
+        var_f0 = arg0->mField0C * r_calcestcost(arg0->mField04, arg0->mField08);
     }
     return var_f0;
 }
@@ -440,7 +441,8 @@ typedef struct UnkObj188488_temp_t2
     f32 mField14; /* 0x14 */
 } UnkObj188488_temp_t2;
 
-f32 func_00188488(s32 arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab r_calcestcost (pad/pad.c)
+f32 r_calcestcost(s32 arg0, s32 arg1)
 {
     f32 temp_f0;
     f32 temp_f1;

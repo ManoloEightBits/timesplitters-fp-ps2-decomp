@@ -44,7 +44,8 @@ typedef struct UnkObj1D94C8_temp_a0
     f32 mField0C; /* 0x0C */
 } UnkObj1D94C8_temp_a0;
 
-void func_001D94C8(s32 arg0, UnkObj1D94C8_arg1 *arg1)
+// name: TS2 OPM53 SCUS-97176 symtab bulletGetBulletColour (gun/bullet.c)
+void bulletGetBulletColour(s32 arg0, UnkObj1D94C8_arg1 *arg1)
 {
     void *temp_a0;
 
@@ -331,7 +332,7 @@ void func_0017CA68();
 void func_0017CAD8(void *);
 void func_0017CB40(void *);
 s32 func_0017D208(s32, void *, void *, s32, void *, void *, s32);
-s32 func_001BC848(f32 *, f32, f32);
+s32 moveFindRoom(f32 *, f32, f32);
 void func_001E6088(void *);
 
 /* Synthesized from m2c (0x001DA130) */
@@ -380,7 +381,7 @@ void func_001DA130(UnkObj1DA130 *arg0)
         sp20.mField00 = arg0->mField20 + (2.0f * arg0->mField68);
         sp20.mField04 = arg0->mField24 + (2.0f * arg0->mField6C);
         sp20.mField08 = arg0->mField28 + (2.0f * arg0->mField70);
-        temp_v0 = func_001BC848(&sp20, 1.5f, 1.5f);
+        temp_v0 = moveFindRoom(&sp20, 1.5f, 1.5f);
         if (temp_v0 <= 0)
         {
             arg0->mField12C = 0;
@@ -664,7 +665,7 @@ void func_001D84C8(s32 arg0, s32 arg1, s32 arg2)
     return;
 }
 
-void func_00203EA8(s32);
+void particleFree(s32);
 
 /* Synthesized from m2c (0x001D8950) */
 typedef struct UnkObj1D8950_temp_s0
@@ -684,7 +685,7 @@ void func_001D8950(s32 arg0, s32 arg1)
     temp_t3 = ((UnkObj1D8950_temp_s0 *)temp_s0)->mFieldB0;
     if (temp_t3)
     {
-        func_00203EA8(temp_t3);
+        particleFree(temp_t3);
         ((UnkObj1D8950_temp_s0 *)temp_s0)->mFieldB0 = 0;
     }
     return;

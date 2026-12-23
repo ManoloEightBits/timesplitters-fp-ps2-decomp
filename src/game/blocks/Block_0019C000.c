@@ -160,7 +160,7 @@ void func_0019EA60()
 extern s32 data_00685E90;
 extern char data_006A7DE8;
 s32 func_0018E8D0(s32, s32, s32, void *, s32);
-s32 func_00197E30(s32);
+s32 propRoomForMoreProps(s32);
 
 /* Synthesized from m2c (0x0019CF90) */
 typedef struct UnkObj19CF90_elem
@@ -181,7 +181,7 @@ s32 func_0019CF90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     UnkObj19CF90_sp0 sp0;
     s32 var_v0;
 
-    if ((func_00197E30(1) != 0) || (var_v0 = 0, ((((UnkObj19CF90_elem *)(u8 *)(((*(s16 *)((arg0 * 2) + (u8 *)&data_006A7DE8) * 0x30) + data_00685E90)))->mField28 & 8) == 0)))
+    if ((propRoomForMoreProps(1) != 0) || (var_v0 = 0, ((((UnkObj19CF90_elem *)(u8 *)(((*(s16 *)((arg0 * 2) + (u8 *)&data_006A7DE8) * 0x30) + data_00685E90)))->mField28 & 8) == 0)))
     {
         sp0.mField00 = arg3;
         sp0.mField04 = arg4;

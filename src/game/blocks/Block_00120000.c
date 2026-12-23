@@ -51,12 +51,12 @@ void func_00122CF8(UnkObj122CF8 *arg0, UnkObj122CF8_arg1 *arg1)
     arg0->mField08 = (f32) arg1->mField08;
 }
 
-void func_00122558();
+void windowRestart();
 
 /* Synthesized from m2c (0x00122670) */
 void func_00122670(void)
 {
-    func_00122558();
+    windowRestart();
     return;
 }
 

@@ -36,7 +36,8 @@ void setDMAfromIPU(s32 arg0, s32 arg1)
     *(s32 *)0x1000B000 = 0x100;
 }
 
-void func_002CE0A0(s32 arg0, s32 arg1, s32 arg2)
+// name: TS2 OPM53 SCUS-97176 symtab emLoadTextureMem (em/em.c)
+void emLoadTextureMem(s32 arg0, s32 arg1, s32 arg2)
 {
     func_002CDE08(arg1, arg0, arg2);
 }
@@ -72,7 +73,8 @@ typedef struct UnkObj2CC350_temp_s0
     s32 mField1C; /* 0x1C */
 } UnkObj2CC350_temp_s0;
 
-void func_002CC350(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+// name: TS2 OPM53 SCUS-97176 symtab emCreateTexBuffer (em/em.c)
+void emCreateTexBuffer(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     void *temp_s0;
 
@@ -151,7 +153,8 @@ typedef struct UnkObj2CFC20_temp_t2
     s32 mField0C; /* 0x0C */
 } UnkObj2CFC20_temp_t2;
 
-void func_002CFC20(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab dlSetClipTag (em/dl.c)
+void dlSetClipTag(s32 arg0)
 {
     void *temp_t2;
 
@@ -315,7 +318,7 @@ void func_002CDE08(s32 arg0, UnkObj2CDE08_arg1 *arg1, s32 *arg2)
 void func_002CD6F8(s32, void *, s32 *);
 s32 func_00135C88(s32, s32, s32);
 s32 func_00135D08(s32);
-void func_002CD300(s32, s32, void *);
+void emLoadTexture(s32, s32, void *);
 s32 func_002CD868(s32);
 s32 func_005D7CC0(s32, const char *, s32);
 s32 func_005DA340();
@@ -327,7 +330,8 @@ typedef struct UnkObj2CE0D0_arg1
     s32 mField0C; /* 0x0C */
 } UnkObj2CE0D0_arg1;
 
-void func_002CE0D0(s32 arg0, UnkObj2CE0D0_arg1 *arg1, s32 *arg2)
+// name: TS2 OPM53 SCUS-97176 symtab emLoadTextureName (em/em.c)
+void emLoadTextureName(s32 arg0, UnkObj2CE0D0_arg1 *arg1, s32 *arg2)
 {
     s32 temp_v0;
     s32 var_v0;
@@ -359,7 +363,7 @@ block_10:
         return;
     }
     temp_v0 = func_002CD868(0);
-    func_002CD300(temp_v0, arg0, arg1);
+    emLoadTexture(temp_v0, arg0, arg1);
     *arg2 = temp_v0;
 }
 
@@ -570,7 +574,7 @@ void func_002CE600(s32 arg0)
     ((UnkObj2CE600_temp_a0 *)((arg0 * 0x68) + *(s32 *)data_00671420))->mField61 = (u8) (((UnkObj2CE600_temp_a0 *)((arg0 * 0x68) + *(s32 *)data_00671420))->mField61 | 2);
 }
 
-void func_002CE698(s32, s32);
+void emCheckTextureMain(s32, s32);
 
 /* Synthesized from m2c (0x002CE640) */
 typedef struct UnkObj2CE640_elem
@@ -581,7 +585,7 @@ typedef struct UnkObj2CE640_elem
 
 s32 func_002CE640(s32 arg0)
 {
-    func_002CE698(arg0, 0);
+    emCheckTextureMain(arg0, 0);
     return ((UnkObj2CE640_elem *)(u8 *)(((arg0 * 0x68) + *(s32 *)data_00671420)))->mField14;
 }
 
@@ -590,7 +594,8 @@ extern char data_0081DD10;
 s32 DecodeMovieToMem(s32);
 
 /* Synthesized from m2c (0x002CF168) */
-void func_002CF168(void)
+// name: TS2 OPM53 SCUS-97176 symtab DecodeFirstMovie (em/em.c)
+void DecodeFirstMovie(void)
 {
     s32 temp_hi;
 
@@ -610,7 +615,8 @@ void func_002CF168(void)
 }
 
 /* Synthesized from m2c (0x002CF0B8) */
-void func_002CF0B8(void)
+// name: TS2 OPM53 SCUS-97176 symtab DecodeNextMovie (em/em.c)
+void DecodeNextMovie(void)
 {
     s32 temp_hi;
 

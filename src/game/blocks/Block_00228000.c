@@ -35,7 +35,8 @@ typedef struct UnkObj228020_elem
     f32 mField1C; /* 0x1C */
 } UnkObj228020_elem;
 
-f32 func_00228020(UnkObj228020 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab weatherCalcPositionalTime (fx/weather.c)
+f32 weatherCalcPositionalTime(UnkObj228020 *arg0)
 {
     return (arg0->mField00 / ((UnkObj228020_elem *)(u8 *)(&data_00660F38))->mField14) + (arg0->mField04 / ((UnkObj228020_elem *)(u8 *)(&data_00660F38))->mField18) + (arg0->mField08 / ((UnkObj228020_elem *)(u8 *)(&data_00660F38))->mField1C);
 }
@@ -202,14 +203,14 @@ typedef struct UnkObj228298_elem
 
 void func_00228298(s32 arg0, s32 arg1, s32 arg2)
 {
-    func_00228088(arg2, ((UnkObj228298_elem *)(u8 *)(&data_00660F38))->mField20 + func_00228020(arg0));
+    func_00228088(arg2, ((UnkObj228298_elem *)(u8 *)(&data_00660F38))->mField20 + weatherCalcPositionalTime(arg0));
     return;
 }
 
 extern s32 data_00628E50;
 void *func_001FAB90();
 void func_0022C580(s32, s32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 
 /* Synthesized from m2c (0x0022AE80) */
 typedef struct UnkObj22AE80_currentview
@@ -265,7 +266,7 @@ void func_0022AE80(void)
     else
     {
     }
-    func_002D0960(1);
+    dlSetBlend(1);
     ((UnkObj22AE80_elem *)(u8 *)(func_001FAB90()))->mField48 = 1;
     temp_f5 = ((UnkObj22AE80_currentview *)currentview)->mField3B4;
     temp_t2 = (currentview->num * 4) + (u8 *)&data_00660F38;

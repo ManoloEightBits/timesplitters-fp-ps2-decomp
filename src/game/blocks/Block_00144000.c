@@ -410,7 +410,7 @@ void func_00145E00(void)
 }
 
 extern s32 data_00687670;
-s32 func_00185D78(s32);
+s32 padNumFromExtref(s32);
 
 /* Synthesized from m2c (0x001455D0) */
 typedef struct UnkObj1455D0_temp_s0
@@ -436,7 +436,8 @@ typedef struct UnkObj1455D0_temp_v0
     s32 mField28; /* 0x28 */
 } UnkObj1455D0_temp_v0;
 
-void func_001455D0(void)
+// name: TS2 OPM53 SCUS-97176 symtab lvLevelSetPadNumbers (lv/lvsetup.c)
+void lvLevelSetPadNumbers(void)
 {
     s32 temp_t3;
     s32 var_s1;
@@ -454,14 +455,14 @@ void func_001455D0(void)
             temp_a0 = temp_s0;
             if (func_00144348(temp_a0) >= 0)
             {
-                ((UnkObj1455D0_temp_s0 *)temp_s0)->mField18 = func_00185D78(((UnkObj1455D0_temp_s0 *)temp_s0)->mField14);
+                ((UnkObj1455D0_temp_s0 *)temp_s0)->mField18 = padNumFromExtref(((UnkObj1455D0_temp_s0 *)temp_s0)->mField14);
             }
         }
         for (var_s1 = 0; var_s1 < ((UnkObj1455D0_temp_v0 *)temp_v0)->mField28; var_s1++)
         {
             temp_t3 = var_s1 << 5;
             temp_s0_2 = ((UnkObj1455D0_temp_v0 *)temp_v0)->mField24 + temp_t3;
-            ((UnkObj1455D0_temp_s0_2 *)temp_s0_2)->mField0C = func_00185D78(((UnkObj1455D0_temp_s0_2 *)temp_s0_2)->mField04);
+            ((UnkObj1455D0_temp_s0_2 *)temp_s0_2)->mField0C = padNumFromExtref(((UnkObj1455D0_temp_s0_2 *)temp_s0_2)->mField04);
         }
     }
     return;

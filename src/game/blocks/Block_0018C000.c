@@ -470,7 +470,8 @@ typedef struct UnkObj18C620_sp0
     char pad18[0x8];
 } UnkObj18C620_sp0;
 
-s32 func_0018C620(UnkObj18C620 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab propIsOverPortal (prop/prop.c)
+s32 propIsOverPortal(UnkObj18C620 *arg0)
 {
     UnkObj18C620_sp0 sp0;
     f32 temp_f0;
@@ -500,7 +501,7 @@ s32 func_0018C620(UnkObj18C620 *arg0)
 
 extern s32 data_0064A4D4;
 extern s32 data_0064AEB4;
-s32 func_00116BB8(void *, s32, void *, f32 *);
+s32 hittestLineBox(void *, s32, void *, f32 *);
 
 /* Synthesized from m2c (0x0018C6A0) */
 typedef struct UnkObj18C6A0_temp_t3
@@ -530,7 +531,8 @@ typedef struct UnkObj18C6A0_sp10
     char pad0C[0x4];
 } UnkObj18C6A0_sp10;
 
-s32 func_0018C6A0(void)
+// name: TS2 OPM53 SCUS-97176 symtab propGetAimProp (prop/prop.c)
+s32 propGetAimProp(void)
 {
     UnkObj18C6A0_sp0 sp0;
     UnkObj18C6A0_sp10 sp10;
@@ -550,7 +552,7 @@ s32 func_0018C6A0(void)
         sp10.mField00 = ((UnkObj18C6A0_temp_t3 *)temp_t3)->mField64 + temp_f20;
         sp10.mField04 = ((UnkObj18C6A0_temp_t3 *)temp_t3)->mField68 + temp_f20;
         sp10.mField08 = ((UnkObj18C6A0_temp_t3 *)temp_t3)->mField6C + temp_f20;
-        if (func_00116BB8((u8 *)currentplayer + 0xB8, ((UnkObj18C6A0_elem *)(u8 *)(currentplayer->prop))->mField7C + 0xB84, &sp0, &sp10) != 0)
+        if (hittestLineBox((u8 *)currentplayer + 0xB8, ((UnkObj18C6A0_elem *)(u8 *)(currentplayer->prop))->mField7C + 0xB84, &sp0, &sp10) != 0)
         {
             var_s6 = data_0064A4D4 + (var_s1 * 0x300);
         }

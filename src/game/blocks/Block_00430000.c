@@ -494,7 +494,7 @@ void func_00431590(UnkObj431590 *arg0)
     }
 }
 
-void func_002D0960(s32);
+void dlSetBlend(s32);
 s32 func_0042BB48();
 s32 func_0042BD18(void);
 void func_004329A0(s32, s32 *, s32, s32, f32);
@@ -511,7 +511,7 @@ void func_004330A0(s32 arg0, s32 arg1, s32 arg2, f32 fparg0)
 
     sp4 = arg0;
     sp0 = arg1;
-    func_002D0960(1);
+    dlSetBlend(1);
     if (func_0042BB48() == 0)
     {
         func_00432C28(0, &sp0, arg2, 0, fparg0);
@@ -644,7 +644,7 @@ f32 func_004322E8(UnkObj4322E8 *arg0, s32 arg1, UnkObj4322E8_arg2 *arg2)
     temp_s3 = temp_v0;
     temp_s1 = ((UnkObj4322E8_temp_t3 *)((temp_v0 * 0x68) + *data_00671420))->mField4C;
     temp_s0 = ((UnkObj4322E8_temp_t3 *)((temp_v0 * 0x68) + *data_00671420))->mField52 * 0x10;
-    func_002D0960(1);
+    dlSetBlend(1);
     dlSelectTextureKick(temp_s3);
     func_002DB8F0(0, 0, temp_s1 * 0x10, temp_s0, temp_s2, temp_s2, temp_s2, temp_s2, temp_f20, temp_f23, temp_f22, temp_f21);
     if (func_00430350() != 0)

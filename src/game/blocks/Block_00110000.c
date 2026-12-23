@@ -314,7 +314,7 @@ s32 func_00112460(UnkObj112460 *arg0)
 
 extern s32 data_006C3EAC;
 void func_00499720(u16);
-void *func_004BCCE8(s32, s32);
+void *MM_FileGetChunk(s32, s32);
 
 /* Synthesized from m2c (0x00113088) */
 typedef struct UnkObj113088_elem
@@ -325,7 +325,7 @@ typedef struct UnkObj113088_elem
 
 void func_00113088(void)
 {
-    func_00499720(((UnkObj113088_elem *)(u8 *)(func_004BCCE8(data_006C3EAC, 0xC77668)))->mField0A);
+    func_00499720(((UnkObj113088_elem *)(u8 *)(MM_FileGetChunk(data_006C3EAC, 0xC77668)))->mField0A);
 }
 
 extern char data_006D6FD0;

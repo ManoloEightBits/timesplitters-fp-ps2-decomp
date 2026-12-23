@@ -22,8 +22,8 @@ void func_00404AE8(UnkObj404AE8 *arg0)
     func_00415F28(((u8 *)arg0) + 0x40, ((u8 *)arg0) + 0x24, currentview->modelviewmtx, arg0->mField30 * (1.0f / arg0->mField34) * ((UnkObj404AE8_data_006B0BAC *)data_006B0BAC)->mField5A0);
 }
 
-void func_002CFC20(s32);
-void func_002D0960(s32);
+void dlSetClipTag(s32);
+void dlSetBlend(s32);
 void func_003FE810();
 void func_0040E550(s32, f32);
 void func_00410408(s32);
@@ -55,15 +55,15 @@ void func_00404B58(void)
 
     if ((data_006B0BAC != ((void *)0)) && ((u32) (((UnkObj404B58_data_006B0BAC *)data_006B0BAC)->mField98 - 1) < 2U))
     {
-        func_002CFC20(1);
-        func_002D0960(2);
+        dlSetClipTag(1);
+        dlSetBlend(2);
         func_00410408(currentview->modelviewmtx);
-        func_002D0960(1);
+        dlSetBlend(1);
         func_0040E550(currentview->modelviewmtx, 2.5f);
         func_003FE810();
-        func_002D0960(2);
+        dlSetBlend(2);
         func_00415F28(data_006B0BAC + 0x554, data_006B0BAC + 0x574, currentview->modelviewmtx, ((UnkObj404B58_data_006B0BAC *)data_006B0BAC)->mField580 * 0.016666666f * ((UnkObj404B58_data_006B0BAC *)data_006B0BAC)->mField5A0);
-        func_002D0960(1);
+        dlSetBlend(1);
         if (((UnkObj404B58_temp_a0 *)data_006B0BAC)->mField194 > 0.0f)
         {
             func_00404AE8(data_006B0BAC + 0x164);

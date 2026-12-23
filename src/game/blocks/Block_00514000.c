@@ -9,9 +9,9 @@
 
 s32 func_001C5C78();                         // 0x001C5C78
 void func_001C5CA0(s32);                     // 0x001C5CA0
-s32 func_002CFD50(s32);                      // 0x002CFD50
+s32 dlSetZB(s32);                      // 0x002CFD50
 s32 func_002D0488(s32);                      // 0x002D0488
-s32 func_002D0960(s32);                      // 0x002D0960
+s32 dlSetBlend(s32);                      // 0x002D0960
 void func_002D19D0(s32, s32, s32, s32, s32); // 0x002D19D0
 void func_002D29A0(s32, s32, s32, s32, s32); // 0x002D29A0
 extern s32 data_00687670;
@@ -52,12 +52,12 @@ void func_00517E50()
     s32 temp_s1;
     s32 temp_s2;
 
-    temp_s2 = func_002CFD50(0);
-    temp_s1 = func_002D0960(0xE);
+    temp_s2 = dlSetZB(0);
+    temp_s1 = dlSetBlend(0xE);
     temp_s0 = func_002D0488(3);
     func_002D19D0(0, 0, 0x100, 0x100, 0x7F);
-    func_002CFD50(temp_s2);
-    func_002D0960(temp_s1);
+    dlSetZB(temp_s2);
+    dlSetBlend(temp_s1);
     func_002D0488(temp_s0);
     if (data_00687670 == 6)
     {

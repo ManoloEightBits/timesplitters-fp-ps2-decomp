@@ -285,7 +285,7 @@ void func_0053F9D8(UnkObj53F9D8 *arg0)
 
 void func_0053D998(void *, s32, s32, s32, s32);
 void func_0010AAA8(s32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 void func_0053D5C0(void *, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x0053E160) */
@@ -309,7 +309,7 @@ void func_0053E160(UnkObj53E160 *arg0)
     temp_s0 = (s32) arg0->mFieldA8;
     temp_s4 = (s32) ((f32) temp_s2 + arg0->mFieldAC);
     temp_s5 = (s32) ((f32) temp_s0 + arg0->mFieldB0);
-    func_002D0960(1);
+    dlSetBlend(1);
     func_0010AAA8(0x16);
     func_0053D5C0(arg0, temp_s0, temp_s2, (temp_s0 + 0x4B), temp_s4);
     func_0053D998(arg0, (temp_s0 + 0x4B), temp_s2, temp_s5, temp_s4);
@@ -335,7 +335,7 @@ void func_0053FCF0(s32 arg0)
 }
 
 extern s32 data_006F0500;
-s32 func_004BCCE8(s32, s32);
+s32 MM_FileGetChunk(s32, s32);
 void func_004BFA38(s32, void *, void *, s32);
 s32 func_0055CF40(void *);
 
@@ -352,7 +352,7 @@ void func_0053EA38(s32 arg0)
     {
         if (temp_v0 == 0)
         {
-            temp_v0_2 = func_004BCCE8(data_006C3EAC, 0xC77668);
+            temp_v0_2 = MM_FileGetChunk(data_006C3EAC, 0xC77668);
             temp_s0 = (temp_v0_2 == 0) ? 0 : (temp_v0_2 + 0x62);
             func_004F0140(1);
             func_004BFA38(data_006B3CD4, &data_006F0500, &data_006F0500, temp_s0);
@@ -585,7 +585,7 @@ void func_0053EAD8(UnkObj53EAD8 *arg0, UnkObj53EAD8_arg1 *arg1, UnkObj53EAD8_arg
     void *temp_t3;
     var_f20 = ((arg2->mField00 + arg2->mField08) * 0.5f) - ((f32) arg1->mField14 * temp_f21 * 0.5f);
     dlSelectTextureKick(temp_v0);
-    func_002D0960(1);
+    dlSetBlend(1);
     if (arg1->mField14 > 0)
     {
         do

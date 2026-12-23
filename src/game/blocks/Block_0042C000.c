@@ -73,7 +73,7 @@ void func_0042D8C0(UnkObj42D8C0 *arg0)
 
 extern s32 * data_00671420;
 void dlSelectTextureKick(s32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x0042C9B0) */
@@ -97,7 +97,7 @@ void func_0042C9B0(UnkObj42C9B0 *arg0, s32 arg1, s32 arg2)
     void *temp_s0;
 
     dlSelectTextureKick(arg1);
-    func_002D0960(1);
+    dlSetBlend(1);
     temp_s0 = (arg1 * 0x68) + *data_00671420;
     func_002D3698((s32) arg0->mField00, (s32) arg0->mField04, (s32) arg0->mField08, (s32) arg0->mField0C, 0, 0, ((UnkObj42C9B0_temp_s0 *)temp_s0)->mField4C * 0x10, ((UnkObj42C9B0_temp_s0 *)temp_s0)->mField52 * 0x10, arg2);
 }
@@ -121,7 +121,7 @@ void func_0042DB90(s32 arg0, UnkObj42DB90_arg1 *arg1)
 
 extern s32 data_006C3EAC;
 s32 func_0049D160();
-void *func_004BCCE8(s32, s32);
+void *MM_FileGetChunk(s32, s32);
 
 /* Synthesized from m2c (0x0042EC08) */
 typedef struct UnkObj42EC08_elem
@@ -142,7 +142,7 @@ s32 func_0042EC08(void)
     }
     else if ((data_00687670 == 0x64) && (data_006B4D8C != 9) && (data_006B4D8C != 0xC) && (data_006B4D8C != 0xD) && (data_006B4D8C != 0xB))
     {
-        var_v0 = (s32) ((UnkObj42EC08_elem *)(u8 *)(func_004BCCE8(data_006C3EAC, 0xC77668)))->mField40;
+        var_v0 = (s32) ((UnkObj42EC08_elem *)(u8 *)(MM_FileGetChunk(data_006C3EAC, 0xC77668)))->mField40;
     }
     else
     {
@@ -246,14 +246,14 @@ void func_0042CEE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     if (arg0 > 0)
     {
         temp_s0 = miscTextureGetNum(*(s32 *)((((arg0 < 5) ? arg0 : 4) * 4) + (u8 *)&data_006B3D00));
-        func_002D0960(1);
+        dlSetBlend(1);
         dlSelectTextureKick(temp_s0);
         temp_s0_2 = (temp_s0 * 0x68) + *data_00671420;
         func_002DBD58(0, 0, ((UnkObj42CEE8_temp_s0_2 *)temp_s0_2)->mField4C * 0x10, ((UnkObj42CEE8_temp_s0_2 *)temp_s0_2)->mField52 * 0x10, 0x7F7F7F7F, 0x7F7F7F7F, 0x7F7F7F7F, 0x7F7F7F7F, (f32) arg1, (f32) arg2, (f32) (arg1 + arg3), (f32) (arg2 + arg4), arg5, arg6, arg7, arg_sp0);
     }
 }
 
-void func_002CFD50(s32);
+void dlSetZB(s32);
 void func_002D0488(s32);
 
 /* Synthesized from m2c (0x0042CA70) */
@@ -286,11 +286,11 @@ void func_0042CA70(UnkObj42CA70 *arg0, s32 arg1, s32 arg2, s32 arg3)
 
     temp_s0 = miscTextureGetNum(0x134);
     func_002D0488(1);
-    func_002CFD50(0);
+    dlSetZB(0);
     dlSelectTextureKick(temp_s0);
-    func_002D0960(2);
+    dlSetBlend(2);
     func_002D3698((s32) arg0->mField00, (s32) arg0->mField04, (s32) arg0->mField08, (s32) arg0->mField0C, 0, 0, ((UnkObj42CA70_temp_s0_2 *)((temp_s0 * 0x68) + *data_00671420))->mField4C * 0x10, ((UnkObj42CA70_temp_s0_2 *)((temp_s0 * 0x68) + *data_00671420))->mField52 * 0x10, arg2);
-    func_002D0960(1);
+    dlSetBlend(1);
     if (arg1 >= 0)
     {
         dlSelectTextureKick(arg1);
@@ -569,7 +569,7 @@ void func_0042FBA0(UnkObj42FBA0 *arg0, UnkObj42FBA0_arg1 *arg1, UnkObj42FBA0_arg
     void *temp_s1_2;
 
     temp_s0 = arg1->mField14;
-    func_002D0960(1);
+    dlSetBlend(1);
     temp_s1 = (temp_s0 * 0x1C) + &data_0082BFC8;
     if ((((UnkObj42FBA0_temp_s1 *)temp_s1)->mField00 >= 0) && (temp_s0 < func_0042BCC8()))
     {
@@ -730,7 +730,7 @@ void func_0042CDC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0)
     if (arg0 > 0)
     {
         temp_s0 = miscTextureGetNum(*(s32 *)((((arg0 < 5) ? arg0 : 4) * 4) + (u8 *)&data_006B3D00));
-        func_002D0960(1);
+        dlSetBlend(1);
         dlSelectTextureKick(temp_s0);
         func_002D3698(arg1, arg2, arg1 + arg3, arg2 + arg4, 0, 0, ((UnkObj42CDC0_temp_s0_2 *)((temp_s0 * 0x68) + *data_00671420))->mField4C * 0x10, (((UnkObj42CDC0_temp_s0_2 *)((temp_s0 * 0x68) + *data_00671420))->mField52) * 0x10, ((u32) (fparg0 * 127.0f) & 0xFF) | 0x7F7F7F00);
     }
