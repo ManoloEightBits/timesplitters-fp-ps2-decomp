@@ -27,6 +27,7 @@ import inspect_tu as itu  # noqa: E402
 import m2c_sweep  # noqa: E402
 import draft_to_c as dtc  # noqa: E402
 import branch_forms  # noqa: E402
+import index_loops  # noqa: E402
 import loop_forms  # noqa: E402
 import stack_objects  # noqa: E402
 import struct_fields  # noqa: E402
@@ -507,7 +508,31 @@ def _convert(addr, sz, conv=None):
         decls = [d for d in decls if not declared & set(re.findall(r'\b(func_[0-9A-F]{8})\(', d))]
         body, decls = agreed_calls(body, decls, ctx)
         decls = used_results(body, decls, ctx)
+        body, decls = known_float_zeros(body, decls)
+        body = kept_call(addr, sz, body)
+        body = whole_steps(byte_arithmetic(body) or body)
     return addr, sz, sdef, body, decls, datasyms
+
+
+def whole_steps(body):
+    """`p = (s32 *)((u8 *)p + 4);` as `p += 1;`, the same step in elements. Only after byte_arithmetic(): element_steps() on its
+    result, or the other way round, would count the size twice."""
+    def step(m):
+        size = 4 if m[2] != '*' else {'s16': 2, 'u16': 2, 's32': 4, 'u32': 4, 'f32': 4, 's64': 8, 'u64': 8}.get(m[1], 0)
+        n = int(m[4], 0)
+        return f'{m[3]} {m[5]}= {n // size};' if size and n % size == 0 else m[0]
+    return re.sub(r'(?<=    )(\w+) = \((\w+) (\*+)\)\(\(u8 \*\)\1 ([+-]) (0x[0-9A-F]+|\d+)\);',
+                  lambda m: step([m[0], m[2], m[3], m[1], m[5], m[4]]), body)
+
+
+def kept_call(addr, sz, body):
+    """A void function with `return;` at its end when the game's never leaves by a jump: with -g that keeps the last call a
+    call, and the binary says which of the two it was."""
+    if not body.startswith('void ') or re.search(r'\n    return;\n\}\s*$', body):
+        return body
+    code = game_image().read(addr, sz & ~3)
+    leaves = any(w >> 26 == 2 and not addr <= (w & 0x3FFFFFF) << 2 < addr + sz for w in struct.unpack(f'<{len(code) // 4}I', code))
+    return body if leaves or 'func_' not in body[body.find('{'):] else re.sub(r'\n\}\s*$', '\n    return;\n}\n', body)
 
 
 _IMAGE = []
@@ -2082,10 +2107,10 @@ def search_from(k, body):
                 return 'result', body, decls
             best, words = now, len(now['diffs']) if now else 999
     for kind, make in (('empty', lambda b: [branch_forms.empty_cases(b)]), ('split', branch_forms.calls_per_branch), ('sums', lambda b: [branch_forms.byte_sums(b)]), ('compare', branch_forms.compared),
-                       ('width', lambda b: [typed_loads(b)]), ('u8', lambda b: [byte_pointers(b)]), ('step', lambda b: [element_steps(b)]),
+                       ('width', lambda b: [typed_loads(b)]), ('u8', lambda b: [byte_pointers(b)]),
                        ('buffer', lambda b: [buffer_size(b, best)] if best else []),
                        ('shared', lambda b: [shared_addresses(b)]), ('flag', lambda b: [flag_updates(b)]),
-                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)]), ('wide', wide_loads if narrow(best) else lambda b: []),
+                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)]), ('index', index_loops.forms), ('wide', wide_loads if narrow(best) else lambda b: []),
                        ('word', wide_locals), ('call', returned_pointer_call)):
         for v in make(body):
             if v == body:
@@ -2102,7 +2127,7 @@ def search_from(k, body):
             r = probe(v, decls)
             if r is None:
                 return kind, v, decls
-            if r and kind == 'bytes' and len(r['diffs']) <= words:
+            if r and kind == 'bytes' and len(r['diffs']) < words:
                 best, body, words = r, v, len(r['diffs'])
     path = []
     for _round in range(3):

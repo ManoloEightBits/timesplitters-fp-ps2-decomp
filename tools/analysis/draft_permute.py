@@ -4,6 +4,7 @@
   draft_permute.py run [--min-score 0.95 | --near WORDS] [--again] [--sample N] [--only ADDR ...] [--max-size N] [--per-func S] [--seconds S] [-w N] [--seed N]
   draft_permute.py report                 what the runs so far found
   draft_permute.py apply [ADDR ...]       clean the matches and add them to their blocks
+  draft_permute.py order [--near 6] [--per-func S] [ADDR ...]   every change of order from the best forms, step by step
   draft_permute.py polish [--near 8] [--apply] [ADDR ...]   the converter's rules from the best forms found (seconds, not minutes)
 
 `run` takes the drafts that synth_struct_batch.py converts (with the score of the sweep), starts from the forms of its loops,
@@ -30,9 +31,11 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
 import branch_forms  # noqa: E402
 import draft_lab  # noqa: E402
+import index_loops  # noqa: E402
 import loop_forms  # noqa: E402
 import m2c_sweep  # noqa: E402
 import mutations  # noqa: E402
+import order_forms  # noqa: E402
 import synth_struct_batch as ssb  # noqa: E402
 import tsfp_paths  # noqa: E402
 import verify  # noqa: E402
@@ -94,8 +97,9 @@ class Bench:
         forms += itertools.islice(loop_forms.loop_forms(t), 40) if 'goto loop_' in t else []
         forms += [f(t) for f in (branch_forms.pointed_values, branch_forms.folded, branch_forms.one_result, ssb.while_loops,
                                  branch_forms.joined_conditions, ssb.shared_addresses, ssb.flag_updates, ssb.typed_loads,
-                                 ssb.byte_arithmetic, ssb.element_steps)]
+                                 ssb.byte_arithmetic)]
         forms += itertools.islice(ssb.copied_jumps(t), 12)
+        forms += itertools.islice(index_loops.forms(t), 8) if '\ndo\n' in re.sub(r'(?m)^ +', '', t) else []
         good = [f for f in forms if f and '\n{' in f and f[:f.index('\n{')].strip() == self.signature]
         return list(dict.fromkeys(self.body_of(f) for f in good))
 
@@ -291,6 +295,58 @@ def polish(k, whole):
     return k, kind, body, decls
 
 
+def climb(k, body, seconds, width=5):
+    """The best body found by single steps in the order of its parts (order_forms.py): all the neighbours of the best few,
+    again and again while there is something new, and for as long as the time lasts."""
+    bench, end = Bench(W['cands'][k]), time.time() + seconds
+    start = bench.batch([body])[0]
+    if not start:
+        return None
+    pool, seen, kinds = [(start, body, ())], {body}, ()
+    best = pool[0]
+    while best[0][0] and time.time() < end:
+        steps = []
+        for _score, b, path in pool:
+            for kind, new in order_forms.neighbours(b):
+                if new not in seen:
+                    seen.add(new)
+                    steps.append((new, path + (kind,)))
+        found = []
+        for i in range(0, len(steps), 40):
+            if time.time() > end:
+                break
+            part = steps[i:i + 40]
+            found += [(s, b, path) for (b, path), s in zip(part, bench.batch([b for b, _ in part])) if s]
+            if found and min(f[0] for f in found)[0] == 0:
+                break
+        if not found:
+            break
+        found.sort(key=lambda f: (f[0], len(f[2]), len(f[1])))
+        if found[0][0] < best[0]:
+            best = found[0]
+        elif len(found[0][2]) > len(best[2]) + 2:  # three steps without coming closer
+            break
+        pool = found[:width]
+    return dict(addr=bench.addr, first=start, best=best[0], body=best[1], kinds=best[2])
+
+
+def cmd_order(args):
+    index, before = {c[0]: k for k, c in enumerate(W['cands'])}, saved()
+    jobs = [(index[a], r['body'], args.per_func) for a, r in before.items()
+            if a in index and 0 < r.get('best', [0, 0])[1] <= args.near and (not args.addr or a in args.addr)]
+    with pool_of(args.workers) as pool:
+        rows = [r for r in (f.result() for f in as_completed([pool.submit(climb, *j) for j in jobs])) if r]
+    ok = [r for r in rows if not r['best'][0]]
+    kinds = collections.Counter(kind for r in ok for kind in set(r['kinds']))
+    print(f"{len(jobs)} forms, {len(ok)} match ({sum(before[r['addr']]['size'] for r in ok)} bytes), "
+          f"{sum(0 < r['best'][0] < r['first'][0] for r in rows)} closer; steps used:", ', '.join(f'{n} {k}' for k, n in kinds.most_common()))
+    for r in rows:
+        if r['best'][0] < r['first'][0]:
+            new = {**before[r['addr']], 'best': r['best'], 'body': r['body']}
+            (OUT / f"{r['addr']:08X}.json").write_text(json.dumps(new, indent=1))
+    print('`apply` adds the matches')
+
+
 def cmd_polish(args):
     index = {c[0]: k for k, c in enumerate(W['cands'])}
     jobs = [(index[a], Bench(W['cands'][index[a]]).whole(r['body'])) for a, r in saved().items()
@@ -361,12 +417,16 @@ def main():
     o.add_argument('addr', nargs='*', type=hexa)
     o.add_argument('--near', type=int, default=8, metavar='WORDS')
     o.add_argument('--apply', action='store_true')
-    for x in (p, q, a, o):
+    s = sub.add_parser('order')
+    s.add_argument('addr', nargs='*', type=hexa)
+    s.add_argument('--near', type=int, default=6, metavar='WORDS')
+    s.add_argument('--per-func', type=float, default=15)
+    for x in (p, q, a, o, s):
         x.add_argument('-w', '--workers', type=int, default=max(1, min(12, (os.cpu_count() or 4) - 4)))
     args = ap.parse_args()
     verify.enter_sandbox()
     W.update(game=verify.GameImage(ssb.SLUS), addresses=ssb.load_addresses(), cands=draft_lab.load(0, getattr(args, 'max_size', 1 << 20)))
-    {'run': cmd_run, 'report': cmd_report, 'apply': cmd_apply, 'polish': cmd_polish}[args.cmd](args)
+    {'run': cmd_run, 'report': cmd_report, 'apply': cmd_apply, 'polish': cmd_polish, 'order': cmd_order}[args.cmd](args)
 
 
 if __name__ == '__main__':
