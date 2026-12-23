@@ -721,3 +721,16 @@ void func_002EBA60(UnkObj2EBA60 *arg0)
     }
     arg0->mFieldB8 = 1;
 }
+
+/* Synthesized from m2c (0x002EA250) */
+s32 func_002EA250(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if ((func_002EA060(arg0, arg1, 0, arg2) != 0) || ((func_002EA060(arg0, arg1, 1, arg2) != 0)))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}

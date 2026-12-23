@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_00643674.h"
 #include "game/player.h"
 #include "game/unk_006C3E60.h"
 
@@ -1210,4 +1211,55 @@ void func_004CCBF8(s32 arg0, s32 arg1, s32 arg2)
     temp_s1 = func_00104B28(arg2);
     func_005D9A18(arg0, temp_s1, func_00104B28(temp_s0));
     return;
+}
+
+extern f32 data_00645100;
+extern f32 data_00645108;
+extern f32 data_00645110;
+void func_001582D8(s32, f32);
+void func_0014DFD0(s32, f32, f32, f32);
+void func_0014E008();
+void func_0014E8F0(s32, s32, s32, s32, s32, f32);
+void func_0014F290(f32);
+void func_00151568(s32, s32, s32, f32);
+void func_00151C98(s32, s32, s32, s32, f32);
+void func_00152078();
+s32 func_00151740(s32);
+
+/* Synthesized from m2c (0x004CDC48) */
+typedef struct UnkObj4CDC48
+{
+    char pad00[0x200];
+    s32 mField200; /* 0x200 */
+    char pad204[0x10];
+    s32 mField214; /* 0x214 */
+} UnkObj4CDC48;
+typedef struct UnkObj4CDC48_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj4CDC48_elem;
+
+void func_004CDC48(UnkObj4CDC48 *arg0)
+{
+    s32 temp_v0;
+    s32 var_s1;
+
+    var_s1 = 0;
+    func_00151C98(0x8800, 0, 0, 0, 55.0f);
+    temp_v0 = func_00104B28(0x959);
+    arg0->mField214 = 5;
+    arg0->mField200 = temp_v0;
+    func_00151568(1, 1, 1, 0.0f);
+    func_00151740(0x20000);
+    func_0014DFD0(0, 88.5f - (((data_00645100 + (data_00645108 * 5.0f) + (data_00645108 * 0.1f) + (data_00645108 * 6.0f)) - data_00645100) * data_00645110), 0.0f, 0.0f);
+    func_0014F290(2.0f);
+    do
+    {
+        func_0014E8F0(func_00104B28(((UnkObj4CDC48_elem *)(u8 *)(func_004CD140(var_s1)))->mField08), var_s1, 0x800, func_004CD428, 0, 0.0f);
+        var_s1 += 1;
+    } while (var_s1 < 0xA);
+    func_0014E008();
+    func_00152078();
+    func_001582D8(data_00643674, ((data_00645100 + (data_00645108 * 5.0f) + (data_00645108 * 0.1f) + (data_00645108 * 6.0f)) - data_00645100) * data_00645110);
 }

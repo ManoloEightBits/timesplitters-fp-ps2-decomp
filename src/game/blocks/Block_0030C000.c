@@ -159,3 +159,50 @@ void func_0030D0F8()
 {
     data_00688428 = func_00107B28(0x20, 0x1590, 1);
 }
+
+extern s32 data_00827628;
+extern s32 data_008276F8;
+extern s32 data_008277C8;
+extern s32 data_00827898;
+extern s32 data_00827920;
+extern s32 data_008279A8;
+void func_002219F0(f32, f32, f32, f32);
+void func_002217F0(void *, void *, s32, s32, f32, f32, f32);
+void func_00221990(f32, f32);
+void func_002219C0(f32, f32);
+void func_00221B20(void *, s32, s32, s32, s32, s32, f32, f32);
+void func_00221C60(s32, s32, s32, f32, f32, f32, f32);
+void func_00221DA8(f32, f32, f32, f32, f32, f32);
+void func_00221E18(f32, f32, f32, f32);
+void func_00221ED8(f32, f32, f32, f32);
+
+/* Synthesized from m2c (0x0030C9D0) */
+void func_0030C9D0(void)
+{
+
+    func_00221B20(&data_00827628, 0, 0, 1, 0x34D, 0, 1.0f, 1.0f);
+    func_00221C60(0, 0, 0x231F1900, 0.7f, 0.0f, 0.1f, 0.5f);
+    func_00221DA8(0.7f, 0.0f, 1.5f, 0.0f, 1.0f, 0.5f);
+    func_00221E18(0.0f, 0.0f, 0.0f, 1.0f);
+    func_00221ED8(0.0f, 0.0f, 5.8f, 0.0f);
+    func_002217F0(&data_00827898, &data_00827628, 0, 1, 3.0f, 2.0f, 0.1f);
+    func_00221990(1.0f, 0.0f);
+    func_002219F0(1.0f, 0.0f, 1e+02f, 0.0f);
+    func_002219C0(1.0f, 0.0f);
+    func_00221B20(&data_008276F8, 0, 0, 1, 0x34D, 0, 2.4f, 1.0f);
+    func_00221C60(0, 0, 0x231F1900, 1.0f, 0.0f, 0.1f, 0.5f);
+    func_00221DA8(1.0f, 0.0f, 2.0f, 0.0f, 1.0f, 0.5f);
+    func_00221E18(0.0f, 0.0f, 0.0f, 1.0f);
+    func_00221ED8(0.0f, 0.0f, 5.8f, 0.0f);
+    func_002217F0(&data_00827920, &data_008276F8, 0, 1, 5.0f, 5.0f, 0.065f);
+    func_00221990(1.0f, 0.0f);
+    func_002219F0(0.2f, 0.0f, 5e+02f, 0.0f);
+    func_00221B20(&data_008277C8, 0, 1, 1, 0x34C, 0, 0.5f, 1.0f);
+    func_00221C60(0x400000, 0x400000, 0x183C1000, 1.0f, 0.0f, 0.0f, 0.0f);
+    func_00221DA8(0.1f, 0.0f, 0.3f, 0.0f, 1.0f, 0.5f);
+    func_00221E18(0.0f, 0.0f, 0.0f, 1.0f);
+    func_00221ED8(0.0f, 0.0f, 9.0f, 0.0f);
+    func_002217F0(&data_008279A8, &data_008277C8, 0, 0x801, 3.2f, 1.6f, 0.03f);
+    func_00221990(1.0f, 0.0f);
+    func_002219F0(0.1f, 0.0f, 1e+02f, 0.0f);
+}

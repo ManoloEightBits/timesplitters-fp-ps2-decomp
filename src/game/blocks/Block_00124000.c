@@ -232,3 +232,16 @@ s32 func_00127460(s32 arg0)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x001271A8) */
+s32 func_001271A8(void)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if ((data_0061ED50 == data_0062213C) || (func_00127260() != 0) || ((func_00127218() != 0)))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}

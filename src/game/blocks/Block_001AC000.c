@@ -341,3 +341,83 @@ void func_001AF0C8(UnkObj1AF0C8 *arg0)
     }
     return;
 }
+
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+void func_002759A8(s32, f32, f32, f32);
+
+/* Synthesized from m2c (0x001ADB80) */
+typedef struct UnkObj1ADB80
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x10];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x60];
+    void *mField7C; /* 0x7C */
+    char pad80[0x50];
+    f32 mFieldD0; /* 0xD0 */
+} UnkObj1ADB80;
+typedef struct UnkObj1ADB80_temp_t1
+{
+    char pad00[0x8];
+    void *mField08; /* 0x08 */
+    char pad0C[0xC];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x20];
+    s32 mField3C; /* 0x3C */
+} UnkObj1ADB80_temp_t1;
+typedef struct UnkObj1ADB80_temp_t1_2
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj1ADB80_temp_t1_2;
+typedef struct UnkObj1ADB80_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj1ADB80_elem;
+
+void func_001ADB80(UnkObj1ADB80 *arg0)
+{
+    f32 temp_f4;
+    f32 temp_f4_2;
+    s32 temp_t2;
+    void *temp_t1;
+    void *temp_t1_2;
+
+    temp_t1 = arg0->mField7C;
+    temp_t2 = ((UnkObj1ADB80_temp_t1 *)temp_t1)->mField3C;
+    if (temp_t2 == 2)
+    {
+        temp_f4 = arg0->mFieldD0;
+        if (temp_f4 <= -0.05f)
+        {
+            arg0->mFieldD0 = (f32) -0.05f;
+            ((UnkObj1ADB80_temp_t1 *)temp_t1)->mField3C = 1;
+            ((UnkObj1ADB80_temp_t1 *)temp_t1)->mField18 = (s32) (1 - ((UnkObj1ADB80_temp_t1 *)temp_t1)->mField18);
+        }
+        else
+        {
+            arg0->mField18 = (s32) (arg0->mField18 | 2);
+            arg0->mFieldD0 = (temp_f4 - ((1.0f / (f32) data_0066EBA8) * 0.05f * 4.0f * data_00669388));
+        }
+    }
+    else if (temp_t2 == 1)
+    {
+        temp_f4_2 = arg0->mFieldD0;
+        if (0.05f <= temp_f4_2)
+        {
+            ((UnkObj1ADB80_temp_t1 *)temp_t1)->mField3C = 0;
+            arg0->mFieldD0 = (f32) 0.05f;
+            temp_t1_2 = ((UnkObj1ADB80_temp_t1 *)temp_t1)->mField08;
+            ((UnkObj1ADB80_temp_t1_2 *)temp_t1_2)->mField28 = (s32) (((UnkObj1ADB80_temp_t1_2 *)temp_t1_2)->mField28 & 0xFBFFFFFF);
+        }
+        else
+        {
+            arg0->mField18 = (s32) (arg0->mField18 | 2);
+            arg0->mFieldD0 = (temp_f4_2 + ((1.0f / (f32) data_0066EBA8) * 0.05f * 8.0f * data_00669388));
+        }
+    }
+    func_002759A8(((UnkObj1ADB80_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, 0.0f, arg0->mFieldD0, 0.0f);
+}

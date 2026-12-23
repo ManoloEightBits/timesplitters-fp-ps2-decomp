@@ -274,3 +274,70 @@ s32 func_004675A0(UnkObj4675A0 *arg0)
     }
     return var_v0;
 }
+
+void func_00450900();
+void func_00450C58();
+void func_00452250();
+void func_00465408();
+void func_0015FD60();
+void func_0015FF08(s32);
+void func_001601D0(s32, s32);
+void func_00160290(s32, s32, s32);
+void func_00160320(s32, s32);
+void func_001603E0(s32);
+void func_00160438(f32, f32, f32, f32);
+void func_00160470(f32, f32);
+void func_001604A0(f32, f32);
+void func_001604D0(f32, f32);
+void func_00160500(f32, f32, f32, f32);
+void func_00160538(s32, s32, s32);
+void func_001605A8(f32, f32, f32, f32, f32);
+void func_00160620(s32, void *, s32, void *, s32, void *);
+void func_00160688(void *);
+void func_001606B0(void *, void *);
+void func_001606E0(s32);
+void func_00160878(s32, s32);
+void func_00160938(s32, s32, s32);
+void func_00160970(s32, s32);
+void func_001609A0(s32, s32);
+void func_00160A78(s32, s32, s32);
+
+/* Synthesized from m2c (0x00465920) */
+void func_00465920(void)
+{
+    f32 temp_f20;
+
+    func_00160320(0, -1);
+    temp_f20 = 2.0f;
+    func_001603E0(0x1020);
+    func_00160438(2.5f, temp_f20, 2.5f, temp_f20);
+    func_00160470(3.9f, 3.9f);
+    func_001604A0(0.0f, 0.0f);
+    func_001604D0(temp_f20, temp_f20);
+    func_00160500(0.0f, 0.35f, 0.35f, 0.3f);
+    func_00160538(0x12, 3, 4);
+    func_001605A8(0.2f, 0.9f, 0.9f, 0.0f, 0.0f);
+    func_00160620(0, func_00450900, 0, func_004653B0, 0, func_00452250);
+    func_001606B0(func_00450C58, func_00450C58);
+    func_001606E0(1);
+    func_00160878(0, -1);
+    func_00160938(0, 0x7878787F, 0x1E1E1E7F);
+    func_00160938(1, 0x7F7F7F7F, 0x05235A50);
+    func_00160938(2, 0x7F7F7F7F, 0x7F7F7F7F);
+    func_00160938(3, 0x2828287F, 0x2828287F);
+    func_00160938(4, 0x28283250, 0x0A0A1E40);
+    func_00160970(0, 0x1E2D4646);
+    func_00160970(1, 0x2D4B697F);
+    func_00160970(2, 0x69737F7F);
+    func_00160970(3, 0x1E283237);
+    func_001609A0(2, 0x120A1B7F);
+    func_001609A0(3, 0x7F);
+    func_001609A0(4, 0x14383C);
+    func_00160A78(0x1E235A00, 0, 0);
+    func_00160688(func_00465408);
+    func_001601D0(0, -1);
+    func_00160290(-1, 0, 0);
+    func_0015FD60();
+    func_0015FF08(0);
+    return;
+}

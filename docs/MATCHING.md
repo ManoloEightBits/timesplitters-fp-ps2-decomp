@@ -388,6 +388,13 @@ five by itself, the rest is for `draft_lab.py try`.
 - **A method called through a global object** loses the load of its table in m2c: `(u8 *)*(void **)data_X + 0x50` (10 of 28 matched).
 - **`*((i * 4) + &data_X)`** with a `char` global reads one byte where the game reads a pointer or a word (`cells`, `typed_elements`).
 - **`a == b` between floats**: the first operand is loaded in `$f0`; turn the comparison round (`func_00154650`).
+- **A zero passed to a `f32` parameter is `0.0f`.** m2c writes `0` and guesses the prototype from the call, and the compiler then
+  uses an integer register. The function called shows which parameters are floats (`float_params.py`): of 224 drafts 178 came
+  closer, 29 went farther and 14 matched at once, up to 624 bytes (`func_00465920`).
+- **`t2 = c ? (t1 | 2) : t1;`** is `if (c) t1 |= 2;`, and `if (a || (v = 0, b)) v = 1;` is often `v = 0; if (a || b) v = 1;`
+  (`func_0049E658`; tried as one more form, 5 of 54 matched).
+- **To find converter mistakes**, count over all the drafts which instruction ours has where the game has another: `daddu` for
+  `mtc1` or `lb` for `lw` is a wrong type, and a frequent pair is one mistake repeated.
 - **A global read directly or through a copy** gives other code; m2c always shows the copy (`temp_t0 = data_X;`). Try both: reading
   it each time matched `func_004806C8` and `func_00439A70`, and of 497 drafts 193 came closer and 206 farther.
 - **`*((n * 4) + &data_X)`** with a `char` global, anywhere in an expression, is an element of 4 bytes: 188 of 226 drafts closer.

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/prop.h"
 #include "game/view.h"
 
 // Functions of 0x004DC000..0x004DFFFF whose class and translation unit are not known yet.
@@ -255,5 +256,112 @@ void func_004DC8D8(void)
         temp_f1 = (s32) ((((temp_f0 / 19.0f) * 3.1415927f) * 2.0f * 325.9493f) + 0.5f);
         ((UnkObj4DC8D8_var_a7 *)((s32 *)((u8 *)&data_008313A0 + (var_t0 * 8))))->mField04 = (f32) *(f32 *)(((temp_f1 & 0x7FF) * 4) + (u8 *)&data_00669400);
         ((UnkObj4DC8D8_var_a7 *)((s32 *)((u8 *)&data_008313A0 + (var_t0 * 8))))->mField00 = (f32) *(f32 *)((((temp_f1 + 0x200) & 0x7FF) * 4) + (u8 *)&data_00669400);
+    }
+}
+
+extern s32 data_00831B64;
+extern s32 data_00831B90;
+extern s32 data_00831C60;
+void func_002217F0(void *, void *, s32, s32, f32, f32, f32);
+void func_002219F0(f32, f32, f32, f32);
+void func_00221B20(void *, s32, s32, s32, s32, s32, f32, f32);
+void func_00221C60(s32, s32, s32, f32, f32, f32, f32);
+void func_00221DE8(f32, f32);
+void func_00221ED8(f32, f32, f32, f32);
+
+/* Synthesized from m2c (0x004DC9A0) */
+void func_004DC9A0(void)
+{
+    f32 temp_f21;
+    f32 temp_f22;
+    s32 *var_t2;
+
+    var_t2 = &data_00831440;
+    data_00831B60 = 0;
+    do
+    {
+        *var_t2 = -1;
+        var_t2 += 152;
+    } while ((s32) var_t2 < (s32) ((u8 *)&data_00831440 + 0x720));
+    temp_f21 = 1.0f;
+    func_00221B20(&data_00831B90, 2, 1, 1, 0x338, 0, 0.9f, temp_f21);
+    temp_f22 = 0.02f;
+    func_00221C60(0x40507F00, 0x40507F00, 0x14141400, temp_f21, 0.0f, 0.1f, 0.2f);
+    func_00221DE8(temp_f22, 0.03f);
+    func_00221ED8(temp_f22, 0.5f, 17.0f, 0.0f);
+    func_002217F0(&data_00831C60, &data_00831B90, 0, 3, 5.0f, 2.0f, 0.4f);
+    func_002219F0(0.0f, 0.0f, 16.0f, 0.0f);
+    func_004DF880();
+    data_00831B80 = 0;
+    data_00831B64 = 0;
+    return;
+}
+
+extern char data_00831B88;
+
+/* Synthesized from m2c (0x004DF940) */
+void func_004DF940(s32 arg0)
+{
+    s32 temp_t1;
+
+    if (data_00831B84 < 2)
+    {
+        temp_t1 = data_00831B84 * 4;
+        data_00831B84 += 1;
+        *(s32 *)(temp_t1 + &data_00831B88) = arg0;
+    }
+}
+
+extern char data_00831B70;
+extern char data_00831B78;
+
+/* Synthesized from m2c (0x004DF988) */
+typedef struct UnkObj4DF988_temp_t2
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj4DF988_temp_t2;
+typedef struct UnkObj4DF988_temp_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj4DF988_temp_t3;
+typedef struct UnkObj4DF988_var_a7
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj4DF988_var_a7;
+
+void func_004DF988(void)
+{
+    s32 temp_t3_2;
+    s32 var_a5;
+    s32 var_a5_2;
+    s32 var_t1;
+    u32 *temp_a6;
+    void **var_t1_2;
+    void *temp_t2;
+    void *var_a7;
+
+    if (data_00831B64 == 1)
+    {
+        var_a5 = 0;
+        for (var_a5 = 0; var_a5 < data_00831B68; var_a5++)
+        {
+            var_t1 = var_a5 * 4;
+            temp_a6 = var_t1 + &data_00831B70;
+            var_a7 = propFromHandle64A4D4((u32 *)temp_a6);
+            if (var_a7 != ((void *)0))
+            {
+                *(s32 *)(var_t1 + &data_00831B78) = ((UnkObj4DF988_var_a7 *)var_a7)->mField28 & 0x800000;
+                ((UnkObj4DF988_var_a7 *)var_a7)->mField28 = (s32) (((UnkObj4DF988_var_a7 *)var_a7)->mField28 | 0x800000);
+            }
+        }
+        for (var_a5 = 0; var_a5 < data_00831B84; var_a5++)
+        {
+            temp_t2 = *((void **)((u8 *)&data_00831B88 + (var_a5 * 4)));
+            temp_t3_2 = ((UnkObj4DF988_temp_t2 *)temp_t2)->mField28;
+            ((UnkObj4DF988_temp_t2 *)temp_t2)->mField28 = (s32) (temp_t3_2 | 1);
+        }
     }
 }

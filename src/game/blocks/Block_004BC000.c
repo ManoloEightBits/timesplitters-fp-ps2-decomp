@@ -731,3 +731,34 @@ void func_004BE1A8(s32 arg0)
     func_0015F330(arg0, &data_0082F518, 0x1F, 0, 0, func_004BE040, func_004BDFF0, 5e+01f);
     return;
 }
+
+/* Synthesized from m2c (0x004BFA38) */
+typedef struct UnkObj4BFA38_elem
+{
+    s8 mField00; /* 0x00 */
+    char pad01[0x1E];
+    s8 mField1F; /* 0x1F */
+} UnkObj4BFA38_elem;
+
+void func_004BFA38(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    if (arg3 != 0)
+    {
+        func_005DA918(&data_0082F568, arg3, 0x20);
+        ((UnkObj4BFA38_elem *)(u8 *)(&data_0082F568))->mField1F = 0;
+    }
+    else
+    {
+        ((UnkObj4BFA38_elem *)(u8 *)(&data_0082F568))->mField00 = 0;
+    }
+    data_0082F588 = 1;
+    data_0082F558 = 1;
+    data_0082F58C = arg1;
+    data_0082F590 = arg2;
+    data_0082F5B8 = 0;
+    data_0082F55C = 0;
+    data_0082F560 = arg0;
+    data_0082F5BC = 0;
+    func_004BD418(arg0);
+    return;
+}

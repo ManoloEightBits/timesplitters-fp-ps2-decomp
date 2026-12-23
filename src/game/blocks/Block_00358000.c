@@ -291,7 +291,7 @@ void func_003584E8(void)
 }
 
 void func_002E8248(void *, s32, s32);
-s32 *func_0012F7A8(void *);
+s32 *func_0012F7A8();
 s32 func_00133DA8(s32, s32);
 
 /* Synthesized from m2c (0x00358F68) */
@@ -445,6 +445,65 @@ void func_00359E50(void)
         var_f1_4 = (f32) (u32) temp_v0_3;
         ((UnkObj359E50_temp_s0 *)temp_s0)->mField10 = 1;
         ((UnkObj359E50_temp_s0 *)temp_s0)->mField0C = (f32) (((var_f1_4 * 2.3283064e-10f * 0.5f) + 0.75f) * 4.0f);
+    }
+    return;
+}
+
+void func_001A12D8(s32, s32, f32);
+s32 func_0029BF38(s32, s32, s32, s32, s32, s32, f32, f32, f32, f32);
+
+/* Synthesized from m2c (0x00359088) */
+typedef struct UnkObj359088
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj359088;
+typedef struct UnkObj359088_temp_s0
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x90];
+    s32 mField94; /* 0x94 */
+    char pad98[0x4FF];
+    s8 mField597; /* 0x597 */
+} UnkObj359088_temp_s0;
+typedef struct UnkObj359088_temp_t2
+{
+    char pad00[0x94];
+    s32 mField94; /* 0x94 */
+    char pad98[0x4C0];
+    s8 mField558; /* 0x558 */
+} UnkObj359088_temp_t2;
+typedef struct UnkObj359088_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj359088_elem;
+
+void func_00359088(UnkObj359088 *arg0)
+{
+    s32 temp_v0;
+    void *temp_s0;
+    void *temp_t2;
+
+    if (*(s32 *)func_0012F7A8() == 0x233)
+    {
+        if (func_00133DA8(arg0, 0x8000) != 0)
+        {
+            temp_t2 = arg0->mField7C;
+            ((UnkObj359088_temp_t2 *)temp_t2)->mField94 = 0x3F;
+            ((UnkObj359088_temp_t2 *)temp_t2)->mField558 = 0;
+        }
+        if (func_00133DA8(arg0, 0x4000) != 0)
+        {
+            temp_s0 = arg0->mField7C;
+            temp_v0 = func_0029BF38(((UnkObj359088_elem *)(u8 *)(((UnkObj359088_temp_s0 *)temp_s0)->mField00))->mField04, 8, 0x751, 0, 0x11, 0x400000, 0.0f, 0.0f, 0.0f, 3.66f);
+            if (temp_v0 != 0)
+            {
+                func_001A12D8(temp_v0, 8, 1e+01f);
+            }
+            ((UnkObj359088_temp_s0 *)temp_s0)->mField94 = 0;
+            ((UnkObj359088_temp_s0 *)temp_s0)->mField597 = 0;
+        }
     }
     return;
 }

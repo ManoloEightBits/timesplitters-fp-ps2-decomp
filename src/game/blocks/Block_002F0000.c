@@ -209,7 +209,7 @@ s32 func_002F14F0(UnkObj2F14F0 *arg0)
 }
 
 void func_002E68B8(void *, s32, f32);
-s32 func_002F0B00(void *);
+s32 func_002F0B00(s32 arg0);
 s32 func_002F0B80(void *);
 
 /* Synthesized from m2c (0x002F0C20) */
@@ -296,7 +296,7 @@ s32 func_002E5770(void *);
 void func_002E69D0(void *, s32);
 void func_002E6A00(void *, f32);
 s32 func_002E6B68();
-s32 func_002E6C90(void *, s32);
+s32 func_002E6C90();
 void func_002ED010(void *);
 s32 func_002EEFA8(void *);
 void func_002EF288(void *, void *);
@@ -479,4 +479,17 @@ block_10:
         }
     }
     return;
+}
+
+/* Synthesized from m2c (0x002F0B00) */
+s32 func_002F0B00(s32 arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if ((func_002E6C90(arg0, 0x23) != 0) || (func_002E6C90(arg0, 9) != 0) || ((func_002E6C90(arg0, 0x24) != 0)))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
 }

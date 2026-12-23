@@ -375,7 +375,7 @@ void func_0048D7D8(s32 arg0)
 s32 func_0047C928();
 
 /* Synthesized from m2c (0x0048DD00) */
-s32 func_0048DD00(void)
+s32 func_0048DD00(s32 arg0)
 {
     return ~func_0047C928() != 0;
 }
@@ -951,4 +951,20 @@ void func_0048E408(UnkObj48E408 *arg0, s32 arg1)
         func_0048E378(arg1, arg1 + 2, *((s32 *)((var_s1 * 4) + (u8 *)(((u8 *)arg0) + 0x2C))), 1);
     }
     return;
+}
+
+s32 func_0048DD98(s32, s32);
+s32 func_004BC5D8(s32);
+
+/* Synthesized from m2c (0x0048DE20) */
+s32 func_0048DE20(s32 arg0)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if ((func_0048DD98(arg0, 0) != 0) || (func_0048DD00(arg0) != 0) || ((func_004BC5D8(arg0) != 0)))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
 }

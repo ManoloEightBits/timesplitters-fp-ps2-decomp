@@ -1786,3 +1786,18 @@ void *func_0014FA80(s32 arg0, s32 arg1, s32 arg2)
     return temp_v0;
     return;
 }
+
+s32 func_00111EE8(s32);
+
+/* Synthesized from m2c (0x0014C388) */
+s32 func_0014C388(void)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if ((data_00643264 < 0) || ((func_00111EE8(data_00643264) == 0)))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}

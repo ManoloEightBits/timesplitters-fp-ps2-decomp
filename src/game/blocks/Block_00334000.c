@@ -502,3 +502,72 @@ void func_00337CA0(s32 arg0)
         }
     }
 }
+
+extern s32 data_0068DB20;
+extern s32 data_0068DD00;
+extern s32 data_0068DD88;
+void func_002217F0(void *, void *, s32, s32, f32, f32, f32);
+void func_002219F0(f32, f32, f32, f32);
+void func_00221A28(void *);
+void func_00221B20(void *, s32, s32, s32, s32, s32, f32, f32);
+void func_00221C60(s32, s32, s32, f32, f32, f32, f32);
+void func_00221DA8(f32, f32, f32, f32, f32, f32);
+void func_00221E18(f32, f32, f32, f32);
+void func_00221ED8(f32, f32, f32, f32);
+void func_00221F10(f32);
+void func_00221F60(void *, void *, s32, s32, s32, f32, f32, f32, f32, f32);
+void func_00222050(s32, s32, f32);
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x003355E8) */
+typedef struct UnkObj3355E8_sp0
+{
+    char pad00[0x10];
+} UnkObj3355E8_sp0;
+
+void func_003355E8(void)
+{
+    UnkObj3355E8_sp0 sp0;
+    f32 temp_f21;
+    f32 temp_f22;
+    f32 temp_f23;
+
+    temp_f22 = 1.0f;
+    func_005D7F08(&sp0, 0, 0xC);
+    temp_f21 = 0.1f;
+    func_00221B20(&data_0068DB20, 0, 1, 1, 0x32C, 0, 0.35f, temp_f22);
+    temp_f23 = 2.0f;
+    func_00221C60(0x3F4A5F00, 0x3F4A5F00, 0x0A0F1E00, 0.9f, 0.0f, temp_f21, temp_f21);
+    func_00221DA8(0.02f, 0.0f, 0.0f, 0.0f, temp_f22, 0.5f);
+    func_00221E18(1.8e+02f, 3.6e+02f, 0.0f, temp_f23);
+    func_00221ED8(0.4f, 0.0f, temp_f22, 0.0f);
+    func_00221F10(temp_f23);
+    func_00221F60(&data_0068DD88, &sp0, 0x290, 0x3C28FFFF, 0x5028FF00, temp_f21, 15.0f, 3e+01f, 0.3f, 0.3f);
+    func_00222050(0, 0x1414501E, temp_f21);
+    func_002217F0(&data_0068DD00, &data_0068DB20, 0, 1, 1.8f, 1.6f, 0.14f);
+    func_002219F0(0.0f, 0.0f, 2e+01f, 0.0f);
+    func_00221A28(&data_0068DD88);
+    return;
+}
+
+extern s32 data_0068D980;
+extern s32 data_0068DBF0;
+void func_002219C0(f32, f32);
+
+/* Synthesized from m2c (0x00335818) */
+void func_00335818(void)
+{
+    f32 temp_f21;
+    f32 temp_f22;
+
+    temp_f21 = 1.0f;
+    func_00221B20(&data_0068D980, 0, 0, 0x11, 0x34C, 0, 2.0f, temp_f21);
+    temp_f22 = 0.5f;
+    func_00221C60(0x404060FF, 0x606070FF, 0x101010FF, temp_f21, 0.0f, 0.0f, 0.6f);
+    func_00221E18(1.8e+02f, 3.6e+02f, 0.1f, 0.1f);
+    func_00221ED8(0.001f, 0.8f, 9.8f, 0.0f);
+    func_00221DA8(0.016f, 0.005f, 0.024f, 0.005f, temp_f21, 0.05f);
+    func_002217F0(&data_0068DBF0, &data_0068D980, 0, 0, temp_f22, 0.0f, 0.01f);
+    func_002219F0(2e+01f, 0.0f, 24.0f, 0.0f);
+    func_002219C0(3.0f, temp_f22);
+}

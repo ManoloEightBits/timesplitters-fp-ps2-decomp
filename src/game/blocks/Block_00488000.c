@@ -380,3 +380,19 @@ block_5:
         ((UnkObj48B3D0_var_t1 *)var_t1)->mField25C = (s32) (((UnkObj48B3D0_var_t1 *)var_t1)->mField25C & ~0x800);
     }
 }
+
+s32 func_004A9E90();
+s32 func_004BC638();
+
+/* Synthesized from m2c (0x00489240) */
+s32 func_00489240(void)
+{
+    s32 var_v0;
+
+    var_v0 = 0;
+    if ((func_004BC638() != 0) || ((func_004A9E90() != 0)))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}
