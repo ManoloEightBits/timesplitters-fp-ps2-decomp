@@ -626,3 +626,21 @@ void func_004F0190(void)
     func_005307E8();
     func_004F0140(0);
 }
+
+/* Synthesized from m2c (0x004F0450) */
+typedef struct UnkObj4F0450_data_006E3D18
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj4F0450_data_006E3D18;
+
+s32 func_004F0450(void)
+{
+    if (((s32 (*)())((UnkObj4F0450_data_006E3D18 *)data_006E3D18)->mField0C)() != 0)
+    {
+        data_006E3D24 = 1;
+        data_006E3D20 = 0;
+        return 1;
+    }
+    return 0;
+}

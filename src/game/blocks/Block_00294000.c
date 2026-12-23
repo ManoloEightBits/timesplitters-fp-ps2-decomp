@@ -608,3 +608,67 @@ void func_00297380(f32 *arg0, UnkObj297380_arg1 *arg1, void *arg2, s32 arg3)
         } while (var_a3 != 0);
     }
 }
+
+/* Synthesized from m2c (0x00297268) */
+typedef struct UnkObj297268
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    char pad18[0x8];
+    f32 mField20; /* 0x20 */
+    char pad24[0x4];
+    f32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+    char pad38[0x8];
+    f32 mField40; /* 0x40 */
+    f32 mField44; /* 0x44 */
+    char pad48[0x4];
+    f32 mField4C; /* 0x4C */
+    f32 mField50; /* 0x50 */
+    f32 mField54; /* 0x54 */
+    char pad58[0x8];
+    f32 mField60; /* 0x60 */
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    char pad6C[0x4];
+    f32 mField70; /* 0x70 */
+    f32 mField74; /* 0x74 */
+    char pad78[0x8];
+    f32 mField80; /* 0x80 */
+    f32 mField84; /* 0x84 */
+    f32 mField88; /* 0x88 */
+    f32 mField8C; /* 0x8C */
+    char pad90[0x4];
+    f32 mField94; /* 0x94 */
+    char pad98[0x8];
+    f32 mFieldA0; /* 0xA0 */
+    f32 mFieldA4; /* 0xA4 */
+    f32 mFieldA8; /* 0xA8 */
+    f32 mFieldAC; /* 0xAC */
+    f32 mFieldB0; /* 0xB0 */
+} UnkObj297268;
+
+void func_00297268(UnkObj297268 *arg0)
+{
+    arg0->mField20 = (f32) arg0->mField04;
+    arg0->mField40 = (f32) arg0->mField08;
+    arg0->mField44 = (f32) arg0->mField28;
+    arg0->mField60 = (f32) arg0->mField0C;
+    arg0->mField64 = (f32) arg0->mField2C;
+    arg0->mField68 = (f32) arg0->mField4C;
+    arg0->mField80 = (f32) arg0->mField10;
+    arg0->mField84 = (f32) arg0->mField30;
+    arg0->mField88 = (f32) arg0->mField50;
+    arg0->mField8C = (f32) arg0->mField70;
+    arg0->mFieldA0 = (f32) arg0->mField14;
+    arg0->mFieldA4 = (f32) arg0->mField34;
+    arg0->mFieldA8 = (f32) arg0->mField54;
+    arg0->mFieldAC = (f32) arg0->mField74;
+    arg0->mFieldB0 = (f32) arg0->mField94;
+}

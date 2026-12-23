@@ -683,3 +683,23 @@ f32 func_0013BBF8(void)
     }
     return var_f0;
 }
+
+/* Synthesized from m2c (0x0013B5D0) */
+s32 func_0013B5D0(s32 arg0, s32 arg1)
+{
+    if ((u32) (arg0 - 0xB) < 2U)
+    {
+        if (arg1 >= 0xC)
+        {
+            if (arg1 >= 0xE)
+            {
+                if (arg1 != 0x14)
+                {
+                    return 0;
+                }
+            }
+            return 1;
+        }
+    }
+    return 0;
+}

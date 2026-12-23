@@ -1091,3 +1091,80 @@ void func_004D9C30(UnkObj4D9C30 *arg0)
     ((UnkObj4D9C30_temp_t2_3 *)arg0->mField04)->mField40 |= var_s0;
     return;
 }
+
+extern s32 levelprops;
+void func_00192968(void *);
+
+/* Synthesized from m2c (0x004D8EF8) */
+typedef struct UnkObj4D8EF8
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x50];
+    void *mField7C; /* 0x7C */
+    char pad80[0x14];
+    u16 mField94; /* 0x94 */
+} UnkObj4D8EF8;
+typedef struct UnkObj4D8EF8_temp_s2
+{
+    char pad00[0x88];
+    u32 mField88; /* 0x88 */
+} UnkObj4D8EF8_temp_s2;
+typedef struct UnkObj4D8EF8_temp_s3
+{
+    char pad00[0x48];
+    s32 mField48; /* 0x48 */
+} UnkObj4D8EF8_temp_s3;
+typedef struct UnkObj4D8EF8_temp_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj4D8EF8_temp_t3;
+typedef struct UnkObj4D8EF8_var_s1
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj4D8EF8_var_s1;
+typedef struct UnkObj4D8EF8_sp0
+{
+    char pad00[0x40];
+} UnkObj4D8EF8_sp0;
+
+void func_004D8EF8(UnkObj4D8EF8 *arg0)
+{
+    UnkObj4D8EF8_sp0 sp0;
+    u32 temp_t0;
+    void *temp_s0;
+    void *temp_s2;
+    void *temp_s3;
+    void *temp_t3;
+    void *var_s1;
+
+    temp_s2 = arg0->mField7C;
+    temp_s3 = func_004D8AD8(arg0->mField94);
+    func_00580750(&sp0);
+    arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
+    func_004D8C88(arg0, temp_s3, temp_s2, &sp0);
+    temp_t0 = ((UnkObj4D8EF8_temp_s2 *)temp_s2)->mField88;
+    if (temp_t0 != 0)
+    {
+        temp_t3 = levelprops + ((temp_t0 >> 0x16) * 0x300);
+        if (((UnkObj4D8EF8_temp_t3 *)temp_t3)->mField2C != temp_t0)
+        {
+            ((UnkObj4D8EF8_temp_s2 *)temp_s2)->mField88 = 0U;
+            var_s1 = ((void *)0);
+        }
+        else
+        {
+            var_s1 = temp_t3;
+        }
+        if (var_s1 != ((void *)0))
+        {
+            temp_s0 = func_004D8B28(((UnkObj4D8EF8_temp_s3 *)temp_s3)->mField48);
+            func_00192968(var_s1);
+            ((UnkObj4D8EF8_var_s1 *)var_s1)->mField28 = (s32) (((UnkObj4D8EF8_var_s1 *)var_s1)->mField28 | 0x200000);
+            func_004D8C88(var_s1, temp_s0, temp_s2, &sp0);
+        }
+    }
+    return;
+}

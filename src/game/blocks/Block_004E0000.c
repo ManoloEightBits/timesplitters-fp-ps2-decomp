@@ -681,3 +681,119 @@ void func_004E0B70(void)
     ((UnkObj4E0B70_elem *)(u8 *)(&data_008323A8))->mField1C = 0.0f;
     return;
 }
+
+extern s32 data_00831F48;
+extern s32 updateframesi;
+extern s32 data_00672E14;
+extern s32 data_00672E18;
+extern s32 data_00672E1C;
+void func_00177398(s32);
+void func_00180278(s32, s32, s32, s32, s32);
+void func_00180340(s32, s32);
+void func_001FB6F0(s32, s32, s32, s32, s32, s32);
+void func_001FDF68(s32, s32, s32, s32, s32);
+void dlSelectTextureKick(s32);
+void func_002D0488(s32);
+void func_002D0BF8(s32, s32, s32, s32);
+void func_002D1048(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_002D9A38(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_004E02D8(void *);
+void func_005E2D00(s32);
+
+/* Synthesized from m2c (0x004E0638) */
+typedef struct UnkObj4E0638_temp_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj4E0638_temp_t3;
+typedef struct UnkObj4E0638_var_s0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj4E0638_var_s0;
+typedef struct UnkObj4E0638_var_t3
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x24];
+    s32 mField2C; /* 0x2C */
+} UnkObj4E0638_var_t3;
+
+void func_004E0638(void)
+{
+    s32 temp_s3;
+    s32 temp_s4;
+    s32 temp_s5;
+    s32 temp_s6;
+    s32 var_s2;
+    u32 *var_s0_2;
+    u32 *var_s1;
+    void *var_s0;
+    void *var_t3;
+
+    temp_s6 = currentwindow->bottom + 1;
+    temp_s3 = currentwindow->right + 1;
+    temp_s4 = currentwindow->top;
+    temp_s5 = currentwindow->left;
+    if (updateframesi != 0)
+    {
+        var_s2 = 0;
+        dlSetBlend(1);
+        func_005E2D00(0);
+        func_002D0BF8(temp_s5, temp_s4, temp_s3, temp_s6);
+        func_002D1048(0x10, data_00672E14, data_00672E18, data_00672E1C, temp_s5, temp_s4, temp_s3, temp_s6, 0);
+        dlSetZB(0);
+        dlSelectTextureKick(-6);
+        dlSetBlend(0);
+        func_002D3698(temp_s5, temp_s4, temp_s3, temp_s6, temp_s5 * 0x10, temp_s4 * 0x10, temp_s3 * 0x10, temp_s6 * 0x10, 0x5A5A5A7F);
+        if (data_00831F40 > 0)
+        {
+            var_s1 = &data_00831CE8;
+            do
+            {
+                var_s0 = propFromHandle64A4D4((u32 *)var_s1);
+                if (var_s0 != ((void *)0))
+                {
+                    if (var_s0 != currentplayer->prop)
+                    {
+                        if (func_004E02D8(var_s0) != 0)
+                        {
+                            ((UnkObj4E0638_var_s0 *)var_s0)->mField10 = (s32) (((UnkObj4E0638_var_s0 *)var_s0)->mField10 | (1 << currentview->num));
+                            func_00180340(((UnkObj4E0638_var_s0 *)var_s0)->mField04, 8);
+                            func_00180278(((UnkObj4E0638_var_s0 *)var_s0)->mField04, 0x10, -1, 0, 0xFF);
+                            func_00179E08(((UnkObj4E0638_var_s0 *)var_s0)->mField04);
+                        }
+                    }
+                }
+                var_s2 += 1;
+                var_s1 += 3;
+            } while (var_s2 < data_00831F40);
+        }
+        var_s2 = 0;
+        func_002D9A38(2, 1, -6, -2, temp_s5, temp_s4, temp_s3, temp_s6, 0x7F7F7F7F, 0, data_00831F48);
+        func_002D0488(1);
+        dlSetZB(0);
+        func_001FDF68(temp_s5, temp_s4, temp_s3, temp_s6, 0xE);
+        dlSetBlend(1);
+        func_002D0BF8(temp_s5, temp_s4, temp_s3, temp_s6);
+        func_001FB6F0(miscTextureGetNum(0x331), temp_s5, temp_s4, temp_s3, temp_s6, 0x14);
+        if (data_00831F40 > 0)
+        {
+            var_s0_2 = &data_00831CE8;
+            do
+            {
+                var_t3 = propFromHandle64A4D4((u32 *)var_s0_2);
+                if (var_t3 != ((void *)0))
+                {
+                    func_00177398(((UnkObj4E0638_var_t3 *)var_t3)->mField04);
+                }
+                var_s2 += 1;
+                var_s0_2 += 3;
+            } while (var_s2 < data_00831F40);
+        }
+    }
+    return;
+}

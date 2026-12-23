@@ -238,3 +238,27 @@ s32 func_004F8050(void)
     }
     return data_006E649C;
 }
+
+/* Synthesized from m2c (0x004FB228) */
+s32 func_004FB228(void)
+{
+    s32 var_t2;
+
+    if (func_004F5550() != 0)
+    {
+        if (func_004F5858() == 0)
+        {
+            var_t2 = data_006E6490;
+            data_006E6490 = 1;
+        }
+        else
+        {
+            var_t2 = 0;
+        }
+    }
+    else
+    {
+        var_t2 = 0;
+    }
+    return var_t2;
+}

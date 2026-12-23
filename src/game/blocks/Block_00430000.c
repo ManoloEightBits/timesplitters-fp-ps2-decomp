@@ -665,7 +665,7 @@ f32 func_004322E8(UnkObj4322E8 *arg0, s32 arg1, UnkObj4322E8_arg2 *arg2)
 s32 func_0042BCC8();
 s32 func_0042E968(s32);
 s32 func_0042EB68();
-s32 func_00430940(s32);
+s32 func_00430940(s32 arg0);
 
 /* Synthesized from m2c (0x00430988) */
 typedef struct UnkObj430988
@@ -813,4 +813,22 @@ void func_004324D0(UnkObj4324D0 *arg0, s32 arg1, UnkObj4324D0_arg2 *arg2)
     temp_s1 = (s32) (arg2->mField08 - data_00645104);
     func_00431F68(((UnkObj4324D0_temp_s0 *)temp_s0)->mField04, temp_s4, temp_s1, temp_s2, (s32) (arg2->mField0C - arg2->mField04), (u32) (arg0->mFieldF0 * 127.0f), 1);
     return;
+}
+
+s32 func_0042EA40();
+
+/* Synthesized from m2c (0x00430940) */
+s32 func_00430940(s32 arg0)
+{
+    s32 var_t3;
+
+    if (func_0042EA40() != 0)
+    {
+        var_t3 = 0;
+    }
+    else
+    {
+        var_t3 = arg0 >= 0xC;
+    }
+    return var_t3;
 }

@@ -774,3 +774,23 @@ void func_00167190(UnkObj167190 *arg0, s32 arg1)
     func_00276388(arg1, ((u8 *)arg0) + 8);
     return;
 }
+
+/* Synthesized from m2c (0x001645A8) */
+s32 *func_001645A8(void)
+{
+    if (func_00164500() == -1)
+    {
+        return "";
+    }
+    return (func_00164500() << 6) + &data_00645250;
+}
+
+/* Synthesized from m2c (0x00164680) */
+s32 *func_00164680(void)
+{
+    if (func_00164500() == -1)
+    {
+        return "";
+    }
+    return (func_00164500() << 6) + &data_00645550;
+}

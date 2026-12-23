@@ -502,5 +502,19 @@ A hundred drafts had the right instructions and the wrong registers or order. Fo
 
 **A frame 16 bytes or more bigger than the draft's, with no load or store in the difference, is a local vector.** Writing
 `v.x = a->x - b->x; v.y = ...; v.z = ...;` with a struct of three floats gives the frame and the registers at once
-(`func_00242D38`, `func_004DF768`, `func_0040C8D0`; `vector_forms.py`). On 2026-12-23 there were 811 open functions (582 KB) with
-a frame smaller than the game's, 458 of them with several floats.
+(`func_00242D38`, `func_004DF768`, `func_0040C8D0`; `vector_forms.py`). On 2026-12-23 there were 811 open functions
+(582 KB) whose draft has a smaller frame than the game's, but a vector is only one of the causes: most of them have no
+floats. The others are one more saved register, or arguments past the eighth, which go on the stack and m2c drops.
+
+### Returns and defaults m2c gathers in one variable (2026-12-23)
+
+- **`var = 0;` before a condition** is rarely the source. Across a call it takes a saved register the game does not have. Of
+  3,469 drafts with one, 1,615 come closer when it goes to the `else`, to a `return 0;` at the end, or away when every path
+  sets the variable (`frame_forms.py`, `defaults`).
+- **`beql $a1, $zero` where the game has `beqz`**, in a function that answers yes or no: the source returns from each path,
+  `if (a) { if (b == K) { return 1; } } return 0;`. With a final `return a && b == K;` the compiler makes the value with `xor` and
+  `sltiu` instead (`func_001D08E0`, `func_004F5B40`; `return_forms.py`).
+- **One `beqz` where the game has `bnez` between two constants returned**: the two halves are swapped (`func_004B57E8`).
+- **A frame bigger than the game's by 16 bytes**: two words of the stack that m2c declares as structs (`func_0055CF40`).
+- **Only the order differs**: one statement a few lines further down often is enough, even in long functions
+  (`func_004E0638`, `func_0015FAD8`, `func_004C9B18`; `reread_forms.py`, `moved`).

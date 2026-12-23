@@ -444,3 +444,17 @@ void func_00392670(void)
         return;
     }
 }
+
+extern char data_006A2C28;
+extern s32 data_006A2EA8;
+s32 func_00170598();
+
+/* Synthesized from m2c (0x00392930) */
+s32 *func_00392930(s32 arg0)
+{
+    if (func_00170598() != 0)
+    {
+        return &data_006A2EA8;
+    }
+    return (arg0 * 0x14) + &data_006A2C28;
+}

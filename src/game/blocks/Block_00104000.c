@@ -397,3 +397,31 @@ s32 func_00105640(UnkObj105640 *arg0)
     }
     return 1;
 }
+
+/* Synthesized from m2c (0x00105680) */
+typedef struct UnkObj105680
+{
+    s8 mField00; /* 0x00 */
+    s8 mField01; /* 0x01 */
+    s8 mField02; /* 0x02 */
+    s8 mField03; /* 0x03 */
+} UnkObj105680;
+
+s32 func_00105680(UnkObj105680 *arg0)
+{
+    s8 temp_t2;
+    s8 temp_t2_2;
+    temp_t2 = arg0->mField00;
+    if ((temp_t2 == 0x3C) && (arg0->mField01 == temp_t2))
+    {
+        temp_t2_2 = arg0->mField02;
+        if (temp_t2_2 == 0x3E)
+        {
+            if (arg0->mField03 == temp_t2_2)
+            {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}

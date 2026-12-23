@@ -723,3 +723,15 @@ block_9:
     func_00159008(arg0->mField2C, var_s0);
     return;
 }
+
+s32 func_004B5718();
+
+/* Synthesized from m2c (0x004B57E8) */
+f32 func_004B57E8(void)
+{
+    if (func_004B5718() != 0)
+    {
+        return 14.039998f;
+    }
+    return 11.879999f;
+}

@@ -322,7 +322,7 @@ extern s32 data_006D11FC;
 extern s32 data_006D1200;
 extern s32 data_0082F428;
 void func_004B2AF8(s32 arg0);
-s32 func_004B3460();
+s32 func_004B3460(s32 arg0, s32 arg1);
 
 /* Synthesized from m2c (0x004B2C10) */
 typedef struct UnkObj4B2C10
@@ -788,4 +788,77 @@ void func_004B1AD0(s32 arg0, s32 arg1, s32 arg2)
     func_00159C48(0, 0.0f);
     func_0014E4D0(arg2);
     func_0014F468(arg1);
+}
+
+void func_0014FA80(s32, s32, s32);
+
+/* Synthesized from m2c (0x004B3460) */
+typedef struct UnkObj4B3460_data_0082F434
+{
+    char pad00[0xA4];
+    s32 mFieldA4; /* 0xA4 */
+} UnkObj4B3460_data_0082F434;
+typedef struct UnkObj4B3460_temp_a0
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+} UnkObj4B3460_temp_a0;
+typedef struct UnkObj4B3460_temp_s0
+{
+    char pad00[0x4];
+    u8 mField04; /* 0x04 */
+} UnkObj4B3460_temp_s0;
+
+s32 func_004B3460(s32 arg0, s32 arg1)
+{
+    s32 temp_a1;
+    s32 var_a0;
+    s32 var_s1;
+    s32 var_t3;
+    void *temp_a0;
+    void *temp_s0;
+
+    if (data_0082F434 != ((void *)0))
+    {
+        temp_s0 = (s32)data_006C3E60 + (((UnkObj4B3460_data_0082F434 *)data_0082F434)->mFieldA4 * 0x220) + 0x41E4;
+        if (func_004B3400(temp_s0, arg1) == 0)
+        {
+            if (arg0 != 0)
+            {
+                temp_a1 = arg1 == 1;
+                temp_a0 = (((UnkObj4B3460_temp_s0 *)temp_s0)->mField04 * 0x44) + &data_006C6330;
+                if (temp_a1 != 0)
+                {
+                    var_s1 = ((UnkObj4B3460_temp_a0 *)temp_a0)->mField2C;
+                }
+                else
+                {
+                    var_s1 = ((UnkObj4B3460_temp_a0 *)temp_a0)->mField34;
+                }
+                if (temp_a1 != 0)
+                {
+                    var_a0 = ((UnkObj4B3460_temp_a0 *)temp_a0)->mField30;
+                }
+                else
+                {
+                    var_a0 = ((UnkObj4B3460_temp_a0 *)temp_a0)->mField38;
+                }
+                func_005D9A18(data_006C3E60, func_00104B28(var_a0), var_s1);
+                func_0014FA80(arg0, data_006C3E60, 0);
+            }
+            var_t3 = 1;
+        }
+        else
+        {
+            var_t3 = 0;
+        }
+    }
+    else
+    {
+        var_t3 = 0;
+    }
+    return var_t3;
 }

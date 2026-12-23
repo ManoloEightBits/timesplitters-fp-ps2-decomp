@@ -346,7 +346,7 @@ void func_003044C0(s32 arg0)
 extern s32 data_008273A0;
 s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
 void func_00104BA0(void *, s32, const char *, s32);
-s32 func_003056F8();
+s32 *func_003056F8(void);
 
 /* Synthesized from m2c (0x00305778) */
 void func_00305778(void)
@@ -1509,4 +1509,26 @@ void func_003052D8(s32 arg0)
     }
     data_00685EAC = 1;
     func_00159190(arg0);
+}
+
+extern s32 data_00740E88;
+extern s32 data_0060CD0C;
+s32 func_002BEFB8(s32);
+
+/* Synthesized from m2c (0x003056F8) */
+s32 *func_003056F8(void)
+{
+    if (data_0060CD0C == 1)
+    {
+        if (func_002BEFB8(0) == 4)
+        {
+            return "1-A";
+        }
+        return &data_00740E88;
+    }
+    if (func_002BEFB8(0) == 4)
+    {
+        return "1-A";
+    }
+    return "1";
 }

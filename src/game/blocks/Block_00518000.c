@@ -1077,3 +1077,95 @@ s32 func_00518B18(s32 *arg0, UnkObj518B18_arg1 *arg1)
     }
     return var_v0;
 }
+
+void func_00519F00();
+void func_0051A5B0();
+extern s32 data_006ED118;
+extern char data_00837580;
+void func_00520810(void *, void *, s32, s32, s32, s32, s32, s32, s32);
+void func_00520960(void *, void *);
+
+/* Synthesized from m2c (0x0051AD78) */
+typedef struct UnkObj51AD78_temp_v0_2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj51AD78_temp_v0_2;
+typedef struct UnkObj51AD78_temp_v0_3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj51AD78_temp_v0_3;
+typedef struct UnkObj51AD78_temp_v0_4
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj51AD78_temp_v0_4;
+typedef struct UnkObj51AD78_var_s0
+{
+    u8 mField00; /* 0x00 */
+    char pad01[0x13];
+    u8 mField14; /* 0x14 */
+} UnkObj51AD78_var_s0;
+
+void func_0051AD78(s32 arg0)
+{
+    s32 *temp_a1;
+    s32 *var_s0;
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f21;
+    f32 temp_f21_2;
+    f32 temp_f22;
+    f32 temp_f22_2;
+    f32 temp_f23;
+    s32 var_s4;
+    void *temp_v0;
+
+    var_s4 = 0;
+    temp_f23 = 1e+01f;
+    temp_f20 = 248.0f;
+    temp_f22 = 15.0f;
+    temp_f21 = 5.0f;
+    func_00512160(&data_008376D0, arg0, 0x14, 0x1248, ((void *)0), 0, temp_f23, temp_f22, temp_f20, temp_f20);
+    temp_v0 = func_00512990(arg0, 0x14);
+    func_00512240(temp_v0, 1);
+    func_00512218(temp_v0, func_0051A5B0, func_0051A3D0, 0);
+    func_00512160(&data_008376D0, arg0, 0x11, 0x1236, ((void *)0), 0, temp_f23, temp_f22, temp_f20, temp_f20);
+    temp_v0 = func_00512990(arg0, 0x11);
+    func_00512218(temp_v0, func_0051A3A0, func_0051A458, 0);
+    func_005D7F08(&data_006ED5B8, 0, 0x90);
+    func_005202A0(&data_006ED5B8, temp_v0, (s32) (((UnkObj51AD78_temp_v0_2 *)temp_v0)->mField00 + temp_f21), (s32) (((UnkObj51AD78_temp_v0_2 *)temp_v0)->mField04 + temp_f21), (s32) ((UnkObj51AD78_temp_v0_2 *)temp_v0)->mField08, (s32) (((UnkObj51AD78_temp_v0_2 *)temp_v0)->mField0C - temp_f21), 0x1237, 0x1A, 0xF);
+    func_005D7F08(&data_006ED378, 0, 0x90);
+    func_005D7F08(&data_006ED408, 0, 0x90);
+    func_00512160(&data_008376D0, arg0, 0x12, 0x1124, ((void *)0), 0, temp_f21, 2e+01f, 2.5e+02f, 1e+02f);
+    temp_v0 = func_00512990(arg0, 0x12);
+    func_00512218(temp_v0, func_00519F00, func_00519FB0, 0);
+    func_00520810(&data_006ED378, temp_v0, (s32) (((UnkObj51AD78_temp_v0_3 *)temp_v0)->mField00 + temp_f23), (s32) (((UnkObj51AD78_temp_v0_3 *)temp_v0)->mField04 + temp_f21), (s32) (((UnkObj51AD78_temp_v0_3 *)temp_v0)->mField08 - temp_f23), (s32) (((UnkObj51AD78_temp_v0_3 *)temp_v0)->mField0C - temp_f21), 0x1A, 0xF, 0x13);
+    var_s0 = &data_006ED118;
+    do
+    {
+        temp_a1 = var_s0;
+        ((UnkObj51AD78_var_s0 *)var_s0)->mField14 = (u8) ((UnkObj51AD78_var_s0 *)var_s0)->mField00;
+        var_s0 += 6;
+        func_00520960(&data_006ED378, temp_a1);
+        var_s4 += 1;
+    } while (var_s4 == 0);
+    temp_f20_2 = 5.0f;
+    temp_f22_2 = 1e+02f;
+    temp_f21_2 = 25.0f;
+    func_00512160(&data_008376D0, arg0, 0x13, 0x1124, ((void *)0), 0, temp_f20_2, 2e+01f, 2.5e+02f, temp_f22_2);
+    temp_v0 = func_00512990(arg0, 0x13);
+    func_00512218(temp_v0, func_0051A050, func_0051A080, 0);
+    func_005202A0(&data_006ED408, temp_v0, (s32) (((UnkObj51AD78_temp_v0_4 *)temp_v0)->mField00 + 1e+01f), (s32) (((UnkObj51AD78_temp_v0_4 *)temp_v0)->mField04 + temp_f20_2), (s32) (((UnkObj51AD78_temp_v0_4 *)temp_v0)->mField08 - 1e+01f), (s32) (((UnkObj51AD78_temp_v0_4 *)temp_v0)->mField0C - temp_f20_2), 0, 0x1A, 0xF);
+    func_00512260(&data_00837580, 0x368, 0x1124, 2, temp_f21_2, temp_f21_2);
+    func_00512260(&data_00837580 + 0x18, 0x36B, 0x1236, 2, 65.0f, temp_f21_2);
+    func_00512160(&data_008376D0, arg0, 0x10, 0x123C, &data_00837580, 2, 16.0f, 32.0f, 1.4e+02f, temp_f22_2);
+    func_00512240(func_00512990(arg0, 0x10), 3);
+}

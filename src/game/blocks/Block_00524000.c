@@ -556,3 +556,17 @@ f32 func_00527DE0(void)
     }
     return var_f0;
 }
+
+/* Synthesized from m2c (0x00527C98) */
+f32 func_00527C98(s32 arg0)
+{
+    if ((data_006EEC44 == -1) && (data_006EEC3C == 0) && (data_006B3CD0 >= 3))
+    {
+        if (!((u32) (arg0 - 2) >= 2U))
+        {
+            return 5e+01f;
+        }
+        return 2.0f;
+    }
+    return 0.0f;
+}

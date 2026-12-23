@@ -551,3 +551,27 @@ s32 func_004F6180(void)
 {
     return ((s32 (*)())((UnkObj4F6180_data_006E3D18 *)data_006E3D18)->mField38)();
 }
+
+/* Synthesized from m2c (0x004F5B40) */
+typedef struct UnkObj4F5B40
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4F5B40;
+
+s32 func_004F5B40(UnkObj4F5B40 *arg0)
+{
+    s32 temp_a0;
+    if (arg0 != ((void *)0))
+    {
+        temp_a0 = arg0->mField04;
+        if (temp_a0 != 0)
+        {
+            if (temp_a0 == data_006E6350)
+            {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}

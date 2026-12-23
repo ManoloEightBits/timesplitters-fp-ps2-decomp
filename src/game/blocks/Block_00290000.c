@@ -323,3 +323,64 @@ void func_002906D0(s32 arg0, UnkObj2906D0_arg1 *arg1, UnkObj2906D0_arg2 *arg2)
     arg2->mField04 = (f32) (temp_f3 + ((UnkObj2906D0_temp_t2 *)temp_t2)->mField150);
     arg2->mField08 = (f32) (temp_f2_2 + ((UnkObj2906D0_temp_t2 *)temp_t2)->mField154);
 }
+
+/* Synthesized from m2c (0x00290790) */
+typedef struct UnkObj290790_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj290790_arg1;
+typedef struct UnkObj290790_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj290790_arg2;
+typedef struct UnkObj290790_arg3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj290790_arg3;
+typedef struct UnkObj290790_temp_t2
+{
+    char pad00[0x140];
+    f32 mField140; /* 0x140 */
+    f32 mField144; /* 0x144 */
+    f32 mField148; /* 0x148 */
+    f32 mField14C; /* 0x14C */
+    f32 mField150; /* 0x150 */
+    f32 mField154; /* 0x154 */
+} UnkObj290790_temp_t2;
+
+typedef struct UnkObj290790_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj290790_vec;
+
+void func_00290790(s32 arg0, UnkObj290790_arg1 *arg1, UnkObj290790_arg2 *arg2, UnkObj290790_arg3 *arg3)
+{
+    UnkObj290790_vec vec1;
+    UnkObj290790_vec vec0;
+    UnkObj290790_vec vec2;
+    f32 temp_f0_2;
+    void *temp_t2;
+
+    temp_t2 = data_00814580 + ((arg0 & 0xFFFF) << 9);
+    vec0.x = ((UnkObj290790_temp_t2 *)temp_t2)->mField140 - arg1->mField00;
+    vec0.y = ((UnkObj290790_temp_t2 *)temp_t2)->mField144 - arg1->mField04;
+    vec0.z = ((UnkObj290790_temp_t2 *)temp_t2)->mField148 - arg1->mField08;
+    temp_f0_2 = (vec0.x * arg2->mField00) + (vec0.y * arg2->mField04) + (vec0.z * arg2->mField08);
+    vec1.x = (arg2->mField00 * temp_f0_2) + arg1->mField00;
+    vec1.y = (arg2->mField04 * temp_f0_2) + arg1->mField04;
+    vec1.z = (arg2->mField08 * temp_f0_2) + arg1->mField08;
+    vec2.x = ((UnkObj290790_temp_t2 *)temp_t2)->mField140 - vec1.x;
+    vec2.y = ((UnkObj290790_temp_t2 *)temp_t2)->mField144 - vec1.y;
+    vec2.z = ((UnkObj290790_temp_t2 *)temp_t2)->mField148 - vec1.z;
+    arg3->mField00 = (f32) ((((UnkObj290790_temp_t2 *)temp_t2)->mField150 * vec2.z) - (((UnkObj290790_temp_t2 *)temp_t2)->mField154 * vec2.y));
+    arg3->mField04 = (f32) ((((UnkObj290790_temp_t2 *)temp_t2)->mField154 * vec2.x) - (((UnkObj290790_temp_t2 *)temp_t2)->mField14C * vec2.z));
+    arg3->mField08 = (f32) ((((UnkObj290790_temp_t2 *)temp_t2)->mField14C * vec2.y) - (((UnkObj290790_temp_t2 *)temp_t2)->mField150 * vec2.x));
+}

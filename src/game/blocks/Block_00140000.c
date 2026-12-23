@@ -993,3 +993,17 @@ void func_00141118(void)
     }
     return;
 }
+
+extern char data_0062903C;
+s32 func_004F5550();
+s32 func_004F6AA0(s32);
+
+/* Synthesized from m2c (0x00142138) */
+s32 *func_00142138(void)
+{
+    if (func_004F5550() == 0)
+    {
+        return &data_0062903C;
+    }
+    return (func_004F6AA0(0) * 0x20FC) + &data_0062903C;
+}

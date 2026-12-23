@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_00643674.h"
 #include "game/player.h"
 
 // Functions of 0x00468000..0x0046BFFF whose class and translation unit are not known yet.
@@ -772,4 +773,50 @@ s32 func_00468A50(void)
         return 1;
     }
     return 0;
+}
+
+void func_00441B18();
+void func_00441B48();
+void func_0046B440();
+void func_00152010();
+void func_00158030(s32);
+void func_00159588(s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x0046B678) */
+void func_0046B678(s32 arg0)
+{
+    s32 *var_a3;
+    s32 *var_a3_2;
+    s32 temp_v0;
+    s32 temp_v0_2;
+
+    func_00151C98(0, func_00104B28(0x1749), 0, 0, 65.0f);
+    func_00151568(1, 1, 1, 2.0f);
+    func_0014E8F0(func_00104B28(0x1790), -1, 0x32C04, NULL, 0, 0);
+    func_0014F3F8();
+    temp_v0 = func_00104B28(0x173E);
+    if (!(lvlevelnum >= 0x65))
+    {
+        var_a3 = func_0046B440;
+    }
+    else
+    {
+        var_a3 = func_00441B48;
+    }
+    func_0014E8F0(temp_v0, 0, 0x32400, var_a3, 0, 0);
+    temp_v0_2 = func_00104B28(0x173F);
+    if (!(lvlevelnum >= 0x65))
+    {
+        var_a3_2 = func_0046B5B8;
+    }
+    else
+    {
+        var_a3_2 = func_00441B18;
+    }
+    func_0014E8F0(temp_v0_2, 1, 0x32400, var_a3_2, 0, 0);
+    func_00157B60(arg0, 1);
+    func_00158030(data_00643674);
+    func_00152010();
+    func_00159588(0, func_00104B28(0x19C7), 0, 0);
+    return;
 }

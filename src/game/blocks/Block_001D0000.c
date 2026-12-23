@@ -413,3 +413,32 @@ void *func_001D37C8(void)
     var_v0 = propFromHandle64A4D4((u32 *)&data_006541B0);
     return var_v0;
 }
+
+/* Synthesized from m2c (0x001D08E0) */
+typedef struct UnkObj1D08E0_arg1
+{
+    char pad00[0x8];
+    void *mField08; /* 0x08 */
+} UnkObj1D08E0_arg1;
+typedef struct UnkObj1D08E0_temp_a1
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj1D08E0_temp_a1;
+
+s32 func_001D08E0(s32 arg0, UnkObj1D08E0_arg1 *arg1)
+{
+    void *temp_a1;
+    if (arg1 != ((void *)0))
+    {
+        temp_a1 = arg1->mField08;
+        if (temp_a1 != ((void *)0))
+        {
+            if (((UnkObj1D08E0_temp_a1 *)temp_a1)->mField20 == 0x400000)
+            {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
