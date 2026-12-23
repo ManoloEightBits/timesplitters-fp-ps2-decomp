@@ -41,8 +41,10 @@ import game_idioms  # noqa: E402
 import loop_forms  # noqa: E402
 import one_prototype  # noqa: E402
 import synth_struct_batch  # noqa: E402
+import argument_forms  # noqa: E402
 import reread_forms  # noqa: E402
 import table_forms  # noqa: E402
+import vector_forms  # noqa: E402
 import ts2_calls  # noqa: E402
 import ts2_match  # noqa: E402
 import use_struct  # noqa: E402
@@ -1026,6 +1028,70 @@ class TestRereadForms(unittest.TestCase):
         self.assertEqual((body, left), ('x = 5.5f + data_00661CF8;', decls[1:]))
         taken = 'g(&data_0060ED40);'
         self.assertEqual(reread_forms.constants(taken, decls, {0x60ED40: '5.5f'}.get), (taken, decls))
+
+
+class TestMoreRereadForms(unittest.TestCase):
+    def test_two_ifs_the_compiler_joined(self):
+        text = """void f(void)
+{
+    var_a1 = 0x98;
+    if ((temp_v0 == 2) || (var_a1 = 0xC7, (temp_v0 == -1)))
+    {
+        g(arg0, var_a1);
+    }
+}
+"""
+        out, = reread_forms.split_calls(text)
+        self.assertIn('if (temp_v0 == 2)\n    {\n        g(arg0, 0x98);', out)
+        self.assertIn('else if (temp_v0 == -1)\n    {\n        g(arg0, 0xC7);', out)
+        self.assertNotIn('var_a1', out)
+
+    def test_one_variable_of_the_same_type_only(self):
+        text = '    f32 var_f20;\n    f32 var_f20_2;\n    var_f20_2 = 1.0f;\n    var_f20 = var_f20_2 * x;\n'
+        self.assertEqual(list(reread_forms.one_variable(text)), ['    f32 var_f20;\n    var_f20 = 1.0f;\n    var_f20 = var_f20 * x;\n'])
+        self.assertEqual(list(reread_forms.one_variable(text.replace('f32 var_f20;', 's32 var_f20;'))), [])
+
+
+class TestArgumentForms(unittest.TestCase):
+    def test_a_missing_argument_is_the_callers(self):
+        body = 's32 func_003EBA48(void)\n{\n    return func_0012F8C0(0x23B);\n}\n'
+        known = {'func_0012F8C0': ('s32 ', ['X *arg0', 's32 arg1'])}
+        forms = list(argument_forms.missing(body, ['s32 func_0012F8C0(s32);'], known))
+        self.assertIn(('s32 func_003EBA48(s32 arg0)\n{\n    return func_0012F8C0(arg0, 0x23B);\n}\n', ['s32 func_0012F8C0(void *, s32);']), forms)
+
+    def test_mixtures_keep_each_kind_in_order(self):
+        self.assertEqual(list(argument_forms.mixtures(['s32', 'f32'])), [[1, 0]])
+        self.assertEqual(len(list(argument_forms.mixtures(['s32', 's32', 'f32', 'f32']))), 5)
+        self.assertEqual(list(argument_forms.mixtures(['s32', 'f32 *'])), [])
+
+
+class TestVectorForms(unittest.TestCase):
+    BODY = """void f(A *arg0, B *arg1)
+{
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 temp_f3;
+    temp_f1 = arg1->mField00 - arg0->mField20;
+    temp_f3 = arg1->mField08 - arg0->mField28;
+    temp_f2 = arg1->mField04 - arg0->mField24;
+    arg0->mField14 = temp_f1 + temp_f2 + temp_f3;
+}
+"""
+
+    def test_three_fields_in_a_row_are_a_vector(self):
+        (kind, out), = vector_forms.vectors(self.BODY, '0')
+        self.assertIn('typedef struct UnkObj0_vec', kind)
+        self.assertIn('    vec0.x = arg1->mField00 - arg0->mField20;\n    vec0.y = arg1->mField04 - arg0->mField24;\n'
+                      '    vec0.z = arg1->mField08 - arg0->mField28;\n    arg0->mField14 = vec0.x + vec0.y + vec0.z;', out)
+        self.assertNotIn('temp_f', out)
+
+    def test_other_distances_are_not(self):
+        self.assertEqual(list(vector_forms.vectors(self.BODY.replace('mField28', 'mField2C'), '0')), [])
+
+    def test_a_vector_is_set_before_its_first_use(self):
+        text = self.BODY.replace('    temp_f2 =', '    arg0->mField30 = temp_f1;\n    temp_f2 =')
+        (_, out), = vector_forms.vectors(text, '0')
+        self.assertLess(out.index('vec0.z ='), out.index('mField30 = vec0.x'))
 
 
 class TestIdiomRules(unittest.TestCase):

@@ -7,8 +7,11 @@ constants: a read-only float the draft declares as a global (`extern f32 data_00
 direct_fields: a variable whose every assignment is the same field read was no variable: the source names the field in each
   condition, and the compiler decides where to load it again.
 other_way: `if (c) { A } else { B }` was `if (!c) { B } else { A }`: the compiler turns some branches round, not all.
+split_calls: `v = 1; if ((a) || (v = 2, (b))) { f(v); }` was two ifs with a call each, that the compiler joined.
+one_variable: `var_x` and `var_x_2`, which m2c separates, were one variable.
+returning: a call through a pointer whose result is dropped may still return one, which moves the pointer to $v0.
 
-constants is one rewrite; the other two give one form for each variable or each if/else, to be tried one at a time.
+constants is one rewrite; the others give one form for each place they fit, to be tried one at a time (forms: all of them).
 """
 import re
 import sys
@@ -65,10 +68,45 @@ def other_way(body):
                    + body[m.end():])
 
 
+JOINED = re.compile(r'(?m)^( +)(\w+) = ([^;\n]+);\n\1if \((.*)\)\n\1\{\n((?:\1    [^\n]*\n){1,3})\1\}\n')
+
+
+def split_calls(body):
+    for m in JOINED.finditer(body):
+        pad, var, first, condition, calls = m.groups()
+        parts = re.split(rf'\) \|\| \({var} = ([^,()]+|\([^()]*\)[^,()]*), \(', condition)
+        if len(parts) < 3 or not parts[0].startswith('(') or not parts[-1].endswith('))') or not re.search(rf'\b{var}\b', calls):
+            continue
+        tests = [parts[0][1:], *parts[2:-1:2], parts[-1][:-2]]
+        if any(t.count('(') != t.count(')') for t in tests):
+            continue
+        each = [(t, re.sub(rf'\b{var}\b', lambda _: value, calls)) for t, value in zip(tests, [first, *parts[1::2]])]
+        chain = ''.join(f"{pad}{'else ' if i else ''}if ({t})\n{pad}{{\n{c}{pad}}}\n" for i, (t, c) in enumerate(each))
+        yield body[:m.start()] + chain + body[m.end():]
+
+
+def one_variable(body):
+    kinds = dict((name, kind) for kind, name in re.findall(r'(?m)^    ([us]\d+ |f32 |void \*|s32 \*)(\w+);$', body))
+    for name in kinds:
+        base = re.sub(r'_\d+$', '', name)
+        if base != name and kinds.get(base) == kinds[name]:
+            yield re.sub(rf'\b{name}\b', base, body.replace(f'    {kinds[name]}{name};\n', '', 1))
+
+
+def returning(body):
+    for m in re.finditer(r'\(void (?=\(\*+\)\()', body):
+        yield body[:m.start()] + '(s32 ' + body[m.end():]
+
+
+def forms(body):
+    for rule in (other_way, direct_fields, split_calls, one_variable, returning):
+        yield from rule(body)
+
+
 def main():
     with open(sys.argv[1]) as f:
         body = f.read()
-    for form in [*direct_fields(body), *other_way(body)]:
+    for form in forms(body):
         print(form)
 
 

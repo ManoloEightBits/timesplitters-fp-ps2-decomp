@@ -5,25 +5,28 @@ start by hand, and where to see which mistake repeats.
     tools/py tools/analysis/closest.py [--size MIN MAX] [--skip ADDR ...] [--show N] [-w WORKERS]
     tools/py tools/analysis/closest.py --func ADDR ...
     tools/py tools/analysis/closest.py --opcodes N [--size MIN MAX]
-    tools/py tools/analysis/closest.py --climb SECONDS [--size MIN MAX]
+    tools/py tools/analysis/closest.py --climb SECONDS [--size MIN MAX] [--save FILE.py]
 
 Prints a summary, then the C of the first N functions with the instructions one side has and the other lacks. distance()
 measures any body: it tells whether a rule brings a sample of drafts closer or farther before it is applied to all.
 --opcodes counts, over all the drafts, which instruction ours has in the place of another of the game: a frequent pair is one
 mistake of the converter repeated (`daddu` for `mtc1`: a float passed as an integer).
---climb applies the forms of reread_forms.py one at a time to the drafts within 20 instructions, keeps what comes closer and
-prints the C of those that match, for draft_lab.py try."""
+--climb applies the forms of reread_forms.py, argument_forms.py and vector_forms.py one at a time to the drafts within 20 instructions and
+keeps what comes closer. --save writes those that match as the FORMS file of draft_lab.py try, which adds them to src/."""
 import argparse
 import collections
 import difflib
+import itertools
 import multiprocessing
 import struct
 import time
 from concurrent.futures import ProcessPoolExecutor
 
+import argument_forms
 import draft_lab
 import reread_forms
 import synth_struct_batch as ssb
+import vector_forms
 import verify
 
 CANDS = []  # inherited by the worker processes
@@ -104,25 +107,47 @@ def opcodes(most, workers):
 
 
 def climb(job):
-    """(address, first distance, last distance, body, out of time) after keeping each form that comes closer."""
+    """(index, first score, last score, body, declarations, out of time) for a draft, starting from it and from the same one
+    with its vectors put together."""
     k, end = job
     cand = CANDS[k]
-    body, decls = cand[3], cand[4]
-    first = best = distance(cand, body, decls)[0]
-    while 0 < best < 20:
+    out = climb_from(cand, cand[3], end)
+    for kind, body in vector_forms.vectors(cand[3], f'{cand[0]:X}'):
+        if not out[1][0]:
+            break
+        typed = climb_from((*cand[:2], f'{cand[2]}\n\n{kind}', *cand[3:]), body, end)
+        if typed[1] < out[1]:
+            out = out[0], typed[1], kind + typed[2], *typed[3:]
+    return k, *out
+
+
+def climb_from(cand, body, end):
+    """Keeps each form that comes closer. A score is (instructions that differ, words that differ): forms that only change
+    registers count too."""
+    decls = cand[4]
+    externs = ssb.block_externs(cand[0])
+
+    def score(form, declared):
+        n, _, res = distance(cand, form, declared)
+        return n, len(res['diffs']) if n and res else 0
+    first = best = score(body, decls)
+    while 0 < best[0] < 20:
         closer = None
-        for form in [*reread_forms.other_way(body), *reread_forms.direct_fields(body)]:
+        forms = [((form, decls) for form in reread_forms.forms(body)), argument_forms.missing(body, decls)]
+        if best[0] < 4:
+            forms.append(argument_forms.mixed(body, decls, externs))
+        for form, declared in itertools.chain(*forms):
             if time.time() > end:
-                return cand[0], first, best, body, True
-            n = distance(cand, form, decls)[0]
-            if n < best:
-                best, closer = n, form
-            if not n:
+                return first, best, body, decls, True
+            now = score(form, declared)
+            if now < best:
+                best, closer = now, (form, declared)
+            if not now[0]:
                 break
         if closer is None:
             break
-        body = closer
-    return cand[0], first, best, body, False
+        body, decls = closer
+    return first, best, body, decls, False
 
 
 def main():
@@ -133,6 +158,7 @@ def main():
     ap.add_argument('--show', type=int, default=9)
     ap.add_argument('--opcodes', type=int, metavar='N', help='the N most frequent pairs of instructions')
     ap.add_argument('--climb', type=int, metavar='SECONDS', help='try the forms of reread_forms.py for this long')
+    ap.add_argument('--save', metavar='FILE.py', help='with --climb: write the ones that match for draft_lab.py try')
     ap.add_argument('-w', '--workers', type=int, default=8)
     args = ap.parse_args()
     start()
@@ -149,12 +175,18 @@ def main():
         end = time.time() + args.climb
         with ProcessPoolExecutor(args.workers, multiprocessing.get_context('fork')) as pool:
             done = list(pool.map(climb, [(k, end) for k in range(len(CANDS))], chunksize=6))
-        near = sorted((best, f'{addr:08X}') for addr, first, best, _, _ in done if 0 < best < min(first, 3))
-        print(f'{sum(best < first for _, first, best, _, _ in done)} closer, {sum(late for *_, late in done)} out of time; near: '
-              + ' '.join(f'{addr}:{best}' for best, addr in near))
-        for addr, first, best, body, _ in done:
-            if first and not best:
-                print(f'=== {addr:08X}\n{body}')
+        near = sorted((best, f'{CANDS[k][0]:08X}') for k, first, best, *_ in done if 0 < best[0] < 3 and best < first)
+        solved = [(CANDS[k], body, decls) for k, first, best, body, decls, _ in done if first[0] and not best[0]]
+        print(f'{sum(best < first for _, first, best, *_ in done)} closer, {sum(late for *_, late in done)} out of time, '
+              f'{len(solved)} match ({sum(cand[1] for cand, *_ in solved)} B); near: '
+              + ' '.join(f'{addr}:{n}/{words}' for (n, words), addr in near))
+        if args.save:
+            with open(args.save, 'w') as f:
+                f.write('FORMS = {}\n')
+                for cand, body, decls in solved:
+                    f.write(f'FORMS[0x{cand[0]:08X}] = lambda _: [({body.rstrip()!r}, {decls!r})]\n')
+        for cand, body, _ in solved:
+            print(f'=== {cand[0]:08X} {cand[1]} B' + ('' if args.save else f'\n{body}'))
         return
     with ProcessPoolExecutor(args.workers, multiprocessing.get_context('fork')) as pool:
         ranked = sorted(pool.map(rank, range(len(CANDS)), chunksize=8))
