@@ -27,6 +27,7 @@ import inspect_tu as itu  # noqa: E402
 import m2c_sweep  # noqa: E402
 import draft_to_c as dtc  # noqa: E402
 import branch_forms  # noqa: E402
+import game_idioms  # noqa: E402
 import index_loops  # noqa: E402
 import loop_forms  # noqa: E402
 import stack_objects  # noqa: E402
@@ -510,7 +511,9 @@ def _convert(addr, sz, conv=None):
         decls = used_results(body, decls, ctx)
         body, decls = known_float_zeros(body, decls)
         body = kept_call(addr, sz, body)
-        body = whole_steps(byte_arithmetic(body) or body)
+        body = typed_elements(whole_steps(byte_arithmetic(body) or body), decls)
+        body, decls = numbered_globals(*numbered_floats(body, decls))
+        body, decls = game_idioms.applied(cells(body, decls), decls)
     return addr, sz, sdef, body, decls, datasyms
 
 
@@ -1929,6 +1932,87 @@ def float_at(addr):
     return dtc.f32_literal(struct.unpack_from('<I', image.data, off)[0])
 
 
+def numbered_floats(body, decls):
+    """`*(f32 *)0x714C74`, which m2c writes when branches share the high half of an address: the constant, if it is one of
+    .rodata, or the global. GCC builds the address of a number with lui/ori and that of a symbol with lui/addiu."""
+    dd = list(decls)
+
+    def put(m):
+        addr = int(m[1] or m[2], 16)
+        text = float_at(addr)
+        if text is None:
+            text = f'data_{addr:08X}'
+            if not any(text in x for x in dd):
+                dd.append(f'extern f32 {text};')
+            elif not any(re.fullmatch(rf'extern f32 {text};', x) for x in dd):
+                text = f'*(f32 *)&{text}'
+        return text
+    return re.sub(r'\(\*\(f32 \*\)0x([67][0-9A-F]{5})\)|\*\(f32 \*\)0x([67][0-9A-F]{5})\b', put, body), dd
+
+
+ZERO_STORE = re.compile(r'(?m)^( +)((?:\(\(\w+ \*\)[^;\n=]*?\)|\w+)(?:->|\.)mField[0-9A-F]+) = 0;$')
+
+
+def float_stores(body, most=8):
+    """Variants with the zeros stored in fields as `0.0f`: all, one, all but one. The code of the store is the same (sw $zero),
+    but GCC may only change the order of a store and a load when their types cannot name the same memory."""
+    count = len(ZERO_STORE.findall(body))
+    if not count:
+        return
+    sets = [set(range(count))]
+    if 1 < count <= most:
+        sets += [{i} for i in range(count)] + [set(range(count)) - {i} for i in range(count) if count > 2]
+    for chosen in sets:
+        at = iter(range(count))
+        yield ZERO_STORE.sub(lambda m: f'{m[1]}*(f32 *)&{m[2]} = 0.0f;' if next(at) in chosen else m[0], body)
+
+
+def numbered_globals(body, decls):
+    """The other values and addresses written as numbers, `*(s64 *)0x6FE5E0` and `p = (s32 *)0x6504B4;`, by symbol."""
+    dd = list(decls)
+
+    def put(m):
+        name = f'data_{int(m[2], 16):08X}'
+        if not any(name in x for x in dd):
+            dd.append(f'extern {m[1]} {name};')
+            return name
+        return name if f'extern {m[1]} {name};' in dd else f'*({m[1]} *)&{name}'
+    body = re.sub(r'\*\((s8|u8|s16|u16|s32|u32|s64|u64) \*\)0x([67][0-9A-F]{5})\b', put, body)
+
+    def pointer(m):  # `p = (s32 *)0x6504B4;`; a number that ends in 0000 is only the high half
+        addr = int(m[2], 16)
+        if not addr & 0xFFFF:
+            return m[0]
+        name = f'data_{addr:08X}'
+        if not any(name in x for x in dd):
+            dd.append(f"extern {'char' if m[1] == 'void' else m[1]} {name};")
+        return f'({m[1]} *)&{name}'
+    body = re.sub(r'(?<!\*)\((s8|u8|s16|u16|s32|u32|s64|f32|void) \*\)0x([67][0-9A-F]{5})\b', pointer, body)
+    # the high half 0x710000 is also the address of an empty string, and m2c reads a constant as a field of it
+    return re.sub(r'\(\(UnkObj\w+_elem \*\)\(u8 \*\)\(""\)\)->mField([0-9A-F]{3,4})\b',
+                  lambda m: float_at(0x710000 + int(m[1], 16)) or m[0], body), dd
+
+
+def cells(body, decls):
+    """`p = *((i * 4) + &data_X);` with data_X a `char`, which reads one byte: a read of the type of the variable."""
+    bytes_ = {n for d in decls for n in re.findall(r'^extern (?:char|u8|s8) (data_[0-9A-F]{8});', d)}
+    types = {n: t.strip() for t, n in re.findall(r'(?m)^    (?!return)([\w ]+?\**)(\w+);$', body)}
+
+    def put(m):
+        typ = types.get(m[2])
+        if not typ or m[4] not in bytes_ or typ in ('s8', 'u8'):
+            return m[0]
+        return f"{m[1]}{m[2]} = *({typ}{'' if typ.endswith('*') else ' '}*)({m[3]}"
+    return re.sub(r'(?m)^( +)(\w+) = \*\(((?:\(?\w+ \* (?:0x[0-9A-F]+|\d+)\)?) \+ &(data_[0-9A-F]{8}))', put, body)
+
+
+def typed_elements(body, decls):
+    """`*((i * 0x3C) + (u8 *)&data_X)`, left by the sums in bytes, reads the global's own type again."""
+    types = {n: t for d in decls for t, n in re.findall(r'^extern (s32|u32|f32|s16|u16) (data_[0-9A-F]{8});', d)}
+    return re.sub(r'(?<![\w)] )(?<![\w)])\*\((\(\w+ \* (?:0x[0-9A-F]+|\d+)\)) \+ \(u8 \*\)&(data_[0-9A-F]{8})\)',
+                  lambda m: f"*({types.get(m[2], 's32')} *)({m[1]} + (u8 *)&{m[2]})", body)
+
+
 def tidy(body):
     """The addresses that joined_addresses() and pointed_values() leave: a literal if the draft reads a float, else the global."""
     if '*&' not in body:
@@ -2110,7 +2194,7 @@ def search_from(k, body):
                        ('width', lambda b: [typed_loads(b)]), ('u8', lambda b: [byte_pointers(b)]),
                        ('buffer', lambda b: [buffer_size(b, best)] if best else []),
                        ('shared', lambda b: [shared_addresses(b)]), ('flag', lambda b: [flag_updates(b)]),
-                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)]), ('index', index_loops.forms), ('wide', wide_loads if narrow(best) else lambda b: []),
+                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)]), ('index', index_loops.forms), ('float', float_stores), ('wide', wide_loads if narrow(best) else lambda b: []),
                        ('word', wide_locals), ('call', returned_pointer_call)):
         for v in make(body):
             if v == body:

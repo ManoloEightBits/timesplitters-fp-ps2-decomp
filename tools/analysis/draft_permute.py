@@ -99,6 +99,7 @@ class Bench:
                                  branch_forms.joined_conditions, ssb.shared_addresses, ssb.flag_updates, ssb.typed_loads,
                                  ssb.byte_arithmetic)]
         forms += itertools.islice(ssb.copied_jumps(t), 12)
+        forms += itertools.islice(ssb.float_stores(t), 6)
         forms += itertools.islice(index_loops.forms(t), 8) if '\ndo\n' in re.sub(r'(?m)^ +', '', t) else []
         good = [f for f in forms if f and '\n{' in f and f[:f.index('\n{')].strip() == self.signature]
         return list(dict.fromkeys(self.body_of(f) for f in good))

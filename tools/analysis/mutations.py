@@ -376,7 +376,16 @@ def m_chain(lines, rng):
     return lines[:i] + new + lines[j:]
 
 
-MUTATORS = [(m_swap, 5), (m_move, 4), (m_wrap, 5), (m_unwrap, 2), (m_temp, 5), (m_inline, 3), (m_alias, 4), (m_reuse, 2),
+def m_zero(lines, rng):
+    """A zero stored in a field as `0.0f`, or back."""
+    found = [(i, m) for i, x in enumerate(lines) if (m := re.match(r'^(\s*)(\*\(f32 \*\)&)?(.*(?:->|\.)mField[0-9A-F]+) = (?:0|0\.0f);$', x))]
+    if not found:
+        return None
+    i, m = rng.choice(found)
+    return lines[:i] + [f'{m[1]}{m[3]} = 0;' if m[2] else f'{m[1]}*(f32 *)&{m[3]} = 0.0f;'] + lines[i + 1:]
+
+
+MUTATORS = [(m_zero, 3), (m_swap, 5), (m_move, 4), (m_wrap, 5), (m_unwrap, 2), (m_temp, 5), (m_inline, 3), (m_alias, 4), (m_reuse, 2),
             (m_split_decl, 3), (m_type, 2), (m_commute, 4), (m_compare, 3), (m_if_else, 2), (m_loop, 2), (m_compound, 2),
             (m_paren, 2), (m_chain, 1)]
 
