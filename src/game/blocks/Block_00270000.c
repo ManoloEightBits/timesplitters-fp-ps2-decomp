@@ -287,3 +287,32 @@ void func_00270EE8(UnkObj270EE8 *arg0)
     arg0->mFieldF4 = 0;
     func_00270E80(arg0);
 }
+
+/* Synthesized from m2c (0x00273E58) */
+typedef struct UnkObj273E58
+{
+    char pad00[0x1];
+    u8 mField01; /* 0x01 */
+    u8 mField02; /* 0x02 */
+    u8 mField03; /* 0x03 */
+    char pad04[0x1];
+    u8 mField05; /* 0x05 */
+    u8 mField06; /* 0x06 */
+    u8 mField07; /* 0x07 */
+} UnkObj273E58;
+
+s32 clock2u32(UnkObj273E58 *arg0)
+{
+    s32 temp_s0;
+    s32 temp_s1;
+    s32 temp_s2;
+    s32 temp_s3;
+    s32 temp_s4;
+
+    temp_s2 = bcd2int(arg0->mField07) * 0x01EA6E00;
+    temp_s3 = (bcd2int(arg0->mField06) * 0x28DE80) - 0x28DE80;
+    temp_s4 = (bcd2int(arg0->mField05) * 0x15180) - 0x15180;
+    temp_s0 = bcd2int(arg0->mField03) * 0xE10;
+    int tmp1 = (bcd2int(arg0->mField02) * 0x3C);
+    return temp_s2 + bcd2int(arg0->mField01) + ((temp_s0 + temp_s4) + (temp_s3 + tmp1));
+}

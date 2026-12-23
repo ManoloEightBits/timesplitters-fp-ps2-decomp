@@ -168,3 +168,22 @@ void func_003A2640(void)
     } while ((s32) var_s0 < (s32) (&data_006AAA88 + 0x3C));
     data_006AAAFC = 1;
 }
+
+/* Synthesized from m2c (0x003A2608) */
+typedef struct UnkObj3A2608_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj3A2608_sp0;
+
+void func_003A2608(f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    UnkObj3A2608_sp0 sp0;
+
+    sp0.mField00 = fparg0;
+    sp0.mField04 = fparg1;
+    sp0.mField08 = fparg2;
+    func_003A20B8(&sp0);
+}

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/unk_00643674.h"
 #include "game/save.h"
 
@@ -1037,5 +1038,265 @@ void func_00305188(s32 arg0)
     func_0014E8F0(func_00104B28(0x173F), 1, 0x32000, func_00305110, 0, 0);
     func_00157B60(arg0, 1);
     func_00158030(data_00643674);
+    return;
+}
+
+extern s32 data_00643670;
+extern char data_00643678;
+void *func_001589D8(s32);
+
+/* Synthesized from m2c (0x00304D98) */
+typedef struct UnkObj304D98_elem
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj304D98_elem;
+
+void func_00304D98(void)
+{
+    int tmp1 = ((data_00643670 * 0x1E8) + &data_00643678);
+    func_0055BE48(((UnkObj304D98_elem *)(u8 *)(func_001589D8((*(s32 *)((u8 *)tmp1 + 0xC)))))->mField2C, 0xBC);
+}
+
+/* Synthesized from m2c (0x00304DE8) */
+typedef struct UnkObj304DE8_elem
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj304DE8_elem;
+
+void func_00304DE8(void)
+{
+    int tmp1 = ((data_00643670 * 0x1E8) + &data_00643678);
+    func_0055BE48(((UnkObj304DE8_elem *)(u8 *)(func_001589D8((*(s32 *)((u8 *)tmp1 + 0xC)))))->mField2C, 0xBE);
+}
+
+/* Synthesized from m2c (0x00304E38) */
+typedef struct UnkObj304E38_elem
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj304E38_elem;
+
+void func_00304E38(void)
+{
+    int tmp1 = ((data_00643670 * 0x1E8) + &data_00643678);
+    func_0055BE48(((UnkObj304E38_elem *)(u8 *)(func_001589D8((*(s32 *)((u8 *)tmp1 + 0xC)))))->mField2C, 0xC0);
+}
+
+/* Synthesized from m2c (0x00304E88) */
+typedef struct UnkObj304E88_elem
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj304E88_elem;
+
+void func_00304E88(void)
+{
+    int tmp1 = ((data_00643670 * 0x1E8) + &data_00643678);
+    func_0055BE48(((UnkObj304E88_elem *)(u8 *)(func_001589D8((*(s32 *)((u8 *)tmp1 + 0xC)))))->mField2C, 0xC3);
+}
+
+extern f32 data_0061ECD8;
+extern s32 data_00628E48;
+extern s32 data_0066EBB0;
+void func_00104E68();
+void func_00108510(s32);
+void func_0010A180();
+void func_001115D8();
+void func_00112858();
+void func_00122738(s32, s32, s32, s32, s32);
+void func_00122828(s32, f32, f32, f32);
+void func_001272C0();
+void func_00141560();
+void func_0014B390();
+void func_00161410();
+void func_0016B138();
+void func_001833D8();
+void func_00184C18();
+void func_001998D8();
+void func_001ACAE8();
+void func_001B5450();
+s32 func_001BF3F0(s32);
+void func_001BF7C0(s32, s32);
+void func_001C9490();
+void func_001D8898();
+void func_001F7F58();
+void func_001F8C28();
+void func_001FAC70();
+void func_00203D98();
+void func_00222280();
+void func_00227368();
+void func_0022EB40();
+void func_00230DC8();
+void func_0023E800();
+void func_0023F268();
+void func_00246FF0();
+void func_0027E148();
+void func_002B4B50();
+void func_002CAF00();
+void func_002E3248(const char *, s32);
+void func_002E65E0();
+void func_00376788();
+void func_00388F58();
+void func_0038BAA0();
+void func_0039F3C0();
+void func_0044C1C8();
+void func_00465FC8();
+void func_0048C910();
+void func_004DBE10();
+void func_004E1DF8();
+void func_004E3D40();
+void func_004E5720();
+void func_00511BE0();
+
+/* Synthesized from m2c (0x00307760) */
+void func_00307760(void)
+{
+    f32 temp_f12;
+    s32 temp_s1;
+    s32 temp_v0;
+
+    func_00161410();
+    if (data_00687670 == 0x67)
+    {
+        func_0010A180();
+    }
+    func_001272C0();
+    switch (data_00687670)
+    {
+    case 0x65:
+        func_00141560();
+        func_00108510(1);
+        func_00230DC8();
+        func_001C9490();
+        func_002CAF00();
+        func_001FAC70();
+        func_00203D98();
+        func_002B4B50();
+        func_004E1DF8();
+        func_004E3D40();
+        func_00104E68();
+        func_0044C1C8();
+        func_00112858();
+        func_0016B138();
+        func_001D8898();
+        break;
+    case 0x66:
+        func_00141560();
+        func_00108510(3);
+        func_001C9490();
+        func_00104E68();
+        func_00112858();
+        func_001D8898();
+        func_00203D98();
+        func_002B4B50();
+        func_0048C910();
+        break;
+    case 0x67:
+        func_00108510(1);
+        func_001C9490();
+        func_00112858();
+        func_0014B390();
+block_8:
+        func_00104E68();
+        break;
+    case 0x68:
+        func_00108510(3);
+        func_001C9490();
+        func_00104E68();
+        func_004DBE10();
+        func_00112858();
+        break;
+    case 0x69:
+        func_00108510(3);
+        func_001C9490();
+        func_002E3248("trailers/attract1", 1);
+        break;
+    case 0x6A:
+    case 0x6B:
+        func_00108510(1);
+        func_001C9490();
+        func_00104E68();
+        func_0044C1C8();
+        break;
+    default:
+        if (data_00628E48 == 0)
+        {
+            func_00108510(2);
+            temp_v0 = func_001BF3F0(0);
+            func_001BF7C0(temp_v0, 0x10);
+            temp_s1 = temp_v0 + 0x224;
+            temp_f12 = data_0061ECD8 + 8355841.0f;
+            currentview = temp_v0;
+            func_00122828(temp_s1, temp_f12, -temp_f12, 256.0f);
+            func_00122738(temp_s1, 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
+            func_00130BF0();
+            func_00130880(1);
+            func_00230DC8();
+            func_002CAF00();
+            func_00112858();
+            func_00203D98();
+            func_004E1DF8();
+            func_004E3D40();
+            func_0023F268();
+            func_0016B138();
+            func_001833D8();
+            func_002270C8();
+            func_0022EB40();
+            func_0023E800();
+            func_001F8C28();
+            func_001D8898();
+            func_001ACAA8();
+            func_001FAC70();
+            func_002B4B50();
+            goto block_8;
+        }
+        func_00108510(3);
+        func_00130880(0);
+        func_0038BAA0();
+        func_00203D98();
+        func_004E5720();
+        func_004E1DF8();
+        func_004E3D40();
+        func_00230DC8();
+        func_002CAF00();
+        func_001F8C28();
+        func_001998D8();
+        func_0023F268();
+        func_0016B138();
+        func_0022EB40();
+        func_0023E800();
+        func_00227368();
+        func_00184C18();
+        func_001115D8();
+        func_00141560();
+        func_001B5450();
+        func_00246FF0();
+        func_00222280();
+        func_002E65E0();
+        func_001D8898();
+        func_001F7F58();
+        func_001C9490();
+        func_00104E68();
+        func_001FAC70();
+        func_00465FC8();
+        func_00112858();
+        func_001ACAE8();
+        func_001833D8();
+        func_00511BE0();
+        if (func_003A26D8() != 0)
+        {
+            func_0039F3C0();
+        }
+        func_00376788();
+        func_00388F58();
+        func_001C5D20();
+        func_002B4B50();
+        func_004DBE10();
+        func_0027E148();
+        break;
+    }
+    func_00141560();
     return;
 }

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/vertex.h"
 
 // Functions of 0x00464000..0x00467FFF whose class and translation unit are not known yet.
@@ -119,5 +120,104 @@ void func_004649C0(UnkObj4649C0 *arg0, s32 arg1, u32 arg2)
             vertexTexture(q->mField0C, q->mField10);
         }
         func_002E0F48();
+    }
+}
+
+extern s32 data_006B6890;
+extern s32 data_0082E9EC;
+extern s32 data_0082E9F0;
+extern s32 data_00628E50;
+extern s32 data_0066EBAC;
+extern s32 data_0066EBB0;
+extern char data_0082D8A8;
+extern char data_0082E9D0;
+void func_0010E970(s32);
+void func_00111A00(s32 *);
+void func_00111B00(s32 *);
+void func_001226E8(s32, s32, s32, s32);
+void func_00159008(s32, void *);
+s32 func_001C7C18();
+void func_001C7C68(s32);
+s32 func_00460C98(u32);
+void func_004660E0(u32);
+s32 func_00466178(s32);
+void func_004663F8(u32);
+void func_00466A88(u32);
+s32 func_004F6AA0(u32);
+
+/* Synthesized from m2c (0x00466AF0) */
+typedef struct UnkObj466AF0_elem
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+    char pad54[0x14];
+    s32 mField68; /* 0x68 */
+} UnkObj466AF0_elem;
+typedef struct UnkObj466AF0_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj466AF0_sp0;
+typedef struct UnkObj466AF0_sp30
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj466AF0_sp30;
+
+void func_00466AF0(u32 arg0)
+{
+    UnkObj466AF0_sp0 sp0;
+    UnkObj466AF0_sp30 sp30;
+    s32 *temp_s2;
+    s32 temp_s3;
+    u32 temp_a2;
+
+    if (arg0 < 4U)
+    {
+        temp_s3 = arg0 * 4;
+        temp_s2 = *(s32 *)(temp_s3 + (u8 *)&data_0082D8A8);
+        if ((func_00466178(currentplayer->localnum) != 0) && (((UnkObj466AF0_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40))
+        {
+            if (((UnkObj466AF0_elem *)(u8 *)(&data_00628E50))->mField68 == 0x13)
+            {
+                temp_a2 = data_0066EBAC - 1;
+                func_001226E8(0, 0, (s32) (temp_a2 + (temp_a2 >> 0x1F)) >> 1, data_0066EBB0 - 1);
+                goto block_5;
+            }
+        }
+        else
+        {
+block_5:
+        }
+        if ((data_0082E9EC >= 0) || ((*temp_s2) & 4))
+        {
+            if (!((*temp_s2) & 2))
+            {
+                func_00111B00(&sp0);
+                sp0.mField00 = 0xD6A;
+                func_00111A00(&sp0);
+                func_004660E0(arg0);
+                func_004663F8(arg0);
+            }
+            else if (!((*temp_s2) & 8))
+            {
+                func_00111B00(&sp30);
+                sp30.mField00 = 0xD6A;
+                func_00111A00(&sp30);
+                *temp_s2 = (*temp_s2 | 0x20) & ~2;
+                func_004660E0(arg0);
+                func_00159008(*(s32 *)(temp_s3 + (u8 *)&data_0082E9D0), &data_006B6890);
+            }
+        }
+        else
+        {
+            func_00466A88(arg0);
+            data_0082E9F0 = 1;
+            if ((func_00460C98(arg0) != 0) && ((1 << arg0) == func_001C7C18()))
+            {
+                func_001C7C68((s32)players + (arg0 * 0x1430));
+            }
+        }
+        func_0010E970(func_004F6AA0(arg0));
     }
 }

@@ -165,3 +165,25 @@ void func_0026A410(void)
     func_0026A288(currentplayer);
     return;
 }
+
+extern s32 data_00661CE0;
+s32 func_0018E8D0(s32, void *, void *, s32, s32);
+
+/* Synthesized from m2c (0x0026A4F8) */
+typedef struct UnkObj26A4F8_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj26A4F8_sp0;
+
+void func_0026A4F8(void)
+{
+    UnkObj26A4F8_sp0 sp0;
+
+    sp0.mField00 = 0;
+    sp0.mField04 = 0;
+    sp0.mField08 = 0;
+    data_00661CE0 = func_0018E8D0(0xE5, &sp0, &sp0, 0, 0);
+}

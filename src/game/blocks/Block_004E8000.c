@@ -53,3 +53,43 @@ void func_004EBB98(UnkObj4EBB98 *arg0)
         func_00294828(arg0);
     }
 }
+
+extern f32 data_00669388;
+void func_004EAD18();
+
+/* Synthesized from m2c (0x004EBFB8) */
+typedef struct UnkObj4EBFB8
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0xC];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x2CC];
+    f32 mField2E8; /* 0x2E8 */
+} UnkObj4EBFB8;
+
+void func_004EBFB8(UnkObj4EBFB8 *arg0)
+{
+    f32 temp_f0;
+    f32 temp_f2;
+    f32 var_f0;
+
+    if (!((arg0->mField18 | arg0->mField08) & 0x10))
+    {
+        temp_f2 = arg0->mField2E8;
+        temp_f0 = temp_f2 * 0.06f * data_00669388;
+        if (temp_f0 < 0.001f)
+        {
+            var_f0 = temp_f2 - 0.001f;
+        }
+        else
+        {
+            var_f0 = temp_f2 - temp_f0;
+        }
+        arg0->mField2E8 = var_f0;
+    }
+    if (arg0->mField2E8 <= 0.0f)
+    {
+        func_004EAD18();
+    }
+}

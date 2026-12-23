@@ -667,7 +667,7 @@ void func_004A86B0(UnkObj4A86B0 *arg0)
 
 void func_00481428(s32);
 void func_004AB580(s32, s32, s32, s32);
-s32 func_004AB018(s32, s32);
+s32 func_004AB018(s32 arg0, s32 arg1);
 
 /* Synthesized from m2c (0x004AB4E8) */
 void func_004AB4E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
@@ -888,4 +888,13 @@ s32 func_004AA608(UnkObj4AA608 *arg0)
         }
     }
     return var_s1;
+}
+
+s32 func_00489A10(s32);
+
+/* Synthesized from m2c (0x004AB018) */
+s32 func_004AB018(s32 arg0, s32 arg1)
+{
+    int tmp1 = ((arg0 * 0x34) + &data_006C6178);
+    return func_00489A10((*(s32 (**)(s32))((u8 *)tmp1 + 0x28))(arg1));
 }

@@ -529,3 +529,22 @@ void func_005033D8(void)
     data_0083689C = temp_v0_7;
     func_005D7F08(temp_v0_7, 0, 0x50);
 }
+
+/* Synthesized from m2c (0x00501998) */
+void func_00501998(s32 arg0)
+{
+    s32 var_s0;
+
+    var_s0 = 0;
+    if (arg0 == -1)
+    {
+        int tmp1 = var_s0;
+        do
+        {
+            func_00501968(tmp1);
+            tmp1 += 1;
+        } while (tmp1 <= 7);
+        return;
+    }
+    func_00501968(arg0);
+}

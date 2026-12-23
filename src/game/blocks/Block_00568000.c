@@ -572,3 +572,32 @@ block_7:
     }
     return var_v0;
 }
+
+extern s32 data_006FEC54;
+extern char data_006FEC58;
+extern char data_0084E3E0;
+void func_005D9A18(void *, const char *, s32);
+
+/* Synthesized from m2c (0x00569898) */
+typedef struct UnkObj569898_temp_t1
+{
+    s32 mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+} UnkObj569898_temp_t1;
+
+void func_00569898(s32 arg0, s32 arg1)
+{
+    void *temp_s0;
+    void *temp_t1;
+
+    if (arg1 >= 0)
+    {
+        func_005D9A18((data_006FEC54 * 0xA) + &data_006FEC58, "%d", arg1);
+        temp_t1 = (data_006FEC54 * 8) + &data_0084E3E0;
+        temp_s0 = (data_006FEC54 * 0xA) + &data_006FEC58;
+        ((UnkObj569898_temp_t1 *)temp_t1)->mField04 = temp_s0;
+        ((UnkObj569898_temp_t1 *)temp_t1)->mField00 = arg0;
+        temp_s0 = (data_006FEC54 * 0xA) + &data_006FEC58;
+        data_006FEC54 += 1;
+    }
+}

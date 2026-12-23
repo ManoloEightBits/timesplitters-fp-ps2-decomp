@@ -744,3 +744,63 @@ s32 *func_004DA0B8(s32 arg0)
     } while (!((s32) var_t2 >= (s32) ((u8 *)&data_006D1D28 + 0x1A0)));
     return var_v0;
 }
+
+extern s32 data_0068766C;
+s32 func_00111928(void *, f32);
+void func_00111A00(void *);
+void func_00111B00(void *);
+void *func_00199580();
+
+/* Synthesized from m2c (0x004D9098) */
+typedef struct UnkObj4D9098_temp_v0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4D9098_temp_v0;
+typedef struct UnkObj4D9098_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x14];
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    s8 mField28; /* 0x28 */
+    char pad29[0x3];
+    f32 mField2C; /* 0x2C */
+} UnkObj4D9098_sp0;
+
+void func_004D9098(void)
+{
+    UnkObj4D9098_sp0 sp0;
+    s32 var_s1;
+    void *temp_v0;
+
+    temp_v0 = func_00199580();
+    if (func_00111928(temp_v0, 3e+01f) != 0)
+    {
+        var_s1 = 0xDC2;
+        switch (data_0068766C)                         /* irregular */
+        {
+        case 2:
+            var_s1 = 0xDBF;
+            break;
+        case 5:
+            var_s1 = 0xDC1;
+            break;
+        case 4:
+            var_s1 = 0xDC0;
+            break;
+        }
+        func_00111B00(&sp0);
+        sp0.mField00 = var_s1;
+        sp0.mField2C = 3e+01f;
+        sp0.mField28 = 1;
+        sp0.mField18 = 1.1f;
+        sp0.mField1C = ((UnkObj4D9098_temp_v0 *)temp_v0)->mField00;
+        sp0.mField20 = ((UnkObj4D9098_temp_v0 *)temp_v0)->mField04;
+        sp0.mField24 = ((UnkObj4D9098_temp_v0 *)temp_v0)->mField08;
+        func_00111A00(&sp0);
+    }
+}

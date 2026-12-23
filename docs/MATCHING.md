@@ -280,6 +280,18 @@ The whole set is in `include/game/vertex.h`. `func_00243D20` (872 bytes) and `fu
 - **A constant that the game loads before a loop**, when ours is written in place: a local assigned inside the loop.
 - `variants.py` tries these in seconds; use `[[* ... ]]` for the orders and `--diff` to see what is left.
 
+## Objects at the bottom of the stack (2026-12-22)
+
+m2c took what a function writes at the bottom of its frame for arguments of the next call, because the address of that
+place is a copy of the frame pointer (`daddu $a0, $fp, $zero`) and not an `addiu`. The stores disappeared, or became extra
+arguments: `func_00111A00(sp, value)` was `obj.mField00 = value; func_00111A00(&obj);`. `m2c_ee.py` knows it now, and
+2,813 unmatched drafts were swept again. `func_00111B00` clears an object of 0x30 bytes and sets its defaults, the caller fills
+in the rest, and `func_00111A00` takes it: 311 drafts do this and none matched before.
+
+- An object goes from the slot whose address is taken to the next one or to the saved registers (`stack_objects.py`).
+- The value is read into a local *before* the call that clears the object.
+- `if ((x != A) && (x == B))` in a draft is a `switch` with an empty `case A:` (`branch_forms.empty_cases`).
+
 ## Packets of the DMA chain (2026-12-22)
 
 How a packet is written through `data_0076E90C` (`docs/BINARY.md`) is open. What was tried, by `packet_forms.py` and by

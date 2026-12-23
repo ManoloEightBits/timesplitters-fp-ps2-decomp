@@ -406,7 +406,7 @@ void func_00499CF8(void)
 extern s8 data_0082F3D4;
 extern s32 data_006C3E68;
 void func_0010E970(s32);
-void func_0049AB18();
+void func_0049AB18(void);
 void func_004A58F8(s32);
 
 /* Synthesized from m2c (0x0049ACD0) */
@@ -692,4 +692,77 @@ void func_0049B768(s32 arg0)
     }
     func_00159190(arg0);
     return;
+}
+
+extern s32 * data_00644FC4;
+extern s32 data_00644FC8;
+extern s32 data_006C3E58;
+void func_00111A00(void *);
+void func_00111B00(void *);
+
+/* Synthesized from m2c (0x00499A90) */
+typedef struct UnkObj499A90_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj499A90_sp0;
+
+void func_00499A90(void)
+{
+    UnkObj499A90_sp0 sp0;
+    s32 temp_s0;
+
+    func_00158D08(data_006C3E58, &data_006C4C60, -1);
+    data_006C3E60->mField25C = (s32) (data_006C3E60->mField25C | 8);
+    if (data_00644FC8 != 0)
+    {
+        temp_s0 = *data_00644FC4;
+        func_00111B00(&sp0);
+        sp0.mField00 = temp_s0;
+        func_00111A00(&sp0);
+    }
+    func_004C9E28(0);
+    func_004CA018(2);
+    func_004CA018(3);
+    func_004CA018(4);
+    func_004989F8(-1, 0);
+}
+
+void func_00112A78();
+void func_00112AC0();
+s32 func_0049A5C8(s32);
+void func_004CE108(s32, s32);
+
+/* Synthesized from m2c (0x0049AB18) */
+typedef struct UnkObj49AB18_temp_s0
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj49AB18_temp_s0;
+
+void func_0049AB18(void)
+{
+    s32 temp_a0;
+    s32 temp_t2;
+    s32 var_s1;
+    void *temp_s0;
+
+    var_s1 = 0;
+    func_00112A78();
+    func_0049A518();
+    func_004CE108(data_006C3E68, 1);
+    func_00112AC0();
+    do
+    {
+        temp_t2 = var_s1 * 4;
+        func_0049A9A0(var_s1);
+        temp_t2 = var_s1 * 4;
+        temp_a0 = var_s1;
+        var_s1 += 1;
+        if (data_006C3E68 == 3)
+        {
+            temp_s0 = (*(void **)((u8 *)((*(void **)((u8 *)((temp_t2 + (s32)data_006C3E60)) + 0x4068))) + 4));
+            ((UnkObj49AB18_temp_s0 *)temp_s0)->mField40 = (s32) (((UnkObj49AB18_temp_s0 *)temp_s0)->mField40 | func_0049A5C8(temp_a0));
+        }
+    } while (var_s1 < 0x1D);
 }

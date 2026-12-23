@@ -991,3 +991,55 @@ void func_004CC470(s32 arg0)
         func_005D9A18(arg0, func_00104B28(0xCEF), func_00104B28(((UnkObj4CC470_elem *)(u8 *)(((((UnkObj4CC470_temp_s1 *)temp_s1)->mField10 * 0x140) + &data_006BB528)))->mField08));
     }
 }
+
+/* Synthesized from m2c (0x004CCA48) */
+void func_004CCA48(s32 arg0)
+{
+    int tmp1 = ((data_006C3E60->mField81A4) - 1);
+    func_005D9A18(arg0, func_00104B28(0xCF1), (u8 *)data_006C3E60 + (tmp1 * 0xB4) + 0x81C8);
+}
+
+void func_0018C410(s32);
+s32 func_004996D0(s32);
+
+/* Synthesized from m2c (0x004CDF98) */
+void func_004CDF98(void)
+{
+    s32 temp_s1;
+    s32 var_a0;
+    s32 var_s0;
+    s32 var_s2;
+
+    var_s2 = 0;
+    do
+    {
+        temp_s1 = func_004996D0(var_s2);
+        if (var_s2 <= 0)
+        {
+            var_s0 = 0;
+            var_a0 = temp_s1;
+            do
+            {
+                var_a0 = temp_s1 + var_s0;
+                var_s0 += 1;
+                func_0018C410(var_a0);
+            } while (var_s0 < 0x1D);
+        }
+        var_s2 += 1;
+    } while (var_s2 < 6);
+}
+
+extern s32 data_006A7DA0;
+
+/* Synthesized from m2c (0x004CEA18) */
+typedef struct UnkObj4CEA18_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj4CEA18_elem;
+
+s32 func_004CEA18(s32 arg0, s32 arg1)
+{
+    int tmp1 = (data_006A7DA0 + (arg0 * 0x8C));
+    return ((UnkObj4CEA18_elem *)(u8 *)((((*(s32 *)((u8 *)tmp1 + 0x84)) * 0xC4) + &data_006B6F48)))->mField08 == arg1;
+}

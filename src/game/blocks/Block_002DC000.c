@@ -218,3 +218,15 @@ void func_002DDCF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     temp_t2->t.mField0C = 0;
     data_0076E90C = (s32)(temp_t2 + 1);
 }
+
+extern u8 data_00671E24;
+
+/* Synthesized from m2c (0x002DF310) */
+s32 func_002DF310(u8 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = data_00671E24;
+    data_00671E24 = arg0;
+    return temp_v0 & 0xFF;
+}

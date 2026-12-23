@@ -500,3 +500,22 @@ void func_004A3778(UnkObj4A3778 *arg0)
     func_001582D8(data_00643674, 90.5f - arg0->mField64);
     return;
 }
+
+extern char data_006C57B0;
+s32 func_004A1D90();
+
+/* Synthesized from m2c (0x004A2010) */
+s32 func_004A2010(void)
+{
+    s32 temp_v0;
+    s32 var_t1;
+
+    temp_v0 = func_004A1D90();
+    var_t1 = -1;
+    if (temp_v0 != -1)
+    {
+        int tmp1 = ((temp_v0 * 8) + &data_006C57B0);
+        var_t1 = (*(s32 (**)())((u8 *)tmp1 + 4))();
+    }
+    return var_t1;
+}

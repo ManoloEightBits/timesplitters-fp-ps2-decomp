@@ -685,3 +685,42 @@ block_5:
     }
     return var_v0;
 }
+
+void func_002C3F38(s32);
+void func_002C6758(s32, s32);
+void func_002C6848();
+
+/* Synthesized from m2c (0x002C68B0) */
+void func_002C68B0(void)
+{
+    s32 var_a0;
+    s32 var_s0;
+    s32 var_s0_2;
+
+    var_s0 = 0;
+    func_002C6A08();
+    if (data_006705D4 > 0)
+    {
+        do
+        {
+            func_002C4128(var_s0);
+            var_s0 += 1;
+        } while (var_s0 < data_006705D4);
+    }
+    var_s0_2 = 0;
+    func_002C53A8();
+    func_002C53F0();
+    func_002C5E80();
+    var_a0 = 0;
+    do
+    {
+        var_a0 = var_s0_2;
+        func_002C6758(var_a0, 0);
+        func_002C3F38(var_s0_2);
+        var_s0_2 += 1;
+        var_a0 = var_s0_2;
+    } while (var_s0_2 < 0x30);
+    func_002C41D8(0);
+    func_002C6848();
+    func_002C6A98();
+}

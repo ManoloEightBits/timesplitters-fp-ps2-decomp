@@ -899,3 +899,33 @@ s32 func_00563F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_2) + 0xC))(temp_v0_2, &data_006FF610, func_00563C20, 0, 0x2710);
     return 0;
 }
+
+/* Synthesized from m2c (0x00560C68) */
+u8 *func_00560C68(void)
+{
+    s32 var_t1;
+    u8 *var_t2;
+    u8 *var_v0;
+
+    var_t1 = 0;
+    var_t2 = data_00845E9C;
+loop_1:
+    do {
+        int tmp1 = ((*var_t2 ^ 1) & 1 & 0xFF);
+        var_v0 = var_t2;
+        var_t2 += 0x14;
+        if (!tmp1)
+        {
+            var_t1 = var_t1 + 1;
+            if (var_t1 >= 0x1F4)
+            {
+                var_v0 = NULL;
+            }
+            else
+            {
+                goto loop_1;
+            }
+        }
+        return var_v0;
+    } while (0);
+}

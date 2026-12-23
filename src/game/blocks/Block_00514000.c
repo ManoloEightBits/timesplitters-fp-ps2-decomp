@@ -591,3 +591,78 @@ s32 func_00517BD0(UnkObj517BD0 *arg0, s32 *arg1)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x005177F0) */
+typedef struct UnkObj5177F0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+} UnkObj5177F0;
+
+void func_005177F0(UnkObj5177F0 *arg0, f32 fparg0, f32 fparg1)
+{
+    arg0->mField00 = (f32) (arg0->mField10 + fparg0);
+    arg0->mField04 = (f32) (arg0->mField14 + fparg1);
+    arg0->mField08 = (f32) (arg0->mField18 + fparg0);
+    arg0->mField0C = (f32) (arg0->mField1C + fparg1);
+    arg0->mField04 = (f32) (arg0->mField14 + fparg1);
+}
+
+/* Synthesized from m2c (0x00517440) */
+typedef struct UnkObj517440
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    char pad10[0x40];
+    s32 mField50; /* 0x50 */
+    s32 mField54; /* 0x54 */
+    s32 mField58; /* 0x58 */
+    s32 mField5C; /* 0x5C */
+} UnkObj517440;
+typedef struct UnkObj517440_arg1
+{
+    char pad00[0x38];
+    f32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+    char pad40[0x30];
+    s32 mField70; /* 0x70 */
+} UnkObj517440_arg1;
+
+void func_00517440(UnkObj517440 *arg0, UnkObj517440_arg1 *arg1, s32 arg2)
+{
+    s32 (*var_t3)(void *);
+    f32 temp_f1;
+    f32 temp_f2;
+
+    if ((arg1->mField70 == 0) && (arg2 == 3) && (arg0->mField5C != 0))
+    {
+        temp_f1 = arg1->mField38;
+        if (arg0->mField00 <= temp_f1)
+        {
+            temp_f2 = arg1->mField3C;
+            if ((arg0->mField04 <= temp_f2) && (temp_f1 <= arg0->mField08) && (temp_f2 <= arg0->mField0C))
+            {
+                if (!(arg0->mField58 != 0))
+                {
+                    var_t3 = arg0->mField50;
+                }
+                else
+                {
+                    var_t3 = arg0->mField54;
+                }
+                if (((void *)0) != var_t3)
+                {
+                    var_t3(arg1);
+                }
+            }
+        }
+    }
+}

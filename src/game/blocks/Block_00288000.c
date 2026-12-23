@@ -450,3 +450,31 @@ void func_0028A720(s32 arg0)
         } while (var_t0 != 0);
     }
 }
+
+extern char data_0066BE20;
+extern s32 data_0066BF2C;
+
+/* Synthesized from m2c (0x00288758) */
+typedef struct UnkObj288758
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj288758;
+typedef struct UnkObj288758_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj288758_elem;
+
+void func_00288758(UnkObj288758 *arg0)
+{
+    void **temp_t3;
+
+    UnkObj288758_elem *tmp1 = ((UnkObj288758_elem *)(u8 *)(arg0->mField7C));
+    if ((data_0066BF2C < 5) && (tmp1->mField08 & 0x40))
+    {
+        temp_t3 = (data_0066BF2C * 4) + &data_0066BE20;
+        data_0066BF2C += 1;
+        *temp_t3 = arg0;
+    }
+}

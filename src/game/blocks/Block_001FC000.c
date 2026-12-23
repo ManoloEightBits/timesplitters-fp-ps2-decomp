@@ -215,3 +215,37 @@ void func_001FD138(void)
     func_002D9D58(1, -6, currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, temp_s0 | temp_s1, ((UnkObj1FD138_elem *)(u8 *)(func_001FAB90()))->mField84);
     return;
 }
+
+void func_001FCC30();
+void func_00200478(void *);
+
+/* Synthesized from m2c (0x001FE6C0) */
+typedef struct UnkObj1FE6C0_var_s0
+{
+    char pad00[0xA4];
+    s32 mFieldA4; /* 0xA4 */
+} UnkObj1FE6C0_var_s0;
+
+void func_001FE6C0(void)
+{
+    s32 temp_t3;
+    s32 var_s1;
+    void *temp_a0;
+    void *var_s0;
+
+    var_s1 = 4;
+    var_s0 = (currentview->num * 0x1D8) + &data_00802560;
+    func_001FCC30();
+    int tmp2 = var_s0;
+    do
+    {
+        temp_t3 = ((UnkObj1FE6C0_var_s0 *)tmp2)->mFieldA4;
+        temp_a0 = tmp2 + 0xA4;
+        tmp2 += 0x34;
+        if ((temp_t3 != 0) && (temp_t3 != 5))
+        {
+            func_00200478(temp_a0);
+        }
+        var_s1 -= 1;
+    } while (var_s1 >= 0);
+}

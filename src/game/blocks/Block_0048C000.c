@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/gun.h"
 #include "game/unk_006C3E60.h"
 
 // Functions of 0x0048C000..0x0048FFFF whose class and translation unit are not known yet.
@@ -394,7 +395,7 @@ s32 func_0048E0A0(void)
 }
 
 extern char data_00673758;
-s32 func_0048E100();
+s32 func_0048E100(s32 arg0);
 
 /* Synthesized from m2c (0x0048E168) */
 typedef struct UnkObj48E168_elem
@@ -403,12 +404,12 @@ typedef struct UnkObj48E168_elem
     s32 mField8C; /* 0x8C */
 } UnkObj48E168_elem;
 
-void func_0048E168(void)
+void func_0048E168(s32 arg0)
 {
     s32 temp_v0;
     s32 var_a0;
 
-    temp_v0 = func_0048E100();
+    temp_v0 = func_0048E100(arg0);
     var_a0 = 0;
     if (temp_v0 != 0)
     {
@@ -418,7 +419,7 @@ void func_0048E168(void)
 }
 
 void func_0048E7A8(s32);
-void *func_0048EC38();
+void *func_0048EC38(void);
 
 /* Synthesized from m2c (0x0048EC90) */
 typedef struct UnkObj48EC90_temp_v0
@@ -660,6 +661,147 @@ u16 func_0048F3F8(s32 arg0)
     case 71:
         var_v0 = data_006C3E60->mField306A;
         break;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x0048E100) */
+typedef struct UnkObj48E100_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj48E100_elem;
+
+s32 func_0048E100(s32 arg0)
+{
+    s32 temp_v0;
+    s32 var_t3;
+
+    temp_v0 = func_0048E018(arg0);
+    var_t3 = 0;
+    if (temp_v0 != 0)
+    {
+        int tmp1 = ((temp_v0 * 0x3C) + (u8 *)&data_006834A8);
+        var_t3 = ((UnkObj48E100_elem *)(u8 *)((((*(s32 *)((u8 *)tmp1 + 0x10)) * 0x29C) + (s32)data_00682F2C)))->mField14;
+    }
+    return var_t3;
+}
+
+/* Synthesized from m2c (0x0048DD38) */
+typedef struct UnkObj48DD38_var_t1
+{
+    char pad00[0x3C];
+    void *mField3C; /* 0x3C */
+    void *mField40; /* 0x40 */
+} UnkObj48DD38_var_t1;
+typedef struct UnkObj48DD38_var_t2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    void *mField14; /* 0x14 */
+} UnkObj48DD38_var_t2;
+
+void *func_0048DD38(s32 arg0)
+{
+    void *var_t1;
+    void *var_t2;
+    void *var_v0;
+
+    var_t1 = data_006C42C4;
+    var_v0 = ((void *)0);
+    if (var_t1 != ((void *)0))
+    {
+loop_1:
+        var_t2 = ((UnkObj48DD38_var_t1 *)var_t1)->mField3C;
+        if (var_t2 != ((void *)0))
+        {
+loop_2:
+            if (((UnkObj48DD38_var_t2 *)var_t2)->mField04 != arg0)
+            {
+                var_t2 = ((UnkObj48DD38_var_t2 *)var_t2)->mField14;
+                if (var_t2 == ((void *)0))
+                {
+                    goto block_4;
+                }
+                goto loop_2;
+            }
+            var_v0 = var_t2;
+        }
+        else
+        {
+block_4:
+            var_t1 = ((UnkObj48DD38_var_t1 *)var_t1)->mField40;
+            if (var_t1 == ((void *)0))
+            {
+                var_v0 = ((void *)0);
+            }
+            else
+            {
+                goto loop_1;
+            }
+        }
+    }
+    return var_v0;
+}
+
+s32 func_0042B100(s16, s16);
+s32 func_0042F1D0(s32);
+s32 func_0049CFA0();
+
+/* Synthesized from m2c (0x0048DFC0) */
+typedef struct UnkObj48DFC0_temp_s0
+{
+    char pad00[0x4];
+    s16 mField04; /* 0x04 */
+    char pad06[0x4];
+    s16 mField0A; /* 0x0A */
+} UnkObj48DFC0_temp_s0;
+
+void func_0048DFC0(s32 arg0)
+{
+    void *temp_s0;
+
+    int tmp1 = func_0042F1D0(func_0049CFA0());
+    temp_s0 = (arg0 * 8) + tmp1;
+    func_00104B28(func_0042B100(((UnkObj48DFC0_temp_s0 *)temp_s0)->mField04, ((UnkObj48DFC0_temp_s0 *)temp_s0)->mField0A));
+}
+
+/* Synthesized from m2c (0x0048EC38) */
+typedef struct UnkObj48EC38_var_t1
+{
+    char pad00[0x40];
+    void *mField40; /* 0x40 */
+} UnkObj48EC38_var_t1;
+typedef struct UnkObj48EC38_var_t2
+{
+    char pad00[0x40];
+    void *mField40; /* 0x40 */
+} UnkObj48EC38_var_t2;
+
+void *func_0048EC38(void)
+{
+    void *temp_t3;
+    void *var_t1;
+    void *var_t2;
+    void *var_v0;
+
+    var_t1 = data_006C42C4;
+    var_v0 = ((void *)0);
+    if (var_t1 != ((void *)0))
+    {
+        var_t2 = ((UnkObj48EC38_var_t1 *)var_t1)->mField40;
+        if (var_t2 != ((void *)0))
+        {
+            do
+            {
+                var_t1 = var_t2;
+                temp_t3 = ((UnkObj48EC38_var_t2 *)var_t2)->mField40;
+                var_t1 = var_t2;
+                var_t2 = temp_t3;
+            } while (temp_t3 != ((void *)0));
+        }
+        var_v0 = var_t1;
     }
     return var_v0;
 }

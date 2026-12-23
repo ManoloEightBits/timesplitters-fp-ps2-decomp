@@ -434,3 +434,64 @@ void func_00100720(s32 arg0)
         func_001129A8(var_s2, 1);
     }
 }
+
+extern s32 data_0060CD70;
+
+/* Synthesized from m2c (0x00101D28) */
+s32 func_00101D28(void)
+{
+    void *tmp1 = func_005D5378();
+    data_0060CD70 = tmp1;
+    return 1;
+}
+
+extern s32 data_0060CDC0;
+
+/* Synthesized from m2c (0x00101C60) */
+s32 func_00101C60(void)
+{
+    int tmp1 = func_005D5378();
+    data_0060CDC0 = tmp1;
+    return 1;
+}
+
+extern s32 data_0060CD7C;
+
+/* Synthesized from m2c (0x00101CE8) */
+s32 func_00101CE8(void)
+{
+    int tmp1 = func_005D5378();
+    data_0060CD7C = tmp1;
+    return 1;
+}
+
+extern s32 data_0060CD6C;
+
+/* Synthesized from m2c (0x00101D68) */
+s32 func_00101D68(void)
+{
+    int tmp1 = func_005D5378();
+    data_0060CD6C = tmp1;
+    return 1;
+}
+
+extern s32 data_0060CDC8;
+
+/* Synthesized from m2c (0x00101F18) */
+s32 func_00101F18(void)
+{
+    int tmp1 = func_005D5378();
+    data_0060CDC8 = tmp1;
+    return 1;
+}
+
+extern s32 data_0060CD68;
+extern s32 data_0066EBA8;
+
+/* Synthesized from m2c (0x00101CA0) */
+s32 func_00101CA0(void)
+{
+    int tmp1 = func_005D5378();
+    data_0060CD68 = tmp1 * data_0066EBA8;
+    return 1;
+}

@@ -359,3 +359,51 @@ void func_004F02C0(void)
     func_00560DC0();
     func_00502370();
 }
+
+extern char data_006E5A10;
+s32 *func_00562E98();
+s32 func_004F5B40(void *);
+
+/* Synthesized from m2c (0x004F07E8) */
+typedef struct UnkObj4F07E8_temp_s0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x28];
+    s8 mField30; /* 0x30 */
+    char pad31[0xF];
+    s32 mField40; /* 0x40 */
+} UnkObj4F07E8_temp_s0;
+
+s32 *func_004F07E8(s32 arg0)
+{
+    s32 *var_v0;
+    s32 temp_s1;
+    void *temp_s0;
+
+    if (func_004F5550() != 0)
+    {
+        temp_s0 = (arg0 * 0x128) + &data_006E5A10;
+        temp_s1 = ((UnkObj4F07E8_temp_s0 *)temp_s0)->mField40;
+        if ((func_004F07C0() != 0) && (temp_s1 > 0))
+        {
+            var_v0 = "";
+            /* Duplicate return node #4. Try simplifying control flow for better match */
+            return var_v0;
+        }
+        var_v0 = temp_s0 + 0x30;
+        if (((UnkObj4F07E8_temp_s0 *)temp_s0)->mField30 == 0)
+        {
+            var_v0 = ((void *)0);
+            if ((func_004F07C0() != 0) && ((func_004F5B40(temp_s0) != 0) || ((var_v0 = ((void *)0), (((UnkObj4F07E8_temp_s0 *)temp_s0)->mField04 == 0)) && (arg0 < 4))))
+            {
+                return func_00562E98();
+            }
+            var_v0 = (void *)0;
+        }
+        /* Duplicate return node #4. Try simplifying control flow for better match */
+        return var_v0;
+    }
+    var_v0 = ((void *)0);
+    return var_v0;
+}

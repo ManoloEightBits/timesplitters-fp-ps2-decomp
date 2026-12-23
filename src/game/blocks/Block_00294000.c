@@ -399,3 +399,29 @@ f32 func_00294B60(s32 arg0)
     }
     return var_f0;
 }
+
+void func_00580458(void *, void *, void *);
+void func_00580528(void *, void *);
+
+/* Synthesized from m2c (0x00294CA0) */
+typedef struct UnkObj294CA0_sp0
+{
+    char pad00[0x40];
+} UnkObj294CA0_sp0;
+typedef struct UnkObj294CA0_sp40
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj294CA0_sp40;
+
+void func_00294CA0(s32 arg0, void *arg1)
+{
+    UnkObj294CA0_sp0 sp0;
+    UnkObj294CA0_sp40 sp40;
+    void *temp_s0;
+
+    temp_s0 = data_00814580 + ((arg0 & 0xFFFF) << 9);
+    func_00580528(&sp40, temp_s0);
+    func_00580458(&sp0, temp_s0, temp_s0 + 0xC0);
+    func_00580458(arg1, &sp0, &sp40);
+}

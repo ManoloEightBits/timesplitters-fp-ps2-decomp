@@ -406,3 +406,77 @@ s32 func_004E0A68(UnkObj4E0A68 *arg0)
     }
     return var_s1;
 }
+
+void func_00224288(s32, s32, s32, s32, s32, s32, void *, s32 *, f32);
+u32 func_00277E40();
+s32 miscTextureGetNum(s32);
+
+/* Synthesized from m2c (0x004E1258) */
+typedef struct UnkObj4E1258
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+    char pad38[0x2C];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x138];
+    f32 mField1A8; /* 0x1A8 */
+    f32 mField1AC; /* 0x1AC */
+    f32 mField1B0; /* 0x1B0 */
+    char pad1B4[0xC];
+    f32 mField1C0; /* 0x1C0 */
+    char pad1C4[0x4];
+    f32 mField1C8; /* 0x1C8 */
+} UnkObj4E1258;
+typedef struct UnkObj4E1258_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj4E1258_elem;
+typedef struct UnkObj4E1258_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj4E1258_sp0;
+typedef struct UnkObj4E1258_sp10
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj4E1258_sp10;
+
+void func_004E1258(UnkObj4E1258 *arg0)
+{
+    UnkObj4E1258_sp0 sp0;
+    UnkObj4E1258_sp10 sp10;
+    f32 temp_f20;
+    f32 var_f0;
+    f32 var_f4;
+    f32 var_f7;
+    u32 temp_v0;
+    u32 temp_v0_2;
+    u32 temp_v0_3;
+
+    sp10.mField00 = ((UnkObj4E1258_elem *)(u8 *)(""))->mField00;
+    sp10.mField04 = ((UnkObj4E1258_elem *)(u8 *)(""))->mField04;
+    sp10.mField08 = ((UnkObj4E1258_elem *)(u8 *)(""))->mField08;
+    temp_v0 = func_00277E40();
+    var_f7 = (f32) (u32) temp_v0;
+    sp0.mField00 = arg0->mField64 + arg0->mField1A8;
+    temp_f20 = (var_f7 * 2.3283064e-10f * 1.2f) + 0.5f;
+    sp0.mField04 = arg0->mField68 + arg0->mField1AC;
+    sp0.mField08 = arg0->mField6C + arg0->mField1B0;
+    temp_v0_2 = func_00277E40();
+    var_f4 = (f32) (u32) temp_v0_2;
+    sp0.mField04 += 0.1f;
+    sp0.mField00 += ((var_f4 * 2.3283064e-10f) - 0.5f) * 0.3f * arg0->mField1C0;
+    temp_v0_3 = func_00277E40();
+    var_f0 = (f32) (u32) temp_v0_3;
+    sp0.mField08 += ((var_f0 * 2.3283064e-10f) - 0.5f) * 0.3f * arg0->mField1C8;
+    func_00224288(miscTextureGetNum(0x3B5), 1, 0x7F1E1E32, 4, 1, arg0->mField34, &sp0, &sp10, temp_f20);
+}

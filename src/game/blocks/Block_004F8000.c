@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x004F8000..0x004FBFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -76,4 +77,66 @@ s32 func_004F96F0(UnkObj4F96F0 *arg0)
         }
     }
     return var_v0;
+}
+
+extern void * data_00628F9C;
+extern u8 data_00628E9E;
+void func_001AF010(void *);
+void func_003DD730(void *);
+void *func_004FFA60(s32 *, s32, const char *, s32);
+
+/* Synthesized from m2c (0x004F8BC0) */
+typedef struct UnkObj4F8BC0_data_00628F9C
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj4F8BC0_data_00628F9C;
+typedef struct UnkObj4F8BC0_var_s0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj4F8BC0_var_s0;
+typedef struct UnkObj4F8BC0_var_s1
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj4F8BC0_var_s1;
+typedef struct UnkObj4F8BC0_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj4F8BC0_elem;
+typedef struct UnkObj4F8BC0_sp0
+{
+    void *mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+    char pad08[0x58];
+} UnkObj4F8BC0_sp0;
+
+void func_004F8BC0(s32 arg0, s32 arg1)
+{
+    UnkObj4F8BC0_sp0 sp0;
+    void *var_s0;
+    void *var_s1;
+
+    var_s1 = ((void *)0);
+    var_s0 = func_004FFA60(&arg1, 0, "net/networkGame.c", 0x580);
+    if (data_00628E9E == 0x12)
+    {
+        if (data_00628F9C != ((void *)0))
+        {
+            var_s1 = ((UnkObj4F8BC0_data_00628F9C *)data_00628F9C)->mField7C;
+        }
+        if (var_s0 == ((void *)0))
+        {
+            var_s0 = players->prop;
+        }
+        func_001AF010(&sp0);
+        if ((var_s1 == ((void *)0)) || (((UnkObj4F8BC0_var_s1 *)var_s1)->mField08 != ((UnkObj4F8BC0_elem *)(u8 *)(((UnkObj4F8BC0_var_s0 *)var_s0)->mField7C))->mField08))
+        {
+            sp0.mField04 = var_s0;
+            sp0.mField00 = data_00628F9C;
+            func_003DD730(&sp0);
+        }
+    }
 }

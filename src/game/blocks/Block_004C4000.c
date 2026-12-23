@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_006C3E60.h"
 
 // Functions of 0x004C4000..0x004C7FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -130,4 +131,58 @@ void func_004C49F8(void)
     ((UnkObj4C49F8_data_006D12B4 *)data_006D12B4)->mField88 = -1;
     ((UnkObj4C49F8_data_006D12B4 *)data_006D12B4)->mField9C = 0;
     ((UnkObj4C49F8_data_006D12B4 *)data_006D12B4)->mField94 = -1;
+}
+
+extern s32 data_00643670;
+extern char data_00643678;
+extern s32 data_006C44E0;
+extern s32 data_006C44E4;
+extern f32 data_006C44F0;
+extern f32 data_006C44F4;
+extern f32 data_006C4510;
+extern f32 data_006C4514;
+
+/* Synthesized from m2c (0x004C6360) */
+typedef struct UnkObj4C6360
+{
+    s16 mField00; /* 0x00 */
+    s16 mField02; /* 0x02 */
+    u16 mField04; /* 0x04 */
+} UnkObj4C6360;
+typedef struct UnkObj4C6360_data_006C3E60
+{
+    char pad00[0x264];
+    u16 mField264; /* 0x264 */
+} UnkObj4C6360_data_006C3E60;
+typedef struct UnkObj4C6360_temp_t0
+{
+    char pad00[0x20];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+} UnkObj4C6360_temp_t0;
+
+void func_004C6360(UnkObj4C6360 *arg0)
+{
+    void *temp_t0;
+
+    temp_t0 = (data_00643670 * 0x1E8) + &data_00643678;
+    arg0->mField04 = (u16) ((UnkObj4C6360_data_006C3E60 *)data_006C3E60)->mField264;
+    arg0->mField00 = (s16) (s32) (data_006C44F0 + ((((UnkObj4C6360_temp_t0 *)temp_t0)->mField20 - (f32) data_006C44E0) * data_006C4510));
+    arg0->mField02 = (s16) (s32) (data_006C44F4 + ((((UnkObj4C6360_temp_t0 *)temp_t0)->mField24 - (f32) data_006C44E4) * data_006C4514));
+    arg0->mField00 = (s16) (s32) (data_006C44F0 + ((((UnkObj4C6360_temp_t0 *)temp_t0)->mField20 - (f32) data_006C44E0) * data_006C4510));
+}
+
+extern char data_006BB528;
+
+/* Synthesized from m2c (0x004C5F00) */
+typedef struct UnkObj4C5F00_elem
+{
+    char pad00[0x12];
+    u8 mField12; /* 0x12 */
+} UnkObj4C5F00_elem;
+
+s32 func_004C5F00(s32 arg0)
+{
+    int tmp3 = ((u8) (((UnkObj4C5F00_elem *)(u8 *)((((arg0 * 0x140) + &data_006BB528)))))->mField12 >> 1);
+    return tmp3 & 1;
 }

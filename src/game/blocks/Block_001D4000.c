@@ -353,3 +353,28 @@ void func_001D7000(s32 arg0, s32 arg1, s32 arg2)
     }
     return;
 }
+
+extern s32 data_006DB910;
+extern s32 data_006DC0D0;
+extern char data_006DC1D0;
+
+/* Synthesized from m2c (0x001D45A0) */
+s32 *func_001D45A0(s32 arg0, s32 arg1)
+{
+    s32 *var_v0;
+
+    int tmp1 = ((arg0 * 0x30) + &data_006DC1D0);
+    var_v0 = (*(s32 **)((u8 *)tmp1 + 4));
+    if ((var_v0 == ((void *)0)) && (arg0 == 0x24))
+    {
+        if (arg1 != 0)
+        {
+            var_v0 = &data_006DC0D0;
+        }
+        else
+        {
+            var_v0 = &data_006DB910;
+        }
+    }
+    return var_v0;
+}

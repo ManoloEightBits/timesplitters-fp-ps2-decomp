@@ -190,3 +190,19 @@ void func_0055F8F0(s32 **arg0)
         }
     }
 }
+
+extern char data_00842EB0;
+
+/* Synthesized from m2c (0x0055CD80) */
+s64 func_0055CD80(void)
+{
+    int tmp1 = ((data_00845CB0 * 0x170) + &data_00842EB0);
+    return (*(s64 *)((u8 *)tmp1 + 0x150));
+}
+
+/* Synthesized from m2c (0x0055CE58) */
+s64 func_0055CE58(void)
+{
+    int tmp1 = ((data_00845CB0 * 0x170) + &data_00842EB0);
+    return (*(s64 *)((u8 *)tmp1 + 0x168));
+}

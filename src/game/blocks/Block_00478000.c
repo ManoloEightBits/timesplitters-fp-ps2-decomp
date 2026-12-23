@@ -484,3 +484,25 @@ s32 func_0047A850(s32 arg0)
     }
     return var_v0;
 }
+
+void func_00111A00(void *);
+void func_00111B00(void *);
+
+/* Synthesized from m2c (0x00479CB8) */
+typedef struct UnkObj479CB8_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj479CB8_sp0;
+
+void func_00479CB8(s32 arg0)
+{
+    UnkObj479CB8_sp0 sp0;
+
+    if (data_006C3E60->mField234 != 0)
+    {
+        func_00111B00(&sp0);
+        sp0.mField00 = arg0;
+        func_00111A00(&sp0);
+    }
+}

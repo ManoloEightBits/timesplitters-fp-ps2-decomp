@@ -543,3 +543,41 @@ s32 func_001090A8(void)
     }
     return var_v0;
 }
+
+extern u8 data_00780920;
+void func_005D7D54(u8 *, s32, s32);
+s32 func_005DA340();
+
+/* Synthesized from m2c (0x0010AD48) */
+u8 *func_0010AD48(s32 arg0)
+{
+    s32 temp_v0;
+    s32 var_a7;
+    u8 *var_t0;
+    u8 temp_t1;
+
+    data_00780920 = 0;
+    if (arg0 != 0)
+    {
+        temp_v0 = func_005DA340();
+        func_005D7D54(&data_00780920, arg0, temp_v0);
+        var_a7 = 0;
+        if (temp_v0 > 0)
+        {
+            var_t0 = &data_00780920;
+            do
+            {
+                var_t0 = &(&data_00780920)[var_a7];
+                temp_t1 = *var_t0;
+                var_a7 += 1;
+                if (((u32) (temp_t1 - 0x61) < 0x1AU) || ((u32) ((temp_t1 + 0x20) & 0xFF) < 0x1FU))
+                {
+                    *var_t0 = temp_t1 - 0x20;
+                }
+                var_t0 = &(&data_00780920)[var_a7];
+            } while (var_a7 < temp_v0);
+        }
+        (&data_00780920)[var_a7] = 0;
+    }
+    return &data_00780920;
+}

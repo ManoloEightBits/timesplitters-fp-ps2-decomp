@@ -33,3 +33,46 @@ void func_00410928(UnkObj410928 *arg0, f32 fparg0, f32 fparg1)
     arg0->mField10 = (f32) ((fparg0 + temp_f3) * 0.5f);
 }
 
+void func_0018F328(s32);
+
+/* Synthesized from m2c (0x004118A0) */
+typedef struct UnkObj4118A0_var_s0
+{
+    char pad00[0x150];
+    s32 mField150; /* 0x150 */
+} UnkObj4118A0_var_s0;
+
+void func_004118A0(s32 arg0)
+{
+    s32 *var_s2;
+    s32 temp_t3;
+    s32 var_s1;
+    s32 var_s3;
+    s32 var_s4;
+    void *var_s0;
+
+    var_s2 = (s32 *)((u8 *)arg0 + 0xF8);
+    var_s4 = 0;
+    var_s3 = 0;
+    var_s4 = 0;
+    do
+    {
+        var_s0 = var_s3 + arg0;
+        var_s1 = 3;
+        do
+        {
+            temp_t3 = ((UnkObj4118A0_var_s0 *)var_s0)->mField150;
+            if (temp_t3 != 0)
+            {
+                func_0018F328(temp_t3);
+                ((UnkObj4118A0_var_s0 *)var_s0)->mField150 = 0;
+            }
+            var_s1 -= 1;
+            var_s0 += 4;
+        } while (var_s1 >= 0);
+        *var_s2 = 0;
+        var_s4 += 1;
+        var_s3 += 0x168;
+        var_s2 = (s32 *)((u8 *)var_s2 + 0x168);
+    } while (var_s4 < 8);
+}

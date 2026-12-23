@@ -1672,7 +1672,8 @@ void func_00558138(s32 arg0)
     func_00152078();
 }
 
-void func_00558278();
+struct UnkObj558278;
+void func_00558278(struct UnkObj558278 *arg0);
 
 /* Synthesized from m2c (0x00558328) */
 void func_00558328(s32 arg0)
@@ -1690,7 +1691,8 @@ void func_00558328(s32 arg0)
     func_00152078();
 }
 
-void func_00558440();
+struct UnkObj558440;
+void func_00558440(struct UnkObj558440 *arg0);
 
 /* Synthesized from m2c (0x005584F0) */
 void func_005584F0(s32 arg0)
@@ -1746,4 +1748,81 @@ void func_00558C70(UnkObj558C70 *arg0)
     func_00158378(((UnkObj558C70_temp_a1 *)temp_a1)->mField2C, temp_a1);
     func_00158560(func_00159008(data_006B3CD4, &data_006F67F0));
     data_006F6638 = 0;
+}
+
+extern s32 * data_00644FC4;
+extern s32 data_00644FC8;
+void func_00111A00(void *);
+void func_00111B00(void *);
+
+/* Synthesized from m2c (0x00558278) */
+typedef struct UnkObj558278
+{
+    char pad00[0x188];
+    s32 mField188; /* 0x188 */
+} UnkObj558278;
+typedef struct UnkObj558278_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj558278_sp0;
+
+void func_00558278(UnkObj558278 *arg0)
+{
+    UnkObj558278_sp0 sp0;
+    s32 temp_s0;
+    s32 temp_t2;
+
+    temp_t2 = arg0->mField188;
+    switch (temp_t2)
+    {
+    case 0x1EB:
+        break;
+    case 0x1ED:
+        if (data_00644FC8 != 0)
+        {
+            temp_s0 = *data_00644FC4;
+            func_00111B00(&sp0);
+            sp0.mField00 = temp_s0;
+            func_00111A00(&sp0);
+        }
+        func_00159008(data_006B3CD4, &data_006F6B30);
+        break;
+    }
+}
+
+/* Synthesized from m2c (0x00558440) */
+typedef struct UnkObj558440
+{
+    char pad00[0x188];
+    s32 mField188; /* 0x188 */
+} UnkObj558440;
+typedef struct UnkObj558440_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj558440_sp0;
+
+void func_00558440(UnkObj558440 *arg0)
+{
+    UnkObj558440_sp0 sp0;
+    s32 temp_s0;
+    s32 temp_t2;
+
+    temp_t2 = arg0->mField188;
+    switch (temp_t2)
+    {
+    case 0x1EE:
+        break;
+    case 0x1F0:
+        if (data_00644FC8 != 0)
+        {
+            temp_s0 = *data_00644FC4;
+            func_00111B00(&sp0);
+            sp0.mField00 = temp_s0;
+            func_00111A00(&sp0);
+        }
+        func_00159008(data_006B3CD4, &data_006F6B90);
+        break;
+    }
 }

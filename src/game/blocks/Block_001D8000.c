@@ -325,3 +325,87 @@ void func_001D86A8(UnkObj1D86A8 *arg0)
     arg0->mField13C = -1;
     arg0->mField140 = -1;
 }
+
+extern s32 data_0064606C;
+void func_0017CA68();
+void func_0017CAD8(void *);
+void func_0017CB40(void *);
+s32 func_0017D208(s32, void *, void *, s32, void *, void *, s32);
+s32 func_001BC848(f32 *, f32, f32);
+void func_001E6088(void *);
+
+/* Synthesized from m2c (0x001DA130) */
+typedef struct UnkObj1DA130
+{
+    char pad00[0x20];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    char pad2C[0x3C];
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    f32 mField70; /* 0x70 */
+    char pad74[0x80];
+    s32 mFieldF4; /* 0xF4 */
+    char padF8[0x34];
+    s32 mField12C; /* 0x12C */
+} UnkObj1DA130;
+typedef struct UnkObj1DA130_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj1DA130_elem;
+typedef struct UnkObj1DA130_sp0
+{
+    char pad00[0x20];
+} UnkObj1DA130_sp0;
+typedef struct UnkObj1DA130_sp20
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj1DA130_sp20;
+
+void func_001DA130(UnkObj1DA130 *arg0)
+{
+    UnkObj1DA130_sp0 sp0;
+    UnkObj1DA130_sp20 sp20;
+    s32 temp_t2;
+    s32 temp_v0;
+
+    temp_t2 = arg0->mFieldF4;
+    if ((temp_t2 == 0xD5) || (temp_t2 == 0))
+    {
+        sp20.mField00 = arg0->mField20 + (2.0f * arg0->mField68);
+        sp20.mField04 = arg0->mField24 + (2.0f * arg0->mField6C);
+        sp20.mField08 = arg0->mField28 + (2.0f * arg0->mField70);
+        temp_v0 = func_001BC848(&sp20, 1.5f, 1.5f);
+        if (temp_v0 <= 0)
+        {
+            arg0->mField12C = 0;
+        }
+        else
+        {
+            arg0->mFieldF4 = temp_v0;
+            goto block_6;
+        }
+    }
+    else
+    {
+block_6:
+        func_0017CB40(&sp0);
+        func_001E6088(arg0);
+        if (func_0017D208(((UnkObj1DA130_elem *)(u8 *)(*(s32 *)((arg0->mFieldF4 * 4) + data_0064606C)))->mField04, ((u8 *)arg0) + 0x20, ((u8 *)arg0) + 0x68, 1, ((u8 *)arg0) + 0x114, ((u8 *)arg0) + 0x120, 0) != 0)
+        {
+            arg0->mField12C = (s32) *(s32 *)((arg0->mFieldF4 * 4) + data_0064606C);
+            func_0017CA68();
+            func_0017CB40(((u8 *)arg0) + 0x130);
+            func_0017CAD8(&sp0);
+        }
+        else
+        {
+            arg0->mField12C = 0;
+        }
+    }
+}

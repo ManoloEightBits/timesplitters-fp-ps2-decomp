@@ -154,3 +154,95 @@ void func_0035C0C8(void **arg0)
         ((UnkObj35C0C8_temp_t2 *)temp_t2)->mField38 = 1;
     }
 }
+
+s32 *func_0012F7A8(void *);
+void *func_00286218(s32);
+void func_0051B8E8(s32);
+void func_0051B918();
+
+/* Synthesized from m2c (0x0035DB18) */
+typedef struct UnkObj35DB18_elem
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj35DB18_elem;
+typedef struct UnkObj35DB18_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    char pad2C[0x4];
+} UnkObj35DB18_sp0;
+
+void func_0035DB18(void)
+{
+    UnkObj35DB18_sp0 sp0;
+    s32 *temp_v0_2;
+    s32 temp_s1;
+    s32 temp_t3_2;
+    s32 var_s1;
+    s32 var_t2;
+    s32 var_t3;
+    void **var_s0;
+    void *temp_t3;
+    void *temp_v0;
+
+    var_s0 = &sp0;
+    var_s1 = 0xA;
+    sp0.mField00 = func_003960C0(0x435A3031);
+    sp0.mField04 = func_003960C0(0x435A3032);
+    sp0.mField08 = func_003960C0(0x435A3033);
+    sp0.mField0C = func_003960C0(0x435A3034);
+    sp0.mField10 = func_003960C0(0x435A3035);
+    sp0.mField14 = func_003960C0(0x435A3036);
+    sp0.mField18 = func_003960C0(0x435A3037);
+    sp0.mField1C = func_003960C0(0x435A3038);
+    sp0.mField20 = func_003960C0(0x435A3039);
+    sp0.mField24 = func_003960C0(0x435A3130);
+    sp0.mField28 = func_003960C0(0x435A3131);
+    do
+    {
+        temp_t3 = *var_s0;
+        if (temp_t3 != ((void *)0))
+        {
+            temp_t3_2 = *func_0012F7A8(temp_t3);
+            if (temp_t3_2 == 0x22A)
+            {
+                var_t3 = ((UnkObj35DB18_elem *)(u8 *)(*var_s0))->mField28 & ~1;
+                goto block_4;
+            }
+            if ((u32) (temp_t3_2 - 0x228) < 2U)
+            {
+                var_t3 = ((UnkObj35DB18_elem *)(u8 *)(*var_s0))->mField28 | 1;
+block_4:
+                ((UnkObj35DB18_elem *)(u8 *)(*var_s0))->mField28 = var_t3;
+            }
+        }
+        var_s1 -= 1;
+        var_s0 += 1;
+    } while (var_s1 >= 0);
+    temp_s1 = func_003960C0(0x4C637032);
+    temp_v0 = func_00286218(0x4A425448);
+    if (temp_v0 != ((void *)0))
+    {
+        temp_v0_2 = func_0012F7A8(temp_v0);
+        var_t2 = *temp_v0_2;
+        if (var_t2 == 0x225)
+        {
+            func_0051B8E8(temp_s1);
+            var_t2 = *temp_v0_2;
+        }
+        if (var_t2 == 0x227)
+        {
+            func_0051B918();
+        }
+    }
+}

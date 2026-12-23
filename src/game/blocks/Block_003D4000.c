@@ -166,7 +166,7 @@ void func_003D40B8(s32 arg0)
     func_003D4048((arg0 == 1) ? 2 : 1);
 }
 
-void func_003D40F0(s32);
+s32 func_003D40F0(s32 arg0);
 
 /* Synthesized from m2c (0x003D4128) */
 void func_003D4128(s32 arg0)
@@ -285,4 +285,17 @@ block_6:
         var_f0 = -1.0f;
     }
     return var_f0;
+}
+
+/* Synthesized from m2c (0x003D40F0) */
+typedef struct UnkObj3D40F0_elem
+{
+    char pad00[0x3C];
+    s32 mField3C; /* 0x3C */
+} UnkObj3D40F0_elem;
+
+s32 func_003D40F0(s32 arg0)
+{
+    int tmp1 = ((arg0 * 8) + &data_0066BBC0);
+    return ((UnkObj3D40F0_elem *)(u8 *)((*(void **)((u8 *)((*(void **)((u8 *)tmp1 + 4))) + 0x7C))))->mField3C;
 }
