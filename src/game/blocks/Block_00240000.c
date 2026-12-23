@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/vertex.h"
 
 // Functions of 0x00240000..0x00243FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -57,4 +58,53 @@ void func_00240F68(void)
     } while ((s32) var_t2 < (s32) (&data_006613F0 + 0x5F0));
     data_0080A358 = func_002315F0();
     data_0080A35C = 0;
+}
+
+typedef struct UnkObj243D20_vertex
+{
+    f32 mField00;
+    f32 mField04;
+    f32 mField08;
+    u8 pad0C[0xC];
+    u32 mField18; /* its colour */
+} UnkObj243D20_vertex;
+
+typedef struct UnkObj243D20
+{
+    u8 pad00[0x2A];
+    u16 mField2A; /* 0x2A: how many vertices */
+    u8 pad2C[0x14];
+    UnkObj243D20_vertex mField40[4]; /* 0x40 */
+} UnkObj243D20;
+
+typedef struct UnkObj243D20_arg1
+{
+    u8 pad00[0x18];
+    s32 *mField18; /* 0x18: its first word is the number of a texture */
+    u8 pad1C[0x10];
+    f32 mField2C[4][2]; /* 0x2C: texture coordinates of the four corners */
+} UnkObj243D20_arg1;
+
+s32 miscTextureGetNum(s32);
+void func_002E0B58(s32, s32, s32, s32, s32);
+void func_002E0F48(void);
+
+/* 0x00243D20: draws a square of four vertices with its texture; the last two corners go in the order of a strip. */
+void func_00243D20(UnkObj243D20 *arg0, UnkObj243D20_arg1 *arg1)
+{
+    func_002E0B58(2, 0x92, 0, arg0->mField2A, miscTextureGetNum(*arg1->mField18));
+    vertexPutBatch(arg0->mField40[0].mField00, arg0->mField40[0].mField04, arg0->mField40[0].mField08);
+    vertexTexture(arg1->mField2C[0][0], arg1->mField2C[0][1]);
+    vertexColour(arg0->mField40[0].mField18);
+    vertexPutBatch(arg0->mField40[1].mField00, arg0->mField40[1].mField04, arg0->mField40[1].mField08);
+    vertexTexture(arg1->mField2C[1][0], arg1->mField2C[1][1]);
+    vertexColour(arg0->mField40[1].mField18);
+    vertexPutBatch(arg0->mField40[3].mField00, arg0->mField40[3].mField04, arg0->mField40[3].mField08);
+    vertexTexture(arg1->mField2C[3][0], arg1->mField2C[3][1]);
+    vertexColour(arg0->mField40[3].mField18);
+    vertexPutBatch(arg0->mField40[2].mField00, arg0->mField40[2].mField04, arg0->mField40[2].mField08);
+    vertexTexture(arg1->mField2C[2][0], arg1->mField2C[2][1]);
+    vertexColour(arg0->mField40[2].mField18);
+    func_002E0F48();
+    return;
 }

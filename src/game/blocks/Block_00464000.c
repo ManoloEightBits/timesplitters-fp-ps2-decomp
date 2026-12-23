@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/vertex.h"
 
 // Functions of 0x00464000..0x00467FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -72,4 +73,51 @@ void func_00464228(UnkObj464228 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
     arg0->mField00 = (f32) (*(f32 *)(((temp_f0_2 & 0x7FF) * 4) + (u8 *)&data_00669400) * temp_f14 * (fabsf(*temp_t0 * 3.0f) + 1.0f));
     arg0->mField04 = (f32) (*(f32 *)(((temp_f0 & 0x7FF) * 4) + (u8 *)&data_00669400) * 0.9f * ((temp_f12 * temp_f12) + 1.0f));
     arg0->mField08 = (f32) (((*(f32 *)((((temp_f0_2 + 0x200) & 0x7FF) * 4) + (u8 *)&data_00669400) * 0.5f) + (*temp_t0 * 0.5f)) * (temp_f14 * 1.4f));
+}
+
+#include "game/vertex.h"
+
+typedef struct UnkObj4649C0_vertex
+{
+    f32 mField00;
+    f32 mField04;
+    f32 mField08;
+    f32 mField0C; /* texture coordinates */
+    f32 mField10;
+} UnkObj4649C0_vertex;
+
+typedef struct UnkObj4649C0
+{
+    s32 mField00; /* 0x00: columns */
+    s32 mField04; /* 0x04: rows */
+    UnkObj4649C0_vertex *mField08; /* 0x08: (columns + 1) * (rows + 1) vertices */
+} UnkObj4649C0;
+
+void func_002E0B58(s32, s32, s32, s32, s32);
+void func_002E0F48(void);
+
+/* 0x004649C0: draws a grid of vertices, one strip for each row, with the texture arg1 and the colour arg2. */
+void func_004649C0(UnkObj4649C0 *arg0, s32 arg1, u32 arg2)
+{
+    s32 i;
+    s32 j;
+    UnkObj4649C0_vertex *p;
+    UnkObj4649C0_vertex *q;
+
+    for (i = 0; i < arg0->mField04; i++)
+    {
+        func_002E0B58(2, 0x91, 0, arg0->mField00 * 2 + 2, arg1);
+        for (j = 0; j <= arg0->mField00; j++)
+        {
+            p = &arg0->mField08[i * (arg0->mField00 + 1) + j];
+            q = &arg0->mField08[(i + 1) * (arg0->mField00 + 1) + j];
+            vertexPut(p->mField00, p->mField04, p->mField08);
+            vertexColour(arg2);
+            vertexTexture(p->mField0C, p->mField10);
+            vertexPut(q->mField00, q->mField04, q->mField08);
+            vertexColour(arg2);
+            vertexTexture(q->mField0C, q->mField10);
+        }
+        func_002E0F48();
+    }
 }

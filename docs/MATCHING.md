@@ -256,6 +256,19 @@ pointer to a local, writes with `*p++` and stores it back (`include/game/vertex.
   source uses the globals in the loop and GCC moves them out: do not write the locals m2c shows (`var_t0 = data_00672E24` before and
   `data_00672E24 = var_t0` after).
 
+The whole set is in `include/game/vertex.h`. `func_00243D20` (872 bytes) and `func_004649C0`
+(480) matched on the first form of their vertices:
+
+- `if (data_00672E20 == 0x48) func_002E10E0();` before the stores, with a count of vertices: `vertexPutBatch`. Without
+  that test: `vertexPut`, which counts nothing.
+- Three stores of floats, the third 1.0, through `data_00672E2C`: `vertexTexture(u, v)`.
+- A colour loaded with `lwu` and then `dsll32`/`dsra32`: `vertexColour`, whose parameter has 64 bits (with 32 bits, 150 of
+  the 218 words of `func_00243D20` differ).
+- m2c reads the fields in the order of the schedule; write each vertex as position, then texture and colour (either order
+  gives the same code in `func_00243D20`; `func_004649C0` was matched with the colour first), and take the addresses of both
+  elements before the first vertex.
+- When trying forms with a script, put each statement on its own line: a final `return;` on the line of the call does nothing.
+
 ## Packets of the DMA chain (2026-12-22)
 
 How a packet is written through `data_0076E90C` (`docs/BINARY.md`) is open. What was tried, by `packet_forms.py` and by

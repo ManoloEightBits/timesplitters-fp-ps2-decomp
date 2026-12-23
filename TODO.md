@@ -21,7 +21,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    that do not match as m2c wrote them (`--status regs`, `--status diff`), over those that need no struct, and over
    1,121 functions the sweep had merged with the one before (a function can end in a branch back to its epilogue or in
    a tail call; `inspect_tu.parse_func_boundaries` now finds the next one when it opens a stack frame).
-   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 7,128 match,
+   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 7,130 match,
    SHA identical. Next:
    - **Done 2026-12-22, the two steps the owner chose:** everything under `NON_MATCHING` matches (11 functions, with
      `gameConvertRankToString` and `func_003889E8`; the forms are in `docs/MATCHING.md`), and the game was swept again
@@ -34,10 +34,12 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      tried: it is a DMA chain, but no one type fits and only 2 functions came out (`docs/MATCHING.md`, "Packets of the DMA chain";
      start again from `func_00123FA8`). Next by number of unmatched drafts: `data_0066B914` (72), `data_0083138C` (44). Start with
      `use_types.py --draft`.
-   - **Vertices** (`data_00672E24` to `data_00672E30`, 2026-12-22): typed in `include/game/vertex.h`, and the form of the source is
-     known (`docs/MATCHING.md`, "Vertices written through inline functions"). `func_002E1018` matches; `func_003F1838` is 7 words
-     away, under `NON_MATCHING`. Next: a tool that turns the runs of stores of the 86 drafts into calls of `vertexPut` and
-     drops the locals m2c puts around the loops; 63 of them do not touch the DMA chain. Only 2 have 400 bytes or less.
+   - **Vertices** (`data_00672E20` to `data_00672E30`, 2026-12-22): the inline functions of the source are known and are in
+     `include/game/vertex.h` (`docs/MATCHING.md`, "Vertices written through inline functions"). Match: `func_002E1018`,
+     `func_00243D20`, `func_004649C0`. 83 drafts left, most of them with the test for 0x48 vertices; they are medium and large, so write them by hand with
+     those functions. Tried and open, for reasons other than the vertices: `func_003F1838` (7 words, under `NON_MATCHING`),
+     `func_00427E68` (the packing of the colour), `func_00123430` (vectors on the stack), `func_00428540` (which value goes in
+     which saved register).
    - **Name sweep** (asked for by the owner, 2026-12-22): 43 functions named from TS2 (`docs/BINARY.md`, "Functions named
      from *TimeSplitters 2*") and 6 kernel calls. Run `ts2_match.py align` again when more names or prototypes are known; the
      game files of TS2 (`game/`, `prop/`, `gun/`) have no run of three pairs in order yet.

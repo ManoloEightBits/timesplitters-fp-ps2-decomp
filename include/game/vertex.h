@@ -52,4 +52,41 @@ static inline void vertexPutInt(s32 x, s32 y, s32 z)
     data_00672E24 = (Vertex *)p;
 }
 
+void func_002E10E0(void); /* sends the vertices written so far and goes on with the same primitive */
+
+/* For the primitives that can be longer than one batch of 0x48 vertices. */
+static inline void vertexPutBatch(f32 x, f32 y, f32 z)
+{
+    f32 *p;
+
+    if (data_00672E20 == 0x48)
+    {
+        func_002E10E0();
+    }
+    data_00672E20++;
+    p = (f32 *)data_00672E24;
+    *p++ = x;
+    *p++ = y;
+    *p++ = z;
+    *(s32 *)p++ = data_00672E30->value;
+    data_00672E30 = data_00672E30->next;
+    data_00672E24 = (Vertex *)p;
+}
+
+static inline void vertexTexture(f32 u, f32 v)
+{
+    f32 *p = data_00672E2C;
+
+    *p++ = u;
+    *p++ = v;
+    *p++ = 1.0f;
+    data_00672E2C = p;
+}
+
+/* The parameter has 64 bits: a colour of 32 is extended without its sign and then cut again. */
+static inline void vertexColour(u64 colour)
+{
+    *data_00672E28++ = colour;
+}
+
 #endif /* TSFP_GAME_VERTEX_H */
