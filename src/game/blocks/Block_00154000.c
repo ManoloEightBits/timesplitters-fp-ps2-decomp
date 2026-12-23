@@ -180,7 +180,9 @@ f32 func_00157C68(s32 arg0, s32 arg1, f32 fparg0)
     return temp_f20 * data_0064510C;
 }
 
-void func_00154270();
+struct UnkObj154270;
+struct UnkObj154270_arg1;
+void func_00154270(struct UnkObj154270 *arg0, struct UnkObj154270_arg1 *arg1);
 
 /* Synthesized from m2c (0x001543E8) */
 typedef struct UnkObj1543E8
@@ -393,4 +395,147 @@ void func_001544E8(UnkObj1544E8 *arg0, f32 fparg0)
     func_00154490(arg0, arg0->mField80 - (fparg0 * 3.0f));
     func_00154458(arg0);
     func_00152278(arg0);
+}
+
+/* Synthesized from m2c (0x00154270) */
+typedef struct UnkObj154270
+{
+    char pad00[0x1C];
+    void *mField1C; /* 0x1C */
+    char pad20[0x38];
+    f32 mField58; /* 0x58 */
+    char pad5C[0xC];
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x10];
+    s32 mField80; /* 0x80 */
+    f32 mField84; /* 0x84 */
+    char pad88[0xEC];
+    void *mField174; /* 0x174 */
+} UnkObj154270;
+typedef struct UnkObj154270_arg1
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x3C];
+    f32 mField68; /* 0x68 */
+    char pad6C[0x4];
+    f32 mField70; /* 0x70 */
+} UnkObj154270_arg1;
+typedef struct UnkObj154270_temp_t2
+{
+    char pad00[0x30];
+    f32 mField30; /* 0x30 */
+} UnkObj154270_temp_t2;
+typedef struct UnkObj154270_var_t2
+{
+    char pad00[0x8];
+    void *mField08; /* 0x08 */
+    char pad0C[0x1C];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x44];
+    f32 mField70; /* 0x70 */
+} UnkObj154270_var_t2;
+typedef struct UnkObj154270_elem
+{
+    char pad00[0x30];
+    f32 mField30; /* 0x30 */
+} UnkObj154270_elem;
+
+void func_00154270(UnkObj154270 *arg0, UnkObj154270_arg1 *arg1)
+{
+    f32 temp_f0;
+    f32 temp_f4;
+    f32 temp_f5;
+    f32 temp_f6;
+    f32 temp_f6_2;
+    f32 temp_f7;
+    f32 temp_f8;
+    f32 var_f0;
+    f32 var_f1;
+    f32 var_f2;
+    f32 var_f3;
+    f32 var_f3_2;
+    s32 temp_t3;
+    void *temp_t2;
+    void *var_t2;
+
+    var_f3 = 0.0f;
+    if ((arg0 != ((void *)0)) && (arg1 != ((void *)0)))
+    {
+        var_f2 = arg1->mField70;
+        temp_f6 = var_f2;
+        temp_f4 = arg0->mField6C - arg0->mField68;
+        temp_f7 = arg1->mField68;
+        temp_f8 = var_f2;
+        var_t2 = arg0->mField174;
+        while ((var_t2 != ((void *)0)) && (var_t2 != arg1))
+        {
+            temp_t3 = ((UnkObj154270_var_t2 *)var_t2)->mField28;
+            if (temp_t3 & 0x40)
+            {
+                if (4 & temp_t3)
+                {
+                    var_f3 += ((UnkObj154270_var_t2 *)var_t2)->mField70;
+                    goto block_7;
+                }
+                break;
+            }
+block_7:
+            var_t2 = ((UnkObj154270_var_t2 *)var_t2)->mField08;
+        }
+        if (arg1->mField28 & 0x40)
+        {
+            temp_f5 = arg0->mField58;
+            if (temp_f4 < temp_f5)
+            {
+                temp_f0 = temp_f4 / 3.0f;
+                if (temp_f0 < var_f2)
+                {
+                    var_f2 = temp_f0;
+                }
+                if (var_f2 < temp_f6)
+                {
+                    var_f2 = temp_f6;
+                }
+                temp_f6_2 = arg0->mField84;
+                var_f3_2 = (temp_f7 - var_f2) - var_f3;
+                if (var_f3_2 <= temp_f6_2)
+                {
+                    arg0->mField84 = var_f3_2;
+                    var_f0 = ((UnkObj154270_elem *)(u8 *)(arg0->mField1C))->mField30 * data_00645108;
+                    if (!(var_f3_2 < var_f0))
+                    {
+                        var_f1 = temp_f5 - temp_f4;
+                        goto block_20;
+                    }
+                    else
+                    {
+                        arg0->mField84 = 0.0f;
+                    }
+                }
+                else
+                {
+                    temp_t2 = arg0->mField1C;
+                    var_f3_2 = (temp_f7 + temp_f8 + var_f2) - temp_f4;
+                    if ((temp_f6_2 + (((UnkObj154270_temp_t2 *)temp_t2)->mField30 * data_00645108)) < var_f3_2)
+                    {
+                        arg0->mField84 = var_f3_2;
+                        var_f1 = temp_f5 - temp_f4;
+                        var_f0 = ((UnkObj154270_temp_t2 *)temp_t2)->mField30 * data_00645108;
+block_20:
+                        if ((var_f1 - var_f0) < var_f3_2)
+                        {
+                            arg0->mField84 = var_f1;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                arg0->mField84 = 0.0f;
+                arg0->mField80 = 0;
+            }
+        }
+    }
 }

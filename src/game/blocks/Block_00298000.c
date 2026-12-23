@@ -399,3 +399,46 @@ void func_0029AE08(s32 arg0, s32 arg1, UnkObj29AE08_arg2 *arg2)
     ((UnkObj29AE08_temp_a1 *)temp_a1)->mField24 = (f32) arg2->mField04;
     ((UnkObj29AE08_temp_a1 *)temp_a1)->mField28 = (f32) arg2->mField08;
 }
+
+/* Synthesized from m2c (0x0029B6F8) */
+typedef struct UnkObj29B6F8
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x10];
+    f32 mField14; /* 0x14 */
+    char pad18[0x10];
+    f32 mField28; /* 0x28 */
+    char pad2C[0x14];
+    f32 mField40; /* 0x40 */
+    f32 mField44; /* 0x44 */
+} UnkObj29B6F8;
+
+void func_0029B6F8(UnkObj29B6F8 *arg0, f32 fparg0, f32 fparg1)
+{
+    f32 temp_f0;
+    func_0029B568(arg0);
+    f32 var_f0;
+    f32 var_f1;
+    f32 var_f20;
+
+    var_f20 = fparg0;
+    if (!(var_f20 > 0.15f))
+    {
+        var_f20 = 0.15f;
+    }
+    var_f0 = var_f20 * 4.18879f * var_f20 * var_f20 * fparg1;
+    if (!(var_f0 > 0.5f))
+    {
+        var_f0 = 0.5f;
+    }
+    var_f1 = arg0->mField44 = var_f0;
+    if (!(var_f0 > 1.0f))
+    {
+        var_f1 = 1.0f;
+    }
+    arg0->mField40 = var_f1;
+    temp_f0 = var_f1 * 0.4f * var_f20 * var_f20;
+    arg0->mField00 = temp_f0;
+    arg0->mField28 = temp_f0;
+    arg0->mField00 = arg0->mField14 = temp_f0;
+}

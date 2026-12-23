@@ -581,3 +581,22 @@ void func_00539408(UnkObj539408 *arg0)
         func_00159488(arg0, 3, 1);
     }
 }
+
+/* Synthesized from m2c (0x00539300) */
+void func_00539300(void)
+{
+    s32 temp_a1;
+    s32 var_s0;
+    s8 *temp_v0;
+
+    for (var_s0 = 0; var_s0 < 4; var_s0++)
+    {
+        temp_v0 = func_0052FEA0(var_s0);
+        temp_a1 = var_s0;
+        if (*temp_v0 != 0)
+        {
+            func_0014E8F0((temp_v0 + 1), temp_a1, 0x20000, func_00538FA0, 0, 1.0f);
+        }
+    }
+    return;
+}

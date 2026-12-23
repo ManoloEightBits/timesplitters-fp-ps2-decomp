@@ -233,3 +233,32 @@ block_2:
     }
     return var_v0;
 }
+
+s32 func_0021D038(s32);
+void func_0021DC60(s32, s32);
+
+/* Synthesized from m2c (0x00238AD8) */
+typedef struct UnkObj238AD8
+{
+    char pad00[0xBC];
+    s32 mFieldBC; /* 0xBC */
+} UnkObj238AD8;
+
+void func_00238AD8(s32 **arg0)
+{
+    s32 temp_s2;
+    s32 var_s1;
+
+    var_s1 = 3;
+    temp_s2 = **arg0;
+    do
+    {
+        if (func_0021D038(((UnkObj238AD8 *)arg0)->mFieldBC) != 0)
+        {
+            func_0021DC60(((UnkObj238AD8 *)arg0)->mFieldBC, temp_s2 + 0x64);
+        }
+        var_s1 -= 1;
+        arg0 += 1;
+    } while (var_s1 >= 0);
+    return;
+}

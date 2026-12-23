@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x00500000..0x00503FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -573,4 +574,78 @@ void *func_00501DB0(s32 arg0)
 
     temp_a0 = (arg0 * 0x68) + (u8 *)&data_008364C0;
     return (((UnkObj501DB0_temp_a0 *)temp_a0)->mField08 == 0) ? ((void *)0) : temp_a0;
+}
+
+extern s32 data_00628E50;
+extern s32 data_00687670;
+extern char data_006E41B0;
+extern s32 data_006E64A4;
+void func_004FFF30(void *);
+s32 func_004F5858();
+void func_004F8858(void *);
+void func_004FEA70(void *);
+s16 func_00500130(void *);
+void func_00500338(void *, s32);
+
+/* Synthesized from m2c (0x005001F0) */
+typedef struct UnkObj5001F0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x1C];
+    s32 mField20; /* 0x20 */
+} UnkObj5001F0;
+typedef struct UnkObj5001F0_temp_t3_2
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj5001F0_temp_t3_2;
+typedef struct UnkObj5001F0_elem
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+    char pad20[0x1C];
+    s32 mField3C; /* 0x3C */
+    char pad40[0xE];
+    u8 mField4E; /* 0x4E */
+    char pad4F[0xA19];
+    s16 mFieldA68; /* 0xA68 */
+} UnkObj5001F0_elem;
+
+void func_005001F0(UnkObj5001F0 *arg0)
+{
+    s16 temp_v0;
+    s32 i;
+    void *temp_t3_2;
+    struct player_s *player;
+
+    ((UnkObj5001F0_elem *)(u8 *)(((arg0->mField00 * 0x30C) + &data_006E41B0)))->mField1C = 6;
+    if (func_004F5858() != 0)
+    {
+        if (data_006E64A4 != 0)
+        {
+            func_004F8858(arg0);
+        }
+        func_004FEA70(arg0);
+        if ((((UnkObj5001F0_elem *)(u8 *)(&data_00628E50))->mField4E == 5) || (((UnkObj5001F0_elem *)(u8 *)(&data_00628E50))->mField4E == 6))
+        {
+            func_00500338(arg0, 0);
+        }
+        if ((((UnkObj5001F0_elem *)(u8 *)(&data_00628E50))->mField4E == 9) || (((UnkObj5001F0_elem *)(u8 *)(&data_00628E50))->mField4E == 7))
+        {
+            temp_v0 = func_00500130(arg0);
+            for (i = 0; i < arg0->mField20; i++)
+            {
+                player = &players[((UnkObj5001F0_elem *)(u8 *)(((void **)((u8 *)arg0 + 0xC))[i]))->mField3C];
+                temp_t3_2 = player->prop;
+                if (temp_t3_2 != ((void *)0))
+                {
+                    ((UnkObj5001F0_elem *)(u8 *)(((UnkObj5001F0_temp_t3_2 *)temp_t3_2)->mField7C))->mFieldA68 = temp_v0;
+                }
+            }
+        }
+        if (data_00687670 == 0x64)
+        {
+            func_004FFF30(arg0);
+        }
+    }
 }

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x004D0000..0x004D3FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -1183,4 +1184,34 @@ s32 func_004D1BE8(UnkObj4D1BE8 *arg0)
         var_v0 = 1;
     }
     return var_v0;
+}
+
+void func_00248CC0(s32, s32, s32, f32);
+
+/* Synthesized from m2c (0x004D2A08) */
+typedef struct UnkObj4D2A08
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj4D2A08;
+typedef struct UnkObj4D2A08_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4D2A08_elem;
+
+s32 func_004D2A08(UnkObj4D2A08 *arg0)
+{
+    s32 temp_a0;
+    s32 var_s2;
+
+    for (var_s2 = 0; var_s2 < data_00687674; var_s2++)
+    {
+        func_004CFA58(arg0);
+        temp_a0 = ((UnkObj4D2A08_elem *)(u8 *)((((var_s2 * 0x1430)) + (s32)players)))->mField04;
+        func_00248CC0(temp_a0, 2, arg0->mField14, 0.0f);
+    }
+    arg0->mField18 = 3;
+    return 0;
 }

@@ -442,3 +442,63 @@ void func_00334358(UnkObj334358 *arg0)
     ((UnkObj334358_temp_t2 *)temp_t2)->mField98 = (f32) (1.5f - ((UnkObj334358_temp_t2 *)temp_t2)->mField98);
     ((UnkObj334358_temp_t2 *)temp_t2)->mFieldD8 = (f32) 1.9f;
 }
+
+extern s32 data_0068CD68;
+
+/* Synthesized from m2c (0x00337CA0) */
+typedef struct UnkObj337CA0_temp_s0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj337CA0_temp_s0;
+typedef struct UnkObj337CA0_temp_t2
+{
+    char pad00[0x10];
+    f32 mField10; /* 0x10 */
+    char pad14[0x4];
+    f32 mField18; /* 0x18 */
+} UnkObj337CA0_temp_t2;
+typedef struct UnkObj337CA0_temp_v0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj337CA0_temp_v0;
+typedef struct UnkObj337CA0_temp_v0_2
+{
+    char pad00[0x10];
+    f32 mField10; /* 0x10 */
+    char pad14[0x4];
+    f32 mField18; /* 0x18 */
+} UnkObj337CA0_temp_v0_2;
+typedef struct UnkObj337CA0_elem
+{
+    char pad00[0x28];
+    f32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+} UnkObj337CA0_elem;
+
+void func_00337CA0(s32 arg0)
+{
+    void *temp_s0;
+    void *temp_t2;
+    void *temp_v0;
+    void *temp_v0_2;
+
+    temp_s0 = func_003960C0(0x4C505452);
+    temp_v0 = func_003960C0(0x41525452);
+    if ((temp_s0 != ((void *)0)) && (temp_v0 != ((void *)0)))
+    {
+        temp_t2 = ((UnkObj337CA0_temp_v0 *)temp_v0)->mField7C;
+        temp_v0_2 = ((UnkObj337CA0_temp_s0 *)temp_s0)->mField7C;
+        if (arg0 == 0)
+        {
+            ((UnkObj337CA0_temp_v0_2 *)temp_v0_2)->mField10 = ((UnkObj337CA0_temp_v0_2 *)temp_v0_2)->mField18 = (f32) ((UnkObj337CA0_elem *)(u8 *)(&data_0068CD68))->mField28;
+            ((UnkObj337CA0_temp_t2 *)temp_t2)->mField10 = ((UnkObj337CA0_temp_t2 *)temp_t2)->mField18 = (f32) ((UnkObj337CA0_elem *)(u8 *)(&data_0068CD68))->mField2C;
+        }
+        else
+        {
+            ((UnkObj337CA0_elem *)(u8 *)(&data_0068CD68))->mField28 = (f32) ((UnkObj337CA0_temp_v0_2 *)temp_v0_2)->mField18;
+            ((UnkObj337CA0_elem *)(u8 *)(&data_0068CD68))->mField2C = (f32) ((UnkObj337CA0_temp_t2 *)temp_t2)->mField18;
+        }
+    }
+}

@@ -538,3 +538,29 @@ void func_00520960(UnkObj520960 *arg0, s32 arg1)
     arg0->mField78 = (s32) (temp_t2 + 1);
     func_005209A0(arg0);
 }
+
+void func_00516F20(s32, void *, s32);
+void *func_00512C38();
+
+/* Synthesized from m2c (0x00520630) */
+typedef struct UnkObj520630
+{
+    char pad00[0x8C];
+    void *mField8C; /* 0x8C */
+} UnkObj520630;
+typedef struct UnkObj520630_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    char pad14[0x4];
+    s32 mField18; /* 0x18 */
+} UnkObj520630_elem;
+
+void func_00520630(UnkObj520630 *arg0, s32 arg1, s32 arg2)
+{
+    char *tmp1 = (func_00512C38());
+    if (((UnkObj520630_elem *)(u8 *)(arg0->mField8C))->mField18 == (((UnkObj520630_elem *)(u8 *)tmp1)->mField10 - 1))
+    {
+        func_00516F20(arg1, arg0, arg2);
+    }
+}

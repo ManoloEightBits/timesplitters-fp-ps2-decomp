@@ -1441,3 +1441,70 @@ void func_0014CCC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     ((UnkObj14CCC0_temp_t2 *)temp_t2)->mField04 = arg2;
     ((UnkObj14CCC0_temp_t2 *)temp_t2)->mField08 = arg3;
 }
+
+extern f32 data_006450FC;
+extern f32 data_00645100;
+extern f32 data_00645104;
+extern f32 data_00645108;
+extern f32 data_0064510C;
+extern f32 data_00645110;
+
+/* Synthesized from m2c (0x0014D080) */
+typedef struct UnkObj14D080
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x14];
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    char pad28[0x20];
+    f32 mField48; /* 0x48 */
+    f32 mField4C; /* 0x4C */
+    f32 mField50; /* 0x50 */
+    f32 mField54; /* 0x54 */
+} UnkObj14D080;
+
+void func_0014D080(UnkObj14D080 *arg0)
+{
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 temp_f2_3;
+    f32 temp_f2_4;
+    f32 temp_f3;
+    f32 var_f3;
+
+    temp_f2 = data_006450FC + (arg0->mField18 * data_00645104);
+    temp_f3 = arg0->mField48;
+    arg0->mField20 = temp_f2;
+    arg0->mField24 = (f32) (data_00645100 + (arg0->mField1C * data_00645108));
+    if (temp_f2 < temp_f3)
+    {
+        arg0->mField20 = temp_f3;
+        arg0->mField00 = (s32) (arg0->mField00 | 2);
+        arg0->mField18 = (f32) ((temp_f3 - data_006450FC) * data_0064510C);
+    }
+    temp_f2_2 = arg0->mField50;
+    if (temp_f2_2 < arg0->mField20)
+    {
+        arg0->mField20 = temp_f2_2;
+        arg0->mField00 = (s32) (arg0->mField00 | 2);
+        arg0->mField18 = (f32) ((temp_f2_2 - data_006450FC) * data_0064510C);
+    }
+    temp_f2_3 = arg0->mField4C;
+    var_f3 = arg0->mField24;
+    if (var_f3 < temp_f2_3)
+    {
+        arg0->mField00 = (s32) (arg0->mField00 | 2);
+        arg0->mField24 = temp_f2_3;
+        var_f3 = temp_f2_3;
+        arg0->mField1C = (f32) ((temp_f2_3 - data_00645100) * data_00645110);
+    }
+    temp_f2_4 = arg0->mField54;
+    if (temp_f2_4 < var_f3)
+    {
+        arg0->mField00 = (s32) (arg0->mField00 | 2);
+        arg0->mField24 = temp_f2_4;
+        arg0->mField1C = (f32) ((temp_f2_4 - data_00645100) * data_00645110);
+    }
+}

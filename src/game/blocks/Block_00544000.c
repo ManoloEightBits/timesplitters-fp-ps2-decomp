@@ -1352,3 +1352,42 @@ void func_00545020(void)
     sp0.mField60 = 0;
     func_0013E830(&sp0);
 }
+
+extern s32 data_006F00DC;
+
+/* Synthesized from m2c (0x00544F18) */
+typedef struct UnkObj544F18_sp0
+{
+    s8 mField00; /* 0x00 */
+    s8 mField01; /* 0x01 */
+    char pad02[0x4A];
+    s8 mField4C; /* 0x4C */
+    s8 mField4D; /* 0x4D */
+    s8 mField4E; /* 0x4E */
+    s8 mField4F; /* 0x4F */
+    s32 mField50; /* 0x50 */
+    char pad54[0x4];
+    s32 mField58; /* 0x58 */
+    s32 mField5C; /* 0x5C */
+    s32 mField60; /* 0x60 */
+    char pad64[0x3C];
+} UnkObj544F18_sp0;
+
+void func_00544F18(void)
+{
+    UnkObj544F18_sp0 sp0;
+
+    func_005D7F08(&sp0, 0, 0x98);
+    sp0.mField50 = 0;
+    sp0.mField58 = 0;
+    data_006B4D80 = 0x13;
+    sp0.mField4C = 0x6B;
+    sp0.mField4F = 1;
+    sp0.mField4D = 9;
+    sp0.mField4E = 3;
+    sp0.mField00 = 1;
+    sp0.mField4F = sp0.mField01 = 1;
+    data_006F00DC = sp0.mField58 = 0;
+    sp0.mField60 = sp0.mField5C = 0;
+    func_0013E830(&sp0);
+}

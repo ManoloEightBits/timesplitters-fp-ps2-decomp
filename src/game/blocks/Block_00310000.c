@@ -104,3 +104,84 @@ f32 func_00310220(UnkObj310220 *arg0, UnkObj310220_arg1 *arg1)
     }
     return var_f0;
 }
+
+/* Synthesized from m2c (0x00312FC8) */
+typedef struct UnkObj312FC8_elem
+{
+    s32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+} UnkObj312FC8_elem;
+
+void func_00312FC8(void)
+{
+    ((UnkObj312FC8_elem *)(u8 *)(&data_0068A0A0))->mField04 = 48.0f;
+    ((UnkObj312FC8_elem *)(u8 *)(&data_0068A0A0))->mField08 = 6.0f;
+    ((UnkObj312FC8_elem *)(u8 *)(&data_0068A0A0))->mField0C = 9.2f;
+    ((UnkObj312FC8_elem *)(u8 *)(&data_0068A0A0))->mField10 = 0.1f;
+    ((UnkObj312FC8_elem *)(u8 *)(&data_0068A0A0))->mField14 = 2.7925267f;
+    ((UnkObj312FC8_elem *)(u8 *)(&data_0068A0A0))->mField00 = 0;
+    ((UnkObj312FC8_elem *)(u8 *)(&data_0068A0A0))->mField18 = 3.8397243f;
+}
+
+s32 func_00277E40();
+s32 func_00522930(s32);
+
+/* Synthesized from m2c (0x00313E48) */
+typedef struct UnkObj313E48_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj313E48_arg1;
+typedef struct UnkObj313E48_arg2
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+} UnkObj313E48_arg2;
+
+void func_00313E48(s32 arg0, UnkObj313E48_arg1 *arg1, UnkObj313E48_arg2 *arg2)
+{
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f21;
+    f32 var_f1;
+    f32 var_f1_2;
+    f32 var_f1_3;
+    f32 var_f1_4;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 temp_v0_4;
+
+    temp_v0 = func_00277E40();
+    var_f1 = (f32) (u32) temp_v0;
+    temp_f20 = (var_f1 * 2.3283064e-10f) - 0.5f;
+    temp_v0_2 = func_00277E40();
+    var_f1_2 = (f32) (u32) temp_v0_2;
+    arg1->mField00 = (f32) (temp_f20 * ((var_f1_2 * 2.3283064e-10f) - 0.5f) * 8.0f);
+    temp_v0_3 = func_00277E40();
+    var_f1_3 = (f32) (u32) temp_v0_3;
+    temp_f20_2 = (var_f1_3 * 2.3283064e-10f) - 0.5f;
+    temp_v0_4 = func_00277E40();
+    var_f1_4 = (f32) (u32) temp_v0_4;
+    temp_f21 = 6.0f;
+    arg1->mField08 = (f32) ((temp_f20_2 * ((var_f1_4 * 2.3283064e-10f) - 0.5f) * 8.0f) + temp_f21);
+    if (!(func_00522930(arg0) != 0))
+    {
+        temp_f1 = arg1->mField00;
+        temp_f0 = arg1->mField08 - temp_f21;
+        arg1->mField04 = (f32) (arg2->mField04 - (((temp_f1 * temp_f1) + (temp_f0 * temp_f0)) * 0.25f));
+    }
+    else
+    {
+        arg1->mField04 = (f32) arg2->mField04;
+    }
+    return;
+}

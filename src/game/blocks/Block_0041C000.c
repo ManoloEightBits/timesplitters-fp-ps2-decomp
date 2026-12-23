@@ -93,3 +93,77 @@ block_6:
     }
     return var_v0;
 }
+
+extern void * data_00653B00;
+extern s32 data_00687674;
+
+/* Synthesized from m2c (0x0041E4C0) */
+typedef struct UnkObj41E4C0
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj41E4C0;
+typedef struct UnkObj41E4C0_temp_t3
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj41E4C0_temp_t3;
+typedef struct UnkObj41E4C0_var_t2
+{
+    void *mField00; /* 0x00 */
+    char pad04[0xA84];
+    f32 mFieldA88; /* 0xA88 */
+    char padA8C[0x1EC];
+    s32 mFieldC78; /* 0xC78 */
+} UnkObj41E4C0_var_t2;
+
+void *func_0041E4C0(UnkObj41E4C0 *arg0)
+{
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 var_f7;
+    s32 var_t1;
+    void *temp_t3;
+    void *var_t2;
+    void *var_v0;
+
+    var_f7 = 3.4028235e+38f;
+    var_t1 = data_00687674;
+    var_v0 = ((void *)0);
+    if (var_t1 > 0)
+    {
+        var_t2 = data_00653B00;
+        do
+        {
+            if (!(!(4.0f < ((UnkObj41E4C0_var_t2 *)var_t2)->mFieldA88)))
+            {
+                if (!(((UnkObj41E4C0_var_t2 *)var_t2)->mFieldC78 & 4))
+                {
+                    temp_t3 = ((UnkObj41E4C0_var_t2 *)var_t2)->mField00;
+                    temp_f0 = arg0->mField64 - ((UnkObj41E4C0_temp_t3 *)temp_t3)->mField64;
+                    temp_f1 = arg0->mField68 - ((UnkObj41E4C0_temp_t3 *)temp_t3)->mField68;
+                    temp_f2 = arg0->mField6C - ((UnkObj41E4C0_temp_t3 *)temp_t3)->mField6C;
+                    temp_f0_2 = (temp_f0 * temp_f0) + (temp_f1 * temp_f1) + (temp_f2 * temp_f2);
+                    if (temp_f0_2 < var_f7)
+                    {
+                        var_f7 = temp_f0_2;
+                        var_v0 = temp_t3;
+                    }
+                }
+                var_t1 -= 1;
+            }
+            else
+            {
+                var_t1 -= 1;
+            }
+            var_t2 += 0xEB0;
+        } while (var_t1 != 0);
+    }
+    return var_v0;
+}

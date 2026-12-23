@@ -343,3 +343,29 @@ void func_0033C858(UnkObj33C858 *arg0)
         arg0->mField18 = (s32) (arg0->mField18 | 0x40);
     }
 }
+
+extern s32 data_00690D80;
+extern s32 data_00690DA8;
+extern s32 data_00690DC0;
+extern s32 data_00690E08;
+void func_001148F8(s32, void *, void *, f32);
+s32 func_00375A08(s32);
+
+/* Synthesized from m2c (0x0033F608) */
+void func_0033F608(void)
+{
+    s32 *var_a2;
+
+    func_001148F8(0x4F, data_00690CE8, &data_00690D80, 0.0f);
+    func_001148F8(0x4C, data_00690CE8 + 8, &data_00690DA8, 0.0f);
+    if (!(func_00375A08(3) != 0))
+    {
+        var_a2 = &data_00690DC0;
+    }
+    else
+    {
+        var_a2 = NULL;
+    }
+    func_001148F8(0x4D, data_00690CE8 + 0x10, var_a2, 0.0f);
+    func_001148F8(0x4E, data_00690CE8 + 0x18, &data_00690E08, 0.0f);
+}

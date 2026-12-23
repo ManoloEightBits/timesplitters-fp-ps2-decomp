@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_006B0A20.h"
 
 /* Synthesized from m2c (0x003F6360) */
 typedef struct UnkObj3F6360
@@ -207,4 +208,21 @@ void func_003F6450(UnkObj3F6450 *arg0, f32 fparg0)
     temp_f12 = fparg0 * (f32) data_0066EBA8;
     arg0->mField1A4 = (s32) temp_f12;
     func_0018C060(arg0, 3, func_003F6388, temp_f12);
+}
+
+/* Synthesized from m2c (0x003F6298) */
+void func_003F6298(void)
+{
+    s32 temp_a0;
+    s32 temp_s2;
+    s32 var_s0;
+
+    temp_s2 = data_006B0A20->mField247C == 0;
+    for (var_s0 = 0; var_s0 < 3; var_s0++)
+    {
+        temp_a0 = var_s0 << 5;
+        func_003F6160((u8 *)data_006B0A20 + temp_a0 + 0x23DC, (u8 *)data_006B0A20 + 0x1D14, ((u8 *)data_006B0A20 + ((var_s0 * 0x5C)) + 0x229C), temp_s2);
+    }
+    func_003F6160((u8 *)data_006B0A20 + 0x243C, (u8 *)data_006B0A20 + 0x1D14, (u8 *)data_006B0A20 + 0x1D3C, temp_s2);
+    func_003F6160((u8 *)data_006B0A20 + 0x245C, (u8 *)data_006B0A20 + 0x1D14, (u8 *)data_006B0A20 + 0x1D48, temp_s2);
 }

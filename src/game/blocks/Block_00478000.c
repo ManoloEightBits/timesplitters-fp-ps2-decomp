@@ -506,3 +506,37 @@ void func_00479CB8(s32 arg0)
         func_00111A00(&sp0);
     }
 }
+
+extern s32 data_006C4280;
+extern s32 data_006C44E0;
+extern s32 data_006C44E4;
+extern s32 data_006C44E8;
+extern s32 data_006C44EC;
+extern f32 data_006C44F0;
+extern f32 data_006C44F4;
+extern f32 data_006C4500;
+
+/* Synthesized from m2c (0x00479E50) */
+typedef struct UnkObj479E50_elem
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+} UnkObj479E50_elem;
+
+void func_00479E50(void)
+{
+    ((UnkObj479E50_elem *)(u8 *)(&data_006C4280))->mField00 = (f32) data_006C44E0;
+    ((UnkObj479E50_elem *)(u8 *)(&data_006C4280))->mField04 = (f32) data_006C44E4;
+    ((UnkObj479E50_elem *)(u8 *)(&data_006C4280))->mField08 = (f32) data_006C44E8;
+    ((UnkObj479E50_elem *)(u8 *)(&data_006C4280))->mField0C = (f32) data_006C44EC;
+    ((UnkObj479E50_elem *)(u8 *)(&data_006C4280))->mField10 = (f32) data_006C44F0;
+    ((UnkObj479E50_elem *)(u8 *)(&data_006C4280))->mField14 = (f32) data_006C44F4;
+    ((UnkObj479E50_elem *)(u8 *)(&data_006C4280))->mField18 = (f32) data_006C4500;
+    ((UnkObj479E50_elem *)(u8 *)(&data_006C4280))->mField1C = (s32) data_006C3E60->mField264;
+}

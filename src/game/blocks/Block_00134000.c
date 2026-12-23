@@ -705,3 +705,50 @@ s32 func_00136A40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     }
     return func_00136970(arg0, arg1, arg2, arg3, arg4);
 }
+
+extern s32 data_007A0640;
+void func_005D7F08(s32 *, s32, s32);
+
+/* Synthesized from m2c (0x001363F0) */
+void func_001363F0(void)
+{
+    s32 temp_t3;
+    s32 var_s1;
+
+    for (var_s1 = 0; var_s1 < data_007A063C; var_s1++)
+    {
+        temp_t3 = *((s32 *)((u8 *)&data_007A0648 + (var_s1 * 0x1C)));
+        if (temp_t3 >= 0)
+        {
+            func_002C79A0(temp_t3);
+        }
+    }
+    data_00627C0C = 0;
+    data_00627C10 = -1;
+    data_00627C14 = -1;
+    data_007A0640 = 0;
+    data_007A063C = 0;
+    func_005D7F08(&data_007A0648, 0, 0x348);
+    func_001363D0();
+}
+
+/* Synthesized from m2c (0x001367C8) */
+void func_001367C8(void)
+{
+    s32 temp_t3;
+    s32 var_s1;
+
+    for (var_s1 = 0; var_s1 < data_007A063C; var_s1++)
+    {
+        temp_t3 = *((s32 *)((var_s1 * 0x1C) + (u8 *)&data_007A0648));
+        if (temp_t3 >= 0)
+        {
+            func_002C79A0(temp_t3);
+        }
+    }
+    data_007A0640 = 0;
+    data_007A063C = 0;
+    func_005D7F08(&data_007A0648, 0, 0x348);
+    func_00135380("pak/demos.pak", 0, 1);
+    return;
+}

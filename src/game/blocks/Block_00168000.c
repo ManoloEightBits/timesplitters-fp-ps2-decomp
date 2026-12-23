@@ -223,3 +223,74 @@ void func_0016B8F0(s32 arg0)
     func_005E2D00(0);
     return;
 }
+
+extern s32 data_00646000;
+extern s32 data_00646004;
+void func_00176DE0(s32 *, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x001686B8) */
+typedef struct UnkObj1686B8
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x10];
+    s32 mField14; /* 0x14 */
+    char pad18[0x18];
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+} UnkObj1686B8;
+typedef struct UnkObj1686B8_temp_s1
+{
+    char pad00[0x48];
+    s16 mField48; /* 0x48 */
+    char pad4A[0x2E];
+    void *mField78; /* 0x78 */
+} UnkObj1686B8_temp_s1;
+typedef struct UnkObj1686B8_temp_t1_2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj1686B8_temp_t1_2;
+
+void func_001686B8(UnkObj1686B8 *arg0)
+{
+    u32 var_t0;
+    s16 temp_t2_2;
+    s32 *temp_t2;
+    s32 temp_t3;
+    s32 var_s3;
+    void **temp_t1;
+    void **var_a7;
+    void *temp_s1;
+    void *temp_t1_2;
+
+    var_s3 = 0;
+    if (var_s3 < arg0->mField14)
+    {
+        do {
+            int tmp2 = ((var_s3 * 0xB4));
+            temp_t2 = (*(s32 **)((u8 *)((arg0->mField00 + tmp2)) + 0xB4));
+            temp_s1 = (u8 *)temp_t2 - (*temp_t2 * 0xB0);
+            func_00176DE0(temp_t2, data_00646000, arg0->mField30, data_00646004, arg0->mField34);
+            temp_t1 = ((UnkObj1686B8_temp_s1 *)temp_s1)->mField78;
+            if (temp_t1 != ((void *)0))
+            {
+                temp_t2_2 = (((UnkObj1686B8_temp_s1 *)temp_s1))->mField48;
+                if (temp_t2_2 > 0)
+                {
+                    var_a7 = temp_t1;
+                    var_t0 = temp_t2_2;
+                    do
+                    {
+                        temp_t1_2 = *var_a7;
+                        var_a7 = var_a7 + 1;
+                        var_t0 -= 1;
+                        temp_t3 = ((UnkObj1686B8_temp_t1_2 *)temp_t1_2)->mField04;
+                        ((UnkObj1686B8_temp_t1_2 *)temp_t1_2)->mField04 = (s32) (temp_t3 + arg0->mField30);
+                    } while (var_t0 != 0);
+                }
+            }
+            var_s3++;
+        } while (var_s3 < arg0->mField14);
+    }
+    return;
+}

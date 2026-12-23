@@ -109,7 +109,7 @@ void func_003591A0(void)
 extern u8 data_00628E9D;
 s32 func_001BF4C8(s32);
 void func_001CCB98(void *, s32, void *, s32, s32, s32);
-void func_00359E50();
+void func_00359E50(void);
 
 /* Synthesized from m2c (0x0035A088) */
 typedef struct UnkObj35A088_arg1
@@ -391,4 +391,60 @@ void func_00358F68(UnkObj358F68 *arg0)
             func_002E8248(temp_t2_3, 9, 0x3E8);
         }
     }
+}
+
+s32 func_00108E20(s32, s32, s32 *, void *);
+
+/* Synthesized from m2c (0x00359E50) */
+typedef struct UnkObj359E50_temp_s0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj359E50_temp_s0;
+
+void func_00359E50(void)
+{
+    f32 var_f1;
+    f32 var_f1_2;
+    f32 var_f1_3;
+    f32 var_f1_4;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    s32 var_s3;
+    u32 temp_hi;
+    u32 temp_hi_2;
+    void *temp_s0;
+
+    temp_v0 = func_00108E20(0x1770, 1, &data_00694210, func_00359DC0);
+    data_00694210 = temp_v0;
+    if (temp_v0 != 0)
+    {
+        data_00828724 = 1;
+    }
+    else
+    {
+        data_00828724 = 0;
+    }
+    for (var_s3 = 0; var_s3 < data_00828724; var_s3++)
+    {
+        temp_s0 = data_00694210 + ((var_s3 * 0x14));
+        temp_hi = func_00277E40() % 20U;
+        var_f1 = (f32) (u32) temp_hi;
+        ((UnkObj359E50_temp_s0 *)temp_s0)->mField00 = (f32) (var_f1 - 1e+01f);
+        temp_hi_2 = func_00277E40() % 20U;
+        var_f1_2 = (f32) (u32) temp_hi_2;
+        ((UnkObj359E50_temp_s0 *)temp_s0)->mField04 = (f32) (var_f1_2 - 1e+01f);
+        temp_v0_2 = func_00277E40();
+        var_f1_3 = (f32) (u32) temp_v0_2;
+        ((UnkObj359E50_temp_s0 *)temp_s0)->mField08 = (f32) (var_f1_3 * 2.3283064e-10f);
+        temp_v0_3 = func_00277E40();
+        var_f1_4 = (f32) (u32) temp_v0_3;
+        ((UnkObj359E50_temp_s0 *)temp_s0)->mField10 = 1;
+        ((UnkObj359E50_temp_s0 *)temp_s0)->mField0C = (f32) (((var_f1_4 * 2.3283064e-10f * 0.5f) + 0.75f) * 4.0f);
+    }
+    return;
 }

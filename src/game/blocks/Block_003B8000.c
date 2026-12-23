@@ -233,3 +233,39 @@ void func_003BA960(s32 arg0)
         } while (var_s1 < temp_t3);
     }
 }
+
+/* Synthesized from m2c (0x003B9D98) */
+typedef struct UnkObj3B9D98
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    char pad68[0x4];
+    f32 mField6C; /* 0x6C */
+} UnkObj3B9D98;
+typedef struct UnkObj3B9D98_arg1
+{
+    char pad00[0xC];
+    f32 mField0C; /* 0x0C */
+    char pad10[0x4];
+    f32 mField14; /* 0x14 */
+} UnkObj3B9D98_arg1;
+
+void func_003B9D98(UnkObj3B9D98 *arg0, UnkObj3B9D98_arg1 *arg1, f32 fparg0)
+{
+    f32 temp_f1;
+    f32 temp_f12;
+    f32 temp_f3;
+    f32 temp_f2;
+    f32 temp_f6;
+
+    temp_f6 = arg0->mField64;
+    temp_f12 = temp_f6 - arg1->mField0C;
+    temp_f3 = arg0->mField6C;
+    temp_f2 = temp_f3 - arg1->mField14;
+    temp_f1 = fabsf(temp_f2);
+    if (!(fabsf(temp_f12) <= 0.01f) || !(temp_f1 <= 0.01f))
+    {
+        arg0->mField64 = (f32) (temp_f6 - (fparg0 * temp_f12));
+        arg0->mField6C = (f32) (temp_f3 - (fparg0 * temp_f2));
+    }
+}

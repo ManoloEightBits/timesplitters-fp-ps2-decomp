@@ -836,3 +836,31 @@ void func_004A5D28(s32 arg0, s32 arg1)
         func_00159488(arg1, 3, arg0);
     }
 }
+
+extern s32 data_006C5978;
+extern s32 data_006C5988;
+void func_00480338(void *);
+
+/* Synthesized from m2c (0x004A5C70) */
+typedef struct UnkObj4A5C70
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4A5C70;
+
+void func_004A5C70(UnkObj4A5C70 *arg0)
+{
+    s32 temp_t2;
+
+    temp_t2 = arg0->mField04;
+    if ((temp_t2 == &data_006C59C8) || (temp_t2 == &data_006C59A8) || (temp_t2 == &data_006C59B8) || (temp_t2 == &data_006C5988))
+    {
+        func_00159190(arg0);
+        return;
+    }
+    if (temp_t2 == &data_006C5978)
+    {
+        func_004A5C30(arg0);
+        func_00480338(arg0);
+    }
+}

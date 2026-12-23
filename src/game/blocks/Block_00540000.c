@@ -855,3 +855,70 @@ void func_00542FF8(void)
     func_0014F3F8();
     func_0014E8F0(&data_0083C3A0, 0, 0x20C04, 0, 0, 0);
 }
+
+extern s32 data_0066EBA0;
+extern s32 data_006F6630;
+extern s32 data_006F6634;
+extern s32 data_0060CDA8;
+extern s32 data_0060CDAC;
+void func_00143010();
+s32 func_00274328(s32, s32);
+s32 func_0056F5E8(void *, void *);
+
+/* Synthesized from m2c (0x00543350) */
+typedef struct UnkObj543350_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    char pad10[0x118];
+    u8 mField128; /* 0x128 */
+    u8 mField129; /* 0x129 */
+    char pad12A[0x1];
+    u8 mField12B; /* 0x12B */
+} UnkObj543350_elem;
+typedef struct UnkObj543350_sp0
+{
+    char pad00[0x4];
+} UnkObj543350_sp0;
+
+void func_00543350(s32 arg0)
+{
+    s32 sp0;
+    s32 sp4;
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 temp_s0_3;
+    s32 temp_s1;
+    s32 temp_s3;
+    s32 temp_v0;
+
+    temp_v0 = func_0056F5E8(&sp0, &sp4);
+    if (temp_v0 == 2)
+    {
+        temp_s0 = ((UnkObj543350_elem *)(u8 *)(func_00142F40()))->mField0C;
+        temp_s1 = func_00274328(func_00142F40() + 0xC, temp_s0 + 0x124);
+        temp_s3 = func_00274328(func_00142F40() + 0xC, 0x124);
+        temp_s0_2 = func_00142F40() + 0x130;
+        temp_s0_3 = func_00274328(temp_s0_2, ((UnkObj543350_elem *)(u8 *)(func_00142F40()))->mField0C);
+        if ((temp_s1 == *(s32 *)func_00142F40()) && (temp_s3 == ((UnkObj543350_elem *)(u8 *)(func_00142F40()))->mField04) && (temp_s0_3 == ((UnkObj543350_elem *)(u8 *)(func_00142F40()))->mField08) && (((UnkObj543350_elem *)(u8 *)(func_00142F40()))->mField12B == (data_0066EBA0 + 7)))
+        {
+            data_006F6630 = data_0060CDA8;
+            data_006F6634 = data_0060CDAC;
+            data_0060CDA8 = (s32) ((UnkObj543350_elem *)(u8 *)(func_00142F40()))->mField128;
+            data_0060CDAC = (s32) ((UnkObj543350_elem *)(u8 *)(func_00142F40()))->mField129;
+            func_00143010();
+        }
+        else
+        {
+            goto block_7;
+        }
+    }
+    else if (temp_v0 == -1)
+    {
+block_7:
+        func_0055BE48(arg0, 0xD1);
+    }
+    return;
+}

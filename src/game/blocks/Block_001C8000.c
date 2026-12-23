@@ -194,3 +194,30 @@ f32 func_001C86D8(s32 *arg0, s32 arg1)
     }
     return 0.0f;
 }
+
+f32 func_001CAEE0(s32, s32);
+
+/* Synthesized from m2c (0x001CB018) */
+f32 func_001CB018(s32 arg0)
+{
+    f32 temp_f0;
+    f32 var_f20;
+    s32 var_a1;
+    s32 var_s0;
+
+    var_s0 = 0;
+    var_f20 = 1.0f;
+    var_a1 = 0;
+    do
+    {
+        var_a1 = var_s0;
+        temp_f0 = func_001CAEE0(arg0, var_a1);
+        var_s0 += 1;
+        if (temp_f0 < var_f20)
+        {
+            var_f20 = temp_f0;
+        }
+        var_a1 = var_s0;
+    } while (var_s0 < 3);
+    return var_f20;
+}

@@ -21,7 +21,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    that do not match as m2c wrote them (`--status regs`, `--status diff`), over those that need no struct, and over
    1,121 functions the sweep had merged with the one before (a function can end in a branch back to its epilogue or in
    a tail call; `inspect_tu.parse_func_boundaries` now finds the next one when it opens a stack frame).
-   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 7,676 match,
+   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 7,802 match,
    SHA identical. Next:
    - **Done 2026-12-22, the two steps the owner chose:** everything under `NON_MATCHING` matches (11 functions, with
      `gameConvertRankToString` and `func_003889E8`; the forms are in `docs/MATCHING.md`), and the game was swept again
@@ -29,6 +29,10 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      The converter then took most of the new ones; it had been skipping, without a word, drafts that needed a `return;`
      and no struct, functions already in `config/symbols.txt` because something calls them, and callees declared with
      another return type in the block.
+   - **Medium functions, 250 to 1,000 bytes** (approved 2026-12-23): 2,645 open, 1.3 MB. In a sample of 873 drafts half differ
+     from the game in 29 instructions or more and 52 in 4 or fewer. `goto` weighs (33% of the instructions differ with it, 23%
+     without) but is not the main cause, and no single cause stands out. Solving the closest by hand shows which rules are missing:
+     the first seven gave `index_loops.py`. Reordering statements (approved the same day) gave 3 matches in 508 and is closed.
    - **Typing the shared globals** (the owner's choice, 2026-12-22): done `currentview`, `currentwindow`, `data_006C3E60` and
      `data_006B0A20` (`docs/BINARY.md`, "Shared globals with a known type"). `data_0076E90C` (125) was
      tried: it is a DMA chain, but no one type fits and only 2 functions came out (`docs/MATCHING.md`, "Packets of the DMA chain";

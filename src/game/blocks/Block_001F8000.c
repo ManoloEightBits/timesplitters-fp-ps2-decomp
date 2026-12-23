@@ -226,3 +226,28 @@ void func_001FBD58(s32 arg0)
     func_002D0960(temp_s2);
     return;
 }
+
+/* Synthesized from m2c (0x001FBE40) */
+void func_001FBE40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    s32 temp_a0;
+    s32 temp_a1;
+    s32 temp_a2_2;
+    s32 temp_a3_2;
+    s32 temp_s0;
+    s32 temp_s1;
+    s32 temp_s2;
+
+    temp_s0 = (arg1 & 0xFF) | (arg4 << 0x18) | (((arg3 & 0xFF) << 0x10) | ((arg2 & 0xFF) << 8));
+    dlSelectTextureKick(-6);
+    temp_s2 = func_002CFD50(0);
+    temp_s1 = func_002D0960(arg0);
+    temp_a0 = currentwindow->left;
+    temp_a1 = currentwindow->top;
+    temp_a2_2 = currentwindow->right;
+    temp_a3_2 = currentwindow->bottom;
+    func_002DC8C8(temp_a0 * 0x10, temp_a1 * 0x10, temp_a2_2 * 0x10, temp_a3_2 * 0x10, temp_s0, temp_s0, temp_s0, temp_s0, (f32) temp_a0, (f32) temp_a1, (f32) temp_a2_2, (f32) temp_a3_2, 1.0f);
+    func_002CFD50(temp_s2);
+    func_002D0960(temp_s1);
+    return;
+}

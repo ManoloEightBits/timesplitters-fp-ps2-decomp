@@ -863,3 +863,39 @@ block_4:
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x0038A228) */
+typedef struct UnkObj38A228_var_a0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj38A228_var_a0;
+
+s32 func_0038A228(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3)
+{
+    s32 var_v0;
+    void *var_a0;
+    void *var_t1;
+
+    var_t1 = (u8 *)arg0 + 4;
+    if (arg2 == 1)
+    {
+        var_a0 = *arg0 + 0x40;
+    }
+    else
+    {
+        var_t1 = (u8 *)arg0 + 0x10;
+        var_a0 = *arg0 + 0x64;
+    }
+    var_v0 = 0;
+    if ((((UnkObj38A228_var_a0 *)var_a0)->mField00 == 5) && (((UnkObj38A228_var_a0 *)var_a0)->mField04 == *arg1))
+    {
+        if (arg3 != 0)
+        {
+            func_003889C0(var_t1);
+            var_v0 = 1;
+        }
+        var_v0 = 1;
+    }
+    return var_v0;
+}

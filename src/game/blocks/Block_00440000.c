@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_00643674.h"
 
 // Functions of 0x00440000..0x00443FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -376,4 +377,136 @@ s32 func_004406B0(s32 arg0)
         var_s1 = temp_s2;
     } while (temp_s2 < 0xA);
     return var_s4;
+}
+
+extern s16 data_00687448;
+extern s32 data_00687670;
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
+void func_0014F0B8(s32);
+void func_0014F180();
+void func_00151568(s32, s32, s32, f32);
+void func_00151740(s32);
+void func_00151C98(s32, s32, s32, s32, f32);
+void func_00151F68();
+void func_00158030(s32);
+void func_00159588(s32, s32, s32, s32);
+s32 func_00306E18(u32);
+void func_00442418(void *);
+s32 func_00159B80(s32, f32);
+
+/* Synthesized from m2c (0x00442638) */
+typedef struct UnkObj442638
+{
+    char pad00[0x214];
+    s32 mField214; /* 0x214 */
+} UnkObj442638;
+
+void func_00442638(UnkObj442638 *arg0)
+{
+    s16 *var_s1;
+    u32 var_s0;
+
+    func_00151C98(0x48002000, func_00104B28(0x19B0), 0, 0, 7e+01f);
+    arg0->mField214 = 9;
+    func_00151F68();
+    func_00151568(1, 1, 1, 2.0f);
+    func_00151740(0x22000);
+    if ((func_00306E18(0U) != 0) || (func_00306E18(1U) != 0))
+    {
+        func_0014E8F0(func_00104B28(0x19B6), 0U, 0, 0, 0, 0.0f);
+        func_00159B80(0, 0.0f);
+        func_0014F0B8(func_00104B28(0x19B8));
+        if (func_00306E18(1U) != 0)
+        {
+            func_0014F0B8(func_00104B28(0x19B7));
+        }
+        if (func_00306E18(0U) == 0)
+        {
+        }
+        else
+        {
+            func_0014F0B8(func_00104B28(0x19B9));
+            goto block_8;
+        }
+    }
+    else
+    {
+block_8:
+    }
+    var_s1 = &data_00687448;
+    var_s0 = 0;
+    do
+    {
+        if ((func_00306E18(var_s0) != 0) && (var_s0 >= 2U) && (var_s0 != 0xC))
+        {
+            func_0014E8F0(func_00104B28(*var_s1), var_s0, 0, 0, 0, 0.0f);
+            func_00159B80(0, 0.0f);
+            func_0014F180();
+        }
+        var_s0 += 1;
+        var_s1 += 14;
+    } while ((s32) var_s0 < 0xE);
+    func_00158030(data_00643674);
+    func_00159588(1, func_00104B28(0x19C8), 0, 0);
+    if (data_00687670 >= 0x65)
+    {
+        func_00159588(2, func_00104B28(0x3D3), 0, 0);
+    }
+    func_00442418(arg0);
+    return;
+}
+
+void func_00442C08();
+extern s32 data_006B3CD0;
+s32 func_00142338(s32);
+s32 func_0014E360();
+void func_0014ECE8(s32, void *, f32);
+void func_0014F430(s32);
+
+/* Synthesized from m2c (0x00443690) */
+typedef struct UnkObj443690
+{
+    char pad00[0x214];
+    s32 mField214; /* 0x214 */
+} UnkObj443690;
+
+void func_00443690(UnkObj443690 *arg0)
+{
+    s32 temp_v0;
+    s32 var_s0;
+
+    func_00151C98(0x8000, func_00104B28(0x3D3), 0, func_00443648, 78.0f);
+    arg0->mField214 = 8;
+    func_00151568(1, 1, 1, 1.3f);
+    func_00151740(0x22200);
+    if (data_006B3CD0 >= 2)
+    {
+        var_s0 = 0;
+        func_0014E8F0(func_00104B28(0x395), 0, 0, ((void *)0), 0, 0);
+        func_00159B80(0, 0);
+        if (data_006B3CD0 > 0)
+        {
+            do
+            {
+                temp_v0 = func_00142338(var_s0);
+                var_s0 += 1;
+                func_0014F0B8(temp_v0);
+            } while (var_s0 < data_006B3CD0);
+        }
+        func_00150970(func_0014E360(), data_006B4D94);
+    }
+    else
+    {
+        func_0014E8F0(func_00104B28(0x395), 0, 4, ((void *)0), 0, 0);
+        func_00159B80(0x400000, 0);
+        func_0014F0B8(func_00142338(0));
+    }
+    func_0014F430(0);
+    func_0014E8F0(func_00104B28(0x406), -1, 0, func_00442B88, 0, 0);
+    func_0014E8F0(func_00104B28(0x405), -1, 0, func_00442BD0, 0, 0);
+    func_0014E8F0(func_00104B28(0x407), -1, 0, func_00442B50, 0, 0);
+    func_0014F430(0);
+    func_0014ECE8(0, func_00442C08, 3e+01f);
+    func_00158030(data_00643674);
+    return;
 }

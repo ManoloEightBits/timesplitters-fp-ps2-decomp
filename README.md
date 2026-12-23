@@ -15,11 +15,11 @@ SHA-1 checksum of the target binary.
 <!-- progress:begin -->
 | Metric | Matched | Total | Share | Progress |
 | :--- | ---: | ---: | ---: | :--- |
-| **EE code bytes** (`.text`, `.obInstGfx`, linkonce functions) | **680,132 B** | 5,208,592 B | **13.058%** | `███░░░░░░░░░░░░░░░░░` |
-| **Game code** | **642,880 B** | 4,671,360 B | **13.762%** | `███░░░░░░░░░░░░░░░░░` |
+| **EE code bytes** (`.text`, `.obInstGfx`, linkonce functions) | **710,448 B** | 5,208,592 B | **13.640%** | `███░░░░░░░░░░░░░░░░░` |
+| **Game code** | **673,196 B** | 4,671,360 B | **14.411%** | `███░░░░░░░░░░░░░░░░░` |
 | **Libraries (C/C++ runtime, Sony SDK, Fesl, ...)** | **37,252 B** | 537,232 B | **6.934%** | `██░░░░░░░░░░░░░░░░░░` |
-| **Matched functions (`verify.py`)** | **7676** | ~15,576 | **49.281%** | `██████████░░░░░░░░░░` |
-| **Rebuild (`rebuild.py`)** | **7,676 C/C++ functions linked** | `08282131...4303` | **SHA-1 MATCH** | `████████████████████` |
+| **Matched functions (`verify.py`)** | **7802** | ~15,576 | **50.090%** | `███████████░░░░░░░░░` |
+| **Rebuild (`rebuild.py`)** | **7,802 C/C++ functions linked** | `08282131...4303` | **SHA-1 MATCH** | `████████████████████` |
 <!-- progress:end -->
 
 ---

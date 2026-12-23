@@ -63,3 +63,25 @@ s32 func_0038CC48(f32 fparg0)
 {
     return (*(s32 *)&fparg0);
 }
+
+/* Synthesized from m2c (0x0038C538) */
+f32 func_0038C538(s32 arg0, s32 arg1)
+{
+    f32 var_f20;
+    s32 temp_a1;
+    s32 var_s0;
+    s32 var_s2;
+
+    var_s2 = 0;
+    var_f20 = 0.0f;
+    for (var_s0 = 0; var_s0 < arg1; var_s0++)
+    {
+        temp_a1 = var_s0;
+        if (func_004F6C18(var_s0) != 0)
+        {
+            var_s2 += 1;
+            var_f20 += func_003912D8(arg0, temp_a1);
+        }
+    }
+    return var_f20 / (f32) var_s2;
+}

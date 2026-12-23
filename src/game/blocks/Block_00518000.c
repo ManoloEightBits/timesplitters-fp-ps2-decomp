@@ -919,3 +919,95 @@ void func_005193D0(void)
     ((UnkObj5193D0_elem *)(u8 *)(&data_00837078))->mField02 = 0x40;
     ((UnkObj5193D0_elem *)(u8 *)(&data_00837078))->mField104 = 0;
 }
+
+extern char data_008375B0;
+extern char data_00837640;
+
+/* Synthesized from m2c (0x0051B228) */
+typedef struct UnkObj51B228_temp_v0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj51B228_temp_v0;
+
+void func_0051B228(s32 arg0)
+{
+    f32 temp_f20;
+    f32 temp_f21;
+    f32 temp_f22;
+    f32 temp_f23;
+    f32 temp_f24;
+    f32 temp_f25;
+    f32 temp_f26;
+    void *temp_v0;
+
+    temp_f20 = 25.0f;
+    temp_f26 = 105.0f;
+    func_00512260(&data_00837640, 0x370, 0x1250, 2, temp_f20, temp_f20);
+    temp_f25 = 65.0f;
+    temp_f23 = 22.0f;
+    temp_f24 = 1.1e+02f;
+    func_00512260(&data_00837640 + 0x18, 0x370, 0x1254, 2, temp_f25, temp_f20);
+    temp_f21 = 2.3e+02f;
+    func_00512260(&data_00837640 + 0x30, 0x370, 0x1258, 2, temp_f26, temp_f20);
+    func_00512160(&data_008376D0, arg0, 9, 0x124F, &data_00837640, 3, 1e+01f, 1.7e+02f, 2e+02f, temp_f21);
+    func_00512160(&data_008376D0, arg0, 0xA, 0x1250, ((void *)0), 0, temp_f23, temp_f24, (2.4e+02f), temp_f21);
+    func_00512218(func_00512990(arg0, 0xA), func_0051A4E0, func_0051A530, 0);
+    func_00512160(&data_008376D0, arg0, 0xB, 0x1234, ((void *)0), 0, temp_f23, temp_f24, (2.4e+02f), temp_f21);
+    temp_v0 = func_00512990(arg0, 0xB);
+    func_00512218(temp_v0, func_0051A268, func_0051A2B8, 0);
+    func_005D7F08(&data_006ED528, 0, 0x90);
+    func_005202A0(&data_006ED528, temp_v0, (s32) (((UnkObj51B228_temp_v0 *)temp_v0)->mField00 + 5.0f), (s32) (((UnkObj51B228_temp_v0 *)temp_v0)->mField04 + 5.0f), (s32) ((UnkObj51B228_temp_v0 *)temp_v0)->mField08, (s32) (((UnkObj51B228_temp_v0 *)temp_v0)->mField0C - 5.0f), 0x1235, 0x1A, 0xF);
+    func_00512260(&data_008375B0, 0x374, 0x124F, 2, temp_f20, temp_f20);
+    func_00512260(&data_008375B0 + 0x30, 0x36A, 0x1234, 2, temp_f25, temp_f20);
+    func_00512260(&data_008375B0 + 0x18, 0x369, 0x124D, 2, temp_f26, temp_f20);
+    func_00512160(&data_008376D0, arg0, 8, 0x124C, &data_008375B0, 3, 16.0f, 32.0f, 1.8e+02f, 1e+02f);
+    func_00512240(func_00512990(arg0, 8), 3);
+}
+
+extern char data_008375F8;
+extern char data_00837688;
+
+/* Synthesized from m2c (0x0051B588) */
+typedef struct UnkObj51B588_temp_v0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj51B588_temp_v0;
+
+void func_0051B588(s32 arg0)
+{
+    f32 temp_f20;
+    f32 temp_f21;
+    f32 temp_f22;
+    f32 temp_f23;
+    f32 temp_f24;
+    f32 temp_f26;
+    void *temp_v0;
+
+    temp_f20 = 25.0f;
+    func_00512260(&data_00837688, 0x370, 0x1251, 2, temp_f20, temp_f20);
+    temp_f26 = 105.0f;
+    temp_f21 = 2.3e+02f;
+    f32 temp_f25 = 65.0f;
+    func_00512260(&data_00837688 + 0x18, 0x370, 0x1255, 2, temp_f25, temp_f20);
+    func_00512260(&data_00837688 + 0x30, 0x370, 0x1259, 2, temp_f26, temp_f20);
+    func_00512160(&data_008376D0, arg0, 0xD, 0x124F, &data_00837688, 3, 1e+01f, 1.7e+02f, 2e+02f, temp_f21);
+    temp_f23 = 22.0f;
+    func_00512160(&data_008376D0, arg0, 0xE, 0x1250, (((void *)0)), 0, temp_f23, (1.1e+02f), (2.4e+02f), temp_f21);
+    func_00512218(func_00512990(arg0, 0xE), func_0051A4E0, func_0051A530, 0);
+    func_00512160(&data_008376D0, arg0, 0xF, 0x1234, ((void *)0), 0, temp_f23, (1.1e+02f), (2.4e+02f), temp_f21);
+    temp_v0 = func_00512990(arg0, 0xF);
+    func_00512218(temp_v0, func_0051A268, func_0051A2B8, 0);
+    func_005D7F08(&data_006ED648, 0, 0x90);
+    func_005202A0(&data_006ED648, temp_v0, (s32) (((UnkObj51B588_temp_v0 *)temp_v0)->mField00 + 5.0f), (s32) (((UnkObj51B588_temp_v0 *)temp_v0)->mField04 + 5.0f), (s32) ((UnkObj51B588_temp_v0 *)temp_v0)->mField08, (s32) (((UnkObj51B588_temp_v0 *)temp_v0)->mField0C - 5.0f), 0x1235, 0x1A, 0xF);
+    func_00512260(&data_008375F8, 0x374, 0x124E, 2, temp_f20, temp_f20);
+    func_00512260(&data_008375F8 + 0x30, 0x36A, 0x1233, 2, temp_f25, temp_f20);
+    func_00512260(&data_008375F8 + 0x18, 0x369, 0x124D, 2, temp_f26, temp_f20);
+    func_00512160(&data_008376D0, arg0, 0xC, 0x124C, &data_008375F8, 3, 16.0f, 32.0f, 1.8e+02f, 1e+02f);
+    func_00512240(func_00512990(arg0, 0xC), 3);
+}

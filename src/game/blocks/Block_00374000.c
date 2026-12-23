@@ -888,3 +888,46 @@ void func_00375E78(s32 arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x00375768) */
+typedef struct UnkObj375768
+{
+    char pad00[0x9];
+    u8 mField09; /* 0x09 */
+    char pad0A[0x22];
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+    char pad34[0xC];
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+} UnkObj375768;
+
+void func_00375768(UnkObj375768 *arg0, s32 *arg1, s32 *arg2)
+{
+    s32 (*temp_t2)();
+
+    if (arg0->mField09 & 1 & 0xFF)
+    {
+        temp_t2 = arg0->mField40;
+        if (temp_t2 == ((void *)0))
+        {
+            goto block_9;
+        }
+        if (!(arg0->mField44 == ((void *)0)))
+        {
+            *arg1 = temp_t2();
+            *arg2 = ((s32 (*)())arg0->mField44)();
+        }
+        else
+        {
+block_9:
+            *arg1 = arg0->mField2C;
+            *arg2 = arg0->mField30;
+        }
+    }
+    else
+    {
+        *arg1 = 0;
+        *arg2 = 0;
+    }
+}

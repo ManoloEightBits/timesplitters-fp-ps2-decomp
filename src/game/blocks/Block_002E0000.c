@@ -103,7 +103,7 @@ void ImageMakePalette(UnkObj2E2740 *arg0, s32 arg1)
 }
 
 void func_002E3038(s32, s32, s32);
-void func_002E30B8(s32);
+void func_002E30B8(s32 arg0);
 void func_005D7F08(s32, s32, s32);
 typedef struct UnkObj2E2878
 {
@@ -438,4 +438,24 @@ void func_002E0D38(void)
     func_00104668(data_00672D44);
     data_00672D44 = func_00104588(data_00822184, &sp0, data_00822188);
     data_00672D40 ^= 1;
+}
+
+/* Synthesized from m2c (0x002E30B8) */
+void func_002E30B8(s32 arg0)
+{
+    s32 temp_a2;
+    s32 var_a2;
+    s32 var_s0;
+
+    var_s0 = 0;
+    var_a2 = 0x980;
+    do
+    {
+        var_a2 = var_s0 | 0x980;
+        func_005C5730(1, 0x8010, var_a2, arg0);
+        temp_a2 = var_s0 | 0xA80;
+        var_s0 += 1;
+        func_005C5730(1, 0x8010, temp_a2, arg0);
+    } while (var_s0 < 2);
+    return;
 }

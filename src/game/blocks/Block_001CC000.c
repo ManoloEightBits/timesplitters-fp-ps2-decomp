@@ -281,3 +281,80 @@ void func_001CF150(void)
     }
     ((UnkObj1CF150_elem *)(u8 *)(currentplayer->prop))->mField34 = (s32) currentplayer->mFieldDF8;
 }
+
+extern s32 data_00628FA8;
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+void func_002741C0(void *, void *, void *);
+void func_00391150(s32, s32, f32);
+
+/* Synthesized from m2c (0x001CEF48) */
+typedef struct UnkObj1CEF48_temp_s0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0xC00];
+    s32 mFieldC0C; /* 0xC0C */
+    char padC10[0x68];
+    s32 mFieldC78; /* 0xC78 */
+} UnkObj1CEF48_temp_s0;
+
+void func_001CEF48(f32 fparg0, f32 fparg1)
+{
+    s32 sp0;
+    s32 sp4;
+    s32 sp8;
+    f32 temp_f21;
+    f32 var_f12;
+    f32 var_f23;
+    f32 var_f24;
+    s32 temp_t2;
+    void *temp_s0;
+
+    var_f23 = 0.0f;
+    var_f24 = 0.0f;
+    temp_t2 = currentplayer->movementtype;
+    temp_s0 = (*(void **)((u8 *)(currentplayer->prop) + 0x7C));
+    temp_f21 = data_00669388 * (1.0f / (f32) data_0066EBA8);
+    if ((temp_t2 != 0x10) && (temp_t2 != 0x40000))
+    {
+        func_00391150(0x45, currentplayer->mField00, temp_f21);
+        if (((UnkObj1CEF48_temp_s0 *)temp_s0)->mFieldC78 & 4)
+        {
+            func_00391150(0x49, currentplayer->mField00, temp_f21);
+        }
+        if ((((UnkObj1CEF48_temp_s0 *)temp_s0)->mFieldC0C != 0) && (currentplayer->movementtype != 4))
+        {
+            func_00391150(0x4E, currentplayer->mField00, temp_f21);
+        }
+    }
+    if (data_00669380 != 0)
+    {
+        func_002741C0(&sp0, &sp4, &sp8);
+        if (sp0 < 6U)
+        {
+            func_00391150(0x4B, currentplayer->mField00, data_00669388 * (1.0f / (f32) data_0066EBA8));
+        }
+        func_00391150(0x29, currentplayer->mField00, temp_f21);
+        data_00628FA8 += data_00669380;
+    }
+    if (fparg0 > 0.0f)
+    {
+        var_f24 = fparg0;
+    }
+    else
+    {
+        var_f23 = -fparg0;
+    }
+    func_00391150(0x31, ((UnkObj1CEF48_temp_s0 *)temp_s0)->mField08, var_f24);
+    func_00391150(0x32, ((UnkObj1CEF48_temp_s0 *)temp_s0)->mField08, var_f23);
+    if (!(!(fparg1 < 0.0f)))
+    {
+        func_00391150(0x34, ((UnkObj1CEF48_temp_s0 *)temp_s0)->mField08, -fparg1);
+    }
+    else
+    {
+        func_00391150(0x34, ((UnkObj1CEF48_temp_s0 *)temp_s0)->mField08, fparg1);
+    }
+    return;
+}

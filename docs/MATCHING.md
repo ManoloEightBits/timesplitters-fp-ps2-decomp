@@ -366,7 +366,19 @@ five by itself, the rest is for `draft_lab.py try`.
   it, says how many there are; integers and floats are counted apart.
 - **Runs of stores**: with more than five, move one at a time (`func_003FDEE8`: nine).
 - **A last call, once more**: `func_00307BF8`, `func_0042FBA0` and `func_0025FCA8` needed only the explicit `return;`.
-- The order of the declarations changes nothing: 915 close drafts with every local moved gave no match.
+- The order of the declarations changes nothing: 915 close drafts with every local moved gave no match. Nor does the order of the
+  statements, as a rule: `draft_permute.py order` tried every one-step order on 508 near forms (2026-12-23) and 3 matched. When
+  only the order of the instructions differs, look for another cause.
+- **Loops over a table (2026-12-23).** m2c shows a pointer or an offset that advances and an `if` before the `do`; the source was
+  `for (i = 0; i < n; i++)` with `base + i * size`, and the compiler made the rest. Written back, the registers and what comes
+  before the loop come out right (`func_0018C6A0`, `func_0053D060`; 20 of 580 drafts at once). `index_loops.py` does it; it makes
+  other drafts worse, so the converter tries it as one more form and does not impose it.
+- **The last call of a `void` function** is a call or a jump in the game, and that says whether the source ended in `return;`
+  (`kept_call`, applied to every draft when it is loaded).
+- **What solved seven medium functions by hand (2026-12-23):** a `0` that was `0.0f` (`func_00548518`); a stack object that was one
+  `s32`, seen in a frame 0x10 too large (`func_00543350`); an argument too many (`func_00562B88`, `func_00543350`); two variables
+  that were one (`func_004EFE38`); `player = &players[n];` on its own line, which gives `addu` with the base first
+  (`func_005001F0`).
 - Prototypes: `void f();` is not the same as `void f(s32);`; the block's prototype must have the real parameters.
 - **Conversions the compiler writes out.** `func_005D01F8` is its library's `fptoui` (the compiler emits that name for `(u32) f`)
   and `func_005D01B8` is `fptodp` (a float passed to a function like printf). `if (x >= 0) f = (f32) x; else f = 2.0f * (f32)

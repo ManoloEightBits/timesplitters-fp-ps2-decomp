@@ -1099,3 +1099,26 @@ void func_004CCD98(s32 arg0)
     func_005D7D54(arg0, temp_v0, func_005DA340(temp_v0));
     return;
 }
+
+/* Synthesized from m2c (0x004CD390) */
+typedef struct UnkObj4CD390_temp_a0
+{
+    char pad00[0x280];
+    s32 mField280; /* 0x280 */
+} UnkObj4CD390_temp_a0;
+
+void func_004CD390(s32 arg0, s32 arg1)
+{
+    s32 var_s0;
+    s32 var_s1;
+    void *temp_a0;
+
+    var_s1 = 0;
+    while (!(!(!(var_s1 >= data_006C3E60->mField280))))
+    {
+        temp_a0 = data_006C3E60;
+        func_004CD178(0x288 + ((((var_s1 * 0xE4))) + temp_a0), arg0, arg1);
+        var_s1 += 1;
+    }
+    return;
+}

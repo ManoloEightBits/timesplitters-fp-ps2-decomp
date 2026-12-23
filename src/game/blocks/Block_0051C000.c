@@ -624,3 +624,36 @@ void func_0051FB90(UnkObj51FB90 *arg0, UnkObj51FB90_arg1 *arg1, s32 arg2, s32 ar
         }
     }
 }
+
+s32 func_00375A08(s32);
+void func_00375BF8(s32, f32);
+s32 func_005129D0(void *);
+
+/* Synthesized from m2c (0x0051F9C0) */
+void func_0051F9C0(void)
+{
+    s32 var_a0;
+
+    if ((currentplayer != ((void *)0)) && (currentplayer->movementtype == 0x2000))
+    {
+        func_00512A08(func_005129D0(currentplayer));
+    }
+    if (func_00375A08(0xB) == 0)
+    {
+        func_00375BF8(0xB, 0.0f);
+        var_a0 = 2;
+    }
+    else
+    {
+        if (func_00375A08(7) == 0)
+        {
+            func_00375BF8(7, 0.0f);
+        }
+        else
+        {
+            func_00375BF8(9, 0.0f);
+        }
+        var_a0 = 5;
+    }
+    func_00507E48(var_a0);
+}

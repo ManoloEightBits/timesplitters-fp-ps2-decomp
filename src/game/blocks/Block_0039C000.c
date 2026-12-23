@@ -487,3 +487,33 @@ s32 func_0039C9C0(s32 arg0)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x0039C7D0) */
+typedef struct UnkObj39C7D0
+{
+    u32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+} UnkObj39C7D0;
+
+void func_0039C7D0(UnkObj39C7D0 *arg0, u32 arg1)
+{
+    s32 temp_t3;
+
+    temp_t3 = arg0->mField04 | 1;
+    arg0->mField04 = temp_t3;
+    if (!(temp_t3 & 2))
+    {
+        if (!(-1U != arg1))
+        {
+            arg0->mField00 = (u32) (func_00277E40() % 10U);
+        }
+        else
+        {
+            arg0->mField00 = arg1;
+        }
+        arg0->mField0C = (s32) (arg0->mField00 * 0x24);
+    }
+    return;
+}

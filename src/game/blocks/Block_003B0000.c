@@ -362,3 +362,30 @@ void func_003B0080(UnkObj3B0080 *arg0)
         }
     }
 }
+
+void func_001E2720(s32, s32, s32, void *, s32, s32, s32, f32);
+void func_003B0C60(s32, void *, s32, s32, void *, void *);
+
+/* Synthesized from m2c (0x003B0DE0) */
+typedef struct UnkObj3B0DE0_arg2
+{
+    char pad00[0x3C];
+    s32 mField3C; /* 0x3C */
+} UnkObj3B0DE0_arg2;
+typedef struct UnkObj3B0DE0_sp0
+{
+    char pad00[0x10];
+} UnkObj3B0DE0_sp0;
+
+s32 func_003B0DE0(s32 arg0, s32 arg1, UnkObj3B0DE0_arg2 *arg2, s32 arg3, s32 arg4)
+{
+    UnkObj3B0DE0_sp0 sp0;
+    s8 sp10;
+
+    if ((u32) (arg3 - 1) < 2U)
+    {
+        func_003B0C60(arg0, arg2, arg1, arg4, &sp0, &sp10);
+        func_001E2720(arg2->mField3C, 0x17, &sp0, 0, 0, 0, 1, 0.0f);
+    }
+    return 1;
+}

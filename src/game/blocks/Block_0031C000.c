@@ -356,3 +356,65 @@ void func_0031D7B0(UnkObj31D7B0 *arg0)
     }
     return;
 }
+
+void func_00275530(s32, f32);
+
+/* Synthesized from m2c (0x0031EA30) */
+typedef struct UnkObj31EA30
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x20];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x50];
+    void *mField7C; /* 0x7C */
+} UnkObj31EA30;
+typedef struct UnkObj31EA30_temp_s1
+{
+    char pad00[0x10];
+    f32 mField10; /* 0x10 */
+    char pad14[0x8C];
+    s32 mFieldA0; /* 0xA0 */
+} UnkObj31EA30_temp_s1;
+typedef struct UnkObj31EA30_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj31EA30_elem;
+
+void func_0031EA30(UnkObj31EA30 *arg0)
+{
+    f32 temp_f20;
+    f32 var_f12;
+    s32 temp_t2;
+    s32 var_a0;
+    void *temp_s1;
+
+    temp_s1 = arg0->mField7C;
+    func_00580750(((UnkObj31EA30_elem *)(u8 *)(arg0->mField04))->mField10);
+    temp_t2 = ((UnkObj31EA30_temp_s1 *)temp_s1)->mFieldA0;
+    switch (temp_t2)                                /* irregular */
+    {
+    case 1:
+        func_00275530(((UnkObj31EA30_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, -0.39999998f);
+        var_a0 = ((UnkObj31EA30_elem *)(u8 *)(arg0->mField04))->mField10;
+        var_f12 = 0.39999998f;
+block_9:
+        func_00275530(var_a0 + 0x80, var_f12);
+        break;
+    case 2:
+        temp_f20 = 2.5f;
+        func_00275530(((UnkObj31EA30_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, -((UnkObj31EA30_temp_s1 *)temp_s1)->mField10 / temp_f20);
+        f32 tmp1 = var_f12;
+        tmp1 = ((UnkObj31EA30_temp_s1 *)temp_s1)->mField10 / temp_f20;
+        var_a0 = ((UnkObj31EA30_elem *)(u8 *)(arg0->mField04))->mField10;
+        func_00275530(var_a0 + 0x80, tmp1);
+        break;
+    default:
+        func_00580750(((UnkObj31EA30_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40);
+        func_00580750(((UnkObj31EA30_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80);
+        break;
+    }
+    arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
+    return;
+}

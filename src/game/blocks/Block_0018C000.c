@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x0018C000..0x0018FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -494,4 +495,64 @@ s32 func_0018C620(UnkObj18C620 *arg0)
     sp0.mField14 = temp_f0 + temp_f5;
     sp0.mField08 = temp_f0 - temp_f5;
     return func_0016C208(arg0->mField34, &sp0) >= 2;
+}
+
+extern s32 data_0064A4D4;
+extern s32 data_0064AEB4;
+s32 func_00116BB8(void *, s32, void *, f32 *);
+
+/* Synthesized from m2c (0x0018C6A0) */
+typedef struct UnkObj18C6A0_temp_t3
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj18C6A0_temp_t3;
+typedef struct UnkObj18C6A0_elem
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj18C6A0_elem;
+typedef struct UnkObj18C6A0_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj18C6A0_sp0;
+typedef struct UnkObj18C6A0_sp10
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj18C6A0_sp10;
+
+s32 func_0018C6A0(void)
+{
+    UnkObj18C6A0_sp0 sp0;
+    UnkObj18C6A0_sp10 sp10;
+    f32 temp_f20;
+    s32 var_s1;
+    s32 var_s6;
+    void *temp_t3;
+
+    temp_f20 = 0.5f;
+    var_s6 = 0;
+    for (var_s1 = 0; var_s1 < data_0064AEB4; var_s1++)
+    {
+        temp_t3 = (void *)((var_s1 * 0x300) + data_0064A4D4);
+        sp0.mField00 = ((UnkObj18C6A0_temp_t3 *)temp_t3)->mField64 - temp_f20;
+        sp0.mField04 = ((UnkObj18C6A0_temp_t3 *)temp_t3)->mField68 - temp_f20;
+        sp0.mField08 = ((UnkObj18C6A0_temp_t3 *)temp_t3)->mField6C - temp_f20;
+        sp10.mField00 = ((UnkObj18C6A0_temp_t3 *)temp_t3)->mField64 + temp_f20;
+        sp10.mField04 = ((UnkObj18C6A0_temp_t3 *)temp_t3)->mField68 + temp_f20;
+        sp10.mField08 = ((UnkObj18C6A0_temp_t3 *)temp_t3)->mField6C + temp_f20;
+        if (func_00116BB8((u8 *)currentplayer + 0xB8, ((UnkObj18C6A0_elem *)(u8 *)(currentplayer->prop))->mField7C + 0xB84, &sp0, &sp10) != 0)
+        {
+            var_s6 = data_0064A4D4 + (var_s1 * 0x300);
+        }
+    }
+    return var_s6;
 }

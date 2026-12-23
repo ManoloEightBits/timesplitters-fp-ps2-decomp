@@ -231,3 +231,29 @@ void func_004DF6C8(void)
         var_s0 = (s32 *)((u8 *)var_s0 + 0x260);
     } while ((s32) var_s0 < (s32) (&data_00831440 + 0x720));
 }
+
+extern s32 data_008313A0;
+extern char data_00669400;
+
+/* Synthesized from m2c (0x004DC8D8) */
+typedef struct UnkObj4DC8D8_var_a7
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj4DC8D8_var_a7;
+
+void func_004DC8D8(void)
+{
+    s32 *var_a7;
+    f32 temp_f0;
+    s32 temp_f1;
+    s32 var_t0;
+
+    for (var_t0 = 0; var_t0 < 0x14; var_t0++)
+    {
+        temp_f0 = (f32) var_t0;
+        temp_f1 = (s32) ((((temp_f0 / 19.0f) * 3.1415927f) * 2.0f * 325.9493f) + 0.5f);
+        ((UnkObj4DC8D8_var_a7 *)((s32 *)((u8 *)&data_008313A0 + (var_t0 * 8))))->mField04 = (f32) *(f32 *)(((temp_f1 & 0x7FF) * 4) + (u8 *)&data_00669400);
+        ((UnkObj4DC8D8_var_a7 *)((s32 *)((u8 *)&data_008313A0 + (var_t0 * 8))))->mField00 = (f32) *(f32 *)((((temp_f1 + 0x200) & 0x7FF) * 4) + (u8 *)&data_00669400);
+    }
+}
