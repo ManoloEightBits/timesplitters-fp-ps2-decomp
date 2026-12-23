@@ -11,8 +11,8 @@ Prints a summary, then the C of the first N functions with the instructions one 
 measures any body: it tells whether a rule brings a sample of drafts closer or farther before it is applied to all.
 --opcodes counts, over all the drafts, which instruction ours has in the place of another of the game: a frequent pair is one
 mistake of the converter repeated (`daddu` for `mtc1`: a float passed as an integer).
---climb applies the forms of reread_forms.py, argument_forms.py and vector_forms.py one at a time to the drafts within 20 instructions and
-keeps what comes closer. --save writes those that match as the FORMS file of draft_lab.py try, which adds them to src/."""
+--climb applies the forms of reread_forms.py, return_forms.py, frame_forms.py, argument_forms.py and vector_forms.py one at a
+time to the drafts within 40 instructions and keeps what comes closer. --save writes those that match as the FORMS file of draft_lab.py try, which adds them to src/."""
 import argparse
 import collections
 import difflib
@@ -24,7 +24,9 @@ from concurrent.futures import ProcessPoolExecutor
 
 import argument_forms
 import draft_lab
+import frame_forms
 import reread_forms
+import return_forms
 import synth_struct_batch as ssb
 import vector_forms
 import verify
@@ -129,13 +131,22 @@ def climb_from(cand, body, end):
 
     def score(form, declared):
         n, _, res = distance(cand, form, declared)
+        if n and res:
+            results[form] = res
         return n, len(res['diffs']) if n and res else 0
+    results = {}
     first = best = score(body, decls)
-    while 0 < best[0] < 20:
+    while 0 < best[0] < 40:
         closer = None
-        forms = [((form, decls) for form in reread_forms.forms(body)), argument_forms.missing(body, decls)]
+        forms = [((form, decls) for form in itertools.chain(return_forms.forms(body), frame_forms.forms(body),
+                                                               reread_forms.forms(body))),
+                 argument_forms.missing(body, decls)]
+        if body in results:
+            forms.insert(0, [(ssb.buffer_size(body, results[body]), decls)])
         if best[0] < 4:
             forms.append(argument_forms.mixed(body, decls, externs))
+        if best[0] < 1:
+            forms.append((form, decls) for form in reread_forms.moved(body))
         for form, declared in itertools.chain(*forms):
             if time.time() > end:
                 return first, best, body, decls, True

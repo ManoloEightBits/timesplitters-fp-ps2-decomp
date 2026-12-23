@@ -42,7 +42,9 @@ import loop_forms  # noqa: E402
 import one_prototype  # noqa: E402
 import synth_struct_batch  # noqa: E402
 import argument_forms  # noqa: E402
+import frame_forms  # noqa: E402
 import reread_forms  # noqa: E402
+import return_forms  # noqa: E402
 import table_forms  # noqa: E402
 import vector_forms  # noqa: E402
 import ts2_calls  # noqa: E402
@@ -1085,6 +1087,11 @@ class TestVectorForms(unittest.TestCase):
                       '    vec0.z = arg1->mField08 - arg0->mField28;\n    arg0->mField14 = vec0.x + vec0.y + vec0.z;', out)
         self.assertNotIn('temp_f', out)
 
+    def test_a_copy_is_not_another_vector(self):
+        text = self.BODY.replace('    f32 temp_f3;\n', '    f32 temp_f3;\n    f32 sp4;\n').replace('    arg0->mField14', '    sp4 = temp_f2;\n    arg0->mField14')
+        (_, out), = vector_forms.vectors(text, '0')
+        self.assertNotIn('sp4', out)
+
     def test_other_distances_are_not(self):
         self.assertEqual(list(vector_forms.vectors(self.BODY.replace('mField28', 'mField2C'), '0')), [])
 
@@ -1092,6 +1099,59 @@ class TestVectorForms(unittest.TestCase):
         text = self.BODY.replace('    temp_f2 =', '    arg0->mField30 = temp_f1;\n    temp_f2 =')
         (_, out), = vector_forms.vectors(text, '0')
         self.assertLess(out.index('vec0.z ='), out.index('mField30 = vec0.x'))
+
+
+class TestReturnForms(unittest.TestCase):
+    BODY = """s32 f(A *arg0)
+{
+    s32 var_v0;
+    var_v0 = 0;
+    if (arg0 != 0)
+    {
+        if (arg0->mField08 != 0)
+        {
+            var_v0 = 1;
+            if (arg0->mField08 != 4)
+            {
+                var_v0 = 0;
+            }
+        }
+    }
+    return var_v0;
+}
+"""
+
+    def test_the_variable_becomes_returns(self):
+        out = list(return_forms.forms(self.BODY))
+        self.assertFalse(any('var_v0' in form for form in out))
+        self.assertTrue(out[-1].endswith("""            if (arg0->mField08 == 4)
+            {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+"""))
+
+    def test_a_value_used_afterwards_is_left_alone(self):
+        self.assertEqual(list(return_forms.forms(self.BODY.replace('    return var', '    g(var_v0);\n    return var'))), [])
+
+    def test_two_returns_swapped(self):
+        out, = return_forms.forms('f32 f(void)\n{\n    if (g() == 0)\n    {\n        return 1.0f;\n    }\n    return 2.0f;\n}\n')
+        self.assertIn('if (g() != 0)\n    {\n        return 2.0f;\n    }\n    return 1.0f;', out)
+
+
+class TestFrameForms(unittest.TestCase):
+    def test_a_default_goes_to_the_else(self):
+        text = 's32 f(void)\n{\n    s32 var_v0;\n    var_v0 = 0;\n    if (g() == 0)\n    {\n        var_v0 = h();\n    }\n    return var_v0;\n}\n'
+        out = list(frame_forms.defaults(text))
+        self.assertTrue(any('    }\n    else\n    {\n        var_v0 = 0;\n    }\n    return var_v0;' in form for form in out))
+        self.assertTrue(any('        return h();\n    }\n    return 0;\n}' in form for form in out))
+
+    def test_a_word_between_two_stack_variables(self):
+        text = 'void f(void)\n{\n    UnkObj1_sp0 sp0;\n    s32 sp4;\n    g(&sp0, &sp4);\n}\n'
+        self.assertIn('    s32 sp0;\n', next(iter(frame_forms.small_objects(text))))
 
 
 class TestIdiomRules(unittest.TestCase):

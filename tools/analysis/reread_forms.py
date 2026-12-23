@@ -10,6 +10,7 @@ other_way: `if (c) { A } else { B }` was `if (!c) { B } else { A }`: the compile
 split_calls: `v = 1; if ((a) || (v = 2, (b))) { f(v); }` was two ifs with a call each, that the compiler joined.
 one_variable: `var_x` and `var_x_2`, which m2c separates, were one variable.
 returning: a call through a pointer whose result is dropped may still return one, which moves the pointer to $v0.
+moved: each statement a few lines further down, for a function where only the order or the registers differ.
 
 constants is one rewrite; the others give one form for each place they fit, to be tried one at a time (forms: all of them).
 """
@@ -96,6 +97,19 @@ def one_variable(body):
 def returning(body):
     for m in re.finditer(r'\(void (?=\(\*+\)\()', body):
         yield body[:m.start()] + '(s32 ' + body[m.end():]
+
+
+def moved(body):
+    """Each statement or declaration one to three lines further down, among those of its block: for when only the order
+    differs."""
+    lines = body.split('\n')
+    plain = re.compile(r'( +)(?!return|goto|break)[^{}\n]*;$')
+    for i, line in enumerate(lines):
+        m = plain.match(line)
+        for j in range(i + 1, min(i + 4, len(lines))) if m else ():
+            if not plain.match(lines[j]) or plain.match(lines[j])[1] != m[1]:
+                break
+            yield '\n'.join([*lines[:i], *lines[i + 1:j + 1], line, *lines[j + 1:]])
 
 
 def forms(body):
