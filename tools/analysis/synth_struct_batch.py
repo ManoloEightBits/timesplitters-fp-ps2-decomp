@@ -11,6 +11,7 @@ import argparse
 import collections
 import functools
 import itertools
+import multiprocessing
 import re
 import struct
 import sys
@@ -479,6 +480,27 @@ def _header_types():
     return {g: v for g, v in use_types.typed_globals().items() if v[0] in structs}, structs
 
 
+CONVERT = []  # the draft_to_c.Converter the worker processes inherit
+
+
+def _convert(addr, sz, conv=None):
+    """One candidate: (address, size, struct definitions, body, declarations, symbols of the data it uses)."""
+    conv = conv or (CONVERT[0] if CONVERT else None)
+    dp = DRAFTS / f'{addr:08X}.c'
+    sdef, body, decls, datasyms = infer_arg0_struct(addr, compiler_helpers(address_names(dp.read_text())), conv=conv)
+    if sdef is not None:
+        sdef, body, decls = with_header_types(sdef, body, decls)
+        # A callee the block already declares keeps that declaration: another return type would be an error.
+        ctx = block_externs(addr)
+        sdef, body, decls = legal_c(sdef, body, decls, ctx)
+        words = game_image().read(addr, min(sz, 0x100) & ~3)
+        if words:
+            sdef, body = stack_objects.rewrite(addr, sdef, body, struct.unpack(f'<{len(words) // 4}I', words))
+        declared = set(re.findall(r'(?m)^(?!extern )\w[\w *]*\b(func_[0-9A-F]{8})\([^;{}]*\)\s*;', ctx))
+        decls = [d for d in decls if not declared & set(re.findall(r'\b(func_[0-9A-F]{8})\(', d))]
+    return addr, sz, sdef, body, decls, datasyms
+
+
 _IMAGE = []
 
 
@@ -522,19 +544,13 @@ def load_candidates(args, conv=None):
         dp = DRAFTS / f'{addr:08X}.c'
         if not dp.exists():
             continue
-        sdef, body, decls, datasyms = infer_arg0_struct(addr, compiler_helpers(address_names(dp.read_text())), conv=conv)
-        if sdef is not None:
-            sdef, body, decls = with_header_types(sdef, body, decls)
-            # A callee the block already declares keeps that declaration: another return type would be an error.
-            ctx = block_externs(addr)
-            sdef, body, decls = legal_c(sdef, body, decls, ctx)
-            words = game_image().read(addr, min(sz, 0x100) & ~3)
-            if words:
-                sdef, body = stack_objects.rewrite(addr, sdef, body, struct.unpack(f'<{len(words) // 4}I', words))
-            declared = set(re.findall(r'(?m)^(?!extern )\w[\w *]*\b(func_[0-9A-F]{8})\([^;{}]*\)\s*;', ctx))
-            decls = [d for d in decls if not declared & set(re.findall(r'\b(func_[0-9A-F]{8})\(', d))]
-        out.append((addr, sz, sdef, body, decls, datasyms))
-    return out
+        out.append((addr, sz))
+    if len(out) < 200 or multiprocessing.current_process().daemon:
+        return [_convert(a, s, conv) for a, s in out]
+    # Each draft is converted by itself: the work goes to several processes, in the same order.
+    CONVERT[:] = [conv]
+    with multiprocessing.get_context('fork').Pool(verify.default_jobs()) as pool:
+        return pool.starmap(_convert, out, chunksize=16)
 
 
 def header_names(block_text):
@@ -1858,7 +1874,6 @@ def emit_matches(args):
     matches = []
     blocks = {}  # block -> its text with the matches accepted so far
     accepted_decls = {}  # block -> declarations of the matches already accepted into it, which later probes see
-    import multiprocessing
     SEARCH.update(cands=ok_cands, game=game, addresses=addresses, max_near=args.max_near)
     with multiprocessing.get_context('fork').Pool(verify.default_jobs()) as pool:
         results = pool.map(search_worker, range(len(ok_cands)), chunksize=2)

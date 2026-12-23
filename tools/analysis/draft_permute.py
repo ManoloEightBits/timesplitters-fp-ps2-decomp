@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Random search over rewrites of the converted drafts that are close to the game.
 
-  draft_permute.py run [--min-score 0.95] [--sample N] [--only ADDR ...] [--max-size N] [--per-func S] [--seconds S] [-w N] [--seed N]
+  draft_permute.py run [--min-score 0.95 | --near WORDS] [--again] [--sample N] [--only ADDR ...] [--max-size N] [--per-func S] [--seconds S] [-w N] [--seed N]
   draft_permute.py report                 what the runs so far found
   draft_permute.py apply [ADDR ...]       clean the matches and add them to their blocks
 
@@ -145,7 +145,7 @@ class Bench:
         return score_words(ours, theirs, diffs), len(diffs)
 
 
-def search(k, per_func, stop_at, seed, size=40):
+def search(k, per_func, stop_at, seed, near=0, known=None, size=40):
     cand = W['cands'][k]
     if time.time() > stop_at:
         return None
@@ -156,6 +156,8 @@ def search(k, per_func, stop_at, seed, size=40):
         pool = sorted((s + (b,) for b, s in zip(seeds, bench.batch(seeds)) if s), key=lambda p: p[0])
         if not pool:
             return dict(addr=bench.addr, error='does not compile')
+        if near and pool[0][1] > near or pool[0][2] == known:
+            return None
         first, best, seen, tries, errors = pool[0], pool[0], set(seeds), 0, 0
         end = min(stop_at, time.time() + per_func)
         while best[0] and time.time() < end:
@@ -216,7 +218,8 @@ def pool_of(n):
 
 def cmd_run(args):
     rows = m2c_sweep.load_results()
-    ks = [k for k, c in enumerate(W['cands']) if (c[0] in args.only if args.only else float(rows[c[0]]['score'] or 0) >= args.min_score)]
+    ks = [k for k, c in enumerate(W['cands'])
+          if (c[0] in args.only if args.only else args.near or float(rows[c[0]]['score'] or 0) >= args.min_score)]
     total = len(ks)
     if args.sample and args.sample < total:
         ks = sorted(random.Random(args.seed).sample(ks, args.sample))
@@ -224,8 +227,10 @@ def cmd_run(args):
     stop_at, done, bad = time.time() + args.seconds, [], []
     print(f'{len(ks)} of {total} drafts, {args.workers} workers, up to {args.per_func} s each', flush=True)
     before = saved()
+    known = {} if args.again else {a: r['old'] for a, r in before.items()}
     with pool_of(args.workers) as pool:
-        for fut in as_completed([pool.submit(search, k, args.per_func, stop_at, args.seed) for k in ks]):
+        for fut in as_completed([pool.submit(search, k, args.per_func, stop_at, args.seed, args.near, known.get(W['cands'][k][0]))
+                                 for k in ks]):
             r = fut.result()
             if not r:
                 continue
@@ -292,6 +297,9 @@ def main():
     hexa = lambda x: int(x, 16)  # noqa: E731
     p = sub.add_parser('run')
     p.add_argument('--min-score', type=float, default=0.95)
+    p.add_argument('--near', type=int, default=0, metavar='WORDS',
+                   help='instead of the score: every draft whose converted form is at most this many words apart')
+    p.add_argument('--again', action='store_true', help='also the drafts searched before from the same form')
     p.add_argument('--sample', type=int, default=0)
     p.add_argument('--only', nargs='+', type=hexa)
     p.add_argument('--max-size', type=int, default=2000)
