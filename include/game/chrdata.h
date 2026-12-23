@@ -14,12 +14,17 @@ typedef struct chrdata_s
     struct prop_s *mField00;    /* 0x0000: a prop (func_0034D910) */
     u8 pad04[0x04];
     s32 id;                     /* 0x0008 */
-    u8 pad0C[0x14];
+    u8 pad0C[0x04];
+    s64 mField10;               /* 0x0010: 64 bits, like mField18, mFieldAB0 and mFieldAC0 */
+    s64 mField18;               /* 0x0018 */
     s32 curstate;               /* 0x0020 */
     u8 pad24[0x04];
     s32 mField28;               /* 0x0028: flags */
     s32 mField2C;               /* 0x002C: flags */
-    u8 pad30[0x18];
+    f32 mField30;               /* 0x0030: +0x30 to +0x38 are three floats in a row */
+    f32 mField34;               /* 0x0034 */
+    f32 mField38;               /* 0x0038 */
+    u8 pad3C[0x0C];
     s16 chrtype;                /* 0x0048 */
     s16 chrtypeoriginal;        /* 0x004A */
     u8 pad4C[0x2C];
@@ -42,13 +47,27 @@ typedef struct chrdata_s
     s32 mField684;              /* 0x0684 */
     u8 pad688[0x08];
     s32 mField690;              /* 0x0690: compared with mField684, often copied from the player's */
-    u8 pad694[0x348];
+    u8 pad694[0x320];
+    s32 mField9B4;              /* 0x09B4 */
+    s32 mField9B8;              /* 0x09B8 */
+    u8 pad9BC[0x20];
     s32 mField9DC;              /* 0x09DC: the state to change to, -1 for none */
     s32 laststate;              /* 0x09E0 */
     s32 mField9E4;              /* 0x09E4: 0 on each change of state; other states use it as an f32 */
     u8 pad9E8[0xB0];
     f32 mFieldA98;              /* 0x0A98: grows with time while mField2C has 0x80 (func_003C6970) */
-    u8 padA9C[0x1DC];
+    u8 padA9C[0x14];
+    s64 mFieldAB0;              /* 0x0AB0 */
+    u8 padAB8[0x08];
+    s64 mFieldAC0;              /* 0x0AC0 */
+    u8 padAC8[0x34];
+    f32 mFieldAFC;              /* 0x0AFC */
+    u8 padB00[0x38];
+    f32 mFieldB38;              /* 0x0B38 */
+    f32 mFieldB3C;              /* 0x0B3C */
+    u8 padB40[0xB8];
+    void *mFieldBF8;            /* 0x0BF8 */
+    u8 padBFC[0x7C];
     s32 mFieldC78;              /* 0x0C78: flags */
 } chrdata_s;
 
@@ -67,6 +86,14 @@ STATIC_ASSERT(((u32)&(((chrdata_s *)0)->team)) == 0x84, chrdata_team_off);
 STATIC_ASSERT(((u32)&(((chrdata_s *)0)->gunsheld)) == 0x558, chrdata_gunsheld_off);
 STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mField690)) == 0x690, chrdata_690_off);
 STATIC_ASSERT(((u32)&(((chrdata_s *)0)->laststate)) == 0x9E0, chrdata_laststate_off);
+STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mField10)) == 0x10, chrdata_10_off);
+STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mField30)) == 0x30, chrdata_30_off);
+STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mField9B4)) == 0x9B4, chrdata_9B4_off);
+STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mFieldAB0)) == 0xAB0, chrdata_AB0_off);
+STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mFieldAC0)) == 0xAC0, chrdata_AC0_off);
+STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mFieldAFC)) == 0xAFC, chrdata_AFC_off);
+STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mFieldB38)) == 0xB38, chrdata_B38_off);
+STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mFieldBF8)) == 0xBF8, chrdata_BF8_off);
 STATIC_ASSERT(((u32)&(((chrdata_s *)0)->mFieldC78)) == 0xC78, chrdata_C78_off);
 
 #endif /* TSFP_GAME_CHRDATA_H */

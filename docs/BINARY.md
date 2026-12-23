@@ -193,6 +193,8 @@ own data at `+0x7C`, so a read through it does not prove a character. Names from
 - `team` (`+0x84`): drafts compare it between two characters, for equality.
 - `gunsheld` (`+0x558`, 0x46 bytes): `func_0034D910` stores 0x41 in `+0x94` and 1 in `+0x599`, which is `gunsheld[0x41]`; so
   `+0x94`, an index into `data_006834A8`, indexes this array too.
+- Fields without a name take their type from the vote of the drafts (`field_types.py 7C --only ...`, 2026-12-22). `+0x10`, `+0x18`,
+  `+0xAB0` and `+0xAC0` are 64-bit words, which TS2's struct does not have.
 - The weapon in use is a `chrgun_s` at `+0x1E0`: that address goes to functions that read `gunType` and the ammo
   (`func_002EA2E0`, `func_002E59B8`), and `+0x210`, long known as a weapon type, is its `gunType` (`+0x30`).
 

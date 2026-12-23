@@ -276,6 +276,10 @@ Decided (every decision of the owner goes here, or in the doc it concerns with a
   it. Commits and pushes only when the owner says so (`AGENTS.md`).
 - **Type of `data_006EC848` (2026-12-22, the owner left it to the agent):** a pointer to a struct, `UnkObj6EC848 *`,
   declared once in `include/game/unk_006EC848.h`; no block declares it by hand. Eight functions match with it.
+- **Order of the fronts (2026-12-22):** the permuter, then families of twin functions, then Fesl; drawing by hand and typing of globals
+  paused. Later the same day the owner chose to try `player_s` and `chrdata_s` with TS2's STABS and the cheat codes first. Tried: with the
+  commonest type for each character field, 16 of 144 drafts change, 1 gets closer (77 to 76 words) and none matches. The drafts of
+  `currentplayer` already use `player_s`. So these types serve to read the code, not to match it.
 - **Names of the player globals (2026-12-22):** `0x00653AAC` is `players` and `0x00653AB0` `currentplayer`, as in *TimeSplitters 2*
   (evidence in `docs/BINARY.md`). The converter takes any name from `config/symbols.txt`.
 
