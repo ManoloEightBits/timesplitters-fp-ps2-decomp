@@ -219,7 +219,7 @@ f32 func_0010B208(void *);
 void func_0010D158(void *, s32, s32, f32, f32);
 s32 func_0013A188(s32);
 void func_004627D8(s32, s32 *, s32 *, f32);
-void func_005D9A18(void *, const char *, s32);
+void func_005D9A18(void *, const char *, ...);
 
 /* Synthesized from m2c (0x00475350) */
 typedef struct UnkObj475350

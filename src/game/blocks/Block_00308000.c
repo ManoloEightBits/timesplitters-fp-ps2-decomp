@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x00308000..0x0030BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -129,5 +130,164 @@ void func_00309828(s32 arg0)
             func_0035C0A8();
         }
         break;
+    }
+}
+
+extern s32 data_00628E50;
+extern u8 data_00628E9D;
+void func_001128F0();
+void func_001226C0(s32);
+void func_0014B478();
+void func_001C1610();
+void func_00211540();
+void func_0027C5E8();
+void func_00110E90();
+void func_00112138();
+void func_00124248();
+void func_00127398();
+void func_0013ACC0(s32);
+void func_00163378();
+void func_0016F800();
+void func_001858C8();
+void func_00191288();
+void func_00196CE8();
+void func_001BB408();
+void func_001D92C0();
+void func_001F9608();
+void func_0022EC98();
+void func_0023E920();
+void func_0023FC60();
+void func_002866E0();
+void func_0028EAE0();
+void func_002F59C8();
+void func_002F59E8();
+void func_0038BD10();
+void func_00466CC8();
+void func_00485A78();
+void func_004DBE68();
+void func_004E0960();
+s32 func_004F5550();
+s32 func_004F58D8(s32);
+
+/* Synthesized from m2c (0x003080B0) */
+typedef struct UnkObj3080B0_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x49];
+    u8 mField4D; /* 0x4D */
+    char pad4E[0x2];
+    s32 mField50; /* 0x50 */
+    char pad54[0x761C];
+    s32 mField7670; /* 0x7670 */
+} UnkObj3080B0_elem;
+
+void func_003080B0(void)
+{
+    s32 var_a0;
+
+    func_00163378();
+    switch (((UnkObj3080B0_elem *)(u8 *)(&data_00687670))->mField00)
+    {
+    case 0x65:
+        func_001226C0((s32)currentview + 0x224);
+        func_00196CE8();
+        func_00191288();
+        func_00112138();
+        func_001128F0();
+        func_00127398();
+        func_00124248();
+        func_0027C5E8();
+        func_00211540();
+        return;
+    case 0x66:
+        func_001226C0((s32)currentview + 0x224);
+        func_00485A78();
+        func_001C1610();
+        /* Duplicate return node #3. Try simplifying control flow for better match */
+        func_00196CE8();
+        func_00191288();
+        func_00112138();
+        func_001128F0();
+        func_00127398();
+        func_00124248();
+        func_0027C5E8();
+        func_00211540();
+        return;
+    case 0x67:
+        func_001226C0((s32)currentview + 0x224);
+        func_00112138();
+        func_001128F0();
+        func_0014B478();
+        return;
+    case 0x68:
+        func_001226C0((s32)currentview + 0x224);
+        func_004DBE68();
+        func_00196CE8();
+        func_00191288();
+        func_00112138();
+        func_001128F0();
+        return;
+    case 0x69:
+        func_001C1610();
+        return;
+    case 0x6A:
+    case 0x6B:
+        func_001226C0((s32)currentview + 0x224);
+        return;
+    default:
+        func_001226C0((s32)currentview + 0x224);
+        func_0016F800();
+        if (((UnkObj3080B0_elem *)(u8 *)(&data_00628E50))->mField50 & 0x20000000)
+        {
+            func_001D92C0();
+            func_0023FC60();
+            func_00211540();
+            func_0022EC98();
+            func_00196CE8();
+            func_00191288();
+            func_00112138();
+            func_001F9608();
+            func_001128F0();
+            func_0028EAE0();
+            func_0027C5E8();
+            return;
+        }
+        func_0023FC60();
+        func_00211540();
+        func_001BB408();
+        func_0022EC98();
+        func_0023E920();
+        func_00196CE8();
+        func_00191288();
+        func_002F59E8();
+        func_002866E0();
+        func_001D92C0();
+        func_002F59C8();
+        func_004E0960();
+        func_00112138();
+        func_001128F0();
+        func_0028EAE0();
+        func_0027C5E8();
+        func_0038BD10();
+        func_001858C8();
+        func_00110E90();
+        func_00466CC8();
+        if (((UnkObj3080B0_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA)
+        {
+            if (((UnkObj3080B0_elem *)(u8 *)(&data_00687670))->mField00 == 0x38)
+            {
+                func_004DBE68();
+            }
+        }
+        if (data_00628E9D != 0xA)
+        {
+            var_a0 = 0;
+            if (func_004F5550() != 0)
+            {
+                var_a0 = func_004F58D8(0) != 0;
+            }
+            func_0013ACC0(var_a0);
+        }
+        return;
     }
 }

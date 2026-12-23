@@ -30,7 +30,7 @@ void func_001FDF68(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 }
 
 s32 func_002CFD50(s32);
-void func_001FEDA0(s32, s32, s32, s32, s32, s32);
+void func_001FEDA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_001FF030(s32, s32, s32, s32, s32, s32);
 void func_001FF330(s32, s32, s32, s32, s32, s32, f32, f32);
 
@@ -435,4 +435,42 @@ void func_001FD1F0(s32 arg0, s32 arg1, f32 fparg0)
     func_002CFD50(temp_s6);
     func_002D0960(temp_s5);
     return;
+}
+
+extern s32 * data_00671420;
+s32 miscTextureGetNum(s32);
+s32 func_00277EC0();
+
+/* Synthesized from m2c (0x001FEDA0) */
+typedef struct UnkObj1FEDA0_elem
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+} UnkObj1FEDA0_elem;
+
+void func_001FEDA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+{
+    s32 temp_v0;
+    s32 u;
+    s32 v;
+    s32 x;
+    s32 y;
+    s32 mask;
+    s32 step;
+    s32 size;
+
+    temp_v0 = miscTextureGetNum(arg4);
+    size = ((UnkObj1FEDA0_elem *)(u8 *)(((temp_v0 * 0x68) + *(s32 *)data_00671420)))->mField4C;
+    dlSelectTextureKick(temp_v0);
+    step = size * 0x10;
+    mask = size - 1;
+    for (x = arg0; x < arg2; x += size)
+    {
+        for (y = arg1; y < arg3; y += size)
+        {
+            u = (func_00277EC0() & mask) * 0x10;
+            v = (func_00277EC0() & mask) * 0x10;
+            func_002D3698(x, y, x + size, y + size, u, v, u + step, v + step, arg5);
+        }
+    }
 }

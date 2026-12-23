@@ -590,3 +590,34 @@ void func_004E0528(void)
     currentview->flags = (s32) (currentview->flags | 0x8000);
     return;
 }
+
+extern s32 data_00832320;
+extern s32 data_00832430;
+void func_0021D570(s32, void *, s32);
+extern s32 data_00832298;
+
+/* Synthesized from m2c (0x004E1020) */
+void func_004E1020(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 *var_a1;
+
+    var_a1 = NULL;
+    switch (arg0)                                   /* irregular */
+    {
+    case 0:
+        var_a1 = (s32 *)&data_00832298;
+        break;
+    case 2:
+        var_a1 = &data_00832430;
+        break;
+    case 1:
+        var_a1 = &data_00832320;
+        break;
+    }
+    if (var_a1 != NULL)
+    {
+        func_0021D570(arg2, var_a1, 0);
+        func_004E0FA0(arg1);
+    }
+    return;
+}

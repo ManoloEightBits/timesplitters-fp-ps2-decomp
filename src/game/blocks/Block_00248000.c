@@ -236,7 +236,7 @@ f32 func_0010B288(void *);
 void func_0010D118(void *, s32, f32, f32);
 f32 func_00247038();
 void func_002D0960(s32);
-void func_005D9A18(void *, const char *, s32);
+void func_005D9A18(void *, const char *, ...);
 
 /* Synthesized from m2c (0x0024AD18) */
 typedef struct UnkObj24AD18_temp_s0

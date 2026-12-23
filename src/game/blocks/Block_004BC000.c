@@ -641,3 +641,93 @@ void func_004BFD00(s32 arg0)
     func_00157FF0(data_00643674);
     func_00152078();
 }
+
+extern s32 data_0082F58C;
+extern s32 data_0082F590;
+extern s32 data_0082F5BC;
+s32 func_004F5550();
+s32 func_00502680();
+
+/* Synthesized from m2c (0x004BF8D8) */
+void func_004BF8D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+
+    data_0082F588 = 1;
+    if (func_00502680() != 0)
+    {
+        if (func_004F5550() != 0)
+        {
+            data_0082F588 |= 8;
+        }
+    }
+    data_0082F5B8 = arg3;
+    data_0082F58C = arg1;
+    data_0082F590 = arg2;
+    data_0082F55C = 0;
+    data_0082F558 = 0;
+    data_0082F560 = arg0;
+    data_0082F5BC = 0;
+    func_004BD418(arg0);
+    return;
+}
+
+/* Synthesized from m2c (0x004BF9A8) */
+void func_004BF9A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    data_0082F588 = 5;
+    data_0082F5B8 = arg3;
+    data_0082F560 = arg0;
+    data_0082F58C = arg1;
+    data_0082F590 = arg2;
+    data_0082F55C = 0;
+    data_0082F558 = 0;
+    data_0082F5BC = 0;
+    func_004BD418();
+    return;
+}
+
+extern s32 data_006D1258;
+extern s32 data_0082F568;
+void func_00163738(s32, s32, s32, void *);
+void func_0015F088(void);
+s32 func_00162D80(s32, s32);
+s16 func_004BD1E8();
+void func_005DA1B8(s8 *, void *);
+
+/* Synthesized from m2c (0x004BE1A8) */
+typedef struct UnkObj4BE1A8_elem
+{
+    s8 mField00; /* 0x00 */
+    char pad01[0x23];
+    s16 mField24; /* 0x24 */
+    s16 mField26; /* 0x26 */
+} UnkObj4BE1A8_elem;
+
+void func_004BE1A8(s32 arg0)
+{
+    if (func_004BD1E8() == 0x28)
+    {
+        func_00163738(arg0, -1, func_00162D80(0x20, 0), func_004BC820);
+        return;
+    }
+    data_0082F544 = 1;
+    if ((data_00687670 == 0x65) && (((UnkObj4BE1A8_elem *)(u8 *)(&data_0082F568))->mField00 != 0))
+    {
+        func_005DA1B8(&data_0082F518, &data_0082F568);
+    }
+    else
+    {
+        (*(s8 *)((u8 *)&data_0082F568)) = 0;
+        ((UnkObj4BE1A8_elem *)(u8 *)(&data_0082F518))->mField00 = 0;
+    }
+    ((UnkObj4BE1A8_elem *)(u8 *)(&data_0082F518))->mField24 = func_004BD1E8();
+    ((UnkObj4BE1A8_elem *)(u8 *)(&data_0082F518))->mField26 = 0;
+    if (data_0082F588 & 1)
+    {
+        func_0015F088();
+        func_00159008(data_0082F560, &data_006D1258);
+        return;
+    }
+    func_0015F330(arg0, &data_0082F518, 0x1F, 0, 0, func_004BE040, func_004BDFF0, 5e+01f);
+    return;
+}

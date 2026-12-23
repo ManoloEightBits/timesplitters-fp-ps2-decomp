@@ -159,3 +159,27 @@ void func_00495ED8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1, f32 fpa
 {
     func_00490060(arg0, arg0, arg1, arg2, fparg0, fparg1, fparg0, fparg1, fparg2, fparg3, fparg4, fparg5);
 }
+
+void func_004977C0(s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00497F90) */
+typedef struct UnkObj497F90_elem
+{
+    char pad00[0xE4];
+    f32 mFieldE4; /* 0xE4 */
+    f32 mFieldE8; /* 0xE8 */
+} UnkObj497F90_elem;
+
+void func_00497F90(s32 arg0)
+{
+
+    if (0.001f < ((UnkObj497F90_elem *)(u8 *)(((data_00643670 * 0x1E8) + &data_00643678)))->mFieldE4)
+    {
+        func_004977C0(0, 1, 0, arg0);
+    }
+    if (((UnkObj497F90_elem *)(u8 *)(((data_00643670 * 0x1E8) + &data_00643678)))->mFieldE8 < 99.999f)
+    {
+        func_004977C0(1, 2, 0, arg0);
+    }
+    return;
+}

@@ -21,7 +21,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    that do not match as m2c wrote them (`--status regs`, `--status diff`), over those that need no struct, and over
    1,121 functions the sweep had merged with the one before (a function can end in a branch back to its epilogue or in
    a tail call; `inspect_tu.parse_func_boundaries` now finds the next one when it opens a stack frame).
-   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 7,899 match,
+   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 8,009 match,
    SHA identical. Next:
    - **Done 2026-12-22, the two steps the owner chose:** everything under `NON_MATCHING` matches (11 functions, with
      `gameConvertRankToString` and `func_003889E8`; the forms are in `docs/MATCHING.md`), and the game was swept again
@@ -34,7 +34,10 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      without) but is not the main cause, and no single cause stands out. Solving the closest by hand shows which rules are missing:
      the first seven gave `index_loops.py`, and the next groups (20 more by hand) the rules of `game_idioms.py`, zeros that are
      `0.0f`, addresses written as numbers and loops that count down (`docs/MATCHING.md`). Open after some tries: `func_003B8788`,
-     `func_004E2B60`, `func_0016AFE0`, `func_001C3318`, `func_00340280`, `func_003BA710`, `func_00469680`, `func_004E3D90`. Reordering statements (approved the same day) gave 3 matches in 508 and is closed.
+     `func_004E2B60`, `func_0016AFE0`, `func_001C3318`, `func_00340280`, `func_003BA710`, `func_00469680`, `func_004E3D90`, `func_00374640`,
+     `func_00480590`, `func_004B5AA0`, `func_0028AA10`, `func_002BE650`, `func_00514DD0`, `func_00512640`, `func_002DDBC0`,
+     `func_004A3D60`, `func_00504190`, `func_002CB390`, `func_00176A78`; `func_001C7C68` is solved but clashes with its block. The
+     converter dropped `data_X = arg0;` until 2026-12-23: check with `draft_losses.py` after each change. Reordering statements (approved the same day) gave 3 matches in 508 and is closed.
    - **Typing the shared globals** (the owner's choice, 2026-12-22): done `currentview`, `currentwindow`, `data_006C3E60` and
      `data_006B0A20` (`docs/BINARY.md`, "Shared globals with a known type"). `data_0076E90C` (125) was
      tried: it is a DMA chain, but no one type fits and only 2 functions came out (`docs/MATCHING.md`, "Packets of the DMA chain";

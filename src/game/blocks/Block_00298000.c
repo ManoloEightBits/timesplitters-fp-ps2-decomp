@@ -442,3 +442,39 @@ void func_0029B6F8(UnkObj29B6F8 *arg0, f32 fparg0, f32 fparg1)
     arg0->mField28 = temp_f0;
     arg0->mField00 = arg0->mField14 = temp_f0;
 }
+
+extern u16 data_0066D5C4;
+extern s32 data_00814598;
+extern s16 data_0081459A;
+
+/* Synthesized from m2c (0x0029BEB0) */
+typedef struct UnkObj29BEB0_elem
+{
+    char pad00[0x2];
+    s16 mField02; /* 0x02 */
+    s16 mField04; /* 0x04 */
+} UnkObj29BEB0_elem;
+
+s32 func_0029BEB0(s32 arg0)
+{
+    s32 temp_a0;
+    s32 var_v0;
+
+    temp_a0 = arg0 & 0xFF;
+    switch (temp_a0)                                /* irregular */
+    {
+    default:
+        var_v0 = 0;
+        break;
+    case 0:
+        var_v0 = *(s16 *)&data_00814598 > 0;
+        break;
+    case 2:
+        return (((UnkObj29BEB0_elem *)(u8 *)(&data_00814598)))->mField04 > (((UnkObj29BEB0_elem *)(u8 *)(&data_00814598)))->mField02;
+        break;
+    case 1:
+        var_v0 = data_0081459A < (data_0066D5C4 + 0x58);
+        break;
+    }
+    return var_v0;
+}

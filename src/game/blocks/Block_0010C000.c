@@ -10,7 +10,7 @@
 void func_0010D710();                          // 0x0010D710
 s32 func_00142F68();                           // 0x00142F68
 void func_00142FD8(s32);                       // 0x00142FD8
-void func_005D9A18(void *, const char *, s32); // 0x005D9A18
+void func_005D9A18(void *, const char *, ...); // 0x005D9A18
 extern s32 data_00617688;
 extern s32 data_0061768C;
 extern s32 data_00617690;

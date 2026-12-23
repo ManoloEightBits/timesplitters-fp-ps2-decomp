@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/prop.h"
 #include "game/view.h"
 #include "game/player.h"
 
@@ -534,4 +535,98 @@ void func_001C7B98(UnkObj1C7B98 *arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fpa
     arg0->mFieldFF4 = (f32) ((UnkObj1C7B98_temp_a1 *)temp_a1)->mField1C;
     arg0->mFieldFE0 = fparg0;
     arg0->mFieldFDC = fparg1;
+}
+
+extern s32 data_0066EBAC;
+extern s32 data_0066EBB0;
+void func_00122738(s32, s32, s32, s32, s32);
+void func_0029FD00(void *, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x001C7C68) */
+typedef struct UnkObj1C7C68
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+} UnkObj1C7C68;
+typedef struct UnkObj1C7C68_players
+{
+    char pad00[0x8];
+    void *mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    char pad10[0x1428];
+    void *mField1438; /* 0x1438 */
+    s32 mField143C; /* 0x143C */
+} UnkObj1C7C68_players;
+typedef struct UnkObj1C7C68_temp_t0
+{
+    char pad00[0xC10];
+    u32 mFieldC10; /* 0xC10 */
+} UnkObj1C7C68_temp_t0;
+typedef struct UnkObj1C7C68_temp_t1_2
+{
+    char pad00[0x21C];
+    s32 mField21C; /* 0x21C */
+} UnkObj1C7C68_temp_t1_2;
+typedef struct UnkObj1C7C68_temp_t1_3
+{
+    char pad00[0x21C];
+    s32 mField21C; /* 0x21C */
+} UnkObj1C7C68_temp_t1_3;
+typedef struct UnkObj1C7C68_temp_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj1C7C68_temp_t3;
+typedef struct UnkObj1C7C68_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x10];
+    s32 mField14; /* 0x14 */
+} UnkObj1C7C68_elem;
+
+void func_001C7C68(UnkObj1C7C68 *arg0)
+{
+    void *sp0;
+    s32 var_s2;
+    void *temp_t0;
+    void *temp_t1_2;
+    void *temp_t1_3;
+    void *var_a0;
+
+    sp0 = arg0;
+    for (var_s2 = 0; var_s2 < data_00687674; var_s2++)
+    {
+        temp_t0 = (*(void **)((u8 *)((*(void **)((u8 *)((((var_s2 * 0x1430)) + (u8 *)players)) + 0x14))) + 0x7C));
+        var_a0 = propFromHandle64A4D4((u32 *)&((UnkObj1C7C68_temp_t0 *)temp_t0)->mFieldC10);
+        if (var_a0 != ((void *)0))
+        {
+            func_0029FD00(var_a0, ((UnkObj1C7C68_elem *)(u8 *)((((var_s2 * 0x1430)) + (u8 *)players)))->mField14, 0, 0, 0);
+        }
+    }
+    if ((data_00628E9D == 0xA) && (data_00687674 >= 2))
+    {
+        if (arg0->mField00 == 0)
+        {
+            func_00122738(arg0->mField08 + 0x224, 0, 0, ((UnkObj1C7C68_elem *)(u8 *)(&data_0066EBAC))->mField00 - 1, data_0066EBB0 - 1);
+            temp_t1_2 = ((UnkObj1C7C68_players *)players)->mField1438;
+            if (temp_t1_2 != ((void *)0))
+            {
+                ((UnkObj1C7C68_temp_t1_2 *)temp_t1_2)->mField21C = (s32) (((UnkObj1C7C68_temp_t1_2 *)temp_t1_2)->mField21C & ~1);
+                ((UnkObj1C7C68_players *)players)->mField143C = (s32) (((UnkObj1C7C68_players *)players)->mField143C | 2);
+            }
+        }
+        else
+        {
+            func_00122738(arg0->mField08 + 0x224, 0, 0, (*(s32 *)((u8 *)&data_0066EBAC)) - 1, data_0066EBB0 - 1);
+            temp_t1_3 = players->view;
+            if (temp_t1_3 != ((void *)0))
+            {
+                ((UnkObj1C7C68_temp_t1_3 *)temp_t1_3)->mField21C = (s32) (((UnkObj1C7C68_temp_t1_3 *)temp_t1_3)->mField21C & ~1);
+                players->flags = (s32) (players->flags | 1);
+            }
+        }
+        data_00653058 = 1 << arg0->mField00;
+    }
+    return;
 }

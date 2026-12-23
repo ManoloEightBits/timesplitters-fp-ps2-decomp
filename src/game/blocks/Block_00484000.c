@@ -54,7 +54,7 @@ s32 func_001589D8(s32);
 void func_001503A0(s32, void *, s32);
 s32 func_00104B28(s32);
 s32 func_00499680(s32);
-void func_005D9A18(void *, s32, s32);
+void func_005D9A18(void *, const char *, ...);
 
 /* Synthesized from m2c (0x00485488) */
 typedef struct UnkObj485488_elem
@@ -350,4 +350,66 @@ void func_004858F0(void)
         func_001503A0(temp_s1, temp_s0, func_00104B28(0x9CE));
     }
     return;
+}
+
+void *func_00158A30();
+s32 func_0049E4F0();
+
+/* Synthesized from m2c (0x00484FB8) */
+typedef struct UnkObj484FB8_temp_t2
+{
+    char pad00[0x25C];
+    s32 mField25C; /* 0x25C */
+} UnkObj484FB8_temp_t2;
+typedef struct UnkObj484FB8_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x204];
+    s32 mField214; /* 0x214 */
+} UnkObj484FB8_elem;
+
+s32 func_00484FB8(void)
+{
+    s32 temp_t2_2;
+    s32 var_s1;
+
+    var_s1 = 0;
+    if (!(data_006C3E60->mField25C & 0x16004008))
+    {
+        if (func_00158A30() != ((void *)0))
+        {
+            if (!(((UnkObj484FB8_elem *)(u8 *)(func_00158A30()))->mField214 & 4))
+            {
+                goto block_4;
+            }
+        }
+        else
+        {
+block_4:
+            if (!(((UnkObj484FB8_temp_t2 *)data_006C3E60)->mField25C & 0x80))
+            {
+                if (func_001589D8(((UnkObj484FB8_elem *)(u8 *)(((data_00643670 * 0x1E8) + &data_00643678)))->mField0C) == data_006C3E58)
+                {
+                    goto block_7;
+                }
+            }
+            else
+            {
+block_7:
+                if (!(((UnkObj484FB8_temp_t2 *)data_006C3E60)->mField25C & 0x20))
+                {
+                    if (func_0049E4F0() == 0)
+                    {
+                        temp_t2_2 = data_006C3E60->mField2F34;
+                        if ((temp_t2_2 == -1) && (data_006C3E60->mField2F10 == temp_t2_2) && (data_006C3E60->mField2F7C == 0))
+                        {
+                            var_s1 = ~data_006C3E60->mField1185C == 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return var_s1;
 }

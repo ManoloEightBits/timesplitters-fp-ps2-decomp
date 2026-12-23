@@ -11,9 +11,9 @@ s32 func_00116438(s32);                    // 0x00116438
 void func_00116490(s32, s32, s32);         // 0x00116490
 s32 miscTextureGetNum(s32);                    // 0x00160B68
 void func_00164368(s32);                   // 0x00164368
-void func_002C8ED0(void *, s32, s32, s32); // 0x002C8ED0
-void func_002C8F68(void *, s32, s32, s32); // 0x002C8F68
-void func_002C9008(void *, s32, s32, s32); // 0x002C9008
+void func_002C8ED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3); // 0x002C8ED0
+void func_002C8F68(s32 arg0, s32 arg1, s32 arg2, s32 arg3); // 0x002C8F68
+void func_002C9008(s32 arg0, s32 arg1, s32 arg2, s32 arg3); // 0x002C9008
 s32 func_004BD098();                       // 0x004BD098
 s32 func_004BD0B8();                       // 0x004BD0B8
 s32 func_00545118();                       // 0x00545118
@@ -668,5 +668,49 @@ void func_002CAF00(void)
         var_s1 += 4;
     } while (var_s0 >= 0);
     func_002CAEE0();
+    return;
+}
+
+void func_00116048();
+
+/* Synthesized from m2c (0x002C8ED0) */
+void func_002C8ED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    data_0081D308 = 0;
+    func_005DA1B8(&data_0081D310, arg0);
+    data_0081D390 = arg1;
+    data_0081D394 = arg2;
+    data_0081D398 = arg3;
+    func_00164368(3);
+    data_00671198 = data_00669370;
+    func_00116048();
+    return;
+}
+
+/* Synthesized from m2c (0x002C8F68) */
+void func_002C8F68(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    data_0081D308 = 1;
+    func_005DA1B8(&data_0081D310, arg0);
+    data_0081D390 = arg1;
+    data_0081D394 = arg2;
+    data_0081D398 = arg3;
+    func_00164368(3);
+    data_00671198 = data_00669370;
+    func_00116048();
+    return;
+}
+
+/* Synthesized from m2c (0x002C9008) */
+void func_002C9008(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    data_0081D308 = 2;
+    func_005DA1B8(&data_0081D310, arg0);
+    data_0081D390 = arg1;
+    data_0081D394 = arg2;
+    data_0081D398 = arg3;
+    func_00164368(3);
+    data_00671198 = data_00669370;
+    func_00116048();
     return;
 }

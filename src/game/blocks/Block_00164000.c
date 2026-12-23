@@ -230,7 +230,7 @@ s32 func_00164528(u32 arg0)
     return var_v0;
 }
 
-void func_005D9A18();
+void func_005D9A18(void *, const char *, ...);
 
 /* Synthesized from m2c (0x00165000) */
 void func_00165000(s32 arg0, s32 arg1, s32 arg2)

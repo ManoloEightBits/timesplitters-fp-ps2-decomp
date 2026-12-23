@@ -627,3 +627,39 @@ void *func_001D8C90(s32 arg0)
     data_00656208 = 1;
     return temp_s0;
 }
+
+extern char data_00656168;
+extern f32 data_0061E60C;
+void func_001141B0(s32, s32, f32, f32);
+u32 func_00277E40();
+
+/* Synthesized from m2c (0x001D84C8) */
+void func_001D84C8(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 *temp_s1;
+    s32 *var_t2;
+    u32 var_s0;
+
+    if (!(arg2 & 0x20020000) && (var_s0 = 0, ((arg0 < 0x23) != 0)))
+    {
+        if (!(arg2 & 0x10000))
+        {
+            temp_s1 = *(s32 **)((arg0 * 4) + &data_00656168);
+            var_t2 = temp_s1;
+            if (*temp_s1 != 0)
+            {
+                s32 *tmp1 = var_t2;
+                do
+                {
+                    var_t2 += 1;
+                    var_s0 += 1;
+                    tmp1 += 1;
+                } while (*tmp1);
+            }
+            func_001141B0(*(s32 *)(((func_00277E40() % var_s0) * 4) + (u8 *)temp_s1), arg1, 25.0f, data_0061E60C);
+            return;
+        }
+        func_001141B0((func_00277E40() & 3) + 0xCD6, arg1, 25.0f, data_0061E60C);
+    }
+    return;
+}

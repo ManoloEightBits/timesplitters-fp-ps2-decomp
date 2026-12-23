@@ -980,7 +980,7 @@ void func_004AABD0(UnkObj4AABD0 *arg0, s32 arg1)
 }
 
 void func_0014FA80(s32, void *, s32);
-void func_005D9A18(void *, s32, s32);
+void func_005D9A18(void *, const char *, ...);
 
 /* Synthesized from m2c (0x004AB438) */
 typedef struct UnkObj4AB438_elem

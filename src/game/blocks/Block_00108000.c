@@ -264,7 +264,7 @@ s32 func_00135B70(void *);
 s32 func_00136B78(void *, s32, const char *, s32);
 s32 func_00138890(s32);
 s32 func_0018BFE0(s32);
-void func_005D9A18(void *, const char *, s32, s32);
+void func_005D9A18(void *, const char *, ...);
 
 /* Synthesized from m2c (0x00109AD0) */
 typedef struct UnkObj109AD0_temp_v0

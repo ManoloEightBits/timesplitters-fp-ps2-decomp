@@ -422,3 +422,34 @@ void func_0023E128(UnkObj23E128 *arg0)
         } while (var_s1 < temp_s2);
     }
 }
+
+void func_002400A8(void *);
+
+/* Synthesized from m2c (0x0023FF58) */
+typedef struct UnkObj23FF58_temp_a0
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+} UnkObj23FF58_temp_a0;
+
+void func_0023FF58(void)
+{
+    s32 var_s0;
+    s32 var_s1;
+    void *temp_a0;
+
+    for (var_s1 = 0; var_s1 < data_0080A1A8; var_s1++)
+    {
+        temp_a0 = data_006612CC + ((var_s1 * 0x98));
+        if (((UnkObj23FF58_temp_a0 *)temp_a0)->mField20)
+        {
+            if ((((UnkObj23FF58_temp_a0 *)temp_a0)->mField24 & 0x10) || (((UnkObj23FF58_temp_a0 *)temp_a0)->mField28 == 0))
+            {
+                func_002400A8(temp_a0);
+            }
+        }
+    }
+    return;
+}

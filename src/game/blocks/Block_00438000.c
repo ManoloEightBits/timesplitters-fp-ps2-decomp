@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 extern f32 data_006450FC;
 extern f32 data_00645100;
@@ -177,4 +178,44 @@ void func_0043BBA8(s32 arg0, UnkObj43BBA8_arg1 *arg1, UnkObj43BBA8_arg2 *arg2)
     {
         func_0042BF20(arg0, arg1, &sp0, miscTextureGetNum(temp_s1), -1);
     }
+}
+
+extern s32 data_006B3CD0;
+void func_001226E8(s32, s32, s32, s32);
+void func_001229F0();
+void func_002D19D0(s32, s32, u32, s32, s32);
+
+/* Synthesized from m2c (0x00439A70) */
+typedef struct UnkObj439A70
+{
+    char pad00[0x1C];
+    void *mField1C; /* 0x1C */
+    char pad20[0x194];
+    f32 mField1B4; /* 0x1B4 */
+} UnkObj439A70;
+typedef struct UnkObj439A70_elem
+{
+    char pad00[0x80];
+    f32 mField80; /* 0x80 */
+} UnkObj439A70_elem;
+
+void func_00439A70(UnkObj439A70 *arg0)
+{
+    s32 temp_a0;
+    s32 temp_f0;
+
+    func_001226E8(0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
+    func_002D0BF8(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
+    func_001229F0();
+    if (data_006B3CD0 >= 2)
+    {
+        temp_a0 = (s32) data_0066EBAC / 2;
+        func_002D19D0(temp_a0 - 2, 0, temp_a0 + 2, data_0066EBB0, (s32) (arg0->mField1B4 * 127.0f) & 0xFF);
+    }
+    if (data_006B3CD0 >= 3)
+    {
+        temp_f0 = (s32) ((data_00645100 + (((UnkObj439A70_elem *)(u8 *)(arg0->mField1C))->mField80 * data_00645108)) * 0.5f);
+        func_002D19D0(0, temp_f0 - 2, data_0066EBAC, temp_f0 + 2, (s32) (arg0->mField1B4 * 127.0f) & 0xFF);
+    }
+    return;
 }

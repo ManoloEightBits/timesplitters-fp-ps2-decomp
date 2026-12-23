@@ -1011,3 +1011,21 @@ void func_0051B588(s32 arg0)
     func_00512160(&data_008376D0, arg0, 0xC, 0x124C, &data_008375F8, 3, 16.0f, 32.0f, 1.8e+02f, 1e+02f);
     func_00512240(func_00512990(arg0, 0xC), 3);
 }
+
+/* Synthesized from m2c (0x0051B8E8) */
+typedef struct UnkObj51B8E8
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj51B8E8;
+typedef struct UnkObj51B8E8_elem
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj51B8E8_elem;
+
+void func_0051B8E8(UnkObj51B8E8 *arg0)
+{
+    data_00837D20 = arg0;
+    *(f32 *)&((UnkObj51B8E8_elem *)(u8 *)(arg0->mField7C))->mField20 = 0.0f;
+}

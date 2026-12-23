@@ -644,3 +644,19 @@ void func_0053AF48(UnkObj53AF48 *arg0)
         return;
     }
 }
+
+extern s32 data_006F0158;
+extern s32 data_006F015C;
+extern s32 data_006F0170;
+
+/* Synthesized from m2c (0x0053B1B8) */
+void func_0053B1B8(s32 arg0, s32 arg1)
+{
+    data_006F0150 = arg0;
+    data_006F0154 = 1;
+    data_006F0158 = 1;
+    data_00840C70 = arg1;
+    data_006F0170 = -1;
+    data_006F015C = 0;
+    func_0055BE48(0, 0x6E);
+}

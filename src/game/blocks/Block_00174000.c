@@ -242,7 +242,7 @@ extern s32 data_00627BFC;
 s32 func_00135A68(void *, s32);
 void func_002CE0A0(s32, s32 *, s32 *);
 s32 func_002CF2D8(s32);
-void func_005D9A18(void *, const char *, s32, const char *);
+void func_005D9A18(void *, const char *, ...);
 
 /* Synthesized from m2c (0x00175018) */
 void func_00175018(s32 arg0, s32 arg1)

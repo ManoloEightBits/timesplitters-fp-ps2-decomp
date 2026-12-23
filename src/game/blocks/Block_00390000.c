@@ -102,11 +102,11 @@ typedef struct UnkObj392758_elem
     f32 mFieldD8; /* 0xD8 */
 } UnkObj392758_elem;
 
-void func_00392758(f32 fparg0)
+void func_00392758(s32 arg0, f32 fparg0)
 {
     void *temp_v0;
 
-    temp_v0 = func_003960C0();
+    temp_v0 = func_003960C0(arg0);
     if (temp_v0 != ((void *)0))
     {
         ((UnkObj392758_elem *)(u8 *)(((UnkObj392758_temp_v0 *)temp_v0)->mField04))->mFieldD8 = fparg0;
@@ -413,4 +413,34 @@ void func_00391D70(void)
     }
     func_0025C850(0x7FFFFFFF, func_00100A50());
     func_001C7C68(players);
+}
+
+void func_00389270(s32, s32);
+
+/* Synthesized from m2c (0x00392670) */
+void func_00392670(void)
+{
+    f32 temp_f20;
+    u32 temp_v0;
+
+    func_00389270(0x53465831, 1);
+    temp_v0 = func_003927A0();
+    switch (temp_v0)
+    {
+    case 2:
+        temp_f20 = 2.5f;
+        func_00392758(0x4F544830, temp_f20);
+        func_00392758(0x4F544831, temp_f20);
+        func_00392758(0x4F544832, temp_f20);
+        func_00392758(0x4F544833, temp_f20);
+        func_00392758(0x4F544834, temp_f20);
+        func_00392758(0x41544352, temp_f20);
+        return;
+    default:
+    case 0:
+    case 1:
+    case 3:
+    case 4:
+        return;
+    }
 }

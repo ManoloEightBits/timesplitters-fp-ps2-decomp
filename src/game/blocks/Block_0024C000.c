@@ -158,7 +158,7 @@ void func_0024D878(s32 *arg0, f32 fparg0)
     }
 }
 
-void func_005D9A18(void *, const char *, s16);
+void func_005D9A18(void *, const char *, ...);
 
 /* Synthesized from m2c (0x0024D4F8) */
 typedef struct UnkObj24D4F8

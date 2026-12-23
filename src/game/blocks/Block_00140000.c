@@ -196,7 +196,7 @@ void func_0013BB80(s32);
 void func_0013EF20();
 void *func_00141CD8(s32);
 void func_001BF710(s32);
-void **func_001422D0();
+void **func_001422D0(u32 arg0);
 extern char data_006DF0DC;
 void *func_001441D8(s32);
 s32 func_004DBA78(void *);
@@ -253,7 +253,7 @@ void func_00142600(s32 arg0, s32 arg1, s32 arg2)
 {
     void *temp_t3;
 
-    temp_t3 = *func_001422D0();
+    temp_t3 = *func_001422D0(arg0);
     ((UnkObj142600_temp_t3 *)temp_t3)->mField28 = arg2;
     ((UnkObj142600_temp_t3 *)temp_t3)->mField24 = arg1;
     ((UnkObj142600_temp_t3 *)temp_t3)->mField30 = 0;
@@ -466,9 +466,9 @@ typedef struct UnkObj1423B0_elem
     s32 mField28; /* 0x28 */
 } UnkObj1423B0_elem;
 
-s32 func_001423B0(void)
+s32 func_001423B0(s32 arg0)
 {
-    return ((UnkObj1423B0_elem *)(u8 *)(*func_001422D0()))->mField28;
+    return ((UnkObj1423B0_elem *)(u8 *)(*func_001422D0(arg0)))->mField28;
 }
 
 /* Synthesized from m2c (0x001423E8) */
@@ -478,9 +478,9 @@ typedef struct UnkObj1423E8_elem
     s32 mField34; /* 0x34 */
 } UnkObj1423E8_elem;
 
-s32 func_001423E8(void)
+s32 func_001423E8(s32 arg0)
 {
-    return ((UnkObj1423E8_elem *)(u8 *)(*func_001422D0()))->mField34;
+    return ((UnkObj1423E8_elem *)(u8 *)(*func_001422D0(arg0)))->mField34;
 }
 
 s32 func_00274328();
@@ -593,9 +593,9 @@ typedef struct UnkObj142378_elem
     s32 mField24; /* 0x24 */
 } UnkObj142378_elem;
 
-s32 func_00142378(void)
+s32 func_00142378(s32 arg0)
 {
-    return ((UnkObj142378_elem *)(u8 *)(*func_001422D0()))->mField24;
+    return ((UnkObj142378_elem *)(u8 *)(*func_001422D0(arg0)))->mField24;
 }
 
 /* Synthesized from m2c (0x00142FD8) */
@@ -849,11 +849,11 @@ void func_00141C50(UnkObj141C50 *arg0)
 }
 
 /* Synthesized from m2c (0x00142338) */
-s32 func_00142338(void)
+s32 func_00142338(s32 arg0)
 {
     s32 *temp_v0;
 
-    temp_v0 = func_001422D0();
+    temp_v0 = func_001422D0(arg0);
     if (!(temp_v0 == NULL))
     {
         return *temp_v0 + 4;
@@ -912,4 +912,22 @@ s32 func_00140EB8(s32 arg0, s32 arg1, s32 arg2)
         }
     }
     return var_s1;
+}
+
+/* Synthesized from m2c (0x001422D0) */
+void **func_001422D0(u32 arg0)
+{
+    void *var_v0;
+
+    func_00142298(arg0);
+    if ((arg0 < 8U) && (func_00142298(arg0) != 0))
+    {
+        var_v0 = (arg0 * 0x20FC) + (u8 *)&data_00628FB8;
+    }
+    else
+    {
+        var_v0 = NULL;
+    }
+    return var_v0;
+    return;
 }

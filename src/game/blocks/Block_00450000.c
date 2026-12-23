@@ -153,7 +153,7 @@ s32 func_00135BE8(void *, s32, s32);
 s32 miscTextureGetNum(s32);
 s32 func_00160BA0(s32);
 void func_002CE0A0(s32, s32, s32 *);
-void func_005D9A18(void *, const char *, s32);
+void func_005D9A18(void *, const char *, ...);
 
 /* Synthesized from m2c (0x004524A0) */
 typedef struct UnkObj4524A0_elem

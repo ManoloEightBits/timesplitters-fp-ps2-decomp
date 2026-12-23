@@ -672,3 +672,53 @@ void func_0056E460(s32 arg0, s32 arg1, UnkObj56E460_arg2 *arg2)
     }
     arg2->mField04 = var_t3;
 }
+
+void func_0056D7F0();
+extern char data_006FF6C0;
+extern s32 data_006FFEDC;
+s32 func_00502928(s32);
+
+/* Synthesized from m2c (0x0056DA18) */
+void func_0056DA18(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    s32 temp_s1;
+    s32 *temp_s0;
+    void **temp_v0;
+    void **temp_v0_2;
+    void **temp_v0_3;
+
+    data_006FFEE0 = 1;
+    data_006FFEDC = arg3;
+    temp_s1 = (func_00502928(arg3) == 0) ? 1 : 2;
+    temp_v0 = func_00595ED8(data_006FEE04);
+    temp_s0 = (arg3 * 4) + &data_006FF6C0;
+    (*(void (**)(void **, s32 *, s32, s32, s32, s32, s32, s32, s32 *, s32))((u8 *)(*temp_v0) + 0x30))(temp_v0, &data_006FF610, *temp_s0, temp_s1, arg1, arg2, 0, 0, temp_s0, 1);
+    temp_v0_2 = func_00595ED8(data_006FEE04);
+    temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF610, func_0056D7F0, 0, 0x2710);
+    return;
+}
+
+void func_0056DDD8();
+extern s32 data_0084FAA8;
+extern s32 data_0084FAEC;
+extern s32 data_0084FAF0;
+extern s32 data_0084FB08;
+
+/* Synthesized from m2c (0x0056EB68) */
+void func_0056EB68(s32 arg0, s32 arg1)
+{
+    data_0084FAE0 = data_0084FAA8 = 1;
+    data_0084FAEC = arg0;
+    void **temp_v0_3;
+    void **temp_v0;
+    data_0084FAF0 = arg1;
+
+    data_0084FAE8 = 0;
+    temp_v0 = func_00594FE8(data_006FEE04);
+    (*(void (**)(void **, s32 *))((u8 *)(*temp_v0) + 0x10))(temp_v0, &data_006FF680);
+    void **temp_v0_2 = func_00594FE8(data_006FEE04);
+    temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF680, func_0056DDD8, data_0084FB08, 0x2710);
+    return;
+}

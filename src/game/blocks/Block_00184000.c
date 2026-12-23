@@ -9,7 +9,7 @@
 s32 memAlloc(s32, s32);                   // 0x001079D8
 void func_00147278(s32);                       // 0x00147278
 void func_0038B2A8();                          // 0x0038B2A8
-void func_005D9A18(void *, const char *, s32); // 0x005D9A18
+void func_005D9A18(void *, const char *, ...); // 0x005D9A18
 extern s32 data_0064A16C;
 extern s32 data_0064A188;
 extern s32 data_0064A18C;

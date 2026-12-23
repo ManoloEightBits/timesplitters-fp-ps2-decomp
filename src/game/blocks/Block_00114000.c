@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x00114000..0x00117FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -193,7 +194,7 @@ extern s32 data_0066EBD0;
 extern s32 data_0066EBD8;
 extern s32 data_0066EBE0;
 void func_00581170();
-void func_005D9A18();
+void func_005D9A18(void *, const char *, ...);
 
 /* Synthesized from m2c (0x00116548) */
 void func_00116548(void)
@@ -447,4 +448,108 @@ void func_00116490(s32 *arg0, s32 arg1, s32 arg2)
     *arg0 = arg1;
     char *tmp2 = func_00274328((u8 *)arg0 + 4, arg2);
     ((UnkObj116490_elem *)(u8 *)(((u8 *)arg0 + arg2)))->mField04 = tmp2;
+}
+
+void func_00113AC8(f32 *, s32, s32, s32, f32, f32, f32);
+f32 func_00114880(s32, s32, f32);
+void func_002752F8(f32 *, f32, f32);
+
+/* Synthesized from m2c (0x001148F8) */
+typedef struct UnkObj1148F8_temp_t3_2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    void *mField08; /* 0x08 */
+} UnkObj1148F8_temp_t3_2;
+typedef struct UnkObj1148F8_elem
+{
+    char pad00[0x2A0];
+    s32 mField2A0; /* 0x2A0 */
+} UnkObj1148F8_elem;
+
+void func_001148F8(s32 arg0, f32 *arg1, s32 arg2, f32 fparg0)
+{
+    f32 var_f20;
+    s32 var_s1;
+    s32 var_s2;
+
+    var_f20 = 0.0f;
+    if (arg2 != 0)
+    {
+        var_s2 = 0;
+        for (var_s1 = 0; var_s1 < data_00687674; var_s1++)
+        {
+            if (*(s32 *)((u8 *)&players[var_s1] + 4) >= 0)
+            {
+                var_s2 += 1;
+                var_f20 += func_00114880(((UnkObj1148F8_elem *)*(void **)((u8 *)&players[var_s1] + 8))->mField2A0, arg2, fparg0);
+            }
+        }
+        var_f20 /= (f32) var_s2;
+    }
+    func_002752F8(arg1, var_f20, 0.025f);
+    func_00113AC8((u8 *)arg1 + 4, 0, arg0, 0, *arg1, 5e+01f, 1.0f);
+}
+
+extern s32 data_0061E634;
+extern s32 data_0061E638;
+extern s32 data_0079E5D8;
+extern s32 data_0079E658;
+extern s32 data_0079EC80;
+void makeIconSys(s32);
+
+/* Synthesized from m2c (0x001160E0) */
+void func_001160E0(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 *var_s1;
+
+    var_s1 = NULL;
+    switch (arg0)                                   /* irregular */
+    {
+    case 0:
+        var_s1 = (s32 *)&data_0061E910;
+        break;
+    case 2:
+        var_s1 = &data_0061EA10;
+        break;
+    case 1:
+        var_s1 = &data_0061E990;
+        break;
+    }
+    makeIconSys(arg0);
+    func_005DA1B8(&data_0079E5D8, var_s1);
+    data_0079E658 = arg0;
+    data_0061E634 = arg1;
+    data_0061E638 = arg2;
+    data_0079EC80 = 0;
+    data_0061E614 = 0xE;
+    data_0061E610 = 0;
+    return;
+}
+
+/* Synthesized from m2c (0x001161C0) */
+void func_001161C0(s32 arg0)
+{
+    s32 *var_s1;
+
+    var_s1 = NULL;
+    switch (arg0)                                   /* irregular */
+    {
+    case 0:
+        var_s1 = (s32 *)&data_0061E910;
+        break;
+    case 2:
+        var_s1 = &data_0061EA10;
+        break;
+    case 1:
+        var_s1 = &data_0061E990;
+        break;
+    }
+    makeIconSys(arg0);
+    func_005DA1B8(&data_0079E5D8, var_s1);
+    data_0079E658 = arg0;
+    data_0079EC80 = 0;
+    data_0061E614 = 0x10;
+    data_0061E610 = 0;
+    return;
 }

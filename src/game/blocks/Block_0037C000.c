@@ -509,3 +509,78 @@ void func_0037F668(void)
     } while (var_s1 >= 0);
     func_0018C410(0xFB);
 }
+
+void func_00119A28(void *, void *, void *);
+s32 func_00119BC8(void *, void *);
+
+/* Synthesized from m2c (0x0037F9E0) */
+typedef struct UnkObj37F9E0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj37F9E0;
+typedef struct UnkObj37F9E0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj37F9E0_arg1;
+typedef struct UnkObj37F9E0_data_0069E698
+{
+    char pad00[0x120];
+    s32 mField120; /* 0x120 */
+} UnkObj37F9E0_data_0069E698;
+typedef struct UnkObj37F9E0_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj37F9E0_sp0;
+typedef struct UnkObj37F9E0_sp10
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj37F9E0_sp10;
+
+s32 func_0037F9E0(UnkObj37F9E0 *arg0, UnkObj37F9E0_arg1 *arg1)
+{
+    UnkObj37F9E0_sp0 sp0;
+    UnkObj37F9E0_sp10 sp10;
+    s32 var_s0;
+    s32 var_s1;
+    s32 var_t3;
+    void *temp_a1_2;
+
+    var_s1 = 0;
+    sp0.mField00 = arg1->mField00 - arg0->mField00;
+    sp0.mField04 = arg1->mField04 - arg0->mField04;
+    sp0.mField08 = arg1->mField08 - arg0->mField08;
+    func_00119A28(&sp10, arg0, &sp0);
+    if (((UnkObj37F9E0_data_0069E698 *)data_0069E698)->mField120 > 0)
+    {
+        var_s0 = 0;
+        while (1)
+        {
+            temp_a1_2 = data_0069E698 + var_s0 + 4;
+            var_s0 += 0x1C;
+            if (!(func_00119BC8(&sp10, temp_a1_2) == 0))
+            {
+                var_t3 = var_s1;
+                break;
+            }
+            var_s1 += 1;
+            if (var_s1 >= ((UnkObj37F9E0_data_0069E698 *)data_0069E698)->mField120)
+            {
+                goto block_4;
+            }
+        }
+    }
+    else
+    {
+block_4:
+        var_t3 = -1;
+    }
+    return var_t3;
+}

@@ -212,7 +212,7 @@ s32 func_004BB2F8(s32 arg0)
     return ((UnkObj4BB2F8_elem *)(u8 *)(((arg0 * 0x220) + (u8 *)data_006C3E60)))->mField426C > 0;
 }
 
-void func_005D9928(s32, s32, s32, s32);
+void func_005D9928(void *, u32, const char *, ...);
 s32 func_00104B28(s32);
 
 /* Synthesized from m2c (0x004BA0D8) */
@@ -492,4 +492,61 @@ void func_004BA8A0(s32 arg0, s32 arg1)
             ((UnkObj4BA8A0_temp_t1 *)temp_t1)->mField0A = (u16) (temp_t2 - arg1);
         }
     }
+}
+
+extern char data_006C6110;
+
+/* Synthesized from m2c (0x004B9D00) */
+typedef struct UnkObj4B9D00
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj4B9D00;
+
+void func_004B9D00(UnkObj4B9D00 *arg0)
+{
+    s32 temp_s1;
+
+    if ((data_0082F434 != 0) && (arg0->mField04 == 0xE))
+    {
+        temp_s1 = data_0082F434 + 0x20;
+        func_005D9928(((u8 *)arg0) + 0x20, 0x3F, "%s %s", temp_s1, func_00104B28(*(s32 *)((arg0->mField08 * 4) + &data_006C6110)));
+    }
+}
+
+/* Synthesized from m2c (0x004B9C00) */
+typedef struct UnkObj4B9C00
+{
+    char pad00[0xA4];
+    s32 mFieldA4; /* 0xA4 */
+    char padA8[0x4];
+    void *mFieldAC; /* 0xAC */
+} UnkObj4B9C00;
+typedef struct UnkObj4B9C00_temp_s0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    s16 mField0C; /* 0x0C */
+} UnkObj4B9C00_temp_s0;
+typedef struct UnkObj4B9C00_elem
+{
+    char pad00[0x4270];
+    s32 mField4270; /* 0x4270 */
+} UnkObj4B9C00_elem;
+
+void func_004B9C00(UnkObj4B9C00 *arg0)
+{
+    s32 temp_s1;
+    void *temp_s0;
+    void *temp_s3;
+    void *temp_s4;
+
+    void *tmp1 = ((s32)data_006C3E60 + (arg0->mFieldA4 * 0x220));
+    temp_s0 = (s32)data_006C3E60 + (((UnkObj4B9C00_elem *)(u8 *)(((s32)data_006C3E60 + (arg0->mFieldA4 * 0x220))))->mField4270 * 0xB4) + 0x81A8;
+    temp_s4 = temp_s0 + 0x20;
+    temp_s1 = (s32)data_006C3E60 + (((UnkObj4B9C00_temp_s0 *)temp_s0)->mField0C * 0x8C) + 0xDD14;
+    func_005D9928((((u8 *)arg0) + 0x20), 0x3F, func_00104B28(0xD13), arg0->mFieldAC);
+    func_005D9928(temp_s4, 0x3F, "%s %s", (((u8 *)arg0) + 0x20), func_00104B28(*(s32 *)((((UnkObj4B9C00_temp_s0 *)temp_s0)->mField08 * 4) + &data_006C6110)));
+    func_004B9548(temp_s1, (((u8 *)arg0) + 0x20), temp_s4);
 }

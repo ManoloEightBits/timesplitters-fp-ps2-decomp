@@ -9,7 +9,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_0014A340(void);                                                    // 0x0014A340
-void func_005D9A18(); // 0x005D9A18
+void func_005D9A18(void *, const char *, ...); // 0x005D9A18
 extern s32 data_0063BF58;
 extern s32 data_0063BF5C;
 extern s32 data_0063CA10;

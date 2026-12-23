@@ -22,7 +22,7 @@ void func_00562770(s32);                                     // 0x00562770
 void func_00564CF0(void *, void *);                          // 0x00564CF0
 void func_00564ED0(void *, void *);                          // 0x00564ED0
 void func_005D7F08(void *, s32, s32);                        // 0x005D7F08
-s32 func_005D9A18(); // 0x005D9A18
+s32 func_005D9A18(void *, const char *, ...); // 0x005D9A18
 extern s16 data_0083C468;
 extern s16 data_00842E84;
 extern s32 * data_00842E80;

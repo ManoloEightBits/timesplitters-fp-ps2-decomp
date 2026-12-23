@@ -576,7 +576,7 @@ block_7:
 extern s32 data_006FEC54;
 extern char data_006FEC58;
 extern char data_0084E3E0;
-void func_005D9A18(void *, const char *, s32);
+void func_005D9A18(void *, const char *, ...);
 
 /* Synthesized from m2c (0x00569898) */
 typedef struct UnkObj569898_temp_t1

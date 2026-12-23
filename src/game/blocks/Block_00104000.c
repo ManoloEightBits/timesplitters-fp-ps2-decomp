@@ -217,3 +217,75 @@ void func_00104068(void)
     func_0057BDB0(0x2F, 0x6000, 0x6FFF8000, ((u32) &data_00775000 >> 6) | 0x1F, ((u32) ((u8 *)&data_00775000 + 0x4000) >> 6) | 0x1F);
     return;
 }
+
+extern s32 data_0060D794;
+extern char data_0077F010;
+void func_00104210();
+void func_00571E38(void *, s32, s32);
+
+/* Synthesized from m2c (0x00104588) */
+typedef struct UnkObj104588_data_0077F008
+{
+    char pad00[0x80];
+    s32 mField80; /* 0x80 */
+} UnkObj104588_data_0077F008;
+typedef struct UnkObj104588_temp_t2_2
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj104588_temp_t2_2;
+
+s32 func_00104588(s32 arg0, s32 *arg1, s32 arg2)
+{
+    s32 temp_s0;
+    s32 temp_s4;
+    void *temp_t2_2;
+
+    temp_s4 = *arg1;
+    temp_s0 = data_0060D78C + 1;
+    data_0060D78C = temp_s0;
+    if (data_0060D794 > 0)
+    {
+        func_00104210();
+    }
+    if (data_0060D794 == 0)
+    {
+        ((UnkObj104588_data_0077F008 *)data_0077F008)->mField80 = temp_s4;
+        func_00571E38(data_0077F008, arg0, arg2 >> 4);
+    }
+    else
+    {
+        temp_t2_2 = ((temp_s0 & 3) * 0xC) + &data_0077F010;
+        ((UnkObj104588_temp_t2_2 *)temp_t2_2)->mField00 = arg0;
+        ((UnkObj104588_temp_t2_2 *)temp_t2_2)->mField04 = temp_s4;
+        ((UnkObj104588_temp_t2_2 *)temp_t2_2)->mField08 = (s32) (arg2 >> 4);
+    }
+    data_0060D794 += 1;
+    return temp_s0;
+}
+
+extern s32 data_0077F004;
+
+/* Synthesized from m2c (0x00104478) */
+typedef struct UnkObj104478_elem
+{
+    s32 mField00; /* 0x00 */
+} UnkObj104478_elem;
+
+void func_00104478(s32 arg0, s32 arg1)
+{
+    s32 temp_a0;
+
+    if (((UnkObj104478_elem *)(u8 *)(&data_0060D788))->mField00 != 0)
+    {
+        func_00104418(((UnkObj104478_elem *)(u8 *)(&data_0060D788))->mField00);
+        ((UnkObj104478_elem *)(u8 *)(&data_0060D788))->mField00 = arg0;
+        temp_a0 = data_0077F004;
+        data_0077F004 = arg1;
+        func_00104668(temp_a0);
+        return;
+    }
+    (*(s32 *)((u8 *)&data_0060D788)) = arg0;
+    data_0077F004 = arg1;
+}

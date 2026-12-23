@@ -76,9 +76,32 @@ void *func_0029E950(UnkObj29E950 *arg0, s32 *arg1)
 }
 
 s32 memAlloc(s32, s32);       // 0x001079D8
-void func_005D7F08(s32, s32, s32); // 0x005D7F08
+s32 func_005D7F08(s32, s32, s32); // 0x005D7F08
 extern s32 data_00814570;
 extern s32 data_00814574;
 extern s32 data_00814578;
 extern s32 data_0081457C;
 
+/* Synthesized from m2c (0x0029C450) */
+void func_0029C450(s32 arg0)
+{
+    s32 temp_s1;
+    s32 temp_s2;
+    s32 temp_v0;
+    s32 temp_v0_2;
+
+    temp_s1 = arg0 * 0x10;
+    temp_s2 = arg0 * 4;
+    if (arg0 > 0)
+    {
+        temp_v0 = memAlloc(temp_s1, 0);
+        data_00814570 = temp_v0;
+        func_005D7F08(temp_v0, 0, temp_s1);
+        temp_v0_2 = memAlloc(temp_s2, 0);
+        data_00814574 = temp_v0_2;
+        func_005D7F08(temp_v0_2, 0, temp_s2);
+        data_0081457C = arg0;
+        data_00814578 = 0;
+    }
+    return;
+}

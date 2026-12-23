@@ -421,3 +421,109 @@ void func_001BEC10(UnkObj1BEC10 *arg0, UnkObj1BEC10_arg1 *arg1, s32 arg2)
         func_001BECD8(arg0);
     }
 }
+
+extern s32 data_00653A4C;
+
+/* Synthesized from m2c (0x001BF710) */
+void func_001BF710(s32 arg0)
+{
+    s32 *var_t2;
+    s32 var_t1;
+
+    data_00653A7C = arg0;
+    if ((arg0 != 0) && (data_00653A4C > 0))
+    {
+        var_t1 = data_00653A4C;
+        var_t2 = (s32)camAllViews + 0x26C;
+        do
+        {
+            *var_t2 = 0;
+            var_t1 -= 1;
+            var_t2 += 1024;
+        } while (var_t1 != 0);
+    }
+}
+
+extern s32 data_00653034;
+extern f32 data_00653038;
+extern s32 data_0064605C;
+extern s32 data_0064606C;
+f32 func_001967D8(s32, s32, s32 *, s32 *);
+f32 func_001BC4C8(s32, s32, s32, s32, void *);
+
+/* Synthesized from m2c (0x001BC6E0) */
+typedef struct UnkObj1BC6E0_temp_t3
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x1D8];
+    s32 mField1E0; /* 0x1E0 */
+    char pad1E4[0xC];
+    s32 mField1F0; /* 0x1F0 */
+} UnkObj1BC6E0_temp_t3;
+typedef struct UnkObj1BC6E0_elem
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj1BC6E0_elem;
+
+f32 func_001BC6E0(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4)
+{
+    s32 sp0;
+    s32 sp4;
+    s32 sp8;
+    f32 var_f0;
+    f32 var_f20;
+    f32 var_f21;
+    void *temp_t3;
+
+    sp0 = 0;
+    sp4 = 0;
+    sp8 = 0;
+    var_f21 = -3.4028235e+38f;
+    if ((arg0 <= 0) || (data_0064605C < arg0))
+    {
+        if (arg2 != ((void *)0))
+        {
+            *arg2 = 0;
+        }
+        if (arg3 != ((void *)0))
+        {
+            *arg3 = 0;
+        }
+        var_f0 = var_f21;
+    }
+    else
+    {
+        temp_t3 = *(s32 *)((arg0 * 4) + data_0064606C);
+        var_f20 = func_001BC4C8(((UnkObj1BC6E0_temp_t3 *)temp_t3)->mField1E0, ((UnkObj1BC6E0_temp_t3 *)temp_t3)->mField1F0, ((UnkObj1BC6E0_elem *)(u8 *)(((UnkObj1BC6E0_temp_t3 *)temp_t3)->mField04))->mField40, arg1, &sp0);
+        if (data_00653038 < var_f20)
+        {
+            data_00653038 = var_f20;
+            data_00653034 = arg0;
+        }
+        if (arg4 == 0)
+        {
+            var_f21 = func_001967D8(arg0, arg1, &sp4, &sp8);
+        }
+        if (var_f20 < var_f21)
+        {
+            var_f20 = var_f21;
+            sp0 = sp4;
+            if (arg3 != ((void *)0))
+            {
+                *arg3 = sp8;
+            }
+        }
+        else if (arg3 != ((void *)0))
+        {
+            *arg3 = 0;
+        }
+        if (arg2 != ((void *)0))
+        {
+            *arg2 = sp0;
+        }
+        var_f0 = var_f20;
+    }
+    return var_f0;
+}

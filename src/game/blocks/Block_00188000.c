@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x00188000..0x0018BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -789,5 +790,88 @@ void func_0018ABB8(UnkObj18ABB8 *arg0)
         data_0064A354 -= 1;
         arg0->mField04 = (s32) (arg0->mField04 & ~1);
     }
+    return;
+}
+
+extern s32 data_00622018;
+s32 func_0018B0A0(s32, void *, void *, f32);
+s32 func_00288BE8(s16, s32);
+
+/* Synthesized from m2c (0x00189F30) */
+typedef struct UnkObj189F30
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x2];
+    s16 mField0A; /* 0x0A */
+    char pad0C[0x10];
+    s32 mField1C; /* 0x1C */
+} UnkObj189F30;
+typedef struct UnkObj189F30_sp0
+{
+    char pad00[0x10];
+} UnkObj189F30_sp0;
+
+s32 func_00189F30(UnkObj189F30 *arg0, s32 arg1, s32 arg2)
+{
+    UnkObj189F30_sp0 sp0;
+    s32 temp_v0;
+    s32 var_s1;
+
+    var_s1 = 0;
+    if ((data_00622018 == 0) || (arg1 == 0) || (currentview->room != arg1) || (func_00288BE8(arg0->mField0A, 0) != 0) || (data_00687670 == 0x64))
+    {
+        var_s1 = 1;
+    }
+    if ((var_s1 != 0) && (temp_v0 = func_0018B0A0(arg2, ((u8 *)arg0) + 0xC, &sp0, *(f32 *)((arg0->mField1C * 4) + &data_0064A390) * 1.5f), var_s1 = temp_v0, (temp_v0 != 0)))
+    {
+        arg0->mField04 = (s32) (arg0->mField04 | 0x8000);
+    }
+    else
+    {
+        arg0->mField04 = (s32) (arg0->mField04 & 0xFFFF7FFF);
+    }
+    return var_s1;
+}
+
+extern s32 data_0064A850;
+extern void * data_007DDBE0;
+s32 memAlloc(s32, s32);
+void func_0018D8D0();
+void func_00199470();
+void func_001A2400();
+void func_001A4470();
+void func_001A7430();
+void func_001A8890();
+void func_001BB610();
+void func_00240C78();
+void func_002AAAB0();
+void func_0039CF08();
+
+/* Synthesized from m2c (0x0018BDD8) */
+void func_0018BDD8(void)
+{
+    s32 temp_t1;
+
+    temp_t1 = (data_00687670 == 0x65) ? 0x14 : 0x226;
+    data_0064A4D0 = temp_t1;
+    data_0064A4D4 = memAlloc(((temp_t1 * 0x300) + 0xF) & ~0xF, 1);
+    data_0064A4D8 = memAlloc(0x190, 1);
+    data_007DDBE0 = memAlloc(0x5340, 1);
+    func_005D7F08(&data_0064A850, 0, 0x358);
+    func_005D7F08(&data_0064B3E0, 0, 0x358);
+    func_005D7F08(&data_0064B740, 0, 0x358);
+    func_001A4470();
+    func_001A8890();
+    func_0039CF08();
+    func_001BB610();
+    func_002AAAB0();
+    func_001A7430();
+    func_00240C78();
+    func_001A2400();
+    func_0018D8D0();
+    func_00199470();
+    func_0018B5E0(1, 0);
+    func_0018BC78();
     return;
 }

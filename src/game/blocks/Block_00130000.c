@@ -331,7 +331,7 @@ void func_00132560(void)
 }
 
 void func_0012C4F8(void *, s32, s32);
-void func_005D9A18(void *, const char *, const char *, s32);
+void func_005D9A18(void *, const char *, ...);
 
 /* Synthesized from m2c (0x001339A0) */
 s32 func_001339A0(s32 arg0, s32 arg1)

@@ -388,6 +388,15 @@ five by itself, the rest is for `draft_lab.py try`.
 - **A method called through a global object** loses the load of its table in m2c: `(u8 *)*(void **)data_X + 0x50` (10 of 28 matched).
 - **`*((i * 4) + &data_X)`** with a `char` global reads one byte where the game reads a pointer or a word (`cells`, `typed_elements`).
 - **`a == b` between floats**: the first operand is loaded in `$f0`; turn the comparison round (`func_00154650`).
+- **A global read directly or through a copy** gives other code; m2c always shows the copy (`temp_t0 = data_X;`). Try both: reading
+  it each time matched `func_004806C8` and `func_00439A70`, and of 497 drafts 193 came closer and 206 farther.
+- **`*((n * 4) + &data_X)`** with a `char` global, anywhere in an expression, is an element of 4 bytes: 188 of 226 drafts closer.
+- **Functions with a format string** (`func_005D9A18`, `func_005D9928`) are declared with `...`; with a fixed prototype the converter
+  cut the arguments of the other calls.
+- **A call through a table whose result is dropped** may still return a value: `jalr $v0` instead of `jalr $t6` (`func_00560478`).
+- **Functions that clash with their block** nearly always need a neighbour put right: a caller that forwards its own parameters
+  (`func_001423B0`, `func_00159BB8`) or a callee with parameters it does not use or a result nobody took (`func_001CED60`).
+- Tried and dropped: arguments m2c copies to the stack (`sp14 = arg2;`) used directly (0 of 195 drafts closer).
 - Tried and dropped: joining `temp = f(); var = temp;` into one variable in every draft (8 closer, 48 farther). By hand it is
   often right (`func_00251BF0`, `func_002C0188`).
 - **The last call of a `void` function** is a call or a jump in the game, and that says whether the source ended in `return;`

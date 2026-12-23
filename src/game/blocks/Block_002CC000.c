@@ -608,3 +608,20 @@ void func_002CF168(void)
         } while (temp_hi != 0);
     }
 }
+
+/* Synthesized from m2c (0x002CF0B8) */
+void func_002CF0B8(void)
+{
+    s32 temp_hi;
+
+    do
+    {
+        temp_hi = (s32) (data_00671AD0 + 1) % (s32) data_0081DD90;
+        data_00671AD0 = temp_hi;
+        if (temp_hi == 0)
+        {
+            break;
+        }
+    } while (DecodeMovieToMem(*(s32 *)data_00671420 + (*(s32 *)((temp_hi * 4) + (u8 *)&data_0081DD10) * 0x68)) == 0);
+    return;
+}

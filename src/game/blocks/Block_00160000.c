@@ -541,7 +541,7 @@ void func_00160A78(s32 arg0, s32 arg1, s32 arg2)
     ((UnkObj160A78_data_007CB1A4 *)data_007CB1A4)->mField7C = arg2;
 }
 
-void func_005D9A18();
+void func_005D9A18(void *, const char *, ...);
 
 /* Synthesized from m2c (0x00161018) */
 void func_00161018(s32 arg0, s32 arg1)

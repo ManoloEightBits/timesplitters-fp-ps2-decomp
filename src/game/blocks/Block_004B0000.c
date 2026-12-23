@@ -70,7 +70,7 @@ void func_004B3CC0(UnkObj4B3CC0 *arg0)
 }
 
 s32 func_00104B28(s32);
-void func_005D9A18(s32, s32, s32, s32);
+void func_005D9A18(void *, const char *, ...);
 void func_005DA1B8(s32, s32);
 typedef struct UnkObj4B37F0
 {
@@ -776,4 +776,16 @@ s32 func_004B2600(UnkObj4B2600 *arg0, s32 arg1)
         } while (var_a7 < ((UnkObj4B2600_temp_a6 *)temp_a6)->mField50);
     }
     return var_v0;
+}
+
+void func_0014F468(s32);
+void func_00159C48(s32, f32);
+
+/* Synthesized from m2c (0x004B1AD0) */
+void func_004B1AD0(s32 arg0, s32 arg1, s32 arg2)
+{
+    func_0014E8F0(arg0, -1, 0x800, 0, 0, 0);
+    func_00159C48(0, 0.0f);
+    func_0014E4D0(arg2);
+    func_0014F468(arg1);
 }

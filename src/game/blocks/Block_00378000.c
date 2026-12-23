@@ -191,7 +191,7 @@ extern char data_008292A0;
 extern char data_008287A0;
 extern char data_008289A0;
 s32 func_00104B28(s32);
-void func_005D9A18(void *, const char *, s32);
+void func_005D9A18(void *, const char *, ...);
 void func_005DA1B8(void *, s32);
 
 /* Synthesized from m2c (0x0037AA48) */

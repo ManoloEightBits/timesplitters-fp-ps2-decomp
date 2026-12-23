@@ -30,7 +30,7 @@ s32 func_005643E0();                    // 0x005643E0
 void *func_00564420();                  // 0x00564420
 void func_00597078(s32);                // 0x00597078
 void func_005D7D54(s32, void *, s32);   // 0x005D7D54
-void func_005D7F08();                   // 0x005D7F08
+s32 func_005D7F08();                   // 0x005D7F08
 void func_005F8180(void *);             // 0x005F8180
 extern s32 data_006FCD80;
 extern s32 data_006FCD88;
@@ -1066,6 +1066,75 @@ block_4:
     if (temp_a0 != ((void *)0))
     {
         (*(void (**)(void **, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))((u8 *)(*temp_a0) + 0x30))(temp_a0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xA, 0);
+    }
+    return;
+}
+
+/* Synthesized from m2c (0x005634A0) */
+void func_005634A0(void)
+{
+    s32 temp_a0_2;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 var_s1;
+    s32 var_s2;
+
+    var_s2 = 0;
+    var_s1 = 0xF9;
+    temp_v0 = func_00108098(0x20000);
+    data_0084C6E4 = temp_v0;
+    func_005D7F08(temp_v0, 0, 0x20000);
+    temp_v0_2 = func_00108098(0x88B8);
+    data_006FE5EC = temp_v0_2;
+    func_005D7F08(temp_v0_2, 0, 0x88B8);
+    do
+    {
+        var_s1 -= 1;
+        temp_a0_2 = data_006FE5EC + var_s2;
+        var_s2 += 0x8C;
+        func_005D7F08(temp_a0_2, 0, 0x8C);
+    } while (var_s1 > -1);
+    return;
+}
+
+void func_005D9A18(void *, const char *, ...);
+
+/* Synthesized from m2c (0x00560478) */
+typedef struct UnkObj560478
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    char pad1C[0x38];
+    s32 mField54; /* 0x54 */
+} UnkObj560478;
+typedef struct UnkObj560478_data_006FCD84
+{
+    char pad00[0x64];
+    s32 mField64; /* 0x64 */
+    char pad68[0x4];
+    s32 mField6C; /* 0x6C */
+} UnkObj560478_data_006FCD84;
+typedef struct UnkObj560478_sp0
+{
+    char pad00[0x40];
+} UnkObj560478_sp0;
+
+void func_00560478(UnkObj560478 *arg0)
+{
+    UnkObj560478_sp0 sp0;
+    void **temp_v0;
+
+    temp_v0 = ((s32 (*)())((UnkObj560478_data_006FCD84 *)(*(void **)data_006FCD84))->mField64)(data_006FCD84);
+    if (temp_v0 != ((void *)0))
+    {
+        func_005D9A18(&sp0, "%d", arg0->mField14);
+        (*(s32 (**)(void **, s32 *, void *))((u8 *)(*temp_v0) + 0x10))(temp_v0, "levelNum", &sp0);
+        func_005D9A18(&sp0, "%d", arg0->mField18);
+        (*(s32 (**)(void **, s32 *, void *))((u8 *)(*temp_v0) + 0x10))(temp_v0, "gameType", &sp0);
+        func_005D9A18(&sp0, "%d", arg0->mField54);
+        (*(s32 (**)(void **, s32 *, void *))((u8 *)(*temp_v0) + 0x10))(temp_v0, "numPlayers", &sp0);
+        ((void (*)())((UnkObj560478_data_006FCD84 *)(*(void **)data_006FCD84))->mField6C)(data_006FCD84);
     }
     return;
 }
