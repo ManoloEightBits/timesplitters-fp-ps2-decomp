@@ -472,3 +472,52 @@ void func_0040FC58(UnkObj40FC58 *arg0, s32 arg1, s32 arg2)
     }
     return;
 }
+
+/* Synthesized from m2c (0x0040C8D0) */
+typedef struct UnkObj40C8D0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj40C8D0;
+typedef struct UnkObj40C8D0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj40C8D0_arg1;
+typedef struct UnkObj40C8D0_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj40C8D0_arg2;
+typedef struct UnkObj40C8D0_arg3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj40C8D0_arg3;
+
+typedef struct UnkObj40C8D0_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj40C8D0_vec;
+
+void func_0040C8D0(UnkObj40C8D0 *arg0, UnkObj40C8D0_arg1 *arg1, UnkObj40C8D0_arg2 *arg2, UnkObj40C8D0_arg3 *arg3, f32 *arg4)
+{
+    UnkObj40C8D0_vec a;
+    UnkObj40C8D0_vec b;
+    b.x = arg2->mField00 - arg0->mField00;
+    b.y = arg2->mField04 - arg0->mField04;
+    b.z = arg2->mField08 - arg0->mField08;
+    a.x = arg1->mField00 - arg0->mField00;
+    a.y = arg1->mField04 - arg0->mField04;
+    a.z = arg1->mField08 - arg0->mField08;
+    arg3->mField00 = (a.y * b.z) - (a.z * b.y);
+    arg3->mField04 = (a.z * b.x) - (a.x * b.z);
+    arg3->mField08 = (a.x * b.y) - (a.y * b.x);
+    *arg4 = (arg3->mField00 * arg0->mField00) + (arg3->mField04 * arg0->mField04) + (arg3->mField08 * arg0->mField08);
+}

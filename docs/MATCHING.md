@@ -487,3 +487,20 @@ register copied again before the next call, was set in the `else` (`func_001514B
   `p->v[i]++` (`func_004B9300`).
 - `while (row[n].id != -1) n++;` counted with a pointer: the index form is what puts the `-1` in the delay slot
   (`func_00518B18`).
+
+### Functions that differ only in registers, and frames too small (2026-12-23)
+
+A hundred drafts had the right instructions and the wrong registers or order. Four causes came up again and again:
+
+- **The order between integer and float parameters.** The registers do not show it, but the compiler loads the arguments in
+  that order: `func_0049F848(f32, s32, ...)`, not `(s32, ..., f32)` (`argument_forms.py`, `mixed`).
+- **An argument m2c drops.** `$a1` holds what the draft passes first, or `$t0` what it passes third: the ones before are the
+  caller's own parameters, never touched (`func_003EBA48`, `func_0048E378`; `argument_forms.py`, `missing`).
+- **Two calls joined.** `ld $s0, 0x0($fp)` after a jump to the last call: the source had an `if` with its call and another
+  `if` with the same call, not a variable with the argument (`func_005326F0` and four more; `split_calls`).
+- **A call through a pointer that returns a value** nobody takes: `$v0` holds the pointer (`func_0056A320`; `returning`).
+
+**A frame 16 bytes or more bigger than the draft's, with no load or store in the difference, is a local vector.** Writing
+`v.x = a->x - b->x; v.y = ...; v.z = ...;` with a struct of three floats gives the frame and the registers at once
+(`func_00242D38`, `func_004DF768`, `func_0040C8D0`; `vector_forms.py`). On 2026-12-23 there were 811 open functions (582 KB) with
+a frame smaller than the game's, 458 of them with several floats.

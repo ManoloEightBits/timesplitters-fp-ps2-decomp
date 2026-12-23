@@ -365,3 +365,87 @@ void func_004DF988(void)
         }
     }
 }
+
+extern char data_006D6AE0;
+void *func_004DCB50(s32, f32, void *, s32, f32);
+
+/* Synthesized from m2c (0x004DFD68) */
+typedef struct UnkObj4DFD68_temp_s0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x10];
+    f32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    char pad20[0x8];
+    f32 mField28; /* 0x28 */
+} UnkObj4DFD68_temp_s0;
+typedef struct UnkObj4DFD68_temp_v0
+{
+    char pad00[0x1D8];
+    s32 mField1D8; /* 0x1D8 */
+} UnkObj4DFD68_temp_v0;
+
+void *func_004DFD68(s32 arg0)
+{
+    void *temp_s0;
+    void *temp_v0;
+
+    temp_s0 = (arg0 * 0x2C) + &data_006D6AE0;
+    temp_v0 = func_004DCB50(((UnkObj4DFD68_temp_s0 *)temp_s0)->mField00, ((UnkObj4DFD68_temp_s0 *)temp_s0)->mField14, temp_s0 + 8, ((UnkObj4DFD68_temp_s0 *)temp_s0)->mField18, ((UnkObj4DFD68_temp_s0 *)temp_s0)->mField28);
+    ((UnkObj4DFD68_temp_v0 *)temp_v0)->mField1D8 = arg0;
+    func_004DCDD8(temp_v0, ((UnkObj4DFD68_temp_s0 *)temp_s0)->mField1C);
+    return temp_v0;
+    return;
+}
+
+/* Synthesized from m2c (0x004DF768) */
+typedef struct UnkObj4DF768
+{
+    char pad00[0x14];
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+    f32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+    f32 mField40; /* 0x40 */
+} UnkObj4DF768;
+typedef struct UnkObj4DF768_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4DF768_arg1;
+
+typedef struct UnkObj4DF768_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj4DF768_vec;
+
+void func_004DF768(UnkObj4DF768 *arg0, UnkObj4DF768_arg1 *arg1)
+{
+    UnkObj4DF768_vec d;
+    d.x = arg1->mField00 - arg0->mField20;
+    d.y = arg1->mField04 - arg0->mField24;
+    d.z = arg1->mField08 - arg0->mField28;
+    arg0->mField20 += d.x;
+    arg0->mField24 += d.y;
+    arg0->mField28 += d.z;
+    arg0->mField14 += d.x;
+    arg0->mField18 += d.y;
+    arg0->mField1C += d.z;
+    arg0->mField2C += d.x;
+    arg0->mField30 += d.y;
+    arg0->mField34 += d.z;
+    arg0->mField38 += d.x;
+    arg0->mField3C += d.y;
+    arg0->mField40 += d.z;
+}

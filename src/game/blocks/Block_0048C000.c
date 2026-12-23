@@ -933,7 +933,7 @@ void func_0048E0D0(s32 arg0)
     func_00104B28(*(s32 *)func_0048E060(arg0));
 }
 
-void func_0048E378(s32, s32, s32, s32);
+void func_0048E378(s16 *arg0, s16 *arg1, s32 arg2, s32 arg3);
 
 /* Synthesized from m2c (0x0048E408) */
 typedef struct UnkObj48E408
@@ -1046,4 +1046,18 @@ s32 func_0048DA40(s32 arg0)
         return 0;
     }
     return 1;
+}
+
+/* Synthesized from m2c (0x0048E378) */
+void func_0048E378(s16 *arg0, s16 *arg1, s32 arg2, s32 arg3)
+{
+    f32 sp0;
+    f32 sp4;
+
+    sp0 = (f32) *arg0;
+    sp4 = (f32) *arg1;
+    func_0048E2F8(&sp0, &sp4, arg2, arg3, 1);
+    *arg0 = (s16) (s32) sp0;
+    *arg1 = (s16) (s32) sp4;
+    return;
 }

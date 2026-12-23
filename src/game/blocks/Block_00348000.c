@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/player.h"
 #include "game/vertex.h"
 
@@ -183,8 +184,8 @@ extern f32 data_00669400[];
 extern f32 data_00691994;
 extern s32 data_00691998;
 UnkObj3483B0 *func_003960C0(s32);
-void dlSetZB(s32);
-void dlSetBlend(s32);
+s32 dlSetZB(s32);
+s32 dlSetBlend(s32);
 s32 miscTextureGetNum(s32);
 void func_002E0B58(s32, s32, s32, s32, s32);
 void func_002E0F48(void);
@@ -446,6 +447,83 @@ block_7:
             }
         }
         data_00690CE4 = ((UnkObj3480B8_temp_s2 *)temp_s2)->mField108;
+    }
+    return;
+}
+
+extern s32 data_00691020;
+void func_0017A460(void *, s32, s32);
+void func_002CFEF8(s32, s32, s32, s32, s32, s32);
+void func_002D0488(s32);
+void func_00349318(f32, void *, f32 *, s32, f32);
+
+/* Synthesized from m2c (0x0034A3B8) */
+typedef struct UnkObj34A3B8
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0xC];
+    s16 mField14; /* 0x14 */
+    char pad16[0x12];
+    s32 mField28; /* 0x28 */
+} UnkObj34A3B8;
+typedef struct UnkObj34A3B8_elem
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x1E6];
+    u16 mField1F2; /* 0x1F2 */
+} UnkObj34A3B8_elem;
+typedef struct UnkObj34A3B8_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj34A3B8_sp0;
+typedef struct UnkObj34A3B8_sp10
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj34A3B8_sp10;
+
+void func_0034A3B8(UnkObj34A3B8 *arg0)
+{
+    UnkObj34A3B8_sp0 sp0;
+    UnkObj34A3B8_sp10 sp10;
+    f32 temp_f20;
+    s32 temp_s1;
+    s32 temp_s2;
+
+    if (((UnkObj34A3B8_elem *)(u8 *)(arg0->mField04))->mField1F2 & 8)
+    {
+        temp_s2 = dlSetBlend(2);
+        temp_f20 = 5.0f;
+        temp_s1 = dlSetZB(2);
+        sp0.mField00 = ((UnkObj34A3B8_elem *)(u8 *)(&data_00691020))->mField00 - (currentview->right[0] * 0.3f);
+        sp0.mField04 = ((UnkObj34A3B8_elem *)(u8 *)(&data_00691020))->mField04 - (currentview->right[1] * 0.3f);
+        sp0.mField08 = ((UnkObj34A3B8_elem *)(u8 *)(&data_00691020))->mField08 - (currentview->right[2] * 0.3f);
+        sp10.mField00 = ((UnkObj34A3B8_elem *)(u8 *)(&data_00691020))->mField00 + (currentview->right[0] * 0.3f);
+        sp10.mField04 = ((UnkObj34A3B8_elem *)(u8 *)(&data_00691020))->mField04 + (currentview->right[1] * 0.3f);
+        sp10.mField08 = ((UnkObj34A3B8_elem *)(u8 *)(&data_00691020))->mField08 + (currentview->right[2] * 0.3f);
+        func_002D0488(3);
+        func_00349318(temp_f20, &sp0, &sp10, 0x7F7F7F7F, 0.0f);
+        func_002D0488(1);
+        func_002CFEF8(2, 0, 0, 2, 3, 0);
+        arg0->mField14 = 0;
+        arg0->mField28 = (s32) ((arg0->mField28 | 0x200001) & ~0x1000);
+        func_0017A460(arg0->mField04, 0, 0);
+        func_0017A460(arg0->mField04, 1, 0);
+        func_0017A460(arg0->mField04, 2, 0);
+        dlSetBlend(2);
+        dlSetZB(2);
+        func_002D0488(3);
+        func_00349318(temp_f20, &sp0, &sp10, 0x7F7F7F00, 0.0f);
+        dlSetBlend(temp_s2);
+        dlSetZB(temp_s1);
     }
     return;
 }

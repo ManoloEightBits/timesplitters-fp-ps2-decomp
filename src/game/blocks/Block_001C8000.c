@@ -360,3 +360,44 @@ void func_001C9A28(UnkObj1C9A28 *arg0)
         }
     }
 }
+
+/* Synthesized from m2c (0x001CA3E0) */
+typedef struct UnkObj1CA3E0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj1CA3E0;
+typedef struct UnkObj1CA3E0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj1CA3E0_arg1;
+typedef struct UnkObj1CA3E0_arg2
+{
+    char pad00[0x8];
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj1CA3E0_arg2;
+
+typedef struct UnkObj1CA3E0_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj1CA3E0_vec;
+
+void func_001CA3E0(UnkObj1CA3E0 *arg0, UnkObj1CA3E0_arg1 *arg1, UnkObj1CA3E0_arg2 *arg2)
+{
+    UnkObj1CA3E0_vec v;
+    f32 length;
+    f32 scale;
+    v.x = arg1->mField00;
+    v.y = arg1->mField04;
+    v.z = arg1->mField08;
+    length = sqrtf((v.x * v.x) + (v.y * v.y) + (v.z * v.z));
+    scale = 1.0f / length;
+    arg2->mField0C = length;
+    arg2->mField08 = (arg0->mField00 * (arg1->mField00 * scale)) + (arg0->mField04 * (arg1->mField04 * scale)) + (arg0->mField08 * (arg1->mField08 * scale));
+}

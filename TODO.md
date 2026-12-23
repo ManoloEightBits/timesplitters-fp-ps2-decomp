@@ -88,7 +88,11 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `func_004E88B0`, `func_00235688` and `func_005094B0` (order in which three words are copied to the stack).
      2026-12-23, second group: 19 more by hand. New at half an instruction: `func_00434708`, `func_004B5BF8`, `func_004C2AC8`,
      `func_001D8D68`, `func_003723F0`, `func_0033DFB8`, `func_0012A478`, `func_004D22D8`, `func_00530BF0`, `func_0048E238`,
-     `func_0047D518`, `func_004D0650`, `func_002B4420` (`closest.py --climb` finds others).
+     `func_0047D518`, `func_002B4420` (`closest.py --climb` finds others).
+     **Next, the frames too small:** 811 open functions (582 KB) whose stack is smaller than the game's. `vector_forms.py` covers
+     167 (a vector set from three fields in a row, at the top level of the function); missing: vectors set inside a block, from a
+     product or a call, in a `f32 *`, two vectors with a common operand (`func_00370A28`, `func_003A6230`, `func_0033BC78` are close).
+     `func_0049FB70` matches alone but clashes with its block.
    - **Drafts that do not compile** (the owner's choice, 2026-12-22): from 1,045 to 521 of 6,629 (`draft_lab.py errors`, which
      counts them before the converter's repairs). Left: calls that disagree with the callee's parameters (149 too many, 99 too
      few), 123 uses of the result of a `void` function, 36 calls of something that is not a function. Most now need the real

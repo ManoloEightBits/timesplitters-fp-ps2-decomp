@@ -660,3 +660,26 @@ void func_0053B1B8(s32 arg0, s32 arg1)
     data_006F015C = 0;
     func_0055BE48(0, 0x6E);
 }
+
+s32 func_005637E8(void *);
+
+/* Synthesized from m2c (0x0053AEB8) */
+void func_0053AEB8(s32 arg0)
+{
+    s32 sp0;
+    s32 var_a1;
+    s32 temp_v0;
+
+    sp0 = 0;
+    temp_v0 = func_005637E8(&sp0);
+    data_006F23D8 = temp_v0;
+    if (sp0 != 0)
+    {
+        func_0055BE48(arg0, 0xB0);
+    }
+    else if (temp_v0 != 0)
+    {
+        func_0055BE48(arg0, 0x99);
+    }
+    return;
+}

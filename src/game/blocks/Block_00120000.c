@@ -87,3 +87,69 @@ void func_00122828(UnkObj122828 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
     arg0->mField38 = temp_f13;
     arg0->mField3C = (f32) (fparg0 + temp_f13);
 }
+
+s32 func_00279A60(s32, s32, f32);
+void func_002DC440(f32, f32, f32, f32, s32, s32, f32, s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00123C38) */
+void func_00123C38(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4)
+{
+    s32 sp0;
+    s32 sp4;
+    s32 sp8;
+    s32 spC;
+    s32 sp10;
+    f32 temp_f20;
+    f32 temp_f21;
+    f32 temp_f22;
+    s32 var_s0;
+    s32 var_s1;
+    s32 var_s2;
+    s32 var_s3;
+    s32 var_s6;
+    s32 var_t3;
+
+    var_t3 = 0;
+    sp8 = arg4;
+    temp_f20 = 0.5f;
+    spC = arg5;
+    sp10 = arg6;
+    var_s2 = sp8;
+    temp_f22 = (fparg0 + fparg2) * temp_f20;
+    sp0 = arg0;
+    temp_f21 = (fparg1 + fparg3) * temp_f20;
+    sp4 = arg1;
+    var_s6 = sp10;
+    var_s3 = var_s2;
+    var_s1 = spC;
+    var_s0 = var_s2;
+    if (var_s2 != var_s1)
+    {
+        var_s2 = func_00279A60(var_s2, var_s1, temp_f20);
+        var_t3 = 1;
+    }
+    if (var_s6 != arg7)
+    {
+        var_s6 = func_00279A60(var_s6, arg7, temp_f20);
+        var_t3 = 1;
+    }
+    if (var_s0 != sp10)
+    {
+        var_s3 = func_00279A60(var_s0, sp10, temp_f20);
+        var_t3 = 1;
+    }
+    if (var_s1 != arg7)
+    {
+        var_s1 = func_00279A60(var_s1, arg7, temp_f20);
+        var_t3 = 1;
+    }
+    if (var_t3 != 0)
+    {
+        var_s0 = func_00279A60(var_s3, var_s1, temp_f20);
+    }
+    func_002DC440(fparg0, fparg1, temp_f22, temp_f21, sp0, sp4, fparg4, arg2, arg3, sp8, var_s2, var_s3, var_s0);
+    func_002DC440(temp_f22, fparg1, fparg2, temp_f21, arg2, sp4, fparg4, sp0, arg3, var_s2, spC, var_s0, var_s1);
+    func_002DC440(fparg0, temp_f21, temp_f22, fparg3, sp0, arg3, fparg4, arg2, sp4, var_s3, var_s0, sp10, var_s6);
+    func_002DC440(temp_f22, temp_f21, fparg2, fparg3, arg2, arg3, fparg4, sp0, sp4, var_s0, var_s1, var_s6, arg7);
+    return;
+}

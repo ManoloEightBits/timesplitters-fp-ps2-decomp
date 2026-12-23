@@ -908,3 +908,40 @@ loop_3:
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x0018B7D8) */
+void func_0018B7D8(void)
+{
+    s32 *var_t3;
+    s32 *var_t3_2;
+    s32 var_t0;
+    s32 var_t1;
+    s32 var_t2;
+
+    var_t1 = 0;
+    var_t0 = 0;
+    do
+    {
+        var_t3 = var_t0 + &data_007DDC00;
+        var_t2 = 5;
+loop_2:
+        *var_t3 = 0;
+        var_t2 -= 1;
+        var_t3 += 1;
+        if (var_t2 >= 0)
+        {
+            goto loop_2;
+        }
+        var_t1 += 1;
+        var_t0 += 0x18;
+    } while (var_t1 < 0x20);
+    var_t1 = 2;
+    var_t3_2 = &data_007DDBF0;
+    do
+    {
+        *var_t3_2 = 0;
+        var_t1 -= 1;
+        var_t3_2 += 1;
+    } while (var_t1 >= 0);
+    data_007DDF00 = 0;
+}

@@ -234,3 +234,56 @@ void func_00242C58(s32 *arg0)
         }
     }
 }
+
+/* Synthesized from m2c (0x00242D38) */
+typedef struct UnkObj242D38
+{
+    char pad00[0x40];
+    f32 mField40; /* 0x40 */
+    f32 mField44; /* 0x44 */
+    f32 mField48; /* 0x48 */
+    char pad4C[0x10];
+    f32 mField5C; /* 0x5C */
+    f32 mField60; /* 0x60 */
+    f32 mField64; /* 0x64 */
+    char pad68[0x2C];
+    f32 mField94; /* 0x94 */
+    f32 mField98; /* 0x98 */
+    f32 mField9C; /* 0x9C */
+} UnkObj242D38;
+typedef struct UnkObj242D38_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj242D38_arg1;
+typedef struct UnkObj242D38_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj242D38_arg2;
+
+typedef struct UnkObj242D38_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj242D38_vec;
+
+void func_00242D38(UnkObj242D38 *arg0, UnkObj242D38_arg1 *arg1, UnkObj242D38_arg2 *arg2)
+{
+    UnkObj242D38_vec a;
+    UnkObj242D38_vec b;
+    UnkObj242D38_vec c;
+    a.x = arg0->mField5C - arg0->mField40;
+    a.y = arg0->mField60 - arg0->mField44;
+    a.z = arg0->mField64 - arg0->mField48;
+    b.x = arg0->mField94 - arg0->mField40;
+    b.y = arg0->mField98 - arg0->mField44;
+    b.z = arg0->mField9C - arg0->mField48;
+    c.x = arg1->mField00 - arg0->mField40;
+    c.y = arg1->mField04 - arg0->mField44;
+    c.z = arg1->mField08 - arg0->mField48;
+    arg2->mField00 = ((a.x * c.x) + (a.y * c.y) + (a.z * c.z)) / ((a.x * a.x) + (a.y * a.y) + (a.z * a.z));
+    arg2->mField04 = ((b.x * c.x) + (b.y * c.y) + (b.z * c.z)) / ((b.x * b.x) + (b.y * b.y) + (b.z * b.z));
+}

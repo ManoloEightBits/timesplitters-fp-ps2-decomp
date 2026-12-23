@@ -722,3 +722,55 @@ s32 func_00165038(void)
     most = (most < 0x113000U) ? most : 0x113000U;
     return (most + 0x7FF) & ~0x7FF;
 }
+
+/* Synthesized from m2c (0x00167190) */
+typedef struct UnkObj167190
+{
+    char pad00[0x14];
+    s16 mField14; /* 0x14 */
+    char pad16[0xE];
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+    char pad30[0xC];
+    f32 mField3C; /* 0x3C */
+    f32 mField40; /* 0x40 */
+    f32 mField44; /* 0x44 */
+} UnkObj167190;
+
+typedef struct UnkObj167190_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj167190_vec;
+
+void func_00167190(UnkObj167190 *arg0, s32 arg1)
+{
+    UnkObj167190_vec vec0;
+    s32 var_s1;
+    void *var_s0;
+
+    var_s1 = 0;
+    if (arg0->mField14 > 0)
+    {
+        var_s0 = ((u8 *)arg0) + 0x18;
+        do
+        {
+            func_002760A0(arg1, var_s0);
+            var_s1 += 1;
+            var_s0 += 0xC;
+        } while (var_s1 < arg0->mField14);
+    }
+    vec0.x = arg0->mField24;
+    vec0.y = arg0->mField28;
+    vec0.z = arg0->mField2C;
+    arg0->mField24 = (f32) arg0->mField3C;
+    arg0->mField28 = (f32) arg0->mField40;
+    arg0->mField2C = (f32) arg0->mField44;
+    arg0->mField3C = vec0.x;
+    arg0->mField40 = vec0.y;
+    arg0->mField44 = vec0.z;
+    func_00276388(arg1, ((u8 *)arg0) + 8);
+    return;
+}

@@ -690,3 +690,41 @@ void func_001D8950(s32 arg0, s32 arg1)
     }
     return;
 }
+
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+
+/* Synthesized from m2c (0x001D8FD0) */
+typedef struct UnkObj1D8FD0
+{
+    char pad00[0x68];
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    f32 mField70; /* 0x70 */
+    char pad74[0x18];
+    f32 mField8C; /* 0x8C */
+} UnkObj1D8FD0;
+
+typedef struct UnkObj1D8FD0_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj1D8FD0_vec;
+
+void func_001D8FD0(UnkObj1D8FD0 *arg0, f32 fparg0)
+{
+    UnkObj1D8FD0_vec v;
+    f32 length;
+    f32 scale;
+    v.x = arg0->mField68 * arg0->mField8C;
+    v.y = arg0->mField6C * arg0->mField8C;
+    v.z = arg0->mField70 * arg0->mField8C;
+    v.y += (data_00669388 * (1.0f / (f32) data_0066EBA8) * fparg0);
+    length = sqrtf((v.x * v.x) + (v.y * v.y) + (v.z * v.z));
+    scale = 1.0f / length;
+    arg0->mField8C = length;
+    arg0->mField68 = v.x * scale;
+    arg0->mField6C = v.y * scale;
+    arg0->mField70 = v.z * scale;
+}

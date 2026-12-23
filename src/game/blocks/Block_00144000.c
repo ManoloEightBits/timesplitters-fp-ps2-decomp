@@ -467,3 +467,67 @@ void lvLevelSetPadNumbers(void)
     }
     return;
 }
+
+extern s32 data_0063BAC4;
+
+/* Synthesized from m2c (0x001457B8) */
+typedef struct UnkObj1457B8
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x20];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x70];
+    s32 mField9C; /* 0x9C */
+    char padA0[0x12C];
+    f32 mField1CC; /* 0x1CC */
+    char pad1D0[0x8];
+    f32 mField1D8; /* 0x1D8 */
+    f32 mField1DC; /* 0x1DC */
+} UnkObj1457B8;
+typedef struct UnkObj1457B8_arg1
+{
+    char pad00[0x44];
+    f32 mField44; /* 0x44 */
+    s32 mField48; /* 0x48 */
+    s32 mField4C; /* 0x4C */
+} UnkObj1457B8_arg1;
+typedef struct UnkObj1457B8_elem
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj1457B8_elem;
+
+void func_001457B8(UnkObj1457B8 *arg0, UnkObj1457B8_arg1 *arg1)
+{
+    f32 temp_f1;
+    s32 temp_t2;
+    s32 temp_t3;
+
+    if ((arg1 != ((void *)0)) && (arg1 == data_0063BAC4))
+    {
+        temp_f1 = arg1->mField44;
+        data_0063BAC4 = 0;
+        if (temp_f1 >= 0.0f)
+        {
+            temp_t3 = arg0->mField28;
+            if (!(temp_t3 & 0x10))
+            {
+                arg0->mField28 = (s32) (temp_t3 | 0x10);
+                arg0->mField1D8 = temp_f1;
+                arg0->mField1CC = temp_f1;
+                arg0->mField1DC = (f32) (temp_f1 * 0.5f);
+            }
+        }
+        arg0->mField9C = (s32) (arg0->mField9C | arg1->mField48);
+        temp_t2 = arg1->mField4C;
+        if (temp_t2 != 0)
+        {
+            ((UnkObj1457B8_elem *)(u8 *)(arg0->mField04))->mField40 = temp_t2;
+        }
+        if (lvlevelnum != 0x64)
+        {
+            func_001456B8(arg0, arg1);
+        }
+    }
+}

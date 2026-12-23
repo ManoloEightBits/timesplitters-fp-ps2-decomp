@@ -872,3 +872,26 @@ void func_004A29C8(UnkObj4A29C8 *arg0)
     func_00152078();
     return;
 }
+
+/* Synthesized from m2c (0x004A3F18) */
+void func_004A3F18(f32 *arg0, f32 *arg1)
+{
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 var_f0;
+
+    temp_f1 = *arg0;
+    var_f0 = -5.0f;
+    temp_f2 = *arg1;
+    if (!(var_f0 < temp_f1))
+    {
+        var_f0 = temp_f1;
+    }
+    *arg0 = var_f0;
+    var_f0 = 5.0f;
+    if (!(temp_f2 < var_f0))
+    {
+        var_f0 = temp_f2;
+    }
+    *arg1 = var_f0;
+}

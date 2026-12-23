@@ -133,3 +133,25 @@ loop_2:
         var_a1 += 0x10;
     } while (var_t0 < 3);
 }
+
+extern s32 lvlevelnum;
+s32 func_0012F8C0(void *, s32);
+
+/* Synthesized from m2c (0x003EBA48) */
+s32 func_003EBA48(s32 arg0)
+{
+    s32 var_a1;
+
+    if (lvlevelnum != 1)
+    {
+        var_a1 = 0x23B;
+        if (lvlevelnum != 0x11)
+        {
+            return 0;
+        }
+        /* Duplicate return node #4. Try simplifying control flow for better match */
+        return func_0012F8C0(arg0, var_a1);
+    }
+    var_a1 = 0x19C;
+    return func_0012F8C0(arg0, var_a1);
+}

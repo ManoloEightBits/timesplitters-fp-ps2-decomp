@@ -1284,3 +1284,36 @@ void func_005315B8(s64 *arg0, s32 arg1)
     data_0083C480 = *arg0;
     func_005DA918(&data_0083C488, arg1, 0x37);
 }
+
+s32 func_005639A8();
+
+/* Synthesized from m2c (0x005326F0) */
+void func_005326F0(s32 arg0)
+{
+    s32 var_a1;
+    s32 temp_v0;
+
+    temp_v0 = func_005639A8();
+    if (temp_v0 == 2)
+    {
+        func_0055BE48(arg0, 0x98);
+    }
+    else if (temp_v0 == -1)
+    {
+        func_0055BE48(arg0, 0xC7);
+    }
+}
+
+void func_00568EB8(s32, s32, s32);
+void func_005690C8(s32, s32, s32);
+
+/* Synthesized from m2c (0x005304B0) */
+void func_005304B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    if (arg2 != 0)
+    {
+        func_00568EB8(arg0, arg1, arg3);
+        return;
+    }
+    func_005690C8(arg0, arg1, arg3);
+}

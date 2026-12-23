@@ -1211,3 +1211,24 @@ void func_00112038(void)
         ((UnkObj112038_row *)&data_0079DC28)[var_t2].mField3C = 0;
     }
 }
+
+/* Synthesized from m2c (0x001127A0) */
+f32 func_001127A0(s32 arg0)
+{
+    f32 var_f20;
+
+    if (data_006B3CB8 != 0)
+    {
+        var_f20 = (f32) data_006B3CC0 * 0.0625f;
+    }
+    else
+    {
+        var_f20 = 0.0f;
+    }
+    var_f20 = var_f20 * func_00112718();
+    if (arg0 == 0)
+    {
+        var_f20 *= data_0079DC20;
+    }
+    return var_f20;
+}

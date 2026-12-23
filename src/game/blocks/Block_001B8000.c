@@ -18,7 +18,7 @@ void func_001B8C28()
 {
 }
 
-void *func_001BA978(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+void *func_001BA978(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
     if ((arg1 < 0) || (arg0 != 0x40) || ((u32) arg1 >= 0x46U) || (arg3 != 0) || ((u32) (arg4 - 1) >= 0x2BU))
     {
@@ -317,4 +317,33 @@ void func_001B9440(UnkObj1B9440 *arg0)
         func_001CA380((s32)players + (arg0->mField08 * 0x1430), func_00104B28(0x18AA));
     }
     func_0028E070(arg0->mField84 + 0xC);
+}
+
+s32 func_002F6B28(s32);
+s32 func_002F6B90(s32);
+void *func_00148FA8(u32, u32);
+
+/* Synthesized from m2c (0x001BA9F0) */
+typedef struct UnkObj1BA9F0_temp_v0
+{
+    s16 mField00; /* 0x00 */
+    s16 mField02; /* 0x02 */
+} UnkObj1BA9F0_temp_v0;
+
+void func_001BA9F0(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 temp_s0;
+    void *temp_v0;
+
+    if ((arg1 >= 0) && (arg0 == 0x40) && ((u32) arg1 < 0x46U))
+    {
+        temp_v0 = func_00148FA8(arg0, arg2);
+        if (temp_v0 != ((void *)0))
+        {
+            temp_s0 = func_002F6B28(arg1);
+            func_001BA978(0x40, arg1, temp_s0, ((UnkObj1BA9F0_temp_v0 *)temp_v0)->mField00, func_002F6B90(arg1), ((UnkObj1BA9F0_temp_v0 *)temp_v0)->mField02);
+            return;
+        }
+    }
+    func_001BAB08(arg0, arg1);
 }

@@ -1149,3 +1149,86 @@ s32 func_005639D0(void)
     }
     return data_006FE5F0;
 }
+
+extern s32 data_00628EA0;
+s32 func_00108268();
+
+/* Synthesized from m2c (0x005610D0) */
+typedef struct UnkObj5610D0_var_s0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x8];
+    void *mField10; /* 0x10 */
+} UnkObj5610D0_var_s0;
+typedef struct UnkObj5610D0_var_s0_2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    void *mField10; /* 0x10 */
+} UnkObj5610D0_var_s0_2;
+typedef struct UnkObj5610D0_var_t1
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    void *mField10; /* 0x10 */
+} UnkObj5610D0_var_t1;
+
+void func_005610D0(s32 arg0)
+{
+    void *temp_t3;
+    void *var_s0;
+    void *var_t1;
+
+    if (!(data_00628EA0 & 0x40) || (func_00108268() == 0))
+    {
+        var_s0 = data_006FDE80;
+        if (var_s0 != ((void *)0))
+        {
+loop_3:
+            if (((UnkObj5610D0_var_s0 *)var_s0)->mField04 != arg0)
+            {
+                var_s0 = ((UnkObj5610D0_var_s0 *)var_s0)->mField10;
+                if (var_s0 != ((void *)0))
+                {
+                    goto loop_3;
+                }
+            }
+            else
+            {
+                ((UnkObj5610D0_var_s0 *)var_s0)->mField00 = (s32) (((UnkObj5610D0_var_s0 *)var_s0)->mField00 | 2);
+            }
+            var_s0 = data_006FDE80;
+            if (var_s0 != ((void *)0))
+            {
+                var_t1 = ((UnkObj5610D0_var_s0_2 *)var_s0)->mField10;
+                if (var_t1 != ((void *)0))
+                {
+loop_9:
+                    if ((((UnkObj5610D0_var_s0_2 *)var_s0)->mField00 & 2) && (((UnkObj5610D0_var_t1 *)var_t1)->mField00 & 2))
+                    {
+                        ((UnkObj5610D0_var_s0_2 *)var_s0)->mField10 = (void *) ((UnkObj5610D0_var_t1 *)var_t1)->mField10;
+                        ((UnkObj5610D0_var_s0_2 *)var_s0)->mField08 = (s32) (((UnkObj5610D0_var_s0_2 *)var_s0)->mField08 + ((UnkObj5610D0_var_t1 *)var_t1)->mField08);
+                        func_00560CC0(var_t1);
+                        var_t1 = ((UnkObj5610D0_var_s0_2 *)var_s0)->mField10;
+                    }
+                    var_s0 = var_t1;
+                    if (var_t1 != ((void *)0))
+                    {
+                        temp_t3 = ((UnkObj5610D0_var_t1 *)var_t1)->mField10;
+                        var_t1 = temp_t3;
+                        if (temp_t3 != ((void *)0))
+                        {
+                            goto loop_9;
+                        }
+                    }
+                }
+            }
+        }
+        func_00560ED8();
+    }
+}
