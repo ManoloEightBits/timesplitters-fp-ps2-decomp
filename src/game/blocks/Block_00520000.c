@@ -641,3 +641,29 @@ void func_005204B8(UnkObj5204B8 *arg0, s32 arg1)
     arg0->mField0C = (s32) (arg0->mField34 - (f32) arg0->mField20);
     func_0010AAA8(temp_s4);
 }
+
+/* Synthesized from m2c (0x00520258) */
+typedef struct UnkObj520258_var_a0
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj520258_var_a0;
+
+void func_00520258(void *arg0, s32 arg1)
+{
+    s32 var_t2;
+    void *var_a0;
+
+    var_a0 = arg0;
+    var_t2 = 0;
+    do
+    {
+        if (((UnkObj520258_var_a0 *)var_a0)->mField14 == 0)
+        {
+            ((UnkObj520258_var_a0 *)var_a0)->mField14 = arg1;
+            break;
+        }
+        var_t2 += 1;
+        var_a0 += 4;
+    } while (var_t2 < 0x10);
+}

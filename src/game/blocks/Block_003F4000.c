@@ -226,3 +226,27 @@ void func_003F6298(void)
     func_003F6160((u8 *)data_006B0A20 + 0x243C, (u8 *)data_006B0A20 + 0x1D14, (u8 *)data_006B0A20 + 0x1D3C, temp_s2);
     func_003F6160((u8 *)data_006B0A20 + 0x245C, (u8 *)data_006B0A20 + 0x1D14, (u8 *)data_006B0A20 + 0x1D48, temp_s2);
 }
+
+extern u8 data_00628E9D;
+extern s32 data_00687674;
+void func_003F4D18();
+s32 memAlloc(s32, s32);
+void func_0040EB00(s32);
+
+/* Synthesized from m2c (0x003F4F40) */
+void func_003F4F40(void)
+{
+    s32 var_a0;
+
+    if ((data_00628E9D == 0xA) && data_00687674 >= 2)
+    {
+        var_a0 = 1;
+    }
+    else
+    {
+        var_a0 = 0;
+    }
+    func_0040EB00(var_a0);
+    data_006B0A20 = memAlloc(0x24A4, 1);
+    func_003F4D18();
+}

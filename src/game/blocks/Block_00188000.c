@@ -794,7 +794,8 @@ void func_0018ABB8(UnkObj18ABB8 *arg0)
 }
 
 extern s32 data_00622018;
-s32 func_0018B0A0(s32, void *, void *, f32);
+struct UnkObj18B0A0_arg1;
+s32 func_0018B0A0(f32 *arg0, struct UnkObj18B0A0_arg1 *arg1, f32 *arg2, f32 fparg0);
 s32 func_00288BE8(s16, s32);
 
 /* Synthesized from m2c (0x00189F30) */
@@ -874,4 +875,54 @@ void func_0018BDD8(void)
     func_0018B5E0(1, 0);
     func_0018BC78();
     return;
+}
+
+/* Synthesized from m2c (0x0018B0A0) */
+typedef struct UnkObj18B0A0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj18B0A0_arg1;
+typedef struct UnkObj18B0A0_var_a0
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj18B0A0_var_a0;
+
+s32 func_0018B0A0(f32 *arg0, UnkObj18B0A0_arg1 *arg1, f32 *arg2, f32 fparg0)
+{
+    f32 *var_a0;
+    f32 temp_f0;
+    f32 var_f1;
+    s32 var_t2;
+    s32 var_v0;
+
+    var_a0 = arg0;
+    if (arg2 != ((void *)0))
+    {
+        *arg2 = 0.0f;
+    }
+    var_t2 = 0;
+loop_3:
+    temp_f0 = ((*var_a0) * arg1->mField00) + (((UnkObj18B0A0_var_a0 *)var_a0)->mField04 * arg1->mField04) + (((UnkObj18B0A0_var_a0 *)var_a0)->mField08 * arg1->mField08) + ((UnkObj18B0A0_var_a0 *)var_a0)->mField0C;
+    var_v0 = 0;
+    var_a0 += 4;
+    if (!(temp_f0 < -fparg0))
+    {
+        var_t2 += 1;
+        if (var_t2 < 6)
+        {
+            var_f1 = *var_a0;
+            goto loop_3;
+        }
+        var_v0 = 1;
+        if (arg2 != ((void *)0))
+        {
+            *arg2 = temp_f0 + fparg0;
+        }
+    }
+    return var_v0;
 }

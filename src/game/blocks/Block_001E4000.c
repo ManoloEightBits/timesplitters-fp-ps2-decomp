@@ -525,3 +525,26 @@ void func_001E4888(UnkObj1E4888 *arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x001E5EF8) */
+typedef struct UnkObj1E5EF8
+{
+    char pad00[0x104];
+    s32 mField104; /* 0x104 */
+    char pad108[0x4];
+    void *mField10C; /* 0x10C */
+} UnkObj1E5EF8;
+typedef struct UnkObj1E5EF8_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj1E5EF8_elem;
+
+s32 func_001E5EF8(UnkObj1E5EF8 *arg0)
+{
+    if ((arg0->mField104 == 1) && !(((UnkObj1E5EF8_elem *)(u8 *)((*(void **)((u8 *)(arg0->mField10C) + 0x150))))->mField04 < 0))
+    {
+        return 1;
+    }
+    return 0;
+}

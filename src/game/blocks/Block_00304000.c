@@ -1489,3 +1489,24 @@ s32 func_003065F0(s32 arg0, s32 arg1, s32 arg2)
     }
     return var_t3;
 }
+
+extern s32 data_00685EB0;
+
+/* Synthesized from m2c (0x003052D8) */
+void func_003052D8(s32 arg0)
+{
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 temp_s1;
+
+    temp_s0 = func_00150F20(arg0, 0x136);
+    temp_s1 = func_00304EF8(func_00150F20(arg0, 0x135));
+    temp_s0_2 = func_00304F70(temp_s0);
+    if ((func_00502210() != temp_s0_2) || ((func_00502150() != temp_s1)))
+    {
+        func_00159008(data_006B3CD4, &data_00685EB0);
+        return;
+    }
+    data_00685EAC = 1;
+    func_00159190(arg0);
+}

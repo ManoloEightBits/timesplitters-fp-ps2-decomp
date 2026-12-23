@@ -584,3 +584,21 @@ block_4:
     }
     return var_t3;
 }
+
+extern s32 data_00669380;
+void func_0037F240(void);
+
+/* Synthesized from m2c (0x0037F598) */
+void func_0037F598(void)
+{
+    s32 temp_t1;
+
+    temp_t1 = data_008292BC + data_00669380;
+    data_008292BC = temp_t1;
+    if ((data_0066EBA8 * 5) < temp_t1)
+    {
+        func_0037F240();
+        data_008292BC = 0;
+    }
+    return;
+}

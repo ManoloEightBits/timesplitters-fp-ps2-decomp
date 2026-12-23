@@ -931,3 +931,43 @@ void **func_001422D0(u32 arg0)
     return var_v0;
     return;
 }
+
+extern char data_006DF0D8;
+extern s32 data_00628EA0;
+s32 func_00381880(void);
+
+/* Synthesized from m2c (0x00143B58) */
+typedef struct UnkObj143B58_temp_v0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj143B58_temp_v0;
+
+s32 func_00143B58(void)
+{
+    s32 temp_t1;
+    s32 var_v0;
+    void *temp_v0;
+
+    temp_v0 = func_001441D8(data_00687670);
+    temp_t1 = ((UnkObj143B58_temp_v0 *)temp_v0)->mField08;
+    var_v0 = 0;
+    if (temp_t1 != -1)
+    {
+        if (data_00628EA0 & 0x40)
+        {
+            return func_00381880();
+        }
+        if (data_00687670 == 0x64)
+        {
+            var_v0 = *(s32 *)func_004DBA78(temp_v0);
+        }
+        else
+        {
+            var_v0 = *(s32 *)((temp_t1 * 0xA4) + &data_006DF0D8);
+        }
+        /* Duplicate return node #6. Try simplifying control flow for better match */
+        return var_v0;
+    }
+    return var_v0;
+}

@@ -734,3 +734,122 @@ s32 func_002EA250(s32 arg0, s32 arg1, s32 arg2)
     }
     return var_v0;
 }
+
+extern s32 data_0062204C;
+s32 func_004F5550();
+s32 func_004FC0A0(s32);
+
+/* Synthesized from m2c (0x002E8640) */
+void func_002E8640(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+
+    if (((func_004F5550() == 0) || ((func_004FC0A0(*arg0) != 0))) && (data_0062204C == 0))
+    {
+        func_002E8378(arg0, arg1, arg2, arg3, arg4);
+    }
+    return;
+}
+
+/* Synthesized from m2c (0x002E8FD0) */
+typedef struct UnkObj2E8FD0_temp_a0
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj2E8FD0_temp_a0;
+typedef struct UnkObj2E8FD0_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj2E8FD0_elem;
+
+s32 func_002E8FD0(s32 arg0, s32 arg1)
+{
+    void *temp_a0;
+
+    temp_a0 = (arg0 * 0x3C) + (u8 *)&data_006834A8;
+    if (!(((UnkObj2E8FD0_temp_a0 *)temp_a0)->mField10 == ((UnkObj2E8FD0_elem *)(u8 *)(((arg1 * 0x3C) + (u8 *)&data_006834A8)))->mField10) || (((UnkObj2E8FD0_temp_a0 *)temp_a0)->mField0C != -1))
+    {
+        return 0;
+    }
+    return 1;
+}
+
+extern s32 data_00622048;
+extern s32 data_006875D0;
+extern s32 data_006875D4;
+extern s32 data_00687670;
+extern s32 data_006B4D8C;
+void func_002E5160(s32, s32, void *, void *, s32);
+s32 func_00306130();
+
+/* Synthesized from m2c (0x002E8488) */
+typedef struct UnkObj2E8488_arg1
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+} UnkObj2E8488_arg1;
+typedef struct UnkObj2E8488_arg2
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+    char pad34[0x28];
+    s32 mField5C; /* 0x5C */
+} UnkObj2E8488_arg2;
+typedef struct UnkObj2E8488_temp_s3
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj2E8488_temp_s3;
+typedef struct UnkObj2E8488_temp_s4
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj2E8488_temp_s4;
+typedef struct UnkObj2E8488_elem
+{
+    char pad00[0x62A];
+    s16 mField62A; /* 0x62A */
+} UnkObj2E8488_elem;
+
+void func_002E8488(void **arg0, UnkObj2E8488_arg1 *arg1, UnkObj2E8488_arg2 *arg2, s32 arg3, s32 arg4, s32 arg5)
+{
+    s32 sp0;
+    s32 *temp_s5;
+    s32 var_a1;
+    void *temp_s3;
+    void *temp_s4;
+
+    sp0 = arg5;
+    temp_s4 = (s32)data_00682F2C + (arg1->mField30 * 0x29C);
+    temp_s5 = func_002E50F0(temp_s4, arg2->mField5C);
+    temp_s3 = (*(void **)((u8 *)(*arg0) + 0x150));
+    if ((((!(data_006875D0 & (data_006875D4 & func_00306130()) & 0x10) || ((data_00687670 == 0x65) && (data_006B4D8C != 5))) && !(data_00628EA0 & 0x100) && (((((UnkObj2E8488_temp_s3 *)temp_s3)->mField0C & 0x4000) == 0))) || ((func_004F5550() != 0) && ((currentplayer->localnum >= 0)))) && (data_00622048 == 0))
+    {
+        if (data_00628E9D == 0xA)
+        {
+            if (!(*temp_s5 & 0x40))
+            {
+                goto block_11;
+            }
+        }
+        else
+        {
+block_11:
+            func_002E8378(arg0, arg1, arg3, arg4, sp0);
+        }
+    }
+    if (((UnkObj2E8488_elem *)(u8 *)(((((UnkObj2E8488_temp_s4 *)temp_s4)->mField14 * 2) + (u8 *)arg0)))->mField62A == 0)
+    {
+        if (!(arg2 == ((void *)0)))
+        {
+            var_a1 = arg2->mField30;
+        }
+        else
+        {
+            var_a1 = arg1->mField30;
+        }
+        func_002E5160(2, var_a1, arg2, arg1, 0);
+    }
+    return;
+}

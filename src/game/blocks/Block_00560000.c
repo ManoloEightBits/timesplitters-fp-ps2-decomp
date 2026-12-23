@@ -971,7 +971,7 @@ void func_00150970(void *, s32);
 void *func_0014E360();
 void func_0014F0B8(s32);
 void func_00151850(void *, void *);
-s32 func_005639D0();
+s32 func_005639D0(void);
 
 /* Synthesized from m2c (0x00563A18) */
 typedef struct UnkObj563A18_elem
@@ -1137,4 +1137,15 @@ void func_00560478(UnkObj560478 *arg0)
         ((void (*)())((UnkObj560478_data_006FCD84 *)(*(void **)data_006FCD84))->mField6C)(data_006FCD84);
     }
     return;
+}
+
+/* Synthesized from m2c (0x005639D0) */
+s32 func_005639D0(void)
+{
+
+    if ((data_006FE5F0 < 0) || (((data_006FE5F0 < data_0084C6E8) == 0)))
+    {
+        data_006FE5F0 = 0;
+    }
+    return data_006FE5F0;
 }

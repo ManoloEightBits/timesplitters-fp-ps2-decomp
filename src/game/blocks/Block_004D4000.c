@@ -396,7 +396,7 @@ s32 func_004D6170(UnkObj4D6170 *arg0)
     return var_v0;
 }
 
-void func_004D6748(s32, s32, void *, s32);
+void func_004D6748(s32 arg0, s32 arg1, u16 *arg2, s32 arg3);
 s32 func_004D67A8(s32, s32, void *, s32);
 void func_005D7F08(void *, s32, s32);
 
@@ -695,4 +695,70 @@ s32 func_004D4FB8(UnkObj4D4FB8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         }
     }
     return arg4;
+}
+
+extern s32 data_00646008;
+s32 func_004D73A8(void *, s32);
+
+/* Synthesized from m2c (0x004D7458) */
+typedef struct UnkObj4D7458
+{
+    char pad00[0x30];
+    s8 mField30; /* 0x30 */
+    char pad31[0x3];
+    s32 mField34; /* 0x34 */
+} UnkObj4D7458;
+typedef struct UnkObj4D7458_var_s0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj4D7458_var_s0;
+
+void func_004D7458(UnkObj4D7458 *arg0)
+{
+    s32 var_s2;
+
+    for (var_s2 = 0; var_s2 < arg0->mField30; var_s2++)
+    {
+        if (func_004D73A8(arg0, data_00646008 + (((UnkObj4D7458_var_s0 *)((void *)((var_s2 * 4) + (u8 *)(((u8 *)arg0) + 0x30))))->mField08 * 0xB4) + 0x10) != 0)
+        {
+            arg0->mField34 = (s32) ((UnkObj4D7458_var_s0 *)((void *)((var_s2 * 4) + (u8 *)(((u8 *)arg0) + 0x30))))->mField08;
+        }
+    }
+    return;
+}
+
+/* Synthesized from m2c (0x004D6748) */
+typedef struct UnkObj4D6748_var_a0
+{
+    u16 mField00; /* 0x00 */
+} UnkObj4D6748_var_a0;
+
+void func_004D6748(s32 arg0, s32 arg1, u16 *arg2, s32 arg3)
+{
+    void *var_a0;
+    u16 *var_a2;
+
+    var_a2 = arg2;
+    s32 var_a3;
+    var_a3 = arg3;
+    if (var_a3 > 0)
+    {
+        var_a0 = arg0 + 0x40;
+        do
+        {
+            switch (arg1)                           /* irregular */
+            {
+            case 1:
+                (*(u16 *)((u8 *)var_a0 - 0x20)) = (u16) *var_a2;
+                break;
+            case 0:
+                ((UnkObj4D6748_var_a0 *)var_a0)->mField00 = (u16) *var_a2;
+                break;
+            }
+            var_a0 += 2;
+            var_a3 -= 1;
+            var_a2 += 2;
+        } while (var_a3 != 0);
+    }
 }

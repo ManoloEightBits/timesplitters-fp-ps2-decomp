@@ -220,3 +220,21 @@ void func_004F9D18(UnkObj4F9D18 *arg0, UnkObj4F9D18_arg1 *arg1, s32 arg2, UnkObj
         }
     }
 }
+
+extern s32 data_006E649C;
+s32 func_004F7528();
+s32 func_004F5858();
+
+/* Synthesized from m2c (0x004F8050) */
+s32 func_004F8050(void)
+{
+
+    if (func_004F5550() != 0)
+    {
+        if (func_004F5858() != 0)
+        {
+            return func_004F7528();
+        }
+    }
+    return data_006E649C;
+}

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 void func_0023A368(s32);
 
@@ -541,4 +542,77 @@ void func_003197B0(UnkObj3197B0 *arg0)
         arg0->mField1DC = 0.5f;
         break;
     }
+}
+
+extern s32 data_0068A548;
+void func_001C0840(s32, void *, void *);
+void func_001D07A0(void *, s32);
+void func_002E75E0(s32);
+void func_0031A0E8(void *, void *);
+
+/* Synthesized from m2c (0x0031B8D0) */
+typedef struct UnkObj31B8D0
+{
+    char pad00[0x44];
+    void *mField44; /* 0x44 */
+} UnkObj31B8D0;
+typedef struct UnkObj31B8D0_temp_s2
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+    char pad80[0xD0];
+    void *mField150; /* 0x150 */
+} UnkObj31B8D0_temp_s2;
+typedef struct UnkObj31B8D0_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x140C];
+    s32 mField1418; /* 0x1418 */
+} UnkObj31B8D0_elem;
+
+void func_0031B8D0(UnkObj31B8D0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
+{
+    s32 *var_t2;
+    s32 temp_s1;
+    s32 temp_t3;
+    s32 var_a6;
+    s32 var_a7;
+    s32 var_t1;
+    void *temp_a1;
+    void *temp_s2;
+
+    var_a7 = arg7;
+    var_a6 = 0;
+    temp_s2 = arg0->mField44;
+    if (data_00687674 > 0)
+    {
+        var_t1 = data_00687674;
+        var_a7 = 0x100;
+        var_t2 = (s32)players + 0x118;
+        do
+        {
+            temp_t3 = *var_t2;
+            var_t2 += 1292;
+            if ((temp_t3 == 0x100000) || (temp_t3 == 0x100))
+            {
+                var_a6 = 1;
+            }
+            var_t1 -= 1;
+        } while (var_t1 != 0);
+    }
+    if (temp_s2 != ((void *)0))
+    {
+        temp_a1 = ((UnkObj31B8D0_temp_s2 *)temp_s2)->mField150;
+        if ((temp_a1 != ((void *)0)) && (var_a6 == 0))
+        {
+            temp_s1 = ((UnkObj31B8D0_temp_s2 *)temp_s2)->mField7C;
+            func_0031A0E8(&data_0068A548, temp_a1);
+            func_001C0840(((UnkObj31B8D0_elem *)(u8 *)(((UnkObj31B8D0_temp_s2 *)temp_s2)->mField150))->mField08, &data_0068A548, temp_s2);
+            func_001D07A0(((UnkObj31B8D0_temp_s2 *)temp_s2)->mField150, 0x100000);
+            ((UnkObj31B8D0_elem *)(u8 *)(((UnkObj31B8D0_temp_s2 *)temp_s2)->mField150))->mField1418 = 0x1B;
+            func_002E75E0(temp_s1);
+        }
+    }
+    return;
 }

@@ -615,3 +615,19 @@ s32 func_00133B10(void)
 {
     return func_00127460(*(s32 *)func_0012F7A8()) != 0;
 }
+
+s32 func_0013B340();
+s32 func_00309AC0();
+
+/* Synthesized from m2c (0x00130908) */
+s32 func_00130908(void)
+{
+    s32 var_s0;
+
+    var_s0 = 0;
+    if ((func_0013B340() != 0) || ((func_00309AC0() != 0)))
+    {
+        var_s0 = data_006221A8 == 0;
+    }
+    return var_s0;
+}

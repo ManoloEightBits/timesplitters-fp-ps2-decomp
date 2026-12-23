@@ -350,7 +350,7 @@ void func_00375100(void)
     func_001D63B8();
 }
 
-void func_00375420(s32);
+s32 func_00375420(void *arg0, s32 arg1, s32 arg2);
 
 /* Synthesized from m2c (0x00376448) */
 typedef struct UnkObj376448_elem
@@ -359,9 +359,9 @@ typedef struct UnkObj376448_elem
     s32 mField0C; /* 0x0C */
 } UnkObj376448_elem;
 
-void func_00376448(s32 arg0)
+void func_00376448(s32 arg0, s32 arg1, s32 arg2)
 {
-    func_00375420(((UnkObj376448_elem *)(u8 *)(((arg0 * 0x4C) + data_0069C2CC)))->mField0C);
+    func_00375420(((UnkObj376448_elem *)(u8 *)(((arg0 * 0x4C) + data_0069C2CC)))->mField0C, arg1, arg2);
 }
 
 /* Synthesized from m2c (0x00375A48) */
@@ -930,4 +930,76 @@ block_9:
         *arg1 = 0;
         *arg2 = 0;
     }
+}
+
+/* Synthesized from m2c (0x00375288) */
+typedef struct UnkObj375288_var_a0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x24];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x24];
+    s32 mField54; /* 0x54 */
+} UnkObj375288_var_a0;
+
+void func_00375288(s32 *arg0, s32 arg1)
+{
+    s32 *var_a0;
+    s32 var_t3;
+
+    var_a0 = arg0;
+    *var_a0 = arg1;
+    var_t3 = 9;
+    do
+    {
+        ((UnkObj375288_var_a0 *)var_a0)->mField04 = arg1;
+        var_t3 -= 1;
+        ((UnkObj375288_var_a0 *)var_a0)->mField2C = 0;
+        ((UnkObj375288_var_a0 *)var_a0)->mField54 = 0;
+        var_a0 += 1;
+    } while (var_t3 >= 0);
+}
+
+/* Synthesized from m2c (0x00375420) */
+typedef struct UnkObj375420_var_t1
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x24];
+    s32 mField2C; /* 0x2C */
+} UnkObj375420_var_t1;
+typedef struct UnkObj375420_elem
+{
+    char pad00[0x54];
+    s32 mField54; /* 0x54 */
+} UnkObj375420_elem;
+
+s32 func_00375420(void *arg0, s32 arg1, s32 arg2)
+{
+    s32 var_a7;
+    s32 var_t0;
+    s32 var_v0;
+    void *var_t1;
+
+    var_a7 = 0;
+    var_t0 = 0;
+    var_t1 = arg0;
+    while (1)
+    {
+        if (arg1 == ((UnkObj375420_var_t1 *)var_t1)->mField04)
+        {
+            var_v0 = ((UnkObj375420_elem *)(u8 *)((((var_a7 + arg2) * 4) + arg0)))->mField54;
+            break;
+        }
+        var_t0 += 1;
+        var_a7 += ((UnkObj375420_var_t1 *)var_t1)->mField2C;
+        var_t1 += 4;
+        if (var_t0 >= 0xA)
+        {
+            var_v0 = 0;
+            break;
+        }
+    }
+    return var_v0;
 }

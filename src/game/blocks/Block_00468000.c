@@ -761,3 +761,15 @@ void func_00469C68(s32 arg0)
     }
     return;
 }
+
+s32 func_003071D8();
+
+/* Synthesized from m2c (0x00468A50) */
+s32 func_00468A50(void)
+{
+    if ((data_00687670 < 0x65) && !(func_003071D8() < 2))
+    {
+        return 1;
+    }
+    return 0;
+}

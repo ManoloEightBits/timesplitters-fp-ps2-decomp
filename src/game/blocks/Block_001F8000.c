@@ -251,3 +251,32 @@ void func_001FBE40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     func_002D0960(temp_s1);
     return;
 }
+
+void func_001FA510(s32, s32, s32, s32, f32, f32, f32);
+u32 func_00277EC0(void);
+
+/* Synthesized from m2c (0x001FA640) */
+typedef struct UnkObj1FA640_arg1
+{
+    char pad00[0x30];
+    s8 mField30; /* 0x30 */
+    char pad31[0x3];
+    s32 mField34; /* 0x34 */
+} UnkObj1FA640_arg1;
+typedef struct UnkObj1FA640_elem
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj1FA640_elem;
+
+void func_001FA640(s32 arg0, UnkObj1FA640_arg1 *arg1, s32 arg2, s32 arg3, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    s32 var_a1;
+
+    var_a1 = arg1->mField34;
+    if (arg1->mField30 > 0)
+    {
+        var_a1 = ((UnkObj1FA640_elem *)(u8 *)((((func_00277EC0() % (u32) arg1->mField30) * 4) + (u8 *)arg1)))->mField38;
+    }
+    func_001FA510(arg0, var_a1, arg2, arg3, fparg0, fparg1, fparg2);
+}

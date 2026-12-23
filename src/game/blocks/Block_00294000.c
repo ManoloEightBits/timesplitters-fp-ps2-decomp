@@ -512,3 +512,99 @@ void func_00294D28(s32 arg0, s32 arg1)
     func_00580458(&sp40, temp_s0, temp_s1);
     func_00580458((u8 *)temp_s0 + 0x40, &sp40, &sp0);
 }
+
+/* Synthesized from m2c (0x00297300) */
+typedef struct UnkObj297300_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+} UnkObj297300_arg1;
+typedef struct UnkObj297300_var_a2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+} UnkObj297300_var_a2;
+
+void func_00297300(f32 *arg0, UnkObj297300_arg1 *arg1, void *arg2, s32 arg3)
+{
+    f32 *var_a0;
+    f32 temp_acc;
+    f32 temp_f3;
+    f32 temp_f6;
+    s32 var_a3;
+    void *var_a2;
+
+    var_a0 = arg0;
+    var_a2 = arg2;
+    var_a3 = arg3;
+    if (var_a3 > 0)
+    {
+        do
+        {
+            var_a3 -= 1;
+            temp_f6 = ((UnkObj297300_var_a2 *)var_a2)->mField14;
+            temp_f3 = ((UnkObj297300_var_a2 *)var_a2)->mField18;
+            temp_acc = (arg1->mField00 * ((UnkObj297300_var_a2 *)var_a2)->mField00) + (arg1->mField04 * ((UnkObj297300_var_a2 *)var_a2)->mField04) + (arg1->mField08 * ((UnkObj297300_var_a2 *)var_a2)->mField08) + (arg1->mField10 * ((UnkObj297300_var_a2 *)var_a2)->mField10);
+            var_a2 += 0x20;
+            *var_a0 = temp_acc + (arg1->mField14 * temp_f6) + (arg1->mField18 * temp_f3);
+            var_a0 += 1;
+        } while (var_a3 != 0);
+    }
+}
+
+/* Synthesized from m2c (0x00297380) */
+typedef struct UnkObj297380_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+} UnkObj297380_arg1;
+typedef struct UnkObj297380_var_a2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+} UnkObj297380_var_a2;
+
+void func_00297380(f32 *arg0, UnkObj297380_arg1 *arg1, void *arg2, s32 arg3)
+{
+    f32 *var_a0;
+    f32 temp_acc;
+    f32 temp_f4;
+    s32 var_a3;
+    void *var_a2;
+
+    var_a0 = arg0;
+    var_a2 = arg2;
+    var_a3 = arg3;
+    if (var_a3 > 0)
+    {
+        do
+        {
+            var_a3 -= 1;
+            temp_f4 = ((UnkObj297380_var_a2 *)var_a2)->mField18;
+            temp_acc = (arg1->mField00 * ((UnkObj297380_var_a2 *)var_a2)->mField00) + (arg1->mField04 * ((UnkObj297380_var_a2 *)var_a2)->mField04) + (arg1->mField08 * ((UnkObj297380_var_a2 *)var_a2)->mField08) + (arg1->mField10 * ((UnkObj297380_var_a2 *)var_a2)->mField10) + (arg1->mField14 * ((UnkObj297380_var_a2 *)var_a2)->mField14);
+            var_a2 += 0x20;
+            *var_a0 += temp_acc + (arg1->mField18 * temp_f4);
+            var_a0 += 1;
+        } while (var_a3 != 0);
+    }
+}

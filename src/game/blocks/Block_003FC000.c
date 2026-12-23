@@ -147,3 +147,32 @@ void func_003FEF60(void)
     func_0040EBB0(miscTextureGetNum(0x2FE));
     func_0040CC38(miscTextureGetNum(0x2FE), 0.0f, 0.0f, 0.0f, 1.0f);
 }
+
+extern u8 data_00628E9D;
+extern s32 data_00687674;
+s32 memAlloc(s32, s32);
+void func_0040CBD8();
+void func_0040EB00(s32);
+void func_00427BC0(s32, s32, s32, f32);
+
+/* Synthesized from m2c (0x003FEFE0) */
+void func_003FEFE0(void)
+{
+    s32 var_a0;
+    s32 temp_v0;
+
+    if ((data_00628E9D == 0xA) && data_00687674 >= 2)
+    {
+        var_a0 = 1;
+    }
+    else
+    {
+        var_a0 = 0;
+    }
+    func_0040EB00(var_a0);
+    func_0040CBD8();
+    temp_v0 = memAlloc(0x64E0, 1);
+    data_006B0BAC = temp_v0;
+    func_00427BC0(8, 8, temp_v0 + 0x5C4, 1.0f);
+    func_003FEF60();
+}

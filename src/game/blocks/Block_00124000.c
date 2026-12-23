@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/player.h"
 
 // Functions of 0x00124000..0x00127FFF whose class and translation unit are not known yet.
@@ -244,4 +245,34 @@ s32 func_001271A8(void)
         var_v0 = 1;
     }
     return var_v0;
+}
+
+extern s32 data_0062203C;
+extern s32 data_00622040;
+extern s32 data_00622044;
+extern s32 data_0062205C;
+extern s32 data_00622060;
+extern s32 data_00622068;
+extern s32 data_0062207C;
+extern s32 data_006220C4;
+extern s32 data_0060CDCC;
+extern s32 data_0060CDD0;
+extern s32 data_0060CDD4;
+extern s32 data_0060CDD8;
+extern s32 data_0060CDDC;
+extern s32 data_0060CDE0;
+f32 func_001BF6C0(s32);
+
+/* Synthesized from m2c (0x001272C0) */
+void func_001272C0(void)
+{
+    data_0062205C = data_0060CDCC;
+    data_00622060 = data_0060CDD0;
+    data_00622068 = data_0060CDD4;
+    data_0062203C = data_0060CDD8;
+    data_00622040 = data_0060CDDC;
+    data_00622044 = data_0060CDE0;
+    data_006220C4 = 0;
+    data_0062207C = (s32) func_001BF6C0(currentview);
+    return;
 }

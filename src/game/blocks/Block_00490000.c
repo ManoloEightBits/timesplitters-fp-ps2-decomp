@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x00490000..0x00493FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -64,4 +65,19 @@ void func_00490370(void)
     data_006C450C = temp_f4_2;
     data_006C4510 = 1.0f / temp_f2_2;
     data_006C4514 = 1.0f / temp_f4_2;
+}
+
+extern s32 data_006C44E0;
+extern s32 data_006C44E4;
+void func_00490448(void);
+
+/* Synthesized from m2c (0x00490590) */
+void func_00490590(void)
+{
+
+    data_006C44E0 = currentwindow->left;
+    data_006C44E4 = currentwindow->top;
+    data_006C44E8 = currentwindow->width;
+    data_006C44EC = currentwindow->height;
+    func_00490448();
 }

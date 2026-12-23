@@ -393,6 +393,16 @@ five by itself, the rest is for `draft_lab.py try`.
   closer, 29 went farther and 14 matched at once, up to 624 bytes (`func_00465920`).
 - **`t2 = c ? (t1 | 2) : t1;`** is `if (c) t1 |= 2;`, and `if (a || (v = 0, b)) v = 1;` is often `v = 0; if (a || b) v = 1;`
   (`func_0049E658`; tried as one more form, 5 of 54 matched).
+- **`v = 0; if (a) { v = 1; if (!b) { v = 0; } }`** is m2c's reading of `if (a && b) v = 1; else v = 0;` (or `return 1; return 0;`).
+  Written as `v = 0; if (a && b) v = 1;` or `return a && b;` the compiler makes the last test an `sltiu`; with the `else` it
+  keeps the branch the game has: 21 of the 34 near drafts matched at once (`func_00105500`, `func_00441A50`).
+- **A copy of a parameter is not always the parameter.** `p = arg0; ... p = p->next;` and `n = arg0; arg0 = ...;` need the variable; the
+  converter used to write the parameter in its place (154 drafts: 110 closer, 23 farther, 15 matched).
+- **`p = (s32 *)0x620000;` on one path and `p = &data_00628E9D;` on another** is the high half of the global's address, loaded once
+  for several uses: write the global wherever `p` is read (646 drafts: 482 closer, 109 farther, 8 matched).
+- **Arguments the function called does not take**: m2c passes on what is left in the argument registers. The callee's own
+  definition tells how many it has, but may miss one it does not use, so cutting them is only a form to try
+  (`extra_arguments.py`): 23 of 315 near drafts matched (`func_00396910`, `func_003AEB00`).
 - **To find converter mistakes**, count over all the drafts which instruction ours has where the game has another: `daddu` for
   `mtc1` or `lb` for `lw` is a wrong type, and a frequent pair is one mistake repeated.
 - **A global read directly or through a copy** gives other code; m2c always shows the copy (`temp_t0 = data_X;`). Try both: reading
@@ -403,6 +413,7 @@ five by itself, the rest is for `draft_lab.py try`.
 - **A call through a table whose result is dropped** may still return a value: `jalr $v0` instead of `jalr $t6` (`func_00560478`).
 - **Functions that clash with their block** nearly always need a neighbour put right: a caller that forwards its own parameters
   (`func_001423B0`, `func_00159BB8`) or a callee with parameters it does not use or a result nobody took (`func_001CED60`).
+  `fit_in_block` does these by itself, and gives a new function the parameters its callers in the block already pass (`func_002CE040`).
 - Tried and dropped: arguments m2c copies to the stack (`sp14 = arg2;`) used directly (0 of 195 drafts closer).
 - Tried and dropped: joining `temp = f(); var = temp;` into one variable in every draft (8 closer, 48 farther). By hand it is
   often right (`func_00251BF0`, `func_002C0188`).

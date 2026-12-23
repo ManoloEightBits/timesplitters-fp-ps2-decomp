@@ -221,3 +221,36 @@ f32 func_001CB018(s32 arg0)
     } while (var_s0 < 3);
     return var_f20;
 }
+
+/* Synthesized from m2c (0x001CB148) */
+typedef struct UnkObj1CB148
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    char pad10[0xA8];
+    f32 mFieldB8; /* 0xB8 */
+    f32 mFieldBC; /* 0xBC */
+    f32 mFieldC0; /* 0xC0 */
+} UnkObj1CB148;
+typedef struct UnkObj1CB148_arg1
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj1CB148_arg1;
+
+s32 func_001CB148(UnkObj1CB148 *arg0, UnkObj1CB148_arg1 *arg1)
+{
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f2;
+    temp_f2 = arg0->mFieldB8 - arg1->mField64;
+    temp_f1 = arg0->mFieldBC - arg1->mField68;
+    temp_f0 = arg0->mFieldC0 - arg1->mField6C;
+    if (!(5e+01f < sqrtf((temp_f2 * temp_f2) + (temp_f1 * temp_f1) + (temp_f0 * temp_f0))) || (arg0->mField0C & 0x40))
+    {
+        return 1;
+    }
+    return 0;
+}

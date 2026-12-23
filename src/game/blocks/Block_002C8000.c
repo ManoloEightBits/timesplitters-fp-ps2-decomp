@@ -714,3 +714,16 @@ void func_002C9008(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     func_00116048();
     return;
 }
+
+void func_00573110(s32);
+s32 func_00572290(s32, s32);
+
+/* Synthesized from m2c (0x002CB030) */
+void func_002CB030(void)
+{
+    do
+    {
+
+    } while (func_00572290(1, data_0081DCE8) < 0);
+    func_00573110(1);
+}

@@ -389,3 +389,36 @@ void func_00231468(UnkObj231468 *arg0)
     }
     return;
 }
+
+void func_0021CFD0(void *);
+void func_0021D060(s32, s32, s32);
+void func_0021D9F8(s32, s32);
+void func_0021DB50(s32);
+
+/* Synthesized from m2c (0x00232510) */
+typedef struct UnkObj232510_var_s1
+{
+    char pad00[0xBC];
+    s32 mFieldBC; /* 0xBC */
+} UnkObj232510_var_s1;
+
+void func_00232510(void *arg0)
+{
+    s32 var_s2;
+    void *temp_s0;
+    void *var_s1;
+
+    var_s1 = arg0;
+    var_s2 = 3;
+    do
+    {
+        temp_s0 = var_s1 + 0xBC;
+        var_s2 -= 1;
+        func_0021DB50(((UnkObj232510_var_s1 *)var_s1)->mFieldBC);
+        func_0021D9F8(((UnkObj232510_var_s1 *)var_s1)->mFieldBC, 0);
+        func_0021D060(((UnkObj232510_var_s1 *)var_s1)->mFieldBC, 1, 0x100000);
+        var_s1 += 4;
+        func_0021CFD0(temp_s0);
+    } while (var_s2 >= 0);
+    return;
+}

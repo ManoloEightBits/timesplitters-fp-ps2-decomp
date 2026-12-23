@@ -393,7 +393,7 @@ void func_002CC008(s32 arg0)
     }
 }
 
-void func_002CE040(s32, s32, s32, s32, s32, s32);
+void func_002CE040(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
 /* Synthesized from m2c (0x002CDFF8) */
 void func_002CDFF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
@@ -624,4 +624,39 @@ void func_002CF0B8(void)
         }
     } while (DecodeMovieToMem(*(s32 *)data_00671420 + (*(s32 *)((temp_hi * 4) + (u8 *)&data_0081DD10) * 0x68)) == 0);
     return;
+}
+
+void func_00103528();
+void func_00103688(s32);
+
+/* Synthesized from m2c (0x002CE040) */
+typedef struct UnkObj2CE040_temp_s0
+{
+    char pad00[0x61];
+    u8 mField61; /* 0x61 */
+} UnkObj2CE040_temp_s0;
+
+void func_002CE040(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+{
+    void *temp_s0;
+
+    temp_s0 = *(s32 *)data_00671420 + (arg0 * 0x68);
+    func_00103688(arg0);
+    func_00103528();
+    ((UnkObj2CE040_temp_s0 *)temp_s0)->mField61 = (u8) (((UnkObj2CE040_temp_s0 *)temp_s0)->mField61 | 4);
+    return;
+}
+
+extern s32 data_0081DD94;
+void func_00573110(s32);
+s32 func_00572290(s32, s32);
+
+/* Synthesized from m2c (0x002CF490) */
+void func_002CF490(void)
+{
+    do
+    {
+
+    } while (func_00572290(3, data_0081DD94) < 0);
+    func_00573110(3);
 }

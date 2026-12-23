@@ -511,3 +511,87 @@ void func_004F0008(UnkObj4F0008 *arg0)
         func_004EF4E0(temp_s2);
     }
 }
+
+extern void * data_006E6350;
+extern s32 data_00687674;
+void *func_00563330(s32);
+s32 *func_001422D0(s32);
+s32 func_004F58D8(void);
+s32 func_00502680();
+
+/* Synthesized from m2c (0x004F0A28) */
+typedef struct UnkObj4F0A28_data_006E6350
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj4F0A28_data_006E6350;
+typedef struct UnkObj4F0A28_temp_s0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s8 mField08; /* 0x08 */
+} UnkObj4F0A28_temp_s0;
+
+void *func_004F0A28(s32 arg0)
+{
+    s32 *temp_v0;
+    void *var_v0;
+    void *temp_s0;
+
+    if (func_004F5550() != 0)
+    {
+        temp_s0 = (arg0 * 0x128) + &data_006E5A10;
+        var_v0 = temp_s0 + 8;
+        if (((UnkObj4F0A28_temp_s0 *)temp_s0)->mField08 == 0)
+        {
+            if (func_004F07C0() != 0)
+            {
+                if (func_004F5B40(temp_s0) == 0)
+                {
+                    if ((((UnkObj4F0A28_temp_s0 *)temp_s0)->mField04) || (arg0 > 3))
+                    {
+                        goto block_6;
+                    }
+                    /* Duplicate return node #15. Try simplifying control flow for better match */
+                    return func_00563330(arg0);
+                }
+                goto block_14;
+            }
+            goto block_6;
+        }
+        /* Duplicate return node #21. Try simplifying control flow for better match */
+        return var_v0;
+    }
+block_6:
+    if (func_00502680())
+    {
+        if (func_004F5550() == 0)
+        {
+            if (data_00687674 <= arg0)
+            {
+                goto block_10;
+            }
+            goto block_14;
+        }
+block_10:
+        if (func_004F5B40((arg0 * 0x128) + &data_006E5A10) == 0)
+        {
+            if ((func_004F58D8()) && (data_006E6350 != ((void *)0)) && (((UnkObj4F0A28_data_006E6350 *)data_006E6350)->mField1C == 1))
+            {
+block_14:
+                /* Duplicate return node #15. Try simplifying control flow for better match */
+                return func_00563330(arg0);
+            }
+            goto block_17;
+        }
+        return func_00563330(arg0);
+    }
+block_17:
+    temp_v0 = func_001422D0(arg0);
+    if (!(((void *)0) == temp_v0))
+    {
+        var_v0 = *temp_v0 + 4;
+        return var_v0;
+    }
+    return ((void *)0);
+}

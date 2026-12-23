@@ -953,3 +953,108 @@ void func_005161D8(s32 arg0, s32 arg1)
     data_006EC874 = arg0;
     data_006EC870 = (s32) (((UnkObj5161D8_data_006EC848 *)(*(void **)data_006EC848))->mField54 * (f32) data_0066EBA8);
 }
+
+/* Synthesized from m2c (0x00517350) */
+typedef struct UnkObj517350
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    char pad10[0x30];
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+    s32 mField48; /* 0x48 */
+    s32 mField4C; /* 0x4C */
+    s32 mField50; /* 0x50 */
+    s32 mField54; /* 0x54 */
+} UnkObj517350;
+typedef struct UnkObj517350_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj517350_arg1;
+typedef struct UnkObj517350_var_t3
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x1C];
+    f32 mField20; /* 0x20 */
+} UnkObj517350_var_t3;
+
+void func_00517350(UnkObj517350 *arg0, UnkObj517350_arg1 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
+{
+    s32 var_t2;
+    void *var_t3;
+
+    var_t3 = arg0;
+    arg0->mField00 = (f32) arg1->mField00;
+    var_t2 = 0;
+    arg0->mField08 = (f32) arg1->mField08;
+    arg0->mField04 = (f32) arg1->mField04;
+    arg0->mField0C = (f32) arg1->mField0C;
+    do
+    {
+        var_t2 += 1;
+        ((UnkObj517350_var_t3 *)var_t3)->mField20 = (f32) ((UnkObj517350_var_t3 *)var_t3)->mField00;
+        var_t3 += 4;
+    } while (var_t2 < 4);
+    arg0->mField40 = arg2;
+    arg0->mField44 = arg3;
+    arg0->mField50 = arg4;
+    arg0->mField54 = arg5;
+    arg0->mField48 = arg6;
+    arg0->mField4C = arg7;
+}
+
+/* Synthesized from m2c (0x00517748) */
+typedef struct UnkObj517748
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    char pad10[0x10];
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+} UnkObj517748;
+typedef struct UnkObj517748_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj517748_arg1;
+typedef struct UnkObj517748_var_t3
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0xC];
+    f32 mField10; /* 0x10 */
+} UnkObj517748_var_t3;
+
+void func_00517748(UnkObj517748 *arg0, UnkObj517748_arg1 *arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    s32 var_t2;
+    void *var_t3;
+
+    arg0->mField00 = (f32) arg1->mField00;
+    arg0->mField04 = (f32) arg1->mField04;
+    arg0->mField08 = (f32) arg1->mField08;
+    arg0->mField0C = (f32) arg1->mField0C;
+    arg0->mField24 = miscTextureGetNum(arg4);
+    var_t3 = arg0;
+    var_t2 = 0;
+    do
+    {
+        var_t2 += 1;
+        ((UnkObj517748_var_t3 *)var_t3)->mField10 = (f32) ((UnkObj517748_var_t3 *)var_t3)->mField00;
+        var_t3 += 4;
+    } while (var_t2 < 4);
+    arg0->mField20 = arg2;
+    arg0->mField28 = arg3;
+    arg0->mField2C = 1;
+    return;
+}

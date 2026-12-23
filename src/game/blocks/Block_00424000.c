@@ -25,7 +25,7 @@ void func_00425330(void)
 void func_004261A8(s32);
 void func_004263D8(s32);
 void func_004265A0(s32);
-void func_00426AE8(s32, s32);
+void func_00426AE8(s32 arg0, s32 arg1);
 void func_00426BA0(s32);
 void func_00426E28(s32);
 
@@ -244,4 +244,37 @@ void func_00426120(s32 arg0, UnkObj426120_arg1 *arg1, f32 fparg0)
     {
         func_00200F38(((UnkObj426120_temp_t3 *)temp_t3)->mField04);
     }
+}
+
+/* Synthesized from m2c (0x00426AE8) */
+typedef struct UnkObj426AE8_var_t2
+{
+    f32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj426AE8_var_t2;
+
+void func_00426AE8(s32 arg0, s32 arg1)
+{
+    f32 temp_f0;
+    f32 temp_f1;
+    s32 var_t0;
+    s32 var_t1;
+    void *var_t2;
+
+    var_t0 = 0;
+    temp_f1 = (f32) arg0 * 0.9f;
+    var_t2 = data_006B1688 + 0x8700;
+    do
+    {
+        for (var_t1 = 0; var_t1 < 0x18; var_t1++)
+        {
+            *(f32 *)&((UnkObj426AE8_var_t2 *)var_t2)->mField04 = 0.0f;
+            temp_f0 = (f32) var_t1;
+            *(f32 *)&((UnkObj426AE8_var_t2 *)var_t2)->mField08 = 0.0f;
+            ((UnkObj426AE8_var_t2 *)var_t2)->mField00 = (f32) ((-temp_f1 * 0.5f) + ((temp_f1 / 24.0f) * temp_f0));
+            var_t2 += 0xC;
+        }
+        var_t0 += 1;
+    } while (var_t0 < 0x18);
 }

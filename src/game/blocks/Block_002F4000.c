@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/view.h"
 #include "game/gun.h"
 
@@ -368,4 +369,37 @@ f32 func_002F6CC0(UnkObj2F6CC0 *arg0)
         var_f0 = ((UnkObj2F6CC0_elem *)(u8 *)(((temp_t2 * 0x3C) + (u8 *)&data_006834A8)))->mField34;
     }
     return var_f0;
+}
+
+extern s32 data_00628EA0;
+
+/* Synthesized from m2c (0x002F5F88) */
+s32 func_002F5F88(void)
+{
+    if (!(!(data_00628EA0 & 0x60000000)) || (!(currentview->flags & 4)))
+    {
+        return 0;
+    }
+    return 1;
+}
+
+extern s32 * data_00671420;
+extern char data_00673748;
+void func_002CD908(s32);
+
+/* Synthesized from m2c (0x002F7040) */
+void func_002F7040(void)
+{
+    s32 *temp_t1;
+    s32 temp_t2;
+
+    temp_t2 = *(s32 *)((currentplayer->localnum * 4) + &data_00673748);
+    if (temp_t2 != -1)
+    {
+        temp_t1 = (temp_t2 * 0x68) + *(s32 *)data_00671420;
+        *temp_t1 &= 0xFFF7FFFF;
+        func_002CD908(*(s32 *)((currentplayer->localnum * 4) + &data_00673748));
+        *(s32 *)((currentplayer->localnum * 4) + &data_00673748) = -1;
+    }
+    return;
 }

@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "game/player.h"
+#include "game/view.h"
 
 // Functions of 0x00184000..0x00187FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -605,6 +607,65 @@ void func_00184118(void)
                 *(f32 *)&((UnkObj184118_elem *)(u8 *)((((var_s3 * 0x2C)) + data_0064A160)))->mField48 = 0.0f;
             }
         }
+    }
+    return;
+}
+
+extern s32 data_007D3FB0;
+void func_001C0F38(s32, s32, void *, f32, f32);
+void func_0014A0A8(s32);
+f32 func_001832B8();
+void func_00183430(void *);
+void func_001835F8(s32);
+void func_001838A0(void *);
+s32 func_001842E0();
+f32 func_001BF6C0(s32);
+void func_003891A0(s32);
+void func_00391FF8(void *);
+
+/* Synthesized from m2c (0x00184010) */
+typedef struct UnkObj184010_temp_s0
+{
+    char pad00[0x8];
+    f32 mField08; /* 0x08 */
+} UnkObj184010_temp_s0;
+typedef struct UnkObj184010_temp_s0_2
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj184010_temp_s0_2;
+typedef struct UnkObj184010_var_s1
+{
+    void *mField00; /* 0x00 */
+} UnkObj184010_var_s1;
+
+void func_00184010(void)
+{
+    s32 temp_s1;
+    void *temp_s0;
+    void *temp_s0_2;
+
+    if (func_001842E0() != 0)
+    {
+        if (data_007D3FB0 == 0)
+        {
+            func_003891A0(0x53465831);
+            data_007D3FB0 = 1;
+        }
+        func_00183430(((UnkObj184010_var_s1 *)&data_0064A160)->mField00);
+        func_001838A0(((UnkObj184010_var_s1 *)&data_0064A160)->mField00);
+        func_00391FF8(((UnkObj184010_var_s1 *)&data_0064A160)->mField00);
+        temp_s0 = ((UnkObj184010_var_s1 *)&data_0064A160)->mField00;
+        if (func_001832B8() <= ((UnkObj184010_temp_s0 *)temp_s0)->mField08)
+        {
+            func_00184220();
+            temp_s0_2 = currentplayer;
+            temp_s1 = (s32)currentview + 0x27C;
+            func_001C0F38(((UnkObj184010_temp_s0_2 *)temp_s0_2)->mField08, temp_s1, temp_s0_2 + 0xC4, 0.0f, func_001BF6C0(currentview));
+            return;
+        }
+        func_001835F8((*(s32 *)((u8 *)&data_0064A160)));
+        func_0014A0A8((*(s32 *)((u8 *)&data_0064A160)));
     }
     return;
 }

@@ -493,3 +493,52 @@ void func_00506A00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     }
     func_00158560(var_v0);
 }
+
+extern s32 data_006EBEC4;
+extern s32 data_006EBEC8;
+s32 func_0010E7E8(s32);
+f32 func_0010EB90();
+
+/* Synthesized from m2c (0x00507B30) */
+s32 func_00507B30(s32 arg0)
+{
+    s32 var_s1;
+
+    var_s1 = 0;
+    if ((0.7f < fabsf(func_0010EB90(arg0, 2))) && (data_006EBEC4 != 0))
+    {
+        if (!(!(func_0010EB90(arg0, 2) > 0.0f)))
+        {
+            var_s1 = 0x1000;
+        }
+        else
+        {
+            var_s1 = 0x4000;
+        }
+        data_006EBEC4 = 0;
+    }
+    if (fabsf(func_0010EB90(arg0, 2)) < 0.3f)
+    {
+        if (data_006EBEC4 == 0)
+        {
+            data_006EBEC4 = 1;
+        }
+    }
+    if ((0.7f < fabsf(func_0010EB90(arg0, 1))) && (data_006EBEC8 != 0))
+    {
+        if (!(!(func_0010EB90(arg0, 1) > 0.0f)))
+        {
+            var_s1 |= 0x2000;
+        }
+        else
+        {
+            var_s1 |= 0x8000;
+        }
+        data_006EBEC8 = 0;
+    }
+    if ((fabsf(func_0010EB90(arg0, 1)) < 0.3f) && (data_006EBEC8 == 0))
+    {
+        data_006EBEC8 = 1;
+    }
+    return func_0010E7E8(arg0) | var_s1;
+}

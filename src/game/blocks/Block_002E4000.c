@@ -951,3 +951,27 @@ void func_002E4668(UnkObj2E4668 *arg0)
     arg0->mField88 = arg0->mField93 = -1;
     return;
 }
+
+s32 func_002E6B68();
+
+/* Synthesized from m2c (0x002E6D40) */
+typedef struct UnkObj2E6D40
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj2E6D40;
+
+s32 func_002E6D40(UnkObj2E6D40 *arg0)
+{
+    s32 var_t3;
+
+    if ((arg0->mField38) && !(func_002E6B68(arg0, 0x1B) == 0))
+    {
+        var_t3 = 0x1B;
+    }
+    else
+    {
+        var_t3 = 0xA;
+    }
+    return var_t3;
+}

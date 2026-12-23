@@ -289,3 +289,111 @@ void func_00104478(s32 arg0, s32 arg1)
     (*(s32 *)((u8 *)&data_0060D788)) = arg0;
     data_0077F004 = arg1;
 }
+
+/* Synthesized from m2c (0x00105500) */
+typedef struct UnkObj105500
+{
+    s8 mField00; /* 0x00 */
+    s8 mField01; /* 0x01 */
+} UnkObj105500;
+
+s32 func_00105500(UnkObj105500 *arg0)
+{
+    s32 temp_t2;
+
+    temp_t2 = arg0->mField00;
+    if (!(temp_t2 == 0x23) || (arg0->mField01 != temp_t2))
+    {
+        return 0;
+    }
+    return 1;
+}
+
+/* Synthesized from m2c (0x00105540) */
+typedef struct UnkObj105540
+{
+    s8 mField00; /* 0x00 */
+    s8 mField01; /* 0x01 */
+} UnkObj105540;
+
+s32 func_00105540(UnkObj105540 *arg0)
+{
+    s32 temp_t2;
+
+    temp_t2 = arg0->mField00;
+    if (!(temp_t2 == 0x7B) || (arg0->mField01 != temp_t2))
+    {
+        return 0;
+    }
+    return 1;
+}
+
+/* Synthesized from m2c (0x00105580) */
+typedef struct UnkObj105580
+{
+    s8 mField00; /* 0x00 */
+    s8 mField01; /* 0x01 */
+} UnkObj105580;
+
+s32 func_00105580(UnkObj105580 *arg0)
+{
+    s32 temp_t2;
+
+    temp_t2 = arg0->mField00;
+    if (!(temp_t2 == 0x7D) || (arg0->mField01 != temp_t2))
+    {
+        return 0;
+    }
+    return 1;
+}
+
+/* Synthesized from m2c (0x001055C0) */
+typedef struct UnkObj1055C0
+{
+    s8 mField00; /* 0x00 */
+    s8 mField01; /* 0x01 */
+} UnkObj1055C0;
+
+s32 func_001055C0(UnkObj1055C0 *arg0)
+{
+    s32 temp_t2;
+
+    temp_t2 = arg0->mField00;
+    if (!(temp_t2 == 0x2F) || (arg0->mField01 != temp_t2))
+    {
+        return 0;
+    }
+    return 1;
+}
+
+/* Synthesized from m2c (0x00105600) */
+typedef struct UnkObj105600
+{
+    s8 mField00; /* 0x00 */
+    s8 mField01; /* 0x01 */
+} UnkObj105600;
+
+s32 func_00105600(UnkObj105600 *arg0)
+{
+    if (!(arg0->mField00 == 0x2F) || (arg0->mField01 != 0x2A))
+    {
+        return 0;
+    }
+    return 1;
+}
+
+/* Synthesized from m2c (0x00105640) */
+typedef struct UnkObj105640
+{
+    s8 mField00; /* 0x00 */
+    s8 mField01; /* 0x01 */
+} UnkObj105640;
+
+s32 func_00105640(UnkObj105640 *arg0)
+{
+    if (!(arg0->mField00 == 0x2A) || (arg0->mField01 != 0x2F))
+    {
+        return 0;
+    }
+    return 1;
+}

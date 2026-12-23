@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x003B8000..0x003BBFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -391,4 +392,66 @@ void func_003BA1E8(void)
     }
     func_00111F70(data_006B001C);
     return;
+}
+
+extern s32 data_00628EA4;
+s32 func_00149798(void);
+
+/* Synthesized from m2c (0x003B94F0) */
+typedef struct UnkObj3B94F0_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj3B94F0_elem;
+
+s32 func_003B94F0(s32 arg0)
+{
+    s8 result;
+    UnkObj3B94F0_elem *elem = (UnkObj3B94F0_elem *)(data_006B0000 + (currentplayer->mField00 * 0x238));
+    s32 flag;
+
+    result = 2;
+    flag = elem->mField04 & (1 << arg0);
+    if (!flag)
+    {
+        if (!(data_00628EA4 & 0x10000) && (func_00149798() != 0))
+        {
+            result = 0;
+        }
+        else
+        {
+            result = 1;
+        }
+    }
+    return result;
+}
+
+void func_00377310();
+void func_003B8788(s32);
+s32 func_001496D0(s32, s32);
+
+/* Synthesized from m2c (0x003B9580) */
+typedef struct UnkObj3B9580_temp_s1
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj3B9580_temp_s1;
+
+void func_003B9580(s32 arg0)
+{
+    s32 temp_a1;
+    s32 temp_s0;
+    void *temp_s1;
+
+    temp_s0 = arg0 - 1;
+    temp_a1 = currentplayer->mField00;
+    temp_s1 = data_006B0000 + (temp_a1 * 0x238);
+    if ((arg0 > 0) && (func_001496D0(temp_s0, temp_a1) != 0))
+    {
+        ((UnkObj3B9580_temp_s1 *)temp_s1)->mField04 = (s32) ((1 << temp_s0) - 1);
+        func_003B8788(temp_s0);
+        return;
+    }
+    func_003B91F8();
+    func_00377310();
 }

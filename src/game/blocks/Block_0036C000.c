@@ -214,7 +214,7 @@ void func_0036F680(void)
 
 extern f32 data_00669388;
 f32 func_005CB300(f32);
-s32 func_0036DD50(s32, f32);
+s32 func_0036DD50(s32 arg0, f32 fparg0);
 
 /* Synthesized from m2c (0x0036D298) */
 typedef struct UnkObj36D298
@@ -1679,4 +1679,12 @@ void func_0036EC28(void)
         }
     }
     return;
+}
+
+s32 func_002752F8(s32, f32, f32);
+
+/* Synthesized from m2c (0x0036DD50) */
+s32 func_0036DD50(s32 arg0, f32 fparg0)
+{
+    return func_002752F8(arg0, 0.0f, data_00669388 * ((1.0f / (f32) data_0066EBA8) / fparg0));
 }
