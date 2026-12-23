@@ -801,6 +801,63 @@ def returned_result(text, error):
     return None
 
 
+def completed_calls(text, error):
+    """Texts of the block where a caller that leaves arguments out forwards its own parameters in their registers: m2c wrote
+    `f()` in `void g(void)` when g only hands on what it received. `error` is the compiler's; the caller may gain
+    parameters, and then its own callers are the next to complete."""
+    m = re.search(r":(\d+): (?:too few arguments to function|incompatible type for argument \d+ of) `(\w+)'", error)
+    lines = text.split('\n')
+    if not m or int(m[1]) > len(lines):
+        return
+    callee, at = m[2], sum(len(x) + 1 for x in lines[:int(m[1]) - 1])
+    head = re.search(rf'(?m)^[\w ]+?[ *]+{callee}\(([^;{{]*)\)(?:\n\{{|;)', text)
+    own = next((f for f in re.finditer(r'(?ms)^([\w ]+?[ *]+\w+)\(([^;{}]*)\)\n\{.*?^\}', text) if f.start() <= at < f.end()), None)
+    if not head or not own or '(' in own[2]:
+        return
+    is_float = [re.match(r'f32\b(?! *\*)', x.strip()) is not None for x in _arguments(head[1])]
+    params = [] if own[2].strip() in ('', 'void') else [x.strip() for x in own[2].split(',')]
+    have = {kind: [re.search(r'(\w+)$', x)[1] for x in params if (re.match(r'f32\b(?! *\*)', x) is not None) == kind] for kind in (False, True)}
+    known = set(have[True]) | set(re.findall(r'(?m)^\s+f32 (\w+);', own[0]))
+    calls = [c for c in re.finditer(rf'\b{callee}\(', own[0])]
+    end = [_balanced_end(own[0], c.end() - 1) for c in calls]
+    given = [_arguments(own[0][c.end():e - 1]) for c, e in zip(calls, end) if e > 0]
+    given = [[] if g == [''] else g for g in given]
+    if not calls or len(given) != len(calls) or len({len(g) for g in given}) != 1:
+        return
+
+    def floating(a):
+        return a in known or re.search(r'(?<![\w.])[\d.]+(?:e[+-]?\d+)?f\b|^\(f32\)', a) is not None
+
+    kinds = {tuple(floating(a) for a in g) for g in given}
+    if len(kinds) != 1:
+        return
+    shape = kinds.pop()
+    slots = {kind: [i for i, f in enumerate(is_float) if f == kind] for kind in (False, True)}
+    count = {kind: sum(1 for f in shape if f == kind) for kind in (False, True)}
+    if any(count[k] > len(slots[k]) for k in slots) or max(len(s) for s in slots.values()) > 8:
+        return
+    for ints in itertools.combinations(range(len(slots[False])), count[False]):
+        for floats in itertools.combinations(range(len(slots[True])), count[True]):
+            more, where = [], {}
+            for kind, chosen, prefix in ((False, ints, 'arg'), (True, floats, 'fparg')):
+                names = list(have[kind])
+                for n, slot in enumerate(slots[kind]):
+                    if n in chosen:
+                        where[slot] = (kind, chosen.index(n))
+                        continue
+                    while len(names) <= n:
+                        names.append(f'{prefix}{len(names)}')
+                        more.append(f"{'f32' if kind else 's32'} {names[-1]}")
+                    where[slot] = names[n]
+            body = own[0]
+            for c, e, g in reversed(list(zip(calls, end, given))):
+                mine = {kind: [a for a, f in zip(g, shape) if f == kind] for kind in (False, True)}
+                args = [w if isinstance(w, str) else mine[w[0]][w[1]] for _s, w in sorted(where.items())]
+                body = body[:c.end()] + ', '.join(args) + body[e - 1:]
+            sig = ', '.join(params + more) or 'void'
+            yield re.search(r'(\w+)$', own[1])[1], own[0], f'{own[1]}({sig})' + body[len(own[1]) + len(own[2]) + 2:]
+
+
 def fit_in_block(text, addr, sym, game, addresses):
     """The text of the block if every function in it matches, or after the repairs that need no guess; else None.
 
@@ -808,13 +865,27 @@ def fit_in_block(text, addr, sym, game, addresses):
       explicit `return;` more or less puts it back.
     - A call with more arguments than the function the block defines takes: either the extra ones were already in their
       registers, or the caller sets them and the function has parameters it does not use.
-    - passed_parameters() and returned_result()."""
-    for _ in range(8):
+    - passed_parameters() and returned_result().
+    - A caller that forwards its own parameters: completed_calls()."""
+    for _ in range(16):
         bad = broken_in_block(text, addr, sym, game, addresses)
         if not bad:
             return text
         if isinstance(bad, str):
             trial = passed_parameters(text, bad) or returned_result(text, bad)
+            if trial:
+                text = trial
+                continue
+            for name, old, option in itertools.islice(completed_calls(text, bad), 40):
+                trial = text.replace(old, option)
+                # A prototype of the caller above it, if any, follows its definition.
+                sig = option[:option.index('\n{')]
+                trial = re.sub(rf'(?m)^(?:extern )?[\w ]+?[ *]+{name}\([^;{{]*\);$', lambda _: sig + ';', trial)
+                left = broken_in_block(trial, addr, sym, game, addresses)
+                if isinstance(left, str) and left.split(': ', 1)[-1] != bad.split(': ', 1)[-1] or isinstance(left, list) and name not in left:
+                    break
+            else:
+                trial = None
             if trial:
                 text = trial
                 continue
@@ -1513,6 +1584,48 @@ def typed_loads(body):
                   lambda m: f'{m[1]}{m[2]} = *({types[m[2]]} *)' if m[2] in types else m[0], body)
 
 
+def wide_loads(body):
+    """Forms that read 4 bytes where ours reads 1 or 2 because the block declares the global as a `char` or a `u8`: through
+    an address (`*((i * 4) + &data_X)`) and by name (`data_X`), all and one by one; the narrow locals become words."""
+    def widened(text):
+        return re.sub(r'(?m)^(\s+)(?:[su]8|[su]16) (\w+;)', r'\1s32 \2', text)
+    spots = []
+    for m in re.finditer(r'(?<![\w)])(?<![\w)] )\*\((?=[(\w&])(?!\w+ \**\)|\w+ \(\*)', body):
+        end = _balanced_end(body, m.end() - 1)
+        if end > 0 and '&data_' in body[m.end():end]:
+            spots.append((m.start(), m.start() + 1, '*(s32 *)'))
+    for m in re.finditer(rf'(?<![&\w])(?<!\)\))({DATA_NAME})\b(?!\[|\.|\(| [-+|&]?= )(?!->)', body):
+        spots.append((m.start(), m.end(), f'*(s32 *)&{m[1]}'))
+    spots.sort()
+    through = [s for s in spots if s[2] == '*(s32 *)']
+    for chosen in [x for x in ([through] if through else []) + [[s] for s in spots[:12]] + ([spots] if spots else [])]:
+        out = body
+        for a, b, new in reversed(chosen):
+            out = out[:a] + new + out[b:]
+        yield out
+        if widened(out) != out:
+            yield widened(out)
+
+
+def wide_locals(body):
+    """Forms with the narrow locals as words (ours has an `andi` or a shift pair the game lacks), the result too."""
+    out = re.sub(r'(?m)^(\s+)(?:[su]8|[su]16) (\w+;)', r'\1s32 \2', body)
+    if out != body:
+        yield out
+        for m in re.finditer(r'(?m)^(\s+)(?:[su]8|[su]16) (\w+;)', body):
+            yield f'{body[:m.start()]}{m[1]}s32 {m[2]}{body[m.end():]}'
+    for text in dict.fromkeys((body, out)):
+        if re.match(r'[su](?:8|16) func_', text):
+            yield re.sub(r'^[su](?:8|16) ', 's32 ', text)
+
+
+def returned_pointer_call(body):
+    """`((void (*)())P)();` at the end of a void function as `return ((s32 (*)())P)();`."""
+    m = re.fullmatch(r'void (.*\n)    \(\(void (\(\*\)\(.*\);)\n(?:    return;\n)?\}\s*', body, re.S)
+    if m:
+        yield f's32 {m[1]}    return ((s32 {m[2]}\n}}'
+
+
 def element_steps(body):
     """`p += 4;` on a pointer to words as `p += 1;`: m2c counts the step in bytes."""
     sizes = {'s8 *': 1, 'u8 *': 1, 's16 *': 2, 'u16 *': 2, 's32 *': 4, 'u32 *': 4, 'f32 *': 4, 'void **': 4, 's64 *': 8}
@@ -1810,6 +1923,11 @@ def with_returns(decls, protos, chosen):
     return [d for d in decls if not any(re.search(rf'\b{f}\(', d) for f in chosen)] + [f's32 {protos[f]};' for f in sorted(chosen)]
 
 
+def narrow(probe):
+    """Whether ours loads 1 or 2 bytes where the game loads a word."""
+    return any(probe['ours'][i] >> 26 in (0x20, 0x21, 0x24, 0x25) and probe['theirs'][i] >> 26 == 0x23 for i in probe['diffs']) if probe else False
+
+
 def search_from(k, body):
     """The search from one body. A rewrite that leaves fewer words different is the start of the next round, up to three."""
     addr, _sz, sdef, _body, decls, _ds = SEARCH['cands'][k]
@@ -1886,7 +2004,8 @@ def search_from(k, body):
                        ('width', lambda b: [typed_loads(b)]), ('u8', lambda b: [byte_pointers(b)]), ('step', lambda b: [element_steps(b)]),
                        ('buffer', lambda b: [buffer_size(b, best)] if best else []),
                        ('shared', lambda b: [shared_addresses(b)]), ('flag', lambda b: [flag_updates(b)]),
-                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)])):
+                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)]), ('wide', wide_loads if narrow(best) else lambda b: []),
+                       ('word', wide_locals), ('call', returned_pointer_call)):
         for v in make(body):
             if v == body:
                 continue

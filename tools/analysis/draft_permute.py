@@ -4,6 +4,7 @@
   draft_permute.py run [--min-score 0.95 | --near WORDS] [--again] [--sample N] [--only ADDR ...] [--max-size N] [--per-func S] [--seconds S] [-w N] [--seed N]
   draft_permute.py report                 what the runs so far found
   draft_permute.py apply [ADDR ...]       clean the matches and add them to their blocks
+  draft_permute.py polish [--near 8] [--apply] [ADDR ...]   the converter's rules from the best forms found (seconds, not minutes)
 
 `run` takes the drafts that synth_struct_batch.py converts (with the score of the sweep), starts from the forms of its loops,
 jumps and returns, and rewrites them at random (mutations.py), keeping what comes closer to the game. About 40 candidates
@@ -13,6 +14,7 @@ and adds the function only if its whole block still matches. **Read each functio
 Paths from tsfp_paths.py; the game is read at run time.
 """
 import argparse
+import collections
 import difflib
 import itertools
 import json
@@ -271,11 +273,46 @@ def cmd_report(args):
                   + ('' if r['addr'] in left else ' (already in src)'))
 
 
+def polish(k, whole):
+    """The converter's own rules (search_from) from the best form found: they were written after many of these searches."""
+    ssb.SEARCH.update(game=W['game'], addresses=W['addresses'], cands=W['cands'], max_near=60)
+    try:
+        got = ssb.search_from(k, whole)
+    except (ValueError, IndexError, KeyError, TypeError, verify.VerifyError):
+        return None
+    if not got:
+        return None
+    kind, body, decls = got
+    bench = Bench(W['cands'][k])
+    if body[:body.index('\n{')].strip() == bench.signature:  # without what the random search left behind
+        _, tidy, _ = clean(k, bench.body_of(body), saved()[bench.addr]['old'])
+        if draft_lab.probe(W['cands'][k], tidy, decls)[0]:
+            body = tidy
+    return k, kind, body, decls
+
+
+def cmd_polish(args):
+    index = {c[0]: k for k, c in enumerate(W['cands'])}
+    jobs = [(index[a], Bench(W['cands'][index[a]]).whole(r['body'])) for a, r in saved().items()
+            if a in index and 0 < r.get('best', [0, 0])[1] <= args.near and (not args.addr or a in args.addr)]
+    with pool_of(args.workers) as pool:
+        found = sorted(r for r in (f.result() for f in as_completed([pool.submit(polish, *j) for j in jobs])) if r)
+    kinds = collections.Counter(kind for _k, kind, _b, _d in found)
+    print(f"{len(jobs)} forms, {len(found)} match ({sum(W['cands'][k][1] for k, *_ in found)} bytes):",
+          ', '.join(f'{n} {kind}' for kind, n in kinds.most_common()))
+    if args.apply:
+        add([(k, body, decls) for k, _kind, body, decls in found])
+
+
 def cmd_apply(args):
     index = {c[0]: k for k, c in enumerate(W['cands'])}
     rows = [r for a, r in saved().items() if not r['best'][0] and a in index and (not args.addr or a in args.addr)]
     with pool_of(args.workers) as pool:
-        found = sorted(f.result() for f in as_completed([pool.submit(clean, index[r['addr']], r['body'], r['old']) for r in rows]))
+        add(sorted(f.result() for f in as_completed([pool.submit(clean, index[r['addr']], r['body'], r['old']) for r in rows])))
+
+
+def add(found):
+    """Adds the matching functions, (candidate, body, declarations), to their blocks when the whole block still matches."""
     added = 0
     for k, body, decls in found:
         addr, size, sdef, _body, _decls, datasyms = W['cands'][k]
@@ -299,7 +336,7 @@ def cmd_apply(args):
         added += 1
         print(f"{addr:08X} added ({size} bytes)" + (', read it: ' + ', '.join(w for w in ('__typeof__', 'tmp', 'while (0)') if w in body)
                                                     if re.search(r'__typeof__|\btmp\d|while \(0\)', body) else ''))
-    print(f'{added} of {len(rows)} added')
+    print(f'{added} of {len(found)} added')
 
 
 def main():
@@ -320,12 +357,16 @@ def main():
     q = sub.add_parser('report')
     a = sub.add_parser('apply')
     a.add_argument('addr', nargs='*', type=hexa)
-    for x in (p, q, a):
+    o = sub.add_parser('polish')
+    o.add_argument('addr', nargs='*', type=hexa)
+    o.add_argument('--near', type=int, default=8, metavar='WORDS')
+    o.add_argument('--apply', action='store_true')
+    for x in (p, q, a, o):
         x.add_argument('-w', '--workers', type=int, default=max(1, min(12, (os.cpu_count() or 4) - 4)))
     args = ap.parse_args()
     verify.enter_sandbox()
     W.update(game=verify.GameImage(ssb.SLUS), addresses=ssb.load_addresses(), cands=draft_lab.load(0, getattr(args, 'max_size', 1 << 20)))
-    {'run': cmd_run, 'report': cmd_report, 'apply': cmd_apply}[args.cmd](args)
+    {'run': cmd_run, 'report': cmd_report, 'apply': cmd_apply, 'polish': cmd_polish}[args.cmd](args)
 
 
 if __name__ == '__main__':
