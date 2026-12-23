@@ -41,6 +41,7 @@ import game_idioms  # noqa: E402
 import loop_forms  # noqa: E402
 import one_prototype  # noqa: E402
 import synth_struct_batch  # noqa: E402
+import ts2_calls  # noqa: E402
 import ts2_match  # noqa: E402
 import use_types  # noqa: E402
 import ts2_symbols  # noqa: E402
@@ -894,6 +895,18 @@ class TestCompilerRanges(unittest.TestCase):
     def test_low_half_adds_its_offset(self):
         lw = 0x8C420000  # lw $v0, 0($v0)
         self.assertEqual(verify.resolve(lw | 0xFFFC, verify.R_MIPS_LO16, 0x00707178), lw | 0x7174)
+
+
+class TestTs2Calls(unittest.TestCase):
+    def test_order_drops_what_goes_back_or_stands_far(self):
+        rows = [(1, 0x1000, 0.9, 0), (2, 0x5000, 0.6, 0), (3, 0x1100, 0.9, 0), (4, 0x1200, 0.8, 0), (5, 0x17000, 0.9, 0)]
+        self.assertEqual([r[0] for r in ts2_calls.in_order(rows)], [1, 3, 4])
+
+    def test_votes_between_known_calls(self):
+        theirs = {1: ([], [10, 11, 12]), 10: ([], []), 11: ([], []), 12: ([], [])}
+        ours = {101: ([], [110, 111, 112]), 110: ([], []), 111: ([], []), 112: ([], [])}
+        found = ts2_calls.votes(ours, theirs, {1: 101, 10: 110, 12: 112})
+        self.assertEqual({k: dict(v) for k, v in found.items()}, {11: {111: 1}})
 
 
 class TestIdiomRules(unittest.TestCase):

@@ -5,6 +5,7 @@
   ts2_match.py show NAME|ADDRESS                             the evidence of one pair, and its runner-up
   ts2_match.py align [FILE.c] [--matched]                    names supported by the order of a whole TS2 file
   ts2_match.py module FILE.c                                 the functions of a TS2 file beside ours at the same place
+  ts2_match.py gaps [FILE.c] [--min-score 0.75] [--max 14]    what lies between two anchors of a TS2 file, on both sides
 
 The two games come from different compilers (GCC 2.9x and 3.2), so instructions are not compared. Each function is
 reduced to what the source fixes: the strings it uses, its uncommon integer and float constants, and the functions it
@@ -288,6 +289,10 @@ def main():
     p.add_argument('file', nargs='?', default='')
     p.add_argument('--matched', action='store_true')
     sub.add_parser('module').add_argument('file')
+    p = sub.add_parser('gaps', help='the functions between two neighbouring anchors (named functions and strong pairs)')
+    p.add_argument('file', nargs='?', default='')
+    p.add_argument('--min-score', type=float, default=0.75)
+    p.add_argument('--max', type=int, default=14, help='most functions of ours in a gap')
     args = ap.parse_args()
     ours, theirs, names = load()
     pairs = pair_up(ours, theirs)
@@ -360,6 +365,30 @@ def main():
             print('ours around:')
             for a in near:
                 print('  ', line(a), [k[1] for k in ours[a][0]][:5])
+        return
+    if args.cmd == 'gaps':
+        named = {n: a for a, n in known.items()}
+        anchor = {t: a for t, (a, score, _, _) in pairs.items() if score >= args.min_score}
+        anchor.update({t: named[names[t][0]] for t in theirs if names[t][0] in named and named[names[t][0]] in ours})
+        mine, ends = sorted(ours), dict(zip(sorted(ours), sorted(ours)[1:] + [GAME_END]))
+        back = {a: names[t][0] for t, a in anchor.items()}
+        for file in sorted({names[t][1] for t in anchor}):
+            member = [t for t in sorted(theirs) if names[t][1] == file]
+            at = [k for k, t in enumerate(member) if t in anchor]
+            if not file.endswith(args.file):
+                continue
+            for k, m in zip(at, at[1:]):
+                first, last = anchor[member[k]], anchor[member[m]]
+                between = [a for a in mine if first < a < last]
+                if m == k + 1 or not between or len(between) > args.max:
+                    continue
+                print(f'{file}: {names[member[k]][0]} .. {names[member[m]][0]}: {m - k - 1} in TS2, {len(between)} here')
+                for t in member[k + 1:m]:
+                    nxt = min((x for x in theirs if x > t), default=t)
+                    print(f'   TS2  {names[t][0]:26} {nxt - t:5} B', [c[1] for c in theirs[t][0]][:7], '->', *[names.get(c, ('?',))[0] for c in theirs[t][1]][:9])
+                for a in between:
+                    print(f"   ours {known.get(a, f'func_{a:08X}'):26} {ends[a] - a:5} B", [c[1] for c in ours[a][0]][:7], '->',
+                          *[known.get(c) or back.get(c) or f'{c:08X}' for c in ours[a][1]][:9])
         return
     if args.cmd == 'show':
         for t, (a, score, second, detail) in pairs.items():
