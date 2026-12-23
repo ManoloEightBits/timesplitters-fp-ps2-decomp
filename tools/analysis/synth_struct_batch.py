@@ -200,6 +200,8 @@ def infer_arg0_struct(addr, draft_text, conv=None):
     text = draft_text
     for tm in re.finditer(r'^\s*(\w+)\s*=\s*(arg[0-3])(?:\s*\+\s*((?:0x[0-9A-Fa-f]+|\d+)))?\s*;\s*$', text, re.M):
         tvar, argn, base_off = tm.group(1), tm.group(2), int(tm.group(3), 0) if tm.group(3) else 0
+        if not re.fullmatch(r'(?:temp|var|sp)_?\w*', tvar):  # `data_X = arg0;` is a store, not a copy
+            continue
         text = re.sub(
             rf'M2C_FIELD\(\s*{re.escape(tvar)}\s*,\s*([^,]+?)\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)',
             lambda m, an=argn, bo=base_off: f'M2C_FIELD({an}, {m.group(1)}, 0x{bo + int(m.group(2), 0):X})',
@@ -508,12 +510,13 @@ def _convert(addr, sz, conv=None):
         declared = set(re.findall(r'(?m)^(?!extern )\w[\w *]*\b(func_[0-9A-F]{8})\([^;{}]*\)\s*;', ctx))
         decls = [d for d in decls if not declared & set(re.findall(r'\b(func_[0-9A-F]{8})\(', d))]
         body, decls = agreed_calls(body, decls, ctx)
+        decls = [variadic(d) for d in decls]
         decls = used_results(body, decls, ctx)
         body, decls = known_float_zeros(body, decls)
         body = kept_call(addr, sz, body)
         body = typed_elements(whole_steps(byte_arithmetic(body) or body), decls)
         body, decls = numbered_globals(*numbered_floats(body, decls))
-        body, decls = game_idioms.applied(cells(body, decls), decls)
+        body, decls = game_idioms.applied(local_elements(word_tables(cells(body, decls), decls)), decls, sdef)
     return addr, sz, sdef, body, decls, datasyms
 
 
@@ -634,6 +637,14 @@ def with_results(text, decls):
 def plain_parameters(params):
     """Whether a prototype can lose its parameters without changing the code of the calls: only words and pointers."""
     return all('*' in q or re.match(r'(?:[su]32|int|void)\b', q.strip()) for q in _arguments(params) if q.strip())
+
+
+# Functions with a format string, which take any number of arguments: every call shows as many as its string asks for.
+VARIADIC = {'func_005D9A18': 'void *, const char *, ...', 'func_005D9928': 'void *, u32, const char *, ...'}
+
+
+def variadic(decl):
+    return re.sub(r'\b(func_[0-9A-F]{8})\([^()]*\);', lambda m: f'{m[1]}({VARIADIC[m[1]]});' if m[1] in VARIADIC else m[0], decl)
 
 
 def agreed_calls(body, decls, ctx):
@@ -1947,10 +1958,33 @@ def numbered_floats(body, decls):
             elif not any(re.fullmatch(rf'extern f32 {text};', x) for x in dd):
                 text = f'*(f32 *)&{text}'
         return text
-    return re.sub(r'\(\*\(f32 \*\)0x([67][0-9A-F]{5})\)|\*\(f32 \*\)0x([67][0-9A-F]{5})\b', put, body), dd
+    return re.sub(r'\(\*\(f32 \*\)0x([678][0-9A-F]{5})\)|\*\(f32 \*\)0x([678][0-9A-F]{5})\b', put, body), dd
 
 
 ZERO_STORE = re.compile(r'(?m)^( +)((?:\(\(\w+ \*\)[^;\n=]*?\)|\w+)(?:->|\.)mField[0-9A-F]+) = 0;$')
+
+
+def inline_constants(body):
+    """Float constants m2c keeps in a variable set once (`temp_f21 = 1.0f;`), written where they are used."""
+    for m in list(re.finditer(r'(?m)^ +(temp_\w+) = (-?[\d.]+(?:e[-+]\d+)?f);\n', body)):
+        name = m[1]
+        if len(re.findall(rf'\b{name} =[^=]', body)) != 1:
+            continue
+        body = re.sub(rf'(?m)^    f32 {name};\n', '', body.replace(m[0], ''), count=1)
+        body = re.sub(rf'\b{name}\b', m[2] if m[2][0] != '-' else f'({m[2]})', body)
+    return body
+
+
+def direct_globals(body):
+    """A global m2c copies to a variable set once (`temp_t0 = data_X;`), read where it is used."""
+    known = r'data_[0-9A-F]{8}|players|currentview|currentplayer|currentwindow'
+    for m in list(re.finditer(rf'(?m)^ +((?:temp|var)_\w+) = ({known});\n', body)):
+        name = m[1]
+        own = re.search(rf'(?m)^    [\w ]+?\**{name};\n', body)
+        if not own or len(re.findall(rf'\b{name} =[^=]', body)) != 1 or re.search(rf'\b{name} [-+*/|&^]=', body):
+            continue
+        body = re.sub(rf'\b{name}\b', m[2], body.replace(m[0], '').replace(own[0], ''))
+    return body
 
 
 def float_stores(body, most=8):
@@ -1977,7 +2011,7 @@ def numbered_globals(body, decls):
             dd.append(f'extern {m[1]} {name};')
             return name
         return name if f'extern {m[1]} {name};' in dd else f'*({m[1]} *)&{name}'
-    body = re.sub(r'\*\((s8|u8|s16|u16|s32|u32|s64|u64) \*\)0x([67][0-9A-F]{5})\b', put, body)
+    body = re.sub(r'\*\((s8|u8|s16|u16|s32|u32|s64|u64) \*\)0x([678][0-9A-F]{5})\b', put, body)
 
     def pointer(m):  # `p = (s32 *)0x6504B4;`; a number that ends in 0000 is only the high half
         addr = int(m[2], 16)
@@ -1987,7 +2021,7 @@ def numbered_globals(body, decls):
         if not any(name in x for x in dd):
             dd.append(f"extern {'char' if m[1] == 'void' else m[1]} {name};")
         return f'({m[1]} *)&{name}'
-    body = re.sub(r'(?<!\*)\((s8|u8|s16|u16|s32|u32|s64|f32|void) \*\)0x([67][0-9A-F]{5})\b', pointer, body)
+    body = re.sub(r'(?<!\*)\((s8|u8|s16|u16|s32|u32|s64|f32|void) \*\)0x([678][0-9A-F]{5})\b', pointer, body)
     # the high half 0x710000 is also the address of an empty string, and m2c reads a constant as a field of it
     return re.sub(r'\(\(UnkObj\w+_elem \*\)\(u8 \*\)\(""\)\)->mField([0-9A-F]{3,4})\b',
                   lambda m: float_at(0x710000 + int(m[1], 16)) or m[0], body), dd
@@ -2004,6 +2038,42 @@ def cells(body, decls):
             return m[0]
         return f"{m[1]}{m[2]} = *({typ}{'' if typ.endswith('*') else ' '}*)({m[3]}"
     return re.sub(r'(?m)^( +)(\w+) = \*\(((?:\(?\w+ \* (?:0x[0-9A-F]+|\d+)\)?) \+ &(data_[0-9A-F]{8}))', put, body)
+
+
+def word_tables(body, decls):
+    """`*((n * 4) + &data_X)` inside an expression, with data_X a `char`: elements of 4 bytes, not of one."""
+    bytes_ = {n for d in decls for n in re.findall(r'^extern (?:char|u8|s8) (data_[0-9A-F]{8});', d)}
+    out, at = '', 0
+    for m in re.finditer(r'(?<!\w )(?<!\w)(?<!\))(?<!\) )\*\(', body):
+        if m.start() < at:
+            continue
+        end = _balanced_end(body, m.end() - 1)
+        inner = body[m.end():end - 1]
+        q = re.fullmatch(r'\((.+) \* 4\) \+ &(data_[0-9A-F]{8})', inner)
+        if q and q[2] in bytes_:
+            out += body[at:m.start()] + f'*(s32 *)({inner})'
+            at = end
+    return out + body[at:]
+
+
+def local_elements(body):
+    """`*((n * 4) + (u8 *)p)` where p is a pointer to words, which reads one byte: a read of the type p points to."""
+    types = {n: typ for typ, n in re.findall(r'(?m)^    (?!return)(\w+) \*(\w+);$', body)}
+    head = re.match(r'[^\n]*\(([^()]*)\)\n', body)
+    for one in head[1].split(',') if head else []:
+        if m := re.match(r'\s*(\w+) \*(\w+)$', one):
+            types[m[2]] = m[1]
+    out, at = '', 0
+    for m in re.finditer(r'(?<![\w)] )(?<![\w)])\*\(', body):
+        if m.start() < at:
+            continue
+        end = _balanced_end(body, m.end() - 1)
+        inner = body[m.end():end - 1]
+        q = re.fullmatch(r'(.+ \* (?:2|4|8)\)*) \+ \(u8 \*\)(\w+)', inner)
+        if q and types.get(q[2]) in ('s32', 'u32', 'f32', 's16', 'u16'):
+            out += body[at:m.start()] + f'*({types[q[2]]} *)({inner})'
+            at = end
+    return out + body[at:]
 
 
 def typed_elements(body, decls):
@@ -2194,7 +2264,7 @@ def search_from(k, body):
                        ('width', lambda b: [typed_loads(b)]), ('u8', lambda b: [byte_pointers(b)]),
                        ('buffer', lambda b: [buffer_size(b, best)] if best else []),
                        ('shared', lambda b: [shared_addresses(b)]), ('flag', lambda b: [flag_updates(b)]),
-                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)]), ('index', index_loops.forms), ('float', float_stores), ('wide', wide_loads if narrow(best) else lambda b: []),
+                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)]), ('index', index_loops.forms), ('float', float_stores), ('constants', lambda b: [inline_constants(b)]), ('global', lambda b: [direct_globals(b)]), ('wide', wide_loads if narrow(best) else lambda b: []),
                        ('word', wide_locals), ('call', returned_pointer_call)):
         for v in make(body):
             if v == body:

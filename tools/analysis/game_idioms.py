@@ -55,15 +55,28 @@ def table_calls(body):
                   lambda m: f'((u8 *)*(void **){m[1]} + {m[2]}))({m[1]}', body)
 
 
-def low_halves(body):
+def low_halves(body, sdef=''):
+    """`&data_00661CFC + 0x1CFC` and `&data_0060D788 - 0x2878`: m2c adds the low half of the address, which the symbol already
+    has, once more. The same in a field of a global object, `->mField1CFC`, when its struct has a field at 0."""
     def put(m):
-        low = int(m[2], 16)
-        return m[1] if low > 0x40 and low == int(m[3], 16) else m[0]
-    return re.sub(r'(&data_[0-9A-F]{4}([0-9A-F]{4})) \+ 0x([0-9A-F]+)\b', put, body)
+        low, off = int(m[2], 16), int(m[4], 16)
+        return m[1] if low and off == (low if m[3] == '+' else 0x10000 - low) and (low < 0x8000) == (m[3] == '+') else m[0]
+
+    def field(m):
+        low = int(m[3], 16)
+        own = re.search(rf'typedef struct {m[2]}\n.*?^\}}', sdef, re.S | re.M)
+        return f'{m[1]}->mField00' if 0 < low < 0x8000 and low == int(m[4], 16) and own and 'mField00;' in own[0] else m[0]
+    body = re.sub(r'(&data_[0-9A-F]{4}([0-9A-F]{4})) ([-+]) 0x([0-9A-F]+)\b', put, body)
+    return re.sub(r'(\(\((\w+) \*\)\(u8 \*\)\(&data_[0-9A-F]{4}([0-9A-F]{4})\)\))->mField([0-9A-F]+)\b', field, body)
 
 
-def applied(body, decls):
-    body, looks = prop_lookups(low_halves(table_calls(body)))
+def turned_choices(body):
+    """`((x ^ 5) != 0) ? a : b`, how m2c shows a conditional move, as `(x == 5) ? b : a`."""
+    return re.sub(r'\(\((\w+|\([^()]*\)) \^ (0x[0-9A-F]+|\d+)\) != 0\) \? ([\w.]+) : ([\w.]+)', r'(\1 == \2) ? \4 : \3', body)
+
+
+def applied(body, decls, sdef=''):
+    body, looks = prop_lookups(low_halves(table_calls(turned_choices(body)), sdef))
     header = '#include "game/prop.h"'
     return body, ([header] + [d for d in decls if d != header] if looks else decls)
 

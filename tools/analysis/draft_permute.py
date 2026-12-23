@@ -100,6 +100,7 @@ class Bench:
                                  ssb.byte_arithmetic)]
         forms += itertools.islice(ssb.copied_jumps(t), 12)
         forms += itertools.islice(ssb.float_stores(t), 6)
+        forms += [ssb.inline_constants(t), ssb.direct_globals(t)]
         forms += itertools.islice(index_loops.forms(t), 8) if '\ndo\n' in re.sub(r'(?m)^ +', '', t) else []
         good = [f for f in forms if f and '\n{' in f and f[:f.index('\n{')].strip() == self.signature]
         return list(dict.fromkeys(self.body_of(f) for f in good))
