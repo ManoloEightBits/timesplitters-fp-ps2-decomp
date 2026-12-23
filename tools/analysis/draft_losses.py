@@ -42,6 +42,8 @@ def main():
         if any(s not in body for s in stores):
             found['store to a global lost'][addr] = size
         for name, counts in calls.items():
+            if name in ('func_005D01F8', 'func_005D01B8'):  # fptoui and fptodp: compiler_helpers() writes them as casts
+                continue
             left = new.get(name, [])
             if len(left) < len(counts):
                 found[f'call lost: {name}'][addr] = size

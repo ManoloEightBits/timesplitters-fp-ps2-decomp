@@ -35,6 +35,9 @@ import pnach  # noqa: E402
 import struct_fields  # noqa: E402
 import draft_lab  # noqa: E402
 import branch_forms  # noqa: E402
+import extra_arguments  # noqa: E402
+import float_params  # noqa: E402
+import game_idioms  # noqa: E402
 import loop_forms  # noqa: E402
 import one_prototype  # noqa: E402
 import synth_struct_batch  # noqa: E402
@@ -891,6 +894,28 @@ class TestCompilerRanges(unittest.TestCase):
     def test_low_half_adds_its_offset(self):
         lw = 0x8C420000  # lw $v0, 0($v0)
         self.assertEqual(verify.resolve(lw | 0xFFFC, verify.R_MIPS_LO16, 0x00707178), lw | 0x7174)
+
+
+class TestIdiomRules(unittest.TestCase):
+    def test_nested_default_becomes_if_else(self):
+        body = 's32 f(void)\n{\n    v = 0;\n    if (a)\n    {\n        v = 1;\n        if (b != 2)\n        {\n            v = 0;\n        }\n    }\n    return v;\n}'
+        first = next(branch_forms.repeated_defaults(body))
+        self.assertIn('if ((a) && !(b != 2))\n    {\n        v = 1;\n    }\n    else\n    {\n        v = 0;\n    }', first)
+
+    def test_default_read_by_its_test_stays(self):
+        body = 's32 f(void)\n{\n    v = 1;\n    if (v == a)\n    {\n        v = 0;\n    }\n}'
+        self.assertEqual(list(branch_forms.default_else(body)), [])
+
+    def test_split_address_is_the_global(self):
+        body = 's32 f(void)\n{\n    u8 *p;\n    p = (u8 *)0x620000;\n    if (a)\n    {\n        p = &data_00628E9D;\n    }\n    return *p;\n}'
+        out = game_idioms.split_addresses(body, ['extern u8 data_00628E9D;'])
+        self.assertIn('return data_00628E9D;', out)
+        self.assertNotIn('0x620000', out)
+
+    def test_extra_arguments_are_cut(self):
+        with mock.patch.object(float_params, 'parameter_kinds', return_value={'func_00000010': 'i'}):
+            forms = extra_arguments.forms('void f(s32 a)\n{\n    func_00000010(a, 1);\n}', ['void func_00000010(s32, s32);'], '')
+        self.assertEqual(forms, [('void f(s32 a)\n{\n    func_00000010(a);\n}', ['void func_00000010(s32);'])])
 
 
 class TestSpareCopies(unittest.TestCase):

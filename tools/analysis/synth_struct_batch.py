@@ -202,6 +202,9 @@ def infer_arg0_struct(addr, draft_text, conv=None):
         tvar, argn, base_off = tm.group(1), tm.group(2), int(tm.group(3), 0) if tm.group(3) else 0
         if not re.fullmatch(r'(?:temp|var|sp)_?\w*', tvar):  # `data_X = arg0;` is a store, not a copy
             continue
+        # A copy that moves on (`p = p->next;`) or whose argument changes is not the argument.
+        if any(len(re.findall(rf'(?<![\w.>]){n}\s*(?:=(?!=)|[-+*/|&^]=|<<=|>>=)|&{n}\b', text)) > most for n, most in ((tvar, 1), (argn, 0))):
+            continue
         text = re.sub(
             rf'M2C_FIELD\(\s*{re.escape(tvar)}\s*,\s*([^,]+?)\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)',
             lambda m, an=argn, bo=base_off: f'M2C_FIELD({an}, {m.group(1)}, 0x{bo + int(m.group(2), 0):X})',
@@ -1011,6 +1014,13 @@ def fit_in_block(text, addr, sym, game, addresses):
                 text = trial
                 continue
             m = re.search(r"too many arguments to function `(\w+)'", bad)
+            if m and m[1] == sym:  # the block already calls this one with more arguments: parameters it does not use
+                caller, _line = definition_at(text, bad)
+                trial = caller and unused_parameters(text, sym, caller[0])
+                if not trial or trial == text:
+                    return None
+                text = trial
+                continue
             head = m and re.search(rf'(?m)^[\w ]+?[ *]+{m[1]}\(([^;{{]*)\)\n\{{', text)
             own = re.search(rf'(?m)^[\w ]+?[ *]+{sym}\([^;{{]*\)\n\{{.*?^\}}', text, re.S)
             if not head or not own:
@@ -2268,6 +2278,14 @@ def search_from(k, body):
             return 'float0', v, dd
         if r and len(r['diffs']) <= words:
             best, body, decls, words = r, v, dd, len(r['diffs'])
+    import extra_arguments  # it imports this module
+    start = body, decls
+    for v, dd in extra_arguments.forms(*start, ctx):
+        r = probe(v, dd)
+        if r is None:
+            return 'arguments', v, dd
+        if r and len(r['diffs']) <= words:
+            best, body, decls, words = r, v, dd, len(r['diffs'])
     protos = dropped_results(body, decls, ctx) if best else {}
     if protos and len(protos) <= 24:
         ended = next(explicit_returns(body), None) if re.search(r'\);\s*\}\s*$', body) else None
@@ -2301,7 +2319,7 @@ def search_from(k, body):
                        ('width', lambda b: [typed_loads(b)]), ('u8', lambda b: [byte_pointers(b)]),
                        ('buffer', lambda b: [buffer_size(b, best)] if best else []),
                        ('shared', lambda b: [shared_addresses(b)]), ('flag', lambda b: [flag_updates(b)]),
-                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)]), ('index', index_loops.forms), ('float', float_stores), ('constants', lambda b: [inline_constants(b)]), ('global', lambda b: [direct_globals(b)]), ('early', lambda b: [early_values(b)]), ('wide', wide_loads if narrow(best) else lambda b: []),
+                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)]), ('index', index_loops.forms), ('float', float_stores), ('constants', lambda b: [inline_constants(b)]), ('global', lambda b: [direct_globals(b)]), ('early', lambda b: [early_values(b)]), ('defaults', branch_forms.repeated_defaults), ('else', branch_forms.default_else), ('wide', wide_loads if narrow(best) else lambda b: []),
                        ('word', wide_locals), ('call', returned_pointer_call)):
         for v in make(body):
             if v == body:
@@ -2375,6 +2393,9 @@ def emit_matches(args):
             grown = append_functions(with_results(blocks.get(blk_key) or block_text(blk_key), vdecls),
                                      [(addr, sym, code, vdecls)])
             grown = fit_in_block(grown, addr, sym, game, addresses)
+            if not grown:  # a result with_results() gave to a function may be one nobody takes
+                grown = append_functions(blocks.get(blk_key) or block_text(blk_key), [(addr, sym, code, vdecls)])
+                grown = fit_in_block(grown, addr, sym, game, addresses)
             if not grown:
                 print(f'conflict 0x{addr:08X} matches alone, not with the rest of its block', flush=True)
                 return False

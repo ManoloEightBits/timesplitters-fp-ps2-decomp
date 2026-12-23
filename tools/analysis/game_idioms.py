@@ -75,8 +75,30 @@ def turned_choices(body):
     return re.sub(r'\(\((\w+|\([^()]*\)) \^ (0x[0-9A-F]+|\d+)\) != 0\) \? ([\w.]+) : ([\w.]+)', r'(\1 == \2) ? \4 : \3', body)
 
 
+def split_addresses(body, decls):
+    """`p = (s32 *)0x620000;` on some paths and `p = &data_00628E9D;` on others, then `*p`: the compiler loaded the high half of
+    the address once for several uses, and m2c takes it for a value. The global itself, wherever p is used."""
+    types = {n: typ for d in decls for typ, n in re.findall(r'^extern ([\w ]+?\**) ?(data_[0-9A-F]{8});', d)}
+    half = r'\(\w+ \*+\)0x[0-9A-F]{2}0000'
+    for name in dict.fromkeys(re.findall(rf'\b(\w+) = {half}\b', body)):
+        full = set(re.findall(rf'\b{name} = (?:\(u8 \*\))?&(data_[0-9A-F]{{8}})\b', body))
+        own = re.search(rf'(?m)^    ([\w ]+?) \*{name};\n', body)
+        if len(full) != 1 or not own:
+            continue
+        data = full.pop()
+        value = rf'(?:{half}|(?:\(u8 \*\))?&{data})'
+        new = re.sub(rf'(?m)^ +{name} = {value};\n', '', body)
+        new = re.sub(rf', {name} = {value}, ', ', ', re.sub(rf'\({name} = {value}, ', '(', new))
+        if re.search(rf'\b{name} (?:[-+*/|&^]|<<|>>)?= ', new):
+            continue
+        new = new.replace(own[0], '', 1)
+        new = re.sub(rf'\*{name}\b', data if types.get(data, own[1]) == own[1] else f'*({own[1]} *)&{data}', new)
+        body = re.sub(rf'\b{name}\b', f'&{data}', new)
+    return body
+
+
 def applied(body, decls, sdef=''):
-    body, looks = prop_lookups(low_halves(table_calls(turned_choices(body)), sdef))
+    body, looks = prop_lookups(low_halves(table_calls(turned_choices(split_addresses(body, decls))), sdef))
     header = '#include "game/prop.h"'
     return body, ([header] + [d for d in decls if d != header] if looks else decls)
 

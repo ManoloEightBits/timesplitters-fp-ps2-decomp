@@ -100,7 +100,7 @@ class Bench:
                                  ssb.byte_arithmetic)]
         forms += itertools.islice(ssb.copied_jumps(t), 12)
         forms += itertools.islice(ssb.float_stores(t), 6)
-        forms += [ssb.inline_constants(t), ssb.direct_globals(t), ssb.early_values(t)]
+        forms += [ssb.inline_constants(t), ssb.direct_globals(t), ssb.early_values(t), *branch_forms.repeated_defaults(t), *branch_forms.default_else(t)]
         forms += itertools.islice(index_loops.forms(t), 8) if '\ndo\n' in re.sub(r'(?m)^ +', '', t) else []
         good = [f for f in forms if f and '\n{' in f and f[:f.index('\n{')].strip() == self.signature]
         return list(dict.fromkeys(self.body_of(f) for f in good))
@@ -381,6 +381,9 @@ def add(found):
         block = verify.block_start(addr)
         text = ssb.append_functions(ssb.with_results(ssb.block_text(block), decls), [(addr, sym, f'{sdef}\n\n{body}', decls)])
         text = ssb.fit_in_block(text, addr, sym, W['game'], W['addresses'])
+        if not text:  # a result with_results() gave to a function may be one nobody takes
+            text = ssb.append_functions(ssb.block_text(block), [(addr, sym, f'{sdef}\n\n{body}', decls)])
+            text = ssb.fit_in_block(text, addr, sym, W['game'], W['addresses'])
         if not text:
             print(f'{addr:08X} matches, but not with the rest of its block')
             continue

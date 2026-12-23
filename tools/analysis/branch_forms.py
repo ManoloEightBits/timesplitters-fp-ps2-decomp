@@ -362,6 +362,62 @@ def compared(body):
         yield re.sub(pat, r'(\1 == \2) ? \4 : \3', body)
 
 
+def repeated_defaults(body):
+    """`v = 1; if (a) { v = 1; if (b) { v = 0; if (c) { v = 1; } } }`, m2c's reading of one condition, as the condition: the value
+    set first and changed by one test, both ways round."""
+    lines, found, i = body.split('\n'), [], 0
+    while i < len(lines):
+        first = re.fullmatch(r'( +)(\w+) = (-?\w+);', lines[i])
+        tests, values, j, pad = [], [first[3]] if first else [], i, first[1] if first else ''
+        while first and j + 3 < len(lines) and (test := re.fullmatch(re.escape(pad) + r'if \((.*)\)', lines[j + 1])) and lines[j + 2] == pad + '{':
+            pad, j = pad + '    ', j + 3
+            value = re.fullmatch(re.escape(pad) + rf'{first[2]} = (-?\w+);', lines[j])
+            if not value:
+                tests = []
+                break
+            tests.append(test[1])
+            values.append(value[1])
+        k = j + 1
+        while tests and len(pad) > len(first[1]):
+            pad = pad[:-4]
+            if k >= len(lines) or lines[k] != pad + '}':
+                tests = []
+                break
+            k += 1
+        if len(tests) >= 2 and set(values[:-2]) == {values[-1]} and values[-2] != values[-1]:
+            found.append((i, k, first[1], first[2], tests, values[-1], values[-2]))
+            i = k
+        else:
+            i += 1
+    if found:  # `if (a && b) v = 1; else v = 0;`: a branch, where the forms below may become `sltiu`
+        out = lines[:]
+        for i, k, pad, name, tests, value, other in reversed(found):
+            word = ' && '.join([f'({t})' for t in tests[:-1]] + [f'!({tests[-1]})'])
+            out[i:k] = [f'{pad}if ({word})', pad + '{', f'{pad}    {name} = {other};', pad + '}', pad + 'else', pad + '{', f'{pad}    {name} = {value};', pad + '}']
+        yield '\n'.join(out)
+    for turned in (True, False) if found else ():
+        out = lines[:]
+        for i, k, pad, name, tests, value, other in reversed(found):
+            parts = [f'!({t})' for t in tests[:-1]] + [f'({tests[-1]})'] if turned else [f'({t})' for t in tests[:-1]] + [f'!({tests[-1]})']
+            start, then, word = (other, value, ' || ') if turned else (value, other, ' && ')
+            out[i:k] = [f'{pad}{name} = {start};', f'{pad}if ({word.join(parts)})', pad + '{', f'{pad}    {name} = {then};', pad + '}']
+        yield '\n'.join(out)
+
+
+def default_else(body):
+    """`v = 1; if (a) { v = 0; }` as `if (a) v = 0; else v = 1;` and with the test turned, for constants: all of them at once."""
+    pattern = re.compile(r'(?m)^( +)(\w+) = (-?\w+);\n\1if \((.*)\)\n\1\{\n\1    \2 = (-?\w+);\n\1\}\n(?!\1else)')
+
+    def usable(m):
+        return not re.search(rf'\b{m[2]}\b', m[4]) and all(re.fullmatch(r'-?(?:0x)?[0-9A-Fa-f]+', m[k]) for k in (3, 5))
+
+    def written(m, test, then, other):
+        return f'{m[1]}if ({test})\n{m[1]}{{\n{m[1]}    {m[2]} = {then};\n{m[1]}}}\n{m[1]}else\n{m[1]}{{\n{m[1]}    {m[2]} = {other};\n{m[1]}}}\n'
+    if any(usable(m) for m in pattern.finditer(body)):
+        yield pattern.sub(lambda m: written(m, m[4], m[5], m[3]) if usable(m) else m[0], body)
+        yield pattern.sub(lambda m: written(m, f'!({m[4]})', m[3], m[5]) if usable(m) else m[0], body)
+
+
 def empty_cases(body):
     """`if ((x != A) && (x == B))` back as a `switch` whose case A does nothing: the first test decides nothing else."""
     pat = re.compile(r'(?m)^( +)if \(((?:\((\w+) != -?\w+\) && )+)\(\3 == (-?\w+)\)\)\n\1\{\n(.*?)^\1\}\n(?! *else)', re.S)
