@@ -280,3 +280,30 @@ void *func_003960C0(s32 arg0)
     }
     return 0;
 }
+
+/* Synthesized from m2c (0x003962B0) */
+s32 func_003962B0(void)
+{
+    s32 *var_t2;
+    s32 var_v0;
+
+    var_v0 = 0;
+    var_t2 = &data_0082A358;
+    while (1)
+    {
+        if (*var_t2 == 0)
+        {
+            data_0082AFE0 += 1;
+            break;
+        }
+        int tmp1 = ((u8 *)var_t2 + 8);
+        var_t2 = (s32 *)tmp1;
+        var_v0 += 1;
+        if (var_v0 >= 0xFA)
+        {
+            var_v0 = -1;
+            break;
+        }
+    }
+    return var_v0;
+}

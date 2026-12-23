@@ -423,3 +423,38 @@ void func_003716F0(void **arg0)
         }
     }
 }
+
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+
+/* Synthesized from m2c (0x00373DD8) */
+s32 func_00373DD8(f32 *arg0, f32 fparg0, f32 fparg1)
+{
+    f32 temp_f0;
+    f32 temp_f2;
+    f32 temp_f3;
+    f32 var_f0;
+    s32 var_v0;
+
+    temp_f2 = *arg0;
+    temp_f3 = temp_f2 - fparg0;
+    temp_f0 = (1.0f / (f32) data_0066EBA8) * data_00669388 * fparg1;
+    if (temp_f0 < temp_f3)
+    {
+        var_f0 = temp_f2 - temp_f0;
+        goto block_2;
+    }
+    if (temp_f3 < -temp_f0)
+    {
+        var_f0 = temp_f2 + temp_f0;
+block_2:
+        var_v0 = 0;
+        *arg0 = var_f0;
+    }
+    else
+    {
+        *arg0 = fparg0;
+        var_v0 = 1;
+    }
+    return var_v0;
+}

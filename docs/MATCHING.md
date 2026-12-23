@@ -280,6 +280,18 @@ The whole set is in `include/game/vertex.h`. `func_00243D20` (872 bytes) and `fu
 - **A constant that the game loads before a loop**, when ours is written in place: a local assigned inside the loop.
 - `variants.py` tries these in seconds; use `[[* ... ]]` for the orders and `--diff` to see what is left.
 
+## Sums in bytes and forwarded arguments (2026-12-22)
+
+Three causes found by grouping the drafts within 6 words of the game by the kind of difference:
+
+- **`(i * 0x64) + &data_X` with `extern s32 data_X;` in the block.** m2c counts in bytes and C in words: the game has
+  `li 0x64` and ours `li 0x190`, or `sll 4` and ours `sll 6`. Write `(u8 *)&data_X` (`legal_c`).
+- **`(i * 4) + arg0` with `s32 *arg0`.** The same with the pointer on the right of the sum (`byte_arithmetic`).
+- **An argument in a later register than ours** (`$a2` for `$a1`, `$f13` for `$f12`, with nothing written to the one
+  before). The function forwards one of its own parameters, which m2c does not show because no instruction touches it:
+  `void f(f32 x) { g(&data, x, 0.025f); }`. A literal 0 among the integers may be a `0.0f` (`mtc1 $zero`). Integers and
+  floats take their registers separately, so the order between the two kinds does not show (`forwarded_arguments`).
+
 ## Objects at the bottom of the stack (2026-12-22)
 
 m2c took what a function writes at the bottom of its frame for arguments of the next call, because the address of that

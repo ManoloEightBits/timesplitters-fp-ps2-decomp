@@ -713,3 +713,84 @@ void func_005432E8(void)
     sp0 = 0;
     func_0056E9A0(&sp0);
 }
+
+void func_005DA918(void *, void *, s32);
+
+/* Synthesized from m2c (0x00541350) */
+typedef struct UnkObj541350
+{
+    char pad00[0x194];
+    void *mField194; /* 0x194 */
+} UnkObj541350;
+typedef struct UnkObj541350_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj541350_elem;
+
+void func_00541350(UnkObj541350 *arg0)
+{
+    func_005DA918(&data_006B4EC0, (((UnkObj541350_elem *)(u8 *)(arg0->mField194))->mField14 << 5) + (u8 *)&data_00842C48, 0x20);
+    func_0055BE48(arg0, 0x98);
+}
+
+void func_0010AAA8(s32);
+void func_0010CE38(s32 *, s32 *, void *, s32);
+
+/* Synthesized from m2c (0x00543130) */
+typedef struct UnkObj543130
+{
+    char pad00[0xF0];
+    f32 mFieldF0; /* 0xF0 */
+} UnkObj543130;
+typedef struct UnkObj543130_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj543130_arg2;
+
+void func_00543130(UnkObj543130 *arg0, s32 arg1, UnkObj543130_arg2 *arg2)
+{
+    s32 sp0;
+    s32 sp4;
+    s32 sp8;
+    s32 *temp_a2;
+    f32 temp_f20;
+    s32 temp_s1;
+
+    temp_f20 = 1e+01f;
+    sp8 = (s32) (arg2->mField00 + temp_f20);
+    sp4 = (s32) (arg2->mField04 + temp_f20);
+    temp_s1 = (s32) (arg0->mFieldF0 * 255.0f) | ~0xFF;
+    func_0010AAA8(0x15);
+    temp_a2 = func_00104B28(0x1B37);
+    sp0 = (s32) ((arg2->mField00 + arg2->mField08) * 0.5f);
+    func_0010CE38(&sp0, &sp4, temp_a2, temp_s1);
+    sp4 += 0x19;
+    func_0010CE38(&sp8, &sp4, &data_00842CF2, temp_s1);
+    sp4 += 0x19;
+    sp8 = (s32) (arg2->mField00 + temp_f20);
+    func_0010CE38(&sp8, &sp4, (u8 *)&data_00842CF2 + 0x37, temp_s1);
+    sp4 += 0x19;
+    sp8 = (s32) (arg2->mField00 + temp_f20);
+    func_0010CE38(&sp8, &sp4, (u8 *)&data_00842CF2 + 0x58, temp_s1);
+}
+
+/* Synthesized from m2c (0x005414F0) */
+typedef struct UnkObj5414F0
+{
+    char pad00[0x194];
+    void *mField194; /* 0x194 */
+} UnkObj5414F0;
+typedef struct UnkObj5414F0_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj5414F0_elem;
+
+void func_005414F0(UnkObj5414F0 *arg0)
+{
+    func_005DA918(&data_00842C28, (((UnkObj5414F0_elem *)(u8 *)(arg0->mField194))->mField14 << 5) + (u8 *)&data_00842C48, 0xD);
+    func_0055BE48(arg0, 0x10);
+}

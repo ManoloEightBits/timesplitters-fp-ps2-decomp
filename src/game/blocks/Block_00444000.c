@@ -380,3 +380,12 @@ void func_00447448(s32 arg0)
     func_00152078();
     return;
 }
+
+void func_00443ED0(s32, s32, s32);
+
+/* Synthesized from m2c (0x004446D8) */
+void func_004446D8(s32 arg0, s32 arg1, s32 arg2)
+{
+    func_00443ED0(arg0, arg2, 1);
+    return;
+}

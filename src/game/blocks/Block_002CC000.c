@@ -392,3 +392,12 @@ void func_002CC008(s32 arg0)
         } while (var_t1 < data_0081DE98);
     }
 }
+
+void func_002CE040(s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x002CDFF8) */
+void func_002CDFF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    func_002CE040(arg0, -6, arg1, arg2, arg3, arg4);
+    return;
+}

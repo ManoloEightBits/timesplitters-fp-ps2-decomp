@@ -328,3 +328,16 @@ void func_00441DF0(UnkObj441DF0 *arg0)
     func_00159488(arg0, 0, 0);
     return;
 }
+
+/* Synthesized from m2c (0x00440430) */
+typedef struct UnkObj440430_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj440430_elem;
+
+s32 func_00440430(void)
+{
+    char *tmp1 = (func_00142078(0, data_006B4DA0));
+    return data_0082C0E0 < ((UnkObj440430_elem *)(u8 *)tmp1)->mField0C;
+}

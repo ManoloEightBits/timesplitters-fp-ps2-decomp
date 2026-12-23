@@ -99,3 +99,92 @@ void func_003F4CD0(UnkObj3F4CD0 *arg0, f32 fparg0, f32 fparg1)
     arg0->mField18 = 0;
     arg0->mField08 = (f32) 1.0f;
 }
+
+/* Synthesized from m2c (0x003F60A0) */
+typedef struct UnkObj3F60A0
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x8];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+} UnkObj3F60A0;
+typedef struct UnkObj3F60A0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj3F60A0_arg1;
+typedef struct UnkObj3F60A0_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj3F60A0_arg2;
+
+void func_003F60A0(UnkObj3F60A0 *arg0, UnkObj3F60A0_arg1 *arg1, UnkObj3F60A0_arg2 *arg2)
+{
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f4;
+
+    temp_f0 = arg0->mField1C;
+    if (temp_f0 > 0.01f)
+    {
+        temp_f0_2 = temp_f0 - 0.01f;
+        arg0->mField1C = temp_f0_2;
+        if (temp_f0_2 < 0.01f)
+        {
+            arg0->mField1C = (f32) 0.01f;
+        }
+    }
+    temp_f4 = arg0->mField0C;
+    arg0->mField10 = (f32) (arg1->mField00 - arg2->mField00);
+    arg0->mField14 = (f32) (arg1->mField04 - arg2->mField04);
+    arg0->mField18 = (f32) (arg1->mField08 - arg2->mField08);
+    arg0->mField00 = (f32) (arg0->mField00 + 0.1f);
+    if (temp_f4 > 1.0f)
+    {
+        arg0->mField0C = (f32) (temp_f4 - 0.01f);
+    }
+}
+
+extern s32 data_00669380;
+extern s32 data_0066EBA8;
+void func_0018F328();
+void func_00180278(s32, s32, s32, s32, u8);
+void func_0028F0E0(void *);
+
+/* Synthesized from m2c (0x003F6388) */
+typedef struct UnkObj3F6388
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x20];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x178];
+    s32 mField1A4; /* 0x1A4 */
+} UnkObj3F6388;
+
+void func_003F6388(UnkObj3F6388 *arg0)
+{
+    s32 temp_t1;
+    s32 temp_t2;
+
+    temp_t1 = arg0->mField1A4;
+    if ((temp_t1 > 0) && (temp_t2 = temp_t1 - data_00669380, arg0->mField1A4 = temp_t2, ((temp_t2 < 0x7F) != 0)))
+    {
+        if (!(!((f32) temp_t2 < (((f32) data_0066EBA8 * 0.2f)))))
+        {
+            func_0018F328();
+        }
+        else
+        {
+            func_00180278(arg0->mField04, 0xF, -1, -1, (u8) arg0->mField1A4);
+            func_0028F0E0(arg0);
+            arg0->mField28 = (s32) (arg0->mField28 & ~0x60);
+        }
+    }
+}

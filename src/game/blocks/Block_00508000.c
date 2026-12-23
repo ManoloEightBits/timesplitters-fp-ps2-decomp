@@ -267,3 +267,27 @@ void func_0050AEF0(s32 arg0, s32 arg1, s32 arg2)
         }
     }
 }
+
+extern s32 data_006EA72C;
+extern s32 data_006EC180;
+
+/* Synthesized from m2c (0x005097A8) */
+void func_005097A8(void)
+{
+    s32 *var_a2;
+    s32 *var_s0;
+    s32 var_s1;
+
+    var_s1 = 1;
+    data_006EA72C = miscTextureGetNum(0);
+    var_s0 = &data_006EC180;
+    var_a2 = &data_006EC180;
+    do
+    {
+        var_a2 = var_s0;
+        func_002CDE70(0x10, 0x10, var_a2);
+        var_s0 += 1;
+        var_s1 -= 1;
+        var_a2 = var_s0;
+    } while (var_s1 >= 0);
+}

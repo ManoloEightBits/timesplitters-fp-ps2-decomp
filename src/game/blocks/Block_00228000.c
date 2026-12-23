@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x00228000..0x0022BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -202,5 +203,97 @@ typedef struct UnkObj228298_elem
 void func_00228298(s32 arg0, s32 arg1, s32 arg2)
 {
     func_00228088(arg2, ((UnkObj228298_elem *)(u8 *)(&data_00660F38))->mField20 + func_00228020(arg0));
+    return;
+}
+
+extern s32 data_00628E50;
+void *func_001FAB90();
+void func_0022C580(s32, s32);
+void func_002D0960(s32);
+
+/* Synthesized from m2c (0x0022AE80) */
+typedef struct UnkObj22AE80_currentview
+{
+    char pad00[0x214];
+    s32 mField214; /* 0x214 */
+    char pad218[0x19C];
+    f32 mField3B4; /* 0x3B4 */
+} UnkObj22AE80_currentview;
+typedef struct UnkObj22AE80_temp_t2
+{
+    char pad00[0x44];
+    f32 mField44; /* 0x44 */
+    char pad48[0x14];
+    f32 mField5C; /* 0x5C */
+} UnkObj22AE80_temp_t2;
+typedef struct UnkObj22AE80_temp_v0
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj22AE80_temp_v0;
+typedef struct UnkObj22AE80_var_s0
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+} UnkObj22AE80_var_s0;
+typedef struct UnkObj22AE80_elem
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x18];
+    s32 mField48; /* 0x48 */
+    char pad4C[0x4];
+    s32 mField50; /* 0x50 */
+} UnkObj22AE80_elem;
+
+void func_0022AE80(void)
+{
+    f32 temp_f3;
+    f32 temp_f4;
+    f32 temp_f5;
+    f32 var_f20;
+    void *temp_t2;
+    void *temp_v0;
+
+    if (((UnkObj22AE80_elem *)(u8 *)(((currentview->num * 4) + (u8 *)&data_00660F38)))->mField2C != 0)
+    {
+        if (!(((UnkObj22AE80_elem *)(u8 *)(&data_00628E50))->mField50 & 0x20000000))
+        {
+            func_0022C580(0x70, 0x40);
+        }
+    }
+    else
+    {
+    }
+    func_002D0960(1);
+    ((UnkObj22AE80_elem *)(u8 *)(func_001FAB90()))->mField48 = 1;
+    temp_f5 = ((UnkObj22AE80_currentview *)currentview)->mField3B4;
+    temp_t2 = (currentview->num * 4) + (u8 *)&data_00660F38;
+    temp_f3 = ((UnkObj22AE80_temp_t2 *)temp_t2)->mField5C;
+    temp_f4 = ((UnkObj22AE80_temp_t2 *)temp_t2)->mField44;
+    var_f20 = (((temp_f3 * 4e+01f) + (temp_f4 * 3e+01f)) - (temp_f3 * 15.0f * temp_f5)) - (temp_f5 * 25.0f * temp_f4);
+    if (((UnkObj22AE80_var_s0 *)&data_00628E50)->mField50 & 0x20000000)
+    {
+        var_f20 *= 0.3f;
+    }
+    temp_v0 = func_001FAB90();
+    ((UnkObj22AE80_temp_v0 *)temp_v0)->mField10 = (s32) ((f32) ((UnkObj22AE80_temp_v0 *)temp_v0)->mField10 + var_f20);
+}
+
+void func_0022C8E8(s32);
+
+/* Synthesized from m2c (0x0022A498) */
+typedef struct UnkObj22A498_elem
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj22A498_elem;
+
+void func_0022A498(void)
+{
+    if (((UnkObj22A498_elem *)(u8 *)(((currentview->num * 4) + (u8 *)&data_00660F38)))->mField2C != 0)
+    {
+        func_0022C8E8(0x1A);
+    }
     return;
 }

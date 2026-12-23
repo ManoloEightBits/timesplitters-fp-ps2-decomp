@@ -246,3 +246,19 @@ block_4:
         }
     }
 }
+
+extern f32 data_00696610;
+
+/* Synthesized from m2c (0x0035ED08) */
+void func_0035ED08(void)
+{
+    f32 *var_s0;
+
+    func_005D7F08(&data_00696610, 0, 0x54);
+    var_s0 = &data_00696610;
+    do
+    {
+        *var_s0 = 3.4028235e+38f;
+        var_s0 = (f32 *)((u8 *)var_s0 + 0x1C);
+    } while ((s32) var_s0 < (s32) ((u8 *)&data_00696610 + 0x54));
+}

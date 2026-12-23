@@ -186,3 +186,22 @@ s32 func_004C5F00(s32 arg0)
     int tmp3 = ((u8) (((UnkObj4C5F00_elem *)(u8 *)((((arg0 * 0x140) + &data_006BB528)))))->mField12 >> 1);
     return tmp3 & 1;
 }
+
+void func_004C4F78(s32, s32);
+
+/* Synthesized from m2c (0x004C4F28) */
+void func_004C4F28(void)
+{
+    s32 var_a0;
+    s32 var_s0;
+
+    var_s0 = 0;
+    var_a0 = 0;
+    do
+    {
+        var_a0 = var_s0;
+        func_004C4F78(var_a0, 0);
+        var_s0 += 1;
+        var_a0 = var_s0;
+    } while (var_s0 < 0x2D);
+}

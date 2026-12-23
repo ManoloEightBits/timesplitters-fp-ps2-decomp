@@ -122,3 +122,28 @@ void func_003FDEE8(void)
     ((UnkObj3FDEE8_data_006B0BAC *)data_006B0BAC)->mField643C = 0;
     ((UnkObj3FDEE8_data_006B0BAC *)data_006B0BAC)->mField1438 = 0;
 }
+
+void func_0040CC38(s32, f32, f32, f32, f32);
+s32 miscTextureGetNum(s32);
+void func_003FEA70();
+void func_003FED40();
+void func_0040EBB0(s32);
+
+/* Synthesized from m2c (0x003FEF60) */
+typedef struct UnkObj3FEF60_data_006B0BAC
+{
+    char pad00[0x98];
+    s8 mField98; /* 0x98 */
+    char pad99[0x507];
+    s32 mField5A0; /* 0x5A0 */
+} UnkObj3FEF60_data_006B0BAC;
+
+void func_003FEF60(void)
+{
+    ((UnkObj3FEF60_data_006B0BAC *)data_006B0BAC)->mField98 = 0;
+    func_003FED40();
+    func_003FEA70();
+    ((UnkObj3FEF60_data_006B0BAC *)data_006B0BAC)->mField5A0 = 0;
+    func_0040EBB0(miscTextureGetNum(0x2FE));
+    func_0040CC38(miscTextureGetNum(0x2FE), 0.0f, 0.0f, 0.0f, 1.0f);
+}

@@ -527,3 +527,15 @@ void func_004F5308(void)
     }
     (*(void (**)())((u8 *)(data_006E3D18) + 0x34))();
 }
+
+/* Synthesized from m2c (0x004F5410) */
+void func_004F5410(void)
+{
+    s32 var_t3;
+
+    var_t3 = 0x43;
+    do
+    {
+        var_t3 -= 4;
+    } while (var_t3 > -1);
+}

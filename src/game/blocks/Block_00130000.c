@@ -7,7 +7,8 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_0012F7A8();          // 0x0012F7A8
-void func_00130EA0(s32, f32); // 0x00130EA0
+struct UnkObj130EA0;
+void func_00130EA0(struct UnkObj130EA0 *arg0, f32 fparg0); // 0x00130EA0
 void func_001320D0();         // 0x001320D0
 void func_00133FA0();         // 0x00133FA0
 extern s32 data_006221A8;
@@ -490,4 +491,50 @@ s32 func_00133E80(s32 arg0, s32 arg1, s32 arg2)
         }
     }
     return var_v0;
+}
+
+/* Synthesized from m2c (0x00130EA0) */
+typedef struct UnkObj130EA0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj130EA0;
+typedef struct UnkObj130EA0_temp_t3
+{
+    char pad00[0x18];
+    f32 mField18; /* 0x18 */
+} UnkObj130EA0_temp_t3;
+
+void func_00130EA0(UnkObj130EA0 *arg0, f32 fparg0)
+{
+    f32 var_f0;
+    f32 var_f12;
+    void *temp_t3;
+
+    var_f12 = fparg0;
+    if (arg0 != ((void *)0))
+    {
+        temp_t3 = *(s32 *)((arg0->mField04 * 4) + data_006227BC);
+        var_f0 = 0.0f;
+        if (temp_t3 != ((void *)0))
+        {
+            var_f0 = ((UnkObj130EA0_temp_t3 *)temp_t3)->mField18;
+            if (!(var_f0 < var_f12))
+            {
+                var_f0 = 0.0f;
+                goto block_4;
+            }
+            goto block_5;
+        }
+block_4:
+        var_f0 = 0.0f;
+        if (var_f12 < 0.0f)
+        {
+    block_5:
+            var_f12 = var_f0;
+        }
+        arg0->mField08 = arg0->mField0C = var_f12;
+    }
 }

@@ -405,3 +405,43 @@ void func_0043FF68(UnkObj43FF68 *arg0)
     ((UnkObj43FF68_elem *)(u8 *)(&data_006B4D80))->mFieldE0 = 1;
     func_00159008(data_006B3CD4, &data_006B3F10);
 }
+
+/* Synthesized from m2c (0x0043FFF0) */
+s32 func_0043FFF0(void)
+{
+    s32 var_a0;
+    s32 temp_s2;
+    s32 var_s1;
+    s32 var_s3;
+    s32 var_s0;
+    s32 var_v0;
+
+    var_s1 = 0;
+    temp_s2 = data_006B3CD0 >= 2;
+    var_s3 = 0;
+    var_s0 = 0;
+loop_1:
+    var_a0 = 0;
+    int tmp1 = var_s0;
+    do
+    {
+        var_a0 = tmp1;
+        var_s1 = (func_003065F0(var_a0, 0, temp_s2) != 0) ? tmp1 : var_s1;
+        tmp1 = tmp1 + 1;
+    } while (tmp1 < 0xD);
+    var_v0 = var_s1;
+    if (var_s1 >= 0xC)
+    {
+        var_s3 += 1;
+        var_s0 = 0;
+        if (var_s3 >= 3)
+        {
+            var_v0 = 0;
+        }
+        else
+        {
+            goto loop_1;
+        }
+    }
+    return var_v0;
+}

@@ -66,3 +66,57 @@ void func_003C6970(prop_s *arg0)
         func_0012D3F0(arg0, 0x25, 0.0f, 1.0f);
     }
 }
+
+extern f32 data_00628F88;
+
+/* Synthesized from m2c (0x003C7760) */
+typedef struct UnkObj3C7760
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj3C7760;
+typedef struct UnkObj3C7760_temp_t2
+{
+    char pad00[0x9EC];
+    f32 mField9EC; /* 0x9EC */
+} UnkObj3C7760_temp_t2;
+
+void func_003C7760(UnkObj3C7760 *arg0, f32 fparg0)
+{
+    f32 temp_f1;
+    f32 temp_f5;
+    f32 var_f0;
+    f32 var_f3;
+    void *temp_t2;
+
+    temp_t2 = arg0->mField7C;
+    temp_f5 = ((UnkObj3C7760_temp_t2 *)temp_t2)->mField9EC;
+    var_f3 = fparg0 - temp_f5;
+    temp_f1 = (1.0f / (f32) data_0066EBA8) * data_00669388 * 6e+01f * data_00628F88;
+    while (var_f3 <= -1.8e+02f)
+    {
+        var_f3 += 3.6e+02f;
+    }
+    while (1.8e+02f < var_f3)
+    {
+        var_f3 -= 3.6e+02f;
+    }
+    if (var_f3 < -temp_f1)
+    {
+        var_f0 = temp_f5 - temp_f1;
+block_10:
+        ((UnkObj3C7760_temp_t2 *)temp_t2)->mField9EC = var_f0;
+    }
+    else
+    {
+        if (temp_f1 < var_f3)
+        {
+            var_f0 = temp_f5 + temp_f1;
+            goto block_10;
+        }
+        else
+        {
+            ((UnkObj3C7760_temp_t2 *)temp_t2)->mField9EC = fparg0;
+        }
+    }
+}

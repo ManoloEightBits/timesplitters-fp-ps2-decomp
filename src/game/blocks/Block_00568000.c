@@ -11,7 +11,7 @@ void func_004F2100();                 // 0x004F2100
 s32 func_0052F748();                  // 0x0052F748
 void func_00565708(s32);              // 0x00565708
 void func_00567E60(s32, s32, s32);    // 0x00567E60
-s32 func_00569028(s32);               // 0x00569028
+u8 *func_00569028(s32 arg0);               // 0x00569028
 void func_005696D0(s32, s32);         // 0x005696D0
 void func_0056AB30();                 // 0x0056AB30
 void func_0056B858(s32, void *);      // 0x0056B858
@@ -600,4 +600,33 @@ void func_00569898(s32 arg0, s32 arg1)
         temp_s0 = (data_006FEC54 * 0xA) + &data_006FEC58;
         data_006FEC54 += 1;
     }
+}
+
+/* Synthesized from m2c (0x00569028) */
+u8 *func_00569028(s32 arg0)
+{
+    s32 var_s0;
+    s32 var_s1;
+    u8 *var_v0;
+
+    var_v0 = NULL;
+    var_s1 = 0;
+    if (arg0 != 0)
+    {
+        var_s0 = 0;
+        while (1)
+        {
+            if (!((func_005DA074(arg0, data_0084DF10 + ((var_s1 * 0x28)) + 8) != 0) || (var_v0 = ((var_s1 * 0x28)) + data_0084DF10, ((*var_v0 & 4) == 0))))
+            {
+                break;
+            }
+            var_s1 += 1;
+            if (var_s1 >= 0x64)
+            {
+                var_v0 = NULL;
+                break;
+            }
+        }
+    }
+    return var_v0;
 }

@@ -448,3 +448,12 @@ void func_0015CC70(void)
     }
     func_00111A00(var_a0);
 }
+
+void func_0015C110(s32, s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x0015C490) */
+void func_0015C490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    func_0015C110(arg0, arg1, arg2, arg2, arg4, arg3, 0);
+    return;
+}

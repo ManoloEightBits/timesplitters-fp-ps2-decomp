@@ -173,3 +173,24 @@ void func_001C9980(UnkObj1C9980 *arg0, UnkObj1C9980_arg1 *arg1)
     }
     return;
 }
+
+f32 func_0010EB90(s32, s32);
+
+/* Synthesized from m2c (0x001C86D8) */
+typedef struct UnkObj1C86D8_elem
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj1C86D8_elem;
+
+f32 func_001C86D8(s32 *arg0, s32 arg1)
+{
+    s32 temp_t3;
+
+    temp_t3 = ((UnkObj1C86D8_elem *)(u8 *)(((arg1 * 4) + (u8 *)arg0)))->mField18;
+    if (temp_t3 != 0)
+    {
+        return func_0010EB90(*arg0, temp_t3);
+    }
+    return 0.0f;
+}

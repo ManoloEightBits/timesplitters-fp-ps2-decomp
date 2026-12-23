@@ -559,3 +559,18 @@ void func_00501308(s32 arg0, s32 arg1)
     sp0 = arg1;
     func_004FDF40(&sp0);
 }
+
+/* Synthesized from m2c (0x00501DB0) */
+typedef struct UnkObj501DB0_temp_a0
+{
+    char pad00[0x8];
+    s8 mField08; /* 0x08 */
+} UnkObj501DB0_temp_a0;
+
+void *func_00501DB0(s32 arg0)
+{
+    void *temp_a0;
+
+    temp_a0 = (arg0 * 0x68) + (u8 *)&data_008364C0;
+    return (((UnkObj501DB0_temp_a0 *)temp_a0)->mField08 == 0) ? ((void *)0) : temp_a0;
+}

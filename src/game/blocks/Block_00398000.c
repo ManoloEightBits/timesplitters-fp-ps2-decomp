@@ -185,3 +185,26 @@ void func_00399F88(s32 arg0, s32 arg1)
     func_00399CE0(arg0, sp);
     func_00399FE0(arg0, sp, arg1);
 }
+
+/* Synthesized from m2c (0x0039A7C8) */
+typedef struct UnkObj39A7C8
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0xC];
+    s32 mField10; /* 0x10 */
+} UnkObj39A7C8;
+
+void func_0039A7C8(UnkObj39A7C8 *arg0)
+{
+    s32 temp_t2;
+
+    if (func_0039BC18(arg0->mField00) != 0)
+    {
+        temp_t2 = arg0->mField10;
+        int tmp2 = temp_t2;
+        if ((tmp2 != 9) && (temp_t2 != 8))
+        {
+            arg0->mField10 = 1;
+        }
+    }
+}

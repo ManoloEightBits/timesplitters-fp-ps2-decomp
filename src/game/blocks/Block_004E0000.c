@@ -480,3 +480,14 @@ void func_004E1258(UnkObj4E1258 *arg0)
     sp0.mField08 += ((var_f0 * 2.3283064e-10f) - 0.5f) * 0.3f * arg0->mField1C8;
     func_00224288(miscTextureGetNum(0x3B5), 1, 0x7F1E1E32, 4, 1, arg0->mField34, &sp0, &sp10, temp_f20);
 }
+
+s32 func_004E09D8();
+
+/* Synthesized from m2c (0x004E1160) */
+void func_004E1160(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0)
+{
+    s32 temp_s0;
+
+    temp_s0 = func_004E09D8();
+    func_00224288(temp_s0, 1, 0x7F323232, arg3 & 0xFFFF, 1, arg2, arg0, arg1, ((((f32) (u32) func_00277E40()) * 2.3283064e-10f * 0.9f) + 0.3f) * fparg0);
+}

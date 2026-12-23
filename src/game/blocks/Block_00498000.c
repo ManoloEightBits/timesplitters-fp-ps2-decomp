@@ -536,7 +536,7 @@ block_14:
 }
 
 void func_004853F8();
-void func_0049AD30();
+void func_0049AD30(void);
 s32 func_0049CC00();
 s32 func_0049CCB0();
 
@@ -765,4 +765,20 @@ void func_0049AB18(void)
             ((UnkObj49AB18_temp_s0 *)temp_s0)->mField40 = (s32) (((UnkObj49AB18_temp_s0 *)temp_s0)->mField40 | func_0049A5C8(temp_a0));
         }
     } while (var_s1 < 0x1D);
+}
+
+/* Synthesized from m2c (0x0049AD30) */
+void func_0049AD30(void)
+{
+    if (!(data_006C3E60->mField218 != 0))
+    {
+        data_006C3E60->mField220 = 0;
+    }
+    else
+    {
+        if (data_006C3E60->mField220 == 0)
+        {
+            data_006C3E60->mField220 = -1;
+        }
+    }
 }

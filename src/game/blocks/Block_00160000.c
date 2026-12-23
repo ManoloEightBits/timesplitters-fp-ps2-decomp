@@ -1142,3 +1142,9 @@ void *func_00160878(s32 arg0, s32 arg1)
     data_007CB1C4 = temp_v0;
     return temp_v0;
 }
+
+/* Synthesized from m2c (0x00160B18) */
+void func_00160B18(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+{
+    func_00160AA8(fparg0, fparg1, (fparg2 - fparg0) / 1e+02f, (fparg3 - fparg1) / 1e+02f);
+}

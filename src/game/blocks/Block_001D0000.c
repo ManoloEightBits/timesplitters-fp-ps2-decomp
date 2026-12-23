@@ -389,3 +389,11 @@ s32 func_001D2820(s32 arg0)
         return 0;
     }
 }
+
+void func_001D3218(s32, s32, s32, f32);
+
+/* Synthesized from m2c (0x001D31E8) */
+void func_001D31E8(s32 arg0, s32 arg1, s32 arg2)
+{
+    func_001D3218(arg0, arg1, arg2 & 0xFFFF, 0.0f);
+}

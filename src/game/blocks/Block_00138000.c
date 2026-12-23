@@ -632,3 +632,9 @@ u16 func_0013B4D8(s32 arg0, s32 arg1)
     }
     return var_t3;
 }
+
+/* Synthesized from m2c (0x00139C90) */
+void *func_00139C90(s32 arg0)
+{
+    return (arg0 * 0x64) + (u8 *)&data_007BA1A8;
+}

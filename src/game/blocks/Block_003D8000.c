@@ -357,3 +357,51 @@ void func_003DBD08(UnkObj3DBD08 *arg0, s32 arg1)
         }
     }
 }
+
+extern f32 data_0064A1A0;
+extern f32 data_0064A1A4;
+s32 func_00281768(s32, void *, s32);
+
+/* Synthesized from m2c (0x003D9D48) */
+typedef struct UnkObj3D9D48_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x8];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x320];
+    s32 mField330; /* 0x330 */
+    s32 mField334; /* 0x334 */
+    char pad338[0x8];
+} UnkObj3D9D48_sp0;
+
+f32 func_003D9D48(s32 arg0, s32 arg1)
+{
+    UnkObj3D9D48_sp0 sp0;
+    f32 var_f0;
+    s32 temp_v0;
+
+    sp0.mField00 = arg0;
+    sp0.mField0C = arg1;
+    sp0.mField330 = 0;
+    sp0.mField334 = 0;
+    data_0064A1A0 = 0.0f;
+    data_0064A1A4 = 0.0f;
+    temp_v0 = func_00281768(players->prop, &sp0, 0);
+    var_f0 = 0.0f;
+    if (temp_v0 != -1)
+    {
+        if (temp_v0 >= 0)
+        {
+            var_f0 = data_0064A1A4;
+            if (!(data_0064A1A0 < var_f0))
+            {
+                var_f0 = data_0064A1A0;
+            }
+        }
+        else
+        {
+            var_f0 = 3.4028235e+38f;
+        }
+    }
+    return var_f0;
+}

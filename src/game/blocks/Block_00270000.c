@@ -72,7 +72,8 @@ struct UnkObj270DB8;
 void func_00270DB8(struct UnkObj270DB8 *arg0);
 struct UnkObj270DF8;
 void func_00270DF8(struct UnkObj270DF8 *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_00270E20(void *);
+struct UnkObj270E20;
+void func_00270E20(struct UnkObj270E20 *arg0, s32 arg1);
 
 /* Synthesized from m2c (0x00270E80) */
 typedef struct UnkObj270E80
@@ -122,9 +123,9 @@ typedef struct UnkObj270FC0
     s32 mFieldE0; /* 0xE0 */
 } UnkObj270FC0;
 
-void func_00270FC0(UnkObj270FC0 *arg0)
+void func_00270FC0(UnkObj270FC0 *arg0, s32 arg1)
 {
-    func_00270E20(((u8 *)arg0) + (arg0->mFieldE0 * 0x1C));
+    func_00270E20(((u8 *)arg0) + (arg0->mFieldE0 * 0x1C), arg1);
 }
 
 extern f32 data_00661CFC;
@@ -315,4 +316,25 @@ s32 clock2u32(UnkObj273E58 *arg0)
     temp_s0 = bcd2int(arg0->mField03) * 0xE10;
     int tmp1 = (bcd2int(arg0->mField02) * 0x3C);
     return temp_s2 + bcd2int(arg0->mField01) + ((temp_s0 + temp_s4) + (temp_s3 + tmp1));
+}
+
+/* Synthesized from m2c (0x00270E20) */
+typedef struct UnkObj270E20
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj270E20;
+typedef struct UnkObj270E20_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj270E20_elem;
+
+void func_00270E20(UnkObj270E20 *arg0, s32 arg1)
+{
+    s32 temp_t2;
+
+    temp_t2 = arg0->mField18;
+    ((UnkObj270E20_elem *)(u8 *)(((temp_t2 * 4) + (u8 *)arg0)))->mField0C = arg1;
+    arg0->mField18 = (s32) (temp_t2 + 1);
 }

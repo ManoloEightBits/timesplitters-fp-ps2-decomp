@@ -251,3 +251,12 @@ void func_003501E8(void)
         var_a2 = var_s0;
     } while (var_s1 >= 0);
 }
+
+void func_00351C38(s32);
+s32 func_00351D28(s32, s32, s32, f32);
+
+/* Synthesized from m2c (0x00351E48) */
+void func_00351E48(s32 arg0)
+{
+    func_00351C38(func_00351D28(arg0, 0, 0, 0.0f));
+}

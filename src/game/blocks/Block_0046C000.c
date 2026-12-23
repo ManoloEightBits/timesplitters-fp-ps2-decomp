@@ -682,3 +682,21 @@ void func_0046E930(void)
     func_0014E8F0(func_00104B28(0xAD3), 3, (((UnkObj46E930_elem *)(u8 *)(&data_00628E50))->mField4C & 0xFFFF00) != 0x40900, func_0046E848, 0, 0);
     func_0014E8F0(func_00104B28(0xAD4), 4, (((UnkObj46E930_elem *)(u8 *)(&data_00628E50))->mField4C & 0xFFFF00) != 0x40900, func_0046E848, 0, 0);
 }
+
+/* Synthesized from m2c (0x0046C758) */
+typedef struct UnkObj46C758
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    char pad68[0x158];
+    void *mField1C0; /* 0x1C0 */
+} UnkObj46C758;
+
+void func_0046C758(UnkObj46C758 *arg0)
+{
+    func_00151C98(0, 0, 0, 0, 8e+01f);
+    arg0->mField1C0 = func_00461F68;
+    arg0->mField64 = (f32) 7e+01f;
+    func_00158030(data_00643674);
+    return;
+}

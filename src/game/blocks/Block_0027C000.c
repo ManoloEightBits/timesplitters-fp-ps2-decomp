@@ -340,3 +340,41 @@ void func_0027E578(void)
         func_003D0970();
     }
 }
+
+/* Synthesized from m2c (0x0027C138) */
+typedef struct UnkObj27C138
+{
+    void *mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+    u32 mField08; /* 0x08 */
+    u32 mField0C; /* 0x0C */
+} UnkObj27C138;
+
+void func_0027C138(UnkObj27C138 *arg0, s32 arg1, s32 *arg2, u32 arg3)
+{
+    s32 *var_a2;
+    s32 *var_t1;
+    u32 var_t0;
+
+    var_t1 = ((void *)0);
+    s32 *temp_t2;
+    var_a2 = arg2;
+    arg0->mField00 = var_a2;
+    var_t0 = 0;
+    s32 *tmp2 = var_t1;
+    arg0->mField0C = arg0->mField08 = arg3;
+    if (arg3 != 0)
+    {
+        do
+        {
+            *var_a2 = var_t1;
+            temp_t2 = var_a2;
+            s32 *tmp1 = var_a2;
+            var_a2 = (s32 *)((u8 *)var_a2 + arg1);
+            var_t0 += 1;
+            *tmp1 = tmp2;
+            tmp2 = temp_t2;
+        } while (var_t0 < arg3);
+    }
+    arg0->mField04 = tmp2;
+}

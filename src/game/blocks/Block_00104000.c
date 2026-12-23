@@ -208,3 +208,12 @@ s32 *func_00104B28(s32 arg0)
     }
     return (s32 *)data_0060D7BC;
 }
+
+void func_0057BDB0(s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00104068) */
+void func_00104068(void)
+{
+    func_0057BDB0(0x2F, 0x6000, 0x6FFF8000, ((u32) &data_00775000 >> 6) | 0x1F, ((u32) ((u8 *)&data_00775000 + 0x4000) >> 6) | 0x1F);
+    return;
+}

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/unk_00643674.h"
 
 // Functions of 0x00474000..0x00477FFF whose class and translation unit are not known yet.
@@ -329,4 +330,13 @@ void func_00474AC0(void)
     func_0014E8F0(func_00104B28(0x1AA4), -1, 0x10204, 0, 0, 0);
     func_00158030(data_00643674);
     return;
+}
+
+f32 func_00460DD0(s32);
+f32 func_00460E78(s32);
+
+/* Synthesized from m2c (0x004754C0) */
+f32 func_004754C0(void)
+{
+    return (f32) (currentwindow->height) - (func_00460DD0(0) + func_00460E78(0));
 }

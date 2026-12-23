@@ -1323,7 +1323,7 @@ s32 func_0036FD58(UnkObj36FD58 *arg0, s32 arg1)
     return var_v0;
 }
 
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 void func_0018F328(void *);
 u32 func_00277E40();
@@ -1420,4 +1420,89 @@ void func_0036F980(void)
             func_00111A00(&sp0);
         }
     }
+}
+
+extern s32 data_00628E50;
+void func_0036CAF0();
+void func_0036CBA8();
+
+/* Synthesized from m2c (0x0036CE08) */
+typedef struct UnkObj36CE08_elem
+{
+    char pad00[0x4D];
+    u8 mField4D; /* 0x4D */
+    char pad4E[0x3E];
+    s32 mField8C; /* 0x8C */
+} UnkObj36CE08_elem;
+typedef struct UnkObj36CE08_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj36CE08_sp0;
+
+void func_0036CE08(void)
+{
+    UnkObj36CE08_sp0 sp0;
+
+    func_00111B00(&sp0);
+    sp0.mField00 = 0x1C;
+    func_00111A00(&sp0);
+    if (!(((UnkObj36CE08_elem *)(u8 *)(&data_00628E50))->mField4D != 3))
+    {
+        func_0036CAF0();
+    }
+    else
+    {
+        if (((UnkObj36CE08_elem *)(u8 *)(&data_00628E50))->mField8C != 0)
+        {
+            func_0036CBA8();
+        }
+    }
+}
+
+void func_00113DD8(s32, s32, f32, f32);
+
+/* Synthesized from m2c (0x0036D420) */
+typedef struct UnkObj36D420_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj36D420_arg1;
+typedef struct UnkObj36D420_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0xC];
+    s32 mField10; /* 0x10 */
+    char pad14[0x4];
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    s8 mField28; /* 0x28 */
+    char pad29[0x3];
+    f32 mField2C; /* 0x2C */
+} UnkObj36D420_sp0;
+
+void func_0036D420(s32 arg0, UnkObj36D420_arg1 *arg1)
+{
+    UnkObj36D420_sp0 sp0;
+    f32 temp_f20;
+    s32 *temp_s2_2;
+    s32 temp_s2;
+
+    temp_s2 = arg0 * 4;
+    temp_f20 = 1.5f;
+    func_00113DD8(data_00698530 + temp_s2, 0, temp_f20, 0.2f);
+    temp_s2_2 = temp_s2 + data_00698530;
+    func_00111B00(&sp0);
+    sp0.mField28 = 1;
+    sp0.mField18 = temp_f20;
+    sp0.mField10 |= 0xA0;
+    sp0.mField00 = arg0 + 0x66E;
+    sp0.mField2C = 4e+01f;
+    sp0.mField1C = arg1->mField00;
+    sp0.mField20 = arg1->mField04;
+    sp0.mField24 = arg1->mField08;
+    *temp_s2_2 = func_00111A00(&sp0);
 }

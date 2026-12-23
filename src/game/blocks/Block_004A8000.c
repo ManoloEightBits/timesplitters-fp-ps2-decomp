@@ -930,3 +930,81 @@ void func_004AAE88(void)
     ((UnkObj4AAE88_temp_v0 *)temp_v0)->mField14 = (u8) (((UnkObj4AAE88_temp_v0 *)temp_v0)->mField14 & 0xFD);
     func_004AAE38(0);
 }
+
+/* Synthesized from m2c (0x004A9E90) */
+typedef struct UnkObj4A9E90_elem
+{
+    char pad00[0x2E0];
+    s32 mField2E0; /* 0x2E0 */
+} UnkObj4A9E90_elem;
+
+s32 func_004A9E90(void)
+{
+    s32 var_a7;
+    s32 var_v0;
+
+    var_a7 = 0;
+    var_v0 = 0;
+    while (var_a7 < data_006C3E60->mField280)
+    {
+        int tmp1 = ((var_a7 * 0xE4));
+        if (((UnkObj4A9E90_elem *)(u8 *)(((u8 *)data_006C3E60 + tmp1)))->mField2E0 > 0)
+        {
+            var_v0 = 1;
+            break;
+        }
+        var_a7 += 1;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x004AABD0) */
+typedef struct UnkObj4AABD0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj4AABD0;
+
+void func_004AABD0(UnkObj4AABD0 *arg0, s32 arg1)
+{
+    u16 temp_a1;
+
+    temp_a1 = arg1 & 0xFF;
+    arg0->mField04 = (s32) (temp_a1 & 8);
+    arg0->mField10 = (s32) ((temp_a1 >> 2) & 1);
+    arg0->mField08 = (s32) (temp_a1 & 1);
+    arg0->mField0C = (s32) ((temp_a1 >> 1) & 1);
+}
+
+void func_0014FA80(s32, void *, s32);
+void func_005D9A18(void *, s32, s32);
+
+/* Synthesized from m2c (0x004AB438) */
+typedef struct UnkObj4AB438_elem
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x4];
+    s32 mField28; /* 0x28 */
+} UnkObj4AB438_elem;
+
+void func_004AB438(s32 arg0, s32 arg1)
+{
+    s32 var_t3;
+
+    if (arg0 == 0)
+    {
+        var_t3 = data_006C3E60->mField248;
+    }
+    else
+    {
+        var_t3 = 0;
+    }
+    char *tmp1 = ((var_t3 * 0x44) + &data_006C6330);
+    char *tmp2 = ((arg0 * 0x34) + &data_006C6178);
+    func_005D9A18(data_006C3E60, func_00104B28(((UnkObj4AB438_elem *)(u8 *)(((var_t3 * 4) + tmp2)))->mField20), ((UnkObj4AB438_elem *)(u8 *)tmp1)->mField28);
+    func_0014FA80(arg1, data_006C3E60, 0);
+}

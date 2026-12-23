@@ -373,3 +373,78 @@ void func_005049A0(s32 arg0)
     }
     func_0055BE48(arg0, 0xAA);
 }
+
+s32 fptoui(f32);
+void func_0010A328(f32, f32, f32);
+void func_0010A8A8(void *, s32, s32, f32);
+void func_0010AAA8(s32);
+f32 func_0010B208(void *);
+f32 func_0010B288(void *);
+void func_0010CE38(s32 *, s32 *, void *, s32);
+void func_002D0960(s32);
+s32 func_00563330(s32);
+
+/* Synthesized from m2c (0x005060D0) */
+typedef struct UnkObj5060D0
+{
+    char pad00[0xF0];
+    f32 mFieldF0; /* 0xF0 */
+} UnkObj5060D0;
+typedef struct UnkObj5060D0_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj5060D0_arg2;
+typedef struct UnkObj5060D0_sp0
+{
+    char pad00[0xA0];
+} UnkObj5060D0_sp0;
+
+void func_005060D0(UnkObj5060D0 *arg0, s32 arg1, UnkObj5060D0_arg2 *arg2)
+{
+    UnkObj5060D0_sp0 sp0;
+    s32 spA0;
+    s32 spA4;
+    f32 temp_f20;
+    f32 temp_f21;
+    f32 temp_f22;
+    s32 temp_s0;
+    s32 temp_s2;
+
+    temp_f22 = 0.5f;
+    temp_f20 = (arg2->mField00 + arg2->mField08) * temp_f22;
+    temp_f21 = (arg2->mField04 + arg2->mField0C) * temp_f22;
+    temp_f20 = (arg2->mField00 + arg2->mField08) * temp_f22;
+    temp_s2 = (fptoui(arg0->mFieldF0 * 127.0f) & 0xFF) | 0x7F7F7F00;
+    temp_s0 = func_00104B28(0x1BD5);
+    func_00104BA0(&sp0, temp_s0, "s", func_00563330(0));
+    func_002D0960(1);
+    func_0010AAA8(0x15);
+    func_0010A8A8(&sp0, 0, 0, (arg2->mField08 - arg2->mField00) - 4e+01f);
+    spA0 = (s32) (temp_f20 - (func_0010B208(&sp0) * temp_f22));
+    spA4 = (s32) (temp_f21 - (func_0010B288(&sp0) * temp_f22));
+    func_0010CE38(&spA0, &spA4, &sp0, temp_s2);
+    func_0010A328(1.0f, 1.0f, 1.0f);
+}
+
+void func_00506ED0();
+s32 func_00565590(s32, s32);
+
+/* Synthesized from m2c (0x00506F90) */
+void func_00506F90(void)
+{
+    s32 var_a0;
+    s32 var_s0;
+
+    var_s0 = 0;
+    var_a0 = 0;
+    do
+    {
+        var_a0 = var_s0;
+        func_0014E8F0(func_00565590(var_a0, 0), var_s0, 0x10000, func_00506ED0, 0, 0);
+        var_s0 += 1;
+        var_a0 = var_s0;
+    } while (var_s0 < 0xA);
+}

@@ -151,3 +151,11 @@ void func_00494EC0(s32 arg0, s32 arg1)
 {
     func_00494E90(func_00494E60(arg0, arg1));
 }
+
+void func_00490060(s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
+
+/* Synthesized from m2c (0x00495ED8) */
+void func_00495ED8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, f32 fparg5)
+{
+    func_00490060(arg0, arg0, arg1, arg2, fparg0, fparg1, fparg0, fparg1, fparg2, fparg3, fparg4, fparg5);
+}

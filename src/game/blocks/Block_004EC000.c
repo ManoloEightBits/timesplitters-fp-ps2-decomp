@@ -485,3 +485,157 @@ s32 func_004EDF18(s32 arg0, s32 arg1)
     }
     return var_v0;
 }
+
+void func_004EDAD0(s32, s32, f32);
+
+/* Synthesized from m2c (0x004EDAA0) */
+void func_004EDAA0(s32 arg0)
+{
+    func_004EDAD0(arg0, 0, 0.0f);
+}
+
+void *func_00294AB8(s32);
+void func_0029AE58(s32, s32, void *);
+
+/* Synthesized from m2c (0x004EFCE0) */
+typedef struct UnkObj4EFCE0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    void *mField08; /* 0x08 */
+} UnkObj4EFCE0;
+typedef struct UnkObj4EFCE0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4EFCE0_arg1;
+typedef struct UnkObj4EFCE0_temp_v0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4EFCE0_temp_v0;
+typedef struct UnkObj4EFCE0_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x1C];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x54];
+    s32 mField80; /* 0x80 */
+} UnkObj4EFCE0_elem;
+
+s32 func_004EFCE0(UnkObj4EFCE0 *arg0, UnkObj4EFCE0_arg1 *arg1)
+{
+    s32 temp_t2;
+    void *temp_v0;
+
+    temp_t2 = ((UnkObj4EFCE0_elem *)(u8 *)(((arg0->mField04 * 0x4E0) + &data_006E1A90)))->mField08;
+    if (temp_t2 >= 0)
+    {
+        func_0029AE58(((UnkObj4EFCE0_elem *)(u8 *)(((temp_t2 * 4) + (u8 *)arg0)))->mField28, 0, arg1);
+    }
+    else
+    {
+        temp_v0 = func_00294AB8(((UnkObj4EFCE0_elem *)(u8 *)(arg0->mField08))->mField80);
+        arg1->mField00 = (f32) ((UnkObj4EFCE0_temp_v0 *)temp_v0)->mField00;
+        arg1->mField04 = (f32) ((UnkObj4EFCE0_temp_v0 *)temp_v0)->mField04;
+        arg1->mField08 = (f32) ((UnkObj4EFCE0_temp_v0 *)temp_v0)->mField08;
+    }
+    return ((UnkObj4EFCE0_elem *)(u8 *)(arg0->mField08))->mField80;
+}
+
+void func_001985C8(void *, void *, s32 *, s32 *, s32 *, void *, s32);
+
+/* Synthesized from m2c (0x004ED6A8) */
+typedef struct UnkObj4ED6A8_arg1
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj4ED6A8_arg1;
+
+s32 func_004ED6A8(s32 arg0, UnkObj4ED6A8_arg1 *arg1, f32 fparg0, f32 fparg1)
+{
+    s32 sp0;
+    s32 sp4;
+    s32 sp8;
+    s32 spC;
+    s32 sp10;
+    s32 temp_t2;
+    s32 temp_t2_2;
+    s32 temp_t3;
+    s32 var_v0;
+
+    func_001985C8(arg1, &sp0, &sp4, &sp8, &spC, &sp10, 0);
+    temp_t2 = arg1->mField20;
+    var_v0 = 0;
+    if ((temp_t2 == 0x40) || (temp_t2 == 0x800) || (temp_t2 == 0x20000))
+    {
+        temp_t3 = (s32) (sp8 - sp0) >> 1;
+        temp_t2_2 = (s32) (spC - sp4) >> 1;
+        sp0 -= temp_t3;
+        sp8 += temp_t3;
+        sp4 -= temp_t2_2;
+        spC += temp_t2_2;
+    }
+    if (((f32) sp0 <= fparg0) && (fparg0 <= (f32) sp8) && ((f32) sp4 <= fparg1) && (fparg1 <= (f32) spC))
+    {
+        var_v0 = 1;
+    }
+    return var_v0;
+}
+
+void func_00191DF8(void *, void *, s32, s32);
+s32 func_0029A930(s32, s32, void *);
+void func_00580458(void *, void *, s32);
+
+/* Synthesized from m2c (0x004EFD88) */
+typedef struct UnkObj4EFD88
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x20];
+    s32 mField28; /* 0x28 */
+} UnkObj4EFD88;
+typedef struct UnkObj4EFD88_temp_s0
+{
+    char pad00[0x80];
+    s32 mField80; /* 0x80 */
+} UnkObj4EFD88_temp_s0;
+typedef struct UnkObj4EFD88_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj4EFD88_elem;
+typedef struct UnkObj4EFD88_sp0
+{
+    char pad00[0x40];
+} UnkObj4EFD88_sp0;
+typedef struct UnkObj4EFD88_sp40
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj4EFD88_sp40;
+
+s32 func_004EFD88(UnkObj4EFD88 *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    UnkObj4EFD88_sp0 sp0;
+    UnkObj4EFD88_sp40 sp40;
+    s8 sp70;
+    s32 var_v0;
+    void *temp_s0;
+
+    if (arg0->mField28 & 0x200000)
+    {
+        temp_s0 = (*(void **)((u8 *)(((arg2 * 4) + arg1)) + 8));
+        func_00191DF8(&sp0, arg0, 1, 0);
+        func_00580458(&sp40, &sp0, ((UnkObj4EFD88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg3 << 6));
+        var_v0 = func_0029A930(((UnkObj4EFD88_temp_s0 *)temp_s0)->mField80, 0, &sp70);
+    }
+    else
+    {
+        var_v0 = -1;
+    }
+    return var_v0;
+}

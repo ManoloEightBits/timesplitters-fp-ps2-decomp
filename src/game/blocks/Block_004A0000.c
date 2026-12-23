@@ -519,3 +519,55 @@ s32 func_004A2010(void)
     }
     return var_t1;
 }
+
+extern char data_006B6F48;
+extern s32 data_006C3E68;
+
+/* Synthesized from m2c (0x004A1788) */
+typedef struct UnkObj4A1788
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj4A1788;
+typedef struct UnkObj4A1788_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj4A1788_elem;
+
+s32 func_004A1788(UnkObj4A1788 *arg0)
+{
+    s32 temp_a7;
+    s32 var_t0;
+    s32 var_v0;
+
+    var_t0 = 0;
+    temp_a7 = arg0->mField08;
+    var_v0 = 0;
+    if (temp_a7 > 0)
+    {
+        s32 *var_a0 = arg0->mField04;
+        do
+        {
+            if (!(!(((UnkObj4A1788_elem *)(u8 *)(((data_006C3E68 * 0x1C) + (*var_a0 * 0xC4) + &data_006B6F48)))->mField0C != -1)))
+            {
+                var_v0 = 1;
+                break;
+            }
+            var_t0 += 1;
+            var_a0 = (s32 *)((u8 *)var_a0 + 4);
+        } while (var_t0 < temp_a7);
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x004A1F58) */
+void *func_004A1F58(void)
+{
+    s32 temp_t3;
+
+    temp_t3 = data_006C3E60->mField2F20;
+    int tmp1 = ((data_006C3E60->mField280 < temp_t3) ? (temp_t3 >> 0x10) : temp_t3);
+    return (u8 *)data_006C3E60 + (tmp1 * 0xE4) + 0x288;
+}

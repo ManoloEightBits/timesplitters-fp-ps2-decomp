@@ -327,3 +327,12 @@ void func_002D1810(u32 arg0, s32 arg1)
     ((UnkObj2D1810_temp_t2 *)temp_t2)->mField0C = 0x30000000;
     data_0076E90C = temp_t2 + 0x10;
 }
+
+void dlFillRectangleFloat(f32, f32, f32, f32, f32);
+
+/* Synthesized from m2c (0x002D1BF0) */
+void func_002D1BF0(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+{
+    dlFillRectangleFloat(fparg0, fparg1, fparg2, fparg3, 1.0f);
+    return;
+}

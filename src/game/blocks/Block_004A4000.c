@@ -787,3 +787,31 @@ void func_004A74C0(UnkObj4A74C0 *arg0)
     func_001582D8(data_00643674, 90.5f - arg0->mField64);
     return;
 }
+
+/* Synthesized from m2c (0x004A4138) */
+s32 func_004A4138(s32 arg0)
+{
+    s32 *var_t0;
+    s32 temp_t3;
+    s32 var_t1;
+    s32 var_v0;
+
+    var_t0 = &data_006C5A28;
+    var_t1 = 0;
+    while (1)
+    {
+        temp_t3 = *((s32 *)((u8 *)(&data_006C5A28) + var_t1 * 4));
+        var_v0 = var_t1 & 0xFF;
+        if (!((temp_t3 & ~0xFF) != (arg0 & ~0xFF)))
+        {
+            break;
+        }
+        var_t1 += 1;
+        if (var_t1 >= 0x40)
+        {
+            var_v0 = 0;
+            break;
+        }
+    }
+    return var_v0;
+}

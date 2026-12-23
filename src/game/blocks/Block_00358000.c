@@ -178,3 +178,78 @@ void func_0035A138(UnkObj35A138 *arg0)
     }
     arg0->mField0C = var_f0;
 }
+
+extern char data_006DC1D0;
+extern void * data_00828710;
+void func_0018C060(void *, s32, s32);
+f32 func_001BC9B0(void *, void *, s32, s32, f32, f32);
+void func_001D07A0(void *, s32);
+void *func_003960C0(s32);
+
+/* Synthesized from m2c (0x0035BF98) */
+typedef struct UnkObj35BF98_temp_s0
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj35BF98_temp_s0;
+typedef struct UnkObj35BF98_temp_s2
+{
+    char pad00[0x1A0];
+    s32 mField1A0; /* 0x1A0 */
+} UnkObj35BF98_temp_s2;
+typedef struct UnkObj35BF98_temp_s3
+{
+    char pad00[0x48];
+    s16 mField48; /* 0x48 */
+    char pad4A[0xBBA];
+    f32 mFieldC04; /* 0xC04 */
+    char padC08[0x4];
+    s32 mFieldC0C; /* 0xC0C */
+} UnkObj35BF98_temp_s3;
+typedef struct UnkObj35BF98_var_s1
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+    char pad18[0x6C];
+    f32 mField84; /* 0x84 */
+} UnkObj35BF98_var_s1;
+typedef struct UnkObj35BF98_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    char pad18[0xC];
+    f32 mField24; /* 0x24 */
+} UnkObj35BF98_elem;
+
+void func_0035BF98(void)
+{
+    void *temp_s0;
+    void *temp_s2;
+    void *temp_s3;
+    void *var_s1;
+
+    temp_s0 = func_003960C0(0x4D434854);
+    temp_s2 = func_003960C0(0x4D494E43);
+    var_s1 = currentplayer;
+    if (var_s1 == (((void *)0)))
+    {
+        var_s1 = players;
+    }
+    temp_s3 = (*(void **)((u8 *)(((UnkObj35BF98_var_s1 *)var_s1)->mField14) + 0x7C));
+    if (temp_s0 != ((void *)0))
+    {
+        ((UnkObj35BF98_temp_s0 *)temp_s0)->mField28 = (s32) (((UnkObj35BF98_temp_s0 *)temp_s0)->mField28 & ~0x61);
+    }
+    if (temp_s2 != ((void *)0))
+    {
+        if (((UnkObj35BF98_temp_s2 *)temp_s2)->mField1A0 != 0)
+        {
+            func_001D07A0(var_s1, 2);
+            ((UnkObj35BF98_temp_s3 *)temp_s3)->mFieldC0C = 0;
+            func_0018C060(temp_s2, 3, 0);
+            ((UnkObj35BF98_temp_s3 *)temp_s3)->mFieldC04 = func_001BC9B0(var_s1 + 0xAC, temp_s3 + 0xC08, 0, 1, ((UnkObj35BF98_var_s1 *)var_s1)->mField84, ((UnkObj35BF98_elem *)(u8 *)(((((UnkObj35BF98_temp_s3 *)temp_s3)->mField48 * 0x30) + &data_006DC1D0)))->mField24);
+            ((UnkObj35BF98_temp_s2 *)temp_s2)->mField1A0 = 0;
+        }
+    }
+    ((UnkObj35BF98_elem *)(u8 *)(data_00828710))->mField14 = 0;
+}

@@ -89,3 +89,72 @@ void func_003ADE88(s32 arg0, s32 arg1)
     func_003ADEC0(arg0, arg1, ((UnkObj3ADE88_elem *)(u8 *)(&data_006AB7D8))->mField00, ((UnkObj3ADE88_elem *)(u8 *)(&data_006AB7D8))->mField04);
     return;
 }
+
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+void func_0018F328(void *);
+void func_0019E470(s32, void *, s32 *, s32, f32);
+void func_001E2720(s32, s32, void *, s32 *, s32, s32, s32, f32);
+u32 func_00277E40();
+
+/* Synthesized from m2c (0x003AE700) */
+typedef struct UnkObj3AE700
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x134];
+    f32 mField1A4; /* 0x1A4 */
+    f32 mField1A8; /* 0x1A8 */
+    f32 mField1AC; /* 0x1AC */
+    f32 mField1B0; /* 0x1B0 */
+    char pad1B4[0x64];
+    f32 mField218; /* 0x218 */
+} UnkObj3AE700;
+typedef struct UnkObj3AE700_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj3AE700_elem;
+typedef struct UnkObj3AE700_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj3AE700_sp0;
+typedef struct UnkObj3AE700_sp10
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj3AE700_sp10;
+
+void func_003AE700(UnkObj3AE700 *arg0)
+{
+    UnkObj3AE700_sp0 sp0;
+    UnkObj3AE700_sp10 sp10;
+    f32 temp_f0;
+    f32 temp_f21;
+
+    temp_f21 = 1.0f;
+    temp_f0 = arg0->mField1A4 - (data_00669388 * (temp_f21 / (f32) data_0066EBA8));
+    arg0->mField1A4 = temp_f0;
+    if (temp_f0 <= 0.0f)
+    {
+        sp10.mField04 = ((UnkObj3AE700_elem *)(u8 *)(""))->mField04;
+        sp10.mField00 = ((UnkObj3AE700_elem *)(u8 *)(""))->mField00;
+        sp10.mField08 = ((UnkObj3AE700_elem *)(u8 *)(""))->mField08;
+        sp0.mField00 = arg0->mField64 + arg0->mField1A8;
+        sp0.mField04 = arg0->mField68 + arg0->mField1AC;
+        sp0.mField08 = arg0->mField6C + arg0->mField1B0;
+        func_0019E470(0, &sp0, &sp10, (func_00277E40() % 6U) + 8, arg0->mField218);
+        func_001E2720(0x12, 0x17, &sp0, &sp10, 0, 0, 1, 0.0f);
+        sp0.mField04 -= temp_f21;
+        func_001E2720(0x16, 0x17, &sp0, &sp10, 0, 0, 1, 0.4f);
+        func_0018F328(arg0);
+    }
+}
