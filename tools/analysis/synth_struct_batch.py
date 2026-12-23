@@ -456,6 +456,9 @@ def legal_c(sdef, body, decls, ctx):
     for name in set(re.findall(rf'&({DATA_NAME})\b', out)):
         if re.search(rf'(?m)^extern \w+ {name}\[|^extern Unk\w+ {name};', shown):
             out = re.sub(rf'(?<!\(u8 \*\))&{name}\b(?!\[|\.)', f'(u8 *)&{name}', out)
+        elif re.search(rf'(?m)^extern (?:const )?(?!char|[su]8|void)\w+ \**{name};', shown):
+            # The block has it as a word: the sum with its address is in bytes all the same.
+            out = re.sub(rf'(?<!\(u8 \*\))(?<![\w)] )&{name}(?= [+-] )|(?<= [+-] )&{name}\b(?!\[|\.)', f'(u8 *)&{name}', out)
     declared = {n for d in decls if d.startswith('#include') for n in header_names(d)}
     decls = [d for d in decls if not declared & set(re.findall(rf'\b({SYM_NAME})\b', d)) or d.startswith('#include')]
     return sdef, out, decls
@@ -930,6 +933,7 @@ def byte_arithmetic(body):
                      out, flags=re.M)
         # `v + N` anywhere else, but not a multiplication's or a field's operand
         out = re.sub(rf'(?<![\w.>*)]){v} ([+-]) (?=\(|\w)', rf'(u8 *){v} \1 ', out)
+        out = re.sub(rf'(?<=[\w)] \+ ){v}\b(?! ?->|\[|\.| [*/%])', f'(u8 *){v}', out)  # `i * 4 + v`
         out = re.sub(rf'\(\(u8 \*\)\(u8 \*\){v}', f'((u8 *){v}', out)
     return out if out != body else None
 
@@ -980,6 +984,55 @@ def passed_through(body, decls, first_reg):
         call = f"{m.group(1)}({', '.join(lead + ([old] if old.strip() else []))})"
         dd = [re.sub(rf'\b{m.group(1)}\([^;]*\);', f'{m.group(1)}();', d) for d in decls]
         yield f'{head.group(1)}({sig})\n{rest[:m.start()]}{call}{rest[end:]}', dd
+
+
+def forwarded_arguments(body, decls, most=60):
+    """Variants for the calls that leave a register out: the function forwards one of its own parameters there, integer or
+    float, which m2c does not show, and a literal 0 may be a 0.0f. Yields (body, declarations)."""
+    head = re.match(r'(.*?\bfunc_[0-9A-F]{8})\(([^()]*)\)\n', body)
+    if not head:
+        return
+    params = [] if head[2].strip() in ('', 'void') else [x.strip() for x in head[2].split(',')]
+    names = [re.search(r'(\w+)$', x)[1] for x in params]
+    ints, floats = [n for n in names if n.startswith('arg')], [n for n in names if n.startswith('fparg')]
+    if len(ints) + len(floats) != len(names):
+        return
+    rest, count = body[head.end():], 0
+    protos = {m[2]: (i, m[1], _arguments(m[3])) for i, d in enumerate(decls)
+              if (m := re.match(r'(?:extern )?([\w ]+?[ *]+)(func_[0-9A-F]{8})\((.*)\);', d))}
+    for m in re.finditer(r'\b(func_[0-9A-F]{8})\(', rest):
+        end = _balanced_end(rest, m.end() - 1)
+        if end < 0 or m[1] not in protos or len(re.findall(rf'\b{m[1]}\(', rest)) != 1:
+            continue
+        i, result, types = protos[m[1]]
+        args = _arguments(rest[m.end():end - 1])
+        if types in ([''], ['void'], []):
+            types = ['f32' if re.fullmatch(r'-?[\d.]+(e[+-]\d+)?f|fparg\d', a) else 's32' for a in args]
+        if len(types) != len(args):
+            continue
+        whole = [(a, y) for a, y in zip(args, types) if y != 'f32']
+        real = [(a, y) for a, y in zip(args, types) if y == 'f32']
+        zeros = [None] + [k for k, (a, _) in enumerate(whole) if a == '0']
+        for zero in zeros:
+            w = [x for k, x in enumerate(whole) if k != zero]
+            r = ([('0.0f', 'f32')] if zero is not None else []) + real
+            for at in [None, *range(len(w) + 1)]:
+                for lead in range(0, 5 if r else 1):
+                    if at is None and not lead and zero is None or count >= most:
+                        continue
+                    if at is not None and at > 7 or lead + len(r) > 8:
+                        continue
+                    more = [f's32 arg{k}' for k in range(len(ints), at + 1)] if at is not None else []
+                    more += [f'f32 fparg{k}' for k in range(len(floats), lead)]
+                    ww = w[:at] + [((ints + [f'arg{k}' for k in range(len(ints), 8)])[at], 's32')] + w[at:] if at is not None else w
+                    rr = [(f'fparg{k}', 'f32') for k in range(lead)] + r
+                    # New parameters go after the ones of their kind: only the order inside each kind sets the register.
+                    sig = ', '.join(params + more) or 'void'
+                    call = f"{m[1]}({', '.join(a for a, _ in ww + rr)})"
+                    dd = [*decls]
+                    dd[i] = f"{result}{m[1]}({', '.join(y for _, y in ww + rr) or 'void'});"
+                    count += 1
+                    yield f'{head[1]}({sig})\n{rest[:m.start()]}{call}{rest[end:]}', dd
 
 
 def _arguments(text):
@@ -1354,6 +1407,15 @@ def guided_variants(body, decls, probe, ctx=''):
     for typ in sorted(wanted):
         for v in table_access(body, typ):
             yield 'table', v, decls
+    def argument(w):
+        """The argument register an instruction writes: $a0-$t3 or $f12-$f19."""
+        op = w >> 26
+        ints = w >> 11 & 31 if op == 0 else w >> 16 & 31 if op in range(8, 16) or op in LOADS else 0
+        flt = w >> 16 & 31 if op == 0x31 else w >> 11 & 31 if w >> 21 == 0x224 else w >> 6 & 31 if op == 0x11 else 0
+        return ints if 4 <= ints <= 11 else flt + 32 if 12 <= flt <= 19 else 0
+    if len(kinds) <= 16 and any(argument(a) != argument(b) for a, b in kinds):
+        for v, dd in forwarded_arguments(body, decls):
+            yield 'forward', v, dd
     for v, dd in lost_arguments(body, decls, ctx):
         yield 'lost', v, dd
     if any(a >> 26 == 2 for a in probe['ours']):  # j

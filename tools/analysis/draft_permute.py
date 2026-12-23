@@ -76,6 +76,7 @@ class Bench:
         self.name = re.search(r'(\w+)\(', self.signature)[1]
         self.addresses = dict(W['addresses'])
         self.stem = verify.BUILD / f'_perm_{os.getpid()}'
+        self.length = len(W['game'].read(self.addr, self.size).rstrip(b'\0')) + 3 >> 2
 
     @staticmethod
     def body_of(text):
@@ -90,7 +91,8 @@ class Bench:
         forms = [t, *itertools.islice(ssb.explicit_returns(t), 3)]
         forms += itertools.islice(loop_forms.loop_forms(t), 40) if 'goto loop_' in t else []
         forms += [f(t) for f in (branch_forms.pointed_values, branch_forms.folded, branch_forms.one_result, ssb.while_loops,
-                                 branch_forms.joined_conditions, ssb.shared_addresses, ssb.flag_updates, ssb.typed_loads)]
+                                 branch_forms.joined_conditions, ssb.shared_addresses, ssb.flag_updates, ssb.typed_loads,
+                                 ssb.byte_arithmetic, ssb.element_steps)]
         forms += itertools.islice(ssb.copied_jumps(t), 12)
         good = [f for f in forms if f and '\n{' in f and f[:f.index('\n{')].strip() == self.signature]
         return list(dict.fromkeys(self.body_of(f) for f in good))
@@ -142,7 +144,12 @@ class Bench:
             mask = verify.RELOC_MASK.get(kind, verify.RELOC_MASK_DEFAULT)
             ours[i] &= ~mask
             theirs[i] &= ~mask
-        return score_words(ours, theirs, diffs), len(diffs)
+        # Only the words of our form were compared: what it lacks or has to spare, without the padding, counts too.
+        size = len(ours)
+        while size and not words[size - 1] and size - 1 not in notes:
+            size -= 1
+        apart = abs(size - self.length)
+        return score_words(ours, theirs, diffs) + 3 * apart, len(diffs) + apart
 
 
 def search(k, per_func, stop_at, seed, near=0, known=None, size=40):
@@ -156,8 +163,11 @@ def search(k, per_func, stop_at, seed, near=0, known=None, size=40):
         pool = sorted((s + (b,) for b, s in zip(seeds, bench.batch(seeds)) if s), key=lambda p: p[0])
         if not pool:
             return dict(addr=bench.addr, error='does not compile')
-        if near and pool[0][1] > near or pool[0][2] == known:
+        if near and pool[0][1] > near:
             return None
+        holds = known and bench.batch([known['body']])[0] == tuple(known['best'])
+        if holds and pool[0][2] == known['old']:
+            return None  # searched before, and its score still holds
         first, best, seen, tries, errors = pool[0], pool[0], set(seeds), 0, 0
         end = min(stop_at, time.time() + per_func)
         while best[0] and time.time() < end:
@@ -185,7 +195,8 @@ def search(k, per_func, stop_at, seed, near=0, known=None, size=40):
             pool.sort(key=lambda p: (p[0], len(p[2])))
             # The best ones, and some others at random so that the search does not stay on one line.
             pool = pool[:12] + rng.sample(pool[12:], min(12, len(pool) - 12)) if len(pool) > 12 else pool
-        return dict(addr=bench.addr, size=bench.size, first=first[:2], best=best[:2], old=first[2], body=best[2], tries=tries, errors=errors)
+        return dict(addr=bench.addr, size=bench.size, first=first[:2], best=best[:2], old=first[2], body=best[2], tries=tries, errors=errors,
+                    stale=not holds)
     except Exception as e:  # one bad draft must not end the run
         return dict(addr=cand[0], error=f'{type(e).__name__}: {str(e)[:100]}')
 
@@ -227,7 +238,7 @@ def cmd_run(args):
     stop_at, done, bad = time.time() + args.seconds, [], []
     print(f'{len(ks)} of {total} drafts, {args.workers} workers, up to {args.per_func} s each', flush=True)
     before = saved()
-    known = {} if args.again else {a: r['old'] for a, r in before.items()}
+    known = {} if args.again else before
     with pool_of(args.workers) as pool:
         for fut in as_completed([pool.submit(search, k, args.per_func, stop_at, args.seed, args.near, known.get(W['cands'][k][0]))
                                  for k in ks]):
@@ -239,7 +250,7 @@ def cmd_run(args):
                 continue
             done.append(r)
             old = before.get(r['addr'])
-            if not old or r['best'][0] <= old['best'][0]:
+            if r.pop('stale') or not old or r['best'][0] <= old['best'][0]:
                 (OUT / f"{r['addr']:08X}.json").write_text(json.dumps(r, indent=1))
             word = 'MATCH' if not r['best'][0] else 'better' if r['best'][0] < r['first'][0] else 'same'
             print(f"{word:6} {r['addr']:08X} {r['first'][1]:3} -> {r['best'][1]:3} of {r['size'] // 4:3} words ({r['tries']} tries, "
