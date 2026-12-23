@@ -362,6 +362,19 @@ def compared(body):
         yield re.sub(pat, r'(\1 == \2) ? \4 : \3', body)
 
 
+def empty_cases(body):
+    """`if ((x != A) && (x == B))` back as a `switch` whose case A does nothing: the first test decides nothing else."""
+    pat = re.compile(r'(?m)^( +)if \(((?:\((\w+) != -?\w+\) && )+)\(\3 == (-?\w+)\)\)\n\1\{\n(.*?)^\1\}\n(?! *else)', re.S)
+
+    def back(m):
+        ind, inner = m[1], m[5]
+        if re.search(r'\bbreak;', inner):
+            return m[0]
+        empty = ''.join(f'{ind}case {k}:\n' for k in re.findall(r'!= (-?\w+)\)', m[2]))
+        return (f'{ind}switch ({m[3]})\n{ind}{{\n{empty}{ind}    break;\n{ind}case {m[4]}:\n{inner}{ind}    break;\n{ind}}}\n')
+    return pat.sub(back, body)
+
+
 def folded(body):
     """`V = X; f = V;` as `f = X;` for the locals whose every assignment is read just once, by the next statement."""
     for var in re.findall(r'(?m)^    (?!return\b)[\w ]+?\**(\w+);$', body):

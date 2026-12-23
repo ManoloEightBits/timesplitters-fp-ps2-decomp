@@ -1,0 +1,489 @@
+#!/usr/bin/env python3
+"""Random rewrites of the body of a C function, and the steps that undo the ones a match does not need.
+
+A module of draft_permute.py, from Whirl Tour's cpp_permute.py. mutate(body, rng) changes the order of statements, temporaries,
+do/while(0), comparisons, operands, loops or integer types; simpler(body, old) gives every body one cleaning step away,
+and noise(body, old) says how far one is from what a person would write. Bodies are the lines between the braces, with
+each brace on its own line. Prints nothing by itself.
+"""
+import difflib
+import re
+
+IDENT = r'[A-Za-z_]\w*'
+TYPE = r'(?:(?:const|unsigned|signed|volatile|struct) )*%s(?: (?:int|long|short|char))?(?: ?\*+)? ?' % IDENT
+DECL = re.compile(r'^(\s*)(%s)(?<![\w])(%s) = (.+);$' % (TYPE, IDENT))
+BARE_DECL = re.compile(r'^\s*(%s)(?<![\w])(%s)(\[[^\]]*\])?;$' % (TYPE, IDENT))
+KEYWORDS = {'return', 'goto', 'delete', 'else', 'case', 'break', 'continue', 'do', 'if', 'for', 'while', 'switch', 'new'}
+INT_TYPES = ['u32', 's32', 'u16', 's16', 'u8', 's8']
+
+
+# ---------------------------------------------------------------- rewrites (each: lines -> lines or None)
+
+def indent_of(line):
+    return re.match(r'\s*', line).group(0)
+
+
+def is_simple(line):
+    s = line.strip()
+    return s.endswith(';') and not re.match(r'(return|goto|break|continue|case|default|for|while|if|else|\}|do)\b|\}', s)
+
+
+def block_end(lines, i):
+    """Index after the statement that starts at line i (a simple statement, or a control line with its body)."""
+    s = lines[i].strip()
+    if s == '{' or s.startswith('}') or s == '' or s.startswith('#') or s.startswith('case') or s.startswith('default'):
+        return None
+    if s.startswith('else') or s.endswith('{') and s != 'do {':
+        return None
+    if s.endswith(';') and not re.match(r'(for|while|if)\b.*\)$', s):
+        return i + 1
+    ind, j = indent_of(lines[i]), i + 1
+    if j >= len(lines):
+        return None
+    if s == 'do {' or lines[j].strip() == '{':
+        while j < len(lines) and not (lines[j].startswith(ind + '}')):
+            j += 1
+        if j >= len(lines):
+            return None
+        j += 1
+    elif re.match(r'(if|for|while|do)\b', s):
+        j = block_end(lines, j)
+        if j is None:
+            return None
+    else:
+        return None
+    while j < len(lines) and re.match(r'\s*else\b', lines[j]) and indent_of(lines[j]) == ind:
+        k = j + 1
+        if k < len(lines) and lines[k].strip() == '{':
+            while k < len(lines) and not lines[k].startswith(ind + '}'):
+                k += 1
+            j = k + 1
+        else:
+            j = block_end(lines, k) if k < len(lines) else None
+            if j is None:
+                return None
+    return j
+
+
+def statements(lines):
+    out = []
+    for i in range(len(lines)):
+        j = block_end(lines, i)
+        if j is not None and (i == 0 or not re.match(r'\s*(if|for|while|else|do)\b[^;{]*$', lines[i - 1])):
+            out.append((i, j))
+    return out
+
+
+def m_swap(lines, rng):
+    st = statements(lines)
+    pairs = [(a, b) for a in st for b in st if a[1] == b[0] and indent_of(lines[a[0]]) == indent_of(lines[b[0]])]
+    if not pairs:
+        return None
+    a, b = rng.choice(pairs)
+    return lines[:a[0]] + lines[b[0]:b[1]] + lines[a[0]:a[1]] + lines[b[1]:]
+
+
+def m_move(lines, rng):
+    st = [s for s in statements(lines) if is_simple(lines[s[0]]) and s[1] == s[0] + 1]
+    if len(st) < 3:
+        return None
+    a = rng.choice(st)
+    same = [s for s in st if s != a and abs(s[0] - a[0]) <= 8 and indent_of(lines[s[0]]) == indent_of(lines[a[0]])]
+    if not same:
+        return None
+    to = rng.choice(same)[0]
+    rest = lines[:a[0]] + lines[a[1]:]
+    return rest[:to] + lines[a[0]:a[1]] + rest[to:]
+
+
+def m_wrap(lines, rng):
+    st = statements(lines)
+    if not st:
+        return None
+    a = rng.choice(st)
+    end, ind = a[1], indent_of(lines[a[0]])
+    for _ in range(rng.choice([0, 0, 1, 1, 2, 3, 5])):
+        nxt = [s for s in st if s[0] == end and indent_of(lines[s[0]]) == ind]
+        if not nxt:
+            break
+        end = nxt[0][1]
+    body = lines[a[0]:end]
+    if any(re.search(r'\b(break|continue)\b', l) for l in body) or DECL.match(body[0]) or BARE_DECL.match(body[0]):
+        return None
+    return lines[:a[0]] + [ind + 'do {'] + ['    ' + l for l in body] + [ind + '} while (0);'] + lines[end:]
+
+
+def m_unwrap(lines, rng):
+    ends = [i for i, l in enumerate(lines) if l.strip() == '} while (0);']
+    if not ends:
+        return None
+    e = rng.choice(ends)
+    ind = indent_of(lines[e])
+    for i in range(e - 1, -1, -1):
+        if lines[i].startswith(ind + 'do') and indent_of(lines[i]) == ind:
+            k = i + 1 if lines[i].strip() == 'do {' else i + 2
+            return lines[:i] + [l[4:] if l.startswith('    ') else l for l in lines[k:e]] + lines[e + 1:]
+    return None
+
+
+EXPR = re.compile(r'\*\([^()]*\*\)\((?:[^()]|\([^()]*\))*\)|\b%s(?:(?:->|\.)%s|\[[^\[\]]*\])+|\((?:[^()]|\([^()]*\))+\)|\b%s\((?:[^()]|\([^()]*\))*\)'
+                  % (IDENT, IDENT, IDENT))
+
+
+def fresh(lines):
+    text = '\n'.join(lines)
+    n = 1
+    while 'tmp%d' % n in text:
+        n += 1
+    return 'tmp%d' % n
+
+
+def m_temp(lines, rng):
+    """Compute a subexpression into a new local before the statement."""
+    st = [s for s in statements(lines) if re.search(r'[=(]', lines[s[0]]) and not re.match(r'\s*(do|for|while)\b', lines[s[0]])]
+    if not st:
+        return None
+    i = rng.choice(st)[0]
+    line = lines[i]
+    eq = re.search(r'[^=!<>+\-*/&|]=[^=]', line)
+    lo = eq.end() - 1 if eq else 0
+    found = [m for m in EXPR.finditer(line, lo) if not re.match(r'(if|return|sizeof)\b', m.group(0))
+             and not re.match(r'\([^()]*\*? ?\)$', m.group(0)) and line[:m.start()].rstrip()[-1:] != '&'
+             and line[m.end():].lstrip()[:2] not in ('++', '--') and not re.match(r'\s*(=[^=]|[-+*/&|]=)', line[m.end():])]
+    if not found:
+        return None
+    m = rng.choice(found)
+    e, ind, name = m.group(0), indent_of(line), fresh(lines)
+    if line.strip().startswith('if') and m.start() == line.index('('):
+        return None
+    new = line[:m.start()] + name + line[m.end():]
+    if rng.random() < 0.4:
+        new = new.replace(e, name)
+    return lines[:i] + ['%s__typeof__(%s) %s = %s;' % (ind, e, name, e), new] + lines[i + 1:]
+
+
+def m_inline(lines, rng):
+    """Replace a local that is set once at its declaration by its value."""
+    decl = [(i, DECL.match(l)) for i, l in enumerate(lines)]
+    decl = [(i, m) for i, m in decl if m and m.group(2).split()[0] not in KEYWORDS]
+    if not decl:
+        return None
+    i, m = rng.choice(decl)
+    name, value = m.group(3), m.group(4)
+    rest = '\n'.join(lines[i + 1:])
+    uses = len(re.findall(r'\b%s\b' % name, rest))
+    if not uses or uses > 4 or re.search(r'(?<!&)&%s\b|\b%s\s*(=[^=]|\+\+|--|[-+*/&|]=)|(\+\+|--)%s\b' % (name, name, name), rest):
+        return None
+    rest = re.sub(r'\b%s\b' % name, lambda _: '(%s)' % value, rest)
+    return lines[:i] + rest.split('\n')
+
+
+def m_alias(lines, rng):
+    """Copy a local into a second one and use the copy from there on (or for one use)."""
+    names = {m.group(3) for m in map(DECL.match, lines) if m and m.group(2).split()[0] not in KEYWORDS}
+    names |= {m.group(2) for m in map(BARE_DECL.match, lines) if m and not m.group(3) and m.group(1).split()[0] not in KEYWORDS}
+    names |= set(re.findall(r'\barg\d+\b', '\n'.join(lines)))
+    if not names:
+        return None
+    name, new = rng.choice(sorted(names)), fresh(lines)
+    st = [s[0] for s in statements(lines) if any(re.search(r'\b%s\b' % name, l) for l in lines[s[0]:])]
+    if not st:
+        return None
+    i = rng.choice(st)
+    if BARE_DECL.match(lines[i]) or re.match(r'\s*%s%s\b' % (TYPE, name), lines[i]):
+        return None
+    rest = lines[i:]
+    if rng.random() < 0.6:
+        rest = [re.sub(r'\b%s\b' % name, new, l) for l in rest]
+    else:
+        k = rng.choice([j for j, l in enumerate(rest) if re.search(r'\b%s\b' % name, l)])
+        rest[k] = re.sub(r'\b%s\b' % name, new, rest[k], count=1)
+    return lines[:i] + ['%s__typeof__(%s) %s = %s;' % (indent_of(lines[i]), name, new, name)] + rest
+
+
+def m_reuse(lines, rng):
+    """Assign a new value to an existing local of the same type in place of a second local."""
+    decl = [(i, DECL.match(l)) for i, l in enumerate(lines)]
+    decl = [(i, m) for i, m in decl if m and m.group(2).split()[0] not in KEYWORDS]
+    pairs = [(a, b) for a in decl for b in decl if a[0] < b[0] and a[1].group(2) == b[1].group(2)]
+    if not pairs:
+        return None
+    (_, a), (j, b) = rng.choice(pairs)
+    rest = [re.sub(r'\b%s\b' % b.group(3), a.group(3), l) for l in lines[j + 1:]]
+    return lines[:j] + ['%s%s = %s;' % (b.group(1), a.group(3), b.group(4))] + rest
+
+
+def m_split_decl(lines, rng):
+    decl = [(i, DECL.match(l)) for i, l in enumerate(lines)]
+    decl = [(i, m) for i, m in decl if m and m.group(2).split()[0] not in KEYWORDS and 'typeof' not in m.group(2)]
+    if not decl:
+        return None
+    i, m = rng.choice(decl)
+    top = i if rng.random() < 0.4 else 0
+    return (lines[:top] + ['%s%s%s;' % (indent_of(lines[top]) if lines[top].strip() else '    ', m.group(2), m.group(3))]
+            + lines[top:i] + ['%s%s = %s;' % (m.group(1), m.group(3), m.group(4))] + lines[i + 1:])
+
+
+def m_type(lines, rng):
+    pat = re.compile(r'^(\s*(?:for \()?)(%s) (?=%s( = |;))' % ('|'.join(INT_TYPES), IDENT))
+    hits = [i for i, l in enumerate(lines) if pat.match(l)]
+    if not hits:
+        return None
+    i = rng.choice(hits)
+    return lines[:i] + [pat.sub(lambda m: m.group(1) + rng.choice(INT_TYPES) + ' ', lines[i])] + lines[i + 1:]
+
+
+ATOM = r'(?:%s(?:(?:->|\.)%s|\[[^\[\]]*\])*|\((?:[^()]|\([^()]*\))*\)|-?\d[\w.]*)' % (IDENT, IDENT)
+
+
+def m_commute(lines, rng):
+    pat = re.compile(r'(?<![\w.>)*&]) ?(%s) (\+|\*|&|\||\^|==|!=) (%s)(?![\w(\[.])' % (ATOM, ATOM))
+    hits = [(i, m) for i, l in enumerate(lines) for m in pat.finditer(l) if m.group(1) not in KEYWORDS]
+    if not hits:
+        return None
+    i, m = rng.choice(hits)
+    l = lines[i]
+    lead = ' ' if m.group(0).startswith(' ') else ''
+    return lines[:i] + [l[:m.start()] + lead + '%s %s %s' % (m.group(3), m.group(2), m.group(1)) + l[m.end():]] + lines[i + 1:]
+
+
+FLIP = {'<': '>', '>': '<', '<=': '>=', '>=': '<='}
+NEG = {'<': '>=', '>': '<=', '<=': '>', '>=': '<', '==': '!=', '!=': '=='}
+
+
+def m_compare(lines, rng):
+    pat = re.compile(r'(%s) (<=|>=|<|>|==|!=) (%s)(?=[);&| ])' % (ATOM, ATOM))
+    hits = [(i, m) for i, l in enumerate(lines) for m in pat.finditer(l)]
+    if not hits:
+        return None
+    i, m = rng.choice(hits)
+    a, op, b = m.groups()
+    how = rng.randrange(4)
+    if how == 0 and op in FLIP:
+        new = '%s %s %s' % (b, FLIP[op], a)
+    elif how == 1:
+        new = '!(%s %s %s)' % (a, NEG[op], b)
+    elif how == 2 and b == '0' and op in ('==', '!='):
+        new = ('!%s' if op == '==' else '%s') % a
+    elif how == 3 and re.match(r'-?\d+$', b) and op in ('<', '<=', '>', '>='):
+        new = '%s %s %d' % (a, {'<': '<=', '<=': '<', '>': '>=', '>=': '>'}[op], int(b) + (1 if op in ('<=', '>') else -1))
+    else:
+        return None
+    l = lines[i]
+    return lines[:i] + [l[:m.start()] + new + l[m.end():]] + lines[i + 1:]
+
+
+def m_if_else(lines, rng):
+    """Swap the branches of an if/else, or turn `if (c) { return; } rest` into `if (!c) { rest }` and back."""
+    hits = [i for i, l in enumerate(lines) if re.match(r'\s*if \(.*\)$', l) and i + 1 < len(lines) and lines[i + 1].strip() == '{']
+    if not hits:
+        return None
+    i = rng.choice(hits)
+    ind = indent_of(lines[i])
+    cond = re.match(r'\s*if \((.*)\)$', lines[i]).group(1)
+    neg = cond[2:-1] if cond.startswith('!(') and cond.endswith(')') and ')' not in cond[2:-1] else '!(%s)' % cond
+    e = i + 2
+    while e < len(lines) and lines[e] != ind + '}':
+        e += 1
+    if e >= len(lines):
+        return None
+    then = lines[i + 2:e]
+    if e + 2 < len(lines) and lines[e + 1] == ind + 'else' and lines[e + 2] == ind + '{':
+        f = e + 3
+        while f < len(lines) and lines[f] != ind + '}':
+            f += 1
+        if f >= len(lines):
+            return None
+        return lines[:i] + ['%sif (%s)' % (ind, neg), ind + '{'] + lines[e + 3:f] + [ind + '}', ind + 'else', ind + '{'] + then + lines[f:]
+    if then and re.match(r'\s*return\b', then[-1]) and e + 1 < len(lines) and ind == '    ':
+        rest = lines[e + 1:]
+        if len(then) == 1:
+            tail = [l[4:] for l in then] if then[0].strip() != 'return;' else []
+            last = [] if tail else []
+            return lines[:i] + ['%sif (%s)' % (ind, neg), ind + '{'] + ['    ' + l for l in rest] + [ind + '}'] + last + tail
+        return lines[:i + 2] + then + [ind + '}', ind + 'else', ind + '{'] + ['    ' + l for l in rest] + [ind + '}']
+    return None
+
+
+def m_loop(lines, rng):
+    """for <-> while, and `for (; i >= 0; ...)` -> guarded do/while."""
+    pat = re.compile(r'^(\s*)for \((.*?); (.*?); (.*?)\)$')
+    hits = [i for i, l in enumerate(lines) if pat.match(l)]
+    if not hits:
+        return None
+    i = rng.choice(hits)
+    ind, init, cond, step = pat.match(lines[i]).groups()
+    end = block_end(lines, i)
+    if end is None or not cond:
+        return None
+    body = lines[i + 2:end - 1] if lines[i + 1].strip() == '{' else lines[i + 1:end]
+    if any(re.search(r'\bcontinue\b', l) for l in body):
+        return None
+    steps = [ind + '    ' + s.strip() + ';' for s in step.split(',') if s.strip()]
+    start = [ind + init + ';'] if init.strip() else []
+    if rng.random() < 0.5:
+        return lines[:i] + start + ['%swhile (%s)' % (ind, cond), ind + '{'] + body + steps + [ind + '}'] + lines[end:]
+    return (lines[:i] + start + ['%sif (%s)' % (ind, cond), ind + '{', ind + '    do {'] + ['    ' + l for l in body + steps]
+            + ['%s    } while (%s);' % (ind, cond), ind + '}'] + lines[end:])
+
+
+def m_compound(lines, rng):
+    hits = []
+    for i, l in enumerate(lines):
+        m = re.match(r'^(\s*)([^=;]+?) ([-+*/&|])= (.+);$', l)
+        if m:
+            hits.append((i, '%s%s = %s %s (%s);' % (m[1], m[2], m[2], m[3], m[4])))
+        m = re.match(r'^(\s*)([^=;]+?) = (.+?) ([-+*/&|]) ([^-+*/&|]+);$', l)
+        if m and m[2] == m[3]:
+            hits.append((i, '%s%s %s= %s;' % (m[1], m[2], m[4], m[5])))
+        m = re.match(r'^(\s*)([\w\->.\[\]]+)(\+\+|--);$', l)
+        if m:
+            hits.append((i, '%s%s %s= 1;' % (m[1], m[2], m[3][0])))
+    if not hits:
+        return None
+    i, new = rng.choice(hits)
+    return lines[:i] + [new] + lines[i + 1:]
+
+
+def m_paren(lines, rng):
+    """Regroup a sum or product: a + b + c -> a + (b + c), or (a + b) first."""
+    pat = re.compile(r'(%s) ([+*]) (%s) \2 (%s)(?![\w(\[.])' % (ATOM, ATOM, ATOM))
+    hits = [(i, m) for i, l in enumerate(lines) for m in pat.finditer(l)]
+    if not hits:
+        return None
+    i, m = rng.choice(hits)
+    a, op, b, c = m.groups()
+    new = rng.choice(['{0} {3} ({1} {3} {2})', '{1} {3} {0} {3} {2}', '{2} {3} ({0} {3} {1})', '{0} {3} {2} {3} {1}']).format(a, b, c, op)
+    l = lines[i]
+    return lines[:i] + [l[:m.start()] + new + l[m.end():]] + lines[i + 1:]
+
+
+def m_chain(lines, rng):
+    """`a = v; b = v;` <-> `b = a = v;`"""
+    pat = re.compile(r'^(\s*)([^=;]+?) = ([^=;]+);$')
+    hits = []
+    for i in range(len(lines) - 1):
+        a, b = pat.match(lines[i]), pat.match(lines[i + 1])
+        if a and b and a[3] == b[3] and not DECL.match(lines[i]) and not DECL.match(lines[i + 1]):
+            hits.append((i, i + 2, ['%s%s = %s = %s;' % (a[1], b[2], a[2], a[3])]))
+    for i, l in enumerate(lines):
+        m = re.match(r'^(\s*)([^=;]+?) = ([^=;]+?) = ([^=;]+);$', l)
+        if m:
+            hits.append((i, i + 1, ['%s%s = %s;' % (m[1], m[3], m[4]), '%s%s = %s;' % (m[1], m[2], m[4])]))
+    if not hits:
+        return None
+    i, j, new = rng.choice(hits)
+    return lines[:i] + new + lines[j:]
+
+
+MUTATORS = [(m_swap, 5), (m_move, 4), (m_wrap, 5), (m_unwrap, 2), (m_temp, 5), (m_inline, 3), (m_alias, 4), (m_reuse, 2),
+            (m_split_decl, 3), (m_type, 2), (m_commute, 4), (m_compare, 3), (m_if_else, 2), (m_loop, 2), (m_compound, 2),
+            (m_paren, 2), (m_chain, 1)]
+
+
+def scoped(lines):
+    """False when a local is used before its declaration, or a scalar declared without a value is read first."""
+    for i, line in enumerate(lines):
+        m = DECL.match(line)
+        bare = None if m else BARE_DECL.match(line)
+        if m and m.group(2).split()[0] in KEYWORDS or bare and bare.group(1).split()[0] in KEYWORDS or not (m or bare):
+            continue
+        name = m.group(3) if m else bare.group(2)
+        word = re.compile(r'\b%s\b' % name)
+        if any(word.search(l) for l in lines[:i]) and not any(re.match(r'\s*%s%s\b\s*[=;\[]' % (TYPE, name), l) for l in lines[:i]):
+            return False
+        if bare and not bare.group(3):
+            rest = '\n'.join(lines[i + 1:])
+            use = word.search(rest)
+            if use and not re.match(r'\s*(=[^=]|\.|\[)', rest[use.end():]) and rest[:use.start()][-1:] != '&':
+                return False
+    return True
+
+
+def mutate(body, rng):
+    lines = body.split('\n')
+    for _ in range(rng.choice([1, 1, 1, 2, 2, 3])):
+        for _ in range(12):
+            new = rng.choices([m for m, _ in MUTATORS], [w for _, w in MUTATORS])[0](lines, rng)
+            if new and new != lines and scoped(new):
+                lines = new
+                break
+    return '\n'.join(lines)
+
+
+# ---------------------------------------------------------------- cleaning
+
+LITERAL = r"-?(?:0x[0-9A-Fa-f]+|\d+(?:\.\d+f?)?)"
+FLIP = {'<': '>', '>': '<', '<=': '>=', '>=': '<=', '==': '==', '!=': '!=', '+': '+', '*': '*', '&': '&'}
+
+
+def noise(body, old):
+    """How far a body is from what a person would write; simplify() only accepts a lower value."""
+    was = [l.strip() for l in old.splitlines()]
+    now = [l.strip() for l in body.splitlines()]
+    changed = sum(i2 - i1 + j2 - j1 for tag, i1, i2, j1, j2 in
+                  difflib.SequenceMatcher(None, was, now, autojunk=False).get_opcodes() if tag != 'equal')
+    yoda = len(re.findall(r'(?<![\w.)\]])%s (?:[<>=!]=|[<>+*&]) (?=[A-Za-z_(*])' % LITERAL, body))
+    return (60 * body.count('__typeof__') + 25 * len(re.findall(r'\btmp\d+ = ', body)) + 20 * len(re.findall(r'\bdo\b', body))
+            + 12 * yoda + 6 * len(re.findall(r'!\((?!\()', body)) + 3 * changed + len(body.split()) / 10 + body.count('(') / 10)
+
+
+def simpler(body, old):
+    """Every body one cleaning step away from `body`."""
+    lines, out = body.splitlines(), []
+    was = old.splitlines()
+    ops = [o for o in difflib.SequenceMatcher(None, was, lines, autojunk=False).get_opcodes() if o[0] != 'equal']
+    for n, (_, i1, i2, j1, j2) in enumerate(ops):
+        out.append(lines[:j1] + was[i1:i2] + lines[j2:])
+        for _, a1, a2, b1, b2 in ops[n + 1:]:  # a moved line is two changes
+            out.append(lines[:j1] + was[i1:i2] + lines[j2:b1] + was[a1:a2] + lines[b2:])
+        if i2 - i1 == j2 - j1 > 1:
+            out += [lines[:j1 + k] + [was[i1 + k]] + lines[j1 + k + 1:] for k in range(i2 - i1)]
+    types = {}
+    for line in lines:
+        m = DECL.match(line) or None
+        b = BARE_DECL.match(line)
+        if m:
+            types[m.group(3)] = m.group(2).strip()
+        elif b and not b.group(3):
+            types[b.group(2)] = b.group(1).strip()
+    for i, line in enumerate(lines):
+        m = re.match(r'^(\s*)(.+?)\b(\w+) = (.+);$', line)
+        if m and (DECL.match(line) or '__typeof__' in m.group(2)):
+            pad, name, value = m.group(1), m.group(3), m.group(4)
+            simple = value if re.fullmatch(r'\w+|\w+\(.*\)', value) else '(%s)' % value
+            for end in (len(lines), i + 1 + next((k for k, l in enumerate(lines[i + 1:]) if re.search(r'\b%s\b' % name, l)), 0) + 1):
+                out.append(lines[:i] + [re.sub(r'\b%s\b' % name, lambda _: simple, l) for l in lines[i + 1:end]] + lines[end:])
+            if '__typeof__' in m.group(2):
+                cast = re.match(r'\(+(%s)\)' % TYPE, value) or re.match(r'\*\((%s)\*\)' % TYPE, value)
+                for typ in {types.get(value), cast and cast.group(1).strip(), 'int', 'f32', 'double', 'char *', 'void *'} - {None}:
+                    out.append(lines[:i] + ['%s%s%s%s = %s;' % (pad, typ, '' if typ.endswith('*') else ' ', name, value)] + lines[i + 1:])
+        m = BARE_DECL.match(line)
+        if m and not m.group(3):  # join a declaration with its first assignment
+            for k in range(i + 1, len(lines)):
+                a = re.match(r'^(\s*)%s = (.+;)$' % m.group(2), lines[k])
+                if a:
+                    typ = m.group(1).strip()
+                    out.append(lines[:i] + lines[i + 1:k] + ['%s%s%s%s = %s' % (a.group(1), typ, '' if typ.endswith('*') else ' ',
+                                                                            m.group(2), a.group(2))] + lines[k + 1:])
+                    break
+        for m in re.finditer(r'(?<![\w.)\]])(%s) ([<>=!]=|[<>+*&]) (\w+(?:(?:->|\.)\w+)*|\((?:[^()]|\([^()]*\))*\))' % LITERAL, line):
+            out.append(lines[:i] + [line[:m.start()] + '%s %s %s' % (m.group(3), FLIP[m.group(2)], m.group(1)) + line[m.end():]]
+                       + lines[i + 1:])
+        for m in re.finditer(r'!\((\w+) (<|>|<=|>=) (\w+)\)', line):
+            inverse = {'<': '>=', '>': '<=', '<=': '>', '>=': '<'}[m.group(2)]
+            out.append(lines[:i] + [line[:m.start()] + '%s %s %s' % (m.group(1), inverse, m.group(3)) + line[m.end():]] + lines[i + 1:])
+        for m in re.finditer(r'\(\((\w+)\)\)|\((\w+)\)(?=[;,) ])', line):
+            if not re.search(r'\w$|[>*]$', line[:m.start()]):
+                inner = '(%s)' % m.group(1) if m.group(1) else m.group(2)
+                out.append(lines[:i] + [line[:m.start()] + inner + line[m.end():]] + lines[i + 1:])
+        m = re.match(r'^(\s*)do \{ (.*) \} while \(0\);$', line)
+        if m:
+            out.append(lines[:i] + [m.group(1) + m.group(2)] + lines[i + 1:])
+        if re.match(r'^\s*do(?: \{)?$', line):
+            pad = indent_of(line)
+            end = next((k for k in range(i + 1, len(lines)) if re.match(r'^%s\} while \(0\);$' % pad, lines[k])), None)
+            if end:
+                inner = lines[i + (1 if line.endswith('{') else 2):end]
+                out.append(lines[:i] + [l[4:] if l.startswith(pad + '    ') else l for l in inner] + lines[end + 1:])
+    return list(dict.fromkeys('\n'.join(x) for x in out))

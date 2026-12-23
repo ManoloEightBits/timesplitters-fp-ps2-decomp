@@ -27,6 +27,7 @@ import m2c_sweep  # noqa: E402
 import draft_to_c as dtc  # noqa: E402
 import branch_forms  # noqa: E402
 import loop_forms  # noqa: E402
+import stack_objects  # noqa: E402
 import struct_fields  # noqa: E402
 import use_types  # noqa: E402
 
@@ -478,6 +479,15 @@ def _header_types():
     return {g: v for g, v in use_types.typed_globals().items() if v[0] in structs}, structs
 
 
+_IMAGE = []
+
+
+def game_image():
+    if not _IMAGE:
+        _IMAGE.append(verify.GameImage(SLUS))
+    return _IMAGE[0]
+
+
 def load_candidates(args, conv=None):
     sym_to_addr = load_addresses()
     addr_to_sym = {a: s for s, a in sym_to_addr.items()}
@@ -518,6 +528,9 @@ def load_candidates(args, conv=None):
             # A callee the block already declares keeps that declaration: another return type would be an error.
             ctx = block_externs(addr)
             sdef, body, decls = legal_c(sdef, body, decls, ctx)
+            words = game_image().read(addr, min(sz, 0x100) & ~3)
+            if words:
+                sdef, body = stack_objects.rewrite(addr, sdef, body, struct.unpack(f'<{len(words) // 4}I', words))
             declared = set(re.findall(r'(?m)^(?!extern )\w[\w *]*\b(func_[0-9A-F]{8})\([^;{}]*\)\s*;', ctx))
             decls = [d for d in decls if not declared & set(re.findall(r'\b(func_[0-9A-F]{8})\(', d))]
         out.append((addr, sz, sdef, body, decls, datasyms))
@@ -1791,7 +1804,7 @@ def search_from(k, body):
             if now is None:
                 return 'result', body, decls
             best, words = now, len(now['diffs']) if now else 999
-    for kind, make in (('split', branch_forms.calls_per_branch), ('sums', lambda b: [branch_forms.byte_sums(b)]), ('compare', branch_forms.compared),
+    for kind, make in (('empty', lambda b: [branch_forms.empty_cases(b)]), ('split', branch_forms.calls_per_branch), ('sums', lambda b: [branch_forms.byte_sums(b)]), ('compare', branch_forms.compared),
                        ('width', lambda b: [typed_loads(b)]), ('u8', lambda b: [byte_pointers(b)]), ('step', lambda b: [element_steps(b)]),
                        ('buffer', lambda b: [buffer_size(b, best)] if best else []),
                        ('shared', lambda b: [shared_addresses(b)]), ('flag', lambda b: [flag_updates(b)]),

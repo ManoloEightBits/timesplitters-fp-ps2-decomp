@@ -270,7 +270,7 @@ def patch():
 def teach_idioms(arch):
     """Add the instructions that idioms() writes, and max.s/min.s/rsqrt.s, to m2c's EE target."""
     from m2c import evaluate
-    from m2c.asm_instruction import AsmAddressMode, AsmLiteral
+    from m2c.asm_instruction import AsmAddressMode, AsmLiteral, Register
     from m2c.instruction import Instruction, StackLocation
     from m2c.translate import BinaryOp, Literal, as_f32
     from m2c.types import Type
@@ -336,6 +336,13 @@ def teach_idioms(arch):
         info = original_info(*args)
         for node in args[-1].nodes:
             for instr in (node.block.instructions if hasattr(node, 'block') else ()):
+                # The address of the object at the bottom of the frame is a copy of the frame pointer: without this its fields
+                # were lost, or became arguments of the next call.
+                regs = [x for x in instr.args if isinstance(x, Register)]
+                if instr.mnemonic in ('move', 'daddu', 'addu', 'or') and len(regs) == len(instr.args) and len(regs) > 1 \
+                        and info.is_stack_reg(regs[1]) and not info.is_stack_reg(regs[0]) \
+                        and all(x == Register('zero') for x in regs[2:]):
+                    info.subroutine_arg_top = 0
                 if instr.mnemonic == COPY:
                     for arg in instr.args[:2]:
                         for slot in slots(arg, 4):

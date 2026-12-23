@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+"""Random search over rewrites of the converted drafts that are close to the game.
+
+  draft_permute.py run [--min-score 0.95] [--sample N] [--only ADDR ...] [--max-size N] [--per-func S] [--seconds S] [-w N] [--seed N]
+  draft_permute.py report                 what the runs so far found
+  draft_permute.py apply [ADDR ...]       clean the matches and add them to their blocks
+
+`run` takes the drafts that synth_struct_batch.py converts (with the score of the sweep), starts from the forms of its loops,
+jumps and returns, and rewrites them at random (mutations.py), keeping what comes closer to the game. About 40 candidates
+go in one compilation. --sample takes N of them at random, to know what a longer run would give. Nothing in src/ changes: the
+best body of each function goes to <work>/draft_permute/<ADDR>.json. `apply` undoes every change that a match does not need,
+and adds the function only if its whole block still matches. **Read each function it adds**: name the `tmpN` left.
+Paths from tsfp_paths.py; the game is read at run time.
+"""
+import argparse
+import difflib
+import itertools
+import json
+import multiprocessing
+import os
+import random
+import re
+import sys
+import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from pathlib import Path
+
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
+import branch_forms  # noqa: E402
+import draft_lab  # noqa: E402
+import loop_forms  # noqa: E402
+import m2c_sweep  # noqa: E402
+import mutations  # noqa: E402
+import synth_struct_batch as ssb  # noqa: E402
+import tsfp_paths  # noqa: E402
+import verify  # noqa: E402
+
+OUT = tsfp_paths.WORK / 'draft_permute'
+W = draft_lab.W
+
+
+def opcode(w):
+    return w >> 26 if w >> 26 else 64 + (w & 63)
+
+
+def score_words(ours, theirs, diffs):
+    """0 for a match; otherwise the cheaper of the word-by-word and the aligned comparison."""
+    if not diffs:
+        return 0
+    straight = 2 * len(diffs)
+    if straight <= 6:
+        return straight
+    cost = 2
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, [opcode(w) for w in ours], [opcode(w) for w in theirs],
+                                                       autojunk=False).get_opcodes():
+        if tag == 'equal':
+            cost += sum(x != y for x, y in zip(ours[i1:i2], theirs[j1:j2]))
+        else:
+            cost += 3 * max(i2 - i1, j2 - j1)
+    return min(straight, cost)
+
+
+class Bench:
+    """Builds and scores bodies of one draft, with the declarations of its block."""
+
+    def __init__(self, cand):
+        self.addr, self.size, self.sdef, text, decls = cand[:5]
+        ctx = ssb.block_externs(self.addr)
+        self.decls = ssb.used_results(text, decls, ctx)
+        names = set(re.findall(rf'\b({ssb.SYM_NAME})\b', ctx)) | ssb.header_names(ctx)
+        kept = [d for d in self.decls if not set(re.findall(rf'\b({ssb.SYM_NAME})\b', d)) & names]
+        self.head = '\n'.join(['#include "common/types.h"', ssb.with_results(ctx, self.decls), self.sdef, *kept, ''])
+        text = ssb.tidy(ssb.joined_addresses(text.rstrip()))
+        at = text.index('\n{')
+        self.signature, self.text = text[:at].strip(), text
+        self.name = re.search(r'(\w+)\(', self.signature)[1]
+        self.addresses = dict(W['addresses'])
+        self.stem = verify.BUILD / f'_perm_{os.getpid()}'
+
+    @staticmethod
+    def body_of(text):
+        return text[text.index('\n{') + 2:text.rindex('}')].strip('\n')
+
+    def whole(self, body):
+        return f'{self.signature}\n{{\n{body}\n}}'
+
+    def seeds(self):
+        """The draft and the converter's own forms of its loops, jumps and returns."""
+        t = self.text
+        forms = [t, *itertools.islice(ssb.explicit_returns(t), 3)]
+        forms += itertools.islice(loop_forms.loop_forms(t), 40) if 'goto loop_' in t else []
+        forms += [f(t) for f in (branch_forms.pointed_values, branch_forms.folded, branch_forms.one_result, ssb.while_loops,
+                                 branch_forms.joined_conditions, ssb.shared_addresses, ssb.flag_updates, ssb.typed_loads)]
+        forms += itertools.islice(ssb.copied_jumps(t), 12)
+        good = [f for f in forms if f and '\n{' in f and f[:f.index('\n{')].strip() == self.signature]
+        return list(dict.fromkeys(self.body_of(f) for f in good))
+
+    def batch(self, bodies):
+        """[score or None] for each body, in one compilation and leaving out the ones with errors."""
+        alive, res = dict(enumerate(bodies)), [None] * len(bodies)
+        src, obj = self.stem.with_suffix('.c'), self.stem.with_suffix('.o')
+        try:
+            for _ in range(8):
+                if not alive:
+                    break
+                text, spans = self.head, {}
+                line = text.count('\n') + 1
+                for k, body in alive.items():
+                    part = re.sub(rf'\b{self.name}\(', f'pv{k}_(', self.signature, count=1) + '\n{\n' + body + '\n}\n'
+                    spans[k] = (line, line + part.count('\n'))
+                    line += part.count('\n')
+                    text += part
+                src.write_text(text)
+                try:
+                    verify.compile_source(src.relative_to(ssb.REPO), obj.relative_to(ssb.REPO), compiler=verify.pick_compiler(addr=self.addr),
+                                          cflags=verify.cflags_for_addr(self.addr), cwd=ssb.REPO)
+                except verify.VerifyError as e:
+                    bad = {int(m) for m in re.findall(r':(\d+): (?!warning)', str(e))}
+                    drop = [k for k, (a, b) in spans.items() if any(a <= x < b for x in bad)]
+                    if not drop and len(alive) == 1:
+                        break
+                    for k in drop or list(alive)[len(alive) // 2:]:
+                        del alive[k]
+                    continue
+                for fn, _, words, notes in verify.object_functions(obj):
+                    m = re.match(r'pv(\d+)_$', fn)
+                    if m:
+                        res[int(m[1])] = self.score(words, notes)
+                break
+        finally:
+            for p in (src, obj, self.stem.with_suffix('.s')):
+                p.unlink(missing_ok=True)
+        return res
+
+    def score(self, words, notes):
+        ours = list(words)
+        for i, (kind, sym, _) in notes.items():
+            if sym and sym not in self.addresses and (m := re.match(r'(?:func|data)_([0-9A-F]{8})$', sym)):
+                self.addresses[sym] = int(m[1], 16)
+        diffs, _, theirs = verify.compare_function(W['game'], self.addr, words, notes, self.addresses)
+        for i, (kind, sym, _) in notes.items():  # the aligned comparison does not look at relocated bits
+            mask = verify.RELOC_MASK.get(kind, verify.RELOC_MASK_DEFAULT)
+            ours[i] &= ~mask
+            theirs[i] &= ~mask
+        return score_words(ours, theirs, diffs), len(diffs)
+
+
+def search(k, per_func, stop_at, seed, size=40):
+    cand = W['cands'][k]
+    if time.time() > stop_at:
+        return None
+    try:
+        bench = Bench(cand)
+        rng = random.Random(f'{seed}/{bench.addr}')
+        seeds = bench.seeds()
+        pool = sorted((s + (b,) for b, s in zip(seeds, bench.batch(seeds)) if s), key=lambda p: p[0])
+        if not pool:
+            return dict(addr=bench.addr, error='does not compile')
+        first, best, seen, tries, errors = pool[0], pool[0], set(seeds), 0, 0
+        end = min(stop_at, time.time() + per_func)
+        while best[0] and time.time() < end:
+            cands, spins = [], 0
+            while len(cands) < size and spins < 20 * size:
+                spins += 1
+                try:
+                    new = mutations.mutate(rng.choice(pool)[2], rng)
+                except (IndexError, ValueError):
+                    continue
+                if new not in seen and len(new) < 3 * len(first[2]) + 400:
+                    seen.add(new)
+                    cands.append(new)
+            if not cands:
+                break
+            for new, s in zip(cands, bench.batch(cands)):
+                tries += 1
+                if s is None:
+                    errors += 1
+                    continue
+                if s[0] < best[0] or s[0] == best[0] and len(new) < len(best[2]):
+                    best = s + (new,)
+                if s[0] <= pool[0][0] + 1 or rng.random() < 0.02 and s[0] <= pool[0][0] + 6:
+                    pool.append(s + (new,))
+            pool.sort(key=lambda p: (p[0], len(p[2])))
+            # The best ones, and some others at random so that the search does not stay on one line.
+            pool = pool[:12] + rng.sample(pool[12:], min(12, len(pool) - 12)) if len(pool) > 12 else pool
+        return dict(addr=bench.addr, size=bench.size, first=first[:2], best=best[:2], old=first[2], body=best[2], tries=tries, errors=errors)
+    except Exception as e:  # one bad draft must not end the run
+        return dict(addr=cand[0], error=f'{type(e).__name__}: {str(e)[:100]}')
+
+
+def clean(k, body, old):
+    """The simplest body found that still matches. Greedy, the least noisy candidate first."""
+    bench, seen = Bench(W['cands'][k]), set()
+    while True:
+        level = mutations.noise(body, old)
+        cands = sorted((c for c in mutations.simpler(body, old) if c not in seen and mutations.noise(c, old) < level),
+                       key=lambda c: mutations.noise(c, old))
+        for i in range(0, len(cands), 40):
+            part = cands[i:i + 40]
+            seen.update(part)
+            good = next((c for c, s in zip(part, bench.batch(part)) if s and s[0] == 0), None)
+            if good is not None:
+                body = good
+                break
+        else:
+            return k, bench.whole(body), bench.decls
+
+
+def saved():
+    return {int(p.stem, 16): json.loads(p.read_text()) for p in sorted(OUT.glob('*.json'))}
+
+
+def pool_of(n):
+    return ProcessPoolExecutor(n, multiprocessing.get_context('fork'))
+
+
+def cmd_run(args):
+    rows = m2c_sweep.load_results()
+    ks = [k for k, c in enumerate(W['cands']) if (c[0] in args.only if args.only else float(rows[c[0]]['score'] or 0) >= args.min_score)]
+    total = len(ks)
+    if args.sample and args.sample < total:
+        ks = sorted(random.Random(args.seed).sample(ks, args.sample))
+    OUT.mkdir(parents=True, exist_ok=True)
+    stop_at, done, bad = time.time() + args.seconds, [], []
+    print(f'{len(ks)} of {total} drafts, {args.workers} workers, up to {args.per_func} s each', flush=True)
+    before = saved()
+    with pool_of(args.workers) as pool:
+        for fut in as_completed([pool.submit(search, k, args.per_func, stop_at, args.seed) for k in ks]):
+            r = fut.result()
+            if not r:
+                continue
+            if 'error' in r:
+                bad.append(r)
+                continue
+            done.append(r)
+            old = before.get(r['addr'])
+            if not old or r['best'][0] <= old['best'][0]:
+                (OUT / f"{r['addr']:08X}.json").write_text(json.dumps(r, indent=1))
+            word = 'MATCH' if not r['best'][0] else 'better' if r['best'][0] < r['first'][0] else 'same'
+            print(f"{word:6} {r['addr']:08X} {r['first'][1]:3} -> {r['best'][1]:3} of {r['size'] // 4:3} words ({r['tries']} tries, "
+                  f"{r['errors']} did not build)", flush=True)
+    ok = [r for r in done if not r['best'][0]]
+    print(f"{len(done)} searched, {sum(r['tries'] for r in done)} tries, {len(ok)} match ({sum(r['size'] for r in ok)} bytes), "
+          f"{sum(0 < r['best'][0] < r['first'][0] for r in done)} better, {len(bad)} not searched")
+    for e, g in itertools.groupby(sorted(bad, key=lambda r: r['error']), key=lambda r: r['error']):
+        print('  ', e, ' '.join(f"{r['addr']:08X}" for r in list(g)[:8]))
+
+
+def cmd_report(args):
+    rows = sorted(saved().values(), key=lambda r: (r['best'][0], r['best'][1]))
+    left = {c[0] for c in W['cands']}
+    for r in rows:
+        if r['best'][0] < r['first'][0] or not r['best'][0]:
+            print(f"{'MATCH' if not r['best'][0] else 'better':6} {r['addr']:08X} {r['first'][1]:3} -> {r['best'][1]:3} of {r['size'] // 4:3}"
+                  + ('' if r['addr'] in left else ' (already in src)'))
+
+
+def cmd_apply(args):
+    index = {c[0]: k for k, c in enumerate(W['cands'])}
+    rows = [r for a, r in saved().items() if not r['best'][0] and a in index and (not args.addr or a in args.addr)]
+    with pool_of(args.workers) as pool:
+        found = sorted(f.result() for f in as_completed([pool.submit(clean, index[r['addr']], r['body'], r['old']) for r in rows]))
+    added = 0
+    for k, body, decls in found:
+        addr, size, sdef, _body, _decls, datasyms = W['cands'][k]
+        ok, sym, _ = draft_lab.probe(W['cands'][k], body, decls)
+        if not ok:
+            print(f'{addr:08X} does not match by itself')
+            continue
+        block = verify.block_start(addr)
+        text = ssb.append_functions(ssb.with_results(ssb.block_text(block), decls), [(addr, sym, f'{sdef}\n\n{body}', decls)])
+        text = ssb.fit_in_block(text, addr, sym, W['game'], W['addresses'])
+        if not text:
+            print(f'{addr:08X} matches, but not with the rest of its block')
+            continue
+        new = {sym: addr, **datasyms}
+        for m in re.finditer(r'\b((?:func|data)_([0-9A-F]{8}))\b', '\n'.join(decls + [body])):
+            if m[1] not in W['addresses']:
+                new[m[1]] = int(m[2], 16)
+        verify.add_symbols(new)
+        W['addresses'].update(new)
+        (ssb.BLOCKS / f'Block_{block:08X}.c').write_text(ssb.real_names(text).rstrip('\n') + '\n')
+        added += 1
+        print(f"{addr:08X} added ({size} bytes)" + (', read it: ' + ', '.join(w for w in ('__typeof__', 'tmp', 'while (0)') if w in body)
+                                                    if re.search(r'__typeof__|\btmp\d|while \(0\)', body) else ''))
+    print(f'{added} of {len(rows)} added')
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    hexa = lambda x: int(x, 16)  # noqa: E731
+    p = sub.add_parser('run')
+    p.add_argument('--min-score', type=float, default=0.95)
+    p.add_argument('--sample', type=int, default=0)
+    p.add_argument('--only', nargs='+', type=hexa)
+    p.add_argument('--max-size', type=int, default=2000)
+    p.add_argument('--per-func', type=float, default=40)
+    p.add_argument('--seconds', type=float, default=600)
+    p.add_argument('--seed', type=int, default=1)
+    q = sub.add_parser('report')
+    a = sub.add_parser('apply')
+    a.add_argument('addr', nargs='*', type=hexa)
+    for x in (p, q, a):
+        x.add_argument('-w', '--workers', type=int, default=max(1, min(12, (os.cpu_count() or 4) - 4)))
+    args = ap.parse_args()
+    verify.enter_sandbox()
+    W.update(game=verify.GameImage(ssb.SLUS), addresses=ssb.load_addresses(), cands=draft_lab.load(0, getattr(args, 'max_size', 1 << 20)))
+    {'run': cmd_run, 'report': cmd_report, 'apply': cmd_apply}[args.cmd](args)
+
+
+if __name__ == '__main__':
+    main()
