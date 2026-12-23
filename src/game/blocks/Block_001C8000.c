@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/prop.h"
 #include "game/player.h"
 
 // Functions of 0x001C8000..0x001CBFFF whose class and translation unit are not known yet.
@@ -252,4 +253,110 @@ s32 func_001CB148(UnkObj1CB148 *arg0, UnkObj1CB148_arg1 *arg1)
         return 1;
     }
     return 0;
+}
+
+extern s32 lvlevelnum;
+s32 func_00142F40();
+void func_001D4770(u8, u8);
+
+/* Synthesized from m2c (0x001C8730) */
+typedef struct UnkObj1C8730_elem
+{
+    char pad00[0x24];
+    u8 mField24; /* 0x24 */
+    char pad25[0x2B];
+    s32 mField50; /* 0x50 */
+} UnkObj1C8730_elem;
+
+void func_001C8730(void)
+{
+    s32 var_s1;
+    u8 var_a0;
+
+    if (!(((UnkObj1C8730_elem *)(u8 *)(&data_00628E50))->mField50 & 0x20000000) && (lvlevelnum != 0x65) && (lvlevelnum != 0x66) && (lvlevelnum != 0x67) && (lvlevelnum != 0x68) && (lvlevelnum != 0x69) && (lvlevelnum != 0x6A) && (lvlevelnum != 0x6B))
+    {
+        for (var_s1 = 0; var_s1 < lvnumplayers; var_s1++)
+        {
+            if (!(!(((UnkObj1C8730_elem *)(u8 *)(&data_00628E50))->mField50 & 0x800000)))
+            {
+                ((UnkObj1C8730_elem *)(u8 *)((var_s1 + func_00142F40())))->mField24 = (u8) *((u8 *)&data_00628E50 + 0x14 + var_s1);
+                var_a0 = ((UnkObj1C8730_elem *)(u8 *)((var_s1 + func_00142F40())))->mField24;
+            }
+            else
+            {
+                var_a0 = *((u8 *)&data_00628E50 + 0x14 + var_s1);
+            }
+            if (!(((UnkObj1C8730_elem *)(u8 *)(&data_00628E50))->mField50 & 0x100000))
+            {
+                func_001D4770(var_a0, var_a0);
+            }
+        }
+    }
+    return;
+}
+
+extern u8 data_00628E9D;
+extern s32 data_00628EA0;
+
+/* Synthesized from m2c (0x001C9A28) */
+typedef struct UnkObj1C9A28
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x8];
+    void *mField14; /* 0x14 */
+} UnkObj1C9A28;
+typedef struct UnkObj1C9A28_temp_s1
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x84];
+    u32 mField90; /* 0x90 */
+} UnkObj1C9A28_temp_s1;
+typedef struct UnkObj1C9A28_temp_s2
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj1C9A28_temp_s2;
+typedef struct UnkObj1C9A28_temp_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj1C9A28_temp_t3;
+typedef struct UnkObj1C9A28_var_t1
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x58];
+    void *mField7C; /* 0x7C */
+} UnkObj1C9A28_var_t1;
+
+void func_001C9A28(UnkObj1C9A28 *arg0)
+{
+    void *temp_s1;
+    void *temp_s2;
+    void *var_t1;
+
+    if (arg0->mField08 != 0)
+    {
+        temp_s1 = (*(void **)((u8 *)(arg0->mField14) + 0x7C));
+        func_00249340(arg0->mField04, -1);
+        if (data_00628E9D == 0xA)
+        {
+            func_00248CC0(arg0->mField04, 4, func_00104B28(0xE3D), 0);
+        }
+        else
+        {
+            var_t1 = propFromHandle64A4D4((u32 *)&((UnkObj1C9A28_temp_s1 *)temp_s1)->mField90);
+            if ((var_t1 != ((void *)0)) && (((UnkObj1C9A28_var_t1 *)var_t1)->mField20 == 8))
+            {
+                temp_s2 = ((UnkObj1C9A28_var_t1 *)var_t1)->mField7C;
+                if ((((UnkObj1C9A28_temp_s2 *)temp_s2)->mField08 != ((UnkObj1C9A28_temp_s1 *)temp_s1)->mField08) && !(data_00628EA0 & 0x800000))
+                {
+                    func_002491E0(arg0->mField04, func_00104B28(0x189C), ((UnkObj1C9A28_temp_s2 *)temp_s2)->mField08, 0, 0);
+                }
+            }
+        }
+    }
 }

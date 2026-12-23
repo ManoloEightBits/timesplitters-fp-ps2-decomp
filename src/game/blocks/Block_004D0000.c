@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/prop.h"
 #include "game/player.h"
 
 // Functions of 0x004D0000..0x004D3FFF whose class and translation unit are not known yet.
@@ -1268,4 +1269,57 @@ void func_004D01F0(UnkObj4D01F0 *arg0, UnkObj4D01F0_arg1 *arg1)
             func_001AD268(arg1, arg0->mField60);
         }
     }
+}
+
+void func_001AF010(void *);
+void func_001B18D0(void *);
+
+/* Synthesized from m2c (0x004D00A0) */
+typedef struct UnkObj4D00A0
+{
+    char pad00[0x14];
+    u32 mField14; /* 0x14 */
+} UnkObj4D00A0;
+typedef struct UnkObj4D00A0_temp_t1
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj4D00A0_temp_t1;
+typedef struct UnkObj4D00A0_var_s0
+{
+    char pad00[0x1CC];
+    f32 mField1CC; /* 0x1CC */
+} UnkObj4D00A0_var_s0;
+typedef struct UnkObj4D00A0_sp0
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x1C];
+    f32 mField20; /* 0x20 */
+    char pad24[0x4];
+    void *mField28; /* 0x28 */
+    char pad2C[0x34];
+} UnkObj4D00A0_sp0;
+
+s32 func_004D00A0(UnkObj4D00A0 *arg0)
+{
+    UnkObj4D00A0_sp0 sp0;
+    u32 temp_a7;
+    u32 temp_t0;
+    void *temp_t1;
+    void *var_s0;
+
+    var_s0 = propFromHandle64A4D4((u32 *)&arg0->mField14);
+    if (var_s0 != ((void *)0))
+    {
+        if (((UnkObj4D00A0_var_s0 *)var_s0)->mField1CC > 0.0f)
+        {
+            func_004CFA58();
+            func_001AF010(&sp0);
+            sp0.mField28 = var_s0 + 0x64;
+            sp0.mField00 = var_s0;
+            sp0.mField20 = ((UnkObj4D00A0_var_s0 *)var_s0)->mField1CC + 0.1f;
+            func_001B18D0(&sp0);
+        }
+    }
+    return 0;
 }

@@ -132,3 +132,184 @@ void func_00129840(UnkObj129840 *arg0, f32 fparg0, f32 fparg1)
     *(f32 *)&((UnkObj129840_temp_s1 *)temp_s1)->mFieldB44 = 0.0f;
     return;
 }
+
+extern f32 data_0070E388;
+extern s32 data_006875D0;
+extern s32 data_006875D4;
+extern s32 lvlevelnum;
+extern s32 data_006B4D8C;
+void matrixScaleSet(void *, f32, f32, f32);
+void func_00302910(void *);
+s32 func_00306130();
+s32 func_003061C0();
+void func_00580458(s32, s32, void *);
+
+/* Synthesized from m2c (0x00129F90) */
+typedef struct UnkObj129F90
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    char pad14[0x70];
+    void *mField84; /* 0x84 */
+    void *mField88; /* 0x88 */
+} UnkObj129F90;
+typedef struct UnkObj129F90_arg1
+{
+    char pad00[0xBF0];
+    s32 mFieldBF0; /* 0xBF0 */
+} UnkObj129F90_arg1;
+typedef struct UnkObj129F90_arg2
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x28];
+    s32 mField34; /* 0x34 */
+} UnkObj129F90_arg2;
+typedef struct UnkObj129F90_elem
+{
+    char pad00[0x4];
+    u32 mField04; /* 0x04 */
+    char pad08[0x10];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x10];
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    char pad3C[0x8];
+    s32 mField44; /* 0x44 */
+    s32 mField48; /* 0x48 */
+    char pad4C[0x8];
+    s32 mField54; /* 0x54 */
+} UnkObj129F90_elem;
+typedef struct UnkObj129F90_sp0
+{
+    char pad00[0x40];
+} UnkObj129F90_sp0;
+
+void func_00129F90(UnkObj129F90 *arg0, UnkObj129F90_arg1 *arg1, UnkObj129F90_arg2 *arg2)
+{
+    UnkObj129F90_sp0 sp0;
+    f32 temp_f12;
+    s32 temp_a0;
+    s32 temp_a0_10;
+    s32 temp_a0_2;
+    s32 temp_a0_3;
+    s32 temp_a0_4;
+    s32 temp_a0_5;
+    s32 temp_a0_6;
+    s32 temp_a0_7;
+    s32 temp_a0_8;
+    s32 temp_a0_9;
+    s32 var_s0;
+    s32 var_t1;
+    s32 var_t1_2;
+    s32 var_t1_3;
+    u32 temp_t2;
+    u32 temp_t2_2;
+    u32 temp_t2_3;
+
+    if ((func_003061C0() != 0) && ((arg1 != ((void *)0)) || ((arg2 != ((void *)0)) && (arg2->mField08 != 0))))
+    {
+        if ((data_006875D0 & (data_006875D4 & func_00306130()) & 0x400) && (((lvlevelnum != 0x65)) || ((data_006B4D8C == 5))))
+        {
+            temp_f12 = 1.0f;
+            matrixScaleSet(&sp0, temp_f12, 0.05f, temp_f12);
+            temp_a0 = arg0->mField10;
+            func_00580458(temp_a0, temp_a0, &sp0);
+        }
+        if ((data_006875D0 & (data_006875D4 & func_00306130()) & 1) && ((lvlevelnum != 0x65) || (data_006B4D8C == 5)))
+        {
+            temp_t2 = ((UnkObj129F90_elem *)(u8 *)(arg0->mField84))->mField04;
+            var_t1 = 0;
+            if ((temp_t2 < 2U) || (temp_t2 == 0x15) || (temp_t2 == 0x7C))
+            {
+                var_t1 = 1;
+            }
+            if (var_t1 != 0)
+            {
+                matrixScaleSet(&sp0, 2.0f, 2.0f, 2.0f);
+                temp_a0_2 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField18 << 6);
+                func_00580458(temp_a0_2, temp_a0_2, &sp0);
+            }
+        }
+        if ((data_006875D0 & (data_006875D4 & func_00306130()) & 2) && ((lvlevelnum != 0x65) || (data_006B4D8C == 5)))
+        {
+            temp_t2_2 = ((UnkObj129F90_elem *)(u8 *)(arg0->mField84))->mField04;
+            var_t1_2 = 0;
+            if ((temp_t2_2 < 2U) || (temp_t2_2 == 0x15) || (temp_t2_2 == 0x7C))
+            {
+                var_t1_2 = 1;
+            }
+            if (var_t1_2 != 0)
+            {
+                matrixScaleSet(&sp0, 0.5f, 0.5f, 0.5f);
+                temp_a0_3 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField18 << 6);
+                func_00580458(temp_a0_3, temp_a0_3, &sp0);
+            }
+        }
+        if ((data_006875D0 & (data_006875D4 & func_00306130()) & 8) && ((lvlevelnum != 0x65) || (data_006B4D8C == 5)))
+        {
+            temp_t2_3 = ((UnkObj129F90_elem *)(u8 *)(arg0->mField84))->mField04;
+            var_t1_3 = 0;
+            if ((temp_t2_3 < 2U) || (temp_t2_3 == 0x15) || (temp_t2_3 == 0x7C))
+            {
+                var_t1_3 = 1;
+            }
+            if (var_t1_3 != 0)
+            {
+                matrixScaleSet(&sp0, 2.0f, 2.0f, 2.0f);
+                temp_a0_4 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField2C << 6);
+                func_00580458(temp_a0_4, temp_a0_4, &sp0);
+                temp_a0_5 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField30 << 6);
+                func_00580458(temp_a0_5, temp_a0_5, &sp0);
+            }
+        }
+    }
+    if (((arg1 != ((void *)0)) && (arg1->mFieldBF0 & 0xFC0)) || ((arg2 != ((void *)0)) && (arg2->mField34 & 0xFC0)))
+    {
+        if (arg2 != ((void *)0))
+        {
+            var_s0 = arg2->mField34;
+        }
+        else
+        {
+            var_s0 = arg1->mFieldBF0;
+        }
+        if (var_s0 & 0x40)
+        {
+            matrixScaleSet(&sp0, 0.01f, 0.01f, 0.01f);
+            temp_a0_6 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField54 << 6);
+            func_00580458(temp_a0_6, temp_a0_6, &sp0);
+        }
+        if (var_s0 & 0x80)
+        {
+            matrixScaleSet(&sp0, 0.01f, 0.01f, 0.01f);
+            temp_a0_7 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField34 << 6);
+            func_00580458(temp_a0_7, temp_a0_7, &sp0);
+        }
+        if (var_s0 & 0x100)
+        {
+            matrixScaleSet(&sp0, 0.01f, 0.01f, 0.01f);
+            temp_a0_8 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField38 << 6);
+            func_00580458(temp_a0_8, temp_a0_8, &sp0);
+        }
+        if (var_s0 & 0x200)
+        {
+            matrixScaleSet(&sp0, 0.01f, 0.01f, 0.01f);
+            temp_a0_9 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField44 << 6);
+            func_00580458(temp_a0_9, temp_a0_9, &sp0);
+        }
+        if (var_s0 & 0x400)
+        {
+            matrixScaleSet(&sp0, 0.01f, 0.01f, 0.01f);
+            temp_a0_10 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField48 << 6);
+            func_00580458(temp_a0_10, temp_a0_10, &sp0);
+        }
+    }
+    if (arg1 != ((void *)0))
+    {
+        func_00302910(arg1);
+    }
+    return;
+}

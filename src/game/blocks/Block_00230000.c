@@ -422,3 +422,72 @@ void func_00232510(void *arg0)
     } while (var_s2 >= 0);
     return;
 }
+
+extern f32 cloudSpeedU;
+extern f32 cloudSpeedV;
+extern f32 cloudScrollU;
+extern f32 cloudScrollV;
+extern f32 cloudsRot;
+extern char data_00805238;
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+void skyMeshTick(void *, f32, f32, f32, f32, f32, f32, f32, f32);
+
+/* Synthesized from m2c (0x00230840) */
+void skyCloudsMeshesTick(void)
+{
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f0_3;
+    f32 temp_f3;
+    s32 var_s1;
+    s32 var_s2;
+    s32 var_s3;
+    void *temp_a0;
+    void *var_s0;
+
+    temp_f3 = data_00669388 * (1.0f / (f32) data_0066EBA8);
+    temp_f0 = cloudScrollU + (cloudSpeedU * temp_f3);
+    cloudScrollU = temp_f0;
+    if (1.0f <= temp_f0)
+    {
+        cloudScrollU = temp_f0 - 1.0f;
+    }
+    if (cloudScrollU < 0.0f)
+    {
+        cloudScrollU += 1.0f;
+    }
+    temp_f0_2 = cloudScrollV + (cloudSpeedV * temp_f3);
+    cloudScrollV = temp_f0_2;
+    if (1.0f <= temp_f0_2)
+    {
+        cloudScrollV = temp_f0_2 - 1.0f;
+    }
+    if (cloudScrollV < 0.0f)
+    {
+        cloudScrollV += 1.0f;
+    }
+    temp_f0_3 = cloudsRot + temp_f3;
+    cloudsRot = temp_f0_3;
+    if (3.6e+02f <= temp_f0_3)
+    {
+        cloudsRot = temp_f0_3 - 3.6e+02f;
+    }
+    var_s3 = 0;
+    var_s2 = 0;
+    do
+    {
+        var_s0 = var_s2 + &data_00805238;
+        var_s1 = 2;
+        do
+        {
+            temp_a0 = var_s0;
+            var_s1 -= 1;
+            var_s0 += 0x110;
+            skyMeshTick(temp_a0, cloudScrollU, cloudScrollV, 0.5f, 0.4f, 0.035f, 0.04f, 0.12f, 0.07f);
+        } while (var_s1 >= 0);
+        var_s3 += 1;
+        var_s2 += 0x330;
+    } while (var_s3 < 3);
+    return;
+}

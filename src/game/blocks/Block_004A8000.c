@@ -1089,3 +1089,51 @@ void func_004AB750(UnkObj4AB750 *arg0)
     arg0->mField214 = (s32) (arg0->mField214 | 4);
     return;
 }
+
+void func_00153938(s32, void *, void *, void *);
+s32 guiGetIconWidth(s32);
+s32 guiGetIconHeight(s32);
+
+/* Synthesized from m2c (0x004A8888) */
+typedef struct UnkObj4A8888_arg1
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj4A8888_arg1;
+typedef struct UnkObj4A8888_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj4A8888_arg2;
+typedef struct UnkObj4A8888_elem
+{
+    char pad00[0x2E4];
+    s32 mField2E4; /* 0x2E4 */
+} UnkObj4A8888_elem;
+
+void func_004A8888(s32 arg0, UnkObj4A8888_arg1 *arg1, UnkObj4A8888_arg2 *arg2)
+{
+    s32 sp0;
+    s32 sp4;
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f21_2;
+    f32 temp_f22;
+    f32 temp_f23_2;
+    s32 temp_f23;
+    s32 temp_s0;
+
+    temp_f23 = guiGetIconWidth(0x33);
+    temp_f23_2 = (f32) temp_f23;
+    temp_f22 = (f32) guiGetIconHeight(0x33);
+    temp_f20 = arg2->mField00;
+    temp_s0 = arg1->mField14;
+    temp_f20_2 = temp_f20 + (((arg2->mField08 - temp_f20) - temp_f23_2) * 0.5f);
+    temp_f21_2 = arg2->mField04 + (((arg2->mField0C - arg2->mField04) - temp_f22) * 0.5f);
+    func_00153938(arg0, arg1, &sp0, &sp4);
+    f32 temp_f23_3 = temp_f20_2 + temp_f23_2;
+    func_001621D0(((UnkObj4A8888_elem *)(u8 *)(((temp_s0 * 0xE4) + (s32)data_006C3E60)))->mField2E4 + 0x33, sp0, temp_f20_2, temp_f21_2, temp_f23_3, temp_f21_2 + temp_f22);
+    return;
+}

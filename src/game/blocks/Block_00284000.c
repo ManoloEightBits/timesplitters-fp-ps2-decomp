@@ -297,3 +297,43 @@ s32 func_00287A30(UnkObj287A30 *arg0)
     }
     return var_v0;
 }
+
+s32 func_003DE068(void *, s32, s32, s32);
+void func_003DE1C8();
+s32 func_003DE738(void *, s32, s32, s32);
+
+/* Synthesized from m2c (0x00287938) */
+typedef struct UnkObj287938
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj287938;
+
+s32 func_00287938(UnkObj287938 *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    s32 (*temp_t3)(void *, s32, s32, s32);
+    s32 var_s1;
+    void *temp_s0;
+
+    var_s1 = 0;
+    temp_s0 = arg0->mField7C;
+    func_003DE1C8();
+    temp_t3 = (*(s32 (**)(void *, s32, s32, s32))((u8 *)temp_s0 + 0x74));
+    if (temp_t3 != ((void *)0))
+    {
+        var_s1 = temp_t3(arg0, arg1, arg2, arg3);
+    }
+    if ((var_s1 == 0) || (var_s1 == -2))
+    {
+        var_s1 = func_003DE738(arg0, arg1, arg2, arg3);
+    }
+    if ((var_s1 == 0) || (var_s1 == -2))
+    {
+        var_s1 = func_003DE068(arg0, arg1, arg2, arg3);
+    }
+    if ((var_s1 == -3) || (var_s1 == -2))
+    {
+        var_s1 = 0;
+    }
+    return var_s1;
+}

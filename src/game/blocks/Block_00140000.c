@@ -975,3 +975,21 @@ s32 func_00143B58(void)
     }
     return var_v0;
 }
+
+extern char data_006283D0;
+void func_00160E20(s16);
+
+/* Synthesized from m2c (0x00141118) */
+void func_00141118(void)
+{
+    s16 temp_a0;
+    s32 var_s1;
+
+    for (var_s1 = 0; var_s1 < 17; var_s1++)
+    {
+        __typeof__(((struct { char a[0x1E]; s16 v; } *)&data_006283D0)) tmp1 = ((struct { char a[0x1E]; s16 v; } *)&data_006283D0);
+        temp_a0 = tmp1[var_s1 + 3].v;
+        func_00160E20(temp_a0);
+    }
+    return;
+}

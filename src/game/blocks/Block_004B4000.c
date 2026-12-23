@@ -644,3 +644,82 @@ void func_004B4A20(UnkObj4B4A20 *arg0)
     }
     func_0014FA80(arg0, func_004B37F0(((*(s32 *)((u8 *)&data_0082F42C)) * 0x4C) + &data_006C5B90, -1), 0);
 }
+
+extern char data_006C6330;
+extern s32 data_006C6490;
+extern s32 data_006D1200;
+s32 func_00150C60(void *, s32);
+s32 *func_004B5428(s32, void *);
+void func_004BA490();
+s32 func_004BC398(s32);
+void func_004BC448();
+void func_004CCDF8(s32);
+
+/* Synthesized from m2c (0x004B5490) */
+typedef struct UnkObj4B5490
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj4B5490;
+typedef struct UnkObj4B5490_data_0082F434
+{
+    char pad00[0xA4];
+    s32 mFieldA4; /* 0xA4 */
+} UnkObj4B5490_data_0082F434;
+typedef struct UnkObj4B5490_temp_t2
+{
+    char pad00[0x238];
+    s32 mField238; /* 0x238 */
+} UnkObj4B5490_temp_t2;
+typedef struct UnkObj4B5490_elem
+{
+    char pad00[0x238];
+    s32 mField238; /* 0x238 */
+    char pad23C[0x3FAC];
+    u8 mField41E8; /* 0x41E8 */
+} UnkObj4B5490_elem;
+
+void func_004B5490(UnkObj4B5490 *arg0)
+{
+    s32 *var_s0;
+    s32 temp_s1;
+
+    temp_s1 = data_006C3E60->mField11858;
+    if (!((data_006D11F8 == 0) && (data_006D1200 == 0)))
+    {
+        {
+            UnkObj4B5490_elem *elem0 = (UnkObj4B5490_elem *)((u8 *)data_006C3E60 + (((UnkObj4B5490_data_0082F434 *)data_0082F434)->mFieldA4 * 0x220));
+
+            var_s0 = func_004B5428(temp_s1, (elem0->mField41E8 * 0x44) + &data_006C6330);
+        }
+    }
+    else
+    {
+        if (data_006C3E60->mField238 & 0x10000)
+        {
+            var_s0 = &data_006C6490;
+            data_006C3E60->mField238 = (s32) (data_006C3E60->mField238 & 0xFFFEFFFF);
+        }
+        else
+        {
+            var_s0 = &data_006C6480;
+        }
+    }
+    func_004BA490();
+    if (func_00150C60(arg0, 1) != 0)
+    {
+        goto block_9;
+    }
+    if (func_004BC398(temp_s1) != 0)
+    {
+block_9:
+        if (!(((UnkObj4B5490_elem *)(u8 *)(data_006C3E60))->mField238 & 0x20))
+        {
+            func_004CCDF8(0x16);
+            ((UnkObj4B5490_temp_t2 *)data_006C3E60)->mField238 = (s32) (((UnkObj4B5490_temp_t2 *)data_006C3E60)->mField238 | 0x20);
+        }
+    }
+    func_004BC448();
+    func_00159008(arg0->mField2C, var_s0);
+    return;
+}

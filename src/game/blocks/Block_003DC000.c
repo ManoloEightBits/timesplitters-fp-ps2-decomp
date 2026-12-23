@@ -203,3 +203,81 @@ void func_003DDD50(UnkObj3DDD50 *arg0)
         arg0->mFieldA8C = (s32) data_00628F80;
     }
 }
+
+f32 func_00130E10(void *);
+s32 func_00277E40();
+s32 func_003CF5E8(void *);
+s32 func_003CF750(void *);
+f32 func_005CB300(f32);
+
+/* Synthesized from m2c (0x003DE478) */
+typedef struct UnkObj3DE478
+{
+    char pad00[0x70];
+    f32 mField70; /* 0x70 */
+    char pad74[0x8];
+    void *mField7C; /* 0x7C */
+    char pad80[0x44];
+    f32 mFieldC4; /* 0xC4 */
+} UnkObj3DE478;
+typedef struct UnkObj3DE478_temp_s0
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x4];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x9B0];
+    s32 mField9DC; /* 0x9DC */
+    char pad9E0[0x158];
+    s32 mFieldB38; /* 0xB38 */
+    f32 mFieldB3C; /* 0xB3C */
+} UnkObj3DE478_temp_s0;
+
+s32 func_003DE478(UnkObj3DE478 *arg0, s32 arg1)
+{
+    f32 temp_f20;
+    f32 temp_f21;
+    f32 var_f1;
+    s32 temp_t1;
+    s32 var_v0;
+    void *temp_s0;
+
+    var_v0 = 0;
+    switch (arg1)                                   /* switch 1; irregular */
+    {
+    case 3:                                         /* switch 1 */
+    case 1:                                         /* switch 1 */
+        if ((func_003CF5E8(arg0) != 0) || ((func_003CF750(arg0) != 0)))
+        {
+            temp_f21 = 3.6e+02f;
+            temp_f20 = func_00130E10(arg0) + arg0->mField70;
+            arg0->mFieldC4 = (f32) (temp_f20 - (func_005CB300(temp_f20 / temp_f21) * temp_f21));
+        }
+        var_v0 = -2;
+        break;
+    case 7:                                         /* switch 1 */
+        temp_s0 = arg0->mField7C;
+        ((UnkObj3DE478_temp_s0 *)temp_s0)->mFieldB38 = 0;
+        var_f1 = (f32) (u32) func_00277E40();
+        temp_t1 = ((UnkObj3DE478_temp_s0 *)temp_s0)->mField20;
+        ((UnkObj3DE478_temp_s0 *)temp_s0)->mFieldB3C = (f32) ((var_f1 * 2.3283064e-10f) + 0.0f);
+        switch (temp_t1)                            /* switch 2; irregular */
+        {
+        case 5:                                     /* switch 2 */
+            break;
+        case 1:                                     /* switch 2 */
+block_19:
+            ((UnkObj3DE478_temp_s0 *)temp_s0)->mField28 = (s32) (((UnkObj3DE478_temp_s0 *)temp_s0)->mField28 | 0x10000);
+            break;
+        case 7:                                     /* switch 2 */
+            goto block_19;
+        }
+        if (temp_t1 != 4)
+        {
+            ((UnkObj3DE478_temp_s0 *)temp_s0)->mField9DC = 4;
+        }
+        var_v0 = -1;
+        break;
+    }
+    return var_v0;
+}

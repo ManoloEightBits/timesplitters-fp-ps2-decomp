@@ -191,7 +191,7 @@ extern s32 TotalTextureMem;
 extern s32 data_0081DD90;
 extern s32 data_0081DE98;
 void func_002CC088(s32);
-void func_002CC588();
+void func_002CC588(void);
 void func_002CF778();
 
 /* Synthesized from m2c (0x002CC630) */
@@ -665,4 +665,38 @@ void func_002CF490(void)
 
     } while (func_00572290(3, data_0081DD94) < 0);
     func_00573110(3);
+}
+
+extern s32 data_0081DCF0;
+extern s32 data_0081DCF8;
+extern s32 data_0081DD00;
+extern s32 data_0081DD04;
+extern s32 data_0081DD08;
+void func_002CEC20();
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x002CC588) */
+typedef struct UnkObj2CC588_row
+{
+    s32 mField00[3];
+    s32 mField0C;
+} UnkObj2CC588_row;
+
+void func_002CC588(void)
+{
+    s32 i;
+
+    func_002CC4A0(0);
+    for (i = 0; i < data_0081DE98; i++)
+    {
+        ((UnkObj2CC588_row *)&data_0081DD98)[i].mField0C = 0;
+    }
+    data_0081DCF0 = 0;
+    data_0081DD08 = 0;
+    func_005D7F08(&data_0081DCF8, 0, 8);
+    data_0081DD00 = 0;
+    data_0081DD04 = 0;
+    func_002CEC20();
+    func_002CC550(0);
+    return;
 }

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/vertex.h"
 
 // Functions of 0x00348000..0x0034BFFF whose class and translation unit are not known yet.
@@ -325,4 +326,126 @@ void func_0034AE48(UnkObj34AE48 *arg0)
             func_00375BF8(3, 0.0f);
         }
     }
+}
+
+extern f32 data_00690CE4;
+extern void * data_00690CE8;
+s32 func_00111A00(void *);
+void func_00111B00(void *);
+void func_00113AC8(void *, s32, s32, s32, f32, f32, f32);
+void func_00113DD8(void *, s32, f32, f32);
+void func_001CEDC0(s32, f32, f32, f32);
+void func_002752F8(void *, f32, f32);
+
+/* Synthesized from m2c (0x003480B8) */
+typedef struct UnkObj3480B8
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+    char pad80[0x1AC];
+    s32 mField22C; /* 0x22C */
+} UnkObj3480B8;
+typedef struct UnkObj3480B8_data_00690CE8
+{
+    char pad00[0x78];
+    f32 mField78; /* 0x78 */
+    f32 mField7C; /* 0x7C */
+    f32 mField80; /* 0x80 */
+    f32 mField84; /* 0x84 */
+} UnkObj3480B8_data_00690CE8;
+typedef struct UnkObj3480B8_temp_s2
+{
+    char pad00[0x108];
+    f32 mField108; /* 0x108 */
+} UnkObj3480B8_temp_s2;
+typedef struct UnkObj3480B8_temp_t2
+{
+    char pad00[0x1C];
+    f32 mField1C; /* 0x1C */
+    char pad20[0x4];
+    f32 mField24; /* 0x24 */
+    char pad28[0x44];
+    void *mField6C; /* 0x6C */
+} UnkObj3480B8_temp_t2;
+typedef struct UnkObj3480B8_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj3480B8_sp0;
+
+void func_003480B8(UnkObj3480B8 *arg0)
+{
+    UnkObj3480B8_sp0 sp0;
+    f32 temp_f12;
+    f32 temp_f12_2;
+    f32 temp_f1;
+    f32 temp_f20;
+    f32 temp_f21;
+    f32 temp_f22;
+    f32 temp_f23;
+    f32 temp_f24;
+    f32 temp_f25;
+    f32 temp_f4;
+    f32 var_f2;
+    s32 temp_t2_2;
+    s32 var_s0;
+    void *temp_s2;
+    void *temp_t2;
+
+    if (updateframesi != 0)
+    {
+        temp_t2 = arg0->mField7C;
+        temp_f4 = ((UnkObj3480B8_temp_t2 *)temp_t2)->mField24;
+        temp_s2 = ((UnkObj3480B8_temp_t2 *)temp_t2)->mField6C;
+        var_f2 = fabsf(((UnkObj3480B8_data_00690CE8 *)data_00690CE8)->mField78 - temp_f4);
+        temp_f25 = fabsf(((UnkObj3480B8_data_00690CE8 *)data_00690CE8)->mField7C - ((UnkObj3480B8_temp_t2 *)temp_t2)->mField1C);
+        if (3.6e+02f <= var_f2)
+        {
+            var_f2 -= 3.6e+02f;
+        }
+        temp_f20 = 1.0f;
+        temp_f23 = 5e+01f;
+        ((UnkObj3480B8_data_00690CE8 *)data_00690CE8)->mField78 = temp_f4;
+        temp_f22 = 0.1f;
+        ((UnkObj3480B8_data_00690CE8 *)data_00690CE8)->mField7C = (f32) ((UnkObj3480B8_temp_t2 *)temp_t2)->mField1C;
+        temp_f21 = 0.05f;
+        temp_f24 = 0.95f;
+        func_002752F8(data_00690CE8 + 0x80, var_f2 / (data_00669388 * (temp_f20 / (f32) data_0066EBA8) * temp_f23), temp_f22);
+        func_002752F8(data_00690CE8 + 0x84, temp_f25 / (data_00669388 * (temp_f20 / (f32) data_0066EBA8) * 3e+01f), temp_f22);
+        temp_f12 = ((UnkObj3480B8_data_00690CE8 *)data_00690CE8)->mField80;
+        func_00113AC8(data_00690CE8 + 0x88, 0, 0x4EC, 1, temp_f12, temp_f23, (temp_f12 * temp_f21) + temp_f24);
+        temp_f12_2 = ((UnkObj3480B8_data_00690CE8 *)data_00690CE8)->mField84;
+        func_00113AC8(data_00690CE8 + 0x8C, 0, 0x4EB, 1, temp_f12_2, temp_f23, (temp_f12_2 * temp_f21) + temp_f24);
+        temp_f1 = ((UnkObj3480B8_temp_s2 *)temp_s2)->mField108;
+        if ((data_00690CE4 <= temp_f1) && (0.01f <= temp_f1))
+        {
+            if (arg0->mField22C < 0)
+            {
+                func_00111B00(&sp0);
+                sp0.mField00 = 0x4ED;
+                arg0->mField22C = func_00111A00(&sp0);
+                goto block_7;
+            }
+        }
+        else
+        {
+            func_00113DD8(((u8 *)arg0) + 0x22C, 0, 1.0f, 0.1f);
+block_7:
+        }
+        if (0.05f < ((UnkObj3480B8_temp_s2 *)temp_s2)->mField108)
+        {
+            var_s0 = 0;
+            if (lvnumplayers > 0)
+            {
+                do
+                {
+                    temp_t2_2 = var_s0 * 0x1430;
+                    var_s0 += 1;
+                    func_001CEDC0((s32)players + temp_t2_2, 0.1f, 2.0f * ((UnkObj3480B8_temp_s2 *)temp_s2)->mField108, ((UnkObj3480B8_temp_s2 *)temp_s2)->mField108 * 0.04f);
+                } while (var_s0 < lvnumplayers);
+            }
+        }
+        data_00690CE4 = ((UnkObj3480B8_temp_s2 *)temp_s2)->mField108;
+    }
+    return;
 }

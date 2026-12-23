@@ -520,3 +520,39 @@ void func_00524320(UnkObj524320 *arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x00527D10) */
+f32 func_00527D10(void)
+{
+    f32 var_f0;
+
+    if ((data_006EEC44 >= 0) || ((data_006EEC3C != 0)) || (var_f0 = 43.9f, (data_006B3CD0 == 1)))
+    {
+        var_f0 = 6e+01f;
+    }
+    return var_f0;
+}
+
+/* Synthesized from m2c (0x00527D78) */
+f32 func_00527D78(void)
+{
+    f32 var_f0;
+
+    if ((data_006EEC44 != -1) || ((data_006EEC3C != 0)) || (var_f0 = 48.0f, ((data_006B3CD0 < 2) != 0)))
+    {
+        var_f0 = 1e+02f;
+    }
+    return var_f0;
+}
+
+/* Synthesized from m2c (0x00527DE0) */
+f32 func_00527DE0(void)
+{
+    f32 var_f0;
+
+    if ((data_006EEC44 != -1) || ((data_006EEC3C != 0)) || (var_f0 = 48.0f, ((data_006B3CD0 < 3) != 0)))
+    {
+        var_f0 = 1e+02f;
+    }
+    return var_f0;
+}

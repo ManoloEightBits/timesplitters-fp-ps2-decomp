@@ -771,3 +771,42 @@ void func_00372F90(void)
     }
     return;
 }
+
+extern s32 data_0069B7C8;
+s32 *func_001854C0(s32, s32);
+
+/* Synthesized from m2c (0x00373F28) */
+typedef struct UnkObj373F28_var_s1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj373F28_var_s1;
+
+void func_00373F28(s32 arg0)
+{
+    s32 *var_s1;
+    s32 *temp_v0;
+    s32 temp_s0;
+    s32 temp_t3;
+    s32 var_s2;
+    s32 var_t3;
+
+    for (var_s2 = 0; var_s2 < 2; var_s2++)
+    {
+        temp_s0 = levelpads + (padNumFromExtref(((UnkObj373F28_var_s1 *)((s32 *)((var_s2 * 8) + (u8 *)&data_0069B7C8)))->mField00) << 5);
+        temp_v0 = func_001854C0(temp_s0, levelpads + (padNumFromExtref(((UnkObj373F28_var_s1 *)((s32 *)((var_s2 * 8) + (u8 *)&data_0069B7C8)))->mField04) << 5));
+        if (temp_v0 != ((void *)0))
+        {
+            if (arg0)
+            {
+                var_t3 = (*temp_v0) | 0x10000;
+            }
+            else
+            {
+                var_t3 = (*temp_v0) & 0xFFFEFFFF;
+            }
+            *temp_v0 = var_t3;
+        }
+    }
+    return;
+}

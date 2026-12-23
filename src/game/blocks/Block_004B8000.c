@@ -636,3 +636,55 @@ void func_004B8710(void *arg0, s32 arg1)
         } while (var_a1 != 0);
     }
 }
+
+extern char data_006C5B90;
+s32 func_004B9740(s32);
+
+/* Synthesized from m2c (0x004B9300) */
+typedef struct UnkObj4B9300
+{
+    char pad00[0x80];
+    s32 mField80; /* 0x80 */
+    s32 mField84; /* 0x84 */
+} UnkObj4B9300;
+typedef struct UnkObj4B9300_temp_t2_2
+{
+    char pad00[0x11490];
+    s32 mField11490; /* 0x11490 */
+} UnkObj4B9300_temp_t2_2;
+typedef struct UnkObj4B9300_temp_t2_3
+{
+    char pad00[0x115D4];
+    s32 mField115D4; /* 0x115D4 */
+} UnkObj4B9300_temp_t2_3;
+typedef struct UnkObj4B9300_elem
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj4B9300_elem;
+
+typedef struct UnkObj4B9300_a1
+{
+    char p[0x11490];
+    s32 v[8];
+} UnkObj4B9300_a1;
+typedef struct UnkObj4B9300_a2
+{
+    char p[0x115D4];
+    s32 v[8];
+} UnkObj4B9300_a2;
+
+s32 func_004B9300(UnkObj4B9300 *arg0)
+{
+    s32 var_v0;
+    if (((UnkObj4B9300_elem *)(u8 *)(((arg0->mField80 * 0x4C) + &data_006C5B90)))->mField20 & 1)
+    {
+        var_v0 = func_004B9740(arg0->mField84);
+        ((UnkObj4B9300_a1 *)data_006C3E60)->v[arg0->mField84]++;
+    }
+    else
+    {
+        var_v0 = ++((UnkObj4B9300_a2 *)data_006C3E60)->v[arg0->mField80];
+    }
+    return var_v0;
+}

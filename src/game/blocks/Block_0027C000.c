@@ -378,3 +378,41 @@ void func_0027C138(UnkObj27C138 *arg0, s32 arg1, s32 *arg2, u32 arg3)
     }
     arg0->mField04 = tmp2;
 }
+
+void func_00113AC8(void *, s32, s32, s32, f32, f32, f32);
+
+/* Synthesized from m2c (0x0027EAB8) */
+typedef struct UnkObj27EAB8
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+    char pad80[0x14];
+    u16 mField94; /* 0x94 */
+} UnkObj27EAB8;
+typedef struct UnkObj27EAB8_elem
+{
+    char pad00[0xC78];
+    s32 mFieldC78; /* 0xC78 */
+} UnkObj27EAB8_elem;
+
+void func_0027EAB8(UnkObj27EAB8 *arg0)
+{
+    s32 var_a2;
+    f32 var_f12;
+    f32 var_f13;
+
+    var_a2 = 0xBFB;
+    var_f12 = 1.0f;
+    if (!(((UnkObj27EAB8_elem *)(u8 *)(arg0->mField7C))->mFieldC78 & 4))
+    {
+        var_f12 = -1.0f;
+    }
+    var_f13 = 25.0f;
+    if (arg0->mField94 == 0x609)
+    {
+        var_a2 = 0x365;
+        var_f12 = 0.6f;
+        var_f13 = 15.0f;
+    }
+    func_00113AC8(((u8 *)arg0) + 0x228, ((u8 *)arg0) + 0x64, var_a2, 0, var_f12, var_f13, 1.0f);
+}

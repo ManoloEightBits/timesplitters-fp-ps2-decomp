@@ -313,7 +313,7 @@ s32 func_0012F8C0(void *, s32);
 s32 func_00133DA8(void *, s32);
 void *func_00286218(s32);
 void func_002E8248(void *, s32, s32);
-void func_00339728();
+void func_00339728(void);
 void func_0033A630(void *);
 void func_0033D678();
 
@@ -677,4 +677,85 @@ s32 func_00338148(s32 arg0)
         var_t2 = 0;
     }
     return var_t2;
+}
+
+extern f32 data_00828688;
+extern f32 data_00828690;
+void *func_001109A8(s32);
+
+/* Synthesized from m2c (0x00339728) */
+typedef struct UnkObj339728_currentplayer
+{
+    char pad00[0xDF8];
+    u32 mFieldDF8; /* 0xDF8 */
+} UnkObj339728_currentplayer;
+typedef struct UnkObj339728_temp_v0
+{
+    char pad00[0x60];
+    s32 mField60; /* 0x60 */
+} UnkObj339728_temp_v0;
+
+void func_00339728(void)
+{
+    f32 temp_f20;
+    f32 temp_f21;
+    f32 var_f20;
+    f32 var_f22;
+    u32 temp_t2;
+    void *temp_v0;
+
+    var_f22 = 0.0f;
+    temp_t2 = ((UnkObj339728_currentplayer *)currentplayer)->mFieldDF8;
+    var_f20 = 0.0f;
+    switch (temp_t2)
+    {
+    case 1:
+        temp_v0 = func_001109A8(0x3EC);
+        if (temp_v0 != ((void *)0))
+        {
+            if (!(((UnkObj339728_temp_v0 *)temp_v0)->mField60 & 1))
+            {
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+            case 16:
+            case 20:
+            case 21:
+            case 26:
+                goto block_5;
+            }
+        }
+        else
+        {
+block_5:
+            var_f20 = 1.0f;
+        case 23:
+        case 37:
+        case 38:
+        case 39:
+        case 40:
+block_6:
+        }
+        break;
+    default:
+        var_f22 = 0.6f;
+        goto block_6;
+    }
+    temp_f20 = 5e+01f;
+    temp_f21 = 1.0f;
+    func_002752F8(&data_00828688, var_f20, 0.03f);
+    func_002752F8(&data_00828690, var_f22, 0.02f);
+    func_00113AC8((u8 *)&data_00828688 + 4, 0, 7, 0, data_00828688, temp_f20, temp_f21);
+    func_00113AC8((u8 *)&data_00828690 + 4, 0, 8, 0, data_00828690, temp_f20, temp_f21);
 }

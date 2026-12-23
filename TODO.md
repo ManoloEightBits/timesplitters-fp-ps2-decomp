@@ -86,6 +86,9 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      2026-12-23: 14 more by hand; `func_004D4B20` matches alone but clashes with its block. Still open, at half an instruction (registers): `func_001B2558`, `func_001D4B68`, `func_0049C860`,
      `func_004A0100`, `func_004B3AC0`, `func_004DB470`; at one or two: `func_0028C168` and `func_0028C3D8` (the same function twice),
      `func_004E88B0`, `func_00235688` and `func_005094B0` (order in which three words are copied to the stack).
+     2026-12-23, second group: 19 more by hand. New at half an instruction: `func_00434708`, `func_004B5BF8`, `func_004C2AC8`,
+     `func_001D8D68`, `func_003723F0`, `func_0033DFB8`, `func_0012A478`, `func_004D22D8`, `func_00530BF0`, `func_0048E238`,
+     `func_0047D518`, `func_004D0650`, `func_002B4420` (`closest.py --climb` finds others).
    - **Drafts that do not compile** (the owner's choice, 2026-12-22): from 1,045 to 521 of 6,629 (`draft_lab.py errors`, which
      counts them before the converter's repairs). Left: calls that disagree with the callee's parameters (149 too many, 99 too
      few), 123 uses of the result of a `void` function, 36 calls of something that is not a function. Most now need the real
@@ -263,6 +266,10 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
 
 Decided (every decision of the owner goes here, or in the doc it concerns with a line here, the day it is taken):
 
+- **2026-12-23, *Crystal Cut*** (`Destinity13/TimeSplitters-2-Native-Recomp-Windows-Linux-SteamDeck`, GPL-3.0, a recompilation of
+  the final *TimeSplitters 2*): only a hint for what a field without a name may be, from the offsets its comments give. Our own code
+  must show it, and the source is cited; its offsets are not ours and none of its code is copied. Its `sce_symbol_database_data.h`
+  stays banned (`docs/STANDARDS.md`).
 - **`HAB3X/ps2-decomp-library` (2026-12-22):** an index only (function names of the public API, compiler and flags); no code
   is copied from it. It has no licence of its own, and the Sony files checked do not say which project each function came
   from, so its licence cannot be traced. If code is ever needed, go to the original project, only under CC0 or MIT, with

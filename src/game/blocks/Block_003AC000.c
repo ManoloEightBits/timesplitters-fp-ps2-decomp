@@ -345,3 +345,86 @@ void func_003AEC60(void)
     func_001E2720(0x13, 0, &sp0, &sp10, 0, 0, 1, 0);
     return;
 }
+
+void func_002754B0(void *, f32);
+
+/* Synthesized from m2c (0x003ADA98) */
+typedef struct UnkObj3ADA98
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj3ADA98;
+typedef struct UnkObj3ADA98_temp_s0_2
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+} UnkObj3ADA98_temp_s0_2;
+typedef struct UnkObj3ADA98_temp_s2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj3ADA98_temp_s2;
+typedef struct UnkObj3ADA98_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0xC];
+    s32 mField10; /* 0x10 */
+    char pad14[0x4];
+    f32 mField18; /* 0x18 */
+} UnkObj3ADA98_elem;
+typedef struct UnkObj3ADA98_sp0
+{
+    char pad00[0x40];
+} UnkObj3ADA98_sp0;
+typedef struct UnkObj3ADA98_sp40
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj3ADA98_sp40;
+
+void func_003ADA98(UnkObj3ADA98 *arg0)
+{
+    UnkObj3ADA98_sp0 sp0;
+    UnkObj3ADA98_sp40 sp40;
+    s32 *temp_a0;
+    s32 *temp_a0_2;
+    s32 *temp_a0_3;
+    s32 *temp_a0_4;
+    s32 *temp_a0_5;
+    s32 *temp_t1;
+    s32 temp_t3;
+    s32 var_s4;
+    s32 var_s5;
+    void *temp_s0_2;
+    void *temp_s2;
+
+    var_s4 = 0;
+    var_s5 = 0;
+    temp_t1 = (*(s32 **)((u8 *)(arg0->mField04) + 4));
+    temp_s2 = (*(void **)((u8 *)(((u8 *)temp_t1 - (*temp_t1 * 0xB0))) + 0x27C));
+    func_002759A8(&sp40, ((UnkObj3ADA98_temp_s2 *)temp_s2)->mField00, ((UnkObj3ADA98_temp_s2 *)temp_s2)->mField04, ((UnkObj3ADA98_temp_s2 *)temp_s2)->mField08);
+    func_002754B0(&sp0, (((UnkObj3ADA98_elem *)(u8 *)(&data_006AB7E0))->mField18 * 3.1415927f) / 1.8e+02f);
+    func_00580458(&sp40, &sp40, &sp0);
+    func_002759A8(&sp0, -((UnkObj3ADA98_temp_s2 *)temp_s2)->mField00, -((UnkObj3ADA98_temp_s2 *)temp_s2)->mField04, -((UnkObj3ADA98_temp_s2 *)temp_s2)->mField08);
+    func_00580458(&sp40, &sp40, &sp0);
+    temp_a0 = ((UnkObj3ADA98_elem *)(u8 *)(arg0->mField04))->mField10 + 0x3C0;
+    func_00580458(temp_a0, temp_a0, &sp40);
+    temp_a0_2 = ((UnkObj3ADA98_elem *)(u8 *)(arg0->mField04))->mField10 + 0x440;
+    func_00580458(temp_a0_2, temp_a0_2, &sp40);
+    temp_a0_3 = ((UnkObj3ADA98_elem *)(u8 *)(arg0->mField04))->mField10 + 0x140;
+    func_00580458(temp_a0_3, temp_a0_3, &sp40);
+    do
+    {
+        var_s4 += 1;
+        temp_s0_2 = ((UnkObj3ADA98_elem *)(u8 *)(&data_006AB7E0))->mField00 + var_s5;
+        temp_t3 = ((UnkObj3ADA98_temp_s0_2 *)temp_s0_2)->mField24;
+        var_s5 += 0x4C;
+        temp_a0_4 = ((UnkObj3ADA98_elem *)(u8 *)(arg0->mField04))->mField10 + (temp_t3 << 6);
+        func_00580458(temp_a0_4, temp_a0_4, &sp40);
+        temp_a0_5 = ((UnkObj3ADA98_elem *)(u8 *)(arg0->mField04))->mField10 + (((UnkObj3ADA98_temp_s0_2 *)temp_s0_2)->mField28 << 6);
+        func_00580458(temp_a0_5, temp_a0_5, &sp40);
+    } while (var_s4 < 5);
+    return;
+}

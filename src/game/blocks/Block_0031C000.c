@@ -418,3 +418,26 @@ block_9:
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
     return;
 }
+
+extern char data_0068A7C0;
+extern s32 data_00827CE0;
+void func_0021D570(s32, void *, s32, void *, void *);
+void func_0021DA30(f32);
+u32 func_00277E40();
+
+/* Synthesized from m2c (0x0031FA70) */
+typedef struct UnkObj31FA70_row
+{
+    s32 mField00[3];
+    s32 mField0C[3];
+} UnkObj31FA70_row;
+
+void func_0031FA70(void)
+{
+    s32 i;
+    for (i = 0; i < 13; i++)
+    {
+        func_0021D570(0, &data_00827CE0, 0, ((UnkObj31FA70_row *)&data_0068A7C0)[i].mField00, ((UnkObj31FA70_row *)&data_0068A7C0)[i].mField0C);
+        func_0021DA30((f32) (u32) func_00277E40() * 2.3283064e-10f * 3.0f);
+    }
+}

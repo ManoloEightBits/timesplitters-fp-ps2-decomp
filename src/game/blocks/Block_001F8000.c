@@ -345,3 +345,26 @@ void func_001FA350(s32 arg0, s32 arg1)
     }
     return;
 }
+
+extern char data_008016C0;
+extern u32 data_0066EBAC;
+extern u32 data_0066EBB0;
+
+/* Synthesized from m2c (0x001FABD0) */
+void *func_001FABD0(s32 arg0, s32 arg1)
+{
+    if (arg0 >= 0)
+    {
+        if ((u32) arg0 < (u32) data_0066EBAC / (u32) data_00658AE0)
+        {
+            if (arg1 >= 0)
+            {
+                if ((u32) arg1 < (u32) data_0066EBB0 / (u32) data_00658AE4)
+                {
+                    return (arg1 * 0x1A0) + (arg0 * 0x34) + &data_008016C0;
+                }
+            }
+        }
+    }
+    return NULL;
+}

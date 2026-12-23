@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/prop.h"
 #include "game/gun.h"
 #include "game/view.h"
 
@@ -71,7 +72,8 @@ void func_0014A0A8(UnkObj14A0A8 *arg0)
 
 extern void * data_0066B914;
 extern s32 data_007BB7D8;
-void func_001492D0(s32, s32);
+struct UnkObj1492D0;
+s32 func_001492D0(struct UnkObj1492D0 *arg0, s32 arg1);
 
 /* Synthesized from m2c (0x00149408) */
 typedef struct UnkObj149408
@@ -668,4 +670,89 @@ s32 func_0014B030(s32 arg0)
         data_0063BF3C = temp_v0;
     }
     return data_0063BF3C;
+}
+
+s32 func_0018F328(void *);
+void func_0018C3A8(void *, s32);
+
+/* Synthesized from m2c (0x001492D0) */
+typedef struct UnkObj1492D0
+{
+    u32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    u8 mField10; /* 0x10 */
+    u8 mField11; /* 0x11 */
+} UnkObj1492D0;
+typedef struct UnkObj1492D0_temp_t2
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj1492D0_temp_t2;
+typedef struct UnkObj1492D0_temp_t2_2
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj1492D0_temp_t2_2;
+typedef struct UnkObj1492D0_temp_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj1492D0_temp_t3;
+typedef struct UnkObj1492D0_temp_t3_2
+{
+    s32 mField00; /* 0x00 */
+} UnkObj1492D0_temp_t3_2;
+typedef struct UnkObj1492D0_var_t1
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x74];
+    void *mField7C; /* 0x7C */
+    char pad80[0x14C];
+    f32 mField1CC; /* 0x1CC */
+} UnkObj1492D0_var_t1;
+
+s32 func_001492D0(UnkObj1492D0 *arg0, s32 arg1)
+{
+    void *temp_t2;
+    void *temp_t2_2;
+    void *var_t1;
+
+    if (arg0->mField10 != 0)
+    {
+        var_t1 = propFromHandle64A4D4((u32 *)&arg0->mField00);
+        if ((var_t1 != ((void *)0)) && (temp_t2 = ((UnkObj1492D0_var_t1 *)var_t1)->mField04, (temp_t2 != ((void *)0))))
+        {
+            if (arg0->mField11 != 0)
+            {
+                if (arg1 == 0)
+                {
+                    if (((UnkObj1492D0_var_t1 *)var_t1)->mField7C != ((void *)0))
+                    {
+                        *(f32 *)&((UnkObj1492D0_temp_t3_2 *)((UnkObj1492D0_var_t1 *)var_t1)->mField7C)->mField00 = 0.0f;
+                    }
+                }
+                return func_0018F328(var_t1);
+            }
+            else
+            {
+                ((UnkObj1492D0_var_t1 *)var_t1)->mField1CC = (f32) arg0->mField08;
+                ((UnkObj1492D0_temp_t2 *)temp_t2)->mField40 = (s32) arg0->mField04;
+                if (arg1 == 0)
+                {
+                    temp_t2_2 = ((UnkObj1492D0_var_t1 *)var_t1)->mField7C;
+                    if (temp_t2_2 != ((void *)0))
+                    {
+                        ((UnkObj1492D0_temp_t2_2 *)temp_t2_2)->mField10 = (s32) arg0->mField0C;
+                    }
+                }
+                else
+                {
+                    func_0018C3A8(var_t1, arg0->mField0C);
+                }
+            }
+        }
+    }
 }

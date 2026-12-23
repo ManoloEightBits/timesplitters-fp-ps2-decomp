@@ -21,7 +21,7 @@ void func_0013F890()
 extern int data_0060CD0C;
 extern const char* data_00628BE8[][5]; /* rank suffixes */
 extern char* func_00104B28(int);
-extern int func_0013DE48(void);
+s32 func_0013DE48(void);
 extern int func_005D9A18(char*, const char*, ...);
 
 void gameConvertRankToString(char* dst, int arg1, int arg2, int arg3)
@@ -351,4 +351,61 @@ void func_0013DD70(void)
         }
     }
     return;
+}
+
+extern s32 data_0066BA00;
+extern s32 lvnumplayers;
+s32 func_004F6C18(s32);
+
+/* Synthesized from m2c (0x0013DE48) */
+typedef struct UnkObj13DE48_temp_t3
+{
+    char pad00[0x84];
+    s32 mField84; /* 0x84 */
+    char pad88[0x9E8];
+    s32 mFieldA70; /* 0xA70 */
+} UnkObj13DE48_temp_t3;
+
+s32 func_0013DE48(void)
+{
+    s32 sp0;
+    s32 temp_t2;
+    s32 var_s0;
+    s32 var_s2;
+    s32 var_s7;
+    s32 var_v0;
+    void *temp_t3;
+
+    var_s2 = 0;
+    var_s7 = 1;
+    sp0 = -1;
+    for (var_s0 = 0; var_s0 < (lvnumplayers + data_0066BA00); var_s0++)
+    {
+        if (func_004F6C18(var_s0) != 0)
+        {
+            temp_t3 = ((var_s0 * 0xEB0)) + data_00653B00;
+            temp_t2 = ((UnkObj13DE48_temp_t3 *)temp_t3)->mFieldA70;
+            if (temp_t2 == 1)
+            {
+                var_s2 += 1;
+                if (var_s2 == temp_t2)
+                {
+                    sp0 = ((UnkObj13DE48_temp_t3 *)temp_t3)->mField84;
+                }
+                else
+                {
+                    var_s7 = (((UnkObj13DE48_temp_t3 *)temp_t3)->mField84 == sp0) ? var_s7 : 0;
+                }
+            }
+        }
+    }
+    if ((var_s2 >= 2) && !(var_s7 != 0))
+    {
+        var_v0 = 1;
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
 }

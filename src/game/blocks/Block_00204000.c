@@ -237,3 +237,64 @@ void *particleNewBulletSmoke(s32 arg0, UnkObj205610_arg1 *arg1)
     return temp_s1;
     return;
 }
+
+extern s32 updateframesi;
+extern s32 data_0066EBA8;
+extern f32 data_00803608;
+
+/* Synthesized from m2c (0x002058E8) */
+typedef struct UnkObj2058E8
+{
+    char pad00[0xC];
+    f32 mField0C; /* 0x0C */
+    char pad10[0x8];
+    void *mField18; /* 0x18 */
+    char pad1C[0x18];
+    s32 mField34; /* 0x34 */
+} UnkObj2058E8;
+typedef struct UnkObj2058E8_temp_s0
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+} UnkObj2058E8_temp_s0;
+
+void particleTracerTick(UnkObj2058E8 *arg0)
+{
+    f32 temp_f1;
+    f32 temp_f20;
+    f32 temp_f3;
+    f32 var_f4;
+    void *temp_s0;
+
+    if (updateframesi != 0)
+    {
+        temp_f20 = data_00803608 * (1.0f / (f32) data_0066EBA8);
+        temp_s0 = arg0->mField18;
+        if (temp_f20 < arg0->mField0C)
+        {
+            temp_f1 = ((UnkObj2058E8_temp_s0 *)temp_s0)->mField1C;
+            ((UnkObj2058E8_temp_s0 *)temp_s0)->mField04 = (f32) (((UnkObj2058E8_temp_s0 *)temp_s0)->mField04 + (((UnkObj2058E8_temp_s0 *)temp_s0)->mField10 * temp_f1 * temp_f20));
+            ((UnkObj2058E8_temp_s0 *)temp_s0)->mField08 = (f32) (((UnkObj2058E8_temp_s0 *)temp_s0)->mField08 + (((UnkObj2058E8_temp_s0 *)temp_s0)->mField14 * temp_f1 * temp_f20));
+            ((UnkObj2058E8_temp_s0 *)temp_s0)->mField0C = (f32) (((UnkObj2058E8_temp_s0 *)temp_s0)->mField0C + (((UnkObj2058E8_temp_s0 *)temp_s0)->mField18 * temp_f1 * temp_f20));
+        }
+        else
+        {
+            var_f4 = func_00277F18();
+            if (!(arg0->mField34 & (arg0->mField34 - 1)))
+            {
+                var_f4 *= 0.5f;
+            }
+            temp_f3 = ((UnkObj2058E8_temp_s0 *)temp_s0)->mField1C;
+            ((UnkObj2058E8_temp_s0 *)temp_s0)->mField04 = (f32) (((UnkObj2058E8_temp_s0 *)temp_s0)->mField04 + (((UnkObj2058E8_temp_s0 *)temp_s0)->mField10 * var_f4 * temp_f3 * temp_f20));
+            ((UnkObj2058E8_temp_s0 *)temp_s0)->mField08 = (f32) (((UnkObj2058E8_temp_s0 *)temp_s0)->mField08 + (((UnkObj2058E8_temp_s0 *)temp_s0)->mField14 * var_f4 * temp_f3 * temp_f20));
+            ((UnkObj2058E8_temp_s0 *)temp_s0)->mField0C = (f32) (((UnkObj2058E8_temp_s0 *)temp_s0)->mField0C + (((UnkObj2058E8_temp_s0 *)temp_s0)->mField18 * var_f4 * temp_f3 * temp_f20));
+        }
+    }
+    return;
+}

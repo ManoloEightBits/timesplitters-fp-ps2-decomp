@@ -474,3 +474,16 @@ counter round because nothing else uses it. A pointer written by hand (`p = &tab
 (`func_00126CE0`, `func_0044BEB8`, `func_0052A4B0`; `table_forms.py`). Two loops in one function that differ from the game by one
 `daddu` may share the counter (`func_00165200`). A variable set to 0 before an `if` that may give it another value, with a
 register copied again before the next call, was set in the `else` (`func_001514B8`).
+
+### Fields read again, halves swapped and tables in a nested struct (2026-12-23)
+
+- A field that m2c reads into a variable before an `if` and again inside it was never a variable: write the field in each
+  condition and the compiler decides where to load it again (`func_0035B8E0`, `func_001746E8`; `reread_forms.py`).
+- One `beql` where the game has `bnel` (or `bc1t`/`bc1f`), all else equal: the `if`/`else` is the other way round
+  (`func_00129F90`; `reread_forms.py`). With `bnez` against `bnel` after a chain of tests that gives one of three constants,
+  it was one expression with two `?:` (`func_0052BA58`, `func_0052BB68`, `func_0052BC78`).
+- A float that m2c declares as a global in `.rodata` is a literal. As a global the compiler loads it at another moment.
+- `n = table[i]; table[i] = n + 1;` with the offset of the table built apart (`ori 0x1490`): an array inside a struct,
+  `p->v[i]++` (`func_004B9300`).
+- `while (row[n].id != -1) n++;` counted with a pointer: the index form is what puts the `-1` in the delay slot
+  (`func_00518B18`).

@@ -503,3 +503,43 @@ void func_0015C7A0(UnkObj15C7A0 *arg0)
     }
     return;
 }
+
+void func_0015C868(void *);
+
+/* Synthesized from m2c (0x0015CBD0) */
+typedef struct UnkObj15CBD0
+{
+    char pad00[0x21C];
+    void *mField21C; /* 0x21C */
+    char pad220[0x4];
+    s32 mField224; /* 0x224 */
+    s32 mField228; /* 0x228 */
+} UnkObj15CBD0;
+
+void func_0015CBD0(UnkObj15CBD0 *arg0)
+{
+    s32 temp_s1;
+    s32 temp_t3;
+    s32 var_t2;
+
+    if (arg0->mField224 & 0x20)
+    {
+        temp_s1 = arg0->mField228;
+        var_t2 = temp_s1;
+        do
+        {
+            *(u8 *)(arg0->mField21C + var_t2) = 0x30;
+            func_0015C868(arg0);
+            temp_t3 = arg0->mField228;
+            var_t2 = temp_t3;
+        } while (temp_t3 != temp_s1);
+    }
+    else
+    {
+        arg0->mField228 = 0;
+        *(u8 *)arg0->mField21C = 0;
+    }
+    arg0->mField224 = (s32) (arg0->mField224 & ~0x12);
+    func_00158990(arg0);
+    return;
+}

@@ -459,7 +459,8 @@ void func_001A1F90(UnkObj1A1F90 *arg0)
     return;
 }
 
-void func_001A22E0(void *);
+struct UnkObj1A22E0;
+void func_001A22E0(struct UnkObj1A22E0 *arg0);
 void *func_00185F38(s32);
 
 /* Synthesized from m2c (0x001A2B88) */
@@ -1033,4 +1034,65 @@ void func_001A3C50(UnkObj1A3C50 *arg0)
         func_00580458(temp_a0_2, temp_a0_2, &sp0);
     }
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
+}
+
+extern s32 levellinks;
+s32 func_00185AE0(s32, void *);
+s32 func_00189298(void *);
+
+/* Synthesized from m2c (0x001A22E0) */
+typedef struct UnkObj1A22E0
+{
+    char pad00[0xB4];
+    s32 mFieldB4; /* 0xB4 */
+} UnkObj1A22E0;
+typedef struct UnkObj1A22E0_temp_s0
+{
+    char pad00[0x10];
+    f32 mField10; /* 0x10 */
+} UnkObj1A22E0_temp_s0;
+typedef struct UnkObj1A22E0_temp_s1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj1A22E0_temp_s1;
+typedef struct UnkObj1A22E0_elem
+{
+    char pad00[0x10];
+    f32 mField10; /* 0x10 */
+} UnkObj1A22E0_elem;
+
+void func_001A22E0(UnkObj1A22E0 *arg0)
+{
+    s32 sp0;
+    f32 temp_f20;
+    s32 temp_v0;
+    s32 var_s2;
+    s32 var_t3;
+    void *temp_s0;
+    void *temp_s1;
+
+    var_s2 = 0;
+    temp_v0 = func_00185AE0(func_00189298(func_00185F38(arg0->mFieldB4)), &sp0);
+    if (temp_v0 > 0)
+    {
+        temp_f20 = 1.0f;
+        do
+        {
+            temp_s1 = levellinks + (*(s32 *)((var_s2 * 4) + sp0) * 0x14);
+            temp_s0 = func_00185F38(((UnkObj1A22E0_temp_s1 *)temp_s1)->mField04);
+            if (temp_f20 < fabsf(((UnkObj1A22E0_temp_s0 *)temp_s0)->mField10 - ((UnkObj1A22E0_elem *)(u8 *)(func_00185F38(((UnkObj1A22E0_temp_s1 *)temp_s1)->mField08)))->mField10))
+            {
+                var_t3 = ((UnkObj1A22E0_temp_s1 *)temp_s1)->mField00 & 0xFFFEFFFF;
+            }
+            else
+            {
+                var_t3 = ((UnkObj1A22E0_temp_s1 *)temp_s1)->mField00 | 0x10000;
+            }
+            ((UnkObj1A22E0_temp_s1 *)temp_s1)->mField00 = var_t3;
+            var_s2 += 1;
+        } while (var_s2 < temp_v0);
+    }
+    return;
 }

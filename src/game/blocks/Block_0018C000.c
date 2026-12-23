@@ -563,7 +563,8 @@ s32 propGetAimProp(void)
 extern s32 data_0064AEB8;
 void func_00111CB0(s32);
 void func_0018F368(void *);
-void func_0018FE08(void *);
+struct UnkObj18FE08;
+void func_0018FE08(struct UnkObj18FE08 *arg0);
 void func_001D0828(void *);
 void func_001E39E0();
 void func_0021CE80(void *);
@@ -748,4 +749,65 @@ s32 func_0018F2E0(UnkObj18F2E0 *arg0)
 s32 func_0018C3C8(s32 arg0)
 {
     return *(s32 *)((*(s16 *)((arg0 * 2) + &data_006A7DE8) * 0x30) + data_00685E90);
+}
+
+void func_00580750(s32);
+
+/* Synthesized from m2c (0x0018FE08) */
+typedef struct UnkObj18FE08
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x20];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x4C];
+    s32 mField78; /* 0x78 */
+    char pad7C[0xAC];
+    s32 mField128; /* 0x128 */
+    s32 mField12C; /* 0x12C */
+    char pad130[0x4];
+    s32 mField134; /* 0x134 */
+    s32 mField138; /* 0x138 */
+    s32 mField13C; /* 0x13C */
+    s32 mField140; /* 0x140 */
+    s32 mField144; /* 0x144 */
+    s32 mField148; /* 0x148 */
+} UnkObj18FE08;
+typedef struct UnkObj18FE08_var_t1
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj18FE08_var_t1;
+typedef struct UnkObj18FE08_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj18FE08_elem;
+
+void func_0018FE08(UnkObj18FE08 *arg0)
+{
+    s32 temp_t3;
+    s32 var_s0;
+
+    arg0->mField78 = 0;
+    arg0->mField12C = -1;
+    arg0->mField134 = 0;
+    arg0->mField138 = 0;
+    arg0->mField28 = (s32) (arg0->mField28 & 0xBFFFFFFF);
+    arg0->mField13C = 0;
+    arg0->mField140 = 0;
+    arg0->mField144 = 0;
+    arg0->mField148 = 0;
+    arg0->mField128 = 0;
+    if ((arg0->mField04 != ((void *)0)) && (((UnkObj18FE08_var_t1 *)arg0->mField04)->mField10 != 0))
+    {
+        for (var_s0 = 0; var_s0 < ((UnkObj18FE08_elem *)(u8 *)(((UnkObj18FE08_var_t1 *)arg0->mField04)->mField04))->mField04; var_s0++)
+        {
+            temp_t3 = var_s0 << 6;
+            func_00580750(((UnkObj18FE08_var_t1 *)arg0->mField04)->mField10 + temp_t3);
+        }
+    }
+    return;
 }

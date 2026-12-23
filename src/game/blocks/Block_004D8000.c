@@ -1010,3 +1010,84 @@ s16 func_004DB3E8(s32 arg0, s32 arg1)
     }
     return var_v0;
 }
+
+void *func_001A8DC8(s32);
+s32 func_004D9A50(s32, void *);
+
+/* Synthesized from m2c (0x004D9C30) */
+typedef struct UnkObj4D9C30
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x74];
+    void *mField7C; /* 0x7C */
+} UnkObj4D9C30;
+typedef struct UnkObj4D9C30_data_006D12B4
+{
+    char pad00[0x88];
+    s32 mField88; /* 0x88 */
+} UnkObj4D9C30_data_006D12B4;
+typedef struct UnkObj4D9C30_temp_t2
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj4D9C30_temp_t2;
+typedef struct UnkObj4D9C30_temp_t2_3
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj4D9C30_temp_t2_3;
+typedef struct UnkObj4D9C30_temp_v0
+{
+    char pad00[0x4C];
+    s32 mField4C; /* 0x4C */
+} UnkObj4D9C30_temp_v0;
+typedef struct UnkObj4D9C30_elem
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+} UnkObj4D9C30_elem;
+
+void func_004D9C30(UnkObj4D9C30 *arg0)
+{
+    s32 *temp_s3;
+    s32 *var_v0;
+    s32 temp_t2_2;
+    s32 temp_t3;
+    s32 var_s0;
+    s32 var_s2;
+    s32 var_t1;
+    void *temp_t2;
+    void *temp_t2_3;
+    void *temp_v0;
+
+    var_s0 = 0;
+    var_s2 = -1;
+    temp_t2 = arg0->mField7C;
+    temp_s3 = (*(s32 **)((u8 *)(arg0->mField04) + 4));
+    if (temp_t2 != ((void *)0))
+    {
+        var_s2 = ((UnkObj4D9C30_temp_t2 *)temp_t2)->mField0C;
+    }
+    else if ((data_006D12B4 != ((void *)0)) && (lvlevelnum == 0x66))
+    {
+        var_s2 = func_004DA460(data_006C3E68, ((UnkObj4D9C30_data_006D12B4 *)data_006D12B4)->mField88);
+    }
+    temp_v0 = func_001A8DC8(var_s2);
+    temp_t2_2 = ((UnkObj4D9C30_temp_v0 *)temp_v0)->mField4C;
+    if (temp_t2_2 > 0)
+    {
+        var_v0 = temp_v0 + 0x50;
+        var_t1 = temp_t2_2;
+        do
+        {
+            var_t1 -= 1;
+            temp_t3 = *var_v0 * 0xB0;
+            var_v0 += 3;
+            var_s0 |= ((UnkObj4D9C30_elem *)(u8 *)((((u8 *)temp_s3 - (*temp_s3 * 0xB0)) + temp_t3)))->mField50;
+        } while (var_t1 != 0);
+    }
+    var_s0 |= func_004D9A50(var_s2, arg0);
+    ((UnkObj4D9C30_temp_t2_3 *)arg0->mField04)->mField40 |= var_s0;
+    return;
+}

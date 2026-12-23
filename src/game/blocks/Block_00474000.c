@@ -417,3 +417,73 @@ void func_00475148(UnkObj475148 *arg0, s8 *arg1, UnkObj475148_arg2 *arg2, s32 ar
     func_0010AB48(0);
     return;
 }
+
+void func_00158230(s32, f32, f32, f32, f32);
+
+/* Synthesized from m2c (0x00474C80) */
+void func_00474C80(s32 arg0, s32 arg1, u32 arg2)
+{
+    f32 var_f12;
+    f32 var_f13;
+    f32 var_f14;
+    f32 var_f15;
+
+    var_f15 = (1e+02f - (func_00460E78(0) / (f32) currentwindow->height)) - 5.0f;
+    if (arg1 == 3)
+    {
+        var_f12 = 5e+01f;
+        if (arg2 != 2)
+        {
+            goto block_2;
+        }
+    }
+    else if (arg2 != 2)
+    {
+        var_f12 = 5e+01f;
+        if (arg2 == 0)
+        {
+            goto block_3;
+        }
+    }
+    else
+    {
+block_2:
+block_3:
+        var_f12 = 2.5f;
+    }
+    if (arg1 == 3)
+    {
+        if (arg2 == 0)
+        {
+            goto block_8;
+        }
+        goto block_15;
+        goto block_9;
+    }
+    var_f13 = 2.5f;
+    if (arg1 == 4)
+    {
+        if (arg2 >= 2U)
+        {
+block_15:
+            var_f13 = (var_f15 * 0.5f) - 5.0f;
+        }
+        else
+        {
+block_8:
+            var_f13 = 2.5f;
+        }
+block_9:
+    }
+    var_f14 = 1e+02f;
+    if (arg1 != 1)
+    {
+        var_f14 = 5e+01f;
+    }
+    if (arg1 >= 3)
+    {
+        var_f15 *= 0.5f;
+    }
+    func_00158230(arg0, var_f12, var_f13, var_f14, var_f15);
+    return;
+}

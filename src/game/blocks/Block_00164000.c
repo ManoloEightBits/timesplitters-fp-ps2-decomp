@@ -9,7 +9,7 @@
 void func_001091E8(s32, s32); // 0x001091E8
 void func_00116048();         // 0x00116048
 void func_00164368(s32);      // 0x00164368
-s32 func_00165038();          // 0x00165038
+s32 func_00165038(void);          // 0x00165038
 void func_002C7E20(s32);      // 0x002C7E20
 s32 func_002C7EC8(s32);       // 0x002C7EC8
 extern s32 data_00645120;
@@ -693,4 +693,32 @@ void func_00165200(void)
         }
     }
     return;
+}
+
+u32 func_00135B70(void *);
+
+/* Synthesized from m2c (0x00165038) */
+typedef struct UnkObj165038_sp0
+{
+    char pad00[0x40];
+} UnkObj165038_sp0;
+
+s32 func_00165038(void)
+{
+    UnkObj165038_sp0 sp0;
+    s32 i;
+    u32 n;
+    u32 most = 0x96000;
+    s32 level = lvlevelnum;
+    for (i = 0; i < data_0064604C; i++)
+    {
+        func_00165000(&sp0, level, i);
+        n = func_00135B70(&sp0);
+        if (most < n)
+        {
+            most = n;
+        }
+    }
+    most = (most < 0x113000U) ? most : 0x113000U;
+    return (most + 0x7FF) & ~0x7FF;
 }

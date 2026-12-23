@@ -791,7 +791,10 @@ void func_00276388(UnkObj276388 *arg0, UnkObj276388_arg1 *arg1)
     arg1->mField08 = z;
 }
 
-void func_00276508(void *, f32 *, f32 *);
+struct UnkObj276508;
+struct UnkObj276508_arg1;
+struct UnkObj276508_arg2;
+f32 func_00276508(struct UnkObj276508 *arg0, struct UnkObj276508_arg1 *arg1, struct UnkObj276508_arg2 *arg2);
 
 /* Synthesized from m2c (0x002765C0) */
 typedef struct UnkObj2765C0
@@ -1093,4 +1096,44 @@ void matrixOrtho(UnkObj275F48 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fpa
     arg0->mField38 = (f32) ((fparg5 + fparg4) / temp_f16);
     arg0->mField34 = (f32) ((fparg3 + fparg1) / (fparg1 - fparg3));
     arg0->mField28 = (f32) (2.0f / temp_f16);
+}
+
+/* Synthesized from m2c (0x00276508) */
+typedef struct UnkObj276508
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj276508;
+typedef struct UnkObj276508_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj276508_arg1;
+typedef struct UnkObj276508_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj276508_arg2;
+
+f32 func_00276508(UnkObj276508 *arg0, UnkObj276508_arg1 *arg1, UnkObj276508_arg2 *arg2)
+{
+    f32 var_f5;
+
+    var_f5 = 0.0f;
+    if (arg0->mField00 != 0.0f)
+    {
+        var_f5 = (arg0->mField00 * ((arg1->mField04 * arg2->mField08) - (arg2->mField04 * arg1->mField08))) + 0.0f;
+    }
+    if (arg1->mField00 != 0.0f)
+    {
+        var_f5 -= arg1->mField00 * ((arg0->mField04 * arg2->mField08) - (arg2->mField04 * arg0->mField08));
+    }
+    if (arg2->mField00 != 0.0f)
+    {
+        var_f5 += (arg2->mField00 * ((arg0->mField04 * arg1->mField08) - (arg1->mField04 * arg0->mField08)));
+    }
+    return var_f5;
 }

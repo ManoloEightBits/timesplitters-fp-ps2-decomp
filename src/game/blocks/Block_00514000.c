@@ -1058,3 +1058,34 @@ void func_00517748(UnkObj517748 *arg0, UnkObj517748_arg1 *arg1, s32 arg2, s32 ar
     arg0->mField2C = 1;
     return;
 }
+
+/* Synthesized from m2c (0x00516138) */
+typedef struct UnkObj516138_data_006EC848
+{
+    char pad00[0x54];
+    f32 mField54; /* 0x54 */
+} UnkObj516138_data_006EC848;
+
+f32 func_00516138(s32 arg0, s32 arg1)
+{
+    f32 temp_f2;
+    f32 var_f0;
+
+    if ((arg1 == data_006EC868) && ((arg0 == data_006EC874)))
+    {
+        temp_f2 = ((UnkObj516138_data_006EC848 *)(*(void **)data_006EC848))->mField54;
+        if (temp_f2 > 0.0f)
+        {
+            var_f0 = 1.0f - ((f32) data_006EC870 / (temp_f2 * (f32) data_0066EBA8));
+        }
+        else
+        {
+            var_f0 = 1.0f;
+        }
+    }
+    else
+    {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
