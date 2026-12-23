@@ -11,7 +11,7 @@ split_calls: `v = 1; if ((a) || (v = 2, (b))) { f(v); }` was two ifs with a call
 one_variable: `var_x` and `var_x_2`, which m2c separates, were one variable.
 returning: a call through a pointer whose result is dropped may still return one, which moves the pointer to $v0.
 reordered: three assignments in a row in every order, for the same case.
-moved: each statement a few lines further down, for a function where only the order or the registers differ.
+moved: each statement some lines further down or up, or two changed over, for a function where only the order or the registers differ.
 
 constants is one rewrite; the others give one form for each place they fit, to be tried one at a time (forms: all of them).
 """
@@ -103,17 +103,21 @@ def returning(body):
         yield body[:m.start()] + '(s32 ' + body[m.end():]
 
 
-def moved(body):
-    """Each statement or declaration one to three lines further down, among those of its block: for when only the order
-    differs."""
+def moved(body, reach=16):
+    """Each statement or declaration some lines further down or up among those of its block, or changed with another: for
+    when only the order differs."""
     lines = body.split('\n')
     plain = re.compile(r'( +)(?!return|goto|break)[^{}\n]*;$')
     for i, line in enumerate(lines):
         m = plain.match(line)
-        for j in range(i + 1, min(i + 4, len(lines))) if m else ():
-            if not plain.match(lines[j]) or plain.match(lines[j])[1] != m[1]:
+        for j in range(i + 1, min(i + reach, len(lines))) if m else ():
+            other = plain.match(lines[j])
+            if not other or other[1] != m[1]:
                 break
             yield '\n'.join([*lines[:i], *lines[i + 1:j + 1], line, *lines[j + 1:]])
+            if j > i + 1:
+                yield '\n'.join([*lines[:i], lines[j], *lines[i:j], *lines[j + 1:]])
+                yield '\n'.join([*lines[:i], lines[j], *lines[i + 1:j], line, *lines[j + 1:]])
 
 
 def reordered(body):

@@ -8,6 +8,8 @@ missing: a callee defined in src/ takes more integer parameters than the draft p
 forwarded: a function with arguments on the stack (`arg_sp0`) has all eight in registers, and m2c drops the ones it only
   hands on: they go back in, to the function and to its calls.
 fewer: a register that still holds a variable of the caller is not an argument: `f(x, x)` was `f(x)`.
+handed_on: the same for a callee nobody has defined yet: the caller's first parameters go back in, one by one or together,
+  each in its own register, before the arguments the draft shows.
 mixed: integers and floats take their registers apart, so the order between the two kinds does not show in the draft; it
   changes the order in which the compiler loads them. Every way to mix them is a form, for a callee and for the function.
 
@@ -141,6 +143,31 @@ def fewer(body, decls):
         for (start, end), args in zip(reversed(spans), reversed(every)):
             out = out[:start] + ', '.join(args[:-1]) + out[end:]
         yield out, with_types(decls, name, types[:-1])
+
+
+def handed_on(body, decls, known=None):
+    known = definitions() if known is None else known
+    head = HEAD.match(body)
+    own = [] if not head or head[2] == 'void' else split(head[2])
+    ints = [p for p in own if not is_float(p)]
+    if any(not re.search(r'\barg\d$', p) for p in ints):
+        return
+    for name in [*callees(body), *dict.fromkeys(re.findall(r'(?m)^ +(?:\w+ = )?(temp_\w+)\(', body[head.end():]))]:
+        spans, types = list(calls(body, name)), types_of(decls, name)
+        if name in known or not spans:
+            continue
+        args = [split(body[a:b]) for a, b in spans]
+        for count in (1, 2):
+            first, params = [f'arg{i}' for i in range(count)], [*ints, *(f's32 arg{i}' for i in range(len(ints), count))]
+            if count + len(args[0]) > 8 or any(a[:1] == ['arg0'] for a in args):
+                break
+            form = body
+            for (a, b), given in reversed(list(zip(spans, args))):
+                form = form[:a] + ', '.join([*first, *given]) + form[b:]
+            form = head[1] + ', '.join([*params, *(p for p in own if is_float(p))]) + head[3] + form[head.end():]
+            kinds = [without_name(p) if '*' not in p else 'void *' for p in params[:count]]
+            form = re.sub(rf'(?m)^(    \w+ \(\*{name}\)\()(.*)\);$', lambda m: f"{m[1]}{', '.join(kinds + ([m[2]] if m[2] not in ('', 'void') else []))});", form)
+            yield form, with_types(decls, name, kinds + (types or []))
 
 
 def mixtures(params):

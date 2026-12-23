@@ -145,7 +145,8 @@ def climb_from(cand, body, end):
                                                                itertools.islice(loop_forms.loop_forms(body), 12),
                                                                return_forms.forms(body), frame_forms.forms(body),
                                                                reread_forms.forms(body))),
-                 argument_forms.missing(body, decls), argument_forms.forwarded(body, decls), argument_forms.fewer(body, decls)]
+                 argument_forms.missing(body, decls), argument_forms.forwarded(body, decls), argument_forms.fewer(body, decls),
+                 argument_forms.handed_on(body, decls)]
         if body in results:
             forms.insert(0, [(ssb.buffer_size(body, results[body]), decls)])
         if best[0] < 4:

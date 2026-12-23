@@ -1165,6 +1165,22 @@ class TestFrameForms(unittest.TestCase):
         self.assertIn('func_00000010(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg_sp0, arg_sp8, 3);', body)
         self.assertEqual(decls[0].count('s32'), 11)
 
+    def test_the_first_argument_is_handed_on(self):
+        text = 'void f(f32 fparg0)\n{\n    func_00000010(3);\n}\n'
+        body, decls = next(iter(argument_forms.handed_on(text, ['void func_00000010(s32);'], {})))
+        self.assertIn('void f(s32 arg0, f32 fparg0)', body)
+        self.assertIn('func_00000010(arg0, 3);', body)
+        self.assertEqual(decls, ['void func_00000010(s32, s32);'])
+
+    def test_a_callee_already_defined_is_left_to_missing(self):
+        text = 'void f(s32 arg0)\n{\n    func_00000010(3);\n}\n'
+        self.assertEqual(list(argument_forms.handed_on(text, [], {'func_00000010': ('void ', ['s32'])})), [])
+
+    def test_a_statement_moves_up_as_well(self):
+        out = list(reread_forms.moved('{\n    a = 0;\n    b = 1;\n    c = 2;\n}'))
+        self.assertIn('{\n    c = 2;\n    a = 0;\n    b = 1;\n}', out)
+        self.assertIn('{\n    c = 2;\n    b = 1;\n    a = 0;\n}', out)
+
     def test_a_field_with_an_operator_keeps_its_parentheses(self):
         text = 'void f(A *p)\n{\n    s32 v;\n    v = p->mField08 & 4;\n    if (v != 0)\n    {\n        g();\n    }\n}\n'
         self.assertIn('if ((p->mField08 & 4) != 0)', next(iter(reread_forms.direct_fields(text))))
