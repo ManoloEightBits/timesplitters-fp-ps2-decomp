@@ -12,6 +12,8 @@ low_halves: `&data_00661CFC + 0x1CFC`, when two branches share the high half of 
 import re
 import sys
 
+import table_forms
+
 LOOK = r'(?:data_0064A4D4 \+ \(\((?:\(u32\) )?(?P<a>[^\n]+?) >> 0x16\) \* 0x300\)|\(\((?:\(u32\) )?(?P<b>[^\n]+?) >> 0x16\) \* 0x300\) \+ data_0064A4D4)'
 NULL = r'\(\(void \*\)0\)'
 CORE = [
@@ -100,7 +102,7 @@ def split_addresses(body, decls):
 def applied(body, decls, sdef=''):
     body, looks = prop_lookups(low_halves(table_calls(turned_choices(split_addresses(body, decls))), sdef))
     header = '#include "game/prop.h"'
-    return body, ([header] + [d for d in decls if d != header] if looks else decls)
+    return table_forms.applied(body), ([header] + [d for d in decls if d != header] if looks else decls)
 
 
 if __name__ == '__main__':

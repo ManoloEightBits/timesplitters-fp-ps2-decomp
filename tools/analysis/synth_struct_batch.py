@@ -30,6 +30,7 @@ import branch_forms  # noqa: E402
 import game_idioms  # noqa: E402
 import index_loops  # noqa: E402
 import loop_forms  # noqa: E402
+import table_forms  # noqa: E402
 import stack_objects  # noqa: E402
 import struct_fields  # noqa: E402
 import use_types  # noqa: E402
@@ -43,22 +44,38 @@ _NAMED = {s: a for s, a in verify.load_symbols().items() if not re.match(r'(?:(?
 DATA_NAME = '(?:%s)' % '|'.join([r'data_[0-9A-Fa-f]{8}'] + [re.escape(s) for s, a in sorted(_NAMED.items()) if a >= DATA_START])
 SYM_NAME = '(?:%s)' % '|'.join([r'(?:func|data)_[0-9A-Fa-f]{8}'] + [re.escape(s) for s in sorted(_NAMED)])
 
-# The rewrites know a function by its address name. Game functions with a real name get it back when a block is written.
+# The rewrites know a function or global by its address name. Those with a real name get it back when a block is written.
 _REAL = {f'func_{a:08X}': s for s, a in _NAMED.items() if a < 0x005701C8}
+# The globals of include/game/ keep their name, because their type comes with it, unless they are plain numbers (_PLAIN: {name: header}).
+_EXTERNS = [(typ.strip(), s, p.name) for p in sorted((REPO / 'include' / 'game').glob('*.h'))
+            for typ, s in re.findall(r'(?m)^extern ([\w ]+?[ *]+)(\w+)(?:\[[^\]]*\])*;', p.read_text())]
+_PLAIN = {s: h for typ, s, h in _EXTERNS if typ == 's32' and s != 'camNumViews'}
+_REAL.update({f'data_{a:08X}': s for s, a in _NAMED.items() if a >= DATA_START and (s in _PLAIN or s not in {e[1] for e in _EXTERNS})})
 _TO_ADDRESS = re.compile(r'\b(%s)\b' % '|'.join(sorted(map(re.escape, _REAL.values()))) if _REAL else r'(?!)')
 _BY_NAME = {s: a for a, s in _REAL.items()}
 
 
 def address_names(text):
-    return _TO_ADDRESS.sub(lambda m: _BY_NAME[m[1]], text)
+    text = _TO_ADDRESS.sub(lambda m: _BY_NAME[m[1]], text)
+    lines = [f'extern s32 {_BY_NAME[name]};\n' for name, header in _PLAIN.items()
+             if name in _BY_NAME and f'"game/{header}"' in text and f'\nextern s32 {_BY_NAME[name]};\n' not in text]
+    if lines:  # its header declares it under the real name: real_names() takes the line out again
+        at = text.rindex('\n', 0, text.rindex('#include "game/') + 1) + 1
+        at = text.index('\n', at) + 1
+        text = text[:at] + ''.join(lines) + text[at:]
+    return text
 
 
 def real_names(text):
-    return re.sub(r'\bfunc_[0-9A-F]{8}\b', lambda m: _REAL.get(m[0], m[0]), text)
+    text = re.sub(r'\b(?:func|data)_[0-9A-F]{8}\b', lambda m: _REAL.get(m[0], m[0]), text)
+    for name, header in _PLAIN.items():  # declared by its header
+        if f'"game/{header}"' in text:
+            text = text.replace(f'\nextern s32 {name};\n', '\n')
+    return text
 
 
 def load_addresses():
-    """config/symbols.txt with the address names of the functions in _REAL too."""
+    """config/symbols.txt with the address names of the symbols in _REAL too."""
     out = verify.load_symbols()
     out.update({a: _NAMED[s] for a, s in _REAL.items()})
     return out
@@ -191,6 +208,7 @@ def infer_arg0_struct(addr, draft_text, conv=None):
         return None, err, None, None
     if draft_text is None:  # the conversion above found a form it cannot write
         return None, None, None, None
+    draft_text, decls = address_names(draft_text), [address_names(d) for d in decls]
     if re.search(r'\bD_[0-9A-Fa-f]{6,8}\b', draft_text):
         return None, 'raw D_ global', None, None
     if re.search(r'\.(?:L|rodata|data|sdata)[0-9A-Fa-f]*\b', draft_text):
@@ -2319,7 +2337,7 @@ def search_from(k, body):
                        ('width', lambda b: [typed_loads(b)]), ('u8', lambda b: [byte_pointers(b)]),
                        ('buffer', lambda b: [buffer_size(b, best)] if best else []),
                        ('shared', lambda b: [shared_addresses(b)]), ('flag', lambda b: [flag_updates(b)]),
-                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)]), ('index', index_loops.forms), ('float', float_stores), ('constants', lambda b: [inline_constants(b)]), ('global', lambda b: [direct_globals(b)]), ('early', lambda b: [early_values(b)]), ('defaults', branch_forms.repeated_defaults), ('else', branch_forms.default_else), ('wide', wide_loads if narrow(best) else lambda b: []),
+                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)]), ('index', index_loops.forms), ('table', table_forms.forms), ('float', float_stores), ('constants', lambda b: [inline_constants(b)]), ('global', lambda b: [direct_globals(b)]), ('early', lambda b: [early_values(b)]), ('defaults', branch_forms.repeated_defaults), ('else', branch_forms.default_else), ('wide', wide_loads if narrow(best) else lambda b: []),
                        ('word', wide_locals), ('call', returned_pointer_call)):
         for v in make(body):
             if v == body:

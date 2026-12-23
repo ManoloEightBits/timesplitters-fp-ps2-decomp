@@ -41,8 +41,10 @@ import game_idioms  # noqa: E402
 import loop_forms  # noqa: E402
 import one_prototype  # noqa: E402
 import synth_struct_batch  # noqa: E402
+import table_forms  # noqa: E402
 import ts2_calls  # noqa: E402
 import ts2_match  # noqa: E402
+import use_struct  # noqa: E402
 import use_types  # noqa: E402
 import ts2_symbols  # noqa: E402
 import body_variants  # noqa: E402
@@ -907,6 +909,78 @@ class TestTs2Calls(unittest.TestCase):
         ours = {101: ([], [110, 111, 112]), 110: ([], []), 111: ([], []), 112: ([], [])}
         found = ts2_calls.votes(ours, theirs, {1: 101, 10: 110, 12: 112})
         self.assertEqual({k: dict(v) for k, v in found.items()}, {11: {111: 1}})
+
+
+class TestUseStruct(unittest.TestCase):
+    HEADER = """typedef struct pad_s
+{
+    s32 extref; /* 0x00 */
+    f32 pos[3]; /* 0x0C */
+} pad_s;
+"""
+    BLOCK = """#include "common/types.h"
+
+typedef struct UnkObj1
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0xC];
+    f32 mField10; /* 0x10 */
+} UnkObj1;
+
+f32 func_1(UnkObj1 *arg0)
+{
+    return arg0->mField10 + ((UnkObj1 *)(tab + (arg0->mField00 << 5)))->mField10;
+}
+"""
+
+    def test_fields_take_their_names(self):
+        fields = use_struct.header_fields(self.HEADER, 'pad_s')
+        self.assertEqual(fields[0x14], ('f32', 'pos[2]'))
+        text, why = use_struct.replace_type(self.BLOCK, 'UnkObj1', 'pad_s', 'pad.h', fields)
+        self.assertIsNone(why)
+        self.assertIn('return arg0->pos[1] + ((pad_s *)(tab + (arg0->extref << 5)))->pos[1];', text)
+        self.assertIn('#include "game/pad.h"', text)
+        self.assertNotIn('UnkObj1', text)
+
+    def test_a_missing_field_leaves_the_block(self):
+        text, why = use_struct.replace_type(self.BLOCK, 'UnkObj1', 'pad_s', 'pad.h', {0: ('s32', 'extref')})
+        self.assertIsNone(text)
+        self.assertIn('10', why)
+
+
+class TestTableForms(unittest.TestCase):
+    LOOP = """void f(void)
+{
+    s32 *var_t3;
+    s32 var_t2;
+    var_t2 = 0xD;
+    var_t3 = (u8 *)&data_0061ED80 + 4;
+    do
+    {
+        *var_t3 = 0;
+        var_t2 -= 1;
+        var_t3 += 2;
+    } while (var_t2 >= 0);
+}
+"""
+
+    def test_a_pointer_inside_the_first_row_is_an_index(self):
+        out = table_forms.rows(self.LOOP)
+        self.assertIn('for (var_t2 = 0; var_t2 < 14; var_t2++)', out)
+        self.assertIn('((struct { char a[0x4]; s32 v; } *)&data_0061ED80)[var_t2].v = 0;', out)
+        self.assertNotIn('var_t3', out)
+
+    def test_a_counter_used_in_the_loop_stays(self):
+        text = self.LOOP.replace('*var_t3 = 0;', '*var_t3 = var_t2;')
+        self.assertEqual(table_forms.rows(text), text)
+
+    def test_only_the_inner_table_holds_halves(self):
+        text = '    x = *(s32 *)((*(s32 *)((i * 2) + &data_00624520) * 4) + data_006227BC);'
+        self.assertEqual(table_forms.halves(text), text.replace('*(s32 *)((i', '*(s16 *)((i'))
+
+    def test_a_filled_variable_among_floats(self):
+        text = '    s32 sp0;\n    f(&sp0);\n    return (g(x) - sp0) * 1.8e+02f;\n'
+        self.assertIn('f32 sp0;', table_forms.stack_floats(text))
 
 
 class TestIdiomRules(unittest.TestCase):

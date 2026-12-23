@@ -33,6 +33,7 @@ import branch_forms  # noqa: E402
 import draft_lab  # noqa: E402
 import index_loops  # noqa: E402
 import loop_forms  # noqa: E402
+import table_forms  # noqa: E402
 import m2c_sweep  # noqa: E402
 import mutations  # noqa: E402
 import order_forms  # noqa: E402
@@ -99,6 +100,7 @@ class Bench:
                                  branch_forms.joined_conditions, ssb.shared_addresses, ssb.flag_updates, ssb.typed_loads,
                                  ssb.byte_arithmetic)]
         forms += itertools.islice(ssb.copied_jumps(t), 12)
+        forms += table_forms.forms(t)
         forms += itertools.islice(ssb.float_stores(t), 6)
         forms += [ssb.inline_constants(t), ssb.direct_globals(t), ssb.early_values(t), *branch_forms.repeated_defaults(t), *branch_forms.default_else(t)]
         forms += itertools.islice(index_loops.forms(t), 8) if '\ndo\n' in re.sub(r'(?m)^ +', '', t) else []
