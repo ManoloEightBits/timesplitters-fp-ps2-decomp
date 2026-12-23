@@ -5,10 +5,13 @@
 
 missing: a callee defined in src/ takes more integer parameters than the draft passes. m2c drops an argument that is
   still in its register from the caller's own parameters: it goes back in, and the caller gets that parameter.
+forwarded: a function with arguments on the stack (`arg_sp0`) has all eight in registers, and m2c drops the ones it only
+  hands on: they go back in, to the function and to its calls.
+fewer: a register that still holds a variable of the caller is not an argument: `f(x, x)` was `f(x)`.
 mixed: integers and floats take their registers apart, so the order between the two kinds does not show in the draft; it
   changes the order in which the compiler loads them. Every way to mix them is a form, for a callee and for the function.
 
-Both yield (body, declarations), to be tried one at a time.
+All yield (body, declarations), to be tried one at a time.
 """
 import functools
 import itertools
@@ -95,6 +98,49 @@ def missing(body, decls, known=None):
                 form = form[:a] + ', '.join(args[:at] + extra + args[at:]) + form[z:]
             form = head[1] + ', '.join(head_params) + head[3] + form[head.end():]
             yield form, [d for d in decls if f'{name}(' not in d] + [f"{ret}{name}({', '.join(map(without_name, params))});"]
+
+
+def with_types(decls, name, params):
+    """The declarations with other parameters for one callee."""
+    return [re.sub(rf'(\b{name}\().*\);$', lambda m: f"{m[1]}{', '.join(params)});", d) for d in decls]
+
+
+def types_of(decls, name):
+    found = next((re.search(rf'\b{name}\((.*)\);$', d) for d in decls if re.search(rf'\b{name}\(', d)), None)
+    return split(found[1]) if found else None
+
+
+def forwarded(body, decls):
+    head = HEAD.search(body)
+    params = split(head[2]) if head and 'arg_sp' in head[2] else []
+    if not params or not all(re.search(r'arg(?:\d+|_sp\w+)$', p) for p in params):
+        return
+    names = [re.search(r'(\w+)$', p)[1] for p in params]
+    lost = [f'arg{i}' for i in range(8) if f'arg{i}' not in names]
+    order = sorted([*params, *(f's32 {n}' for n in lost)],
+                   key=lambda p: int(re.search(r'arg(\d+)$', p)[1]) if re.search(r'arg\d+$', p) else 8 + int(re.search(r'arg_sp(\w+)$', p)[1], 16))
+    full = body[:head.start(2)] + ', '.join(order) + body[head.end(2):]
+    yield full, decls
+    for name in callees(full):
+        types, spans = types_of(decls, name), list(calls(full, name))
+        for count in range(1, len(lost) + 1):
+            if types is None or len(spans) != 1:
+                break
+            start, end = spans[0]
+            args = [*lost[:count], *split(full[start:end])]
+            yield full[:start] + ', '.join(args) + full[end:], with_types(decls, name, ['s32'] * count + types)
+
+
+def fewer(body, decls):
+    for name in callees(body):
+        types, spans = types_of(decls, name), list(calls(body, name))
+        every = [split(body[a:b]) for a, b in spans]
+        if types is None or not every or any(not a or len(a) != len(types) or not re.fullmatch(r'\w*[a-z_]\w*', a[-1]) for a in every):
+            continue
+        out = body
+        for (start, end), args in zip(reversed(spans), reversed(every)):
+            out = out[:start] + ', '.join(args[:-1]) + out[end:]
+        yield out, with_types(decls, name, types[:-1])
 
 
 def mixtures(params):

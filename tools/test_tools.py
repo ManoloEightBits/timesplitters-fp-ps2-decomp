@@ -42,6 +42,7 @@ import loop_forms  # noqa: E402
 import one_prototype  # noqa: E402
 import synth_struct_batch  # noqa: E402
 import argument_forms  # noqa: E402
+import exit_forms  # noqa: E402
 import frame_forms  # noqa: E402
 import reread_forms  # noqa: E402
 import return_forms  # noqa: E402
@@ -1149,9 +1150,40 @@ class TestFrameForms(unittest.TestCase):
         self.assertTrue(any('    }\n    else\n    {\n        var_v0 = 0;\n    }\n    return var_v0;' in form for form in out))
         self.assertTrue(any('        return h();\n    }\n    return 0;\n}' in form for form in out))
 
+    def test_a_byte_read_through_a_pointer_is_copied(self):
+        text = 'void f(u8 *arg0)\n{\n    u8 temp_t3;\n    temp_t3 = *arg0;\n    g(temp_t3);\n}\n'
+        self.assertIn('    __builtin_memcpy(&temp_t3, arg0, 1);\n    g(temp_t3);', next(iter(frame_forms.copies(text))))
+
+    def test_the_count_goes_to_the_top_of_the_loop(self):
+        text = 'void f(s32 x)\n{\n    s32 n;\n    n = x - 1;\n    do\n    {\n        g();\n        n -= 1;\n    } while (n != 0);\n}\n'
+        self.assertIn('    n = x;\n    do\n    {\n        n -= 1;\n        g();\n    } while', next(iter(frame_forms.counted(text))))
+
+    def test_arguments_on_the_stack_bring_back_the_registers(self):
+        text = 'void f(s32 arg_sp0, s32 arg_sp8)\n{\n    func_00000010(arg_sp0, arg_sp8, 3);\n}\n'
+        out = list(argument_forms.forwarded(text, ['void func_00000010(s32, s32, s32);']))
+        body, decls = out[-1]
+        self.assertIn('func_00000010(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg_sp0, arg_sp8, 3);', body)
+        self.assertEqual(decls[0].count('s32'), 11)
+
+    def test_a_field_with_an_operator_keeps_its_parentheses(self):
+        text = 'void f(A *p)\n{\n    s32 v;\n    v = p->mField08 & 4;\n    if (v != 0)\n    {\n        g();\n    }\n}\n'
+        self.assertIn('if ((p->mField08 & 4) != 0)', next(iter(reread_forms.direct_fields(text))))
+
     def test_a_word_between_two_stack_variables(self):
         text = 'void f(void)\n{\n    UnkObj1_sp0 sp0;\n    s32 sp4;\n    g(&sp0, &sp4);\n}\n'
         self.assertIn('    s32 sp0;\n', next(iter(frame_forms.small_objects(text))))
+
+
+class TestExitForms(unittest.TestCase):
+    def test_a_loop_with_two_ways_out(self):
+        text = 's32 f(A *p)\n{\n    s32 v;\n    v = 0;\nloop_1:\n    if (p->mField00 == 4)\n    {\n        v = 1;\n    }\n    else\n    {\n        p = p->mField08;\n        if (p == 0)\n        {\n        }\n        else\n        {\n            goto loop_1;\n        }\n    }\n    return v;\n}\n'
+        out = list(exit_forms.forms(text))
+        self.assertTrue(any('        v = 1;\n            break;' in f and '} while (p != 0);' in f and 'goto' not in f for f in out))
+
+    def test_two_counters_are_one(self):
+        text = 'void f(void)\n{\n    s32 i;\n    s32 j;\n    i = 0;\n    j = 0;\n    do\n    {\n        i += 1;\n        g(j);\n        j = i;\n    } while (i < 5);\n}\n'
+        out, = exit_forms.forms(text)
+        self.assertEqual(out, 'void f(void)\n{\n    s32 i;\n    for (i = 0; i < 5; i++)\n    {\n        g(i);\n    }\n}\n')
 
 
 class TestIdiomRules(unittest.TestCase):

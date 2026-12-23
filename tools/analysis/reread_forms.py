@@ -10,10 +10,12 @@ other_way: `if (c) { A } else { B }` was `if (!c) { B } else { A }`: the compile
 split_calls: `v = 1; if ((a) || (v = 2, (b))) { f(v); }` was two ifs with a call each, that the compiler joined.
 one_variable: `var_x` and `var_x_2`, which m2c separates, were one variable.
 returning: a call through a pointer whose result is dropped may still return one, which moves the pointer to $v0.
+reordered: three assignments in a row in every order, for the same case.
 moved: each statement a few lines further down, for a function where only the order or the registers differ.
 
 constants is one rewrite; the others give one form for each place they fit, to be tried one at a time (forms: all of them).
 """
+import itertools
 import re
 import sys
 
@@ -46,6 +48,8 @@ def direct_fields(body):
             continue
         read = re.sub(r'^\((?:[us]\d+|f32)\) (?=\(\()', '', read)
         rest = re.sub(rf'(?m)^    {re.escape(kind)} ?{name};\n', '', rest)
+        if re.search(r' [-+*/%&|^<>]+ ', read):
+            read = f'({read})'
         yield re.sub(rf'(?<![\w.>]){name}\b', lambda _: read, rest)
 
 
@@ -110,6 +114,17 @@ def moved(body):
             if not plain.match(lines[j]) or plain.match(lines[j])[1] != m[1]:
                 break
             yield '\n'.join([*lines[:i], *lines[i + 1:j + 1], line, *lines[j + 1:]])
+
+
+def reordered(body):
+    """Three assignments in a row in each other order, such as the members of a vector."""
+    lines = body.split('\n')
+    plain = re.compile(r'( +)[^{}\n]* = [^{}\n]*;$')
+    for i in range(len(lines) - 2):
+        found = [plain.match(line) for line in lines[i:i + 3]]
+        if all(found) and len({m[1] for m in found}) == 1:
+            for order in list(itertools.permutations(lines[i:i + 3]))[1:]:
+                yield '\n'.join([*lines[:i], *order, *lines[i + 3:]])
 
 
 def forms(body):
