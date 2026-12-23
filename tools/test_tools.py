@@ -41,6 +41,7 @@ import game_idioms  # noqa: E402
 import loop_forms  # noqa: E402
 import one_prototype  # noqa: E402
 import synth_struct_batch  # noqa: E402
+import reread_forms  # noqa: E402
 import table_forms  # noqa: E402
 import ts2_calls  # noqa: E402
 import ts2_match  # noqa: E402
@@ -981,6 +982,50 @@ class TestTableForms(unittest.TestCase):
     def test_a_filled_variable_among_floats(self):
         text = '    s32 sp0;\n    f(&sp0);\n    return (g(x) - sp0) * 1.8e+02f;\n'
         self.assertIn('f32 sp0;', table_forms.stack_floats(text))
+
+
+class TestRereadForms(unittest.TestCase):
+    BODY = """void f(X *arg0)
+{
+    s32 temp_t2;
+    temp_t2 = arg0->mField08;
+    if (temp_t2 & 1)
+    {
+        g();
+        temp_t2 = arg0->mField08;
+    }
+    if (temp_t2 & 2)
+    {
+        h();
+    }
+    else
+    {
+        k();
+    }
+}
+"""
+
+    def test_a_variable_that_holds_one_field_is_the_field(self):
+        out, = reread_forms.direct_fields(self.BODY)
+        self.assertNotIn('temp_t2', out)
+        self.assertEqual(out.count('if (arg0->mField08 &'), 2)
+
+    def test_a_variable_with_another_value_stays(self):
+        for line in ('temp_t2 = 3;', 'temp_t2 += 1;', 'q(&temp_t2);'):
+            self.assertEqual(list(reread_forms.direct_fields(self.BODY.replace('g();', line))), [], line)
+
+    def test_an_if_else_the_other_way_round(self):
+        out, = reread_forms.other_way(self.BODY)
+        self.assertIn('if (!(temp_t2 & 2))\n    {\n        k();\n    }\n    else\n    {\n        h();', out)
+        self.assertEqual(reread_forms.opposite('a->b == 0'), 'a->b != 0')
+        self.assertEqual(reread_forms.opposite('(a == 0) && (b == 1)'), '!((a == 0) && (b == 1))')
+
+    def test_a_read_only_float_is_a_number(self):
+        decls = ['extern f32 data_0060ED40;', 'extern f32 data_00661CF8;']
+        body, left = reread_forms.constants('x = data_0060ED40 + data_00661CF8;', decls, {0x60ED40: '5.5f'}.get)
+        self.assertEqual((body, left), ('x = 5.5f + data_00661CF8;', decls[1:]))
+        taken = 'g(&data_0060ED40);'
+        self.assertEqual(reread_forms.constants(taken, decls, {0x60ED40: '5.5f'}.get), (taken, decls))
 
 
 class TestIdiomRules(unittest.TestCase):

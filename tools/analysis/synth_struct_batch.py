@@ -30,6 +30,7 @@ import branch_forms  # noqa: E402
 import game_idioms  # noqa: E402
 import index_loops  # noqa: E402
 import loop_forms  # noqa: E402
+import reread_forms  # noqa: E402
 import table_forms  # noqa: E402
 import stack_objects  # noqa: E402
 import struct_fields  # noqa: E402
@@ -540,6 +541,7 @@ def _convert(addr, sz, conv=None):
         body, decls = game_idioms.applied(local_elements(word_tables(cells(body, decls), decls)), decls, sdef)
         import float_params  # it imports this module
         body, decls = float_params.float_zeros(added_bits(shifted_tables(body, decls)), decls, ctx)
+        body, decls = reread_forms.constants(body, decls, float_at)  # once the globals have their types
     return addr, sz, sdef, body, decls, datasyms
 
 
@@ -2337,7 +2339,7 @@ def search_from(k, body):
                        ('width', lambda b: [typed_loads(b)]), ('u8', lambda b: [byte_pointers(b)]),
                        ('buffer', lambda b: [buffer_size(b, best)] if best else []),
                        ('shared', lambda b: [shared_addresses(b)]), ('flag', lambda b: [flag_updates(b)]),
-                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)]), ('index', index_loops.forms), ('table', table_forms.forms), ('float', float_stores), ('constants', lambda b: [inline_constants(b)]), ('global', lambda b: [direct_globals(b)]), ('early', lambda b: [early_values(b)]), ('defaults', branch_forms.repeated_defaults), ('else', branch_forms.default_else), ('wide', wide_loads if narrow(best) else lambda b: []),
+                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)]), ('index', index_loops.forms), ('table', table_forms.forms), ('field', lambda b: itertools.islice(reread_forms.direct_fields(b), 8)), ('other way', lambda b: itertools.islice(reread_forms.other_way(b), 12)), ('float', float_stores), ('constants', lambda b: [inline_constants(b)]), ('global', lambda b: [direct_globals(b)]), ('early', lambda b: [early_values(b)]), ('defaults', branch_forms.repeated_defaults), ('else', branch_forms.default_else), ('wide', wide_loads if narrow(best) else lambda b: []),
                        ('word', wide_locals), ('call', returned_pointer_call)):
         for v in make(body):
             if v == body:

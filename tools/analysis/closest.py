@@ -5,19 +5,24 @@ start by hand, and where to see which mistake repeats.
     tools/py tools/analysis/closest.py [--size MIN MAX] [--skip ADDR ...] [--show N] [-w WORKERS]
     tools/py tools/analysis/closest.py --func ADDR ...
     tools/py tools/analysis/closest.py --opcodes N [--size MIN MAX]
+    tools/py tools/analysis/closest.py --climb SECONDS [--size MIN MAX]
 
 Prints a summary, then the C of the first N functions with the instructions one side has and the other lacks. distance()
 measures any body: it tells whether a rule brings a sample of drafts closer or farther before it is applied to all.
 --opcodes counts, over all the drafts, which instruction ours has in the place of another of the game: a frequent pair is one
-mistake of the converter repeated (`daddu` for `mtc1`: a float passed as an integer)."""
+mistake of the converter repeated (`daddu` for `mtc1`: a float passed as an integer).
+--climb applies the forms of reread_forms.py one at a time to the drafts within 20 instructions, keeps what comes closer and
+prints the C of those that match, for draft_lab.py try."""
 import argparse
 import collections
 import difflib
 import multiprocessing
 import struct
+import time
 from concurrent.futures import ProcessPoolExecutor
 
 import draft_lab
+import reread_forms
 import synth_struct_batch as ssb
 import verify
 
@@ -98,6 +103,28 @@ def opcodes(most, workers):
         print(f'{len(found):5} {ours} where the game has {game}: ' + ' '.join(f'{a:08X}/{n}' for n, a in sorted(found)[:5]))
 
 
+def climb(job):
+    """(address, first distance, last distance, body, out of time) after keeping each form that comes closer."""
+    k, end = job
+    cand = CANDS[k]
+    body, decls = cand[3], cand[4]
+    first = best = distance(cand, body, decls)[0]
+    while 0 < best < 20:
+        closer = None
+        for form in [*reread_forms.other_way(body), *reread_forms.direct_fields(body)]:
+            if time.time() > end:
+                return cand[0], first, best, body, True
+            n = distance(cand, form, decls)[0]
+            if n < best:
+                best, closer = n, form
+            if not n:
+                break
+        if closer is None:
+            break
+        body = closer
+    return cand[0], first, best, body, False
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--size', type=int, nargs=2, default=(250, 520), metavar=('MIN', 'MAX'))
@@ -105,6 +132,7 @@ def main():
     ap.add_argument('--skip', type=lambda x: int(x, 16), nargs='+', default=[], help='already looked at')
     ap.add_argument('--show', type=int, default=9)
     ap.add_argument('--opcodes', type=int, metavar='N', help='the N most frequent pairs of instructions')
+    ap.add_argument('--climb', type=int, metavar='SECONDS', help='try the forms of reread_forms.py for this long')
     ap.add_argument('-w', '--workers', type=int, default=8)
     args = ap.parse_args()
     start()
@@ -116,6 +144,17 @@ def main():
         return
     if args.opcodes:
         opcodes(args.opcodes, args.workers)
+        return
+    if args.climb:
+        end = time.time() + args.climb
+        with ProcessPoolExecutor(args.workers, multiprocessing.get_context('fork')) as pool:
+            done = list(pool.map(climb, [(k, end) for k in range(len(CANDS))], chunksize=6))
+        near = sorted((best, f'{addr:08X}') for addr, first, best, _, _ in done if 0 < best < min(first, 3))
+        print(f'{sum(best < first for _, first, best, _, _ in done)} closer, {sum(late for *_, late in done)} out of time; near: '
+              + ' '.join(f'{addr}:{best}' for best, addr in near))
+        for addr, first, best, body, _ in done:
+            if first and not best:
+                print(f'=== {addr:08X}\n{body}')
         return
     with ProcessPoolExecutor(args.workers, multiprocessing.get_context('fork')) as pool:
         ranked = sorted(pool.map(rank, range(len(CANDS)), chunksize=8))
