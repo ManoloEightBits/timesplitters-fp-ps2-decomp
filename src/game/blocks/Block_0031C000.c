@@ -103,7 +103,8 @@ void func_0031EB50(UnkObj31EB50 *arg0)
     }
 }
 
-void func_0031D7B0();
+struct UnkObj31D7B0;
+void func_0031D7B0(struct UnkObj31D7B0 *arg0);
 void func_0018C3A8(void *, s32);
 
 /* Synthesized from m2c (0x0031D8E8) */
@@ -294,4 +295,64 @@ void func_0031F3E0(void)
         sp0.mField00 = 0x347;
         ((UnkObj31F3E0_temp_v0 *)temp_v0)->mField22C = func_00111A00(&sp0);
     }
+}
+
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+void func_0018F328(void *);
+void func_001E2720(s32, s32, s32, void *, s32, s32, s32, f32);
+
+/* Synthesized from m2c (0x0031D7B0) */
+typedef struct UnkObj31D7B0
+{
+    char pad00[0x68];
+    f32 mField68; /* 0x68 */
+    char pad6C[0x4];
+    f32 mField70; /* 0x70 */
+    char pad74[0x28];
+    s32 mField9C; /* 0x9C */
+    char padA0[0x18];
+    f32 mFieldB8; /* 0xB8 */
+    char padBC[0x4];
+    f32 mFieldC0; /* 0xC0 */
+    char padC4[0xE0];
+    f32 mField1A4; /* 0x1A4 */
+    char pad1A8[0x1C];
+    f32 mField1C4; /* 0x1C4 */
+    char pad1C8[0x48];
+    s32 mField210; /* 0x210 */
+} UnkObj31D7B0;
+
+void func_0031D7B0(UnkObj31D7B0 *arg0)
+{
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 temp_f7;
+
+    temp_f7 = arg0->mField68;
+    f32 temp_f3;
+    temp_f2 = arg0->mField1C4;
+    temp_f1 = arg0->mField1A4;
+    if (((temp_f7 - temp_f2) - 0.1f) > temp_f1)
+    {
+        temp_f3 = arg0->mFieldB8;
+        temp_f0 = data_00669388 * 5.0f;
+        arg0->mFieldB8 = (f32) (temp_f3 + (data_00669388 * (0.5f / (f32) data_0066EBA8)));
+        arg0->mField68 = (f32) (temp_f7 - (temp_f3 * data_00669388));
+        arg0->mField70 = (f32) (arg0->mField70 + temp_f0);
+        arg0->mFieldC0 = (f32) (arg0->mFieldC0 + temp_f0);
+    }
+    else
+    {
+        arg0->mField68 = (f32) (temp_f1 + temp_f2 + 0.1f);
+        if (4 & arg0->mField9C)
+        {
+            func_001E2720(0x1B, 0x17, ((u8 *)arg0) + 0x64, 0, arg0->mField210, arg0, 1, 0.0f);
+            arg0->mField9C = (s32) (arg0->mField9C & ~4);
+        }
+        func_0018C060(arg0, 3, 0);
+        func_0018F328(arg0);
+    }
+    return;
 }

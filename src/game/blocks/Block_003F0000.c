@@ -267,3 +267,53 @@ void func_003F1838(Vertex *arg0, f32 arg1)
     func_002E0F48();
 }
 #endif
+
+/* Synthesized from m2c (0x003F0210) */
+typedef struct UnkObj3F0210_var_t2
+{
+    char pad00[0x4A54];
+    s32 mField4A54; /* 0x4A54 */
+    char pad4A58[0x8];
+    f32 mField4A60; /* 0x4A60 */
+    s32 mField4A64; /* 0x4A64 */
+} UnkObj3F0210_var_t2;
+
+f32 func_003F0210(s32 arg0, f32 fparg0)
+{
+    f32 var_f12;
+    f32 var_f1;
+    s32 var_t1;
+    void *var_t2;
+
+    var_f12 = fparg0;
+    var_t1 = 5;
+    var_t2 = data_006B0A30;
+    for (var_t1 = 0; var_t1 < 0x6; var_t1++)
+    {
+        if ((((UnkObj3F0210_var_t2 *)var_t2)->mField4A54 == 5) && (((UnkObj3F0210_var_t2 *)var_t2)->mField4A64 == arg0))
+        {
+            var_f1 = ((UnkObj3F0210_var_t2 *)var_t2)->mField4A60 - var_f12;
+            while (var_f1 <= -1.8e+02f)
+            {
+                var_f1 += 3.6e+02f;
+            }
+            while (1.8e+02f < var_f1)
+            {
+                var_f1 -= 3.6e+02f;
+            }
+            if (fabsf(var_f1) < 45.0f)
+            {
+                if (var_f1 > 0.0f)
+                {
+                    var_f12 -= 45.0f - var_f1;
+                }
+                else
+                {
+                    var_f12 += var_f1 + 45.0f;
+                }
+            }
+        }
+        var_t2 += 0x44;
+    }
+    return var_f12;
+}

@@ -58,7 +58,8 @@ void func_00330B38(UnkObj330B38 *arg0)
     arg0->mFieldD0 = (f32) (arg0->mFieldD0 + ((f32) data_00669380 * (1.0f / (f32) data_0066EBA8) * 230.4f));
 }
 
-void func_00330CC0();
+struct UnkObj330CC0_arg1;
+s32 func_00330CC0(s32 arg0, struct UnkObj330CC0_arg1 *arg1);
 void func_00290408(s32, void *, s32);
 
 /* Synthesized from m2c (0x00330EA0) */
@@ -356,4 +357,104 @@ f32 func_00333BB8(void)
     temp_v0 = func_00277E40();
     var_f2 = (f32) (u32) temp_v0;
     return (var_f2 * 2.3283064e-10f * 0.2f) + 0.2f;
+}
+
+extern s32 data_0068C18C;
+extern s32 data_008282C8;
+extern s32 data_00628F80;
+s32 func_001BC848(void *, f32, f32);
+void func_00224288(s32, s32, s32, s32, s32, s32, void *, f32 *, f32);
+void *func_0028ED90();
+s32 miscTextureGetNum(s32);
+
+/* Synthesized from m2c (0x00330CC0) */
+typedef struct UnkObj330CC0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj330CC0_arg1;
+typedef struct UnkObj330CC0_temp_v0
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj330CC0_temp_v0;
+typedef struct UnkObj330CC0_elem
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj330CC0_elem;
+typedef struct UnkObj330CC0_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj330CC0_sp0;
+typedef struct UnkObj330CC0_sp10
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj330CC0_sp10;
+
+s32 func_00330CC0(s32 arg0, UnkObj330CC0_arg1 *arg1)
+{
+    f32 temp_f3;
+    UnkObj330CC0_sp0 sp0;
+    UnkObj330CC0_sp10 sp10;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 temp_f4;
+    f32 temp_f5;
+    f32 temp_f6;
+    f32 temp_f7;
+    f32 temp_f8;
+    void *temp_v0;
+
+    if ((data_00628F80 != data_0068C18C) && (arg1 != ((void *)0)) && (arg1 != (void *)-0xC))
+    {
+        temp_f2 = ((UnkObj330CC0_elem *)(u8 *)(&data_008282C8))->mField00 - arg1->mField00;
+        temp_f1 = ((UnkObj330CC0_elem *)(u8 *)(&data_008282C8))->mField08 - arg1->mField08;
+        temp_f0 = ((UnkObj330CC0_elem *)(u8 *)(&data_008282C8))->mField04 - arg1->mField04;
+        if (((temp_f2 * temp_f2) + (temp_f0 * temp_f0) + (temp_f1 * temp_f1)) > 0.04f)
+        {
+            temp_v0 = func_0028ED90();
+            temp_f8 = arg1->mField00;
+            temp_f7 = arg1->mField04;
+            temp_f2_2 = temp_f8 - ((UnkObj330CC0_temp_v0 *)temp_v0)->mField64;
+            temp_f6 = arg1->mField08;
+            temp_f0_2 = temp_f7 - ((UnkObj330CC0_temp_v0 *)temp_v0)->mField68;
+            temp_f1_2 = temp_f6 - ((UnkObj330CC0_temp_v0 *)temp_v0)->mField6C;
+            if (((temp_f2_2 * temp_f2_2) + (temp_f0_2 * temp_f0_2) + (temp_f1_2 * temp_f1_2)) < 0.09f)
+            {
+                temp_f3 = -arg1->mField0C;
+                temp_f4 = -arg1->mField10;
+                temp_f5 = -arg1->mField14;
+                sp10.mField00 = temp_f3;
+                sp10.mField04 = temp_f4;
+                sp0.mField00 = temp_f8 + (temp_f3 * -0.1f);
+                sp0.mField04 = temp_f7 + (temp_f4 * -0.1f);
+                sp10.mField08 = temp_f5;
+                sp0.mField08 = temp_f6 + (temp_f5 * -0.1f);
+                func_00224288(miscTextureGetNum(0x3AF), 1, 0x7F3F3F3F, 0, 1, func_001BC848(&sp0, 0.0f, 0.0f), &sp0, &sp10, 0.55f);
+                ((UnkObj330CC0_elem *)(u8 *)(&data_008282C8))->mField00 = (f32) arg1->mField00;
+                data_0068C18C = data_00628F80;
+                ((UnkObj330CC0_elem *)(u8 *)(&data_008282C8))->mField04 = (f32) arg1->mField04;
+                ((UnkObj330CC0_elem *)(u8 *)(&data_008282C8))->mField08 = (f32) arg1->mField08;
+            }
+        }
+    }
+    return 0;
 }

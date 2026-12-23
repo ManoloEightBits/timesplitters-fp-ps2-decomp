@@ -215,3 +215,20 @@ void func_00126940(UnkObj126940 *arg0)
     arg0->mField18 = 0;
     arg0->mField0C = 0;
 }
+
+extern char data_00624520;
+extern char data_00626BE0;
+
+/* Synthesized from m2c (0x00127460) */
+s32 func_00127460(s32 arg0)
+{
+    s32 var_v0;
+    int tmp1 = arg0;
+
+    var_v0 = 0;
+    if ((tmp1 > 0) && ((u32) (arg0 - 0x25) < 0xBDEU))
+    {
+        var_v0 = *(s32 *)((*(s16 *)((arg0 * 2) + (u8 *)&data_00624520) * 4) + &data_00626BE0);
+    }
+    return var_v0;
+}

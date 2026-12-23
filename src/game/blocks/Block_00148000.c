@@ -524,3 +524,40 @@ void *func_00148B70(UnkObj148B70 *arg0, s32 arg1)
     }
     return temp_v0;
 }
+
+void func_0014BF90();
+
+/* Synthesized from m2c (0x0014BF30) */
+typedef struct UnkObj14BF30
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0xF0];
+    s32 mFieldF4; /* 0xF4 */
+} UnkObj14BF30;
+typedef struct UnkObj14BF30_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj14BF30_elem;
+
+void func_0014BF30(UnkObj14BF30 *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    s32 *temp_t2;
+    s32 temp_t3;
+    s32 var_t0;
+
+    arg0->mFieldF4 = arg1;
+    var_t0 = 0;
+    arg0->mField00 = arg3;
+    if (arg3 > 0)
+    {
+        do
+        {
+            temp_t2 = (var_t0 * 4) + arg2;
+            ((UnkObj14BF30_elem *)(u8 *)(((var_t0 * 4) + (u8 *)arg0)))->mField04 = (s32) *temp_t2;
+            var_t0 += 1;
+        } while (var_t0 < arg3);
+    }
+    func_0014BF90();
+    return;
+}

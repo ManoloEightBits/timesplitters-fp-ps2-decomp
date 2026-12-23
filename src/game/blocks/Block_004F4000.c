@@ -539,3 +539,15 @@ void func_004F5410(void)
         var_t3 -= 4;
     } while (var_t3 > -1);
 }
+
+/* Synthesized from m2c (0x004F6180) */
+typedef struct UnkObj4F6180_data_006E3D18
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj4F6180_data_006E3D18;
+
+s32 func_004F6180(void)
+{
+    return ((s32 (*)())((UnkObj4F6180_data_006E3D18 *)data_006E3D18)->mField38)();
+}

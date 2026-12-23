@@ -826,3 +826,23 @@ void func_002E6618(s32 arg0)
         } while (var_s1 < data_0082660C);
     }
 }
+
+/* Synthesized from m2c (0x002E7D60) */
+s32 func_002E7D60(s32 arg0)
+{
+    s32 *var_t2;
+    s32 var_v0;
+
+    var_v0 = arg0;
+    if (*(s32 *)((arg0 * 0x3C) + (u8 *)&data_006834A8) & 4)
+    {
+        var_v0 = arg0 - 1;
+        var_t2 = (var_v0 * 0x3C) + (u8 *)&data_006834A8;
+        while (!(*var_t2 & 0x80))
+        {
+            var_v0 -= 1;
+            var_t2 -= 15;
+        }
+    }
+    return var_v0;
+}

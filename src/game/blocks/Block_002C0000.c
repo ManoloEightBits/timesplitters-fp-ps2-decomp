@@ -602,3 +602,23 @@ block_5:
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x002C0628) */
+typedef struct UnkObj2C0628_temp_a0
+{
+    s32 mField00; /* 0x00 */
+    u8 mField04; /* 0x04 */
+} UnkObj2C0628_temp_a0;
+
+f32 func_002C0628(s32 arg0)
+{
+    s32 temp_t1;
+    s32 temp_t2;
+    void *temp_a0;
+
+    temp_a0 = (arg0 * 0x14) + data_0061772C;
+    temp_t1 = ((UnkObj2C0628_temp_a0 *)temp_a0)->mField00;
+    temp_t2 = temp_t1 - 0x30;
+    char *tmp1 = ((temp_t2 < 0) ? (temp_t1 - 0x29) : temp_t2);
+    return (f32) ((s32) tmp1 >> 3) / (f32) *(u16 *)((((UnkObj2C0628_temp_a0 *)temp_a0)->mField04 * 2) + (u8 *)&data_00617730);
+}

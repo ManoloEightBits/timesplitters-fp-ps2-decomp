@@ -495,3 +495,35 @@ s32 func_00101CA0(void)
     data_0060CD68 = tmp1 * data_0066EBA8;
     return 1;
 }
+
+extern s8 data_0060CD5F;
+s32 func_005D9D18();
+
+/* Synthesized from m2c (0x00101850) */
+s32 func_00101850(s32 *arg0)
+{
+    s8 var_t2;
+
+    if (func_005D9D18(arg0, "easy") == 0)
+    {
+        data_0060CD5F = 0;
+    }
+    else
+    {
+        var_t2 = 1;
+        if (!(func_005D9D18(arg0, "normal")))
+        {
+            data_0060CD5F = var_t2;
+        }
+        else
+        {
+            if (func_005D9D18(arg0, "hard") == 0)
+            {
+                s32 tmp3 = var_t2;
+                tmp3 = 2;
+                data_0060CD5F = tmp3;
+            }
+        }
+    }
+    return 1;
+}

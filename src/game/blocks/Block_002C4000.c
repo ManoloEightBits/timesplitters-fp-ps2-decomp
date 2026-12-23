@@ -813,3 +813,24 @@ s32 func_002C7A08(s32 arg0, s32 arg1)
     }
     return var_v0;
 }
+
+extern char data_00670670;
+extern char data_006706D0;
+extern char data_006708B0;
+extern char data_006708B8;
+extern s32 data_008193A8;
+extern s32 data_008193AC;
+s32 func_002C6030(s16, s16);
+
+/* Synthesized from m2c (0x002C5EF0) */
+void func_002C5EF0(s32 arg0, s32 arg1)
+{
+    s32 temp_s0;
+    s32 temp_s1;
+
+    temp_s1 = arg1 * 2;
+    int tmp1 = ((arg0 >> 0x10) - 1);
+    temp_s0 = tmp1 * 2;
+    data_008193A8 = func_002C6030(*(s16 *)(temp_s0 + (u8 *)&data_006708B0), *(s16 *)(temp_s1 + (u8 *)&data_00670670));
+    data_008193AC = func_002C6030(*(s16 *)(temp_s0 + (u8 *)&data_006708B8), *(s16 *)(temp_s1 + (u8 *)&data_006706D0));
+}

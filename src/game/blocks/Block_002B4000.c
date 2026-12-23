@@ -47,7 +47,8 @@ void func_002B5CD0()
 {
 }
 
-void func_002B4698(s32, s32, s32);
+struct UnkObj2B4698;
+void func_002B4698(struct UnkObj2B4698 *arg0, s32 *arg1, u32 arg2);
 s32 func_005D7260(s32);
 void func_002B4648(s32 arg0, s32 arg1)
 {
@@ -305,4 +306,32 @@ void func_002B5A58(s32 arg0, UnkObj2B5A58_arg1 *arg1)
     arg1->mField28 = (s32) (arg1->mField28 | 0x10);
     func_0018C3A8(arg1, func_002B59C8);
     arg1->mField1A0 = arg0;
+}
+
+/* Synthesized from m2c (0x002B4698) */
+typedef struct UnkObj2B4698
+{
+    s32 mField00; /* 0x00 */
+    u32 mField04; /* 0x04 */
+    void *mField08; /* 0x08 */
+} UnkObj2B4698;
+
+void func_002B4698(UnkObj2B4698 *arg0, s32 *arg1, u32 arg2)
+{
+    s32 *var_a1;
+    u32 var_t2;
+
+    var_a1 = arg1;
+    arg0->mField00 = var_t2 = 0;
+    arg0->mField04 = arg2;
+    arg0->mField08 = var_a1;
+    if (arg2)
+    {
+        do
+        {
+            var_t2 += 1;
+            *var_a1 = 0;
+            var_a1 += 1;
+        } while (var_t2 < arg2);
+    }
 }

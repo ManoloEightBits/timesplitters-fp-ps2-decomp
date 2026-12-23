@@ -629,3 +629,42 @@ s32 func_004B3400(UnkObj4B3400 *arg0, s32 arg1)
     }
     return var_a0 < var_v0;
 }
+
+s32 func_004AAF40();
+
+/* Synthesized from m2c (0x004B39B8) */
+typedef struct UnkObj4B39B8_data_0082F434
+{
+    char pad00[0xA4];
+    s32 mFieldA4; /* 0xA4 */
+} UnkObj4B39B8_data_0082F434;
+typedef struct UnkObj4B39B8_elem
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x41C4];
+    u8 mField41E8; /* 0x41E8 */
+} UnkObj4B39B8_elem;
+
+s32 func_004B39B8(s32 arg0, s32 arg1)
+{
+    s32 var_a2;
+
+    if (((void *)0) == data_0082F434)
+    {
+        var_a2 = func_004AAF40(arg0, data_006C3E60->mField248);
+        /* Duplicate return node #2. Try simplifying control flow for better match */
+        return func_004B3968(arg0, arg1, var_a2);
+    }
+    s32 tmp5;
+    UnkObj4B39B8_data_0082F434 * tmp1 = ((UnkObj4B39B8_data_0082F434 *)data_0082F434);
+    s32 tmp4 = arg1;
+    u8 * tmp3 = ((u8 *)data_006C3E60 + (tmp1->mFieldA4 * 0x220));
+    tmp5 = func_004AAF40(arg0, (s32) ((UnkObj4B39B8_elem *)(u8 *)(tmp3))->mField41E8);
+    if (((UnkObj4B39B8_elem *)(u8 *)(((tmp4 * 0x4C) + &data_006C5B90)))->mField20 & 0x10)
+    {
+        return 0;
+    }
+    s32 tmp2 = func_004B3968(arg0, tmp4, tmp5);
+    return tmp2;
+}

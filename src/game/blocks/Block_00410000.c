@@ -76,3 +76,42 @@ void func_004118A0(s32 arg0)
         var_s2 = (s32 *)((u8 *)var_s2 + 0x168);
     } while (var_s4 < 8);
 }
+
+/* Synthesized from m2c (0x004112F8) */
+typedef struct UnkObj4112F8
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj4112F8;
+typedef struct UnkObj4112F8_arg1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj4112F8_arg1;
+
+s32 func_004112F8(UnkObj4112F8 *arg0, UnkObj4112F8_arg1 *arg1)
+{
+    s32 temp_t0;
+    s32 temp_t1;
+    s32 var_v0;
+
+    temp_t0 = arg1->mField00;
+    temp_t1 = arg0->mField00;
+    if (!(temp_t0 != temp_t1))
+    {
+        var_v0 = (!(arg1->mField04 >= arg0->mField04)) ? 3 : 1;
+    }
+    else
+    {
+        if (!(arg1->mField04 != arg0->mField04))
+        {
+            char *tmp1 = (temp_t1 <= temp_t0);
+            var_v0 = tmp1 ? 2 : 0;
+        }
+        else
+        {
+            var_v0 = -1;
+        }
+    }
+    return var_v0;
+}

@@ -7,7 +7,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_0014CCC0(s32, s32, s32, s32); // 0x0014CCC0
+void func_0014CCC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3); // 0x0014CCC0
 void *func_0014E468();                 // 0x0014E468
 struct UnkObj14E4B0;
 void func_0014E4B0(struct UnkObj14E4B0 *arg0, s32 arg1);           // 0x0014E4B0
@@ -1404,4 +1404,40 @@ void func_0014DF90(s32 arg0, f32 fparg0)
 {
     func_0014DE60(2, arg0, 0, fparg0, 0.0f, 0.0f);
     return;
+}
+
+/* Synthesized from m2c (0x0014DFD0) */
+void func_0014DFD0(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    func_0014DE60(1, arg0, 1, fparg0, fparg1, fparg2);
+    return;
+}
+
+void *func_0014C798(s32, s32, s32);
+
+/* Synthesized from m2c (0x0014CCC0) */
+typedef struct UnkObj14CCC0_temp_t2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    void *mField0C; /* 0x0C */
+} UnkObj14CCC0_temp_t2;
+typedef struct UnkObj14CCC0_temp_v0
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj14CCC0_temp_v0;
+
+void func_0014CCC0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    void *temp_t2;
+    void *temp_v0;
+
+    temp_v0 = func_0014C798(0, arg1, 1);
+    ((UnkObj14CCC0_temp_v0 *)temp_v0)->mField38 = arg0;
+    temp_t2 = (arg0 * 0x1E8) + &data_00643678;
+    ((UnkObj14CCC0_temp_t2 *)temp_t2)->mField0C = temp_v0;
+    ((UnkObj14CCC0_temp_t2 *)temp_t2)->mField04 = arg2;
+    ((UnkObj14CCC0_temp_t2 *)temp_t2)->mField08 = arg3;
 }

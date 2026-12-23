@@ -1125,3 +1125,10 @@ void func_001597B0(UnkObj1597B0 *arg0)
     }
     arg0->mField40 = (s32) (arg0->mField40 & ~2 & 0xFFFDFFFF);
 }
+
+/* Synthesized from m2c (0x00158230) */
+void func_00158230(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+{
+    func_00158170(arg0, fparg0, fparg2);
+    func_001581D0(arg0, fparg1, fparg3);
+}

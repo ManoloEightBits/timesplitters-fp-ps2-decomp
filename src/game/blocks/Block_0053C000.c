@@ -532,3 +532,69 @@ void func_0053F220(void)
     sp0 = func_0055CE58();
     func_0056E8E0(&sp0);
 }
+
+extern s32 * data_00671420;
+s32 miscTextureGetNum(s32);
+void dlSelectTextureKick(s32);
+void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x0053EAD8) */
+typedef struct UnkObj53EAD8
+{
+    char pad00[0x194];
+    s32 mField194; /* 0x194 */
+} UnkObj53EAD8;
+typedef struct UnkObj53EAD8_arg1
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj53EAD8_arg1;
+typedef struct UnkObj53EAD8_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj53EAD8_arg2;
+typedef struct UnkObj53EAD8_temp_t3
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj53EAD8_temp_t3;
+
+void func_0053EAD8(UnkObj53EAD8 *arg0, UnkObj53EAD8_arg1 *arg1, UnkObj53EAD8_arg2 *arg2)
+{
+    f32 temp_f0;
+    f32 temp_f22;
+    f32 temp_f21;
+    s32 temp_a0;
+    s32 temp_s3;
+    s32 temp_v0;
+    s32 var_s0;
+
+    temp_v0 = miscTextureGetNum(0x29C);
+    f32 var_f20;
+    f32 tmp1 = arg2->mField0C;
+    temp_f22 = arg2->mField04;
+    temp_f21 = arg2->mField0C - temp_f22;
+    var_s0 = 0;
+    temp_s3 = (!((arg0->mField194 ^ (s32) arg1))) ? 0x7F7F7F7F : 0x7F7F7F20;
+    void *temp_t3;
+    var_f20 = ((arg2->mField00 + arg2->mField08) * 0.5f) - ((f32) arg1->mField14 * temp_f21 * 0.5f);
+    dlSelectTextureKick(temp_v0);
+    func_002D0960(1);
+    if (arg1->mField14 > 0)
+    {
+        do
+        {
+            var_s0 += (1);
+            temp_a0 = (s32) var_f20;
+            temp_f0 = var_f20 + temp_f21;
+            temp_t3 = (0x68 * temp_v0) + *data_00671420;
+            func_002D3698(temp_a0, (s32) temp_f22, (s32) temp_f0, (s32) (temp_f22 + temp_f21), 0, 0, ((UnkObj53EAD8_temp_t3 *)temp_t3)->mField4C * 0x10, ((UnkObj53EAD8_temp_t3 *)temp_t3)->mField52 * 0x10, temp_s3);
+            var_f20 = temp_f0;
+        } while (arg1->mField14 > var_s0);
+    }
+}

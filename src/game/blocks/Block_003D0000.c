@@ -161,3 +161,25 @@ s32 func_003D3F68(s32 arg0)
     int tmp1 = ((arg0 * 8) + &data_0066BBC0);
     return (((s32) ((UnkObj3D3F68_elem *)(u8 *)((*(void **)((u8 *)tmp1 + 4))))->mField28 >> 7) ^ 1) & 1;
 }
+
+/* Synthesized from m2c (0x003D3FA8) */
+typedef struct UnkObj3D3FA8
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj3D3FA8;
+typedef struct UnkObj3D3FA8_elem
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj3D3FA8_elem;
+
+s32 func_003D3FA8(UnkObj3D3FA8 *arg0)
+{
+    char *tmp3 = ((((((*(s32 *)((u8 *)(arg0->mField7C) + 0x84))) * 8)) + &data_0066BBC0));
+    {
+        s32 value = (((UnkObj3D3FA8_elem *)(u8 *)((*(void **)((u8 *)tmp3 + 4))))->mField28 & 0x80);
+
+        return value == 0;
+    }
+}

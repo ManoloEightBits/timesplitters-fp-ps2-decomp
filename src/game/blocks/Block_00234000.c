@@ -111,7 +111,8 @@ void func_00236C38(UnkObj236C38 *arg0, s32 arg1)
     }
 }
 
-void func_00235F60(f32, f32);
+struct UnkObj235F60;
+void func_00235F60(struct UnkObj235F60 *arg0, f32 fparg0, f32 fparg1);
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
 
@@ -124,7 +125,7 @@ typedef struct UnkObj235E58
 
 void func_00235E58(UnkObj235E58 *arg0)
 {
-    func_00235F60(1.0f, 0.1f);
+    func_00235F60(arg0, 1.0f, 0.1f);
     arg0->mField28 = (f32) 3e+01f;
 }
 
@@ -357,5 +358,43 @@ void func_00235628(s32 arg0)
 void func_00236B90(s32 arg0)
 {
     func_00236C38(arg0, 0x3F);
+    return;
+}
+
+/* Synthesized from m2c (0x00235F60) */
+typedef struct UnkObj235F60
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x18];
+    s32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+    f32 mField30; /* 0x30 */
+} UnkObj235F60;
+
+void func_00235F60(UnkObj235F60 *arg0, f32 fparg0, f32 fparg1)
+{
+    s32 temp_t3;
+
+    temp_t3 = arg0->mField04;
+    arg0->mField28 = 0;
+    if (temp_t3 & 0x10)
+    {
+        if (arg0->mField20 == 2)
+        {
+            arg0->mField20 = 0;
+            arg0->mField24 = (f32) ((1.0f - (arg0->mField24 / arg0->mField2C)) * fparg0);
+        }
+    }
+    else
+    {
+        arg0->mField04 = (s32) (temp_t3 | 0x10);
+        arg0->mField20 = 0;
+        arg0->mField24 = 0.0f;
+    }
+    arg0->mField30 = fparg1;
+    arg0->mField2C = fparg0;
     return;
 }

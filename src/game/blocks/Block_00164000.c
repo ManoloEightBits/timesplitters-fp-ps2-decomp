@@ -493,3 +493,64 @@ void func_00167260(void **arg0, s32 arg1)
         } while (var_a1 != 0);
     }
 }
+
+extern s32 data_00669380;
+extern s32 data_00687670;
+void func_00112A78();
+void func_00112AC0();
+void func_00136D28();
+void func_00165798(void *, s32);
+void func_001659B0();
+
+/* Synthesized from m2c (0x00165C10) */
+typedef struct UnkObj165C10_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj165C10_elem;
+typedef struct UnkObj165C10_sp0
+{
+    char pad00[0x40];
+} UnkObj165C10_sp0;
+
+void func_00165C10(s32 arg0, s32 arg1)
+{
+    UnkObj165C10_sp0 sp0;
+    s32 var_t3;
+
+    if (arg1 != 0)
+    {
+        func_00112A78();
+        var_t3 = data_0064602C;
+        if (var_t3 != 0)
+        {
+            do
+            {
+                func_001659B0();
+                func_00136D28();
+            } while (data_0064602C != 0);
+            goto block_4;
+        }
+    }
+    else
+    {
+block_4:
+        var_t3 = data_0064602C;
+    }
+    if (!data_0064602C)
+    {
+        func_005D9A18(&sp0, "assets/ts/models/level%d/level%d/ps2/output/block%03d.raw", data_00687670, data_00687670, arg0);
+        char *tmp1 = (data_0066937C + (data_00669380 * 2));
+        ((UnkObj165C10_elem *)(u8 *)(((arg0 * 8) + data_00646044)))->mField04 = (s32) tmp1;
+        func_00165798(&sp0, arg0);
+        if (arg1 != 0)
+        {
+            while (data_0064602C)
+            {
+                func_001659B0();
+                func_00136D28();
+            }
+            func_00112AC0();
+        }
+    }
+}

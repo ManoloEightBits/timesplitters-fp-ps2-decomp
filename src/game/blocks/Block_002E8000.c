@@ -11,7 +11,9 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 void func_001E35C0();         // 0x001E35C0
-s32 func_002EA308(s32, s32); // 0x002EA308
+struct UnkObj2EA308;
+struct UnkObj2EA308;
+s32 func_002EA308(struct UnkObj2EA308 *arg0, s32 arg1); // 0x002EA308
 s32 func_002F6B28(s32);       // 0x002F6B28
 s32 func_002F6B90(s32);       // 0x002F6B90
 
@@ -556,6 +558,122 @@ s32 func_002EA060(s32 arg0, UnkObj2EA060_arg1 *arg1, s32 arg2, s32 arg3)
         {
             var_v0 = 0;
         }
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x002EA138) */
+typedef struct UnkObj2EA138_arg1
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+} UnkObj2EA138_arg1;
+typedef struct UnkObj2EA138_temp_s0
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    u32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    u32 mField20; /* 0x20 */
+} UnkObj2EA138_temp_s0;
+typedef struct UnkObj2EA138_temp_v0
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+} UnkObj2EA138_temp_v0;
+typedef struct UnkObj2EA138_elem
+{
+    char pad00[0x38];
+    s16 mField38; /* 0x38 */
+} UnkObj2EA138_elem;
+
+s32 func_002EA138(s32 arg0, UnkObj2EA138_arg1 *arg1, s32 arg2, s32 arg3)
+{
+    s32 temp_t3_2;
+    s32 temp_t3;
+    u8 var_t3;
+    s32 var_v0;
+    s32 var_v0_2;
+    s32 var_t1;
+    u32 var_t2;
+    void *temp_s0;
+    void *temp_v0;
+
+    temp_t3 = arg1->mField30;
+    if (temp_t3 >= 0)
+    {
+        temp_s0 = (s32)data_00682F2C + (temp_t3 * 0x29C);
+        temp_v0 = func_002E50F0(temp_s0, arg2);
+        var_t1 = ((UnkObj2EA138_temp_s0 *)temp_s0)->mField14;
+        var_t2 = ((UnkObj2EA138_temp_s0 *)temp_s0)->mField18;
+        char *tmp2 = var_t2;
+        if (!arg3)
+        {
+            var_v0_2 = ((UnkObj2EA138_temp_v0 *)temp_v0)->mField24;
+        }
+        else
+        {
+            var_v0_2 = ((UnkObj2EA138_temp_v0 *)temp_v0)->mField28;
+        }
+        if (arg2 == 1)
+        {
+            temp_t3_2 = ((UnkObj2EA138_temp_s0 *)temp_s0)->mField1C;
+            if (temp_t3_2 != 0)
+            {
+                var_t2 = ((UnkObj2EA138_temp_s0 *)temp_s0)->mField20;
+                var_t1 = temp_t3_2;
+            }
+            var_t3 = tmp2 < 2U;
+        }
+        var_t3 = 2U > var_t2;
+        if (var_t3)
+        {
+            return func_002EA060(arg0, arg1, arg2, arg3);
+        }
+        var_v0 = ((UnkObj2EA138_elem *)(u8 *)(((var_t1 * 2) + (u8 *)arg1)))->mField38 >= var_v0_2;
+        /* Duplicate return node #11. Try simplifying control flow for better match */
+        return var_v0;
+    }
+    var_v0 = 0;
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x002EA308) */
+typedef struct UnkObj2EA308
+{
+    char pad00[0xE0];
+    s32 mFieldE0; /* 0xE0 */
+    char padE4[0x12C];
+    s32 mField210; /* 0x210 */
+} UnkObj2EA308;
+typedef struct UnkObj2EA308_elem
+{
+    char pad00[0x62A];
+    s16 mField62A; /* 0x62A */
+} UnkObj2EA308_elem;
+
+s32 func_002EA308(UnkObj2EA308 *arg0, s32 arg1)
+{
+    s32 var_s2;
+    s32 var_v0;
+
+    if (arg1 != 0)
+    {
+        var_s2 = ((UnkObj2EA308_elem *)(u8 *)(((arg1 * 2) + (u8 *)arg0)))->mField62A;
+        if (arg0->mFieldE0 != -1)
+        {
+            var_s2 += func_002EA2E0(((u8 *)arg0) + 0xB0, arg1);
+        }
+        if (arg0->mField210 != -1)
+        {
+            var_s2 += func_002EA2E0(((u8 *)arg0) + 0x1E0, arg1);
+        }
+        var_v0 = var_s2;
     }
     else
     {

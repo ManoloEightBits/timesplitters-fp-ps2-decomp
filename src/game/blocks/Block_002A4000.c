@@ -230,3 +230,15 @@ void func_002A5158(UnkObj2A5158 *arg0)
         ((UnkObj2A5158_temp_t2 *)temp_t2)->mField40 = (s32) (((UnkObj2A5158_temp_t2 *)temp_t2)->mField40 | temp_t1);
     }
 }
+
+/* Synthesized from m2c (0x002A7528) */
+typedef struct UnkObj2A7528_elem
+{
+    char pad00[0x394];
+    f32 mField394; /* 0x394 */
+} UnkObj2A7528_elem;
+
+void func_002A7528(f32 fparg0, s32 arg0)
+{
+    ((UnkObj2A7528_elem *)(u8 *)(func_002A7500(arg0)))->mField394 = fparg0;
+}

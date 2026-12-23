@@ -190,3 +190,46 @@ void func_00239CE8(UnkObj239CE8 *arg0, s32 arg1)
     arg0->mField54 = -1;
     arg0->mField74 = -1;
 }
+
+void func_002379A0(f32);
+void func_002387E8();
+
+/* Synthesized from m2c (0x00238A20) */
+typedef struct UnkObj238A20
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4C];
+    s32 mField54; /* 0x54 */
+} UnkObj238A20;
+
+s32 func_00238A20(UnkObj238A20 *arg0)
+{
+    s32 temp_t3;
+    s32 var_v0;
+
+    temp_t3 = arg0->mField04;
+    if (temp_t3 & 0x2000)
+    {
+        func_002387E8(arg0);
+        goto block_2;
+    }
+    if (temp_t3 & 1)
+    {
+        if (!(arg0->mField54 != 5))
+        {
+            func_002379A0(1.3f);
+block_2:
+            var_v0 = 1;
+        }
+        else
+        {
+            var_v0 = 0;
+        }
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}

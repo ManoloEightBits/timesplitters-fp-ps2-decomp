@@ -195,3 +195,41 @@ void func_003BA4F0(UnkObj3BA4F0 *arg0)
         ((UnkObj3BA4F0_temp_t3 *)temp_t3)->mField14 = 0;
     }
 }
+
+void func_003BA858(s32, s32, s32);
+
+/* Synthesized from m2c (0x003BA960) */
+typedef struct UnkObj3BA960_var_s0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x8];
+    s32 mField14; /* 0x14 */
+} UnkObj3BA960_var_s0;
+
+void func_003BA960(s32 arg0)
+{
+    u8 *var_s0;
+    s32 temp_t3;
+    s32 var_s1;
+
+    var_s1 = 0;
+    if (data_006B02F0 > 0)
+    {
+        var_s0 = &data_006B00B0;
+        do
+        {
+            temp_t3 = data_006B02F0;
+            if (((UnkObj3BA960_var_s0 *)var_s0)->mField14 != 1)
+            {
+                if (arg0 & ((UnkObj3BA960_var_s0 *)var_s0)->mField08)
+                {
+                    func_003BA858(var_s1, 1, 0);
+                }
+            }
+            temp_t3 = data_006B02F0;
+            var_s0 += 0x20;
+            var_s1 += 1;
+        } while (var_s1 < temp_t3);
+    }
+}

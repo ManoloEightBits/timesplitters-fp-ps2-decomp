@@ -380,3 +380,17 @@ f32 func_00157D98(UnkObj157D98 *arg0)
     }
     return 0.0f;
 }
+
+/* Synthesized from m2c (0x001544E8) */
+typedef struct UnkObj1544E8
+{
+    char pad00[0x80];
+    f32 mField80; /* 0x80 */
+} UnkObj1544E8;
+
+void func_001544E8(UnkObj1544E8 *arg0, f32 fparg0)
+{
+    func_00154490(arg0, arg0->mField80 - (fparg0 * 3.0f));
+    func_00154458(arg0);
+    func_00152278(arg0);
+}

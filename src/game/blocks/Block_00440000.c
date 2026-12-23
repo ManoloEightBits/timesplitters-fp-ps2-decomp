@@ -67,7 +67,7 @@ void func_004403F0(void)
 }
 
 s32 func_004405C8(s32);
-s32 func_004406B0(s32);
+s32 func_004406B0(s32 arg0);
 s32 func_004407A0(s32);
 s32 func_00440890(s32);
 s32 func_004409B0(s32);
@@ -340,4 +340,40 @@ s32 func_00440430(void)
 {
     char *tmp1 = (func_00142078(0, data_006B4DA0));
     return data_0082C0E0 < ((UnkObj440430_elem *)(u8 *)tmp1)->mField0C;
+}
+
+extern char data_006B6158;
+extern char data_006B6180;
+extern char data_006E09D8;
+extern char data_0082C380;
+s32 func_00306598(s32);
+
+/* Synthesized from m2c (0x004406B0) */
+s32 func_004406B0(s32 arg0)
+{
+    s32 *temp_t0;
+    s32 temp_s2;
+    s32 temp_t3;
+    s32 var_s1;
+    s32 var_s3;
+    s32 var_s4;
+
+    var_s1 = 0;
+    var_s3 = arg0;
+    var_s4 = 0;
+    do
+    {
+        temp_s2 = var_s1 + 1;
+        if ((*(s32 *)((var_s1 * 4) + &data_0082C380) != func_00306598(temp_s2)) && (var_s3 < 0xA))
+        {
+            temp_t3 = var_s3 * 4;
+            *(s32 *)(temp_t3 + &data_006B6158) = 0xE37;
+            temp_t0 = temp_t3 + &data_006B6180;
+            var_s4 += 1;
+            var_s3 += 1;
+            *temp_t0 = (s32) *(s16 *)((var_s1 * 2) + (u8 *)&data_006E09D8);
+        }
+        var_s1 = temp_s2;
+    } while (temp_s2 < 0xA);
+    return var_s4;
 }

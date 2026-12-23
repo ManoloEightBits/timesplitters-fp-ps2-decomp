@@ -10,7 +10,7 @@ s32 func_0012F7A8();          // 0x0012F7A8
 struct UnkObj130EA0;
 void func_00130EA0(struct UnkObj130EA0 *arg0, f32 fparg0); // 0x00130EA0
 void func_001320D0();         // 0x001320D0
-void func_00133FA0();         // 0x00133FA0
+void func_00133FA0(void);         // 0x00133FA0
 extern s32 data_006221A8;
 extern s32 data_00627BB8;
 extern s32 data_00627BE4;
@@ -537,4 +537,73 @@ block_4:
         }
         arg0->mField08 = arg0->mField0C = var_f12;
     }
+}
+
+/* Synthesized from m2c (0x00130B90) */
+typedef struct UnkObj130B90_temp_t3
+{
+    char pad00[0x18];
+    f32 mField18; /* 0x18 */
+} UnkObj130B90_temp_t3;
+
+void func_00130B90(void)
+{
+    s32 var_t2;
+    void **var_t1;
+    void *temp_t3;
+
+    var_t2 = data_00622150;
+    if (var_t2 > 0)
+    {
+        var_t1 = data_006227BC;
+        s32 tmp1 = var_t2;
+        do
+        {
+            temp_t3 = *var_t1;
+            var_t1 += 1;
+            if (temp_t3 != ((void *)0))
+            {
+                ((UnkObj130B90_temp_t3 *)temp_t3)->mField18 = (f32) (((UnkObj130B90_temp_t3 *)temp_t3)->mField18 * 0.999f);
+            }
+            tmp1 -= 1;
+        } while (tmp1);
+    }
+}
+
+extern s32 data_00627BF8;
+extern s32 data_007A0590;
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x00133FA0) */
+typedef struct UnkObj133FA0_var_t2
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x4];
+    s32 mField28; /* 0x28 */
+} UnkObj133FA0_var_t2;
+typedef struct UnkObj133FA0_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x18];
+    s32 mField1C; /* 0x1C */
+} UnkObj133FA0_elem;
+
+void func_00133FA0(void)
+{
+    s32 var_t3;
+
+    func_005D7F08(&data_007A0598, 0, 0x30);
+    ((UnkObj133FA0_elem *)(u8 *)(&data_007A0598))->mField1C = -1;
+    var_t3 = ((UnkObj133FA0_elem *)(u8 *)(&data_007A0598))->mField00 = 1;
+    u8 *var_t2 = &data_007A0598;
+    do
+    {
+        ((UnkObj133FA0_var_t2 *)var_t2)->mField28 = -1;
+        var_t3 -= 1;
+        ((UnkObj133FA0_var_t2 *)var_t2)->mField20 = ((UnkObj133FA0_var_t2 *)var_t2)->mField28 = -1;
+        var_t2 += 4;
+    } while (var_t3 >= 0);
+    data_007A0590 = 0;
+    data_00627BF8 = 0;
 }

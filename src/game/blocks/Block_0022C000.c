@@ -278,3 +278,16 @@ block_6:
     func_002CFD50(temp_s1);
     return;
 }
+
+/* Synthesized from m2c (0x0022C320) */
+typedef struct UnkObj22C320_elem
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj22C320_elem;
+
+void func_0022C320(void)
+{
+    int tmp1 = (!(!data_00805214) ? 0x20 : 0x64);
+    ((UnkObj22C320_elem *)(u8 *)(&data_00660F38))->mField28 = memAlloc(tmp1 * 0xF0, 1);
+}

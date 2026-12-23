@@ -134,7 +134,8 @@ extern char data_00668F00;
 void func_00272D88(void *, s32);
 s32 func_0013B400();
 void func_00270F20(void *, s32, s32, s32, s32);
-void func_00270FF8(void *, s32, s32, s32);
+struct UnkObj270FF8;
+void func_00270FF8(struct UnkObj270FF8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void *func_0039F310(s32);
 
 extern u8 data_00628E9D;
@@ -337,4 +338,18 @@ void func_00270E20(UnkObj270E20 *arg0, s32 arg1)
     temp_t2 = arg0->mField18;
     ((UnkObj270E20_elem *)(u8 *)(((temp_t2 * 4) + (u8 *)arg0)))->mField0C = arg1;
     arg0->mField18 = (s32) (temp_t2 + 1);
+}
+
+/* Synthesized from m2c (0x00270FF8) */
+typedef struct UnkObj270FF8
+{
+    char pad00[0xE0];
+    s32 mFieldE0; /* 0xE0 */
+} UnkObj270FF8;
+
+void func_00270FF8(UnkObj270FF8 *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    func_00270DF8(((u8 *)arg0) + (arg0->mFieldE0 * 0x1C), arg1, arg3, 0);
+    func_00270E58(((u8 *)arg0) + (arg0->mFieldE0 * 0x1C), arg2);
+    arg0->mFieldE0 = (s32) (arg0->mFieldE0 + 1);
 }

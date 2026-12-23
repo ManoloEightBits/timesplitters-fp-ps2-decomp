@@ -289,3 +289,102 @@ void func_002F22B0(UnkObj2F22B0 *arg0, UnkObj2F22B0_arg1 *arg1)
     func_002E5160(0x14, var_a1, arg0, arg1, 0);
     return;
 }
+
+void func_002E5138(void *, s32);
+s32 func_002E5770(void *);
+void func_002E69D0(void *, s32);
+void func_002E6A00(void *, f32);
+s32 func_002E6B68(void *, s32);
+s32 func_002E6C90(void *, s32);
+void func_002ED010(void *);
+s32 func_002EEFA8(void *);
+void func_002EF288(void *, void *);
+void func_003B5708();
+
+/* Synthesized from m2c (0x002F12C8) */
+typedef struct UnkObj2F12C8_arg1
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+    char pad34[0x4];
+    s32 mField38; /* 0x38 */
+    char pad3C[0x8];
+    s32 mField44; /* 0x44 */
+    char pad48[0xA8];
+    f32 mFieldF0; /* 0xF0 */
+} UnkObj2F12C8_arg1;
+typedef struct UnkObj2F12C8_arg2
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+    char pad34[0xD0];
+    s32 mField104; /* 0x104 */
+} UnkObj2F12C8_arg2;
+typedef struct UnkObj2F12C8_temp_s3
+{
+    char pad00[0x1FC];
+    f32 mField1FC; /* 0x1FC */
+} UnkObj2F12C8_temp_s3;
+
+void func_002F12C8(s32 arg0, UnkObj2F12C8_arg1 *arg1, UnkObj2F12C8_arg2 *arg2)
+{
+    s32 var_a1_2;
+    s32 var_s4;
+    f32 temp_f21;
+    f32 var_f20;
+    s32 temp_s2;
+    s32 var_a1;
+    void *temp_s3;
+
+    temp_s2 = currentplayer->movementtype;
+    temp_s3 = (s32)data_00682F2C + (arg2->mField30 * 0x29C);
+    if ((func_002EEFA8(arg1) != 0) && (func_002E5770(arg1) == 0))
+    {
+        temp_f21 = arg1->mFieldF0;
+        var_s4 = 0x14;
+        if (arg1->mField38 == 1)
+        {
+            var_s4 = (func_002E6B68(arg1, 0x22) != 0) ? 0x22 : 0x14;
+        }
+        if (func_002E6C90(arg1, var_s4) == 0)
+        {
+            var_f20 = 0.0f;
+            if (func_002F0B00(arg1) != 0)
+            {
+                var_f20 = ((UnkObj2F12C8_temp_s3 *)temp_s3)->mField1FC;
+            }
+            func_002E68B8(arg1, var_s4, var_f20);
+        }
+        if (arg1->mField44 == 6)
+        {
+            func_002E69D0(arg1, var_s4);
+            func_002E6A00(arg1, 1.0f - temp_f21);
+        }
+    }
+    func_002ED010(arg1);
+    if (!(arg1 == ((void *)0)))
+    {
+        var_a1 = arg1->mField30;
+    }
+    else
+    {
+        var_a1 = arg2->mField30;
+    }
+    func_002E5160(5, var_a1, arg1, arg2, 0);
+    if (func_002E5770(arg1) != 0)
+    {
+        func_002E5138(arg1, 3);
+    }
+    else
+    {
+        func_002E5138(arg1, 2);
+    }
+    arg2->mField104 = 0;
+    if ((temp_s2 != 0x20) && (temp_s2 != 0x40) && (temp_s2 != 0x80))
+    {
+        func_003B5708();
+        currentplayer->flags = (s32) (currentplayer->flags & ~0x100);
+        func_002EF288(currentplayer, arg1);
+    }
+    return;
+}

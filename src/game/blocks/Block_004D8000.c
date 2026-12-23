@@ -804,3 +804,15 @@ void func_004D9098(void)
         func_00111A00(&sp0);
     }
 }
+
+/* Synthesized from m2c (0x004DA4E0) */
+typedef struct UnkObj4DA4E0_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj4DA4E0_elem;
+
+s32 func_004DA4E0(s32 arg0, s32 arg1)
+{
+    return (!((((UnkObj4DA4E0_elem *)(u8 *)(((arg1 * 0x1C) + (arg0 * 0xC4) + &data_006B6F48)))->mField0C ^ 0x889) == 0)) ? 5 : 3;
+}

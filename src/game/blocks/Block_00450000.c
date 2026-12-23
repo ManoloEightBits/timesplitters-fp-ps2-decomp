@@ -185,3 +185,60 @@ void func_004524A0(void)
         data_006B6228 = miscTextureGetNum(0x331);
     }
 }
+
+extern s32 data_006B4D80;
+s32 func_0010AD48(s32);
+void *func_00158A30();
+void func_0042A088(s32, f32, f32, f32);
+void func_00451150(s32, s32, s32);
+void func_00451588();
+void func_004535D0();
+
+/* Synthesized from m2c (0x00453A80) */
+typedef struct UnkObj453A80_temp_v0
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+    char pad44[0x1BC];
+    s32 mField200; /* 0x200 */
+} UnkObj453A80_temp_v0;
+typedef struct UnkObj453A80_elem
+{
+    char pad00[0xD4];
+    f32 mFieldD4; /* 0xD4 */
+    u32 mFieldD8; /* 0xD8 */
+} UnkObj453A80_elem;
+
+void func_00453A80(void)
+{
+    s32 var_s0;
+    void *temp_v0;
+
+    var_s0 = 0;
+    temp_v0 = func_00158A30();
+    if (temp_v0 != ((void *)0))
+    {
+        if (((UnkObj453A80_temp_v0 *)temp_v0)->mField40 >= 0)
+        {
+            var_s0 = ((UnkObj453A80_temp_v0 *)temp_v0)->mField200;
+        }
+        else
+        {
+        }
+    }
+    if ((u32) (data_00687670 - 0x6A) < 2U)
+    {
+        func_004539B0();
+    }
+    else
+    {
+        func_004535D0();
+        func_00451150(func_0010AD48(var_s0), 0x7F, -1);
+    }
+    func_00451588();
+    if ((data_00687670 != 0x6B) && ((u32) ((UnkObj453A80_elem *)(u8 *)(&data_006B4D80))->mFieldD8 < 2U))
+    {
+        func_0042A088(data_006B622C + 0x654, 1.0f, 0.0f, ((UnkObj453A80_elem *)(u8 *)(&data_006B4D80))->mFieldD4);
+    }
+    return;
+}

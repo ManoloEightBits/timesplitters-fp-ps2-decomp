@@ -643,3 +643,30 @@ void func_002C9D30(s32 arg0)
     }
     return;
 }
+
+extern s32 data_00671370;
+
+/* Synthesized from m2c (0x002CAF00) */
+void func_002CAF00(void)
+{
+    s32 *var_s1;
+    s32 *var_s2;
+    s32 var_s0;
+
+    var_s2 = &data_00671370;
+    var_s0 = 7;
+    var_s1 = &data_0081DC68;
+    var_s2 = &data_00671370;
+    do
+    {
+        if (*var_s1 == -1)
+        {
+            *var_s1 = miscTextureGetNum(*var_s2);
+        }
+        var_s2 += 1;
+        var_s0 -= 1;
+        var_s1 += 4;
+    } while (var_s0 >= 0);
+    func_002CAEE0();
+    return;
+}

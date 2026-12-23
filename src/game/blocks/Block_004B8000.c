@@ -415,7 +415,8 @@ void func_004BBEA0(UnkObj4BBEA0 *arg0)
     func_0014FA80(arg0, func_00104B28(var_a0), 0);
 }
 
-void func_004B9548(s32, s32, s32);
+struct UnkObj4B9548;
+void func_004B9548(struct UnkObj4B9548 *arg0, s32 arg1, s32 arg2);
 
 /* Synthesized from m2c (0x004B95F8) */
 typedef struct UnkObj4B95F8
@@ -441,5 +442,30 @@ void func_004B9088(UnkObj4B9088 *arg0)
     if (arg0->mField74 == -1)
     {
         func_004B8670(arg0);
+    }
+}
+
+/* Synthesized from m2c (0x004B9548) */
+typedef struct UnkObj4B9548
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+} UnkObj4B9548;
+
+void func_004B9548(UnkObj4B9548 *arg0, s32 arg1, s32 arg2)
+{
+    if (arg0->mField20 != 0)
+    {
+        func_004B9048(arg0, ((void *)0), arg1);
+    }
+    if (arg0->mField24 != 0)
+    {
+        func_004B9048(arg0, 1, arg1);
+    }
+    if (arg0->mField28 != 0)
+    {
+        func_004B9048(arg0, 2, arg2);
     }
 }

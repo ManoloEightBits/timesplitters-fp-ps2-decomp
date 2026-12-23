@@ -571,3 +571,73 @@ void *func_004A1F58(void)
     int tmp1 = ((data_006C3E60->mField280 < temp_t3) ? (temp_t3 >> 0x10) : temp_t3);
     return (u8 *)data_006C3E60 + (tmp1 * 0xE4) + 0x288;
 }
+
+/* Synthesized from m2c (0x004A32F0) */
+typedef struct UnkObj4A32F0_temp_s0
+{
+    char pad00[0x4];
+    u8 mField04; /* 0x04 */
+    char pad05[0x3];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj4A32F0_temp_s0;
+typedef struct UnkObj4A32F0_temp_s1
+{
+    char pad00[0x8];
+    s8 mField08; /* 0x08 */
+    s8 mField09; /* 0x09 */
+} UnkObj4A32F0_temp_s1;
+
+void func_004A32F0(s32 arg0)
+{
+    s32 temp_t3;
+    s32 var_t3;
+    void *temp_s1;
+    void *temp_s0;
+
+    temp_s0 = (u8 *)data_006C3E60 + 0x2F4C;
+    temp_s1 = (u8 *)data_006C3E60 + (data_006C3E60->mField2F78 * 0xC) + 0x3070;
+    if (func_00150C60(arg0, 0))
+    {
+        temp_t3 = ((UnkObj4A32F0_temp_s0 *)temp_s0)->mField08;
+        if (temp_t3 > 0)
+        {
+            var_t3 = 1 << (temp_t3 - 1);
+        }
+        else
+        {
+            var_t3 = 0;
+        }
+        ((UnkObj4A32F0_temp_s1 *)temp_s1)->mField08 = var_t3;
+        ((UnkObj4A32F0_temp_s0 *)temp_s0)->mField0C = (s32) ((((UnkObj4A32F0_temp_s0 *)temp_s0)->mField0C == 0) ? 0 : 8);
+        ((UnkObj4A32F0_temp_s0 *)temp_s0)->mField10 = (s32) ((((UnkObj4A32F0_temp_s0 *)temp_s0)->mField10 == 0) ? 0 : 4);
+        ((UnkObj4A32F0_temp_s1 *)temp_s1)->mField09 = (s8) ((u8) ((UnkObj4A32F0_temp_s0 *)temp_s0)->mField10 | (((UnkObj4A32F0_temp_s0 *)temp_s0)->mField04 | (u8) ((UnkObj4A32F0_temp_s0 *)temp_s0)->mField0C));
+    }
+}
+
+extern char data_006C5868;
+extern char data_006C5A28;
+
+/* Synthesized from m2c (0x004A3F78) */
+s32 func_004A3F78(void)
+{
+    s32 *temp_t0;
+    s32 temp_t3;
+    s32 var_a7;
+    s32 var_v0;
+
+    var_v0 = 0;
+    var_a7 = 0;
+    do
+    {
+        temp_t3 = var_a7 * 4;
+        if (!(!(*(s32 *)(temp_t3 + &data_006C5A28) != *(s32 *)(temp_t3 + (u8 *)&data_006C5868))))
+        {
+            var_v0 = 1;
+            break;
+        }
+        var_a7 += 1;
+    } while (var_a7 < 0x40);
+    return var_v0;
+}

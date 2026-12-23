@@ -794,3 +794,45 @@ void func_005414F0(UnkObj5414F0 *arg0)
     func_005DA918(&data_00842C28, (((UnkObj5414F0_elem *)(u8 *)(arg0->mField194))->mField14 << 5) + (u8 *)&data_00842C48, 0xD);
     func_0055BE48(arg0, 0x10);
 }
+
+extern s32 data_00842CE8;
+
+/* Synthesized from m2c (0x005413B0) */
+void func_005413B0(void)
+{
+    s32 *var_s1;
+    s32 var_s0;
+
+    var_s0 = 0;
+    if (data_00842CE8 > 0)
+    {
+        var_s1 = &data_00842C48;
+        do
+        {
+            s32 *tmp1 = var_s1;
+            var_s1 += 8;
+            func_0014E8F0(tmp1, var_s0, 0x30000, func_00541350, 0, 0);
+            var_s0 += 1;
+        } while (var_s0 < data_00842CE8);
+    }
+}
+
+/* Synthesized from m2c (0x00541550) */
+void func_00541550(void)
+{
+    s32 *var_s1;
+    s32 var_s0;
+
+    var_s0 = 0;
+    if (data_00842CE8 > 0)
+    {
+        var_s1 = &data_00842C48;
+        do
+        {
+            s32 *tmp1 = var_s1;
+            var_s1 += 8;
+            func_0014E8F0(tmp1, var_s0, 0x30000, func_005414F0, 0, 0);
+            var_s0 += 1;
+        } while (data_00842CE8 > var_s0);
+    }
+}

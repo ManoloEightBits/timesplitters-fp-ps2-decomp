@@ -292,6 +292,17 @@ Three causes found by grouping the drafts within 6 words of the game by the kind
   `void f(f32 x) { g(&data, x, 0.025f); }`. A literal 0 among the integers may be a `0.0f` (`mtc1 $zero`). Integers and
   floats take their registers separately, so the order between the two kinds does not show (`forwarded_arguments`).
 
+## Narrow types that are not in the game (2026-12-23)
+
+- **`lb` or `lbu` where the game has `lw`.** The block declares the global as `char` or `u8` only to have its address, and the
+  load through it takes that width: write `*(s32 *)((i * 4) + &data_X)` (`wide_loads`).
+- **`andi 0xFF` where the game has a plain copy.** m2c gave a local the type of a value it passed through: declare it `s32`
+  (`wide_locals`).
+- **`lw $v0; jalr $v0` where ours uses `$t5`.** The function returns what the call through the pointer returns:
+  `return ((s32 (*)())p->mField40)();` (`returned_pointer_call`).
+- **A function that matches alone but not in its block, "too few arguments".** The mistake is in the caller already in the block, which
+  forwards a parameter of its own (`completed_calls`).
+
 ## Objects at the bottom of the stack (2026-12-22)
 
 m2c took what a function writes at the bottom of its frame for arguments of the next call, because the address of that
