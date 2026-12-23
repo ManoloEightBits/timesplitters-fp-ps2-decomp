@@ -517,6 +517,8 @@ def _convert(addr, sz, conv=None):
         body = typed_elements(whole_steps(byte_arithmetic(body) or body), decls)
         body, decls = numbered_globals(*numbered_floats(body, decls))
         body, decls = game_idioms.applied(local_elements(word_tables(cells(body, decls), decls)), decls, sdef)
+        import float_params  # it imports this module
+        body, decls = float_params.float_zeros(added_bits(shifted_tables(body, decls)), decls, ctx)
     return addr, sz, sdef, body, decls, datasyms
 
 
@@ -1987,6 +1989,41 @@ def direct_globals(body):
     return body
 
 
+def shifted_tables(body, decls):
+    """`*(v + &data_X)` with data_X a `char` and v an index already multiplied (`v = i * 4;`, or `i << 6` in place): a word."""
+    bytes_ = {n for d in decls for n in re.findall(r'^extern (?:char|u8|s8) (data_[0-9A-F]{8});', d)}
+    scaled = set(re.findall(r'(?m)^ +(\w+) = .* (?:\* 4\)?|<< [2-9]);$', body))
+
+    def put(m):
+        return f'*(s32 *)({m[1]})' if m[3] in bytes_ and (m[2] in scaled or '<<' in m[2]) else m[0]
+    return re.sub(r'(?<![\w)] )(?<![\w)])\*\(((\w+|\(\w+ << [2-9]\)) \+ &(data_[0-9A-F]{8}))\)', put, body)
+
+
+def added_bits(body):
+    """`t2 = c ? (t1 | 2) : t1;`, how m2c shows a conditional move, as `if (c) t1 |= 2;` with one variable."""
+    for _ in range(8):
+        m = re.search(r'(?m)^( +)(\w+) = (\(?.+?\)?) \? \((\w+) ([|&]) (~?\w+)\) : (\w+);\n', body)
+        if not m or m[4] != m[7]:
+            break
+        pad, name, cond, old = m[1], m[2], m[3], m[4]
+        if not (cond.startswith('(') and _balanced_end(cond, 0) == len(cond)):
+            cond = f'({cond})'
+        new, rest = f'{pad}if {cond}\n{pad}{{\n{pad}    {old} {m[5]}= {m[6]};\n{pad}}}\n', body[m.end():]
+        if re.fullmatch(r'(?:temp|var)_\w+', name):
+            body = re.sub(rf'(?m)^    s32 {name};\n', '', body[:m.start()]) + new + re.sub(rf'\b{name}\b', old, rest)
+        else:
+            body = body[:m.start()] + new + f'{pad}{name} = {old};\n' + rest
+    return body
+
+
+def early_values(body):
+    """`if (a || (v = 0, b)) { v = 1; }` with the first value set before the test."""
+    for m in list(re.finditer(r'(?m)^( +)if \((.*)\)\n\1\{\n\1    (\w+) = (-?\w+);\n\1\}\n', body)):
+        if first := re.search(rf'\({m[3]} = (-?\w+), ', m[2]):
+            body = body.replace(m[0], f'{m[1]}{m[3]} = {first[1]};\n' + m[0].replace(first[0], '(', 1))
+    return body
+
+
 def float_stores(body, most=8):
     """Variants with the zeros stored in fields as `0.0f`: all, one, all but one. The code of the store is the same (sw $zero),
     but GCC may only change the order of a store and a load when their types cannot name the same memory."""
@@ -2264,7 +2301,7 @@ def search_from(k, body):
                        ('width', lambda b: [typed_loads(b)]), ('u8', lambda b: [byte_pointers(b)]),
                        ('buffer', lambda b: [buffer_size(b, best)] if best else []),
                        ('shared', lambda b: [shared_addresses(b)]), ('flag', lambda b: [flag_updates(b)]),
-                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)]), ('index', index_loops.forms), ('float', float_stores), ('constants', lambda b: [inline_constants(b)]), ('global', lambda b: [direct_globals(b)]), ('wide', wide_loads if narrow(best) else lambda b: []),
+                       ('goto', copied_jumps), ('while', lambda b: [while_loops(b)]), ('index', index_loops.forms), ('float', float_stores), ('constants', lambda b: [inline_constants(b)]), ('global', lambda b: [direct_globals(b)]), ('early', lambda b: [early_values(b)]), ('wide', wide_loads if narrow(best) else lambda b: []),
                        ('word', wide_locals), ('call', returned_pointer_call)):
         for v in make(body):
             if v == body:

@@ -4,10 +4,14 @@ start by hand, and where to see which mistake repeats.
 
     tools/py tools/analysis/closest.py [--size MIN MAX] [--skip ADDR ...] [--show N] [-w WORKERS]
     tools/py tools/analysis/closest.py --func ADDR ...
+    tools/py tools/analysis/closest.py --opcodes N [--size MIN MAX]
 
 Prints a summary, then the C of the first N functions with the instructions one side has and the other lacks. distance()
-measures any body: it tells whether a rule brings a sample of drafts closer or farther before it is applied to all."""
+measures any body: it tells whether a rule brings a sample of drafts closer or farther before it is applied to all.
+--opcodes counts, over all the drafts, which instruction ours has in the place of another of the game: a frequent pair is one
+mistake of the converter repeated (`daddu` for `mtc1`: a float passed as an integer)."""
 import argparse
+import collections
 import difflib
 import multiprocessing
 import struct
@@ -66,12 +70,41 @@ def rank(k):
     return distance(CANDS[k], CANDS[k][3], CANDS[k][4])[0], k
 
 
+def swapped(k):
+    """(instructions that differ, {(ours, game)}) of one draft, or None if it matches or does not compile."""
+    cand = CANDS[k]
+    ok, _, res = draft_lab.probe(cand, cand[3], cand[4])
+    if ok or not res:
+        return None
+    size = cand[1] // 4
+    sides = (res['ours'], struct.unpack(f'<{size}I', draft_lab.W['game'].read(cand[0], size * 4)))
+    ours, theirs = ([draft_lab.text_of(w).split()[0] for w in words] for words in sides)
+    pairs, count = set(), 0
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ours, theirs, autojunk=False).get_opcodes():
+        if tag != 'equal':
+            count += max(i2 - i1, j2 - j1)
+        if tag == 'replace' and i2 - i1 == j2 - j1:
+            pairs |= set(zip(ours[i1:i2], theirs[j1:j2]))
+    return count, pairs
+
+
+def opcodes(most, workers):
+    where = collections.defaultdict(list)
+    with ProcessPoolExecutor(workers, multiprocessing.get_context('fork')) as pool:
+        for k, res in enumerate(pool.map(swapped, range(len(CANDS)), chunksize=8)):
+            for pair in res[1] if res else ():
+                where[pair].append((res[0], CANDS[k][0]))
+    for (ours, game), found in sorted(where.items(), key=lambda q: -len(q[1]))[:most]:
+        print(f'{len(found):5} {ours} where the game has {game}: ' + ' '.join(f'{a:08X}/{n}' for n, a in sorted(found)[:5]))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--size', type=int, nargs=2, default=(250, 520), metavar=('MIN', 'MAX'))
     ap.add_argument('--func', type=lambda x: int(x, 16), nargs='+', default=[], help='show these and rank nothing')
     ap.add_argument('--skip', type=lambda x: int(x, 16), nargs='+', default=[], help='already looked at')
     ap.add_argument('--show', type=int, default=9)
+    ap.add_argument('--opcodes', type=int, metavar='N', help='the N most frequent pairs of instructions')
     ap.add_argument('-w', '--workers', type=int, default=8)
     args = ap.parse_args()
     start()
@@ -80,6 +113,9 @@ def main():
         for cand in CANDS:
             if cand[0] in args.func:
                 show(cand)
+        return
+    if args.opcodes:
+        opcodes(args.opcodes, args.workers)
         return
     with ProcessPoolExecutor(args.workers, multiprocessing.get_context('fork')) as pool:
         ranked = sorted(pool.map(rank, range(len(CANDS)), chunksize=8))
