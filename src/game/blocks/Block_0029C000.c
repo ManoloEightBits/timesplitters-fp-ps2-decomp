@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/prop.h"
 
 // Functions of 0x0029C000..0x0029FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -104,4 +105,66 @@ void func_0029C450(s32 arg0)
         data_00814578 = 0;
     }
     return;
+}
+
+
+/* Synthesized from m2c (0x0029E4C8) */
+typedef struct UnkObj29E4C8
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj29E4C8;
+typedef struct UnkObj29E4C8_temp_a6
+{
+    void *mField00; /* 0x00 */
+    char pad04[0xC0C];
+    u32 mFieldC10; /* 0xC10 */
+} UnkObj29E4C8_temp_a6;
+typedef struct UnkObj29E4C8_temp_t2
+{
+    char pad00[0x148];
+    s32 mField148; /* 0x148 */
+} UnkObj29E4C8_temp_t2;
+typedef struct UnkObj29E4C8_var_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x4C];
+    void *mField7C; /* 0x7C */
+} UnkObj29E4C8_var_t3;
+typedef struct UnkObj29E4C8_elem
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj29E4C8_elem;
+
+s32 func_0029E4C8(UnkObj29E4C8 *arg0)
+{
+    s32 temp_a7;
+    s32 var_t1;
+    s32 var_v0;
+    void *temp_a6;
+    void *temp_t2;
+    void *var_t3;
+
+    temp_a6 = (*(void **)((u8 *)(arg0->mField14) + 0x7C));
+    var_v0 = 0;
+    if (temp_a6 != ((void *)0))
+    {
+        var_t3 = propFromHandle64A4D4((u32 *)&((UnkObj29E4C8_temp_a6 *)temp_a6)->mFieldC10);
+        var_v0 = 0;
+        if (var_t3 != ((void *)0))
+        {
+            temp_t2 = ((UnkObj29E4C8_var_t3 *)var_t3)->mField7C;
+            temp_a7 = ((UnkObj29E4C8_temp_t2 *)temp_t2)->mField148;
+            for (var_t1 = 0; var_t1 < temp_a7; var_t1++)
+            {
+                if (*(s32 *)((u8 *)temp_t2 + 120 + var_t1 * 0x34) == ((UnkObj29E4C8_elem *)(u8 *)(((UnkObj29E4C8_temp_a6 *)temp_a6)->mField00))->mField2C)
+                {
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
 }

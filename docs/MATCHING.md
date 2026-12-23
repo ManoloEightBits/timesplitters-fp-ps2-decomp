@@ -526,3 +526,10 @@ floats. The others are one more saved register, or arguments past the eighth, wh
 - **One argument too many**: m2c takes a register that still holds a variable for an argument. Of 2,291 drafts, 577 come closer
   without the last argument of a call (`argument_forms.py`, `fewer`).
 - **`i += 1; f(j); j = i;`** is `for (i = 0; ...; i++) { f(i); }` (`func_001D8AC8`, `func_002E7B70`; `exit_forms.py`).
+- **Every argument one register too early** (`addiu $a0, $a1, 0x28` where the game has `$a1`): the caller hands on its own first
+  parameter, and m2c, which sees nobody set `$a0`, drops it. Ten functions matched with this alone (`func_001FA708`,
+  `func_002E7640`, `func_001634E0`; `argument_forms.py`, `handed_on`). It also applies to calls through a pointer
+  (`func_001A6C58`).
+- **Matches alone but not in its block**: see which neighbour breaks. A callee defined as `void` whose result is used returns it
+  (`func_0049F668`); a parameter the function never reads is a register m2c took for one (`func_0037C238`); a definition with
+  an `s8` parameter that a function above calls with nothing takes an `s32` (`func_00531140`).

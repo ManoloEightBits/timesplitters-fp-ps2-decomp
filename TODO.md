@@ -93,8 +93,10 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `vector_forms.py` covers 468; `frame_forms.py` and `return_forms.py` the defaults, the returns and the bytes copied with `memcpy`;
      `argument_forms.py` the arguments m2c drops when the rest go on the stack. Missing: `func_002EEC40` and `func_002D8AE8` (the
      same, with arguments moved between registers), and matrices with a vector (`func_003729B0`). Close after the rules:
-     `func_001F70A8`, `func_003FE548`, `func_0029BD80`, `func_003964D0`, `func_00425F08`, `func_004F7E18`, `func_00159D68`.
-     `func_0037C238`, `func_0049FB70`, `func_004CE058` and `func_00531070` match alone but clash with their block.
+     `func_001B7D60`, `func_0048E238`, `func_001F5B30` (the order of one `addu`), `func_004A8AC0`, `func_00136B78`, `func_00480EE0`,
+     `func_00567B48`, `func_00373528`, `func_001F70A8`, `func_003FE548`, `func_0029BD80`, `func_003964D0`, `func_00425F08`,
+     `func_004F7E18`, `func_00159D68`. A full pass of converter and permuter after all these rules gave 2 functions: only a new
+     cause makes another one worth its 20 minutes.
    - **Drafts that do not compile** (the owner's choice, 2026-12-22): from 1,045 to 521 of 6,629 (`draft_lab.py errors`, which
      counts them before the converter's repairs). Left: calls that disagree with the callee's parameters (149 too many, 99 too
      few), 123 uses of the result of a `void` function, 36 calls of something that is not a function. Most now need the real

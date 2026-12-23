@@ -7,8 +7,10 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 void func_001597B0();         // 0x001597B0
-void func_001634E0(s32);      // 0x001634E0
-void func_00163570(s32);      // 0x00163570
+struct UnkObj1634E0;
+void func_001634E0(struct UnkObj1634E0 *arg0);      // 0x001634E0
+struct UnkObj163570;
+void func_00163570(struct UnkObj163570 *arg0);      // 0x00163570
 void func_00164228(s32);      // 0x00164228
 void func_002C8248();         // 0x002C8248
 extern s32 * data_007CB19C;
@@ -1190,4 +1192,58 @@ void guiDrawIcon(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1)
     dlSelectTextureKick(temp_a0);
     func_002DB640(0, 0, temp_s0 * 0x10, temp_s1 * 0x10, arg1, fparg0, fparg1, fparg0 + (f32) temp_s0, fparg1 + (f32) temp_s1);
     return;
+}
+
+/* Synthesized from m2c (0x001634E0) */
+typedef struct UnkObj1634E0
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj1634E0;
+typedef struct UnkObj1634E0_temp_t2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x210];
+    s32 mField214; /* 0x214 */
+} UnkObj1634E0_temp_t2;
+
+void func_001634E0(UnkObj1634E0 *arg0)
+{
+    s32 (*temp_t3)(void *);
+    void *temp_t2;
+
+    temp_t2 = (arg0->mField38 * 0x224) + &data_00645768;
+    ((UnkObj1634E0_temp_t2 *)temp_t2)->mField00 = 0;
+    temp_t3 = ((UnkObj1634E0_temp_t2 *)temp_t2)->mField214;
+    if (temp_t3 != ((void *)0))
+    {
+        temp_t3(arg0);
+    }
+}
+
+/* Synthesized from m2c (0x00163570) */
+typedef struct UnkObj163570
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj163570;
+typedef struct UnkObj163570_temp_t2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x214];
+    s32 mField218; /* 0x218 */
+} UnkObj163570_temp_t2;
+
+void func_00163570(UnkObj163570 *arg0)
+{
+    s32 (*temp_t3)(void *);
+    void *temp_t2;
+
+    temp_t2 = (arg0->mField38 * 0x224) + &data_00645768;
+    ((UnkObj163570_temp_t2 *)temp_t2)->mField00 = 0;
+    temp_t3 = ((UnkObj163570_temp_t2 *)temp_t2)->mField218;
+    if (temp_t3 != ((void *)0))
+    {
+        temp_t3(arg0);
+    }
 }

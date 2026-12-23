@@ -68,7 +68,8 @@ void func_003FEBA0(UnkObj3FEBA0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f
     arg0->mField00 = fparg0;
 }
 
-void func_003FC918(void *, f32, f32);
+struct UnkObj3FC918;
+void func_003FC918(struct UnkObj3FC918 *arg0, f32 fparg0, f32 fparg1);
 void func_003FD738();
 
 /* Synthesized from m2c (0x003FDEE8) */
@@ -175,4 +176,44 @@ void func_003FEFE0(void)
     data_006B0BAC = temp_v0;
     func_00427BC0(8, 8, temp_v0 + 0x5C4, 1.0f);
     func_003FEF60();
+}
+
+/* Synthesized from m2c (0x003FC918) */
+typedef struct UnkObj3FC918
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    s32 mField3C; /* 0x3C */
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+} UnkObj3FC918;
+
+void func_003FC918(UnkObj3FC918 *arg0, f32 fparg0, f32 fparg1)
+{
+    arg0->mField30 = 1;
+    arg0->mField28 = fparg0;
+    arg0->mField24 = fparg1;
+    arg0->mField2C = 0;
+    arg0->mField34 = 0;
+    arg0->mField38 = 0;
+    arg0->mField40 = 0;
+    arg0->mField3C = 0;
+    arg0->mField44 = 0;
+    arg0->mField0C = 0;
+    arg0->mField10 = 0;
+    arg0->mField14 = 0;
+    arg0->mField18 = 0;
+    arg0->mField1C = 0;
+    arg0->mField20 = 0;
 }

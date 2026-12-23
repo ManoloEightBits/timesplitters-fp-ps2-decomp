@@ -688,7 +688,7 @@ block_5:
 
 void func_002C3F38(s32);
 void func_002C6758(s32, s32);
-void func_002C6848();
+s32 func_002C6848(void);
 
 /* Synthesized from m2c (0x002C68B0) */
 void func_002C68B0(void)
@@ -877,4 +877,27 @@ s32 func_002C7868(s32 arg0, s32 arg1, s32 arg2)
         }
     }
     return var_s3;
+}
+
+void func_002C69A8(s32);
+
+/* Synthesized from m2c (0x002C6848) */
+s32 func_002C6848(void)
+{
+    s32 var_v0;
+
+    func_002C6A08();
+    if (data_00670914 != 0)
+    {
+        func_002C69A8(data_00670914);
+        data_00670914 = 0;
+        func_002C6A98();
+        var_v0 = 0;
+    }
+    else
+    {
+        func_002C6A98();
+        var_v0 = -1;
+    }
+    return var_v0;
 }

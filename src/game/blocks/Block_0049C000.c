@@ -497,8 +497,8 @@ void func_0049E6E0(void)
     }
 }
 
-void miscTextureGetNum(s32);
-void guiGetIconTexNum(s32);
+s32 miscTextureGetNum(s32);
+s32 guiGetIconTexNum(s32);
 
 /* Synthesized from m2c (0x0049F668) */
 typedef struct UnkObj49F668_temp_a0
@@ -508,17 +508,16 @@ typedef struct UnkObj49F668_temp_a0
     s32 mFieldB8; /* 0xB8 */
 } UnkObj49F668_temp_a0;
 
-void func_0049F668(s32 arg0)
+s32 func_0049F668(s32 arg0)
 {
     void *temp_a0;
 
     temp_a0 = (arg0 * 0xC4) + &data_006B6F48;
     if (((UnkObj49F668_temp_a0 *)temp_a0)->mFieldB8 & 0x400)
     {
-        miscTextureGetNum((((UnkObj49F668_temp_a0 *)temp_a0)->mFieldB4));
-        return;
+        return miscTextureGetNum(((UnkObj49F668_temp_a0 *)temp_a0)->mFieldB4);
     }
-    guiGetIconTexNum((((UnkObj49F668_temp_a0 *)temp_a0)->mFieldB4));
+    return guiGetIconTexNum(((UnkObj49F668_temp_a0 *)temp_a0)->mFieldB4);
 }
 
 struct UnkObj49E048;
@@ -1085,4 +1084,70 @@ s32 func_0049E658(void)
         var_v0 = 1;
     }
     return var_v0;
+}
+
+s32 func_00151108(void *);
+s32 func_002791E0(void *);
+void func_00279268(s32, void *);
+s32 func_00279C78(s32, f32);
+void func_002D1BF0(s32, f32, f32, f32, f32);
+s32 func_0048F4C0(s32);
+void func_0049F848(f32, s32, void *, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x0049FB70) */
+typedef struct UnkObj49FB70
+{
+    char pad00[0xF0];
+    f32 mFieldF0; /* 0xF0 */
+} UnkObj49FB70;
+typedef struct UnkObj49FB70_arg1
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    char pad18[0x10];
+    s32 mField28; /* 0x28 */
+} UnkObj49FB70_arg1;
+typedef struct UnkObj49FB70_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj49FB70_arg2;
+typedef struct UnkObj49FB70_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj49FB70_elem;
+typedef struct UnkObj49FB70_sp0
+{
+    char pad00[0x8];
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj49FB70_sp0;
+
+void func_0049FB70(UnkObj49FB70 *arg0, UnkObj49FB70_arg1 *arg1, UnkObj49FB70_arg2 *arg2)
+{
+    UnkObj49FB70_sp0 sp0;
+    s32 temp_s0;
+    s32 temp_s1;
+    s32 temp_s3;
+    s32 var_s2;
+
+    temp_s3 = arg1->mField14;
+    var_s2 = ((UnkObj49FB70_elem *)(u8 *)(((temp_s3 * 0xC4) + &data_006B6F48)))->mField04;
+    if (func_00151108(arg1) == 0)
+    {
+        func_00279268(var_s2, &sp0);
+        sp0.mField08 *= 0.5f;
+        var_s2 = func_002791E0(&sp0);
+    }
+    temp_s1 = func_00151108(arg1);
+    temp_s0 = func_0049F668(temp_s3);
+    func_0049F848(arg0->mFieldF0, temp_s1, arg2, temp_s0, var_s2, 0x0A0A0A20, func_0048F4C0(temp_s3));
+    if (arg1->mField28 & 1)
+    {
+        func_002D1BF0(func_00279C78(0x32323248, arg0->mFieldF0), arg2->mField00, arg2->mField04, arg2->mField08, arg2->mField0C);
+    }
+    return;
 }

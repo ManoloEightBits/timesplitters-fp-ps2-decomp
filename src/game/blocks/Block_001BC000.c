@@ -527,3 +527,56 @@ f32 func_001BC6E0(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4)
     }
     return var_f0;
 }
+
+extern s32 data_00653B00;
+void func_002326C0(void *, s32);
+
+/* Synthesized from m2c (0x001BC370) */
+typedef struct UnkObj1BC370_temp_a6
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj1BC370_temp_a6;
+typedef struct UnkObj1BC370_var_a0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj1BC370_var_a0;
+
+void func_001BC370(s32 arg0, s32 arg1)
+{
+    s32 *temp_a1;
+    s32 temp_t0;
+    s32 var_a1;
+    void *var_a0;
+    s32 *temp_a7;
+    void *temp_a6;
+
+    temp_a7 = data_00653B00 + (arg0 * 0xEB0);
+    temp_a6 = (u8 *)temp_a7 + 0xC74;
+    temp_t0 = ((UnkObj1BC370_temp_a6 *)temp_a6)->mField04;
+    temp_a1 = data_00653B00 + (arg1 * 0xEB0);
+    var_a0 = (u8 *)temp_a1 + 0xC74;
+    __typeof__(temp_t0) tmp1 = temp_t0;
+    if (tmp1 & 4)
+    {
+        if ((((UnkObj1BC370_var_a0 *)var_a0)->mField04 & 4) == 0)
+        {
+            var_a1 = *temp_a7;
+            /* Duplicate return node #3. Try simplifying control flow for better match */
+            func_002326C0(var_a0, var_a1);
+            return;
+        }
+        goto block_6;
+    }
+block_6:
+    if ((((UnkObj1BC370_var_a0 *)var_a0)->mField04 & 4) != 0)
+    {
+        var_a0 = temp_a6;
+        if (!(tmp1 & 4))
+        {
+            var_a1 = *temp_a1;
+            func_002326C0(var_a0, var_a1);
+        }
+    }
+}

@@ -281,3 +281,21 @@ void func_0035E020(void)
         ((UnkObj35E020_row *)&data_00694458)[var_t2].mField08 = 0;
     }
 }
+
+void func_00295EA8(s32, void *);
+
+/* Synthesized from m2c (0x0035DD00) */
+typedef struct UnkObj35DD00_elem
+{
+    char pad00[0x150];
+    s32 mField150; /* 0x150 */
+} UnkObj35DD00_elem;
+
+void func_0035DD00(s32 arg0, void **arg1)
+{
+    if (((UnkObj35DD00_elem *)(u8 *)(*arg1))->mField150 != 0)
+    {
+        func_00295EA8(arg0, arg1);
+        func_0035DCD0();
+    }
+}

@@ -1078,3 +1078,38 @@ void func_002E7B70(s32 arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x002E7640) */
+typedef struct UnkObj2E7640
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x88];
+    s32 mField94; /* 0x94 */
+    s32 mField98; /* 0x98 */
+} UnkObj2E7640;
+
+void func_002E7640(UnkObj2E7640 *arg0, s32 arg1)
+{
+    s32 temp_a0;
+    s32 temp_s0;
+    s32 temp_t2;
+
+    temp_t2 = arg0->mField94;
+    if (temp_t2 != arg1)
+    {
+        arg0->mField98 = temp_t2;
+        func_002E7C48(arg0, arg1);
+        if (arg0 != ((void *)0))
+        {
+            temp_a0 = arg0->mField08;
+            if (temp_a0 < lvnumplayers)
+            {
+                temp_s0 = (s32)players + (temp_a0 * 0x1430);
+                func_002E5138(temp_s0 + 0x190, 3);
+                func_002E5138(temp_s0 + 0x4F0, 3);
+                func_002E5138(temp_s0 + 0x850, 3);
+            }
+        }
+    }
+}

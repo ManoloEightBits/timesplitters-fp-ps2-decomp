@@ -728,3 +728,11 @@ void func_00184400(UnkObj184400 *arg0)
     }
     return;
 }
+
+void func_001855C8(s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00185890) */
+void func_00185890(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    func_001855C8(arg0, arg1, 0, arg2, arg3, arg4);
+}

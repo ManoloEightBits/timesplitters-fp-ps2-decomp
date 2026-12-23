@@ -1232,3 +1232,44 @@ f32 func_001127A0(s32 arg0)
     }
     return var_f20;
 }
+
+extern s32 bgNumRooms;
+s32 func_0016CB70(s32, void *, s32);
+
+/* Synthesized from m2c (0x00110E08) */
+typedef struct UnkObj110E08_sp0
+{
+    char pad00[0x30];
+} UnkObj110E08_sp0;
+
+s32 func_00110E08(s32 arg0)
+{
+    UnkObj110E08_sp0 sp0;
+    s32 temp_v0;
+    s32 var_v0;
+    s32 var_v0_2;
+
+    if (arg0 > 0)
+    {
+        var_v0 = 0;
+        if (bgNumRooms >= arg0)
+        {
+            temp_v0 = func_0016CB70(arg0, &sp0, 0xA);
+            temp_v0 = (temp_v0 >= 0xB) ? 0xA : temp_v0;
+            if (temp_v0 > 0)
+            {
+                var_v0_2 = temp_v0;
+                do
+                {
+                    var_v0_2 -= 1;
+                } while (var_v0_2 > 0);
+            }
+            var_v0 = 1;
+        }
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}

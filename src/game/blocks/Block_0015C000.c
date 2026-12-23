@@ -504,7 +504,8 @@ void func_0015C7A0(UnkObj15C7A0 *arg0)
     return;
 }
 
-void func_0015C868(void *);
+struct UnkObj15C868;
+void func_0015C868(struct UnkObj15C868 *arg0);
 
 /* Synthesized from m2c (0x0015CBD0) */
 typedef struct UnkObj15CBD0
@@ -705,4 +706,45 @@ block_18:
             }
         } while (!(var_t2 >= arg2->mField9A));
     }
+}
+
+/* Synthesized from m2c (0x0015C868) */
+typedef struct UnkObj15C868
+{
+    char pad00[0x21C];
+    s32 mField21C; /* 0x21C */
+    char pad220[0x4];
+    s32 mField224; /* 0x224 */
+    s32 mField228; /* 0x228 */
+} UnkObj15C868;
+
+void func_0015C868(UnkObj15C868 *arg0)
+{
+    s32 temp_hi;
+    s32 temp_s0;
+    s32 temp_t2;
+
+    if (arg0->mField224 & 0x20)
+    {
+        do
+        {
+            temp_s0 = arg0->mField228 + 1;
+            temp_hi = temp_s0 % func_0010B448(arg0->mField21C);
+            arg0->mField228 = temp_hi;
+        } while ((u32) (*(u8 *)(arg0->mField21C + temp_hi) - 0x30) >= 0xAU);
+    }
+    else
+    {
+        if (arg0->mField228 < func_0010B448(arg0->mField21C))
+        {
+            arg0->mField228 = (s32) (arg0->mField228 + 1);
+        }
+    }
+    temp_t2 = arg0->mField224;
+    arg0->mField224 = (s32) (temp_t2 & ~0x12);
+    if (!(temp_t2 & 0x100))
+    {
+        func_00158990(arg0);
+    }
+    return;
 }

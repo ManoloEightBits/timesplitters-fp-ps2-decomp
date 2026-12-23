@@ -583,3 +583,24 @@ void func_00154650(UnkObj154650 *arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x00154E08) */
+typedef struct UnkObj154E08
+{
+    char pad00[0x1C];
+    void *mField1C; /* 0x1C */
+} UnkObj154E08;
+
+s32 func_00154E08(UnkObj154E08 *arg0)
+{
+    s32 (*temp_t3)(void *);
+    s32 var_v0;
+
+    temp_t3 = (*(s32 (**)())((u8 *)(arg0->mField1C) + 0xA4));
+    var_v0 = 1;
+    if (temp_t3 != ((void *)0))
+    {
+        var_v0 = temp_t3(arg0);
+    }
+    return var_v0;
+}

@@ -233,7 +233,7 @@ void func_0018C060(void *, s32, void *);
 void func_001D31E8(void **, s32, s32);
 void func_00248CC0(s32, s32, s32, f32);
 s32 func_00274D68(s32, s32);
-void func_0037C238();
+void func_0037C238(void);
 
 /* Synthesized from m2c (0x0037C740) */
 typedef struct UnkObj37C740_data_0069DDA0
@@ -599,6 +599,73 @@ void func_0037F598(void)
     {
         func_0037F240();
         data_008292BC = 0;
+    }
+    return;
+}
+
+void func_0037BFB8();
+void func_0037C0B0();
+void func_0018C3A8(void *, void *);
+
+/* Synthesized from m2c (0x0037C238) */
+typedef struct UnkObj37C238_data_0069DDA0
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj37C238_data_0069DDA0;
+typedef struct UnkObj37C238_var_s0
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x1C];
+    s32 mField20; /* 0x20 */
+    char pad24[0x24];
+    s16 mField48; /* 0x48 */
+    char pad4A[0x992];
+    s32 mField9DC; /* 0x9DC */
+} UnkObj37C238_var_s0;
+typedef struct UnkObj37C238_var_s1
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    char pad14[0x14];
+    s32 mField28; /* 0x28 */
+} UnkObj37C238_var_s1;
+
+void func_0037C238(void)
+{
+    s32 var_t1;
+    void **var_t2;
+    void *var_s0;
+    void *var_s1;
+    var_s0 = ((void *)0);
+    var_t1 = lvnumplayers;
+    var_s1 = ((void *)0);
+    if (var_t1 < data_0066B924)
+    {
+        var_t2 = (var_t1 * 4) + &data_0066BF80;
+        do
+        {
+            var_s0 = *var_t2;
+            var_t2 += 1;
+            if (!(!((((UnkObj37C238_var_s0 *)var_s0)->mField48 == 0x5E) && (((UnkObj37C238_var_s0 *)var_s0)->mField20 == 0))))
+            {
+                var_s1 = ((UnkObj37C238_var_s0 *)var_s0)->mField00;
+                break;
+            }
+            var_t1 += 1;
+        } while (!(var_t1 >= data_0066B924));
+    }
+    if (var_s1 != ((void *)0))
+    {
+        func_0018C3A8(var_s1, func_0037C0B0);
+        func_0018C060(var_s1, 3, func_0037BFB8);
+        ((UnkObj37C238_var_s1 *)var_s1)->mField28 = (s32) (((UnkObj37C238_var_s1 *)var_s1)->mField28 | 0x04000001);
+        ((UnkObj37C238_var_s1 *)var_s1)->mField10 = (s32) (((UnkObj37C238_var_s1 *)var_s1)->mField10 | 0xFFFF);
+        if (((UnkObj37C238_var_s0 *)var_s0)->mField20 != 1)
+        {
+            ((UnkObj37C238_var_s0 *)var_s0)->mField9DC = 1;
+        }
+        ((UnkObj37C238_data_0069DDA0 *)data_0069DDA0)->mField14 = (s32) (((UnkObj37C238_data_0069DDA0 *)data_0069DDA0)->mField14 + 1);
     }
     return;
 }

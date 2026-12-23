@@ -1137,3 +1137,37 @@ f32 func_00276508(UnkObj276508 *arg0, UnkObj276508_arg1 *arg1, UnkObj276508_arg2
     }
     return var_f5;
 }
+
+/* Synthesized from m2c (0x00275780) */
+typedef struct UnkObj275780
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+    char pad0C[0x14];
+    f32 mField20; /* 0x20 */
+    char pad24[0x4];
+    f32 mField28; /* 0x28 */
+    char pad2C[0x4];
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+    f32 mField38; /* 0x38 */
+} UnkObj275780;
+
+void func_00275780(UnkObj275780 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+{
+    f32 temp_f0;
+    f32 temp_f20;
+
+    func_00580750();
+    temp_f20 = func_00278288(fparg3 - 1.5707964f);
+    temp_f0 = func_00278288(fparg3);
+    arg0->mField08 = (f32) -temp_f20;
+    arg0->mField00 = temp_f0;
+    arg0->mField28 = temp_f0;
+    arg0->mField20 = temp_f20;
+    arg0->mField30 = fparg0;
+    arg0->mField34 = fparg1;
+    arg0->mField38 = fparg2;
+    return;
+}

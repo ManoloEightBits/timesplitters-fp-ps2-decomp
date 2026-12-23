@@ -837,3 +837,30 @@ block_15:
     }
     return var_t1;
 }
+
+/* Synthesized from m2c (0x004B9818) */
+typedef struct UnkObj4B9818
+{
+    char pad00[0xC];
+    s16 mField0C; /* 0x0C */
+    s16 mField0E; /* 0x0E */
+} UnkObj4B9818;
+typedef struct UnkObj4B9818_arg1
+{
+    char pad00[0xC];
+    s16 mField0C; /* 0x0C */
+    s16 mField0E; /* 0x0E */
+} UnkObj4B9818_arg1;
+
+s32 func_004B9818(UnkObj4B9818 *arg0, UnkObj4B9818_arg1 *arg1)
+{
+    if ((arg0->mField0C >= 0) && (arg1->mField0C >= 0) && (arg0->mField0C == arg1->mField0C))
+    {
+        return 1;
+    }
+    if ((arg0->mField0E >= 0) && (arg1->mField0E >= 0) && (arg0->mField0E == arg1->mField0E))
+    {
+        return 1;
+    }
+    return 0;
+}
