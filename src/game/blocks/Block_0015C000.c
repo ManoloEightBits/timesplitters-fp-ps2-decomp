@@ -623,3 +623,86 @@ void func_0015FAD8(void)
     func_0015FF08(-1);
     return;
 }
+
+/* Synthesized from m2c (0x0015F628) */
+typedef struct UnkObj15F628
+{
+    char pad00[0x20];
+    f32 mField20; /* 0x20 */
+} UnkObj15F628;
+typedef struct UnkObj15F628_arg1
+{
+    char pad00[0x19C];
+    f32 mField19C; /* 0x19C */
+} UnkObj15F628_arg1;
+typedef struct UnkObj15F628_arg2
+{
+    char pad00[0x9A];
+    s16 mField9A; /* 0x9A */
+} UnkObj15F628_arg2;
+typedef struct UnkObj15F628_arg3
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+} UnkObj15F628_arg3;
+
+void func_0015F628(UnkObj15F628 *arg0, UnkObj15F628_arg1 *arg1, UnkObj15F628_arg2 *arg2, UnkObj15F628_arg3 *arg3)
+{
+    f32 temp_f0;
+    f32 temp_f3;
+    f32 temp_f4;
+    f32 temp_f6;
+    f32 var_f0;
+    f32 var_f2;
+    f32 var_f3;
+    s32 var_t2;
+    var_t2 = 0;
+    temp_f6 = arg3->mField08 - arg3->mField00;
+    temp_f3 = arg0->mField20;
+    temp_f0 = temp_f6 / (f32) arg2->mField9A;
+    var_f2 = arg3->mField00 + temp_f0;
+    if (arg2->mField9A > 0)
+    {
+        do
+        {
+            temp_f4 = var_f2 + temp_f0;
+            if (temp_f3 < var_f2)
+            {
+                var_f3 = arg3->mField00;
+                if (!((temp_f3 - arg3->mField00) < (var_f2 - temp_f3)))
+                {
+                    var_f3 = var_f2;
+                }
+                var_f0 = var_f3 - arg3->mField00;
+                goto block_6;
+            }
+            if (!(var_f2 <= temp_f3))
+            {
+                var_t2 += 1;
+                goto block_18;
+            }
+            if (temp_f3 <= temp_f4)
+            {
+                if (!((temp_f3 - var_f2) < (temp_f4 - temp_f3)))
+                {
+                    var_f2 = temp_f4;
+                }
+                var_f0 = var_f2 - arg3->mField00;
+block_6:
+                arg1->mField19C = (f32) (var_f0 / temp_f6);
+                break;
+            }
+            var_t2 += 1;
+block_18:
+            if (var_t2 != 0)
+            {
+                var_f2 = temp_f4;
+            }
+            else
+            {
+                var_f2 += 0.0f;
+            }
+        } while (!(var_t2 >= arg2->mField9A));
+    }
+}

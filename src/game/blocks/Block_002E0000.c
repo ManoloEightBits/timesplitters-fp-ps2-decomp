@@ -553,3 +553,76 @@ s32 func_002E3C30(s32 arg0, UnkObj2E3C30_arg1 *arg1)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x002E1E30) */
+typedef struct UnkObj2E1E30
+{
+    char pad00[0x2];
+    u16 mField02; /* 0x02 */
+    char pad04[0x2];
+    u16 mField06; /* 0x06 */
+    u16 mField08; /* 0x08 */
+    char pad0A[0x2];
+    void *mField0C; /* 0x0C */
+    char pad10[0x14];
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+} UnkObj2E1E30;
+
+void RGBGetRow(UnkObj2E1E30 *arg0, u8 *arg1, s32 arg2, s32 arg3)
+{
+    s32 temp_t2;
+    s32 temp_t3;
+    s32 var_t2;
+    u16 temp_a2;
+    u8 *var_a0;
+    u8 *var_a1;
+    u8 temp_t3_2;
+    u8 temp_t3_3;
+    if ((arg0->mField02 & 0xFF00) == 0x100)
+    {
+        temp_t3 = (arg2 + (arg3 * arg0->mField08)) * 4;
+        func_005D7D54(arg0->mField0C, bigbuffer + *(s32 *)(temp_t3 + arg0->mField24), *(s32 *)(temp_t3 + arg0->mField28));
+        var_a0 = arg0->mField0C;
+        var_a1 = arg1;
+        while (1)
+        {
+            temp_t3_2 = *var_a0;
+            temp_t2 = temp_t3_2 & 0x7F;
+            var_a0 += 1;
+            if (temp_t2 == 0)
+            {
+                break;
+            }
+            if (temp_t3_2 & ~0x7F)
+            {
+                var_t2 = temp_t2 - 1;
+                while (var_t2 != -1)
+                {
+                    var_t2 -= 1;
+                    *var_a1 = *var_a0;
+                    var_a0 += 1;
+                    var_a1 += 1;
+                }
+            }
+            else
+            {
+                temp_t3_3 = *var_a0;
+                var_t2 = temp_t2 - 1;
+                var_a0 += 1;
+                while (var_t2 != -1)
+                {
+                    *var_a1 = temp_t3_3;
+                    var_t2 -= 1;
+                    var_a1 += 1;
+                }
+            }
+        }
+    }
+    else
+    {
+        temp_a2 = arg0->mField06;
+        func_005D7D54(arg1, bigbuffer + ((arg2 * temp_a2) + (arg3 * temp_a2 * arg0->mField08)) + 0x200, (s32) temp_a2);
+    }
+    return;
+}

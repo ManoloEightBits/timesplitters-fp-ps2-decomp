@@ -30,3 +30,21 @@ void func_002D8A60(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     func_002D85C0(arg2, arg3, arg4, arg5);
     return;
 }
+
+void func_002D7F70(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x002D8038) */
+void func_002D8038(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp8)
+{
+    func_002D7F70(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg_sp0, arg_sp8, -0x4000);
+    return;
+}
+
+void func_002D7EF0(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x002D8080) */
+void func_002D8080(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp8)
+{
+    func_002D7EF0(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg_sp0, arg_sp8, -0x4000);
+    return;
+}

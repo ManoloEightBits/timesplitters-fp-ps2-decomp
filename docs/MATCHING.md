@@ -518,3 +518,11 @@ floats. The others are one more saved register, or arguments past the eighth, wh
 - **A frame bigger than the game's by 16 bytes**: two words of the stack that m2c declares as structs (`func_0055CF40`).
 - **Only the order differs**: one statement a few lines further down often is enough, even in long functions
   (`func_004E0638`, `func_0015FAD8`, `func_004C9B18`; `reread_forms.py`, `moved`).
+- **A byte stored to the stack and never read there** (`sb $t7, 0x0($fp)`, or only 16 bytes of frame too many): the source copies it
+  with `memcpy` to a local variable, `__builtin_memcpy(&v, p, 1);`. The functions from `0x004F7768` to `0x004FF7E0` read their
+  data so (`frame_forms.py`, `copies`).
+- **A function with arguments on the stack that m2c shows with three** (`func_002D7FF0`): it takes all eight in registers and
+  hands them on (`argument_forms.py`, `forwarded`).
+- **One argument too many**: m2c takes a register that still holds a variable for an argument. Of 2,291 drafts, 577 come closer
+  without the last argument of a call (`argument_forms.py`, `fewer`).
+- **`i += 1; f(j); j = i;`** is `for (i = 0; ...; i++) { f(i); }` (`func_001D8AC8`, `func_002E7B70`; `exit_forms.py`).

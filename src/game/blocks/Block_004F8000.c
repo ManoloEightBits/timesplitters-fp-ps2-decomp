@@ -262,3 +262,19 @@ s32 func_004FB228(void)
     }
     return var_t2;
 }
+
+extern s32 data_00653B00;
+extern s32 data_0083646C;
+void func_002325E0(s32);
+
+/* Synthesized from m2c (0x004F8FA0) */
+void func_004F8FA0(u8 *arg0)
+{
+    u8 temp_t0;
+
+    __builtin_memcpy(&temp_t0, arg0, 1);
+    data_0083646C = 1;
+    func_002325E0(data_00653B00 + (temp_t0 * 0xEB0) + 0xC74);
+    data_0083646C = 0;
+    return;
+}

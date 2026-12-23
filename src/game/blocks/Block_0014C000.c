@@ -1801,3 +1801,16 @@ s32 func_0014C388(void)
     }
     return var_v0;
 }
+
+void func_0010AE18(s32, f32);
+s32 func_0010AD48(s32);
+
+/* Synthesized from m2c (0x0014EA80) */
+void func_0014EA80(s32 arg0, s32 arg1, f32 fparg0)
+{
+    if (arg1 & 0x2000)
+    {
+        arg0 = func_0010AD48(arg0);
+    }
+    func_0010AE18(arg0, fparg0);
+}

@@ -750,3 +750,90 @@ void func_004BB8B0(void)
         var_t2_3 += 0x220;
     } while (var_t3 >= 0);
 }
+
+s32 func_004B9EE0(s32);
+
+/* Synthesized from m2c (0x004B9FC8) */
+typedef struct UnkObj4B9FC8_var_t0
+{
+    char pad00[0x3C];
+    void *mField3C; /* 0x3C */
+    void *mField40; /* 0x40 */
+} UnkObj4B9FC8_var_t0;
+typedef struct UnkObj4B9FC8_var_t2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x10];
+    void *mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj4B9FC8_var_t2;
+
+s32 func_004B9FC8(void)
+{
+    s32 temp_s0;
+    s32 temp_t1;
+    s32 var_a3;
+    s32 var_a4;
+    s32 var_a5;
+    s32 var_t1;
+    void *var_t0;
+    void *var_t2;
+
+    var_a3 = 0;
+    while (1)
+    {
+        var_t0 = data_006C42C4;
+        var_a5 = 0;
+        var_a4 = 0;
+        temp_s0 = var_a3 + 1;
+        if (var_t0 != ((void *)0))
+        {
+            do
+            {
+                var_t2 = ((UnkObj4B9FC8_var_t0 *)var_t0)->mField3C;
+                if (var_t2 != ((void *)0))
+                {
+                    do
+                    {
+                        temp_t1 = ((UnkObj4B9FC8_var_t2 *)var_t2)->mField00;
+                        if ((temp_t1 == 5) && (var_a5 == 0))
+                        {
+                            var_a5 = temp_s0 == ((UnkObj4B9FC8_var_t2 *)var_t2)->mField18;
+                        }
+                        if ((temp_t1 == 6) && (var_a4 == 0))
+                        {
+                            var_a4 = temp_s0 == ((UnkObj4B9FC8_var_t2 *)var_t2)->mField18;
+                        }
+                        var_t2 = ((UnkObj4B9FC8_var_t2 *)var_t2)->mField14;
+                    } while (var_t2 != ((void *)0));
+                }
+                var_t0 = ((UnkObj4B9FC8_var_t0 *)var_t0)->mField40;
+            } while (var_t0 != ((void *)0));
+        }
+        if (!(!((var_a5 != 0) || (var_a4 != 0))))
+        {
+            if (func_004B9EE0(temp_s0) != 0)
+            {
+                goto block_15;
+            }
+            else
+            {
+                var_t1 = 0;
+            }
+            break;
+        }
+        var_t1 = 0;
+        if (var_a3 < (s32) data_006C3E60->mField41DC)
+        {
+            break;
+        }
+block_15:
+        var_a3 = temp_s0;
+        if (temp_s0 >= 8)
+        {
+            var_t1 = 1;
+            break;
+        }
+    }
+    return var_t1;
+}

@@ -903,7 +903,7 @@ s32 func_004AB018(s32 arg0, s32 arg1)
     return func_00489A10((*(s32 (**)(s32))((u8 *)tmp1 + 0x28))(arg1));
 }
 
-void func_004AADA0(void *, void *, s32 *);
+void func_004AADA0(s32 arg0, s32 *arg1, s32 *arg2);
 void func_004ABAE0(s32, s32);
 
 /* Synthesized from m2c (0x004AAE88) */
@@ -1257,4 +1257,35 @@ s32 func_004A9DE0(s32 arg0)
         return arg0 == 5;
     }
     return arg0 != 5;
+}
+
+/* Synthesized from m2c (0x004AADA0) */
+void func_004AADA0(s32 arg0, s32 *arg1, s32 *arg2)
+{
+    s32 var_a7;
+    s32 var_t0;
+    s32 var_t1;
+    s32 var_t2;
+    var_a7 = 0;
+    var_t0 = data_006C3E60;
+    do
+    {
+        var_t1 = 0;
+        var_t2 = var_t0 + 0x113C4;
+        loop_2:
+        if (arg0 == var_t2)
+        {
+            *arg2 = var_a7;
+            *arg1 = var_t1 + 2;
+            break;
+        }
+        var_t1 += 1;
+        var_t2 += 0x18;
+        if (!(var_t1 >= 4))
+        {
+            goto loop_2;
+        }
+        var_a7 += 1;
+        var_t0 += 0x60;
+    } while (!(var_a7 >= 2));
 }

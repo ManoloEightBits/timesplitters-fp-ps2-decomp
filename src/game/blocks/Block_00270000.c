@@ -133,7 +133,9 @@ extern s32 data_00668718;
 extern char data_00668F00;
 void func_00272D88(void *, s32);
 s32 func_0013B400();
-void func_00270F20(void *, s32, s32, s32, s32);
+struct UnkObj270F20;
+struct UnkObj270F20;
+void func_00270F20(struct UnkObj270F20 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 struct UnkObj270FF8;
 void func_00270FF8(struct UnkObj270FF8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void *func_0039F310(s32);
@@ -352,4 +354,41 @@ void func_00270FF8(UnkObj270FF8 *arg0, s32 arg1, s32 arg2, s32 arg3)
     func_00270DF8(((u8 *)arg0) + (arg0->mFieldE0 * 0x1C), arg1, arg3, 0);
     func_00270E58(((u8 *)arg0) + (arg0->mFieldE0 * 0x1C), arg2);
     arg0->mFieldE0 = (s32) (arg0->mFieldE0 + 1);
+}
+
+/* Synthesized from m2c (0x00270F20) */
+typedef struct UnkObj270F20
+{
+    char pad00[0xE4];
+    s32 mFieldE4; /* 0xE4 */
+    s32 mFieldE8; /* 0xE8 */
+    s32 mFieldEC; /* 0xEC */
+    char padF0[0x4];
+    s32 mFieldF4; /* 0xF4 */
+    char padF8[0x10];
+    f32 mField108; /* 0x108 */
+    f32 mField10C; /* 0x10C */
+    f32 mField110; /* 0x110 */
+} UnkObj270F20;
+typedef struct UnkObj270F20_temp_a4
+{
+    char pad00[0xC4];
+    f32 mFieldC4; /* 0xC4 */
+    f32 mFieldC8; /* 0xC8 */
+    f32 mFieldCC; /* 0xCC */
+} UnkObj270F20_temp_a4;
+
+void func_00270F20(UnkObj270F20 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    void *temp_a4;
+
+    arg0->mFieldE4 = arg1;
+    arg0->mFieldE8 = arg2;
+    arg0->mFieldEC = arg3;
+    temp_a4 = (arg4 * 0x1430) + (s32)players;
+    arg0->mFieldF4 = 1;
+    arg0->mField108 = (f32) ((UnkObj270F20_temp_a4 *)temp_a4)->mFieldC4;
+    arg0->mField10C = (f32) ((UnkObj270F20_temp_a4 *)temp_a4)->mFieldC8;
+    arg0->mField110 = (f32) ((UnkObj270F20_temp_a4 *)temp_a4)->mFieldCC;
+    func_00270E80(arg0);
 }

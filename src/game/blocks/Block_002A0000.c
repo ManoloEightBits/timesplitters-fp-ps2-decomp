@@ -68,3 +68,41 @@ void func_002A37E8(s32 arg0, UnkObj2A37E8_arg1 *arg1)
     func_002A38A8(arg0, &sp0, &sp10);
     return;
 }
+
+void func_0029E578(s32, void *);
+
+/* Synthesized from m2c (0x002A3018) */
+typedef struct UnkObj2A3018_arg1
+{
+    char pad00[0xC];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    char pad18[0x16];
+    u16 mField2E; /* 0x2E */
+} UnkObj2A3018_arg1;
+typedef struct UnkObj2A3018_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj2A3018_sp0;
+
+void func_002A3018(s32 arg0, UnkObj2A3018_arg1 *arg1, f32 fparg0)
+{
+    UnkObj2A3018_sp0 sp0;
+    s32 sp10;
+    f32 temp_f1;
+
+    if ((arg1->mField2E == 3) && (fparg0 < 0.0f))
+    {
+        temp_f1 = -fparg0 * 4e+01f;
+        sp0.mField00 = arg1->mField0C * temp_f1;
+        sp0.mField04 = arg1->mField10 * temp_f1;
+        sp0.mField08 = arg1->mField14 * temp_f1;
+        func_002A38A8(arg0, arg1, &sp0);
+        func_0029E578(arg0, &sp10);
+    }
+    return;
+}
