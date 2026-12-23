@@ -564,3 +564,80 @@ void func_00520630(UnkObj520630 *arg0, s32 arg1, s32 arg2)
         func_00516F20(arg1, arg0, arg2);
     }
 }
+
+/* Synthesized from m2c (0x005204B8) */
+typedef struct UnkObj5204B8
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x8];
+    f32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    char pad3C[0x40];
+    s32 mField7C; /* 0x7C */
+    s32 mField80; /* 0x80 */
+    s32 mField84; /* 0x84 */
+} UnkObj5204B8;
+
+void func_005204B8(UnkObj5204B8 *arg0, s32 arg1)
+{
+    s32 temp_s3;
+    s32 temp_s4;
+    s32 temp_t1;
+    s32 var_a7;
+    s32 var_s2;
+    s32 temp_s0;
+    s8 *temp_v0;
+    s8 *var_t0;
+    s8 temp_t3;
+
+    var_s2 = 1;
+    s8 *temp_t2;
+    temp_s4 = func_0010AAA8(arg0->mField80);
+    arg0->mField38 = arg1;
+    temp_s0 = (s32) (arg0->mField30 - arg0->mField28);
+    temp_s3 = (s32) (arg0->mField34 - arg0->mField2C);
+    temp_v0 = func_0010AE18(func_00104B28(arg1), (f32) (temp_s0 - arg0->mField84));
+    var_a7 = 0;
+    if (*temp_v0 != 0)
+    {
+        var_t0 = temp_v0;
+        do
+        {
+            temp_t3 = *var_t0;
+            var_a7 += 1;
+            temp_t2 = &temp_v0[var_a7];
+            var_t0 = temp_t2;
+            if (temp_t3 == 0xA)
+            {
+                var_s2 = (var_s2 + 1);
+            }
+            else
+            {
+                var_s2 = var_s2;
+            }
+        } while (*temp_t2);
+    }
+    temp_t1 = arg0->mField7C;
+    if (temp_t1 < var_s2)
+    {
+        arg0->mField18 = (f32) ((f32) (var_s2 - temp_t1) + 0.99f);
+        arg0->mField20 = (s32) ((s32) (temp_s3 * temp_t1) / var_s2);
+    }
+    else
+    {
+        arg0->mField20 = temp_s3;
+        arg0->mField18 = (f32) -1.0f;
+    }
+    *(f32 *)&arg0->mField1C = 0.0f;
+    arg0->mField24 = (f32) -1.0f;
+    arg0->mField0C = (s32) (arg0->mField34 - (f32) arg0->mField20);
+    func_0010AAA8(temp_s4);
+}

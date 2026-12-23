@@ -723,3 +723,27 @@ void func_0010CE38(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3)
     *arg0 = (s32) sp0;
     *arg1 = (s32) sp4;
 }
+
+/* Synthesized from m2c (0x0010DFF8) */
+typedef struct UnkObj10DFF8
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+} UnkObj10DFF8;
+
+void func_0010DFF8(UnkObj10DFF8 *arg0)
+{
+    s32 var_t2;
+
+    arg0->mField08 = 0;
+    arg0->mField0C = 0;
+    arg0->mField10 = 0;
+    arg0->mField14 = 0;
+    for (var_t2 = 0; var_t2 < 0xD; var_t2++)
+    {
+        *((s32 *)((var_t2 * 4) + (u8 *)(((u8 *)arg0) + 0x18))) = 0x80;
+    }
+}

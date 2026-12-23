@@ -269,3 +269,77 @@ void func_003B9D98(UnkObj3B9D98 *arg0, UnkObj3B9D98_arg1 *arg1, f32 fparg0)
         arg0->mField6C = (f32) (temp_f3 - (fparg0 * temp_f2));
     }
 }
+
+extern s32 data_0064A188;
+extern s32 data_00653B00;
+void func_003B8498(s32, s32, s32, s32, s32);
+s32 func_00134378(s32);
+s32 func_00141468();
+s32 func_00141490();
+s32 func_00186078(s32);
+s32 func_003928E0(s32);
+s32 func_003B86B0(s32);
+
+/* Synthesized from m2c (0x003B83B8) */
+typedef struct UnkObj3B83B8_elem
+{
+    char pad00[0x684];
+    s32 mField684; /* 0x684 */
+    char pad688[0xEAC];
+    s32 mField1534; /* 0x1534 */
+} UnkObj3B83B8_elem;
+
+void func_003B83B8(void)
+{
+    s32 var_s0;
+    s32 temp_s0;
+    s32 temp_s1;
+    s32 temp_s2;
+    s32 var_t2;
+
+    temp_s0 = func_00141490();
+    temp_s2 = func_00134378(0);
+    temp_s1 = func_00141468();
+    if (func_003928E0(temp_s0) == 0)
+    {
+        if (temp_s1 == temp_s2)
+        {
+            var_s0 = 1;
+            var_t2 = ((UnkObj3B83B8_elem *)(u8 *)((*(void **)((u8 *)&data_00653B00))))->mField684;
+        }
+        else
+        {
+            var_s0 = 0;
+            var_t2 = ((UnkObj3B83B8_elem *)(u8 *)((*(void **)((u8 *)&data_00653B00))))->mField1534;
+        }
+        func_003B8498(var_s0, func_00186078(func_003B86B0(data_0064A188 + (var_t2 << 5))), 2, 1, 1);
+    }
+}
+
+extern s32 data_00687674;
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x003B91F8) */
+typedef struct UnkObj3B91F8_var_t3
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x224];
+    s32 mField22C; /* 0x22C */
+} UnkObj3B91F8_var_t3;
+
+void func_003B91F8(void)
+{
+    s32 var_t2;
+
+    for (var_t2 = 0; var_t2 < data_00687674; var_t2++)
+    {
+        ((UnkObj3B91F8_var_t3 *)((void *)((var_t2 * 0x238) + (u8 *)data_006B0000)))->mField04 = 0;
+        ((UnkObj3B91F8_var_t3 *)((void *)((var_t2 * 0x238) + (u8 *)data_006B0000)))->mField00 = 0;
+        ((UnkObj3B91F8_var_t3 *)((void *)((var_t2 * 0x238) + (u8 *)data_006B0000)))->mField22C = 0;
+    }
+    func_005D7F08(data_006B0000, 0, ((data_00687674 * 0x238) + 0xF) & ~0xF);
+    data_006B0004 = 0;
+    data_006B0008 = 0;
+    return;
+}

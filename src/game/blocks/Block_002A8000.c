@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/prop.h"
 
 // Functions of 0x002A8000..0x002ABFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -90,7 +91,8 @@ void func_002ABC10(UnkObj2ABC10 *arg0, s32 arg1, s32 arg2)
 void func_0029D1F8();
 void func_0029DEC0();
 void func_002A1938();
-void func_002AB148();
+struct UnkObj2AB148;
+void func_002AB148(struct UnkObj2AB148 *arg0);
 void func_0018B668(s32, s32, void *);
 
 /* Synthesized from m2c (0x002AAA40) */
@@ -487,4 +489,90 @@ void func_002AB928(UnkObj2AB928 *arg0)
         ((UnkObj2AB928_var_t1 *)((void *)((var_t0 * 0x18) + (u8 *)(temp_s0 + 0x4A0))))->mField10 = (f32) (((UnkObj2AB928_temp_t3_2 *)temp_t3_2)->mField74 * temp_f2);
     }
     return;
+}
+
+void func_002AADB8(void *);
+void func_00111CB0(s32);
+void func_0018F328(void *);
+void func_0029FD00(void *, void *, s32, s32, s32);
+
+/* Synthesized from m2c (0x002AB148) */
+typedef struct UnkObj2AB148
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj2AB148;
+typedef struct UnkObj2AB148_temp_a0_3
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj2AB148_temp_a0_3;
+typedef struct UnkObj2AB148_temp_s2
+{
+    char pad00[0x148];
+    s32 mField148; /* 0x148 */
+} UnkObj2AB148_temp_s2;
+typedef struct UnkObj2AB148_temp_s4
+{
+    char pad00[0x16C];
+    s32 mField16C; /* 0x16C */
+} UnkObj2AB148_temp_s4;
+typedef struct UnkObj2AB148_temp_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj2AB148_temp_t3;
+typedef struct UnkObj2AB148_var_s0
+{
+    char pad00[0x78];
+    u32 mField78; /* 0x78 */
+    char pad7C[0xCC];
+    s32 mField148; /* 0x148 */
+    void *mField14C; /* 0x14C */
+    char pad150[0x1C];
+    s32 mField16C; /* 0x16C */
+    char pad170[0x800];
+    s32 mField970; /* 0x970 */
+} UnkObj2AB148_var_s0;
+
+void func_002AB148(UnkObj2AB148 *arg0)
+{
+    s32 temp_a0;
+    s32 var_s1;
+    void **temp_a0_2;
+    void *temp_a0_3;
+    void *var_a1;
+    void *var_s0;
+    UnkObj2AB148_var_s0 *item;
+
+    var_s0 = arg0->mField7C;
+    temp_a0 = ((UnkObj2AB148_var_s0 *)var_s0)->mField970;
+    if (temp_a0 >= 0)
+    {
+        func_00111CB0(temp_a0);
+        ((UnkObj2AB148_var_s0 *)var_s0)->mField970 = -1;
+    }
+    for (var_s1 = 0; var_s1 < ((UnkObj2AB148_var_s0 *)var_s0)->mField16C; var_s1++)
+    {
+        item = (UnkObj2AB148_var_s0 *)((u8 *)var_s0 + (var_s1 * 0x10));
+        temp_a0_2 = item->mField14C;
+        if (temp_a0_2 != ((void *)0))
+        {
+            temp_a0_3 = *temp_a0_2;
+            if ((temp_a0_3 != ((void *)0)) && !(((UnkObj2AB148_temp_a0_3 *)temp_a0_3)->mField28 & 0x80000000))
+            {
+                func_0018F328(temp_a0_3);
+            }
+        }
+        item->mField14C = ((void *)0);
+    }
+    for (var_s1 = 0; var_s1 < ((UnkObj2AB148_var_s0 *)var_s0)->mField148; var_s1++)
+    {
+        var_a1 = propFromHandle64A4D4((u32 *)&((UnkObj2AB148_var_s0 *)((u8 *)var_s0 + (var_s1 * 0x34)))->mField78);
+        if (var_a1 != ((void *)0))
+        {
+            func_0029FD00(arg0, var_a1, 1, 0, 1);
+        }
+    }
+    func_002AADB8(var_s0);
 }

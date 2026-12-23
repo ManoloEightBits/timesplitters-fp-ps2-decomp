@@ -700,3 +700,20 @@ void func_0046C758(UnkObj46C758 *arg0)
     func_00158030(data_00643674);
     return;
 }
+
+/* Synthesized from m2c (0x0046F0A8) */
+typedef struct UnkObj46F0A8_data_0082D8A8
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x8];
+    s32 mField0C; /* 0x0C */
+} UnkObj46F0A8_data_0082D8A8;
+
+void func_0046F0A8(void)
+{
+    *(f32 *)&((UnkObj46F0A8_data_0082D8A8 *)*(s32 *)&data_0082D8A8)->mField0C = 0.0f;
+    ((UnkObj46F0A8_data_0082D8A8 *)*(s32 *)&data_0082D8A8)->mField00 = (s32) (((UnkObj46F0A8_data_0082D8A8 *)*(s32 *)&data_0082D8A8)->mField00 | 8);
+    func_00466E10();
+    func_0013C760();
+    return;
+}

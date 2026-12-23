@@ -994,3 +994,78 @@ void func_00563A18(void)
     temp_s0 = func_0014E360();
     func_00150970(temp_s0, func_005639D0());
 }
+
+extern s32 data_006FDE78;
+extern void ** data_006FCD84;
+
+/* Synthesized from m2c (0x005601E8) */
+void func_005601E8(void)
+{
+    data_006FDE78 = 0;
+    (*(void (**)(void **, s32 *, s32 *))((u8 *)*(void **)data_006FCD84 + 0x20))(data_006FCD84, "", "");
+    (*(void (**)(void **, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))((u8 *)*(void **)data_006FCD84 + 0x4C))(data_006FCD84, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+}
+
+extern void ** data_006FDE58;
+extern s32 data_0066EBA8;
+extern s32 data_006FDE60;
+
+/* Synthesized from m2c (0x00560580) */
+void func_00560580(void)
+{
+    if ((data_006FDE58 != ((void *)0)) && (data_006FDE60 < 0))
+    {
+        data_006FDE60 = data_0066EBA8 * 4;
+        (*(void (**)(void **, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))((u8 *)*(void **)data_006FDE58 + 0x30))(data_006FDE58, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xA, 0);
+    }
+}
+
+extern s32 data_006FDE40;
+void **func_00592198();
+
+/* Synthesized from m2c (0x00560300) */
+typedef struct UnkObj560300_data_006FCD84
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+} UnkObj560300_data_006FCD84;
+
+void func_00560300(void)
+{
+    s32 temp_a1;
+    s32 temp_v0;
+    s32 var_s0;
+    void **temp_a0;
+    void **temp_s0;
+    void **temp_v0_2;
+
+    var_s0 = 0;
+    temp_v0 = ((s32 (*)())((UnkObj560300_data_006FCD84 *)(*(void **)data_006FCD84))->mField50)(data_006FCD84);
+    if (temp_v0 > 0)
+    {
+        do
+        {
+            temp_a1 = var_s0;
+            var_s0 += 1;
+            temp_v0_2 = (*(void **(**)(void **, s32))((u8 *)*(void **)data_006FCD84 + 0x54))(data_006FCD84, temp_a1);
+            if ((*(s32 (**)(void **))((u8 *)(*temp_v0_2) + 0x10))(temp_v0_2) == 0)
+            {
+                data_006FDE58 = temp_v0_2;
+                temp_s0 = func_00592198();
+                (*(void (**)(void **, s32, s32 *, s32))((u8 *)(*temp_s0) + 8))(temp_s0, 0, "!!! Using lobby %s\n", (*(s32 (**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2));
+                goto block_4;
+            }
+        } while (var_s0 < temp_v0);
+    }
+    else
+    {
+block_4:
+    }
+    temp_a0 = data_006FDE58;
+    data_006FDE40 = 0;
+    if (temp_a0 != ((void *)0))
+    {
+        (*(void (**)(void **, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32))((u8 *)(*temp_a0) + 0x30))(temp_a0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xA, 0);
+    }
+    return;
+}

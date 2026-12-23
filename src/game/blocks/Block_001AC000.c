@@ -253,3 +253,91 @@ void func_001AD710(UnkObj1AD710 *arg0)
     }
     return;
 }
+
+extern s32 data_00628EA4;
+void func_001B0ED0(void *);
+s32 func_0023DED8(void *);
+void func_0023DFB8(void *, void *);
+
+/* Synthesized from m2c (0x001AF0C8) */
+typedef struct UnkObj1AF0C8
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x1C];
+    f32 mField20; /* 0x20 */
+    char pad24[0x18];
+    s32 mField3C; /* 0x3C */
+} UnkObj1AF0C8;
+typedef struct UnkObj1AF0C8_temp_s1
+{
+    char pad00[0x78];
+    f32 mField78; /* 0x78 */
+    char pad7C[0xAD0];
+    s32 mFieldB4C; /* 0xB4C */
+    f32 mFieldB50; /* 0xB50 */
+} UnkObj1AF0C8_temp_s1;
+typedef struct UnkObj1AF0C8_temp_t1
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+    char pad80[0xD0];
+    s32 mField150; /* 0x150 */
+} UnkObj1AF0C8_temp_t1;
+typedef struct UnkObj1AF0C8_temp_t3
+{
+    char pad00[0x1CC];
+    f32 mField1CC; /* 0x1CC */
+} UnkObj1AF0C8_temp_t3;
+
+void func_001AF0C8(UnkObj1AF0C8 *arg0)
+{
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 var_f2;
+    void *temp_s1;
+    void *temp_t1;
+    void *temp_t3;
+
+    temp_t1 = arg0->mField00;
+    temp_s1 = ((UnkObj1AF0C8_temp_t1 *)temp_t1)->mField7C;
+    if (data_00628EA4 & 0x02000000)
+    {
+        if (temp_t1 != ((void *)0))
+        {
+            if (((UnkObj1AF0C8_temp_t1 *)temp_t1)->mField150 != 0)
+            {
+                arg0->mField20 = 0.0f;
+            }
+        }
+    }
+    if (((UnkObj1AF0C8_temp_t1 *)arg0->mField00)->mField150 != 0)
+    {
+        func_001B0ED0(arg0);
+    }
+    if (func_0023DED8(temp_s1) != 0)
+    {
+        func_0023DFB8(temp_s1 + 0xC74, arg0);
+    }
+    var_f2 = arg0->mField20;
+    temp_f1 = ((UnkObj1AF0C8_temp_s1 *)temp_s1)->mField78;
+    if (temp_f1 <= var_f2)
+    {
+        var_f2 = temp_f1;
+    }
+    if (arg0->mField3C & 0x200000)
+    {
+        var_f2 = 0.0f;
+    }
+    temp_t3 = arg0->mField00;
+    ((UnkObj1AF0C8_temp_s1 *)temp_s1)->mField78 = (f32) (temp_f1 - var_f2);
+    arg0->mField20 = (f32) (arg0->mField20 - var_f2);
+    *(f32 *)&((UnkObj1AF0C8_temp_s1 *)temp_s1)->mFieldB4C = 0.0f;
+    ((UnkObj1AF0C8_temp_s1 *)temp_s1)->mFieldB50 = (f32) arg0->mField20;
+    temp_f0 = ((UnkObj1AF0C8_temp_t3 *)temp_t3)->mField1CC - arg0->mField20;
+    ((UnkObj1AF0C8_temp_t3 *)temp_t3)->mField1CC = temp_f0;
+    if (temp_f0 < 0.0f)
+    {
+        ((UnkObj1AF0C8_temp_t3 *)temp_t3)->mField1CC = 0.0f;
+    }
+    return;
+}

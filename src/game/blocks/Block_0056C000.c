@@ -225,7 +225,8 @@ void func_0056C5A0(void)
     ((UnkObj56C5A0_elem *)(u8 *)(&data_006FF680))->mField14 = 0x4B000;
 }
 
-void func_0056E460(s32, s32, void *);
+struct UnkObj56E460_arg2;
+void func_0056E460(s32 arg0, s32 arg1, struct UnkObj56E460_arg2 *arg2);
 
 /* Synthesized from m2c (0x0056E4A0) */
 typedef struct UnkObj56E4A0
@@ -646,4 +647,28 @@ block_6:
     func_0058FBC8();
     data_006FEE04 = 0;
     return;
+}
+
+extern s32 data_00759248;
+
+/* Synthesized from m2c (0x0056E460) */
+typedef struct UnkObj56E460_arg2
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj56E460_arg2;
+
+void func_0056E460(s32 arg0, s32 arg1, UnkObj56E460_arg2 *arg2)
+{
+    s32 *var_t3;
+
+    if (arg0 & arg1)
+    {
+        var_t3 = "1";
+    }
+    else
+    {
+        var_t3 = (s32 *)&data_00759248;
+    }
+    arg2->mField04 = var_t3;
 }

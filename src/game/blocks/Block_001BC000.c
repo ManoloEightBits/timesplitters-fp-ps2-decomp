@@ -130,7 +130,7 @@ void func_001BF608(void)
 }
 
 /* Synthesized from m2c (0x001BECD8) */
-void func_001BECD8(void)
+void func_001BECD8(s32 arg0)
 {
 
 }
@@ -344,4 +344,80 @@ void func_001BF930(s32 arg0, UnkObj1BF930_arg1 *arg1, UnkObj1BF930_arg2 *arg2)
         var_f0 = arg1->mField6C + arg1->mField1B0;
     }
     arg2->mField08 = var_f0;
+}
+
+s32 func_001BC848(void *, f32, f32);
+
+/* Synthesized from m2c (0x001BEC10) */
+typedef struct UnkObj1BEC10
+{
+    char pad00[0x27C];
+    f32 mField27C; /* 0x27C */
+    f32 mField280; /* 0x280 */
+    f32 mField284; /* 0x284 */
+    f32 mField288; /* 0x288 */
+    f32 mField28C; /* 0x28C */
+    f32 mField290; /* 0x290 */
+    char pad294[0xC];
+    s32 mField2A0; /* 0x2A0 */
+    s32 mField2A4; /* 0x2A4 */
+    char pad2A8[0x40];
+    s32 mField2E8; /* 0x2E8 */
+    s32 mField2EC; /* 0x2EC */
+    s32 mField2F0; /* 0x2F0 */
+    char pad2F4[0x10];
+    f32 mField304; /* 0x304 */
+    f32 mField308; /* 0x308 */
+    f32 mField30C; /* 0x30C */
+    char pad310[0xCC4];
+    s32 mFieldFD4; /* 0xFD4 */
+    s32 mFieldFD8; /* 0xFD8 */
+} UnkObj1BEC10;
+typedef struct UnkObj1BEC10_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj1BEC10_arg1;
+
+void func_001BEC10(UnkObj1BEC10 *arg0, UnkObj1BEC10_arg1 *arg1, s32 arg2)
+{
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f1_2;
+
+    temp_f1 = arg1->mField00;
+    arg0->mField27C = temp_f1;
+    arg0->mField304 = temp_f1;
+    arg0->mField288 = temp_f1;
+    arg0->mField27C = temp_f1;
+    temp_f0 = arg1->mField04;
+    arg0->mField28C = arg0->mField308 = temp_f0;
+    arg0->mField280 = temp_f0;
+    u32 temp_v0;
+    temp_f1_2 = arg1->mField08;
+    *(f32 *)&arg0->mField2E8 = 0.0f;
+    arg0->mField284 = temp_f1_2;
+    arg0->mField30C = temp_f1_2;
+    arg0->mField290 = temp_f1_2;
+    arg0->mField284 = temp_f1_2;
+    *(f32 *)&arg0->mField2EC = 0.0f;
+    *(f32 *)&arg0->mField2F0 = 0.0f;
+    *(f32 *)&arg0->mFieldFD4 = 0.0f;
+    *(f32 *)&arg0->mFieldFD8 = 0.0f;
+    if (arg2 == 0)
+    {
+        temp_v0 = func_001BC848(arg1, 0.1f, 0.1f);
+        arg0->mField2A4 = temp_v0;
+        arg0->mField2A0 = temp_v0;
+    }
+    else
+    {
+        arg0->mField2A4 = arg2;
+        arg0->mField2A0 = arg2;
+    }
+    if (arg0->mField2A0 == 0)
+    {
+        func_001BECD8(arg0);
+    }
 }

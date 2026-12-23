@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x00390000..0x00393FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -370,4 +371,46 @@ void func_00392A48(u8 *arg0)
         var_t2 = *arg0;
     }
     return;
+}
+
+extern s32 data_00628E50;
+void func_001C7C68(s32);
+s32 func_00100A50();
+void func_0010EE10(s32, s32);
+void func_001414E8();
+void func_0025C850(s32, s32);
+void func_002E77A8(s32);
+void func_003B4388(void *);
+
+/* Synthesized from m2c (0x00391D70) */
+typedef struct UnkObj391D70_temp_a0
+{
+    char pad00[0x1418];
+    s32 mField1418; /* 0x1418 */
+} UnkObj391D70_temp_a0;
+typedef struct UnkObj391D70_elem
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+    char pad54[0x28];
+    s32 mField7C; /* 0x7C */
+} UnkObj391D70_elem;
+
+void func_00391D70(void)
+{
+    s32 var_s1;
+    void *temp_a0;
+
+    ((UnkObj391D70_elem *)(u8 *)(&data_00628E50))->mField50 = (s32) (((UnkObj391D70_elem *)(u8 *)(&data_00628E50))->mField50 | 0x200);
+    func_001414E8();
+    for (var_s1 = 0; var_s1 < data_00687674; var_s1++)
+    {
+        func_0010EE10(var_s1, 0);
+        func_002E77A8(((UnkObj391D70_elem *)(u8 *)((*(void **)((u8 *)((((var_s1 * 0x1430)) + (s32)players)) + 0x14))))->mField7C);
+        temp_a0 = ((var_s1 * 0x1430)) + (s32)players;
+        ((UnkObj391D70_temp_a0 *)temp_a0)->mField1418 = 1;
+        func_003B4388(temp_a0);
+    }
+    func_0025C850(0x7FFFFFFF, func_00100A50());
+    func_001C7C68(players);
 }

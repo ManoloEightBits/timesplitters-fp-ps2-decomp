@@ -463,7 +463,8 @@ void func_00539DF8(UnkObj539DF8 *arg0)
     func_0055BE48(arg0, 0x2E);
 }
 
-void func_0053AF48();
+struct UnkObj53AF48;
+void func_0053AF48(struct UnkObj53AF48 *arg0);
 s32 func_00104B28(s32);
 s32 func_004F5858();
 s32 func_00502680();
@@ -599,4 +600,47 @@ void func_00539300(void)
         }
     }
     return;
+}
+
+extern s32 data_006F6980;
+void func_0043F238();
+
+/* Synthesized from m2c (0x0053AF48) */
+typedef struct UnkObj53AF48
+{
+    char pad00[0x194];
+    void *mField194; /* 0x194 */
+} UnkObj53AF48;
+typedef struct UnkObj53AF48_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj53AF48_elem;
+
+void func_0053AF48(UnkObj53AF48 *arg0)
+{
+    s32 *var_a1;
+    s32 temp_t2;
+    s32 var_a0;
+
+    temp_t2 = ((UnkObj53AF48_elem *)(u8 *)(arg0->mField194))->mField14;
+    switch (temp_t2)                                /* irregular */
+    {
+    case 0:
+        func_0043F238();
+        var_a0 = data_006B3CD4;
+        var_a1 = &data_006B3EF0;
+        func_00159008(var_a0, var_a1);
+        return;
+    case 2:
+        var_a0 = data_006B3CD4;
+        s32 *tmp1 = var_a1;
+        tmp1 = &data_006F6980;
+        /* Duplicate return node #7. Try simplifying control flow for better match */
+        func_00159008(var_a0, tmp1);
+        return;
+    case 1:
+        func_0055BE48(arg0, 0x90);
+        return;
+    }
 }

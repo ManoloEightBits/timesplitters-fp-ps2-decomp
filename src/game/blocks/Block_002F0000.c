@@ -88,7 +88,8 @@ s32 func_002F1498()
 
 extern s32 data_00628EA0;
 s32 func_0010E7E8(s32);
-void func_002F0120(s32);
+struct UnkObj2F0120;
+void func_002F0120(struct UnkObj2F0120 *arg0);
 
 /* Synthesized from m2c (0x002F02F0) */
 typedef struct UnkObj2F02F0_currentplayer
@@ -131,7 +132,7 @@ void func_002F2450(UnkObj2F2450 *arg0)
 s32 func_002E6A78();
 
 /* Synthesized from m2c (0x002F00D0) */
-s32 func_002F00D0(void)
+s32 func_002F00D0(s32 arg0)
 {
     s32 temp_v0;
     s32 var_v0;
@@ -294,7 +295,7 @@ void func_002E5138(void *, s32);
 s32 func_002E5770(void *);
 void func_002E69D0(void *, s32);
 void func_002E6A00(void *, f32);
-s32 func_002E6B68(void *, s32);
+s32 func_002E6B68();
 s32 func_002E6C90(void *, s32);
 void func_002ED010(void *);
 s32 func_002EEFA8(void *);
@@ -385,6 +386,97 @@ void func_002F12C8(s32 arg0, UnkObj2F12C8_arg1 *arg1, UnkObj2F12C8_arg2 *arg2)
         func_003B5708();
         currentplayer->flags = (s32) (currentplayer->flags & ~0x100);
         func_002EF288(currentplayer, arg1);
+    }
+    return;
+}
+
+void func_002E6700(void *, s32);
+void func_002E6A40(void *);
+s32 func_002F0018(void *);
+
+/* Synthesized from m2c (0x002F0120) */
+typedef struct UnkObj2F0120
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    char pad38[0xC];
+    s32 mField44; /* 0x44 */
+    char pad48[0xA8];
+    f32 mFieldF0; /* 0xF0 */
+    char padF4[0x268];
+    s32 mField35C; /* 0x35C */
+} UnkObj2F0120;
+typedef struct UnkObj2F0120_currentplayer
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+    char pad10[0xE44];
+    s32 mFieldE54; /* 0xE54 */
+} UnkObj2F0120_currentplayer;
+
+void func_002F0120(UnkObj2F0120 *arg0)
+{
+    f32 var_f20;
+    s32 var_s0;
+    s32 var_s2;
+
+    if (func_002E6B68(arg0, (void *)0x15) != 0)
+    {
+        var_s2 = 0x15;
+        var_f20 = 0.9f;
+        var_s0 = 0;
+        if ((u32) (arg0->mField30 - 0x24) < 2U)
+        {
+            var_f20 = 0.6f;
+        }
+        currentplayer->flags = (s32) (currentplayer->flags | 0x400);
+        if (currentplayer->localnum >= 0)
+        {
+            if ((func_002E6B68(arg0, 0x16) != 0) && (((func_002F00D0(arg0) == 1) && (var_f20 < arg0->mFieldF0)) || ((func_002E6A78(arg0) == 0x17) && (arg0->mField35C == 0))))
+            {
+                var_s2 = 0x16;
+                goto block_10;
+            }
+            if (func_002F00D0(arg0) == 2)
+            {
+                if (var_f20 < arg0->mFieldF0)
+                {
+                    var_s2 = 0x15;
+                    goto block_10;
+                }
+                goto block_23;
+            }
+block_23:
+            if ((func_002E6A78(arg0) == 0x17) && (arg0->mField35C == 1))
+            {
+                var_s2 = 0x15;
+block_10:
+                var_s0 = 1;
+            }
+            if ((func_002F0018(arg0) == 0) || (var_s0 != 0))
+            {
+                if (var_s2 == 0x15)
+                {
+                    *(f32 *)&arg0->mField35C = 0.0f;
+                }
+                else
+                {
+                    arg0->mField35C = 1;
+                }
+                func_002E6700(currentplayer, 1);
+                func_002E69D0(arg0, var_s2);
+                func_002E6A40(arg0);
+                arg0->mField34 = (s32) (arg0->mField34 & ~1);
+                *(f32 *)&((UnkObj2F0120_currentplayer *)currentplayer)->mFieldE54 = 0.0f;
+                if (arg0->mField44 != 8)
+                {
+                    func_002E5138(arg0, 1);
+                }
+            }
+        }
     }
     return;
 }

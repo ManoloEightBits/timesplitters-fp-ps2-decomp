@@ -256,7 +256,7 @@ s32 func_001BF4C8(s32);
 void func_001FB8C8(u8, s32);
 void func_001FBAD8(f32);
 void func_001FC660();
-void func_001FD1F0(s32, s32, f32);
+void func_001FD1F0(s32 arg0, s32 arg1, f32 fparg0);
 void func_001FD3C0();
 void func_001FD9B0();
 void func_00201008(void *);
@@ -402,4 +402,37 @@ void func_001FC3C8(UnkObj1FC3C8 *arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fpa
             arg0->mField3C = (f32) 1.0f;
         }
     }
+}
+
+void dlSelectTextureKick(s32);
+void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x001FD1F0) */
+void func_001FD1F0(s32 arg0, s32 arg1, f32 fparg0)
+{
+    f32 temp_f20;
+    f32 temp_f20_2;
+    s32 temp_a4;
+    s32 temp_a6;
+    s32 temp_s0;
+    s32 temp_s5;
+    s32 temp_s6;
+    s32 var_s1;
+
+    temp_s6 = func_002CFD50(0);
+    temp_s5 = func_002D0960(1);
+    dlSelectTextureKick(-6);
+    for (var_s1 = 1; var_s1 < arg0; var_s1++)
+    {
+        temp_f20 = (f32) var_s1;
+        temp_a4 = currentwindow->left;
+        temp_f20_2 = temp_f20 * fparg0;
+        temp_s0 = (arg1 & ~0xFF) | (s32) ((1.0f - (temp_f20 / (f32) arg0)) * (f32) (arg1 & 0xFF));
+        func_002D3698((s32) ((f32) temp_a4 - temp_f20_2), currentwindow->top, currentwindow->right, currentwindow->bottom, temp_a4 * 0x10, currentwindow->top * 0x10, currentwindow->right * 0x10, currentwindow->bottom * 0x10, temp_s0);
+        temp_a6 = currentwindow->right;
+        func_002D3698(currentwindow->left, currentwindow->top, (s32) ((f32) temp_a6 + temp_f20_2), currentwindow->bottom, currentwindow->left * 0x10, currentwindow->top * 0x10, temp_a6 * 0x10, currentwindow->bottom * 0x10, temp_s0);
+    }
+    func_002CFD50(temp_s6);
+    func_002D0960(temp_s5);
+    return;
 }

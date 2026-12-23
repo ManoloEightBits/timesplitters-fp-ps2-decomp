@@ -369,3 +369,75 @@ void func_0033F608(void)
     func_001148F8(0x4D, data_00690CE8 + 0x10, var_a2, 0.0f);
     func_001148F8(0x4E, data_00690CE8 + 0x18, &data_00690E08, 0.0f);
 }
+
+extern f32 data_0068FFFC;
+extern f32 data_00690000;
+extern f32 data_00690004;
+extern f32 data_00669388;
+void func_0018C060(s32, s32, s32);
+extern f32 data_0068FFF8;
+
+/* Synthesized from m2c (0x0033C368) */
+typedef struct UnkObj33C368
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x9C];
+    f32 mFieldB8; /* 0xB8 */
+    char padBC[0xE4];
+    s32 mField1A0; /* 0x1A0 */
+    f32 mField1A4; /* 0x1A4 */
+} UnkObj33C368;
+
+void func_0033C368(UnkObj33C368 *arg0)
+{
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 temp_f1_3;
+    f32 temp_f4;
+    s32 temp_t2;
+
+    temp_t2 = arg0->mField1A0;
+    temp_f4 = data_00669388 * (1.0f / (f32) data_0066EBA8);
+    switch (temp_t2)                                /* irregular */
+    {
+    case 0:
+        temp_f0 = arg0->mFieldB8 + data_0068FFF8;
+        arg0->mFieldB8 = temp_f0;
+        temp_f1 = arg0->mField1A4 + (temp_f0 * temp_f4);
+        arg0->mField1A4 = temp_f1;
+        if (temp_f1 >= 0.0f)
+        {
+            arg0->mField1A0 = 1;
+        }
+        break;
+    case 2:
+        temp_f1_2 = arg0->mFieldB8 * (1.0f - (data_00669388 * data_00690000));
+        arg0->mFieldB8 = temp_f1_2;
+        if (fabsf(temp_f1_2) < temp_f4)
+        {
+            arg0->mFieldB8 = 0.0f;
+            func_0018C060(arg0, 3, 0);
+        }
+        break;
+    case 1:
+        temp_f0_2 = arg0->mFieldB8 + data_0068FFFC;
+        arg0->mFieldB8 = temp_f0_2;
+        temp_f1_3 = arg0->mField1A4 + (temp_f0_2 * temp_f4);
+        arg0->mField1A4 = temp_f1_3;
+        if (temp_f1_3 <= data_00690004)
+        {
+            arg0->mField1A0 = 0;
+            arg0->mField1A4 = 0.0f;
+            arg0->mFieldB8 = 0.0f;
+        }
+        break;
+    }
+    if (func_00113AC8(((u8 *)arg0) + 0x22C, func_00199580(arg0), 0x610, 0, 1.1f, 15.0f, 1.0f) != 0)
+    {
+        arg0->mField18 = (s32) (arg0->mField18 | 0x40);
+    }
+    return;
+}

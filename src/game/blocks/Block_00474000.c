@@ -340,3 +340,80 @@ f32 func_004754C0(void)
 {
     return (f32) (currentwindow->height) - (func_00460DD0(0) + func_00460E78(0));
 }
+
+void func_0010A328(f32, f32, f32);
+void func_0010A8A8(void *, s32, s32, f32);
+void func_0010AB48(s32);
+void func_0042C9B0(f32 *, s32, s32);
+
+/* Synthesized from m2c (0x00475148) */
+typedef struct UnkObj475148
+{
+    s8 mField00; /* 0x00 */
+    char pad01[0x53];
+    s32 mField54; /* 0x54 */
+} UnkObj475148;
+typedef struct UnkObj475148_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj475148_arg2;
+typedef struct UnkObj475148_elem
+{
+    char pad00[0x2];
+    s16 mField02; /* 0x02 */
+} UnkObj475148_elem;
+typedef struct UnkObj475148_sp0
+{
+    char pad00[0x40];
+} UnkObj475148_sp0;
+typedef struct UnkObj475148_sp40
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj475148_sp40;
+
+void func_00475148(UnkObj475148 *arg0, s8 *arg1, UnkObj475148_arg2 *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 fparg0, f32 fparg1)
+{
+    UnkObj475148_sp0 sp0;
+    UnkObj475148_sp40 sp40;
+    f32 temp_f0;
+    f32 temp_f2;
+    s16 temp_s0;
+    s16 temp_s1;
+
+    func_0010AB48(1);
+    if (arg3 >= 0)
+    {
+        temp_f2 = arg2->mField00;
+        sp40.mField00 = temp_f2;
+        temp_f0 = fparg0 + data_00615DD8;
+        sp40.mField04 = fparg0;
+        sp40.mField0C = temp_f0;
+        sp40.mField08 = temp_f2 + (temp_f0 - fparg0);
+        func_0042C9B0(&sp40, arg3, arg4);
+    }
+    else
+    {
+        func_005D9A18(&sp0, "%d", *(s32 *)&arg0->mField54);
+        func_0010D158(&sp0, arg5, arg6, arg2->mField00, fparg0);
+    }
+    func_0010AB48(0);
+    func_005D9A18(&sp0, "%s", ((u8 *)arg0) + 0x20);
+    func_0010A8A8(&sp0, 0, 1, fparg1);
+    func_0010D158(&sp0, arg5, arg6, arg2->mField04, fparg0);
+    func_0010A328(1.0f, 1.0f, 1.0f);
+    temp_s0 = ((UnkObj475148_elem *)(u8 *)(((arg0->mField00 * 2) + arg1)))->mField02;
+    temp_s1 = ((UnkObj475148_elem *)(u8 *)(((*arg1 * 2) + (u8 *)arg0)))->mField02;
+    func_0010AB48(1);
+    func_005D9A18(&sp0, "%d", temp_s0);
+    func_0010D158(&sp0, arg5, arg6, arg2->mField08 - func_0010B208(&sp0), fparg0);
+    func_005D9A18(&sp0, "%d", temp_s1);
+    func_0010D158(&sp0, arg5, arg6, arg2->mField0C - func_0010B208(&sp0), fparg0);
+    func_0010AB48(0);
+    return;
+}

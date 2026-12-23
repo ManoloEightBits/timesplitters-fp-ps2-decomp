@@ -1132,3 +1132,73 @@ void func_00158230(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
     func_00158170(arg0, fparg0, fparg2);
     func_001581D0(arg0, fparg1, fparg3);
 }
+
+extern f32 data_006450FC;
+extern f32 data_0064510C;
+
+/* Synthesized from m2c (0x0015A848) */
+typedef struct UnkObj15A848
+{
+    char pad00[0x88];
+    void *mField88; /* 0x88 */
+    char pad8C[0x34];
+    s32 mFieldC0; /* 0xC0 */
+    char padC4[0x20];
+    f32 mFieldE4; /* 0xE4 */
+    char padE8[0x4];
+    f32 mFieldEC; /* 0xEC */
+    f32 mFieldF0; /* 0xF0 */
+} UnkObj15A848;
+typedef struct UnkObj15A848_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj15A848_arg1;
+typedef struct UnkObj15A848_temp_t2
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+    char pad44[0x60];
+    f32 mFieldA4; /* 0xA4 */
+    char padA8[0x168];
+    f32 mField210; /* 0x210 */
+} UnkObj15A848_temp_t2;
+typedef struct UnkObj15A848_elem
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4278];
+    f32 mField427C; /* 0x427C */
+} UnkObj15A848_elem;
+
+void func_0015A848(UnkObj15A848 *arg0, UnkObj15A848_arg1 *arg1)
+{
+    f32 temp_f0;
+    f32 temp_f0_2;
+    s32 temp_t3;
+    void *temp_t2;
+
+    temp_t2 = arg0->mField88;
+    temp_f0 = ((((UnkObj15A848_temp_t2 *)temp_t2)->mFieldA4 - data_006450FC) * data_0064510C) + arg0->mFieldE4;
+    arg1->mField00 = temp_f0;
+    arg1->mField08 = (f32) (temp_f0 + arg0->mFieldEC);
+    if ((u32) (arg0->mFieldC0 - 6) < 2U)
+    {
+        temp_t3 = ((UnkObj15A848_temp_t2 *)temp_t2)->mField40;
+        if (temp_t3 & 0x800)
+        {
+            arg1->mField08 = (f32) (((UnkObj15A848_temp_t2 *)temp_t2)->mField210 - 2.0f);
+            arg1->mField00 = (f32) 1e+01f;
+        }
+        else if (temp_t3 & 0x400)
+        {
+            arg1->mField00 = (f32) (((UnkObj15A848_temp_t2 *)temp_t2)->mField210 + 2.0f);
+            arg1->mField08 = (f32) 9e+01f;
+        }
+    }
+    temp_f0_2 = func_0015A018(arg0);
+    arg1->mField04 = temp_f0_2;
+    arg1->mField0C = (f32) (temp_f0_2 + arg0->mFieldF0);
+    return;
+}

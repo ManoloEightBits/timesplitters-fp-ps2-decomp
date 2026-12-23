@@ -732,3 +732,32 @@ void func_00515A80(UnkObj515A80 *arg0)
     }
     func_00515760(arg0);
 }
+
+/* Synthesized from m2c (0x00514560) */
+typedef struct UnkObj514560
+{
+    char pad00[0x54];
+    f32 mField54; /* 0x54 */
+} UnkObj514560;
+typedef struct UnkObj514560_data_006EC848
+{
+    char pad00[0x5C];
+    f32 mField5C; /* 0x5C */
+} UnkObj514560_data_006EC848;
+
+void func_00514560(UnkObj514560 *arg0, s32 arg1)
+{
+    s32 var_t1;
+
+    if (arg1 != 0)
+    {
+        arg0->mField54 = (f32) 1.0f;
+    }
+    else
+    {
+        for (var_t1 = 0; var_t1 < data_00669380; var_t1++)
+        {
+            arg0->mField54 = (f32) (arg0->mField54 * ((UnkObj514560_data_006EC848 *)(*(void **)data_006EC848))->mField5C);
+        }
+    }
+}

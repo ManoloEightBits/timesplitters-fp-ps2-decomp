@@ -517,3 +517,59 @@ void func_002EF1E0(UnkObj2EF1E0 *arg0, s32 arg1)
     }
     return;
 }
+
+void func_002EA548();
+
+/* Synthesized from m2c (0x002EEE98) */
+typedef struct UnkObj2EEE98_arg1
+{
+    char pad00[0x5C];
+    s32 mField5C; /* 0x5C */
+    char pad60[0x20];
+    s32 mField80; /* 0x80 */
+    char pad84[0x24];
+    s32 mFieldA8; /* 0xA8 */
+    char padAC[0x4];
+    s32 mFieldB0; /* 0xB0 */
+    char padB4[0x4];
+    s32 mFieldB8; /* 0xB8 */
+    s32 mFieldBC; /* 0xBC */
+    s32 mFieldC0; /* 0xC0 */
+    char padC4[0x14];
+    s32 mFieldD8; /* 0xD8 */
+} UnkObj2EEE98_arg1;
+typedef struct UnkObj2EEE98_arg2
+{
+    char pad00[0xF0];
+    s32 mFieldF0; /* 0xF0 */
+    s32 mFieldF4; /* 0xF4 */
+    char padF8[0xC];
+    s32 mField104; /* 0x104 */
+    char pad108[0x4];
+    s32 mField10C; /* 0x10C */
+} UnkObj2EEE98_arg2;
+typedef struct UnkObj2EEE98_currentplayer
+{
+    char pad00[0xE54];
+    s32 mFieldE54; /* 0xE54 */
+} UnkObj2EEE98_currentplayer;
+
+void func_002EEE98(s32 arg0, UnkObj2EEE98_arg1 *arg1, UnkObj2EEE98_arg2 *arg2)
+{
+    func_002EA548();
+    *(f32 *)&arg1->mFieldD8 = 0.0f;
+    arg1->mFieldA8 = -1;
+    *(f32 *)&((UnkObj2EEE98_currentplayer *)currentplayer)->mFieldE54 = 0.0f;
+    arg1->mFieldB8 = 0;
+    *(f32 *)&arg1->mFieldC0 = 0.0f;
+    *(f32 *)&arg1->mFieldB0 = 0.0f;
+    *(f32 *)&arg1->mField5C = 0.0f;
+    *(f32 *)&arg1->mField80 = 0.0f;
+    *(f32 *)&arg1->mFieldBC = 0.0f;
+    arg1->mFieldA8 = -1;
+    *(f32 *)&arg2->mField10C = 0.0f;
+    arg2->mFieldF0 = 0x3E8;
+    *(f32 *)&arg2->mField104 = 0.0f;
+    arg2->mFieldF4 = 0x3E8;
+    return;
+}

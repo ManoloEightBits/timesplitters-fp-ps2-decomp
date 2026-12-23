@@ -483,7 +483,11 @@ void func_0016F800(void)
     return;
 }
 
-void func_0016F598();
+struct UnkObj16F598;
+struct UnkObj16F598_arg1;
+struct UnkObj16F598_arg2;
+struct UnkObj16F598_arg3;
+f32 func_0016F598(struct UnkObj16F598 *arg0, struct UnkObj16F598_arg1 *arg1, struct UnkObj16F598_arg2 *arg2, struct UnkObj16F598_arg3 *arg3);
 
 /* Synthesized from m2c (0x0016F6E8) */
 void func_0016F6E8(s32 arg0, s32 arg1)
@@ -644,4 +648,83 @@ void func_0016C870(s32 arg0, UnkObj16C870_arg1 *arg1, s32 arg2, s32 arg3)
     sp0.mField10 = arg1->mField10;
     sp0.mField14 = arg1->mField14;
     func_0016C528(&sp0, arg2, arg3);
+}
+
+f32 func_00278378(f32);
+
+/* Synthesized from m2c (0x0016F598) */
+typedef struct UnkObj16F598
+{
+    char pad00[0x8];
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    char pad18[0x4];
+    f32 mField1C; /* 0x1C */
+} UnkObj16F598;
+typedef struct UnkObj16F598_arg1
+{
+    char pad00[0x8];
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    char pad18[0x4];
+    f32 mField1C; /* 0x1C */
+} UnkObj16F598_arg1;
+typedef struct UnkObj16F598_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj16F598_arg2;
+typedef struct UnkObj16F598_arg3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj16F598_arg3;
+
+f32 func_0016F598(UnkObj16F598 *arg0, UnkObj16F598_arg1 *arg1, UnkObj16F598_arg2 *arg2, UnkObj16F598_arg3 *arg3)
+{
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f0_3;
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 temp_f1_3;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 temp_f3;
+    f32 var_f12;
+
+    temp_f3 = arg0->mField1C - arg0->mField10;
+    arg2->mField00 = temp_f3;
+    temp_f0 = arg0->mField08 - arg0->mField14;
+    temp_f1 = sqrtf((temp_f3 * temp_f3) + (temp_f0 * temp_f0));
+    arg2->mField00 = (f32) (temp_f3 / temp_f1);
+    arg2->mField04 = (f32) (temp_f0 / temp_f1);
+    arg2->mField00 = (f32) (temp_f3 / temp_f1);
+    temp_f2 = arg1->mField1C - arg1->mField10;
+    arg3->mField00 = temp_f2;
+    temp_f1_2 = arg1->mField08 - arg1->mField14;
+    temp_f0_2 = sqrtf((temp_f2 * temp_f2) + (temp_f1_2 * temp_f1_2));
+    temp_f2_2 = temp_f2 / temp_f0_2;
+    temp_f1_3 = temp_f1_2 / temp_f0_2;
+    temp_f2_2 = temp_f2 / temp_f0_2;
+    arg3->mField04 = temp_f1_3;
+    arg3->mField00 = temp_f2_2;
+    var_f12 = (arg2->mField00 * temp_f2_2) + (arg2->mField04 * temp_f1_3);
+    if (var_f12 > 1.0f)
+    {
+        var_f12 = 1.0f;
+    }
+    else
+    {
+        temp_f0_3 = -1.0f;
+        if (var_f12 < temp_f0_3)
+        {
+            var_f12 = temp_f0_3;
+        }
+    }
+    return ((1.5707964f - func_00278378(var_f12)) * 1.8e+02f) / 3.1415927f;
 }

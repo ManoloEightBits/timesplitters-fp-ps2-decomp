@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/prop.h"
 
 // Functions of 0x001A4000..0x001A7FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -572,4 +573,143 @@ block_4:
         var_v0 = ((void *)0);
     }
     return var_v0;
+}
+
+void func_00111CB0(s32);
+s32 func_001A4318(void *, s32);
+
+/* Synthesized from m2c (0x001A56E8) */
+typedef struct UnkObj1A56E8
+{
+    u32 mField00; /* 0x00 */
+    char pad04[0x8];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x50];
+    s32 mField60; /* 0x60 */
+    s32 mField64; /* 0x64 */
+    char pad68[0x1C];
+    s32 mField84; /* 0x84 */
+} UnkObj1A56E8;
+typedef struct UnkObj1A56E8_temp_a0
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj1A56E8_temp_a0;
+
+void func_001A56E8(UnkObj1A56E8 *arg0)
+{
+    s32 var_a0;
+    s32 var_s2;
+    void *var_s3;
+
+    var_s3 = propFromHandle64A4D4((u32 *)&arg0->mField00);
+    var_s2 = arg0->mField60;
+    var_a0 = (arg0->mField84);
+    if (var_a0 != -1)
+    {
+        func_00111CB0(var_a0);
+        arg0->mField84 = -1;
+        var_a0 = -1;
+    }
+    if (arg0->mField0C & 0x200000)
+    {
+        var_s2 = arg0->mField64;
+    }
+    if (var_a0 == -1)
+    {
+        arg0->mField84 = func_001A4318(var_s3, var_s2);
+    }
+    return;
+}
+
+/* Synthesized from m2c (0x001A6BD0) */
+typedef struct UnkObj1A6BD0
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+    char pad1C[0xC];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x50];
+    void *mField7C; /* 0x7C */
+} UnkObj1A6BD0;
+typedef struct UnkObj1A6BD0_temp_t0
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    char pad14[0xC];
+    s32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    char pad28[0x10];
+    s32 mField38; /* 0x38 */
+    char pad3C[0x38];
+    f32 mField74; /* 0x74 */
+} UnkObj1A6BD0_temp_t0;
+
+void func_001A6BD0(UnkObj1A6BD0 *arg0)
+{
+    void *temp_t0;
+
+    if (arg0 != ((void *)0))
+    {
+        temp_t0 = arg0->mField7C;
+        if ((temp_t0 != ((void *)0)) && (((UnkObj1A6BD0_temp_t0 *)temp_t0)->mField10 != 2))
+        {
+            ((UnkObj1A6BD0_temp_t0 *)temp_t0)->mField10 = 2;
+            *(f32 *)&((UnkObj1A6BD0_temp_t0 *)temp_t0)->mField20 = 0.0f;
+            *(f32 *)&((UnkObj1A6BD0_temp_t0 *)temp_t0)->mField38 = 0.0f;
+            ((UnkObj1A6BD0_temp_t0 *)temp_t0)->mField74 = (f32) 1.0f;
+            ((UnkObj1A6BD0_temp_t0 *)temp_t0)->mField24 = (f32) 1.0f;
+            ((UnkObj1A6BD0_temp_t0 *)temp_t0)->mField0C = (s32) (((UnkObj1A6BD0_temp_t0 *)temp_t0)->mField0C & 0xFBFFFFFF);
+            ((UnkObj1A6BD0_temp_t0 *)temp_t0)->mField24 = (f32) 1.0f;
+            arg0->mField18 = (s32) (arg0->mField18 | 0x42);
+            arg0->mField28 = (s32) (arg0->mField28 & 0xFBFFFFFF);
+        }
+    }
+}
+
+/* Synthesized from m2c (0x001A57B0) */
+typedef struct UnkObj1A57B0
+{
+    u32 mField00; /* 0x00 */
+    char pad04[0x8];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x58];
+    s32 mField68; /* 0x68 */
+    s32 mField6C; /* 0x6C */
+} UnkObj1A57B0;
+typedef struct UnkObj1A57B0_var_t1
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj1A57B0_var_t1;
+
+void func_001A57B0(UnkObj1A57B0 *arg0, s32 arg1)
+{
+    s32 var_a1;
+    u32 temp_a7;
+    u32 temp_t0;
+    void *var_t1;
+
+    var_t1 = ((void *)0);
+    temp_t0 = arg0->mField00;
+    temp_a7 = temp_t0 >> 0x16;
+    if (temp_t0 != 0)
+    {
+        var_t1 = data_0064A4D4 + (temp_a7 * 0x300);
+        if (((UnkObj1A57B0_var_t1 *)var_t1)->mField2C != temp_t0)
+        {
+            arg0->mField00 = 0U;
+            var_t1 = ((void *)0);
+        }
+    }
+    if (arg1 != 0)
+    {
+        var_a1 = arg0->mField6C;
+        if ((var_a1 < 0) || !(arg0->mField0C & 0x04000000))
+        {
+            var_a1 = arg0->mField68;
+        }
+        func_001A4318(var_t1, var_a1);
+    }
 }

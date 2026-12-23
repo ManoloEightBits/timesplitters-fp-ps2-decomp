@@ -124,3 +124,42 @@ void func_004E5840(void)
         var_a0 = var_s0;
     } while ((s32) var_s0 < (s32) (&data_006D6D28 + 0x1A0));
 }
+
+/* Synthesized from m2c (0x004E55F8) */
+typedef struct UnkObj4E55F8
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    char pad24[0x14];
+    s32 mField38; /* 0x38 */
+} UnkObj4E55F8;
+typedef struct UnkObj4E55F8_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4E55F8_arg1;
+typedef struct UnkObj4E55F8_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4E55F8_arg2;
+
+void func_004E55F8(UnkObj4E55F8 *arg0, UnkObj4E55F8_arg1 *arg1, UnkObj4E55F8_arg2 *arg2)
+{
+    arg0->mField0C = (f32) arg1->mField00;
+    arg0->mField08 = 1;
+    arg0->mField10 = (f32) arg1->mField04;
+    arg0->mField14 = (f32) arg1->mField08;
+    arg0->mField18 = (f32) arg2->mField00;
+    arg0->mField1C = (f32) arg2->mField04;
+    arg0->mField20 = (f32) arg2->mField08;
+    *(f32 *)&arg0->mField38 = 0.0f;
+}

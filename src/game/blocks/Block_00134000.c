@@ -752,3 +752,49 @@ void func_001367C8(void)
     func_00135380("pak/demos.pak", 0, 1);
     return;
 }
+
+void func_00135710(s32);
+void func_002C7E20(s32);
+
+/* Synthesized from m2c (0x00134288) */
+typedef struct UnkObj134288_var_s0
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x4];
+    s32 mField28; /* 0x28 */
+} UnkObj134288_var_s0;
+typedef struct UnkObj134288_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x18];
+    s32 mField1C; /* 0x1C */
+} UnkObj134288_elem;
+
+s32 func_00134288(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    s32 *var_s0;
+    s32 temp_t3;
+    s32 var_s1;
+
+    if (arg3 != 0)
+    {
+        var_s0 = &data_007A0598;
+        if (((UnkObj134288_elem *)(u8 *)(&data_007A0598))->mField1C != -1)
+        {
+            func_002C7E20(((UnkObj134288_elem *)(u8 *)(&data_007A0598))->mField1C);
+        }
+        for (var_s1 = 0; var_s1 < 2; var_s1++)
+        {
+            temp_t3 = ((UnkObj134288_var_s0 *)((s32 *)((var_s1 * 4) + (u8 *)&data_007A0598)))->mField20;
+            if (temp_t3 != -1)
+            {
+                func_00135710(temp_t3);
+            }
+            ((UnkObj134288_var_s0 *)((s32 *)((var_s1 * 4) + (u8 *)&data_007A0598)))->mField28 = ((UnkObj134288_var_s0 *)((s32 *)((var_s1 * 4) + (u8 *)&data_007A0598)))->mField20 = -1;
+        }
+        ((UnkObj134288_elem *)(u8 *)(&data_007A0598))->mField00 = 1;
+        ((UnkObj134288_elem *)(u8 *)(&data_007A0598))->mField1C = -1;
+    }
+    return arg3;
+}

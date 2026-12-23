@@ -443,3 +443,85 @@ void func_001E7B00(UnkObj1E7B00 *arg0)
     }
     return;
 }
+
+f32 func_005CB530(f32, f32);
+
+/* Synthesized from m2c (0x001E4888) */
+typedef struct UnkObj1E4888
+{
+    char pad00[0x68];
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    f32 mField70; /* 0x70 */
+    char pad74[0x1C];
+    f32 mField90; /* 0x90 */
+    s32 mField94; /* 0x94 */
+    s32 mField98; /* 0x98 */
+    f32 mField9C; /* 0x9C */
+    char padA0[0xC];
+    void *mFieldAC; /* 0xAC */
+    char padB0[0x54];
+    s32 mField104; /* 0x104 */
+} UnkObj1E4888;
+typedef struct UnkObj1E4888_temp_t0
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj1E4888_temp_t0;
+typedef struct UnkObj1E4888_temp_v0
+{
+    char pad00[0x32];
+    s8 mField32; /* 0x32 */
+} UnkObj1E4888_temp_v0;
+typedef struct UnkObj1E4888_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj1E4888_sp0;
+
+void func_001E4888(UnkObj1E4888 *arg0)
+{
+    UnkObj1E4888_sp0 sp0;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f13;
+    f32 temp_f1;
+    f32 temp_f20;
+    f32 temp_f21;
+    f32 temp_f2;
+    void *temp_t0;
+    void *temp_v0;
+
+    temp_f0 = arg0->mField68;
+    temp_f13 = arg0->mField70;
+    temp_f20 = 1.8e+02f;
+    temp_f21 = 3.1415927f;
+    sp0.mField00 = (func_005CB530(arg0->mField6C, sqrtf((temp_f0 * temp_f0) + (temp_f13 * temp_f13))) * temp_f20) / temp_f21;
+    temp_f0_2 = (func_005CB530(arg0->mField70, arg0->mField68) * temp_f20) / temp_f21;
+    sp0.mField08 = 2.7e+02f;
+    sp0.mField04 = temp_f20 - temp_f0_2;
+    temp_v0 = func_0018E8D0(0x714, ((u8 *)arg0) + 0x38, &sp0, 0, 0);
+    arg0->mFieldAC = temp_v0;
+    ((UnkObj1E4888_temp_v0 *)temp_v0)->mField32 = 2;
+    temp_t0 = arg0->mFieldAC;
+    arg0->mField90 = 0.0f;
+    *(f32 *)&arg0->mField94 = 0.0f;
+    *(f32 *)&arg0->mField98 = 0.0f;
+    ((UnkObj1E4888_temp_t0 *)temp_t0)->mField28 = (s32) (((UnkObj1E4888_temp_t0 *)temp_t0)->mField28 & ~0x60);
+    if (arg0->mField104 == 1)
+    {
+        temp_f2 = arg0->mField90;
+        temp_f1 = arg0->mField9C + temp_f2;
+        arg0->mField9C = temp_f1;
+        if (temp_f1 >= 1.0f)
+        {
+            arg0->mField70 = temp_f2;
+            arg0->mField68 = temp_f2;
+            arg0->mField6C = temp_f2;
+            arg0->mField70 = temp_f2;
+        }
+    }
+    return;
+}

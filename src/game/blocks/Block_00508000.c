@@ -321,3 +321,40 @@ void func_0050B3D8(void)
     }
     return;
 }
+
+extern s32 data_00672E14;
+extern s32 data_00672E18;
+extern s32 data_00672E1C;
+s32 func_002CFD50(s32);
+void func_002CDFA8(s32);
+void dlSelectTextureKick(s32);
+void func_002D0488(s32);
+s32 func_002D0960(s32);
+void func_002D1048(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_002D19D0(s32, s32, s32, s32, s32);
+void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00509818) */
+void func_00509818(void)
+{
+    s32 temp_a0;
+    s32 temp_s4;
+    s32 temp_s6;
+    s32 var_s0;
+
+    temp_s6 = func_002D0960(1);
+    temp_s4 = func_002CFD50(0);
+    for (var_s0 = 0; var_s0 < 2; var_s0++)
+    {
+        func_002D0488(2);
+        dlSelectTextureKick(data_006EA72C);
+        func_002D3698(0, 0, 0x10, 0x10, 0, 0, 0x100, 0x100, 0x7F7F7F7F);
+        func_002D0488(1);
+        func_002D19D0(0, 0, 0x10, 0x10, (0x7F << ((var_s0 * 8) + 8)) | 8);
+        temp_a0 = *((s32 *)((var_s0 * 4) + (u8 *)&data_006EC180));
+        func_002CDFA8(temp_a0);
+    }
+    func_002D1048(0xF, data_00672E14, data_00672E18, data_00672E1C, 0, 0, 0x10, 0x10, 0);
+    func_002D0960(temp_s6);
+    func_002CFD50(temp_s4);
+}

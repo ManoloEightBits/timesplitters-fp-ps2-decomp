@@ -512,3 +512,98 @@ void func_003712A8(UnkObj3712A8 *arg0)
     }
     return;
 }
+
+void func_0012CFF0(s32, f32);
+
+/* Synthesized from m2c (0x00371DA8) */
+typedef struct UnkObj371DA8
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x10];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x184];
+    s32 mField1A0; /* 0x1A0 */
+    f32 mField1A4; /* 0x1A4 */
+    char pad1A8[0x84];
+    s32 mField22C; /* 0x22C */
+} UnkObj371DA8;
+typedef struct UnkObj371DA8_temp_s0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj371DA8_temp_s0;
+typedef struct UnkObj371DA8_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x14];
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    s8 mField28; /* 0x28 */
+    char pad29[0x7];
+} UnkObj371DA8_sp0;
+
+void func_00371DA8(UnkObj371DA8 *arg0)
+{
+    UnkObj371DA8_sp0 sp0;
+    f32 var_f0;
+    f32 var_f20;
+    s32 temp_a0;
+    s32 temp_s1;
+    s32 var_t3;
+    void *temp_s0;
+
+    temp_s1 = arg0->mField1A0;
+    var_f20 = -1.0f;
+    switch (temp_s1)
+    {
+    case 1:
+        temp_s0 = func_00199580();
+        func_00111B00(&sp0);
+        sp0.mField28 = (s8) temp_s1;
+        sp0.mField18 = 1.5f;
+        sp0.mField00 = 0x37C;
+        sp0.mField1C = ((UnkObj371DA8_temp_s0 *)temp_s0)->mField00;
+        sp0.mField20 = ((UnkObj371DA8_temp_s0 *)temp_s0)->mField04;
+        sp0.mField24 = ((UnkObj371DA8_temp_s0 *)temp_s0)->mField08;
+        func_00111A00(&sp0);
+        arg0->mField1A0 = 2;
+        break;
+    case 2:
+        var_t3 = data_00669380;
+        if (var_t3 > 0)
+        {
+            var_f0 = arg0->mField1A4;
+            do
+            {
+                var_t3 -= 1;
+                var_f0 *= 1.01f;
+            } while (var_t3 != 0);
+            arg0->mField1A4 = var_f0;
+        }
+        if (1.0f < arg0->mField1A4)
+        {
+            arg0->mField1A4 = (f32) 1.0f;
+        }
+        func_0012CFF0(arg0->mField04, arg0->mField1A4);
+        var_f20 = sqrtf(arg0->mField1A4) * 2.5f;
+        if (1.5f < var_f20)
+        {
+            var_f20 = 1.5f;
+        }
+        break;
+    }
+    if (func_00113AC8(((u8 *)arg0) + 0x22C, func_00199580(arg0), 0x37D, 0, var_f20, 4e+01f, 1.0f) != 0)
+    {
+        arg0->mField18 = (s32) (arg0->mField18 | 0x40);
+    }
+    temp_a0 = arg0->mField22C;
+    if (temp_a0 >= 0)
+    {
+        func_00111D80(temp_a0, (var_f20 * 0.3f) + 0.7f);
+    }
+    return;
+}

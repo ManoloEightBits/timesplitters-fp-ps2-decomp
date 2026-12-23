@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/prop.h"
 #include "game/view.h"
 #include "game/player.h"
 
@@ -396,4 +397,19 @@ void func_001D3218(s32, s32, s32, f32);
 void func_001D31E8(s32 arg0, s32 arg1, s32 arg2)
 {
     func_001D3218(arg0, arg1, arg2 & 0xFFFF, 0.0f);
+}
+
+/* Synthesized from m2c (0x001D37C8) */
+typedef struct UnkObj1D37C8_temp_t1
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj1D37C8_temp_t1;
+
+void *func_001D37C8(void)
+{
+    void *var_v0;
+
+    var_v0 = propFromHandle64A4D4((u32 *)&data_006541B0);
+    return var_v0;
 }

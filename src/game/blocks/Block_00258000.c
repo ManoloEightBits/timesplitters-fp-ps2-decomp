@@ -132,3 +132,50 @@ void func_0025A808(void)
     func_002577E8();
     return;
 }
+
+extern f32 data_00615DD8;
+extern s32 data_00662678;
+void func_0010CE38(s32 *, s32 *, void *, s32);
+void func_0010D158(void *, s32, s32, f32, f32);
+void func_0010F408(s32, void *);
+void func_0035A268();
+void func_005DA1B8(void *, s32);
+
+/* Synthesized from m2c (0x00259FC0) */
+typedef struct UnkObj259FC0_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x8];
+    s32 mField0C; /* 0x0C */
+} UnkObj259FC0_elem;
+typedef struct UnkObj259FC0_sp0
+{
+    char pad00[0x100];
+} UnkObj259FC0_sp0;
+
+void func_00259FC0(void)
+{
+    UnkObj259FC0_sp0 sp0;
+    s32 sp100;
+    s32 sp104;
+    s32 temp_s0;
+    s32 x;
+    s32 temp_s0_2;
+    s32 temp_s4;
+
+    temp_s0 = ((UnkObj259FC0_elem *)(u8 *)(&data_00668718))->mField00 + currentwindow->left;
+    func_0035A268();
+    x = temp_s0 + 0xA;
+    temp_s0_2 = temp_s0 + 0x23;
+    func_002597D0(0x7F, 0.69f);
+    func_0010AAA8(data_00662678);
+    temp_s4 = func_00104B28(0x15D9);
+    sp100 = x;
+    sp104 = (s32) ((f32) (currentwindow->bottom - ((UnkObj259FC0_elem *)(u8 *)(&data_00668718))->mField0C) - (data_00615DD8 * 1.1f));
+    func_0010F408(currentplayer->mField24, &sp0);
+    func_0010CE38(&sp100, &sp104, &sp0, 0x64646480);
+    func_005DA1B8(&sp0, temp_s4);
+    sp100 = temp_s0_2;
+    func_0010D158(&sp0, 0x64646480, 0x1E1E1E80, (f32) temp_s0_2, (f32) sp104);
+    return;
+}

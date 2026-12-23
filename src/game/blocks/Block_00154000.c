@@ -539,3 +539,47 @@ block_20:
         }
     }
 }
+
+extern char data_00643678;
+
+/* Synthesized from m2c (0x00154650) */
+typedef struct UnkObj154650
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+    char pad3C[0x4];
+    s32 mField40; /* 0x40 */
+    char pad44[0x3C];
+    f32 mField80; /* 0x80 */
+    f32 mField84; /* 0x84 */
+    char pad88[0xC];
+    f32 mField94; /* 0x94 */
+    char pad98[0x2C];
+    s32 mFieldC4; /* 0xC4 */
+    char padC8[0xC0];
+    s32 mField188; /* 0x188 */
+} UnkObj154650;
+typedef struct UnkObj154650_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj154650_elem;
+
+void func_00154650(UnkObj154650 *arg0)
+{
+    s32 var_s1;
+
+    var_s1 = (((UnkObj154650_elem *)(u8 *)(((arg0->mField38 * 0x1E8) + &data_00643678)))->mField10 != 0) && !(arg0->mField40 & 0x40000) && (arg0->mFieldC4 & 0x10);
+    if (arg0->mField84 == arg0->mField80)
+    {
+        if (((arg0->mFieldC4 & 2) && (arg0->mField40 & 8)) || ((arg0->mField188 == -4) && (var_s1 != 0)))
+        {
+            func_00154490(arg0, arg0->mField80 + arg0->mField94);
+        }
+        if (((arg0->mFieldC4 & 1) && (arg0->mField40 & 8)) || ((arg0->mField188 == -3) && (var_s1 != 0)))
+        {
+            func_00154490(arg0, arg0->mField80 - arg0->mField94);
+        }
+    }
+    return;
+}

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/prop.h"
 #include "game/player.h"
 
 // Functions of 0x00364000..0x00367FFF whose class and translation unit are not known yet.
@@ -739,4 +740,70 @@ void func_00364310(UnkObj364310 *arg0)
         }
         func_001E2720(0x2F, arg0->mField18, arg0->mField00 + 0x64, arg0->mField30, arg0->mField04, 0, 1, 0.0f);
     }
+}
+
+extern s32 data_0069777C;
+void func_00203EA8(s32);
+void func_0021D180(s32);
+
+/* Synthesized from m2c (0x00366F90) */
+typedef struct UnkObj366F90
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj366F90;
+typedef struct UnkObj366F90_temp_a0
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj366F90_temp_a0;
+typedef struct UnkObj366F90_temp_s0
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    char pad18[0x2B4];
+    s32 mField2CC; /* 0x2CC */
+} UnkObj366F90_temp_s0;
+typedef struct UnkObj366F90_var_s2
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x50];
+    void *mField7C; /* 0x7C */
+    char pad80[0x120];
+    s32 mField1A0; /* 0x1A0 */
+} UnkObj366F90_var_s2;
+
+void func_00366F90(UnkObj366F90 *arg0)
+{
+    s32 var_s3;
+    u32 *temp_s4;
+    u32 *var_s1;
+    void *temp_s0;
+    void *var_s2;
+
+    temp_s4 = arg0->mField7C;
+    var_s3 = 3;
+    var_s1 = temp_s4;
+    do
+    {
+        var_s2 = propFromHandle64A4D4((u32 *)var_s1);
+        if ((temp_s4 != ((void *)0)) && (var_s2 != ((void *)0)))
+        {
+            temp_s0 = ((UnkObj366F90_var_s2 *)var_s2)->mField7C;
+            if (!(((UnkObj366F90_var_s2 *)var_s2)->mField28 & 0x80000000) && (temp_s0 != ((void *)0)))
+            {
+                if (((UnkObj366F90_var_s2 *)var_s2)->mField1A0 != 0)
+                {
+                    data_0069777C -= 1;
+                }
+                func_0021D180(((UnkObj366F90_temp_s0 *)temp_s0)->mField2CC);
+                func_00203EA8(((UnkObj366F90_temp_s0 *)temp_s0)->mField14);
+                func_0018F328(var_s2);
+            }
+        }
+        var_s3 -= 1;
+        var_s1 += 1;
+    } while (var_s3 >= 0);
+    return;
 }

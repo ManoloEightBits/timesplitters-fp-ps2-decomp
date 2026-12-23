@@ -24,4 +24,25 @@ STATIC_ASSERT(((u32)&(((prop_s *)0)->chrdata)) == 0x7C, prop_chrdata_off);
 STATIC_ASSERT(((u32)&(((prop_s *)0)->health)) == 0x1CC, prop_health_off);
 STATIC_ASSERT(((u32)&(((prop_s *)0)->maxHealth)) == 0x1D8, prop_maxHealth_off);
 
+extern s32 data_0064A4D4; /* the table of props, 0x300 bytes each */
+
+/* A prop from the number that names it: its place in the table above bit 22, compared whole with the prop's own number.
+   A number that is out of date is cleared. Inline in the game: func_004E0528 and func_001D37C8 need this form. */
+static inline void *propFromHandle64A4D4(u32 *handle)
+{
+    u8 *prop;
+
+    if (*handle == 0)
+    {
+        return ((void *)0);
+    }
+    prop = (u8 *)(data_0064A4D4 + ((*handle >> 0x16) * 0x300));
+    if (*(u32 *)(prop + 0x2C) != *handle)
+    {
+        *handle = 0;
+        return ((void *)0);
+    }
+    return prop;
+}
+
 #endif /* TSFP_GAME_PROP_H */

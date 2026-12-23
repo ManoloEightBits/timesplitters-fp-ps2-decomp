@@ -230,3 +230,26 @@ s32 func_002DF310(u8 arg0)
     data_00671E24 = arg0;
     return temp_v0 & 0xFF;
 }
+
+/* Synthesized from m2c (0x002DDA40) */
+typedef struct UnkObj2DDA40_temp_t2
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj2DDA40_temp_t2;
+
+void func_002DDA40(void)
+{
+    void *temp_t2;
+
+    temp_t2 = data_0076E90C;
+    ((UnkObj2DDA40_temp_t2 *)temp_t2)->mField00 = 0x60000000;
+    ((UnkObj2DDA40_temp_t2 *)temp_t2)->mField04 = 0;
+    *(f32 *)&((UnkObj2DDA40_temp_t2 *)temp_t2)->mField08 = 0.0f;
+    *(f32 *)&((UnkObj2DDA40_temp_t2 *)temp_t2)->mField0C = 0.0f;
+    data_0076E90C = temp_t2 + 0x10;
+    func_002DDA10();
+    return;
+}

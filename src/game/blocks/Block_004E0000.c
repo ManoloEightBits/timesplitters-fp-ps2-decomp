@@ -1,4 +1,7 @@
 #include "common/types.h"
+#include "game/player.h"
+#include "game/view.h"
+#include "game/prop.h"
 
 // Functions of 0x004E0000..0x004E3FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -542,4 +545,48 @@ void func_004E10B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     func_0021DC60(sp0, arg2);
     func_0021DC90(sp0, arg3);
     func_0021CFD0(&sp0);
+}
+
+void func_00180308(s32, s32);
+
+/* Synthesized from m2c (0x004E0528) */
+typedef struct UnkObj4E0528_temp_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj4E0528_temp_t3;
+typedef struct UnkObj4E0528_var_a7
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x20];
+    s32 mField28; /* 0x28 */
+} UnkObj4E0528_var_a7;
+
+void func_004E0528(void)
+{
+    s32 var_s1;
+    u32 *var_s0;
+    void *var_a7;
+
+    var_s1 = 0;
+    if (data_00831F40 > 0)
+    {
+        var_s0 = &data_00831CE8;
+        do
+        {
+            var_a7 = propFromHandle64A4D4((u32 *)var_s0);
+            if (var_a7 != ((void *)0))
+            {
+                if ((var_a7 != currentplayer->prop) && !(((UnkObj4E0528_var_a7 *)var_a7)->mField28 & 0x800000))
+                {
+                    func_00180308(((UnkObj4E0528_var_a7 *)var_a7)->mField04, 8);
+                }
+            }
+            var_s1 += 1;
+            var_s0 += 3;
+        } while (var_s1 < data_00831F40);
+    }
+    currentview->flags = (s32) (currentview->flags | 0x8000);
+    return;
 }

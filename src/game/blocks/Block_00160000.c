@@ -1160,3 +1160,29 @@ s32 func_001601A8(UnkObj1601A8 *arg0)
 {
     return *(s32 *)arg0->mField1C;
 }
+
+/* Synthesized from m2c (0x00162100) */
+typedef struct UnkObj162100_temp_t3
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj162100_temp_t3;
+
+void func_00162100(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1)
+{
+    s32 temp_a0;
+    u16 temp_s0;
+    u16 temp_s1;
+    void *temp_t3;
+
+    temp_a0 = *(s32 *)((arg0 * 4) + &data_00644FD0);
+    temp_t3 = (temp_a0 * 0x68) + *(s32 *)data_00671420;
+    temp_s0 = ((UnkObj162100_temp_t3 *)temp_t3)->mField4C;
+    temp_s1 = ((UnkObj162100_temp_t3 *)temp_t3)->mField52;
+    temp_s0 = ((UnkObj162100_temp_t3 *)temp_t3)->mField4C;
+    dlSelectTextureKick(temp_a0);
+    func_002DB640(0, 0, temp_s0 * 0x10, temp_s1 * 0x10, arg1, fparg0, fparg1, fparg0 + (f32) temp_s0, fparg1 + (f32) temp_s1);
+    return;
+}

@@ -461,3 +461,33 @@ void func_00249290(s32 arg0, s32 arg1, s32 arg2, f32 fparg0)
         ((UnkObj249290_temp_v0 *)temp_v0)->mField168 = arg2;
     }
 }
+
+extern char data_006626B0;
+extern s32 data_00668724;
+extern f32 data_00615DD8;
+extern s32 data_00661CFC;
+f32 func_00252AF8();
+
+/* Synthesized from m2c (0x00248290) */
+s32 func_00248290(s32 arg0)
+{
+    f32 temp_f20;
+    s32 temp_s0;
+    s32 temp_s1;
+    s32 var_f0;
+
+    char *tmp2 = ((((func_003071D8() * 4)) + &data_006626B0));
+    temp_s1 = func_0010AAA8((*(s32 *)((u8 *)tmp2 - 4)));
+    temp_f20 = (f32) (currentwindow->bottom - data_00668724);
+    temp_s0 = (s32) ((temp_f20 - func_00252AF8()) - (data_00615DD8 * (f32) arg0));
+    if (func_003071D8() >= 2)
+    {
+        var_f0 = (s32) ((f32) temp_s0 + (2.0f * (*(f32 *)((u8 *)&data_00661CFC))));
+    }
+    else
+    {
+        var_f0 = (s32) ((f32) temp_s0 - ((*(f32 *)((u8 *)&data_00661CFC)) * 6.0f));
+    }
+    func_0010AAA8(temp_s1);
+    return var_f0;
+}
