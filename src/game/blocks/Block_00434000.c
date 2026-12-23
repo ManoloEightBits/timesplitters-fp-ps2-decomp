@@ -215,7 +215,7 @@ void func_00434C98(s32 arg0)
 extern void * data_00644FC4;
 extern s32 data_00644FC8;
 extern s32 data_006B3DA8;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006B3CD4;
 extern s32 data_006B6BB4;
 void func_00111A00(s32 *);
@@ -262,7 +262,7 @@ void func_00434038(UnkObj434038 *arg0)
 
     if (func_00433238() != 0)
     {
-        if (((UnkObj434038_elem *)(u8 *)(&data_00687670))->mField00 < 0x65)
+        if (((UnkObj434038_elem *)(u8 *)(&lvlevelnum))->mField00 < 0x65)
         {
             if (data_00644FC8 != 0)
             {
@@ -278,7 +278,7 @@ void func_00434038(UnkObj434038 *arg0)
             func_00159008(data_006B3CD4, &data_006B3DA8);
         }
     }
-    else if (((UnkObj434038_elem *)(u8 *)(&data_00687670))->mField00 < 0x65)
+    else if (((UnkObj434038_elem *)(u8 *)(&lvlevelnum))->mField00 < 0x65)
     {
         if (data_00644FC8 != 0)
         {

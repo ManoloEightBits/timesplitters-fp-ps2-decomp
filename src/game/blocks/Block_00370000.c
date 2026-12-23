@@ -337,7 +337,7 @@ void func_00370800()
 }
 
 extern u8 data_00628E9D;
-void func_00372F90();
+void func_00372F90(void);
 
 /* Synthesized from m2c (0x00373048) */
 void func_00373048(void)
@@ -459,7 +459,7 @@ block_2:
     return var_v0;
 }
 
-extern s32 data_00669380;
+extern s32 updateframesi;
 void func_00111D80(s32, f32);
 
 /* Synthesized from m2c (0x003712A8) */
@@ -489,7 +489,7 @@ void func_003712A8(UnkObj3712A8 *arg0)
 
     var_f3 = arg0->mFieldE0;
     temp_f20 = var_f3 / (((f32) data_0066EBA8 * 6.2831855f) / 12.0f);
-    for (var_t1 = 0; var_t1 < data_00669380; var_t1++)
+    for (var_t1 = 0; var_t1 < updateframesi; var_t1++)
     {
         temp_f0 = (arg0->mFieldE0) * 0.99974f;
         arg0->mFieldE0 = (arg0->mFieldE0) = temp_f0;
@@ -573,7 +573,7 @@ void func_00371DA8(UnkObj371DA8 *arg0)
         arg0->mField1A0 = 2;
         break;
     case 2:
-        var_t3 = data_00669380;
+        var_t3 = updateframesi;
         if (var_t3 > 0)
         {
             var_f0 = arg0->mField1A4;
@@ -631,7 +631,7 @@ void func_00372028(UnkObj372028 *arg0)
     var_f20 = -1.0f;
     if (arg0->mField1A0 != 0)
     {
-        for (i = 0; i < data_00669380; i++)
+        for (i = 0; i < updateframesi; i++)
         {
             arg0->mField1A4 *= 1.01f;
         }
@@ -737,5 +737,37 @@ void func_00373E68(UnkObj373E68 *arg0)
     matrixScaleSet(((UnkObj373E68_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, 1.0f, fabsf(temp_f20 / 0.484f) + 1.0f, 1.0f);
     func_002759A8(((UnkObj373E68_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80, 0.0f, temp_f20, 0.0f);
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
+    return;
+}
+
+extern s32 data_0069A840;
+extern s32 levelpads;
+s32 *func_001853C0(s32, s32);
+s32 padNumFromExtref(s32);
+
+/* Synthesized from m2c (0x00372F90) */
+typedef struct UnkObj372F90_var_s1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj372F90_var_s1;
+
+void func_00372F90(void)
+{
+    s32 *temp_v0_2;
+    s32 temp_s0;
+    s32 temp_v0;
+    s32 var_s2;
+
+    for (var_s2 = 0; var_s2 < 5; var_s2++)
+    {
+        temp_s0 = levelpads + (padNumFromExtref(((UnkObj372F90_var_s1 *)((u8 *)&data_0069A840 + var_s2 * 0x8))->mField00) << 5);
+        temp_v0 = padNumFromExtref(((UnkObj372F90_var_s1 *)((u8 *)&data_0069A840 + var_s2 * 0x8))->mField04);
+        temp_v0_2 = func_001853C0(temp_s0, levelpads + (temp_v0 << 5));
+        if (temp_v0_2 != ((void *)0))
+        {
+            *temp_v0_2 &= 0xFFFEFFFF;
+        }
+    }
     return;
 }

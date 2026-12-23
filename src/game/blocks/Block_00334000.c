@@ -111,7 +111,7 @@ void func_00336958(void)
 }
 
 extern s32 data_0068BC88;
-extern s32 data_0064A4D4;
+extern s32 levelprops;
 extern s32 data_008285EC;
 void func_001A6BA0(void *, s32);
 void func_001A6D88(void *);
@@ -185,7 +185,7 @@ void func_00336F40(void)
                     var_a0 = ((void *)0);
                     if (temp_t0 != 0)
                     {
-                        var_a0 = data_0064A4D4 + ((temp_t0 >> 0x16) * 0x300);
+                        var_a0 = levelprops + ((temp_t0 >> 0x16) * 0x300);
                         if (((UnkObj336F40_var_a0 *)var_a0)->mField2C != temp_t0)
                         {
                             ((UnkObj336F40_temp_v0 *)temp_v0)->mField00 = 0U;
@@ -198,7 +198,7 @@ void func_00336F40(void)
                         var_a0_2 = ((void *)0);
                         if (temp_t0_2 != 0)
                         {
-                            var_a0_2 = data_0064A4D4 + ((temp_t0_2 >> 0x16) * 0x300);
+                            var_a0_2 = levelprops + ((temp_t0_2 >> 0x16) * 0x300);
                             if (((UnkObj336F40_var_a0_2 *)var_a0_2)->mField2C != temp_t0_2)
                             {
                                 ((UnkObj336F40_temp_v0 *)temp_v0)->mField00 = 0U;
@@ -217,7 +217,7 @@ void func_00336F40(void)
             var_a0_3 = ((void *)0);
             if (temp_t0_3 != 0)
             {
-                var_a0_3 = data_0064A4D4 + ((temp_t0_3 >> 0x16) * 0x300);
+                var_a0_3 = levelprops + ((temp_t0_3 >> 0x16) * 0x300);
                 if (((UnkObj336F40_var_a0_3 *)var_a0_3)->mField2C != temp_t0_3)
                 {
                     ((UnkObj336F40_temp_v0_2 *)temp_v0_2)->mField00 = 0U;

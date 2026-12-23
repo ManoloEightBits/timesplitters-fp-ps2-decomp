@@ -71,7 +71,7 @@ void *func_001FAB90(void)
     return (currentview->num * 0x1D8) + &data_00802560;
 }
 
-void func_001FA350(s32, s32);
+void func_001FA350(s32 arg0, s32 arg1);
 s32 dlSetZB(s32);
 
 /* Synthesized from m2c (0x001FA2F8) */
@@ -280,4 +280,68 @@ void func_001FA640(s32 arg0, UnkObj1FA640_arg1 *arg1, s32 arg2, s32 arg3, f32 fp
         var_a1 = ((UnkObj1FA640_elem *)(u8 *)((((func_00277EC0() % (u32) arg1->mField30) * 4) + (u8 *)arg1)))->mField38;
     }
     func_001FA510(arg0, var_a1, arg2, arg3, fparg0, fparg1, fparg2);
+}
+
+extern void * data_008014E0;
+extern char data_00801530;
+extern s32 data_0066B924;
+extern char data_0066BF80;
+void gunfxGfx(s32, s32, void *, s32);
+
+/* Synthesized from m2c (0x001FA350) */
+typedef struct UnkObj1FA350_temp_t2_2
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj1FA350_temp_t2_2;
+typedef struct UnkObj1FA350_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj1FA350_elem;
+
+void func_001FA350(s32 arg0, s32 arg1)
+{
+    s32 temp_s4;
+    s32 temp_t2;
+    s32 var_s0;
+    s32 var_s0_2;
+    s32 var_s1_2;
+    void **var_s1;
+    void *temp_t2_2;
+    void *temp_t3;
+
+    temp_s4 = 1 << (arg1 + 0x10);
+    var_s1 = &data_008014E0;
+    var_s0 = 0;
+    do
+    {
+        temp_t3 = *var_s1;
+        var_s1 += 1;
+        if (temp_t3 != ((void *)0))
+        {
+            gunfxGfx(arg0, var_s0, temp_t3, temp_s4);
+        }
+        var_s0 += 1;
+    } while (var_s0 < 0x13);
+    {
+        for (var_s1_2 = 0; var_s1_2 < data_0066B924; var_s1_2++)
+        {
+            if (((s32 *)&data_0066BF80)[var_s1_2] != 0)
+            {
+                var_s0_2 = 0;
+                do
+                {
+                    temp_t2 = ((((UnkObj1FA350_elem *)(u8 *)(((s32 *)&data_0066BF80)[var_s1_2]))->mField08 * 3) + var_s0_2) * 4;
+                    var_s0_2 += 1;
+                    temp_t2_2 = *(s32 *)(temp_t2 + &data_00801530);
+                    if (temp_t2_2 != ((void *)0))
+                    {
+                        gunfxGfx(arg0, ((UnkObj1FA350_temp_t2_2 *)temp_t2_2)->mField14, temp_t2_2, temp_s4);
+                    }
+                } while (var_s0_2 < 3);
+            }
+        }
+    }
+    return;
 }

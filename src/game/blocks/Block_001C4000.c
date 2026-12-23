@@ -263,7 +263,7 @@ void func_001C4CC0(void)
     }
 }
 
-extern s32 * data_00671420;
+extern s32 * thistexbuf;
 s32 miscTextureGetNum(s32);
 u32 func_00277EC0();
 void func_002CDFA8(s32);
@@ -304,8 +304,8 @@ void func_001C6100(void)
         temp_s5 = func_002D0488(2);
         temp_v0 = miscTextureGetNum(0x331);
         temp_s3 = temp_v0;
-        temp_s0 = ((UnkObj1C6100_temp_t3 *)((temp_v0 * 0x68) + *data_00671420))->mField4C;
-        temp_s1 = ((UnkObj1C6100_temp_t3 *)((temp_v0 * 0x68) + *data_00671420))->mField52 << 5;
+        temp_s0 = ((UnkObj1C6100_temp_t3 *)((temp_v0 * 0x68) + *thistexbuf))->mField4C;
+        temp_s1 = ((UnkObj1C6100_temp_t3 *)((temp_v0 * 0x68) + *thistexbuf))->mField52 << 5;
         temp_s0_2 = temp_s0 << 5;
         temp_s4 = func_00277EC0() % temp_s0_2;
         temp_s2 = func_00277EC0() % temp_s1;
@@ -321,7 +321,6 @@ void func_001C6100(void)
 }
 
 extern u8 data_00628E9D;
-extern s32 data_00687674;
 void func_003B63F0(s32, void *);
 
 /* Synthesized from m2c (0x001C7E70) */
@@ -349,7 +348,7 @@ void func_001C7E70(void)
     void *temp_t1;
     void *temp_t2;
 
-    if ((data_00628E9D == 0xA) && (data_00687674 >= 2))
+    if ((data_00628E9D == 0xA) && (lvnumplayers >= 2))
     {
         temp_t1 = players->view;
         ((UnkObj1C7E70_temp_t1 *)temp_t1)->mField21C = (s32) (((UnkObj1C7E70_temp_t1 *)temp_t1)->mField21C | 1);
@@ -408,7 +407,7 @@ void func_001C6088(void)
 extern s32 data_006538E8;
 extern f32 data_0061ECD8;
 extern s32 data_00628EA0;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void func_00122828(void *, f32, f32, f32);
 void *camCreateView(s32);
 void func_001BF7C0(void *, s32);
@@ -430,7 +429,7 @@ void func_001C5D20(void)
     {
         if (!(data_00628EA0 & 0x20000000))
         {
-            if (data_00687670 != 0x64)
+            if (lvlevelnum != 0x64)
             {
                 temp_v0 = camCreateView(0);
                 data_006538D4 = temp_v0;
@@ -596,7 +595,7 @@ void func_001C7C68(UnkObj1C7C68 *arg0)
     void *var_a0;
 
     sp0 = arg0;
-    for (var_s2 = 0; var_s2 < data_00687674; var_s2++)
+    for (var_s2 = 0; var_s2 < lvnumplayers; var_s2++)
     {
         temp_t0 = (*(void **)((u8 *)((*(void **)((u8 *)((((var_s2 * 0x1430)) + (u8 *)players)) + 0x14))) + 0x7C));
         var_a0 = propFromHandle64A4D4((u32 *)&((UnkObj1C7C68_temp_t0 *)temp_t0)->mFieldC10);
@@ -605,7 +604,7 @@ void func_001C7C68(UnkObj1C7C68 *arg0)
             func_0029FD00(var_a0, ((UnkObj1C7C68_elem *)(u8 *)((((var_s2 * 0x1430)) + (u8 *)players)))->mField14, 0, 0, 0);
         }
     }
-    if ((data_00628E9D == 0xA) && (data_00687674 >= 2))
+    if ((data_00628E9D == 0xA) && (lvnumplayers >= 2))
     {
         if (arg0->mField00 == 0)
         {
@@ -719,7 +718,7 @@ void func_001C4208(UnkObj1C4208 *arg0)
     arg0->mField288 = temp_f2;
     arg0->mField28C = temp_f1;
     arg0->mField290 = arg0->mField284 = temp_f0;
-    if (0x65 != *(s32 *)&data_00687670)
+    if (0x65 != *(s32 *)&lvlevelnum)
     {
         temp_v0 = moveFindRoom(((u8 *)arg0) + 0x27C, 1.0f, 0.5f);
         if (temp_v0)

@@ -436,7 +436,7 @@ void func_0025C2E8(void)
 }
 
 extern s32 data_00661CF0;
-extern s32 data_00669380;
+extern s32 updateframesi;
 extern f32 data_00669388;
 
 /* Synthesized from m2c (0x0025C8F0) */
@@ -467,7 +467,7 @@ void func_0025C8F0(void)
         {
             if (data_00661CF0 >= 0)
             {
-                temp_t3 = data_00661CF0 - data_00669380;
+                temp_t3 = data_00661CF0 - updateframesi;
                 data_00661CF0 = temp_t3;
                 if (temp_t3 <= 0)
                 {

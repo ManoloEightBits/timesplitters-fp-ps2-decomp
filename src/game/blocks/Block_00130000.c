@@ -301,7 +301,7 @@ extern s32 data_00627BA0;
 extern s32 data_00627BA4;
 extern s32 data_00627BA8;
 extern s32 data_0063CA10;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void func_00135710(s32);
 void func_002C7E20(s32);
 s32 func_00309A48(s32);
@@ -322,7 +322,7 @@ void func_00132560(void)
     func_001320D0();
     if (data_0063CA10 != -1)
     {
-        if (func_00309A48(data_00687670) == 0)
+        if (func_00309A48(lvlevelnum) == 0)
         {
             func_00135710(data_0063CA10);
         }

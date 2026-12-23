@@ -349,7 +349,7 @@ void func_0024D678(s32 *arg0, f32 fparg0)
     }
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void func_0024E9D8(void *);
 void func_0024EBF8(void *, f32);
 void func_0024F350(void *, f32);
@@ -364,7 +364,7 @@ void func_0024F858(s32 arg0, f32 fparg0)
     func_0024E9D8(&sp0);
     func_0024EBF8(&sp0, fparg0);
     func_0024F350(&sp0, fparg0);
-    if (data_00687670 == 0x64)
+    if (lvlevelnum == 0x64)
     {
         func_0024F600(&sp0, fparg0);
     }

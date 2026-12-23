@@ -2,7 +2,7 @@
 #include "game/unk_00643674.h"
 #include "game/unk_006C3E60.h"
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void func_00159190(s32);
 s32 func_00158B28();
 
@@ -17,7 +17,7 @@ void func_004308C0(UnkObj4308C0 *arg0)
 {
     if (func_00158B28() != 0)
     {
-        if (data_00687670 == 0x66)
+        if (lvlevelnum == 0x66)
         {
             data_006C3E60->mField238 = (s32) (data_006C3E60->mField238 & ~0x100);
         }
@@ -174,7 +174,7 @@ void func_00432668(s32 arg0)
 {
     func_00151C98(0x40000000, func_00104B28(0x366), 0, 0, 0.0f);
     func_0014C798(arg0, &data_006B3D88, 2);
-    if (data_00687670 != 0x66)
+    if (lvlevelnum != 0x66)
     {
         func_0014C798(arg0, &data_006B3D78, 2);
     }
@@ -277,7 +277,7 @@ void func_00433E60(UnkObj433E60 *arg0)
     func_00433190();
     func_00112920();
     func_00432730();
-    if (data_00687670 < 0x65)
+    if (lvlevelnum < 0x65)
     {
         func_001591B8(func_00461108(arg0->mField38));
         ((UnkObj433E60_elem *)(u8 *)(&data_006B3CD4))->mField2EE0 = 0;
@@ -365,7 +365,7 @@ void func_00431648(void)
     u32 var_s3;
 
     var_s3 = 0;
-    temp_s5 = (!(data_00687670 == 0x66)) ? 0x22900 : 0x20900;
+    temp_s5 = (!(lvlevelnum == 0x66)) ? 0x22900 : 0x20900;
     func_00151C98(0, 0, 0, 0, 4e+01f);
     func_0014E8F0(func_00104B28(0xE31), -1U, 0x30004, ((void *)0), 0, 6.6f);
     func_0014F430(0);
@@ -435,7 +435,7 @@ void func_00433EE0(UnkObj433EE0 *arg0)
     func_0014E8F0(func_00104B28(0x173E), 0, 0x32C00, func_00433BB0, 0, 0);
     func_0014E8F0(func_00104B28(0x173F), 1, 0x32C00, func_00433DC8, 0, 0);
     func_00157B60(arg0, 1);
-    if (data_00687670 < 0x65)
+    if (lvlevelnum < 0x65)
     {
         func_00461000(arg0);
         return;
@@ -556,7 +556,7 @@ void func_00433DC8(UnkObj433DC8 *arg0)
     UnkObj433DC8_sp0 sp0;
     s32 temp_s0;
 
-    if (data_00687670 < 0x65)
+    if (lvlevelnum < 0x65)
     {
         if (data_00644FC8 != 0)
         {
@@ -575,7 +575,7 @@ void func_00433DC8(UnkObj433DC8 *arg0)
 
 extern f32 data_00645104;
 extern f32 data_00645108;
-extern s32 * data_00671420;
+extern s32 * thistexbuf;
 void dlSelectTextureKick(s32);
 s32 fptoui(f32);
 void func_002DB8F0(s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32);
@@ -642,8 +642,8 @@ f32 func_004322E8(UnkObj4322E8 *arg0, s32 arg1, UnkObj4322E8_arg2 *arg2)
     temp_s4 = (arg1 * 0x30) + (u8 *)&data_006B1FC0;
     temp_v0 = miscTextureGetNum(((UnkObj4322E8_temp_s4 *)temp_s4)->mField0C);
     temp_s3 = temp_v0;
-    temp_s1 = ((UnkObj4322E8_temp_t3 *)((temp_v0 * 0x68) + *data_00671420))->mField4C;
-    temp_s0 = ((UnkObj4322E8_temp_t3 *)((temp_v0 * 0x68) + *data_00671420))->mField52 * 0x10;
+    temp_s1 = ((UnkObj4322E8_temp_t3 *)((temp_v0 * 0x68) + *thistexbuf))->mField4C;
+    temp_s0 = ((UnkObj4322E8_temp_t3 *)((temp_v0 * 0x68) + *thistexbuf))->mField52 * 0x10;
     dlSetBlend(1);
     dlSelectTextureKick(temp_s3);
     func_002DB8F0(0, 0, temp_s1 * 0x10, temp_s0, temp_s2, temp_s2, temp_s2, temp_s2, temp_f20, temp_f23, temp_f22, temp_f21);

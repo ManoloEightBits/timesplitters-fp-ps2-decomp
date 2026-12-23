@@ -83,6 +83,9 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `func_001C4208`, `func_00535598`, `func_00569940` and `func_003584E8` (2 words), `func_001A3C50`, `func_004A74C0` and
      `func_004B9458` (5), `func_001501A0` (6), `func_001503A0` (8), `func_004D4510` (9). `func_00159A60` and `func_0044BA78`
      match alone but clash with their block.
+     2026-12-23: 14 more by hand; `func_004D4B20` matches alone but clashes with its block. Still open, at half an instruction (registers): `func_001B2558`, `func_001D4B68`, `func_0049C860`,
+     `func_004A0100`, `func_004B3AC0`, `func_004DB470`; at one or two: `func_0028C168` and `func_0028C3D8` (the same function twice),
+     `func_004E88B0`, `func_00235688` and `func_005094B0` (order in which three words are copied to the stack).
    - **Drafts that do not compile** (the owner's choice, 2026-12-22): from 1,045 to 521 of 6,629 (`draft_lab.py errors`, which
      counts them before the converter's repairs). Left: calls that disagree with the callee's parameters (149 too many, 99 too
      few), 123 uses of the result of a `void` function, 36 calls of something that is not a function. Most now need the real

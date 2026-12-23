@@ -7,13 +7,13 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-extern u32 data_00687670;
+extern u32 lvlevelnum;
 
 s32 func_003DB700()
 {
     s32 var_v0;
 
-    switch (data_00687670)
+    switch (lvlevelnum)
     {
     case 0x9:
         var_v0 = 1;
@@ -73,7 +73,6 @@ void func_003DA7D0(UnkObj3DA7D0 *arg0)
 }
 
 extern u8 data_00628E9D;
-extern s32 data_00687674;
 s32 func_003DBEC0(s32);
 typedef struct UnkObj3DBE50
 {
@@ -89,7 +88,7 @@ s32 func_003DBE50(UnkObj3DBE50 *arg0)
     {
         if (data_00628E9D == 0xA)
         {
-            if (data_00687674 == 1)
+            if (lvnumplayers == 1)
             {
                 return func_003DBEC0(temp_a0);
             }
@@ -117,7 +116,7 @@ f32 func_003DBF68(UnkObj3DBF68 *arg0)
     f32 var_f3;
 
     var_f3 = 1.0f;
-    switch (data_00687670)
+    switch (lvlevelnum)
     {
     case 0x1:
     case 0x4:
@@ -359,7 +358,7 @@ void func_003DBD08(UnkObj3DBD08 *arg0, s32 arg1)
 }
 
 extern f32 data_0064A1A0;
-extern f32 data_0064A1A4;
+extern f32 lasthallroutecost;
 s32 func_00281768(s32, void *, s32);
 
 /* Synthesized from m2c (0x003D9D48) */
@@ -385,14 +384,14 @@ f32 func_003D9D48(s32 arg0, s32 arg1)
     sp0.mField330 = 0;
     sp0.mField334 = 0;
     data_0064A1A0 = 0.0f;
-    data_0064A1A4 = 0.0f;
+    lasthallroutecost = 0.0f;
     temp_v0 = func_00281768(players->prop, &sp0, 0);
     var_f0 = 0.0f;
     if (temp_v0 != -1)
     {
         if (temp_v0 >= 0)
         {
-            var_f0 = data_0064A1A4;
+            var_f0 = lasthallroutecost;
             if (!(data_0064A1A0 < var_f0))
             {
                 var_f0 = data_0064A1A0;

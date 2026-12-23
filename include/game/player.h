@@ -5,7 +5,7 @@
 #include "game/gun.h"
 #include "game/prop.h"
 
-/* State of one player, 0x1430 bytes: func_001C9490 allocates data_00687674 of them at players, and
+/* State of one player, 0x1430 bytes: func_001C9490 allocates lvnumplayers of them at players, and
    currentplayer points to the current one (func_004E5EB0: players + i * 0x1430).
    name: TS2 OPM53 SCUS-97176 STABS player_s (player/player.c), for the struct and for the fields that have a name.
    Each named field does here what its TS2 name says, in the same order (docs/BINARY.md, "player_s"). */
@@ -86,6 +86,6 @@ STATIC_ASSERT(sizeof(player_s) == 0x1430, player_size);
 extern player_s *players;       /* 0x00653AAC */
 // name: TS2 OPM53 SCUS-97176 symtab currentplayer (player/player.c)
 extern player_s *currentplayer; /* 0x00653AB0 */
-extern s32 data_00687674;       /* number of players */
+extern s32 lvnumplayers;       /* number of players */
 
 #endif /* TSFP_GAME_PLAYER_H */

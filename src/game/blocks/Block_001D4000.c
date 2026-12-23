@@ -182,7 +182,7 @@ void func_001D6338(void)
 }
 
 extern u8 data_00628E9D;
-extern s32 data_00687674;
+extern s32 lvnumplayers;
 void func_0018F328(s32);
 void func_001B9B18(s32, void *, void *);
 void func_001D4B68(void *);
@@ -230,7 +230,7 @@ void func_001D4D20(UnkObj1D4D20 *arg0)
     temp_a0 = arg0->mField2C8;
     if (temp_a0 != 0)
     {
-        if ((data_00628E9D != 0xA) || ((arg0->mField08 >= data_00687674) && !(arg0->mField28 & 0x02000000)))
+        if ((data_00628E9D != 0xA) || ((arg0->mField08 >= lvnumplayers) && !(arg0->mField28 & 0x02000000)))
         {
             func_001B9B18(temp_a0, arg0, temp_s1);
         }
@@ -240,7 +240,7 @@ void func_001D4D20(UnkObj1D4D20 *arg0)
     temp_a0_2 = arg0->mField198;
     if (temp_a0_2 != 0)
     {
-        if ((data_00628E9D != 0xA) || ((arg0->mField08 >= data_00687674) && !(arg0->mField28 & 0x02000000)))
+        if ((data_00628E9D != 0xA) || ((arg0->mField08 >= lvnumplayers) && !(arg0->mField28 & 0x02000000)))
         {
             func_001B9B18(temp_a0_2, arg0, (((u8 *)arg0) + 0xB0));
         }
@@ -253,7 +253,7 @@ void func_001D4D20(UnkObj1D4D20 *arg0)
     return;
 }
 
-extern s32 data_0064A4D4;
+extern s32 levelprops;
 void func_001D72E8(void *, f32, f32);
 
 /* Synthesized from m2c (0x001D7488) */
@@ -271,7 +271,7 @@ void func_001D7488(u32 arg0)
     var_t3 = ((void *)0);
     if (arg0 != 0)
     {
-        temp_t1 = data_0064A4D4 + ((arg0 >> 0x16) * 0x300);
+        temp_t1 = levelprops + ((arg0 >> 0x16) * 0x300);
         var_t3 = ((((UnkObj1D7488_temp_t1 *)temp_t1)->mField2C ^ arg0) == 0) ? temp_t1 : ((void *)0);
     }
     if (var_t3 != ((void *)0))

@@ -78,8 +78,8 @@ void func_001B61C8(UnkObj1B61C8 *arg0)
     func_001802B0(arg0->mField04, 0x7F, 0x7F, 0x7F, 1.0f);
 }
 
-extern s32 data_0064A188;
-extern s32 data_00669380;
+extern s32 levelpads;
+extern s32 updateframesi;
 extern s32 data_0066EBA8;
 void func_00180278(s32, s32, s32, s32, s32);
 void func_0018F328(void *);
@@ -122,7 +122,7 @@ s32 func_001B6220(UnkObj1B6220 *arg0)
     if (arg0->mField1A0 != 0)
     {
         temp_f1 = (f32) data_0066EBA8 * 1.5f;
-        temp_t3 = arg0->mField1A4 - data_00669380;
+        temp_t3 = arg0->mField1A4 - updateframesi;
         temp_f2 = (f32) temp_t3;
         arg0->mField1A4 = temp_t3;
         if (temp_f2 <= temp_f1)
@@ -130,7 +130,7 @@ s32 func_001B6220(UnkObj1B6220 *arg0)
             func_00180278(arg0->mField04, 0xF, -1, -1, (s32) ((temp_f2 * 127.0f) / temp_f1) & 0xFF);
             if (((UnkObj1B6220_temp_s1 *)temp_s1)->mField0C == 2)
             {
-                temp_t2 = (((UnkObj1B6220_temp_s1 *)temp_s1)->mField9C << 5) + data_0064A188;
+                temp_t2 = (((UnkObj1B6220_temp_s1 *)temp_s1)->mField9C << 5) + levelpads;
                 ((UnkObj1B6220_temp_t2 *)temp_t2)->mField04 = (s32) (((UnkObj1B6220_temp_t2 *)temp_t2)->mField04 & 0xFFDFFFFF);
             }
         }
@@ -435,7 +435,7 @@ void *func_001B54C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5,
         }
         else
         {
-            ((UnkObj1B54C0_elem *)(u8 *)(((UnkObj1B54C0_temp_v0 *)temp_v0)->mField7C))->mField3C = (s32) *(s32 *)((temp_v0_2 << 5) + data_0064A188);
+            ((UnkObj1B54C0_elem *)(u8 *)(((UnkObj1B54C0_temp_v0 *)temp_v0)->mField7C))->mField3C = (s32) *(s32 *)((temp_v0_2 << 5) + levelpads);
         }
     }
     else

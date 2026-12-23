@@ -465,3 +465,12 @@ five by itself, the rest is for `draft_lab.py try`.
   registers, so m2c shows neither. Give the caller those parameters (`passed_parameters`; not done for floats).
 - **"Void value not ignored" in a block**: the callee ends in a call and returns its result (`returned_result`), or the block
   has an old `void` prototype written for a caller that drops the result (`with_results`).
+
+### A table walked from inside its first row (2026-12-23)
+
+`lui`/`addiu` for a table and then another `addiu 0x4` before a loop that counts down: the source was
+`for (i = 0; i < 14; i++) table[i].field = 0;`. The compiler makes the pointer, adds the offset of the field apart and turns the
+counter round because nothing else uses it. A pointer written by hand (`p = &table + 4`) folds both `addiu` into one
+(`func_00126CE0`, `func_0044BEB8`, `func_0052A4B0`; `table_forms.py`). Two loops in one function that differ from the game by one
+`daddu` may share the counter (`func_00165200`). A variable set to 0 before an `if` that may give it another value, with a
+register copied again before the next call, was set in the `else` (`func_001514B8`).

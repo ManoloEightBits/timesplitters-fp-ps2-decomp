@@ -488,9 +488,9 @@ void func_0032EEE8(s32 arg0, UnkObj32EEE8_arg1 *arg1, s32 arg2, s32 arg3, s32 ar
 
     var_a6 = arg6;
     var_a7 = 0;
-    if (data_00687674 > 0)
+    if (lvnumplayers > 0)
     {
-        var_t1 = data_00687674;
+        var_t1 = lvnumplayers;
         var_a6 = 1;
         var_t2 = players;
         do

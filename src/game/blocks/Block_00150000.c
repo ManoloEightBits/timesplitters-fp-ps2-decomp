@@ -218,7 +218,8 @@ void func_00151740(s32 arg0)
 
 struct UnkObj1513D0;
 void func_001513D0(struct UnkObj1513D0 *arg0);
-void func_001514B8(void *);
+struct UnkObj1514B8;
+void func_001514B8(struct UnkObj1514B8 *arg0);
 
 /* Synthesized from m2c (0x00150FE0) */
 typedef struct UnkObj150FE0
@@ -1119,4 +1120,73 @@ s32 func_00151930(UnkObj151930 *arg0)
         tmp1 = func_00158A80(var_s0) != 0;
     }
     return tmp1;
+}
+
+/* Synthesized from m2c (0x001514B8) */
+typedef struct UnkObj1514B8
+{
+    char pad00[0x2C];
+    void *mField2C; /* 0x2C */
+    void *mField30; /* 0x30 */
+} UnkObj1514B8;
+typedef struct UnkObj1514B8_temp_s1
+{
+    char pad00[0x168];
+    void *mField168; /* 0x168 */
+    s32 mField16C; /* 0x16C */
+} UnkObj1514B8_temp_s1;
+typedef struct UnkObj1514B8_var_s0
+{
+    char pad00[0x30];
+    void *mField30; /* 0x30 */
+} UnkObj1514B8_var_s0;
+typedef struct UnkObj1514B8_var_s3
+{
+    char pad00[0x30];
+    void *mField30; /* 0x30 */
+} UnkObj1514B8_var_s3;
+
+void func_001514B8(UnkObj1514B8 *arg0)
+{
+    void *temp_s1;
+    void *temp_t3;
+    void *var_s0;
+    void *var_s3;
+
+    temp_s1 = arg0->mField2C;
+    var_s3 = ((void *)0);
+    if (temp_s1 != ((void *)0))
+    {
+        var_s0 = ((UnkObj1514B8_temp_s1 *)temp_s1)->mField168;
+    }
+    else
+    {
+        var_s0 = ((void *)0);
+    }
+    func_001513D0(arg0);
+    if (var_s0 != ((void *)0))
+    {
+        do
+        {
+            if (var_s0 == arg0)
+            {
+                temp_t3 = arg0->mField30;
+                if (var_s3 != ((void *)0))
+                {
+                    ((UnkObj1514B8_var_s3 *)var_s3)->mField30 = temp_t3;
+                }
+                else
+                {
+                    ((UnkObj1514B8_temp_s1 *)temp_s1)->mField168 = temp_t3;
+                }
+            }
+            var_s3 = var_s0;
+            var_s0 = ((UnkObj1514B8_var_s0 *)var_s0)->mField30;
+        } while (var_s0 != ((void *)0));
+    }
+    if ((temp_s1 != ((void *)0)) && (((UnkObj1514B8_temp_s1 *)temp_s1)->mField16C == arg0))
+    {
+        ((UnkObj1514B8_temp_s1 *)temp_s1)->mField16C = 0;
+    }
+    return;
 }

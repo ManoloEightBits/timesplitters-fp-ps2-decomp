@@ -101,7 +101,7 @@ s32 func_0016F910(s32 arg0)
     return *(s32 *)((arg0 * 4) + data_0064600C);
 }
 
-extern s32 data_0064605C;
+extern s32 bgNumRooms;
 void func_0016DAD8(s32, s32, s32, s32, s32, s32);
 void func_0016CE08();
 void func_0016CEF0(void);
@@ -118,7 +118,7 @@ void func_0016E170(void)
     {
         var_s0 = currentview->lastroom;
     }
-    if ((var_s0 > 0) && (data_0064605C >= var_s0))
+    if ((var_s0 > 0) && (bgNumRooms >= var_s0))
     {
         func_00170058();
         func_0016CEF0();

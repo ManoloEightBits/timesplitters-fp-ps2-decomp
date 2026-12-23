@@ -7,11 +7,11 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_0034E128();      // 0x0034E128
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 
 s32 func_001B3DA8()
 {
-    if (data_00687670 == 6)
+    if (lvlevelnum == 6)
     {
         return func_0034E128();
     }
@@ -231,7 +231,7 @@ void func_001B0048(UnkObj1B0048 *arg0)
     func_001B00A0(&sp0);
 }
 
-extern s32 data_00669380;
+extern s32 updateframesi;
 void func_001B1160(void *);
 s32 func_0013B3A0();
 s32 func_0036EE00();
@@ -310,7 +310,7 @@ void func_001B18D0(UnkObj1B18D0 *arg0)
     void *temp_t3_2;
     void *temp_t3_3;
 
-    if ((data_00669380 != 0) && ((temp_t2 = arg0->mField00, ((((UnkObj1B18D0_temp_t2 *)temp_t2)->mField28 & 0x10) != 0)) || (arg0->mField40 & 2)) && ((((UnkObj1B18D0_temp_t2 *)temp_t2)->mField94 != 0xC4) || (func_0036EE00() != 0)) && (((arg0->mField18 == 0x15) && (temp_t3 = (*(void **)((u8 *)(arg0->mField00) + 0x150)), (temp_t3 != ((void *)0))) && (((UnkObj1B18D0_temp_t3 *)temp_t3)->mField04 >= 0)) || (func_004F9728(arg0) != 0)))
+    if ((updateframesi != 0) && ((temp_t2 = arg0->mField00, ((((UnkObj1B18D0_temp_t2 *)temp_t2)->mField28 & 0x10) != 0)) || (arg0->mField40 & 2)) && ((((UnkObj1B18D0_temp_t2 *)temp_t2)->mField94 != 0xC4) || (func_0036EE00() != 0)) && (((arg0->mField18 == 0x15) && (temp_t3 = (*(void **)((u8 *)(arg0->mField00) + 0x150)), (temp_t3 != ((void *)0))) && (((UnkObj1B18D0_temp_t3 *)temp_t3)->mField04 >= 0)) || (func_004F9728(arg0) != 0)))
     {
         temp_t3_2 = arg0->mField04;
         if ((temp_t3_2 != ((void *)0)) && (temp_a1 = ((UnkObj1B18D0_temp_t3_2 *)temp_t3_2)->mField150, (temp_a1 != ((void *)0))) && (((UnkObj1B18D0_temp_t3_2 *)temp_t3_2)->mField20 == 8))

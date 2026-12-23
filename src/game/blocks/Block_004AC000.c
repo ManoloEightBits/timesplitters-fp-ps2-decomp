@@ -139,7 +139,7 @@ void func_004AF588(UnkObj4AF588 *arg0)
     }
 }
 
-extern s32 data_00669380;
+extern s32 updateframesi;
 extern s32 data_0066EBA8;
 
 /* Synthesized from m2c (0x004AF730) */
@@ -170,7 +170,7 @@ void func_004AF730(UnkObj4AF730 *arg0)
     if (arg0->mField1C != 0)
     {
         temp_f4 = arg0->mField04;
-        temp_f2 = (f32) data_00669380 * 128.0f * (1.0f / (f32) data_0066EBA8);
+        temp_f2 = (f32) updateframesi * 128.0f * (1.0f / (f32) data_0066EBA8);
         var_t3 = 1;
         if (!(fabsf(temp_f4 - arg0->mField08) < temp_f2))
         {

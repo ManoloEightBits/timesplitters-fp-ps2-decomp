@@ -86,7 +86,7 @@ s32 func_002A5810(UnkObj2A5810 *arg0, UnkObj2A5810_arg1 *arg1)
     return func_00275350(arg1->mField64, arg1->mField6C, ((UnkObj2A5810_temp_v0 *)temp_v0)->mField00, ((UnkObj2A5810_temp_v0 *)temp_v0)->mField04, ((UnkObj2A5810_temp_v0 *)temp_v0)->mField08, ((UnkObj2A5810_temp_v0 *)temp_v0)->mField0C, ((UnkObj2A5810_temp_v0 *)temp_v0)->mField10, ((UnkObj2A5810_temp_v0 *)temp_v0)->mField14, ((UnkObj2A5810_temp_v0 *)temp_v0)->mField18, ((UnkObj2A5810_temp_v0 *)temp_v0)->mField1C) == 0;
 }
 
-extern s32 data_0064A4D4;
+extern s32 levelprops;
 
 /* Synthesized from m2c (0x002A5D08) */
 typedef struct UnkObj2A5D08
@@ -130,7 +130,7 @@ void func_002A5D08(UnkObj2A5D08 *arg0, UnkObj2A5D08_arg1 *arg1, s32 arg2)
     temp_t0 = ((UnkObj2A5D08_temp_a6 *)temp_a6)->mField78;
     if (temp_t0 != 0)
     {
-        var_t1 = data_0064A4D4 + ((temp_t0 >> 0x16) * 0x300);
+        var_t1 = levelprops + ((temp_t0 >> 0x16) * 0x300);
         if (((UnkObj2A5D08_var_t1 *)var_t1)->mField2C != temp_t0)
         {
             ((UnkObj2A5D08_temp_a6 *)temp_a6)->mField78 = 0U;
@@ -285,7 +285,7 @@ s32 func_002A7A30(UnkObj2A7A30 *arg0)
             temp_t1 = ((UnkObj2A7A30_var_t0 *)((void *)((u8 *)(arg0) + var_a7 * 0x34)))->mField78;
             if (!(!((temp_t1 != 0) && (((UnkObj2A7A30_var_t0 *)((void *)((u8 *)(arg0) + var_a7 * 0x34)))->mFieldA8 == 0))))
             {
-                var_t3 = data_0064A4D4 + ((temp_t1 >> 0x16) * 0x300);
+                var_t3 = levelprops + ((temp_t1 >> 0x16) * 0x300);
                 if (((UnkObj2A7A30_var_t3 *)var_t3)->mField2C != temp_t1)
                 {
                     ((UnkObj2A7A30_var_t0 *)((void *)((u8 *)(arg0) + var_a7 * 0x34)))->mField78 = 0U;

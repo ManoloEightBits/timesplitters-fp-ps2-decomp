@@ -222,7 +222,7 @@ void func_0014A5B8(void)
     }
 }
 
-extern s32 * data_00671420;
+extern s32 * thistexbuf;
 s32 miscTextureGetNum(s32);
 void dlSelectTextureKick(s32);
 void dlSetBlend(s32);
@@ -246,7 +246,7 @@ void func_0014B730(void)
     temp_v0 = miscTextureGetNum(0x315);
     dlSelectTextureKick(temp_v0);
     dlSetBlend(1);
-    temp_s0 = (temp_v0 * 0x68) + *data_00671420;
+    temp_s0 = (temp_v0 * 0x68) + *thistexbuf;
     func_002D3698(currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, 0, 0, ((UnkObj14B730_temp_s0 *)temp_s0)->mField4C, ((UnkObj14B730_temp_s0 *)temp_s0)->mField52, 0x12287F);
     func_002D19D0(currentwindow->left, currentwindow->top, currentwindow->right + 1, (s32) ((f32) currentwindow->height * 0.15f), 0x7F);
     func_002D19D0(currentwindow->left, (s32) ((f32) currentwindow->height * 0.88f), currentwindow->right + 1, currentwindow->bottom + 1, 0x7F);
@@ -405,7 +405,7 @@ s32 func_0014A398(void)
     return data_0063BF5C;
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_007BB7DC;
 void func_00148D80(void *, s32, s32);
 void *func_00185EA0(s32);
@@ -499,7 +499,7 @@ void *func_00148B70(UnkObj148B70 *arg0, s32 arg1)
     temp_a0_2 = arg0->mField20;
     if (temp_a0_2 >= 0)
     {
-        if (data_00687670 != 0x64)
+        if (lvlevelnum != 0x64)
         {
             arg0->mField20 = func_003BA568(temp_a0_2);
         }
@@ -613,7 +613,7 @@ s32 func_00148EE0(s32 arg0)
     void *temp_v0;
 
     var_s4 = 0;
-    temp_v0 = func_001441D8(data_00687670);
+    temp_v0 = func_001441D8(lvlevelnum);
     for (var_s3 = 0; var_s3 < ((UnkObj148EE0_temp_v0 *)temp_v0)->mField78; var_s3++)
     {
         temp_s0 = ((UnkObj148EE0_temp_v0 *)temp_v0)->mField74 + ((var_s3 * 0x98));

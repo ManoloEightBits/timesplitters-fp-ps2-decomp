@@ -207,7 +207,7 @@ void func_003814E0(void)
 extern s32 data_00628EA0;
 extern s32 data_00628F8C;
 extern char data_00662908;
-extern s32 data_00669380;
+extern s32 updateframesi;
 extern char data_008292A8;
 
 /* Synthesized from m2c (0x00382240) */
@@ -218,7 +218,7 @@ void func_00382240(void)
     if ((data_00628F8C != 5) && (*(s32 *)((players->localnum * 0x177C) + (u8 *)&data_00662908) != 0xB) && !(data_00628EA0 & 0x40000000))
     {
         temp_t1 = (currentplayer->localnum * 4) + &data_008292A8;
-        *temp_t1 += data_00669380;
+        *temp_t1 += updateframesi;
     }
 }
 
@@ -360,7 +360,7 @@ s32 func_003839D8(UnkObj3839D8 *arg0)
     u32 temp_t3;
     void *temp_a0;
 
-    if ((arg0 == ((void *)0)) || (var_v0 = -1, ((arg0->mField08 < data_00687674) == 0)))
+    if ((arg0 == ((void *)0)) || (var_v0 = -1, ((arg0->mField08 < lvnumplayers) == 0)))
     {
         temp_a0 = arg0->mFieldBF8;
         if (temp_a0 != ((void *)0))

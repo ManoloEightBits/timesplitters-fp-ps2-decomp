@@ -11,7 +11,7 @@
 
 s32 func_0038A6B0(s32);   // 0x0038A6B0
 void func_0038B2D0();     // 0x0038B2D0
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006A21B8;
 extern s32 data_006A21E8;
 extern s32 data_006A21EC;
@@ -21,7 +21,7 @@ s32 func_00388EC0()
     s32 var_v0;
 
     var_v0 = 0;
-    if (data_00687670 != 0x65)
+    if (lvlevelnum != 0x65)
     {
         var_v0 = data_006A21E8;
     }
@@ -33,7 +33,7 @@ s32 func_00388EF8()
     s32 var_v0;
 
     var_v0 = 0;
-    if (data_00687670 != 0x65)
+    if (lvlevelnum != 0x65)
     {
         var_v0 = data_006A21EC;
     }
@@ -270,7 +270,7 @@ void func_003889E8(UnkArg3889E8 *arg0, s32 arg1)
             }
             break;
         case 1:
-            for (i = 0; i < data_00687674; i++)
+            for (i = 0; i < lvnumplayers; i++)
             {
                 player_s *player = &players[i];
 
@@ -348,7 +348,7 @@ void func_003889E8(UnkArg3889E8 *arg0, s32 arg1)
 
                 if (cond->mField0C < 0)
                 {
-                    for (j = 0; j < data_00687674; j++)
+                    for (j = 0; j < lvnumplayers; j++)
                     {
                         other = (players - cond->mField0C)[-1].prop;
                         if (other != NULL && other->type == 8 && (target = other->chrdata, *func_00286A38(target->id, chr->id) != 0))
@@ -681,7 +681,7 @@ void func_0038B500(void **arg0)
     void *temp_t2;
     void *temp_t3;
 
-    if (data_00687674 >= 2)
+    if (lvnumplayers >= 2)
     {
         temp_t3 = ((UnkObj38B500_players *)players)->mField1444;
         if ((temp_t3 != ((void *)0)) && (((UnkObj38B500_temp_t3 *)temp_t3)->mField7C != 0))
@@ -748,7 +748,7 @@ s32 func_0038A600(void)
     s32 var_v0;
     void **var_s0;
 
-    var_s1 = data_00687674;
+    var_s1 = lvnumplayers;
     var_s2 = 0;
     if (var_s1 < data_0066B924)
     {

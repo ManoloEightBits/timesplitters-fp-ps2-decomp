@@ -9,7 +9,6 @@
 
 extern char data_0066BA08;
 extern s32 data_0066B978;
-extern s32 data_00687674;
 extern u8 data_00628E9D;
 
 s32 func_002863E8()
@@ -24,7 +23,7 @@ s32 func_00286928()
     var_v0 = 0x20;
     if (data_00628E9D != 0xA)
     {
-        var_v0 = data_00687674 + 0xA;
+        var_v0 = lvnumplayers + 0xA;
     }
     return var_v0;
 }
@@ -135,7 +134,7 @@ void func_00287698(s32 arg0)
     s32 var_s2;
     void *temp_s0;
 
-    var_s2 = data_00687674;
+    var_s2 = lvnumplayers;
     if (var_s2 < (data_0066BA00 + var_s2))
     {
         var_s1 = var_s2 * 0xEB0;
@@ -153,7 +152,7 @@ void func_00287698(s32 arg0)
                 }
             }
             var_s2 += 1;
-        } while (var_s2 < (data_0066BA00 + data_00687674));
+        } while (var_s2 < (data_0066BA00 + lvnumplayers));
     }
 }
 
@@ -231,7 +230,7 @@ void func_00287C68(void)
     s64 var_t3;
     void *temp_a0;
 
-    for (var_s1 = 0; var_s1 < (data_00687674 + data_0066BA00); var_s1++)
+    for (var_s1 = 0; var_s1 < (lvnumplayers + data_0066BA00); var_s1++)
     {
         temp_a0 = data_00653B00 + ((var_s1 * 0xEB0));
         if (!(((UnkObj287C68_temp_a0 *)temp_a0)->mField2C & 2))
@@ -244,7 +243,7 @@ void func_00287C68(void)
             {
                 var_t3 = ((UnkObj287C68_temp_a0 *)temp_a0)->mField18;
             }
-            if (var_t3 || (((UnkObj287C68_temp_a0 *)temp_a0)->mField08 < data_00687674))
+            if (var_t3 || (((UnkObj287C68_temp_a0 *)temp_a0)->mField08 < lvnumplayers))
             {
                 func_00287AA8(((UnkObj287C68_temp_a0 *)temp_a0)->mField00);
             }
@@ -290,7 +289,7 @@ s32 func_00287A30(UnkObj287A30 *arg0)
         temp_t1 = ((UnkObj287A30_temp_a7 *)temp_a7)->mField00;
         ((UnkObj287A30_temp_a7 *)temp_a7)->mField2C = (s32) (4 | temp_t3);
         ((UnkObj287A30_temp_t1 *)temp_t1)->mField28 = (s32) (((UnkObj287A30_temp_t1 *)temp_t1)->mField28 & ~0x61);
-        if (((UnkObj287A30_temp_a7 *)temp_a7)->mField08 >= data_00687674)
+        if (((UnkObj287A30_temp_a7 *)temp_a7)->mField08 >= lvnumplayers)
         {
             func_00286888(temp_t1);
             var_v0 = 1;

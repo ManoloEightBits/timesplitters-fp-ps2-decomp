@@ -380,7 +380,7 @@ s32 func_004406B0(s32 arg0)
 }
 
 extern s16 data_00687448;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
 void func_0014F0B8(s32);
 void func_0014F180();
@@ -448,7 +448,7 @@ block_8:
     } while ((s32) var_s0 < 0xE);
     func_00158030(data_00643674);
     func_00159588(1, func_00104B28(0x19C8), 0, 0);
-    if (data_00687670 >= 0x65)
+    if (lvlevelnum >= 0x65)
     {
         func_00159588(2, func_00104B28(0x3D3), 0, 0);
     }

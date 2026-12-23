@@ -14,19 +14,19 @@ extern s32 data_00672DA0;
 extern s32 data_00672DB0;
 extern s32 data_00672E54;
 extern s32 data_0076E8B4;
-extern s32 data_0076E90C;
+extern s32 gfxtag;
 extern s32 data_0081DEA8;
 extern s32 data_0081DEAC;
 
 void func_002DD9E0(s32 arg0)
 {
-    data_006726BC = data_0076E90C;
-    data_0076E90C = arg0;
+    data_006726BC = gfxtag;
+    gfxtag = arg0;
 }
 
 void func_002DDA10()
 {
-    data_0076E90C = data_006726BC;
+    gfxtag = data_006726BC;
     data_006726BC = 0;
 }
 
@@ -129,11 +129,11 @@ void func_002DE498(void)
 {
     void *temp_t2;
 
-    temp_t2 = data_0076E90C;
+    temp_t2 = gfxtag;
     ((UnkObj2DE498_temp_t2 *)temp_t2)->mField00 = 0x70000000;
     ((UnkObj2DE498_temp_t2 *)temp_t2)->mField04 = 0;
     ((UnkObj2DE498_temp_t2 *)temp_t2)->mField08 = 0;
-    data_0076E90C = temp_t2 + 0x10;
+    gfxtag = temp_t2 + 0x10;
     ((UnkObj2DE498_temp_t2 *)temp_t2)->mField0C = 0;
 }
 
@@ -185,7 +185,7 @@ void func_002DE750(void)
     return;
 }
 
-/* A packet of the DMA chain (docs/BINARY.md). Only as a union do its stores stay before the one to data_0076E90C. */
+/* A packet of the DMA chain (docs/BINARY.md). Only as a union do its stores stay before the one to gfxtag. */
 typedef union UnkObj2DDCF8_packet
 {
     struct
@@ -210,13 +210,13 @@ void func_002DDCF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 
     func_005E2D00(0);
     func_002DDBC0(arg0, arg1, arg2, arg3, arg4);
-    ((UnkObj2DDCF8_packet *)data_0076E90C)->t.mField03 = 0x30;
-    temp_t2 = (UnkObj2DDCF8_packet *)data_0076E90C;
+    ((UnkObj2DDCF8_packet *)gfxtag)->t.mField03 = 0x30;
+    temp_t2 = (UnkObj2DDCF8_packet *)gfxtag;
     temp_t2->t.mField00 = 6;
     temp_t2->t.mField04 = (s32)&data_00672710;
     temp_t2->t.mField08 = 0x11000000;
     temp_t2->t.mField0C = 0;
-    data_0076E90C = (s32)(temp_t2 + 1);
+    gfxtag = (s32)(temp_t2 + 1);
 }
 
 extern u8 data_00671E24;
@@ -244,12 +244,12 @@ void func_002DDA40(void)
 {
     void *temp_t2;
 
-    temp_t2 = data_0076E90C;
+    temp_t2 = gfxtag;
     ((UnkObj2DDA40_temp_t2 *)temp_t2)->mField00 = 0x60000000;
     ((UnkObj2DDA40_temp_t2 *)temp_t2)->mField04 = 0;
     *(f32 *)&((UnkObj2DDA40_temp_t2 *)temp_t2)->mField08 = 0.0f;
     *(f32 *)&((UnkObj2DDA40_temp_t2 *)temp_t2)->mField0C = 0.0f;
-    data_0076E90C = temp_t2 + 0x10;
+    gfxtag = temp_t2 + 0x10;
     func_002DDA10();
     return;
 }

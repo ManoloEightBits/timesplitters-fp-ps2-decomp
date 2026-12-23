@@ -29,7 +29,7 @@ extern s32 data_00670178;
 extern s32 data_0067017C;
 extern s32 data_006705D4;
 extern s32 data_006708F0;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006B3CD0;
 extern s32 data_00819300;
 extern s8 data_00670608;
@@ -186,7 +186,7 @@ s32 func_002C6B20()
 
     if (data_006B3CD0 >= 2)
     {
-        if ((func_004F5550() == 0) || (var_v0 = 0x4000, (data_00687670 != 0x65)))
+        if ((func_004F5550() == 0) || (var_v0 = 0x4000, (lvlevelnum != 0x65)))
         {
             goto block_4;
         }

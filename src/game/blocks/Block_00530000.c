@@ -881,7 +881,7 @@ block_5:
 }
 
 extern s32 data_006F00DC;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 s32 func_00502658();
 
 /* Synthesized from m2c (0x00532EE8) */
@@ -896,7 +896,7 @@ void func_00532EE8(s32 arg0)
     }
     if (func_00502658() != 0)
     {
-        if (data_00687670 == 0x6B)
+        if (lvlevelnum == 0x6B)
         {
             var_a1 = 0xDA;
             if (data_006F00DC == 0)

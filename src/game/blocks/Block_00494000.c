@@ -108,7 +108,7 @@ void func_00495168(s32 *arg0, s32 *arg1, s32 arg2, s32 arg3)
 
 extern s32 data_00643670;
 extern char data_00643678;
-extern u8 data_00644FCC;
+extern u8 flashalpha;
 extern s32 data_006C44E0;
 extern s32 data_006C44E4;
 extern f32 data_006C44F0;
@@ -136,7 +136,7 @@ void func_00495BC8(void)
     temp_t0 = (data_00643670 * 0x1E8) + &data_00643678;
     temp_f21 = data_006C44F0 + ((((UnkObj495BC8_temp_t0 *)temp_t0)->mField20 - (f32) data_006C44E0) * data_006C4510);
     temp_f20 = data_006C44F4 + ((((UnkObj495BC8_temp_t0 *)temp_t0)->mField24 - (f32) data_006C44E4) * data_006C4514);
-    temp_s0 = data_00644FCC | 0x7F7F0000;
+    temp_s0 = flashalpha | 0x7F7F0000;
     func_0048FFD0(temp_s0, data_006C3E60->mField2F94, (data_006C3E60->mField2F98), temp_f21, (data_006C3E60->mField2F98));
     temp_f12 = data_006C3E60->mField2F94;
     func_0048FFD0(temp_s0, temp_f12, data_006C3E60->mField2F98, temp_f12, temp_f20);

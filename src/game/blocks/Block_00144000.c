@@ -409,7 +409,7 @@ void func_00145E00(void)
     }
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 s32 padNumFromExtref(s32);
 
 /* Synthesized from m2c (0x001455D0) */
@@ -446,7 +446,7 @@ void lvLevelSetPadNumbers(void)
     void *temp_s0_2;
     void *temp_v0;
 
-    temp_v0 = func_001441D8(data_00687670);
+    temp_v0 = func_001441D8(lvlevelnum);
     if (temp_v0 != ((void *)0))
     {
         for (var_s1 = 0; var_s1 < ((UnkObj1455D0_temp_v0 *)temp_v0)->mField18; var_s1++)

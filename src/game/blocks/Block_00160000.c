@@ -15,7 +15,7 @@ extern s32 * data_007CB19C;
 extern s32 data_00644E40;
 extern s32 data_00644E50;
 extern s32 data_00645760;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 
 s32 func_00160070()
 {
@@ -36,7 +36,7 @@ void func_00163378()
 {
     s32 var_s0;
 
-    if (((u32) (data_00687670 - 0x65) < 2U) || (data_00687670 == 0x6A) || (data_00687670 == 0x6B) || (data_00687670 == 0x67))
+    if (((u32) (lvlevelnum - 0x65) < 2U) || (lvlevelnum == 0x6A) || (lvlevelnum == 0x6B) || (lvlevelnum == 0x67))
     {
         var_s0 = 0;
         func_002C8248();
@@ -558,7 +558,7 @@ s32 guiGetIconTexNum(s32 arg0)
     return *(s32 *)((arg0 * 4) + (u8 *)&data_00644FD0);
 }
 
-extern s32 * data_00671420;
+extern s32 * thistexbuf;
 
 /* Synthesized from m2c (0x00162060) */
 typedef struct UnkObj162060_elem
@@ -570,7 +570,7 @@ typedef struct UnkObj162060_elem
 // name: TS2 OPM53 SCUS-97176 symtab guiGetIconWidth (front/gui.c)
 u16 guiGetIconWidth(s32 arg0)
 {
-    return ((UnkObj162060_elem *)(u8 *)(((*(s32 *)((arg0 * 4) + (u8 *)&data_00644FD0) * 0x68) + *data_00671420)))->mField4C;
+    return ((UnkObj162060_elem *)(u8 *)(((*(s32 *)((arg0 * 4) + (u8 *)&data_00644FD0) * 0x68) + *thistexbuf)))->mField4C;
 }
 
 /* Synthesized from m2c (0x001620B0) */
@@ -583,7 +583,7 @@ typedef struct UnkObj1620B0_elem
 // name: TS2 OPM53 SCUS-97176 symtab guiGetIconHeight (front/gui.c)
 u16 guiGetIconHeight(s32 arg0)
 {
-    return ((UnkObj1620B0_elem *)(u8 *)(((*(s32 *)((arg0 * 4) + (u8 *)&data_00644FD0) * 0x68) + *data_00671420)))->mField52;
+    return ((UnkObj1620B0_elem *)(u8 *)(((*(s32 *)((arg0 * 4) + (u8 *)&data_00644FD0) * 0x68) + *thistexbuf)))->mField52;
 }
 
 extern char data_00645128;
@@ -628,8 +628,8 @@ void func_00162930(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
     u16 temp_s0;
 
     temp_v0 = miscTextureGetNum(0x10F);
-    temp_s0 = ((UnkObj162930_temp_t3 *)((temp_v0 * 0x68) + *data_00671420))->mField4C;
-    temp_s1 = ((UnkObj162930_temp_t3 *)((temp_v0 * 0x68) + *data_00671420))->mField52 * 0x10;
+    temp_s0 = ((UnkObj162930_temp_t3 *)((temp_v0 * 0x68) + *thistexbuf))->mField4C;
+    temp_s1 = ((UnkObj162930_temp_t3 *)((temp_v0 * 0x68) + *thistexbuf))->mField52 * 0x10;
     dlSelectTextureKick(temp_v0);
     func_002DC440(0, 0, temp_s0 * 0x10, temp_s1, arg0, arg0, arg0, arg0, fparg0, fparg1, fparg2, fparg3, 0.0f);
     return;
@@ -651,8 +651,8 @@ void func_00162A10(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 f
     u16 temp_s0;
 
     temp_v0 = miscTextureGetNum(0x10F);
-    temp_s0 = ((UnkObj162A10_temp_t3 *)((temp_v0 * 0x68) + *data_00671420))->mField4C;
-    temp_s1 = ((UnkObj162A10_temp_t3 *)((temp_v0 * 0x68) + *data_00671420))->mField52 * 0x10;
+    temp_s0 = ((UnkObj162A10_temp_t3 *)((temp_v0 * 0x68) + *thistexbuf))->mField4C;
+    temp_s1 = ((UnkObj162A10_temp_t3 *)((temp_v0 * 0x68) + *thistexbuf))->mField52 * 0x10;
     dlSelectTextureKick(temp_v0);
     func_002DC440(0, 0, temp_s0 * 0x10, temp_s1, arg0, arg1, arg0, arg1, fparg0, fparg1, fparg2, fparg3, 0);
     return;
@@ -761,7 +761,7 @@ void func_00114CA8();
 /* Synthesized from m2c (0x00163218) */
 void func_00163218(void)
 {
-    if (((u32) (data_00687670 - 0x65) < 2U) || (data_00687670 == 0x6A) || (data_00687670 == 0x6B))
+    if (((u32) (lvlevelnum - 0x65) < 2U) || (lvlevelnum == 0x6A) || (lvlevelnum == 0x6B))
     {
         func_00114CA8();
     }
@@ -979,7 +979,7 @@ void func_001621D0(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 f
     void *temp_t3;
 
     temp_a0 = *(s32 *)((arg0 * 4) + (u8 *)&data_00644FD0);
-    temp_t3 = (temp_a0 * 0x68) + *data_00671420;
+    temp_t3 = (temp_a0 * 0x68) + *thistexbuf;
     temp_s0 = ((UnkObj1621D0_temp_t3 *)temp_t3)->mField4C;
     temp_s1 = ((UnkObj1621D0_temp_t3 *)temp_t3)->mField52 * 0x10;
     dlSelectTextureKick(temp_a0);
@@ -1183,7 +1183,7 @@ void guiDrawIcon(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1)
     void *temp_t3;
 
     temp_a0 = *(s32 *)((arg0 * 4) + &data_00644FD0);
-    temp_t3 = (temp_a0 * 0x68) + *(s32 *)data_00671420;
+    temp_t3 = (temp_a0 * 0x68) + *(s32 *)thistexbuf;
     temp_s0 = ((UnkObj162100_temp_t3 *)temp_t3)->mField4C;
     temp_s1 = ((UnkObj162100_temp_t3 *)temp_t3)->mField52;
     temp_s0 = ((UnkObj162100_temp_t3 *)temp_t3)->mField4C;

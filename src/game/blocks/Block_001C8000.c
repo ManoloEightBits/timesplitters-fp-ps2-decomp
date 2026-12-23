@@ -88,7 +88,6 @@ void func_001CB9E8(void)
 }
 
 extern s32 data_00653AC0;
-extern s32 data_00687674;
 extern s32 data_006B0000;
 s32 memAlloc(s32, s32);
 void func_001C8970();
@@ -100,11 +99,11 @@ void func_001C9490(void)
 {
     s32 temp_v0;
 
-    players = memAlloc(data_00687674 * 0x1430, 1);
-    temp_v0 = memAlloc(((data_00687674 * 0x238) + 0xF) & ~0xF, 1);
+    players = memAlloc(lvnumplayers * 0x1430, 1);
+    temp_v0 = memAlloc(((lvnumplayers * 0x238) + 0xF) & ~0xF, 1);
     data_006B0000 = temp_v0;
-    func_005D7F08(temp_v0, 0, ((data_00687674 * 0x238) + 0xF) & ~0xF);
-    data_00653AC0 = memAlloc(((data_00687674 * 0x3E0) + 0xF) & ~0xF, 1);
+    func_005D7F08(temp_v0, 0, ((lvnumplayers * 0x238) + 0xF) & ~0xF);
+    data_00653AC0 = memAlloc(((lvnumplayers * 0x3E0) + 0xF) & ~0xF, 1);
     func_003B91F8();
     func_001C8970();
     return;

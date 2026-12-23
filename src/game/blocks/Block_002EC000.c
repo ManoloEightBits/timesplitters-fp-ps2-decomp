@@ -181,7 +181,7 @@ block_5:
     return;
 }
 
-extern s32 data_00669380;
+extern s32 updateframesi;
 void func_0021DB50(s32);
 s32 *func_002E50F0(s32, s32);
 struct UnkObj2EF038;
@@ -216,8 +216,8 @@ void func_002EF0D0(UnkObj2EF0D0 *arg0)
     func_002E5160(0x15, arg0->mField30, 0, arg0, 0);
     if (func_002EF038(arg0->mFieldEC) == 0)
     {
-        arg0->mFieldF0 = (s32) (arg0->mFieldF0 + data_00669380);
-        arg0->mFieldF4 = (s32) (arg0->mFieldF4 + data_00669380);
+        arg0->mFieldF0 = (s32) (arg0->mFieldF0 + updateframesi);
+        arg0->mFieldF4 = (s32) (arg0->mFieldF4 + updateframesi);
     }
     temp_t1 = arg0->mField30;
     if (temp_t1 != -1)

@@ -154,7 +154,7 @@ s32 weatherGetCurrentWeatherData(void)
 
 extern s32 data_006875D0;
 extern s32 data_006875D4;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006B4D8C;
 s32 func_00306130();
 
@@ -164,7 +164,7 @@ s32 func_00226C48(void)
     s32 var_v0;
 
     var_v0 = 0;
-    if ((data_006875D0 & (data_006875D4 & func_00306130()) & 0x20) && ((data_00687670 != 0x65) || (data_006B4D8C == 5)))
+    if ((data_006875D0 & (data_006875D4 & func_00306130()) & 0x20) && ((lvlevelnum != 0x65) || (data_006B4D8C == 5)))
     {
         var_v0 = 1;
     }
@@ -209,14 +209,14 @@ void func_00224188(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 
 extern s32 data_00660364;
 extern s32 data_00628E48;
-extern s32 data_0064605C;
+extern s32 bgNumRooms;
 s32 memAlloc(s32, s32);
 void func_002270C8();
 
 /* Synthesized from m2c (0x00227368) */
 void func_00227368(void)
 {
-    data_00660360 = memAlloc(((data_0064605C * 0x28) + 0x37) & ~0xF, data_00628E48 != 0);
+    data_00660360 = memAlloc(((bgNumRooms * 0x28) + 0x37) & ~0xF, data_00628E48 != 0);
     data_00660364 = 0;
     func_002270C8();
     return;
@@ -230,7 +230,7 @@ s32 func_002274B8(s32 arg0, s32 *arg1, s32 *arg2)
     s32 var_v0;
     u32 temp_t2;
 
-    if ((data_00660368 != 0) && (data_00687670 != 0x66))
+    if ((data_00660368 != 0) && (lvlevelnum != 0x66))
     {
         temp_t2 = (*(u32 *)((u8 *)((data_00660368 + (arg0 * 0x1C))) - 8));
         var_v0 = 1;
@@ -245,8 +245,8 @@ s32 func_002274B8(s32 arg0, s32 *arg1, s32 *arg2)
     return var_v0;
 }
 
-extern s32 data_00660354;
-extern s32 data_00660344;
+extern s32 s_MaxNumDecals;
+extern s32 s_Decals;
 extern char data_00803610;
 
 /* Synthesized from m2c (0x00224E10) */
@@ -272,9 +272,9 @@ void func_00224E10(s32 arg0)
     s32 var_s1;
     void *temp_t3_2;
 
-    for (var_s1 = 0; var_s1 < data_00660354; var_s1++)
+    for (var_s1 = 0; var_s1 < s_MaxNumDecals; var_s1++)
     {
-        temp_t3_2 = ((var_s1 * 0xB8)) + data_00660344;
+        temp_t3_2 = ((var_s1 * 0xB8)) + s_Decals;
         temp_t2 = ((UnkObj224E10_temp_t3_2 *)temp_t3_2)->mField9C;
         if (temp_t2 == arg0)
         {

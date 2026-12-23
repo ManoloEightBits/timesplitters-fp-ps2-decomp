@@ -373,7 +373,7 @@ void func_004DBE68(void)
 }
 
 extern void * data_006D12B4;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006C3E68;
 void func_004DA158();
 
@@ -408,7 +408,7 @@ void func_004DA2B8(UnkObj4DA2B8 *arg0)
     s32 var_s1;
     void *temp_a0;
 
-    if ((data_006D12B4 != ((void *)0)) && (data_00687670 == 0x66))
+    if ((data_006D12B4 != ((void *)0)) && (lvlevelnum == 0x66))
     {
         var_s1 = -1;
         temp_v0 = func_004DA4A0(data_006C3E68, ((UnkObj4DA2B8_data_006D12B4 *)data_006D12B4)->mField88);
@@ -610,7 +610,7 @@ void func_004D9E80(UnkObj4D9E80 *arg0)
 {
     void *temp_t2;
 
-    if ((data_00687670 == 0x64) && (func_004D9D30(arg0) != 0))
+    if ((lvlevelnum == 0x64) && (func_004D9D30(arg0) != 0))
     {
         func_004D9D58(arg0);
     }
@@ -648,7 +648,7 @@ s32 func_004DBC18(s32 arg0)
 
     var_s2 = 0;
     var_s4 = 0;
-    temp_v0 = func_001441D8(data_00687670);
+    temp_v0 = func_001441D8(lvlevelnum);
     if ((((UnkObj4DBC18_temp_v0 *)temp_v0)->mField12C) > 0)
     {
         var_s0 = 0;
@@ -817,7 +817,7 @@ s32 func_004DA4E0(s32 arg0, s32 arg1)
     return (!((((UnkObj4DA4E0_elem *)(u8 *)(((arg1 * 0x1C) + (arg0 * 0xC4) + &data_006B6F48)))->mField0C ^ 0x889) == 0)) ? 5 : 3;
 }
 
-extern s32 data_00669380;
+extern s32 updateframesi;
 
 /* Synthesized from m2c (0x004D8168) */
 typedef struct UnkObj4D8168_data_0083138C
@@ -845,7 +845,7 @@ void func_004D8168(void)
         temp_t2 = ((UnkObj4D8168_data_0083138C *)data_0083138C)->mFieldA0 + temp_t1;
         if (((UnkObj4D8168_temp_t2 *)temp_t2)->mField08 & 2)
         {
-            ((UnkObj4D8168_temp_t2 *)temp_t2)->mField04 = (s32) (((UnkObj4D8168_temp_t2 *)temp_t2)->mField04 + data_00669380);
+            ((UnkObj4D8168_temp_t2 *)temp_t2)->mField04 = (s32) (((UnkObj4D8168_temp_t2 *)temp_t2)->mField04 + updateframesi);
         }
     }
 }

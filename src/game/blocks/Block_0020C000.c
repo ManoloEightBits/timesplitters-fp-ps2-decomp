@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/particle.h"
 
 // Functions of 0x0020C000..0x0020FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -20,15 +21,6 @@ void func_0020E8E8(s32 arg0)
 extern f32 data_00803608;
 
 /* Synthesized from m2c (0x0020CB48) */
-typedef struct UnkObj20CB48
-{
-    char pad00[0x18];
-    void *mField18; /* 0x18 */
-    char pad1C[0x4];
-    f32 mField20; /* 0x20 */
-    f32 mField24; /* 0x24 */
-    f32 mField28; /* 0x28 */
-} UnkObj20CB48;
 typedef struct UnkObj20CB48_temp_t2
 {
     f32 mField00; /* 0x00 */
@@ -37,25 +29,20 @@ typedef struct UnkObj20CB48_temp_t2
 } UnkObj20CB48_temp_t2;
 
 // name: TS2 OPM53 SCUS-97176 symtab particleGlowTick (fx/particle.c)
-void particleGlowTick(UnkObj20CB48 *arg0)
+void particleGlowTick(particlegroup_s *arg0)
 {
     void *temp_t2;
 
-    temp_t2 = arg0->mField18;
-    arg0->mField20 = (f32) (arg0->mField20 + (((UnkObj20CB48_temp_t2 *)temp_t2)->mField00 * data_00803608));
-    arg0->mField24 = (f32) (arg0->mField24 + (((UnkObj20CB48_temp_t2 *)temp_t2)->mField04 * data_00803608));
-    arg0->mField28 = (f32) (arg0->mField28 + (((UnkObj20CB48_temp_t2 *)temp_t2)->mField08 * data_00803608));
+    temp_t2 = arg0->data;
+    arg0->pos[0] = (f32) (arg0->pos[0] + (((UnkObj20CB48_temp_t2 *)temp_t2)->mField00 * data_00803608));
+    arg0->pos[1] = (f32) (arg0->pos[1] + (((UnkObj20CB48_temp_t2 *)temp_t2)->mField04 * data_00803608));
+    arg0->pos[2] = (f32) (arg0->pos[2] + (((UnkObj20CB48_temp_t2 *)temp_t2)->mField08 * data_00803608));
 }
 
 extern s32 data_0066EBA8;
 void particleFree();
 
 /* Synthesized from m2c (0x0020DDE8) */
-typedef struct UnkObj20DDE8
-{
-    char pad00[0x18];
-    void *mField18; /* 0x18 */
-} UnkObj20DDE8;
 typedef struct UnkObj20DDE8_temp_t1
 {
     s32 mField00; /* 0x00 */
@@ -64,14 +51,14 @@ typedef struct UnkObj20DDE8_temp_t1
     f32 mField24; /* 0x24 */
 } UnkObj20DDE8_temp_t1;
 
-void func_0020DDE8(UnkObj20DDE8 *arg0)
+void func_0020DDE8(particlegroup_s *arg0)
 {
     f32 temp_f2;
     f32 temp_f3;
     void *temp_t1;
 
     temp_f3 = data_00803608 * (1.0f / (f32) data_0066EBA8);
-    temp_t1 = arg0->mField18;
+    temp_t1 = arg0->data;
     if ((temp_f3 > 0.0f) && (((UnkObj20DDE8_temp_t1 *)temp_t1)->mField00 == 2))
     {
         temp_f2 = ((UnkObj20DDE8_temp_t1 *)temp_t1)->mField20 - temp_f3;

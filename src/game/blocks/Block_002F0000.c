@@ -251,7 +251,7 @@ void func_002F0C20(void)
     return;
 }
 
-extern s32 data_00669380;
+extern s32 updateframesi;
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
 void func_002E5160(s32, s32, void *, void *, s32);
@@ -276,7 +276,7 @@ void func_002F22B0(UnkObj2F22B0 *arg0, UnkObj2F22B0_arg1 *arg1)
     s32 var_a1;
 
     arg0->mField48 = (f32) (arg0->mField48 + (data_00669388 * (1.0f / (f32) data_0066EBA8)));
-    if ((func_002F18E0() != 0) && (data_00669380 > 0))
+    if ((func_002F18E0() != 0) && (updateframesi > 0))
     {
         func_002F02F0(arg0);
     }

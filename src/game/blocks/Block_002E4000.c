@@ -244,7 +244,7 @@ void func_002E7840(UnkObj2E7840 *arg0)
 {
     s32 temp_t3;
 
-    if ((arg0 == ((void *)0)) || (arg0->mField08 >= data_00687674) || (data_00826600 == 0))
+    if ((arg0 == ((void *)0)) || (arg0->mField08 >= lvnumplayers) || (data_00826600 == 0))
     {
         temp_t3 = arg0->mField9C;
         if (temp_t3 != 0)
@@ -281,7 +281,7 @@ void func_002E76E8(UnkObj2E76E8 *arg0)
 
     arg0->mField94 = 0;
     arg0->mField98 = 0;
-    if ((arg0 != ((void *)0)) && (temp_a0 = arg0->mField08, ((temp_a0 < data_00687674) != 0)))
+    if ((arg0 != ((void *)0)) && (temp_a0 = arg0->mField08, ((temp_a0 < lvnumplayers) != 0)))
     {
         temp_s0 = &players[temp_a0];
         if (((UnkObj2E76E8_temp_s0 *)temp_s0)->mField1D4 != 3)
@@ -503,7 +503,7 @@ void func_002E75E0(UnkObj2E75E0 *arg0)
 {
     s32 temp_t3;
 
-    if ((arg0 == ((void *)0)) || (arg0->mField08 >= data_00687674) || (data_00826600 == 0))
+    if ((arg0 == ((void *)0)) || (arg0->mField08 >= lvnumplayers) || (data_00826600 == 0))
     {
         temp_t3 = arg0->mField94;
         if (temp_t3 != 0)
@@ -724,7 +724,7 @@ void func_002E77E8(UnkObj2E77E8 *arg0)
 }
 
 extern s32 data_00628E50;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void func_001F7EC8(void);
 void func_002E62B8(s32);
 
@@ -739,7 +739,7 @@ typedef struct UnkObj2E63E8_elem
 
 void func_002E63E8(void)
 {
-    if (!(((UnkObj2E63E8_elem *)(u8 *)(&data_00628E50))->mField50 & 0x100000) || ((data_00687670 != 0x64) && (data_00687670 != 0x66) && !(((UnkObj2E63E8_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40) && (((UnkObj2E63E8_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA)))
+    if (!(((UnkObj2E63E8_elem *)(u8 *)(&data_00628E50))->mField50 & 0x100000) || ((lvlevelnum != 0x64) && (lvlevelnum != 0x66) && !(((UnkObj2E63E8_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40) && (((UnkObj2E63E8_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA)))
     {
         func_001F7EC8();
         func_002E62B8(0);

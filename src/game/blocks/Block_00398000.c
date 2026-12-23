@@ -89,12 +89,12 @@ void func_0039BCB8(s32 arg0)
     }
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 
 /* Synthesized from m2c (0x0039BC58) */
 s32 func_0039BC58(void)
 {
-    return (!(data_00687670 != 4)) ? -1 : 0xBFA;
+    return (!(lvlevelnum != 4)) ? -1 : 0xBFA;
 }
 
 /* Synthesized from m2c (0x0039A798) */

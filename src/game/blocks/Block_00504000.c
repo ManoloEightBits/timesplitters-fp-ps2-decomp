@@ -16,7 +16,7 @@ void func_00509818();              // 0x00509818
 void func_0053FE68();              // 0x0053FE68
 s16 func_00541778();               // 0x00541778
 void func_0055BE48(s32, s32);      // 0x0055BE48
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006EA4E0;
 extern s32 data_00836AD0;
 
@@ -50,7 +50,7 @@ void func_005071D8(s32 arg0)
         var_v0 = func_004F0A28(temp_v0);
     }
     func_00507140(var_v0, var_s1, 0x73);
-    if (data_00687670 == 0x65)
+    if (lvlevelnum == 0x65)
     {
         func_0055BE48(arg0, 0x75);
         return;
@@ -364,7 +364,7 @@ void func_00542C90(void *, s32);
 void func_005049A0(s32 arg0)
 {
 
-    if (data_00687670 >= 0x65)
+    if (lvlevelnum >= 0x65)
     {
         func_00542C90((func_005040E0(arg0) * 0x37) + &data_008369F0, 0x71);
     }
@@ -459,7 +459,7 @@ typedef struct UnkObj5040E0
 
 s32 func_005040E0(UnkObj5040E0 *arg0)
 {
-    if (!(data_00687670 != 0x65))
+    if (!(lvlevelnum != 0x65))
     {
         return data_006EA428;
     }
@@ -483,7 +483,7 @@ void func_00506A00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     data_00836CD8 = arg2;
     data_00836CDC = arg3;
     data_00836CE0 = arg4;
-    if (0x65 == data_00687670)
+    if (0x65 == lvlevelnum)
     {
         var_v0 = func_00159008(data_006B3CD4, &data_006EA430);
     }

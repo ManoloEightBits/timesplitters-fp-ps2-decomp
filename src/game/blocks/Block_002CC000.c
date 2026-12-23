@@ -9,7 +9,7 @@
 struct UnkObj2CDE08_arg1;
 void func_002CDE08(s32 arg0, struct UnkObj2CDE08_arg1 *arg1, s32 *arg2); // 0x002CDE08
 extern char data_00671AD8;
-extern void * data_00671420;
+extern void * thistexbuf;
 
 void func_002CC068()
 {
@@ -17,7 +17,7 @@ void func_002CC068()
 
 void func_002CC550(s32 arg0)
 {
-    data_00671420 = (arg0 * 0x2C8) + &data_00671AD8;
+    thistexbuf = (arg0 * 0x2C8) + &data_00671AD8;
 }
 
 // name: TS2 OPM53 SCUS-97176 symtab setDMAtoIPU (em/em.c)
@@ -89,12 +89,12 @@ void emCreateTexBuffer(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 }
 
 /* Synthesized from m2c (0x002CC4A0) */
-typedef struct UnkObj2CC4A0_data_00671420
+typedef struct UnkObj2CC4A0_thistexbuf
 {
     s32 mField00; /* 0x00 */
     char pad04[0x8];
     s32 mField0C; /* 0x0C */
-} UnkObj2CC4A0_data_00671420;
+} UnkObj2CC4A0_thistexbuf;
 typedef struct UnkObj2CC4A0_temp_a0
 {
     char pad00[0x18];
@@ -116,13 +116,13 @@ void func_002CC4A0(s32 arg0)
     void *temp_a0;
 
     temp_a0 = (arg0 * 0x2C8) + &data_00671AD8;
-    var_t1 = ((UnkObj2CC4A0_data_00671420 *)data_00671420)->mField0C + 1;
+    var_t1 = ((UnkObj2CC4A0_thistexbuf *)thistexbuf)->mField0C + 1;
     if (var_t1 < ((UnkObj2CC4A0_temp_a0 *)temp_a0)->mField18)
     {
         var_a7 = var_t1 * 0x68;
         do
         {
-            temp_t2 = ((UnkObj2CC4A0_data_00671420 *)data_00671420)->mField00 + var_a7;
+            temp_t2 = ((UnkObj2CC4A0_thistexbuf *)thistexbuf)->mField00 + var_a7;
             temp_t0 = ((UnkObj2CC4A0_temp_t2 *)temp_t2)->mField00;
             var_a7 += 0x68;
             if ((temp_t0 & 0x0A000000) && !(temp_t0 & 0x800000))
@@ -136,14 +136,14 @@ void func_002CC4A0(s32 arg0)
 }
 
 extern char data_00672770;
-extern void * data_0076E90C;
+extern void * gfxtag;
 
 /* Synthesized from m2c (0x002CFC20) */
-typedef struct UnkObj2CFC20_data_0076E90C
+typedef struct UnkObj2CFC20_gfxtag
 {
     char pad00[0x3];
     s8 mField03; /* 0x03 */
-} UnkObj2CFC20_data_0076E90C;
+} UnkObj2CFC20_gfxtag;
 typedef struct UnkObj2CFC20_temp_t2
 {
     s16 mField00; /* 0x00 */
@@ -158,13 +158,13 @@ void dlSetClipTag(s32 arg0)
 {
     void *temp_t2;
 
-    ((UnkObj2CFC20_data_0076E90C *)data_0076E90C)->mField03 = 0x30;
-    temp_t2 = data_0076E90C;
+    ((UnkObj2CFC20_gfxtag *)gfxtag)->mField03 = 0x30;
+    temp_t2 = gfxtag;
     ((UnkObj2CFC20_temp_t2 *)temp_t2)->mField00 = 2;
     ((UnkObj2CFC20_temp_t2 *)temp_t2)->mField04 = (void *) ((arg0 << 5) + &data_00672770);
     ((UnkObj2CFC20_temp_t2 *)temp_t2)->mField08 = 0x6C028008;
     ((UnkObj2CFC20_temp_t2 *)temp_t2)->mField0C = 0x8000;
-    data_0076E90C = temp_t2 + 0x10;
+    gfxtag = temp_t2 + 0x10;
 }
 
 void func_00122738(void *, s32, s32, s32, s32);
@@ -187,7 +187,7 @@ void func_002CDF10(s32 arg0, s32 arg1, UnkObj2CDF10_arg2 *arg2, s32 *arg3)
     return;
 }
 
-extern s32 data_00671AD4;
+extern s32 TotalTextureMem;
 extern s32 data_0081DD90;
 extern s32 data_0081DE98;
 void func_002CC088(s32);
@@ -198,7 +198,7 @@ void func_002CF778();
 void func_002CC630(void)
 {
     func_002CC088(0);
-    data_00671AD4 = 0;
+    TotalTextureMem = 0;
     data_0081DE98 = 0;
     data_0081DD90 = 0;
     func_002CF778();
@@ -421,7 +421,7 @@ void func_002CDD98(s32 arg0, s32 *arg1)
 {
     void *temp_t0;
 
-    temp_t0 = *(s32 *)data_00671420 + (arg0 * 0x68);
+    temp_t0 = *(s32 *)thistexbuf + (arg0 * 0x68);
     if (((UnkObj2CDD98_temp_t0 *)temp_t0)->mField62 & 1 & 0xFF)
     {
         ((UnkObj2CDD98_temp_t0 *)temp_t0)->mField18 = ((u8 *)arg1 + 0x10);
@@ -447,7 +447,7 @@ void func_002CDFA8(s32 arg0)
 {
     void *temp_t3;
 
-    temp_t3 = *(s32 *)data_00671420 + (arg0 * 0x68);
+    temp_t3 = *(s32 *)thistexbuf + (arg0 * 0x68);
     func_002CDFF8(arg0, 0, 0, ((UnkObj2CDFA8_temp_t3 *)temp_t3)->mField4C, ((UnkObj2CDFA8_temp_t3 *)temp_t3)->mField52);
 }
 
@@ -480,7 +480,7 @@ void func_002CF678(s32 arg0, s32 arg1)
         temp_t1 = (var_a6 & 0xE7) | ((var_a6 & 8) * 2);
         temp_t3 = (s32) (var_a6 & 0x10) >> 1;
         var_a6 += 1;
-        *(s32 *)(((temp_t1 | temp_t3) * 4) + ((UnkObj2CF678_elem *)(u8 *)(((data_00672DC8 * 0x68) + *(s32 *)data_00671420)))->mField18) = ((s32) (var_f2 * (1.0f / (1.0f - temp_f3)) * 255.0f) << 0x18) | 0x7F7F7F;
+        *(s32 *)(((temp_t1 | temp_t3) * 4) + ((UnkObj2CF678_elem *)(u8 *)(((data_00672DC8 * 0x68) + *(s32 *)thistexbuf)))->mField18) = ((s32) (var_f2 * (1.0f / (1.0f - temp_f3)) * 255.0f) << 0x18) | 0x7F7F7F;
     } while (var_a6 < 0x100);
 }
 
@@ -507,7 +507,7 @@ void func_002CDE70(s32 arg0, s32 arg1, s32 *arg2)
 
     func_002CDA50(arg0, arg1, 0, 1, 0, arg2, 1);
     temp_a0 = *arg2;
-    temp_s0 = *(s32 *)data_00671420 + (temp_a0 * 0x68);
+    temp_s0 = *(s32 *)thistexbuf + (temp_a0 * 0x68);
     ((UnkObj2CDE70_temp_s0 *)temp_s0)->mField1C = 0;
     ((UnkObj2CDE70_temp_s0 *)temp_s0)->mField10 = func_002CBF00(temp_a0, ((((UnkObj2CDE70_temp_s0 *)temp_s0)->mField58 * ((UnkObj2CDE70_temp_s0 *)temp_s0)->mField52 * 4) + 0xF) & ~0xF);
     ((UnkObj2CDE70_temp_s0 *)temp_s0)->mField00 = (s32) (((UnkObj2CDE70_temp_s0 *)temp_s0)->mField00 | 0x08000000);
@@ -529,7 +529,7 @@ void func_002CE408(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     void *temp_t3;
 
     func_002CDA50(arg0, arg1, arg2, arg3, arg4, arg7, 0);
-    temp_t3 = *(s32 *)data_00671420 + (*arg7 * 0x68);
+    temp_t3 = *(s32 *)thistexbuf + (*arg7 * 0x68);
     ((UnkObj2CE408_temp_t3 *)temp_t3)->mField10 = arg6;
     if (((UnkObj2CE408_temp_t3 *)temp_t3)->mField62 & 1 & 0xFF)
     {
@@ -551,7 +551,7 @@ void func_002CE4B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4)
     s32 temp_a4;
 
     func_002CE408(arg0, arg1, 0, 1, 0, 0, 0, arg4);
-    temp_a4 = *(s32 *)data_00671420;
+    temp_a4 = *(s32 *)thistexbuf;
     ((UnkObj2CE4B8_elem *)(u8 *)((temp_a4 + (*arg4 * 0x68))))->mField0C = arg2;
     temp_t2 = (*arg4 * 0x68) + temp_a4;
     *temp_t2 |= 0x02000000;
@@ -571,7 +571,7 @@ typedef struct UnkObj2CE600_temp_a0
 
 void func_002CE600(s32 arg0)
 {
-    ((UnkObj2CE600_temp_a0 *)((arg0 * 0x68) + *(s32 *)data_00671420))->mField61 = (u8) (((UnkObj2CE600_temp_a0 *)((arg0 * 0x68) + *(s32 *)data_00671420))->mField61 | 2);
+    ((UnkObj2CE600_temp_a0 *)((arg0 * 0x68) + *(s32 *)thistexbuf))->mField61 = (u8) (((UnkObj2CE600_temp_a0 *)((arg0 * 0x68) + *(s32 *)thistexbuf))->mField61 | 2);
 }
 
 void emCheckTextureMain(s32, s32);
@@ -586,10 +586,10 @@ typedef struct UnkObj2CE640_elem
 s32 func_002CE640(s32 arg0)
 {
     emCheckTextureMain(arg0, 0);
-    return ((UnkObj2CE640_elem *)(u8 *)(((arg0 * 0x68) + *(s32 *)data_00671420)))->mField14;
+    return ((UnkObj2CE640_elem *)(u8 *)(((arg0 * 0x68) + *(s32 *)thistexbuf)))->mField14;
 }
 
-extern s32 data_00671AD0;
+extern s32 s_CurrentDecodeMovie;
 extern char data_0081DD10;
 s32 DecodeMovieToMem(s32);
 
@@ -599,17 +599,17 @@ void DecodeFirstMovie(void)
 {
     s32 temp_hi;
 
-    data_00671AD0 = 0;
+    s_CurrentDecodeMovie = 0;
     if (data_0081DD90 > 0)
     {
         do
         {
-            if (!(DecodeMovieToMem(*(s32 *)data_00671420 + (*(s32 *)((data_00671AD0 * 4) + &data_0081DD10) * 0x68)) == 0))
+            if (!(DecodeMovieToMem(*(s32 *)thistexbuf + (*(s32 *)((s_CurrentDecodeMovie * 4) + &data_0081DD10) * 0x68)) == 0))
             {
                 break;
             }
-            temp_hi = (s32) (data_00671AD0 + 1) % (s32) data_0081DD90;
-            data_00671AD0 = temp_hi;
+            temp_hi = (s32) (s_CurrentDecodeMovie + 1) % (s32) data_0081DD90;
+            s_CurrentDecodeMovie = temp_hi;
         } while (temp_hi != 0);
     }
 }
@@ -622,13 +622,13 @@ void DecodeNextMovie(void)
 
     do
     {
-        temp_hi = (s32) (data_00671AD0 + 1) % (s32) data_0081DD90;
-        data_00671AD0 = temp_hi;
+        temp_hi = (s32) (s_CurrentDecodeMovie + 1) % (s32) data_0081DD90;
+        s_CurrentDecodeMovie = temp_hi;
         if (temp_hi == 0)
         {
             break;
         }
-    } while (DecodeMovieToMem(*(s32 *)data_00671420 + (*(s32 *)((temp_hi * 4) + (u8 *)&data_0081DD10) * 0x68)) == 0);
+    } while (DecodeMovieToMem(*(s32 *)thistexbuf + (*(s32 *)((temp_hi * 4) + (u8 *)&data_0081DD10) * 0x68)) == 0);
     return;
 }
 
@@ -646,7 +646,7 @@ void func_002CE040(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
     void *temp_s0;
 
-    temp_s0 = *(s32 *)data_00671420 + (arg0 * 0x68);
+    temp_s0 = *(s32 *)thistexbuf + (arg0 * 0x68);
     func_00103688(arg0);
     func_00103528();
     ((UnkObj2CE040_temp_s0 *)temp_s0)->mField61 = (u8) (((UnkObj2CE040_temp_s0 *)temp_s0)->mField61 | 4);

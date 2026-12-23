@@ -220,7 +220,7 @@ s32 func_0037AA48(void)
 
 extern s32 data_008292B4;
 extern void * data_0066BF80;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void func_0037BBD8(s32, s32, s32);
 
 /* Synthesized from m2c (0x0037BC88) */
@@ -239,7 +239,7 @@ void func_0037BC88(void)
     var_a1 = -1;
     if ((((UnkObj37BC88_data_0066BF80 *)data_0066BF80)->mField80 != 0) && (data_008292B4 == 0))
     {
-        switch (data_00687670)                      /* irregular */
+        switch (lvlevelnum)                      /* irregular */
         {
         case 0x48:
             var_a0 = 0x485;

@@ -446,7 +446,7 @@ void func_001BF710(s32 arg0)
 
 extern s32 data_00653034;
 extern f32 data_00653038;
-extern s32 data_0064605C;
+extern s32 bgNumRooms;
 extern s32 data_0064606C;
 f32 func_001967D8(s32, s32, s32 *, s32 *);
 f32 func_001BC4C8(s32, s32, s32, s32, void *);
@@ -481,7 +481,7 @@ f32 func_001BC6E0(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4)
     sp4 = 0;
     sp8 = 0;
     var_f21 = -3.4028235e+38f;
-    if ((arg0 <= 0) || (data_0064605C < arg0))
+    if ((arg0 <= 0) || (bgNumRooms < arg0))
     {
         if (arg2 != ((void *)0))
         {

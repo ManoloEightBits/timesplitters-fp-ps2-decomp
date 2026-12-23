@@ -384,7 +384,7 @@ void func_004EE4A0(void)
 }
 
 void func_004EBFB8();
-extern s32 data_0064A4D4;
+extern s32 levelprops;
 
 /* Synthesized from m2c (0x004ECE20) */
 typedef struct UnkObj4ECE20
@@ -444,7 +444,7 @@ void func_004ECE20(UnkObj4ECE20 *arg0)
                 var_a1 = ((void *)0);
                 if (temp_t0 != 0)
                 {
-                    var_a1 = data_0064A4D4 + ((temp_t0 >> 0x16) * 0x300);
+                    var_a1 = levelprops + ((temp_t0 >> 0x16) * 0x300);
                     if (((UnkObj4ECE20_var_a1 *)var_a1)->mField2C != temp_t0)
                     {
                         arg0->mField2F0 = 0U;

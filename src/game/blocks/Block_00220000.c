@@ -9,7 +9,7 @@
 extern char data_00803610;
 extern s32 data_006601C0;
 extern s32 data_006601C4;
-extern s32 data_00660344;
+extern s32 s_Decals;
 extern s32 data_0076E880;
 
 void func_00222080()
@@ -20,7 +20,7 @@ void func_00222378()
 {
     if (data_0076E880 == 0)
     {
-        data_00660344 = 0;
+        s_Decals = 0;
     }
 }
 

@@ -253,17 +253,17 @@ void func_001DAD30(UnkObj1DAD30 *arg0, UnkObj1DAD30_arg1 *arg1)
     return;
 }
 
-extern void * data_00671420;
+extern void * thistexbuf;
 s32 func_001DAE38();
 
 /* Synthesized from m2c (0x001DB0A0) */
-typedef struct UnkObj1DB0A0_data_00671420
+typedef struct UnkObj1DB0A0_thistexbuf
 {
     char pad00[0x8];
     s32 mField08; /* 0x08 */
     char pad0C[0xC];
     s32 mField18; /* 0x18 */
-} UnkObj1DB0A0_data_00671420;
+} UnkObj1DB0A0_thistexbuf;
 
 u8 func_001DB0A0(void)
 {
@@ -272,9 +272,9 @@ u8 func_001DB0A0(void)
 
     temp_v0 = func_001DAE38();
     var_t1 = 0;
-    if ((temp_v0 >= 0) && (temp_v0 < ((UnkObj1DB0A0_data_00671420 *)data_00671420)->mField18))
+    if ((temp_v0 >= 0) && (temp_v0 < ((UnkObj1DB0A0_thistexbuf *)thistexbuf)->mField18))
     {
-        var_t1 = *(s32 *)(((UnkObj1DB0A0_data_00671420 *)data_00671420)->mField08 + temp_v0);
+        var_t1 = *(s32 *)(((UnkObj1DB0A0_thistexbuf *)thistexbuf)->mField08 + temp_v0);
     }
     return var_t1;
 }

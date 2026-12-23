@@ -45,7 +45,7 @@ void func_001A74E8(UnkObj1A74E8 *arg0)
 }
 
 extern s32 data_00628F80;
-extern s32 data_00669380;
+extern s32 updateframesi;
 
 /* Synthesized from m2c (0x001A4B60) */
 typedef struct UnkObj1A4B60
@@ -63,7 +63,7 @@ s32 func_001A4B60(UnkObj1A4B60 *arg0)
     if (data_00628F80 != 0)
     {
         temp_a0 = arg0->mField90;
-        if ((temp_a0 != 0) && ((temp_a0 == data_00628F80) || (temp_a0 == (data_00628F80 - data_00669380))))
+        if ((temp_a0 != 0) && ((temp_a0 == data_00628F80) || (temp_a0 == (data_00628F80 - updateframesi))))
         {
             var_v0 = 1;
         }
@@ -696,7 +696,7 @@ void func_001A57B0(UnkObj1A57B0 *arg0, s32 arg1)
     temp_a7 = temp_t0 >> 0x16;
     if (temp_t0 != 0)
     {
-        var_t1 = data_0064A4D4 + (temp_a7 * 0x300);
+        var_t1 = levelprops + (temp_a7 * 0x300);
         if (((UnkObj1A57B0_var_t1 *)var_t1)->mField2C != temp_t0)
         {
             arg0->mField00 = 0U;

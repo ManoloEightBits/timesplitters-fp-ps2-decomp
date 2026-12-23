@@ -389,7 +389,7 @@ s32 func_0015CA18(u8 *arg0)
     return var_v0;
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void func_00111A00(s32 *);
 void func_00111B00(s32 *);
 u32 func_00277E40();
@@ -424,7 +424,7 @@ void func_0015CC70(void)
     u32 temp_v0;
     u32 temp_v0_2;
 
-    if (data_00687670 == 0x66)
+    if (lvlevelnum == 0x66)
     {
         temp_s0 = (func_00277E40() % 3U) + 0x1641;
         temp_v0 = func_00277E40();
@@ -455,5 +455,51 @@ void func_0015C110(s32, s32, s32, s32, s32, s32, s32);
 void func_0015C490(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     func_0015C110(arg0, arg1, arg2, arg2, arg4, arg3, 0);
+    return;
+}
+
+s32 func_0010B448(s32);
+
+/* Synthesized from m2c (0x0015C7A0) */
+typedef struct UnkObj15C7A0
+{
+    char pad00[0x21C];
+    s32 mField21C; /* 0x21C */
+    char pad220[0x4];
+    s32 mField224; /* 0x224 */
+    s32 mField228; /* 0x228 */
+} UnkObj15C7A0;
+
+void func_0015C7A0(UnkObj15C7A0 *arg0)
+{
+    s32 temp_hi;
+    s32 temp_s0;
+    s32 temp_t3;
+    s32 var_t1;
+
+    var_t1 = arg0->mField224;
+    if (var_t1 & 0x20)
+    {
+        do
+        {
+            temp_s0 = arg0->mField228 + func_0010B448(arg0->mField21C);
+            temp_hi = (s32) (temp_s0 - 1) % func_0010B448(arg0->mField21C);
+            arg0->mField228 = temp_hi;
+        } while ((u32) (*(u8 *)(arg0->mField21C + temp_hi) - 0x30) >= 0xAU);
+        var_t1 = arg0->mField224;
+    }
+    else
+    {
+        temp_t3 = arg0->mField228;
+        if (temp_t3 > 0)
+        {
+            arg0->mField228 = (s32) (temp_t3 - 1);
+        }
+    }
+    arg0->mField224 = (s32) (var_t1 & ~0x12);
+    if (!(var_t1 & 0x100))
+    {
+        func_00158990(arg0);
+    }
     return;
 }

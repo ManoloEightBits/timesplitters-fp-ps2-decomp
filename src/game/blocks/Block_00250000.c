@@ -23,7 +23,7 @@ f32 func_00252AF8(void)
     return data_00661CFC * func_002471B8() * 45.0f;
 }
 
-extern s32 * data_00671420;
+extern s32 * thistexbuf;
 s32 miscTextureGetNum(s32);
 u32 func_002515D0(s32, void *, s32);
 u32 func_00251828(s32, void *);
@@ -83,7 +83,7 @@ void func_00251BF0(s32 arg0, UnkObj251BF0_arg1 *arg1, s32 arg2, s32 arg3, s32 ar
             var_s2 = ((u32) (fparg0 * 127.0f) & 0xFF) | 0x7F7F7F00;
         }
         dlSelectTextureKick(var_s1);
-        temp_t2 = (var_s1 * 0x68) + *(s32 *)data_00671420;
+        temp_t2 = (var_s1 * 0x68) + *(s32 *)thistexbuf;
         func_002D3698(arg2 - temp_s4, arg3 - temp_s3, arg2 + temp_s4, arg3 + temp_s3, 0, 0, ((UnkObj251BF0_temp_t2 *)temp_t2)->mField4C * 0x10, ((UnkObj251BF0_temp_t2 *)temp_t2)->mField52 * 0x10, var_s2);
     }
     return;

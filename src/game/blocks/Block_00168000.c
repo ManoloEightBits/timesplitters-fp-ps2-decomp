@@ -114,7 +114,7 @@ extern s32 data_007CC2A8;
 extern s32 data_00645FF8;
 extern s32 data_00646008;
 extern s32 data_00646034;
-extern s32 data_0064605C;
+extern s32 bgNumRooms;
 extern s32 data_0064606C;
 extern s32 data_00646070;
 extern s32 data_0076E880;
@@ -131,7 +131,7 @@ void func_0016B260(void)
         data_00645FF8 = 0;
         data_0064606C = 0;
         data_00646060 = 0;
-        data_0064605C = 0;
+        bgNumRooms = 0;
         if ((data_00646070 != 0) && (data_00646034 != -1))
         {
             func_002C7E20(data_00646034);
@@ -298,7 +298,7 @@ void func_001686B8(UnkObj1686B8 *arg0)
 extern s32 data_00646074;
 extern void * data_00646078;
 extern s32 data_0064600C;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void func_00165200();
 void func_00166328();
 void func_0016AA98(s32);
@@ -328,9 +328,9 @@ void func_0016AE98(void)
     func_00166328();
     func_00165200();
     func_00309BD0();
-    if (data_00687670 < 0x65)
+    if (lvlevelnum < 0x65)
     {
-        func_0016AA98(data_00687670 == 0x64);
+        func_0016AA98(lvlevelnum == 0x64);
         func_005D7F08(data_00646078, 0, 0xD6);
         ((UnkObj16AE98_data_00646078 *)data_00646078)->mFieldD5 = 1;
         for (i = 0; i < 5; i++)

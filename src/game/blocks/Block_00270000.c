@@ -139,7 +139,6 @@ void func_00270FF8(struct UnkObj270FF8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void *func_0039F310(s32);
 
 extern u8 data_00628E9D;
-extern s32 data_00687674;
 
 /* Synthesized from m2c (0x002710D0) */
 void func_002710D0(void)
@@ -152,7 +151,7 @@ void func_002710D0(void)
     do
     {
         *var_t3 = 0;
-        if ((data_00628E9D == 0xA) && (data_00687674 >= 2))
+        if ((data_00628E9D == 0xA) && (lvnumplayers >= 2))
         {
             *var_t3 = 0xFFFF;
         }

@@ -11,12 +11,12 @@
 void func_002D0BF8(s32, s32, s32, s32); // 0x002D0BF8
 void func_0030D0F8();                   // 0x0030D0F8
 void func_00511908();                   // 0x00511908
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006EC860;
 
 void func_00511BE0()
 {
-    if (data_00687670 == 1)
+    if (lvlevelnum == 1)
     {
         func_00511908();
         func_0030D0F8();
@@ -385,7 +385,7 @@ s32 func_005124E0(void)
 {
     s32 var_v0;
 
-    switch (data_00687670)
+    switch (lvlevelnum)
     {
     case 6:
     case 17:

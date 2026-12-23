@@ -38,7 +38,7 @@ void func_001AD370(UnkObj1AD370 *arg0)
     func_001AD410(func_001ACB50(arg0->mField40), arg0->mField44);
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 
 /* Synthesized from m2c (0x001AF9F8) */
 typedef struct UnkObj1AF9F8
@@ -60,7 +60,7 @@ s32 func_001AF9F8(UnkObj1AF9F8 *arg0)
     void *temp_a0;
 
     var_v0 = 0;
-    if (!(arg0->mFieldC78 & 0x40000) && ((data_00687670 != 9) || (temp_a0 = arg0->mFieldBF8, (temp_a0 == ((void *)0))) || (((UnkObj1AF9F8_temp_a0 *)temp_a0)->mField08 != 0x42524757)))
+    if (!(arg0->mFieldC78 & 0x40000) && ((lvlevelnum != 9) || (temp_a0 = arg0->mFieldBF8, (temp_a0 == ((void *)0))) || (((UnkObj1AF9F8_temp_a0 *)temp_a0)->mField08 != 0x42524757)))
     {
         var_v0 = 1;
     }

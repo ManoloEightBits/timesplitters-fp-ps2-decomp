@@ -120,7 +120,7 @@ void func_0022ED68(void)
     return;
 }
 
-extern s32 data_0064A188;
+extern s32 levelpads;
 s32 func_004CE1F8();
 
 /* Synthesized from m2c (0x0022F268) */
@@ -140,7 +140,7 @@ s32 func_0022F268(UnkObj22F268 *arg0)
     s32 var_v0;
 
     var_v0 = 0;
-    if (!(((UnkObj22F268_elem *)(u8 *)((data_0064A188 + (arg0->mField1400 << 5))))->mField04 & 0x20))
+    if (!(((UnkObj22F268_elem *)(u8 *)((levelpads + (arg0->mField1400 << 5))))->mField04 & 0x20))
     {
         var_v0 = func_004CE1F8(arg0) != 0;
     }

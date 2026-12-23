@@ -6,13 +6,13 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_004F0190();                                // 0x004F0190
+void func_004F0190(void);                                // 0x004F0190
 void func_004F02C0(void);                                // 0x004F02C0
 void func_004F3D30(void *, s32, s32, s32, s32, s32); // 0x004F3D30
 void func_004F5EB0();                                // 0x004F5EB0
 void func_00507810();                                // 0x00507810
 extern char data_006E41B0;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006B4D8C;
 extern s32 data_006E3CB8;
 extern s32 data_006E3D14;
@@ -77,7 +77,7 @@ void func_004F0760(s32 arg0)
 {
     data_006E3EA0 = arg0;
     data_006B4D8C = 0xC;
-    if (data_00687670 >= 0x65)
+    if (lvlevelnum >= 0x65)
     {
         func_00507810();
     }
@@ -513,7 +513,7 @@ void func_004F0008(UnkObj4F0008 *arg0)
 }
 
 extern void * data_006E6350;
-extern s32 data_00687674;
+extern s32 lvnumplayers;
 void *func_00563330(s32);
 s32 *func_001422D0(s32);
 s32 func_004F58D8(void);
@@ -567,7 +567,7 @@ block_6:
     {
         if (func_004F5550() == 0)
         {
-            if (data_00687674 <= arg0)
+            if (lvnumplayers <= arg0)
             {
                 goto block_10;
             }
@@ -594,4 +594,35 @@ block_17:
         return var_v0;
     }
     return ((void *)0);
+}
+
+extern s32 data_006E3CB0;
+extern s32 data_006E3CB4;
+extern s32 data_006E3D0C;
+extern s32 data_006E3D10;
+void func_004F7068();
+void func_005307E8();
+
+/* Synthesized from m2c (0x004F0190) */
+typedef struct UnkObj4F0190_row
+{
+    char pad00[0x308];
+    s32 mField308; /* 0x308 */
+} UnkObj4F0190_row;
+
+void func_004F0190(void)
+{
+    s32 var_t2;
+
+    data_006E3CB4 = -1;
+    data_006E3CB0 = 0;
+    data_006E3D10 = 0;
+    data_006E3D0C = 0;
+    func_004F7068();
+    for (var_t2 = 0; var_t2 < 8; var_t2++)
+    {
+        ((UnkObj4F0190_row *)&data_006E41B0)[var_t2].mField308 = -1;
+    }
+    func_005307E8();
+    func_004F0140(0);
 }

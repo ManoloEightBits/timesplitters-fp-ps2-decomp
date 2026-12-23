@@ -15,7 +15,7 @@ void func_005D7E04(s32, s32, s32); // 0x005D7E04
 extern s32 data_0066EB94;
 extern s32 data_0066EB98;
 extern s32 data_0066EB9C;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006B3CD0;
 
 void func_002BCEE0()
@@ -70,7 +70,7 @@ s32 func_002BF270()
 
     if (data_006B3CD0 >= 2)
     {
-        if ((func_004F5550() == 0) || (var_v0 = 0x9C40, (data_00687670 != 0x65)))
+        if ((func_004F5550() == 0) || (var_v0 = 0x9C40, (lvlevelnum != 0x65)))
         {
             goto block_4;
         }
@@ -240,7 +240,7 @@ void func_002BC9B8(void)
 /* Synthesized from m2c (0x002BF238) */
 s32 func_002BF238(void)
 {
-    return (!(data_00687670 != 0x65)) ? 0x1A000 : 0x1000;
+    return (!(lvlevelnum != 0x65)) ? 0x1A000 : 0x1000;
 }
 
 extern char data_008155E0;
@@ -296,7 +296,7 @@ void func_002BD800(s32 arg0, UnkObj2BD800_arg1 *arg1, UnkObj2BD800_arg2 *arg2)
 extern s32 data_00628EA0;
 s32 func_003071D8();
 s32 func_0044B7A0();
-extern s32 data_00687674;
+extern s32 lvnumplayers;
 
 /* Synthesized from m2c (0x002BEBF8) */
 s32 func_002BEBF8(void)
@@ -304,7 +304,7 @@ s32 func_002BEBF8(void)
     s32 var_s0;
     s32 var_v0;
 
-    if (data_00687670 < 0x65)
+    if (lvlevelnum < 0x65)
     {
         if (!(data_00628EA0 & 0x20000000))
         {
@@ -314,7 +314,7 @@ s32 func_002BEBF8(void)
             }
             else
             {
-                var_s0 = data_00687674;
+                var_s0 = lvnumplayers;
             }
         }
         else
@@ -329,7 +329,7 @@ block_12:
     }
     if (func_0044B7A0() == 0)
     {
-        if ((data_00687670 == 0x65) || (var_v0 = var_s0, (data_00687670 == 0x67)))
+        if ((lvlevelnum == 0x65) || (var_v0 = var_s0, (lvlevelnum == 0x67)))
         {
             var_s0 = 1;
             goto block_8;

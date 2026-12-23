@@ -439,7 +439,7 @@ void func_0034D870(UnkObj34D870 *arg0)
 }
 
 extern s32 data_00692080;
-extern s32 data_0064A188;
+extern s32 levelpads;
 void func_0016D050(s32);
 s32 *func_001853C0(s32, s32);
 s32 padNumFromExtref(s32);
@@ -471,10 +471,10 @@ void func_0034CE10(void)
     ((UnkObj34CE10_temp_t2 *)temp_t2)->mField40 = (s32) (((UnkObj34CE10_temp_t2 *)temp_t2)->mField40 | 2);
     for (var_s2 = 0; var_s2 < 0x6; var_s2++)
     {
-        temp_s0 = data_0064A188 + (padNumFromExtref(((UnkObj34CE10_var_s1 *)var_s1)->mField00) << 5);
+        temp_s0 = levelpads + (padNumFromExtref(((UnkObj34CE10_var_s1 *)var_s1)->mField00) << 5);
         temp_v0 = padNumFromExtref(((UnkObj34CE10_var_s1 *)var_s1)->mField04);
         var_s1 += 2;
-        temp_v0_2 = func_001853C0(temp_s0, data_0064A188 + (temp_v0 << 5));
+        temp_v0_2 = func_001853C0(temp_s0, levelpads + (temp_v0 << 5));
         if (temp_v0_2 != ((void *)0))
         {
             *temp_v0_2 &= 0xFFFEFFFF;

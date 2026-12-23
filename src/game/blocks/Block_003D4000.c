@@ -9,10 +9,10 @@
 s32 memAlloc(s32, s32); // 0x001079D8
 void func_003D44B8(s32 arg0);     // 0x003D44B8
 extern s32 data_00628F8C;
-extern s32 data_00669380;
+extern s32 updateframesi;
 extern s32 data_0066B964;
 extern s32 data_0066B968;
-extern s32 data_00687674;
+extern s32 lvnumplayers;
 extern s32 data_0082BAF8;
 extern s8 data_00628E52;
 extern u8 data_00628E9D;
@@ -21,12 +21,12 @@ void func_003D4388()
 {
     s32 temp_t2;
 
-    if ((data_00628F8C == 7) && (data_00669380 > 0))
+    if ((data_00628F8C == 7) && (updateframesi > 0))
     {
         func_003D44B8(1);
         func_003D44B8(2);
         temp_t2 = data_0082BAF8 + 1;
-        data_0082BAF8 = ((temp_t2 ^ data_00687674) == 0) ? 0 : temp_t2;
+        data_0082BAF8 = ((temp_t2 ^ lvnumplayers) == 0) ? 0 : temp_t2;
     }
 }
 
@@ -48,7 +48,7 @@ s32 func_003D6598(s32 arg0)
     var_v0 = 0;
     if (data_00628E9D == 2)
     {
-        var_v0 = data_0066B968 + ((arg0 - data_00687674) * 0xC);
+        var_v0 = data_0066B968 + ((arg0 - lvnumplayers) * 0xC);
     }
     return var_v0;
 }

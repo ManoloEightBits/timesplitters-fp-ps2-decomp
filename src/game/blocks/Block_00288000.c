@@ -26,7 +26,7 @@ void func_00289FB8()
     data_0066C8B0 = 0;
 }
 
-extern s32 data_0064A188;
+extern s32 levelpads;
 extern char data_006DC1D0;
 
 /* Synthesized from m2c (0x00288F20) */
@@ -76,7 +76,7 @@ s32 func_00288F20(UnkObj288F20 *arg0)
     temp_t3 = ((UnkObj288F20_temp_t2 *)temp_t2)->mField684;
     if (temp_t3 >= 0)
     {
-        temp_t2_2 = (temp_t3 << 5) + data_0064A188;
+        temp_t2_2 = (temp_t3 << 5) + levelpads;
         temp_t1 = (((UnkObj288F20_temp_t2 *)temp_t2)->mField48 * 0x30) + &data_006DC1D0;
         if (!((((UnkObj288F20_temp_t2_2 *)temp_t2_2)->mField10 - arg0->mField68) < ((UnkObj288F20_temp_t1 *)temp_t1)->mField1C))
         {
@@ -394,7 +394,7 @@ void func_00288938(s32 arg0, s32 arg1)
 }
 
 extern s32 data_00653B00;
-extern s32 data_00687674;
+extern s32 lvnumplayers;
 s32 func_00134BD0(s32);
 s32 func_00141468(void);
 
@@ -434,13 +434,13 @@ void func_0028A720(s32 arg0)
     {
         ((UnkObj28A720_temp_s1 *)temp_s1)->mField10 = 0;
     }
-    else if (data_00687674 > 0)
+    else if (lvnumplayers > 0)
     {
-        var_t0 = data_00687674;
+        var_t0 = lvnumplayers;
         var_t2 = data_00653B00 + 0x684;
         do
         {
-            temp_t1 = *(s32 *)((*var_t2 << 5) + data_0064A188);
+            temp_t1 = *(s32 *)((*var_t2 << 5) + levelpads);
             var_t2 += 940;
             if ((temp_t1 != -1) && ((temp_t1 == ((UnkObj28A720_temp_s0 *)temp_s0)->mField38) || (temp_t1 == ((UnkObj28A720_temp_s0 *)temp_s0)->mField3C) || (temp_t1 == ((UnkObj28A720_temp_s0 *)temp_s0)->mField40) || (temp_t1 == ((UnkObj28A720_temp_s0 *)temp_s0)->mField44)))
             {
@@ -552,9 +552,9 @@ void func_0028A448(s32 arg0)
     temp_a7 = ((UnkObj28A448_data_0066B914 *)data_0066B914)->mField74 + (arg0 * 0x98);
     temp_a5 = data_0066C8B0 + (arg0 * 0x18);
     ((UnkObj28A448_temp_a5 *)temp_a5)->mField10 = 0;
-    for (var_t0 = 0; var_t0 < data_00687674; var_t0++)
+    for (var_t0 = 0; var_t0 < lvnumplayers; var_t0++)
     {
-        temp_t1 = *(s32 *)((*((s32 *)((var_t0 * 0xEB0) + (u8 *)(data_00653B00 + 0x684))) << 5) + data_0064A188);
+        temp_t1 = *(s32 *)((*((s32 *)((var_t0 * 0xEB0) + (u8 *)(data_00653B00 + 0x684))) << 5) + levelpads);
         if ((temp_t1 != -1) && ((temp_t1 == ((UnkObj28A448_temp_a7 *)temp_a7)->mField38) || (temp_t1 == ((UnkObj28A448_temp_a7 *)temp_a7)->mField3C) || (temp_t1 == ((UnkObj28A448_temp_a7 *)temp_a7)->mField40) || (temp_t1 == ((UnkObj28A448_temp_a7 *)temp_a7)->mField44)))
         {
             ((UnkObj28A448_temp_a5 *)temp_a5)->mField10 = 1;

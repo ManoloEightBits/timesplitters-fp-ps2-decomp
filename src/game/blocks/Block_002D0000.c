@@ -13,8 +13,8 @@ extern s32 data_00671E14;
 extern s32 data_00671E18;
 extern s32 data_00671E1C;
 extern s32 data_00671E20;
-extern s32 data_006726B0;
-extern s32 data_006726B4;
+extern s32 zbmode;
+extern s32 dlBlendMode;
 extern s32 data_00672E14;
 extern s32 data_00672E18;
 extern s32 data_00672E1C;
@@ -23,15 +23,15 @@ extern s32 data_00672E58;
 
 s32 func_002D0130()
 {
-    return data_006726B0;
+    return zbmode;
 }
 
 s32 func_002D0158()
 {
     s32 temp_s0;
 
-    temp_s0 = data_006726B0;
-    data_006726B0 = -1;
+    temp_s0 = zbmode;
+    zbmode = -1;
     dlSetZB();
     return temp_s0;
 }
@@ -64,15 +64,15 @@ s32 func_002D08F0()
 {
     s32 temp_s0;
 
-    temp_s0 = data_006726B4;
-    data_006726B4 = -1;
+    temp_s0 = dlBlendMode;
+    dlBlendMode = -1;
     dlSetBlend();
     return temp_s0;
 }
 
 s32 func_002D0938()
 {
-    return data_006726B4;
+    return dlBlendMode;
 }
 
 void func_002D0B98(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3)
@@ -96,7 +96,7 @@ void func_002D0B98(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3)
 }
 
 extern s32 data_0066EBAC;
-extern s32 * data_00671420;
+extern s32 * thistexbuf;
 
 /* Synthesized from m2c (0x002D0E60) */
 typedef struct UnkObj2D0E60_elem
@@ -115,7 +115,7 @@ s32 func_002D0E60(s32 arg0)
     }
     else
     {
-        var_v0 = ((UnkObj2D0E60_elem *)(u8 *)(((arg0 * 0x68) + *data_00671420)))->mField2C << 6;
+        var_v0 = ((UnkObj2D0E60_elem *)(u8 *)(((arg0 * 0x68) + *thistexbuf)))->mField2C << 6;
     }
     return var_v0;
 }
@@ -126,7 +126,7 @@ s32 func_002D0E60(s32 arg0)
    24 of 142 words differ: only registers and the order in which the packet's fields are stored. The game never mixes
    those stores with the words written through p, so their types must alias. Tried: a temporary for the packet, shared
    and one per packet; every order of the fields; pointer and integer fields; do { } while (0) around the packet. */
-typedef struct UnkObj2D0960_data_0076E90C
+typedef struct UnkObj2D0960_gfxtag
 {
     s16 mField00; /* 0x00 */
     char pad02[0x1];
@@ -134,7 +134,7 @@ typedef struct UnkObj2D0960_data_0076E90C
     void *mField04; /* 0x04 */
     s32 mField08; /* 0x08 */
     s32 mField0C; /* 0x0C */
-} UnkObj2D0960_data_0076E90C;
+} UnkObj2D0960_gfxtag;
 typedef struct UnkObj2D0960_temp_t2
 {
     s16 mField00; /* 0x00 */
@@ -144,9 +144,9 @@ typedef struct UnkObj2D0960_temp_t2
     s32 mField0C; /* 0x0C */
 } UnkObj2D0960_temp_t2;
 
-extern s32 data_006726B8;
+extern s32 dlFixedRGBA;
 extern char data_00672900;
-extern void * data_0076E90C;
+extern void * gfxtag;
 void *func_002CF978(s32);
 
 // name: TS2 OPM53 SCUS-97176 symtab dlSetBlend (em/dl.c)
@@ -156,30 +156,30 @@ s32 dlSetBlend(s32 arg0)
     s32 var_a6;
     s32 *p;
 
-    temp_s1 = data_006726B4;
-    if ((arg0 != -1) && ((arg0 != temp_s1) || ((temp_s1 >= 0xF) && (temp_s1 < 0x18) && (data_00672E58 != data_006726B8))))
+    temp_s1 = dlBlendMode;
+    if ((arg0 != -1) && ((arg0 != temp_s1) || ((temp_s1 >= 0xF) && (temp_s1 < 0x18) && (data_00672E58 != dlFixedRGBA))))
     {
-        data_006726B4 = arg0;
+        dlBlendMode = arg0;
         if (arg0 < 0xF)
         {
-            ((UnkObj2D0960_data_0076E90C *)data_0076E90C)->mField03 = 0x30;
-            ((UnkObj2D0960_temp_t2 *)data_0076E90C)->mField00 = 4;
-            ((UnkObj2D0960_temp_t2 *)data_0076E90C)->mField04 = (void *) ((arg0 << 6) + &data_00672900);
-            ((UnkObj2D0960_temp_t2 *)data_0076E90C)->mField08 = 0x6C048008;
-            ((UnkObj2D0960_temp_t2 *)data_0076E90C)->mField0C = 0x8003;
-            data_0076E90C += 0x10;
+            ((UnkObj2D0960_gfxtag *)gfxtag)->mField03 = 0x30;
+            ((UnkObj2D0960_temp_t2 *)gfxtag)->mField00 = 4;
+            ((UnkObj2D0960_temp_t2 *)gfxtag)->mField04 = (void *) ((arg0 << 6) + &data_00672900);
+            ((UnkObj2D0960_temp_t2 *)gfxtag)->mField08 = 0x6C048008;
+            ((UnkObj2D0960_temp_t2 *)gfxtag)->mField0C = 0x8003;
+            gfxtag += 0x10;
         }
         else
         {
             p = func_002CF978(0x40);
-            data_006726B8 = data_00672E58;
+            dlFixedRGBA = data_00672E58;
             var_a6 = data_00672E58;
-            ((UnkObj2D0960_data_0076E90C *)data_0076E90C)->mField03 = 0x30;
-            ((UnkObj2D0960_temp_t2 *)data_0076E90C)->mField00 = 4;
-            ((UnkObj2D0960_temp_t2 *)data_0076E90C)->mField04 = (void *) p;
-            ((UnkObj2D0960_temp_t2 *)data_0076E90C)->mField08 = 0x6C048008;
-            ((UnkObj2D0960_temp_t2 *)data_0076E90C)->mField0C = 0x8003;
-            data_0076E90C += 0x10;
+            ((UnkObj2D0960_gfxtag *)gfxtag)->mField03 = 0x30;
+            ((UnkObj2D0960_temp_t2 *)gfxtag)->mField00 = 4;
+            ((UnkObj2D0960_temp_t2 *)gfxtag)->mField04 = (void *) p;
+            ((UnkObj2D0960_temp_t2 *)gfxtag)->mField08 = 0x6C048008;
+            ((UnkObj2D0960_temp_t2 *)gfxtag)->mField0C = 0x8003;
+            gfxtag += 0x10;
             *p++ = 0x10000000;
             *p++ = 0xE;
             *p++ = 0;
@@ -248,12 +248,12 @@ typedef struct UnkObj2D0018_packet
     s16 mField00; /* 0x00 */
     char pad02[0x1];
     s8 mField03; /* 0x03 */
-    void *mField04; /* 0x04: a pointer, like data_0076E90C, so that the store to that one comes after */
+    void *mField04; /* 0x04: a pointer, like gfxtag, so that the store to that one comes after */
     s32 mField08; /* 0x08 */
     s32 mField0C; /* 0x0C */
 } UnkObj2D0018_packet;
 
-extern void *data_0076E90C;
+extern void *gfxtag;
 void *func_002CF978(s32);
 void emCheckTextureMain(s32, s32);
 void func_002D01A0(void *, u32, s32, s32, s32, s32, s32, s32);
@@ -266,26 +266,26 @@ s32 func_002D0018(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     void *temp_v0;
 
     sp0 = arg6;
-    sp4 = data_006726B0;
+    sp4 = zbmode;
     temp_v0 = func_002CF978(0x30);
-    data_006726B0 = -1;
-    ((UnkObj2D0018_packet *)data_0076E90C)->mField03 = 0x30;
-    ((UnkObj2D0018_packet *)data_0076E90C)->mField00 = 3;
-    ((UnkObj2D0018_packet *)data_0076E90C)->mField04 = temp_v0;
-    ((UnkObj2D0018_packet *)data_0076E90C)->mField08 = 0x6C038008;
-    ((UnkObj2D0018_packet *)data_0076E90C)->mField0C = 0x8002;
-    data_0076E90C += 0x10;
+    zbmode = -1;
+    ((UnkObj2D0018_packet *)gfxtag)->mField03 = 0x30;
+    ((UnkObj2D0018_packet *)gfxtag)->mField00 = 3;
+    ((UnkObj2D0018_packet *)gfxtag)->mField04 = temp_v0;
+    ((UnkObj2D0018_packet *)gfxtag)->mField08 = 0x6C038008;
+    ((UnkObj2D0018_packet *)gfxtag)->mField0C = 0x8002;
+    gfxtag += 0x10;
     emCheckTextureMain(arg0, 0);
     func_002D01A0(temp_v0, func_002D0D60(arg0) >> 5, arg1, arg2, arg3, arg4, arg5, sp0);
     return sp4;
 }
 
 /* Synthesized from m2c (0x002D1810) */
-typedef struct UnkObj2D1810_data_0076E90C
+typedef struct UnkObj2D1810_gfxtag
 {
     char pad00[0x3];
     s8 mField03; /* 0x03 */
-} UnkObj2D1810_data_0076E90C;
+} UnkObj2D1810_gfxtag;
 typedef struct UnkObj2D1810_temp_t2
 {
     s16 mField00; /* 0x00 */
@@ -320,13 +320,13 @@ void func_002D1810(u32 arg0, s32 arg1)
     ((UnkObj2D1810_temp_v0 *)temp_v0)->mField10 = 0x20000000;
     ((UnkObj2D1810_temp_v0 *)temp_v0)->mField14 = 0x55555555;
     ((UnkObj2D1810_temp_v0 *)temp_v0)->mField1C = 0x01000101;
-    ((UnkObj2D1810_data_0076E90C *)data_0076E90C)->mField03 = 0x30;
-    temp_t2 = data_0076E90C;
+    ((UnkObj2D1810_gfxtag *)gfxtag)->mField03 = 0x30;
+    temp_t2 = gfxtag;
     ((UnkObj2D1810_temp_t2 *)temp_t2)->mField00 = 2;
     ((UnkObj2D1810_temp_t2 *)temp_t2)->mField04 = temp_v0;
     ((UnkObj2D1810_temp_t2 *)temp_t2)->mField08 = 0x01000100;
     ((UnkObj2D1810_temp_t2 *)temp_t2)->mField0C = 0x30000000;
-    data_0076E90C = temp_t2 + 0x10;
+    gfxtag = temp_t2 + 0x10;
 }
 
 void dlFillRectangleFloat(f32, f32, f32, f32, f32);

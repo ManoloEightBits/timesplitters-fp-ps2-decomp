@@ -118,7 +118,7 @@ void func_00451490(f32 fparg0)
     return;
 }
 
-extern s32 * data_00671420;
+extern s32 * thistexbuf;
 extern s32 data_006B6228;
 void func_001FB698(s32, s32, s32, s32, s32);
 void dlSelectTextureKick(s32);
@@ -141,13 +141,13 @@ void func_004539B0(void)
     dlSetZB(0);
     dlSetBlend(0xE);
     dlSelectTextureKick(data_006B6228);
-    func_002D3698(0, 0, data_0066EBAC, data_0066EBB0, 0, 0, ((UnkObj4539B0_temp_t1 *)((data_006B6228 * 0x68) + *data_00671420))->mField4C * 0x10, ((UnkObj4539B0_temp_t1 *)((data_006B6228 * 0x68) + *data_00671420))->mField52 * 0x10, 0x7F7F7F7F);
+    func_002D3698(0, 0, data_0066EBAC, data_0066EBB0, 0, 0, ((UnkObj4539B0_temp_t1 *)((data_006B6228 * 0x68) + *thistexbuf))->mField4C * 0x10, ((UnkObj4539B0_temp_t1 *)((data_006B6228 * 0x68) + *thistexbuf))->mField52 * 0x10, 0x7F7F7F7F);
     func_001FB698(0, 0, data_0066EBAC, data_0066EBB0, 0x2828647F);
 }
 
 extern char data_00627F18;
 extern s32 data_006B4DA8;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void func_00135380(const char *, s32, s32);
 s32 func_00135BE8(void *, s32, s32);
 s32 miscTextureGetNum(s32);
@@ -170,7 +170,7 @@ void func_004524A0(void)
 
     func_00135380("pak/loadbar.pak", 0, 1);
     var_a0 = 0x18E;
-    if (data_00687670 != 0x6B)
+    if (lvlevelnum != 0x6B)
     {
         var_a0 = ((UnkObj4524A0_elem *)(u8 *)(((data_006B4DA8 * 0x44) + &data_00627F18)))->mField18;
     }
@@ -226,7 +226,7 @@ void func_00453A80(void)
         {
         }
     }
-    if ((u32) (data_00687670 - 0x6A) < 2U)
+    if ((u32) (lvlevelnum - 0x6A) < 2U)
     {
         func_004539B0();
     }
@@ -236,7 +236,7 @@ void func_00453A80(void)
         func_00451150(func_0010AD48(var_s0), 0x7F, -1);
     }
     func_00451588();
-    if ((data_00687670 != 0x6B) && ((u32) ((UnkObj453A80_elem *)(u8 *)(&data_006B4D80))->mFieldD8 < 2U))
+    if ((lvlevelnum != 0x6B) && ((u32) ((UnkObj453A80_elem *)(u8 *)(&data_006B4D80))->mFieldD8 < 2U))
     {
         func_0042A088(data_006B622C + 0x654, 1.0f, 0.0f, ((UnkObj453A80_elem *)(u8 *)(&data_006B4D80))->mFieldD4);
     }

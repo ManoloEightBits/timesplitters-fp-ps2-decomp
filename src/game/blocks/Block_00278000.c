@@ -45,7 +45,7 @@ void func_0027BF18()
     func_00279F50();
 }
 
-f32 func_00279640(f32, f32, f32);
+f32 func_00279640(f32 fparg0, f32 fparg1, f32 fparg2);
 
 /* Synthesized from m2c (0x00279710) */
 typedef struct UnkObj279710
@@ -176,4 +176,30 @@ void func_0027A048(s32 arg0)
     temp_t3 = *var_s0 + 1;
     *var_s0 = temp_t3;
     *var_s0 = temp_t3 % 24;
+}
+
+/* Synthesized from m2c (0x00279640) */
+f32 func_00279640(f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    if (3.6e+02f < fparg2)
+    {
+        fparg2 -= 3.6e+02f;
+    }
+    if (fparg2 < 0.0f)
+    {
+        fparg2 += 3.6e+02f;
+    }
+    if (fparg2 < 6e+01f)
+    {
+        return fparg0 + (fparg1 - fparg0) * 0.016666666f * fparg2;
+    }
+    if (fparg2 < 1.8e+02f)
+    {
+        return fparg1;
+    }
+    if (fparg2 < 2.4e+02f)
+    {
+        return fparg0 + (fparg1 - fparg0) * 0.016666666f * (2.4e+02f - fparg2);
+    }
+    return fparg0;
 }

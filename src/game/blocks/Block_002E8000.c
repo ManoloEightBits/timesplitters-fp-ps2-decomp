@@ -85,7 +85,7 @@ typedef struct UnkObj2E96A0
 
 s32 func_002E96A0(UnkObj2E96A0 *arg0)
 {
-    return arg0->mField08 < data_00687674;
+    return arg0->mField08 < lvnumplayers;
 }
 
 extern u8 data_00628E9D;
@@ -137,7 +137,7 @@ s32 func_002E9510(UnkObj2E9510 *arg0)
     void *temp_t1;
     void *temp_t2;
 
-    if ((arg0 == ((void *)0)) || (temp_t0 = arg0->mField08, ((temp_t0 < data_00687674) == 0)) || (temp_t1 = &players[temp_t0], (arg0->mField94 != 0)) || ((temp_t2 = ((UnkObj2E9510_temp_t1 *)temp_t1)->mField544, var_v0 = 0, (temp_t2 != ((void *)0))) && (((UnkObj2E9510_temp_t1 *)temp_t1)->mField59C != 0) && (var_v0 = 1, ((((UnkObj2E9510_elem *)(u8 *)(((UnkObj2E9510_temp_t2 *)temp_t2)->mField04))->mField40 & 0x8000) == 0))))
+    if ((arg0 == ((void *)0)) || (temp_t0 = arg0->mField08, ((temp_t0 < lvnumplayers) == 0)) || (temp_t1 = &players[temp_t0], (arg0->mField94 != 0)) || ((temp_t2 = ((UnkObj2E9510_temp_t1 *)temp_t1)->mField544, var_v0 = 0, (temp_t2 != ((void *)0))) && (((UnkObj2E9510_temp_t1 *)temp_t1)->mField59C != 0) && (var_v0 = 1, ((((UnkObj2E9510_elem *)(u8 *)(((UnkObj2E9510_temp_t2 *)temp_t2)->mField04))->mField40 & 0x8000) == 0))))
     {
         var_v0 = 0;
     }
@@ -778,7 +778,7 @@ s32 func_002E8FD0(s32 arg0, s32 arg1)
 extern s32 data_00622048;
 extern s32 data_006875D0;
 extern s32 data_006875D4;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006B4D8C;
 void func_002E5160(s32, s32, void *, void *, s32);
 s32 func_00306130();
@@ -824,7 +824,7 @@ void func_002E8488(void **arg0, UnkObj2E8488_arg1 *arg1, UnkObj2E8488_arg2 *arg2
     temp_s4 = (s32)data_00682F2C + (arg1->mField30 * 0x29C);
     temp_s5 = func_002E50F0(temp_s4, arg2->mField5C);
     temp_s3 = (*(void **)((u8 *)(*arg0) + 0x150));
-    if ((((!(data_006875D0 & (data_006875D4 & func_00306130()) & 0x10) || ((data_00687670 == 0x65) && (data_006B4D8C != 5))) && !(data_00628EA0 & 0x100) && (((((UnkObj2E8488_temp_s3 *)temp_s3)->mField0C & 0x4000) == 0))) || ((func_004F5550() != 0) && ((currentplayer->localnum >= 0)))) && (data_00622048 == 0))
+    if ((((!(data_006875D0 & (data_006875D4 & func_00306130()) & 0x10) || ((lvlevelnum == 0x65) && (data_006B4D8C != 5))) && !(data_00628EA0 & 0x100) && (((((UnkObj2E8488_temp_s3 *)temp_s3)->mField0C & 0x4000) == 0))) || ((func_004F5550() != 0) && ((currentplayer->localnum >= 0)))) && (data_00622048 == 0))
     {
         if (data_00628E9D == 0xA)
         {

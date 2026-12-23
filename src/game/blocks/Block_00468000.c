@@ -174,7 +174,7 @@ void func_00468950(UnkObj468950 *arg0, s32 arg1, s32 arg2)
 }
 
 extern s32 data_006B6808;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern char data_0082E9D0;
 void func_00159008(s32, void *);
 void func_00441A08();
@@ -189,7 +189,7 @@ typedef struct UnkObj46BB50
 
 void func_0046BB50(UnkObj46BB50 *arg0)
 {
-    if (data_00687670 < 0x65)
+    if (lvlevelnum < 0x65)
     {
         func_00469AD0();
         func_00159008(*(s32 *)((arg0->mField38 * 4) + (u8 *)&data_0082E9D0), &data_006B6808);
@@ -278,7 +278,7 @@ void func_00468180(s32);
 /* Synthesized from m2c (0x00468308) */
 void func_00468308(void)
 {
-    if (data_00687670 < 0x65)
+    if (lvlevelnum < 0x65)
     {
         func_00468180(1);
         func_00159008(*(s32 *)((data_00643670 * 4) + (u8 *)&data_0082E9D0), &data_006B6828);
@@ -294,7 +294,7 @@ void func_00468308(void)
 /* Synthesized from m2c (0x004683B0) */
 void func_004683B0(void)
 {
-    if (data_00687670 < 0x65)
+    if (lvlevelnum < 0x65)
     {
         func_00159008(*(s32 *)((data_00643670 * 4) + (u8 *)&data_0082E9D0), &data_006B6828);
         return;
@@ -315,7 +315,7 @@ void func_00468440(void)
 /* Synthesized from m2c (0x00468488) */
 void func_00468488(void)
 {
-    if (data_00687670 < 0x65)
+    if (lvlevelnum < 0x65)
     {
         func_00468440();
         return;
@@ -767,7 +767,7 @@ s32 func_003071D8();
 /* Synthesized from m2c (0x00468A50) */
 s32 func_00468A50(void)
 {
-    if ((data_00687670 < 0x65) && !(func_003071D8() < 2))
+    if ((lvlevelnum < 0x65) && !(func_003071D8() < 2))
     {
         return 1;
     }

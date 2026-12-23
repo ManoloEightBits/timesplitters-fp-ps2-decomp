@@ -6,7 +6,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006A7C28;
 extern s32 data_006A7DD0;
 extern s32 data_006A7DD8;
@@ -19,7 +19,7 @@ void func_00395848(s32 arg0)
 
 s32 func_00396B08()
 {
-    return data_00687670 == 0x18;
+    return lvlevelnum == 0x18;
 }
 
 void func_00397060()
@@ -232,7 +232,7 @@ void func_00395F88(void)
     data_0082AFE0 = 0;
 }
 
-extern s32 data_0064A4D4;
+extern s32 levelprops;
 
 /* Synthesized from m2c (0x003960C0) */
 typedef struct UnkObj3960C0_temp_t2
@@ -260,7 +260,7 @@ void *func_003960C0(s32 arg0)
 
             if (h != 0)
             {
-                UnkObj3960C0_temp_t2 *o = (UnkObj3960C0_temp_t2 *)(data_0064A4D4 + (h >> 0x16) * 0x300);
+                UnkObj3960C0_temp_t2 *o = (UnkObj3960C0_temp_t2 *)(levelprops + (h >> 0x16) * 0x300);
 
                 if (o->mField2C != h)
                 {
@@ -369,7 +369,7 @@ void func_00396910(u32 arg0)
     var_a0 = (void *)0;
     if (arg0)
     {
-        temp_t2 = data_0064A4D4 + ((arg0 >> 0x16) * 0x300);
+        temp_t2 = levelprops + ((arg0 >> 0x16) * 0x300);
         var_a0 = ((((UnkObj396910_temp_t2 *)temp_t2)->mField2C ^ arg0) == 0) ? temp_t2 : ((void *)0);
     }
     if (var_a0 != ((void *)0))

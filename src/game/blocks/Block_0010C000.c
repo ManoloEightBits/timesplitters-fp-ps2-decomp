@@ -16,7 +16,7 @@ extern s32 data_0061768C;
 extern s32 data_00617690;
 extern s32 data_00617694;
 extern s32 data_00628EA0;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_00781E28;
 extern s32 data_00781E30;
 
@@ -61,7 +61,7 @@ void func_0010FA58()
 
 void *func_0010FCB8()
 {
-    func_005D9A18(&data_00781E30, "host0:pad/soundpaddata/level%d.s", data_00687670);
+    func_005D9A18(&data_00781E30, "host0:pad/soundpaddata/level%d.s", lvlevelnum);
     return &data_00781E30;
 }
 
@@ -116,7 +116,7 @@ s32 func_0010F730(void)
     s32 var_v0;
 
     var_v0 = 0;
-    if (!(data_00628EA0 & 0xE0000200) && ((data_00687670 >= 0x65) || (players == ((void *)0)) || (players->movementtype != 0x100)))
+    if (!(data_00628EA0 & 0xE0000200) && ((lvlevelnum >= 0x65) || (players == ((void *)0)) || (players->movementtype != 0x100)))
     {
         var_v0 = 1;
     }

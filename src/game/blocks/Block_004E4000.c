@@ -203,3 +203,21 @@ void func_004E4028(s32 arg0, s32 arg1, s32 arg2, f32 fparg0)
         data_00832BB8 += 1;
     }
 }
+
+/* Synthesized from m2c (0x004E6988) */
+typedef struct UnkObj4E6988_row
+{
+    char pad00[0x3C];
+    s32 mField3C; /* 0x3C */
+    char pad40[0x28];
+} UnkObj4E6988_row;
+
+void func_004E6988(s32 arg0)
+{
+    s32 var_t2;
+
+    for (var_t2 = 0; var_t2 < 4; var_t2++)
+    {
+        ((UnkObj4E6988_row *)&data_006D6D28)[var_t2].mField3C = arg0;
+    }
+}

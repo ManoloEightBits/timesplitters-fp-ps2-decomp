@@ -274,7 +274,7 @@ void func_0037C740(void)
     temp_f20 = data_00669388 * (1.0f / (f32) data_0066EBA8);
     if (((UnkObj37C740_data_0069DDA0 *)data_0069DDA0)->mField00 == 0)
     {
-        var_s3 = data_00687674;
+        var_s3 = lvnumplayers;
         if (var_s3 < data_0066B924)
         {
             var_s2 = (var_s3 * 4) + &data_0066BF80;
@@ -585,7 +585,7 @@ block_4:
     return var_t3;
 }
 
-extern s32 data_00669380;
+extern s32 updateframesi;
 void func_0037F240(void);
 
 /* Synthesized from m2c (0x0037F598) */
@@ -593,7 +593,7 @@ void func_0037F598(void)
 {
     s32 temp_t1;
 
-    temp_t1 = data_008292BC + data_00669380;
+    temp_t1 = data_008292BC + updateframesi;
     data_008292BC = temp_t1;
     if ((data_0066EBA8 * 5) < temp_t1)
     {

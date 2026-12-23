@@ -25,7 +25,7 @@ void func_00329EC0(f32 fparg0)
 }
 
 void *func_003960C0(s32);
-extern s32 data_00669380;
+extern s32 updateframesi;
 extern s32 data_0066EBA8;
 
 /* Synthesized from m2c (0x0032A448) */
@@ -90,7 +90,7 @@ void func_0032A678(UnkObj32A678 *arg0)
     f32 temp_f1;
     f32 temp_f2;
 
-    temp_f2 = (1.0f / (f32) data_0066EBA8) * (f32) data_00669380;
+    temp_f2 = (1.0f / (f32) data_0066EBA8) * (f32) updateframesi;
     temp_f0 = arg0->mFieldD0 + (temp_f2 * 1.5707964f);
     arg0->mFieldD0 = temp_f0;
     if (1.5707964f < temp_f0)
@@ -125,7 +125,7 @@ void func_0032BAA0(UnkObj32BAA0 *arg0)
     f32 temp_f1;
     f32 temp_f2;
 
-    temp_f2 = (1.0f / (f32) data_0066EBA8) * (f32) data_00669380;
+    temp_f2 = (1.0f / (f32) data_0066EBA8) * (f32) updateframesi;
     temp_f0 = arg0->mFieldD0 + (temp_f2 * 1.5707964f);
     arg0->mFieldD0 = temp_f0;
     if (1.5707964f < temp_f0)
@@ -490,7 +490,7 @@ void func_0032A908(UnkObj32A908 *arg0)
         if ((temp_t1 != ((void *)0)) && (((UnkObj32A908_temp_t1 *)temp_t1)->mField20 == 8))
         {
             temp_t3 = ((UnkObj32A908_temp_t1 *)temp_t1)->mField7C;
-            if ((temp_t3 != ((void *)0)) && (((UnkObj32A908_temp_t3 *)temp_t3)->mField08 < data_00687674) && (((UnkObj32A908_elem *)(u8 *)(((UnkObj32A908_temp_v0 *)temp_v0)->mField7C))->mFieldA0 == 0))
+            if ((temp_t3 != ((void *)0)) && (((UnkObj32A908_temp_t3 *)temp_t3)->mField08 < lvnumplayers) && (((UnkObj32A908_elem *)(u8 *)(((UnkObj32A908_temp_v0 *)temp_v0)->mField7C))->mFieldA0 == 0))
             {
                 if (arg0->mField28 != ((void *)0))
                 {

@@ -7,7 +7,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_008275E0;
 extern s32 data_008275E4;
 
@@ -31,7 +31,7 @@ void func_00309A28()
 
 s32 func_00309AC0()
 {
-    return (u32) (data_00687670 - 0x65) < 2U;
+    return (u32) (lvlevelnum - 0x65) < 2U;
 }
 
 void func_00309AF0()
@@ -70,7 +70,7 @@ void func_00328B68();
 /* Synthesized from m2c (0x00309990) */
 void func_00309990(s32 arg0)
 {
-    if ((data_00687670 == 0xB) && (arg0 == 2))
+    if ((lvlevelnum == 0xB) && (arg0 == 2))
     {
         func_00328B68(arg0, 1);
     }
@@ -96,7 +96,7 @@ void func_00309828(s32 arg0)
     void *o;
     u32 id;
 
-    switch (data_00687670)
+    switch (lvlevelnum)
     {
     case 11:
         if (arg0 == 0)
@@ -186,7 +186,7 @@ void func_003080B0(void)
     s32 var_a0;
 
     func_00163378();
-    switch (((UnkObj3080B0_elem *)(u8 *)(&data_00687670))->mField00)
+    switch (((UnkObj3080B0_elem *)(u8 *)(&lvlevelnum))->mField00)
     {
     case 0x65:
         func_001226C0((s32)currentview + 0x224);
@@ -274,7 +274,7 @@ void func_003080B0(void)
         func_00466CC8();
         if (((UnkObj3080B0_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA)
         {
-            if (((UnkObj3080B0_elem *)(u8 *)(&data_00687670))->mField00 == 0x38)
+            if (((UnkObj3080B0_elem *)(u8 *)(&lvlevelnum))->mField00 == 0x38)
             {
                 func_004DBE68();
             }

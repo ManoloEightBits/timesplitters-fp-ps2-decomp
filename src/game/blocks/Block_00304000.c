@@ -560,7 +560,7 @@ void func_00307200(void)
     return;
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void func_00112258();
 void func_00122670();
 void func_00130880(s32);
@@ -632,7 +632,7 @@ void func_00307308(void)
     func_001708F8();
     func_00391D08();
     func_005125F0();
-    if (data_00687670 == 0x64)
+    if (lvlevelnum == 0x64)
     {
         func_0048C7C0();
     }
@@ -820,7 +820,7 @@ void func_004F04B0();
 /* Synthesized from m2c (0x00307BF8) */
 void func_00307BF8(void)
 {
-    switch (data_00687670)
+    switch (lvlevelnum)
     {
     case 0x65:
         func_001128C0();
@@ -1158,12 +1158,12 @@ void func_00307760(void)
     s32 temp_v0;
 
     guiReset();
-    if (data_00687670 == 0x67)
+    if (lvlevelnum == 0x67)
     {
         func_0010A180();
     }
     func_001272C0();
-    switch (data_00687670)
+    switch (lvlevelnum)
     {
     case 0x65:
         func_00141560();

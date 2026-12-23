@@ -7,7 +7,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_0018C3C8();                              // 0x0018C3C8
+s32 func_0018C3C8(s32 arg0);                              // 0x0018C3C8
 void func_0018D880(void);                             // 0x0018D880
 void func_0018E768(s32, s32, s32, s32, s32, s32); // 0x0018E768
 extern s32 data_007DDF08;
@@ -20,7 +20,7 @@ void func_0018D8D0()
 
 void func_0018E8D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
-    func_0018E768(func_0018C3C8(), arg0, arg1, arg2, arg3, arg4);
+    func_0018E768(func_0018C3C8(arg0), arg0, arg1, arg2, arg3, arg4);
 }
 
 /* Synthesized from m2c (0x0018C3A8) */
@@ -120,7 +120,7 @@ void func_0018C228(s32 arg0)
     }
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void func_0018C7D0(void *, s32);
 void func_0018CB70(void *, s32);
 void func_0018D9D0();
@@ -169,7 +169,7 @@ void func_0018E008(UnkObj18E008 *arg0)
     arg0->mField1FC = 0;
     arg0->mField200 = 0;
     func_0018D9D0();
-    if ((arg0->mField20 != 2) || (data_00687670 == 0x64))
+    if ((arg0->mField20 != 2) || (lvlevelnum == 0x64))
     {
         func_0018C7D0(arg0, 0);
         func_0018CB70(arg0, 0);
@@ -343,7 +343,7 @@ void *func_0018E950(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     temp_s1 = data_00685E90 + (*(s16 *)((arg0 * 2) + (u8 *)&data_006A7DE8) * 0x30);
     temp_v0 = func_0018E100(arg0);
     ((UnkObj18E950_temp_v0 *)temp_v0)->mField20 = 0x80;
-    if (data_00687670 != 0x66)
+    if (lvlevelnum != 0x66)
     {
         func_0018B720(temp_v0, 0, arg3);
     }
@@ -499,7 +499,7 @@ s32 propIsOverPortal(UnkObj18C620 *arg0)
     return func_0016C208(arg0->mField34, &sp0) >= 2;
 }
 
-extern s32 data_0064A4D4;
+extern s32 levelprops;
 extern s32 data_0064AEB4;
 s32 hittestLineBox(void *, s32, void *, f32 *);
 
@@ -545,7 +545,7 @@ s32 propGetAimProp(void)
     var_s6 = 0;
     for (var_s1 = 0; var_s1 < data_0064AEB4; var_s1++)
     {
-        temp_t3 = (void *)((var_s1 * 0x300) + data_0064A4D4);
+        temp_t3 = (void *)((var_s1 * 0x300) + levelprops);
         sp0.mField00 = ((UnkObj18C6A0_temp_t3 *)temp_t3)->mField64 - temp_f20;
         sp0.mField04 = ((UnkObj18C6A0_temp_t3 *)temp_t3)->mField68 - temp_f20;
         sp0.mField08 = ((UnkObj18C6A0_temp_t3 *)temp_t3)->mField6C - temp_f20;
@@ -554,7 +554,7 @@ s32 propGetAimProp(void)
         sp10.mField08 = ((UnkObj18C6A0_temp_t3 *)temp_t3)->mField6C + temp_f20;
         if (hittestLineBox((u8 *)currentplayer + 0xB8, ((UnkObj18C6A0_elem *)(u8 *)(currentplayer->prop))->mField7C + 0xB84, &sp0, &sp10) != 0)
         {
-            var_s6 = data_0064A4D4 + (var_s1 * 0x300);
+            var_s6 = levelprops + (var_s1 * 0x300);
         }
     }
     return var_s6;
@@ -646,7 +646,7 @@ void func_0018F3D0(UnkObj18F3D0 *arg0)
     {
         func_0018C060(arg0, var_s0, 0);
     }
-    if (data_00687670 < 0x65)
+    if (lvlevelnum < 0x65)
     {
         if (arg0->mField28 & 0x10000)
         {
@@ -742,4 +742,10 @@ s32 func_0018F2E0(UnkObj18F2E0 *arg0)
         return 0;
     }
     return 1;
+}
+
+/* Synthesized from m2c (0x0018C3C8) */
+s32 func_0018C3C8(s32 arg0)
+{
+    return *(s32 *)((*(s16 *)((arg0 * 2) + &data_006A7DE8) * 0x30) + data_00685E90);
 }

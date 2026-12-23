@@ -99,7 +99,6 @@ s32 func_002F7F88(s32 arg0)
 
 extern s32 data_0066B924;
 extern char data_0066BF80;
-extern s32 data_00687674;
 void func_00423CB8(s32);
 
 /* Synthesized from m2c (0x002F59E8) */
@@ -109,7 +108,7 @@ void func_002F59E8(void)
     s32 temp_a0;
     s32 var_s1;
 
-    var_s1 = data_00687674;
+    var_s1 = lvnumplayers;
     if (var_s1 < data_0066B924)
     {
         var_s0 = (var_s1 * 4) + &data_0066BF80;
@@ -383,7 +382,7 @@ s32 func_002F5F88(void)
     return 1;
 }
 
-extern s32 * data_00671420;
+extern s32 * thistexbuf;
 extern char data_00673748;
 void func_002CD908(s32);
 
@@ -396,7 +395,7 @@ void func_002F7040(void)
     temp_t2 = *(s32 *)((currentplayer->localnum * 4) + &data_00673748);
     if (temp_t2 != -1)
     {
-        temp_t1 = (temp_t2 * 0x68) + *(s32 *)data_00671420;
+        temp_t1 = (temp_t2 * 0x68) + *(s32 *)thistexbuf;
         *temp_t1 &= 0xFFF7FFFF;
         func_002CD908(*(s32 *)((currentplayer->localnum * 4) + &data_00673748));
         *(s32 *)((currentplayer->localnum * 4) + &data_00673748) = -1;

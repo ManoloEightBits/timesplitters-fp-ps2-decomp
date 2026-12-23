@@ -24,7 +24,7 @@ extern s32 data_00628FA4;
 extern s32 data_00628FB8;
 extern s32 data_0063B778;
 extern s32 data_0066937C;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_007BA738;
 extern u8 data_00628E9D;
 
@@ -96,7 +96,7 @@ void func_00141A00()
 {
     s32 temp_v0;
 
-    if ((data_00628E9D == 0xA) && (data_00687670 != 0x64))
+    if ((data_00628E9D == 0xA) && (lvlevelnum != 0x64))
     {
         func_001858C8();
         temp_v0 = func_00134378(0);
@@ -170,7 +170,7 @@ s32 func_00142F68()
 
 s32 func_00143848()
 {
-    return func_001437E0(data_00687670);
+    return func_001437E0(lvlevelnum);
 }
 
 void func_00143878()
@@ -273,7 +273,7 @@ void *func_00143AE8(s32 arg0)
     void *temp_v0;
     void *var_v0;
 
-    temp_v0 = func_001441D8(data_00687670);
+    temp_v0 = func_001441D8(lvlevelnum);
     temp_a0 = temp_v0;
     if (arg0 == 0x64)
     {
@@ -313,7 +313,7 @@ void func_00142E78(s32 arg0)
     }
 }
 
-extern char data_006A2EC0;
+extern char skies;
 
 /* Synthesized from m2c (0x001439A0) */
 typedef struct UnkObj1439A0_elem
@@ -324,7 +324,7 @@ typedef struct UnkObj1439A0_elem
 
 s32 func_001439A0(s32 arg0)
 {
-    return ((UnkObj1439A0_elem *)(u8 *)(((arg0 * 0x34) + &data_006A2EC0)))->mField04;
+    return ((UnkObj1439A0_elem *)(u8 *)(((arg0 * 0x34) + &skies)))->mField04;
 }
 
 extern s32 data_00628E50;
@@ -666,7 +666,7 @@ void *lvGetSkySetting(void)
     temp_v0 = func_00143848();
     if (temp_v0 != ((void *)0))
     {
-        var_v0 = (((UnkObj143A48_temp_v0 *)temp_v0)->mField10 * 0x34) + &data_006A2EC0;
+        var_v0 = (((UnkObj143A48_temp_v0 *)temp_v0)->mField10 * 0x34) + &skies;
     }
     else
     {
@@ -721,7 +721,7 @@ s32 func_00143948(void)
     temp_v0 = func_00143848();
     if (temp_v0 != ((void *)0))
     {
-        var_v0 = ((UnkObj143948_elem *)(u8 *)(((((UnkObj143948_temp_v0 *)temp_v0)->mField10 * 0x34) + &data_006A2EC0)))->mField04;
+        var_v0 = ((UnkObj143948_elem *)(u8 *)(((((UnkObj143948_temp_v0 *)temp_v0)->mField10 * 0x34) + &skies)))->mField04;
     }
     else
     {
@@ -802,11 +802,11 @@ s32 lvGetBgCol(void)
     temp_v0 = func_00143848();
     if (temp_v0 != ((void *)0))
     {
-        var_v0 = ((UnkObj1439D8_elem *)(u8 *)(((((UnkObj1439D8_temp_v0 *)temp_v0)->mField10 * 0x34) + &data_006A2EC0)))->mField0C;
+        var_v0 = ((UnkObj1439D8_elem *)(u8 *)(((((UnkObj1439D8_temp_v0 *)temp_v0)->mField10 * 0x34) + &skies)))->mField0C;
     }
     else
     {
-        if (data_00687670 == 0x65)
+        if (lvlevelnum == 0x65)
         {
             var_v0 = 0;
         }
@@ -953,7 +953,7 @@ s32 func_00143B58(void)
     s32 var_v0;
     void *temp_v0;
 
-    temp_v0 = func_001441D8(data_00687670);
+    temp_v0 = func_001441D8(lvlevelnum);
     temp_t1 = ((UnkObj143B58_temp_v0 *)temp_v0)->mField08;
     var_v0 = 0;
     if (temp_t1 != -1)
@@ -962,7 +962,7 @@ s32 func_00143B58(void)
         {
             return func_00381880();
         }
-        if (data_00687670 == 0x64)
+        if (lvlevelnum == 0x64)
         {
             var_v0 = *(s32 *)func_004DBA78(temp_v0);
         }

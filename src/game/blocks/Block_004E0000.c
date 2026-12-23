@@ -191,7 +191,6 @@ void func_004E1E20(s32 arg0, s32 arg1, s32 arg2)
     }
 }
 
-extern s32 data_0064A4D4;
 struct UnkObj4E2D30;
 void func_004E2D30(struct UnkObj4E2D30 *arg0, s32 arg1);
 void func_00183D10(s32, s32);
@@ -273,7 +272,7 @@ void func_004E2E00(UnkObj4E2E00 *arg0, s32 arg1)
     var_t3 = ((void *)0);
     if (temp_t0 != 0)
     {
-        var_t3 = data_0064A4D4 + ((temp_t0 >> 0x16) * 0x300);
+        var_t3 = levelprops + ((temp_t0 >> 0x16) * 0x300);
         if (((UnkObj4E2E00_var_t3 *)var_t3)->mField2C != temp_t0)
         {
             arg0->mField00 = 0U;
@@ -286,7 +285,7 @@ void func_004E2E00(UnkObj4E2E00 *arg0, s32 arg1)
         var_a0 = ((void *)0);
         if (temp_t0_2 != 0)
         {
-            var_a0 = data_0064A4D4 + ((temp_t0_2 >> 0x16) * 0x300);
+            var_a0 = levelprops + ((temp_t0_2 >> 0x16) * 0x300);
             if (((UnkObj4E2E00_var_a0 *)var_a0)->mField2C != temp_t0_2)
             {
                 arg0->mField00 = 0U;
@@ -298,7 +297,7 @@ void func_004E2E00(UnkObj4E2E00 *arg0, s32 arg1)
         var_t3_2 = ((void *)0);
         if (temp_t0_3 != 0)
         {
-            var_t3_2 = data_0064A4D4 + ((temp_t0_3 >> 0x16) * 0x300);
+            var_t3_2 = levelprops + ((temp_t0_3 >> 0x16) * 0x300);
             if (((UnkObj4E2E00_var_t3_2 *)var_t3_2)->mField2C != temp_t0_3)
             {
                 arg0->mField04 = 0U;
@@ -311,7 +310,7 @@ void func_004E2E00(UnkObj4E2E00 *arg0, s32 arg1)
             var_a0_2 = ((void *)0);
             if (temp_t0_4 != 0)
             {
-                var_a0_2 = data_0064A4D4 + ((temp_t0_4 >> 0x16) * 0x300);
+                var_a0_2 = levelprops + ((temp_t0_4 >> 0x16) * 0x300);
                 if (((UnkObj4E2E00_var_a0_2 *)var_a0_2)->mField2C != temp_t0_4)
                 {
                     arg0->mField04 = 0U;
@@ -323,7 +322,6 @@ void func_004E2E00(UnkObj4E2E00 *arg0, s32 arg1)
     }
 }
 
-extern s32 data_00687674;
 s32 func_001D07E8(s32);
 void func_0021DAA0(s32);
 
@@ -355,7 +353,7 @@ void func_004E0FA0(UnkObj4E0FA0 *arg0)
     if ((arg0 != ((void *)0)) && (arg0->mField20 == 8))
     {
         temp_a0 = arg0->mField7C;
-        if ((temp_a0 != ((void *)0)) && (((UnkObj4E0FA0_temp_a0 *)temp_a0)->mField08 < data_00687674))
+        if ((temp_a0 != ((void *)0)) && (((UnkObj4E0FA0_temp_a0 *)temp_a0)->mField08 < lvnumplayers))
         {
             temp_v0 = func_001D07E8(((UnkObj4E0FA0_elem *)(u8 *)(((UnkObj4E0FA0_temp_a0 *)temp_a0)->mField00))->mField150);
             if (temp_v0 >= 0)
@@ -394,7 +392,7 @@ s32 func_004E0A68(UnkObj4E0A68 *arg0)
     s32 var_s1;
 
     var_s1 = 0;
-    if ((arg0 == ((void *)0)) || (arg0->mField08 >= data_00687674) || (((data_00687674 < 2) == 0)))
+    if ((arg0 == ((void *)0)) || (arg0->mField08 >= lvnumplayers) || (((lvnumplayers < 2) == 0)))
     {
         if ((func_001D29A0(arg0->mField4A) != 0) && !(arg0->mFieldC78 & 0x40000) && (temp_t2 = arg0->mField48, (temp_t2 != 0x1C)))
         {

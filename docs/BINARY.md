@@ -216,6 +216,15 @@ same functions in the same places), the constants or a reading of both side by s
 | `util/trig.c` | `trigMake` (`0x00277FC8`) |
 | `window/window.c` | `windowRestart` (`0x00122558`) |
 
+**Variables and structs (2026-12-23)**, with `ts2_calls.py globals` and `fields`: 58 variables that functions of both games use at the
+same point. Several functions agree, or the neighbours in memory are the same ones in the same order, or the content of the table is
+identical (those of `inflate`). They are in `config/symbols.txt` under their TS2 name: `checkcards_free`, `checkcards_format`, `mkdir_overwriteok`, `mkdir_copyprotect`, `read_buffer`, `read_fd`, `write_buffer`, `write_len`, `write_overwriteok`, `write_fd`, `border`, `cplens`, `cplext`, `cpdist`, `cpdext`, `mask_bits`, `numpreload`, `flashalpha`, `bgNumRooms`, `levelpads`, `levellinks`, `levelplacementpads`, `leveldynaplacepads`, `lasthallroutecost`, `numpads`, `numlinks`, `numplacementpads`, `numLinksDisabled`, `linksDisabled`, `levelprops`, `particleTypeInfos`, `freeParticleGroups`, `s_Decals`, `s_MaxNumDecals`, `s_FootDecals`, `cloudSpeedU`, `cloudSpeedV`, `cloudScrollU`, `cloudScrollV`, `cloudsRot`, `updateframesi`, `newrndseedval`, `thistexbuf`, `s_CurrentDecodeMovie`, `TotalTextureMem`, `zbmode`, `dlBlendMode`, `dlFixedRGBA`, `bigbuffer`, `downloadbuffer`, `lvlevelnum`, `lvnumplayers`, `skies`, `mapdir1`, `ucodevtxs`, `ucodetris`, `fxtris`, `gfxtag`.
+
+Structs whose offsets have not moved: `particlegroup_s` (`include/game/particle.h`), `pad_s` and `link_s` (`include/game/pad.h`), and
+probably `inventory_s` (`0x23C` bytes). Those of `prop_s`, `emTexture_s`, `skymesh_s` and `chrdata_s` have: take no offset from TS2.
+Not named, because the votes disagree: `mcardstate`/`mcardresult` (`0x0061E614`), `weather`/`defaultweather` (`0x00660F38`), `num_props`
+(`0x0064AEB4`), `updateframesf`/`particleNumScale` (`0x0066EBA8`), and the `screen_*` of `window.c`, seen in one function.
+
 Likely but not named, for want of a second proof: `bgLineTest` (`0x0016F018`), `camFlyIntroUpdate` (`0x001C4458`), `hittestMoveCircleToPoint`
 (`0x00116688`), `DistFromWallSq` (`0x001BCBA0`), `moveTestDoSlide` (`0x001BE3F0`), `weatherPreload` (`0x0022E8C8`), `weatherCalcWindAtTime`
 (`0x00228088`), `padCreateDynaPlacePad` (`0x00189150`), `ricochetsfx` (`0x001D84C8`), `fileLoadCD` (`0x002C7368`), `creditsTextTick`

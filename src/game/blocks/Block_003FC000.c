@@ -149,7 +149,7 @@ void func_003FEF60(void)
 }
 
 extern u8 data_00628E9D;
-extern s32 data_00687674;
+extern s32 lvnumplayers;
 s32 memAlloc(s32, s32);
 void func_0040CBD8();
 void func_0040EB00(s32);
@@ -161,7 +161,7 @@ void func_003FEFE0(void)
     s32 var_a0;
     s32 temp_v0;
 
-    if ((data_00628E9D == 0xA) && data_00687674 >= 2)
+    if ((data_00628E9D == 0xA) && lvnumplayers >= 2)
     {
         var_a0 = 1;
     }

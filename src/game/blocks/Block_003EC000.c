@@ -18,7 +18,7 @@ void func_003EC010()
     func_003EBE18();
 }
 
-extern s32 data_0064A188;
+extern s32 levelpads;
 
 /* Synthesized from m2c (0x003EC4A0) */
 typedef struct UnkObj3EC4A0
@@ -53,7 +53,7 @@ s32 func_003EC4A0(UnkObj3EC4A0 *arg0)
     var_t2 = 0;
     do
     {
-        temp_t3 = (*var_t1 << 5) + data_0064A188;
+        temp_t3 = (*var_t1 << 5) + levelpads;
         temp_f1 = ((UnkObj3EC4A0_temp_t3 *)temp_t3)->mField0C - arg0->mField00;
         temp_f2 = ((UnkObj3EC4A0_temp_t3 *)temp_t3)->mField10 - arg0->mField04;
         temp_f0 = ((UnkObj3EC4A0_temp_t3 *)temp_t3)->mField14 - arg0->mField08;

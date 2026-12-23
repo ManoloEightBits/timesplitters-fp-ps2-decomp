@@ -1,6 +1,6 @@
 #include "common/types.h"
 
-extern s32 data_00669380;
+extern s32 updateframesi;
 extern s32 data_0066EBA8;
 void func_00180278(s32, s32, s32, s32, s32);
 void func_0018F328(void *);
@@ -32,7 +32,7 @@ s32 func_001EA4A0(UnkObj1EA4A0 *arg0, UnkObj1EA4A0_arg1 *arg1)
     if (((u32) (arg0->mField00 - 0x20) < 2U) && (arg1->mField1A0 != 0))
     {
         temp_f1 = (f32) data_0066EBA8 * 1.5f;
-        temp_t3 = arg1->mField1A4 - data_00669380;
+        temp_t3 = arg1->mField1A4 - updateframesi;
         temp_f2 = (f32) temp_t3;
         arg1->mField1A4 = temp_t3;
         if (temp_f2 <= temp_f1)

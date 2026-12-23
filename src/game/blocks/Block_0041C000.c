@@ -95,7 +95,7 @@ block_6:
 }
 
 extern void * data_00653B00;
-extern s32 data_00687674;
+extern s32 lvnumplayers;
 
 /* Synthesized from m2c (0x0041E4C0) */
 typedef struct UnkObj41E4C0
@@ -134,7 +134,7 @@ void *func_0041E4C0(UnkObj41E4C0 *arg0)
     void *var_v0;
 
     var_f7 = 3.4028235e+38f;
-    var_t1 = data_00687674;
+    var_t1 = lvnumplayers;
     var_v0 = ((void *)0);
     if (var_t1 > 0)
     {

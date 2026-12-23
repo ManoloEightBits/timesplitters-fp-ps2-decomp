@@ -202,12 +202,12 @@ void func_002C4420(s32, s32);
 void func_002C4510(s32);
 void func_002C4F78(s32);
 void func_005758E8(s32);
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void func_002C28C0()
 {
     s32 var_s0;
 
-    if (data_00687670 != 0x67)
+    if (lvlevelnum != 0x67)
     {
         var_s0 = 0;
         func_005758E8(0);

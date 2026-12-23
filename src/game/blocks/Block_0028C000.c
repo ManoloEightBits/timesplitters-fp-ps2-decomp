@@ -291,7 +291,6 @@ s32 func_0028EDC8(s32 arg0)
 
 extern s32 data_0066B924;
 extern void * data_0066BF80;
-extern s32 data_00687674;
 s8 *func_00286A38(s32, s32);
 
 /* Synthesized from m2c (0x0028C4C0) */
@@ -374,7 +373,7 @@ void *func_0028C4C0(UnkObj28C4C0 *arg0)
                     {
                         if (temp_s0 != ((void *)0))
                         {
-                            if (((UnkObj28C4C0_temp_s0 *)temp_s0)->mField08 < data_00687674)
+                            if (((UnkObj28C4C0_temp_s0 *)temp_s0)->mField08 < lvnumplayers)
                             {
                                 goto block_11;
                             }
@@ -404,12 +403,12 @@ block_11:
     return var_v0;
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 
 /* Synthesized from m2c (0x0028C7E0) */
 s32 func_0028C7E0(void)
 {
-    return (!(data_00687670 != 4)) ? 7 : 8;
+    return (!(lvlevelnum != 4)) ? 7 : 8;
 }
 
 /* Synthesized from m2c (0x0028E9F0) */
@@ -493,7 +492,7 @@ s32 func_0028DAE8(void)
     s32 var_v0;
 
     var_v0 = 0x1AC5;
-    switch (data_00687670)
+    switch (lvlevelnum)
     {
     case 4:
         return var_v0;

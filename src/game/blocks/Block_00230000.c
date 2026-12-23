@@ -89,7 +89,7 @@ void func_002333C0(UnkObj2333C0 *arg0)
     }
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void *lvGetSkySetting();
 void func_00374948();
 
@@ -148,7 +148,7 @@ void func_00231538(UnkObj231538 *arg0)
             {
                 ((UnkObj231538_temp_t0 *)temp_t0)->mField68 = (f32) (arg0->mField280 + ((UnkObj231538_temp_v0 *)temp_v0)->mField28);
             }
-            else if (data_00687670 == 0x34)
+            else if (lvlevelnum == 0x34)
             {
                 func_00374948();
             }

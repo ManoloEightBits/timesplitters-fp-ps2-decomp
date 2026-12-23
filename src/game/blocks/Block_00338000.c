@@ -575,7 +575,7 @@ block_29:
     }
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void func_00329810();
 void *func_00183250();
 void func_00329EC0(f32);
@@ -591,7 +591,7 @@ void func_00338518(void)
 {
     void *temp_v0;
 
-    if (data_00687670 == 0x22)
+    if (lvlevelnum == 0x22)
     {
         temp_v0 = func_00183250();
         if (temp_v0 != ((void *)0))

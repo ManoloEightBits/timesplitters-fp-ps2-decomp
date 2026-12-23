@@ -343,7 +343,7 @@ extern s32 data_00814C00;
 extern char data_00814CD0;
 extern s32 data_00814DD8;
 extern s32 data_00814E60;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void func_002219C0(f32, f32);
 s32 func_0016CC48(s32);
 void func_002217F0(void *, void *, s32, s32, f32, f32, f32);
@@ -362,7 +362,7 @@ void func_002B4CF8(void)
 {
     s32 temp_v0;
 
-    if (data_00687670 == 9)
+    if (lvlevelnum == 9)
     {
         temp_v0 = func_0016CC48(3);
         func_002B4B90(temp_v0, 6, &data_00814CD0, &data_00814998);

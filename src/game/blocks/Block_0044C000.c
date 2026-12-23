@@ -96,7 +96,7 @@ void func_0044DBB8(void)
 extern f32 data_0061ECD8;
 extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006B59F0;
 void func_001226C0(void *);
 void func_001226E8(s32, s32, s32, s32);
@@ -121,7 +121,7 @@ void func_0044C7C0(void)
     func_00122868(temp_f12, -temp_f12, 256.0f);
     func_001229F0();
     func_002D0BF8(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
-    if ((data_00687670 == 0x65) || (data_00687670 == 0x6A) || (data_00687670 == 0x6B))
+    if ((lvlevelnum == 0x65) || (lvlevelnum == 0x6A) || (lvlevelnum == 0x6B))
     {
         func_00453A80();
     }
@@ -161,5 +161,22 @@ void func_0044DC80(void)
     *(f32 *)&tmp2->mFieldD8 = 0.0f;
     *(f32 *)&tmp2->mFieldD4 = 0.0f;
     func_00429FC8(data_006B622C + 0x654);
+    return;
+}
+
+extern f32 data_006B6210;
+extern f32 data_00669384;
+extern s32 data_0066EBA8;
+s32 func_00151C38();
+void func_0042BE68();
+
+/* Synthesized from m2c (0x0044DCC8) */
+void func_0044DCC8(void)
+{
+    data_006B6210 += data_00669384 * (1.0f / (f32) data_0066EBA8);
+    if ((func_00151C38() == 0) && (0.25f < data_006B6210))
+    {
+        func_0042BE68();
+    }
     return;
 }

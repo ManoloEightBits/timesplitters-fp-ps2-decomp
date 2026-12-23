@@ -262,3 +262,22 @@ void func_0035ED08(void)
         var_s0 = (f32 *)((u8 *)var_s0 + 0x1C);
     } while ((s32) var_s0 < (s32) ((u8 *)&data_00696610 + 0x54));
 }
+
+extern char data_00694458;
+
+/* Synthesized from m2c (0x0035E020) */
+typedef struct UnkObj35E020_row
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj35E020_row;
+
+void func_0035E020(void)
+{
+    s32 var_t2;
+
+    for (var_t2 = 0; var_t2 < 10; var_t2++)
+    {
+        ((UnkObj35E020_row *)&data_00694458)[var_t2].mField08 = 0;
+    }
+}

@@ -289,7 +289,7 @@ void func_003AB8C8(UnkObj3AB8C8 *arg0)
     if (data_006AB830 != ((void *)0))
     {
         temp_t1 = ((UnkObj3AB8C8_data_006AB830 *)data_006AB830)->mField7C;
-        if ((temp_t1 != ((void *)0)) && (temp_t0 = ((UnkObj3AB8C8_temp_t1 *)temp_t1)->mField08, ((temp_t0 < data_00687674) != 0)))
+        if ((temp_t1 != ((void *)0)) && (temp_t0 = ((UnkObj3AB8C8_temp_t1 *)temp_t1)->mField08, ((temp_t0 < lvnumplayers) != 0)))
         {
             temp_t3 = (temp_t0 * 0x1430) + (s32)players;
             arg0->mField10 = (f32) ((UnkObj3AB8C8_temp_t3 *)temp_t3)->mFieldB8;
@@ -440,7 +440,7 @@ block_5:
 }
 
 extern s32 data_006AB820;
-extern s32 data_00669380;
+extern s32 updateframesi;
 void func_003ABD90(s32, s32);
 void func_003AC378(s32, s32);
 
@@ -470,7 +470,7 @@ void func_003A9CD0(s32 arg0)
             var_s0 += 1;
             var_a1 = var_s0;
         } while (var_s0 < 4);
-        temp_t3 = ((UnkObj3A9CD0_elem *)(u8 *)(&data_006AB7E0))->mField60 + data_00669380;
+        temp_t3 = ((UnkObj3A9CD0_elem *)(u8 *)(&data_006AB7E0))->mField60 + updateframesi;
         ((UnkObj3A9CD0_elem *)(u8 *)(&data_006AB7E0))->mField60 = temp_t3;
         if (temp_t3 > 0)
         {

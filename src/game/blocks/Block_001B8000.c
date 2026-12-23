@@ -305,14 +305,14 @@ void func_001B9440(UnkObj1B9440 *arg0)
 
     var_s1 = 0;
     func_00391150(0x27, arg0->mField08, 1.0f);
-    for (var_s1 = 0; var_s1 < data_00687674; var_s1++)
+    for (var_s1 = 0; var_s1 < lvnumplayers; var_s1++)
     {
         if ((((UnkObj1B9440_elem *)(u8 *)((*(void **)((u8 *)((*(void **)((u8 *)((((var_s1 * 0x1430)) + (s32)players)) + 0x14))) + 0x7C))))->mField84 == arg0->mField84) && (var_s1 != arg0->mField08))
         {
             func_001CA380((s32)players + ((var_s1 * 0x1430)), func_00104B28(0x18A9));
         }
     }
-    if (arg0->mField08 < data_00687674)
+    if (arg0->mField08 < lvnumplayers)
     {
         func_001CA380((s32)players + (arg0->mField08 * 0x1430), func_00104B28(0x18AA));
     }

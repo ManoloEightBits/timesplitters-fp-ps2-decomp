@@ -38,7 +38,7 @@ void func_005D9A18(void *, const char *, ...);   // 0x005D9A18
 s32 func_005DA340(s32);             // 0x005DA340
 void func_005DA918(s32, s32, s32);   // 0x005DA918
 extern char data_006D16B8;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006B4D74;
 extern s32 data_006C3E58;
 extern s32 data_006D1780;
@@ -243,7 +243,7 @@ void func_004CE2D0()
     s32 temp_a0;
     s32 temp_v0;
 
-    temp_v0 = func_001441D8(data_00687670);
+    temp_v0 = func_001441D8(lvlevelnum);
     temp_a0 = temp_v0;
     if (data_006B4D74 == 0)
     {
@@ -525,7 +525,6 @@ void func_004CD1A0(s32 arg0, s32 arg1)
     func_004CD178(temp_v0 + 0x162, arg0, arg1);
 }
 
-extern s32 data_00687674;
 void func_001D7000(void *, s32, s32);
 s32 func_004D6170(void *);
 
@@ -574,7 +573,7 @@ void func_004CEC08(UnkObj4CEC08 *arg0, UnkObj4CEC08_arg1 *arg1, UnkObj4CEC08_arg
         if (data_00628E9D == 3)
         {
             arg1->mField20 = 1;
-            if ((temp_s2 == ((void *)0)) || (((UnkObj4CEC08_temp_s2 *)temp_s2)->mField08 >= data_00687674))
+            if ((temp_s2 == ((void *)0)) || (((UnkObj4CEC08_temp_s2 *)temp_s2)->mField08 >= lvnumplayers))
             {
                 arg0->mField28 = (s32) (arg0->mField28 & ~3);
             }

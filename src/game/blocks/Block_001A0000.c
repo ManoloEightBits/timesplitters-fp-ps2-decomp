@@ -145,7 +145,7 @@ s32 func_001A2A98(UnkObj1A2A98 *arg0)
     return ((UnkObj1A2A98_elem *)(u8 *)(arg0->mField7C))->mField74;
 }
 
-extern s32 data_00669380;
+extern s32 updateframesi;
 void func_0018F328(void *);
 void func_00180278(s32, s32, s32, s32, u8);
 void func_00224E10(void *);
@@ -221,7 +221,7 @@ block_8:
         temp_t0 = arg0->mField1A4;
         if (temp_t0 > 0)
         {
-            temp_t2_2 = temp_t0 - ((data_00669380 >= temp_t0) ? temp_t0 : data_00669380);
+            temp_t2_2 = temp_t0 - ((updateframesi >= temp_t0) ? temp_t0 : updateframesi);
             arg0->mField1A4 = temp_t2_2;
             if (temp_t2_2 < 0x7F)
             {
@@ -846,7 +846,7 @@ void func_001A17B8(UnkObj1A17B8 *arg0)
     }
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 s32 func_00111A00(void *);
 void func_00111B00(void *);
 void *func_00199580();
@@ -904,7 +904,7 @@ void func_001A2AC0(UnkObj1A2AC0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
         ((UnkObj1A2AC0_temp_a7 *)temp_a7)->mField74 = 1;
         arg0->mField28 = (s32) (arg0->mField28 | 0x04000000);
         ((UnkObj1A2AC0_elem *)(u8 *)(arg0->mField04))->mField40 = (s32) ((UnkObj1A2AC0_temp_a7 *)temp_a7)->mField48;
-        if (data_00687670 == 6)
+        if (lvlevelnum == 6)
         {
             temp_s0 = func_00199580(arg0, arg1, arg2, arg3, arg4, arg5, arg6, temp_a7);
             func_00111B00(&sp0);

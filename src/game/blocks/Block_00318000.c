@@ -68,7 +68,7 @@ void func_00318A10(UnkObj318A10 *arg0)
     }
 }
 
-extern s32 data_00669380;
+extern s32 updateframesi;
 void func_0019CCB0(void *);
 void func_00276BC8(s32, s32, f32);
 
@@ -110,13 +110,13 @@ void func_003191F0(UnkObj3191F0 *arg0)
 
     var_s0 = 0;
     temp_s2 = arg0->mField7C;
-    if (data_00669380 > 0)
+    if (updateframesi > 0)
     {
         do
         {
             var_s0 += 1;
             func_0019CCB0(arg0);
-        } while (var_s0 < data_00669380);
+        } while (var_s0 < updateframesi);
     }
     var_t1 = arg0->mField04;
     var_s0_2 = 0;
@@ -585,9 +585,9 @@ void func_0031B8D0(UnkObj31B8D0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
     var_a7 = arg7;
     var_a6 = 0;
     temp_s2 = arg0->mField44;
-    if (data_00687674 > 0)
+    if (lvnumplayers > 0)
     {
-        var_t1 = data_00687674;
+        var_t1 = lvnumplayers;
         var_a7 = 0x100;
         var_t2 = (s32)players + 0x118;
         do

@@ -176,7 +176,7 @@ void func_002A8420(UnkObj2A8420 *arg0, s32 arg1, s32 arg2, s32 arg3)
     ((UnkObj2A8420_temp_t3 *)temp_t3)->mField590 = -1;
 }
 
-extern s32 data_0064A188;
+extern s32 levelpads;
 s32 func_00188C10(void *, f32);
 void *func_002A74D8();
 
@@ -227,10 +227,10 @@ void func_002A8470(UnkObj2A8470 *arg0)
     sp0.mField00 = arg0->mField64 + arg0->mField1A8;
     sp0.mField04 = arg0->mField68 + arg0->mField1AC;
     sp0.mField08 = arg0->mField6C + arg0->mField1B0;
-    temp_t2 = *(s32 *)((func_00188C10(&sp0, 0.0f) << 5) + data_0064A188);
+    temp_t2 = *(s32 *)((func_00188C10(&sp0, 0.0f) << 5) + levelpads);
     ((UnkObj2A8470_temp_s1 *)temp_s1)->mField598 = temp_t2;
     ((UnkObj2A8470_temp_s1 *)temp_s1)->mField5A4 = temp_t2;
-    ((UnkObj2A8470_temp_s1 *)temp_s1)->mField5A8 = (s32) *(s32 *)((((UnkObj2A8470_temp_s2 *)temp_s2)->mField08 << 5) + data_0064A188);
+    ((UnkObj2A8470_temp_s1 *)temp_s1)->mField5A8 = (s32) *(s32 *)((((UnkObj2A8470_temp_s2 *)temp_s2)->mField08 << 5) + levelpads);
 }
 
 /* Synthesized from m2c (0x002A83D8) */

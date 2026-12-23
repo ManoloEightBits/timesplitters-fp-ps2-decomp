@@ -37,7 +37,7 @@ extern s32 data_00615C88;
 extern s32 data_00615DE0;
 extern s32 data_00615DE4;
 extern s32 data_00615DE8;
-extern s32 data_00687674;
+extern s32 lvnumplayers;
 extern s32 data_0076E880;
 extern s32 data_00780098;
 extern s32 data_007800E8;
@@ -89,7 +89,7 @@ void func_00108780()
 
 void func_00108848()
 {
-    if (data_00687674 >= 0xB)
+    if (lvnumplayers >= 0xB)
     {
         data_00614DF8 = 0x5A800;
     }
@@ -513,7 +513,7 @@ s32 func_001086F0(s32 arg0)
 }
 
 extern s32 data_00614E18;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 
 /* Synthesized from m2c (0x001090A8) */
 typedef struct UnkObj1090A8_var_t2
@@ -530,7 +530,7 @@ s32 func_001090A8(void)
     var_t1 = 0;
     while (1)
     {
-        if (((UnkObj1090A8_var_t2 *)((s32 *)((u8 *)(&data_00614E18) + var_t1 * 8)))->mField00 == data_00687670)
+        if (((UnkObj1090A8_var_t2 *)((s32 *)((u8 *)(&data_00614E18) + var_t1 * 8)))->mField00 == lvlevelnum)
         {
             var_v0 = (((UnkObj1090A8_var_t2 *)((s32 *)((u8 *)(&data_00614E18) + var_t1 * 8)))->mField04 + 0x7FF) & ~0x7FF;
             break;

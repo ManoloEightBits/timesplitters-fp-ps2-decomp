@@ -577,7 +577,7 @@ void *func_00501DB0(s32 arg0)
 }
 
 extern s32 data_00628E50;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern char data_006E41B0;
 extern s32 data_006E64A4;
 void func_004FFF30(void *);
@@ -643,7 +643,7 @@ void func_005001F0(UnkObj5001F0 *arg0)
                 }
             }
         }
-        if (data_00687670 == 0x64)
+        if (lvlevelnum == 0x64)
         {
             func_004FFF30(arg0);
         }

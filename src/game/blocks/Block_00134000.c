@@ -231,7 +231,7 @@ void func_00136398(void)
     data_00627C14 = -1;
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 s32 func_003071D8();
 
 /* Synthesized from m2c (0x00135E50) */
@@ -240,7 +240,7 @@ s32 func_00135E50(void)
     s32 var_v0;
 
     var_v0 = 0;
-    if (data_00687670 < 0x53)
+    if (lvlevelnum < 0x53)
     {
         {
             s32 value = (func_003071D8() < 2);
@@ -502,7 +502,7 @@ s32 func_00134A78(s32 arg0)
 }
 
 extern s32 data_00628E50;
-extern s32 data_00687674;
+extern s32 lvnumplayers;
 s32 func_00134378(s32);
 s32 func_00134E18(s32, s32);
 void func_003B83B8();
@@ -533,7 +533,7 @@ void func_001344A0(void)
             if (((UnkObj1344A0_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA)
             {
                 var_t3 = &data_00628E50;
-                if (data_00687674 >= 2)
+                if (lvnumplayers >= 2)
                 {
                     func_003B83B8();
                     goto block_5;
@@ -551,7 +551,7 @@ void func_001344A0(void)
 block_5:
         var_t3 = &data_00628E50;
 block_6:
-        if ((((UnkObj1344A0_var_t3 *)(&data_00628E50))->mField4D == 0xA) && (data_00687674 > 1))
+        if ((((UnkObj1344A0_var_t3 *)(&data_00628E50))->mField4D == 0xA) && (lvnumplayers > 1))
         {
             temp_v0_2 = func_00134378(1);
             if ((temp_v0_2 != -1) && (func_00134E18(temp_v0_2, 0) == 1))
@@ -580,7 +580,7 @@ s32 *func_00135E98(s32 arg0)
     }
     else if (data_00628EA0 & 0x40)
     {
-        if (data_00687670 < 0x46)
+        if (lvlevelnum < 0x46)
         {
             var_v0 = "chal1";
         }
@@ -593,7 +593,7 @@ s32 *func_00135E98(s32 arg0)
     {
         var_v0 = "story";
     }
-    else if (data_00687670 < 0x28)
+    else if (lvlevelnum < 0x28)
     {
         var_v0 = "arc1";
     }
@@ -874,7 +874,7 @@ s32 func_00135DA0(void)
 {
     s32 var_v0;
 
-    if ((data_00628E9D == 0xA) && !(data_00687670 == 0x64))
+    if ((data_00628E9D == 0xA) && !(lvlevelnum == 0x64))
     {
         var_v0 = 1;
     }
@@ -898,7 +898,7 @@ s32 func_00135DE8(void)
 {
     s32 var_v0;
 
-    if (((((UnkObj135DE8_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA) && (data_00687670 != 0x64) && !(((UnkObj135DE8_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40)) && !(data_00687670 == 0x38))
+    if (((((UnkObj135DE8_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA) && (lvlevelnum != 0x64) && !(((UnkObj135DE8_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40)) && !(lvlevelnum == 0x38))
     {
         var_v0 = 0;
     }

@@ -179,23 +179,23 @@ void func_004BCD78(s32 arg0)
     MM_FileGetChunk(arg0, 0xC7766A);
 }
 
-extern void * data_006D1288;
+extern void * mapdir1;
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x004BD0F0) */
-typedef struct UnkObj4BD0F0_data_006D1288
+typedef struct UnkObj4BD0F0_mapdir1
 {
     char pad00[0x4];
     s32 mField04; /* 0x04 */
     s32 mField08; /* 0x08 */
-} UnkObj4BD0F0_data_006D1288;
+} UnkObj4BD0F0_mapdir1;
 
 // name: TS2 OPM53 SCUS-97176 symtab MM_FileDirReset (mapmaker/mmfile.c)
 void MM_FileDirReset(void)
 {
-    func_005D7F08(data_006D1288, 0, func_004BD098());
-    ((UnkObj4BD0F0_data_006D1288 *)data_006D1288)->mField04 = 0;
-    ((UnkObj4BD0F0_data_006D1288 *)data_006D1288)->mField08 = 0;
+    func_005D7F08(mapdir1, 0, func_004BD098());
+    ((UnkObj4BD0F0_mapdir1 *)mapdir1)->mField04 = 0;
+    ((UnkObj4BD0F0_mapdir1 *)mapdir1)->mField08 = 0;
 }
 
 void func_002C91C0(s32);
@@ -475,7 +475,7 @@ s32 *func_004BCBD8(s32 arg0)
     return var_v0;
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 s32 memAlloc(s32, s32);
 
 /* Synthesized from m2c (0x004BD140) */
@@ -483,7 +483,7 @@ void func_004BD140(void)
 {
     s32 var_v0;
 
-    if (data_00687670 == 0x66)
+    if (lvlevelnum == 0x66)
     {
         var_v0 = func_004BD0B8();
     }
@@ -491,7 +491,7 @@ void func_004BD140(void)
     {
         var_v0 = func_004BD098();
     }
-    data_006D1288 = memAlloc(var_v0, 1);
+    mapdir1 = memAlloc(var_v0, 1);
     MM_FileDirReset();
     return;
 }
@@ -513,16 +513,16 @@ void func_004BD418()
 void func_004BD468(s32);
 
 /* Synthesized from m2c (0x004BD4D0) */
-typedef struct UnkObj4BD4D0_data_006D1288
+typedef struct UnkObj4BD4D0_mapdir1
 {
     char pad00[0x4];
     s32 mField04; /* 0x04 */
-} UnkObj4BD4D0_data_006D1288;
+} UnkObj4BD4D0_mapdir1;
 
 void func_004BD4D0(s32 arg0)
 {
     MM_FileDirReset();
-    ((UnkObj4BD4D0_data_006D1288 *)data_006D1288)->mField04 = 1;
+    ((UnkObj4BD4D0_mapdir1 *)mapdir1)->mField04 = 1;
     func_004BD468(arg0);
     return;
 }
@@ -573,11 +573,11 @@ s32 func_00104B28(s32);
 void func_005DA918(void *, s32, s32);
 
 /* Synthesized from m2c (0x004BCA28) */
-typedef struct UnkObj4BCA28_data_006D1288
+typedef struct UnkObj4BCA28_mapdir1
 {
     char pad00[0x8];
     s32 mField08; /* 0x08 */
-} UnkObj4BCA28_data_006D1288;
+} UnkObj4BCA28_mapdir1;
 typedef struct UnkObj4BCA28_temp_v0
 {
     char pad00[0x8];
@@ -594,12 +594,12 @@ void func_004BCA28(void)
     s32 var_s1;
     void *temp_v0;
 
-    ((UnkObj4BCA28_data_006D1288 *)data_006D1288)->mField08 = 8;
+    ((UnkObj4BCA28_mapdir1 *)mapdir1)->mField08 = 8;
     for (var_s1 = 0; var_s1 < 8; var_s1++)
     {
         temp_v0 = func_004CD140(var_s1);
-        func_005DA918(data_006D1288 + ((var_s1 * 0x2C)) + 0xC, func_00104B28(((UnkObj4BCA28_temp_v0 *)temp_v0)->mField08), 0x1F);
-        ((UnkObj4BCA28_elem *)(u8 *)((((var_s1 * 0x2C)) + data_006D1288)))->mField2B = 0;
+        func_005DA918(mapdir1 + ((var_s1 * 0x2C)) + 0xC, func_00104B28(((UnkObj4BCA28_temp_v0 *)temp_v0)->mField08), 0x1F);
+        ((UnkObj4BCA28_elem *)(u8 *)((((var_s1 * 0x2C)) + mapdir1)))->mField2B = 0;
     }
     return;
 }
@@ -713,7 +713,7 @@ void func_004BE1A8(s32 arg0)
         return;
     }
     data_0082F544 = 1;
-    if ((data_00687670 == 0x65) && (((UnkObj4BE1A8_elem *)(u8 *)(&data_0082F568))->mField00 != 0))
+    if ((lvlevelnum == 0x65) && (((UnkObj4BE1A8_elem *)(u8 *)(&data_0082F568))->mField00 != 0))
     {
         func_005DA1B8(&data_0082F518, &data_0082F568);
     }

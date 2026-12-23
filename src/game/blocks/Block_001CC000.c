@@ -96,7 +96,7 @@ void func_001CEDC0(UnkObj1CEDC0 *arg0)
     return;
 }
 
-extern s32 data_00669380;
+extern s32 updateframesi;
 void func_0010EE10(s32, s32);
 s32 func_0010EEF8(s32);
 
@@ -122,14 +122,14 @@ void func_001CF268(void)
 
     if (0.1f < ((UnkObj1CF268_currentplayer *)currentplayer)->mFieldE60)
     {
-        if ((data_00669380 != 0) && ((((UnkObj1CF268_elem *)(u8 *)(currentplayer->mField13A4))->mField02 & 0x30) == 0x30))
+        if ((updateframesi != 0) && ((((UnkObj1CF268_elem *)(u8 *)(currentplayer->mField13A4))->mField02 & 0x30) == 0x30))
         {
             func_0010EE10(currentplayer->mField00, (s32) ((f32) func_0010EEF8(currentplayer->mField00) + (((UnkObj1CF268_currentplayer *)currentplayer)->mFieldE60 * 128.0f)));
         }
     }
-    if (data_00669380 > 0)
+    if (updateframesi > 0)
     {
-        var_t2 = data_00669380;
+        var_t2 = updateframesi;
         do
         {
             var_t2 -= 1;
@@ -328,7 +328,7 @@ void func_001CEF48(f32 fparg0, f32 fparg1)
             func_00391150(0x4E, currentplayer->mField00, temp_f21);
         }
     }
-    if (data_00669380 != 0)
+    if (updateframesi != 0)
     {
         func_002741C0(&sp0, &sp4, &sp8);
         if (sp0 < 6U)
@@ -336,7 +336,7 @@ void func_001CEF48(f32 fparg0, f32 fparg1)
             func_00391150(0x4B, currentplayer->mField00, data_00669388 * (1.0f / (f32) data_0066EBA8));
         }
         func_00391150(0x29, currentplayer->mField00, temp_f21);
-        data_00628FA8 += data_00669380;
+        data_00628FA8 += updateframesi;
     }
     if (fparg0 > 0.0f)
     {
@@ -365,7 +365,7 @@ void func_001CEDF8(f32 fparg0, f32 fparg1, f32 fparg2)
     s32 temp_a0;
     s32 var_s1;
 
-    for (var_s1 = 0; var_s1 < data_00687674; var_s1++)
+    for (var_s1 = 0; var_s1 < lvnumplayers; var_s1++)
     {
         temp_a0 = (s32)players + ((var_s1 * 0x1430));
         func_001CED60((void *)temp_a0, fparg0, fparg1, fparg2);

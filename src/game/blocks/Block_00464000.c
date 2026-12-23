@@ -253,7 +253,7 @@ s32 func_004675A0(UnkObj4675A0 *arg0)
     void *temp_v0;
 
     var_v0 = 0;
-    for (var_s1 = 0; var_s1 < (data_00687674 + data_0066BA00); var_s1++)
+    for (var_s1 = 0; var_s1 < (lvnumplayers + data_0066BA00); var_s1++)
     {
         if ((&data_00627E00)[var_s1] >= 0)
         {
@@ -339,5 +339,46 @@ void func_00465920(void)
     func_00160290(-1, 0, 0);
     func_0015FD60();
     func_0015FF08(0);
+    return;
+}
+
+extern s32 data_00643670;
+extern f32 data_00669384;
+extern s32 data_0066EBA8;
+void func_004651F0(void *, s32);
+
+/* Synthesized from m2c (0x004652E0) */
+typedef struct UnkObj4652E0_var_s0
+{
+    char pad00[0x110];
+    f32 mField110; /* 0x110 */
+    char pad114[0x9C];
+    f32 mField1B0; /* 0x1B0 */
+} UnkObj4652E0_var_s0;
+
+void func_004652E0(void)
+{
+    f32 temp_f0;
+    f32 temp_f20;
+    s32 var_s1;
+    void *temp_s2;
+    void *var_s0;
+
+    var_s1 = 0;
+    temp_s2 = *(void **)((data_00643670 * 4) + &data_0082D8A8);
+    var_s0 = temp_s2;
+    temp_f20 = data_00669384 * (1.0f / (f32) data_0066EBA8);
+    do
+    {
+        temp_f0 = ((UnkObj4652E0_var_s0 *)var_s0)->mField110 + temp_f20;
+        UnkObj4652E0_var_s0 *tmp1 = ((UnkObj4652E0_var_s0 *)var_s0);
+        ((UnkObj4652E0_var_s0 *)var_s0)->mField110 = temp_f0;
+        var_s0 += 4;
+        if (tmp1->mField1B0 <= temp_f0)
+        {
+            func_004651F0(temp_s2, var_s1);
+        }
+        var_s1 += 1;
+    } while (var_s1 < 0x28);
     return;
 }

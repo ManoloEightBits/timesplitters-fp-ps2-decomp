@@ -329,3 +329,40 @@ void func_00529ED8(void)
     func_001644B0(-1);
     func_002C9878(&data_00839270, -1);
 }
+
+/* Synthesized from m2c (0x0052A4B0) */
+typedef struct UnkObj52A4B0_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj52A4B0_elem;
+
+typedef struct UnkObj52A4B0_ints
+{
+    s32 mField00;
+    s32 mField04[9];
+} UnkObj52A4B0_ints;
+
+void func_0052A4B0(void)
+{
+    s32 var_s0;
+    s32 var_t2;
+
+    for (var_t2 = 0; var_t2 < 9; var_t2++)
+    {
+        ((UnkObj52A4B0_ints *)&data_00839270)->mField04[var_t2] = 0;
+    }
+    var_s0 = 0;
+    if (data_006B3CD0 > 0)
+    {
+        do
+        {
+            if ((func_00142378(var_s0) != 8) && (func_001423E8(var_s0) != 0))
+            {
+                ((UnkObj52A4B0_elem *)(u8 *)(((func_00142378(var_s0) * 4) + &data_00839270)))->mField04 = 1;
+            }
+            var_s0 += 1;
+        } while (var_s0 < data_006B3CD0);
+    }
+    return;
+}

@@ -14,7 +14,7 @@ void func_00530448();                   // 0x00530448
 void func_00567E60(s32, s32, s32);      // 0x00567E60
 s32 func_0056BD78();                    // 0x0056BD78
 extern s32 data_00628F8C;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006E3D24;
 extern s32 data_006E3D3C;
 extern s32 data_006E4198;
@@ -82,7 +82,7 @@ s32 func_004F58D8()
     s32 var_t3;
     s32 var_v0;
 
-    if (data_00687670 == 0x65)
+    if (lvlevelnum == 0x65)
     {
         var_v0 = data_00836460 == 2;
     }
@@ -430,7 +430,7 @@ void func_004F68E8(void)
 /* Synthesized from m2c (0x004F5858) */
 s32 func_004F5858(void)
 {
-    if (data_00687670 == 0x65)
+    if (lvlevelnum == 0x65)
     {
         return data_00836460 == 1;
     }
@@ -442,7 +442,7 @@ s32 func_004F5858(void)
 }
 
 extern void * data_006E6350;
-extern s32 data_00687674;
+extern s32 lvnumplayers;
 
 /* Synthesized from m2c (0x004F6AA0) */
 typedef struct UnkObj4F6AA0_data_006E6350
@@ -460,7 +460,7 @@ typedef struct UnkObj4F6AA0_elem
 
 s32 func_004F6AA0(s32 arg0)
 {
-    if (data_00687670 == 0x65)
+    if (lvlevelnum == 0x65)
     {
         return arg0;
     }
@@ -474,7 +474,7 @@ s32 func_004F6AA0(s32 arg0)
     }
     if (func_004F5550() != 0)
     {
-        if (data_00687674 >= ((UnkObj4F6AA0_data_006E6350 *)data_006E6350)->mField20)
+        if (lvnumplayers >= ((UnkObj4F6AA0_data_006E6350 *)data_006E6350)->mField20)
         {
             return ((UnkObj4F6AA0_elem *)(*(void **)((arg0 * 4) + (u8 *)data_006E6350 + 0xC)))->mField3C;
         }

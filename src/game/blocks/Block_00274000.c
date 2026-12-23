@@ -504,13 +504,13 @@ void matrixScaleSet(UnkObj275B88 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
     arg0->mField28 = fparg2;
 }
 
-extern s64 data_006693E8;
+extern s64 newrndseedval;
 
 /* Synthesized from m2c (0x00277E78) */
 void func_00277E78(s64 arg0)
 {
     data_006693F0 = 0;
-    data_006693E8 = ((u64) (arg0 << 0x20) >> 0x20) + 1;
+    newrndseedval = ((u64) (arg0 << 0x20) >> 0x20) + 1;
     data_006693F4 = 0;
     data_006693F8 = 0;
 }

@@ -407,7 +407,7 @@ s32 func_0013A260(s32 arg0)
     }
 }
 
-extern s32 data_00627DF0;
+extern s32 numpreload;
 extern char data_007A09C8;
 extern s32 data_007BA198;
 extern s32 data_007BA1A0;
@@ -438,7 +438,7 @@ void preloadReset(void)
         ((UnkObj138928_var_t2 *)var_t2)->mField14 = 0;
         var_t2 = (s32 *)((u8 *)var_t2 + 0x18);
     } while ((s32) var_t2 < (s32) (&data_007A09C8 + 0x4FB0));
-    data_00627DF0 = 0;
+    numpreload = 0;
     data_007BA198 = 0;
     data_007BA19C = 0;
     data_007BA1A0 = 0;
@@ -560,7 +560,7 @@ void func_0013A6F0(UnkObj13A6F0 *arg0, s32 arg1)
     }
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 
 /* Synthesized from m2c (0x0013B3A0) */
 typedef struct UnkObj13B3A0_elem
@@ -576,7 +576,7 @@ s32 func_0013B3A0(void)
     s32 var_v0;
 
     var_v0 = 0;
-    if ((((UnkObj13B3A0_elem *)(u8 *)((u8 *)&data_00628E50))->mField4D == 0xA) && (data_00687670 != 0x64) && (data_00687670 != 0x38))
+    if ((((UnkObj13B3A0_elem *)(u8 *)((u8 *)&data_00628E50))->mField4D == 0xA) && (lvlevelnum != 0x64) && (lvlevelnum != 0x38))
     {
         {
             s32 value = (((UnkObj13B3A0_elem *)(u8 *)((u8 *)&data_00628E50))->mField50 & 0x40);

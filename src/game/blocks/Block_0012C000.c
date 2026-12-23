@@ -227,7 +227,6 @@ s32 func_0012FC00(UnkObj12FC00 *arg0, f32 fparg0)
     return var_v0;
 }
 
-extern s32 data_00687674;
 
 /* Synthesized from m2c (0x0012E278) */
 typedef struct UnkObj12E278
@@ -247,7 +246,7 @@ void func_0012E278(UnkObj12E278 *arg0, f32 fparg0)
     temp_t0 = arg0->mField08;
     arg0->mFieldB10 = fparg0;
     arg0->mField28 = (s32) (arg0->mField28 | 0x20);
-    if (temp_t0 < data_00687674)
+    if (temp_t0 < lvnumplayers)
     {
         players[temp_t0].height = (f32) (fparg0 * 1.8f);
         players[temp_t0].crouchheight = (f32) arg0->mFieldB10;
@@ -280,7 +279,7 @@ void func_0012E320(UnkObj12E320 *arg0)
     temp_t0 = arg0->mField08;
     arg0->mFieldB10 = temp_f1;
     arg0->mField28 = (s32) (arg0->mField28 & ~0x20);
-    if (temp_t0 < data_00687674)
+    if (temp_t0 < lvnumplayers)
     {
         players[temp_t0].height = (f32) (temp_f1 * 1.8f);
         players[temp_t0].crouchheight = (f32) arg0->mFieldB14;

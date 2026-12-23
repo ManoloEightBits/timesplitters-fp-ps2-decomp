@@ -118,7 +118,7 @@ void func_004FF148(s32 arg0, s32 arg1)
     func_004FF188(((UnkObj4FF148_elem *)(u8 *)(((arg0 * 0x128) + &data_006E5A10)))->mField04, arg1 & 0xFF);
 }
 
-extern s32 data_00687674;
+extern s32 lvnumplayers;
 s32 func_004F5550();
 s32 func_004F5858();
 
@@ -142,7 +142,7 @@ s32 func_004FC0A0(UnkObj4FC0A0 *arg0)
     if (func_004F5550() != 0)
     {
         var_v0 = 0;
-        if ((((UnkObj4FC0A0_elem *)(u8 *)(arg0->mField7C))->mField08 - data_00687674) >= 0)
+        if ((((UnkObj4FC0A0_elem *)(u8 *)(arg0->mField7C))->mField08 - lvnumplayers) >= 0)
         {
             var_a7 = func_004F5858() != 0;
             var_v0 = var_a7;
@@ -156,7 +156,7 @@ s32 func_004FC0A0(UnkObj4FC0A0 *arg0)
     return var_v0;
 }
 
-extern void * data_0064A4D4;
+extern void * levelprops;
 extern s32 data_0064AEB4;
 
 /* Synthesized from m2c (0x004FF858) */
@@ -175,7 +175,7 @@ void *func_004FF858(s32 arg0)
     var_t1 = 0;
     if (data_0064AEB4 > 0)
     {
-        var_t2 = data_0064A4D4;
+        var_t2 = levelprops;
         while (1)
         {
             UnkObj4FF858_var_t2 *tmp1 = ((UnkObj4FF858_var_t2 *)var_t2);

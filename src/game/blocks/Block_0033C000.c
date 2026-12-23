@@ -76,7 +76,7 @@ void func_0033FE98(void)
 
 }
 
-extern s32 data_00669380;
+extern s32 updateframesi;
 extern s32 data_0066EBA8;
 void *func_003960C0(s32);
 
@@ -95,7 +95,7 @@ void func_0033E2E8(void)
     void *temp_v0;
 
     temp_v0 = func_003960C0(0x5348454C);
-    temp_a7 = ((UnkObj33E2E8_temp_v0 *)temp_v0)->mField1A0 + (data_00669380 * 2);
+    temp_a7 = ((UnkObj33E2E8_temp_v0 *)temp_v0)->mField1A0 + (updateframesi * 2);
     ((UnkObj33E2E8_temp_v0 *)temp_v0)->mField18 = (s32) (((UnkObj33E2E8_temp_v0 *)temp_v0)->mField18 | 0x40);
     ((UnkObj33E2E8_temp_v0 *)temp_v0)->mField1A0 = (s32) ((temp_a7 < data_0066EBA8) ? temp_a7 : data_0066EBA8);
 }
@@ -252,7 +252,7 @@ void func_0033E508(UnkObj33E508 *arg0)
     void *temp_v0;
 
     temp_v0 = func_003960C0(0x5348454C);
-    temp_t3 = ((UnkObj33E508_temp_v0 *)temp_v0)->mField1A0 - data_00669380;
+    temp_t3 = ((UnkObj33E508_temp_v0 *)temp_v0)->mField1A0 - updateframesi;
     ((UnkObj33E508_temp_v0 *)temp_v0)->mField1A0 = (s32) ((temp_t3 < 0) ? 0 : temp_t3);
     temp_t2 = arg0->mField1A0;
     switch (temp_t2)                                /* irregular */

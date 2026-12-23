@@ -21,7 +21,7 @@ void func_004DAF18();              // 0x004DAF18
 void func_005D7F08(s32, s32, s32); // 0x005D7F08
 extern s32 * data_0069C3A8;
 extern s32 data_00628EB8;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_0069C2C4;
 extern s32 data_0069C2C8;
 extern s32 data_00828768;
@@ -48,7 +48,7 @@ void func_00374EF0(s32 arg0)
 
 void func_00375680()
 {
-    if (data_00687670 == 0x64)
+    if (lvlevelnum == 0x64)
     {
         func_004CE768();
         return;
@@ -85,7 +85,7 @@ void func_00376B40(s32 arg0, s32 arg1)
 
 void func_00376EE8()
 {
-    if (data_00687670 == 0x64)
+    if (lvlevelnum == 0x64)
     {
         func_004CE718();
         return;
@@ -95,7 +95,7 @@ void func_00376EE8()
 
 void func_00377978()
 {
-    if (data_00687670 == 0x64)
+    if (lvlevelnum == 0x64)
     {
         func_004DAF18();
     }
@@ -229,8 +229,8 @@ s32 func_00375598(void)
     s32 temp_t3;
     void *temp_v0;
 
-    temp_v0 = func_0013B488(data_00687670);
-    if (data_00687670 == 0x64)
+    temp_v0 = func_0013B488(lvlevelnum);
+    if (lvlevelnum == 0x64)
     {
         return func_004CE818();
     }
@@ -629,7 +629,7 @@ void func_00326170();
 /* Synthesized from m2c (0x003779E8) */
 void func_003779E8(void)
 {
-    if (data_00687670 == 4)
+    if (lvlevelnum == 4)
     {
         func_00326170();
     }
@@ -704,7 +704,7 @@ void func_004CE6C8();
 /* Synthesized from m2c (0x00375BA8) */
 void func_00375BA8(s32 arg0)
 {
-    if (data_00687670 == 0x64)
+    if (lvlevelnum == 0x64)
     {
         func_004CE6C8();
         return;
@@ -730,7 +730,7 @@ s32 func_00375A08(s32 arg0)
 
 extern s32 data_0060CD68;
 extern s32 data_00628EA8;
-extern s32 data_00669380;
+extern s32 updateframesi;
 
 /* Synthesized from m2c (0x00374948) */
 typedef struct UnkObj374948_currentview
@@ -753,7 +753,7 @@ void func_00374948(void)
         temp_t1 = ((UnkObj374948_currentview *)currentview)->mFieldE04;
         if ((temp_t1 != ((void *)0)) && (data_00628EA8 != 0))
         {
-            ((UnkObj374948_temp_t1 *)temp_t1)->mField68 = (f32) (((UnkObj374948_temp_t1 *)temp_t1)->mField68 + (((f32) data_00669380 * 63.0f) / (f32) data_0060CD68));
+            ((UnkObj374948_temp_t1 *)temp_t1)->mField68 = (f32) (((UnkObj374948_temp_t1 *)temp_t1)->mField68 + (((f32) updateframesi * 63.0f) / (f32) data_0060CD68));
         }
     }
 }

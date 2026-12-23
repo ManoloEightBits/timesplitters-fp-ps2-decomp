@@ -502,7 +502,7 @@ void func_00524320(UnkObj524320 *arg0)
         if (((UnkObj524320_temp_a0 *)temp_a0)->mField20 == 8)
         {
             temp_a0_2 = ((UnkObj524320_temp_a0 *)temp_a0)->mField7C;
-            if ((((temp_a0_2 != ((void *)0)) && (((UnkObj524320_temp_a0_2 *)temp_a0_2)->mField08 < data_00687674)) || (func_003DBE50(temp_a0_2) != 0)) && ((func_00524040() == 0) || (func_00289120(((UnkObj524320_elem *)(u8 *)(((UnkObj524320_temp_s0 *)temp_s0)->mFieldBF8))->mField70) != 0)))
+            if ((((temp_a0_2 != ((void *)0)) && (((UnkObj524320_temp_a0_2 *)temp_a0_2)->mField08 < lvnumplayers)) || (func_003DBE50(temp_a0_2) != 0)) && ((func_00524040() == 0) || (func_00289120(((UnkObj524320_elem *)(u8 *)(((UnkObj524320_temp_s0 *)temp_s0)->mFieldBF8))->mField70) != 0)))
             {
                 if (((UnkObj524320_temp_s0 *)temp_s0)->mField20 != 2)
                 {

@@ -1,5 +1,6 @@
 #include "common/types.h"
 #include "game/view.h"
+#include "game/pad.h"
 
 // Functions of 0x00188000..0x0018BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -62,7 +63,7 @@ void func_0018B7B0(s32 arg0)
 }
 
 extern s32 data_0064A344;
-extern s32 data_0064A194;
+extern s32 leveldynaplacepads;
 
 /* Synthesized from m2c (0x001890C8) */
 typedef struct UnkObj1890C8_arg1
@@ -100,7 +101,7 @@ void func_00189258(s32 arg0)
 {
     void *temp_a0;
 
-    temp_a0 = ((arg0 - 0x209E) << 5) + data_0064A194;
+    temp_a0 = ((arg0 - 0x209E) << 5) + leveldynaplacepads;
     ((UnkObj189258_temp_a0 *)temp_a0)->mField04 = (s32) (((UnkObj189258_temp_a0 *)temp_a0)->mField04 & ~1);
 }
 
@@ -124,29 +125,22 @@ s32 func_0018BF80(UnkObj18BF80 *arg0)
 f32 r_calcestcost(s32, s32);
 
 /* Synthesized from m2c (0x001884F8) */
-typedef struct UnkObj1884F8
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    f32 mField0C; /* 0x0C */
-} UnkObj1884F8;
 
 // name: TS2 OPM53 SCUS-97176 symtab r_calclinkcost (pad/pad.c)
-f32 r_calclinkcost(UnkObj1884F8 *arg0)
+f32 r_calclinkcost(link_s *arg0)
 {
     f32 var_f0;
 
     var_f0 = 5e+04f;
-    if (!(arg0->mField00 & 0x20000))
+    if (!(arg0->flags & 0x20000))
     {
-        var_f0 = arg0->mField0C * r_calcestcost(arg0->mField04, arg0->mField08);
+        var_f0 = arg0->multiplier * r_calcestcost(arg0->pad1num, arg0->pad2num);
     }
     return var_f0;
 }
 
-extern void * data_0064A188;
-extern s32 data_0064A1C4;
+extern void * levelpads;
+extern s32 numpads;
 
 /* Synthesized from m2c (0x00188C10) */
 typedef struct UnkObj188C10
@@ -185,9 +179,9 @@ s32 func_00188C10(UnkObj188C10 *arg0, f32 fparg0)
         var_f1 = (fparg0 * fparg0) + 0.01f;
     }
     var_t1 = 0;
-    if (data_0064A1C4 > 0)
+    if (numpads > 0)
     {
-        var_t2 = data_0064A188;
+        var_t2 = levelpads;
         do
         {
             if (((UnkObj188C10_var_t2 *)var_t2)->mField04 & 1)
@@ -204,7 +198,7 @@ s32 func_00188C10(UnkObj188C10 *arg0, f32 fparg0)
             }
             var_t1 += 1;
             var_t2 += 0x20;
-        } while (var_t1 < data_0064A1C4);
+        } while (var_t1 < numpads);
     }
     return var_v0;
 }
@@ -247,9 +241,9 @@ s32 func_00188F50(UnkObj188F50 *arg0, s32 arg1, f32 fparg0)
         var_f1 = (fparg0 * fparg0) + 0.01f;
     }
     var_t1 = 0;
-    if (data_0064A1C4 > 0)
+    if (numpads > 0)
     {
-        var_t2 = data_0064A188;
+        var_t2 = levelpads;
         do
         {
             if ((((UnkObj188F50_var_t2 *)var_t2)->mField0A == arg1) && (((UnkObj188F50_var_t2 *)var_t2)->mField04 & 1))
@@ -266,7 +260,7 @@ s32 func_00188F50(UnkObj188F50 *arg0, s32 arg1, f32 fparg0)
             }
             var_t1 += 1;
             var_t2 += 0x20;
-        } while (var_t1 < data_0064A1C4);
+        } while (var_t1 < numpads);
     }
     return var_v0;
 }
@@ -387,7 +381,7 @@ void func_0018B4E0(void)
 }
 
 extern s32 data_0064A4D8;
-extern s32 data_0064A4D4;
+extern s32 levelprops;
 extern s32 data_0064DC98;
 extern s32 data_0064DCC0;
 extern s32 data_0064DCC4;
@@ -401,7 +395,7 @@ void func_0018BF08(void)
 {
     if (data_0076E880 == 0)
     {
-        data_0064A4D4 = 0;
+        levelprops = 0;
         data_0064DC98 = 0;
         data_0064DCC0 = 0;
         data_0064A4D8 = 0;
@@ -426,20 +420,6 @@ s32 func_0018BFE0(s32 arg0)
 }
 
 /* Synthesized from m2c (0x00188488) */
-typedef struct UnkObj188488_temp_a1
-{
-    char pad00[0xC];
-    f32 mField0C; /* 0x0C */
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-} UnkObj188488_temp_a1;
-typedef struct UnkObj188488_temp_t2
-{
-    char pad00[0xC];
-    f32 mField0C; /* 0x0C */
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-} UnkObj188488_temp_t2;
 
 // name: TS2 OPM53 SCUS-97176 symtab r_calcestcost (pad/pad.c)
 f32 r_calcestcost(s32 arg0, s32 arg1)
@@ -449,10 +429,10 @@ f32 r_calcestcost(s32 arg0, s32 arg1)
     f32 temp_f2;
     void *temp_t2;
 
-    temp_t2 = data_0064A188 + (arg0 << 5);
-    temp_f2 = ((UnkObj188488_temp_a1 *)(data_0064A188 + (arg1 << 5)))->mField0C - ((UnkObj188488_temp_t2 *)temp_t2)->mField0C;
-    temp_f1 = ((UnkObj188488_temp_a1 *)(data_0064A188 + (arg1 << 5)))->mField10 - ((UnkObj188488_temp_t2 *)temp_t2)->mField10;
-    temp_f0 = ((UnkObj188488_temp_a1 *)(data_0064A188 + (arg1 << 5)))->mField14 - ((UnkObj188488_temp_t2 *)temp_t2)->mField14;
+    temp_t2 = levelpads + (arg0 << 5);
+    temp_f2 = ((pad_s *)(levelpads + (arg1 << 5)))->pos[0] - ((pad_s *)temp_t2)->pos[0];
+    temp_f1 = ((pad_s *)(levelpads + (arg1 << 5)))->pos[1] - ((pad_s *)temp_t2)->pos[1];
+    temp_f0 = ((pad_s *)(levelpads + (arg1 << 5)))->pos[2] - ((pad_s *)temp_t2)->pos[2];
     return sqrtf((temp_f2 * temp_f2) + (temp_f1 * temp_f1) + (temp_f0 * temp_f0));
 }
 
@@ -534,7 +514,7 @@ void func_0018BC78(void)
     data_0064AEB8 = 0;
     func_005D7F08(&data_0064B3E0, 0, 0x358);
     func_005D7F08(&data_0064B740, 0, 0x358);
-    func_005D7F08(data_0064A4D4, 0, data_0064A4D0 * 0x300);
+    func_005D7F08(levelprops, 0, data_0064A4D0 * 0x300);
     func_005D7F08(&data_0064AEC0, 0, 0x1C0);
     func_005D7F08(data_0064A4D8, 0, 0x190);
     func_0018D880();
@@ -723,7 +703,7 @@ s32 func_0018B628(s32 arg0)
     return var_v0;
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void *func_001441D8(s32);
 void func_00189A08(s32, s32, s32, s32, s32, void *);
 
@@ -740,7 +720,7 @@ s32 func_00189BB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     s32 var_v0;
     void *temp_v0;
 
-    temp_v0 = func_001441D8(data_00687670);
+    temp_v0 = func_001441D8(lvlevelnum);
     if ((arg0 != -1) && ((arg0 < 0) || (arg0 >= ((UnkObj189BB0_temp_v0 *)temp_v0)->mField68)))
     {
         var_v0 = 0;
@@ -822,7 +802,7 @@ s32 func_00189F30(UnkObj189F30 *arg0, s32 arg1, s32 arg2)
     s32 var_s1;
 
     var_s1 = 0;
-    if ((data_00622018 == 0) || (arg1 == 0) || (currentview->room != arg1) || (func_00288BE8(arg0->mField0A, 0) != 0) || (data_00687670 == 0x64))
+    if ((data_00622018 == 0) || (arg1 == 0) || (currentview->room != arg1) || (func_00288BE8(arg0->mField0A, 0) != 0) || (lvlevelnum == 0x64))
     {
         var_s1 = 1;
     }
@@ -856,9 +836,9 @@ void func_0018BDD8(void)
 {
     s32 temp_t1;
 
-    temp_t1 = (data_00687670 == 0x65) ? 0x14 : 0x226;
+    temp_t1 = (lvlevelnum == 0x65) ? 0x14 : 0x226;
     data_0064A4D0 = temp_t1;
-    data_0064A4D4 = memAlloc(((temp_t1 * 0x300) + 0xF) & ~0xF, 1);
+    levelprops = memAlloc(((temp_t1 * 0x300) + 0xF) & ~0xF, 1);
     data_0064A4D8 = memAlloc(0x190, 1);
     data_007DDBE0 = memAlloc(0x5340, 1);
     func_005D7F08(&data_0064A850, 0, 0x358);

@@ -23,7 +23,7 @@ void func_0024B6D0(UnkObj24B6D0 *arg0, s32 arg1)
     }
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 f32 func_001AE7D0();
 
 /* Synthesized from m2c (0x00248458) */
@@ -42,7 +42,7 @@ f32 func_00248458(UnkObj248458 *arg0, s32 *arg1)
     f32 var_f1;
     s32 var_t3;
 
-    if (data_00687670 == 0x64)
+    if (lvlevelnum == 0x64)
     {
         if (arg0->mField18 != 0)
         {

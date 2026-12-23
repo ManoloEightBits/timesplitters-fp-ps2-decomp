@@ -127,7 +127,7 @@ void func_0035A088(s32 arg0, UnkObj35A088_arg1 *arg1)
 {
     void *temp_t3;
 
-    if (((data_00628E9D != 0xA) || (data_00687674 < 2)) && (arg1 != ((void *)0)))
+    if (((data_00628E9D != 0xA) || (lvnumplayers < 2)) && (arg1 != ((void *)0)))
     {
         temp_t3 = arg1->mField150;
         if ((temp_t3 != ((void *)0)) && (((UnkObj35A088_temp_t3 *)temp_t3)->mField118 != 0x100))

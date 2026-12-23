@@ -28,7 +28,7 @@ void func_00541718(s32);        // 0x00541718
 void func_0055BE48();           // 0x0055BE48
 s32 func_00565140();            // 0x00565140
 void func_0056FEB8(s32);        // 0x0056FEB8
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006B3CD4;
 extern s32 data_006B4BC0;
 extern s32 data_006F05A0;
@@ -40,7 +40,7 @@ extern s32 data_00842EA4;
 
 void func_00544538()
 {
-    if (data_00687670 == 0x65)
+    if (lvlevelnum == 0x65)
     {
         func_00159008(data_006B3CD4, &data_006F6980);
     }

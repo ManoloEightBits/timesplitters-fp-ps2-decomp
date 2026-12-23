@@ -244,9 +244,9 @@ void func_001D0828(s32 arg0)
     void *var_t2;
 
     var_t2 = players;
-    if ((var_t2 != ((void *)0)) && (data_00687674 > 0))
+    if ((var_t2 != ((void *)0)) && (lvnumplayers > 0))
     {
-        var_t1 = data_00687674;
+        var_t1 = lvnumplayers;
         do
         {
             if (((UnkObj1D0828_var_t2 *)var_t2)->mFieldE1C == arg0)

@@ -138,7 +138,7 @@ void func_003657D8(void)
 
 void func_0035ECB0();
 extern s32 data_00628EA0;
-extern s32 data_0064A188;
+extern s32 levelpads;
 extern s32 data_006956A0;
 s32 padNumFromExtref(s32);
 void func_0035ED08();
@@ -223,27 +223,27 @@ void func_00364EE0(void)
         func_00364CF0();
         func_003765A8(func_0035ECB0);
         func_0035ED08();
-        temp_v0 = (padNumFromExtref(0x4DC) << 5) + data_0064A188;
+        temp_v0 = (padNumFromExtref(0x4DC) << 5) + levelpads;
         ((UnkObj364EE0_temp_v0 *)temp_v0)->mField04 = (s32) (((UnkObj364EE0_temp_v0 *)temp_v0)->mField04 | 0x20000);
-        temp_v0_2 = (padNumFromExtref(0x5D3) << 5) + data_0064A188;
+        temp_v0_2 = (padNumFromExtref(0x5D3) << 5) + levelpads;
         ((UnkObj364EE0_temp_v0_2 *)temp_v0_2)->mField04 = (s32) (((UnkObj364EE0_temp_v0_2 *)temp_v0_2)->mField04 | 0x10000);
-        temp_v0_3 = (padNumFromExtref(0x61D) << 5) + data_0064A188;
+        temp_v0_3 = (padNumFromExtref(0x61D) << 5) + levelpads;
         ((UnkObj364EE0_temp_v0_3 *)temp_v0_3)->mField04 = (s32) (((UnkObj364EE0_temp_v0_3 *)temp_v0_3)->mField04 | 0x10000);
-        temp_v0_4 = (padNumFromExtref(0x5D7) << 5) + data_0064A188;
+        temp_v0_4 = (padNumFromExtref(0x5D7) << 5) + levelpads;
         ((UnkObj364EE0_temp_v0_4 *)temp_v0_4)->mField04 = (s32) (((UnkObj364EE0_temp_v0_4 *)temp_v0_4)->mField04 | 0x10000);
-        temp_v0_5 = (padNumFromExtref(0x410) << 5) + data_0064A188;
+        temp_v0_5 = (padNumFromExtref(0x410) << 5) + levelpads;
         ((UnkObj364EE0_temp_v0_5 *)temp_v0_5)->mField04 = (s32) (((UnkObj364EE0_temp_v0_5 *)temp_v0_5)->mField04 | 0x10000);
-        temp_v0_6 = (padNumFromExtref(0x3FF) << 5) + data_0064A188;
+        temp_v0_6 = (padNumFromExtref(0x3FF) << 5) + levelpads;
         ((UnkObj364EE0_temp_v0_6 *)temp_v0_6)->mField04 = (s32) (((UnkObj364EE0_temp_v0_6 *)temp_v0_6)->mField04 | 0x20000);
-        temp_v0_7 = (padNumFromExtref(0x5F2) << 5) + data_0064A188;
+        temp_v0_7 = (padNumFromExtref(0x5F2) << 5) + levelpads;
         ((UnkObj364EE0_temp_v0_7 *)temp_v0_7)->mField04 = (s32) (((UnkObj364EE0_temp_v0_7 *)temp_v0_7)->mField04 | 0x10000);
-        temp_v0_8 = (padNumFromExtref(0x5F6) << 5) + data_0064A188;
+        temp_v0_8 = (padNumFromExtref(0x5F6) << 5) + levelpads;
         ((UnkObj364EE0_temp_v0_8 *)temp_v0_8)->mField04 = (s32) (((UnkObj364EE0_temp_v0_8 *)temp_v0_8)->mField04 | 0x10000);
-        temp_v0_9 = (padNumFromExtref(0x5FD) << 5) + data_0064A188;
+        temp_v0_9 = (padNumFromExtref(0x5FD) << 5) + levelpads;
         ((UnkObj364EE0_temp_v0_9 *)temp_v0_9)->mField04 = (s32) (((UnkObj364EE0_temp_v0_9 *)temp_v0_9)->mField04 | 0x10000);
-        temp_v0_10 = (padNumFromExtref(0x5F5) << 5) + data_0064A188;
+        temp_v0_10 = (padNumFromExtref(0x5F5) << 5) + levelpads;
         ((UnkObj364EE0_temp_v0_10 *)temp_v0_10)->mField04 = (s32) (((UnkObj364EE0_temp_v0_10 *)temp_v0_10)->mField04 | 0x10000);
-        temp_v0_11 = (padNumFromExtref(0x5FE) << 5) + data_0064A188;
+        temp_v0_11 = (padNumFromExtref(0x5FE) << 5) + levelpads;
         ((UnkObj364EE0_temp_v0_11 *)temp_v0_11)->mField04 = (s32) (((UnkObj364EE0_temp_v0_11 *)temp_v0_11)->mField04 | 0x10000);
     }
 }

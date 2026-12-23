@@ -403,7 +403,7 @@ void func_00391D70(void)
 
     ((UnkObj391D70_elem *)(u8 *)(&data_00628E50))->mField50 = (s32) (((UnkObj391D70_elem *)(u8 *)(&data_00628E50))->mField50 | 0x200);
     func_001414E8();
-    for (var_s1 = 0; var_s1 < data_00687674; var_s1++)
+    for (var_s1 = 0; var_s1 < lvnumplayers; var_s1++)
     {
         func_0010EE10(var_s1, 0);
         func_002E77A8(((UnkObj391D70_elem *)(u8 *)((*(void **)((u8 *)((((var_s1 * 0x1430)) + (s32)players)) + 0x14))))->mField7C);

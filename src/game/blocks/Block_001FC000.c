@@ -251,7 +251,7 @@ void func_001FE6C0(void)
 }
 
 extern u8 data_00628E9D;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 s32 func_001BF4C8(s32);
 void func_001FB8C8(u8, s32);
 void ipFishEye(f32);
@@ -331,7 +331,7 @@ void func_001FE758(void)
     {
         func_001FD9B0();
     }
-    if ((((UnkObj1FE758_temp_s2 *)temp_s2)->mField80 != 0) && ((data_00687670 != 1) || (temp_s0 = currentview, (temp_s0 == ((void *)0))) || (((UnkObj1FE758_temp_s0 *)temp_s0)->mField26C == 0) || (((UnkObj1FE758_temp_s0 *)temp_s0)->mField26C != func_001BF4C8(0x54464C43))))
+    if ((((UnkObj1FE758_temp_s2 *)temp_s2)->mField80 != 0) && ((lvlevelnum != 1) || (temp_s0 = currentview, (temp_s0 == ((void *)0))) || (((UnkObj1FE758_temp_s0 *)temp_s0)->mField26C == 0) || (((UnkObj1FE758_temp_s0 *)temp_s0)->mField26C != func_001BF4C8(0x54464C43))))
     {
         func_001FD138();
     }
@@ -358,7 +358,7 @@ void func_001FE758(void)
     {
         ipFishEye(temp_f1 * 1.5f);
     }
-    if ((data_00628E9D == 0xA) && ((data_00687670 == 0xB) || (data_00687670 == 0x11) || (data_00687670 == 5) || (data_00687670 == 0x1A)))
+    if ((data_00628E9D == 0xA) && ((lvlevelnum == 0xB) || (lvlevelnum == 0x11) || (lvlevelnum == 5) || (lvlevelnum == 0x1A)))
     {
         func_00203998(temp_s2);
     }
@@ -438,7 +438,7 @@ void func_001FD1F0(s32 arg0, s32 arg1, f32 fparg0)
     return;
 }
 
-extern s32 * data_00671420;
+extern s32 * thistexbuf;
 s32 miscTextureGetNum(s32);
 s32 func_00277EC0();
 
@@ -461,7 +461,7 @@ void func_001FEDA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     s32 size;
 
     temp_v0 = miscTextureGetNum(arg4);
-    size = ((UnkObj1FEDA0_elem *)(u8 *)(((temp_v0 * 0x68) + *(s32 *)data_00671420)))->mField4C;
+    size = ((UnkObj1FEDA0_elem *)(u8 *)(((temp_v0 * 0x68) + *(s32 *)thistexbuf)))->mField4C;
     dlSelectTextureKick(temp_v0);
     step = size * 0x10;
     mask = size - 1;

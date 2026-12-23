@@ -534,7 +534,7 @@ void func_004D6C58(UnkObj4D6C58 *arg0)
     }
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void *func_001441D8(s32);
 
 /* Synthesized from m2c (0x004D4488) */
@@ -562,7 +562,7 @@ s32 func_004D4488(s32 arg0)
     void *temp_v0;
     void *var_t2;
 
-    temp_v0 = func_001441D8(data_00687670);
+    temp_v0 = func_001441D8(lvlevelnum);
     temp_a7 = ((UnkObj4D4488_temp_v0 *)temp_v0)->mField12C;
     var_t0 = 0;
     var_t1 = 0;
@@ -640,7 +640,7 @@ s32 func_004D4628(s32 arg0)
     return var_v0;
 }
 
-extern s32 data_0064A188;
+extern s32 levelpads;
 void *func_00185EA0(s32);
 void *func_004D0DB8(s32);
 
@@ -687,7 +687,7 @@ s32 func_004D4FB8(UnkObj4D4FB8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         temp_a6 = arg4;
         temp_a5 = ((UnkObj4D4FB8_elem *)(u8 *)(func_00185EA0(((UnkObj4D4FB8_var_s0 *)((void *)((var_s1 * 4) + (u8 *)temp_v0)))->mField08)))->mField08 - 0x3E9;
         temp_t2 = ((UnkObj4D4FB8_var_s0 *)((void *)((var_s1 * 4) + (u8 *)temp_v0)))->mField30;
-        temp_a3 = data_0064A188 + (temp_a5 << 5);
+        temp_a3 = levelpads + (temp_a5 << 5);
         if (!temp_t2)
         {
             func_004D4DC0(arg3, 0, arg2, temp_a3 + 0xC, arg1, temp_a5, temp_a6);

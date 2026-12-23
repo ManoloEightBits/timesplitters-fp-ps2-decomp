@@ -13,11 +13,11 @@ extern s32 data_0061E610;
 extern s32 data_0061E614;
 extern s32 data_0061E618;
 extern s32 data_0061E61C;
-extern s32 data_0061E844;
+extern s32 read_buffer;
 extern s32 data_0061E848;
-extern s32 data_0061E850;
-extern s32 data_0061E854;
-extern s32 data_0061E858;
+extern s32 write_buffer;
+extern s32 write_len;
+extern s32 write_overwriteok;
 extern s32 data_0079E5C0;
 extern s32 data_0079E5C4;
 extern s32 data_0079E5C8;
@@ -89,7 +89,7 @@ void mcardFileExists(s32 arg0)
 void mcardFileRead(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     func_005DA1B8(&data_0079EC88, arg0);
-    data_0061E844 = arg1;
+    read_buffer = arg1;
     data_0061E848 = arg2;
     data_0079ED0C = arg3;
     data_0061E610 = 0;
@@ -100,9 +100,9 @@ void mcardFileRead(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 void mcardFileWrite(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     func_005DA1B8(&data_0079ED10, arg0);
-    data_0061E850 = arg1;
-    data_0061E854 = arg2;
-    data_0061E858 = arg3;
+    write_buffer = arg1;
+    write_len = arg2;
+    write_overwriteok = arg3;
     data_0079ED90 = arg4;
     data_0061E614 = 0x28;
     data_0061E610 = 0;
@@ -479,7 +479,7 @@ void func_001148F8(s32 arg0, f32 *arg1, s32 arg2, f32 fparg0)
     if (arg2 != 0)
     {
         var_s2 = 0;
-        for (var_s1 = 0; var_s1 < data_00687674; var_s1++)
+        for (var_s1 = 0; var_s1 < lvnumplayers; var_s1++)
         {
             if (*(s32 *)((u8 *)&players[var_s1] + 4) >= 0)
             {
@@ -493,8 +493,8 @@ void func_001148F8(s32 arg0, f32 *arg1, s32 arg2, f32 fparg0)
     func_00113AC8((u8 *)arg1 + 4, 0, arg0, 0, *arg1, 5e+01f, 1.0f);
 }
 
-extern s32 data_0061E634;
-extern s32 data_0061E638;
+extern s32 mkdir_overwriteok;
+extern s32 mkdir_copyprotect;
 extern s32 data_0079E5D8;
 extern s32 data_0079E658;
 extern s32 data_0079EC80;
@@ -522,8 +522,8 @@ void mcardMkdir(s32 arg0, s32 arg1, s32 arg2)
     makeIconSys(arg0);
     func_005DA1B8(&data_0079E5D8, var_s1);
     data_0079E658 = arg0;
-    data_0061E634 = arg1;
-    data_0061E638 = arg2;
+    mkdir_overwriteok = arg1;
+    mkdir_copyprotect = arg2;
     data_0079EC80 = 0;
     data_0061E614 = 0xE;
     data_0061E610 = 0;

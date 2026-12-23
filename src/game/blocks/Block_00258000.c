@@ -10,7 +10,7 @@ void func_00258918(void)
 
 extern f32 data_00661CF8;
 extern f32 data_00661CFC;
-extern s32 * data_00671420;
+extern s32 * thistexbuf;
 s32 miscTextureGetNum(s32);
 void dlSelectTextureKick(s32);
 void dlSetBlend(s32);
@@ -48,7 +48,7 @@ void func_002596D8(f32 fparg0, f32 fparg1)
         dlSetBlend(2);
         temp_f12 = data_00661CF8 * temp_f20;
         temp_f13 = data_00661CFC * temp_f20;
-        temp_s0 = (temp_v0 * 0x68) + *data_00671420;
+        temp_s0 = (temp_v0 * 0x68) + *thistexbuf;
         func_002DB640(0, 0, ((UnkObj2596D8_temp_s0 *)temp_s0)->mField4C * 0x10, ((UnkObj2596D8_temp_s0 *)temp_s0)->mField52 * 0x10, 0x4B141464, fparg0 - temp_f12, fparg1 - temp_f13, fparg0 + temp_f12, fparg1 + temp_f13);
     }
     return;

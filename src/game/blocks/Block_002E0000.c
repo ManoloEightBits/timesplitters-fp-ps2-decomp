@@ -16,8 +16,8 @@ void func_0057A7C8();                        // 0x0057A7C8
 void func_005C5730(s32, s32, s32, s32);      // 0x005C5730
 extern char data_00672D60;
 extern s32 data_0060CD08;
-extern s32 data_00673160;
-extern s32 data_00673164;
+extern s32 bigbuffer;
+extern s32 downloadbuffer;
 
 void func_002E03D8(s32 arg0)
 {
@@ -42,10 +42,10 @@ s32 func_002E1578()
 // name: TS2 OPM53 SCUS-97176 symtab ImageGetDetails (em/image.c)
 void ImageGetDetails(s32 arg0)
 {
-    data_00673160 = data_0060CD08;
-    data_00673164 = data_0060CD08 + 0x10480;
-    func_00136138(arg0, data_00673160, func_00135B70());
-    GetFormat(data_00673160);
+    bigbuffer = data_0060CD08;
+    downloadbuffer = data_0060CD08 + 0x10480;
+    func_00136138(arg0, bigbuffer, func_00135B70());
+    GetFormat(bigbuffer);
 }
 
 void func_002E2A58()
@@ -465,9 +465,9 @@ extern s32 data_00671E08;
 extern s32 data_00672DF4;
 extern f32 data_00672DFC;
 extern f32 data_00672E04;
-extern s32 data_0076E888;
-extern s32 data_0076E88C;
-extern s32 data_0076E890;
+extern s32 ucodevtxs;
+extern s32 ucodetris;
+extern s32 fxtris;
 extern s32 data_00671DF8;
 s32 func_001042B0(s32);
 void func_005E2D00(s32);
@@ -491,9 +491,9 @@ s32 func_002E0080(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1)
     temp_t0 = arg0 >> 1;
     if (arg0 > 0)
     {
-        data_0076E888 += arg0;
-        data_0076E88C += temp_t0;
-        data_0076E890 += temp_t0;
+        ucodevtxs += arg0;
+        ucodetris += temp_t0;
+        fxtris += temp_t0;
     }
     return 1;
 }

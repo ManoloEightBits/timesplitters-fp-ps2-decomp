@@ -271,7 +271,7 @@ void func_00244088(void)
     data_0080A35C = 0;
 }
 
-extern s32 data_00669380;
+extern s32 updateframesi;
 extern s32 data_0066EBA8;
 
 /* Synthesized from m2c (0x00245180) */
@@ -304,14 +304,14 @@ void func_00245180(void)
             {
                 ((UnkObj245180_var_t1 *)var_t1)->mField00 = 0;
             }
-            ((UnkObj245180_var_t1 *)var_t1)->mField20 = (f32) (temp_f2 - ((1.0f / (f32) data_0066EBA8) * (f32) data_00669380));
+            ((UnkObj245180_var_t1 *)var_t1)->mField20 = (f32) (temp_f2 - ((1.0f / (f32) data_0066EBA8) * (f32) updateframesi));
         }
         var_t1 = (s32 *)((u8 *)var_t1 + 0x38);
     } while ((s32) var_t1 < (s32) (&data_0080A568 + 0x2BC0));
     data_0080D128 = 0;
 }
 
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void *func_00143848();
 
 /* Synthesized from m2c (0x00247528) */
@@ -326,7 +326,7 @@ s32 func_00247528(void)
     s32 var_v0;
     void *temp_v0;
 
-    switch (data_00687670)
+    switch (lvlevelnum)
     {
     case 0x35:
     case 0x44:
@@ -362,7 +362,7 @@ extern s32 data_00668724;
 extern f32 data_00615DD8;
 extern u8 data_00628E9D;
 extern f32 data_00661CFC;
-extern s32 data_00687674;
+extern s32 lvnumplayers;
 s32 func_0010AAA8(s32);
 s32 func_00247470();
 f32 func_00252AF8();
@@ -378,7 +378,7 @@ s32 func_00247DD0(void)
     p = (s32 *)&data_006626B0 + func_003071D8();
     temp_s1 = func_0010AAA8(p[-1]);
     var_s0 = (s32) ((f32) (currentwindow->bottom - data_00668724) - data_00615DD8);
-    if ((data_00628E9D != 0xA) || (data_00687674 < 2) || (func_00247470() == 0))
+    if ((data_00628E9D != 0xA) || (lvnumplayers < 2) || (func_00247470() == 0))
     {
         var_s0 = (s32) (((f32) var_s0 - func_00252AF8()) - (data_00661CFC * 6.0f));
     }

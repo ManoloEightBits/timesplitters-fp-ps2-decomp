@@ -11,7 +11,7 @@ void func_001FFD08();     // 0x001FFD08
 void func_001FFD58();     // 0x001FFD58
 s32 func_00309A48(s32);   // 0x00309A48
 f32 func_003B0518();      // 0x003B0518
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 
 void func_00200248()
 {
@@ -28,7 +28,7 @@ f32 func_00202720()
     f32 var_f0;
 
     var_f0 = 0.0f;
-    if (func_00309A48(data_00687670) != 0)
+    if (func_00309A48(lvlevelnum) != 0)
     {
         var_f0 = func_003B0518();
     }
@@ -141,7 +141,7 @@ typedef struct UnkObj203B08
 
 void func_00203B08(UnkObj203B08 *arg0)
 {
-    if ((data_00628E9D == 0xA) && ((data_00687670 == 0xB) || (data_00687670 == 0x11) || (data_00687670 == 5) || (data_00687670 == 0x1A)) && (arg0->mField1C0 != 3))
+    if ((data_00628E9D == 0xA) && ((lvlevelnum == 0xB) || (lvlevelnum == 0x11) || (lvlevelnum == 5) || (lvlevelnum == 0x1A)) && (arg0->mField1C0 != 3))
     {
         arg0->mField1C0 = 3;
         arg0->mField1B8 = (f32) (arg0->mField1B8 * 0.55f);

@@ -271,7 +271,7 @@ void func_003B9D98(UnkObj3B9D98 *arg0, UnkObj3B9D98_arg1 *arg1, f32 fparg0)
     }
 }
 
-extern s32 data_0064A188;
+extern s32 levelpads;
 extern s32 data_00653B00;
 void func_003B8498(s32, s32, s32, s32, s32);
 s32 func_00134378(s32);
@@ -313,11 +313,10 @@ void func_003B83B8(void)
             var_s0 = 0;
             var_t2 = ((UnkObj3B83B8_elem *)(u8 *)((*(void **)((u8 *)&data_00653B00))))->mField1534;
         }
-        func_003B8498(var_s0, func_00186078(func_003B86B0(data_0064A188 + (var_t2 << 5))), 2, 1, 1);
+        func_003B8498(var_s0, func_00186078(func_003B86B0(levelpads + (var_t2 << 5))), 2, 1, 1);
     }
 }
 
-extern s32 data_00687674;
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x003B91F8) */
@@ -333,20 +332,20 @@ void func_003B91F8(void)
 {
     s32 var_t2;
 
-    for (var_t2 = 0; var_t2 < data_00687674; var_t2++)
+    for (var_t2 = 0; var_t2 < lvnumplayers; var_t2++)
     {
         ((UnkObj3B91F8_var_t3 *)((void *)((var_t2 * 0x238) + (u8 *)data_006B0000)))->mField04 = 0;
         ((UnkObj3B91F8_var_t3 *)((void *)((var_t2 * 0x238) + (u8 *)data_006B0000)))->mField00 = 0;
         ((UnkObj3B91F8_var_t3 *)((void *)((var_t2 * 0x238) + (u8 *)data_006B0000)))->mField22C = 0;
     }
-    func_005D7F08(data_006B0000, 0, ((data_00687674 * 0x238) + 0xF) & ~0xF);
+    func_005D7F08(data_006B0000, 0, ((lvnumplayers * 0x238) + 0xF) & ~0xF);
     data_006B0004 = 0;
     data_006B0008 = 0;
     return;
 }
 
 extern s32 data_006B001C;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 void func_00111F70(s32);
 void func_003D68E8();
 void func_003EC010();
@@ -368,7 +367,7 @@ void func_003BA1E8(void)
 {
     ((UnkObj3BA1E8_elem *)(u8 *)(&data_006B001C))->mField00 = -1;
     func_003D68E8();
-    switch (data_00687670)
+    switch (lvlevelnum)
     {
     case 1:
     case 17:

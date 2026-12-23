@@ -443,7 +443,7 @@ void func_0039CAF8(void)
 }
 
 extern s32 data_00628F80;
-extern u8 data_00669380;
+extern u8 updateframesi;
 
 /* Synthesized from m2c (0x0039F598) */
 typedef struct UnkObj39F598
@@ -458,7 +458,7 @@ s32 func_0039F598(UnkObj39F598 *arg0)
     s32 var_v0;
     s16 temp_t2;
 
-    if ((arg0->mField13C == data_00628F80) || (var_v0 = 1, temp_t2 = arg0->mField13B + data_00669380, arg0->mField13B = temp_t2, ((temp_t2 & 0xFF) == 0)))
+    if ((arg0->mField13C == data_00628F80) || (var_v0 = 1, temp_t2 = arg0->mField13B + updateframesi, arg0->mField13B = temp_t2, ((temp_t2 & 0xFF) == 0)))
     {
         var_v0 = 0;
     }

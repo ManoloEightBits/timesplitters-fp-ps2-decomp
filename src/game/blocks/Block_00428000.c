@@ -8,7 +8,7 @@
 
 void func_0018F328(s32);  // 0x0018F328
 s32 func_0042BBF8(s32 arg0);  // 0x0042BBF8
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006B4DAC;
 extern s32 data_0082BFB4;
 extern s32 data_0082BFB8;
@@ -70,7 +70,7 @@ s32 func_0042B220()
 
 void func_0042BAC8()
 {
-    if (data_00687670 != 0x66)
+    if (lvlevelnum != 0x66)
     {
         if (data_0082BFB4 != 0)
         {
@@ -409,7 +409,7 @@ s32 func_0042BCC8(void)
     s32 var_v0;
 
     var_v0 = 0xA;
-    if (data_00687670 != 0x66)
+    if (lvlevelnum != 0x66)
     {
         var_v0 = func_0042BC98() - data_006B3CD0;
     }
@@ -538,7 +538,7 @@ s32 func_0042B340(void)
 {
     s32 var_v0;
 
-    if ((data_00687670 != 0x64) || (((((UnkObj42B340_elem *)(u8 *)(MM_FileGetChunk(data_006C3EAC, 0xC77668)))->mField244 & 0x8000) != 0)))
+    if ((lvlevelnum != 0x64) || (((((UnkObj42B340_elem *)(u8 *)(MM_FileGetChunk(data_006C3EAC, 0xC77668)))->mField244 & 0x8000) != 0)))
     {
         var_v0 = 1;
     }
