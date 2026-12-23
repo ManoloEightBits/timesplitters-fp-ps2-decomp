@@ -459,6 +459,10 @@ def legal_c(sdef, body, decls, ctx):
         elif re.search(rf'(?m)^extern (?:const )?(?!char|[su]8|void)\w+ \**{name};', shown):
             # The block has it as a word: the sum with its address is in bytes all the same.
             out = re.sub(rf'(?<!\(u8 \*\))(?<![\w)] )&{name}(?= [+-] )|(?<= [+-] )&{name}\b(?!\[|\.)', f'(u8 *)&{name}', out)
+    out = called_fields(out)
+    pointers = set(re.findall(r'\bvoid ?\* ?(\w+)(?=;|\()', shown)) - set(re.findall(r'\bvoid \*\*(\w+)', shown))
+    fields = set(re.findall(r'(?m)^\s+void \*(\w+);', sdef + '\n' + shown))
+    out = pointed_words(out, pointers, fields - set(re.findall(r'(?m)^\s+(?!void)\w+ \*(\w+);', sdef)), shown)
     declared = {n for d in decls if d.startswith('#include') for n in header_names(d)}
     decls = [d for d in decls if not declared & set(re.findall(rf'\b({SYM_NAME})\b', d)) or d.startswith('#include')]
     return sdef, out, decls
@@ -501,6 +505,8 @@ def _convert(addr, sz, conv=None):
             sdef, body = stack_objects.rewrite(addr, sdef, body, struct.unpack(f'<{len(words) // 4}I', words))
         declared = set(re.findall(r'(?m)^(?!extern )\w[\w *]*\b(func_[0-9A-F]{8})\([^;{}]*\)\s*;', ctx))
         decls = [d for d in decls if not declared & set(re.findall(r'\b(func_[0-9A-F]{8})\(', d))]
+        body, decls = agreed_calls(body, decls, ctx)
+        decls = used_results(body, decls, ctx)
     return addr, sz, sdef, body, decls, datasyms
 
 
@@ -592,7 +598,81 @@ def with_results(text, decls):
         m = re.match(r'(?:extern )?([\w ]+?[ *]+)(func_[0-9A-F]{8})\(', d)
         if m and m[1].strip() != 'void':
             text = re.sub(rf'(?m)^((?:extern )?)void {m[2]}(\([^;{{]*\);)', rf'\g<1>{m[1]}{m[2]}\g<2>', text)
+        if m and d.rstrip().endswith(f'{m[2]}();'):  # agreed_calls(): the draft and the block disagree on the parameters
+            text = re.sub(rf'(?m)^((?:extern )?[\w ]+?[ *]+{m[2]})\(([^;{{]*)\);', lambda x: f'{x[1]}();' if plain_parameters(x[2]) else x[0], text)
     return text
+
+
+def plain_parameters(params):
+    """Whether a prototype can lose its parameters without changing the code of the calls: only words and pointers."""
+    return all('*' in q or re.match(r'(?:[su]32|int|void)\b', q.strip()) for q in _arguments(params) if q.strip())
+
+
+def agreed_calls(body, decls, ctx):
+    """The calls that pass another number of arguments than the block's prototype. More: the ones past the prototype are what
+    was left in the registers, and go, counting integers and floats apart. Fewer: the prototype loses its parameters, and
+    forwarded_arguments() and completed_calls() look for the ones missing."""
+    decls, at0 = list(decls), body.find('\n{')
+    head, rest = body[:at0], body[at0:]
+    floats = set(re.findall(r'\bf32 (\w+)', body))
+    for ret, name, params in re.findall(r'(?m)^(?:extern )?([\w ]+?[ *]+)(func_[0-9A-F]{8})\(([^;{)]+)\);', ctx):
+        if f'{name}(' not in rest or '...' in params:
+            continue
+        want = [] if params.strip() == 'void' else [q.strip().startswith('f32') for q in _arguments(params)]
+        at, fewer = 0, False
+        while (call := re.compile(rf'\b{name}\(').search(rest, at)):
+            end, at = _balanced_end(rest, call.end() - 1), call.end()
+            args = _arguments(rest[call.end():end - 1]) if end > 0 else []
+            args = [] if args == [''] else args
+            if len(args) < len(want):
+                fewer = True
+            elif len(args) > len(want):
+                kind = [a.strip() in floats or re.fullmatch(r'-?[\d.]+(?:e[+-]?\d+)?f|\(f32\).*', a.strip()) is not None for a in args]
+                queue = {k: [a for a, f in zip(args, kind) if f == k] for k in (False, True)}
+                if all(len(queue[k]) >= want.count(k) for k in queue):
+                    rest = rest[:call.end()] + ', '.join(queue[k].pop(0).strip() for k in want) + rest[end - 1:]
+        if fewer and plain_parameters(params):
+            decls = [d for d in decls if f' {name}(' not in d and f'*{name}(' not in d] + [f'{ret}{name}();']
+    return head + rest, decls
+
+
+def called_fields(out):
+    """`EXPR->mField08(args)` as `((s32 (*)())EXPR->mField08)(args)`: a call through a field m2c gave no function type."""
+    at = 0
+    while (m := re.compile(r'->mField\w+\(').search(out, at)):
+        at, i = m.end(), m.start()
+        while i > 0 and (out[i - 1] == ')' or re.match(r'\w', out[i - 1])):
+            if out[i - 1] == ')':
+                depth = 0
+                while i > 0:
+                    i -= 1
+                    depth += (out[i] == ')') - (out[i] == '(')
+                    if not depth:
+                        break
+            else:
+                i -= 1
+        line = out[out.rfind('\n', 0, i) + 1:i]
+        kind = 'void' if not line.strip() else 's32'
+        new = f'(({kind} (*)()){out[i:m.end() - 1]})('
+        out, at = out[:i] + new + out[m.end():], i + len(new)
+    return out
+
+
+def pointed_words(out, names, fields, shown):
+    """`*P` with `(s32 *)` when P is a `void *`: a global, a field, or what a function returns."""
+    def cast(m):
+        before = out[:m.start()].rstrip()
+        if before and re.search(r'[\w)\]]$', before) and not re.search(r'\b(?:return|case)$', before):
+            return m[0]
+        last = re.search(r'(\w+)$', m[1])[1]
+        # A global or a result used as an address is one, whatever type the block gives it, unless it is a typed pointer.
+        loose = last in names or last.startswith('func_') or last.startswith('data_') and not re.search(rf'\b(?!void)\w+ \*+{last}\b', shown)
+        return f'*(s32 *){m[1]}' if (last in fields if '->' in m[1] else loose) else m[0]
+    out = re.sub(r'\*((?:\(\(\w+ \*\)\w+\)|\w+)(?:->\w+)?)(?![\w\[]| ?->)', cast, out)
+    # `*(P + n) = x;` on a sum of `void *`
+    voids = {n for n in re.findall(r'(?m)^    void \*(\w+);', out)}
+    return re.sub(r'(?m)^(\s+)\*\((\(*[\w>.-]+ \+ [\w>.-]+)\) = ',
+                  lambda m: f'{m[1]}*(s32 *)({m[2]}) = ' if any(x in voids or x in fields for x in re.findall(r'\w+', m[2])) else m[0], out)
 
 
 RESULTS = []  # the declarations of the draft being probed: with_results() applies them to its block
@@ -1911,7 +1991,8 @@ def used_results(body, decls, ctx):
     """The declarations with s32 as the result of the functions declared void whose value the draft uses."""
     text = '\n'.join(decls) + '\n' + ctx
     protos = {}
-    for f in sorted(set(re.findall(r'(?m)^.*[=(!]\s*(func_[0-9A-F]{8})\(', body))):
+    inner = body[body.find('\n{'):]
+    for f in sorted({m[1] for m in re.finditer(r'\b(func_[0-9A-F]{8})\(', inner) if inner[inner.rfind('\n', 0, m.start()) + 1:m.start()].strip()}):
         m = re.search(rf'(?m)^(?:extern )?void ({f}\([^;{{]*\));', text)
         if m:
             protos[f] = m[1]
