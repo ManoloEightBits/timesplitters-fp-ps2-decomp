@@ -269,6 +269,17 @@ The whole set is in `include/game/vertex.h`. `func_00243D20` (872 bytes) and `fu
   elements before the first vertex.
 - When trying forms with a script, put each statement on its own line: a final `return;` on the line of the call does nothing.
 
+`func_002E10E0` (1176 bytes, 2026-12-22) and `func_003483B0` (not matching yet) add:
+
+- **The stack offsets of the spilled locals give the order of the declarations.** In `func_002E10E0` the vertex is at 0, the
+  texture pointer at 4 and the colour at 0x10: declared in that order. A local passed to the 64-bit parameter of
+  `vertexColour` takes 16 bytes.
+- **Two saved registers swapped between two pointers**: change the order in which they are assigned.
+- **One register for two values of the draft** is one variable assigned twice (in `func_003483B0`, `fabsf(x)` and then
+  `1.0f - t`).
+- **A constant that the game loads before a loop**, when ours is written in place: a local assigned inside the loop.
+- `variants.py` tries these in seconds; use `[[* ... ]]` for the orders and `--diff` to see what is left.
+
 ## Packets of the DMA chain (2026-12-22)
 
 How a packet is written through `data_0076E90C` (`docs/BINARY.md`) is open. What was tried, by `packet_forms.py` and by

@@ -21,7 +21,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    that do not match as m2c wrote them (`--status regs`, `--status diff`), over those that need no struct, and over
    1,121 functions the sweep had merged with the one before (a function can end in a branch back to its epilogue or in
    a tail call; `inspect_tu.parse_func_boundaries` now finds the next one when it opens a stack frame).
-   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 7,130 match,
+   Rewrites guided by the difference (`near` and `emit`, `docs/MATCHING.md`) came last. `check_all.py` 7,131 match,
    SHA identical. Next:
    - **Done 2026-12-22, the two steps the owner chose:** everything under `NON_MATCHING` matches (11 functions, with
      `gameConvertRankToString` and `func_003889E8`; the forms are in `docs/MATCHING.md`), and the game was swept again
@@ -36,8 +36,8 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `use_types.py --draft`.
    - **Vertices** (`data_00672E20` to `data_00672E30`, 2026-12-22): the inline functions of the source are known and are in
      `include/game/vertex.h` (`docs/MATCHING.md`, "Vertices written through inline functions"). Match: `func_002E1018`,
-     `func_00243D20`, `func_004649C0`. 83 drafts left, most of them with the test for 0x48 vertices; they are medium and large, so write them by hand with
-     those functions. Tried and open, for reasons other than the vertices: `func_003F1838` (7 words, under `NON_MATCHING`),
+     `func_00243D20`, `func_004649C0`, `func_002E10E0`. 82 drafts left, most of them with the test for 0x48 vertices; they are medium and large, so write them by hand with
+     those functions. Tried and open, for reasons other than the vertices: `func_003F1838` (7 words) and `func_003483B0` (46 of 328), under `NON_MATCHING`;
      `func_00427E68` (the packing of the colour), `func_00123430` (vectors on the stack), `func_00428540` (which value goes in
      which saved register).
    - **Name sweep** (asked for by the owner, 2026-12-22): 43 functions named from TS2 (`docs/BINARY.md`, "Functions named

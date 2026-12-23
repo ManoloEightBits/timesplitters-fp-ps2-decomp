@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/vertex.h"
 
 // Functions of 0x00348000..0x0034BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -156,3 +157,123 @@ void func_0034BCE8(UnkObj34BCE8 *arg0)
     arg0->mField18 = (s32) (arg0->mField18 | 2);
     arg0->mField68 = (f32) (arg0->mFieldAC + temp_f0);
 }
+
+#ifdef NON_MATCHING
+/* 0x003483B0, 1312 bytes: a strip of 0x90 pairs of vertices that turns around a point and goes up, with the alpha of each
+   pair from its distance to data_00691998. Same length; 46 of 328 words differ: two saved registers are swapped (the alpha
+   and the z of the vertex), the registers of the byte swap, and the order of the instructions after the first texture
+   coordinates, where the game loads 1.0 and 44.15 first. Tried with variants.py: the orders of the four parts of the byte
+   swap; the colour through a local pointer, a parameter of 32 or 64 bits, or the global; vectors by component or through
+   inline functions; the texture coordinates before, between and after the vector. */
+typedef struct UnkObj3483B0_vector
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj3483B0_vector;
+
+typedef struct UnkObj3483B0
+{
+    u8 pad00[0x1A4];
+    f32 mField1A4; /* 0x1A4 */
+} UnkObj3483B0;
+
+extern f32 data_00669400[];
+extern f32 data_00691994;
+extern s32 data_00691998;
+UnkObj3483B0 *func_003960C0(s32);
+void func_002CFD50(s32);
+void func_002D0960(s32);
+s32 miscTextureGetNum(s32);
+void func_002E0B58(s32, s32, s32, s32, s32);
+void func_002E0F48(void);
+
+static inline f32 sine3483B0(f32 angle)
+{
+    return data_00669400[(s32)(angle * 325.9493103027344f + 0.5f) & 0x7FF];
+}
+
+static inline f32 cosine3483B0(f32 angle)
+{
+    return data_00669400[((s32)(angle * 325.9493103027344f + 0.5f) + 0x200) & 0x7FF];
+}
+
+static inline u32 swap3483B0(u32 c)
+{
+    return (((c >> 8) & 0xFF) << 16) | (c >> 24) | (((c >> 16) & 0xFF) << 8) | ((c & 0xFF) << 24);
+}
+
+static inline void colour3483B0(u32 c)
+{
+    u32 *p = data_00672E28;
+
+    *p++ = c;
+    data_00672E28 = p;
+}
+
+void func_003483B0(void)
+{
+    UnkObj3483B0_vector pos = {20.4f, 38.6f, 164.9f};
+    UnkObj3483B0_vector d;
+    UnkObj3483B0_vector v;
+    s32 step = data_00691998;
+    f32 angle = data_00691994;
+    UnkObj3483B0 *obj = func_003960C0(0x434F5245); /* 'CORE' */
+    f32 twice;
+    f32 fade;
+    f32 t;
+    f32 alpha;
+    u32 white;
+    s32 i;
+
+    if (obj == 0)
+    {
+        return;
+    }
+    if (obj->mField1A4 <= 0.0f)
+    {
+        return;
+    }
+    twice = obj->mField1A4 * 2.0f;
+    fade = (twice < 1.0f) ? 1.0f - twice : 0.0f;
+    func_002CFD50(2);
+    func_002D0960(2);
+    func_002E0B58(2, 0x92, 0, 0x120, miscTextureGetNum(0));
+    angle = (s32)(angle / 0.2617993950843811f) * 6.2831854820251465f / 24.0f;
+    for (i = 0; i < 0x90; i++)
+    {
+        alpha = fabsf((i - step) / 144.0f);
+        t = alpha / fade;
+        t = (t < 1.0f) ? t : 1.0f;
+        alpha = 1.0f - t;
+        d.x = cosine3483B0(angle) * 1.3f;
+        d.y = 0.0f;
+        d.z = sine3483B0(angle) * 1.3f;
+        v.x = pos.x + d.x;
+        v.y = pos.y + d.y;
+        v.z = pos.z + d.z;
+        vertexPutBatch(v.x, v.y, v.z);
+        if (i == 0 || i == 0x8F)
+        {
+            vertexColour(0xFFFFFF);
+        }
+        else
+        {
+            colour3483B0(swap3483B0((s32)(alpha * 127.0f) & ~0x80));
+        }
+        vertexTexture(0.0f, 0.0f);
+        d.y = (pos.y - 44.15f) * 0.1f;
+        v.x = pos.x + d.x * 7.69231f;
+        v.y = pos.y + d.y * 7.69231f;
+        v.z = pos.z + d.z * 7.69231f;
+        vertexPutBatch(v.x, v.y, v.z);
+        white = 0xFFFFFF;
+        colour3483B0(white);
+        vertexTexture(0.0f, 0.0f);
+        pos.y += 0.0770833f;
+        angle += 0.2617993950843811f;
+    }
+    func_002E0F48();
+    return;
+}
+#endif

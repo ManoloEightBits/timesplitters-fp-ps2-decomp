@@ -327,3 +327,98 @@ void func_002E1018(u16 *arg0, u32 *arg1, s32 *arg2, s32 arg3)
     }
     data_00672E2C = (f32 *)p;
 }
+
+extern s32 data_0081DEA4; /* kind of primitive, the first argument of func_002E0B58 */
+void func_002E0440();
+
+/* 0x002E10E0: ends the batch and starts another with the same primitive. The last two vertices of a strip (2), or the last
+   one of a line (1), are written again at the start of the new batch. */
+void func_002E10E0(void)
+{
+    if (data_0081DEA4 == 2)
+    {
+        if (data_00671E0C != 0)
+        {
+            s32 count = (data_00671E0C == 1) ? 1 : 3;
+            u16 *v0;
+            u16 *v1;
+            u32 *c0;
+            u32 *c1;
+            s32 *t0;
+            s32 *t1;
+
+            v1 = (u16 *)data_00672E24 - 4;
+            v0 = v1 - 4;
+            c1 = data_00672E28 - 1;
+            c0 = c1 - 1;
+            t1 = (s32 *)data_00672E2C - count;
+            t0 = t1 - count;
+            func_002E0D38();
+            func_002E0440();
+            func_002E1018(v0, c0, t1, count);
+            func_002E1018(v1, c1, t0, count);
+        }
+        else
+        {
+            Vertex *v0;
+            Vertex *v1;
+            f32 *t0;
+            f32 *t1;
+            u32 c0;
+            u32 c1;
+
+            v1 = data_00672E24 - 1;
+            v0 = data_00672E24 - 2;
+            c1 = data_00672E28[-1];
+            c0 = data_00672E28[-2];
+            t1 = data_00672E2C - 3;
+            t0 = data_00672E2C - 6;
+            func_002E0D38();
+            func_002E0440();
+            vertexPutBatch(v0->x, v0->y, v0->z);
+            vertexColour(c0);
+            vertexTexture(t0[0], t0[1]);
+            vertexPutBatch(v1->x, v1->y, v1->z);
+            vertexColour(c1);
+            vertexTexture(t1[0], t1[1]);
+        }
+    }
+    else if (data_0081DEA4 == 1)
+    {
+        if (data_00671E0C != 0)
+        {
+            s32 count = (data_00671E0C == 1) ? 1 : 3;
+            u16 *v0;
+            u32 *c0;
+            s32 *t0;
+
+            v0 = (u16 *)data_00672E24 - 4;
+            t0 = (s32 *)data_00672E2C - count;
+            c0 = data_00672E28 - 1;
+            func_002E0D38();
+            func_002E0440();
+            func_002E1018(v0, c0, t0, count);
+        }
+        else
+        {
+            Vertex *v0;
+            f32 *t0;
+            u32 c0;
+
+            v0 = data_00672E24 - 1;
+            c0 = data_00672E28[-1];
+            t0 = data_00672E2C - 3;
+            func_002E0D38();
+            func_002E0440();
+            vertexPutBatch(v0->x, v0->y, v0->z);
+            vertexColour(c0);
+            vertexTexture(t0[0], t0[1]);
+        }
+    }
+    else
+    {
+        func_002E0D38();
+        func_002E0440();
+    }
+    return;
+}
