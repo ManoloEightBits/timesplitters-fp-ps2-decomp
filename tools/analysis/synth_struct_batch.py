@@ -198,6 +198,31 @@ def _strip_draft_header(draft_text, addr, conv):
     return body, decls, datasyms, None
 
 
+LOCAL_BASE = r'(?:(?:temp|var)_\w+|sp[0-9A-F]+)'
+FIELD = re.compile(r'M2C_FIELD\(\s*([A-Za-z_]\w*)\s*,\s*([^,]+?)\s*,\s*(-?(?:0x[0-9A-Fa-f]+|\d+))\s*\)')
+FIELD_SIZES = {'f64': 8, 's64': 8, 'u64': 8, 's16': 2, 'u16': 2, 's8': 1, 'u8': 1}
+
+
+def by_address(text):
+    """The fields no structure can hold, as loads from an address: those before the start of the object (a pointer into
+    the middle of one), and those that overlap another one of the same base read with another type."""
+    taken, apart = {}, set()
+    for base, typ, off in sorted(set(FIELD.findall(text)), key=lambda f: (f[0], int(f[2], 0), f[1])):
+        size, off = FIELD_SIZES.get(typ.replace('*', '').strip() if typ.count('*') == 1 else '', 4), int(off, 0)
+        start, end = taken.get(base, (None, 0))
+        if off < 0 or off % size or off < end and off != start:
+            apart.add((base, off))
+        else:
+            taken[base] = off, max(off + size, end)
+
+    def load(m):
+        off = int(m[3], 0)
+        if (m[1], off) not in apart:
+            return m[0]
+        return f'(*({m[2]})((u8 *){m[1]} {"-" if off < 0 else "+"} 0x{abs(off):X}))'
+    return FIELD.sub(load, text)
+
+
 def infer_arg0_struct(addr, draft_text, conv=None):
     """If draft_text only accesses M2C_FIELD on arg0 (and has no blockers), return (struct_def, new_func, decls, datasyms) or (None, reason, None, None)."""
     if 'M2C_ERROR' in draft_text:
@@ -217,7 +242,7 @@ def infer_arg0_struct(addr, draft_text, conv=None):
 
     # Fold `temp_X = argN + OFF;` (and `temp_X = argN;`) followed by `M2C_FIELD(temp_X, T *, K)` -> `M2C_FIELD(argN, T *, OFF + K)`
     text = draft_text
-    for tm in re.finditer(r'^\s*(\w+)\s*=\s*(arg[0-3])(?:\s*\+\s*((?:0x[0-9A-Fa-f]+|\d+)))?\s*;\s*$', text, re.M):
+    for tm in re.finditer(r'^\s*(\w+)\s*=\s*(arg\d)(?:\s*\+\s*((?:0x[0-9A-Fa-f]+|\d+)))?\s*;\s*$', text, re.M):
         tvar, argn, base_off = tm.group(1), tm.group(2), int(tm.group(3), 0) if tm.group(3) else 0
         if not re.fullmatch(r'(?:temp|var|sp)_?\w*', tvar):  # `data_X = arg0;` is a store, not a copy
             continue
@@ -250,11 +275,12 @@ def infer_arg0_struct(addr, draft_text, conv=None):
         text,
     )
 
+    text = by_address(text)
     fields = re.findall(r'M2C_FIELD\(\s*([A-Za-z_]\w*)\s*,\s*([^,]+?)\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)', text)
     if not fields and not arr_fields and 'M2C_FIELD' not in text:
         return '', text, decls, datasyms  # no struct needed (draft_to_c.py's case): only the probe is left
     bases = sorted({b for b, _, _ in fields} | ({'arg0'} if arr_fields else set()))
-    bad_bases = [b for b in bases if not re.match(rf'^(?:arg[0-3]|{DATA_NAME}|(?:temp|var)_\w+)$', b)]
+    bad_bases = [b for b in bases if not re.match(rf'^(?:arg\d|{DATA_NAME}|{LOCAL_BASE})$', b)]
     if bad_bases:
         return None, 'other base: ' + ','.join(bad_bases), None, None
     lines = text.splitlines()
@@ -335,7 +361,7 @@ def infer_arg0_struct(addr, draft_text, conv=None):
                     s_lines.append(f'    {typ} {fname}; /* 0x{off:02X} */')
             cur = off + sz
         s_lines.append(f'}} {sname};')
-        if b in cast_bases or re.fullmatch(DATA_NAME, b) or re.match(r'^(?:temp|var)_', b):
+        if b in cast_bases or re.fullmatch(DATA_NAME, b) or re.fullmatch(LOCAL_BASE, b):
             # Cast globals and local temp/var pointers so declarations never conflict.
             pass
         else:
@@ -353,7 +379,7 @@ def infer_arg0_struct(addr, draft_text, conv=None):
             # The draft's `*data_X`: the global holds a pointer to the base, so the base is read through its value.
             target_expr = f'(({sname} *)(*(void **){b}))'
         else:
-            target_expr = f'(({sname} *){b})' if (b in cast_bases or re.fullmatch(DATA_NAME, b) or re.match(r'^(?:temp|var)_', b)) else b
+            target_expr = f'(({sname} *){b})' if (b in cast_bases or re.fullmatch(DATA_NAME, b) or re.fullmatch(LOCAL_BASE, b)) else b
         body = re.sub(
             rf'M2C_FIELD\(\s*{b}\s*,\s*[^,]+?\s*,\s*((?:0x[0-9A-Fa-f]+|-?\d+))\s*\)',
             lambda m, te=target_expr: f'{te}->mField{int(m.group(1), 0):02X}',

@@ -54,6 +54,7 @@ from tsfp_paths import SLUS, SWEEP  # noqa: E402
 import tsfp_paths  # noqa: E402
 import inspect_tu as itu  # noqa: E402
 import progress  # noqa: E402
+import switch_forms  # noqa: E402
 import verify  # noqa: E402
 
 OUT = SWEEP
@@ -170,6 +171,42 @@ def first_error(stderr):
     return lines[-1][:120] if lines else 'failed'
 
 
+def floats_as_pointers(draft):
+    """`M2C_BITWISE(void *, x)`: a float m2c gives to a parameter it took for a pointer. The call gets the float and the
+    prototype the type."""
+    while m := re.search(r'M2C_BITWISE\((?:void|M2C_UNK) \*, ', draft):
+        depth, k = 1, m.end()
+        while k < len(draft) and depth:
+            depth += (draft[k] == '(') - (draft[k] == ')')
+            k += 1
+        depth, place, at = 0, 0, m.start()  # back to the call it is an argument of
+        while at > 0 and depth >= 0 and draft[at - 1] not in ';{}':
+            at -= 1
+            depth += (draft[at] == ')') - (draft[at] == '(')
+            place += draft[at] == ',' and not depth
+        callee = re.search(r'(\w+)$', draft[:at]) if draft[at] == '(' and depth < 0 else None
+        draft = draft[:m.start()] + draft[m.end():k - 1] + draft[k:]
+        proto = callee and re.search(rf'(?m)^(\w[\w *]*?\b{callee[1]})\(([^()\n]*)\);', draft)
+        if proto:
+            types = proto[2].split(', ')
+            if place < len(types):
+                types[place] = 'f32'
+                draft = draft[:proto.start(2)] + ', '.join(types) + draft[proto.end(2):]
+    return draft
+
+
+def called_through(line):
+    """`*(address)(...)`, a call through a pointer kept at an address, with the type C needs for it."""
+    for m in re.finditer(r'(?<![\w)])\*\(', line):
+        depth, k = 1, m.end()
+        while k < len(line) and depth:
+            depth += (line[k] == '(') - (line[k] == ')')
+            k += 1
+        if line[k:k + 1] == '(' and not re.match(r'\w+ ?\(?\*+\)?[ ()]*\)', line[m.end():]):
+            return f'{line[:m.start()]}(*(s32 (**)())({line[m.end():k - 1]}))' + line[k:]
+    return line
+
+
 def fix_draft(draft, err, stderr):
     """(draft, what was changed) for compile errors with a mechanical fix, else (None, None).
 
@@ -189,6 +226,13 @@ def fix_draft(draft, err, stderr):
     if m:
         new = re.sub(r'(?m)^(\w[^\n]*?\b%s)\([^\n]*\);' % re.escape(m.group(1)), r'\1();', draft)
         return (new, 'unprototyped ' + m.group(1)) if new != draft else (None, None)
+    if m := re.search(r"conflicting types for `(\w+)'", stderr):
+        # m2c writes one prototype for each way of calling it: one without parameters takes them all.
+        found = re.findall(rf'(?m)^(\w[\w *]*?\**) ?\b{m[1]}\([^;{{}}]*\);[^\n]*\n', draft)
+        if len(found) > 1:
+            kind = next((k for k in found if '*' in k), next((k for k in found if k not in ('void', 'M2C_UNK')), 's32'))
+            text = re.sub(rf'(?m)^\w[\w *]*?\b{m[1]}\([^;{{}}]*\);[^\n]*\n', '', draft)
+            return f'{kind} {m[1]}();\n{text}', 'one prototype of ' + m[1]
     if 'called object is not a function' in stderr:
         clines = {int(n) - prelude(draft).count('\n') for n in re.findall(
             r'^\S+?:(\d+): called object is not a function', stderr, re.M)}
@@ -197,18 +241,25 @@ def fix_draft(draft, err, stderr):
             for n in clines:
                 if 1 <= n <= len(text):
                     text[n - 1] = re.sub(r'(?<![\w)])\*(\w+)\(', r'(*\1)(', text[n - 1])
+                    text[n - 1] = called_through(text[n - 1])
             new = '\n'.join(text)
             if new != draft:
                 return new, 'parenthesized function pointer call'
+    new = floats_as_pointers(re.sub(r'(?<![\w)])(&?sp[0-9A-F]+) - sp\b', r'((s32) \1 - (s32) sp)', draft))
+    if new != draft:
+        return new, 'differences and floats given as pointers'
     lines = {int(n) - prelude(draft).count('\n') for n in re.findall(
-        r'^\S+?:(\d+): (?:invalid type argument of `unary \*\'|void value not ignored)', stderr, re.M)}
+        r'^\S+?:(\d+): (?:invalid type argument of `unary \*\'|void value not ignored|invalid use of void expression)', stderr, re.M)}
     if lines:
         text = draft.split('\n')
         for n in lines:
             if 1 <= n <= len(text):
                 text[n - 1] = re.sub(r'\*\*\(\s*([^*()]+?)\s*\*\)\(', r'**(\1 **)(', text[n - 1])
-                text[n - 1] = re.sub(r'(?<![\w)\]])\*\((?!s32 \*\))', '*(s32 *)(', text[n - 1])
+                text[n - 1] = re.sub(r'(?<![\w)\]*])\*\*\((?!\w+ \*+\))', '**(s32 **)(', text[n - 1])
+                text[n - 1] = re.sub(r'(?<![\w)\]*])\*\((?!\w+ \*+\))', '*(s32 *)(', text[n - 1])
                 text[n - 1] = text[n - 1].replace('*(void *)', '*(s32 *)')
+                for name in re.findall(r'(?m)^    void \*(\w+);', draft):
+                    text[n - 1] = re.sub(rf'(?<![\w)\]])\*{name}\b(?! *[-+*]?=? *\()', f'*(s32 *){name}', text[n - 1])
         new = '\n'.join(text)
         return (new, 'untyped deref read as s32') if new != draft else (None, None)
     return None, None
@@ -344,6 +395,7 @@ class Sweep:
         """Compile one m2c draft and compare it with the game: (result row, draft as compiled)."""
         draft = UNK_GLOBAL.sub(r'extern char \1;', DIV_CHECK.sub('', draft))
         draft = re.sub(r'\.L([0-9A-Fa-f]{8})\b', lambda m: 'func_' + m.group(1), draft)
+        draft = switch_forms.at_home(draft)
         draft, filled = fill_params(draft, addr)
         if 'unknown instruction' in draft:
             insns = sorted(set(re.findall(r'unknown instruction: (\S+)', draft)))

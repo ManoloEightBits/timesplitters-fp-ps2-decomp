@@ -55,6 +55,7 @@ import reread_forms  # noqa: E402
 import return_forms  # noqa: E402
 import table_forms  # noqa: E402
 import step_forms  # noqa: E402
+import switch_forms  # noqa: E402
 import vector_forms  # noqa: E402
 import ts2_calls  # noqa: E402
 import ts2_match  # noqa: E402
@@ -1462,6 +1463,45 @@ class StepForms(unittest.TestCase):
     def test_stores_of_one_constant_change_places(self):
         out = list(step_forms.stores('    p->a = 0;\n    p->b = 1;\n    p->c = 0;'))
         self.assertEqual(out, ['    p->c = 0;\n    p->b = 1;\n    p->a = 0;'])
+
+
+class SweepRepairs(unittest.TestCase):
+    def test_one_prototype_for_two_ways_of_calling(self):
+        draft = 'M2C_UNK f(s32, s32);   /* extern */\ns32 f(M2C_UNK);\nvoid g(void)\n{\n    f(f(0), 1);\n}\n'
+        out, _ = m2c_sweep.fix_draft(draft, '', "x.c:2: conflicting types for `f'")
+        self.assertEqual(out, 's32 f();\nvoid g(void)\n{\n    f(f(0), 1);\n}\n')
+
+    def test_a_float_given_as_a_pointer(self):
+        draft = 'void f(void *, f32, void *);\nvoid g(void)\n{\n    f(p, h(1, 2), M2C_BITWISE(void *, -(a + b)));\n}\n'
+        self.assertEqual(m2c_sweep.floats_as_pointers(draft),
+                         'void f(void *, f32, f32);\nvoid g(void)\n{\n    f(p, h(1, 2), -(a + b));\n}\n')
+
+    def test_a_call_through_an_address(self):
+        self.assertEqual(m2c_sweep.called_through('    *((f() * 8) + &t)(a);'), '    (*(s32 (**)())((f() * 8) + &t))(a);')
+        self.assertEqual(m2c_sweep.called_through('    x = *(s32 *)(a);'), '    x = *(s32 *)(a);')
+
+
+class FieldsByAddress(unittest.TestCase):
+    def test_what_no_structure_holds(self):
+        text = 'M2C_FIELD(a, s32 *, 4) + M2C_FIELD(a, s32 *, -8) + M2C_FIELD(a, u8 *, 6) + M2C_FIELD(b, s16 *, 0x10)'
+        self.assertEqual(synth_struct_batch.by_address(text), 'M2C_FIELD(a, s32 *, 4) + (*(s32 *)((u8 *)a - 0x8)) + (*(u8 *)((u8 *)a + 0x6)) + '
+                                               'M2C_FIELD(b, s16 *, 0x10)')
+
+
+class SwitchForms(unittest.TestCase):
+    def test_a_case_outside_its_switch(self):
+        text = 'if (a)\n{\n    switch (b)\n    {\n    case 0:\n        return 1;\n    }\n}\nelse\n{\ncase 3:\n    return 2;\n}'
+        self.assertEqual(switch_forms.at_home(text),
+                         'if (a)\n{\n    switch (b)\n    {\n    case 3:\n        goto case1_3;\n    case 0:\n        return 1;\n    }\n}\n'
+                         'else\n{\ncase1_3:;\n    return 2;\n}')
+
+    def test_a_case_inside_another_switch(self):
+        text = ('switch (a) /* switch 1 */\n{\ncase 0: /* switch 1 */\n    switch (a) /* switch 2; irregular */\n    {\n'
+                '    case 1: /* switch 1 */\n    case 1: /* switch 2 */\n        f();\n    }\n}')
+        out = switch_forms.at_home(text)
+        self.assertIn('{\ncase 1:\n    goto case1_1;\ncase 0:', out)
+        self.assertIn('case1_1:;\n    case 1: /* switch 2 */', out)
+        self.assertEqual(switch_forms.at_home(out), out)
 
 
 class DraftEdits(unittest.TestCase):
