@@ -1181,3 +1181,10 @@ void func_0049F4E8(UnkObj49F4E8 *arg0)
     func_001582D8(data_00643674, ((data_00645100 + (data_00645108 * 5.0f) + (data_00645108 * 0.1f) + (data_00645108 * 6.0f)) - data_00645100) * data_00645110);
     return;
 }
+
+/* Synthesized from m2c (0x0049E940) */
+void func_0049E940(void)
+{
+    (*(void (**)())((func_0049E658() * 8) + &data_006C4D38))();
+    return;
+}

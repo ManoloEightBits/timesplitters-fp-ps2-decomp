@@ -299,3 +299,12 @@ s32 func_003D40F0(s32 arg0)
     int tmp1 = ((arg0 * 8) + &data_0066BBC0);
     return ((UnkObj3D40F0_elem *)(u8 *)((*(void **)((u8 *)((*(void **)((u8 *)tmp1 + 4))) + 0x7C))))->mField3C;
 }
+
+/* Synthesized from m2c (0x003D6890) */
+void func_003D6890(s32 arg0, s32 arg1, f32 fparg0)
+{
+    if ((arg0 < data_0064A340) && (arg1 < data_0064A340))
+    {
+        *(f32 *)((arg1 * 4) + *(s32 *)((arg0 * 4) + data_006B0628)) = fparg0;
+    }
+}

@@ -1282,3 +1282,47 @@ void func_001521C8(UnkObj1521C8 *arg0, UnkObj1521C8_arg1 *arg1, UnkObj1521C8_arg
     arg2->mField0C = (f32) (temp_f3 + (arg1->mField70 * (*(f32 *)((u8 *)&data_00645100 + 0x8))));
     return;
 }
+
+/* Synthesized from m2c (0x00151870) */
+typedef struct UnkObj151870
+{
+    char pad00[0x1C];
+    void *mField1C; /* 0x1C */
+    char pad20[0x18C];
+    u32 mField1AC; /* 0x1AC */
+    f32 mField1B0; /* 0x1B0 */
+    f32 mField1B4; /* 0x1B4 */
+} UnkObj151870;
+typedef struct UnkObj151870_elem
+{
+    char pad00[0x38];
+    f32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+} UnkObj151870_elem;
+
+void func_00151870(UnkObj151870 *arg0)
+{
+    arg0->mField1B4 = 0.0f;
+    switch (arg0->mField1AC)
+    {
+    case 0:
+    case 1:
+        break;
+    case 2:
+        if (((struct { char pad00[0x38]; f32 in; f32 out; } *)arg0->mField1C)->in > 0.0f)
+        {
+            arg0->mField1B4 = arg0->mField1B0 / ((struct { char pad00[0x38]; f32 in; f32 out; } *)arg0->mField1C)->in;
+        }
+        break;
+    case 3:
+        arg0->mField1B4 = 1.0f;
+        break;
+    case 4:
+    case 5:
+        if (((struct { char pad00[0x38]; f32 in; f32 out; } *)arg0->mField1C)->out > 0.0f)
+        {
+            arg0->mField1B4 = 1.0f - arg0->mField1B0 / ((struct { char pad00[0x38]; f32 in; f32 out; } *)arg0->mField1C)->out;
+        }
+        break;
+    }
+}

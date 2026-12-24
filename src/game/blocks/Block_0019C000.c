@@ -191,3 +191,36 @@ s32 func_0019CF90(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     }
     return var_v0;
 }
+
+f32 func_00278378(f32);
+
+/* Synthesized from m2c (0x0019CED0) */
+typedef struct UnkObj19CED0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj19CED0;
+typedef struct UnkObj19CED0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj19CED0_arg1;
+
+f32 func_0019CED0(UnkObj19CED0 *arg0, UnkObj19CED0_arg1 *arg1)
+{
+    f32 temp_f0;
+    f32 var_f0;
+
+    temp_f0 = ((1.5707964f - func_00278378((arg1->mField00 * arg0->mField00) + (arg1->mField04 * arg0->mField04) + (arg1->mField08 * arg0->mField08))) * 1.8e+02f) / 3.1415927f;
+    if (temp_f0 < 9e+01f)
+    {
+        var_f0 = (9e+01f - temp_f0) / 9e+01f;
+    }
+    else
+    {
+        var_f0 = -((temp_f0 - 9e+01f) / 9e+01f);
+    }
+    return var_f0;
+}

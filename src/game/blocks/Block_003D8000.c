@@ -73,7 +73,8 @@ void func_003DA7D0(UnkObj3DA7D0 *arg0)
 }
 
 extern u8 data_00628E9D;
-s32 func_003DBEC0(s32);
+struct UnkObj3DBEC0;
+s32 func_003DBEC0(struct UnkObj3DBEC0 *arg0);
 typedef struct UnkObj3DBE50
 {
     char pad00[0xBF8];
@@ -457,4 +458,46 @@ void func_003DAEE8(UnkObj3DAEE8 *arg0)
 
     temp_a7 = ((UnkObj3DAEE8_data_0066B914 *)data_0066B914)->mField3C;
     func_003965D8(((UnkObj3DAEE8_elem *)(u8 *)((((*(s32 *)((u8 *)(arg0->mField7C) + 0x9F4)) * 0x48) + temp_a7)))->mField14);
+}
+
+/* Synthesized from m2c (0x003DBEC0) */
+typedef struct UnkObj3DBEC0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj3DBEC0;
+
+s32 func_003DBEC0(UnkObj3DBEC0 *arg0)
+{
+    s32 var_t3;
+    s32 var_v0;
+
+    switch (lvlevelnum)
+    {
+    case 0x4:
+        var_v0 = arg0->mField08 == 0x43505441;
+        break;
+    case 0x1:
+    case 0x11:
+        var_v0 = arg0->mField08 == 0x4A425448;
+        break;
+    case 0xB:
+    case 0x12:
+        var_v0 = arg0->mField08 == 0x48544950;
+        break;
+    case 0x6:
+    case 0x16:
+        var_v0 = arg0->mField08 == 0x4143484E;
+        break;
+    default:
+        var_v0 = 0;
+        break;
+    case 0x5:
+    case 0x9:
+    case 0xE:
+    case 0x51:
+        var_v0 = arg0->mField08 == 0x52313130;
+        break;
+    }
+    return var_v0;
 }

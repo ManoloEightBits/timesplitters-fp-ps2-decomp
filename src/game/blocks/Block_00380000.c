@@ -615,3 +615,55 @@ block_6:
     }
     return var_v0;
 }
+
+s32 func_00377E50();
+
+/* Synthesized from m2c (0x003838B8) */
+s32 func_003838B8(void)
+{
+    s32 var_v0;
+
+    switch (data_00628EB8)
+    {
+    case 0:
+    case 1:
+    case 2:
+        return func_00377E50();
+    default:
+        var_v0 = 1;
+        return var_v0;
+    case 4:
+    case 15:
+    case 18:
+        var_v0 = 0;
+        /* Duplicate return node #5. Try simplifying control flow for better match */
+        return var_v0;
+    }
+}
+
+/* Synthesized from m2c (0x00382660) */
+s32 func_00382660(s32 arg0, s32 arg1, u32 arg2)
+{
+    s32 ret = 0;
+
+    switch (arg2)
+    {
+    case 0:
+        ret = arg0 < arg1;
+        break;
+    case 1:
+        ret = arg0 <= arg1;
+        break;
+    case 2:
+        ret = arg0 == arg1;
+        break;
+    case 3:
+        ret = arg0 > arg1;
+        break;
+    case 4:
+    case 5:
+        ret = arg0 >= arg1;
+        break;
+    }
+    return ret;
+}

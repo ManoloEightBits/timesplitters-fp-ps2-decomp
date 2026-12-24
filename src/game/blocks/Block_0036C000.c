@@ -378,7 +378,8 @@ void func_0036D1D0(void)
     func_0036CFF8();
 }
 
-void func_0036D650(s32, s32, s32);
+struct UnkObj36D650;
+s32 func_0036D650(struct UnkObj36D650 *arg0, u32 arg1, s32 arg2);
 
 /* Synthesized from m2c (0x0036D760) */
 typedef struct UnkObj36D760
@@ -1716,4 +1717,64 @@ void func_0036CBA8(void)
         }
     }
     return;
+}
+
+void func_0036D510(void *, s32, s32, s32);
+
+/* Synthesized from m2c (0x0036D650) */
+typedef struct UnkObj36D650
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj36D650;
+
+s32 func_0036D650(UnkObj36D650 *arg0, u32 arg1, s32 arg2)
+{
+    s32 var_a1;
+    s32 var_s2;
+    s32 var_a2;
+    s32 var_v0;
+
+    switch (arg1)
+    {
+    case 1:
+        var_s2 = 1;
+block_3:
+        arg0->mField18 = (s32) (arg0->mField18 | 0x40);
+        func_0036D420(var_s2, arg2);
+        var_v0 = 1;
+        break;
+    case 2:
+        var_s2 = 0;
+        goto block_3;
+    default:
+        var_v0 = 0;
+        break;
+    case 4:
+        var_s2 = 6;
+        goto block_3;
+    case 5:
+        var_s2 = 5;
+        goto block_3;
+    case 6:
+        var_s2 = 4;
+        goto block_3;
+    case 7:
+        var_s2 = 2;
+        var_a1 = 0x70000;
+        func_0036D510(arg0, var_a1, (data_00698530 + 0x20), arg2);
+        goto block_3;
+    case 9:
+        var_s2 = 3;
+        var_a1 = 0x90000;
+        func_0036D510(arg0, var_a1, (data_00698530 + 0x28), arg2);
+        goto block_3;
+    case 8:
+    case 10:
+        var_s2 = 7;
+        var_a1 = 0xA0000;
+        func_0036D510(arg0, var_a1, (data_00698530 + 0x30), arg2);
+        goto block_3;
+    }
+    return var_v0;
 }

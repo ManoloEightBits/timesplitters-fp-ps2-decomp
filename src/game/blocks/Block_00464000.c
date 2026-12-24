@@ -141,7 +141,7 @@ s32 func_001C7C18();
 void func_001C7C68(s32);
 s32 func_00460C98(u32);
 void func_004660E0(u32);
-s32 func_00466178(s32);
+s32 func_00466178(u32 arg0);
 void func_004663F8(u32);
 void func_00466A88(u32);
 s32 func_004F6AA0(u32);
@@ -792,4 +792,20 @@ s32 func_00467FC8(s32 *arg0)
         }
     }
     return count;
+}
+
+/* Synthesized from m2c (0x00466178) */
+s32 func_00466178(u32 arg0)
+{
+    s32 var_v0;
+
+    if (arg0 < 4U)
+    {
+        var_v0 = **(s32 **)((arg0 * 4) + &data_0082D8A8) & 1;
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
 }

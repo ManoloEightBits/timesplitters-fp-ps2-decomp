@@ -437,3 +437,13 @@ s32 func_00106048(s32 arg0)
     }
     return 0;
 }
+
+/* Synthesized from m2c (0x00107C90) */
+void memFree(void *arg0)
+{
+    s32 temp_t1;
+
+    temp_t1 = (*(s32 *)((u8 *)arg0 - 0x8));
+    data_00614DC0 = data_00614DC0 + temp_t1 + 0x10;
+    data_00614DBC = data_00614DBC + temp_t1 + 0x10;
+}

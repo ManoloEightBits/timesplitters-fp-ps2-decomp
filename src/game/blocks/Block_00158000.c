@@ -1421,3 +1421,53 @@ f32 func_0015BC68(s32 arg0, UnkObj15BC68_arg1 *arg1)
     }
     return var_f20;
 }
+
+void dlSetBlend(s32);
+void dlSetZB(s32);
+void func_0015A7A0(void *, void *);
+void func_0015AC68(s32, void *, void *);
+void func_0015B098(s32, void *, void *);
+void func_0015B258(s32, void *, void *);
+void func_0015B6E0(s32, void *, void *);
+
+/* Synthesized from m2c (0x0015BA78) */
+typedef struct UnkObj15BA78_arg1
+{
+    char pad00[0xB4];
+    u32 mFieldB4; /* 0xB4 */
+} UnkObj15BA78_arg1;
+typedef struct UnkObj15BA78_sp0
+{
+    char pad00[0x10];
+} UnkObj15BA78_sp0;
+
+void func_0015BA78(s32 arg0, UnkObj15BA78_arg1 *arg1)
+{
+    UnkObj15BA78_sp0 sp0;
+    u32 temp_t2;
+
+    func_0015A7A0(arg1, &sp0);
+    dlSetBlend(1);
+    dlSetZB(0);
+    temp_t2 = arg1->mFieldB4;
+    switch (temp_t2)
+    {
+    case 1:
+        func_0015AC68(arg0, arg1, &sp0);
+        break;
+    case 2:
+        func_0015B098(arg0, arg1, &sp0);
+        break;
+    case 4:
+        func_0015B6A8(arg0, arg1, &sp0);
+        break;
+    case 5:
+    case 6:
+        func_0015B258(arg0, arg1, &sp0);
+        break;
+    case 7:
+        func_0015B6E0(arg0, arg1, &sp0);
+        break;
+    }
+    return;
+}

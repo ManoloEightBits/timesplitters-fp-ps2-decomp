@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/prop.h"
 #include "game/player.h"
 
 // Functions of 0x00284000..0x00287FFF whose class and translation unit are not known yet.
@@ -336,4 +337,191 @@ s32 func_00287938(UnkObj287938 *arg0, s32 arg1, s32 arg2, s32 arg3)
         var_s1 = 0;
     }
     return var_s1;
+}
+
+/* Synthesized from m2c (0x00285748) */
+typedef struct UnkObj285748
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj285748;
+typedef struct UnkObj285748_temp_t0
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+} UnkObj285748_temp_t0;
+
+void func_00285748(UnkObj285748 *arg0, u32 arg1)
+{
+    s32 var_t2;
+    s32 var_t3;
+    s32 var_t3_2;
+    void *temp_t0;
+
+    temp_t0 = arg0->mField7C;
+    switch (arg1)
+    {
+    case 1:
+        var_t2 = -0x17;
+        var_t3 = ((UnkObj285748_temp_t0 *)temp_t0)->mField24 | 1;
+block_3:
+        var_t3_2 = var_t3 & var_t2;
+block_4:
+        ((UnkObj285748_temp_t0 *)temp_t0)->mField24 = var_t3_2;
+        break;
+    case 2:
+        var_t3_2 = ((UnkObj285748_temp_t0 *)temp_t0)->mField24 | 2;
+        goto block_4;
+    case 4:
+        var_t2 = -0x12;
+        var_t3 = ((UnkObj285748_temp_t0 *)temp_t0)->mField24 | 4;
+        goto block_3;
+    case 8:
+        var_t3_2 = (((UnkObj285748_temp_t0 *)temp_t0)->mField24 & ~0x40) | 8;
+        goto block_4;
+    case 16:
+        var_t2 = -6;
+        var_t3 = ((UnkObj285748_temp_t0 *)temp_t0)->mField24 | 0x10;
+        goto block_3;
+    }
+}
+
+extern s32 data_0066B920;
+extern s32 levelpads;
+s32 padNumFromExtref(s16);
+void func_0018F328(void *);
+void func_001D3A68(void *);
+void func_001D4D20(void *);
+void func_001D71C8(void *);
+void func_001F6A20(void *);
+void func_00288FC0(void *, s32);
+void func_002A59B0(void *);
+void func_003027A0(void *);
+void func_00523F08(s32);
+void func_005DA918(void *, const char *, s32);
+
+/* Synthesized from m2c (0x00285DE0) */
+typedef struct UnkObj285DE0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj285DE0;
+typedef struct UnkObj285DE0_temp_a7
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj285DE0_temp_a7;
+typedef struct UnkObj285DE0_temp_s0
+{
+    void *mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x8];
+    s64 mField10; /* 0x10 */
+    s64 mField18; /* 0x18 */
+    char pad20[0x8];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x658];
+    s32 mField684; /* 0x684 */
+    char pad688[0x344];
+    void *mField9CC; /* 0x9CC */
+    char pad9D0[0x228];
+    void *mFieldBF8; /* 0xBF8 */
+    void *mFieldBFC; /* 0xBFC */
+    char padC00[0x10];
+    u32 mFieldC10; /* 0xC10 */
+} UnkObj285DE0_temp_s0;
+typedef struct UnkObj285DE0_temp_t1
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x1A0];
+    s32 mField1CC; /* 0x1CC */
+} UnkObj285DE0_temp_t1;
+typedef struct UnkObj285DE0_temp_t3
+{
+    char pad00[0x8];
+    s16 mField08; /* 0x08 */
+} UnkObj285DE0_temp_t3;
+typedef struct UnkObj285DE0_temp_v0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj285DE0_temp_v0;
+typedef struct UnkObj285DE0_var_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj285DE0_var_t3;
+typedef struct UnkObj285DE0_elem
+{
+    char pad00[0x70];
+    s32 mField70; /* 0x70 */
+} UnkObj285DE0_elem;
+
+void func_00285DE0(UnkObj285DE0 *arg0)
+{
+    s32 temp_a1;
+    void *temp_a7;
+    void *temp_s0;
+    void *temp_t1;
+    void *temp_t3;
+    void *temp_v0;
+    void *var_t3;
+
+    temp_s0 = arg0->mField7C;
+    func_00523F08(temp_s0 + 0xD30);
+    func_00287938(arg0, 5, 0, 0);
+    func_00287698(arg0);
+    func_00287628(arg0);
+    func_00286888(arg0);
+    temp_t1 = ((UnkObj285DE0_temp_s0 *)temp_s0)->mField00;
+    ((UnkObj285DE0_temp_s0 *)temp_s0)->mField18 = 0;
+    ((UnkObj285DE0_temp_t1 *)temp_t1)->mField1CC = 0;
+    ((UnkObj285DE0_temp_s0 *)temp_s0)->mField10 = 0;
+    ((UnkObj285DE0_temp_t1 *)temp_t1)->mField28 = (s32) (((UnkObj285DE0_temp_t1 *)temp_t1)->mField28 & ~0x61);
+    func_001D4D20(temp_s0);
+    ((UnkObj285DE0_temp_s0 *)temp_s0)->mField684 = -1;
+    func_005DA918(temp_s0 + 0x50, "", 0x1E);
+    temp_a7 = ((UnkObj285DE0_temp_s0 *)temp_s0)->mFieldBFC;
+    if (temp_a7 != ((void *)0))
+    {
+        ((UnkObj285DE0_temp_s0 *)temp_s0)->mFieldBFC = ((void *)0);
+        data_0066B920 -= 1;
+        ((UnkObj285DE0_temp_a7 *)temp_a7)->mField04 = (s32) (((UnkObj285DE0_temp_a7 *)temp_a7)->mField04 - 1);
+        ((UnkObj285DE0_temp_a7 *)temp_a7)->mField08 = (s32) (((UnkObj285DE0_temp_a7 *)temp_a7)->mField08 + 1);
+    }
+    if (((UnkObj285DE0_temp_s0 *)temp_s0)->mField28 & 0x400000)
+    {
+        data_0066B920 -= 1;
+    }
+    if (data_00628E9D == 0xA)
+    {
+        func_001F6A20(temp_s0);
+        temp_a1 = ((UnkObj285DE0_elem *)(u8 *)(((UnkObj285DE0_temp_s0 *)temp_s0)->mFieldBF8))->mField70;
+        if (temp_a1 != 0)
+        {
+            func_00288FC0(arg0, temp_a1);
+        }
+    }
+    temp_t3 = ((UnkObj285DE0_temp_s0 *)temp_s0)->mField9CC;
+    if (temp_t3 != ((void *)0))
+    {
+        temp_v0 = (padNumFromExtref(((UnkObj285DE0_temp_t3 *)temp_t3)->mField08) << 5) + ((s32)*(void **)&levelpads);
+        ((UnkObj285DE0_temp_s0 *)temp_s0)->mField9CC = ((void *)0);
+        ((UnkObj285DE0_temp_v0 *)temp_v0)->mField04 = (s32) (((UnkObj285DE0_temp_v0 *)temp_v0)->mField04 & 0xBFFFFFFF);
+    }
+    var_t3 = propFromHandle64A4D4((u32 *)&((UnkObj285DE0_temp_s0 *)temp_s0)->mFieldC10);
+    if (var_t3 != ((void *)0))
+    {
+        func_002A59B0(temp_s0);
+    }
+    ((UnkObj285DE0_temp_s0 *)temp_s0)->mFieldBF8 = ((void *)0);
+    func_001D3A68(temp_s0);
+    ((UnkObj285DE0_temp_s0 *)temp_s0)->mField04 = 0;
+    func_003027A0(temp_s0 + 0xE9C);
+    func_001D71C8(((UnkObj285DE0_temp_s0 *)temp_s0)->mField00);
+    func_0018F328(((UnkObj285DE0_temp_s0 *)temp_s0)->mField00);
+    ((UnkObj285DE0_temp_s0 *)temp_s0)->mField00 = ((void *)0);
+    return;
 }

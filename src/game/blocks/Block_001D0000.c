@@ -351,7 +351,7 @@ s32 func_001D29A0(s32 arg0)
     return var_s1;
 }
 
-s32 func_001D3570(s32);
+s32 func_001D3570(s32 arg0);
 
 /* Synthesized from m2c (0x001D36D8) */
 s32 func_001D36D8(s32 arg0, s32 arg1, u32 arg2)
@@ -486,4 +486,52 @@ void func_001D0B30(void)
         func_001D0AC8();
     }
     return;
+}
+
+/* Synthesized from m2c (0x001D3570) */
+s32 func_001D3570(s32 arg0)
+{
+    s32 var_v0;
+
+    var_v0 = -1;
+    switch (arg0)
+    {
+    case 0x17:
+        var_v0 = 0x5CA;
+        break;
+    case 0x16:
+        var_v0 = 0x5C2;
+        break;
+    case 0x18:
+        var_v0 = 0x5C7;
+        break;
+    case 0x1D:
+        var_v0 = 0x5CF;
+        break;
+    case 0x21:
+        var_v0 = 0x5D2;
+        break;
+    case 0x23:
+        var_v0 = 0x5D7;
+        break;
+    case 0x25:
+        var_v0 = 0x5E1;
+        break;
+    case 0x26:
+        var_v0 = 0x5DC;
+        break;
+    case 0x27:
+        var_v0 = 0x5E4;
+        break;
+    case 0x29:
+        var_v0 = 0x5E7;
+        break;
+    case 0x2A:
+        var_v0 = 0x5ED;
+        break;
+    case 0x5F:
+        var_v0 = 0x628;
+        break;
+    }
+    return var_v0;
 }

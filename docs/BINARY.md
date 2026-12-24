@@ -404,6 +404,8 @@ There are no `GCC`, `SN Systems` or `ProDG` strings and no `.comment` section. W
   `.jcr`.
 - **Prologues:** 11,428 `sd $ra` against 1 `sq $ra`. In Whirl Tour the game saved with `sq` and the runtime with `sd`,
   and that marked the boundary between regions; here it does not.
+- **Code after the return:** in 99 functions the last cases of a switch come after the `jr $ra` and go back with a `b` (`weatherPreload`).
+  The split makes a function of that rest; `inspect_tu.parse_func_boundaries` joins it.
 - **Size:** 13,461 `jr $ra` in `.text`: on the order of 11 to 13 thousand functions (Whirl Tour: ~7,100).
 - **`$gp`:** only 344 loads/stores and 18 `addiu` relative to `$gp`. Almost all code uses `-G0` and some part
   (libraries or crt) uses `-G8`: `verify.py` will have to resolve `R_MIPS_GPREL16` relocations, which Whirl did not need.

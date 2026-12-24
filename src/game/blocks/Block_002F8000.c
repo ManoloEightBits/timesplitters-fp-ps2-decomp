@@ -219,3 +219,89 @@ void func_002F9F40(UnkObj2F9F40 *arg0)
         func_00113AC8(arg0->mField54 + 0x22C, sp, 0xC94, 1, data_0061E60C * (sqrtf(temp_f14) - 0.01f), 5e+01f, (temp_f14 * temp_f14) + 0.6f);
     }
 }
+
+void func_002F10A0(s32, s32, s32, f32, f32);
+void func_002F6D48(void *, s32, s32, s32);
+void func_002F7040();
+
+/* Synthesized from m2c (0x002F8590) */
+typedef struct UnkObj2F8590_arg1
+{
+    char pad00[0x54];
+    s32 mField54; /* 0x54 */
+    char pad58[0x90];
+    s32 mFieldE8; /* 0xE8 */
+} UnkObj2F8590_arg1;
+
+s32 func_002F8590(u32 arg0, UnkObj2F8590_arg1 *arg1, s32 arg2, s32 arg3)
+{
+    s32 var_a0;
+    f32 temp_f20;
+    s32 temp_a0;
+    s32 temp_t3;
+    s32 var_v0;
+
+    switch (arg0)                                   /* switch 1 */
+    {
+    case 0:                                         /* switch 1 */
+        func_00111F70(0xC92);
+        func_00111F70(0xC93);
+        func_00111F70(0xC95);
+        func_00111F70(0xC96);
+        func_00160E20(0x32D);
+        func_00160E20(0xCB);
+        /* fallthrough */
+    default:                                        /* switch 1 */
+block_3:
+        var_v0 = 0;
+        break;
+    case 4:                                         /* switch 1 */
+block_5:
+        var_v0 = 1;
+        break;
+    case 13:                                        /* switch 1 */
+        temp_t3 = arg1->mField54;
+        if (temp_t3 != 0)
+        {
+            func_002F6D48(arg1, temp_t3, 2, 0x7F);
+            var_v0 = 1;
+        }
+        else
+        {
+            goto block_5;
+        }
+        break;
+    case 14:                                        /* switch 1 */
+        func_002F7040();
+        var_v0 = 1;
+        break;
+    case 17:                                        /* switch 1 */
+        temp_a0 = arg1->mFieldE8;
+        switch (temp_a0)                            /* switch 2; irregular */
+        {
+        case 9:                                     /* switch 2 */
+            func_002F0F50(0xC96, arg2, 1);
+            break;
+        case 21:                                    /* switch 2 */
+            func_002F0FE0(0xCBB, arg2, 1, 0.2f);
+            break;
+        case 19:                                    /* switch 2 */
+            if (arg3 != 0)
+            {
+                func_002F0F50(0xC93, arg2, 1);
+                break;
+            }
+            break;
+        case 18:                                    /* switch 2 */
+            if (arg3 != 0)
+            {
+                temp_f20 = 1.2f;
+                func_002F10A0(0xC92, arg2, 1, 1.2916665f, temp_f20);
+                func_002F10A0(0xC93, arg2, 1, 2.6666665f, temp_f20);
+            }
+            break;
+        }
+        goto block_3;
+    }
+    return var_v0;
+}

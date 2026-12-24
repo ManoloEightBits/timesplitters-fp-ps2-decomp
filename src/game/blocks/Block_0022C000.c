@@ -694,3 +694,220 @@ void weatherFireFlyRestart(void)
     }
     data_00660F34 = 0;
 }
+
+extern s32 bgNumRooms;
+extern s32 lvlevelnum;
+void **func_0016CDD0(s32);
+
+/* Synthesized from m2c (0x0022F2C0) */
+typedef struct UnkObj22F2C0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj22F2C0;
+typedef struct UnkObj22F2C0_temp_t2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj22F2C0_temp_t2;
+
+s32 weatherIsInsideWeatherBounds(UnkObj22F2C0 *arg0, s32 arg1, s32 *arg2, s32 arg3)
+{
+    typedef struct { f32 low[3]; f32 high[3]; } Box;
+    f32 *p = (f32 *)arg0;
+    s32 i;
+    s32 n;
+
+    if (lvlevelnum == 0x64 && arg3 != 0 && func_0022F268(arg3) == 0)
+    {
+        return 0;
+    }
+    for (i = 0; i < arg1; i++)
+    {
+        if (arg2[i] > 0 && arg2[i] <= bgNumRooms)
+        {
+            Box **list = (Box **)func_0016CDD0(arg2[i]);
+
+            for (n = 0; list[n] != ((void *)0); n++)
+            {
+                Box *box = list[n];
+
+                if (p[0] >= box->low[0] && p[0] <= box->high[0] && p[1] >= box->low[1] && p[1] <= box->high[1] && p[2] >= box->low[2] && p[2] <= box->high[2])
+                {
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+extern s32 data_00805218;
+extern s32 data_00628E50;
+extern s32 lvnumplayers;
+void *lvGetLevelSetup(s32);
+
+/* Synthesized from m2c (0x0022E8C8) */
+typedef struct UnkObj22E8C8_temp_v0
+{
+    char pad00[0x94];
+    s32 mField94; /* 0x94 */
+    s32 mField98; /* 0x98 */
+} UnkObj22E8C8_temp_v0;
+typedef struct UnkObj22E8C8_elem
+{
+    char pad00[0x4D];
+    u8 mField4D; /* 0x4D */
+    char pad4E[0x2];
+    s32 mField50; /* 0x50 */
+} UnkObj22E8C8_elem;
+
+void weatherPreload(void)
+{
+    typedef struct { u32 kind; char pad04[0x24]; } Entry;
+    typedef struct { char pad00[0x94]; Entry *entries; s32 count; } Level;
+    typedef struct { char pad00[0x4D]; u8 mode; char pad4E[2]; s32 flags; } Options;
+    Level *level = lvGetLevelSetup(lvlevelnum);
+    s32 i;
+
+    data_00805210 = 0;
+    data_00805214 = 0;
+    data_00805218 = 0;
+    data_0080521C = 0;
+    data_00805220 = 0;
+    if (level != ((void *)0))
+    {
+        for (i = 0; i < level->count; i++)
+        {
+            switch (level->entries[i].kind)
+            {
+            case 1:
+            case 2:
+                data_00805210 = 1;
+                break;
+            case 3:
+                data_00805214 = 1;
+                break;
+            case 4:
+                data_00805218 = 1;
+                break;
+            case 5:
+                data_00805220 = 1;
+                break;
+            }
+        }
+    }
+    if (!(((Options *)&data_00628E50)->flags & 0x100000) && ((Options *)&data_00628E50)->mode == 0xA && lvnumplayers >= 2)
+    {
+        data_00805210 = 0;
+    }
+    data_00805218 = 0;
+    if (data_00805210 != 0)
+    {
+        weatherRainPreload();
+    }
+    if (data_00805214 != 0)
+    {
+        weatherSnowPreload();
+    }
+    if (data_00805220 != 0)
+    {
+        weatherFireFlyPreload();
+    }
+    return;
+}
+
+extern s32 * thistexbuf;
+s32 miscTextureGetNum(s32);
+void dlSelectTextureKick(s32);
+void dlSetBlend(s32);
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x0022C580) */
+typedef struct UnkObj22C580_temp_s0_2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0xC];
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    char pad20[0x4];
+    s32 mField24; /* 0x24 */
+} UnkObj22C580_temp_s0_2;
+typedef struct UnkObj22C580_temp_t1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    char pad18[0xC];
+    s32 mField24; /* 0x24 */
+} UnkObj22C580_temp_t1;
+typedef struct UnkObj22C580_temp_t2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj22C580_temp_t2;
+typedef struct UnkObj22C580_elem
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x1E8];
+    s32 mField214; /* 0x214 */
+} UnkObj22C580_elem;
+
+void func_0022C580(s32 arg0, s32 arg1)
+{
+    typedef struct { s32 id; s32 *data; s32 mField08; s32 mField0C; s32 mField10; f32 mField14; f32 mField18; f32 mField1C; f32 time; void *mField24; void *mField28; s32 mField2C[6]; f32 mField44[6]; f32 mField5C[6]; } Weather;
+    typedef struct { char pad00[0x4C]; u16 w; char pad4E[4]; u16 h; char pad54[0x14]; } Tex;
+    typedef struct { f32 x; f32 y; f32 t; f32 mField0C; f32 w; f32 h; f32 w2; f32 h2; f32 mField20; s32 on; } Drop;
+    s32 i;
+    s32 id = miscTextureGetNum(0x351);
+    s32 w;
+    s32 h;
+
+    w = ((Tex *)*(s32 *)thistexbuf)[id].w;
+    h = ((Tex *)*(s32 *)thistexbuf)[id].h;
+    dlSelectTextureKick(id);
+    dlSetBlend(0xA);
+    for (i = 0; i < 100; i++)
+    {
+        Drop *drop = &((Drop *)((Weather *)&data_00660F38)->mField28)[((struct { char pad00[0x214]; s32 num; } *)currentview)->num * 100 + i];
+
+        if (drop->on != 0)
+        {
+            f32 x = drop->x * currentwindow->width;
+            f32 dx = drop->w * currentwindow->width;
+            f32 y = drop->y * currentwindow->height;
+            f32 dy = drop->h * currentwindow->width;
+
+            dlTextureRectangle((s32)(x - dx), (s32)(y - dy), (s32)(x + dx), (s32)(y + dy), 0, 0, w * 16, h * 16, (s32)((u32)(arg0 * (1.0f - drop->t * drop->t))) & 0xFF | 0x6E7F7F00);
+        }
+    }
+    dlSetBlend(0xB);
+    for (i = 0; i < 100; i++)
+    {
+        Drop *drop = &((Drop *)((Weather *)&data_00660F38)->mField28)[((struct { char pad00[0x214]; s32 num; } *)currentview)->num * 100 + i];
+
+        if (drop->on != 0)
+        {
+            f32 x = (drop->x + (func_00277F18() - 0.5f) * 0.8f * 0.01f) * currentwindow->width;
+            f32 y = (drop->y + (func_00277F18() - 0.5f) * 0.8f * 0.01f) * currentwindow->height;
+            f32 dx = drop->w2 * currentwindow->width;
+            f32 dy = drop->h2 * currentwindow->width;
+
+            s32 x0; s32 y0; s32 x1; s32 y1; x0 = (s32)(x - dx); x1 = (s32)(x + dx); y1 = (s32)(y - dy); y0 = (s32)(y + dy);
+            dlTextureRectangle(x0, y0, x1, y1, 0, 0, w * 16, h * 16, (s32)((u32)(arg1 * (1.0f - drop->t * drop->t))) & 0xFF | 0x6E7F7F00);
+        }
+    }
+}

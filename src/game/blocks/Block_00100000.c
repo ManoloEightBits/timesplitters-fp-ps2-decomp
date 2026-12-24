@@ -551,3 +551,22 @@ s32 func_00100388(s8 *arg0)
     data_00780028 = 0;
     return 0;
 }
+
+/* Synthesized from m2c (0x001004A8) */
+s32 func_001004A8(void)
+{
+    s32 temp_t2;
+    s32 var_v0;
+
+    if (func_00100440() != 0)
+    {
+        temp_t2 = ((s32)*(void **)&data_00780028) + 1;
+        *(void **)&data_00780028 = (void *)(temp_t2);
+        var_v0 = *(s32 *)((temp_t2 * 4) + ((s32)*(void **)&data_0066EBB8));
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}

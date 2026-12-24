@@ -730,8 +730,8 @@ void lvRestartAfter(void)
 
 void func_00538828();
 s32 func_00150F20();
-s32 func_00304EF8(s32);
-s32 func_00304F70(s32);
+s32 func_00304EF8(u32 arg0);
+s32 func_00304F70(s32 arg0);
 s32 func_005021A8();
 void func_00502238(s32, s32, s32);
 
@@ -1537,4 +1537,73 @@ s32 *func_003056F8(void)
         return "1-A";
     }
     return "1";
+}
+
+/* Synthesized from m2c (0x00304EF8) */
+s32 func_00304EF8(u32 arg0)
+{
+    s32 var_v0;
+
+    var_v0 = -1;
+    switch (arg0)
+    {
+    case 0:
+        var_v0 = 2;
+        break;
+    case 1:
+        var_v0 = 3;
+        break;
+    case 2:
+        var_v0 = 4;
+        break;
+    case 3:
+        var_v0 = 5;
+        break;
+    case 4:
+        var_v0 = 6;
+        break;
+    case 5:
+        var_v0 = 7;
+        break;
+    case 6:
+        var_v0 = 8;
+        break;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x00304F70) */
+s32 func_00304F70(s32 arg0)
+{
+    s32 var_v0;
+
+    var_v0 = -1;
+    switch (arg0)
+    {
+    case 7:
+        var_v0 = 0;
+        break;
+    case 8:
+        var_v0 = 1;
+        break;
+    case 9:
+        var_v0 = 2;
+        break;
+    case 10:
+        var_v0 = 3;
+        break;
+    case 11:
+        var_v0 = 4;
+        break;
+    case 12:
+        var_v0 = 5;
+        break;
+    case 13:
+        var_v0 = 6;
+        break;
+    case 14:
+        var_v0 = 7;
+        break;
+    }
+    return var_v0;
 }

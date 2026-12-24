@@ -1292,3 +1292,56 @@ void func_00163900(UnkObj163900 *arg0, s32 arg1, s32 arg2, s32 (*arg3)(void *), 
     }
     return;
 }
+
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00161C90) */
+void guiDrawBlueButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 arg4, s32 arg5)
+{
+    s32 var_a4;
+    s32 var_a5;
+    s32 var_a6;
+    s32 var_a7;
+
+    dlSelectTextureKick(miscTextureGetNum(0x2A5));
+    switch (arg4)
+    {
+    case 0:
+        var_a4 = 0;
+        var_a5 = 0;
+        var_a6 = 0x1F;
+block_3:
+        var_a7 = 0x1F;
+block_4:
+        dlTextureRectangle(arg0, arg1, arg2, arg3, var_a4 * 0x10, var_a5 * 0x10, var_a6 * 0x10, var_a7 * 0x10, (arg5 & 0xFF) | 0x7F7F7F00);
+        break;
+    case 1:
+        var_a4 = 0x20;
+        var_a5 = 0;
+        var_a6 = 0x3F;
+        goto block_3;
+    case 2:
+        var_a4 = 0x60;
+        var_a5 = 0;
+        var_a6 = 0x80;
+        goto block_3;
+    case 3:
+        var_a4 = 0x40;
+        var_a5 = 0;
+        var_a6 = 0x5F;
+        goto block_3;
+    case 4:
+        var_a4 = 0;
+        var_a5 = 0x20;
+        var_a6 = 0x1F;
+block_10:
+        var_a7 = 0x3F;
+        goto block_4;
+    case 5:
+        var_a4 = 0x20;
+        var_a5 = 0x20;
+        var_a6 = 0x3F;
+        goto block_10;
+    }
+    return;
+}

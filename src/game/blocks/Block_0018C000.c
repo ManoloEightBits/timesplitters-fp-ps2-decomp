@@ -811,3 +811,42 @@ void func_0018FE08(UnkObj18FE08 *arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x0018CF08) */
+typedef struct UnkObj18CF08_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj18CF08_arg1;
+typedef struct UnkObj18CF08_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj18CF08_arg2;
+typedef struct UnkObj18CF08_arg3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj18CF08_arg3;
+typedef struct UnkObj18CF08_arg4
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj18CF08_arg4;
+
+void func_0018CF08(s32 arg0, UnkObj18CF08_arg1 *arg1, UnkObj18CF08_arg2 *arg2, UnkObj18CF08_arg3 *arg3, UnkObj18CF08_arg4 *arg4)
+{
+    f32 temp_f2;
+
+    temp_f2 = (arg2->mField00 - arg1->mField00) * 0.5f;
+    arg3->mField00 = temp_f2;
+    arg3->mField04 = (f32) ((arg2->mField04 - arg1->mField04) * 0.5f);
+    arg3->mField08 = (f32) ((arg2->mField08 - arg1->mField08) * 0.5f);
+    arg4->mField00 = (f32) (arg1->mField00 + temp_f2);
+    arg4->mField04 = (f32) (arg1->mField04 + arg3->mField04);
+    arg4->mField08 = (f32) (arg1->mField08 + arg3->mField08);
+}

@@ -1411,3 +1411,18 @@ s32 func_00561C68(s32 *arg0, s64 *arg1)
     }
     return 1;
 }
+
+extern s32 data_006FE558;
+void func_005640F8();
+void func_00594AB0(s32, void *, s32);
+
+/* Synthesized from m2c (0x00563020) */
+void func_00563020(void)
+{
+    s32 (***temp_v0)(s32, s32, s32 *);
+
+    func_00594AB0(func_00595E38(data_006FEE04), &data_006FE558, 0);
+    temp_v0 = func_00592198();
+    (*(void (**)())(*temp_v0))(temp_v0, 0, func_00562F58);
+    func_005640F8();
+}

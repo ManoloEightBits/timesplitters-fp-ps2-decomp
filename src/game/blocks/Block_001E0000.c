@@ -60,3 +60,43 @@ void func_001E39E0(void)
     func_001E3668();
     return;
 }
+
+/* Synthesized from m2c (0x001E3BC8) */
+typedef struct UnkObj1E3BC8
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj1E3BC8;
+
+void func_001E3BC8(UnkObj1E3BC8 *arg0, s32 arg1)
+{
+    switch (arg1)
+    {
+    case 18:
+        arg0->mField00 = (s32) (arg0->mField00 + 1);
+        break;
+    case 14:
+        arg0->mField10 = (s32) (arg0->mField10 + 1);
+        break;
+    case 16:
+        arg0->mField04 = (s32) (arg0->mField04 + 1);
+        break;
+    case 17:
+        arg0->mField08 = (s32) (arg0->mField08 + 1);
+        break;
+    case 19:
+        arg0->mField0C = (s32) (arg0->mField0C + 1);
+        break;
+    case 32:
+        arg0->mField14 = (s32) (arg0->mField14 + 1);
+        break;
+    case 33:
+        arg0->mField18 = (s32) (arg0->mField18 + 1);
+        break;
+    }
+}

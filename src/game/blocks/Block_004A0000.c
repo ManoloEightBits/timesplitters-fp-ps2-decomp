@@ -993,3 +993,18 @@ void func_004A3D60(UnkObj4A3D60 *arg0)
     func_00152078();
     func_001582D8(data_00643674, 90.5f - arg0->mField64);
 }
+
+/* Synthesized from m2c (0x004A2068) */
+s32 func_004A2068(void)
+{
+    s32 temp_v0;
+    s32 var_t0;
+
+    temp_v0 = func_004A1D90();
+    var_t0 = 0;
+    if (temp_v0 != -1)
+    {
+        var_t0 = (*(s32 (**)())((temp_v0 * 8) + &data_006C57B0))();
+    }
+    return var_t0;
+}

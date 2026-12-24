@@ -87,7 +87,7 @@ loop_2:
 
 extern f32 data_0080520C;
 void func_00228D98(s32, f32, f32, f32, f32, f32, f32, f32);
-void func_00229E10();
+void func_00229E10(void);
 void func_0022AFD0();
 
 /* Synthesized from m2c (0x0022A6B8) */
@@ -487,5 +487,51 @@ void func_00228B48(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2)
         {
             flake->mField08 -= fparg2;
         }
+    }
+}
+
+extern s32 bgNumRooms;
+s32 func_00108E20(s32, s32, s32, s32);
+s32 *func_0016CDD0(s32);
+
+/* Synthesized from m2c (0x00229E10) */
+typedef struct UnkObj229E10_temp_s0
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+} UnkObj229E10_temp_s0;
+
+void func_00229E10(void)
+{
+    typedef struct { char pad00[0x30]; s32 mField30; s32 count; void *spots; } Room;
+    typedef struct { s32 id; s32 *data; s32 mField08; s32 mField0C; s32 mField10; f32 mField14; f32 mField18; f32 mField1C; f32 time; void *mField24; void *mField28; s32 mField2C[6]; f32 mField44[6]; f32 mField5C[6]; } Weather;
+    s32 i;
+    s32 k;
+
+    *(void **)&data_00660EFC = (void *)func_00108E20(bgNumRooms * sizeof(Room), 2, 0, 0);
+    for (i = 1; i < bgNumRooms + 1; i++)
+    {
+        Room *room = &((*(Room **)&data_00660EFC))[i - 1];
+        s32 *list = func_0016CDD0(i);
+        s32 n;
+
+        room->count = 0;
+        n = 0;
+        if (*list != 0)
+        {
+            do
+            {
+                list++;
+                n++;
+            } while (*list != 0);
+            room->count = n;
+        }
+        room->spots = (void *)func_00108E20(room->count * 0x34, 2, 0, 0);
+        ((*(Room **)&data_00660EFC))[i - 1].mField30 = 0;
+    }
+    for (k = 0; k < 6; k++)
+    {
+        ((Weather *)&data_00660F38)->mField2C[k] = 0;
     }
 }

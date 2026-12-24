@@ -1115,3 +1115,34 @@ void func_001A12D8(UnkObj1A12D8 *arg0, s32 arg1, f32 fparg0)
         func_0018C060(arg0, 3, func_001A1348);
     }
 }
+
+/* Synthesized from m2c (0x001A2260) */
+typedef struct UnkObj1A2260
+{
+    char pad00[0xB4];
+    s32 mFieldB4; /* 0xB4 */
+} UnkObj1A2260;
+
+void func_001A2260(UnkObj1A2260 *arg0)
+{
+    s32 sp0;
+    s32 *temp_t3_2;
+    s32 *var_t1;
+    s32 temp_t3;
+    s32 var_v0;
+
+    var_v0 = func_00185AE0(func_00189298(padPtrFromNum(arg0->mFieldB4)), &sp0);
+    if (var_v0 > 0)
+    {
+        var_t1 = sp0;
+        do
+        {
+            var_v0 -= 1;
+            temp_t3 = *var_t1 * 0x14;
+            var_t1 += 1;
+            temp_t3_2 = ((s32)*(void **)&levellinks) + temp_t3;
+            *temp_t3_2 |= 0x10000;
+        } while (var_v0 != 0);
+    }
+    return;
+}

@@ -615,3 +615,65 @@ s32 *func_004799B8(s32 arg0, s32 arg1)
     return var_v0;
     return;
 }
+
+/* Synthesized from m2c (0x0047B0A8) */
+typedef struct UnkObj47B0A8
+{
+    u8 mField00; /* 0x00 */
+    char pad01[0x3];
+    u8 mField04; /* 0x04 */
+} UnkObj47B0A8;
+
+void func_0047B0A8(UnkObj47B0A8 *arg0, s32 arg1, s32 arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6)
+{
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 temp_f3;
+    u8 temp_t2;
+
+    temp_t2 = arg0->mField00;
+    switch (temp_t2)
+    {
+    case 1:
+    case 3:
+    case 7:
+    case 9:
+        temp_f1 = (f32) arg2;
+        *arg3 = (f32) arg1 + 0.1f;
+        *arg5 = (f32) (arg1 + arg0->mField04) - 0.1f;
+        *arg4 = temp_f1 - 0.4f;
+        *arg6 = temp_f1 + 0.4f;
+        break;
+    case 2:
+    case 4:
+    case 8:
+    case 10:
+        temp_f0 = (f32) arg1;
+        *arg3 = temp_f0 - 0.4f;
+        *arg5 = temp_f0 + 0.4f;
+        *arg4 = (f32) arg2;
+        *arg6 = (f32) (arg2 + arg0->mField04);
+        break;
+    case 11:
+    case 13:
+        temp_f2 = (f32) arg1;
+        temp_f3 = (f32) arg2;
+        *arg3 = temp_f2 - 1.0f;
+        *arg5 = temp_f2;
+        *arg4 = temp_f3 - 1.0f;
+        *arg6 = temp_f3;
+        break;
+    case 12:
+    case 14:
+        temp_f1_2 = (f32) arg1;
+        temp_f2_2 = (f32) arg2;
+        *arg3 = temp_f1_2;
+        *arg5 = temp_f1_2 + 1.0f;
+        *arg4 = temp_f2_2 - 1.0f;
+        *arg6 = temp_f2_2;
+        break;
+    }
+}
