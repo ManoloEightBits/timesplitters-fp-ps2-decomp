@@ -770,3 +770,24 @@ void func_0052D5C0(s32 arg0)
     func_00159008(arg0, &data_006EEBF0);
     return;
 }
+
+extern s32 data_006EEC10;
+
+/* Synthesized from m2c (0x0052DEC0) */
+typedef struct UnkObj52DEC0_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj52DEC0_elem;
+
+void func_0052DEC0(s32 arg0)
+{
+
+    data_006EEC34 = arg0;
+    data_006EEC38 = 0;
+    data_0083902C = 0;
+    data_006EEC3C = func_00142378(((UnkObj52DEC0_elem *)(u8 *)(&data_006B4D80))->mField14) == 8 ? 1 : 2;
+    data_006EEC40 = 0;
+    func_00527A78(((UnkObj52DEC0_elem *)(u8 *)(&data_006B4D80))->mField14, 0xE);
+    func_00159008(data_006EEC34, &data_006EEC10);
+}

@@ -1171,3 +1171,16 @@ void func_00275780(UnkObj275780 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 f
     arg0->mField38 = fparg2;
     return;
 }
+
+/* Synthesized from m2c (0x002752F8) */
+s32 func_002752F8(f32 *arg0, f32 fparg0, f32 fparg1)
+{
+    if (fabsf(fparg0 - *arg0) < fparg1)
+    {
+        *arg0 = fparg0;
+        return 1;
+    }
+    if (*arg0 < fparg0) *arg0 += fparg1;
+    else *arg0 -= fparg1;
+    return 0;
+}

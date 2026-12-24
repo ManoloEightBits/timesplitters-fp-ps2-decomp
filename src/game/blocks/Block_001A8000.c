@@ -79,7 +79,7 @@ void func_001A98A0()
 
 void func_00111F70(s32);
 void func_0018C410(s32);
-s32 func_001A98C0(s32, s32);
+s32 func_001A98C0(s32 arg0, s32 arg1);
 void func_002E6258(s32);
 
 /* Synthesized from m2c (0x001A8A58) */
@@ -617,4 +617,18 @@ void *func_001A8AF8(UnkObj1A8AF8 *arg0, f32 fparg0, s32 arg1)
     func_0021E2E8(temp_v0);
     return temp_v0;
     return;
+}
+
+/* Synthesized from m2c (0x001A98C0) */
+s32 func_001A98C0(s32 arg0, s32 arg1)
+{
+    switch (arg0)
+    {
+    case 0x36:
+    case 0x37:
+        return arg1 != 0 ? 0xD62 : 0xD63;
+    case 0xE6:
+        return arg1 != 0 ? 0x668 : -1;
+    }
+    return -1;
 }

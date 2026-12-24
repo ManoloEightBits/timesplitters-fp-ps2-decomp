@@ -945,3 +945,57 @@ loop_2:
     } while (var_t1 >= 0);
     data_007DDF00 = 0;
 }
+
+/* Synthesized from m2c (0x00189038) */
+typedef struct UnkObj189038
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj189038;
+typedef struct UnkObj189038_temp_t3
+{
+    char pad00[0xC];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj189038_temp_t3;
+
+s32 func_00189038(UnkObj189038 *arg0, s32 arg1, s32 *arg2)
+{
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 var_f6;
+    s32 *var_a2;
+    s32 temp_t2;
+    s32 var_a1;
+    s32 var_v0;
+    void *temp_t3;
+
+    var_a1 = arg1;
+    var_a2 = arg2;
+    var_v0 = 0;
+    var_f6 = 3.4028235e+38f;
+    if (var_a1 > 0)
+    {
+        do
+        {
+            temp_t2 = *var_a2;
+            temp_t3 = (temp_t2 << 5) + (s32)levelpads;
+            temp_f1 = ((UnkObj189038_temp_t3 *)temp_t3)->mField0C - arg0->mField00;
+            temp_f2 = ((UnkObj189038_temp_t3 *)temp_t3)->mField10 - arg0->mField04;
+            temp_f0 = ((UnkObj189038_temp_t3 *)temp_t3)->mField14 - arg0->mField08;
+            temp_f0_2 = (temp_f1 * temp_f1) + (temp_f2 * temp_f2) + (temp_f0 * temp_f0);
+            var_a2 += 1;
+            if (temp_f0_2 < var_f6)
+            {
+                var_f6 = temp_f0_2;
+                var_v0 = temp_t2;
+            }
+            var_a1 -= 1;
+        } while (var_a1 != 0);
+    }
+    return var_v0;
+}

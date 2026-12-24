@@ -91,6 +91,17 @@ Consequences for the source:
   wherever it is used (`func_005094B0`), and `0x3D4B1466` given to a call that takes a float is that float.
 - **A variable that is read before anything sets it** is one of the parameters (36 of the 41 drafts the rule brings closer),
   or m2c lost its `= 0` (`func_0030D200`). `copy_forms.py` and `reread_forms.py` try all of these.
+- **`movz` where the game has `movn`**: the halves of `a ? b : c` are the other way round, `!a ? c : b` (`func_0014FF88`).
+- **A result nobody takes still counts.** A callee declared `void` that returns a value, or the opposite, moves the
+  instructions around the call (`func_002F5FD8`, `func_0054A8D0`): try both when only the order differs.
+- **A `cvt.s.w` the game does not have** is a float read as an integer: a load, a struct field or a global with the wrong type.
+  `type_forms.py` brought 164 of the 689 drafts with the mark closer; it also corrects
+  the width (`lw` for `lbu`, `lb` for `lbu`, `lw` for `ld`), which the instruction of the game tells.
+- **A value chosen in an `if`/`else` and used once** goes inside the expression, `x / (c ? a : b)` (`func_0012A478`).
+- **An offset added to the address of a table** (`addiu` with `%lo(table + 0x10)`, then a load at 0) where the game loads at
+  `0x10`: write `table[i].field`, not `*(s32 *)((u8 *)&table + i * 0x3C + 0x10)` (`tables` in `reread_forms.py`).
+- **A function that returns `counter++`** computes the new value in another register, with the old one in `$v0`. m2c shows a `void`
+  function that adds one.
 - **For the large ones, write the function again** as plain C from the draft: `for` loops with an index, one early `return`
   per condition, a `switch`, no `goto` and no temporaries (`func_001B83D8`, 792 bytes, at the first try). The best to start
   with are those where the smallest share of instructions differs, not the smallest number.

@@ -313,3 +313,122 @@ void func_00129F90(UnkObj129F90 *arg0, UnkObj129F90_arg1 *arg1, UnkObj129F90_arg
     }
     return;
 }
+
+extern f32 data_00622160;
+extern u8 data_00628E9D;
+void func_002754B0(void *, f32);
+s32 func_004EDF18(s32, s32);
+
+/* Synthesized from m2c (0x0012A478) */
+typedef struct UnkObj12A478
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+    char pad14[0x70];
+    void *mField84; /* 0x84 */
+    void *mField88; /* 0x88 */
+} UnkObj12A478;
+typedef struct UnkObj12A478_arg1
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x1C];
+    s16 mField48; /* 0x48 */
+    char pad4A[0xACA];
+    f32 mFieldB14; /* 0xB14 */
+} UnkObj12A478_arg1;
+typedef struct UnkObj12A478_arg2
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj12A478_arg2;
+typedef struct UnkObj12A478_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4C];
+    s32 mField54; /* 0x54 */
+} UnkObj12A478_elem;
+typedef struct UnkObj12A478_sp0
+{
+    char pad00[0x40];
+} UnkObj12A478_sp0;
+
+void func_0012A478(UnkObj12A478 *arg0, UnkObj12A478_arg1 *arg1, UnkObj12A478_arg2 *arg2, f32 fparg0)
+{
+    UnkObj12A478_sp0 sp0;
+    f32 temp_f0;
+    f32 temp_f12;
+    f32 var_f0;
+    s32 var_a0;
+    s32 temp_a0;
+    s32 temp_a0_2;
+    s32 temp_a0_3;
+    s32 temp_t3;
+    s32 temp_t3_2;
+    s32 var_s0;
+    s32 var_s0_2;
+
+    if (func_003061C0() != 0)
+    {
+        if ((data_006875D0 & (data_006875D4 & func_00306130()) & 0x800) && ((lvlevelnum != 0x65) || (data_006B4D8C == 5)))
+        {
+            var_a0 = 0;
+            if (arg1 != ((void *)0))
+            {
+                var_a0 = arg1->mField48;
+            }
+            else if (arg2 != ((void *)0))
+            {
+                var_a0 = arg2->mField08;
+            }
+            if (((arg1 != ((void *)0)) || (arg2 != ((void *)0))) && (func_004EDF18(var_a0, 0x10000) == 0) && (((UnkObj12A478_elem *)(u8 *)(arg0->mField84))->mField04 == 0))
+            {
+                temp_f0 = data_00622160 + 2.0f;
+                data_00622160 = temp_f0;
+                if (3.6e+02f < temp_f0)
+                {
+                    data_00622160 = temp_f0 - 3.6e+02f;
+                }
+                func_002754B0(&sp0, (data_00622160 * 3.1415927f) / 1.8e+02f);
+                temp_a0 = arg0->mField10 + (((UnkObj12A478_elem *)(u8 *)(arg0->mField88))->mField54 << 6);
+                func_00580458(temp_a0, temp_a0, &sp0);
+            }
+        }
+        if ((data_006875D0 & (data_006875D4 & func_00306130()) & 0x40) && ((lvlevelnum != 0x65) || (data_006B4D8C == 5)) && ((arg1 != ((void *)0)) || (arg2 != ((void *)0))))
+        {
+            var_s0 = 0;
+            matrixScaleSet(&sp0, 1.0f, 1.5f, 1.5f);
+            if (((UnkObj12A478_elem *)(u8 *)(arg0->mField04))->mField04 > 0)
+            {
+                do
+                {
+                    temp_t3 = var_s0 << 6;
+                    var_s0 += 1;
+                    temp_a0_2 = arg0->mField10 + temp_t3;
+                    func_00580458(temp_a0_2, temp_a0_2, &sp0);
+                } while (var_s0 < ((UnkObj12A478_elem *)(u8 *)(arg0->mField04))->mField04);
+            }
+        }
+    }
+    if (((arg1 != ((void *)0)) && (arg1->mField28 & 0x20)) || ((arg2 != ((void *)0)) && (data_00628E9D != 0xA)))
+    {
+        temp_f12 = fparg0 / ((arg2 != ((void *)0)) ? arg2->mField0C : arg1->mFieldB14);
+        var_s0_2 = 0;
+        matrixScaleSet(&sp0, temp_f12, temp_f12, temp_f12);
+        if (((UnkObj12A478_elem *)(u8 *)(arg0->mField04))->mField04 > 0)
+        {
+            do
+            {
+                temp_t3_2 = var_s0_2 << 6;
+                var_s0_2 += 1;
+                temp_a0_3 = arg0->mField10 + temp_t3_2;
+                func_00580458(temp_a0_3, temp_a0_3, &sp0);
+            } while (var_s0_2 < ((UnkObj12A478_elem *)(u8 *)(arg0->mField04))->mField04);
+        }
+    }
+    return;
+}

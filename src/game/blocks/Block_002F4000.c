@@ -402,3 +402,99 @@ void func_002F7040(void)
     }
     return;
 }
+
+extern f32 data_0061ECD8;
+extern f32 data_00826608;
+void func_00122868(f32, f32, f32);
+void func_00122898();
+void func_00122900();
+void func_001229F0();
+s32 func_001813A8(s32);
+void func_00220CB0(s32);
+s32 func_0025C280();
+void dlSetZB(s32);
+void dlSetBlend(s32);
+void dlSetPerspectiveMatrix(void *);
+void func_002EB0D8(void *);
+s32 func_00193E18(s32, s32);
+
+/* Synthesized from m2c (0x002F5FD8) */
+typedef struct UnkObj2F5FD8_temp_a1
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj2F5FD8_temp_a1;
+typedef struct UnkObj2F5FD8_temp_a2
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+} UnkObj2F5FD8_temp_a2;
+typedef struct UnkObj2F5FD8_temp_a2_2
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+} UnkObj2F5FD8_temp_a2_2;
+typedef struct UnkObj2F5FD8_temp_a2_3
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+} UnkObj2F5FD8_temp_a2_3;
+typedef struct UnkObj2F5FD8_temp_a2_4
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+} UnkObj2F5FD8_temp_a2_4;
+typedef struct UnkObj2F5FD8_sp0
+{
+    char pad00[0x40];
+} UnkObj2F5FD8_sp0;
+
+static inline void UnkInline2F5FD8(s32 arg0, UnkObj2F5FD8_temp_a2 *arg1) { func_002E5160(arg0, arg1 != 0 ? arg1->mField30 : *(s32 *)0x30, arg1, 0, 0); }
+void func_002F5FD8(void)
+{
+    UnkObj2F5FD8_sp0 sp0;
+    s32 temp_s1;
+    s32 temp_s2;
+    void *temp_a1;
+
+    temp_a1 = currentplayer->prop;
+    if (temp_a1 != ((void *)0))
+    {
+        temp_s2 = ((UnkObj2F5FD8_temp_a1 *)temp_a1)->mField7C;
+        if ((func_0025C280() != 0) && !(currentview->fovy < 13.5f) && !(0.001f < data_00826608))
+        {
+            func_002EB0D8(&sp0);
+            dlSetPerspectiveMatrix(&sp0);
+            if (currentplayer->localnum >= 0)
+            {
+                UnkInline2F5FD8(0xD, (u8 *)currentplayer + 0x4F0);
+                UnkInline2F5FD8(0xD, (u8 *)currentplayer + 0x190);
+            }
+            func_00122898();
+            func_00122868(8355841.0f, data_0061ECD8, 0.0f);
+            func_001229F0();
+            dlSetBlend(0);
+            dlSetZB(4);
+            temp_s1 = func_001813A8(1);
+            func_00193E18(currentplayer->localnum + 0xCA, 0);
+            dlSetBlend(1);
+            dlSetZB(5);
+            func_00193E18(currentplayer->localnum + 0xCA, 2);
+            dlSetZB(2);
+            func_00193E18(currentplayer->localnum + 0xCA, 1);
+            func_001813A8(temp_s1);
+            if (currentplayer->localnum >= 0)
+            {
+                UnkInline2F5FD8(0xE, (u8 *)currentplayer + 0x190);
+                UnkInline2F5FD8(0xE, (u8 *)currentplayer + 0x4F0);
+            }
+            func_00220CB0(currentplayer->localnum + 0xCA);
+            func_002F5A78((u8 *)currentplayer + 0x190, temp_s2 + 0xB0);
+            func_002F5A78((u8 *)currentplayer + 0x4F0, temp_s2 + 0x1E0);
+            func_00122900();
+            func_001229F0();
+            dlSetPerspectiveMatrix(currentview->perspmtx);
+        }
+    }
+    return;
+}

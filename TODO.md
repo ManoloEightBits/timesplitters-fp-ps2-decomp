@@ -83,21 +83,29 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `func_001C4208`, `func_00535598`, `func_00569940` and `func_003584E8` (2 words), `func_001A3C50`, `func_004A74C0` and
      `func_004B9458` (5), `func_001501A0` (6), `func_001503A0` (8), `func_004D4510` (9). `func_00159A60` and `func_0044BA78`
      match alone but clash with their block.
-     2026-12-23: 14 more by hand; `func_004D4B20` matches alone but clashes with its block. Still open, at half an instruction (registers): `func_001B2558`, `func_001D4B68`, `func_0049C860`,
+     2026-12-23: 14 more by hand; `func_004D4B20` matches alone but clashes with its block. Still open, at half an instruction (registers): `func_001D4B68`, `func_0049C860`,
      `func_004A0100`, `func_004B3AC0`, `func_004DB470`; at one or two: `func_0028C168` and `func_0028C3D8` (the same function twice),
      `func_004E88B0`.
      2026-12-23, second group: 19 more by hand. New at half an instruction: `func_00434708`, `func_004B5BF8`, `func_004C2AC8`,
-     `func_001D8D68`, `func_003723F0`, `func_0033DFB8`, `func_0012A478`, `func_004D22D8`, `func_00530BF0`, `func_0048E238`,
+     `func_001D8D68`, `func_003723F0`, `func_0033DFB8`, `func_004D22D8`, `func_00530BF0`, `func_0048E238`,
      `func_0047D518`, `func_002B4420` (`closest.py --climb` finds others).
      **Stack frames of another size** (2026-12-23): some 800 open drafts have a smaller frame than the game's and 500 a bigger one.
      `vector_forms.py` covers 468; `frame_forms.py` and `return_forms.py` the defaults, the returns and the bytes copied with `memcpy`;
      `argument_forms.py` the arguments m2c drops when the rest go on the stack. Missing: `func_002EEC40` and `func_002D8AE8` (the
      same, with arguments moved between registers), and matrices with a vector (`func_003729B0`). Close after the rules:
-     `func_0048E238` (the order of one `addu`), `func_0051EED8` (1,432 bytes: registers), `func_0034AF48` and `func_00364460`
-     (twins, one `lwc1`), `func_00516848` (one `lw`), `func_002F5FD8`, `func_0024FDF0`, `func_004B3AC0`, `func_003800B8`,
+     `func_0048E238` (the order of one `addu`), `func_0034AF48` and `func_00364460`
+     (twins, one `lwc1`), `func_00516848` (one `lw`), `func_004B3AC0`, `func_003800B8`,
      `func_004BFEC8`, `func_00197E78`, `func_001F70A8`, `func_003FE548`, `func_0029BD80`, `func_003964D0`, `func_00425F08`,
      `func_004F7E18`, `func_00159D68`. A full pass of converter and permuter after all these rules gave 2 functions: only a new
      cause makes another one worth its 20 minutes.
+     2026-12-23: the new cause was the **type of a load** (`type_forms.py`), with `movz`/`movn` and results nobody takes. Match
+     alone but clash with their block: `func_0054A8D0`, `func_0054B5D0`, `func_0054FC68` (they need `func_0014F210` or
+     `func_00151C98` to return `s32`, and some 29 siblings need `void`). Close: `func_005163D8` (768 bytes: two registers swapped),
+     `func_002047C8` (two registers swapped), `func_0029A930` (the order of two stores), `func_0026D830` (944 bytes), `func_00306518`,
+     `func_0032E360`, `func_004B1F90`, `func_0015BC68`, `func_001D6ED8`, `func_003D69A8`, `func_0049FF68`,
+     `func_001B8C48`, `func_002BE650`, `func_001805D8`, `func_00397270`, `func_003461A0`, `func_002E87A0`, `func_004D30D8`,
+     `func_004D2CC8`, `func_003D4048`. `func_005122A8` matches alone and clashes with its block. The last climb left 919 drafts
+     over 160 bytes out of time: give it longer when a new rule comes. Small ones at half an instruction usually match when written again as plain C.
    - **Drafts that do not compile** (the owner's choice, 2026-12-22): from 1,045 to 521 of 6,629 (`draft_lab.py errors`, which
      counts them before the converter's repairs). Left: calls that disagree with the callee's parameters (149 too many, 99 too
      few), 123 uses of the result of a `void` function, 36 calls of something that is not a function. Most now need the real

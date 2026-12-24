@@ -1438,3 +1438,30 @@ void func_004D0858(UnkObj4D0858 *arg0, s32 arg1)
     }
     return;
 }
+
+/* Synthesized from m2c (0x004D3F60) */
+typedef struct UnkObj4D3F60
+{
+    char pad00[0x3];
+    u8 mField03; /* 0x03 */
+} UnkObj4D3F60;
+typedef struct UnkObj4D3F60_var_a0
+{
+    char pad00[0x2];
+    u8 mField02; /* 0x02 */
+} UnkObj4D3F60_var_a0;
+
+void func_004D3F60(UnkObj4D3F60 *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    s32 n = 0;
+    s32 i;
+    for (i = (arg0->mField03 * 4) - 1; i >= 0; i--)
+    {
+        if (((UnkObj4D3F60_var_a0 *)(i + (u8 *)arg0 + 0x20))->mField02 == arg2)
+        {
+            ((UnkObj4D3F60_var_a0 *)(i + (u8 *)arg0 + 0x20))->mField02 = arg3;
+            n++;
+            if (n == arg1) return;
+        }
+    }
+}

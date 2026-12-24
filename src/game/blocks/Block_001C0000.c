@@ -117,3 +117,12 @@ void func_001C06A8(UnkObj1C06A8 *arg0, s32 arg1, s32 arg2)
     func_001BF930(arg0, arg0->mField2AC, sp);
     func_001BFB50(arg0->mField26C, sp, arg1, arg2);
 }
+
+extern char data_00653080;
+
+/* Synthesized from m2c (0x001C0EF8) */
+void func_001C0EF8(void *arg0, s32 arg1, s32 arg2)
+{
+    func_001C0840(arg0, (arg1 * 0xC0) + &data_00653080, arg2);
+    return;
+}

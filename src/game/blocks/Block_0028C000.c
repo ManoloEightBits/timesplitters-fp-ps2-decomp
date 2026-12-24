@@ -548,3 +548,29 @@ s32 func_0028F068(void)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x0028C638) */
+typedef struct UnkObj28C638_temp_t3
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj28C638_temp_t3;
+typedef struct UnkObj28C638_temp_v0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x20];
+    s32 mField24; /* 0x24 */
+    char pad28[0xBD0];
+    void *mFieldBF8; /* 0xBF8 */
+} UnkObj28C638_temp_v0;
+
+s32 func_0028C638(s32 arg0)
+{
+    s32 i;
+    for (i = lvnumplayers; i < data_0066B924; i++)
+    {
+        UnkObj28C638_temp_v0 *item = ((void **)&data_0066BF80)[i];
+        if (!(item->mField24 & 8) && item->mFieldBF8 != 0 && ((UnkObj28C638_temp_t3 *)item->mFieldBF8)->mField08 == arg0) return item->mField00;
+    }
+    return 0;
+}

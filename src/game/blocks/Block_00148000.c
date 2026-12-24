@@ -756,3 +756,37 @@ s32 func_001492D0(UnkObj1492D0 *arg0, s32 arg1)
         }
     }
 }
+
+extern u8 data_00628E9E;
+
+/* Synthesized from m2c (0x00148CF0) */
+typedef struct UnkObj148CF0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj148CF0;
+
+s32 func_00148CF0(UnkObj148CF0 *arg0)
+{
+    s32 temp_a0;
+    s32 var_v0;
+
+    if (!(arg0->mField00 & 0x10000000))
+    {
+        temp_a0 = arg0->mField04;
+        var_v0 = 0;
+        if ((temp_a0 != 0x400) && ((temp_a0 == 8) || (var_v0 = 1, (temp_a0 == 0x10))))
+        {
+            var_v0 = 0;
+            if ((u32) (data_00628E9E - 0xD) >= 2U)
+            {
+                var_v0 = 1;
+            }
+        }
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}

@@ -7,7 +7,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_0010DFC8(s32);            // 0x0010DFC8
-void func_002BCD38();              // 0x002BCD38
+void func_002BCD38(void);              // 0x002BCD38
 void func_002BE650(s32);           // 0x002BE650
 s32 func_002BEBF8(void);               // 0x002BEBF8
 s32 func_004F5550();               // 0x004F5550
@@ -449,4 +449,70 @@ void func_002BC7D8(void)
     func_002217F0(&data_00814FB8, &data_00814EE8, 0, 0, 6.0f, 0.0f, temp_f21);
     func_002219F0(temp_f23, 0.0f, 1.5e+02f, 0.0f);
     func_002219C0(temp_f23, 0.0f);
+}
+
+extern s32 data_0066EBA0;
+extern s32 data_0066EBC4;
+extern s32 data_0066EBC8;
+extern s32 data_0066EBA4;
+extern s32 data_0066EBA8;
+void func_002BD6E0(s32, s32, s32, s32, s32, s32, s32);
+void clearvram(s32, s32, s32, s32);
+void func_005701C8(s32, s32, s32, s32);
+void func_00570368();
+s32 func_00571968(s32);
+void func_00571990(s32);
+s32 func_005C7650();
+void func_005D81E8(const char *);
+extern s32 data_0071D658;
+
+/* Synthesized from m2c (0x002BCD38) */
+typedef struct UnkObj2BCD38_elem
+{
+    s32 mField00; /* 0x00 */
+} UnkObj2BCD38_elem;
+
+void func_002BCD38(void)
+{
+    s32 temp_v0;
+
+    if (data_0066EBA0 == 0)
+    {
+        data_0066EBA8 = 0x32;
+        ((UnkObj2BCD38_elem *)(u8 *)(&data_0066EBA4))->mField00 = 1;
+        data_0066EBB0 = 0x200;
+    }
+    else
+    {
+        (*(s32 *)((u8 *)&data_0066EBA4)) = 0;
+        data_0066EBA8 = 0x3C;
+        data_0066EBB0 = 0x1C0;
+    }
+    data_0066EBAC = 0x200;
+    func_005758E8(0);
+    func_005C6C88(0);
+    temp_v0 = func_005C7650();
+    switch (temp_v0)                                /* irregular */
+    {
+    case 20:
+        func_005D81E8("on dvd");
+        data_0066EB88 = 1;
+        break;
+    default:
+        func_005D81E8((s32 *)&data_0071D658);
+        break;
+    case 18:
+        func_005D81E8("on cd");
+        data_0066EB88 = 0;
+        break;
+    }
+    func_005C77C8((data_0066EB88 != 0) ? 2 : 1);
+    func_002BCCA8();
+    func_00570368();
+    func_00571990(1);
+    data_0066EBC4 = func_00571968(1);
+    data_0066EBC8 = func_00571968(8);
+    func_005701C8(0, 1, (!(((UnkObj2BCD38_elem *)(u8 *)(&data_0066EBA4))->mField00 == 0)) ? 3 : 2, 0);
+    clearvram(0, 0, 0, 0);
+    func_002BD6E0(0, data_0066EBAC, data_0066EBB0, 2, 0x30, 0, 0);
 }

@@ -504,7 +504,7 @@ s32 func_00134A78(s32 arg0)
 extern s32 data_00628E50;
 extern s32 lvnumplayers;
 s32 func_00134378(s32);
-s32 func_00134E18(s32, s32);
+s32 func_00134E18(s32 arg0, s32 arg1);
 void func_003B83B8();
 
 /* Synthesized from m2c (0x001344A0) */
@@ -799,7 +799,7 @@ s32 func_00134288(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     return arg3;
 }
 
-void func_00134C50(s32);
+s32 func_00134C50(s32);
 
 /* Synthesized from m2c (0x00134D88) */
 typedef struct UnkObj134D88_var_s1
@@ -929,4 +929,22 @@ void func_00136B78(s32 arg0, s32 arg1)
         if (temp_v0 == 0) { func_002C7BF8(arg0, arg1); return; } func_002C7A98(*(s32 *)data_007A0990, ((UnkObj136B78_temp_v0 *)temp_v0)->mField04 + arg1);
     }
     else func_002C7BF8(arg0, arg1);
+}
+
+void func_001306E0();
+void func_00134998(s32, s32);
+s32 func_00141468();
+void func_001414B8(s32);
+
+/* Synthesized from m2c (0x00134E18) */
+s32 func_00134E18(s32 arg0, s32 arg1)
+{
+    s32 now = func_00141468();
+    if (now == arg0) return 0;
+    if (data_00628EA0 & 0x200) return 0;
+    if (now != -1 && func_00134C50(now) == -5) return 0;
+    func_001306E0();
+    func_00134998(arg0, arg1);
+    func_001414B8(arg0);
+    return 1;
 }

@@ -512,3 +512,36 @@ void func_001C8560(UnkObj1C8560 *arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x001CADB0) */
+typedef struct UnkObj1CADB0
+{
+    char pad00[0xE1C];
+    s32 mFieldE1C; /* 0xE1C */
+} UnkObj1CADB0;
+typedef struct UnkObj1CADB0_var_t2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj1CADB0_var_t2;
+
+s32 func_001CADB0(UnkObj1CADB0 *arg0, s32 arg1)
+{
+    s32 i, n;
+    while (1)
+    {
+        n = arg1;
+        for (i = 0; i < 6; i++)
+        {
+            if (((UnkObj1CADB0_var_t2 *)((u8 *)arg0 + 0xED0 + i * 0xCC))->mField04 != 0 && ((UnkObj1CADB0_var_t2 *)((u8 *)arg0 + 0xED0 + i * 0xCC))->mField10 != 0)
+            {
+                if (n == 0) return ((UnkObj1CADB0_var_t2 *)((u8 *)arg0 + 0xED0 + i * 0xCC))->mField04;
+                n--;
+            }
+        }
+        if (arg1 == 0) return arg0->mFieldE1C;
+        arg1 = 0;
+    }
+}

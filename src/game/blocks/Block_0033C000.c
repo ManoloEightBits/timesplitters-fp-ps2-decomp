@@ -527,3 +527,64 @@ void func_0033E090(UnkObj33E090 *arg0)
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
     return;
 }
+
+void *func_001ACB50(s32);
+
+/* Synthesized from m2c (0x0033DFB8) */
+typedef struct UnkObj33DFB8
+{
+    char pad00[0xD0];
+    f32 mFieldD0; /* 0xD0 */
+    char padD4[0xD0];
+    f32 mField1A4; /* 0x1A4 */
+} UnkObj33DFB8;
+typedef struct UnkObj33DFB8_temp_v0
+{
+    char pad00[0x40];
+    f32 mField40; /* 0x40 */
+} UnkObj33DFB8_temp_v0;
+
+void func_0033DFB8(UnkObj33DFB8 *arg0)
+{
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 var_f0;
+    f32 var_f2;
+    s32 var_t3_2;
+    void *temp_v0;
+
+    temp_v0 = func_001ACB50(0x5357574C);
+    if (temp_v0 != ((void *)0))
+    {
+        arg0->mFieldD0 = ((UnkObj33DFB8_temp_v0 *)temp_v0)->mField40 != 0.0f ? 2.2f : 0.0f;
+    }
+    temp_f1 = arg0->mFieldD0;
+    if (temp_f1 != 0.0f)
+    {
+        var_t3_2 = updateframesi;
+        if (var_t3_2 > 0)
+        {
+            do
+            {
+                temp_f0 = arg0->mField1A4;
+                if (temp_f1 < temp_f0)
+                {
+                    var_f0 = temp_f0 * 0.992f;
+                }
+                else
+                {
+                    var_f0 = temp_f0 * 1.01f;
+                }
+                var_t3_2 -= 1;
+                arg0->mField1A4 = var_f0;
+            } while (var_t3_2 != 0);
+        }
+    }
+    temp_f1_2 = 0.19634955f;
+    if (arg0->mField1A4 < temp_f1_2)
+    {
+        arg0->mField1A4 = temp_f1_2;
+    }
+    return;
+}

@@ -298,3 +298,52 @@ void particleTracerTick(UnkObj2058E8 *arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x00204240) */
+typedef struct UnkObj204240
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x14];
+    void *mField18; /* 0x18 */
+    char pad1C[0x14];
+    f32 mField30; /* 0x30 */
+} UnkObj204240;
+typedef struct UnkObj204240_elem
+{
+    char pad00[0x138];
+    f32 mField138; /* 0x138 */
+    char pad13C[0x170];
+    f32 mField2AC; /* 0x2AC */
+} UnkObj204240_elem;
+
+void particleUpdateRate(UnkObj204240 *arg0, f32 fparg0)
+{
+    f32 var_f12;
+    s32 temp_t2;
+
+    var_f12 = fparg0;
+    if (arg0 != ((void *)0))
+    {
+        if (var_f12 <= 0.0f)
+        {
+            arg0->mField30 = 0.0f;
+        }
+        else
+        {
+            if (!(var_f12 < 1.8e+02f))
+            {
+                var_f12 = 1.8e+02f;
+            }
+            arg0->mField30 = var_f12;
+            __builtin_memcpy(&temp_t2, &arg0->mField00, 4);
+            if ((temp_t2 == 0x27) || (temp_t2 == 0x1C) || (temp_t2 == 0x1D) || (temp_t2 == 0x23) || (temp_t2 == 0x24))
+            {
+                ((UnkObj204240_elem *)(u8 *)(arg0->mField18))->mField2AC = var_f12;
+            }
+            if ((u32) (temp_t2 - 0xD) < 2U)
+            {
+                ((UnkObj204240_elem *)(u8 *)(arg0->mField18))->mField138 = var_f12;
+            }
+        }
+    }
+}

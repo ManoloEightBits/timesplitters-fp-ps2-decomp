@@ -1232,3 +1232,110 @@ loop_9:
         func_00560ED8();
     }
 }
+
+/* Synthesized from m2c (0x00562130) */
+void func_00562130(s32 arg0, s32 arg1, s32 arg2)
+{
+    func_00562A60(arg0, arg1, (arg2 != 0) ? 1 : 5);
+}
+
+/* Synthesized from m2c (0x00562230) */
+void func_00562230(s32 arg0, s32 arg1, s32 arg2)
+{
+    func_00562A60(arg0, arg1, (arg2 != 0) ? 4 : 5);
+}
+
+/* Synthesized from m2c (0x00562290) */
+void func_00562290(s32 arg0, s32 arg1)
+{
+    func_00562A60(arg0, 0, (arg1 != 0) ? 1 : 5);
+}
+
+s32 ClanAmIAnApprovedMember(void *, s32, s32);
+extern s32 data_00845EB0;
+s32 ClanAmIAnApprovedMember(void *, s32, s32);
+s32 func_00501E90(s32);
+s32 func_00562680(void *, s32, s32);
+
+/* Synthesized from m2c (0x00562498) */
+typedef struct UnkObj562498_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x1C];
+    s32 mField20; /* 0x20 */
+} UnkObj562498_elem;
+
+s32 func_00562498(s32 *arg0, s64 *arg1)
+{
+    s32 temp_v0;
+    s32 var_v0;
+    s64 temp_t1;
+
+    if (((UnkObj562498_elem *)(u8 *)(&data_006FDEC8))->mField00 != 0)
+    {
+        temp_v0 = func_00562680(arg0, (u8 *)arg1 + 0x28, ((UnkObj562498_elem *)(u8 *)(&data_00845EB0))->mField20);
+        if ((temp_v0 == 2) && (func_005F92C8(&data_00845EB0, func_00501E90(0), 0) != 0))
+        {
+            temp_t1 = *arg1;
+            data_006FDEE8 = temp_t1;
+            data_006FE218 = temp_t1;
+            func_005D7D54(&data_006FDEF0, &data_00845EB0, 0x328);
+            func_005D7D54(&data_006FE220, &data_00845EB0, 0x328);
+        }
+        var_v0 = temp_v0;
+    }
+    else if (data_006FDEC0 != 0)
+    {
+        *arg0 = data_006FDEC4;
+        func_005D7D54(arg1, &data_00845EB0, 0x328);
+        if (data_006FDEC4 == 0)
+        {
+            func_005625C0(&data_00845EB0);
+            (*(s32 *)((u8 *)&data_006FDEC8)) = 1;
+            goto block_11;
+        }
+        else
+        {
+            var_v0 = 2;
+        }
+    }
+    else
+    {
+block_11:
+        var_v0 = 1;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x005627A8) */
+typedef struct UnkObj5627A8_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x32C];
+} UnkObj5627A8_sp0;
+
+typedef struct UnkObj5627A8_sp0_f
+{
+    s64 mField00; /* 0x00 */
+    char pad04[0x328];
+} UnkObj5627A8_sp0_f;
+
+void func_005627A8(s32 *arg0, s64 *arg1)
+{
+    UnkObj5627A8_sp0_f sp0;
+    s32 sp330;
+
+    sp330 = 1;
+    if ((func_00562CB0(arg0, &sp0, &sp330) == 2) && (*arg0 == 0))
+    {
+        if (sp330 == 0)
+        {
+            *arg1 = 0;
+        }
+        else
+        {
+            *arg1 = sp0.mField00;
+        }
+    }
+    return;
+}

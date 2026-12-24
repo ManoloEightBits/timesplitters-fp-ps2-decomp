@@ -185,3 +185,83 @@ void func_00313E48(s32 arg0, UnkObj313E48_arg1 *arg1, UnkObj313E48_arg2 *arg2)
     }
     return;
 }
+
+extern s32 data_00628F80;
+extern s32 data_0066EBA8;
+f32 func_00278288(f32);
+
+/* Synthesized from m2c (0x00313A08) */
+typedef struct UnkObj313A08_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj313A08_arg1;
+typedef struct UnkObj313A08_arg2
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+} UnkObj313A08_arg2;
+typedef struct UnkObj313A08_data_008275F0
+{
+    char pad00[0x8];
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+} UnkObj313A08_data_008275F0;
+
+typedef struct UnkObj313A08_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj313A08_vec;
+
+void func_00313A08(s32 arg0, UnkObj313A08_arg1 *arg1, UnkObj313A08_arg2 *arg2)
+{
+    UnkObj313A08_vec vec0;
+    f32 temp_f21;
+    f32 var_f12;
+    f32 var_f1;
+    f32 var_f20;
+    s32 temp_v0;
+    s32 temp_v0_2;
+
+    if (((UnkObj313A08_data_008275F0 *)data_008275F0)->mField20 == 1)
+    {
+        temp_v0 = func_00277E40();
+        var_f1 = (f32) (u32) temp_v0;
+        var_f20 = var_f1 * 2.3283064e-10f * ((UnkObj313A08_data_008275F0 *)data_008275F0)->mField24;
+    }
+    else
+    {
+        temp_v0_2 = func_00277E40();
+        var_f12 = (f32) (u32) temp_v0_2;
+        var_f20 = var_f12 * 2.3283064e-10f;
+    }
+    temp_f21 = (f32) data_00628F80 * (1.0f / (f32) data_0066EBA8);
+    vec0.x = ((UnkObj313A08_data_008275F0 *)data_008275F0)->mField14 - ((UnkObj313A08_data_008275F0 *)data_008275F0)->mField08;
+    vec0.y = ((UnkObj313A08_data_008275F0 *)data_008275F0)->mField18 - ((UnkObj313A08_data_008275F0 *)data_008275F0)->mField0C;
+    vec0.z = ((UnkObj313A08_data_008275F0 *)data_008275F0)->mField1C - ((UnkObj313A08_data_008275F0 *)data_008275F0)->mField10;
+    arg1->mField00 = (f32) (((UnkObj313A08_data_008275F0 *)data_008275F0)->mField08 + (vec0.x * var_f20));
+    arg1->mField04 = (f32) (((UnkObj313A08_data_008275F0 *)data_008275F0)->mField0C + (vec0.y * var_f20));
+    arg1->mField08 = (f32) (((UnkObj313A08_data_008275F0 *)data_008275F0)->mField10 + (vec0.z * var_f20));
+    if (func_00522930(arg0) == 0)
+    {
+        arg1->mField04 = (f32) (arg2->mField04 - ((func_00278288(((var_f20 * 6.2831855f) + temp_f21) - 1.5707964f) + 1.0f) * 0.5f * 0.5f));
+    }
+    else
+    {
+        arg1->mField04 = (f32) (arg2->mField04 + 0.02f);
+    }
+    if (((UnkObj313A08_data_008275F0 *)data_008275F0)->mField20 == 2)
+    {
+        arg1->mField04 = (f32) (arg1->mField04 - (1.0f - ((UnkObj313A08_data_008275F0 *)data_008275F0)->mField24));
+    }
+    return;
+}

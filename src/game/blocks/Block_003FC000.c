@@ -6,7 +6,8 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_003FE9A0(s32);  // 0x003FE9A0
+struct UnkObj3FE9A0;
+void func_003FE9A0(struct UnkObj3FE9A0 *arg0);  // 0x003FE9A0
 extern s32 data_006B0BAC;
 
 void func_003FEA28()
@@ -216,4 +217,31 @@ void func_003FC918(UnkObj3FC918 *arg0, f32 fparg0, f32 fparg1)
     arg0->mField18 = 0;
     arg0->mField1C = 0;
     arg0->mField20 = 0;
+}
+
+void func_003F6160(void *, s32, s32, s32);
+void func_003FE548(void *);
+
+/* Synthesized from m2c (0x003FE9A0) */
+typedef struct UnkObj3FE9A0
+{
+    char pad00[0x30];
+    f32 mField30; /* 0x30 */
+    char pad34[0x8];
+    s32 mField3C; /* 0x3C */
+} UnkObj3FE9A0;
+
+void func_003FE9A0(UnkObj3FE9A0 *arg0)
+{
+    s32 temp_a2;
+
+    if (arg0->mField30 > 0.0f)
+    {
+        func_003F6160(((u8 *)arg0) + 0x40, data_006B0BAC + 0xCC, ((u8 *)arg0) + 0x24, 1);
+        return;
+    }
+    if (arg0->mField3C == 0)
+    {
+        func_003FE548(arg0);
+    }
 }

@@ -453,7 +453,7 @@ void func_00116490(s32 *arg0, s32 arg1, s32 arg2)
 }
 
 void func_00113AC8(f32 *, s32, s32, s32, f32, f32, f32);
-f32 func_00114880(s32, s32, f32);
+f32 func_00114880(s32 arg0, s32 *arg1, f32 fparg0);
 void func_002752F8(f32 *, f32, f32);
 
 /* Synthesized from m2c (0x001148F8) */
@@ -556,4 +556,16 @@ void mcardCheckDir(s32 arg0)
     data_0061E614 = 0x10;
     data_0061E610 = 0;
     return;
+}
+
+/* Synthesized from m2c (0x00114880) */
+f32 func_00114880(s32 arg0, s32 *arg1, f32 fparg0)
+{
+    f32 value = 1.0f;
+    for (; *arg1 != -0x64; arg1++)
+    {
+        if (*arg1 == -0x65) value = 0.5f;
+        else if (*arg1 == arg0) return value;
+    }
+    return fparg0;
 }

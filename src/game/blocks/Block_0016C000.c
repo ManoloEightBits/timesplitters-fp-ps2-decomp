@@ -778,3 +778,92 @@ void func_0016CEF0(void)
         }
     }
 }
+
+/* Synthesized from m2c (0x0016F718) */
+typedef struct UnkObj16F718
+{
+    char pad00[0x8];
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    char pad18[0x4];
+    f32 mField1C; /* 0x1C */
+} UnkObj16F718;
+typedef struct UnkObj16F718_arg1
+{
+    char pad00[0x8];
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+} UnkObj16F718_arg1;
+typedef struct UnkObj16F718_sp0
+{
+    char pad00[0x10];
+} UnkObj16F718_sp0;
+typedef struct UnkObj16F718_sp10
+{
+    f32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x8];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    char pad18[0x8];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    char pad28[0x8];
+} UnkObj16F718_sp10;
+
+typedef struct UnkObj16F718_sp10_f
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    char pad08[0x8];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    char pad18[0x8];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    char pad28[0x8];
+} UnkObj16F718_sp10_f;
+
+s32 func_0016F718(UnkObj16F718 *arg0, UnkObj16F718_arg1 *arg1, f32 *arg2)
+{
+    UnkObj16F718_sp0 sp0;
+    UnkObj16F718_sp10_f sp10;
+    f32 temp_f0;
+    f32 temp_f2;
+    f32 temp_f3;
+    f32 temp_f3_2;
+    f32 temp_f4;
+    f32 temp_f5;
+    s32 var_v0;
+
+    if ((arg0 != ((void *)0)) && (arg1 != ((void *)0)))
+    {
+        temp_f0 = func_0016F598(arg0, arg1, &sp0, &sp10);
+        var_v0 = 1;
+        if (arg2 != ((void *)0))
+        {
+            *arg2 = temp_f0;
+        }
+        temp_f2 = arg0->mField08;
+        temp_f3 = arg0->mField10;
+        temp_f3_2 = temp_f3 + ((arg0->mField1C - temp_f3) * 0.5f);
+        temp_f4 = (temp_f2 + ((arg0->mField14 - temp_f2) * 0.5f)) - arg1->mField08;
+        temp_f5 = temp_f3_2 - arg1->mField10;
+        sp10.mField10 = (temp_f2 + ((arg0->mField14 - temp_f2) * 0.5f));
+        sp10.mField14 = temp_f3_2;
+        sp10.mField20 = temp_f4;
+        sp10.mField24 = temp_f5;
+        if (!(((sp10.mField00 * temp_f4) + (sp10.mField04 * temp_f5)) >= 0.0f))
+        {
+            var_v0 = 2;
+        }
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}
