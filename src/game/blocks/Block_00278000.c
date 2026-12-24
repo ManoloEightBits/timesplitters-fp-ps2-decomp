@@ -203,3 +203,68 @@ f32 func_00279640(f32 fparg0, f32 fparg1, f32 fparg2)
     }
     return fparg0;
 }
+
+/* Synthesized from m2c (0x00278810) */
+typedef struct UnkObj278810
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj278810;
+typedef struct UnkObj278810_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj278810_arg1;
+typedef struct UnkObj278810_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj278810_arg2;
+typedef struct UnkObj278810_arg3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj278810_arg3;
+typedef struct UnkObj278810_arg4
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj278810_arg4;
+
+typedef struct UnkObj278810_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj278810_vec;
+
+f32 func_00278810(UnkObj278810 *arg0, UnkObj278810_arg1 *arg1, UnkObj278810_arg2 *arg2, UnkObj278810_arg3 *arg3, UnkObj278810_arg4 *arg4, f32 fparg0)
+{
+    UnkObj278810_vec vec0;
+    f32 temp_f12;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 temp_f3;
+    f32 temp_f4;
+
+    temp_f4 = fparg0 * fparg0;
+    temp_f1 = (((temp_f4 * -3.0f) + (fparg0 * 4.0f)) - 1.0f) * 0.5f;
+    temp_f2 = ((temp_f4 * 3.0f) - (2.0f * fparg0)) * 0.5f;
+    temp_f3 = ((temp_f4 * 9.0f) - (fparg0 * 1e+01f)) * 0.5f;
+    temp_f12 = ((temp_f4 * -9.0f) + (fparg0 * 8.0f) + 1.0f) * 0.5f;
+    vec0.x = (temp_f1 * arg1->mField00) + (temp_f3 * arg2->mField00) + (temp_f12 * arg3->mField00) + (temp_f2 * arg4->mField00);
+    vec0.y = (temp_f1 * arg1->mField04) + (temp_f3 * arg2->mField04) + (temp_f12 * arg3->mField04) + (temp_f2 * arg4->mField04);
+    vec0.z = (temp_f1 * arg1->mField08) + (temp_f3 * arg2->mField08) + (temp_f12 * arg3->mField08) + (temp_f2 * arg4->mField08);
+    if (arg0 != ((void *)0))
+    {
+        arg0->mField00 = vec0.x;
+        arg0->mField04 = vec0.y;
+        arg0->mField08 = vec0.z;
+    }
+    return sqrtf((vec0.x * vec0.x) + (vec0.y * vec0.y) + (vec0.z * vec0.z));
+}

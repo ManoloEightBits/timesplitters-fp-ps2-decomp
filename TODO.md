@@ -134,6 +134,15 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `func_0016C920` and `func_0016C758` (the parameters copied before the loop, as an inline function would; one tried, the compiler
      did not inline it), `func_002BE650`, `func_00165798`, `func_002C9B50`, `func_002C65F0`, `func_001A6ED8`, `func_0016CD30`.
      Of the module 0x00460000, `func_00465C38` (23.5) and `func_00464BA0` are still far.
+   - **Drafts nobody could use, and the weather module** (the owner's choice, 2026-12-24, both at once). The unmatched code of the game without a
+     draft that loads went from 872 KB to 396 KB: labels outside their switch, two prototypes for one function, calls through an address
+     (`m2c_sweep.py`), and structures read through the fifth parameter on, through stack variables, or that overlap (`synth_struct_batch.py`: 322
+     drafts skipped, now 36). 10 of them matched in the search. Left: 113 that do not compile (176 KB), 132 where m2c fails (89 KB) and 40 with
+     vector instructions (33 KB); of the 168 that compile and do not load, nobody has looked at why. The recovered ones over 2,500 bytes were not searched.
+     Weather (`fx/weather.c`, `0x00228000` to `0x0022F500`): 8 written by hand. Its state is one structure at `data_00660F38` (0x74 bytes) and four
+     of 0x44 bytes at `data_00660DE8` for the fireflies. Next there: `weatherRainRestart` (13.5: when `*now` is read), `func_00229E10` (18.5),
+     `weatherWindTick` (14.5), `weatherPreload` (24.5: its switch has a jump table and the draft loses cases), `func_0022CCA0`, `func_0022F480`,
+     `func_0022C068`, `weatherSnowGfx`, `weatherRainGfx`.
    - **Drafts that do not compile** (the owner's choice, 2026-12-22): from 1,045 to 521 of 6,629 (`draft_lab.py errors`, which
      counts them before the converter's repairs). Left: calls that disagree with the callee's parameters (149 too many, 99 too
      few), 123 uses of the result of a `void` function, 36 calls of something that is not a function. Most now need the real

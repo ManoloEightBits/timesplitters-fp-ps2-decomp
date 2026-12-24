@@ -319,3 +319,80 @@ s32 func_00242F50(UnkObj242F50 *arg0, s32 (*arg1)(void *, void *))
     }
     return n;
 }
+
+void func_00242888(s32, void *, void *, f32 *, s32, f32);
+
+/* Synthesized from m2c (0x00242DF8) */
+typedef struct UnkObj242DF8_arg1
+{
+    char pad00[0x28];
+    u16 mField28; /* 0x28 */
+} UnkObj242DF8_arg1;
+typedef struct UnkObj242DF8_arg3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj242DF8_arg3;
+typedef struct UnkObj242DF8_arg4
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj242DF8_arg4;
+typedef struct UnkObj242DF8_sp0
+{
+    char pad00[0x10];
+} UnkObj242DF8_sp0;
+typedef struct UnkObj242DF8_sp10
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj242DF8_sp10;
+
+void func_00242DF8(s32 arg0, UnkObj242DF8_arg1 *arg1, s32 arg2, UnkObj242DF8_arg3 *arg3, UnkObj242DF8_arg4 *arg4, f32 fparg0)
+{
+    UnkObj242DF8_sp0 sp0;
+    UnkObj242DF8_sp10 sp10;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 temp_f2_2;
+    f32 temp_f3;
+    f32 temp_f3_2;
+    f32 temp_f4;
+    f32 temp_f4_2;
+    f32 temp_f5;
+    f32 temp_f6;
+    f32 var_f20;
+
+    var_f20 = fparg0;
+    func_00242D38(arg1, arg2, &sp0);
+    temp_f4 = arg4->mField00;
+    temp_f3 = arg4->mField04;
+    temp_f2 = arg4->mField08;
+    temp_f0 = 1.0f / sqrtf((temp_f4 * temp_f4) + (temp_f3 * temp_f3) + (temp_f2 * temp_f2));
+    temp_f4_2 = temp_f4 * temp_f0;
+    temp_f5 = temp_f3 * temp_f0;
+    temp_f6 = temp_f2 * temp_f0;
+    sp10.mField08 = temp_f6;
+    sp10.mField00 = temp_f4_2;
+    sp10.mField04 = temp_f5;
+    if (arg1->mField28 & 0x100)
+    {
+        temp_f2_2 = arg3->mField00;
+        temp_f3_2 = arg3->mField04;
+        temp_f1 = arg3->mField08;
+        var_f20 *= 0.5f;
+        temp_f0_2 = 2.0f * ((temp_f4_2 * temp_f2_2) + (temp_f5 * temp_f3_2) + (temp_f6 * temp_f1));
+        sp10.mField00 = temp_f4_2 - (temp_f0_2 * temp_f2_2);
+        sp10.mField04 = temp_f5 - (temp_f0_2 * temp_f3_2);
+        sp10.mField08 = temp_f6 - (temp_f0_2 * temp_f1);
+    }
+    func_002427E8(arg2);
+    func_00242888(arg0, arg1, &sp0, &sp10, arg2, var_f20);
+    return;
+}

@@ -341,8 +341,8 @@ void func_0022DCE0(void)
 extern s32 data_00805200;
 void func_0022A6B8();
 void weatherRainRestart();
-void weatherFireFlyRestart();
-void weatherSet(s32, s32);
+void weatherFireFlyRestart(void);
+void weatherSet(s32 arg0, s32 *arg1);
 
 /* Synthesized from m2c (0x0022EA88) */
 typedef struct UnkObj22EA88_var_t3
@@ -443,4 +443,254 @@ block_4:
     }
     return var_v0;
     return;
+}
+
+extern char data_00660DE8;
+void func_0018C410(s32);
+
+/* Synthesized from m2c (0x0022CEF0) */
+void weatherFireFlyPreload(void)
+{
+    typedef struct { s32 rooms[4]; s32 prop; char pad14[0x10]; f32 mField24; f32 mField28; f32 mField2C; f32 mField30; s32 mField34; s32 mField38; s32 mField3C; f32 mField40; } Fly;
+    u32 i;
+
+    for (i = 0; i < 4; i++)
+    {
+        if (((Fly *)&data_00660DE8)[i].prop != -1)
+        {
+            func_0018C410(((Fly *)&data_00660DE8)[i].prop);
+        }
+    }
+}
+
+void *func_0022BBF0();
+
+/* Synthesized from m2c (0x0022D388) */
+typedef struct UnkObj22D388_arg1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj22D388_arg1;
+typedef struct UnkObj22D388_temp_v0
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+} UnkObj22D388_temp_v0;
+
+void func_0022D388(s32 arg0, UnkObj22D388_arg1 *arg1)
+{
+    typedef struct { s32 rooms[4]; s32 prop; char pad14[0x10]; f32 mField24; f32 mField28; f32 mField2C; f32 mField30; s32 mField34; s32 mField38; s32 mField3C; f32 mField40; } Fly;
+    Fly *fly = (Fly *)func_0022BBF0();
+    f32 *out = (f32 *)arg1;
+
+    out[0] = 0.0f;
+    out[1] = 0.0f;
+    out[2] = 0.0f;
+    if (fly != ((void *)0))
+    {
+        out[0] = fly->mField24;
+        out[1] = fly->mField28;
+        out[2] = fly->mField2C;
+    }
+}
+
+extern s32 data_00660F00;
+
+/* Synthesized from m2c (0x0022EC20) */
+typedef struct UnkObj22EC20_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+} UnkObj22EC20_elem;
+
+void weatherSet(s32 arg0, s32 *arg1)
+{
+    typedef struct { s32 id; s32 *data; s32 mField08; s32 mField0C; s32 mField10; f32 mField14; f32 mField18; f32 mField1C; f32 time; void *mField24; void *mField28; s32 mField2C[6]; f32 mField44[6]; f32 mField5C[6]; } Weather;
+
+    if (arg0 == 0)
+    {
+        ((Weather *)&data_00660F38)->data = &data_00660F00;
+        ((Weather *)&data_00660F38)->id = 1;
+    }
+    else
+    {
+        ((Weather *)&data_00660F38)->id = arg0;
+        ((Weather *)&data_00660F38)->data = arg1;
+    }
+    ((Weather *)&data_00660F38)->mField14 = 9.0f;
+    ((Weather *)&data_00660F38)->mField18 = 9.0f;
+    ((Weather *)&data_00660F38)->mField1C = 9.0f;
+    ((Weather *)&data_00660F38)->time = 0;
+    ((Weather *)&data_00660F38)->mField08 = 0;
+    ((Weather *)&data_00660F38)->mField0C = 0;
+    ((Weather *)&data_00660F38)->mField10 = 0;
+}
+
+extern s32 data_00646008;
+
+/* Synthesized from m2c (0x0022CBD0) */
+typedef struct UnkObj22CBD0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+    f32 mField40; /* 0x40 */
+} UnkObj22CBD0;
+typedef struct UnkObj22CBD0_elem
+{
+    char pad00[0xAC];
+    f32 mFieldAC; /* 0xAC */
+} UnkObj22CBD0_elem;
+
+s32 func_0022CBD0(s32 *arg0)
+{
+    typedef struct { s32 rooms[4]; s32 prop; char pad14[0x10]; f32 mField24; f32 mField28; f32 mField2C; f32 mField30; s32 mField34; s32 mField38; s32 mField3C; f32 mField40; } Fly;
+    Fly *fly = (Fly *)arg0;
+    f32 sum = 0.0f;
+    f32 pick = func_00277F18();
+    f32 part = 1.0f / fly->mField40;
+    s32 i;
+
+    for (i = 0; fly->rooms[i] != 0 && i < 4; i++)
+    {
+        sum += part * ((struct { char pad00[0xAC]; f32 mFieldAC; char padB0[4]; } *)data_00646008)[fly->rooms[i]].mFieldAC;
+        if (pick < sum)
+        {
+            return fly->rooms[i];
+        }
+    }
+    return fly->rooms[0];
+}
+
+/* Synthesized from m2c (0x0022C378) */
+typedef struct UnkObj22C378
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+} UnkObj22C378;
+typedef struct UnkObj22C378_arg1
+{
+    char pad00[0x214];
+    s32 mField214; /* 0x214 */
+    char pad218[0x120];
+    f32 mField338; /* 0x338 */
+} UnkObj22C378_arg1;
+typedef struct UnkObj22C378_elem
+{
+    char pad00[0x44];
+    f32 mField44; /* 0x44 */
+} UnkObj22C378_elem;
+
+void func_0022C378(UnkObj22C378 *arg0, UnkObj22C378_arg1 *arg1, f32 fparg0)
+{
+    typedef struct { s32 id; s32 *data; s32 mField08; s32 mField0C; s32 mField10; f32 mField14; f32 mField18; f32 mField1C; f32 time; void *mField24; void *mField28; s32 mField2C[6]; f32 mField44[6]; f32 mField5C[6]; } Weather;
+    f32 size;
+    s32 *now = weatherGetCurrentWeatherData();
+
+    arg0->mField08 = 0;
+    arg0->mField0C = func_00277F18() * 0.5f + 0.5f;
+    arg0->mField24 = 0;
+    if (((Weather *)&data_00660F38)->mField44[arg1->mField214] == 1.0f && func_00277F18() - 0.9f < arg1->mField338 && (func_00277F18() > 0.5f || fparg0 < 0.0f))
+    {
+        size = (*now == 1 || *now == 2) ? 0.01f : 0.035f;
+        arg0->mField24 = 1;
+        arg0->mField00 = func_00277F18();
+        arg0->mField04 = func_00277F18();
+        arg0->mField20 = func_00277F18() * 0.25f;
+        arg0->mField10 = size * (func_00277F18() * 0.8f + 1.1f);
+        arg0->mField14 = size * (func_00277F18() * 0.9f + 1.0f);
+        arg0->mField18 = size * (func_00277F18() * 0.6f + 1.3f);
+        arg0->mField1C = size * (func_00277F18() * 0.7f + 1.2f);
+    }
+}
+
+extern s32 data_00660F34;
+s32 func_0018E8D0(s32, void *, void *, s32, s32);
+void func_0022AFD0();
+
+/* Synthesized from m2c (0x0022CF68) */
+typedef struct UnkObj22CF68_var_s0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0xC];
+    s32 mField10; /* 0x10 */
+    char pad14[0x10];
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    char pad30[0x4];
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    s32 mField3C; /* 0x3C */
+    f32 mField40; /* 0x40 */
+} UnkObj22CF68_var_s0;
+typedef struct UnkObj22CF68_elem
+{
+    char pad00[0xAC];
+    f32 mFieldAC; /* 0xAC */
+} UnkObj22CF68_elem;
+typedef struct UnkObj22CF68_sp0
+{
+    char pad00[0x10];
+} UnkObj22CF68_sp0;
+
+void weatherFireFlyRestart(void)
+{
+    typedef struct { s32 rooms[4]; s32 prop; char pad14[0x10]; f32 mField24; f32 mField28; f32 mField2C; f32 mField30; s32 mField34; s32 mField38; s32 mField3C; f32 mField40; } Fly;
+    typedef struct { s32 id; s32 *data; s32 mField08; s32 mField0C; s32 mField10; f32 mField14; f32 mField18; f32 mField1C; f32 time; void *mField24; void *mField28; s32 mField2C[6]; f32 mField44[6]; f32 mField5C[6]; } Weather;
+    s32 box[4];
+    Fly *fly;
+    s32 i;
+    s32 n;
+    s32 k;
+
+    fly = (Fly *)&data_00660DE8;
+    do
+    {
+        n = 0;
+        func_005D7F08(box, 0, 0xC);
+        fly->mField34 = 0;
+        if (fly->prop != -1)
+        {
+            fly->mField34 = func_0018E8D0(fly->prop, box, box, 0, 0);
+        }
+        fly->mField38 = 0;
+        fly->mField3C = -1;
+        fly->mField24 = 0.0f;
+        fly->mField28 = 0.0f;
+        fly->mField2C = 0.0f;
+        fly->mField40 = 0.0f;
+        for (; fly->rooms[n] != 0 && n < 4; n++)
+        {
+            fly->mField40 += ((struct { char pad00[0xAC]; f32 mFieldAC; char padB0[4]; } *)data_00646008)[fly->rooms[n]].mFieldAC;
+        }
+        fly++;
+    } while (fly < (Fly *)&data_00660DE8 + 4);
+    func_0022AFD0();
+    for (i = 0; i < 6; i++)
+    {
+        ((Weather *)&data_00660F38)->mField2C[i] = 0;
+    }
+    for (k = 0; k < 200; k++)
+    {
+        ((f32 (*)[9])data_00660F30)[k][8] = -1.0f;
+    }
+    data_00660F34 = 0;
 }

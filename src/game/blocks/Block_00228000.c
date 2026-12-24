@@ -148,7 +148,7 @@ void weatherRainEnd(void)
     return;
 }
 
-void func_00228B48(s32, f32, f32, f32);
+void func_00228B48(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2);
 void func_00229B10(f32, f32, f32);
 void func_0022B5C8();
 
@@ -380,4 +380,112 @@ void func_0022A9B8(s32 arg0, s32 arg1)
     } while (var_s1 < 0x1B0);
     func_002E0F48();
     func_002DE668(arg0);
+}
+
+extern f32 data_007197C8;
+extern f32 data_007197CC;
+s32 func_0022F428();
+
+/* Synthesized from m2c (0x0022B048) */
+typedef struct UnkObj22B048
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    s32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+} UnkObj22B048;
+
+void func_0022B048(UnkObj22B048 *arg0, s32 arg1)
+{
+    typedef struct { f32 mField00; f32 mField04; f32 mField08; s32 mField0C; s32 mField10; f32 mField14; f32 mField18; f32 mField1C; f32 mField20; f32 mField24; s32 mField28; f32 mField2C; } Drop;
+    Drop *drop = (Drop *)arg0;
+
+    drop->mField10 = 0;
+    drop->mField00 = func_00277F18();
+    drop->mField04 = func_00277F18();
+    drop->mField08 = arg1 / 8 + func_00277F18() * 0.05f;
+    if (func_0022F428() == 3)
+    {
+        drop->mField18 = func_00277F18() * 0.02f + 0.02f;
+    }
+    else
+    {
+        drop->mField18 = func_00277F18() * 0.015f + 0.015f;
+    }
+    drop->mField2C = 1.0f;
+    drop->mField14 = func_00277F18() * 0.04f + 0.03f;
+    drop->mField1C = (func_00277F18() - 0.5f) * 0.01f;
+    drop->mField20 = (func_00277F18() - 0.5f) * 0.01f;
+    drop->mField24 = (func_00277F18() - 0.5f) * 0.01f;
+    drop->mField28 = 0;
+}
+
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+
+/* Synthesized from m2c (0x00228B48) */
+typedef struct UnkObj228B48_temp_t2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+} UnkObj228B48_temp_t2;
+typedef struct UnkObj228B48_elem
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+} UnkObj228B48_elem;
+
+void func_00228B48(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    typedef struct { f32 mField00; f32 mField04; f32 mField08; f32 mField0C; f32 mField10; f32 mField14; f32 mField18; } Flake;
+    typedef struct { f32 x; f32 y; f32 z; } Vec;
+    f32 step = data_00669388 * (1.0f / data_0066EBA8);
+    s32 i;
+
+    for (i = 0; i < arg0; i += netGetNumLocalPlayers())
+    {
+        Flake *flake = &((Flake *)data_00660EF8)[i];
+
+        flake->mField00 += step * (flake->mField0C + ((Vec *)&data_00805200)->x * flake->mField18 * 12.0f);
+        flake->mField04 += step * flake->mField10;
+        flake->mField08 += step * (flake->mField14 + ((Vec *)&data_00805200)->z * flake->mField18 * 12.0f);
+        while (flake->mField00 < 0.0f)
+        {
+            flake->mField00 += fparg0;
+        }
+        while (flake->mField04 < 0.0f)
+        {
+            flake->mField04 += fparg1;
+        }
+        while (flake->mField08 < 0.0f)
+        {
+            flake->mField08 += fparg2;
+        }
+        while (flake->mField00 >= fparg0)
+        {
+            flake->mField00 -= fparg0;
+        }
+        while (flake->mField04 >= fparg1)
+        {
+            flake->mField04 -= fparg1;
+        }
+        while (flake->mField08 >= fparg2)
+        {
+            flake->mField08 -= fparg2;
+        }
+    }
 }

@@ -619,5 +619,8 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
   the loop cannot change it. The reverse (the game stores after a load of ours) means that the global is an `s32`: `data_006B3CD0` was declared
   `u8` in one block (`func_0052D460`).
 - **A test of a missing object that jumps to the end of the function**: `if (p != NULL) { if (p->n < 0) { return; } ... }`, not one long `&&`.
+- **Two loops, two counters**: `i` shared by loops one after another gets one register for all; the game often shows a counter of its own in
+  each (`weatherFireFlyRestart` matched when its three loops had `i`, `n` and `k`).
+- **A quotient by a constant field inside a loop** computed before it: `f32 part = 1.0f / p->total;` where it is declared, before the test.
 - Permuter leftovers (`__typeof__`, `tmpN`, `!(!x)`) mean that the natural form is still to be found: writing the function again finds it more
   often than searching on.

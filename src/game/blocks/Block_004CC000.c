@@ -1309,3 +1309,17 @@ s32 func_004CFC10(UnkObj4CFC10 *arg0)
     }
     return 0;
 }
+
+extern char data_006D1628;
+s32 func_004CB260();
+
+/* Synthesized from m2c (0x004CCDF8) */
+void func_004CCDF8(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_004CB260();
+    ((s32 (*)(s32, s32, s32))func_005D7F08)(temp_v0, 0, 0x200);
+    (*(void (**)())((arg0 * 4) + &data_006D1628))(temp_v0);
+    return;
+}
