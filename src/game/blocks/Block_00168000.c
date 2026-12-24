@@ -352,3 +352,91 @@ void func_0016AE98(void)
     func_0016B0F0();
     return;
 }
+
+/* Synthesized from m2c (0x0016B310) */
+typedef struct UnkObj16B310
+{
+    char pad00[0x30];
+    s8 mField30; /* 0x30 */
+    char pad31[0x3];
+    s32 mField34; /* 0x34 */
+    char pad38[0xE0];
+    f32 mField118; /* 0x118 */
+    f32 mField11C; /* 0x11C */
+    f32 mField120; /* 0x120 */
+    f32 mField124; /* 0x124 */
+} UnkObj16B310;
+typedef struct UnkObj16B310_temp_t1
+{
+    char pad00[0x4];
+    s16 mField04; /* 0x04 */
+    s16 mField06; /* 0x06 */
+    s16 mField08; /* 0x08 */
+    s16 mField0A; /* 0x0A */
+} UnkObj16B310_temp_t1;
+typedef struct UnkObj16B310_temp_t3_2
+{
+    char pad00[0x3BC];
+    s32 mField3BC; /* 0x3BC */
+} UnkObj16B310_temp_t3_2;
+
+void func_0016B310(UnkObj16B310 *arg0)
+{
+    typedef struct { s32 mField00; s16 left; s16 top; s16 right; s16 bottom; } Room;
+    s32 i;
+
+    if (arg0->mField34 > 0 && arg0->mField34 <= 200)
+    {
+        arg0->mField118 = 1000.0f;
+        arg0->mField11C = 1000.0f;
+        arg0->mField120 = -1.0f;
+        arg0->mField124 = -1.0f;
+        for (i = 0; i < arg0->mField30; i++)
+        {
+            Room *room = &((Room *)((u8 *)currentview + 0x3BC))[((s32 *)((u8 *)arg0 + 0x38))[i]];
+
+            if (room->mField00 >= 0)
+            {
+                if ((f32)room->left < arg0->mField118)
+                {
+                    arg0->mField118 = (f32)room->left;
+                }
+                if ((f32)room->top < arg0->mField11C)
+                {
+                    arg0->mField11C = (f32)room->top;
+                }
+                if ((f32)room->right > arg0->mField120)
+                {
+                    arg0->mField120 = (f32)room->right;
+                }
+                if ((f32)room->bottom > arg0->mField124)
+                {
+                    arg0->mField124 = (f32)room->bottom;
+                }
+            }
+        }
+        if (arg0->mField118 < (f32)currentwindow->left)
+        {
+            arg0->mField118 = (f32)currentwindow->left;
+        }
+        if (arg0->mField11C < (f32)currentwindow->top)
+        {
+            arg0->mField11C = (f32)currentwindow->top;
+        }
+        if (arg0->mField120 > (f32)currentwindow->right)
+        {
+            arg0->mField120 = (f32)currentwindow->right;
+        }
+        if (arg0->mField124 > (f32)currentwindow->bottom)
+        {
+            arg0->mField124 = (f32)currentwindow->bottom;
+        }
+    }
+    else
+    {
+        arg0->mField118 = (f32)currentwindow->left;
+        arg0->mField11C = (f32)currentwindow->top;
+        arg0->mField120 = (f32)currentwindow->right;
+        arg0->mField124 = (f32)currentwindow->bottom;
+    }
+}

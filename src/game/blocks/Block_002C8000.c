@@ -735,7 +735,7 @@ void func_002CB030(void)
 
 extern s32 lvlevelnum;
 s32 memAlloc(s32, s32);
-void zbtestRestart();
+void zbtestRestart(void);
 void func_005D7F08(s32, s32, s32);
 
 /* Synthesized from m2c (0x002CAE10) */
@@ -756,4 +756,85 @@ void zbtestReset(void)
     }
     zbtestRestart();
     return;
+}
+
+extern s32 data_0081D3C8;
+extern s32 data_0081DC60;
+extern s32 data_0081DCEC;
+extern s32 data_00661CDC;
+
+/* Synthesized from m2c (0x002CAD78) */
+void zbtestRestart(void)
+{
+    s32 i;
+
+    data_0081DCEC = -1;
+    data_0081D3C4 = 0;
+    data_0081D3C8 = 0;
+    data_0081D3CC = 0;
+    for (i = 0; i < 4; i++)
+    {
+        ((void **)&data_0081D3D0)[i] = 0;
+        ((s32 *)&data_0081D3E0)[i] = -1;
+    }
+    data_0081D3C0 = -1;
+    data_0081DC60 = 0;
+    data_00661CDC = 0;
+}
+
+extern char data_0081D3F0;
+
+/* Synthesized from m2c (0x002CB750) */
+typedef struct UnkObj2CB750_temp_t1_2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+} UnkObj2CB750_temp_t1_2;
+
+void zbtestDrawGlow(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 fparg0, f32 fparg1)
+{
+    typedef struct { s32 mField00; s32 pad04; s32 mField08; s32 mField0C; f32 mField10; f32 mField14; s32 mField18; s32 mField1C; s32 mField20; } Glow;
+    typedef struct { s32 texture; s32 pad04[3]; } Kind;
+    Glow *glow;
+
+    if (data_0081DC60 >= 0x3C)
+    {
+        return;
+    }
+    glow = &((Glow *)&data_0081D3F0)[data_0081DC60++];
+    glow->mField00 = arg0;
+    if (arg1 == -1)
+    {
+        s32 texture = ((Kind *)&data_0081DC68)[arg2].texture;
+
+        if (texture < 0)
+        {
+            glow->mField08 = data_0081DC68;
+        }
+        else
+        {
+            glow->mField08 = texture;
+        }
+    }
+    else
+    {
+        glow->mField08 = arg1;
+    }
+    glow->mField0C = arg2;
+    glow->mField10 = fparg0;
+    glow->mField14 = fparg1;
+    glow->mField18 = (s32)(f32)arg3;
+    glow->mField1C = (s32)(f32)arg4;
+    if (arg2 == 5)
+    {
+        glow->mField1C = (s32)((f32)glow->mField1C * 0.3f);
+    }
+    glow->mField20 = arg5;
 }

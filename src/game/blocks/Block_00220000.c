@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x00220000..0x00223FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -614,5 +615,131 @@ void func_00221F60(void *arg0, UnkObj221F60_arg1 *arg1, s32 arg2, s32 arg3, s32 
     ((UnkObj221F60_data_006601B0 *)data_006601B0)->mField20 = fparg2;
     ((UnkObj221F60_data_006601B0 *)data_006601B0)->mField24 = fparg3;
     ((UnkObj221F60_data_006601B0 *)data_006601B0)->mField28 = fparg4;
+    return;
+}
+
+s32 miscTextureGetNum(s32);
+s32 func_00175C08(s32, s32, s32);
+s32 func_001C64A0();
+void func_0021F110(void *, s32);
+void func_0021F6E8(void *, s32);
+void func_0021FB00(void *, s32);
+void func_002202B0(void *, s32);
+void func_00220640(void *, s32);
+void func_00220F50(void *, s32);
+void dlSetBlend(s32);
+
+/* Synthesized from m2c (0x00220890) */
+typedef struct UnkObj220890
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    void *mField0C; /* 0x0C */
+    char pad10[0x3C];
+    s32 mField4C; /* 0x4C */
+    char pad50[0x30];
+    s32 mField80; /* 0x80 */
+    char pad84[0x4];
+    void *mField88; /* 0x88 */
+} UnkObj220890;
+typedef struct UnkObj220890_temp_s0
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+} UnkObj220890_temp_s0;
+typedef struct UnkObj220890_temp_s2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x8];
+    u32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+} UnkObj220890_temp_s2;
+typedef struct UnkObj220890_temp_t1
+{
+    char pad00[0x214];
+    s32 mField214; /* 0x214 */
+} UnkObj220890_temp_t1;
+typedef struct UnkObj220890_temp_t3
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj220890_temp_t3;
+typedef struct UnkObj220890_temp_t3_2
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj220890_temp_t3_2;
+typedef struct UnkObj220890_elem
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+} UnkObj220890_elem;
+
+void func_00220890(UnkObj220890 *arg0)
+{
+    UnkObj220890_temp_s2 *kind;
+    s32 texture;
+
+    if (arg0->mField88 != ((void *)0) && !(((UnkObj220890_temp_t3 *)arg0->mField88)->mField28 & 1) && !(arg0->mField04 & 0x10000000))
+    {
+        return;
+    }
+    if ((arg0->mField08 & 8) && currentview != ((void *)0) && currentview == (void *)func_001C64A0())
+    {
+        return;
+    }
+    if (arg0->mField4C > 0)
+    {
+        kind = *(UnkObj220890_temp_s2 **)((u8 *)arg0->mField0C + 0x4C);
+        if (kind->mField14 == 0)
+        {
+            dlSetBlend(1);
+        }
+        else
+        {
+            dlSetBlend(2);
+        }
+        if (kind->mField00 & 1)
+        {
+            texture = miscTextureGetNum(kind->mField10);
+        }
+        else if (arg0->mField88 != ((void *)0))
+        {
+            UnkObj220890_temp_s0 *mesh = *(UnkObj220890_temp_s0 **)((u8 *)((UnkObj220890_temp_t3_2 *)arg0->mField88)->mField04 + 4);
+
+            texture = *(s32 *)(func_00175C08(kind->mField10, mesh->mField14, mesh->mField10) * 0x10 + mesh->mField10);
+        }
+        else
+        {
+            texture = kind->mField10;
+        }
+        switch (kind->mField0C)
+        {
+        case 3:
+            func_0021F110(arg0, texture);
+            break;
+        case 2:
+            func_00220640(arg0, texture);
+            break;
+        case 0:
+        case 4:
+            func_002202B0(arg0, texture);
+            break;
+        case 5:
+            func_0021F6E8(arg0, texture);
+            break;
+        case 6:
+            func_0021FB00(arg0, texture);
+            break;
+        }
+    }
+    if (((UnkObj220890_elem *)arg0->mField0C)->mField50 != 0)
+    {
+        func_00220F50(arg0, ((UnkObj220890_elem *)arg0->mField0C)->mField50);
+    }
+    arg0->mField80 |= 1 << currentview->num;
     return;
 }

@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "game/gun.h"
+#include "game/prop.h"
 
 // Functions of 0x004EC000..0x004EFFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -385,7 +387,6 @@ void func_004EE4A0(void)
 }
 
 void func_004EBFB8();
-extern s32 levelprops;
 
 /* Synthesized from m2c (0x004ECE20) */
 typedef struct UnkObj4ECE20
@@ -996,6 +997,125 @@ void func_004EF0B0(UnkObj4EF0B0 *arg0, s32 arg1, UnkObj4EF0B0_arg2 *arg2, s32 ar
                 ((UnkObj4EF0B0_temp_s1 *)temp_s1)->mField0C = sp40.mField0C;
             }
         } while (var_s3 < temp_s7);
+    }
+    return;
+}
+
+s32 func_0028EE00(void *, s32);
+void func_0028F7C8(s32, void *, s32, s32, s32);
+s32 func_00294F60(s32, s32);
+void func_0029B278(s32, s32, s32);
+s32 func_0029BEB0(s32);
+s32 func_002E5160(s32, s32, s32, s32, void *);
+void func_004EB9F0();
+void func_004EBB98();
+
+/* Synthesized from m2c (0x004ECB08) */
+typedef struct UnkObj4ECB08
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x74];
+    void *mField7C; /* 0x7C */
+    s32 mField80; /* 0x80 */
+    char pad84[0xE8];
+    s32 mField16C; /* 0x16C */
+    char pad170[0x180];
+    u32 mField2F0; /* 0x2F0 */
+} UnkObj4ECB08;
+typedef struct UnkObj4ECB08_temp_s1
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    void *mField18; /* 0x18 */
+    char pad1C[0x84];
+    s32 mFieldA0; /* 0xA0 */
+    char padA4[0x4];
+    s32 mFieldA8; /* 0xA8 */
+    char padAC[0x14];
+    s32 mFieldC0; /* 0xC0 */
+} UnkObj4ECB08_temp_s1;
+typedef struct UnkObj4ECB08_var_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj4ECB08_var_t3;
+typedef struct UnkObj4ECB08_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj4ECB08_elem;
+
+void func_004ECB08(UnkObj4ECB08 *arg0)
+{
+    UnkObj4ECB08_temp_s1 *data;
+    s32 anim;
+
+    if (arg0->mField16C != 0)
+    {
+        return;
+    }
+    data = (UnkObj4ECB08_temp_s1 *)arg0->mField7C;
+    if ((*(s32 *)data->mField18 & 0x80) || func_0029BEB0(1) == 0)
+    {
+        return;
+    }
+    if (propFromHandle64A4D4((u32 *)&arg0->mField2F0) != ((void *)0))
+    {
+        func_004ECAB8(arg0);
+    }
+    else
+    {
+        func_0018C060(arg0, 6, func_004EB9F0);
+    }
+    func_0018C060(arg0, 3, ((void *)0));
+    data->mFieldA0 = 1;
+    data->mFieldA8 = 0;
+    data->mField10 |= 8;
+    data->mFieldC0 = 3;
+    if (arg0->mField80 == 0)
+    {
+        anim = -1;
+        if (data->mField0C == 2)
+        {
+            s32 gun = ((UnkObj4ECB08_elem *)((u8 *)&data_006834A8 + data->mField14 * 0x3C))->mField10;
+
+            if (func_002E5160(0x10, gun, 0, 0, &anim) == 0)
+            {
+                if (((UnkObj4ECB08_elem *)((u8 *)data_00682F2C + gun * 0x29C))->mField0C & 1)
+                {
+                    anim = 5;
+                }
+                else
+                {
+                    anim = 6;
+                }
+            }
+        }
+        else
+        {
+            anim = 7;
+        }
+        if (func_00294F60(((UnkObj4ECB08_elem *)arg0->mField04)->mField04, anim) == 0 && func_00294F60(((UnkObj4ECB08_elem *)arg0->mField04)->mField04, -1) != 0)
+        {
+            anim = -1;
+        }
+        arg0->mField80 = func_0028EE00(arg0, 1);
+        if (arg0->mField80 != 0)
+        {
+            func_0028F7C8(arg0->mField80, arg0, 2, anim, 0x800000);
+            func_0029B278(arg0->mField80, 4, -0xF);
+        }
+    }
+    func_0018C060(arg0, 2, func_004EBB98);
+    if (arg0->mField80 != 0)
+    {
+        func_00294960(arg0->mField80);
     }
     return;
 }

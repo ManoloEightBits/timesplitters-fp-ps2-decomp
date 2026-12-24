@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/prop.h"
 #include "game/chrdata.h"
 
@@ -12,7 +13,7 @@ void func_00111F70(s32);              // 0x00111F70
 void func_00134038(s32, void *, s32); // 0x00134038
 void func_001340E8(void *, void *);   // 0x001340E8
 void func_003730F8();                 // 0x003730F8
-void func_00373B18();                 // 0x00373B18
+void func_00373B18(void);                 // 0x00373B18
 extern s32 data_00699DD0;
 extern s32 data_00699DE8;
 extern s32 data_00828754;
@@ -960,4 +961,41 @@ void func_00372880(UnkObj372880 *arg0)
         ((UnkObj372880_temp_t0 *)temp_t0)->mField40 = (f32) 1.0f;
         func_0018C060(arg0, 3, 0);
     }
+}
+
+void func_002752F8(f32 *, f32, f32);
+f32 func_003738B8(s32);
+
+/* Synthesized from m2c (0x00373B18) */
+typedef struct UnkObj373B18_temp_t3_2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    void *mField14; /* 0x14 */
+} UnkObj373B18_temp_t3_2;
+typedef struct UnkObj373B18_elem
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj373B18_elem;
+
+void func_00373B18(void)
+{
+    s32 i;
+    s32 count = 0;
+    f32 total = 0.0f;
+
+    for (i = 0; i < lvnumplayers; i++)
+    {
+        if ((*(UnkObj373B18_temp_t3_2 *)&players[i]).mField04 >= 0)
+        {
+            count++;
+            total += func_003738B8(((UnkObj373B18_elem *)(*(UnkObj373B18_temp_t3_2 *)&players[i]).mField14)->mField7C);
+        }
+    }
+    total /= (f32)count;
+    func_002752F8(data_00828768, total, 1.0f / (f32)data_0066EBA8 * data_00669388 * 3.0f);
+    func_00113AC8((u8 *)data_00828768 + 4, 0, 0x25, 0, 0.99f - *(f32 *)data_00828768, 50.0f, 1.0f);
+    func_00113AC8((u8 *)data_00828768 + 8, 0, 0x24, 0, *(f32 *)data_00828768 - 0.01f, 50.0f, 1.0f);
 }

@@ -690,3 +690,75 @@ void func_0032DA38(UnkObj32DA38 *arg0)
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
     return;
 }
+
+f32 func_00277820();
+f32 func_005CB560(f32, f32);
+
+/* Synthesized from m2c (0x0032C9E8) */
+typedef struct UnkObj32C9E8
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x8C];
+    u16 mField94; /* 0x94 */
+} UnkObj32C9E8;
+typedef struct UnkObj32C9E8_elem
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj32C9E8_elem;
+
+void func_0032C9E8(UnkObj32C9E8 *arg0)
+{
+    s32 count = 0;
+    s32 on = 0;
+    s32 off = 0;
+    f32 speed = 1.0f;
+    s32 i;
+
+    switch (arg0->mField94)
+    {
+    case 0x32D:
+    case 0x32E:
+        count = 3;
+        break;
+    case 0x32C:
+        count = 2;
+        on = 1;
+        break;
+    case 0x345:
+    case 0x346:
+    case 0x348:
+        if (((UnkObj32C9E8_elem *)arg0->mField04)->mField40 & 8)
+        {
+            off = 1;
+        }
+        else
+        {
+            on = 1;
+        }
+        count = 2;
+        break;
+    case 0x347:
+    case 0x349:
+        count = 1;
+        if (((UnkObj32C9E8_elem *)arg0->mField04)->mField40 & 8)
+        {
+            off = 1;
+        }
+        break;
+    }
+    for (i = 0; i < count; i++)
+    {
+        if ((func_005CB560(func_00277820() / (f32)data_0066EBA8, speed * 0.5f) < speed * 0.25f || on != 0) && off == 0)
+        {
+            ((UnkObj32C9E8_elem *)arg0->mField04)->mField40 |= 1 << i;
+        }
+        else
+        {
+            ((UnkObj32C9E8_elem *)arg0->mField04)->mField40 &= ~(1 << i);
+        }
+        speed *= 1.4f;
+    }
+    return;
+}

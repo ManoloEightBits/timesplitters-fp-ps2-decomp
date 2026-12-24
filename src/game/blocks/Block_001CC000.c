@@ -433,3 +433,77 @@ void func_001CCE08(void)
     }
     return;
 }
+
+extern char data_006E5A10;
+s32 func_004F5858();
+void func_00500DC0(void *);
+s32 func_001C8160(void *);
+s32 func_004F58D8();
+s32 func_004F6C18(s32);
+
+/* Synthesized from m2c (0x001CC2A0) */
+typedef struct UnkObj1CC2A0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x13A0];
+    s32 mField13A8; /* 0x13A8 */
+    s16 mField13AC; /* 0x13AC */
+    s16 mField13AE; /* 0x13AE */
+} UnkObj1CC2A0;
+typedef struct UnkObj1CC2A0_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x48];
+    s32 mField4C; /* 0x4C */
+    char pad50[0x1358];
+    s32 mField13A8; /* 0x13A8 */
+    char pad13AC[0x62C8];
+    s32 mField7674; /* 0x7674 */
+} UnkObj1CC2A0_elem;
+
+void func_001CC2A0(UnkObj1CC2A0 *arg0)
+{
+    s32 again;
+    s32 i;
+    s32 tries;
+
+    if (func_004F58D8() != 0 && arg0->mField04 >= 0 && arg0->mField13A8 == 0x7FFFFFFF)
+    {
+        if (arg0->mField13AE == 0)
+        {
+            arg0->mField13AE = 1;
+        }
+        if (arg0->mField13AC <= 0)
+        {
+            arg0->mField13AC = 1;
+        }
+    }
+    else if (func_004F5858() != 0 && arg0->mField13A8 == 0x7FFFFFFF)
+    {
+        tries = 0;
+        do
+        {
+            arg0->mField13A8 = func_001C8160(arg0);
+            again = 0;
+            for (i = 0; i < lvnumplayers; i++)
+            {
+                if (i != arg0->mField00 && func_004F6C18(i) != 0 && ((UnkObj1CC2A0_elem *)&players[i])->mField13A8 == arg0->mField13A8)
+                {
+                    arg0->mField13A8 = 0x7FFFFFFF;
+                    again = 1;
+                    break;
+                }
+            }
+            tries++;
+        } while (again != 0 && tries < 100);
+        if ((((UnkObj1CC2A0_elem *)(arg0->mField00 * 0x128 + (u8 *)&data_006E5A10))->mField4C & 2) && arg0->mField04 == -1)
+        {
+            func_00500DC0(arg0);
+        }
+    }
+    else
+    {
+        func_004F5858();
+    }
+}

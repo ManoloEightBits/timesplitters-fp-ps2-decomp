@@ -643,6 +643,13 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
 - **A local structure with constants** copied word by word from `.rodata` is an initialiser, `struct { f32 x, y, z; } s = { 1.0f, 0.0f, 1.0f };`, with
   the size of the structure: the word after it is another constant (`func_002ADB88`).
 - **`x + -180.0f` is not `x - 180.0f`**: `add.s` with a negative constant is written as a sum (`func_003A8450`).
+- **`bltzl` with a load in its slot** is a default value: `if (x < 0) { x = table[0]; }` with the store in each branch (`zbtestDrawGlow`).
+- **A minimum or maximum kept in a field**: m2c shows a register for each; the source compares with the field itself every time (`func_0016B310`).
+- **Copies through `f32` arrays keep their order, copies through structures do not**: two different fields of a structure cannot be the same
+  memory, so the compiler moves the loads. `out[0] = ring[k][0] * s;` (`func_004263D8`), `v[0]`, `v[1]`, `v[2]` (`func_002A6600`).
+- **A value moved to `$f12` before a division**: the source divides the variable first, `total /= count; f(p, total);` (`func_00373B18`).
+- **Which side of an `if`/`else` with the same call comes first** decides the delay slot: `if (x == 0) { f(1); } else { f(2); }` (`func_00220890`).
+- **A counter set to zero beside its loop**, not where it is declared, changes the registers saved (`func_001CC2A0`).
 - **A frame too large or too small by a round amount** with the rest equal is the length of a local array or structure: change only that
   (`func_003C20E8`, `func_0028BF58`: lists of 32).
 - **An index copied from its base after the test** (`daddu $s1, $a0` in the delay slot): the expression `table[arg0].field` written each time, without a

@@ -23,7 +23,7 @@ void func_00425330(void)
 }
 
 void func_004261A8(s32);
-void func_004263D8(s32);
+void func_004263D8(s32 arg0);
 void func_004265A0(s32);
 void func_00426AE8(s32 arg0, s32 arg1);
 void func_00426BA0(s32);
@@ -277,4 +277,72 @@ void func_00426AE8(s32 arg0, s32 arg1)
         }
         var_t0 += 1;
     } while (var_t0 < 0x18);
+}
+
+f32 func_00278288(f32);
+
+/* Synthesized from m2c (0x004263D8) */
+typedef struct UnkObj4263D8_var_s0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4263D8_var_s0;
+typedef struct UnkObj4263D8_var_s1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4263D8_var_s1;
+typedef struct UnkObj4263D8_var_t2
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+} UnkObj4263D8_var_t2;
+typedef struct UnkObj4263D8_sp0
+{
+    char pad00[0x120];
+} UnkObj4263D8_sp0;
+
+void func_004263D8(s32 arg0)
+{
+    f32 ring[24][3];
+    f32 *out;
+    f32 outer = (f32)arg0 * 0.4f;
+    f32 inner = (f32)arg0 * 0.1f;
+    f32 angle;
+    f32 s;
+    f32 side;
+    s32 i;
+    s32 k;
+
+    out = (f32 *)((u8 *)data_006B1688 + 0x5100);
+    angle = 1.5707961f;
+    s = func_00278288(angle);
+    side = inner * func_00278288(angle - 1.5707964f);
+    for (i = 0; i < 24; i++)
+    {
+        f32 turn = (f32)i * 0.26179934f;
+
+        ring[i][0] = outer + side * func_00278288(turn - 1.5707964f);
+        ring[i][1] = inner * s;
+        ring[i][2] = side * func_00278288(turn);
+    }
+    for (i = 0; i < 24; i++)
+    {
+        f32 c;
+
+        angle = (f32)i * 0.26179934f;
+        s = func_00278288(angle);
+        c = func_00278288(angle - 1.5707964f);
+        for (k = 0; k < 24; k++)
+        {
+            out[0] = ring[k][0] * s;
+            out[1] = ring[k][0] * c;
+            out[2] = ring[k][2];
+            out += 3;
+        }
+    }
+    return;
 }
