@@ -305,3 +305,48 @@ block_5:
     }
     return var_v0;
 }
+
+extern f32 data_0071F5B8;
+void func_00113DD8(s32, s32, f32, f32);
+extern f32 data_0071F5BC;
+
+/* Synthesized from m2c (0x002FA4E0) */
+typedef struct UnkObj2FA4E0_arg1
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+    char pad44[0xA4];
+    s32 mFieldE8; /* 0xE8 */
+} UnkObj2FA4E0_arg1;
+
+s32 func_002FA4E0(u32 arg0, UnkObj2FA4E0_arg1 *arg1, s32 arg2, s32 *arg3)
+{
+    switch (arg0)
+    {
+    case 0:
+        func_00111F70(0xC7B);
+        break;
+    case 3:
+        return 1;
+    case 16:
+        *arg3 = 6;
+        return 1;
+    case 17:
+        if (arg1->mFieldE8 == 0x15)
+        {
+            if (arg1->mField40 != 0)
+            {
+                func_002F0FE0(0xCBB, arg2, 1, 0.4f);
+            }
+            else
+            {
+                func_002F0FE0(0xCBB, arg2, 1, 0.1f);
+            }
+        }
+        break;
+    case 23:
+        func_00113DD8(arg2 + 0x100, 0, 1.0f, 0.2f);
+        break;
+    }
+    return 0;
+}

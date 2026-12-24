@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x00288000..0x0028BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -394,7 +395,6 @@ void func_00288938(s32 arg0, s32 arg1)
 }
 
 extern s32 data_00653B00;
-extern s32 lvnumplayers;
 s32 func_00134BD0(s32);
 s32 func_00141468(void);
 
@@ -571,4 +571,50 @@ s32 *func_00288C80(s32 arg0)
         if (((struct { s32 id; s32 b; } *)&data_0066BCB8)[i].id == arg0) return (s32 *)&((struct { s32 id; s32 b; } *)&data_0066BCB8)[i];
     }
     return 0;
+}
+
+extern u8 data_00628E9D;
+extern s32 data_0066BF80;
+void func_0028BD40(s32, s32, s32 *, s32);
+s32 func_003DBD88();
+
+/* Synthesized from m2c (0x0028BF58) */
+typedef struct UnkObj28BF58
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj28BF58;
+typedef struct UnkObj28BF58_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj28BF58_elem;
+typedef struct UnkObj28BF58_sp0
+{
+    char pad00[0x80];
+} UnkObj28BF58_sp0;
+
+void func_0028BF58(UnkObj28BF58 *arg0)
+{
+    s32 list[32];
+    s32 data = (s32)arg0->mField7C;
+    s32 count = 0;
+    s32 i;
+    s32 other;
+
+    for (i = 0; i < lvnumplayers; i++)
+    {
+        other = ((s32 *)&data_0066BF80)[i];
+        list[count++] = other;
+    }
+    if (data_00628E9D != 0xA || lvnumplayers < 2)
+    {
+        other = func_003DBD88();
+        if (other != 0)
+        {
+            list[count++] = other;
+        }
+    }
+    func_0028BD40(data, count, list, (s32)players->prop);
+    return;
 }

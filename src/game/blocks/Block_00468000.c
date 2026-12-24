@@ -12,7 +12,7 @@ s32 func_0014E2A0(s32);                      // 0x0014E2A0
 void func_00469458();                        // 0x00469458
 void func_00469548(s32, s32, s32);           // 0x00469548
 void func_004695D8(s32, s32, s32, s32);      // 0x004695D8
-void func_00469680(s32, s32, s32, s32, s32); // 0x00469680
+void func_00469680(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4); // 0x00469680
 
 void func_00469790(s32 arg0)
 {
@@ -1970,6 +1970,44 @@ void setup_setControl(s32 arg0, s32 arg1, s32 arg2)
                     item->mFieldC8 = id;
                     item->mFieldCC = i + 2;
                     item->mFieldB8 &= ~0x10;
+                }
+            }
+        }
+    }
+    return;
+}
+
+/* Synthesized from m2c (0x00469680) */
+typedef struct UnkObj469680_elem
+{
+    char pad00[0xC8];
+    s32 mFieldC8; /* 0xC8 */
+} UnkObj469680_elem;
+
+void func_00469680(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    typedef struct { char pad00[0x184]; s32 slots[0x19]; } Set;
+    s32 found = 0;
+    s32 which = func_0014E2A0(arg0);
+    s32 i;
+
+    if (which == arg2 && func_00151020(arg0, arg1) != 0)
+    {
+        s32 id = ((UnkObj469680_elem *)func_00151020(arg0, arg1))->mFieldC8;
+
+        for (i = 0; i < 0xF; i++)
+        {
+            if (((s32 (*)[3])&data_006B66D0)[i][which] == id)
+            {
+                if (found == 0)
+                {
+                    ((Set *)&data_00643678)[data_00643670].slots[i] = arg3;
+                    found = 1;
+                }
+                else
+                {
+                    ((Set *)&data_00643678)[data_00643670].slots[i] = arg4;
+                    found++;
                 }
             }
         }

@@ -881,3 +881,121 @@ void func_004EF710(s32 arg0)
         *temp_t3 = arg0;
     }
 }
+
+extern s32 data_006227BC;
+extern char data_00624520;
+void matrixToQuaternion(f32 *, void *);
+void func_00580570(void *, s32);
+
+/* Synthesized from m2c (0x004EF0B0) */
+typedef struct UnkObj4EF0B0
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj4EF0B0;
+typedef struct UnkObj4EF0B0_arg2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4EF0B0_arg2;
+typedef struct UnkObj4EF0B0_temp_s1
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj4EF0B0_temp_s1;
+typedef struct UnkObj4EF0B0_temp_s4
+{
+    char pad00[0xC];
+    f32 mField0C; /* 0x0C */
+} UnkObj4EF0B0_temp_s4;
+typedef struct UnkObj4EF0B0_temp_s5
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj4EF0B0_temp_s5;
+typedef struct UnkObj4EF0B0_temp_t3
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj4EF0B0_temp_t3;
+typedef struct UnkObj4EF0B0_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj4EF0B0_elem;
+typedef struct UnkObj4EF0B0_sp0
+{
+    char pad00[0x40];
+} UnkObj4EF0B0_sp0;
+typedef struct UnkObj4EF0B0_sp40
+{
+    f32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    void *mField10; /* 0x10 */
+    char pad14[0xC];
+} UnkObj4EF0B0_sp40;
+
+typedef struct UnkObj4EF0B0_sp40_f
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj4EF0B0_sp40_f;
+
+void func_004EF0B0(UnkObj4EF0B0 *arg0, s32 arg1, UnkObj4EF0B0_arg2 *arg2, s32 arg3)
+{
+    UnkObj4EF0B0_sp0 sp0;
+    UnkObj4EF0B0_sp40_f sp40;
+    s32 *temp_t2;
+    s32 temp_s2;
+    s32 temp_s7;
+    s32 temp_t3_2;
+    s32 var_s3;
+    void *temp_a2;
+    void *temp_s1;
+    void *temp_s4;
+    void *temp_s5;
+    void *temp_t3;
+    void *var_s0;
+
+    var_s3 = 0;
+    temp_s5 = (arg2->mField04 * 0x4E0) + &data_006E1A90;
+    temp_s7 = ((UnkObj4EF0B0_elem *)(u8 *)(*(s32 *)((*(s16 *)((((UnkObj4EF0B0_temp_s5 *)temp_s5)->mField04 * 2) + &data_00624520) * 4) + ((s32)*(void **)&data_006227BC))))->mField14;
+    if (temp_s7 > 0)
+    {
+        do
+        {
+            temp_s2 = var_s3 * 4;
+            var_s0 = arg3 + (var_s3 << 6);
+            temp_t2 = temp_s2 + ((UnkObj4EF0B0_temp_s5 *)temp_s5)->mField18;
+            temp_t3 = arg0->mField28 + (var_s3 << 5);
+            var_s3 += 1;
+            temp_s4 = ((UnkObj4EF0B0_temp_t3 *)temp_t3)->mField14;
+            temp_t3_2 = *temp_t2;
+            temp_s1 = temp_s4 + 0xC;
+            if (temp_t3_2 != -1)
+            {
+                func_00580570(&sp0, arg3 + (temp_t3_2 << 6));
+                func_00580458(&sp0, &sp0, var_s0);
+                var_s0 = &sp0;
+            }
+            if (*(s32 *)(temp_s2 + ((UnkObj4EF0B0_temp_s5 *)temp_s5)->mField14) != -1)
+            {
+                matrixToQuaternion(&sp40, var_s0);
+                ((UnkObj4EF0B0_temp_s4 *)temp_s4)->mField0C = sp40.mField00;
+                ((UnkObj4EF0B0_temp_s1 *)temp_s1)->mField04 = sp40.mField04;
+                ((UnkObj4EF0B0_temp_s1 *)temp_s1)->mField08 = sp40.mField08;
+                ((UnkObj4EF0B0_temp_s1 *)temp_s1)->mField0C = sp40.mField0C;
+            }
+        } while (var_s3 < temp_s7);
+    }
+    return;
+}

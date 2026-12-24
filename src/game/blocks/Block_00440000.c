@@ -689,7 +689,7 @@ void func_00441638(s32 arg0)
     func_00158560(arg0);
 }
 
-s32 func_004402F8();
+s32 *func_004402F8(void);
 
 /* Synthesized from m2c (0x00440C10) */
 void func_00440C10(s32 arg0)
@@ -718,4 +718,114 @@ void func_004416C0(s32 arg0)
     {
         func_00441638(arg0);
     }
+}
+
+extern s32 data_0082C0E8;
+extern s32 data_0082C128;
+extern s32 data_0082C3A8;
+extern s32 data_0082C3C8;
+extern s32 data_0082C4E0;
+extern s32 data_006B1FC0;
+s32 func_00306518(s32, s8);
+s32 func_003065B8(s32);
+s32 func_00306670(s32);
+s32 func_00306850(s32);
+
+/* Synthesized from m2c (0x00440478) */
+typedef struct UnkObj440478_var_s0_2
+{
+    char pad00[0x1];
+    s8 mField01; /* 0x01 */
+    char pad02[0x2];
+    s32 mField04; /* 0x04 */
+} UnkObj440478_var_s0_2;
+
+void func_00440478(void)
+{
+    typedef struct { u8 pad00; s8 b; char pad02[2]; s32 a; char pad08[0x28]; } Entry;
+    s32 i;
+
+    data_0082C518 = 0;
+    func_004403F0();
+    for (i = 0; i < 0x10; i++)
+    {
+        ((s32 *)&data_0082C0E8)[i] = func_00306670(i);
+    }
+    for (i = 0; (u32)i < 0x96; i++)
+    {
+        ((s32 *)&data_0082C128)[i] = func_00306518(((Entry *)&data_006B1FC0)[i].a, ((UnkObj440478_var_s0_2 *)&((Entry *)&data_006B1FC0)[i])->mField01);
+    }
+    for (i = 0; i < 0x46; i++)
+    {
+        ((s32 *)&data_0082C3C8)[i] = func_003065B8(i);
+    }
+    for (i = 0; i < 0xA; i++)
+    {
+        ((s32 *)&data_0082C380)[i] = func_00306598(i + 1);
+    }
+    for (i = 0; i < 7; i++)
+    {
+        ((s32 *)&data_0082C3A8)[i] = func_00306850(i);
+    }
+    for (i = 0; i < 0xE; i++)
+    {
+        ((s32 *)&data_0082C4E0)[i] = func_00306E18(i);
+    }
+    return;
+}
+
+extern s32 data_006B3E70;
+extern s32 data_006B3F20;
+extern s32 data_006B4BD0;
+extern s32 data_006B3E50;
+extern s32 data_006B3EA0;
+extern s32 data_006B3ED0;
+extern s32 data_006B3F68;
+extern u8 data_006B4E06;
+s32 *func_0044C140();
+s32 func_00502680();
+
+/* Synthesized from m2c (0x004402F8) */
+s32 *func_004402F8(void)
+{
+    s32 *ret;
+
+    if (func_00502680() != 0)
+    {
+        ret = (s32 *)func_0044C140();
+        if (ret != ((void *)0))
+        {
+            return ret;
+        }
+    }
+    switch (data_006B4D80)
+    {
+    case 15:
+        return (s32 *)&data_006B4BF8;
+    case 4:
+        return (s32 *)&data_006B3F20;
+    case 5:
+        return (s32 *)&data_006B3E50;
+    case 6:
+    case 7:
+        return (s32 *)&data_006B3EA0;
+    case 8:
+        return (s32 *)&data_006B3E70;
+    case 9:
+        if (data_006B4E06 == 2)
+        {
+            return (s32 *)&data_006B3ED0;
+        }
+        return (s32 *)&data_006B3E50;
+    case 11:
+    case 12:
+    case 13:
+        return ((void *)0);
+    case 14:
+        return (s32 *)&data_006B3F68;
+    case 10:
+    case 16:
+        return (s32 *)&data_006B4BD0;
+    }
+    return ((void *)0);
 }

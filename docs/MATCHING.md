@@ -630,5 +630,17 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
 - **Two loops, two counters**: `i` shared by loops one after another gets one register for all; the game often shows a counter of its own in
   each (`weatherFireFlyRestart` matched when its three loops had `i`, `n` and `k`).
 - **A quotient by a constant field inside a loop** computed before it: `f32 part = 1.0f / p->total;` where it is declared, before the test.
+- **The same local used for a value and later for a call's result** gets the register of the result: `other = table[i]; list[n++] = other;` and then
+  `other = f();` puts the first load in `$v0` (`func_0028BF58`).
+- **A pointer computed again for a second use** wants a variable of its own in an inner block, not the first one assigned again: `beqz` against
+  `beql` or one saved register too many (`func_002B0520`).
+- **A constant loaded once and copied (`mov.s`)** before a loop: the source computes the step before the loop (`f32 dt = speed * (1.0f / fps);`), and
+  the loop has another `1.0f` (`func_004E88B0`).
+- **A frame too large or too small by a round amount** with the rest equal is the length of a local array or structure: change only that
+  (`func_003C20E8`, `func_0028BF58`: lists of 32).
+- **An index copied from its base after the test** (`daddu $s1, $a0` in the delay slot): the expression `table[arg0].field` written each time, without a
+  local pointer (`func_0049F6C8`). The reverse, a table read through a local pointer and its end through the global, is `func_003DB9C8`.
+- **Four values handled alike in pairs** (sizes, steps, inverses) are arrays of 16-byte vectors on the stack: `skyMeshTick` (592 bytes) matched at
+  the first attempt written so, with each of its steps in a line of its own.
 - Permuter leftovers (`__typeof__`, `tmpN`, `!(!x)`) mean that the natural form is still to be found: writing the function again finds it more
   often than searching on.

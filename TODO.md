@@ -143,15 +143,22 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `inspect_tu.py` joins them now (a branch back over a start that nothing calls or names). 80 of the 168 that compile and do not load
      (72 KB) are skipped by the converter; the 47 with an odd size were the rest after tail calls, joined too
      (9 functions). `closest.py --climb` now keeps what it brings closer: about 1,450 forms on 2026-12-24. Write the ones within 3 instructions as
-     plain C (list: `closest.py --climb` prints them as "near"), and make `draft_permute.py` start from them for a long run. Open there with what
+     plain C (list: `closest.py --climb` prints them as "near"). `draft_permute.py` starts from them now: 157 of them, five minutes, 6 match and 55
+     closer, so a long run at night is worth it. Third batch of the day, 41 functions: 33 by hand and 8 of the permuter. Open there with what
      differs: `func_0014A628` (matches alone; its block declares `func_005DA340` as void, and it returns a value), `func_00410858` (0.5: `inRow = row` in the start values), `func_00159D68` (0.5: order of the stores), `func_001805D8` (0.5: registers),
-     `func_002C65F0`, `func_00232598` (2.5: a store too early), `func_005654A8` (1.5: `beqzl`), `func_003DE6B0`, `func_004D30D8`, `func_003D4048`.
+     `func_002C65F0` (2.5: a store too early), `func_005654A8` (1.5: `beqzl`), `func_004D30D8`, `func_003D4048`, `func_004AC288` (0.5: one `addu` with
+     its operands crossed), `func_002B0628` (1.5: `beqz` against `beql`), `func_00135A68` (0.5: registers), `func_002BF7E8` (0.5: a pointer that starts
+     4 bytes in while the counter goes down), `func_0016B310` (15.5: the loads of the window's edges before the end of the loop), `func_002275D0`,
+     `func_002E9D20`, `func_00142930` (1.5 each: one more copy of a parameter), `func_001ACFD0`, `func_004BA918`, `func_002C9B50`, `func_002E1930`.
      Weather (`fx/weather.c`, `0x00228000` to `0x0022F500`): its state is one structure at `data_00660F38` (0x74 bytes) and four of 0x44 bytes
      at `data_00660DE8` for the fireflies; drops of 0x28 bytes, 100 or 32 for each player; textures of 0x68 bytes behind `data_00671420` (width at
      0x4C, height at 0x52, both u16). Next there: `func_0022C8E8` (0.5: the registers of `x` and the half height), `weatherRainRestart` (13.5: when
      `*now` is read), `weatherWindTick` (14.5), `func_00228D98` (20.5: the order it saves its arguments in), `func_0022C068` (23.5),
      `func_0022CCA0`, `func_0022F480` (19.5: the order of its first stores; two values come from the tables at `data_00719A38` and
      `data_00719A50`), `func_0022AB88`, `weatherSnowGfx`, `weatherRainGfx`.
+     Sky (`0x0022FFE0` to `0x00231468`): only `skyMeshGfx`, `skyCloudsMeshesGfx` (4.5: where the address of the meshes is loaded among the stores
+     of the two packets; their order in the source does not matter) and `skyTick` are left. `zbtest`: `zbtestRestart` (2.5: the order in the loop),
+     `zbtestDrawGlow` (1.5: the kind is stored twice) and `zbtestGfx`.
    - **Drafts that do not compile** (the owner's choice, 2026-12-22): from 1,045 to 521 of 6,629 (`draft_lab.py errors`, which
      counts them before the converter's repairs). Left: calls that disagree with the callee's parameters (149 too many, 99 too
      few), 123 uses of the result of a `void` function, 36 calls of something that is not a function. Most now need the real
@@ -329,6 +336,8 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
 
 Decided (every decision of the owner goes here, or in the doc it concerns with a line here, the day it is taken):
 
+- 2026-12-24: progress is always reported as the share of the whole binary (all EE code, libraries included: the row "EE code bytes" of
+  `progress.py`), not as the share of the game's code alone. This goes for reports to the owner and commit messages.
 - **2026-12-23, *Crystal Cut*** (`Destinity13/TimeSplitters-2-Native-Recomp-Windows-Linux-SteamDeck`, GPL-3.0, a recompilation of
   the final *TimeSplitters 2*): only a hint for what a field without a name may be, from the offsets its comments give. Our own code
   must show it, and the source is cited; its offsets are not ours and none of its code is copied. Its `sce_symbol_database_data.h`

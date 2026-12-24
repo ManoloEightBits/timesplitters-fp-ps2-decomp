@@ -237,7 +237,7 @@ void func_00232010(s32 arg0, s32 arg1, s32 arg2)
 }
 
 extern s32 data_00628EA0;
-void skyRestart();
+void skyRestart(void);
 
 /* Synthesized from m2c (0x00230DC8) */
 typedef struct UnkObj230DC8_currentview
@@ -549,5 +549,132 @@ void skyReset(void)
         var_t2 -= 1;
         var_t3_2 += 1;
     } while (var_t2 >= 0);
+    return;
+}
+
+/* Synthesized from m2c (0x00232598) */
+typedef struct UnkObj232598
+{
+    void *mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0xAC];
+    s32 mFieldB4; /* 0xB4 */
+} UnkObj232598;
+typedef struct UnkObj232598_elem
+{
+    char pad00[0x8C];
+    s32 mField8C; /* 0x8C */
+} UnkObj232598_elem;
+
+void func_00232598(UnkObj232598 *arg0)
+{
+    *(f32 *)&arg0->mFieldB4 = 0.0f;
+    arg0->mField04 = (s32) (arg0->mField04 & ~4);
+    ((UnkObj232598_elem *)(u8 *)(arg0->mField00))->mField8C = 0;
+    func_00232510(arg0);
+    return;
+}
+
+extern s32 data_00660FB0;
+void func_0022FAA8(void *);
+
+/* Synthesized from m2c (0x002306D8) */
+typedef struct UnkObj2306D8_temp_s0
+{
+    char pad00[0xD8];
+    s32 mFieldD8; /* 0xD8 */
+    s32 mFieldDC; /* 0xDC */
+    f32 mFieldE0; /* 0xE0 */
+    f32 mFieldE4; /* 0xE4 */
+    f32 mFieldE8; /* 0xE8 */
+    f32 mFieldEC; /* 0xEC */
+    f32 mFieldF0; /* 0xF0 */
+    f32 mFieldF4; /* 0xF4 */
+    f32 mFieldF8; /* 0xF8 */
+    f32 mFieldFC; /* 0xFC */
+    f32 mField100; /* 0x100 */
+    s32 mField104; /* 0x104 */
+    s32 mField108; /* 0x108 */
+    s32 mField10C; /* 0x10C */
+} UnkObj2306D8_temp_s0;
+typedef struct UnkObj2306D8_elem
+{
+    char pad00[0x18];
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+} UnkObj2306D8_elem;
+
+void skyCloudsMeshesReset(void)
+{
+    typedef struct { char pad00[0xD8]; s32 w; s32 h; f32 x0; f32 y0; f32 x1; f32 y1; f32 x2; f32 y2; f32 r; f32 g; f32 b; s32 texture; s32 mField108; s32 mField10C; } Mesh;
+    f32 r = ((UnkObj2306D8_elem *)lvGetSkySetting())->mField18;
+    f32 g = ((UnkObj2306D8_elem *)lvGetSkySetting())->mField1C;
+    f32 b = ((UnkObj2306D8_elem *)lvGetSkySetting())->mField20;
+    s32 y;
+    s32 x;
+
+    for (y = 0; y < 3; y++)
+    {
+        for (x = 0; x < 3; x++)
+        {
+            Mesh *mesh = &((Mesh (*)[3])&data_00805238)[y][x];
+
+            mesh->x0 = func_00230658(x);
+            mesh->y0 = func_00230658(y);
+            mesh->x1 = func_00230658(x + 1);
+            mesh->y1 = mesh->y0;
+            mesh->x2 = mesh->x0;
+            mesh->y2 = func_00230658(y + 1);
+            mesh->w = 2;
+            mesh->h = 2;
+            mesh->r = r;
+            mesh->g = g;
+            mesh->b = b;
+            mesh->texture = data_00660FB0;
+            mesh->mField108 = data_00805BC8;
+            mesh->mField10C = data_00805BCC;
+            func_0022FAA8(mesh);
+        }
+    }
+    return;
+}
+
+extern s32 data_00660FCC;
+extern s32 data_00660FD0;
+void *preloadGetTexName(s32);
+void *lvGetInfo();
+s32 func_00143A98();
+void func_002319F8(s32);
+void func_0022F480();
+extern char data_00719B48;
+
+/* Synthesized from m2c (0x00230E18) */
+typedef struct UnkObj230E18_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj230E18_elem;
+
+void skyRestart(void)
+{
+    typedef struct { s32 words[15]; } Setup;
+
+    if (data_00660FC8 != 0)
+    {
+        if (data_00805BD8 != 0)
+        {
+            func_0022F480();
+        }
+        else
+        {
+            data_00660FB0 = ((UnkObj230E18_elem *)preloadGetTexName(&data_00719B48))->mField14;
+        }
+        skyCloudsMeshesReset();
+    }
+    data_00660FCC = 0;
+    data_0066100C = 0;
+    *(Setup *)&data_00660FD0 = *(Setup *)func_00143A98();
+    func_002319F8(((UnkObj230E18_elem *)lvGetInfo())->mField14 != 0);
     return;
 }

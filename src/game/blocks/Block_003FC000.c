@@ -220,7 +220,8 @@ void func_003FC918(UnkObj3FC918 *arg0, f32 fparg0, f32 fparg1)
 }
 
 void func_003F6160(void *, s32, s32, s32);
-void func_003FE548(void *);
+struct UnkObj3FE548;
+void func_003FE548(struct UnkObj3FE548 *arg0);
 
 /* Synthesized from m2c (0x003FE9A0) */
 typedef struct UnkObj3FE9A0
@@ -367,4 +368,80 @@ void func_003FD010(void)
     ((UnkObj3FD010_data_006B0BAC *)data_006B0BAC)->mField52C = 1;
     ((UnkObj3FD010_data_006B0BAC *)data_006B0BAC)->mField530 = 0;
     ((UnkObj3FD010_data_006B0BAC *)data_006B0BAC)->mField524 = 5.0f;
+}
+
+/* Synthesized from m2c (0x003FE548) */
+typedef struct UnkObj3FE548
+{
+    char pad00[0x24];
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+    char pad30[0xC];
+    s32 mField3C; /* 0x3C */
+} UnkObj3FE548;
+typedef struct UnkObj3FE548_temp_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x4];
+    s32 mField34; /* 0x34 */
+    char pad38[0x10];
+    void *mField48; /* 0x48 */
+} UnkObj3FE548_temp_t3;
+typedef struct UnkObj3FE548_var_t2
+{
+    char pad00[0xF3C];
+    f32 mFieldF3C; /* 0xF3C */
+    f32 mFieldF40; /* 0xF40 */
+    f32 mFieldF44; /* 0xF44 */
+    char padF48[0x14];
+    s32 mFieldF5C; /* 0xF5C */
+} UnkObj3FE548_var_t2;
+typedef struct UnkObj3FE548_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj3FE548_vec;
+
+void func_003FE548(UnkObj3FE548 *arg0)
+{
+    UnkObj3FE548_vec vec0;
+    f32 temp_f0_2;
+    f32 var_f4;
+    s32 var_t0;
+    s32 var_t1;
+    void *temp_t3;
+    void *var_t2;
+
+    var_t0 = -1;
+    var_t1 = 0;
+    var_f4 = 3.4028235e+38f;
+    var_t2 = data_006B0BAC;
+    do
+    {
+        if (((UnkObj3FE548_var_t2 *)var_t2)->mFieldF5C < 5)
+        {
+            vec0.x = arg0->mField24 - ((UnkObj3FE548_var_t2 *)var_t2)->mFieldF3C;
+            vec0.y = arg0->mField28 - ((UnkObj3FE548_var_t2 *)var_t2)->mFieldF40;
+            vec0.z = arg0->mField2C - ((UnkObj3FE548_var_t2 *)var_t2)->mFieldF44;
+            temp_f0_2 = (vec0.x * vec0.x) + (vec0.y * vec0.y) + (vec0.z * vec0.z);
+            if (temp_f0_2 < var_f4)
+            {
+                var_f4 = temp_f0_2;
+                var_t0 = var_t1;
+            }
+        }
+        var_t1 += 1;
+        var_t2 += 0x1A0;
+    } while (var_t1 < 3);
+    if (var_t0 >= 0)
+    {
+        temp_t3 = data_006B0BAC + (var_t0 * 0x1A0) + 0xF30;
+        ((UnkObj3FE548_temp_t3 *)temp_t3)->mField2C = 5;
+        *(f32 *)&((UnkObj3FE548_temp_t3 *)temp_t3)->mField34 = 0.0f;
+        ((UnkObj3FE548_temp_t3 *)temp_t3)->mField48 = arg0;
+        arg0->mField3C = 1;
+    }
 }

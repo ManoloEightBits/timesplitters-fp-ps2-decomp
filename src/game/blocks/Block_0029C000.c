@@ -305,3 +305,71 @@ void *func_0029E7C8(UnkObj29E7C8 *arg0)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x0029E400) */
+typedef struct UnkObj29E400
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+    char pad18[0x100];
+    s32 mField118; /* 0x118 */
+} UnkObj29E400;
+typedef struct UnkObj29E400_temp_t0
+{
+    void *mField00; /* 0x00 */
+    char pad04[0xC0C];
+    u32 mFieldC10; /* 0xC10 */
+} UnkObj29E400_temp_t0;
+typedef struct UnkObj29E400_temp_t2
+{
+    char pad00[0x148];
+    s32 mField148; /* 0x148 */
+} UnkObj29E400_temp_t2;
+typedef struct UnkObj29E400_var_t1
+{
+    char pad00[0xA8];
+    s32 mFieldA8; /* 0xA8 */
+} UnkObj29E400_var_t1;
+typedef struct UnkObj29E400_var_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x4C];
+    void *mField7C; /* 0x7C */
+} UnkObj29E400_var_t3;
+typedef struct UnkObj29E400_elem
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj29E400_elem;
+
+s32 func_0029E400(UnkObj29E400 *arg0)
+{
+    typedef struct { char pad00[0x78]; struct { s32 id; char pad04[0x2C]; s32 state; } items[4]; s32 count; } Data;
+    UnkObj29E400_temp_t0 *chr = *(UnkObj29E400_temp_t0 **)((u8 *)arg0->mField14 + 0x7C);
+    UnkObj29E400_var_t3 *prop;
+    Data *data;
+    s32 i;
+
+    if (chr != ((void *)0))
+    {
+    if (arg0->mField118 != 0x400)
+    {
+        return 0;
+    }
+    prop = (UnkObj29E400_var_t3 *)propFromHandle64A4D4((u32 *)&chr->mFieldC10);
+    if (prop == ((void *)0))
+    {
+        return 0;
+    }
+    data = (Data *)prop->mField7C;
+    for (i = 0; i < data->count; i++)
+    {
+        if (data->items[i].id == ((UnkObj29E400_elem *)chr->mField00)->mField2C)
+        {
+            return data->items[i].state == 0;
+        }
+    }
+    }
+    return 0;
+}

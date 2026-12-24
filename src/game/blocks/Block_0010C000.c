@@ -747,3 +747,39 @@ void func_0010DFF8(UnkObj10DFF8 *arg0)
         *((s32 *)((var_t2 * 4) + (u8 *)(((u8 *)arg0) + 0x18))) = 0x80;
     }
 }
+
+extern f32 data_0070D7D0;
+extern f32 data_0070D7D4;
+
+/* Synthesized from m2c (0x0010F168) */
+typedef struct UnkObj10F168_elem
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj10F168_elem;
+
+void func_0010F168(s32 arg0, s32 arg1, f32 fparg0)
+{
+    typedef struct { char pad00[0x18]; s32 values[15]; } Slot;
+    Slot *slot;
+
+    if (data_006E3D14 != 0)
+    {
+        slot = &((Slot *)&data_00781B68)[arg0];
+    }
+    else
+    {
+        slot = &((Slot *)&data_007818C8)[((s32 *)&data_00781E08)[arg0]];
+    }
+    if (data_00617670 == 0)
+    {
+        if (fparg0 < 0.0f)
+        {
+            slot->values[arg1] = (s32)(fparg0 * 128.0f) + 0x80;
+        }
+        else
+        {
+            slot->values[arg1] = (s32)(fparg0 * 127.0f) + 0x80;
+        }
+    }
+}

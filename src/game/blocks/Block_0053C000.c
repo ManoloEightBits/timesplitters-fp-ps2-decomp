@@ -796,3 +796,64 @@ void func_0053E858(void)
     func_0014E8F0(temp_s0, -1, (func_0055CCD8() == 0) ? 0x33001 : 0x33000, func_0053E788, 0, 0);
     func_0014F210();
 }
+
+f32 func_0010B208(void *);
+f32 func_0010B288(void *);
+void func_0010CEB8(f32 *, f32 *, void *, s32);
+s32 func_00279C78(s32, f32);
+void func_005672E8(s32, void *, void *, s32);
+
+/* Synthesized from m2c (0x0053EF18) */
+typedef struct UnkObj53EF18
+{
+    char pad00[0x1C];
+    void *mField1C; /* 0x1C */
+    void *mField20; /* 0x20 */
+    char pad24[0x14];
+    s32 mField38; /* 0x38 */
+    char pad3C[0xB4];
+    f32 mFieldF0; /* 0xF0 */
+} UnkObj53EF18;
+typedef struct UnkObj53EF18_arg1
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj53EF18_arg1;
+typedef struct UnkObj53EF18_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj53EF18_arg2;
+typedef struct UnkObj53EF18_elem
+{
+    char pad00[0x44];
+    s32 mField44; /* 0x44 */
+} UnkObj53EF18_elem;
+typedef struct UnkObj53EF18_sp0
+{
+    char pad00[0x4];
+} UnkObj53EF18_sp0;
+typedef struct UnkObj53EF18_sp4
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x78];
+} UnkObj53EF18_sp4;
+
+void func_0053EF18(UnkObj53EF18 *arg0, UnkObj53EF18_arg1 *arg1, UnkObj53EF18_arg2 *arg2)
+{
+    struct { s32 kind; char text[0x7C]; } label;
+    s32 unused;
+    f32 x = 0.0f;
+    f32 y = 0.0f;
+    s32 colour = *(s32 *)arg0->mField20;
+
+    func_005672E8(arg0->mField38, &label, &unused, arg1->mField14);
+    colour = func_00279C78(colour, arg0->mFieldF0);
+    func_0010AAA8(((UnkObj53EF18_elem *)arg0->mField1C)->mField44);
+    x = (arg2->mField00 + arg2->mField08) * 0.5f - func_0010B208(label.text) * 0.5f;
+    y = (arg2->mField04 + arg2->mField0C) * 0.5f - func_0010B288(label.text) * 0.5f;
+    func_0010CEB8(&x, &y, label.text, colour);
+    return;
+}

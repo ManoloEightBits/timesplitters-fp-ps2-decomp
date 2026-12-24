@@ -732,3 +732,28 @@ void func_002CB030(void)
     } while (func_00572290(1, data_0081DCE8) < 0);
     func_00573110(1);
 }
+
+extern s32 lvlevelnum;
+s32 memAlloc(s32, s32);
+void zbtestRestart();
+void func_005D7F08(s32, s32, s32);
+
+/* Synthesized from m2c (0x002CAE10) */
+void zbtestReset(void)
+{
+    s32 size = (data_0066EBAC >> 2) * (data_0066EBB0 >> 2) * 4;
+    s32 i;
+
+    data_00671350 = (memAlloc(size + 0x40, 1) + 0x3F) & ~0x3F;
+    func_005D7F08(data_00671350, 0xFF, size);
+    if (lvlevelnum != 0x67)
+    {
+        for (i = 0; i < 4; i++)
+        {
+            ((s32 *)&data_00671358)[i] = memAlloc(0x42F0, 1);
+            func_005D7F08(((s32 *)&data_00671358)[i], 0, 0x42F0);
+        }
+    }
+    zbtestRestart();
+    return;
+}

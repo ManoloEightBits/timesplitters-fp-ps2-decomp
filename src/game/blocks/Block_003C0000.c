@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 extern void * data_0066B914;
 extern char data_006DC1D0;
@@ -115,4 +116,111 @@ block_7:
         break;
     }
     return var_v0;
+}
+
+s32 func_00111A00(void *);
+void func_00111B00(void *);
+s32 func_00113640(s32);
+s32 func_0013B318();
+void func_00248760(s32, s32, s32, f32);
+void func_0028CE60(void *);
+
+/* Synthesized from m2c (0x003C20E8) */
+typedef struct UnkObj3C20E8
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0xC];
+    void *mField7C; /* 0x7C */
+} UnkObj3C20E8;
+typedef struct UnkObj3C20E8_temp_s5
+{
+    char pad00[0xE98];
+    s32 mFieldE98; /* 0xE98 */
+} UnkObj3C20E8_temp_s5;
+typedef struct UnkObj3C20E8_temp_t3
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj3C20E8_temp_t3;
+typedef struct UnkObj3C20E8_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0xC];
+    s32 mField10; /* 0x10 */
+    char pad14[0x4];
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    s8 mField28; /* 0x28 */
+    char pad29[0x3];
+    f32 mField2C; /* 0x2C */
+} UnkObj3C20E8_sp0;
+
+s32 func_003C20E8(UnkObj3C20E8 *arg0, s32 arg1, s32 arg2, f32 fparg0)
+{
+    struct { s32 id; char pad04[0xC]; s32 flags; char pad14[4]; f32 gap; f32 x; f32 y; f32 z; u8 mField28; char pad29[3]; f32 range; } sound;
+    void *data = (void *)arg0->mField7C;
+    s32 id = func_00113640(arg1);
+    s32 i;
+
+    if (fparg0 > 0.0f)
+    {
+        s32 near = 0;
+
+        for (i = 0; i < lvnumplayers; i++)
+        {
+            UnkObj3C20E8_temp_t3 *prop = (UnkObj3C20E8_temp_t3 *)players[i].prop;
+            f32 dx = arg0->mField64 - prop->mField64;
+            f32 dy = arg0->mField68 - prop->mField68;
+            f32 dz = arg0->mField6C - prop->mField6C;
+
+            if (dx * dx + dy * dy + dz * dz < fparg0 * fparg0)
+            {
+                near = 1;
+                break;
+            }
+        }
+        if (near == 0)
+        {
+            return 0;
+        }
+    }
+    if (arg2 != 0 && func_0013B318() != 0)
+    {
+        s32 k;
+
+        for (k = 0; k < lvnumplayers; k++)
+        {
+            func_00248760(k, 9, arg1, 0.0f);
+        }
+    }
+    if (id < 0)
+    {
+        return 0;
+    }
+    if (((UnkObj3C20E8_temp_s5 *)data)->mFieldE98 >= 0)
+    {
+        func_0028CE60(arg0);
+    }
+    {
+        struct { f32 x; f32 y; f32 z; } *pos = (void *)&arg0->mField64;
+
+        func_00111B00(&sound);
+        sound.mField28 = 1;
+        sound.range = fparg0;
+        sound.flags |= 0xA0;
+        sound.id = id;
+        sound.x = pos->x;
+        sound.gap = 1.5f;
+        sound.y = pos->y;
+        sound.z = pos->z;
+    }
+    ((UnkObj3C20E8_temp_s5 *)data)->mFieldE98 = func_00111A00(&sound);
+    return 1;
 }

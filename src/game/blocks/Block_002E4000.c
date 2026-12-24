@@ -1178,3 +1178,22 @@ void func_002E6698(s32 arg0)
     data_00826604 = arg0;
     (*(f32 *)((u8 *)&data_00826604 + 0x4)) = 1.0f;
 }
+
+/* Synthesized from m2c (0x002E5160) */
+s32 func_002E5160(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    s32 (*temp_t2)(s32, s32, s32, s32);
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (arg1 >= 0)
+    {
+        s32 entry = ((s32)data_00682F2C + (arg1 * 0x29C));
+        temp_t2 = (*(s32 (**)(s32, s32, s32))((u8 *)entry + 0x294));
+        if (temp_t2 != ((void *)0))
+        {
+            var_v0 = temp_t2(arg0, arg2, arg3, arg4);
+        }
+    }
+    return var_v0;
+}

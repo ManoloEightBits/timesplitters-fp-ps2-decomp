@@ -1423,7 +1423,7 @@ extern s32 data_006872E4;
 void func_00111A00(void *);
 void func_00111B00(void *);
 void func_00305C78(s32);
-void func_00306428(s32);
+void func_00306428(s32 arg0);
 
 /* Synthesized from m2c (0x00305DE0) */
 typedef struct UnkObj305DE0_sp0
@@ -1628,4 +1628,47 @@ s32 func_00306518(void)
         return 1;
     }
     return func_00306998(info);
+}
+
+void *func_00141FF8(s32);
+
+/* Synthesized from m2c (0x00306428) */
+typedef struct UnkObj306428_elem
+{
+    char pad00[0x49C];
+    s32 mField49C; /* 0x49C */
+    char pad4A0[0x750];
+    s32 mFieldBF0; /* 0xBF0 */
+    s32 mFieldBF4; /* 0xBF4 */
+    char padBF8[0x8];
+    s32 mFieldC00; /* 0xC00 */
+    char padC04[0x8];
+    s32 mFieldC0C; /* 0xC0C */
+} UnkObj306428_elem;
+
+void func_00306428(s32 arg0)
+{
+    typedef struct { char pad00[0x49C]; struct { s32 value; char pad04[0x14]; } a[0x30]; char pad91C[0x2D4]; s32 b; s32 c[3]; s32 d[3]; s32 e[4][4]; } Save;
+    s32 value = arg0 == 0 ? 0 : -1;
+    s32 i;
+    s32 k;
+
+    for (i = 0; i < 3; i++)
+    {
+        ((Save *)func_00141FF8(0))->c[i] = value;
+        ((Save *)func_00141FF8(0))->d[i] = value;
+    }
+    for (i = 0; i < 4; i++)
+    {
+        for (k = 0; k < 4; k++)
+        {
+            ((Save *)func_00141FF8(0))->e[i][k] = value;
+        }
+    }
+    for (i = 0; i < 0x30; i++)
+    {
+        ((Save *)func_00141FF8(0))->a[i].value = 4;
+    }
+    ((Save *)func_00141FF8(0))->b = value;
+    return;
 }

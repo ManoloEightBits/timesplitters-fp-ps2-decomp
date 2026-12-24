@@ -11,7 +11,7 @@ void func_00104418(s32);                         // 0x00104418
 s32 memAllocAlign64(s32, s32, s32);                // 0x00107B28
 s32 func_00134F90(s32, s32);                     // 0x00134F90
 s32 func_001350E0(s32, s32, s32, s32, s32, s32); // 0x001350E0
-s32 func_001352C8();                             // 0x001352C8
+s32 func_001352C8(s32 arg0);                             // 0x001352C8
 s32 func_00135B70();                             // 0x00135B70
 s32 func_00135BE8(s32, s32, s32 *);              // 0x00135BE8
 s32 fileLoadTo(s32, s32, s32);                // 0x00136138
@@ -45,7 +45,7 @@ s32 func_00135380(s32 arg0, s32 arg1, s32 arg2)
     s32 var_s5;
     s32 var_s6;
 
-    temp_v0 = func_001352C8();
+    temp_v0 = func_001352C8(arg0);
     var_s0 = temp_v0;
     if (temp_v0 == -1)
     {
@@ -1035,4 +1035,33 @@ block_6:
     data_00627C14 = -1;
     ((UnkObj135710_temp_t1 *)temp_t1)->mField10 = 0;
     return;
+}
+
+s32 func_005DA074(s32, s32);
+
+/* Synthesized from m2c (0x001352C8) */
+typedef struct UnkObj1352C8_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x638];
+    s32 mField63C; /* 0x63C */
+} UnkObj1352C8_elem;
+
+s32 func_001352C8(s32 arg0)
+{
+    typedef struct { char pad00[0x14]; s32 name; char pad18[4]; } File;
+    s32 found = -1;
+    s32 i;
+
+    for (i = 0; i < data_007A063C; i++)
+    {
+        s32 name = ((File *)&data_007A0648)[i].name;
+
+        if (name != 0 && func_005DA074(arg0, name) == 0)
+        {
+            found = i;
+            break;
+        }
+    }
+    return found;
 }

@@ -901,3 +901,48 @@ void func_00187690(void)
     }
     return;
 }
+
+/* Synthesized from m2c (0x001866A8) */
+typedef struct UnkObj1866A8
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj1866A8;
+typedef struct UnkObj1866A8_arg1
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj1866A8_arg1;
+typedef struct UnkObj1866A8_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj1866A8_vec;
+
+void func_001866A8(UnkObj1866A8 *arg0, UnkObj1866A8_arg1 *arg1)
+{
+    UnkObj1866A8_vec vec0;
+
+    if (!(arg0->mField04 & 0x1000) && !(arg1->mField04 & 0x1000))
+    {
+        vec0.x = arg0->mField0C;
+        vec0.y = arg0->mField10;
+        arg0->mField0C = (f32) arg1->mField0C;
+        vec0.z = arg0->mField14;
+        arg0->mField10 = (f32) arg1->mField10;
+        arg0->mField14 = (f32) arg1->mField14;
+        arg1->mField14 = vec0.z;
+        arg1->mField0C = vec0.x;
+        arg1->mField10 = vec0.y;
+        arg1->mField14 = vec0.z;
+    }
+}

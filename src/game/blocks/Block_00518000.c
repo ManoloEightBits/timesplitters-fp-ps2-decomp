@@ -575,7 +575,9 @@ s32 func_0051BF70(UnkObj51BF70 *arg0, UnkObj51BF70_arg1 *arg1)
     return var_v0;
 }
 
-s32 func_005197F0(void *, void *, f32);
+struct UnkObj5197F0;
+struct UnkObj5197F0_arg1;
+s32 func_005197F0(struct UnkObj5197F0 *arg0, struct UnkObj5197F0_arg1 *arg1, f32 fparg0);
 
 /* Synthesized from m2c (0x00519908) */
 typedef struct UnkObj519908
@@ -1168,4 +1170,38 @@ void func_0051AD78(s32 arg0)
     func_00512260(&data_00837580 + 0x18, 0x36B, 0x1236, 2, 65.0f, temp_f21_2);
     func_00512160(&data_008376D0, arg0, 0x10, 0x123C, &data_00837580, 2, 16.0f, 32.0f, 1.4e+02f, temp_f22_2);
     func_00512240(func_00512990(arg0, 0x10), 3);
+}
+
+/* Synthesized from m2c (0x005197F0) */
+typedef struct UnkObj5197F0
+{
+    char pad00[0x38];
+    f32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+} UnkObj5197F0;
+typedef struct UnkObj5197F0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj5197F0_arg1;
+
+s32 func_005197F0(UnkObj5197F0 *arg0, UnkObj5197F0_arg1 *arg1, f32 fparg0)
+{
+    f32 dx = arg1->mField00 - arg0->mField38;
+    f32 dy = arg1->mField04 - arg0->mField3C;
+    f32 dist = sqrtf(dx * dx + dy * dy);
+    f32 step = fparg0 / (f32)data_0066EBA8 * data_00669388 * 100.0f;
+
+    if (dist > 0.0001f)
+    {
+        dx /= dist;
+    }
+    dy /= dist;
+    if (!(step < dist * 0.2f))
+    {
+        step = dist * 0.2f;
+    }
+    arg0->mField38 += step * dx;
+    arg0->mField3C += step * dy;
+    return fabsf(arg1->mField00 - arg0->mField38) < 2.0f && fabsf(arg1->mField04 - arg0->mField3C) < 2.0f;
 }

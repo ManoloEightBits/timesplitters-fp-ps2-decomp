@@ -1026,3 +1026,82 @@ void func_0022F6A0(s32 arg0)
         }
     }
 }
+
+extern f32 cloudScrollU;
+extern f32 cloudScrollV;
+
+/* Synthesized from m2c (0x0022FFE0) */
+typedef struct UnkObj22FFE0
+{
+    char pad00[0xD8];
+    s32 mFieldD8; /* 0xD8 */
+    s32 mFieldDC; /* 0xDC */
+    f32 mFieldE0; /* 0xE0 */
+    f32 mFieldE4; /* 0xE4 */
+    f32 mFieldE8; /* 0xE8 */
+    f32 mFieldEC; /* 0xEC */
+    f32 mFieldF0; /* 0xF0 */
+    f32 mFieldF4; /* 0xF4 */
+} UnkObj22FFE0;
+typedef struct UnkObj22FFE0_var_t2
+{
+    char pad00[0xC];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+} UnkObj22FFE0_var_t2;
+
+void skyMeshTick(UnkObj22FFE0 *arg0)
+{
+    typedef struct { f32 x; f32 y; char pad08[8]; } Vec;
+    typedef struct { char pad00[0xC]; f32 u; f32 v; char pad14[4]; } Vertex;
+    Vec inv[2];
+    Vec step[2];
+    Vec side[2];
+    Vec cell[2];
+    s32 y;
+    s32 x;
+
+    side[0].x = arg0->mFieldE8 - arg0->mFieldE0;
+    side[0].y = arg0->mFieldEC - arg0->mFieldE4;
+    side[1].x = arg0->mFieldF0 - arg0->mFieldE0;
+    side[1].y = arg0->mFieldF4 - arg0->mFieldE4;
+    cell[0].x = side[0].x / (f32)arg0->mFieldD8;
+    cell[0].y = side[0].y / (f32)arg0->mFieldD8;
+    cell[1].x = side[1].x / (f32)arg0->mFieldDC;
+    cell[1].y = side[1].y / (f32)arg0->mFieldDC;
+    inv[0].x = 0.0f;
+    inv[0].y = 0.0f;
+    inv[1].x = 0.0f;
+    inv[1].y = 0.0f;
+    if (side[0].x != 0.0f)
+    {
+        inv[0].x = 1.0f / side[0].x;
+    }
+    if (side[0].y != 0.0f)
+    {
+        inv[0].y = 1.0f / side[0].y;
+    }
+    if (side[1].x != 0.0f)
+    {
+        inv[1].x = 1.0f / side[1].x;
+    }
+    if (side[1].y != 0.0f)
+    {
+        inv[1].y = 1.0f / side[1].y;
+    }
+
+    step[0].x = inv[0].x * cell[0].x;
+    step[0].y = inv[0].y * cell[0].y;
+    step[1].x = inv[1].x * cell[1].x;
+    step[1].y = inv[1].y * cell[1].y;
+    for (y = 0; y < arg0->mFieldDC + 1; y++)
+    {
+        for (x = 0; x < arg0->mFieldD8 + 1; x++)
+        {
+            Vertex *vertex = &((Vertex (*)[3])arg0)[y][x];
+
+            vertex->u = step[0].x * (f32)x + step[1].x * (f32)y + cloudScrollU;
+            vertex->v = step[0].y * (f32)x + step[1].y * (f32)y + cloudScrollV;
+        }
+    }
+}

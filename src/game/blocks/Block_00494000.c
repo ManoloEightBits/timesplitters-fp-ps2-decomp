@@ -206,3 +206,76 @@ void func_004976E8(void)
         func_00497488(data_006450FC + (temp_f12 * 2.5f) + (temp_f12 * 5.0f), data_00645100 + (data_00645108 * 5.0f) + (data_00645108 * 8.0f));
     }
 }
+
+extern s32 * thistexbuf;
+void dlSelectTextureKick(s32);
+s32 func_0014D3F8(void *);
+void *func_001589D8(s32);
+void func_002DB640(s32, s32, s32, s32, s32, f32, f32, f32, f32);
+s32 miscTextureGetNum();
+
+/* Synthesized from m2c (0x004955C0) */
+typedef struct UnkObj4955C0_temp_t2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj4955C0_temp_t2;
+typedef struct UnkObj4955C0_elem
+{
+    char pad00[0xC0];
+    s32 mFieldC0; /* 0xC0 */
+    char padC4[0x174];
+    s32 mField238; /* 0x238 */
+} UnkObj4955C0_elem;
+typedef struct UnkObj4955C0_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj4955C0_sp0;
+
+void func_004955C0(s32 arg0, s32 (*arg1)(), s32 (*arg2)(), f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+{
+    UnkObj4955C0_sp0 sp0;
+    s32 temp_s2;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    void *temp_t2;
+
+    temp_v0 = miscTextureGetNum(0x3F4);
+    temp_s2 = temp_v0;
+    if (!(((UnkObj4955C0_elem *)(u8 *)((*(void **)((u8 *)&data_006C3E60))))->mField238 & 0x400))
+    {
+        dlSelectTextureKick(temp_v0);
+        sp0.mField00 = fparg0;
+        sp0.mField04 = fparg1;
+        sp0.mField08 = fparg2;
+        sp0.mField0C = fparg3;
+        temp_v0_2 = func_0014D3F8(&sp0);
+        if (temp_v0_2 != 0)
+        {
+            ((UnkObj4955C0_elem *)(u8 *)((*(void **)((u8 *)&data_006C3E60))))->mField238 = (s32) (((UnkObj4955C0_elem *)(u8 *)((*(void **)((u8 *)&data_006C3E60))))->mField238 | 0x200);
+        }
+        else
+        {
+            ((UnkObj4955C0_elem *)(u8 *)((*(void **)((u8 *)&data_006C3E60))))->mField238 = (s32) (((UnkObj4955C0_elem *)(u8 *)((*(void **)((u8 *)&data_006C3E60))))->mField238 & ~0x200);
+        }
+        temp_t2 = (temp_s2 * 0x68) + *(s32 *)thistexbuf;
+        func_002DB640(0, 0, ((UnkObj4955C0_temp_t2 *)temp_t2)->mField4C * 0x10, ((UnkObj4955C0_temp_t2 *)temp_t2)->mField52 * 0x10, (temp_v0_2 != 0) ? 0x7F7F7F7F : 0x6464647F, fparg0, fparg1, fparg2, fparg3);
+        if (temp_v0_2 != 0)
+        {
+            if (arg2 != ((void *)0))
+            {
+                arg2();
+            }
+            if ((arg1 != ((void *)0)) && (((UnkObj4955C0_elem *)(u8 *)(func_001589D8((((struct { char pad00[0xC]; s32 f; char end[0x1D8]; } *)&data_00643678)[data_00643670].f))))->mFieldC0 & 0x10))
+            {
+                arg1();
+            }
+        }
+    }
+    return;
+}

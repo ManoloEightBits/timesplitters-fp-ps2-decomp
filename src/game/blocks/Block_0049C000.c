@@ -1232,3 +1232,30 @@ s32 func_0049E988(void)
     }
     return (((Item *)func_001589D8(((Menu *)&data_00643678)[data_00643670].mField0C))->flags & 0x20) ? 1 : -1;
 }
+
+s32 func_004BCDF8(s32, s32);
+
+/* Synthesized from m2c (0x0049F6C8) */
+typedef struct UnkObj49F6C8_temp_a0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj49F6C8_temp_a0;
+
+s32 func_0049F6C8(s32 arg0)
+{
+    typedef struct { s32 pad00; s32 *items; s32 count; } List;
+    s32 ret = 0;
+    s32 i;
+
+    for (i = 0; i < ((List *)&data_006C55B8)[arg0].count; i++)
+    {
+        ret = func_004BCDF8(data_006C3EAC, ((List *)&data_006C55B8)[arg0].items[i]);
+        if (ret != 0)
+        {
+            break;
+        }
+    }
+    return ret;
+}

@@ -1042,3 +1042,27 @@ s32 func_00188CE8(UnkObj188CE8 *arg0, s32 arg1, s32 *arg2, f32 fparg0)
     }
     return n;
 }
+
+extern s32 * levellinks;
+extern s32 numlinks;
+
+/* Synthesized from m2c (0x0018AC58) */
+void *func_0018AC58(void)
+{
+    typedef struct { s32 flags; char pad04[0x10]; } Slot;
+    s32 at = -1;
+    s32 i;
+
+    for (i = 0; at < 0 && i < numlinks; i++)
+    {
+        if (((Slot *)levellinks)[i].flags & 0x40000)
+        {
+            at = i;
+        }
+    }
+    if (at < 0)
+    {
+        at = numlinks++;
+    }
+    return &((Slot *)levellinks)[at];
+}

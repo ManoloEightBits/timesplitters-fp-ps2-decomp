@@ -803,3 +803,23 @@ s32 func_0014B1F0(void)
 {
     return ((data_0066EBA0 == 0 && data_0066EBA4 != 0) || (data_0066EBA0 == 1 && data_0066EBA4 == 0)) && data_0060CD0C == 0 && !(data_00628EA0 & 0x100000) && func_0013B318() == 0 && func_00100A50() == 0;
 }
+
+s32 func_005DA074(s32, s32);
+
+/* Synthesized from m2c (0x0014A1A8) */
+s32 func_0014A1A8(s32 arg0)
+{
+    typedef struct { char pad00[0x14]; s32 name; char pad18[0xC]; } Entry;
+    s32 found = 100;
+    s32 i;
+
+    for (i = 0; i < 20; i++)
+    {
+        if (func_005DA074(((Entry *)&data_006AF940)[i].name, arg0 + 4) == 0)
+        {
+            found = i;
+            break;
+        }
+    }
+    return found;
+}

@@ -264,3 +264,46 @@ void func_004EB9F0(UnkObj4EB9F0 *arg0)
     }
     return;
 }
+
+extern s32 data_0066EBA8;
+
+/* Synthesized from m2c (0x004E88B0) */
+typedef struct UnkObj4E88B0_var_t3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+} UnkObj4E88B0_var_t3;
+
+s32 func_004E88B0(void)
+{
+    typedef struct { f32 x; f32 y; f32 x0; f32 y0; f32 x1; f32 y1; f32 time; f32 end; } Mover;
+    f32 dt = data_00669388 * (1.0f / (f32)data_0066EBA8);
+    s32 ret = 0;
+    s32 i;
+
+    for (i = 0; i < 400; i++)
+    {
+        Mover *m = &((Mover *)&data_00832C30)[i];
+
+        m->time += dt;
+        if (m->time < m->end)
+        {
+            ret = 1;
+            if (m->time >= 0.0f)
+            {
+                f32 t = m->time / m->end;
+
+                t *= t;
+                m->x = m->x0 * (1.0f - t) + m->x1 * t;
+                m->y = m->y0 * (1.0f - t) + m->y1 * t;
+            }
+        }
+    }
+    return ret;
+}

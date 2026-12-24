@@ -281,3 +281,37 @@ block_19:
     }
     return var_v0;
 }
+
+void func_0012D3F0(void *, s32, f32, f32);
+s32 func_0012F7E0(void *, s32);
+
+/* Synthesized from m2c (0x003DE6B0) */
+typedef struct UnkObj3DE6B0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj3DE6B0;
+typedef struct UnkObj3DE6B0_temp_s1
+{
+    char pad00[0x690];
+    s32 mField690; /* 0x690 */
+} UnkObj3DE6B0_temp_s1;
+
+s32 func_003DE6B0(UnkObj3DE6B0 *arg0, s32 arg1)
+{
+    s32 var_v0;
+    void *temp_s1;
+
+    var_v0 = 0;
+    if (arg1 == 7)
+    {
+        temp_s1 = arg0->mField7C;
+        if (func_0012F7E0(arg0, 0x25) == 0)
+        {
+            func_0012D3F0(arg0, 0x25, 0.33f, 0.5f);
+        }
+        ((UnkObj3DE6B0_temp_s1 *)temp_s1)->mField690 = -1;
+        var_v0 = -1;
+    }
+    return var_v0;
+}

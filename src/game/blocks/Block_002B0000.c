@@ -265,3 +265,76 @@ s32 func_002B0C10(UnkObj2B0C10 *arg0, s32 arg1)
     }
     return var_v0;
 }
+
+void func_002B0770(void *, f32);
+
+/* Synthesized from m2c (0x002B0520) */
+typedef struct UnkObj2B0520
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+} UnkObj2B0520;
+typedef struct UnkObj2B0520_temp_s0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x10];
+    s32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    char pad1C[0x1A];
+    s16 mField36; /* 0x36 */
+} UnkObj2B0520_temp_s0;
+typedef struct UnkObj2B0520_temp_t1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    s32 mField14; /* 0x14 */
+    char pad18[0x4C];
+    s32 mField64; /* 0x64 */
+} UnkObj2B0520_temp_t1;
+typedef struct UnkObj2B0520_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj2B0520_sp0;
+
+s32 func_002B0520(UnkObj2B0520 *arg0, s32 arg1)
+{
+    struct { f32 x; f32 y; f32 z; } pos;
+    typedef struct { s32 mField00; s32 mField04; char pad08[0xC]; s32 flags; f32 mField18; char pad1C[0x1A]; s16 mField36; char pad38[0x2C]; s32 on; } Pool;
+    s32 a;
+    s32 ret;
+    f32 y = func_002AD778(arg0, &a, &ret);
+    Pool *pool = &((Pool *)&data_0066E040)[arg1];
+
+    if (pool->on == 0)
+    {
+        return -1;
+    }
+    if (pool->mField00 >= pool->mField04 && !(pool->flags & 8))
+    {
+        return 0;
+    }
+    if (ret != 0)
+    {
+        pos.x = arg0->mField00;
+        pos.y = y + 0.05f;
+        pos.z = arg0->mField08;
+        func_002B0C10(&pos, arg1);
+        {
+        Pool *pool = &((Pool *)&data_0066E040)[arg1];
+        if (pool->flags & 0x80)
+        {
+            func_002B0770(&pos, pool->mField18);
+        }
+        if (pool->mField00 == 0)
+        {
+            pool->mField36 = 0;
+        }
+        }
+    }
+    return ret;
+}

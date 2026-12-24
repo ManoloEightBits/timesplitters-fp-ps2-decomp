@@ -703,3 +703,46 @@ loop_2:
     arg0->mField44 = (f32) (arg0->mField44 + arg1->mField44);
     arg0->mField40 = temp_f5;
 }
+
+/* Synthesized from m2c (0x0029B930) */
+typedef struct UnkObj29B930
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    char pad1C[0x4];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    char pad2C[0x14];
+    f32 mField40; /* 0x40 */
+    char pad44[0x4];
+    f32 mField48; /* 0x48 */
+    f32 mField4C; /* 0x4C */
+    f32 mField50; /* 0x50 */
+} UnkObj29B930;
+
+void func_0029B930(UnkObj29B930 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    f32 xx = fparg0 * fparg0;
+    f32 yy = fparg1 * fparg1;
+    f32 zz = fparg2 * fparg2;
+    f32 m = arg0->mField40;
+
+    arg0->mField00 += m * (yy + zz);
+    arg0->mField04 += -m * (fparg0 * fparg1);
+    arg0->mField08 += -m * (fparg0 * fparg2);
+    arg0->mField10 += -m * (fparg0 * fparg1);
+    arg0->mField14 += m * (xx + zz);
+    arg0->mField18 += -m * (fparg1 * fparg2);
+    arg0->mField20 += -m * (fparg0 * fparg2);
+    arg0->mField24 += -m * (fparg1 * fparg2);
+    arg0->mField28 += m * (xx + yy);
+    arg0->mField48 += fparg0;
+    arg0->mField4C += fparg1;
+    arg0->mField50 += fparg2;
+}

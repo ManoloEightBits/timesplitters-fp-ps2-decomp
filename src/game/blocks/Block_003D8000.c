@@ -501,3 +501,43 @@ s32 func_003DBEC0(UnkObj3DBEC0 *arg0)
     }
     return var_v0;
 }
+
+extern s32 data_006B0950;
+extern s32 data_006B0940;
+
+/* Synthesized from m2c (0x003DB9C8) */
+typedef struct UnkObj3DB9C8_data_0066B914
+{
+    char pad00[0x3C];
+    s32 mField3C; /* 0x3C */
+} UnkObj3DB9C8_data_0066B914;
+typedef struct UnkObj3DB9C8_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj3DB9C8_elem;
+
+void func_003DB9C8(void)
+{
+    typedef struct { char pad00[8]; s32 end; s32 kind; char pad10[0x38]; } Pad;
+    s32 i;
+    Pad *pads;
+
+    data_006B0950 = 0;
+    pads = ((Pad *)((UnkObj3DB9C8_data_0066B914 *)data_0066B914)->mField3C);
+    i = 0;
+    do
+    {
+        s32 kind = pads[i].kind;
+
+        if (kind == 1 || kind == 3)
+        {
+            (*(s32 **)&data_006B0940)[data_006B0950] = i;
+            if (data_006B0950 < 100)
+            {
+                data_006B0950++;
+            }
+        }
+        i++;
+    } while (((Pad *)((UnkObj3DB9C8_data_0066B914 *)data_0066B914)->mField3C)[i].end != 0xC);
+}
