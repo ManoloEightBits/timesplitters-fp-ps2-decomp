@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 #include "game/gun.h"
 #include "game/prop.h"
 
@@ -1118,4 +1119,140 @@ void func_004ECB08(UnkObj4ECB08 *arg0)
         func_00294960(arg0->mField80);
     }
     return;
+}
+
+/* Synthesized from m2c (0x004ECF20) */
+typedef struct UnkObj4ECF20
+{
+    char pad00[0x8];
+    void *mField08; /* 0x08 */
+    char pad0C[0xB8];
+    f32 mFieldC4; /* 0xC4 */
+    f32 mFieldC8; /* 0xC8 */
+    f32 mFieldCC; /* 0xCC */
+} UnkObj4ECF20;
+typedef struct UnkObj4ECF20_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4ECF20_arg1;
+typedef struct UnkObj4ECF20_temp_t3
+{
+    char pad00[0x364];
+    f32 mField364; /* 0x364 */
+    f32 mField368; /* 0x368 */
+    f32 mField36C; /* 0x36C */
+    f32 mField370; /* 0x370 */
+    f32 mField374; /* 0x374 */
+    f32 mField378; /* 0x378 */
+    f32 mField37C; /* 0x37C */
+    f32 mField380; /* 0x380 */
+} UnkObj4ECF20_temp_t3;
+
+void func_004ECF20(UnkObj4ECF20 *arg0, UnkObj4ECF20_arg1 *arg1, f32 fparg0, f32 fparg1)
+{
+    f32 temp_f0;
+    f32 temp_f12;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 temp_f3;
+    f32 temp_f4;
+    void *temp_t3;
+
+    temp_t3 = arg0->mField08;
+    temp_f12 = -fparg0;
+    if (temp_t3 != ((void *)0))
+    {
+        arg1->mField00 = (f32) ((temp_f12 * ((UnkObj4ECF20_temp_t3 *)temp_t3)->mField380 * ((UnkObj4ECF20_temp_t3 *)temp_t3)->mField370) + (fparg1 * ((UnkObj4ECF20_temp_t3 *)temp_t3)->mField37C * ((UnkObj4ECF20_temp_t3 *)temp_t3)->mField364));
+        arg1->mField04 = (f32) ((temp_f12 * ((UnkObj4ECF20_temp_t3 *)temp_t3)->mField380 * ((UnkObj4ECF20_temp_t3 *)temp_t3)->mField374) + (fparg1 * ((UnkObj4ECF20_temp_t3 *)temp_t3)->mField37C * ((UnkObj4ECF20_temp_t3 *)temp_t3)->mField368));
+        arg1->mField08 = (f32) ((temp_f12 * ((UnkObj4ECF20_temp_t3 *)temp_t3)->mField380 * ((UnkObj4ECF20_temp_t3 *)temp_t3)->mField378) + (fparg1 * ((UnkObj4ECF20_temp_t3 *)temp_t3)->mField37C * ((UnkObj4ECF20_temp_t3 *)temp_t3)->mField36C));
+    }
+    else
+    {
+        arg1->mField00 = 0.0f;
+        arg1->mField04 = 0.0f;
+        arg1->mField08 = 0.0f;
+    }
+    temp_f1 = arg1->mField00 + arg0->mFieldC4;
+    arg1->mField00 = temp_f1;
+    temp_f2 = arg1->mField04 + arg0->mFieldC8;
+    arg1->mField04 = temp_f2;
+    temp_f3 = arg1->mField08 + arg0->mFieldCC;
+    temp_f4 = (temp_f1 * temp_f1) + (temp_f2 * temp_f2) + (temp_f3 * temp_f3);
+    arg1->mField08 = temp_f3;
+    if (1e-07f < temp_f4)
+    {
+        temp_f0 = rsqrtf(1.0f, temp_f4);
+        arg1->mField00 = (f32) (temp_f1 * temp_f0);
+        arg1->mField04 = (f32) (temp_f2 * temp_f0);
+        arg1->mField08 = (f32) (temp_f3 * temp_f0);
+    }
+}
+
+/* Synthesized from m2c (0x004ED040) */
+typedef struct UnkObj4ED040
+{
+    char pad00[0xB8];
+    f32 mFieldB8; /* 0xB8 */
+    f32 mFieldBC; /* 0xBC */
+    f32 mFieldC0; /* 0xC0 */
+    char padC4[0xD4C];
+    f32 mFieldE10; /* 0xE10 */
+    f32 mFieldE14; /* 0xE14 */
+    char padE18[0x5D8];
+    f32 mField13F0; /* 0x13F0 */
+} UnkObj4ED040;
+typedef struct UnkObj4ED040_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4ED040_arg2;
+typedef struct UnkObj4ED040_arg3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4ED040_arg3;
+typedef struct UnkObj4ED040_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    char pad1C[0x4];
+} UnkObj4ED040_sp0;
+
+f32 func_004ED040(UnkObj4ED040 *arg0, s32 arg1, UnkObj4ED040_arg2 *arg2, UnkObj4ED040_arg3 *arg3)
+{
+    f32 dir[4];
+    f32 at[4];
+    f32 step[4];
+    f32 scale;
+
+    func_004ECF20(arg0, dir, arg0->mFieldE10, arg0->mFieldE14);
+    at[0] = dir[0] * arg0->mField13F0 + arg0->mFieldB8;
+    at[1] = dir[1] * arg0->mField13F0 + arg0->mFieldBC;
+    at[2] = dir[2] * arg0->mField13F0 + arg0->mFieldC0;
+    step[0] = at[0] - arg0->mFieldB8;
+    step[1] = at[1] - arg0->mFieldBC;
+    step[2] = at[2] - arg0->mFieldC0;
+    scale = rsqrtf(1.0f, step[0] * step[0] + step[1] * step[1] + step[2] * step[2]);
+    if (arg2 != ((void *)0))
+    {
+        arg2->mField00 = at[0];
+        arg2->mField04 = at[1];
+        arg2->mField08 = at[2];
+    }
+    if (arg3 != ((void *)0))
+    {
+        arg3->mField00 = step[0] * scale;
+        arg3->mField04 = step[1] * scale;
+        arg3->mField08 = step[2] * scale;
+    }
+    return scale > 0.0f ? 1.0f / scale : 0.0f;
 }

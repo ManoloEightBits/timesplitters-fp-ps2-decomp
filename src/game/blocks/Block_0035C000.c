@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "game/player.h"
+#include "game/rsqrt.h"
 
 // Functions of 0x0035C000..0x0035FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -298,4 +300,74 @@ void func_0035DD00(s32 arg0, void **arg1)
         func_00295EA8(arg0, arg1);
         func_0035DCD0();
     }
+}
+
+extern f32 data_0082871C;
+extern s32 updateframesi;
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+void func_001E2720(s32, s32, s32, void *, s32, s32, s32, f32);
+u32 func_00277E40();
+
+/* Synthesized from m2c (0x0035C538) */
+typedef struct UnkObj35C538_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj35C538_elem;
+typedef struct UnkObj35C538_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj35C538_sp0;
+typedef struct UnkObj35C538_sp20
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj35C538_sp20;
+
+void func_0035C538(void)
+{
+    f32 at[4];
+    f32 dir[4];
+
+    if (data_00828720 != 0 && updateframesi != 0)
+    {
+        data_0082871C += 1.0f / (f32)data_0066EBA8 * data_00669388;
+        if ((u32)func_00277E40() % 5 == 0)
+        {
+            f32 up[3] = { 0.0f, 1.0f, 0.0f };
+            f32 rate = data_0082871C / 6.5f;
+
+            rate = rate < 1.0f ? 1.0f - rate : 0.0f;
+            at[0] = currentplayer->feetpos[0];
+            at[1] = currentplayer->feetpos[1];
+            at[2] = currentplayer->feetpos[2];
+            dir[0] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+            dir[1] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+            dir[2] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+            {
+                f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+                if (length > 1e-07f)
+                {
+                    f32 scale = rsqrtf(1.0f, length);
+
+                    dir[0] *= scale;
+                    dir[1] *= scale;
+                    dir[2] *= scale;
+                }
+            }
+            dir[1] /= 10.0f;
+            at[0] += dir[0] * (rate * 18.0f);
+            at[1] += dir[1] * (rate * 18.0f);
+            at[2] += dir[2] * (rate * 18.0f);
+            func_001E2720(0x12, -1, at, up, 0, 0, 1, 0.0f);
+        }
+    }
+    return;
 }

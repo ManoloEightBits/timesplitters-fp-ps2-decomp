@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 #include "game/view.h"
 #include "game/player.h"
 
@@ -569,4 +570,56 @@ f32 func_00527C98(s32 arg0)
         return 2.0f;
     }
     return 0.0f;
+}
+
+extern char data_00669400;
+
+/* Synthesized from m2c (0x00524118) */
+typedef struct UnkObj524118
+{
+    char pad00[0x70];
+    f32 mField70; /* 0x70 */
+    char pad74[0x8];
+    void *mField7C; /* 0x7C */
+} UnkObj524118;
+typedef struct UnkObj524118_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj524118_arg1;
+typedef struct UnkObj524118_temp_t0
+{
+    char pad00[0x20];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+} UnkObj524118_temp_t0;
+
+void func_00524118(UnkObj524118 *arg0, UnkObj524118_arg1 *arg1)
+{
+    UnkObj524118_temp_t0 *data = *(UnkObj524118_temp_t0 **)((u8 *)arg0->mField7C + 0xAA8);
+
+    if (data != ((void *)0))
+    {
+        arg1->mField00 = ((f32 *)&data_00669400)[((s32)(data->mField20 * 3.1415927f / 180.0f * 325.9493f + 0.5f) + 0x200) & 0x7FF] * ((f32 *)&data_00669400)[(s32)((arg0->mField70 + data->mField24) * 3.1415927f / 180.0f * 325.9493f + 0.5f) & 0x7FF];
+        arg1->mField04 = ((f32 *)&data_00669400)[(s32)(data->mField20 * 3.1415927f / 180.0f * 325.9493f + 0.5f) & 0x7FF];
+        arg1->mField08 = ((f32 *)&data_00669400)[((s32)(data->mField20 * 3.1415927f / 180.0f * 325.9493f + 0.5f) + 0x200) & 0x7FF] * ((f32 *)&data_00669400)[((s32)((arg0->mField70 + data->mField24) * 3.1415927f / 180.0f * 325.9493f + 0.5f) + 0x200) & 0x7FF];
+    }
+    else
+    {
+        arg1->mField00 = 0.0f;
+        arg1->mField04 = 0.0f;
+        arg1->mField08 = 1.0f;
+    }
+    {
+        f32 length = arg1->mField00 * arg1->mField00 + arg1->mField04 * arg1->mField04 + arg1->mField08 * arg1->mField08;
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            arg1->mField00 *= scale;
+            arg1->mField04 *= scale;
+            arg1->mField08 *= scale;
+        }
+    }
 }

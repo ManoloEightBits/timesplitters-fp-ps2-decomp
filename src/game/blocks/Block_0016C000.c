@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 #include "game/view.h"
 
 // Functions of 0x0016C000..0x0016FFFF whose class and translation unit are not known yet.
@@ -934,4 +935,58 @@ s32 func_0016CB70(s32 arg0, s32 *arg1, s32 arg2)
         var_v0 = var_v1;
     }
     return var_v0;
+}
+
+/* Synthesized from m2c (0x0016F940) */
+typedef struct UnkObj16F940
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj16F940;
+typedef struct UnkObj16F940_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj16F940_arg1;
+typedef struct UnkObj16F940_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj16F940_arg2;
+typedef struct UnkObj16F940_arg3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj16F940_arg3;
+
+void func_0016F940(UnkObj16F940 *arg0, UnkObj16F940_arg1 *arg1, UnkObj16F940_arg2 *arg2, UnkObj16F940_arg3 *arg3)
+{
+    f32 a[4];
+    f32 b[4];
+    f32 length;
+
+    a[0] = arg2->mField00 - arg1->mField00;
+    a[1] = arg2->mField04 - arg1->mField04;
+    a[2] = arg2->mField08 - arg1->mField08;
+    b[0] = arg3->mField00 - arg2->mField00;
+    b[1] = arg3->mField04 - arg2->mField04;
+    b[2] = arg3->mField08 - arg2->mField08;
+    arg0->mField00 = a[1] * b[2] - a[2] * b[1];
+    arg0->mField04 = a[2] * b[0] - a[0] * b[2];
+    arg0->mField08 = a[0] * b[1] - a[1] * b[0];
+    length = arg0->mField00 * arg0->mField00 + arg0->mField04 * arg0->mField04 + arg0->mField08 * arg0->mField08;
+    if (length > 1e-07f)
+    {
+        f32 scale = rsqrtf(1.0f, length);
+
+        arg0->mField00 *= scale;
+        arg0->mField04 *= scale;
+        arg0->mField08 *= scale;
+    }
+    arg0->mField0C = -(arg0->mField00 * arg1->mField00 + arg0->mField04 * arg1->mField04 + arg0->mField08 * arg1->mField08);
 }

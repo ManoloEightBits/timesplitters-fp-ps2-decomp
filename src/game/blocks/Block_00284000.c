@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 #include "game/prop.h"
 #include "game/player.h"
 
@@ -524,4 +525,45 @@ void func_00285DE0(UnkObj285DE0 *arg0)
     func_0018F328(((UnkObj285DE0_temp_s0 *)temp_s0)->mField00);
     ((UnkObj285DE0_temp_s0 *)temp_s0)->mField00 = ((void *)0);
     return;
+}
+
+/* Synthesized from m2c (0x00287DE0) */
+typedef struct UnkObj287DE0
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+} UnkObj287DE0;
+typedef struct UnkObj287DE0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj287DE0_arg1;
+typedef struct UnkObj287DE0_arg2
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+} UnkObj287DE0_arg2;
+
+s32 func_00287DE0(UnkObj287DE0 *arg0, UnkObj287DE0_arg1 *arg1, UnkObj287DE0_arg2 *arg2, f32 fparg0)
+{
+    f32 dir[3];
+
+    dir[0] = arg2->mField00 - arg0->mField00;
+    dir[1] = 0.0f;
+    dir[2] = arg2->mField08 - arg0->mField08;
+    {
+        f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            dir[0] *= scale;
+            dir[1] *= scale;
+            dir[2] *= scale;
+        }
+    }
+    return dir[0] * arg1->mField00 + dir[1] * arg1->mField04 + dir[2] * arg1->mField08 > fparg0;
 }

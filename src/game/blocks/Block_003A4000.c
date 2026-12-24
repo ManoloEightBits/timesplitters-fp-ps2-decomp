@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 
 void *func_003960C0(s32);
 
@@ -111,5 +112,92 @@ void func_003A6230(UnkObj3A6230 *arg0, UnkObj3A6230_arg1 *arg1)
     vec0.z = arg1->mField08 - arg0->mField6C;
     func_003A6330(((u8 *)arg0) + 0xC0, -((func_005CB530(vec0.y, sqrtf((vec0.x * vec0.x) + (vec0.z * vec0.z))) * 1.8e+02f) / 3.1415927f), (6e+01f / (f32) data_0066EBA8) * 0.2f, 25.0f);
     func_003A3E88(arg0);
+    return;
+}
+
+void func_003A8450();
+void func_0018C060(void *, s32, void *);
+void *func_0018E768(s32, s32, void *, void *, s32, s32);
+s32 func_00277E40();
+
+/* Synthesized from m2c (0x003A7F60) */
+typedef struct UnkObj3A7F60_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj3A7F60_arg1;
+typedef struct UnkObj3A7F60_temp_v0_4
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x44];
+    f32 mFieldB4; /* 0xB4 */
+    f32 mFieldB8; /* 0xB8 */
+    f32 mFieldBC; /* 0xBC */
+    char padC0[0x10];
+    f32 mFieldD0; /* 0xD0 */
+    char padD4[0xC];
+    f32 mFieldE0; /* 0xE0 */
+    f32 mFieldE4; /* 0xE4 */
+    f32 mFieldE8; /* 0xE8 */
+} UnkObj3A7F60_temp_v0_4;
+
+void func_003A7F60(s32 arg0, UnkObj3A7F60_arg1 *arg1, u32 arg2, f32 fparg0, f32 fparg1)
+{
+    f32 spin[4];
+    UnkObj3A7F60_temp_v0_4 *prop;
+
+    spin[0] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+    spin[1] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+    spin[2] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+    spin[0] *= 6.2831855f;
+    spin[1] *= 6.2831855f;
+    spin[2] *= 6.2831855f;
+    prop = (UnkObj3A7F60_temp_v0_4 *)func_0018E768(1, arg0, arg1, spin, 0, 0);
+    if (prop != ((void *)0))
+    {
+        prop->mFieldE0 = spin[0];
+        prop->mFieldE4 = spin[1];
+        prop->mFieldE8 = spin[2];
+        prop->mFieldE0 *= fparg1;
+        prop->mFieldE4 *= fparg1;
+        prop->mFieldE8 *= fparg1;
+        prop->mFieldD0 = (f32)(u32)((u32)func_00277E40() % arg2);
+        prop->mFieldB4 = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+        prop->mFieldB8 = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+        prop->mFieldBC = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+        if ((u32)func_00277E40() % 5U < 3 && arg2 != 1)
+        {
+            prop->mField64 = -265.0f;
+            prop->mField68 = (2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f) - 1.0f) * 4.0f + -2.0f;
+            prop->mField6C = (2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f) - 1.0f) * 3.0f;
+            prop->mFieldB4 = prop->mField64 - arg1->mField00;
+            prop->mFieldB8 = prop->mField68 - arg1->mField04;
+            prop->mFieldBC = prop->mField6C - arg1->mField08;
+            prop->mFieldB8 += 2.0f;
+            {
+                f32 length = prop->mFieldB4 * prop->mFieldB4 + prop->mFieldB8 * prop->mFieldB8 + prop->mFieldBC * prop->mFieldBC;
+                if (length > 1e-07f)
+                {
+                    f32 scale = rsqrtf(1.0f, length);
+
+                    prop->mFieldB4 *= scale;
+                    prop->mFieldB8 *= scale;
+                    prop->mFieldBC *= scale;
+                }
+            }
+        }
+        else
+        {
+            prop->mFieldB8 += 1.0f;
+        }
+        prop->mFieldB4 *= fparg0;
+        prop->mFieldB8 *= fparg0;
+        prop->mFieldBC *= fparg0;
+        func_0018C060(prop, 3, func_003A8450);
+    }
     return;
 }

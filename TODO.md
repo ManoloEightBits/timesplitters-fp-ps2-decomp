@@ -148,8 +148,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      differs: `func_002AB638` (0.5: order of the stores), `func_004D9F00`, `func_00139D88`, `func_004BB480`, `func_00141728` (0.5: registers), `func_002493D0` (0.5), `func_004A1810` (6.5), `func_002C9B50`,
      `func_0019CCB0`, `func_00191B08` (0.5: registers), `func_002C2DA8` (1.5: a `nop` after the tail call), `func_001506A0` (1.5: the
      first item is tested twice), `func_00203728` (1.5: a clamp), `func_00392438` (2.5: `xori` before a `movz`), `func_00273A30` (2.5), `func_0016F3D8`
-     (3.5: a pointer advanced before the call), `func_002D0710`, `func_00242888` (5.5), `func_001F5708` (6.5: nothing in the tree writes `rsqrt.s`
-     yet, 332 in the game), `func_00451F38` (8.5: one `ori` early), `func_001EC548` (10.5),
+     (3.5: a pointer advanced before the call), `func_002D0710`, `func_00242888` (5.5), `func_00451F38` (8.5: one `ori` early), `func_001EC548` (10.5),
      `func_0056E5F0`, `func_002F6D48`, `func_002A6170` (1.5 to 2.5), `func_0039E308`, `func_003B9AA0`, `func_001FA950` (4.5), `func_0024F350` (0.5: the operands of the last `|`), `func_00516AB8` (0.5:
      two stores crossed), `func_003E7878` (2.5: `case 3` and the end of `case 4` share a loop), `func_0034AF48` and its twin `func_00364460` (2.5: the
      load of `data_00669380`), `func_0026D830` (4.5: the order it saves its arguments in), `func_0014A628` (matches alone; its block declares `func_005DA340` as void, and it returns a value), `func_00410858` (0.5: `inRow = row` in the start values), `func_00159D68` (0.5: order of the stores), `func_001805D8` (0.5: registers),
@@ -157,6 +156,12 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      its operands crossed), `func_002B0628` (1.5: `beqz` against `beql`), `func_00135A68` (0.5: registers), `func_002BF7E8` (0.5: a pointer that starts
      4 bytes in while the counter goes down), `func_0016B310` (15.5: the loads of the window's edges before the end of the loop), `func_002275D0`,
      `func_002E9D20`, `func_00142930` (1.5 each: one more copy of a parameter), `func_001ACFD0`, `func_004BA918`, `func_002C9B50`, `func_002E1930`.
+     **Vectors made of length 1** (`rsqrt.s`, solved on 2026-12-24, `docs/MATCHING.md`): 190 drafts have one (330 KB) and 30 of them do not compile.
+     The first 33 were by hand and with `normalize_forms.py`, up to 1,360 bytes; go on by distance with `closest.py --climb`. Near:
+     `func_00354198` (936 bytes, 0.5: `$s0` and `$s1` exchanged), `func_002824E0` (0.5: two saves crossed), `func_0019F1F0` (960, 2.5: a `nop`),
+     `func_001F5260` (3.5), `func_002841A8` (760, 4.5: a flag from two bits), `func_001B4B90` (680, 4.5: the count tested twice), `func_001B4E38`
+     (856, 6.5: one more saved float), `func_004C3D50` (13.5). Read, not written: `func_0031DAE8` (1,280), `func_002A6998` (1,184),
+     `func_003E7B40` (744), `func_001D95A0` (848).
      Weather (`fx/weather.c`, `0x00228000` to `0x0022F500`): its state is one structure at `data_00660F38` (0x74 bytes) and four of 0x44 bytes
      at `data_00660DE8` for the fireflies; drops of 0x28 bytes, 100 or 32 for each player; textures of 0x68 bytes behind `data_00671420` (width at
      0x4C, height at 0x52, both u16). Next there: `func_0022C8E8` (0.5: the registers of `x` and the half height), `weatherRainRestart` (13.5: when

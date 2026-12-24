@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 #include "game/player.h"
 
 // Functions of 0x00288000..0x0028BFFF whose class and translation unit are not known yet.
@@ -617,4 +618,143 @@ void func_0028BF58(UnkObj28BF58 *arg0)
     }
     func_0028BD40(data, count, list, (s32)players->prop);
     return;
+}
+
+void matrixRotY(void *, f32);
+void matrixVecRotAligned(void *, f32 *);
+
+/* Synthesized from m2c (0x002882D8) */
+typedef struct UnkObj2882D8
+{
+    char pad00[0xC];
+    f32 mField0C; /* 0x0C */
+    char pad10[0x4];
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+} UnkObj2882D8;
+typedef struct UnkObj2882D8_arg1
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+} UnkObj2882D8_arg1;
+typedef struct UnkObj2882D8_elem
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj2882D8_elem;
+typedef struct UnkObj2882D8_sp20
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj2882D8_sp20;
+
+s32 func_002882D8(UnkObj2882D8 *arg0, UnkObj2882D8_arg1 *arg1, f32 fparg0)
+{
+    f32 dir[4];
+    f32 axis[3] = { 0.0f, 0.0f, 1.0f };
+    f32 mtx[4][4];
+
+    dir[0] = arg1->mField00 - arg0->mField0C;
+    dir[1] = 0.0f;
+    dir[2] = arg1->mField08 - arg0->mField14;
+    {
+        f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            dir[0] *= scale;
+            dir[1] *= scale;
+            dir[2] *= scale;
+        }
+    }
+    matrixRotY(mtx, arg0->mField18 * 3.1415927f / 180.0f);
+    matrixVecRotAligned(mtx, axis);
+    return dir[0] * axis[0] + dir[1] * axis[1] + dir[2] * axis[2] > fparg0;
+}
+
+/* Synthesized from m2c (0x00288418) */
+typedef struct UnkObj288418
+{
+    char pad00[0x70];
+    f32 mField70; /* 0x70 */
+    char pad74[0x8];
+    void *mField7C; /* 0x7C */
+} UnkObj288418;
+typedef struct UnkObj288418_arg1
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+} UnkObj288418_arg1;
+typedef struct UnkObj288418_elem
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0xC];
+    f32 mField18; /* 0x18 */
+} UnkObj288418_elem;
+typedef struct UnkObj288418_sp20
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj288418_sp20;
+
+s32 func_00288418(UnkObj288418 *arg0, UnkObj288418_arg1 *arg1, s32 arg2)
+{
+    f32 axis[3] = { 0.0f, 0.0f, 1.0f };
+    f32 dir[4];
+    f32 mtx[4][4];
+    f32 angle;
+    f32 dot;
+
+    dir[0] = arg1->mField00;
+    dir[1] = 0.0f;
+    dir[2] = arg1->mField08;
+    {
+        f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            dir[0] *= scale;
+            dir[1] *= scale;
+            dir[2] *= scale;
+        }
+    }
+    if (arg2 != 0)
+    {
+        matrixRotY(mtx, ((UnkObj288418_elem *)((*(s32 *)((u8 *)arg0->mField7C + 0x684) << 5) + levelpads))->mField18 * 3.1415927f / 180.0f);
+    }
+    else
+    {
+        matrixRotY(mtx, arg0->mField70 * 3.1415927f / 180.0f);
+    }
+    matrixVecRotAligned(mtx, axis);
+    dot = dir[0] * axis[0] + dir[1] * axis[1] + dir[2] * axis[2];
+    if (dot > 0.707f)
+    {
+        return 1;
+    }
+    if (dot < -0.707f)
+    {
+        return 2;
+    }
+    axis[0] = 1.0f;
+    axis[1] = 0.0f;
+    axis[2] = 0.0f;
+    matrixVecRotAligned(mtx, axis);
+    dot = dir[0] * axis[0] + dir[1] * axis[1] + dir[2] * axis[2];
+    if (dot > 0.707f)
+    {
+        return 3;
+    }
+    if (dot < -0.707f)
+    {
+        return 4;
+    }
+    return 0;
 }

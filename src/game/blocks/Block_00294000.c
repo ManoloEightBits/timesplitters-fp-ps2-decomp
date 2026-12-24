@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 
 // Functions of 0x00294000..0x00297FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -757,5 +758,110 @@ void func_00295010(s32 arg0, u32 arg1)
             ((UnkObj295010_temp_s2 *)temp_s2)->mField80 = (void *) ((UnkObj295010_temp_s0 *)temp_s0)->mField04;
         }
     }
+    return;
+}
+
+void func_00290790(s32, void *, void *, void *);
+
+/* Synthesized from m2c (0x00297DA8) */
+typedef struct UnkObj297DA8_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj297DA8_arg1;
+typedef struct UnkObj297DA8_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj297DA8_arg2;
+typedef struct UnkObj297DA8_temp_s0
+{
+    char pad00[0x110];
+    f32 mField110; /* 0x110 */
+    f32 mField114; /* 0x114 */
+    f32 mField118; /* 0x118 */
+    f32 mField11C; /* 0x11C */
+    f32 mField120; /* 0x120 */
+    f32 mField124; /* 0x124 */
+    char pad128[0xC];
+    f32 mField134; /* 0x134 */
+    f32 mField138; /* 0x138 */
+    f32 mField13C; /* 0x13C */
+    f32 mField140; /* 0x140 */
+    f32 mField144; /* 0x144 */
+    f32 mField148; /* 0x148 */
+} UnkObj297DA8_temp_s0;
+typedef struct UnkObj297DA8_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    char pad1C[0x4];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    char pad2C[0x4];
+} UnkObj297DA8_sp0;
+
+typedef struct UnkObj297DA8_sp0_f
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    char pad1C[0x4];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    char pad2C[0x4];
+} UnkObj297DA8_sp0_f;
+
+void func_00297DA8(s32 arg0, UnkObj297DA8_arg1 *arg1, UnkObj297DA8_arg2 *arg2, f32 fparg0)
+{
+    f32 speed[4];
+    f32 turn[4];
+    f32 arm[4];
+    UnkObj297DA8_temp_s0 *body = (UnkObj297DA8_temp_s0 *)(data_00814580 + ((arg0 & 0xFFFF) << 9));
+    f32 force = fparg0 * (f32)data_0066EBA8;
+    f32 dot;
+
+    func_00290790(arg0, arg1, arg2, speed);
+    dot = speed[0] * arg2->mField00 + speed[1] * arg2->mField04 + speed[2] * arg2->mField08;
+    if (fabsf(dot) > 1.1920929e-07f)
+    {
+        f32 length;
+
+        arm[0] = arg1->mField00 - body->mField140;
+        arm[1] = arg1->mField04 - body->mField144;
+        arm[2] = arg1->mField08 - body->mField148;
+        turn[0] = speed[1] * arm[2] - speed[2] * arm[1];
+        turn[1] = speed[2] * arm[0] - speed[0] * arm[2];
+        turn[2] = speed[0] * arm[1] - speed[1] * arm[0];
+        length = turn[0] * turn[0] + turn[1] * turn[1] + turn[2] * turn[2];
+        if (length > 1.1920929e-07f)
+        {
+            f32 scale = dot * rsqrtf(1.0f, length) * force;
+
+            turn[0] *= scale;
+            turn[1] *= scale;
+            turn[2] *= scale;
+            body->mField110 += turn[0];
+            body->mField114 += turn[1];
+            body->mField118 += turn[2];
+        }
+    }
+    dot = -(arg2->mField00 * body->mField134 + arg2->mField04 * body->mField138 + arg2->mField08 * body->mField13C) * force;
+    body->mField11C += arg2->mField00 * dot;
+    body->mField120 += arg2->mField04 * dot;
+    body->mField124 += arg2->mField08 * dot;
     return;
 }

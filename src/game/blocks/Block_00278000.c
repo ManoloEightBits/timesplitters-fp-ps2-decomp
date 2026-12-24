@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 
 // Functions of 0x00278000..0x0027BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -369,4 +370,100 @@ void func_00278E60(UnkObj278E60 *arg0, UnkObj278E60_arg1 *arg1, UnkObj278E60_arg
     arg0->mField00 = (f32) ((arg1->mField00 * temp_f6) + (arg2->mField00 * temp_f5) + (arg3->mField00 * temp_f2) + (arg4->mField00 * temp_f12));
     arg0->mField04 = (f32) ((arg1->mField04 * temp_f6) + (arg2->mField04 * temp_f5) + (arg3->mField04 * temp_f2) + (arg4->mField04 * temp_f12));
     arg0->mField08 = (f32) ((arg1->mField08 * temp_f6) + (arg2->mField08 * temp_f5) + (arg3->mField08 * temp_f2) + (arg4->mField08 * temp_f12));
+}
+
+void func_00274408(void *, f32 *, f32 *);
+void func_00274940(void *, void *, f32);
+
+/* Synthesized from m2c (0x00278488) */
+typedef struct UnkObj278488
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj278488;
+typedef struct UnkObj278488_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    char pad1C[0x4];
+} UnkObj278488_sp0;
+typedef struct UnkObj278488_sp20
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj278488_sp20;
+
+typedef struct UnkObj278488_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj278488_vec;
+
+void func_00278488(UnkObj278488 *arg0, f32 fparg0, f32 fparg1)
+{
+    f32 axis[4];
+    f32 size[4];
+    f32 side[4];
+    f32 other[4];
+    s32 quat[4];
+
+    axis[0] = arg0->mField00;
+    axis[1] = arg0->mField04;
+    axis[2] = arg0->mField08;
+    size[0] = fabsf(arg0->mField00);
+    size[1] = fabsf(arg0->mField04);
+    size[2] = fabsf(arg0->mField08);
+    other[0] = arg0->mField00;
+    other[1] = arg0->mField04;
+    other[2] = arg0->mField08;
+    if (size[0] < size[1])
+    {
+        if (size[0] < size[2])
+        {
+            other[0] += 1.0f;
+        }
+        else
+        {
+            other[2] += 1.0f;
+        }
+    }
+    else if (size[1] < size[2])
+    {
+        other[1] += 1.0f;
+    }
+    else
+    {
+        other[2] += 1.0f;
+    }
+    side[0] = axis[1] * other[2] - axis[2] * other[1];
+    side[1] = axis[2] * other[0] - axis[0] * other[2];
+    side[2] = axis[0] * other[1] - axis[1] * other[0];
+    {
+        f32 length = side[0] * side[0] + side[1] * side[1] + side[2] * side[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            side[0] *= scale;
+            side[1] *= scale;
+            side[2] *= scale;
+        }
+    }
+    func_00274940(quat, axis, fparg0);
+    func_00274408(quat, side, side);
+    func_00274940(quat, side, fparg1);
+    func_00274408(quat, axis, axis);
+    arg0->mField00 = axis[0];
+    arg0->mField04 = axis[1];
+    arg0->mField08 = axis[2];
+    return;
 }

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 
 extern s32 updateframesi;
 extern s32 data_0066EBA8;
@@ -457,4 +458,102 @@ s32 func_00330CC0(s32 arg0, UnkObj330CC0_arg1 *arg1)
         }
     }
     return 0;
+}
+
+extern s32 data_00743844;
+extern f32 data_00669388;
+extern s32 lvlevelnum;
+void func_0018C060(void *, s32, s32);
+void func_001E6758(void *, f32);
+void *func_001E62D0(s32, void *, void *, void *, s32, s32, s32, s32, f32, s32, f32, s32);
+
+/* Synthesized from m2c (0x00333C30) */
+typedef struct UnkObj333C30
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+    char pad38[0x2C];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x134];
+    f32 mField1A4; /* 0x1A4 */
+    f32 mField1A8; /* 0x1A8 */
+    f32 mField1AC; /* 0x1AC */
+    f32 mField1B0; /* 0x1B0 */
+    char pad1B4[0x28];
+    f32 mField1DC; /* 0x1DC */
+} UnkObj333C30;
+typedef struct UnkObj333C30_temp_v0_4
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj333C30_temp_v0_4;
+typedef struct UnkObj333C30_elem
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x3840];
+    f32 mField3844; /* 0x3844 */
+} UnkObj333C30_elem;
+typedef struct UnkObj333C30_sp20
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj333C30_sp20;
+
+void func_00333C30(UnkObj333C30 *arg0)
+{
+    f32 dir[4];
+    f32 at[4];
+    f32 time = data_00669388 * (1.0f / (f32)data_0066EBA8);
+
+    arg0->mField1A4 -= time;
+    arg0->mField1DC -= time;
+    if (arg0->mField1A4 <= 0.0f)
+    {
+        void *smoke;
+
+        dir[0] = (f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f;
+        dir[1] = 1.0f;
+        if (lvlevelnum == 4)
+        {
+            dir[2] = (f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f + 0.5f;
+        }
+        else
+        {
+            dir[2] = (f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f;
+        }
+        {
+            f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+            if (length > 1e-07f)
+            {
+                f32 scale = rsqrtf(1.0f, length);
+
+                dir[0] *= scale;
+                dir[1] *= scale;
+                dir[2] *= scale;
+            }
+        }
+        at[0] = arg0->mField64 + arg0->mField1A8;
+        at[1] = arg0->mField68 + arg0->mField1AC;
+        at[2] = arg0->mField6C + arg0->mField1B0;
+        arg0->mField1A4 = func_00333BB8();
+        if (lvlevelnum == 4)
+        {
+            smoke = func_001E62D0(0x29, at, dir, arg0, 0, 6, 0, arg0->mField34, 0.200000003f, 0, 0.0f, -1);
+        }
+        else
+        {
+            smoke = func_001E62D0(0x26, at, dir, arg0, 0, 6, 0, arg0->mField34, 0.200000003f, 0, 0.0f, -1);
+        }
+        ((UnkObj333C30_temp_v0_4 *)smoke)->mField04 = 1;
+        func_001E6758(smoke, (f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f + 2.0f);
+    }
+    if (arg0->mField1DC <= 0.0f)
+    {
+        func_0018C060(arg0, 3, 0);
+    }
+    return;
 }

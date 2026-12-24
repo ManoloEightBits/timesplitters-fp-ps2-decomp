@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 #include "game/player.h"
 
 // Functions of 0x00358000..0x0035BFFF whose class and translation unit are not known yet.
@@ -636,4 +637,63 @@ void func_0035B778(UnkObj35B778 *arg0, s32 *arg1)
     func_0018C060(arg0, 3, func_0035B498);
     func_0018C3A8(arg0, func_0035B588);
     return;
+}
+
+extern char data_00694228;
+s32 func_0035AB38(s32, s32, void *, s32);
+
+/* Synthesized from m2c (0x0035B1F8) */
+typedef struct UnkObj35B1F8_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj35B1F8_arg1;
+typedef struct UnkObj35B1F8_temp_s1
+{
+    char pad00[0x78];
+    f32 mField78; /* 0x78 */
+} UnkObj35B1F8_temp_s1;
+typedef struct UnkObj35B1F8_temp_t2
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+} UnkObj35B1F8_temp_t2;
+
+f32 func_0035B1F8(s32 arg0, UnkObj35B1F8_arg1 *arg1, s32 arg2)
+{
+    s32 sp0;
+    f32 temp_f0;
+    f32 temp_f3;
+    f32 var_f0;
+    void *temp_s1;
+    void *temp_t2;
+
+    temp_s1 = (arg2 * 0x7C) + (s32)&data_00694228;
+    if (func_0035AB38(arg0, 0, &sp0, arg2) != 0)
+    {
+        temp_t2 = (sp0 * 0xC) + (s32)temp_s1;
+        arg1->mField00 = ((UnkObj35B1F8_temp_t2 *)temp_t2)->mField10 - ((UnkObj35B1F8_temp_t2 *)temp_t2)->mField04;
+        arg1->mField04 = ((UnkObj35B1F8_temp_t2 *)temp_t2)->mField14 - ((UnkObj35B1F8_temp_t2 *)temp_t2)->mField08;
+        arg1->mField08 = ((UnkObj35B1F8_temp_t2 *)temp_t2)->mField18 - ((UnkObj35B1F8_temp_t2 *)temp_t2)->mField0C;
+        temp_f3 = (arg1->mField00 * arg1->mField00) + (arg1->mField04 * arg1->mField04) + (arg1->mField08 * arg1->mField08);
+        if (1e-07f < temp_f3)
+        {
+            temp_f0 = rsqrtf(1.0f, temp_f3);
+            arg1->mField00 *= temp_f0;
+            arg1->mField04 *= temp_f0;
+            arg1->mField08 *= temp_f0;
+        }
+        var_f0 = ((UnkObj35B1F8_temp_s1 *)temp_s1)->mField78;
+    }
+    else
+    {
+        var_f0 = 0.0f;
+    }
+    return var_f0;
 }

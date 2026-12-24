@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 #include "game/player.h"
 
 void func_0023A368(s32);
@@ -548,7 +549,9 @@ extern s32 data_0068A548;
 void func_001C0840(s32, void *, void *);
 void func_001D07A0(void *, s32);
 void func_002E75E0(s32);
-void func_0031A0E8(void *, void *);
+struct UnkObj31A0E8;
+struct UnkObj31A0E8_arg1;
+void func_0031A0E8(struct UnkObj31A0E8 *arg0, struct UnkObj31A0E8_arg1 *arg1);
 
 /* Synthesized from m2c (0x0031B8D0) */
 typedef struct UnkObj31B8D0
@@ -613,6 +616,154 @@ void func_0031B8D0(UnkObj31B8D0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
             ((UnkObj31B8D0_elem *)(u8 *)(((UnkObj31B8D0_temp_s2 *)temp_s2)->mField150))->mField1418 = 0x1B;
             func_002E75E0(temp_s1);
         }
+    }
+    return;
+}
+
+extern s32 data_0068A790;
+extern s32 data_0068A7A0;
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+s32 func_0010E760(s32);
+f32 func_0010ED70(s32, s32, s32, s32);
+void func_001C0EF8(s32, s32, void *);
+void func_002E7840(s32);
+
+/* Synthesized from m2c (0x0031A0E8) */
+typedef struct UnkObj31A0E8
+{
+    char pad00[0x8];
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    char pad14[0x24];
+    f32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+    f32 mField40; /* 0x40 */
+} UnkObj31A0E8;
+typedef struct UnkObj31A0E8_arg1
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x8];
+    void *mField14; /* 0x14 */
+} UnkObj31A0E8_arg1;
+typedef struct UnkObj31A0E8_temp_a2
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj31A0E8_temp_a2;
+typedef struct UnkObj31A0E8_temp_s1
+{
+    s32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    char pad08[0x4];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    char pad1C[0x8];
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+} UnkObj31A0E8_temp_s1;
+typedef struct UnkObj31A0E8_temp_v0
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x50];
+    void *mField7C; /* 0x7C */
+} UnkObj31A0E8_temp_v0;
+typedef struct UnkObj31A0E8_var_t3
+{
+    char pad00[0x24];
+    f32 mField24; /* 0x24 */
+} UnkObj31A0E8_var_t3;
+typedef struct UnkObj31A0E8_elem
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj31A0E8_elem;
+
+void func_0031A0E8(UnkObj31A0E8 *arg0, UnkObj31A0E8_arg1 *arg1)
+{
+    UnkObj31A0E8_temp_v0 *prop = (UnkObj31A0E8_temp_v0 *)func_003960C0(0x43435241);
+    UnkObj31A0E8_temp_s1 *crane;
+    f32 time;
+    f32 turn;
+    f32 lift;
+    f32 length;
+    s32 i;
+
+    if (prop == ((void *)0))
+    {
+        return;
+    }
+    crane = (UnkObj31A0E8_temp_s1 *)prop->mField7C;
+    time = data_00669388 * (1.0f / (f32)data_0066EBA8);
+    turn = func_0010ED70(arg1->mField00, 1, 0x2000, 0x8000);
+    lift = func_0010ED70(arg1->mField00, 2, 0x1000, 0x4000);
+    crane->mField2C = func_0010E760(arg1->mField00) & currentplayer->mField20;
+    if (func_0010E760(arg1->mField00) & currentplayer->mField24)
+    {
+        void *data = ((UnkObj31A0E8_temp_a2 *)arg1->mField14)->mField7C;
+
+        func_001C0EF8(arg1->mField08, 0, arg1->mField14);
+        func_001D07A0(arg1, 2);
+        func_002E7840(data);
+    }
+    crane->mField24 += turn * 0.03f * time;
+    crane->mField28 += turn * 0.03f * time;
+
+    for (i = 0; i < 2; i++)
+    {
+        if ((&crane->mField24)[i] > 1.0f)
+        {
+            (&crane->mField24)[i] = 1.0f;
+        }
+        if ((&crane->mField24)[i] < -1.0f)
+        {
+            (&crane->mField24)[i] = -1.0f;
+        }
+    }
+    if (crane->mField00 != 2)
+    {
+        crane->mField04 += time * 0.3f * turn;
+        if (crane->mField04 < 0.0f)
+        {
+            crane->mField04 = 0.0f;
+        }
+        if (crane->mField04 > 0.81f)
+        {
+            crane->mField04 = 0.81f;
+        }
+        crane->mField0C += time * 0.5f * lift;
+        if (crane->mField0C < 0.25f)
+        {
+            crane->mField0C = 0.25f;
+        }
+        if (crane->mField0C > 0.95f)
+        {
+            crane->mField0C = 0.95f;
+        }
+    }
+    prop->mField28 |= 0x04000000;
+    arg0->mField08 = crane->mField10 + ((UnkObj31A0E8_elem *)&data_0068A790)->mField00;
+    arg0->mField0C = crane->mField14 + ((UnkObj31A0E8_elem *)&data_0068A790)->mField04;
+    arg0->mField10 = crane->mField18 + ((UnkObj31A0E8_elem *)&data_0068A790)->mField08;
+    arg0->mField38 = ((UnkObj31A0E8_elem *)&data_0068A7A0)->mField00 + crane->mField24 * 0.3f;
+    arg0->mField3C = ((UnkObj31A0E8_elem *)&data_0068A7A0)->mField04 + crane->mField28 * 0.1f;
+    arg0->mField40 = ((UnkObj31A0E8_elem *)&data_0068A7A0)->mField08;
+    length = arg0->mField38 * arg0->mField38 + arg0->mField3C * arg0->mField3C + arg0->mField40 * arg0->mField40;
+    if (length > 1e-07f)
+    {
+        f32 scale = rsqrtf(1.0f, length);
+
+        arg0->mField38 *= scale;
+        arg0->mField3C *= scale;
+        arg0->mField40 *= scale;
     }
     return;
 }

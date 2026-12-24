@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 #include "game/player.h"
 
 extern s32 data_0068CD74;
@@ -606,4 +607,101 @@ void func_00337D50(s32 arg0)
         while (i-- != 0)
             func_0018F328(list[i]);
     }
+}
+
+extern s32 data_0068DC78;
+extern u32 data_00628F80;
+extern s32 data_0066EBA8;
+void func_0021D570(void *, void *, s32, f32 *, f32 *);
+void func_0021DD18(s32, s8, void *);
+void matrixVecMulAligned(void *, f32 *);
+void func_00191DF8(void *, void *, s32, s32);
+
+/* Synthesized from m2c (0x003341C0) */
+typedef struct UnkObj3341C0
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x28];
+    s8 mField30; /* 0x30 */
+    char pad31[0x33];
+    f32 mField64; /* 0x64 */
+    char pad68[0x4];
+    f32 mField6C; /* 0x6C */
+    char pad70[0xC];
+    void *mField7C; /* 0x7C */
+    char pad80[0x128];
+    f32 mField1A8; /* 0x1A8 */
+    char pad1AC[0x4];
+    f32 mField1B0; /* 0x1B0 */
+} UnkObj3341C0;
+typedef struct UnkObj3341C0_temp_s2
+{
+    char pad00[0x98];
+    f32 mField98; /* 0x98 */
+    char pad9C[0x80];
+    s32 mField11C; /* 0x11C */
+    char pad120[0x24];
+    u32 mField144; /* 0x144 */
+} UnkObj3341C0_temp_s2;
+typedef struct UnkObj3341C0_temp_t1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj3341C0_temp_t1;
+typedef struct UnkObj3341C0_sp0
+{
+    char pad00[0x40];
+} UnkObj3341C0_sp0;
+typedef struct UnkObj3341C0_sp40
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj3341C0_sp40;
+typedef struct UnkObj3341C0_sp50
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj3341C0_sp50;
+
+void func_003341C0(UnkObj3341C0 *arg0)
+{
+    f32 mtx[4][4];
+    f32 dir[4];
+    f32 pos[4];
+    UnkObj3341C0_temp_s2 *data = (UnkObj3341C0_temp_s2 *)arg0->mField7C;
+    s32 *mesh;
+    UnkObj3341C0_temp_t1 *point;
+    f32 length;
+
+    if (data->mField144 != 0 && (u32)(data->mField144 + (s32)data->mField98 * data_0066EBA8) >= data_00628F80)
+    {
+        return;
+    }
+    data->mField144 = data_00628F80;
+    func_00191DF8(mtx, arg0, 1, 0);
+    mesh = *(s32 **)((u8 *)arg0->mField04 + 4);
+    point = *(UnkObj3341C0_temp_t1 **)((u8 *)mesh - *mesh * 0xB0 + 0x6C);
+    pos[0] = point->mField00;
+    pos[1] = point->mField04;
+    pos[2] = point->mField08;
+    matrixVecMulAligned(mtx, pos);
+    dir[0] = arg0->mField64 + arg0->mField1A8 - pos[0];
+    dir[1] = 0.0f;
+    dir[2] = arg0->mField6C + arg0->mField1B0 - pos[2];
+    length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+    if (length > 1e-07f)
+    {
+        f32 scale = rsqrtf(1.0f, length);
+
+        dir[0] *= scale;
+        dir[1] *= scale;
+        dir[2] *= scale;
+    }
+    func_0021D570((u8 *)data + 0x11C, &data_0068DC78, 0x801, pos, dir);
+    func_0021DD18(data->mField11C, arg0->mField30, (u8 *)arg0 + 0x38);
+    return;
 }

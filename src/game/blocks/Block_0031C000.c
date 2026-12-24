@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 
 extern void * data_00827B90;
 
@@ -539,4 +540,96 @@ void func_0031D618(UnkObj31D618 *arg0)
         func_001A0748(arg0);
     }
     return;
+}
+
+extern s32 data_0068D8F8;
+extern s32 data_007426A0;
+extern s32 updateframesi;
+void func_001E6758(void *, f32);
+void *func_001E62D0(s32, void *, void *, void *, s32, s32, s32, s32, f32, s32, f32, s32);
+
+/* Synthesized from m2c (0x0031FB98) */
+typedef struct UnkObj31FB98_data_00827B90
+{
+    char pad00[0x764];
+    f32 mField764; /* 0x764 */
+    f32 mField768; /* 0x768 */
+} UnkObj31FB98_data_00827B90;
+typedef struct UnkObj31FB98_temp_s0
+{
+    char pad00[0x764];
+    f32 mField764; /* 0x764 */
+    f32 mField768; /* 0x768 */
+} UnkObj31FB98_temp_s0;
+typedef struct UnkObj31FB98_temp_v0_4
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj31FB98_temp_v0_4;
+typedef struct UnkObj31FB98_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj31FB98_elem;
+typedef struct UnkObj31FB98_sp10
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj31FB98_sp10;
+typedef struct UnkObj31FB98_sp20
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj31FB98_sp20;
+typedef struct UnkObj31FB98_sp30
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj31FB98_sp30;
+
+s32 func_0031FB98(void)
+{
+    f32 at[3] = { -17.8500004f, -5.07000017f, 50.4399986f };
+    f32 to[3] = { 0.0f, 1.0f, 0.0f };
+    f32 dir[4];
+    f32 time;
+
+    if (((UnkObj31FB98_data_00827B90 *)data_00827B90)->mField768 == 30.0f && updateframesi != 0)
+    {
+        func_0021D570(0, &data_0068D8F8, 0x1000, at, to);
+    }
+    time = data_00669388 * (1.0f / (f32)data_0066EBA8);
+    ((UnkObj31FB98_data_00827B90 *)data_00827B90)->mField764 -= time;
+    ((UnkObj31FB98_data_00827B90 *)data_00827B90)->mField768 -= time;
+    if (((UnkObj31FB98_data_00827B90 *)data_00827B90)->mField764 <= 0.0f)
+    {
+        void *smoke;
+
+        dir[0] = (f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f;
+        dir[1] = 1.0f;
+        dir[2] = (f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f + 0.5f;
+        {
+            f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+            if (length > 1e-07f)
+            {
+                f32 scale = rsqrtf(1.0f, length);
+
+                dir[0] *= scale;
+                dir[1] *= scale;
+                dir[2] *= scale;
+            }
+        }
+        ((UnkObj31FB98_data_00827B90 *)data_00827B90)->mField764 = 1.0f - ((UnkObj31FB98_data_00827B90 *)data_00827B90)->mField768 / 30.0f + 0.2f + (f32)(u32)func_00277E40() * 2.3283064e-10f * 0.2f;
+        smoke = func_001E62D0(0x29, at, dir, 0, 0, 0, 0, 0x53, 0.2f, 0, 0.0f, -1);
+        ((UnkObj31FB98_temp_v0_4 *)smoke)->mField04 = 1;
+        func_001E6758(smoke, (f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f + 2.0f);
+    }
+    return ((UnkObj31FB98_data_00827B90 *)data_00827B90)->mField768 <= 0.0f;
 }

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 #include "game/view.h"
 #include "game/gun.h"
 #include "game/player.h"
@@ -1281,4 +1282,67 @@ void func_004D9188(UnkObj4D9188 *arg0)
     case 0x8f5:
         break;
     }
+}
+
+extern s32 levelpads;
+
+/* Synthesized from m2c (0x004DA6B0) */
+typedef struct UnkObj4DA6B0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4DA6B0;
+typedef struct UnkObj4DA6B0_arg1
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x8];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj4DA6B0_arg1;
+typedef struct UnkObj4DA6B0_arg2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj4DA6B0_arg2;
+
+typedef struct UnkObj4DA6B0_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj4DA6B0_vec;
+
+f32 func_004DA6B0(UnkObj4DA6B0 *arg0, UnkObj4DA6B0_arg1 *arg1, UnkObj4DA6B0_arg2 *arg2)
+{
+    typedef struct { s32 id; s32 unk4[2]; f32 pos[3]; } Node;
+    f32 dir[4];
+    f32 from[4];
+    f32 to[4];
+    Node *a = (Node *)(levelpads + (arg2->mField04 << 5));
+    Node *b = (Node *)(levelpads + (arg2->mField08 << 5));
+
+    from[0] = arg1->mField0C;
+    from[1] = arg1->mField10;
+    from[2] = arg1->mField14;
+    to[0] = *(arg1->mField00 == a->id ? &b->pos[0] : &a->pos[0]);
+    to[1] = *(arg1->mField00 == a->id ? &b->pos[1] : &a->pos[1]);
+    to[2] = *(arg1->mField00 == a->id ? &b->pos[2] : &a->pos[2]);
+    dir[0] = from[0] - to[0];
+    dir[1] = from[1] - to[1];
+    dir[2] = from[2] - to[2];
+    {
+        f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            dir[0] *= scale;
+            dir[1] *= scale;
+            dir[2] *= scale;
+        }
+    }
+    return arg0->mField00 * dir[0] + arg0->mField04 * dir[1] + arg0->mField08 * dir[2];
 }

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 
 // Functions of 0x00274000..0x00277FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -1323,4 +1324,127 @@ void func_00276F38(UnkObj276F38 *arg0, UnkObj276F38_arg1 *arg1, UnkObj276F38_arg
     *(f32 *)&tmp2->mField34 = 0.0f;
     *(f32 *)&tmp2->mField38 = 0.0f;
     *(f32 *)&tmp2->mField2C = 0.0f;
+}
+
+/* Synthesized from m2c (0x002748D0) */
+typedef struct UnkObj2748D0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj2748D0;
+
+void func_002748D0(UnkObj2748D0 *arg0)
+{
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 temp_f3;
+    f32 temp_f4;
+    f32 temp_f5;
+
+    temp_f3 = arg0->mField00;
+    temp_f4 = arg0->mField04;
+    temp_f5 = arg0->mField08;
+    temp_f2 = arg0->mField0C;
+    temp_f1 = rsqrtf(1.0f, (temp_f3 * temp_f3) + (temp_f4 * temp_f4) + (temp_f5 * temp_f5) + (temp_f2 * temp_f2));
+    arg0->mField0C = (f32) (temp_f2 * temp_f1);
+    arg0->mField04 = (f32) (temp_f4 * temp_f1);
+    arg0->mField08 = (f32) (temp_f5 * temp_f1);
+    arg0->mField00 = (f32) (temp_f3 * temp_f1);
+}
+
+/* Synthesized from m2c (0x00274940) */
+typedef struct UnkObj274940
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj274940;
+typedef struct UnkObj274940_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj274940_arg1;
+
+void func_00274940(UnkObj274940 *arg0, UnkObj274940_arg1 *arg1, f32 fparg0)
+{
+    f32 half = fparg0 * 0.5f;
+    f32 sine = func_00278288(half - 1.5707964f);
+    f32 cosine = func_00278288(half);
+
+    {
+        f32 length = arg1->mField00 * arg1->mField00 + arg1->mField04 * arg1->mField04 + arg1->mField08 * arg1->mField08;
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            arg1->mField00 *= scale;
+            arg1->mField04 *= scale;
+            arg1->mField08 *= scale;
+        }
+    }
+    arg0->mField00 = arg1->mField00 * sine;
+    arg0->mField04 = arg1->mField04 * sine;
+    arg0->mField08 = arg1->mField08 * sine;
+    arg0->mField0C = cosine;
+    return;
+}
+
+/* Synthesized from m2c (0x00274F90) */
+typedef struct UnkObj274F90
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj274F90;
+typedef struct UnkObj274F90_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj274F90_arg1;
+typedef struct UnkObj274F90_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj274F90_arg2;
+
+void func_00274F90(UnkObj274F90 *arg0, UnkObj274F90_arg1 *arg1, UnkObj274F90_arg2 *arg2, s32 arg3)
+{
+    f32 scale;
+
+    if (arg3 == 0)
+    {
+        f32 length = arg2->mField00 * arg2->mField00 + arg2->mField04 * arg2->mField04 + arg2->mField08 * arg2->mField08;
+
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            arg2->mField00 *= scale;
+            arg2->mField04 *= scale;
+            arg2->mField08 *= scale;
+        }
+    }
+    if (fabsf(arg2->mField00) >= fabsf(arg2->mField04))
+    {
+        scale = rsqrtf(1.0f, arg2->mField00 * arg2->mField00 + arg2->mField08 * arg2->mField08);
+        arg0->mField00 = -arg2->mField08 * scale;
+        arg0->mField04 = 0.0f;
+        arg0->mField08 = arg2->mField00 * scale;
+    }
+    else
+    {
+        scale = rsqrtf(1.0f, arg2->mField04 * arg2->mField04 + arg2->mField08 * arg2->mField08);
+        arg0->mField00 = 0.0f;
+        arg0->mField04 = arg2->mField08 * scale;
+        arg0->mField08 = -arg2->mField04 * scale;
+    }
+    arg1->mField00 = arg2->mField04 * arg0->mField08 - arg2->mField08 * arg0->mField04;
+    arg1->mField04 = arg2->mField08 * arg0->mField00 - arg2->mField00 * arg0->mField08;
+    arg1->mField08 = arg2->mField00 * arg0->mField04 - arg2->mField04 * arg0->mField00;
 }

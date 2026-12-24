@@ -201,7 +201,12 @@ Facts checked with all three: `-mabi=eabi` is the default (`.mdebug.eabi64`), `i
 - **Accumulator:** the compiler makes `mula.s`/`madda.s`/`madd.s` from plain C such as a dot product
   (`a[0]*b[0] + a[1]*b[1] + a[2]*b[2]`), with or without `-ffast-math`; the game has them in about 800 functions.
   They are not a sign of inline assembly.
-- **`rsqrt.s`** occurs 332 times (m2c drafts it as `a / sqrtf(b)`), `max.s` once, `sqrt.s` never as such.
+- **`rsqrt.s`** occurs 332 times, `sqrt.s` 153 (51 of them with a `div.s` after it), `max.s` once. With the game's flags `1.0f / sqrtf(x)`
+  compiles to `sqrt.s` and `div.s`, and the flag that would give `rsqrt.s` (`-ffast-math`) would give it everywhere: the game's come from
+  inline assembly, `rsqrtf()` in `include/game/rsqrt.h` (our name). Nearly all are a vector made of length 1, written on the vector itself:
+  `length = v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; if (length > 1e-07f) { scale = rsqrtf(1.0f, length); v[0] *= scale; ... }`. m2c keeps the
+  coordinates in temporaries, which take other registers (`normalize_forms.py`). With several in one function each has its own `length`
+  (`func_001F6A70`). m2c drafts it as `a / sqrtf(b)`, and the converter puts the inline where the game has the instruction.
 - **Structure copies:** 651 `ldl` and 646 `sdl`, the unaligned 8-byte copies GCC makes for an assignment between
   structures; `inspect_tu.py --m2c` drafts them as `M2C_COPY<bytes>(dst, src)`.
 - **Frame pointer:** every function of the game's code sets `$fp` (`daddu $fp, $sp, $zero`), even an empty one
@@ -678,3 +683,12 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
   the first attempt written so, with each of its steps in a line of its own.
 - Permuter leftovers (`__typeof__`, `tmpN`, `!(!x)`) mean that the natural form is still to be found: writing the function again finds it more
   often than searching on.
+- **Three numbers that m2c reads from `""` or from the pool** just before a function's own constants are the initialiser of a local vector:
+  `f32 up[3] = { 0.0f, 1.0f, 0.0f };`, with three elements, not four, and declared in the block that uses it (`func_0031FB98`, `func_0035C538`,
+  `func_002882D8`). m2c can also take it for the vector computed next to it (`func_002824E0`).
+- **`addu` with the pointer first in a polygon test**: `Point *from = (Point *)(base + last * 8);` with `base` an integer, and the other corner by
+  index (`func_00119970`, `func_002A6790`).
+- **An `if (state != 0xB) { if (state == 0x20) ... } else ...`** keeps the first case at the end; `==` with `else if` or a `switch` lays the two out the
+  other way (`func_003B4428`).
+- **A call written in both branches** instead of a value chosen before it: `func_0019F1F0`, `func_00288418`, `func_00333C30`.
+- **`movn` against `movz`**: turn the `a ? b : c` round (`func_004DA6B0`).

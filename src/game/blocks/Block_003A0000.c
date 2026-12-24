@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 
 // Functions of 0x003A0000..0x003A3FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -153,7 +154,8 @@ s32 func_003A1DF0(void)
 
 extern char data_006AAA88;
 extern s32 data_006AAAFC;
-void func_003A20B8(s32);
+struct UnkObj3A20B8;
+void func_003A20B8(struct UnkObj3A20B8 *arg0);
 
 /* Synthesized from m2c (0x003A2640) */
 void func_003A2640(void)
@@ -186,4 +188,223 @@ void func_003A2608(f32 fparg0, f32 fparg1, f32 fparg2)
     sp0.mField04 = fparg1;
     sp0.mField08 = fparg2;
     func_003A20B8(&sp0);
+}
+
+void func_001AF010(void *);
+void func_001B18D0(void *);
+u32 func_00277E40();
+
+/* Synthesized from m2c (0x003A3CC0) */
+typedef struct UnkObj3A3CC0
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj3A3CC0;
+typedef struct UnkObj3A3CC0_arg1
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x138];
+    f32 mField1A8; /* 0x1A8 */
+    f32 mField1AC; /* 0x1AC */
+    f32 mField1B0; /* 0x1B0 */
+} UnkObj3A3CC0_arg1;
+typedef struct UnkObj3A3CC0_sp0
+{
+    void *mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+    void *mField08; /* 0x08 */
+    char pad0C[0x8];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    char pad1C[0x4];
+    f32 mField20; /* 0x20 */
+    char pad24[0x4];
+    f32 *mField28; /* 0x28 */
+    f32 *mField2C; /* 0x2C */
+    f32 *mField30; /* 0x30 */
+    char pad34[0x2C];
+} UnkObj3A3CC0_sp0;
+typedef struct UnkObj3A3CC0_sp60
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj3A3CC0_sp60;
+typedef struct UnkObj3A3CC0_sp70
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj3A3CC0_sp70;
+
+void func_003A3CC0(UnkObj3A3CC0 *arg0, UnkObj3A3CC0_arg1 *arg1, f32 fparg0)
+{
+    UnkObj3A3CC0_sp0 hit;
+    f32 pos[4];
+    f32 dir[4];
+    f32 length;
+
+    pos[0] = arg1->mField64 + arg1->mField1A8;
+    pos[1] = arg1->mField68 + ((f32)(u32)func_00277E40() * 2.3283064e-10f * 1.8f + 0.1f) * arg1->mField1AC;
+    pos[2] = arg1->mField6C + arg1->mField1B0;
+    dir[0] = arg0->mField64 - pos[0];
+    dir[1] = arg0->mField68 - pos[1];
+    dir[2] = arg0->mField6C - pos[2];
+    length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+    if (length > 1e-07f)
+    {
+        f32 scale = rsqrtf(1.0f, length);
+
+        dir[0] *= scale;
+        dir[1] *= scale;
+        dir[2] *= scale;
+    }
+    func_001AF010(&hit);
+    hit.mField00 = (void *)arg1;
+    hit.mField04 = (void *)arg0;
+    hit.mField08 = (void *)arg0;
+    hit.mField14 = 0x28;
+    hit.mField20 = fparg0;
+    hit.mField18 = 0x28;
+    hit.mField28 = (void *)pos;
+    hit.mField2C = (void *)dir;
+    hit.mField30 = (void *)dir;
+    func_001B18D0(&hit);
+    return;
+}
+
+void func_0039F4E0(void *, s32);
+
+/* Synthesized from m2c (0x003A20B8) */
+typedef struct UnkObj3A20B8
+{
+    f32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj3A20B8;
+typedef struct UnkObj3A20B8_temp_s0
+{
+    char pad00[0x1C];
+    f32 mField1C; /* 0x1C */
+} UnkObj3A20B8_temp_s0;
+typedef struct UnkObj3A20B8_temp_s0_2
+{
+    char pad00[0x1C];
+    f32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    char pad28[0x18];
+    f32 mField40; /* 0x40 */
+} UnkObj3A20B8_temp_s0_2;
+typedef struct UnkObj3A20B8_temp_s0_3
+{
+    char pad00[0x48];
+    f32 mField48; /* 0x48 */
+} UnkObj3A20B8_temp_s0_3;
+typedef struct UnkObj3A20B8_temp_s1
+{
+    char pad00[0x44];
+    f32 mField44; /* 0x44 */
+} UnkObj3A20B8_temp_s1;
+typedef struct UnkObj3A20B8_temp_s3
+{
+    char pad00[0x20];
+    f32 mField20; /* 0x20 */
+} UnkObj3A20B8_temp_s3;
+typedef struct UnkObj3A20B8_temp_s3_2
+{
+    char pad00[0x50];
+    f32 mField50; /* 0x50 */
+} UnkObj3A20B8_temp_s3_2;
+typedef struct UnkObj3A20B8_temp_s4
+{
+    char pad00[0x24];
+    f32 mField24; /* 0x24 */
+} UnkObj3A20B8_temp_s4;
+typedef struct UnkObj3A20B8_temp_t1
+{
+    char pad00[0x40];
+    f32 mField40; /* 0x40 */
+    f32 mField44; /* 0x44 */
+    f32 mField48; /* 0x48 */
+    f32 mField4C; /* 0x4C */
+} UnkObj3A20B8_temp_t1;
+typedef struct UnkObj3A20B8_temp_t3
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x5C];
+    s32 mField60; /* 0x60 */
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+} UnkObj3A20B8_temp_t3;
+typedef struct UnkObj3A20B8_elem
+{
+    char pad00[0x5C];
+    s32 mField5C; /* 0x5C */
+} UnkObj3A20B8_elem;
+
+void func_003A20B8(UnkObj3A20B8 *arg0)
+{
+    typedef struct { s32 state; u8 unk4[0x18]; f32 pos[3]; u8 unk28[0x18]; f32 dir[3]; f32 angle; f32 life; u8 unk54[0xC]; s32 unk60; f32 unk64; f32 unk68; u8 unk6C[0xD4]; } Bolt;
+    s32 slot = -1;
+    s32 i;
+
+    for (i = 0; i < data_006AAB24; i++)
+    {
+        if (((Bolt *)data_006AAB40)[i].state == 2)
+        {
+            slot = i;
+        }
+    }
+    if (slot == -1)
+    {
+        if (((UnkObj3A20B8_elem *)&data_006AAAC8)->mField5C >= 6)
+        {
+            return;
+        }
+        slot = ((UnkObj3A20B8_elem *)&data_006AAAC8)->mField5C;
+        ((UnkObj3A20B8_elem *)&data_006AAAC8)->mField5C++;
+    }
+    ((Bolt *)data_006AAB40)[slot].pos[0] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+    ((Bolt *)data_006AAB40)[slot].pos[1] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+    ((Bolt *)data_006AAB40)[slot].pos[2] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+    ((Bolt *)data_006AAB40)[slot].pos[1] = 0.0f;
+    ((Bolt *)data_006AAB40)[slot].pos[0] = arg0->mField00;
+    ((Bolt *)data_006AAB40)[slot].pos[1] = *(f32 *)&arg0->mField04;
+    ((Bolt *)data_006AAB40)[slot].pos[2] = arg0->mField08;
+    ((Bolt *)data_006AAB40)[slot].dir[0] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+    ((Bolt *)data_006AAB40)[slot].dir[1] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+    ((Bolt *)data_006AAB40)[slot].dir[2] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+    ((Bolt *)data_006AAB40)[slot].dir[0] *= 0.5f;
+    ((Bolt *)data_006AAB40)[slot].dir[1] *= 0.5f;
+    ((Bolt *)data_006AAB40)[slot].dir[2] = fabsf(((Bolt *)data_006AAB40)[slot].dir[1]) + -0.7f;
+    {
+        f32 length = ((Bolt *)data_006AAB40)[slot].dir[0] * ((Bolt *)data_006AAB40)[slot].dir[0] + ((Bolt *)data_006AAB40)[slot].dir[1] * ((Bolt *)data_006AAB40)[slot].dir[1] + ((Bolt *)data_006AAB40)[slot].dir[2] * ((Bolt *)data_006AAB40)[slot].dir[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            ((Bolt *)data_006AAB40)[slot].dir[0] *= scale;
+            ((Bolt *)data_006AAB40)[slot].dir[1] *= scale;
+            ((Bolt *)data_006AAB40)[slot].dir[2] *= scale;
+        }
+    }
+    ((Bolt *)data_006AAB40)[slot].dir[0] *= 3.0f;
+    ((Bolt *)data_006AAB40)[slot].dir[1] *= 3.0f;
+    ((Bolt *)data_006AAB40)[slot].dir[2] *= 3.0f;
+    ((Bolt *)data_006AAB40)[slot].angle = (f32)(u32)func_00277E40() * 2.3283064e-10f * 6.2831855f;
+    ((Bolt *)data_006AAB40)[slot].life = (f32)(u32)func_00277E40() * 2.3283064e-10f * 4.0f + 0.25f;
+    ((Bolt *)data_006AAB40)[slot].state = 0;
+    ((Bolt *)data_006AAB40)[slot].unk60 = 0;
+    ((Bolt *)data_006AAB40)[slot].unk64 = 1.0f;
+    ((Bolt *)data_006AAB40)[slot].unk68 = 4.0f;
+    func_003A1FF8(&((Bolt *)data_006AAB40)[slot]);
+    func_0039F4E0(&((Bolt *)data_006AAB40)[slot], func_003960C0(0x57525448));
 }

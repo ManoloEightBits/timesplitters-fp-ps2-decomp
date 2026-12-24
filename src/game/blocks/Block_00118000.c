@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 
 /* Synthesized from m2c (0x00119BC8) */
 typedef struct UnkObj119BC8
@@ -118,4 +119,39 @@ void func_00119A28(UnkObj119A28 *arg0, UnkObj119A28_arg1 *arg1, UnkObj119A28_arg
         arg0->mField28 = arg1->mField08 - fparg0;
         arg0->mField34 = arg1->mField08 + arg2->mField08 + fparg0;
     }
+}
+
+/* Synthesized from m2c (0x00119970) */
+typedef struct UnkObj119970_temp_t3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj119970_temp_t3;
+typedef struct UnkObj119970_var_t2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj119970_var_t2;
+
+s32 func_00119970(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    typedef struct { f32 x; f32 y; } Point;
+    Point *points = (Point *)arg0;
+    s32 last = 0;
+
+    for (arg1--; arg1 != -1; last = arg1--)
+    {
+        Point *from = (Point *)(arg0 + last * 8);
+        f32 x = points[arg1].y - from->y;
+        f32 y = -(points[arg1].x - (*from).x);
+        f32 scale = rsqrtf(1.0f, x * x + y * y);
+
+        x *= scale;
+        y *= scale;
+        if (x * (fparg0 - (*from).x) + y * (fparg1 - (*from).y) >= fparg2)
+        {
+            return 0;
+        }
+    }
+    return 1;
 }

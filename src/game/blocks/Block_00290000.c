@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 
 // Functions of 0x00290000..0x00293FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -554,5 +555,210 @@ void func_00291240(void **arg0, UnkObj291240_arg1 *arg1)
             return;
         }
         p = n;
+    }
+}
+
+void matrixToQuaternion(void *, void *);
+void func_00580458(void *, void *, void *);
+void func_00580528(void *, void *);
+void func_005806E8(void *, void *);
+void func_00580750(void *);
+
+/* Synthesized from m2c (0x00290440) */
+typedef struct UnkObj290440_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    char pad1C[0x4];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    char pad2C[0x4];
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    char pad3C[0x4];
+} UnkObj290440_sp0;
+typedef struct UnkObj290440_sp40
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj290440_sp40;
+
+void func_00290440(s32 arg0, s32 *arg1, s32 arg2)
+{
+    f32 local[4][4];
+    f32 inverse[4][4];
+    s32 bone = data_00814580 + ((arg0 & 0xFFFF) << 9);
+
+    if (arg1 != ((void *)0))
+    {
+        if (arg2 != 0)
+        {
+            f32 length;
+
+            func_005806E8(local, (void *)arg2);
+            length = local[0][0] * local[0][0] + local[0][1] * local[0][1] + local[0][2] * local[0][2];
+            if (length > 1e-07f)
+            {
+                f32 scale = rsqrtf(1.0f, length);
+
+                local[0][0] *= scale;
+                local[0][1] *= scale;
+                local[0][2] *= scale;
+            }
+            length = local[1][0] * local[1][0] + local[1][1] * local[1][1] + local[1][2] * local[1][2];
+            if (length > 1e-07f)
+            {
+                f32 scale = rsqrtf(1.0f, length);
+
+                local[1][0] *= scale;
+                local[1][1] *= scale;
+                local[1][2] *= scale;
+            }
+            length = local[2][0] * local[2][0] + local[2][1] * local[2][1] + local[2][2] * local[2][2];
+            if (length > 1e-07f)
+            {
+                f32 scale = rsqrtf(1.0f, length);
+
+                local[2][0] *= scale;
+                local[2][1] *= scale;
+                local[2][2] *= scale;
+            }
+            local[3][0] = 0.0f;
+            local[3][1] = 0.0f;
+            local[3][2] = 0.0f;
+            func_00580458((void *)bone, arg1, local);
+        }
+        else
+        {
+            func_005806E8((void *)bone, arg1);
+        }
+    }
+    else
+    {
+        func_00580750((void *)bone);
+    }
+    matrixToQuaternion((void *)(bone + 0x100), (void *)bone);
+    func_00580528(inverse, (void *)bone);
+    func_00580458(local, (void *)bone, (void *)(bone + 0x80));
+    func_00580458((void *)(bone + 0x40), local, inverse);
+    return;
+}
+
+/* Synthesized from m2c (0x002910F0) */
+typedef struct UnkObj2910F0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    char pad20[0x4];
+    void *mField24; /* 0x24 */
+    void *mField28; /* 0x28 */
+    s16 mField2C; /* 0x2C */
+    s16 mField2E; /* 0x2E */
+    s16 mField30; /* 0x30 */
+} UnkObj2910F0;
+typedef struct UnkObj2910F0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj2910F0_arg1;
+typedef struct UnkObj2910F0_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj2910F0_arg2;
+typedef struct UnkObj2910F0_arg4
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x78];
+    s32 mField80; /* 0x80 */
+} UnkObj2910F0_arg4;
+typedef struct UnkObj2910F0_arg5
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj2910F0_arg5;
+typedef struct UnkObj2910F0_var_t1
+{
+    char pad00[0x18];
+    u8 mField18; /* 0x18 */
+} UnkObj2910F0_var_t1;
+typedef struct UnkObj2910F0_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj2910F0_elem;
+
+void func_002910F0(UnkObj2910F0 *arg0, UnkObj2910F0_arg1 *arg1, UnkObj2910F0_arg2 *arg2, s32 arg3, UnkObj2910F0_arg4 *arg4, UnkObj2910F0_arg5 *arg5, s32 arg6, f32 fparg0, f32 fparg1)
+{
+    UnkObj2910F0_var_t1 *part = ((void *)0);
+
+    arg0->mField1C = fparg0;
+    arg0->mField18 = fparg1;
+    arg0->mField2C = arg3;
+    arg0->mField30 = arg6;
+    arg0->mField00 = arg1->mField00;
+    arg0->mField04 = arg1->mField04;
+    arg0->mField08 = arg1->mField08;
+    if (arg6 >= 0)
+    {
+        part = (UnkObj2910F0_var_t1 *)(((UnkObj2910F0_elem *)*(void **)((u8 *)arg4->mField04 + 4))->mField14 + arg6 * 0x30);
+    }
+    if (arg5 != ((void *)0) && arg5->mField20 == 8)
+    {
+        arg0->mField2E = 3;
+        arg0->mField24 = (void *)arg4;
+        arg0->mField28 = (void *)arg5;
+        arg0->mField0C = -arg2->mField00;
+        arg0->mField10 = 0.0f;
+        arg0->mField14 = -arg2->mField08;
+        {
+            f32 length = arg0->mField0C * arg0->mField0C + arg0->mField10 * arg0->mField10 + arg0->mField14 * arg0->mField14;
+            if (length > 1e-07f)
+            {
+                f32 scale = rsqrtf(1.0f, length);
+
+                arg0->mField0C *= scale;
+                arg0->mField10 *= scale;
+                arg0->mField14 *= scale;
+            }
+        }
+        return;
+    }
+    arg0->mField24 = (void *)arg5;
+    arg0->mField28 = (void *)arg4;
+    arg0->mField0C = arg2->mField00;
+    arg0->mField10 = arg2->mField04;
+    arg0->mField14 = arg2->mField08;
+    if (part != ((void *)0) && (part->mField18 == 1 || part->mField18 == 2))
+    {
+        arg0->mField2E = 5;
+    }
+    else if (arg3 & 0x800)
+    {
+        arg0->mField2E = 4;
+    }
+    else if (arg4->mField80 != 0)
+    {
+        arg0->mField2E = 1;
+    }
+    else
+    {
+        arg0->mField2E = 0;
     }
 }

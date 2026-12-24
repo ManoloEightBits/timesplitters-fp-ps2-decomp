@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 #include "game/prop.h"
 
 // Functions of 0x002A8000..0x002ABFFF whose class and translation unit are not known yet.
@@ -635,6 +636,79 @@ void func_002AB440(UnkObj2AB440 *arg0)
             }
             var_t0 += 1;
         } while (!(var_t0 >= ((UnkObj2AB440_elem *)(u8 *)(&data_00814758))->mField00));
+    }
+    return;
+}
+
+void func_002A8A48(void *, void *, s32, f32);
+void func_002A9768(void *, void *, s32, f32);
+
+/* Synthesized from m2c (0x002A8838) */
+typedef struct UnkObj2A8838
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+    s32 mField80; /* 0x80 */
+} UnkObj2A8838;
+typedef struct UnkObj2A8838_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj2A8838_arg1;
+typedef struct UnkObj2A8838_temp_s3
+{
+    char pad00[0x60];
+    s32 mField60; /* 0x60 */
+} UnkObj2A8838_temp_s3;
+typedef struct UnkObj2A8838_temp_v0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj2A8838_temp_v0;
+typedef struct UnkObj2A8838_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj2A8838_sp0;
+
+void func_002A8838(UnkObj2A8838 *arg0, UnkObj2A8838_arg1 *arg1, s32 arg2, f32 fparg0)
+{
+    UnkObj2A8838_sp0 sp0;
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 temp_f3;
+    f32 temp_f4;
+    void *temp_s3;
+    void *temp_v0;
+
+    temp_s3 = arg0->mField7C;
+    temp_v0 = func_00294AB8(arg0->mField80);
+    temp_f1 = arg1->mField00 - ((UnkObj2A8838_temp_v0 *)temp_v0)->mField00;
+    sp0.mField00 = temp_f1;
+    temp_f2 = arg1->mField04 - ((UnkObj2A8838_temp_v0 *)temp_v0)->mField04;
+    sp0.mField04 = temp_f2;
+    temp_f3 = arg1->mField08 - ((UnkObj2A8838_temp_v0 *)temp_v0)->mField08;
+    temp_f4 = (temp_f1 * temp_f1) + (temp_f2 * temp_f2) + (temp_f3 * temp_f3);
+    sp0.mField08 = temp_f3;
+    if (1e-07f < temp_f4)
+    {
+        temp_f0 = rsqrtf(1.0f, temp_f4);
+        sp0.mField00 = temp_f1 * temp_f0;
+        sp0.mField04 = temp_f2 * temp_f0;
+        sp0.mField08 = temp_f3 * temp_f0;
+    }
+    if (!(!(((UnkObj2A8838_temp_s3 *)temp_s3)->mField60 & 1)))
+    {
+        func_002A9768(arg0, &sp0, arg2, fparg0);
+    }
+    else
+    {
+        func_002A8A48(arg0, &sp0, arg2, fparg0);
     }
     return;
 }

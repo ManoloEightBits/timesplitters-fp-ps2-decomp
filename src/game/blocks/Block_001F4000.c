@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 
 // Functions of 0x001F4000..0x001F7FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -293,7 +294,8 @@ block_2:
     }
 }
 
-void func_001F5708();
+struct UnkObj1F5708;
+void func_001F5708(struct UnkObj1F5708 *arg0);
 extern s32 data_0066EBA8;
 void func_0018C060(void *, s32, void *);
 void *func_0018E768(s32, s32, s32, void *, s32, s32);
@@ -520,6 +522,184 @@ void func_001F5B30(s32 arg0, UnkObj1F5B30_arg1 *arg1, s32 arg2, s32 arg3)
         var_f0 = ((UnkObj1F5B30_temp_t2 *)temp_t2)->mField28;
 block_9:
         arg1->mField08 = var_f0;
+    }
+    return;
+}
+
+extern s32 updateframesi;
+void func_001FA640(s32, void *, void *, void *, f32, f32, f32);
+
+/* Synthesized from m2c (0x001F5708) */
+typedef struct UnkObj1F5708
+{
+    char pad00[0x1A4];
+    s32 mField1A4; /* 0x1A4 */
+} UnkObj1F5708;
+typedef struct UnkObj1F5708_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj1F5708_sp0;
+
+void func_001F5708(UnkObj1F5708 *arg0)
+{
+    f32 dir[3];
+
+    arg0->mField1A4 -= updateframesi;
+    if ((f32)arg0->mField1A4 < 0.0f)
+    {
+        func_0018F328(arg0);
+        return;
+    }
+    dir[0] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+    dir[1] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+    dir[2] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+    dir[0] *= 0.3f;
+    dir[1] *= 0.3f;
+    dir[2] *= 0.3f;
+    dir[1] += 1.0f;
+    if (dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2] > 1e-07f)
+    {
+        f32 scale = rsqrtf(1.0f, dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2]);
+
+        dir[0] *= scale;
+        dir[1] *= scale;
+        dir[2] *= scale;
+    }
+    {
+        f32 age = (f32)data_0066EBA8 * 6.0f - (f32)arg0->mField1A4;
+        f32 limit = (f32)data_0066EBA8 * 0.75f;
+
+        if (age < limit)
+        {
+            func_001FA640(1, arg0, (u8 *)arg0 + 0x64, dir, 1.0f - age / limit + 0.3f, 0.0f, 0.2f);
+        }
+    }
+    return;
+}
+
+extern f32 data_00669388;
+void *func_00108E20(s32, s32, void *, void *);
+f32 moveFindFloor(void *, void *, s32, s32, f32, f32);
+
+/* Synthesized from m2c (0x001F6A70) */
+typedef struct UnkObj1F6A70
+{
+    char pad00[0x20];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    char pad2C[0x70];
+    f32 mField9C; /* 0x9C */
+    char padA0[0xE4];
+    f32 mField184; /* 0x184 */
+    f32 mField188; /* 0x188 */
+    f32 mField18C; /* 0x18C */
+    char pad190[0x38];
+    f32 mField1C8; /* 0x1C8 */
+    f32 mField1CC; /* 0x1CC */
+    f32 mField1D0; /* 0x1D0 */
+    f32 mField1D4; /* 0x1D4 */
+    f32 mField1D8; /* 0x1D8 */
+    f32 mField1DC; /* 0x1DC */
+    char pad1E0[0x2C];
+    void *mField20C; /* 0x20C */
+} UnkObj1F6A70;
+typedef struct UnkObj1F6A70_sp0
+{
+    char pad00[0x24];
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+    char pad30[0xC];
+    f32 mField3C; /* 0x3C */
+    f32 mField40; /* 0x40 */
+    f32 mField44; /* 0x44 */
+    char pad48[0xC];
+    f32 mField54; /* 0x54 */
+    f32 mField58; /* 0x58 */
+    f32 mField5C; /* 0x5C */
+} UnkObj1F6A70_sp0;
+typedef struct UnkObj1F6A70_var_s0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj1F6A70_var_s0;
+
+void func_001F6A70(UnkObj1F6A70 *arg0)
+{
+    UnkObj1F6A70_sp0 *hit;
+    UnkObj1F6A70_var_s0 *bits;
+    f32 height;
+    s32 i;
+
+    arg0->mField9C += 1.0f / (f32)data_0066EBA8 * data_00669388;
+    arg0->mField20C = func_00108E20(0x210, 1, arg0, func_001F69F8);
+    bits = (UnkObj1F6A70_var_s0 *)arg0->mField20C;
+    for (i = 0; i < 0x21; i++)
+    {
+        bits->mField0C = (f32)(u32)func_00277E40() * 2.3283064e-10f * 6.2831855f;
+        bits->mField00 = arg0->mField20;
+        bits->mField04 = arg0->mField24;
+        bits->mField08 = arg0->mField28;
+        bits = (UnkObj1F6A70_var_s0 *)((u8 *)bits + 0x10);
+    }
+    height = moveFindFloor((u8 *)arg0 + 0x20, (s32 *)&hit, 0, 1, 0.1f, 0.1f);
+    if (height != -3.4028235e+38f)
+    {
+        arg0->mField24 = height;
+        arg0->mField1C8 = hit->mField3C - hit->mField54;
+        arg0->mField1CC = hit->mField40 - hit->mField58;
+        arg0->mField1D0 = hit->mField44 - hit->mField5C;
+        arg0->mField1D4 = hit->mField3C - hit->mField24;
+        arg0->mField1D8 = hit->mField40 - hit->mField28;
+        arg0->mField1DC = hit->mField44 - hit->mField2C;
+        {
+            f32 length = arg0->mField1C8 * arg0->mField1C8 + arg0->mField1CC * arg0->mField1CC + arg0->mField1D0 * arg0->mField1D0;
+            if (length > 1e-07f)
+            {
+                f32 scale = rsqrtf(1.0f, length);
+
+                arg0->mField1C8 *= scale;
+                arg0->mField1CC *= scale;
+                arg0->mField1D0 *= scale;
+            }
+        }
+        {
+            f32 length = arg0->mField1D4 * arg0->mField1D4 + arg0->mField1D8 * arg0->mField1D8 + arg0->mField1DC * arg0->mField1DC;
+            if (length > 1e-07f)
+            {
+                f32 scale = rsqrtf(1.0f, length);
+
+                arg0->mField1D4 *= scale;
+                arg0->mField1D8 *= scale;
+                arg0->mField1DC *= scale;
+            }
+        }
+        arg0->mField184 = arg0->mField1CC * arg0->mField1DC - arg0->mField1D0 * arg0->mField1D8;
+        arg0->mField188 = arg0->mField1D0 * arg0->mField1D4 - arg0->mField1C8 * arg0->mField1DC;
+        arg0->mField18C = arg0->mField1C8 * arg0->mField1D8 - arg0->mField1CC * arg0->mField1D4;
+        if (fabsf(arg0->mField184 * arg0->mField184 + arg0->mField188 * arg0->mField188 + arg0->mField18C * arg0->mField18C - 1.0f) > 0.1f)
+        {
+            {
+                f32 length = arg0->mField184 * arg0->mField184 + arg0->mField188 * arg0->mField188 + arg0->mField18C * arg0->mField18C;
+                if (length > 1e-07f)
+                {
+                    f32 scale = rsqrtf(1.0f, length);
+
+                    arg0->mField184 *= scale;
+                    arg0->mField188 *= scale;
+                    arg0->mField18C *= scale;
+                }
+            }
+            arg0->mField1D4 = arg0->mField188 * arg0->mField1D0 - arg0->mField18C * arg0->mField1CC;
+            arg0->mField1D8 = arg0->mField18C * arg0->mField1C8 - arg0->mField184 * arg0->mField1D0;
+            arg0->mField1DC = arg0->mField184 * arg0->mField1CC - arg0->mField188 * arg0->mField1C8;
+        }
     }
     return;
 }

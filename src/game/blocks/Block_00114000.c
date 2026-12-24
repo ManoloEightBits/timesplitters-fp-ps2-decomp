@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 #include "game/player.h"
 
 // Functions of 0x00114000..0x00117FFF whose class and translation unit are not known yet.
@@ -588,5 +589,74 @@ void func_00114398(UnkObj114398 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         arg0->mField04 = arg2;
         arg0->mField08 = flags;
         arg0->mField00 = arg1;
+    }
+}
+
+/* Synthesized from m2c (0x00117EA8) */
+typedef struct UnkObj117EA8
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj117EA8;
+typedef struct UnkObj117EA8_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj117EA8_arg1;
+typedef struct UnkObj117EA8_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj117EA8_arg2;
+typedef struct UnkObj117EA8_arg3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj117EA8_arg3;
+typedef struct UnkObj117EA8_arg4
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj117EA8_arg4;
+
+typedef struct UnkObj117EA8_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj117EA8_vec;
+
+void func_00117EA8(UnkObj117EA8 *arg0, UnkObj117EA8_arg1 *arg1, UnkObj117EA8_arg2 *arg2, UnkObj117EA8_arg3 *arg3, UnkObj117EA8_arg4 *arg4)
+{
+    UnkObj117EA8_vec vec0;
+    f32 temp_f0_2;
+    f32 temp_f0_3;
+    f32 temp_f2;
+    f32 temp_f5;
+    f32 temp_f6;
+    f32 temp_f7;
+
+    temp_f7 = arg3->mField00;
+    vec0.x = arg1->mField00 - arg2->mField00;
+    vec0.y = arg1->mField04 - arg2->mField04;
+    vec0.z = arg1->mField08 - arg2->mField08;
+    temp_f5 = (vec0.x * temp_f7) + (vec0.y * arg3->mField04) + (vec0.z * arg3->mField08);
+    temp_f6 = arg4->mField00;
+    temp_f0_2 = (vec0.x * temp_f6) + (vec0.y * arg4->mField04) + (vec0.z * arg4->mField08);
+    arg0->mField00 = (temp_f5 * temp_f7) + (temp_f0_2 * temp_f6);
+    arg0->mField04 = (temp_f5 * arg3->mField04) + (temp_f0_2 * arg4->mField04);
+    arg0->mField08 = (temp_f5 * arg3->mField08) + (temp_f0_2 * arg4->mField08);
+    temp_f2 = (arg0->mField00 * arg0->mField00) + (arg0->mField04 * arg0->mField04) + (arg0->mField08 * arg0->mField08);
+    if (1e-07f < temp_f2)
+    {
+        temp_f0_3 = rsqrtf(1.0f, temp_f2);
+        arg0->mField00 *= temp_f0_3;
+        arg0->mField04 *= temp_f0_3;
+        arg0->mField08 *= temp_f0_3;
     }
 }

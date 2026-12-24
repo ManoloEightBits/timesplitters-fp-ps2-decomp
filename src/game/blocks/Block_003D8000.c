@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 #include "game/player.h"
 
 // Functions of 0x003D8000..0x003DBFFF whose class and translation unit are not known yet.
@@ -540,4 +541,86 @@ void func_003DB9C8(void)
         }
         i++;
     } while (((Pad *)((UnkObj3DB9C8_data_0066B914 *)data_0066B914)->mField3C)[i].end != 0xC);
+}
+
+s32 func_00287DE0(void *, void *, void *, f32);
+
+/* Synthesized from m2c (0x003DA070) */
+typedef struct UnkObj3DA070
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0xC];
+    void *mField7C; /* 0x7C */
+} UnkObj3DA070;
+typedef struct UnkObj3DA070_temp_t1
+{
+    char pad00[0x30];
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+    f32 mField38; /* 0x38 */
+} UnkObj3DA070_temp_t1;
+typedef struct UnkObj3DA070_temp_t2
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+} UnkObj3DA070_temp_t2;
+typedef struct UnkObj3DA070_temp_t3
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj3DA070_temp_t3;
+typedef struct UnkObj3DA070_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj3DA070_sp0;
+
+s32 func_003DA070(UnkObj3DA070 *arg0)
+{
+    UnkObj3DA070_sp0 sp0;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f1_2;
+    f32 temp_f2_2;
+    f32 temp_f3;
+    f32 temp_f5;
+    f32 temp_f6;
+    f32 temp_f7;
+    s32 var_v0;
+    void *temp_t1;
+    void *temp_t2;
+    void *temp_t3;
+
+    temp_t1 = arg0->mField7C;
+    temp_f7 = arg0->mField64;
+    temp_f6 = arg0->mField68;
+    sp0.mField00 = ((UnkObj3DA070_temp_t1 *)temp_t1)->mField30 - temp_f7;
+    temp_f5 = arg0->mField6C;
+    temp_t2 = players->prop;
+    temp_t3 = temp_t2 + 0x64;
+    sp0.mField04 = ((UnkObj3DA070_temp_t1 *)temp_t1)->mField34 - temp_f6;
+    sp0.mField08 = ((UnkObj3DA070_temp_t1 *)temp_t1)->mField38 - temp_f5;
+    temp_f3 = (sp0.mField00 * sp0.mField00) + (sp0.mField04 * sp0.mField04) + (sp0.mField08 * sp0.mField08);
+    if (1e-07f < temp_f3)
+    {
+        temp_f0 = rsqrtf(1.0f, temp_f3);
+        sp0.mField00 *= temp_f0;
+        sp0.mField04 *= temp_f0;
+        sp0.mField08 *= temp_f0;
+    }
+    temp_f2_2 = temp_f7 - ((UnkObj3DA070_temp_t2 *)temp_t2)->mField64;
+    temp_f1_2 = temp_f6 - ((UnkObj3DA070_temp_t3 *)temp_t3)->mField04;
+    temp_f0_2 = temp_f5 - ((UnkObj3DA070_temp_t3 *)temp_t3)->mField08;
+    var_v0 = 0;
+    if (sqrtf((temp_f2_2 * temp_f2_2) + (temp_f1_2 * temp_f1_2) + (temp_f0_2 * temp_f0_2)) < 3.0f)
+    {
+        var_v0 = func_00287DE0(((u8 *)arg0) + 0x64, &sp0, temp_t3, 0.7f) != 0;
+    }
+    return var_v0;
 }
