@@ -10,6 +10,9 @@
   moves them, and the draft keeps the order it moved them to.
 - choices: `x == 0 ? a : b` as `x != 0 ? b : a`, and the reverse: it decides between `movz` and `movn`;
 - nulls: a parameter that receives 0 in every call as a pointer. The compiler sets the registers of the call in another order.
+- neighbours: a variable up to 0x400 bytes after another one as a field of it. Two fields of one structure share the
+  register of its address; the draft gives each address a variable of its own.
+- pointers_in: a field that a call receives as a pointer, not as an integer. The compiler may then load it before the others.
 
 A module of closest.py --climb. Reads no game data.
 """
@@ -128,6 +131,39 @@ def nulls(body, decls):
         for picked in ([zero] if zero else []) + ([[n] for n in zero] if len(zero) > 1 else []):
             new = [f'{m[1]}({", ".join("void *" if n in picked else kind for n, kind in enumerate(types))});']
             yield [*decls[:i], *new, *decls[i + 1:]]
+
+
+def neighbours(body, decls, reach=0x400):
+    """(body) forms with one variable read through the address of another one just before it."""
+    known = {int(m[2], 16): (m[1], m[3]) for d in decls
+             if (m := re.fullmatch(r'extern (\w+(?: \*+)?) ?data_([0-9A-F]{8})((?:\[\w*\])*);', d))}
+    fields = {}
+    for high, (kind, tail) in known.items():
+        name = f'data_{high:08X}'
+        if kind not in SIZES or tail or not re.search(rf'\b{name}\b', body):
+            continue
+        for low in sorted((a for a in known if 0 < high - a < reach), reverse=True)[:3]:
+            if not re.search(rf'\bdata_{low:08X}\b', body):
+                continue
+            fields.setdefault(low, []).append((name, f'(*({kind} *)((u8 *)&data_{low:08X} + 0x{high - low:X}))'))
+    for pairs in fields.values():
+        for name, field in pairs:
+            yield re.sub(rf'\b{name}\b', field, body)
+    for pairs in fields.values():
+        if len(pairs) > 1:
+            out = body
+            for name, field in pairs:
+                out = re.sub(rf'\b{name}\b', field, out)
+            yield out
+
+
+def pointers_in(body, most=60):
+    """Forms with one field given to a call read as a pointer."""
+    seen = set()
+    for m in re.finditer(r'(?<=[(,])( ?)((?:\w+|\(\(\w+ \*\) ?\w+\))->mField\w+)(?=[,)])', body):
+        if m[2] not in seen and len(seen) < most:
+            seen.add(m[2])
+            yield f'{body[:m.start()]}{m[1]}*(void **)&{m[2]}{body[m.end():]}'
 
 
 def forms(body):

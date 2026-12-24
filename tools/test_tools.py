@@ -1444,6 +1444,21 @@ class StepForms(unittest.TestCase):
         self.assertEqual(list(step_forms.sums('x = *(s32 *)((a * 4) + b);')), ['x = *(s32 *)(b + (a * 4));'])
         self.assertEqual(list(step_forms.sums('f(a + b, c); if (a + b < c) {}')), [])
 
+    def test_neighbours(self):
+        decls = ['extern s32 data_00001000;', 'extern s8 data_00001084;', 'extern s32 data_00009000;']
+        body = 'data_00001000 = data_00001084 + data_00009000;'
+        self.assertEqual(list(step_forms.neighbours(body, decls)),
+                         ['data_00001000 = (*(s8 *)((u8 *)&data_00001000 + 0x84)) + data_00009000;'])
+        decls.append('extern f32 data_00001010;')
+        *single, every = step_forms.neighbours('data_00001000 = data_00001084 + data_00001010;', decls)
+        self.assertEqual(len(single), 3)
+        self.assertEqual(every, 'data_00001000 = (*(s8 *)((u8 *)&data_00001000 + 0x84)) + (*(f32 *)((u8 *)&data_00001000 + 0x10));')
+
+    def test_a_field_that_is_a_pointer(self):
+        self.assertEqual(list(step_forms.pointers_in('f(a->mField04, ((T *)b)->mField08); f(a->mField04 + 1, c);')),
+                         ['f(*(void **)&a->mField04, ((T *)b)->mField08); f(a->mField04 + 1, c);',
+                          'f(a->mField04, *(void **)&((T *)b)->mField08); f(a->mField04 + 1, c);'])
+
     def test_stores_of_one_constant_change_places(self):
         out = list(step_forms.stores('    p->a = 0;\n    p->b = 1;\n    p->c = 0;'))
         self.assertEqual(out, ['    p->c = 0;\n    p->b = 1;\n    p->a = 0;'])

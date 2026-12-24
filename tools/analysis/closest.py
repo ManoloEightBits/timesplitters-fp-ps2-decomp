@@ -203,6 +203,9 @@ def climb_from(cand, body, end):
         forms.append((form, decls) for form in condition_forms.commas(body))
         forms.append((form, decls) for form in step_forms.forms(body))
         forms.append((body, declared) for declared in step_forms.nulls(body, decls))
+        forms.append((form, decls) for form in step_forms.neighbours(body, decls))
+        if best[0] < 6:
+            forms.append((form, decls) for form in step_forms.pointers_in(body))
         if best[0] < 9:
             forms.append(argument_forms.returned(body, decls, externs))
         if best[0] < 1:
@@ -224,7 +227,7 @@ def climb_from(cand, body, end):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--size', type=int, nargs=2, default=(250, 520), metavar=('MIN', 'MAX'))
-    ap.add_argument('--func', type=lambda x: int(x, 16), nargs='+', default=[], help='show these and rank nothing')
+    ap.add_argument('--func', type=lambda x: int(x, 16), nargs='+', default=[], help='show these and rank nothing; with --climb, only these')
     ap.add_argument('--skip', type=lambda x: int(x, 16), nargs='+', default=[], help='already looked at')
     ap.add_argument('--saved', type=int, metavar='WORDS', help='the best forms of draft_permute.py this close, not the drafts')
     ap.add_argument('--show', type=int, default=9)
@@ -235,7 +238,9 @@ def main():
     args = ap.parse_args()
     start()
     CANDS.extend(from_saved(args.saved) if args.saved else draft_lab.load(*((0, 100000) if args.func else args.size)))
-    if args.func:
+    if args.func and args.climb:
+        CANDS[:] = [cand for cand in CANDS if cand[0] in args.func]
+    elif args.func:
         for cand in CANDS:
             if cand[0] in args.func:
                 show(cand)

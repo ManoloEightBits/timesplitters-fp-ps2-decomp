@@ -3,10 +3,11 @@
 
   draft_edits.py read ADDRESS ...    the C of each draft without casts, braces and temporaries, its prototypes and what differs
   draft_edits.py try FILE.py         compare the edited forms; the ones that match go to FILE_ok.py, for `draft_lab.py try --apply`
+  draft_edits.py side FILE.py ADDRESS FORM START END    both sides of one form between two offsets (hex)
 
 FILE.py defines EDITS = {address: [form, ...]}; a form is a list of (what, text):
   ('BODY', text)   the text after the function's opening brace
-  ('DECL', text)   a prototype, in place of the draft's for the same function
+  ('DECL', text)   a prototype or an extern, in place of the draft's for the same name
   (old, new)       a replacement in the draft, signature included, for a function that returns something after all
 
 Compared with `draft_lab.py try`, the file only holds what changes: signature, types and prototypes come from the draft.
@@ -42,8 +43,8 @@ def edited(address, body, decls, form):
             start = body.index('{', body.index(f'func_{address:08X}('))
             body = f'{body[:start]}{{{text}'
         elif what == 'DECL':
-            name = re.search(r'\w+(?=\()', text)[0]
-            decls = [d for d in decls if not re.search(rf'\b{name}\(', d)] + [text]
+            name = re.search(r'\w+(?=[(;\[])', text)[0]
+            decls = [d for d in decls if not re.search(rf'\b{name}[(;\[]', d)] + [text]
         elif what not in body:
             raise SystemExit(f'{address:08X}: the draft does not have {what!r}')
         else:
@@ -60,10 +61,24 @@ def measure(job):
     return cand[0], number, count, words, body, decls, lines[:12]
 
 
+def side(path, address, number, start, end):
+    form = runpy.run_path(path)['EDITS'][address][number]
+    cand = next(c for c in draft_lab.load(0, 100000) if c[0] == address)
+    res = closest.distance(cand, *edited(address, cand[3], cand[4], form))[2]
+    if not res:
+        raise SystemExit('does not compile')
+    for k in range(start // 4, end // 4):
+        ours, theirs = (draft_lab.text_of(res[who][k]) if k < len(res[who]) else '' for who in ('ours', 'theirs'))
+        print(f'{4 * k:4X} {ours:38} | {theirs}')
+
+
 def main(argv):
-    if len(argv) < 2 or argv[0] not in ('read', 'try'):
+    if len(argv) < 2 or argv[0] not in ('read', 'try', 'side') or (argv[0] == 'side' and len(argv) != 6):
         raise SystemExit(__doc__)
     closest.start()
+    if argv[0] == 'side':
+        side(argv[1], int(argv[2], 16), int(argv[3]), int(argv[4], 16), int(argv[5], 16))
+        return
     wanted = {int(a, 16) for a in argv[1:]} if argv[0] == 'read' else runpy.run_path(argv[1])['EDITS']
     cands = {c[0]: c for c in draft_lab.load(0, 100000) if c[0] in wanted}
     for address in sorted(set(wanted) - set(cands)):
