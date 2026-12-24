@@ -118,13 +118,24 @@ def split_starts():
     return starts
 
 
+def closes_another_frame(words):
+    """True if the code does `daddu $sp, $fp, $zero` before it has opened a frame."""
+    for w in words:
+        if w == 0x03C0E82D:
+            return True
+        if (w >> 16) == 0x27BD and w & 0x8000:
+            return False
+    return False
+
+
 def parse_func_boundaries(code, known=()):
     """Sorted function starts in the code: the split's glabels, `known` addresses, `jal` targets and the code after
     each `jr $ra`, leaving out false splits where a forward branch (beql/bnel, an if-return) jumps over an early
     `jr $ra`. A function can also end in a branch back to its epilogue or in a tail call (`j`): the code after one
     is a start only if it opens a stack frame at an address multiple of 8, because the cases of a switch can follow
     such a branch too. A start that nothing calls or names is undone when a later branch goes back over it: it is the
-    rest of a function whose last cases come after its `jr $ra` (the split cuts those too)."""
+    rest of a function whose last cases come after its `jr $ra` (the split cuts those too). So is one that closes a stack
+    frame it did not open: a branch of the function before it ended in a tail call."""
     starts = set(split_starts() or ())
     sure = {a for a in known if code.piece(a)}  # named or called; the split's own labels are not enough
     known = sure | starts
@@ -178,7 +189,9 @@ def parse_func_boundaries(code, known=()):
     crossed = set()
     for target, pc in over:
         crossed.update(starts[bisect.bisect_right(starts, target):bisect.bisect_right(starts, pc)])
-    return [a for a in starts if a in sure or a not in crossed]
+    starts = [a for a in starts if a in sure or a not in crossed]
+    return [a for a, end in zip(starts, [*starts[1:], starts[-1] + 0x4000])
+            if a in sure or not closes_another_frame(code.words(a, min(end, code.piece(a)[1])))]
 
 
 def data_string(game, addr):

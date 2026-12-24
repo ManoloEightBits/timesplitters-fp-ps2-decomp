@@ -416,7 +416,11 @@ class TestFunctionEnds(unittest.TestCase):
 
             @staticmethod
             def piece(a):
-                return 0x100000 <= a < 0x100000 + len(data)
+                return Code.pieces[0] if 0x100000 <= a < 0x100000 + len(data) else None
+
+            @staticmethod
+            def words(start, end):
+                return words[(start - 0x100000) // 4:(end - 0x100000) // 4]
         with mock.patch.object(inspect_tu, 'split_starts', return_value=None):
             return inspect_tu.parse_func_boundaries(Code)
 
@@ -439,6 +443,11 @@ class TestFunctionEnds(unittest.TestCase):
 
     def test_cases_after_the_return_are_part_of_the_function(self):
         self.assertEqual(self.starts(self.CASES), [0x100000, 0x100028])
+
+    def test_the_rest_after_a_tail_call_is_part_of_the_function(self):
+        words = [self.FRAME, 0x24020001, 0x03C0E82D, 0x08050000, self.NOP, 0x24020002, 0x03C0E82D, self.JR, self.NOP, self.NOP]
+        self.assertTrue(inspect_tu.closes_another_frame(words[5:]))
+        self.assertFalse(inspect_tu.closes_another_frame(words))
 
     def test_code_after_the_return_that_is_called_is_a_function(self):
         self.assertIn(0x100018, self.starts(self.CASES[:-3] + [0x0C040006, 0, 0x03E00008, 0, 0]))

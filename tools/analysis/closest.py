@@ -18,6 +18,7 @@ match as the FORMS file of draft_lab.py try, which adds them to src/."""
 import argparse
 import collections
 import difflib
+import hashlib
 import itertools
 import json
 import multiprocessing
@@ -46,10 +47,32 @@ import verify
 
 CANDS = []  # inherited by the worker processes
 
+KEPT = tsfp_paths.WORK / 'closer'  # the closest form of each draft that --climb brought closer
+
 
 def start():
     verify.enter_sandbox()
     draft_lab.W.update(game=verify.GameImage(ssb.SLUS), addresses=ssb.load_addresses())
+
+
+def key_of(cand):
+    """What a kept form was made from: when the draft or its declarations change, the form is no longer used."""
+    return hashlib.sha1('\n'.join([cand[2], cand[3], *cand[4]]).encode()).hexdigest()
+
+
+def with_kept(cand):
+    """The draft, or the closest form an earlier search kept of it, and the score of that form."""
+    path = KEPT / f'{cand[0]:08X}.json'
+    kept = json.loads(path.read_text()) if path.exists() else {}
+    if kept.get('from') != key_of(cand):
+        return cand
+    body = kept['body'].replace(copy_forms.TYPE.format(cand[0]), '').lstrip('\n')
+    return (*cand[:3], body, kept['decls'], *cand[5:])
+
+
+def keep(cand, best, body, decls):
+    KEPT.mkdir(parents=True, exist_ok=True)
+    (KEPT / f'{cand[0]:08X}.json').write_text(json.dumps({'from': key_of(cand), 'best': best, 'body': body, 'decls': decls}, indent=1))
 
 
 def from_saved(words):
@@ -237,6 +260,7 @@ def main():
     ap.add_argument('--opcodes', type=int, metavar='N', help='the N most frequent pairs of instructions')
     ap.add_argument('--climb', type=int, metavar='SECONDS', help='try the forms of reread_forms.py for this long')
     ap.add_argument('--save', metavar='FILE.py', help='with --climb: write the ones that match for draft_lab.py try')
+    ap.add_argument('--fresh', action='store_true', help='with --climb: start from the drafts, not from the forms earlier searches kept')
     ap.add_argument('-w', '--workers', type=int, default=8)
     args = ap.parse_args()
     start()
@@ -252,9 +276,15 @@ def main():
         opcodes(args.opcodes, args.workers)
         return
     if args.climb:
+        originals = list(CANDS)
+        if not args.fresh:
+            CANDS[:] = [with_kept(cand) for cand in CANDS]
         end = time.time() + args.climb
         with ProcessPoolExecutor(args.workers, multiprocessing.get_context('fork')) as pool:
             done = list(pool.map(climb_or_say, [(k, end) for k in range(len(CANDS))], chunksize=6))
+        for k, first, best, body, decls, _ in done:
+            if 0 < best[0] < 9999 and best < first:
+                keep(originals[k], best, body, decls)
         near = sorted((best, f'{CANDS[k][0]:08X}') for k, first, best, *_ in done if 0 < best[0] < 3 and best < first)
         solved = [(CANDS[k], body, decls) for k, _, best, body, decls, _ in done if not best[0]]
         print(f'{sum(best < first for _, first, best, *_ in done)} closer, {sum(late for *_, late in done)} out of time, '

@@ -63,7 +63,7 @@ def measure(job):
 
 def side(path, address, number, start, end):
     form = runpy.run_path(path)['EDITS'][address][number]
-    cand = next(c for c in draft_lab.load(0, 100000) if c[0] == address)
+    cand = next(c for c in map(closest.with_kept, draft_lab.load(0, 100000)) if c[0] == address)
     res = closest.distance(cand, *edited(address, cand[3], cand[4], form))[2]
     if not res:
         raise SystemExit('does not compile')
@@ -80,7 +80,7 @@ def main(argv):
         side(argv[1], int(argv[2], 16), int(argv[3]), int(argv[4], 16), int(argv[5], 16))
         return
     wanted = {int(a, 16) for a in argv[1:]} if argv[0] == 'read' else runpy.run_path(argv[1])['EDITS']
-    cands = {c[0]: c for c in draft_lab.load(0, 100000) if c[0] in wanted}
+    cands = {c[0]: c for c in map(closest.with_kept, draft_lab.load(0, 100000)) if c[0] in wanted}
     for address in sorted(set(wanted) - set(cands)):
         print(f'{address:08X}: no open draft')
     if argv[0] == 'read':
