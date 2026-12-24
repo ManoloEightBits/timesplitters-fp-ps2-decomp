@@ -542,7 +542,7 @@ def _header_types():
 CONVERT = []  # the draft_to_c.Converter the worker processes inherit
 
 
-def _convert(addr, sz, conv=None):
+def _converted(addr, sz, conv=None):
     """One candidate: (address, size, struct definitions, body, declarations, symbols of the data it uses)."""
     conv = conv or (CONVERT[0] if CONVERT else None)
     dp = DRAFTS / f'{addr:08X}.c'
@@ -569,6 +569,43 @@ def _convert(addr, sz, conv=None):
         body, decls = float_params.float_zeros(added_bits(shifted_tables(body, decls)), decls, ctx)
         body, decls = reread_forms.constants(body, decls, float_at)  # once the globals have their types
     return addr, sz, sdef, body, decls, datasyms
+
+
+def _convert(addr, sz, conv=None):
+    out = _converted(addr, sz, conv)
+    return out if out[2] is None else (*out[:3], *reciprocal_roots(addr, sz, out[3], out[4]), *out[5:])
+
+
+ROOT_HEADER = '#include "game/rsqrt.h"'
+_OPERAND = r'(?<![\w.>)\]])((?:\w+(?:\.\w+)?(?:->\w+)*))'
+
+
+def reciprocal_roots(addr, sz, body, decls):
+    """m2c writes the game's `rsqrt.s` as `a / sqrtf(b)`, which compiles to `sqrt.s` and `div.s`: write it as the inline of
+    include/game/rsqrt.h. A function with both instructions takes them in order, when there are as many as in the draft."""
+    sites = list(re.finditer(r'\bsqrtf\(', body))
+    if not sites:
+        return body, decls
+    words = [game_image().word(addr + at) or 0 for at in range(0, sz, 4)]
+    kinds = ['rsqrt' if w & 0xFFE0003F == 0x46000016 else 'sqrt' for w in words
+             if w & 0xFFE0003F == 0x46000016 or w & 0xFFE0F83F == 0x46000004]
+    if 'rsqrt' not in kinds or ('sqrt' in kinds and len(kinds) != len(sites)):
+        return body, decls
+    done = body
+    for n in reversed(range(len(sites))):
+        if 'sqrt' in kinds and kinds[n] == 'sqrt':
+            continue
+        head = re.search(_OPERAND + r' / $', body[:sites[n].start()])
+        if head:
+            done = f'{done[:head.start()]}rsqrtf({head[1]}, {done[sites[n].end():]}'
+    if done == body:
+        return body, decls
+    return done, decls if ROOT_HEADER in decls else [ROOT_HEADER, *decls]
+
+
+def plain_roots(body, decls):
+    """The draft as it was before reciprocal_roots()."""
+    return re.sub(r'\brsqrtf\(' + _OPERAND + ', ', r'\1 / sqrtf(', body), [d for d in decls if d != ROOT_HEADER]
 
 
 def whole_steps(body):

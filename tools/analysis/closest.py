@@ -12,7 +12,7 @@ measures any body: it tells whether a rule brings a sample of drafts closer or f
 --opcodes counts, over all the drafts, which instruction ours has in the place of another of the game: a frequent pair is one
 mistake of the converter repeated (`daddu` for `mtc1`: a float passed as an integer).
 --climb applies the forms of loop_forms.py, exit_forms.py, reread_forms.py, copy_forms.py, type_forms.py, condition_forms.py, return_forms.py, frame_forms.py, argument_forms.py,
-vector_forms.py and step_forms.py one at a time to the drafts within 40 instructions and keeps what comes closer. --saved
+vector_forms.py, normalize_forms.py and step_forms.py one at a time to the drafts within 40 instructions and keeps what comes closer. --saved
 WORDS starts from the best forms of draft_permute.py this close instead of from the drafts. --save writes those that
 match as the FORMS file of draft_lab.py try, which adds them to src/."""
 import argparse
@@ -37,6 +37,7 @@ import draft_lab
 import exit_forms
 import frame_forms
 import loop_forms
+import normalize_forms
 import reread_forms
 import return_forms
 import step_forms
@@ -58,7 +59,8 @@ def start():
 
 def key_of(cand):
     """What a kept form was made from: when the draft or its declarations change, the form is no longer used."""
-    return hashlib.sha1('\n'.join([cand[2], cand[3], *cand[4]]).encode()).hexdigest()
+    body, decls = ssb.plain_roots(cand[3], cand[4])  # the forms kept before that rule stay good
+    return hashlib.sha1('\n'.join([cand[2], body, *decls]).encode()).hexdigest()
 
 
 def with_kept(cand):
@@ -68,7 +70,7 @@ def with_kept(cand):
     if kept.get('from') != key_of(cand):
         return cand
     body = kept['body'].replace(copy_forms.TYPE.format(cand[0]), '').lstrip('\n')
-    return (*cand[:3], body, kept['decls'], *cand[5:])
+    return (*cand[:3], *ssb.reciprocal_roots(cand[0], cand[1], body, kept['decls']), *cand[5:])
 
 
 def types_apart(cand):
@@ -235,6 +237,8 @@ def climb_from(cand, body, end):
                                                                reread_forms.forms(body), reread_forms.integer_sums(body))),
                  argument_forms.missing(body, decls), argument_forms.forwarded(body, decls), argument_forms.fewer(body, decls),
                  argument_forms.handed_on(body, decls)]
+        if 'rsqrtf(' in body:
+            forms.insert(0, [(form, decls) for form in normalize_forms.forms(body)])
         if body in results:
             forms.insert(0, [(ssb.buffer_size(body, results[body]), decls)])
         if best[0] < 4:

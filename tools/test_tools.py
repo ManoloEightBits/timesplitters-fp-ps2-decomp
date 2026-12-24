@@ -41,6 +41,7 @@ import branch_forms  # noqa: E402
 import extra_arguments  # noqa: E402
 import float_params  # noqa: E402
 import game_idioms  # noqa: E402
+import normalize_forms  # noqa: E402
 import loop_forms  # noqa: E402
 import one_prototype  # noqa: E402
 import synth_struct_batch  # noqa: E402
@@ -1561,6 +1562,42 @@ class KeptStart(unittest.TestCase):
     def test_a_function_alone_stays(self):
         cand = (0x100000, 8, '', 's32 f(void)\n{\n    return 1;\n}', [], {})
         self.assertIs(closest.types_apart(cand), cand)
+
+
+class Normalizations(unittest.TestCase):
+    BODY = """void f(V *arg0)
+{
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f2;
+
+    temp_f1 = arg0->mField10 - 1.0f;
+    arg0->mField00 = temp_f1;
+    temp_f2 = (temp_f1 * temp_f1) + (arg0->mField04 * arg0->mField04) + (arg0->mField08 * arg0->mField08);
+    if (1e-07f < temp_f2)
+    {
+        temp_f0 = rsqrtf(1.0f, temp_f2);
+        arg0->mField08 = arg0->mField08 * temp_f0;
+        arg0->mField00 = temp_f1 * temp_f0;
+        arg0->mField04 = arg0->mField04 * temp_f0;
+    }
+}
+"""
+
+    def test_the_temporary_gives_way_to_the_field(self):
+        out = next(iter(normalize_forms.forms(self.BODY)))
+        self.assertIn('    arg0->mField00 = arg0->mField10 - 1.0f;', out)
+        self.assertIn('temp_f2 = (arg0->mField00 * arg0->mField00)', out)
+        self.assertIn('arg0->mField00 *= temp_f0;\n        arg0->mField04 *= temp_f0;\n        arg0->mField08 *= temp_f0;', out)
+        self.assertNotIn('temp_f1', out)
+
+    def test_a_temporary_used_afterwards_stays(self):
+        body = self.BODY.replace('    }\n}\n', '    }\n    g(temp_f1);\n}\n')
+        self.assertEqual(list(normalize_forms.forms(body)), [])
+
+    def test_the_draft_comes_back(self):
+        self.assertEqual(synth_struct_batch.plain_roots('x = rsqrtf(1.0f, y);', [synth_struct_batch.ROOT_HEADER, 's32 g(s32);']),
+                         ('x = 1.0f / sqrtf(y);', ['s32 g(s32);']))
 
 
 class ChoicesAndNulls(unittest.TestCase):
