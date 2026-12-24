@@ -152,6 +152,8 @@ def handed_on(body, decls, known=None):
     ints = [p for p in own if not is_float(p)]
     if any(not re.search(r'\barg\d$', p) for p in ints):
         return
+    if not head:
+        return
     for name in [*callees(body), *dict.fromkeys(re.findall(r'(?m)^ +(?:\w+ = )?(temp_\w+)\(', body[head.end():]))]:
         spans, types = list(calls(body, name)), types_of(decls, name)
         if name in known or not spans:

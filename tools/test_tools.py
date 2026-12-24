@@ -53,6 +53,7 @@ import type_forms  # noqa: E402
 import reread_forms  # noqa: E402
 import return_forms  # noqa: E402
 import table_forms  # noqa: E402
+import step_forms  # noqa: E402
 import vector_forms  # noqa: E402
 import ts2_calls  # noqa: E402
 import ts2_match  # noqa: E402
@@ -1426,6 +1427,31 @@ class ConditionForms(unittest.TestCase):
         self.assertEqual(out, '    f32 v;\n    v = 70.0f;\n    f(v);\n    *(f32 *)&p->a = 0.5f;\n')
         self.assertEqual(left, decls[2:])
         self.assertEqual(list(condition_forms.literals('x', decls[2:], read)), [])
+
+
+class StepForms(unittest.TestCase):
+    def test_steps_in_elements(self):
+        text = 's32 *p;\ns16 *q;\nvoid *r;\nvoid **t;\n    p += 0x38;\n    q = (s16 *)((u8 *)q + 14);\n    r += 8;\n    t += 4;'
+        every, *single = step_forms.steps(text)
+        self.assertEqual(every.split('\n')[4:], ['    p += 14;', '    q += 14;', '    r += 8;', '    t += 1;'])
+        self.assertEqual(len(single), 3)
+
+    def test_a_step_that_is_no_whole_element_stays(self):
+        self.assertEqual(list(step_forms.steps('s32 *p;\n    p += 3;')), [])
+
+    def test_sums_the_other_way_round(self):
+        self.assertEqual(list(step_forms.sums('x = *(s32 *)((a * 4) + b);')), ['x = *(s32 *)(b + (a * 4));'])
+        self.assertEqual(list(step_forms.sums('f(a + b, c); if (a + b < c) {}')), [])
+
+    def test_stores_of_one_constant_change_places(self):
+        out = list(step_forms.stores('    p->a = 0;\n    p->b = 1;\n    p->c = 0;'))
+        self.assertEqual(out, ['    p->c = 0;\n    p->b = 1;\n    p->a = 0;'])
+
+
+class VectorScopes(unittest.TestCase):
+    def test_a_brace_after_do_opens_a_block(self):
+        text = '{\n    f32 a;\n    do {\n        f(a);\n    } while (0);\n}\n'
+        self.assertEqual(vector_forms.triples(text), [])
 
 
 if __name__ == '__main__':

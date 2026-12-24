@@ -65,7 +65,7 @@ def triples(body):
         if line.strip().startswith('}'):
             scope.pop()
         scopes.append(scope[-1] if scope else -1)
-        if line.strip() == '{':
+        if line.strip().endswith('{'):
             scope.append(i)
     found = [(i, m[1], m[2]) for i, m in ((i, ASSIGN.match(l)) for i, l in enumerate(lines))
              if m and m[1] in known and PART.search(m[2]) and once(body, m[1])]

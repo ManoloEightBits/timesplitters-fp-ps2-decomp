@@ -11,17 +11,21 @@ Prints a summary, then the C of the first N functions with the instructions one 
 measures any body: it tells whether a rule brings a sample of drafts closer or farther before it is applied to all.
 --opcodes counts, over all the drafts, which instruction ours has in the place of another of the game: a frequent pair is one
 mistake of the converter repeated (`daddu` for `mtc1`: a float passed as an integer).
---climb applies the forms of loop_forms.py, exit_forms.py, reread_forms.py, copy_forms.py, type_forms.py, condition_forms.py, return_forms.py, frame_forms.py, argument_forms.py
-and vector_forms.py one at a time to the drafts within 40 instructions and keeps what comes closer. --save writes those that
+--climb applies the forms of loop_forms.py, exit_forms.py, reread_forms.py, copy_forms.py, type_forms.py, condition_forms.py, return_forms.py, frame_forms.py, argument_forms.py,
+vector_forms.py and step_forms.py one at a time to the drafts within 40 instructions and keeps what comes closer. --saved
+WORDS starts from the best forms of draft_permute.py this close instead of from the drafts. --save writes those that
 match as the FORMS file of draft_lab.py try, which adds them to src/."""
 import argparse
 import collections
 import difflib
 import itertools
+import json
 import multiprocessing
 import struct
 import time
+import traceback
 from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
 
 import argument_forms
 import condition_forms  # noqa: E402
@@ -33,8 +37,10 @@ import frame_forms
 import loop_forms
 import reread_forms
 import return_forms
+import step_forms
 import synth_struct_batch as ssb
 import vector_forms
+import tsfp_paths  # noqa: E402
 import verify
 
 CANDS = []  # inherited by the worker processes
@@ -43,6 +49,17 @@ CANDS = []  # inherited by the worker processes
 def start():
     verify.enter_sandbox()
     draft_lab.W.update(game=verify.GameImage(ssb.SLUS), addresses=ssb.load_addresses())
+
+
+def from_saved(words):
+    """The drafts that draft_permute.py left within so many words, with the best form it saved in place of the converted one."""
+    out = []
+    for cand in draft_lab.load(0, 100000):
+        path = tsfp_paths.WORK / 'draft_permute' / f'{cand[0]:08X}.json'
+        saved = json.loads(path.read_text()) if path.exists() else {}
+        if 0 < saved.get('best', [0, 0])[1] <= words:
+            out.append((*cand[:3], f"{cand[3].split('{', 1)[0].rstrip()}\n{{\n{saved['body']}\n}}", *cand[4:]))
+    return out
 
 
 def shape(word):
@@ -146,6 +163,16 @@ def climb(job):
     return k, *out[:2], own + copy_forms.typed(out[2], cand[0]), *out[3:]
 
 
+def climb_or_say(job):
+    """climb(), but a rule that fails on one function says so and does not stop the others."""
+    try:
+        return climb(job)
+    except Exception as error:  # noqa: BLE001
+        where = traceback.extract_tb(error.__traceback__)[-1]
+        print(f'{CANDS[job[0]][0]:08X} {type(error).__name__} in {Path(where.filename).name}:{where.lineno}', flush=True)
+        return job[0], (9999, 0), (9999, 0), '', [], False
+
+
 def climb_from(cand, body, end):
     """Keeps each form that comes closer. A score is (instructions that differ, words that differ): forms that only change
     registers count too."""
@@ -174,10 +201,11 @@ def climb_from(cand, body, end):
             forms.append(argument_forms.mixed(body, decls, externs))
         forms.append(condition_forms.literals(body, decls, draft_lab.W['game'].read))
         forms.append((form, decls) for form in condition_forms.commas(body))
+        forms.append((form, decls) for form in step_forms.forms(body))
         if best[0] < 9:
             forms.append(argument_forms.returned(body, decls, externs))
         if best[0] < 1:
-            forms.append((form, decls) for form in itertools.chain(reread_forms.moved(body), reread_forms.reordered(body)))
+            forms.append((form, decls) for form in itertools.chain(step_forms.stores(body), reread_forms.moved(body), reread_forms.reordered(body)))
         for form, declared in itertools.chain(*forms):
             if time.time() > end:
                 return first, best, body, decls, True
@@ -197,6 +225,7 @@ def main():
     ap.add_argument('--size', type=int, nargs=2, default=(250, 520), metavar=('MIN', 'MAX'))
     ap.add_argument('--func', type=lambda x: int(x, 16), nargs='+', default=[], help='show these and rank nothing')
     ap.add_argument('--skip', type=lambda x: int(x, 16), nargs='+', default=[], help='already looked at')
+    ap.add_argument('--saved', type=int, metavar='WORDS', help='the best forms of draft_permute.py this close, not the drafts')
     ap.add_argument('--show', type=int, default=9)
     ap.add_argument('--opcodes', type=int, metavar='N', help='the N most frequent pairs of instructions')
     ap.add_argument('--climb', type=int, metavar='SECONDS', help='try the forms of reread_forms.py for this long')
@@ -204,7 +233,7 @@ def main():
     ap.add_argument('-w', '--workers', type=int, default=8)
     args = ap.parse_args()
     start()
-    CANDS.extend(draft_lab.load(*((0, 100000) if args.func else args.size)))
+    CANDS.extend(from_saved(args.saved) if args.saved else draft_lab.load(*((0, 100000) if args.func else args.size)))
     if args.func:
         for cand in CANDS:
             if cand[0] in args.func:
@@ -216,7 +245,7 @@ def main():
     if args.climb:
         end = time.time() + args.climb
         with ProcessPoolExecutor(args.workers, multiprocessing.get_context('fork')) as pool:
-            done = list(pool.map(climb, [(k, end) for k in range(len(CANDS))], chunksize=6))
+            done = list(pool.map(climb_or_say, [(k, end) for k in range(len(CANDS))], chunksize=6))
         near = sorted((best, f'{CANDS[k][0]:08X}') for k, first, best, *_ in done if 0 < best[0] < 3 and best < first)
         solved = [(CANDS[k], body, decls) for k, first, best, body, decls, _ in done if first[0] and not best[0]]
         print(f'{sum(best < first for _, first, best, *_ in done)} closer, {sum(late for *_, late in done)} out of time, '
