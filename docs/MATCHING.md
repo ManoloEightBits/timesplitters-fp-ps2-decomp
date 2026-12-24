@@ -106,6 +106,17 @@ Consequences for the source:
   `((s32 (*)(s32))func_X)(1);`. The code is the same but for the order of the arguments (`func_0054A8D0`, `func_00447EF8`).
 - **Declare the array a function walks as an array of structs**, and drop m2c's pointers into it: `menu->items[i].field` in every
   use, even repeated, gave `func_005163D8` (768 bytes) at once, where locals for the sums (`x`, `y`) did not.
+- **A whole module at once**: the functions of 0x00510000..0x00517FFF share two structs (the menu and its 0x4C-byte items). With
+  those declared, 16 functions matched in a few rounds, up to 1,112 bytes. m2c's `(i * 0x4C) + base` is `&menu->items[i]`; where
+  the operands of the `addu` come out swapped, write `(item *)(i * 0x4C + (s32)menu->items)`.
+- **A clamp** that gives `slti; movn; xori $t, $t, 0; movn` is `if (x < lo) x = lo; else if (x > hi) x = hi;`. With the tests
+  apart, or as an expression, the code is another (`func_00517AC0`).
+- **`1` loaded twice**, once for the result and once for a comparison, means the two are of different size: `func_005145D0` returns
+  `s64`. Callers that take `s32` cast the call.
+- **`a < b` loads `a` first**: when only the order of two loads differs, write `b > a` (`func_00514A40`).
+- **Loops that stop on a flag**: `for (...; !done && j >= 0; j--)` outside and `if (done) return;` at the end of the inner one.
+- **A division that chooses its operand** (`x = a ? 1 / f : 1 / g`) is an `if`/`else if` with the division in each arm
+  (`func_00511DE0`).
 - **For the large ones, write the function again** as plain C from the draft: `for` loops with an index, one early `return`
   per condition, a `switch`, no `goto` and no temporaries (`func_001B83D8`, 792 bytes, at the first try). The best to start
   with are those where the smallest share of instructions differs, not the smallest number.

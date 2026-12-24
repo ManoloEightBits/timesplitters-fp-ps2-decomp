@@ -98,7 +98,13 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      cause makes another one worth its 20 minutes.
      2026-12-23: the new cause was the **type of a load** (`type_forms.py`), with `movz`/`movn` and results nobody takes; a cast on
      the call (`argument_forms.returned`) placed the functions that clashed with their block for that. Large ones match when written
-     again with the structs they walk (`func_005163D8`, 768 bytes, at once). Close: `func_00516848` (624 bytes, the order of two
+     again with the structs they walk (`func_005163D8`, 768 bytes, at once). 2026-12-24: 16 functions of the menu
+     (0x00510000..0x00517FFF) written again with its structs. Open there, in this order: `func_00513B10` (1,024 bytes: only the
+     prologue, two constants and the order of the `data_00836E7x` stores are left), `func_005174F0` (which variables hold the
+     sizes), `func_00517900` (an `addu` and two loads), `func_00512160` (the place of `mField1C`), `func_00512640`, `func_00512540`
+     and `func_00517FD8` (order), `func_00516AB8` (two stores), `func_00515528` (four counters for one array), `func_00511908`,
+     `func_00512790` (m2c drops the sine), `func_00515760`, `func_005172A8`. Read but not written: `func_00516F20`. Not looked at: `func_00510630`, `func_00510C00`,
+     `func_00512CF0`. Close elsewhere: `func_00516848` (624 bytes, the order of two
      loads), `func_0026D830` (944 bytes, 4.5), `func_00142930` (2.5), `func_002047C8` (two registers swapped), `func_0029A930` (the
      order of two stores), `func_00306518`, `func_0032E360`, `func_004B1F90`, `func_0015BC68`, `inventoryFreeItem`, `func_003D69A8`,
      `func_0049FF68`, `func_001B8C48`, `func_002BE650`, `func_001805D8`, `func_00397270`, `func_003461A0`, `func_002E87A0`,
