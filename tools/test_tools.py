@@ -45,6 +45,7 @@ import synth_struct_batch  # noqa: E402
 import argument_forms  # noqa: E402
 import exit_forms  # noqa: E402
 import frame_forms  # noqa: E402
+import hand_forms  # noqa: E402
 import apply_names  # noqa: E402
 import copy_forms  # noqa: E402
 import type_forms  # noqa: E402
@@ -1086,6 +1087,12 @@ class TestFlipped(unittest.TestCase):
                          [['s32 func_00100000(s32);', decls[1]], [*decls, 'void func_00100010();'], [*decls, 's32 func_00100010();']])
         block = 'void func_00100000(s32);\nf32 func_00100010();\n'
         self.assertEqual([b.split('\n')[1] for b, _ in argument_forms.returned(body, decls, block)][0], '    ((s32 (*)(s32))func_00100000)(1);')
+
+
+class TestHandForms(unittest.TestCase):
+    def test_neighbours(self):
+        out = [''.join(form) for form in hand_forms.neighbours(list('abc'))]
+        self.assertEqual(sorted(out), ['acb', 'bac', 'bca', 'cab', 'cba'])
 
 
 class TestTypeForms(unittest.TestCase):
