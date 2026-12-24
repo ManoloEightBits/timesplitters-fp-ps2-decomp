@@ -22,6 +22,7 @@ import hashlib
 import itertools
 import json
 import multiprocessing
+import re
 import struct
 import time
 import traceback
@@ -70,6 +71,20 @@ def with_kept(cand):
     return (*cand[:3], body, kept['decls'], *cand[5:])
 
 
+def types_apart(cand):
+    """The same candidate with the types a kept form has in front of its function moved to the struct definitions,
+    for the tools that expect the text to start with the signature."""
+    head, brace, rest = cand[3].partition('\n{')
+    while not brace or re.search(r'^(?:typedef|struct|\})|;', head.strip().split('\n')[-1]):
+        more, brace, rest = rest.partition('\n{')
+        if not brace:
+            return cand
+        head += '\n{' + more
+    lines = head.rstrip().split('\n')
+    types = '\n'.join(lines[:-1]).strip('\n')
+    return (*cand[:2], '\n'.join(x for x in (cand[2], types) if x), f'{lines[-1]}\n{{{rest}', *cand[4:]) if types else cand
+
+
 def keep(cand, best, body, decls):
     KEPT.mkdir(parents=True, exist_ok=True)
     (KEPT / f'{cand[0]:08X}.json').write_text(json.dumps({'from': key_of(cand), 'best': best, 'body': body, 'decls': decls}, indent=1))
@@ -82,6 +97,7 @@ def from_saved(words):
         path = tsfp_paths.WORK / 'draft_permute' / f'{cand[0]:08X}.json'
         saved = json.loads(path.read_text()) if path.exists() else {}
         if 0 < saved.get('best', [0, 0])[1] <= words:
+            cand = types_apart(with_kept(cand))
             out.append((*cand[:3], f"{cand[3].split('{', 1)[0].rstrip()}\n{{\n{saved['body']}\n}}", *cand[4:]))
     return out
 

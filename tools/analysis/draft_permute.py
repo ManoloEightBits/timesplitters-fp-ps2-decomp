@@ -7,8 +7,8 @@
   draft_permute.py order [--near 6] [--per-func S] [ADDR ...]   every change of order from the best forms, step by step
   draft_permute.py polish [--near 8] [--apply] [ADDR ...]   the converter's rules from the best forms found (seconds, not minutes)
 
-`run` takes the drafts that synth_struct_batch.py converts (with the score of the sweep), starts from the forms of its loops,
-jumps and returns, and rewrites them at random (mutations.py), keeping what comes closer to the game. About 40 candidates
+`run` takes the drafts that synth_struct_batch.py converts (with the score of the sweep), takes the closest form that closest.py
+kept of each one (unless --fresh), starts from the forms of its loops, jumps and returns, and rewrites them at random (mutations.py), keeping what comes closer to the game. About 40 candidates
 go in one compilation. --sample takes N of them at random, to know what a longer run would give. Nothing in src/ changes: the
 best body of each function goes to <work>/draft_permute/<ADDR>.json. `apply` undoes every change that a match does not need,
 and adds the function only if its whole block still matches. **Read each function it adds**: name the `tmpN` left.
@@ -30,6 +30,8 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
 import branch_forms  # noqa: E402
+import closest  # noqa: E402
+import copy_forms  # noqa: E402
 import draft_lab  # noqa: E402
 import index_loops  # noqa: E402
 import loop_forms  # noqa: E402
@@ -44,6 +46,15 @@ import verify  # noqa: E402
 
 OUT = tsfp_paths.WORK / 'draft_permute'
 W = draft_lab.W
+
+
+def kept_start(cand):
+    """The closest form closest.py kept of a draft, ready for Bench: only the function in its text."""
+    cand = closest.types_apart(closest.with_kept(cand))
+    copy = copy_forms.TYPE.format(cand[0]).rstrip()
+    if f'UnkObj{cand[0]:X}_copy' in cand[3] and copy not in cand[2]:
+        cand = (*cand[:2], f'{cand[2]}\n{copy}', *cand[3:])
+    return cand
 
 
 def opcode(w):
@@ -430,10 +441,14 @@ def main():
     s.add_argument('--near', type=int, default=6, metavar='WORDS')
     s.add_argument('--per-func', type=float, default=15)
     for x in (p, q, a, o, s):
+        x.add_argument('--fresh', action='store_true', help='from the converted drafts, not from the forms closest.py kept')
         x.add_argument('-w', '--workers', type=int, default=max(1, min(12, (os.cpu_count() or 4) - 4)))
     args = ap.parse_args()
     verify.enter_sandbox()
-    W.update(game=verify.GameImage(ssb.SLUS), addresses=ssb.load_addresses(), cands=draft_lab.load(0, getattr(args, 'max_size', 1 << 20)))
+    cands = draft_lab.load(0, getattr(args, 'max_size', 1 << 20))
+    if not args.fresh:
+        cands = [kept_start(c) for c in cands]
+    W.update(game=verify.GameImage(ssb.SLUS), addresses=ssb.load_addresses(), cands=cands)
     {'run': cmd_run, 'report': cmd_report, 'apply': cmd_apply, 'polish': cmd_polish, 'order': cmd_order}[args.cmd](args)
 
 

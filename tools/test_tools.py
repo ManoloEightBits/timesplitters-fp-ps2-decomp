@@ -34,6 +34,7 @@ import draft_to_c  # noqa: E402
 import lang_diff  # noqa: E402
 import pnach  # noqa: E402
 import struct_fields  # noqa: E402
+import closest  # noqa: E402
 import draft_edits  # noqa: E402
 import draft_lab  # noqa: E402
 import branch_forms  # noqa: E402
@@ -1548,6 +1549,18 @@ class DraftEdits(unittest.TestCase):
                                          [('void func_', 's32 func_'), ('BODY', ' return h(); }'), ('DECL', 's32 g(void *);')])
         self.assertEqual(body, 's32 func_00100000(s32 a)\n{ return h(); }')
         self.assertEqual(decls, ['s32 h();', 's32 g(void *);'])
+
+
+class KeptStart(unittest.TestCase):
+    def test_types_go_before_the_function(self):
+        cand = (0x100000, 8, 'struct A;', 'typedef struct B\n{\n    s32 x;\n} B;\n\nvoid f(B *b)\n{\n    b->x = 1;\n}', [], {})
+        out = closest.types_apart(cand)
+        self.assertEqual(out[2], 'struct A;\ntypedef struct B\n{\n    s32 x;\n} B;')
+        self.assertEqual(out[3], 'void f(B *b)\n{\n    b->x = 1;\n}')
+
+    def test_a_function_alone_stays(self):
+        cand = (0x100000, 8, '', 's32 f(void)\n{\n    return 1;\n}', [], {})
+        self.assertIs(closest.types_apart(cand), cand)
 
 
 class ChoicesAndNulls(unittest.TestCase):
