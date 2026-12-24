@@ -11,7 +11,7 @@ Prints a summary, then the C of the first N functions with the instructions one 
 measures any body: it tells whether a rule brings a sample of drafts closer or farther before it is applied to all.
 --opcodes counts, over all the drafts, which instruction ours has in the place of another of the game: a frequent pair is one
 mistake of the converter repeated (`daddu` for `mtc1`: a float passed as an integer).
---climb applies the forms of loop_forms.py, exit_forms.py, reread_forms.py, return_forms.py, frame_forms.py, argument_forms.py
+--climb applies the forms of loop_forms.py, exit_forms.py, reread_forms.py, copy_forms.py, return_forms.py, frame_forms.py, argument_forms.py
 and vector_forms.py one at a time to the drafts within 40 instructions and keeps what comes closer. --save writes those that
 match as the FORMS file of draft_lab.py try, which adds them to src/."""
 import argparse
@@ -24,6 +24,7 @@ import time
 from concurrent.futures import ProcessPoolExecutor
 
 import argument_forms
+import copy_forms  # noqa: E402
 import draft_lab
 import exit_forms
 import frame_forms
@@ -111,11 +112,18 @@ def opcodes(most, workers):
         print(f'{len(found):5} {ours} where the game has {game}: ' + ' '.join(f'{a:08X}/{n}' for n, a in sorted(found)[:5]))
 
 
+def vectors_of(cand):
+    """The constant vectors a function loads, for copy_forms.py."""
+    read = draft_lab.W['game'].read
+    return copy_forms.constants_of(struct.unpack(f'<{cand[1] // 4}I', read(cand[0], cand[1])), read)
+
+
 def climb(job):
     """(index, first score, last score, body, declarations, out of time) for a draft, starting from it and from the same one
     with its vectors put together."""
     k, end = job
     cand = CANDS[k]
+    cand = (*cand[:2], f'{cand[2]}\n\n{copy_forms.TYPE.format(cand[0])}', *cand[3:])
     out = climb_from(cand, cand[3], end)
     for kind, body in vector_forms.vectors(cand[3], f'{cand[0]:X}'):
         if not out[1][0]:
@@ -123,7 +131,7 @@ def climb(job):
         typed = climb_from((*cand[:2], f'{cand[2]}\n\n{kind}', *cand[3:]), body, end)
         if typed[1] < out[1]:
             out = out[0], typed[1], kind + typed[2], *typed[3:]
-    return k, *out
+    return k, *out[:2], copy_forms.typed(out[2], cand[0]), *out[3:]
 
 
 def climb_from(cand, body, end):
@@ -131,6 +139,7 @@ def climb_from(cand, body, end):
     registers count too."""
     decls = cand[4]
     externs = ssb.block_externs(cand[0])
+    vectors = vectors_of(cand)
 
     def score(form, declared):
         n, _, res = distance(cand, form, declared)
@@ -141,7 +150,7 @@ def climb_from(cand, body, end):
     first = best = score(body, decls)
     while 0 < best[0] < 40:
         closer = None
-        forms = [((form, decls) for form in itertools.chain(exit_forms.forms(body),
+        forms = [((form, decls) for form in itertools.chain(copy_forms.forms(body, cand[0], vectors), exit_forms.forms(body),
                                                                itertools.islice(loop_forms.loop_forms(body), 12),
                                                                return_forms.forms(body), frame_forms.forms(body),
                                                                reread_forms.forms(body))),
@@ -152,7 +161,8 @@ def climb_from(cand, body, end):
         if best[0] < 4:
             forms.append(argument_forms.mixed(body, decls, externs))
         if best[0] < 1:
-            forms.append((form, decls) for form in itertools.chain(reread_forms.moved(body), reread_forms.reordered(body)))
+            forms.append((form, decls) for form in itertools.chain(reread_forms.integer_sums(body), reread_forms.moved(body),
+                                                                           reread_forms.reordered(body)))
         for form, declared in itertools.chain(*forms):
             if time.time() > end:
                 return first, best, body, decls, True

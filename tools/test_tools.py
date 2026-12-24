@@ -44,6 +44,7 @@ import synth_struct_batch  # noqa: E402
 import argument_forms  # noqa: E402
 import exit_forms  # noqa: E402
 import frame_forms  # noqa: E402
+import copy_forms  # noqa: E402
 import reread_forms  # noqa: E402
 import return_forms  # noqa: E402
 import table_forms  # noqa: E402
@@ -1031,6 +1032,55 @@ class TestRereadForms(unittest.TestCase):
         self.assertEqual((body, left), ('x = 5.5f + data_00661CF8;', decls[1:]))
         taken = 'g(&data_0060ED40);'
         self.assertEqual(reread_forms.constants(taken, decls, {0x60ED40: '5.5f'}.get), (taken, decls))
+
+
+class TestCopyForms(unittest.TestCase):
+    BODY = ('void f(void)\n{\n    T sp0;\n    sp0.mField00 = ((E *)(""))->mField00;\n    g();\n    sp0.mField04 = ((E *)(""))->mField04;\n'
+            '    sp0.mField08 = ((E *)(""))->mField08;\n    h(&sp0);\n}\n')
+
+    def test_struct_copy(self):
+        first, last = copy_forms.copies(self.BODY, 0x10)
+        self.assertIn('    *(UnkObj10_copy *)&sp0.mField00 = *(UnkObj10_copy *)&((E *)(""))->mField00;\n    g();\n    h', first)
+        self.assertIn('    g();\n    *(UnkObj10_copy *)&sp0', last)
+        self.assertEqual(list(copy_forms.copies(self.BODY.replace('mField08 =', 'mField0C ='), 0x10)), [])
+
+    def test_initialised(self):
+        out, = copy_forms.initialised(self.BODY, 0x10, [(0.5, 0.0, 0.04)])
+        self.assertIn('    UnkObj10_copy sp0 = { 0.5f, 0.0f, 0.04f };\n    g();\n    h(&sp0);', out)
+        self.assertEqual(list(copy_forms.initialised(self.BODY, 0x10, [])), [])
+
+    def test_constants(self):
+        words = [0x3C080072, 0x8D0A9D08, 0x8D2B0000]
+        memory = {0x719D08: struct.pack('<3f', 0.5, 0, 0.5)}
+        self.assertEqual(copy_forms.constants_of(words, lambda at, _: memory[at]), [(0.5, 0.0, 0.5)])
+
+    def test_literals(self):
+        body = '    f32 temp_f20;\n    temp_f20 = -2.0f;\n    f(temp_f20, x - temp_f20);\n'
+        self.assertEqual(list(copy_forms.literals(body)), ['    f((-2.0f), x - (-2.0f));\n'])
+        self.assertEqual(list(copy_forms.literals(body + '    temp_f20 = x;\n')), [])
+        self.assertEqual(list(copy_forms.float_bits('f(0x3F000000, a, 0x3F00);')), ['f(0.5f, a, 0x3F00);'])
+
+
+class TestIntegerSums(unittest.TestCase):
+    def test_sums(self):
+        body = 'void f(T *arg0)\n{\n    void *p;\n    p = (i * 4) + (u8 *)q;\n    g((i * 8) + p);\n    h(i + j);\n}\n'
+        out = list(reread_forms.integer_sums(body))
+        self.assertEqual(len(out), 3)
+        self.assertIn('p = (i * 4) + (s32)q;\n    g((i * 8) + (s32)p);\n    h(i + j);', out[0])
+
+
+class TestUnset(unittest.TestCase):
+    BODY = ('void f(T *arg0, s32 arg1)\n{\n    s32 var_s2;\n    g(arg0);\n    do\n    {\n        h(var_s2);\n        var_s2 += 1;\n'
+            '    } while (var_s2 < 5);\n}\n')
+
+    def test_unset(self):
+        out = list(reread_forms.unset(self.BODY))
+        self.assertIn('    g(arg0);\n    do\n    {\n        h(arg1);\n        arg1 += 1;\n', out[1])
+        self.assertNotIn('s32 var_s2;', out[1])
+        self.assertIn('    g(arg0);\n    var_s2 = 0;\n    do\n', out[3])
+
+    def test_set(self):
+        self.assertEqual(list(reread_forms.unset(self.BODY.replace('g(arg0);', 'var_s2 = 1;'))), [])
 
 
 class TestMoreRereadForms(unittest.TestCase):

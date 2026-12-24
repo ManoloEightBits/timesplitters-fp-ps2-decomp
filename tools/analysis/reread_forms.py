@@ -131,8 +131,48 @@ def reordered(body):
                 yield '\n'.join([*lines[:i], *order, *lines[i + 3:]])
 
 
+def integer_sums(body):
+    """`number + pointer` written as a sum of integers, all at once and one by one: with two integers the compiler keeps the
+    operands of `addu` in the order of the source, and with a pointer it always puts the pointer first."""
+    pointers = set(re.findall(r'^\s+\w+ \*+(\w+);', body, re.M)) | set(re.findall(r'\*(arg\d+)\b', body.split('{')[0]))
+    spots = [m for m in re.finditer(r'\+ (\(u8 \*\) ?)?(&?\w+)(?=\)|;)', body) if m[1] or m[2][0] == '&' or m[2].startswith('data_') or m[2] in pointers]
+
+    def cast(chosen):
+        out = body
+        for m in reversed(chosen):
+            out = f'{out[:m.start()]}+ (s32){m[2]}{out[m.end():]}'
+        return out
+    if spots:
+        yield cast(spots)
+    if len(spots) > 1:
+        yield from (cast([m]) for m in spots[:8])
+
+
+def unset(body):
+    """Variables read before anything sets them: m2c lost their first value. Each is one of the parameters of its type, or
+    starts at 0 before the statement or the loops around the first use."""
+    params = re.findall(r'\bf?p?arg\d+\b', body.split('{')[0])
+    lines = body.split('\n')
+    for kind, name in re.findall(r'(?m)^    ([^\n(;=]*?\**)\b(var_\w+);\n', body):
+        used = [i for i, line in enumerate(lines) if re.search(rf'\b{name}\b', line)][1:]
+        if not used or re.match(rf' *{name} = (?!.*\b{name}\b)', lines[used[0]]):
+            continue
+        real = kind.strip() == 'f32'
+        for param in params:
+            if param.startswith('fp') == real:
+                yield re.sub(rf'\b{name}\b', param, re.sub(rf'(?m)^    [^\n(;=]*?\b{name};\n', '', body, count=1))
+        depth = 99
+        for i in range(used[0], 0, -1):
+            indent = len(lines[i]) - len(lines[i].lstrip())
+            if lines[i].strip() in ('', '{', '}') or indent >= depth:
+                continue
+            depth = indent
+            if indent and not re.match(r' +(else|case|default)', lines[i]):
+                yield '\n'.join([*lines[:i], f'{" " * indent}{name} = {"0.0f" if real else "0"};', *lines[i:]])
+
+
 def forms(body):
-    for rule in (other_way, direct_fields, split_calls, one_variable, returning):
+    for rule in (unset, other_way, direct_fields, split_calls, one_variable, returning):
         yield from rule(body)
 
 
