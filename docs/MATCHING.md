@@ -602,5 +602,13 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
 - **A chain of comparisons with constants** (`beq 2`, `slti 3`, `beq 3`) is a `switch` with `return` in each case, also for the values that share a result.
 - **Characters skipped in a string**: `do { again = 0; switch (*text) { case '!': case '$': case '*': text++; again = 1; break; } } while (again);`.
 - **Stores of the same constant crossed**: exchange the two fields; the order of the listing is not that of the source.
+- **`movz` against `movn`**: the choice is written the other way round (`x != 0 ? b : a`). `step_forms.py` turns them.
+- **Arguments moved in another order**: a prototype with `s32` where the parameter is a pointer (`func_0014EF40` ends in two pointers).
+- **Branches that end in the same call**: m2c joins them (`var_a0 = ...; var_a1 = ...; goto call`). The source has the whole call in each branch, and
+  the compiler merges what is equal. This closed most of the controls menu (`0x00460000`).
+- **`data_XXXXXXXX` read through its address for one float** is a literal of the constant pool: read the value and write `72.0f`.
+- **Flags tested bit by bit**: `(f & 1) && (f & 4)` compiles to `(f & 5) == 5` with another load order and the field read again after it.
+- **A jump table longer than the cases seen**: one more `case` shares the default.
+- **Copies with `ldl`/`ldr`** (`M2C_COPY16` in a loop) are one assignment of structs with 4-byte alignment.
 - Permuter leftovers (`__typeof__`, `tmpN`, `!(!x)`) mean that the natural form is still to be found: writing the function again finds it more
   often than searching on.

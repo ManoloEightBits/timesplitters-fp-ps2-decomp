@@ -108,23 +108,27 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      drafts with commas in a condition (`docs/MATCHING.md`). Of that group, next: `func_004AACB0`, `func_002C0878` and
      `func_004D9490` (one word each), `func_0012F928`, `func_002E87A0`, `func_0028BF58`, `func_003B5670` (1.5),
      `func_00501598`, `func_001B9098`, `func_001A1EA0`, `func_004B4240`, `func_002F6BF8` and `func_003ADDE0` (the game sets the
-     answer to 0 again in every test), and about 50 drafts over 264 bytes nobody has read. Then the module 0x00460000, whose
-     functions share `data_00643670` (`func_0046BD88`, `func_00462128`, `func_00464018`). Close elsewhere: `func_00516848` (624 bytes, the order of two
+     answer to 0 again in every test), and about 50 drafts over 264 bytes nobody has read. Then the module 0x00460000 (the
+     controls menu; its functions share the settings of each player, `data_00643678`, 0x1E8 bytes for each `data_00643670`): 2026-12-24,
+     29 functions written again as plain C with `draft_edits.py`, from `func_00462128` (1,592 bytes) and `func_0046BD88` (1,464) down.
+     One step away there: `func_00463BE0` (`$f23` and `$f24` swapped between the two factors that start at 1.0), `func_004667A8` (the
+     store of `data_006B6BB8` comes one instruction earlier), `func_004628E8` and `func_00462AB0` (the two colours in `$s1` and `$s2`
+     swapped). Not finished: `func_00462C70`, `func_004676D0`, `func_00464BA0`, `func_00465C38`, `func_0046C7D0`, `func_0046D8C8`,
+     `func_0046A880`, `func_004664A0`, `func_00464668`, `func_00460A38`, and outside it `func_002515D0`. Close elsewhere: `func_00516848` (624 bytes, the order of two
      loads), `func_0026D830` (944 bytes, 4.5), `func_00142930` (2.5), `func_002047C8` (two registers swapped), `func_0029A930` (the
      order of two stores), `func_00306518`, `func_0032E360`, `func_004B1F90`, `func_0015BC68`, `inventoryFreeItem`, `func_003D69A8`,
      `func_0049FF68`, `func_002BE650`, `func_001805D8`, `func_00397270`, `func_002E87A0`,
      `func_004D30D8`, `func_004D2CC8`, `func_003D4048`, `func_002ADFC8`, `func_0010F168`, `func_00540250`, `func_0019F120`,
-     `func_002F18E0`, `func_004AD870`, `func_0053C108`. Small ones at half an instruction usually match when written again as plain C. `func_00445C38` matches
-     alone and clashes with its block.
+     `func_002F18E0`, `func_004AD870`, `func_0053C108`. Small ones at half an instruction usually match when written again as plain C.
    - **Six hours of permuter** (the owner's choice, 2026-12-24): `draft_permute.py run --near 24 --again --per-func 65 -w 4` searched 1,157
      drafts in 5 hours (16.5 million tries). 21 matched and `func_004345D0` came from the trial before it: 22 functions, 3,780 bytes; 662 more
      got closer. No match needed more than about 10,500 tries (some 25 s), so a later run gains nothing from more time for each function:
      better another seed, or more drafts. 174 drafts are now at 3 words or less, the next ones to finish by hand.
      The same day, from those saved forms: `polish` closed 5, `closest.py --saved N --climb` (with the new `step_forms.py`) 32 more, and 14
      written again by hand as plain C, most at the first try. Run both after every permuter run. Still one step away:
-     `func_002C5D18`, `func_002E87A0`, `func_0036E100`, `func_00410858`, `func_0047DBD0`, `func_002BF6B8`, `func_0016AFE0`, `func_0048C728`,
+     `func_002E87A0`, `func_0036E100`, `func_00410858`, `func_0047DBD0`, `func_002BF6B8`, `func_0016AFE0`, `func_0048C728`,
      `func_00310520`, `func_00358048`, `func_002E5160`, `func_004D3878`, `func_004B1F90`, `func_003D69A8`. Clash with their block:
-     `func_00445C38`, `setup_setControl`, `func_003B86B0`.
+     `func_003B86B0`, `func_002C5D18`.
    - **Drafts that do not compile** (the owner's choice, 2026-12-22): from 1,045 to 521 of 6,629 (`draft_lab.py errors`, which
      counts them before the converter's repairs). Left: calls that disagree with the callee's parameters (149 too many, 99 too
      few), 123 uses of the result of a `void` function, 36 calls of something that is not a function. Most now need the real

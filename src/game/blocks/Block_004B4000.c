@@ -799,3 +799,77 @@ void func_004B5BF8(UnkObj4B5BF8 *arg0, s32 arg1, UnkObj4B5BF8_arg2 *arg2)
         return;
     } while (0);
 }
+
+extern s32 data_006C60A8;
+extern s32 data_006C6110;
+extern s32 data_006C6154;
+void func_0014EEA8();
+void func_0014E4D0(s32);
+void func_0014F118(s32, s32);
+void func_0014F4B8(s32);
+void func_00159BB8(s32, f32);
+s32 func_004AA5D0(s32, s32);
+s32 func_004AA698();
+s32 func_004B5F98(s32, s32);
+void *func_0014EF40(s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x004B60A8) */
+typedef struct UnkObj4B60A8
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x6];
+    s16 mField0E; /* 0x0E */
+} UnkObj4B60A8;
+typedef struct UnkObj4B60A8_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    char pad14[0x4];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x2A0];
+    s32 mField2BC; /* 0x2BC */
+} UnkObj4B60A8_elem;
+
+void func_004B60A8(UnkObj4B60A8 *arg0)
+{
+    s32 i, kind;
+
+    if (func_004AA698() < 2)
+    {
+        return;
+    }
+    func_0014EF40(func_00104B28(0xB0F), -1, 0x800, 0, 0);
+    func_00159BB8(0x800, 0.0f);
+    func_0014E4D0(0xFA);
+    if (data_0082F428 == 1)
+    {
+        for (i = 0; i < 0x1A; i++)
+        {
+            if (((((UnkObj4B60A8_elem *)((*(s32 *)((u8 *)data_006C3E60->mField11858 + 4) * 0x4C) + &data_006C5B90))->mField10 >> i) & 1) && func_004B5F98(0, i) == 0)
+            {
+                func_0014F118(func_00104B28((&data_006C60A8)[i]), i);
+            }
+        }
+    }
+    else
+    {
+        for (i = 0; i < 0x1A; i++)
+        {
+            if (((((UnkObj4B60A8_elem *)((*(s32 *)((u8 *)data_006C3E60->mField11858 + 4) * 0x4C) + &data_006C5B90))->mField18 >> i) & 1) && func_004B5F98(0, i) == 0)
+            {
+                func_0014F118(func_00104B28((&data_006C6110)[i]), i);
+            }
+        }
+        if (func_004AA5D0(arg0->mField00, arg0->mField04))
+        {
+            kind = ((UnkObj4B60A8_elem *)((arg0->mField0E * 0xE4) + (u8 *)data_006C3E60))->mField2BC;
+            if (kind == 2 || kind == 4 || kind == 3)
+            {
+                func_0014F118(func_00104B28(data_006C6154), 0x11);
+            }
+        }
+    }
+    func_0014F4B8(((u8 *)arg0) + 8);
+    func_0014EEA8();
+}

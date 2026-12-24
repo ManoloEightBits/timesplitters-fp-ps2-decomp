@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/player.h"
 #include "game/vertex.h"
 
@@ -423,4 +424,372 @@ void func_004661C0(u32 arg0)
         ((UnkObj4661C0_temp_s2 *)temp_s2)->mField00 = (s32) (((UnkObj4661C0_temp_s2 *)temp_s2)->mField00 | 0x80);
     }
     return;
+}
+
+extern f32 data_0060CDB0;
+void windowSetCurrent(void *);
+void windowGfx();
+void *func_00158A30();
+void *func_00158AE0();
+f32 func_00159848();
+void func_00260070(s32, s32, s32, s32, s32, f32, f32, f32);
+void dlSetZB(s32);
+void func_002D0BF8(s32, s32, s32, s32);
+f32 func_004610A8(s32);
+void func_00463160();
+
+/* Synthesized from m2c (0x00464018) */
+typedef struct UnkObj464018_temp_s1
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+    char pad44[0x1C8];
+    f32 mField20C; /* 0x20C */
+} UnkObj464018_temp_s1;
+typedef struct UnkObj464018_temp_s2
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+    char pad44[0x1C8];
+    f32 mField20C; /* 0x20C */
+} UnkObj464018_temp_s2;
+typedef struct UnkObj464018_elem
+{
+    char pad00[0x21C];
+    s32 mField21C; /* 0x21C */
+    char pad220[0x48];
+    s32 mField268; /* 0x268 */
+} UnkObj464018_elem;
+
+void func_00464018(void)
+{
+    s32 hidden = 0;
+    UnkObj464018_temp_s1 *menu = (void *)func_00158A30();
+    UnkObj464018_temp_s2 *next = (void *)func_00158AE0();
+    s32 *flags;
+
+    data_00643670 = currentplayer->localnum;
+    flags = ((s32 **)&data_0082D8A8)[data_00643670];
+    if (menu != NULL && (menu->mField40 & 0x80000))
+    {
+        hidden = 1;
+    }
+    if (next != NULL && (next->mField40 & 0x80000))
+    {
+        hidden = 1;
+    }
+    if (hidden == 0 && (((UnkObj464018_elem *)currentplayer->view)->mField21C & 1) && (*flags & 1) && data_0082E9F0 != 0 && !(*flags & 0x100))
+    {
+        f32 t = func_00159848();
+        f32 size, base = 2.8f;
+
+        if (menu != NULL)
+        {
+            base = menu->mField20C;
+        }
+        size = base;
+        if (next != NULL)
+        {
+            f32 k = t > 0.0f ? sqrtf(t) : 0.0f;
+
+            size = next->mField20C * (1.0f - k) + base * k;
+        }
+        windowSetCurrent(&((struct { char pad00[0x224]; char w[4]; } *)currentplayer->view)->w);
+        windowGfx();
+        func_002D0BF8(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
+        func_00260070(((UnkObj464018_elem *)currentplayer->prop)->mField268, 0x7F, 0x7F, 0x7F, 0x7F, (f32) currentwindow->left, (f32) currentwindow->top + func_004610A8(currentplayer->localnum), size * data_0060CDB0);
+    }
+    func_00463160();
+    if (!(*flags & 0x100))
+    {
+        *flags &= ~0x80;
+    }
+    dlSetZB(0);
+    return;
+}
+
+/* Synthesized from m2c (0x004643C0) */
+typedef struct UnkObj4643C0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj4643C0;
+typedef struct UnkObj4643C0_temp_s0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+} UnkObj4643C0_temp_s0;
+
+void func_004643C0(UnkObj4643C0 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, f32 fparg5, f32 fparg6, f32 fparg7)
+{
+    UnkObj4643C0_temp_s0 *vtx;
+    s32 i, j;
+    f32 out[3];
+
+    for (j = 0; j <= arg0->mField04; j++)
+    {
+        f32 v = (f32) j / (f32) arg0->mField04;
+        f32 y = fparg1 + v * (fparg3 - fparg1);
+        f32 t = fparg5 + v * (fparg7 - fparg5);
+
+        for (i = 0; i <= arg0->mField00; i++)
+        {
+            f32 u = (f32) i / (f32) arg0->mField00;
+
+            vtx = (UnkObj4643C0_temp_s0 *)((u8 *)arg0->mField08 + (j * (arg0->mField00 + 1) + i) * 0x14);
+            func_00464228(out, fparg0 + u * (fparg2 - fparg0), y, 0.0f);
+            vtx->mField00 = out[0];
+            vtx->mField04 = out[1];
+            vtx->mField08 = out[2];
+            vtx->mField0C = fparg4 + u * (fparg6 - fparg4);
+            vtx->mField10 = t;
+        }
+    }
+    return;
+}
+
+extern f32 data_0074F308;
+s32 func_00100A50();
+
+/* Synthesized from m2c (0x004647E8) */
+typedef struct UnkObj4647E8
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj4647E8;
+typedef struct UnkObj4647E8_var_t2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4647E8_var_t2;
+
+void func_004647E8(UnkObj4647E8 *arg0, f32 fparg0)
+{
+    f32 p[3];
+    s32 i, j;
+    f32 width = -0.8f;
+    f32 left = 0.4f;
+    f32 height = ((f32) data_0066EBB0 / (f32) data_0066EBAC) * 0.8f;
+    f32 top = height * 0.5f;
+    f32 dy = -height;
+
+    if (func_00100A50() != 0)
+    {
+        width = -1.0666666f;
+        left = 0.5333333f;
+    }
+    width = width / (f32) arg0->mField00;
+    dy = dy / (f32) arg0->mField04;
+    for (j = 0; j <= arg0->mField04; j++)
+    {
+        for (i = 0; i <= arg0->mField00; i++)
+        {
+            UnkObj4647E8_var_t2 *vtx = (void *)((j * (arg0->mField00 + 1) + i) * 0x14 + arg0->mField08);
+
+            p[0] = left + width * (f32) i;
+            p[1] = top + dy * (f32) j;
+            p[2] = 0.5f;
+            vtx->mField00 = p[0] + (vtx->mField00 - p[0]) * fparg0;
+            vtx->mField04 = p[1] + (vtx->mField04 - p[1]) * fparg0;
+            vtx->mField08 = p[2] + (vtx->mField08 - p[2]) * fparg0;
+        }
+    }
+    return;
+}
+
+extern s32 data_006B68D0;
+extern s32 data_006B68E0;
+extern u8 data_00628E9D;
+extern s32 data_006B68F0;
+s32 func_004611E0();
+s32 func_00461280();
+s32 func_004612A0();
+
+/* Synthesized from m2c (0x00466290) */
+typedef struct UnkObj466290_temp_s1
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+} UnkObj466290_temp_s1;
+typedef struct UnkObj466290_elem
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+    char pad54[0x14];
+    s32 mField68; /* 0x68 */
+} UnkObj466290_elem;
+
+void func_00466290(u32 arg0)
+{
+    UnkObj466290_temp_s1 *item;
+
+    if (arg0 < 4)
+    {
+        item = ((void **)&data_0082D8A8)[arg0];
+        if ((((UnkObj466290_elem *)&data_00628E50)->mField50 & 0x40) && ((UnkObj466290_elem *)&data_00628E50)->mField68 == 0x13)
+        {
+            func_001226E8(0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
+        }
+        func_004661C0(arg0);
+        item->mField08 = 2.0f;
+        item->mField00 |= 0x100;
+        if (func_004611E0() != 0 && data_00628E9D != 3)
+        {
+            func_00159008(((s32 *)&data_0082E9D0)[arg0], &data_006B68D0);
+        }
+        else if (func_00461280() != 0 && data_00628E9D != 3)
+        {
+            func_00159008(((s32 *)&data_0082E9D0)[arg0], &data_006B68E0);
+        }
+        else if (func_004612A0() != 0)
+        {
+            func_00159008(((s32 *)&data_0082E9D0)[arg0], &data_006B68F0);
+        }
+        else
+        {
+            func_00159008(((s32 *)&data_0082E9D0)[arg0], &data_006B6890);
+        }
+        item->mField00 |= 0x10;
+    }
+    return;
+}
+
+extern s32 data_00628F8C;
+void func_00277A60(s32);
+
+/* Synthesized from m2c (0x00466CC8) */
+void func_00466CC8(void)
+{
+    s32 i;
+    s32 count;
+
+    if (data_0082E9EC >= 0 || data_00628F8C == 8)
+    {
+        for (i = 0; i < netGetNumLocalPlayers(); i++)
+        {
+            s32 *item = ((s32 **)&data_0082D8A8)[i];
+
+            if (!((data_00628F8C == 7 && (*item & 4)) || !(*item & 0x20)))
+            {
+                break;
+            }
+        }
+        if (i == netGetNumLocalPlayers() && data_0082E9EC >= 0)
+        {
+            count = 0;
+            data_0082E9EC = -1;
+            for (i = 0; i < netGetNumLocalPlayers(); i++)
+            {
+                if (!(*((s32 **)&data_0082D8A8)[i] & 4))
+                {
+                    if (*((s32 **)&data_0082D8A8)[i] & 2)
+                    {
+                        func_00466AF0(i);
+                    }
+                    count++;
+                }
+            }
+            if (count != 0)
+            {
+                func_00277A60(0);
+            }
+        }
+    }
+    return;
+}
+
+extern char data_00643678;
+
+/* Synthesized from m2c (0x00467FC8) */
+typedef struct UnkObj467FC8
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    char pad18[0x1C];
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+} UnkObj467FC8;
+typedef struct UnkObj467FC8_elem
+{
+    char pad00[0x184];
+    s32 mField184; /* 0x184 */
+    s32 mField188; /* 0x188 */
+    s32 mField18C; /* 0x18C */
+    s32 mField190; /* 0x190 */
+    s32 mField194; /* 0x194 */
+    s32 mField198; /* 0x198 */
+    char pad19C[0x1C];
+    s32 mField1B8; /* 0x1B8 */
+    s32 mField1BC; /* 0x1BC */
+} UnkObj467FC8_elem;
+
+s32 func_00467FC8(s32 *arg0)
+{
+    s32 i;
+    s32 count = 0;
+
+    for (i = 0; i < 23; i++)
+    {
+        arg0[i] = 0;
+    }
+    if (((struct { char pad00[0x104]; u16 mField104; u16 flags; s32 used[23]; char pad164[0x1C]; f32 mField180; s32 keys[23]; char pad1E0[4]; void *mField1E4; } *)&data_00643678)[data_00643670].keys[0] == 0)
+    {
+        count++;
+        arg0[0] = 1;
+    }
+    if (((struct { char pad00[0x104]; u16 mField104; u16 flags; s32 used[23]; char pad164[0x1C]; f32 mField180; s32 keys[23]; char pad1E0[4]; void *mField1E4; } *)&data_00643678)[data_00643670].keys[1] == 0)
+    {
+        count++;
+        arg0[1] = 1;
+    }
+    if (((struct { char pad00[0x104]; u16 mField104; u16 flags; s32 used[23]; char pad164[0x1C]; f32 mField180; s32 keys[23]; char pad1E0[4]; void *mField1E4; } *)&data_00643678)[data_00643670].keys[2] == 0)
+    {
+        count++;
+        arg0[2] = 1;
+    }
+    if (((struct { char pad00[0x104]; u16 mField104; u16 flags; s32 used[23]; char pad164[0x1C]; f32 mField180; s32 keys[23]; char pad1E0[4]; void *mField1E4; } *)&data_00643678)[data_00643670].keys[3] == 0)
+    {
+        count++;
+        arg0[3] = 1;
+    }
+    if (((struct { char pad00[0x104]; u16 mField104; u16 flags; s32 used[23]; char pad164[0x1C]; f32 mField180; s32 keys[23]; char pad1E0[4]; void *mField1E4; } *)&data_00643678)[data_00643670].keys[4] == 0)
+    {
+        count++;
+        arg0[4] = 1;
+    }
+    if (((struct { char pad00[0x104]; u16 mField104; u16 flags; s32 used[23]; char pad164[0x1C]; f32 mField180; s32 keys[23]; char pad1E0[4]; void *mField1E4; } *)&data_00643678)[data_00643670].keys[5] == 0)
+    {
+        count++;
+        arg0[5] = 1;
+    }
+    if (((struct { char pad00[0x104]; u16 mField104; u16 flags; s32 used[23]; char pad164[0x1C]; f32 mField180; s32 keys[23]; char pad1E0[4]; void *mField1E4; } *)&data_00643678)[data_00643670].keys[14] == 0)
+    {
+        count++;
+        arg0[14] = 1;
+    }
+    if (((struct { char pad00[0x104]; u16 mField104; u16 flags; s32 used[23]; char pad164[0x1C]; f32 mField180; s32 keys[23]; char pad1E0[4]; void *mField1E4; } *)&data_00643678)[data_00643670].keys[13] == 0)
+    {
+        count++;
+        arg0[13] = 1;
+    }
+    for (i = 15; i < 19; i++)
+    {
+        if (((struct { char pad00[0x104]; u16 mField104; u16 flags; s32 used[23]; char pad164[0x1C]; f32 mField180; s32 keys[23]; char pad1E0[4]; void *mField1E4; } *)&data_00643678)[data_00643670].keys[i] == 0)
+        {
+            count++;
+            arg0[i] = 1;
+        }
+    }
+    return count;
 }

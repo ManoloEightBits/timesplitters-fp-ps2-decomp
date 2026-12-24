@@ -536,3 +536,92 @@ s32 func_001B7D60(UnkObj1B7D60 *arg0, UnkObj1B7D60_arg1 *arg1, s32 *arg2)
     }
     return var_v0;
 }
+
+void func_001B6A80(void *);
+void func_002E7C48(void *, s32);
+
+/* Synthesized from m2c (0x001B7ED8) */
+typedef struct UnkObj1B7ED8
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj1B7ED8;
+typedef struct UnkObj1B7ED8_arg1
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+    char pad80[0xD0];
+    void *mField150; /* 0x150 */
+} UnkObj1B7ED8_arg1;
+typedef struct UnkObj1B7ED8_temp_a1
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj1B7ED8_temp_a1;
+typedef struct UnkObj1B7ED8_temp_s1
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    void *mField18; /* 0x18 */
+    char pad1C[0x24];
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+    s32 mField48; /* 0x48 */
+    s32 mField4C; /* 0x4C */
+} UnkObj1B7ED8_temp_s1;
+typedef struct UnkObj1B7ED8_temp_s2
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x38];
+    s32 mField44; /* 0x44 */
+} UnkObj1B7ED8_temp_s2;
+typedef struct UnkObj1B7ED8_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x3E];
+    u8 mField4E; /* 0x4E */
+    char pad4F[0x41];
+    u8 mField90; /* 0x90 */
+    char pad91[0x4C7];
+    u8 mField558; /* 0x558 */
+} UnkObj1B7ED8_elem;
+
+s32 func_001B7ED8(UnkObj1B7ED8 *arg0, UnkObj1B7ED8_arg1 *arg1, s32 *arg2, s32 *arg3)
+{
+    s32 blocked;
+    UnkObj1B7ED8_temp_s1 *own = (void *)arg0->mField7C;
+    UnkObj1B7ED8_temp_s2 *other = (void *)arg1->mField7C;
+
+    if ((u32) (own->mField14 - 1) < 0x45)
+    {
+        func_00144028(own->mField14);
+    }
+    if (!(((UnkObj1B7ED8_elem *)&data_00628E50)->mField4E == 0x11 && other->mField08 == ((UnkObj1B7ED8_elem *)&data_00628E50)->mField90))
+    {
+        if ((other->mField44 == 1 && (((UnkObj1B7ED8_elem *)((own->mField14 * 0x29C) + (s32)data_00682F2C))->mField0C & 2)) || other->mField44 == 0)
+        {
+            blocked = (other->mField08 >= lvnumplayers) | ((own->mField10 >> 4) & 1);
+            blocked += func_002E8248(other, own->mField40, own->mField44);
+            blocked += func_002E8248(other, own->mField48, own->mField4C);
+            if (((UnkObj1B7ED8_elem *)(own->mField14 + (s32)other))->mField558 == 0 || blocked != 0 || (func_004F5550() != 0 && arg1->mField150 != NULL && ((UnkObj1B7ED8_temp_a1 *)arg1->mField150)->mField04 < 0))
+            {
+                func_001B6A80(arg0);
+                func_002E7EB8(other, own->mField14);
+                if (own->mField18 != NULL && (*(s32 *)own->mField18 & 0x40))
+                {
+                    func_002E7C48(other, own->mField14);
+                }
+                if (own->mField10 & 1)
+                {
+                    *arg3 = 1;
+                }
+                *arg2 = 1;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
