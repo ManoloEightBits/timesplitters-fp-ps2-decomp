@@ -339,6 +339,51 @@ own data at `+0x7C`, so a read through it does not prove a character. Names from
 - The weapon in use is a `chrgun_s` at `+0x1E0`: that address goes to functions that read `gunType` and the ammo
   (`func_002EA2E0`, `func_002E59B8`), and `+0x210`, long known as a weapon type, is its `gunType` (`+0x30`).
 
+## Memory budget and fixed limits
+
+For mods and the port: what has to grow, besides the memory, to have more of something. Add a row whenever a limit shows up in the
+code; "layout only" means that no comparison has been found yet.
+
+**The heap is a fixed block.** `.memBufSection` (`0x00873A80`, `0x1787C00` bytes, 24,094 KB) is a NOBITS section, and `func_00100540`
+passes its address and size, both constants, to `func_00107650`, which splits it:
+
+| Part | Size | `memAlloc(size, kind)` |
+| :--- | ---: | :--- |
+| Eternal (the name is in the debug table of `func_00107D98`) | `0xA8400`, 673 KB | kind 2, upwards |
+| Level | `0x16DF800`, 23,422 KB | kind 1 upwards from the bottom; kind 0 downwards from the top, with a header of 0x10 bytes |
+
+Kind 4 only advances its own pointer (`data_00614DD0`) and checks nothing. Kinds 0 and 1 share `data_00614DBC` (bytes left) and call
+`func_001048F8` when it falls short; kind 2 has no check either.
+`memdbRestart` takes twice a size it chooses by mode, level and number of local players (`0x32000` to `0x15E000`) from the top.
+
+**The executable fills the console's 32 MB.** Everything ends at `0x01FFB680`. At boot `func_002BD0A8` prints
+`Free Memory: %dK` with `0x01FFF400 - 0x01FFB680` (15 KB), and `#  WARNING - MEMORY USED > 32MB  #` if the end is past that mark. It measures
+the size of the linked program, not the use of the heap at run time. So the heap cannot grow on a retail console unless something else
+shrinks; with more memory (a port, or an emulator with 128 MB) the section and the constant of `func_00100540` must change together.
+
+| Limit | Value | Where | Evidence |
+| :--- | ---: | :--- | :--- |
+| Characters (`data_00653B00`, 0xEB0 bytes each), the players first and the bots after them | 32; 4 in level 0x65 | `func_001D0B30` | the count is a constant of the allocation; `+0x08` is the id of `chrdata_s`, compared with `lvnumplayers` to tell the players apart |
+| Bots of an arcade match | 10 | `func_0044C9E8` | the loop goes over ten records of 0x1C bytes at `data_0082BFC8`, and the number of those in use goes to `+0x02` of the match setup |
+| Characters of a challenge, the player included | 11 | `func_0044C9E8` | the loop over the challenge's list stops at 11; the count less one goes to the same field |
+| Participants of a match (players and bots) | 14 | match setup, below | four arrays of 14 bytes, one after the other |
+| Bots of a match started by `func_0049BCC0` (reads another list of ten; which mode it is, not proven) | 7 | `func_0049BCC0` | a count of 8 or more becomes 7 |
+| Views (`camAllViews`) | 6 | `camReset` | allocation |
+| Map editor, `+0x284` of `data_006C3E60`, 0xE4 bytes each | 50 | `0x004A7D58` | compared with 50 |
+| Map editor, `+0x41E4`, 0x220 bytes each | 30 | `func_004BB158`, `0x004BB214` | compared with 30 |
+| Map editor, the count at `+0x41D8` | 10 | `func_004BB158`, `0x004BB1BC`, `0x004BB4B0` | compared with 10 |
+| Map editor, `+0x81A8`, 0xB4 bytes each | 130 | `unk_006C3E60.h` | layout only |
+
+**The match setup** is a struct of 0x98 bytes: `data_00628E50` (current), `data_00628EE8` (the next one, copied by `func_0013E830`),
+`data_006B4D80 + 0x38` (the menu's) and `data_0060CD10` (filled by the boot options `numplayers`, `numbots`, `botchrs`, ...). `+0x00`
+is the number of players and `+0x02` the number of bots, both `s8`; `func_0027DDC0` copies the second to `data_0066BA00`, the bots in play.
+At `+0x14` (characters), `+0x22` (teams), `+0x30` and `+0x3E` there are arrays with one byte per participant. They end at `+0x4C`, so each has
+14 (the last one is filled with a `memset` of 14): 4 players and 10 bots. More bots need longer arrays here, hence a new layout of the
+struct in every function that copies it or uses its offsets, and a longer list in the menu. The 32 characters are not the limit.
+
+What the arrays of the map editor hold (pieces, items, logic) is not known yet. They are inside one struct of `0x11948` bytes, so
+making one longer moves every field after it, and probably changes the saved map as well (not checked).
+
 ## Anchors from community cheat codes
 
 GameHacking.org's code list for SLUS-21148 (a `.pnach` file by Codejunkies, Code Master and MadCatz, kept outside the
