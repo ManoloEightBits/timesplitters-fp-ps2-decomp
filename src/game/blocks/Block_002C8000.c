@@ -264,7 +264,7 @@ s32 func_002C9698(void)
 }
 
 extern char data_006712D0;
-s32 func_00107B28(s32, s32, s32);
+s32 memAllocAlign64(s32, s32, s32);
 
 /* Synthesized from m2c (0x002C9DE8) */
 void func_002C9DE8(s32 arg0)
@@ -273,7 +273,7 @@ void func_002C9DE8(s32 arg0)
     s32 var_t2;
     s32 var_v0;
 
-    var_v0 = func_00107B28(0x80, 0x1800, 1);
+    var_v0 = memAllocAlign64(0x80, 0x1800, 1);
     var_t2 = 5;
     var_s0 = (arg0 * 0x18) + &data_006712D0;
     do
@@ -388,7 +388,7 @@ s32 zbtestStartAddGlow(s32 arg0, s32 arg1, s32 arg2)
     return var_v0;
 }
 
-void *func_00143848();
+void *lvGetInfo();
 void func_002C9D30(s32 arg0);
 
 /* Synthesized from m2c (0x002C9D90) */
@@ -405,7 +405,7 @@ void func_002C9D90(void)
 {
     void *temp_v0;
 
-    temp_v0 = func_00143848();
+    temp_v0 = lvGetInfo();
     func_002C9D30(((UnkObj2C9D90_temp_v0 *)temp_v0)->mField70);
     func_002C9D30(((UnkObj2C9D90_temp_v0 *)temp_v0)->mField74);
     func_002C9D30(((UnkObj2C9D90_temp_v0 *)temp_v0)->mField78);

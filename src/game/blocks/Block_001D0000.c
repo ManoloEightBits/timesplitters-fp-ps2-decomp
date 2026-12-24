@@ -442,3 +442,48 @@ s32 func_001D08E0(s32 arg0, UnkObj1D08E0_arg1 *arg1)
     }
     return 0;
 }
+
+extern s32 data_00653AF8;
+extern s32 data_00653AFC;
+extern s32 data_007FAC10;
+extern s32 data_007FACB0;
+extern s32 data_007FCE70;
+extern s32 data_00628E48;
+extern s32 data_006875D0;
+extern s32 data_006875D4;
+extern s32 lvlevelnum;
+extern s32 data_006B4D8C;
+s32 memAlloc(s32, s32);
+void func_001D0AC8();
+s32 func_00306130();
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x001D0B30) */
+void func_001D0B30(void)
+{
+    s32 *var_t2;
+    s32 *var_t3_2;
+    s32 temp_s0;
+    s32 var_t0;
+    s32 var_t3;
+
+    temp_s0 = (lvlevelnum == 0x65) ? 4 : 0x20;
+    if (data_00628E48 != 0)
+    {
+        func_005D7F08(&data_007FAC10, 0, 0xA0);
+        func_005D7F08(&data_007FACB0, 0, 0x21C0);
+        data_00653B00 = memAlloc(((temp_s0 * 0xEB0) + 0xF) & ~0xF, 1);
+        var_t2 = &data_007FCE70;
+        var_t3 = 0xB0;
+        do
+        {
+            *var_t2 = 0;
+            var_t3 -= 1;
+            var_t2 += 1;
+        } while (var_t3 >= 0);
+        data_00653AF8 = (data_006875D0 & (data_006875D4 & func_00306130()) & 0x1000) && (lvlevelnum != 0x65 || data_006B4D8C == 5);
+        data_00653AFC = 0;
+        func_001D0AC8();
+    }
+    return;
+}

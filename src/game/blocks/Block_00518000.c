@@ -6,7 +6,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_00107B28(s32, s32, s32);          // 0x00107B28
+s32 memAllocAlign64(s32, s32, s32);          // 0x00107B28
 s32 func_00111EE8(s32);                    // 0x00111EE8
 void func_004273E0(s32, s32);              // 0x004273E0
 void func_00427848(s32, s32);              // 0x00427848
@@ -42,7 +42,7 @@ void func_00518C80(s32 arg0, s32 arg1)
 
     if (data_006ECA60 == 0)
     {
-        temp_v0 = func_00107B28(4, 0x424, 1);
+        temp_v0 = memAllocAlign64(4, 0x424, 1);
         data_006ECA60 = temp_v0;
         func_005D7F08(temp_v0, 0, 0x424);
         data_006ECA70 = arg0;
@@ -510,7 +510,7 @@ void func_00519B88(UnkObj519B88 *arg0, UnkObj519B88_arg1 *arg1, s32 arg2, s32 ar
     }
 }
 
-void func_002D19D0(s32, s32, s32, s32, s32);
+void dlFillRectangle(s32, s32, s32, s32, s32);
 void func_002D29A0(s16, s16, s16, s16, s32);
 
 /* Synthesized from m2c (0x005195D0) */
@@ -530,7 +530,7 @@ void func_005195D0(void)
 
     var_s2 = 8;
     var_s1 = 0x1F;
-    func_002D19D0(0, 0, 0x100, 0x100, 0x80);
+    dlFillRectangle(0, 0, 0x100, 0x100, 0x80);
     var_s0 = &data_00837078;
     do
     {

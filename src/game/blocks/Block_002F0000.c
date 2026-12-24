@@ -255,7 +255,7 @@ extern s32 updateframesi;
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
 void func_002E5160(s32, s32, void *, void *, s32);
-s32 func_002F18E0();
+s32 func_002F18E0(void);
 
 /* Synthesized from m2c (0x002F22B0) */
 typedef struct UnkObj2F22B0
@@ -537,4 +537,15 @@ s32 func_002F0BD0(UnkObj2F0BD0 *arg0)
         var_t3 = 0x28;
     }
     return var_t3;
+}
+
+extern s32 data_00628F8C;
+s32 func_0029E400(void *);
+
+/* Synthesized from m2c (0x002F18E0) */
+s32 func_002F18E0(void)
+{
+    if (data_00628F8C != 8 && (!(currentplayer->flags & 0x8000) || (data_00628EA0 & 0x40) != 0) && currentplayer->movementtype != 0x10 && func_0029E400(currentplayer) == 0)
+        return 1;
+    return 0;
 }

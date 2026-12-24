@@ -154,11 +154,11 @@ void func_0030D4B8(s32 arg0)
     }
 }
 
-s32 func_00107B28(s32, s32, s32); // 0x00107B28
+s32 memAllocAlign64(s32, s32, s32); // 0x00107B28
 
 void func_0030D0F8()
 {
-    data_00688428 = func_00107B28(0x20, 0x1590, 1);
+    data_00688428 = memAllocAlign64(0x20, 0x1590, 1);
 }
 
 extern s32 data_00827628;

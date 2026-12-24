@@ -345,3 +345,57 @@ void func_00316A20(void)
     func_002217F0(&data_00827A30, &data_00827AB8, 0, 1, 3e+01f, 5.0f, temp_f22);
     func_002219F0(0.0f, 0.0f, 2e+02f, 0.0f);
 }
+
+extern f32 data_00741C44;
+extern f32 data_00741C48;
+extern f32 data_00669388;
+void func_00113AC8(void *, s32, s32, s32, f32, f32, f32);
+void func_002752F8(void *, s32, f32, f32);
+
+/* Synthesized from m2c (0x00315FC8) */
+typedef struct UnkObj315FC8_data_008275F0
+{
+    char pad00[0x44];
+    f32 mField44; /* 0x44 */
+} UnkObj315FC8_data_008275F0;
+typedef struct UnkObj315FC8_temp_t3
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    void *mField08; /* 0x08 */
+} UnkObj315FC8_temp_t3;
+typedef struct UnkObj315FC8_elem
+{
+    char pad00[0x2A0];
+    s32 mField2A0; /* 0x2A0 */
+} UnkObj315FC8_elem;
+
+void func_00315FC8(void)
+{
+    f32 sum = 0.0f;
+    s32 n = 0;
+    s32 i;
+    for (i = 0; i < lvnumplayers; i++)
+    {
+        UnkObj315FC8_temp_t3 *p = (void *)((i * 0x1430) + (s32)players);
+        if (p->mField04 >= 0)
+        {
+            switch (((UnkObj315FC8_elem *)(u8 *)(p->mField08))->mField2A0)
+            {
+            case 21:
+            case 22:
+            case 24:
+            case 44:
+                sum += 1.0f;
+                break;
+            case 45:
+                sum += 0.5f;
+                break;
+            }
+            n++;
+        }
+    }
+    ((void (*)(void *, f32, f32))func_002752F8)((void *)(data_008275F0 + 0x44), sum / (f32) n, data_00669388 * 0.03f);
+    func_00113AC8(data_008275F0 + 0x40, 0, 0x139, 0, 2.0f * ((UnkObj315FC8_data_008275F0 *)data_008275F0)->mField44, 50.0f, 1.0f);
+    func_00315D00(((UnkObj315FC8_data_008275F0 *)data_008275F0)->mField44);
+}

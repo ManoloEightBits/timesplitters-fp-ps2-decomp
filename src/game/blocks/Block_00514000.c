@@ -12,7 +12,7 @@ void func_001C5CA0(s32);                     // 0x001C5CA0
 s32 dlSetZB(s32);                      // 0x002CFD50
 s32 func_002D0488(s32);                      // 0x002D0488
 s32 dlSetBlend(s32);                      // 0x002D0960
-void func_002D19D0(s32, s32, s32, s32, s32); // 0x002D19D0
+void dlFillRectangle(s32, s32, s32, s32, s32); // 0x002D19D0
 void func_002D29A0(s32, s32, s32, s32, s32); // 0x002D29A0
 extern s32 lvlevelnum;
 extern s32 data_006EC7D0;
@@ -24,7 +24,7 @@ void func_00515BB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 
     temp_s4 = arg1 + 1;
     temp_s5 = arg0 + 1;
-    func_002D19D0(temp_s5, temp_s4, arg2 - 1, arg3 - 1, 0x14);
+    dlFillRectangle(temp_s5, temp_s4, arg2 - 1, arg3 - 1, 0x14);
     func_002D29A0(arg0, arg1, arg2, arg1, 0x50);
     func_002D29A0(temp_s5, arg3, arg2 + 1, arg3, -0xC4);
     func_002D29A0(arg0, temp_s4, arg0, arg3, 0x50);
@@ -38,7 +38,7 @@ void func_005167C8()
 
 void func_00517190(s32 arg0, s32 *arg1)
 {
-    func_002D19D0(0, 0, 0x100, 0x100, 0xFF);
+    dlFillRectangle(0, 0, 0x100, 0x100, 0xFF);
     *arg1 = -1;
 }
 
@@ -55,7 +55,7 @@ void func_00517E50()
     temp_s2 = dlSetZB(0);
     temp_s1 = dlSetBlend(0xE);
     temp_s0 = func_002D0488(3);
-    func_002D19D0(0, 0, 0x100, 0x100, 0x7F);
+    dlFillRectangle(0, 0, 0x100, 0x100, 0x7F);
     dlSetZB(temp_s2);
     dlSetBlend(temp_s1);
     func_002D0488(temp_s0);
@@ -394,7 +394,7 @@ void func_00515C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 
     temp_s5 = arg1 + 1;
     temp_s7 = arg0 + 1;
-    func_002D19D0(temp_s7, temp_s5, arg2 - 1, arg3 - 1, (arg4 & 0xFF) | ~0xFF);
+    dlFillRectangle(temp_s7, temp_s5, arg2 - 1, arg3 - 1, (arg4 & 0xFF) | ~0xFF);
     func_002D29A0(arg0, arg1, arg2, arg1, (((arg4 + 0x3C) & 0xFF) | ~0xFF));
     func_002D29A0(temp_s7, arg3, arg2 + 1, arg3, ((arg4 + 0x3C) & 0xFF));
     func_002D29A0(arg0, temp_s5, arg0, arg3, (((arg4 + 0x3C) & 0xFF) | ~0xFF));
@@ -2499,7 +2499,7 @@ void func_00515DA0(s32 arg0, UnkObj515DA0_arg1 *v, s32 arg2)
     if (data_006EC848 != 0 && *(s32 *)(*(UnkObj515DA0_menu **)&data_006EC848)->mField00 != 0)
     {
         dlSetBlend(1);
-        func_002D19D0(0, 0, 0x100, 0x100, *(s32 *)(*(UnkObj515DA0_menu **)&data_006EC848)->mField00);
+        dlFillRectangle(0, 0, 0x100, 0x100, *(s32 *)(*(UnkObj515DA0_menu **)&data_006EC848)->mField00);
     }
     num = miscTextureGetNum(0x123);
     w = (&((UnkObj515DA0_tex *)*thistexbuf)[num])->mField4C;

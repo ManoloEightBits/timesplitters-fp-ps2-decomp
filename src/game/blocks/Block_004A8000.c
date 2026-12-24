@@ -8,7 +8,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_00107C90(s32);   // 0x00107C90
+void memFree(s32);   // 0x00107C90
 void func_00158560();      // 0x00158560
 s32 func_004AA1D8();       // 0x004AA1D8
 s32 func_004AA238(s32);    // 0x004AA238
@@ -29,7 +29,7 @@ extern s32 data_0082F434;
 
 s32 func_004A8BD8()
 {
-    func_00107C90(data_0082F404);
+    memFree(data_0082F404);
     return data_0082F404;
 }
 
@@ -1319,4 +1319,36 @@ void func_004A8AC0(s32 arg0)
     func_005D7D54(temp_a0 + 0x288, temp_a0 + 0x36C, temp_s2 * 0xE4);
     data_006C3E60->mField280 = (s32) (data_006C3E60->mField280 - 1);
     return;
+}
+
+/* Synthesized from m2c (0x004AA9A0) */
+s32 func_004AA9A0(s32 arg0, s32 arg1, s32 arg2)
+{
+    if (arg0 == 1 && arg1 == 4)
+        return 1;
+    if (arg1 == 5 || arg1 == 6 || arg1 == 0xD)
+    {
+        if (arg0 == 1 || (arg0 == 2 && (arg2 == 3 || arg2 == 4)))
+            return 1;
+    }
+    return 0;
+}
+
+/* Synthesized from m2c (0x004AAC18) */
+typedef struct UnkObj4AAC18_elem
+{
+    char pad00[0xB0];
+    u8 mFieldB0; /* 0xB0 */
+} UnkObj4AAC18_elem;
+
+s32 func_004AAC18(s32 arg0, s32 arg1)
+{
+    s32 i;
+    for (i = 0; i < data_006C3E60->mField81A4; i++)
+    {
+        UnkObj4AAC18_elem *e = (void *)((u8 *)data_006C3E60 + i * 0xB4 + 0x81A8);
+        if (((e->mFieldB0 >> (arg0 + 2)) & 1) && ((e->mFieldB0 >> arg1) & 1))
+            return 1;
+    }
+    return 0;
 }

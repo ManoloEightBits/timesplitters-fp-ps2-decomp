@@ -232,7 +232,8 @@ typedef struct UnkObj48F600_temp_a0
     s32 mField1C; /* 0x1C */
 } UnkObj48F600_temp_a0;
 
-s32 func_0048F600(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab MM_TileBufferSize (mapmaker/mm_tiles.c)
+s32 MM_TileBufferSize(s32 arg0)
 {
     void *temp_a0;
 
@@ -291,7 +292,8 @@ extern char data_006B6BD0;
 void func_00104B28(s32);
 
 /* Synthesized from m2c (0x0048F5C0) */
-void func_0048F5C0(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab MM_ItemGroupName (mapmaker/mm_objs.c)
+void MM_ItemGroupName(s32 arg0)
 {
     func_00104B28(*(s32 *)((arg0 * 0x18) + (u8 *)&data_006B6BD0));
 }
@@ -318,12 +320,12 @@ void func_0048C438(void)
 }
 
 void func_0048FC58();
-void func_0048F650();
+void MM_ResetTiles();
 
 /* Synthesized from m2c (0x0048C7C0) */
 void func_0048C7C0(void)
 {
-    func_0048F650();
+    MM_ResetTiles();
     func_0048F6E8();
     func_0048FC58();
 }
@@ -1009,7 +1011,8 @@ typedef struct UnkObj48F560_elem
     s16 mField02; /* 0x02 */
 } UnkObj48F560_elem;
 
-void func_0048F560(void *arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab MM_ItemGroupCount (mapmaker/mm_objs.c)
+void MM_ItemGroupCount(void *arg0, s32 arg1)
 {
     s32 *temp_t2;
     s32 temp_t3;

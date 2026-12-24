@@ -9,7 +9,7 @@
 s32 dlSetZB(s32);                      // 0x002CFD50
 s32 func_002D0488(s32);                      // 0x002D0488
 s32 dlSetBlend(s32);                      // 0x002D0960
-void func_002D19D0(s32, s32, s32, s32, s32); // 0x002D19D0
+void dlFillRectangle(s32, s32, s32, s32, s32); // 0x002D19D0
 extern s32 data_00828700;
 
 void func_00350248()
@@ -19,7 +19,7 @@ void func_00350248()
     temp_s0 = func_002D0488(3);
     dlSetBlend(1);
     dlSetZB(0);
-    func_002D19D0(0, 0, 0x80, 0x80, 0x7F);
+    dlFillRectangle(0, 0, 0x80, 0x80, 0x7F);
     func_002D0488(temp_s0);
 }
 

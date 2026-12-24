@@ -389,3 +389,15 @@ s32 func_003B0DE0(s32 arg0, s32 arg1, UnkObj3B0DE0_arg2 *arg2, s32 arg3, s32 arg
     }
     return 1;
 }
+
+/* Synthesized from m2c (0x003B0D70) */
+s32 func_003B0D70(s32 *arg0, s32 arg1, f32 fparg0)
+{
+    s32 i;
+    for (i = 0; i < arg1; i++)
+    {
+        if ((f32) arg0[i] <= fparg0 && arg0[i] >= data_0082BAE8)
+            return (s32) fparg0;
+    }
+    return -1;
+}

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/prop.h"
 #include "game/unk_00643674.h"
 #include "game/player.h"
 #include "game/unk_006C3E60.h"
@@ -13,7 +14,7 @@ s32 func_00104B28();                 // 0x00104B28
 void func_0010FA58();                // 0x0010FA58
 void func_00111F70();                // 0x00111F70
 void func_00134E18(s32, s32);        // 0x00134E18
-s32 func_001441D8(s32);              // 0x001441D8
+s32 lvGetLevelSetup(s32);              // 0x001441D8
 s32 func_00159008(s32, void *);      // 0x00159008
 void func_0027E388();                // 0x0027E388
 void func_00385B80();                // 0x00385B80
@@ -243,7 +244,7 @@ void func_004CE2D0()
     s32 temp_a0;
     s32 temp_v0;
 
-    temp_v0 = func_001441D8(lvlevelnum);
+    temp_v0 = lvGetLevelSetup(lvlevelnum);
     temp_a0 = temp_v0;
     if (data_006B4D74 == 0)
     {
@@ -1275,4 +1276,36 @@ s32 func_004CE058(void)
         return (s32)&data_006D1820;
     }
     return (s32)&data_006D1790;
+}
+
+
+/* Synthesized from m2c (0x004CFC10) */
+typedef struct UnkObj4CFC10
+{
+    char pad00[0x14];
+    u32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    char pad1C[0x4];
+    s32 mField20; /* 0x20 */
+} UnkObj4CFC10;
+typedef struct UnkObj4CFC10_var_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x19C];
+    f32 mField1CC; /* 0x1CC */
+} UnkObj4CFC10_var_t3;
+
+s32 func_004CFC10(UnkObj4CFC10 *arg0)
+{
+    UnkObj4CFC10_var_t3 *p = (void *)propFromHandle64A4D4((u32 *)&arg0->mField14);
+    if (p == 0 || p->mField1CC <= 0.0f)
+    {
+        if (data_00628E9D == 3)
+            arg0->mField20 = 1;
+        arg0->mField18 = 1;
+        ((void (*)(void *))func_004CFA58)(arg0);
+        return 2;
+    }
+    return 0;
 }

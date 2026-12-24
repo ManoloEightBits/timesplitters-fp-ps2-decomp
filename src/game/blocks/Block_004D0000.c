@@ -932,7 +932,7 @@ s32 func_004D2928(UnkObj4D2928 *arg0)
 
 extern s32 lvlevelnum;
 extern char data_006B6F48;
-void *func_001441D8(s32);
+void *lvGetLevelSetup(s32);
 s32 func_00479C30(s32);
 s32 func_004CEA70(s32, s32, s32, s32);
 s32 func_004CEB58(s32, s32);
@@ -980,7 +980,7 @@ s32 func_004D3730(UnkObj4D3730 *arg0)
     void *temp_s5;
     void *temp_v0_2;
 
-    temp_v0_2 = func_001441D8(lvlevelnum);
+    temp_v0_2 = lvGetLevelSetup(lvlevelnum);
     temp_s5 = ((UnkObj4D3730_temp_v0_2 *)temp_v0_2)->mField128 + (arg0->mField08 * 0x8C);
     temp_a0 = ((UnkObj4D3730_temp_s5 *)temp_s5)->mField84;
     temp_s2 = ((UnkObj4D3730_temp_v0_2 *)temp_v0_2)->mField130 + (arg0->mField00 * 0xB4);

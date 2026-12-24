@@ -312,7 +312,7 @@ void func_00245180(void)
 }
 
 extern s32 lvlevelnum;
-void *func_00143848();
+void *lvGetInfo();
 
 /* Synthesized from m2c (0x00247528) */
 typedef struct UnkObj247528_temp_v0
@@ -338,7 +338,7 @@ s32 func_00247528(void)
         var_v0 = 0;
         break;
     case 0x64:
-        temp_v0 = func_00143848();
+        temp_v0 = lvGetInfo();
         if (temp_v0 != ((void *)0))
         {
             var_v0 = 1;

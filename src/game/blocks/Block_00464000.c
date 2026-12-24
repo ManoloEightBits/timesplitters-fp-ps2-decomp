@@ -382,3 +382,45 @@ void func_004652E0(void)
     } while (var_s1 < 0x28);
     return;
 }
+
+extern s32 data_0074F388;
+void func_001C7C40(s32);
+void func_001C7E70();
+s32 netGetNumLocalPlayers();
+
+/* Synthesized from m2c (0x004661C0) */
+typedef struct UnkObj4661C0_temp_s2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x244];
+    s32 mField250; /* 0x250 */
+} UnkObj4661C0_temp_s2;
+
+void func_004661C0(u32 arg0)
+{
+    s32 temp_s0;
+    void *temp_s2;
+
+    if (arg0 < 4U)
+    {
+        temp_s2 = *(void **)((arg0 * 4) + &data_0082D8A8);
+        ((UnkObj4661C0_temp_s2 *)temp_s2)->mField00 = 1;
+        ((UnkObj4661C0_temp_s2 *)temp_s2)->mField08 = 0;
+        ((UnkObj4661C0_temp_s2 *)temp_s2)->mField250 = 0;
+        if ((func_00460C98(arg0) != 0) && (arg0 == 0))
+        {
+            temp_s0 = func_001C7C18();
+            func_001C7E70();
+            func_001C7C40(temp_s0);
+        }
+        if (netGetNumLocalPlayers() >= 2)
+        {
+            *(f32 *)&((UnkObj4661C0_temp_s2 *)temp_s2)->mField08 = 2.0f;
+        }
+        func_004660E0(arg0);
+        ((UnkObj4661C0_temp_s2 *)temp_s2)->mField00 = (s32) (((UnkObj4661C0_temp_s2 *)temp_s2)->mField00 | 0x80);
+    }
+    return;
+}

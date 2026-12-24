@@ -527,3 +527,27 @@ s32 func_00101850(s32 *arg0)
     }
     return 1;
 }
+
+/* Synthesized from m2c (0x00100388) */
+typedef struct UnkObj100388_elem
+{
+    s32 mField00; /* 0x00 */
+} UnkObj100388_elem;
+
+s32 func_00100388(s8 *arg0)
+{
+    if (*arg0 != 0)
+    {
+        s32 i;
+        for (i = 1; i < data_0066EBB4; i++)
+        {
+            if (func_005D9D18(arg0, ((s32 *)(*(s32 *)&data_0066EBB8))[i]) == 0)
+            {
+                data_00780028 = i;
+                return i;
+            }
+        }
+    }
+    data_00780028 = 0;
+    return 0;
+}

@@ -155,7 +155,7 @@ void func_005228F0(UnkObj5228F0 *arg0, s32 arg1, s32 arg2)
     func_00522840(arg0->mField13, arg0, arg1, arg2);
 }
 
-void func_002D19D0();
+void dlFillRectangle();
 
 /* Synthesized from m2c (0x00522088) */
 typedef struct UnkObj522088_arg2
@@ -169,7 +169,7 @@ void func_00522088(s32 arg0, s32 arg1, UnkObj522088_arg2 *arg2)
     u8 temp_a4;
 
     temp_a4 = arg2->mField88;
-    func_002D19D0(arg0, arg1, (s32) ((f32) arg0 + (((f32) temp_a4 * 4e+01f) / 255.0f)), arg1 + 4, temp_a4 | 0x17FF1700);
+    dlFillRectangle(arg0, arg1, (s32) ((f32) arg0 + (((f32) temp_a4 * 4e+01f) / 255.0f)), arg1 + 4, temp_a4 | 0x17FF1700);
 }
 
 s32 func_0010AAA8(s32);

@@ -287,3 +287,35 @@ void func_00242D38(UnkObj242D38 *arg0, UnkObj242D38_arg1 *arg1, UnkObj242D38_arg
     arg2->mField00 = ((a.x * c.x) + (a.y * c.y) + (a.z * c.z)) / ((a.x * a.x) + (a.y * a.y) + (a.z * a.z));
     arg2->mField04 = ((b.x * c.x) + (b.y * c.y) + (b.z * c.z)) / ((b.x * b.x) + (b.y * b.y) + (b.z * b.z));
 }
+
+/* Synthesized from m2c (0x00242F50) */
+typedef struct UnkObj242F50
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+    char pad20[0x1D8];
+    void *mField1F8; /* 0x1F8 */
+} UnkObj242F50;
+typedef struct UnkObj242F50_temp_a1
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x24];
+    u16 mField28; /* 0x28 */
+} UnkObj242F50_temp_a1;
+
+s32 func_00242F50(UnkObj242F50 *arg0, s32 (*arg1)(void *, void *))
+{
+    s32 n = 0;
+    s32 i;
+    UnkObj242F50_temp_a1 **list = (void *)arg0->mField1F8;
+    if (list != 0)
+    {
+        for (i = 0; i < arg0->mField1C; i++)
+        {
+            UnkObj242F50_temp_a1 *e = list[i];
+            if (e->mField00 >= 0.0f && !(e->mField28 & 0x40C) && (arg1 == 0 || arg1(arg0, e) != 0))
+                n++;
+        }
+    }
+    return n;
+}

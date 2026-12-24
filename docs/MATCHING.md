@@ -570,3 +570,23 @@ floats. The others are one more saved register, or arguments past the eighth, wh
 - **Matches alone but not in its block**: see which neighbour breaks. A callee defined as `void` whose result is used returns it
   (`func_0049F668`); a parameter the function never reads is a register m2c took for one (`func_0037C238`); a definition with
   an `s8` parameter that a function above calls with nothing takes an `s32` (`func_00531140`).
+
+### Conditions m2c writes with commas (2026-12-24)
+
+273 drafts (125 KB) had an assignment inside a condition, `if (A || (v = 1, (B))) { v = 0; } return v;`: the compiler filled a
+delay slot, and m2c keeps the order. Follow every path to the value it returns and write that; about 45 functions matched so, most at
+the first or second try. `condition_forms.py` only takes the assignment out, which brings 187 of 713 drafts closer but rarely ends them.
+
+- **A function that answers yes or no**: `if (A && B && (C || D)) return 1; return 0;` first (`func_00460C98`, `func_002F18E0`),
+  then `return A && B;` (`func_0014B1F0`), then a `return` for each guard (`func_004D7BD8`, `func_004F6560`).
+- **`return 0;` written twice**, once inside the outer `if` and once at the end, is not the same code as once
+  (`func_0038AD18`, `func_00106048`).
+- **A loop with `goto` that ends in the same condition** is a `for` over an array with a `return` inside (`func_004618D8`,
+  `func_004AAC18`). With a member at an offset, an array of structs folds it into the address; the cast does not
+  (`func_00501AB0`, `func_0052EF68`).
+- **A loop down to `-1`**: `while (i-- != 0)`, not `for (i = n - 1; i != -1; i--)` (`func_0039D488`, `func_00337D50`).
+- **A square compared in a loop**: compute it before (`f32 r = d * d;`, `func_00188CE8`). The compiler does not move it itself.
+- **Which float loads first**: `b > a` in place of `a < b` (`func_00291240`).
+- **`v = &data_0074F45C; f(*v);`**: numbers of the source, `if (A) f(70.0f); else f(80.0f);` with the call written twice
+  (`func_00469E90`, `func_00468708`).
+- **`y = (s32) ((f32) y + K)` step after step** where m2c has a float: the position is an integer all along (`func_00513B10`).

@@ -97,7 +97,8 @@ typedef struct UnkObj189258_temp_a0
     s32 mField04; /* 0x04 */
 } UnkObj189258_temp_a0;
 
-void func_00189258(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab padDeleteDynaPlacePad (pad/pad.c)
+void padDeleteDynaPlacePad(s32 arg0)
 {
     void *temp_a0;
 
@@ -705,7 +706,7 @@ s32 func_0018B628(s32 arg0)
 }
 
 extern s32 lvlevelnum;
-void *func_001441D8(s32);
+void *lvGetLevelSetup(s32);
 void func_00189A08(s32, s32, s32, s32, s32, void *);
 
 /* Synthesized from m2c (0x00189BB0) */
@@ -721,7 +722,7 @@ s32 func_00189BB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     s32 var_v0;
     void *temp_v0;
 
-    temp_v0 = func_001441D8(lvlevelnum);
+    temp_v0 = lvGetLevelSetup(lvlevelnum);
     if ((arg0 != -1) && ((arg0 < 0) || (arg0 >= ((UnkObj189BB0_temp_v0 *)temp_v0)->mField68)))
     {
         var_v0 = 0;
@@ -999,4 +1000,45 @@ s32 func_00189038(UnkObj189038 *arg0, s32 arg1, s32 *arg2)
         } while (var_a1 != 0);
     }
     return var_v0;
+}
+
+/* Synthesized from m2c (0x00188CE8) */
+typedef struct UnkObj188CE8
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj188CE8;
+typedef struct UnkObj188CE8_var_t2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj188CE8_var_t2;
+
+s32 func_00188CE8(UnkObj188CE8 *arg0, s32 arg1, s32 *arg2, f32 fparg0)
+{
+    s32 n = 0;
+    f32 r = fparg0 * fparg0;
+    s32 i;
+    for (i = 0; i < numpads; i++)
+    {
+        UnkObj188CE8_var_t2 *e = (void *)(levelpads + i * 0x20);
+        if (e->mField04 & 1)
+        {
+            f32 dx = e->mField0C - arg0->mField00;
+            f32 dy = e->mField10 - arg0->mField04;
+            f32 dz = e->mField14 - arg0->mField08;
+            if (dx * dx + dy * dy + dz * dz < r)
+            {
+                arg2[n++] = i;
+                if (n >= arg1)
+                    return n;
+            }
+        }
+    }
+    return n;
 }

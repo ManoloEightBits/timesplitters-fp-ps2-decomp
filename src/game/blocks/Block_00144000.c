@@ -242,8 +242,8 @@ extern s32 data_0063BAB8;
 extern s32 data_0063BABC;
 extern s32 data_0063BAC0;
 extern s32 data_00628E50;
-s32 func_00144168(s32);
-s32 func_001440C0(s32);
+s32 lvGetSTORYSetup(s32);
+s32 lvGetARCADESetup(s32);
 
 /* Synthesized from m2c (0x001441D8) */
 typedef struct UnkObj1441D8_var_a7
@@ -257,7 +257,8 @@ typedef struct UnkObj1441D8_elem
     u8 mField4D; /* 0x4D */
 } UnkObj1441D8_elem;
 
-s32 func_001441D8(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab lvGetLevelSetup (lv/lvsetup.c)
+s32 lvGetLevelSetup(s32 arg0)
 {
     if (data_0063BABC != arg0 || ((UnkObj1441D8_elem *)(u8 *)&data_00628E50)->mField4D != data_0063BAC0)
     {
@@ -265,11 +266,11 @@ s32 func_001441D8(s32 arg0)
         data_0063BAC0 = ((UnkObj1441D8_elem *)(u8 *)&data_00628E50)->mField4D;
         if (data_0063BAC0 == 0xA)
         {
-            data_0063BAB8 = func_00144168(arg0);
+            data_0063BAB8 = lvGetSTORYSetup(arg0);
         }
         else
         {
-            data_0063BAB8 = func_001440C0(arg0);
+            data_0063BAB8 = lvGetARCADESetup(arg0);
         }
     }
     return data_0063BAB8;
@@ -447,7 +448,7 @@ void lvLevelSetPadNumbers(void)
     void *temp_s0_2;
     void *temp_v0;
 
-    temp_v0 = func_001441D8(lvlevelnum);
+    temp_v0 = lvGetLevelSetup(lvlevelnum);
     if (temp_v0 != ((void *)0))
     {
         for (var_s1 = 0; var_s1 < ((UnkObj1455D0_temp_v0 *)temp_v0)->mField18; var_s1++)

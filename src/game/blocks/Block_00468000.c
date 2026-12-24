@@ -342,35 +342,36 @@ void func_0046B5B8(void)
     return;
 }
 
-void func_00468EB8();
-void func_00468F70(s32, s32, s32, s32);
-void func_00469060(s32, s32, s32, s32, s32);
+void setup_setControl();
+void setup_setAxis(s32, s32, s32, s32);
+void setup_setDPad(s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x00469288) */
-void func_00469288(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab setup_setControls (menu/ingame.c)
+void setup_setControls(s32 arg0)
 {
-    func_00468EB8(arg0, 3, 4);
-    func_00468EB8(arg0, 4, 1);
-    func_00468EB8(arg0, 0x10, 0x200);
-    func_00468EB8(arg0, 5, 8);
-    func_00468EB8(arg0, 6, 2);
-    func_00468EB8(arg0, 0xD, 0x400);
-    func_00468EB8(arg0, 7, 0x80);
-    func_00468EB8(arg0, 8, 0x10);
-    func_00468EB8(arg0, 9, 0x20);
-    func_00468EB8(arg0, 0xA, 0x40);
-    func_00468F70(arg0, 0xB, 0, 4);
-    func_00468F70(arg0, 0xC, 0, 3);
-    func_00468F70(arg0, 0xE, 0, 2);
-    func_00468F70(arg0, 0xF, 0, 1);
-    func_00469060(arg0, 0x11, 0, 0x1000, 0x4000);
-    func_00469060(arg0, 0x12, 0, 0x8000, 0x2000);
-    func_00468F70(arg0, 0xB, 1, 4);
-    func_00468F70(arg0, 0xC, 1, 3);
-    func_00468F70(arg0, 0xE, 1, 2);
-    func_00468F70(arg0, 0xF, 1, 1);
-    func_00469060(arg0, 0x11, 1, 0x1000, 0x4000);
-    func_00469060(arg0, 0x12, 1, 0x8000, 0x2000);
+    setup_setControl(arg0, 3, 4);
+    setup_setControl(arg0, 4, 1);
+    setup_setControl(arg0, 0x10, 0x200);
+    setup_setControl(arg0, 5, 8);
+    setup_setControl(arg0, 6, 2);
+    setup_setControl(arg0, 0xD, 0x400);
+    setup_setControl(arg0, 7, 0x80);
+    setup_setControl(arg0, 8, 0x10);
+    setup_setControl(arg0, 9, 0x20);
+    setup_setControl(arg0, 0xA, 0x40);
+    setup_setAxis(arg0, 0xB, 0, 4);
+    setup_setAxis(arg0, 0xC, 0, 3);
+    setup_setAxis(arg0, 0xE, 0, 2);
+    setup_setAxis(arg0, 0xF, 0, 1);
+    setup_setDPad(arg0, 0x11, 0, 0x1000, 0x4000);
+    setup_setDPad(arg0, 0x12, 0, 0x8000, 0x2000);
+    setup_setAxis(arg0, 0xB, 1, 4);
+    setup_setAxis(arg0, 0xC, 1, 3);
+    setup_setAxis(arg0, 0xE, 1, 2);
+    setup_setAxis(arg0, 0xF, 1, 1);
+    setup_setDPad(arg0, 0x11, 1, 0x1000, 0x4000);
+    setup_setDPad(arg0, 0x12, 1, 0x8000, 0x2000);
     return;
 }
 
@@ -818,5 +819,118 @@ void func_0046B678(s32 arg0)
     func_00158030(data_00643674);
     func_00152010();
     func_00159588(0, func_00104B28(0x19C7), 0, 0);
+    return;
+}
+
+extern f32 data_0074F418;
+extern f32 data_0074F41C;
+void func_00151FE8(s32);
+s32 func_00467FC8(void *);
+void func_004684E8(void *);
+s32 func_004689D0(s32);
+
+/* Synthesized from m2c (0x00468708) */
+typedef struct UnkObj468708
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+    char pad3C[0x1A4];
+    s32 mField1E0; /* 0x1E0 */
+} UnkObj468708;
+typedef struct UnkObj468708_elem
+{
+    char pad00[0x104];
+    u16 mField104; /* 0x104 */
+} UnkObj468708_elem;
+typedef struct UnkObj468708_sp0
+{
+    char pad00[0x60];
+} UnkObj468708_sp0;
+
+void func_00468708(UnkObj468708 *arg0)
+{
+    UnkObj468708_sp0 sp0;
+    s32 temp_s1;
+
+    temp_s1 = func_00467FC8(&sp0);
+    if (func_004689D0(arg0->mField38) != 0) func_00151C98(0, func_00104B28(0x1749), 0, func_00468488, 80.0f);
+    else func_00151C98(0, func_00104B28(0x1749), 0, func_00468488, 65.0f);
+    func_00151FE8(arg0->mField1E0);
+    if ((((UnkObj468708_elem *)(u8 *)(((data_00643670 * 0x1E8) + &data_00643678)))->mField104 == 0) && (temp_s1 > 0))
+    {
+        func_004684E8(arg0);
+    }
+    else
+    {
+        func_00468618(arg0);
+    }
+    func_00158030(data_00643674);
+    if ((((UnkObj468708_elem *)(u8 *)(((data_00643670 * 0x1E8) + &data_00643678)))->mField104 != 0) || (temp_s1 <= 0))
+    {
+        func_00159588(0, func_00104B28(0x19C7), 0, 0);
+    }
+    func_00159588(1, func_00104B28(0x19C8), 0, 0);
+    return;
+}
+
+extern f32 data_0074F45C;
+extern f32 data_0074F460;
+extern s32 data_0074F430;
+extern s32 data_0074F438;
+extern s32 data_0074F440;
+extern s32 data_0074F448;
+extern s32 data_0074F450;
+extern s32 data_0074F458;
+void func_0014DF90(s32, f32);
+void func_0014E008();
+void func_0014E218();
+void func_0014E248();
+void func_0014F0B8(s32);
+void func_00151740(s32);
+void func_00468D58(s32, s32, s32);
+
+/* Synthesized from m2c (0x00469E90) */
+typedef struct UnkObj469E90_elem
+{
+    char pad00[0x1E0];
+    s32 mField1E0; /* 0x1E0 */
+} UnkObj469E90_elem;
+
+void func_00469E90(s32 arg0)
+{
+
+    ((UnkObj469E90_elem *)(u8 *)(((data_00643670 * 0x1E8) + &data_00643678)))->mField1E0 = 0;
+    func_00151568(1, 1, 1, 0);
+    if (func_00468A50() != 0) func_0014DF90(0, 70.0f);
+    else func_0014DF90(0, 80.0f);
+    func_00151740(0x2100);
+    func_0014E218();
+    func_00469E18(0x18FC, 1, 3);
+    func_00469E18(0x18FD, 1, 4);
+    func_00469E18(0x18FE, 1, 5);
+    func_00469E18(0x18FF, 1, 6);
+    func_00469E18(0x18FA, 1, 7);
+    func_00469E18(0x18F8, 1, 8);
+    func_00469E18(0x18FB, 1, 9);
+    func_00469E18(0x18F9, 0, 0xA);
+    func_0014E8F0(&data_0074F430, 0xB, 0, 0, 0, 0);
+    func_00468D58(func_0014E360(), 0, 1);
+    func_0014E8F0(&data_0074F438, 0xC, 0, 0, 0, 0);
+    func_00468D58(func_0014E360(), 0, 0);
+    func_00469E18(0x1901, 0, 0xD);
+    func_0014E8F0(&data_0074F440, 0xE, 0, 0, 0, 0);
+    func_00468D58(func_0014E360(), 0, 1);
+    func_0014E8F0(&data_0074F448, 0xF, 0, 0, 0, 0);
+    func_00468D58(func_0014E360(), 0, 0);
+    func_00469E18(0x1900, 1, 0x10);
+    func_0014E8F0(&data_0074F450, 0x11, 4, 0, 0, 0);
+    func_00159B80(0, 0);
+    func_0014F0B8(func_00104B28(0x1785));
+    func_0014E8F0(&data_0074F458, 0x12, 4, 0, 0, 0);
+    func_00159B80(0, 0);
+    func_0014F0B8(func_00104B28(0x177B));
+    func_0014E248();
+    func_0014E008();
+    setup_setControls(arg0);
     return;
 }

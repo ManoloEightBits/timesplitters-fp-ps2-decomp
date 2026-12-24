@@ -161,14 +161,16 @@ void func_0022A948(void)
 void func_00161168(s32);
 
 /* Synthesized from m2c (0x00229FB0) */
-void func_00229FB0(void)
+// name: TS2 OPM53 SCUS-97176 symtab weatherSnowPreload (fx/weather.c)
+void weatherSnowPreload(void)
 {
     func_00161168(0x100000);
     return;
 }
 
 /* Synthesized from m2c (0x0022A768) */
-void func_0022A768(void)
+// name: TS2 OPM53 SCUS-97176 symtab weatherRainPreload (fx/weather.c)
+void weatherRainPreload(void)
 {
     func_00161168(0x80000);
     return;

@@ -444,7 +444,7 @@ s32 func_004F0280(void)
     return ((s32 (*)())((UnkObj4F0280_data_006E3D18 *)data_006E3D18)->mField04)() != 0;
 }
 
-void func_0010E490();
+void joyTick();
 void func_0010F098(s32, void *, s32);
 void func_0010F2A8(s32, void *, s32);
 s32 func_004F6AA0(s32);
@@ -462,7 +462,7 @@ void func_004F06C0(s32 arg0)
     s32 var_s0;
 
     var_s0 = 0;
-    func_0010E490();
+    joyTick();
     char *tmp1 = (arg0 > 0);
     if (!(!tmp1))
     {
@@ -643,4 +643,24 @@ s32 func_004F0450(void)
         return 1;
     }
     return 0;
+}
+
+/* Synthesized from m2c (0x004F0638) */
+typedef struct UnkObj4F0638_data_006E3D18
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj4F0638_data_006E3D18;
+
+s32 func_004F0638(void)
+{
+    if (data_006E3D28 != 0 && ((s32 (*)())((UnkObj4F0638_data_006E3D18 *)data_006E3D18)->mField14)() != 0)
+    {
+        data_006E3D28 = 0;
+        data_006E3D24 = 0;
+        data_006E3D14 = 0;
+        data_006E3D34 = 0;
+        return 1;
+    }
+    return data_006E3D24 == 0;
 }

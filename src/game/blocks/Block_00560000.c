@@ -1388,3 +1388,26 @@ s32 func_00562828(s32 *arg0, s64 *arg1)
     }
     return temp_v0;
 }
+
+extern s32 data_006FDE90;
+extern s32 data_006FDE94;
+extern s64 data_006FDE98;
+
+/* Synthesized from m2c (0x00561C68) */
+s32 func_00561C68(s32 *arg0, s64 *arg1)
+{
+    if (data_006FDE90 != 0)
+    {
+    if (data_006FDE94 == 0x7D9)
+        *arg0 = 0x5A;
+    else if (data_006FDE94 == 0x37A)
+        *arg0 = 0xDC;
+    else if (data_006FDE94 != 0)
+        *arg0 = 0x5B;
+    else
+        *arg0 = 0;
+    *arg1 = data_006FDE98;
+    return 2;
+    }
+    return 1;
+}

@@ -117,7 +117,7 @@ void *func_004DBA78(UnkObj4DBA78 *arg0)
 extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
 extern u8 data_006D6AB0;
-void func_002D19D0(s32, s32, s32, s32, s32);
+void dlFillRectangle(s32, s32, s32, s32, s32);
 void func_001FB8C8(u8, s32);
 void dlSetZB(s32);
 void dlSetBlend(s32);
@@ -134,7 +134,7 @@ void func_004DBED0(void)
     func_004DC158();
     func_001FB8C8(data_006D6AB0, 1);
     dlSetBlend(1);
-    func_002D19D0(0, 0, data_0066EBAC, data_0066EBB0, 0xF);
+    dlFillRectangle(0, 0, data_0066EBAC, data_0066EBB0, 0xF);
 }
 
 extern s32 data_0064606C;
@@ -621,7 +621,7 @@ void func_004D9E80(UnkObj4D9E80 *arg0)
     }
 }
 
-void *func_001441D8(s32);
+void *lvGetLevelSetup(s32);
 s32 func_004DBD00(void *);
 
 /* Synthesized from m2c (0x004DBC18) */
@@ -648,7 +648,7 @@ s32 func_004DBC18(s32 arg0)
 
     var_s2 = 0;
     var_s4 = 0;
-    temp_v0 = func_001441D8(lvlevelnum);
+    temp_v0 = lvGetLevelSetup(lvlevelnum);
     if ((((UnkObj4DBC18_temp_v0 *)temp_v0)->mField12C) > 0)
     {
         var_s0 = 0;

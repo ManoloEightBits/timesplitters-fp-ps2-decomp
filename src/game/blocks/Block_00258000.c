@@ -54,7 +54,7 @@ void func_002596D8(f32 fparg0, f32 fparg1)
     return;
 }
 
-void func_002D19D0(s32, s32, s32, s32, s32);
+void dlFillRectangle(s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x0025BF88) */
 void func_0025BF88(void)
@@ -72,10 +72,10 @@ void func_0025BF88(void)
     temp_s1 = currentwindow->top + temp_f0;
     temp_s0 = tmp1 - temp_f0;
     dlSetBlend(1);
-    func_002D19D0(currentwindow->left, currentwindow->top, currentwindow->right + 1, temp_s1, 0x7F);
-    func_002D19D0(currentwindow->left, temp_s0, currentwindow->right + 1, currentwindow->bottom + 1, 0x7F);
-    func_002D19D0(currentwindow->left, temp_s1, temp_s3, temp_s0, 0x7F);
-    func_002D19D0(temp_s4, temp_s1, currentwindow->right + 1, temp_s0, 0x7F);
+    dlFillRectangle(currentwindow->left, currentwindow->top, currentwindow->right + 1, temp_s1, 0x7F);
+    dlFillRectangle(currentwindow->left, temp_s0, currentwindow->right + 1, currentwindow->bottom + 1, 0x7F);
+    dlFillRectangle(currentwindow->left, temp_s1, temp_s3, temp_s0, 0x7F);
+    dlFillRectangle(temp_s4, temp_s1, currentwindow->right + 1, temp_s0, 0x7F);
     return;
 }
 
@@ -121,7 +121,7 @@ void func_0025A808(void)
     temp_s0 = ((UnkObj25A808_temp_a0 *)temp_a0)->mField7C;
     if (func_0039A8E0(temp_a0) != 0)
     {
-        func_002D19D0(currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, 0x7F);
+        dlFillRectangle(currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, 0x7F);
     }
     else
     {

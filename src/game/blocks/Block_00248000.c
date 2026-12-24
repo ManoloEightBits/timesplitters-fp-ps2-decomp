@@ -583,3 +583,26 @@ void func_00249B80(UnkObj249B80 *arg0)
     func_0010D158(temp_s3, temp_s1, temp_s2, (f32) temp_s0, (f32) func_00247ED0(var_s0));
     return;
 }
+
+s32 func_0024B558(s32, s32);
+
+/* Synthesized from m2c (0x0024B5C8) */
+typedef struct UnkObj24B5C8
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x154];
+    s32 mField158; /* 0x158 */
+} UnkObj24B5C8;
+
+s32 func_0024B5C8(UnkObj24B5C8 *arg0, s32 *arg1)
+{
+    s32 i;
+    if (((s32 *)&data_0080ED08)[arg0->mField00] < arg1[arg0->mField00] + arg0->mField158)
+        return 1;
+    for (i = 1; i < 14; i++)
+    {
+        if (arg1[i] != 0 && i != arg0->mField00 && func_0024B558(i, arg0->mField00) != 0)
+            return 1;
+    }
+    return 0;
+}

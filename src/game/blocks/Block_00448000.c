@@ -179,7 +179,7 @@ void func_0044B050(s32 arg0, UnkObj44B050_arg1 *arg1)
 }
 
 extern f32 data_0060CDB0;
-void func_002D19D0(s32, s32, s32, s32, s32);
+void dlFillRectangle(s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x00448988) */
 typedef struct UnkObj448988_arg2
@@ -195,7 +195,7 @@ void func_00448988(s32 arg0, s32 arg1, UnkObj448988_arg2 *arg2)
     f32 temp_f1;
 
     temp_f1 = arg2->mField08;
-    func_002D19D0((s32) (temp_f1 - (data_0060CDB0 * 2.5e+02f)), (s32) (arg2->mField04 + 2.0f), (s32) (temp_f1 - (data_0060CDB0 * 1e+01f)), (s32) (arg2->mField0C - 2.0f), 0x283C6440);
+    dlFillRectangle((s32) (temp_f1 - (data_0060CDB0 * 2.5e+02f)), (s32) (arg2->mField04 + 2.0f), (s32) (temp_f1 - (data_0060CDB0 * 1e+01f)), (s32) (arg2->mField0C - 2.0f), 0x283C6440);
 }
 
 extern s32 data_006B4CF0;

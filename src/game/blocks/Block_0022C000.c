@@ -7,8 +7,8 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_00229FB0();     // 0x00229FB0
-void func_0022A768();     // 0x0022A768
+void weatherSnowPreload();     // 0x00229FB0
+void weatherRainPreload();     // 0x0022A768
 extern s32 data_00805210;
 extern s32 data_00805214;
 extern s32 data_0080521C;
@@ -24,13 +24,13 @@ void func_0022E848()
 void func_0022E868()
 {
     data_00805210 = 1;
-    func_0022A768();
+    weatherRainPreload();
 }
 
 void func_0022E898()
 {
     data_00805214 = 1;
-    func_00229FB0();
+    weatherSnowPreload();
 }
 
 void func_0022F458(s32 arg0)
@@ -103,8 +103,8 @@ void func_0022D0F8(void)
 /* Synthesized from m2c (0x0022EA50) */
 void func_0022EA50(void)
 {
-    func_0022A768();
-    func_00229FB0();
+    weatherRainPreload();
+    weatherSnowPreload();
     return;
 }
 
@@ -237,14 +237,15 @@ void func_0022EB40(void)
     return;
 }
 
-void func_0022A250();
-void func_0022AB88();
-void func_0022D980();
+void weatherSnowGfx();
+void weatherRainGfx();
+void weatherFireFlyGfx();
 s32 dlSetZB(s32);
 s32 func_005E2D00(s32);
 
 /* Synthesized from m2c (0x0022EDB8) */
-void func_0022EDB8(void)
+// name: TS2 OPM53 SCUS-97176 symtab weatherGfx (fx/weather.c)
+void weatherGfx(void)
 {
     s32 *temp_s0;
     s32 temp_s1;
@@ -257,14 +258,14 @@ void func_0022EDB8(void)
     {
         if ((u32) (*temp_s0 - 1) < 2U)
         {
-            func_0022AB88();
+            weatherRainGfx();
         }
     }
     if (data_00805214 != 0)
     {
         if (*temp_s0 == 3)
         {
-            func_0022A250();
+            weatherSnowGfx();
             goto block_6;
         }
     }
@@ -274,7 +275,7 @@ block_6:
     }
     if ((data_00805220 != 0) && (*temp_s0 == 5))
     {
-        func_0022D980();
+        weatherFireFlyGfx();
     }
     dlSetZB(temp_s1);
     return;

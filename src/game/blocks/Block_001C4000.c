@@ -216,7 +216,7 @@ extern s32 data_00653A80;
 extern void * data_007FAB30;
 extern s32 data_007FAB34;
 void *propGetNext(void *, s32);
-void func_001BF710(s32);
+void camSetMode(s32);
 
 /* Synthesized from m2c (0x001C4CC0) */
 typedef struct UnkObj1C4CC0_temp_v0_5
@@ -243,7 +243,7 @@ void func_001C4CC0(void)
     data_0065304C = 0;
     data_00653A78 = 0;
     data_007FAB34 = 0;
-    func_001BF710(6);
+    camSetMode(6);
     temp_v0 = propGetNext(((void *)0), 1);
     data_007FAB30 = temp_v0;
     temp_v0_2 = propGetNext(temp_v0, 1);
@@ -271,7 +271,7 @@ void dlSelectTextureKick(s32);
 s32 func_002D0488(s32);
 void dlSetBlend(s32);
 void func_002D0BF8(s32, s32, s32, s32);
-void func_002D19D0(s32, s32, s32, s32, s32);
+void dlFillRectangle(s32, s32, s32, s32, s32);
 void func_002D3698(s32, s32, s32, s32, u32, u32, s32, s32, s32);
 
 /* Synthesized from m2c (0x001C6100) */
@@ -312,7 +312,7 @@ void func_001C6100(void)
         func_002D0BF8(0, 0, 0xFF, 0xFF);
         dlSelectTextureKick(temp_s3);
         dlSetBlend(1);
-        func_002D19D0(0, 0, 0x100, 0x100, 0);
+        dlFillRectangle(0, 0, 0x100, 0x100, 0);
         func_002D3698(0, 0, 0x100, 0x100, temp_s4, temp_s2, temp_s0_2 + temp_s4, temp_s1 + temp_s2, 0x5A5A5A7F);
         func_002D0488(temp_s5);
         func_002CDFA8(func_001C5C78());
@@ -410,7 +410,7 @@ extern s32 data_00628EA0;
 extern s32 lvlevelnum;
 void func_00122828(void *, f32, f32, f32);
 void *camCreateView(s32);
-void func_001BF7C0(void *, s32);
+void camSetType(void *, s32);
 void func_002CDF10(s32, s32, void *, void *);
 
 /* Synthesized from m2c (0x001C5D20) */
@@ -435,7 +435,7 @@ void func_001C5D20(void)
                 data_006538D4 = temp_v0;
                 if (temp_v0 != ((void *)0))
                 {
-                    func_001BF7C0(temp_v0, 3);
+                    camSetType(temp_v0, 3);
                     func_001C0840(data_006538D4, &data_006538E8, 0);
                     temp_f12 = data_0061ECD8 + 8355841.0f;
                     ((UnkObj1C5D20_data_006538D4 *)data_006538D4)->mField21C = (s32) (((UnkObj1C5D20_data_006538D4 *)data_006538D4)->mField21C & ~1);
@@ -686,7 +686,8 @@ typedef struct UnkObj1C4208_elem
     s32 mField214; /* 0x214 */
 } UnkObj1C4208_elem;
 
-void func_001C4208(UnkObj1C4208 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab camResetFlyData (cam/cam.c)
+void camResetFlyData(UnkObj1C4208 *arg0)
 {
     f32 temp_f1;
     f32 temp_f2;

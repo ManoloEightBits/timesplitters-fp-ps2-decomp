@@ -580,7 +580,7 @@ void func_00511DE0(UnkObj511DE0 *arg0, UnkObj511DE0_arg1 *arg1, UnkObj511DE0_arg
 
 extern char data_006EC7D8;
 void func_00517DA0(s32);
-void *func_001441D8(s32);
+void *lvGetLevelSetup(s32);
 void func_00160E20(s32);
 
 /* Synthesized from m2c (0x00511FB0) */
@@ -669,7 +669,7 @@ typedef struct UnkObj511FB0_lev
 void func_00511FB0(void)
 {
     s32 i;
-    UnkObj511FB0_lev *lev = func_001441D8(lvlevelnum);
+    UnkObj511FB0_lev *lev = lvGetLevelSetup(lvlevelnum);
     data_006EC848 = lev != 0 ? lev->mField118 : 0;
     if (data_006EC848 != 0)
     {

@@ -240,6 +240,32 @@ and `GSBufferWidth` in the order of TS2; the `hr_` and `r_` routes repeat the ca
 | `util/quaternion.c` | `quaternionSlerp` (`0x002745D8`) |
 | `window/window.c` | `windowReset` (`0x00122670`), `windowEnd` (`0x001226A0`), `windowSetCurrent` (`0x001226C0`) |
 
+**Fourth sweep (2026-12-24), 48 more.** The code alone is not the proof here: each has at least two of these, and most have the
+place in their file too. The same calls in the same order: `setup_setControls` (22 calls to three functions, ten, four, two, four, two),
+`camFlyIntroUpdate` (four of sine and cosine, two of one spline, one of the other, `camNextFlyData`), `weatherGfx` (rain, snow and
+fireflies between two `dlSetZB`), `MM_ResetTiles`, `cs_obInstTick`. The same callers: `updateTeamFlags`, `memFree`,
+`MM_ItemGroupCount` with `MM_ItemGroupName`. What they do: `lvGetLevelSetup` asks one function in mode 0xA (story) and the one before
+it otherwise, `camSetMode` and `camGetMode` write and read `0x00653A7C`, `padDeleteDynaPlacePad` clears a bit in `leveldynaplacepads`.
+
+| TS2 file | Functions |
+| --- | --- |
+| `anim/anim.c` | `curAnimSlot1` (`0x0012FAA0`), `curAnimSlot2` (`0x0012FB00`), `curAnimComplete` (`0x0012FB60`), `curAnimLeadingOut` (`0x0012FC00`) |
+| `cam/cam.c` | `camSetMode` (`0x001BF710`), `camGetMode` (`0x001BF778`), `camSetType` (`0x001BF7C0`), `camResetFlyData` (`0x001C4208`), `camNextFlyData` (`0x001C4328`), `camFlyIntroTick` (`0x001C47C8`) |
+| `chr/chr.c` | `updateTeamFlags` (`0x001D57C8`) |
+| `em/dl.c` | `dlFillRectangle` (`0x002D19D0`) |
+| `file/file.c` | `fileLoadCD` (`0x002C7368`) |
+| `fx/weather.c` | `weatherSnowPreload` (`0x00229FB0`), `weatherSnowGfx` (`0x0022A250`), `weatherRainPreload` (`0x0022A768`), `weatherRainGfx` (`0x0022AB88`), `weatherFireFlyPreload` (`0x0022CEF0`), `weatherFireFlyGfx` (`0x0022D980`), `weatherGfx` (`0x0022EDB8`) |
+| `joy/joy.c` | `joyTick` (`0x0010E490`), `cheatTick` (`0x00305F50`) |
+| `lv/lvsetup.c` | `lvGetInfoFromNum` (`0x001437E0`), `lvGetInfo` (`0x00143848`), `lvGetARCADESetup` (`0x001440C0`), `lvGetSTORYSetup` (`0x00144168`), `lvGetLevelSetup` (`0x001441D8`) |
+| `mapmaker/mm_objs.c`, `mm_tiles.c` | `MM_ItemGroupCount` (`0x0048F560`), `MM_ItemGroupName` (`0x0048F5C0`), `MM_TileBufferSize` (`0x0048F600`), `MM_ResetTiles` (`0x0048F650`) |
+| `mem/mem.c` | `memAllocAlign64` (`0x00107B28`), `memFree` (`0x00107C90`) |
+| `menu/ingame.c` | `setup_setControl` (`0x00468EB8`), `setup_setAxis` (`0x00468F70`), `setup_setDPad` (`0x00469060`), `setup_setControls` (`0x00469288`) |
+| `move/move.c` | `MoveTestWall` (`0x001BCCD0`) |
+| `ob/cs_ob.c` | `cs_obInstTick` (`0x00182988`) |
+| `pad/pad.c` | `padDeleteDynaPlacePad` (`0x00189258`) |
+| `prop/prop.c` | `propSpawnProp` (`0x001906D0`), `propCheckSpawnProp` (`0x001908A0`) |
+| `util/spline.c` | `splineCatmullRomPoint3d` (`0x00278708`), `splineCatmullRomPoint1d` (`0x00278D18`) |
+
 **Variables and structs (2026-12-23)**, with `ts2_calls.py globals` and `fields`: 58 variables that functions of both games use at the
 same point. Several functions agree, or the neighbours in memory are the same ones in the same order, or the content of the table is
 identical (those of `inflate`). They are in `config/symbols.txt` under their TS2 name: `checkcards_free`, `checkcards_format`, `mkdir_overwriteok`, `mkdir_copyprotect`, `read_buffer`, `read_fd`, `write_buffer`, `write_len`, `write_overwriteok`, `write_fd`, `border`, `cplens`, `cplext`, `cpdist`, `cpdext`, `mask_bits`, `numpreload`, `flashalpha`, `bgNumRooms`, `levelpads`, `levellinks`, `levelplacementpads`, `leveldynaplacepads`, `lasthallroutecost`, `numpads`, `numlinks`, `numplacementpads`, `numLinksDisabled`, `linksDisabled`, `levelprops`, `particleTypeInfos`, `freeParticleGroups`, `s_Decals`, `s_MaxNumDecals`, `s_FootDecals`, `cloudSpeedU`, `cloudSpeedV`, `cloudScrollU`, `cloudScrollV`, `cloudsRot`, `updateframesi`, `newrndseedval`, `thistexbuf`, `s_CurrentDecodeMovie`, `TotalTextureMem`, `zbmode`, `dlBlendMode`, `dlFixedRGBA`, `bigbuffer`, `downloadbuffer`, `lvlevelnum`, `lvnumplayers`, `skies`, `mapdir1`, `ucodevtxs`, `ucodetris`, `fxtris`, `gfxtag`.
@@ -249,11 +275,11 @@ probably `inventory_s` (`0x23C` bytes). Those of `prop_s`, `emTexture_s`, `skyme
 Not named, because the votes disagree: `mcardstate`/`mcardresult` (`0x0061E614`), `weather`/`defaultweather` (`0x00660F38`), `num_props`
 (`0x0064AEB4`), `updateframesf`/`particleNumScale` (`0x0066EBA8`), and the `screen_*` of `window.c`, seen in one function.
 
-Likely but not named, for want of a second proof: `propSpawnProp` (`0x001906D0`), `lvGetLevelSetup` (`0x001441D8`), `lvGetInfo` (`0x00143848`),
-`dlFillRectangle` (`0x002D19D0`) and `ipWhiten` (`0x001FBCE0`), which support each other, `HitTestLineCylinder` (`0x00117FA0`), `padFileInName`
+Likely but not named, for want of a second proof: `ipWhiten` (`0x001FBCE0`), `HitTestLineCylinder` (`0x00117FA0`), `padFileInName`
 (`0x001846A0`), `hallrouteCalc` (`0x00187F08` or `0x00188088`, which call the same), `emAllocTexture` (`0x002CE578` or `0x002CE408`), `bgLineTest` (`0x0016F018`), `camFlyIntroUpdate` (`0x001C4458`), `hittestMoveCircleToPoint`
-(`0x00116688`), `DistFromWallSq` (`0x001BCBA0`), `moveTestDoSlide` (`0x001BE3F0`), `weatherPreload` (`0x0022E8C8`), `padCreateDynaPlacePad` (`0x00189150`), `ricochetsfx` (`0x001D84C8`), `fileLoadCD` (`0x002C7368`), `creditsTextTick`
-(`0x004DBF90`), `zbtestGfx` (`0x002CB078`), `zbtestAddPoint` (`0x002CB540`), `skyMeshGfx` (`0x00230230`), `GetXOffset` (`0x0010ABC0`). `0x002CF230` is `handler` of `em/em.c`,
+(`0x00116688`), `DistFromWallSq` (`0x001BCBA0`), `moveTestDoSlide` (`0x001BE3F0`), `weatherPreload` (`0x0022E8C8`), `padCreateDynaPlacePad` (`0x00189150`), `ricochetsfx` (`0x001D84C8`), `creditsTextTick`
+(`0x004DBF90`), `zbtestGfx` (`0x002CB078`), `zbtestAddPoint` (`0x002CB540`), `skyMeshGfx` (`0x00230230`), `GetXOffset` (`0x0010ABC0`). `pickupCheckDisappearance`
+(`0x001B6220`), `hittestLinePoly` (`0x00119510`), `padGetHallNum` (`0x00189298`), `loadbarSetAmountFileDone` (`0x0027B970`). `0x002CF230` is `handler` of `em/em.c`,
 too common a word for a global name. `func_00277F18` stands where TS2 calls `newrnd`, but its code is another.
 
 Looked at and not named: `func_002D3698` and `func_002DB640` (both stand where TS2 calls `dlTextureRectangle`),

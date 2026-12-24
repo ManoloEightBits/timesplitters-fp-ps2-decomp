@@ -1119,7 +1119,7 @@ void func_001998D8();
 void func_001ACAE8();
 void func_001B5450();
 s32 camCreateView(s32);
-void func_001BF7C0(s32, s32);
+void camSetType(s32, s32);
 void func_001C9490();
 void func_001D8898();
 void cartridgeReset();
@@ -1226,7 +1226,7 @@ block_8:
         {
             func_00108510(2);
             temp_v0 = camCreateView(0);
-            func_001BF7C0(temp_v0, 0x10);
+            camSetType(temp_v0, 0x10);
             temp_s1 = temp_v0 + 0x224;
             temp_f12 = data_0061ECD8 + 8355841.0f;
             currentview = temp_v0;

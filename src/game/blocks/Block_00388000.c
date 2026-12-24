@@ -1180,3 +1180,89 @@ block_8:
     }
     return var_t3;
 }
+
+/* Synthesized from m2c (0x0038AD18) */
+typedef struct UnkObj38AD18
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj38AD18;
+typedef struct UnkObj38AD18_arg1
+{
+    char pad00[0x684];
+    s32 mField684; /* 0x684 */
+} UnkObj38AD18_arg1;
+
+s32 func_0038AD18(UnkObj38AD18 *arg0, UnkObj38AD18_arg1 *arg1)
+{
+    if (arg1 != 0)
+    {
+        s32 t = padExtrefFromNum(arg1->mField684);
+        if ((arg0->mField04 >= 0 && t == arg0->mField04) || (arg0->mField08 >= 0 && t == arg0->mField08) || (arg0->mField0C >= 0 && t == arg0->mField0C) || (arg0->mField10 >= 0 && t == arg0->mField10))
+            return 1;
+        return 0;
+    }
+    return 0;
+}
+
+s32 padPtrFromNum(s32);
+s32 func_00189298(s32);
+
+/* Synthesized from m2c (0x0038ADB0) */
+typedef struct UnkObj38ADB0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj38ADB0;
+typedef struct UnkObj38ADB0_arg1
+{
+    char pad00[0x684];
+    s32 mField684; /* 0x684 */
+} UnkObj38ADB0_arg1;
+
+s32 func_0038ADB0(UnkObj38ADB0 *arg0, UnkObj38ADB0_arg1 *arg1)
+{
+    if (arg1 != 0)
+    {
+        s32 t = func_00189298(padPtrFromNum(arg1->mField684));
+        if ((arg0->mField04 >= 0 && t == arg0->mField04) || (arg0->mField08 >= 0 && t == arg0->mField08) || (arg0->mField0C >= 0 && t == arg0->mField0C) || (arg0->mField10 >= 0 && t == arg0->mField10))
+            return 1;
+        return 0;
+    }
+    return 0;
+}
+
+s32 func_001892E8(s32);
+
+/* Synthesized from m2c (0x0038AE50) */
+typedef struct UnkObj38AE50
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj38AE50;
+typedef struct UnkObj38AE50_arg1
+{
+    char pad00[0x684];
+    s32 mField684; /* 0x684 */
+} UnkObj38AE50_arg1;
+
+s32 func_0038AE50(UnkObj38AE50 *arg0, UnkObj38AE50_arg1 *arg1)
+{
+    if (arg1 != 0)
+    {
+        s32 t = func_001892E8(func_00189298(padPtrFromNum(arg1->mField684)));
+        if ((arg0->mField04 >= 0 && t == arg0->mField04) || (arg0->mField08 >= 0 && t == arg0->mField08) || (arg0->mField0C >= 0 && t == arg0->mField0C) || (arg0->mField10 >= 0 && t == arg0->mField10))
+            return 1;
+        return 0;
+    }
+    return 0;
+}

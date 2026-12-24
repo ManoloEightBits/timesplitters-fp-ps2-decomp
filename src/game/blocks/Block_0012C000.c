@@ -216,7 +216,8 @@ typedef struct UnkObj12FC00_elem
     f32 mField18; /* 0x18 */
 } UnkObj12FC00_elem;
 
-s32 func_0012FC00(UnkObj12FC00 *arg0, f32 fparg0)
+// name: TS2 OPM53 SCUS-97176 symtab curAnimLeadingOut (anim/anim.c)
+s32 curAnimLeadingOut(UnkObj12FC00 *arg0, f32 fparg0)
 {
     s32 var_v0;
 
@@ -589,8 +590,8 @@ s32 func_0012F7E0(UnkObj12F7E0 *arg0, s32 arg1)
     return 0;
 }
 
-s32 func_0012FAA0(void *, s32);
-s32 func_0012FB00();
+s32 curAnimSlot1(void *, s32);
+s32 curAnimSlot2();
 
 /* Synthesized from m2c (0x0012FB60) */
 typedef struct UnkObj12FB60
@@ -604,7 +605,8 @@ typedef struct UnkObj12FB60_elem
     f32 mField194; /* 0x194 */
 } UnkObj12FB60_elem;
 
-s32 func_0012FB60(UnkObj12FB60 *arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab curAnimComplete (anim/anim.c)
+s32 curAnimComplete(UnkObj12FB60 *arg0, s32 arg1)
 {
     f32 var_f0;
     s32 var_s2;
@@ -613,7 +615,7 @@ s32 func_0012FB60(UnkObj12FB60 *arg0, s32 arg1)
     var_s2 = 0;
     if (var_f0 > 0.0f)
     {
-        if (func_0012FB00() == 0)
+        if (curAnimSlot2() == 0)
         {
             var_f0 = ((UnkObj12FB60_elem *)(u8 *)(arg0->mField04))->mField194;
             goto block_3;
@@ -623,7 +625,7 @@ s32 func_0012FB60(UnkObj12FB60 *arg0, s32 arg1)
 block_3:
     if (var_f0 == 0.0f)
     {
-        if (func_0012FAA0(arg0, arg1) != 0)
+        if (curAnimSlot1(arg0, arg1) != 0)
         {
 block_5:
             var_s2 = 1;

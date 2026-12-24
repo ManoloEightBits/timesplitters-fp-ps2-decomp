@@ -104,7 +104,7 @@ void func_00451560(UnkObj451560 *arg0)
     arg0->mField04 = 0;
 }
 
-void func_002D19D0(s32, s32, s32, s32, s32);
+void dlFillRectangle(s32, s32, s32, s32, s32);
 void func_004509C0(s32, f32, f32, f32, f32, f32);
 
 /* Synthesized from m2c (0x00451490) */
@@ -112,7 +112,7 @@ void func_004509C0(s32, f32, f32, f32, f32, f32);
 void func_00451490(f32 fparg0)
 {
 
-    func_002D19D0(currentwindow->left, (s32) fparg0, currentwindow->right, currentwindow->bottom, 0x7F);
+    dlFillRectangle(currentwindow->left, (s32) fparg0, currentwindow->right, currentwindow->bottom, 0x7F);
     func_004509C0(1, (f32) currentwindow->left, fparg0, (f32) currentwindow->midx, 0.0f, 1.0f);
     func_004509C0(1, (f32) currentwindow->midx, fparg0, (f32) currentwindow->right, 1.0f, 0.0f);
     return;

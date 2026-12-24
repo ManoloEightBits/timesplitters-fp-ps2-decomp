@@ -187,7 +187,7 @@ void func_0018F328(s32);
 void func_001B9B18(s32, void *, void *);
 void func_001D4B68(void *);
 void func_001D4C98(void *);
-void func_001D57C8(s32, s32, s32);
+void updateTeamFlags(s32, s32, s32);
 void func_001E3458(void *);
 void func_002F6840(void *, void *);
 void func_002F68E0(void *);
@@ -218,7 +218,7 @@ void func_001D4D20(UnkObj1D4D20 *arg0)
     temp_a1 = arg0->mField80;
     if (temp_a1 != 0)
     {
-        func_001D57C8(arg0->mField00, temp_a1, 0);
+        updateTeamFlags(arg0->mField00, temp_a1, 0);
         func_001B9B18(arg0->mField80, arg0, ((void *)0));
         arg0->mField80 = 0;
     }

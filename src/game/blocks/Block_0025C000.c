@@ -99,7 +99,7 @@ void hudHealthArmourTick(hudHealthArmourData_s *arg0, prop_s *arg1)
 
 extern s32 data_00661CE4;
 extern f32 data_00661CE8;
-void func_002D19D0(s32, s32, s32, s32, s32);
+void dlFillRectangle(s32, s32, s32, s32, s32);
 void dlSetZB(s32);
 void func_002D0488(s32);
 void dlSetBlend(s32);
@@ -121,9 +121,9 @@ void func_0025CA28(void)
         dlSetBlend(1);
         func_002D0488(1);
         temp_a1 = currentwindow->bottom;
-        func_002D19D0(currentwindow->left, temp_a1 - temp_s0, currentwindow->right + 1, temp_a1 + 1, 0x80);
+        dlFillRectangle(currentwindow->left, temp_a1 - temp_s0, currentwindow->right + 1, temp_a1 + 1, 0x80);
         temp_a1_2 = currentwindow->top;
-        func_002D19D0(currentwindow->left, temp_a1_2, currentwindow->right + 1, temp_a1_2 + temp_s0 + 1, 0x80);
+        dlFillRectangle(currentwindow->left, temp_a1_2, currentwindow->right + 1, temp_a1_2 + temp_s0 + 1, 0x80);
     }
 }
 
@@ -494,5 +494,46 @@ block_10:
                 }
             }
         }
+    }
+}
+
+extern s32 data_00628E50;
+
+/* Synthesized from m2c (0x0025C850) */
+typedef struct UnkObj25C850_elem
+{
+    char pad00[0x4D];
+    u8 mField4D; /* 0x4D */
+    char pad4E[0x2];
+    s32 mField50; /* 0x50 */
+} UnkObj25C850_elem;
+
+void func_0025C850(s32 arg0, s32 arg1)
+{
+    if (((UnkObj25C850_elem *)(u8 *)(&data_00628E50))->mField4D != 0xA || lvnumplayers < 2 || (((UnkObj25C850_elem *)(u8 *)(&data_00628E50))->mField50 & 0x200) != 0 || arg1 != 0)
+    {
+        data_00661CE4 = arg1;
+        data_00661CEC = 1;
+        data_00661CF0 = arg0;
+    }
+}
+
+/* Synthesized from m2c (0x0025C7C8) */
+typedef struct UnkObj25C7C8_elem
+{
+    char pad00[0x4D];
+    u8 mField4D; /* 0x4D */
+    char pad4E[0x2];
+    s32 mField50; /* 0x50 */
+} UnkObj25C7C8_elem;
+
+void func_0025C7C8(s32 arg0, s32 arg1)
+{
+    if (((UnkObj25C7C8_elem *)(u8 *)(&data_00628E50))->mField4D != 0xA || lvnumplayers < 2 || (((UnkObj25C7C8_elem *)(u8 *)(&data_00628E50))->mField50 & 0x200) != 0 || arg1 != 0)
+    {
+        data_00661CE4 = arg1;
+        data_00661CE8 = 1.0f;
+        data_00661CF0 = arg0;
+        data_00661CEC = 0;
     }
 }

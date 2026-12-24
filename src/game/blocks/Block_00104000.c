@@ -425,3 +425,15 @@ s32 func_00105680(UnkObj105680 *arg0)
     }
     return 0;
 }
+
+/* Synthesized from m2c (0x00106048) */
+s32 func_00106048(s32 arg0)
+{
+    s32 t = arg0 + 2;
+    if (func_00105500(arg0) != 0)
+    {
+        if (func_001057A8(t) == 8 || func_001057A8(t) == 9 || func_001057A8(t) == 0xA)
+            return 1;
+    }
+    return 0;
+}

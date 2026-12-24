@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/player.h"
 
 // Functions of 0x003B8000..0x003BBFFF whose class and translation unit are not known yet.
@@ -453,4 +454,42 @@ void func_003B9580(s32 arg0)
     }
     func_003B91F8();
     func_00377310();
+}
+
+extern s32 data_00653A4C;
+void *padPtrFromNum();
+
+/* Synthesized from m2c (0x003B9778) */
+typedef struct UnkObj3B9778_temp_a2
+{
+    char pad00[0xA];
+    s16 mField0A; /* 0x0A */
+} UnkObj3B9778_temp_a2;
+typedef struct UnkObj3B9778_var_t0
+{
+    char pad00[0x21C];
+    s32 mField21C; /* 0x21C */
+    char pad220[0xBEA];
+    s16 mFieldE0A; /* 0xE0A */
+    s16 mFieldE0C; /* 0xE0C */
+} UnkObj3B9778_var_t0;
+
+s32 func_003B9778(void)
+{
+    UnkObj3B9778_temp_a2 *t = (void *)padPtrFromNum();
+    s32 i;
+    for (i = 0; i < data_00653A4C; i++)
+    {
+        UnkObj3B9778_var_t0 *c = (void *)((s32)camAllViews + i * 0x1000);
+        if (c->mField21C & 0x80000000)
+        {
+            s32 j;
+            for (j = 0; j < c->mFieldE0A; j++)
+            {
+                if (t->mField0A == (&c->mFieldE0C)[j])
+                    return 1;
+            }
+        }
+    }
+    return 0;
 }

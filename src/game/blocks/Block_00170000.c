@@ -98,7 +98,7 @@ void func_001708F8(void)
     return;
 }
 
-void *func_00143848();
+void *lvGetInfo();
 
 /* Synthesized from m2c (0x00170988) */
 typedef struct UnkObj170988
@@ -134,7 +134,7 @@ void func_00170988(UnkObj170988 *arg0)
     u32 temp_t3_3;
     void *temp_v0;
 
-    temp_v0 = func_00143848();
+    temp_v0 = lvGetInfo();
     if (temp_v0 != ((void *)0))
     {
         temp_t1 = arg0->mField94;
@@ -190,7 +190,7 @@ void func_00170AD0(UnkObj170AD0 *arg0)
     u32 temp_t3_3;
     void *temp_v0;
 
-    temp_v0 = func_00143848();
+    temp_v0 = lvGetInfo();
     if (temp_v0 != ((void *)0))
     {
         temp_t1 = arg0->mField94;

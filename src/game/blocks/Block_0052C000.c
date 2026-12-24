@@ -791,3 +791,37 @@ void func_0052DEC0(s32 arg0)
     func_00527A78(((UnkObj52DEC0_elem *)(u8 *)(&data_006B4D80))->mField14, 0xE);
     func_00159008(data_006EEC34, &data_006EEC10);
 }
+
+extern s32 data_006EECA4;
+
+/* Synthesized from m2c (0x0052EF68) */
+typedef struct UnkObj52EF68_temp_t2
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+} UnkObj52EF68_temp_t2;
+typedef struct UnkObj52EF68_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x28];
+    s32 mField30; /* 0x30 */
+} UnkObj52EF68_elem;
+
+typedef struct UnkObj52EF68_e2
+{
+    char pad00[0x30];
+    s32 a[2];
+    char pad38[0x90];
+} UnkObj52EF68_e2;
+
+u32 func_0052EF68(s32 arg0)
+{
+    UnkObj52EF68_e2 *p = &((UnkObj52EF68_e2 *)&data_006EED00)[arg0];
+    s32 *q = p->a;
+    if (q[0] == -0x14 || q[0] == -0xA)
+        return 2;
+    if (data_006EECA4 != 0 && q[1] == 4)
+        return 2;
+    return ((UnkObj52EF68_e2 *)&data_006EED00)[arg0].a[0] >= 0;
+}

@@ -9,7 +9,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_00104B28(s32);            // 0x00104B28
-void func_00107C90(s32);           // 0x00107C90
+void memFree(s32);           // 0x00107C90
 void func_0014FA80(s32, s32, s32); // 0x0014FA80
 s32 func_005D7CC0(s32, s32, s32);  // 0x005D7CC0
 void func_005D7F08(s32, s32, s32); // 0x005D7F08
@@ -28,7 +28,7 @@ void func_004A6B90(s32 arg0)
 
 s32 func_004A7070()
 {
-    func_00107C90(data_0082F3F8);
+    memFree(data_0082F3F8);
     return data_0082F3F8;
 }
 
@@ -996,4 +996,25 @@ void func_004A4A48(s32 arg0)
     }
     func_00159190(arg0);
     return;
+}
+
+/* Synthesized from m2c (0x004A7B58) */
+typedef struct UnkObj4A7B58_temp_t2
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+    char pad38[0x20];
+    s32 mField58; /* 0x58 */
+} UnkObj4A7B58_temp_t2;
+
+s32 func_004A7B58(void)
+{
+    s32 i;
+    for (i = 0; i < data_006C3E60->mField280; i++)
+    {
+        UnkObj4A7B58_temp_t2 *e = (void *)((u8 *)data_006C3E60 + i * 0xE4 + 0x288);
+        if (e->mField34 == 5 && e->mField58 > 0)
+            return 1;
+    }
+    return 0;
 }

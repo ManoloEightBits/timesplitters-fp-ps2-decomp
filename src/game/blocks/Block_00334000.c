@@ -571,3 +571,39 @@ void func_00335818(void)
     func_002219F0(2e+01f, 0.0f, 24.0f, 0.0f);
     func_002219C0(3.0f, temp_f22);
 }
+
+extern s32 data_0068CD70;
+void func_0018F328(s32);
+void *func_00396310(s32);
+s32 func_00396398(s32, void *, s32);
+extern s32 data_00690000;
+
+/* Synthesized from m2c (0x00337D50) */
+typedef struct UnkObj337D50_temp_v0
+{
+    char pad00[0x19C];
+    s32 mField19C; /* 0x19C */
+} UnkObj337D50_temp_v0;
+typedef struct UnkObj337D50_sp0
+{
+    char pad00[0x40];
+} UnkObj337D50_sp0;
+
+void func_00337D50(s32 arg0)
+{
+    s32 list[16];
+    void *p = (void *)func_00396310(0x4642524C);
+    if (arg0 == 1)
+    {
+        if (p != 0 && ((UnkObj337D50_temp_v0 *)p)->mField19C != 0)
+            data_0068CD70 = 0;
+        else
+            data_0068CD70 = 1;
+    }
+    else if (data_0068CD70 != 0)
+    {
+        s32 i = func_00396398(0x4642524C, list, 0x10);
+        while (i-- != 0)
+            func_0018F328(list[i]);
+    }
+}

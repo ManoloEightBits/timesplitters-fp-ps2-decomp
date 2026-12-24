@@ -6,7 +6,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_00107B28(s32, s32, s32);     // 0x00107B28
+s32 memAllocAlign64(s32, s32, s32);     // 0x00107B28
 s32 func_001086F0(s32 arg0);              // 0x001086F0
 void func_001087A8();                 // 0x001087A8
 void memDynamicNextFreeNodeMinLength(s32);              // 0x00108A88
@@ -93,7 +93,7 @@ void func_00108848()
     {
         data_00614DF8 = 0x5A800;
     }
-    data_00614E04 = func_00107B28(0x40, data_00614DF8, 1);
+    data_00614E04 = memAllocAlign64(0x40, data_00614DF8, 1);
     func_001087A8();
 }
 
@@ -725,4 +725,53 @@ s32 *func_0010AE18(s32 *arg0, f32 fparg0)
 s32 func_00109468(s32 arg0, s32 arg1)
 {
     return *(s32 *)func_00108E98(arg0, arg1);
+}
+
+extern s32 data_0060CD0C;
+
+/* Synthesized from m2c (0x00109FD0) */
+typedef struct UnkObj109FD0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj109FD0;
+
+s32 func_00109FD0(UnkObj109FD0 *arg0)
+{
+    s32 f = arg0->mField04;
+    if (f & 0x40)
+        return 0;
+    if ((f & 0x20) && data_0060CD0C > 0)
+        return 1;
+    switch (lvlevelnum)
+    {
+    case 0x67:
+    case 0x69:
+        return f & 1;
+    case 0x65:
+        return (f >> 1) & 1;
+    case 0x66:
+        return (f >> 3) & 1;
+    case 0x68:
+        return (f >> 4) & 1;
+    case 0x6A:
+    case 0x6B:
+        return (f >> 7) & 1;
+    }
+    if ((lvlevelnum >= 1 && lvlevelnum <= 0x53) || lvlevelnum == 0x64)
+        return (f >> 2) & 1;
+    return 0;
+}
+
+/* Synthesized from m2c (0x0010A810) */
+f32 func_0010A810(s32 arg0, s32 arg1, f32 fparg0)
+{
+    f32 w = func_0010B208(arg0);
+    if (w > 0.0f && fparg0 > 0.0f)
+    {
+        f32 s = fparg0 / w;
+        if (arg1 != 0 || s < 1.0f)
+            return s;
+    }
+    return 1.0f;
 }

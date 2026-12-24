@@ -529,3 +529,35 @@ void func_003786E0(UnkObj3786E0 *arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x0037BB30) */
+typedef struct UnkObj37BB30_data_0066BF80
+{
+    char pad00[0x80];
+    s32 mField80; /* 0x80 */
+} UnkObj37BB30_data_0066BF80;
+typedef struct UnkObj37BB30_temp_s0
+{
+    char pad00[0x684];
+    s32 mField684; /* 0x684 */
+} UnkObj37BB30_temp_s0;
+
+s32 func_0037BB30(void)
+{
+    s32 id = -1;
+    switch (lvlevelnum)
+    {
+    case 0x48:
+        id = 0x485;
+        break;
+    case 0x49:
+        id = 0x51A;
+        break;
+    case 0x4A:
+        id = 0x4A3;
+        break;
+    }
+    if (id >= 0 && ((UnkObj37BB30_temp_s0 *)data_0066BF80)->mField684 == padNumFromExtref(id) && ((UnkObj37BB30_data_0066BF80 *)data_0066BF80)->mField80 != 0)
+        return 1;
+    return 0;
+}

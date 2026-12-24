@@ -205,7 +205,7 @@ void func_001B53C0(void)
     return;
 }
 
-void func_00189258(s32);
+void padDeleteDynaPlacePad(s32);
 void func_0041D848(void *);
 
 /* Synthesized from m2c (0x001B5F08) */
@@ -261,7 +261,7 @@ void func_001B5F08(UnkObj1B5F08 *arg0)
                 {
                     if ((u32) (temp_a0_2 - 0x209E) < 0x14U)
                     {
-                        func_00189258(temp_a0_2);
+                        padDeleteDynaPlacePad(temp_a0_2);
                     }
                     if (((UnkObj1B5F08_temp_s0 *)temp_s0)->mField0C == 2)
                     {
@@ -273,7 +273,7 @@ void func_001B5F08(UnkObj1B5F08 *arg0)
                     temp_a0_3 = ((UnkObj1B5F08_temp_s0 *)temp_s0)->mField9C;
                     if ((u32) (temp_a0_3 - 0x209E) < 0x14U)
                     {
-                        func_00189258(temp_a0_3);
+                        padDeleteDynaPlacePad(temp_a0_3);
                     }
                 }
                 ((UnkObj1B5F08_temp_s0 *)temp_s0)->mField9C = -1;

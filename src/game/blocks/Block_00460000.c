@@ -292,3 +292,116 @@ void func_00461000(UnkObj461000 *arg0)
     }
     return;
 }
+
+extern s32 * data_0082D8A8;
+s32 func_0013BBB8();
+s32 func_004F5550();
+s32 func_004F6AA0(s32);
+
+/* Synthesized from m2c (0x00461430) */
+typedef struct UnkObj461430_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj461430_elem;
+
+s32 func_00461430(void)
+{
+    if ((*(&data_0082D8A8)[data_00643670] & 4) && func_0013BBB8() != 0)
+    {
+        if (netGetNumLocalPlayers() == 1 && (func_004F5550() == 0 || ((((UnkObj461430_elem *)(u8 *)((func_004F6AA0(0) * 0x1430) + (s32)players))->mField0C & 0x40000) != 0 || (*(s32 *)data_0082D8A8 & 4) == 0)))
+            return 1;
+    }
+    return 0;
+}
+
+extern s32 data_00628E50;
+s32 func_001C7C18();
+
+/* Synthesized from m2c (0x00460C98) */
+typedef struct UnkObj460C98_elem
+{
+    char pad00[0x4D];
+    u8 mField4D; /* 0x4D */
+    char pad4E[0x2];
+    s32 mField50; /* 0x50 */
+} UnkObj460C98_elem;
+
+s32 func_00460C98(void)
+{
+    if (((UnkObj460C98_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA && lvnumplayers >= 2 && (func_001C7C18() != 0 || (((UnkObj460C98_elem *)(u8 *)(&data_00628E50))->mField50 & 0x200)))
+        return 1;
+    return 0;
+}
+
+/* Synthesized from m2c (0x00461508) */
+typedef struct UnkObj461508_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj461508_elem;
+
+s32 func_00461508(void)
+{
+    if ((*(&data_0082D8A8)[data_00643670] & 4) && func_0013BBB8() != 0)
+    {
+        if (netGetNumLocalPlayers() >= 2 && (func_004F5550() == 0 || (((UnkObj461508_elem *)(u8 *)((func_004F6AA0(0) * 0x1430) + (s32)players))->mField0C & 0x40000) != 0 || (*(s32 *)data_0082D8A8 & 4) == 0))
+            return 1;
+    }
+    return 0;
+}
+
+/* Synthesized from m2c (0x004615E0) */
+typedef struct UnkObj4615E0_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj4615E0_elem;
+
+s32 func_004615E0(void)
+{
+    if ((*(&data_0082D8A8)[data_00643670] & 4) && func_0013BBB8() != 0)
+    {
+        if ((func_004F5550() == 0 || (((UnkObj4615E0_elem *)(u8 *)((func_004F6AA0(0) * 0x1430) + (s32)players))->mField0C & 0x40000) != 0 || (*(s32 *)data_0082D8A8 & 4) == 0))
+            return 1;
+    }
+    return 0;
+}
+
+extern char data_006B6580;
+
+/* Synthesized from m2c (0x00461860) */
+typedef struct UnkObj461860_e
+{
+    s32 mField00[2];
+    s32 (*mField08)();
+} UnkObj461860_e;
+
+s32 func_00461860(void)
+{
+    s32 i;
+    for (i = 0; i < 12; i++)
+    {
+        if (((UnkObj461860_e *)&data_006B6580)[i].mField08 != 0 && ((UnkObj461860_e *)&data_006B6580)[i].mField08() != 0)
+            return i;
+    }
+    return 0;
+}
+
+/* Synthesized from m2c (0x004618D8) */
+typedef struct UnkObj4618D8_e
+{
+    s32 mField00[2];
+    s32 (*mField08)();
+} UnkObj4618D8_e;
+
+s32 func_004618D8(void)
+{
+    s32 i;
+    for (i = 11; i >= 0; i--)
+    {
+        if (((UnkObj4618D8_e *)&data_006B6580)[i].mField08 != 0 && ((UnkObj4618D8_e *)&data_006B6580)[i].mField08() != 0)
+            return i;
+    }
+    return 11;
+}

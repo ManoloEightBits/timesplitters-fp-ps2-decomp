@@ -513,3 +513,46 @@ block_11:
     }
     return;
 }
+
+/* Synthesized from m2c (0x00291240) */
+typedef struct UnkObj291240_arg1
+{
+    char pad00[0x1C];
+    f32 mField1C; /* 0x1C */
+    char pad20[0x14];
+    void *mField34; /* 0x34 */
+} UnkObj291240_arg1;
+typedef struct UnkObj291240_temp_t3
+{
+    char pad00[0x1C];
+    f32 mField1C; /* 0x1C */
+} UnkObj291240_temp_t3;
+typedef struct UnkObj291240_var_t2
+{
+    char pad00[0x1C];
+    f32 mField1C; /* 0x1C */
+    char pad20[0x14];
+    void *mField34; /* 0x34 */
+} UnkObj291240_var_t2;
+
+void func_00291240(void **arg0, UnkObj291240_arg1 *arg1)
+{
+    UnkObj291240_var_t2 *p = *arg0;
+    if (p == 0 || p->mField1C > arg1->mField1C)
+    {
+        *arg0 = arg1;
+        arg1->mField34 = (void *)p;
+        return;
+    }
+    while (1)
+    {
+        UnkObj291240_var_t2 *n = (void *)p->mField34;
+        if (n == 0 || arg1->mField1C < n->mField1C)
+        {
+            arg1->mField34 = (void *)n;
+            p->mField34 = (void *)arg1;
+            return;
+        }
+        p = n;
+    }
+}

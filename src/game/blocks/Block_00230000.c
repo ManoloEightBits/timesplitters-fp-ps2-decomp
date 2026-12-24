@@ -491,3 +491,58 @@ void skyCloudsMeshesTick(void)
     } while (var_s3 < 3);
     return;
 }
+
+extern s32 data_00805BC8;
+extern s32 data_00805BCC;
+extern s32 data_00805BD0;
+extern s32 data_00805BD4;
+extern s32 data_00805BF8;
+extern s32 data_00806118;
+
+/* Synthesized from m2c (0x00230C40) */
+void func_00230C40(void)
+{
+    s32 *var_t3;
+    s32 *var_t3_2;
+    s32 temp_s1_2;
+    s32 temp_s1_4;
+    s32 var_t2;
+    u8 temp_s0;
+    u8 temp_s0_2;
+    u8 temp_s1;
+    u8 temp_s1_3;
+
+    cloudsRot = 0;
+    cloudSpeedU = 0.02f;
+    cloudSpeedV = 0.011f;
+    data_00660FC8 = 1;
+    if ((lvGetSkySetting() == ((void *)0)) || (((*(s32 *)((u8 *)(lvGetSkySetting()) + 0x10)) == 0) && ((*(s32 *)((u8 *)(lvGetSkySetting()) + 0x14)) == 0)))
+    {
+        data_00660FC8 = 0;
+        var_t3 = &data_00805BD8;
+    }
+    *var_t3 = 0;
+    data_00805BD4 = 0;
+    if (lvGetSkySetting() != ((void *)0))
+    {
+        temp_s1 = (*(u8 *)((u8 *)(lvGetSkySetting()) + 0x13));
+        temp_s1_2 = temp_s1 | ((*(u8 *)((u8 *)(lvGetSkySetting()) + 0x10)) << 0x18);
+        temp_s0 = (*(u8 *)((u8 *)(lvGetSkySetting()) + 0x11));
+        data_00805BC8 = temp_s1_2 | ((temp_s0 << 0x10) | ((*(u8 *)((u8 *)(lvGetSkySetting()) + 0x12)) << 8));
+        temp_s1_3 = (*(u8 *)((u8 *)(lvGetSkySetting()) + 0x17));
+        temp_s1_4 = temp_s1_3 | ((*(u8 *)((u8 *)(lvGetSkySetting()) + 0x14)) << 0x18);
+        temp_s0_2 = (*(u8 *)((u8 *)(lvGetSkySetting()) + 0x15));
+        data_00805BCC = temp_s1_4 | ((temp_s0_2 << 0x10) | ((*(u8 *)((u8 *)(lvGetSkySetting()) + 0x16)) << 8));
+    }
+    data_00805BD0 = -1;
+    data_00805BF8 = -1;
+    var_t3_2 = &data_00806118;
+    var_t2 = 9;
+    do
+    {
+        *var_t3_2 = -1;
+        var_t2 -= 1;
+        var_t3_2 += 1;
+    } while (var_t2 >= 0);
+    return;
+}

@@ -269,7 +269,7 @@ void func_00203E20(void)
 }
 
 extern char data_00802560;
-void *func_00143848();
+void *lvGetInfo();
 s32 func_00279A60(s32, s32, f32);
 void *func_00392930(s32);
 
@@ -333,8 +333,8 @@ void func_002027B8(s32 arg0)
     void *temp_s1_2;
     void *temp_s3;
 
-    temp_s1 = ((UnkObj2027B8_elem *)(u8 *)(func_00143848()))->mField1C;
-    temp_s2 = ((UnkObj2027B8_elem *)(u8 *)(func_00143848()))->mField20;
+    temp_s1 = ((UnkObj2027B8_elem *)(u8 *)(lvGetInfo()))->mField1C;
+    temp_s2 = ((UnkObj2027B8_elem *)(u8 *)(lvGetInfo()))->mField20;
     temp_s3 = func_00392930(temp_s1);
     temp_s1_2 = func_00392930(temp_s2);
     temp_f0 = func_00202720(arg0);

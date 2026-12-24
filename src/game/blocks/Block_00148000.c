@@ -228,7 +228,7 @@ extern s32 * thistexbuf;
 s32 miscTextureGetNum(s32);
 void dlSelectTextureKick(s32);
 void dlSetBlend(s32);
-void func_002D19D0(s32, s32, s32, s32, s32);
+void dlFillRectangle(s32, s32, s32, s32, s32);
 void func_002D3698(s32, s32, s32, s32, s32, s32, u16, u16, s32);
 
 /* Synthesized from m2c (0x0014B730) */
@@ -250,8 +250,8 @@ void func_0014B730(void)
     dlSetBlend(1);
     temp_s0 = (temp_v0 * 0x68) + *thistexbuf;
     func_002D3698(currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, 0, 0, ((UnkObj14B730_temp_s0 *)temp_s0)->mField4C, ((UnkObj14B730_temp_s0 *)temp_s0)->mField52, 0x12287F);
-    func_002D19D0(currentwindow->left, currentwindow->top, currentwindow->right + 1, (s32) ((f32) currentwindow->height * 0.15f), 0x7F);
-    func_002D19D0(currentwindow->left, (s32) ((f32) currentwindow->height * 0.88f), currentwindow->right + 1, currentwindow->bottom + 1, 0x7F);
+    dlFillRectangle(currentwindow->left, currentwindow->top, currentwindow->right + 1, (s32) ((f32) currentwindow->height * 0.15f), 0x7F);
+    dlFillRectangle(currentwindow->left, (s32) ((f32) currentwindow->height * 0.88f), currentwindow->right + 1, currentwindow->bottom + 1, 0x7F);
     return;
 }
 
@@ -585,7 +585,7 @@ void func_0014A238(s32 arg0, s32 arg1, s32 arg2)
     func_005D9A18(arg0, "%s/%s.pak", ((UnkObj14A238_temp_s0 *)temp_s0)->mField04, ((UnkObj14A238_temp_s0 *)temp_s0)->mField14);
 }
 
-void *func_001441D8(s32);
+void *lvGetLevelSetup(s32);
 s32 func_00145C88(s32, s32);
 
 /* Synthesized from m2c (0x00148EE0) */
@@ -615,7 +615,7 @@ s32 func_00148EE0(s32 arg0)
     void *temp_v0;
 
     var_s4 = 0;
-    temp_v0 = func_001441D8(lvlevelnum);
+    temp_v0 = lvGetLevelSetup(lvlevelnum);
     for (var_s3 = 0; var_s3 < ((UnkObj148EE0_temp_v0 *)temp_v0)->mField78; var_s3++)
     {
         temp_s0 = ((UnkObj148EE0_temp_v0 *)temp_v0)->mField74 + ((var_s3 * 0x98));
@@ -789,4 +789,17 @@ s32 func_00148CF0(UnkObj148CF0 *arg0)
         var_v0 = 0;
     }
     return var_v0;
+}
+
+extern s32 data_0066EBA0;
+extern s32 data_0060CD0C;
+extern s32 data_00628EA0;
+extern s32 data_0066EBA4;
+s32 func_00100A50();
+s32 func_0013B318();
+
+/* Synthesized from m2c (0x0014B1F0) */
+s32 func_0014B1F0(void)
+{
+    return ((data_0066EBA0 == 0 && data_0066EBA4 != 0) || (data_0066EBA0 == 1 && data_0066EBA4 == 0)) && data_0060CD0C == 0 && !(data_00628EA0 & 0x100000) && func_0013B318() == 0 && func_00100A50() == 0;
 }

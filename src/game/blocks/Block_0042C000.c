@@ -764,7 +764,7 @@ extern f32 data_0082C5B8;
 extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
 void func_002D0BF8(s32, s32, s32, s32);
-void func_002D19D0(s32, s32, s32, s32, s32);
+void dlFillRectangle(s32, s32, s32, s32, s32);
 void func_00451B28(void *, void *, s32, f32, f32);
 
 /* Synthesized from m2c (0x0042D238) */
@@ -774,7 +774,7 @@ void func_0042D238(void)
     func_00451B28(0, 0, 0, 0.0f, 0.0f);
     if (data_006B4D8C == 1)
     {
-        func_002D19D0(0, 0, data_0066EBAC, data_0066EBB0, (u32) (data_0082C5B8 * 127.0f) & 0xFF);
+        dlFillRectangle(0, 0, data_0066EBAC, data_0066EBB0, (u32) (data_0082C5B8 * 127.0f) & 0xFF);
     }
     return;
 }

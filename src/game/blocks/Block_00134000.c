@@ -8,7 +8,7 @@
 
 s32 func_001042B0(s32);                          // 0x001042B0
 void func_00104418(s32);                         // 0x00104418
-s32 func_00107B28(s32, s32, s32);                // 0x00107B28
+s32 memAllocAlign64(s32, s32, s32);                // 0x00107B28
 s32 func_00134F90(s32, s32);                     // 0x00134F90
 s32 func_001350E0(s32, s32, s32, s32, s32, s32); // 0x001350E0
 s32 func_001352C8();                             // 0x001352C8
@@ -58,7 +58,7 @@ s32 func_00135380(s32 arg0, s32 arg1, s32 arg2)
             {
                 temp_v0_3 = func_002C7788(temp_v0_2, 0, 0);
                 var_s5 = temp_v0_3;
-                var_s6 = func_00107B28(0x40, temp_v0_3, arg2);
+                var_s6 = memAllocAlign64(0x40, temp_v0_3, arg2);
             }
             var_s0 = func_001350E0(func_00134F90(arg0, arg2), temp_v0_2, arg1, arg2, var_s6, var_s5);
             if (arg1 != 0)
@@ -101,7 +101,7 @@ s32 func_00135BE8(s32 arg0, s32 arg1, s32 *arg2)
     var_s1 = temp_v0;
     if (temp_v0 > 0)
     {
-        temp_v0_2 = func_00107B28(0x40, temp_v0, arg1);
+        temp_v0_2 = memAllocAlign64(0x40, temp_v0, arg1);
         var_s2 = temp_v0_2;
         var_s1 = func_00136138(arg0, temp_v0_2, var_s1);
     }

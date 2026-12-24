@@ -277,7 +277,7 @@ extern s32 data_00646030;
 extern s32 data_007CC2C8;
 void func_00166328();
 s32 memAlloc(s32, s32);
-s32 func_00107B28(s32, s32, s32);
+s32 memAllocAlign64(s32, s32, s32);
 void func_005D7F08(s32, s32, s32);
 
 /* Synthesized from m2c (0x00166440) */
@@ -287,7 +287,7 @@ void func_00166440(void)
 
     if (data_00646070 != 0)
     {
-        data_007CC2C8 = func_00107B28(0x40, 0x500000, 1);
+        data_007CC2C8 = memAllocAlign64(0x40, 0x500000, 1);
         temp_v0 = memAlloc(0xEAB0, 1);
         data_00646028 = temp_v0;
         func_005D7F08(temp_v0, 0, 0xEAA8);

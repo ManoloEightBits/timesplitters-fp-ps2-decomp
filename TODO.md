@@ -73,12 +73,12 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      those functions. Tried and open, for reasons other than the vertices: `func_003F1838` (7 words) and `func_003483B0` (46 of 328), under `NON_MATCHING`;
      `func_00427E68` (the packing of the colour), `func_00123430` (vectors on the stack), `func_00428540` (which value goes in
      which saved register).
-   - **Name sweep** (asked for by the owner, 2026-12-22 and twice on 2026-12-23): 43 functions named from TS2, then 172 and 46 more
+   - **Name sweep** (asked for by the owner, 2026-12-22, twice on 2026-12-23 and on 2026-12-24): 43 functions named from TS2, then 172, 46 and 48 more
      (`docs/BINARY.md`, "Functions named from *TimeSplitters 2*"), and 6 kernel calls. Next: fifteen likely ones listed there, the
      gaps with the same number of functions on both sides (`ts2_match.py gaps`), and TS2's names for the fields and globals that the
      functions now named use, each checked in our code.
    - **Medium functions by hand** (the owner's choice, 2026-12-22): `draft_lab.py rank` lists them. Closest and still open:
-     `func_001C4208`, `func_00535598`, `func_00569940` and `func_003584E8` (2 words), `func_001A3C50`, `func_004A74C0` and
+     `camResetFlyData`, `func_00535598`, `func_00569940` and `func_003584E8` (2 words), `func_001A3C50`, `func_004A74C0` and
      `func_004B9458` (5), `func_001501A0` (6), `func_001503A0` (8), `func_004D4510` (9). `func_00159A60` and `func_0044BA78`
      match alone but clash with their block.
      2026-12-23: 14 more by hand; `func_004D4B20` matches alone but clashes with its block. Still open, at half an instruction (registers): `func_001D4B68`, `func_0049C860`,
@@ -99,15 +99,20 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      2026-12-23: the new cause was the **type of a load** (`type_forms.py`), with `movz`/`movn` and results nobody takes; a cast on
      the call (`argument_forms.returned`) placed the functions that clashed with their block for that. Large ones match when written
      again with the structs they walk (`func_005163D8`, 768 bytes, at once). 2026-12-24: 16 functions of the menu
-     (0x00510000..0x00517FFF) written again with its structs. Open there, in this order: `func_00513B10` (1,024 bytes: only the
-     prologue, two constants and the order of the `data_00836E7x` stores are left), `func_005174F0` (which variables hold the
+     (0x00510000..0x00517FFF) written again with its structs. Open there, in this order: `func_00513B10` (1,024 bytes: 22 words,
+     `$s0` and `$s1` swapped between the counter and the width or height), `func_005174F0` (which variables hold the
      sizes), `func_00517900` (an `addu` and two loads), `func_00512160` (the place of `mField1C`), `func_00512640`, `func_00512540`
      and `func_00517FD8` (order), `func_00516AB8` (two stores), `func_00515528` (four counters for one array), `func_00511908`,
      `func_00512790` (m2c drops the sine), `func_00515760`, `func_005172A8`. Read but not written: `func_00516F20`. Not looked at: `func_00510630`, `func_00510C00`,
-     `func_00512CF0`. Close elsewhere: `func_00516848` (624 bytes, the order of two
+     `func_00512CF0`. 2026-12-24, second batch: 50 functions, about 45 of them
+     drafts with commas in a condition (`docs/MATCHING.md`). Of that group, next: `func_004AACB0`, `func_002C0878` and
+     `func_004D9490` (one word each), `func_0012F928`, `func_002E87A0`, `func_0028BF58`, `func_003B5670` (1.5),
+     `func_00501598`, `func_001B9098`, `func_001A1EA0`, `func_004B4240`, `func_002F6BF8` and `func_003ADDE0` (the game sets the
+     answer to 0 again in every test), and about 50 drafts over 264 bytes nobody has read. Then the module 0x00460000, whose
+     functions share `data_00643670` (`func_0046BD88`, `func_00462128`, `func_00464018`). Close elsewhere: `func_00516848` (624 bytes, the order of two
      loads), `func_0026D830` (944 bytes, 4.5), `func_00142930` (2.5), `func_002047C8` (two registers swapped), `func_0029A930` (the
      order of two stores), `func_00306518`, `func_0032E360`, `func_004B1F90`, `func_0015BC68`, `inventoryFreeItem`, `func_003D69A8`,
-     `func_0049FF68`, `func_001B8C48`, `func_002BE650`, `func_001805D8`, `func_00397270`, `func_003461A0`, `func_002E87A0`,
+     `func_0049FF68`, `func_002BE650`, `func_001805D8`, `func_00397270`, `func_002E87A0`,
      `func_004D30D8`, `func_004D2CC8`, `func_003D4048`, `func_002ADFC8`, `func_0010F168`, `func_00540250`, `func_0019F120`,
      `func_002F18E0`, `func_004AD870`, `func_0053C108`. Small ones at half an instruction usually match when written again as plain C. `func_00445C38` matches
      alone and clashes with its block.

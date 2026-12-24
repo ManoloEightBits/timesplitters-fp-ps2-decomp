@@ -7,7 +7,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 memAlloc(s32, s32);               // 0x001079D8
-s32 func_00107B28(s32, s32, s32);          // 0x00107B28
+s32 memAllocAlign64(s32, s32, s32);          // 0x00107B28
 void func_00111CB0(s32);                   // 0x00111CB0
 void func_0027C138(void *, s32, s32, s32); // 0x0027C138
 void func_0027C190(void *);                // 0x0027C190
@@ -78,7 +78,7 @@ void func_0039D418()
 
 void func_0039F3C0()
 {
-    data_006AAB40 = func_00107B28(0x20, 0x640, 1);
+    data_006AAB40 = memAllocAlign64(0x20, 0x640, 1);
     func_0039F400();
 }
 
@@ -636,4 +636,33 @@ void func_0039C8B0(UnkObj39C8B0 *arg0)
         }
     }
     return;
+}
+
+s32 func_0027C290(void *);
+
+/* Synthesized from m2c (0x0039D488) */
+typedef struct UnkObj39D488_temp_t3
+{
+    char pad00[0x230];
+    s32 mField230; /* 0x230 */
+} UnkObj39D488_temp_t3;
+typedef struct UnkObj39D488_var_v0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    void *mField0C; /* 0x0C */
+} UnkObj39D488_var_v0;
+
+void *func_0039D488(s32 arg0)
+{
+    UnkObj39D488_var_v0 *base = (void *)func_0027C248(&data_006AAA78);
+    s32 i = func_0027C290(&data_006AAA78);
+    while (i-- != 0)
+    {
+        UnkObj39D488_var_v0 *e = (void *)((i * 0x5C) + (s32)base);
+        if (e->mField04 != 0 && e->mField0C != 0 && ((UnkObj39D488_temp_t3 *)e->mField0C)->mField230 == arg0)
+            return (void *)e->mField0C;
+    }
+    return 0;
 }

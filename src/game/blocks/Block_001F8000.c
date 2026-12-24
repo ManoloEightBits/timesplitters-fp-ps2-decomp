@@ -152,7 +152,7 @@ void ipDefocus(s32 arg0, f32 fparg0)
     }
 }
 
-void func_002D19D0(s32, s32, s32, s32, s32);
+void dlFillRectangle(s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x001FB858) */
 
@@ -160,7 +160,7 @@ void func_001FB858(s32 arg0)
 {
     dlSetBlend(1);
     dlSetZB(0);
-    func_002D19D0(currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, arg0 & 0xFF);
+    dlFillRectangle(currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, arg0 & 0xFF);
     return;
 }
 

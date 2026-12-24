@@ -409,3 +409,25 @@ s32 func_0013DE48(void)
     }
     return var_v0;
 }
+
+void *func_00139C90(s32);
+
+/* Synthesized from m2c (0x0013E130) */
+typedef struct UnkObj13E130_elem
+{
+    char pad00[0x1];
+    s8 mField01; /* 0x01 */
+    char pad02[0x52];
+    s32 mField54; /* 0x54 */
+} UnkObj13E130_elem;
+
+s32 func_0013E130(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 i;
+    for (i = 0; i < lvnumplayers + data_0066BA00; i++)
+    {
+        if (arg0 != i && ((UnkObj13E130_elem *)(u8 *)(func_00139C90(i)))->mField54 == arg1 && ((UnkObj13E130_elem *)(u8 *)(func_00139C90(i)))->mField01 != arg2)
+            return 1;
+    }
+    return 0;
+}

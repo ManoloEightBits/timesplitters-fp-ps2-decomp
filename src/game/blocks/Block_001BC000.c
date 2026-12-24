@@ -21,7 +21,8 @@ s32 func_001BF528()
     return camAllViews;
 }
 
-s32 func_001BF778()
+// name: TS2 OPM53 SCUS-97176 symtab camGetMode (cam/cam.c)
+s32 camGetMode()
 {
     return data_00653A7C;
 }
@@ -144,7 +145,7 @@ void func_001BE280(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 }
 
 void func_001414E8();
-void func_001BF7C0();
+void camSetType();
 void func_001C7C68(s32);
 
 /* Synthesized from m2c (0x001BF838) */
@@ -159,7 +160,7 @@ typedef struct UnkObj1BF838
 
 void func_001BF838(UnkObj1BF838 *arg0, s32 arg1, s32 arg2)
 {
-    func_001BF7C0(arg0, 0x1B);
+    camSetType(arg0, 0x1B);
     func_001414E8();
     func_001C7C68(players);
     arg0->mFieldFD0 = arg1;
@@ -425,7 +426,8 @@ void func_001BEC10(UnkObj1BEC10 *arg0, UnkObj1BEC10_arg1 *arg1, s32 arg2)
 extern s32 data_00653A4C;
 
 /* Synthesized from m2c (0x001BF710) */
-void func_001BF710(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab camSetMode (cam/cam.c)
+void camSetMode(s32 arg0)
 {
     s32 *var_t2;
     s32 var_t1;

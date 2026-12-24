@@ -8,7 +8,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_00107C90(s32);  // 0x00107C90
+void memFree(s32);  // 0x00107C90
 extern s32 data_006B3CD0;
 extern s32 data_006EEC3C;
 extern s32 data_006EEC44;
@@ -23,7 +23,7 @@ void func_00527A30()
 {
     if (data_00839258 != 0)
     {
-        func_00107C90(data_00839258);
+        memFree(data_00839258);
         data_00839258 = 0;
     }
 }

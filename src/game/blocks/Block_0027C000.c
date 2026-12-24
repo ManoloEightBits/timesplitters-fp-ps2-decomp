@@ -7,7 +7,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 memAlloc(s32, s32);                                // 0x001079D8
-void func_00107C90();                                       // 0x00107C90
+void memFree();                                       // 0x00107C90
 s32 hittestBoxBox(s32, s32, s32, s32);                      // 0x00116B20
 void func_0027C840(s32, s32, s32, s32, s32, s32, s32, s32); // 0x0027C840
 void func_0027D618(s32);                                    // 0x0027D618
@@ -66,7 +66,7 @@ s32 func_0027CC88(s32 arg0)
 
 void func_0027CCB8()
 {
-    func_00107C90();
+    memFree();
 }
 
 void func_0027D9D8()

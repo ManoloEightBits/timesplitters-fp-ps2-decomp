@@ -460,7 +460,7 @@ s32 func_004D53D8(UnkObj4D53D8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 extern s32 data_00628E50;
 void func_004D47F0();
 s32 memAlloc(s32, s32);
-void func_00107C90(s32);
+void memFree(s32);
 void func_004D4510(s32, s32, s32, s32);
 s32 func_004D4918(void *, s32, s32);
 void func_004D6060(s32);
@@ -516,8 +516,8 @@ void func_004D6C58(UnkObj4D6C58 *arg0)
                         temp_s0_2 = memAlloc(temp_s0, 0);
                         func_004D4918(arg0, (var_s6 + 1), temp_s1);
                         func_004D4510(temp_s1, temp_s0_2, temp_v0, (var_s6 + 1));
-                        func_00107C90(temp_s0_2);
-                        func_00107C90(temp_s1);
+                        memFree(temp_s0_2);
+                        memFree(temp_s1);
                     }
                     ((UnkObj4D6C58_temp_s4 *)temp_s4)->mField04 = var_s6;
                     ((UnkObj4D6C58_temp_s4 *)temp_s4)->mField0C = 1;
@@ -536,7 +536,7 @@ void func_004D6C58(UnkObj4D6C58 *arg0)
 }
 
 extern s32 lvlevelnum;
-void *func_001441D8(s32);
+void *lvGetLevelSetup(s32);
 
 /* Synthesized from m2c (0x004D4488) */
 typedef struct UnkObj4D4488_temp_v0
@@ -563,7 +563,7 @@ s32 func_004D4488(s32 arg0)
     void *temp_v0;
     void *var_t2;
 
-    temp_v0 = func_001441D8(lvlevelnum);
+    temp_v0 = lvGetLevelSetup(lvlevelnum);
     temp_a7 = ((UnkObj4D4488_temp_v0 *)temp_v0)->mField12C;
     var_t0 = 0;
     var_t1 = 0;
@@ -885,4 +885,25 @@ s32 func_004D4AB8(UnkObj4D4AB8 *arg0)
         var_v0 = 1;
     }
     return var_v0;
+}
+
+s32 func_004D79D8(s32, s32);
+s32 func_004D7A58(s32, s32);
+s32 func_004D7AD8(s32, s32);
+
+/* Synthesized from m2c (0x004D7BD8) */
+typedef struct UnkObj4D7BD8
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj4D7BD8;
+
+s32 func_004D7BD8(UnkObj4D7BD8 *arg0, s32 arg1, s32 arg2)
+{
+    if (arg0->mField08 != 0 && func_004D79D8(arg1, arg2) == 0)
+        return 0;
+    if (arg0->mField0C != 0 && func_004D7A58(arg1, arg2) == 0)
+        return 0;
+    return func_004D7AD8(arg1, arg2) != 0;
 }
