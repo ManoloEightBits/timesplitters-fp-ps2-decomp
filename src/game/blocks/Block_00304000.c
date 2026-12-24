@@ -1607,3 +1607,25 @@ s32 func_00304F70(s32 arg0)
     }
     return var_v0;
 }
+
+s32 *func_0042B060();
+
+/* Synthesized from m2c (0x00306518) */
+s32 func_00306518(void)
+{
+    s32 *info = func_0042B060();
+
+    if (info == ((void *)0))
+    {
+        return 0;
+    }
+    if (*info == 0)
+    {
+        return 0;
+    }
+    if (func_00305C48(4) != 0)
+    {
+        return 1;
+    }
+    return func_00306998(info);
+}

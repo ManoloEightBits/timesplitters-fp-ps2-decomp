@@ -759,3 +759,15 @@ void func_004F3990(void)
     }
     return;
 }
+
+/* Synthesized from m2c (0x004F3960) */
+typedef struct UnkObj4F3960
+{
+    char pad00[0x36];
+    u16 mField36; /* 0x36 */
+} UnkObj4F3960;
+
+u16 func_004F3960(UnkObj4F3960 *arg0)
+{
+    return arg0->mField36++;
+}

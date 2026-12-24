@@ -624,6 +624,9 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
 - **`goto block_N` into another case is the compiler's work**: the source has the same line in each case (`ret = arg1 * 2 + 1; break;` and
   `ret = arg1 * 3 + 1; break;`), and the compiler joins the ends. `switch_forms.py`, `tails`.
 - **A variable of its own in each case or block** gets another register than one shared by all (`func_00151870`), or none at all.
+- **From a near form to plain C**: a kept form within 3 instructions tells what is missing; writing the function again as a person would (a loop
+  over an array of structures, `for` with an index, `return` in each case, `x++` as the value) matched about half of those tried, in one or two
+  attempts. Lists whose cases do nothing still widen the range of a switch (`func_004D9188`: `case 0x8DE:` and `case 0x8F5:` with `break`).
 - **Two loops, two counters**: `i` shared by loops one after another gets one register for all; the game often shows a counter of its own in
   each (`weatherFireFlyRestart` matched when its three loops had `i`, `n` and `k`).
 - **A quotient by a constant field inside a loop** computed before it: `f32 part = 1.0f / p->total;` where it is declared, before the test.

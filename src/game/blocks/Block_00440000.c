@@ -703,3 +703,19 @@ void func_00440C10(s32 arg0)
     func_00158560(arg0);
     return;
 }
+
+extern f32 data_00669384;
+extern s32 data_0066EBA8;
+
+/* Synthesized from m2c (0x004416C0) */
+void func_004416C0(s32 arg0)
+{
+    f32 temp_f1;
+
+    temp_f1 = *(f32 *)&data_006B3F40 + (data_00669384 * (1.0f / (f32) data_0066EBA8));
+    *(f32 *)&data_006B3F40 = temp_f1;
+    if (5.0f < temp_f1)
+    {
+        func_00441638(arg0);
+    }
+}

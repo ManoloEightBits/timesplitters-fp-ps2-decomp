@@ -340,7 +340,9 @@ void func_001D7160(void **arg0)
     ((UnkObj1D7160_temp_t3 *)temp_t3)->mField08 = 0;
 }
 
-void inventoryFreeItem(s32, s32);
+struct UnkObj1D6ED8;
+struct UnkObj1D6ED8_arg1;
+void inventoryFreeItem(struct UnkObj1D6ED8 *arg0, struct UnkObj1D6ED8_arg1 *arg1);
 
 /* Synthesized from m2c (0x001D7000) */
 void func_001D7000(s32 arg0, s32 arg1, s32 arg2)
@@ -580,4 +582,61 @@ s32 *func_001D7110(void)
         }
     }
     return NULL;
+}
+
+/* Synthesized from m2c (0x001D6ED8) */
+typedef struct UnkObj1D6ED8
+{
+    char pad00[0x230];
+    void *mField230; /* 0x230 */
+    void *mField234; /* 0x234 */
+    s32 mField238; /* 0x238 */
+} UnkObj1D6ED8;
+typedef struct UnkObj1D6ED8_arg1
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+    void *mField18; /* 0x18 */
+} UnkObj1D6ED8_arg1;
+typedef struct UnkObj1D6ED8_temp_t1
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj1D6ED8_temp_t1;
+typedef struct UnkObj1D6ED8_temp_t2
+{
+    char pad00[0x18];
+    void *mField18; /* 0x18 */
+} UnkObj1D6ED8_temp_t2;
+typedef struct UnkObj1D6ED8_temp_t2_2
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj1D6ED8_temp_t2_2;
+
+void inventoryFreeItem(UnkObj1D6ED8 *arg0, UnkObj1D6ED8_arg1 *arg1)
+{
+    typedef struct Node { char pad00[0x14]; struct Node *next; struct Node *prev; } Node;
+    typedef struct { char pad00[0x230]; Node *first; Node *last; s32 count; } List;
+    List *list = (List *)arg0;
+    Node *node = (Node *)arg1;
+    Node *last = list->last;
+
+    if (node->next != ((void *)0))
+    {
+        node->next->prev = node->prev;
+    }
+    else
+    {
+        list->first = node->prev;
+    }
+    if (node->prev != ((void *)0))
+    {
+        node->prev->next = node->next;
+    }
+    list->last = node;
+    node->next = ((void *)0);
+    list->count--;
+    list->last->prev = last;
+    last->next = list->last;
 }

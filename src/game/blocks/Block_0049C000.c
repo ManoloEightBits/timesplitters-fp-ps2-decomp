@@ -1188,3 +1188,47 @@ void func_0049E940(void)
     (*(void (**)())((func_0049E658() * 8) + &data_006C4D38))();
     return;
 }
+
+extern f32 data_00669384;
+extern s32 data_0066EBA8;
+void func_0049D610();
+
+/* Synthesized from m2c (0x0049D520) */
+void func_0049D520(void)
+{
+    *(f32 *)&data_0082F3E0 += data_00669384 * (1.0f / (f32) data_0066EBA8);
+    if ((func_00151C38() == 0) && (2.0f < *(f32 *)&data_0082F3E0))
+    {
+        func_0049D610();
+    }
+    return;
+}
+
+/* Synthesized from m2c (0x0049E988) */
+typedef struct UnkObj49E988_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    char pad10[0xB0];
+    s32 mFieldC0; /* 0xC0 */
+} UnkObj49E988_elem;
+
+s32 func_0049E988(void)
+{
+    typedef struct { char pad00[0xC]; s32 mField0C; char pad10[0x1D8]; } Menu;
+    typedef struct { char pad00[0xC0]; s32 flags; } Item;
+
+    if (func_0049E470(func_001589D8(((Menu *)&data_00643678)[data_00643670].mField0C)) != 0)
+    {
+        return 2;
+    }
+    if (func_0049E4F0() != 0)
+    {
+        return -2;
+    }
+    if (((Item *)func_001589D8(((Menu *)&data_00643678)[data_00643670].mField0C))->flags & 0x10)
+    {
+        return 0;
+    }
+    return (((Item *)func_001589D8(((Menu *)&data_00643678)[data_00643670].mField0C))->flags & 0x20) ? 1 : -1;
+}

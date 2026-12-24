@@ -448,7 +448,7 @@ void func_00447EF8(UnkObj447EF8 *arg0)
     return;
 }
 
-void func_00447BE8();
+void func_00447BE8(void);
 void func_0014F430(s32);
 void func_0055CC68(s32);
 s32 func_00565100();
@@ -512,4 +512,14 @@ void func_00445C38(void)
     func_00159588(1, func_00104B28(0x19C8), 0, 0);
     func_00158030(data_00643674);
     func_00152078();
+}
+
+extern s32 data_006B4BB0;
+
+/* Synthesized from m2c (0x00447BE8) */
+void func_00447BE8(void)
+{
+    *(u8 *)&data_006B61E0 = 0;
+    func_00159008(data_006B3CD4, &data_006B4BB0);
+    return;
 }

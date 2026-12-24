@@ -128,3 +128,39 @@ void func_001EC708(UnkObj1EC708 *arg0)
     ((UnkObj1EC708_temp_t2 *)arg0->mFieldAC)->mField28 = (s32) (((UnkObj1EC708_temp_t2 *)arg0->mFieldAC)->mField28 | 0x40020000);
     return;
 }
+
+extern s32 data_007FE978;
+void func_001D88F8(void *, s32);
+void func_001E2720(s32, s32, s32, s32, s32, s32, s32, f32);
+
+/* Synthesized from m2c (0x001EC338) */
+typedef struct UnkObj1EC338
+{
+    char pad00[0x110];
+    s32 mField110; /* 0x110 */
+} UnkObj1EC338;
+typedef struct UnkObj1EC338_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj1EC338_elem;
+typedef struct UnkObj1EC338_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj1EC338_sp0;
+
+void func_001EC338(UnkObj1EC338 *arg0)
+{
+    typedef struct { f32 x; f32 y; f32 z; } Vec;
+    Vec up = { 0.0f, 1.0f, 0.0f };
+    s32 pos = (s32)arg0 + 0x20;
+
+    func_001D88F8(arg0, 0);
+    func_0021D570(0, &data_007FE978, 0, pos, &up);
+    func_001E2720(0xD, 0, pos, 0, arg0->mField110, 0, 1, 1.0f);
+    return;
+}

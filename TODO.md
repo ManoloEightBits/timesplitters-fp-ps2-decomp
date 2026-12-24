@@ -141,13 +141,17 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      vector instructions (33 KB); of the 168 that compile and do not load, nobody has looked at why. The recovered ones over 2,500 bytes were not searched.
      99 functions (59 KB) could never match because the boundary finder cut them in two: the last cases of a switch come after the `jr $ra`.
      `inspect_tu.py` joins them now (a branch back over a start that nothing calls or names). 80 of the 168 that compile and do not load
-     (72 KB) are skipped by the converter; 47 (11 KB) end at an address that is not a multiple of 8, so their size is probably wrong too:
-     look at those next. The search only saves matches: 377 drafts it brought closer with the pointer rule are not kept.
+     (72 KB) are skipped by the converter; the 47 with an odd size were the rest after tail calls, joined too
+     (9 functions). `closest.py --climb` now keeps what it brings closer: about 1,450 forms on 2026-12-24. Write the ones within 3 instructions as
+     plain C (list: `closest.py --climb` prints them as "near"), and make `draft_permute.py` start from them for a long run. Open there with what
+     differs: `func_0014A628` (matches alone; its block declares `func_005DA340` as void, and it returns a value), `func_00410858` (0.5: `inRow = row` in the start values), `func_00159D68` (0.5: order of the stores), `func_001805D8` (0.5: registers),
+     `func_002C65F0`, `func_00232598` (2.5: a store too early), `func_005654A8` (1.5: `beqzl`), `func_003DE6B0`, `func_004D30D8`, `func_003D4048`.
      Weather (`fx/weather.c`, `0x00228000` to `0x0022F500`): its state is one structure at `data_00660F38` (0x74 bytes) and four of 0x44 bytes
      at `data_00660DE8` for the fireflies; drops of 0x28 bytes, 100 or 32 for each player; textures of 0x68 bytes behind `data_00671420` (width at
      0x4C, height at 0x52, both u16). Next there: `func_0022C8E8` (0.5: the registers of `x` and the half height), `weatherRainRestart` (13.5: when
      `*now` is read), `weatherWindTick` (14.5), `func_00228D98` (20.5: the order it saves its arguments in), `func_0022C068` (23.5),
-     `func_0022CCA0`, `func_0022F480`, `func_0022F6A0`, `func_0022AB88`, `weatherSnowGfx`, `weatherRainGfx`.
+     `func_0022CCA0`, `func_0022F480` (19.5: the order of its first stores; two values come from the tables at `data_00719A38` and
+     `data_00719A50`), `func_0022AB88`, `weatherSnowGfx`, `weatherRainGfx`.
    - **Drafts that do not compile** (the owner's choice, 2026-12-22): from 1,045 to 521 of 6,629 (`draft_lab.py errors`, which
      counts them before the converter's repairs). Left: calls that disagree with the callee's parameters (149 too many, 99 too
      few), 123 uses of the result of a `void` function, 36 calls of something that is not a function. Most now need the real

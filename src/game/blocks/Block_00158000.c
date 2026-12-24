@@ -1471,3 +1471,64 @@ void func_0015BA78(s32 arg0, UnkObj15BA78_arg1 *arg1)
     }
     return;
 }
+
+f32 func_0015A068(void *);
+void *func_00150F88();
+
+/* Synthesized from m2c (0x0015A2E0) */
+typedef struct UnkObj15A2E0
+{
+    char pad00[0x44];
+    f32 mField44; /* 0x44 */
+    char pad48[0x6C];
+    u32 mFieldB4; /* 0xB4 */
+    char padB8[0x4];
+    s32 mFieldBC; /* 0xBC */
+} UnkObj15A2E0;
+typedef struct UnkObj15A2E0_temp_v0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj15A2E0_temp_v0;
+
+f32 func_0015A2E0(UnkObj15A2E0 *arg0)
+{
+    s32 var_a1;
+    u32 temp_t2;
+    void *temp_v0;
+
+    if (arg0->mFieldB4 != 0)
+    {
+        temp_v0 = func_00150F88();
+        temp_t2 = arg0->mFieldB4;
+        switch (temp_t2)
+        {
+        default:
+            goto case1_default;
+        case 1:
+            var_a1 = 0;
+            return func_00157CF0(arg0->mFieldBC, var_a1, arg0->mField44);
+        case 2:
+            return func_0015A068(arg0);
+        case 4:
+            var_a1 = 0;
+            if (temp_v0 != ((void *)0))
+            {
+                var_a1 = ((UnkObj15A2E0_temp_v0 *)temp_v0)->mField04;
+            }
+            /* Duplicate return node #4. Try simplifying control flow for better match */
+            return func_00157CF0(arg0->mFieldBC, var_a1, arg0->mField44);
+        case 5:
+            return func_0015A140(arg0);
+        case 6:
+            return func_0015A190(arg0);
+        case 7:
+            return func_0015A218(arg0);
+        }
+    }
+    else
+    {
+case1_default:;
+        return 0.0f;
+    }
+}

@@ -1005,3 +1005,14 @@ void func_00567B48(s32 arg0, s32 arg1)
     }
     return;
 }
+
+void func_00568EB8(s32, s64, s32);
+
+/* Synthesized from m2c (0x005676B0) */
+void func_005676B0(s32 arg0)
+{
+    s64 sp0;
+    func_005D7F08(&sp0, 0, 8);
+    func_00568EB8(0, sp0, arg0);
+    return;
+}

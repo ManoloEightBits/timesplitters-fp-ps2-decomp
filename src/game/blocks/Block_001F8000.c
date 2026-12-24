@@ -516,3 +516,20 @@ void *func_001FA708(s32 arg0, UnkObj1FA708_arg1 *arg1, UnkObj1FA708_arg2 *arg2, 
     return temp_v0;
     return;
 }
+
+/* Synthesized from m2c (0x001FA8E8) */
+s32 func_001FA8E8(void)
+{
+    s32 n = func_00277EC0() % 15U;
+
+    switch (n)
+    {
+    case 0:
+    case 1:
+    case 2:
+        return 0;
+    case 3:
+        return 3;
+    }
+    return 2;
+}

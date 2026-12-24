@@ -1143,3 +1143,24 @@ void func_00141AC8(void)
         }
     }
 }
+
+/* Synthesized from m2c (0x00141BD8) */
+typedef struct UnkObj141BD8_elem
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+} UnkObj141BD8_elem;
+
+void func_00141BD8(f32 fparg0)
+{
+
+    data_007BA72C = 0;
+    data_007BA730 = fparg0;
+    if (!(((UnkObj141BD8_elem *)(u8 *)(&data_00628E50))->mField50 & 0x800))
+    {
+        func_00130F80(1);
+    }
+    ((UnkObj141BD8_elem *)(u8 *)(&data_00628E50))->mField50 = (s32) (((UnkObj141BD8_elem *)(u8 *)(&data_00628E50))->mField50 | 0x800);
+    data_00628F88 = 0.2f;
+    return;
+}

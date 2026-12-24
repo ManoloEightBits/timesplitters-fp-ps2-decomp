@@ -412,7 +412,7 @@ s32 func_0056F6F0(s32 *arg0, s64 *arg1)
     return data_0084FB18;
 }
 
-void func_0056DBC0();
+void func_0056DBC0(s32 arg0);
 void **func_00595ED8(s32);
 
 /* Synthesized from m2c (0x0056DC08) */
@@ -783,4 +783,27 @@ void func_0056F740(UnkObj56F740 *arg0)
     temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
     (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF680, func_0056F670, 0, 0xEA60);
     return;
+}
+
+extern s32 data_0084FA68;
+void func_00594250(void *, s32);
+void func_005DA918(void *, void *, s32);
+
+/* Synthesized from m2c (0x0056DBC0) */
+typedef struct UnkObj56DBC0_sp0
+{
+    char pad00[0x4];
+} UnkObj56DBC0_sp0;
+typedef struct UnkObj56DBC0_sp4
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x48];
+} UnkObj56DBC0_sp4;
+
+void func_0056DBC0(s32 arg0)
+{
+    struct { s32 id; char text[0x48]; } sp0;
+
+    func_00594250(&sp0, arg0);
+    func_005DA918(&data_0084FA68, sp0.text, 0x40);
 }

@@ -402,3 +402,14 @@ s32 func_0055FA00(UnkObj55FA00 *arg0, s32 arg1, s32 *arg2, s32 arg3, s32 *arg4)
     }
     return temp_v0;
 }
+
+/* Synthesized from m2c (0x0055CC90) */
+s32 func_0055CC90(s32 arg0)
+{
+    if (arg0 >= data_00842EA8 || arg0 < 0)
+    {
+        return 1;
+    }
+    data_00845CB0 = arg0;
+    return 0;
+}

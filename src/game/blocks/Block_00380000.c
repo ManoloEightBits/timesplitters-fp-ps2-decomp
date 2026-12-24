@@ -172,7 +172,7 @@ s32 func_003826D0(s32 arg0)
 
 extern s32 data_00628E50;
 void func_00161168(s32);
-void func_00381380();
+void func_00381380(void);
 
 /* Synthesized from m2c (0x003814E0) */
 typedef struct UnkObj3814E0_elem
@@ -666,4 +666,83 @@ s32 func_00382660(s32 arg0, s32 arg1, u32 arg2)
         break;
     }
     return ret;
+}
+
+void func_00111F70(s32);
+void func_00377A28();
+void func_003787C0();
+void func_00379D40();
+void func_0037BD38();
+void func_0037D590();
+void func_0037F668();
+void func_0037F738();
+void func_0037FEC8();
+
+/* Synthesized from m2c (0x00381380) */
+typedef struct UnkObj381380_elem
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+    char pad54[0x14];
+    u32 mField68; /* 0x68 */
+} UnkObj381380_elem;
+
+void func_00381380(void)
+{
+    data_0069CE80 = 0;
+    if (((UnkObj381380_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40)
+    {
+        switch (((UnkObj381380_elem *)(u8 *)(&data_00628E50))->mField68)
+        {
+        default:
+            goto case1_default;
+        case 12:
+        case 13:
+        case 14:
+            func_00111F70(0xD30);
+            func_00111F70(0x13F0);
+            func_00111F70(0x13F1);
+            func_00111F70(0x13F2);
+            func_00111F70(0x13F3);
+            func_00111F70(0x13F4);
+            func_00111F70(0x13F5);
+            func_00111F70(0x81);
+            return;
+        case 0:
+        case 1:
+        case 2:
+            func_00377A28();
+            return;
+        case 3:
+        case 4:
+        case 5:
+            func_003787C0();
+            return;
+        case 6:
+        case 7:
+        case 8:
+            func_00379D40();
+            return;
+        case 15:
+        case 16:
+            func_0037BD38();
+            return;
+        case 17:
+            func_0037D590();
+            return;
+        case 18:
+            func_0037F738();
+            return;
+        case 19:
+            func_0037FEC8();
+            return;
+        case 20:
+            func_0037F668();
+            return;
+        }
+    }
+    else
+    {
+case1_default:;
+    }
 }

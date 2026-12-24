@@ -422,3 +422,55 @@ void func_0023A4A0(void *arg0)
     func_00232010(arg0, 3, 8);
     return;
 }
+
+void func_002376E0();
+void func_00237CE8();
+void func_00237F48();
+void func_00237FD0();
+void func_0023E228();
+
+/* Synthesized from m2c (0x00238040) */
+typedef struct UnkObj238040
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4C];
+    s32 mField54; /* 0x54 */
+    char pad58[0x4];
+    f32 mField5C; /* 0x5C */
+} UnkObj238040;
+
+void func_00238040(UnkObj238040 *arg0)
+{
+    s32 temp_t3;
+
+    if (arg0->mField04 & 1)
+    {
+        temp_t3 = arg0->mField54;
+        arg0->mField5C = (f32) (arg0->mField5C + (data_00669388 * (1.0f / (f32) data_0066EBA8)));
+        switch (temp_t3)
+        {
+        default:
+            goto case1_default;
+        case 3:
+            func_00237CE8();
+            return;
+        case 5:
+            func_002376E0();
+            return;
+        case 6:
+            func_00237F48();
+            return;
+        case 7:
+            func_00237FD0();
+            return;
+        case 8:
+            func_0023E228();
+            return;
+        }
+    }
+    else
+    {
+case1_default:;
+    }
+}

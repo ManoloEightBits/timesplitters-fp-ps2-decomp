@@ -911,3 +911,118 @@ void func_0022C580(s32 arg0, s32 arg1)
         }
     }
 }
+
+extern char data_00806118;
+u32 func_00277E40();
+
+/* Synthesized from m2c (0x0022F6A0) */
+typedef struct UnkObj22F6A0_var_t2_2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    char pad08[0x38];
+    f32 mField40; /* 0x40 */
+    f32 mField44; /* 0x44 */
+} UnkObj22F6A0_var_t2_2;
+typedef struct UnkObj22F6A0_var_t3
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x44];
+    f32 mField48; /* 0x48 */
+    char pad4C[0x434];
+    f32 mField480; /* 0x480 */
+    char pad484[0x44];
+    f32 mField4C8; /* 0x4C8 */
+} UnkObj22F6A0_var_t3;
+typedef struct UnkObj22F6A0_var_t3_2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    char pad08[0x3C];
+    f32 mField44; /* 0x44 */
+    f32 mField48; /* 0x48 */
+    f32 mField4C; /* 0x4C */
+    char pad50[0x4C0];
+    f32 mField510; /* 0x510 */
+} UnkObj22F6A0_var_t3_2;
+typedef struct UnkObj22F6A0_var_t3_3
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x50C];
+    f32 mField510; /* 0x510 */
+} UnkObj22F6A0_var_t3_3;
+typedef struct UnkObj22F6A0_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj22F6A0_elem;
+typedef struct UnkObj22F6A0_sp4
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+    f32 mField40; /* 0x40 */
+} UnkObj22F6A0_sp4;
+typedef struct UnkObj22F6A0_sp4C8
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x40];
+    f32 mField44; /* 0x44 */
+    char pad48[0x510];
+} UnkObj22F6A0_sp4C8;
+
+void func_0022F6A0(s32 arg0)
+{
+    typedef struct { char pad00[0x10]; s8 *mField10; char pad14[0x54]; } Tex;
+    f32 a[18][18];
+    f32 b[18][18];
+    s8 *out = ((Tex *)*(s32 *)thistexbuf)[((s32 *)&data_00806118)[arg0]].mField10;
+    s32 i;
+    s32 j;
+    s32 k;
+
+    for (i = 1; i < 17; i++)
+    {
+        for (j = 1; j < 17; j++)
+        {
+            a[i][j] = func_00277E40() * 2.3283064e-10f * 127.0f;
+        }
+    }
+    for (k = 0; k < 4; k++)
+    {
+        for (j = 1; j < 17; j++)
+        {
+            a[0][j] = a[16][j];
+            a[17][j] = a[1][j];
+        }
+        for (i = 1; i < 17; i++)
+        {
+            a[i][0] = a[i][16];
+            a[i][17] = a[i][1];
+        }
+        a[0][0] = a[16][16];
+        a[17][0] = a[1][16];
+        a[0][17] = a[16][1];
+        a[17][17] = a[1][1];
+        for (i = 1; i < 17; i++)
+        {
+            for (j = 1; j < 17; j++)
+            {
+                b[i][j] = a[i][j] * 0.5f + (a[i][j - 1] + a[i][j + 1] + a[i - 1][j] + a[i + 1][j]) * 0.0625f + (a[i - 1][j - 1] + a[i - 1][j + 1] + a[i + 1][j - 1] + a[i + 1][j + 1]) * 0.0625f;
+            }
+        }
+        for (i = 1; i < 17; i++)
+        {
+            for (j = 1; j < 17; j++)
+            {
+                a[i][j] = b[i][j];
+            }
+        }
+    }
+    for (i = 0; i < 16; i++)
+    {
+        for (j = 0; j < 16; j++)
+        {
+            out[i * 16 + j] = (s8)(b[i + 1][j + 1] * 255.0f);
+        }
+    }
+}

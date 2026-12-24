@@ -1239,3 +1239,46 @@ void func_004D8FF0(UnkObj4D8FF0 *arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x004D9188) */
+typedef struct UnkObj4D9188
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x8C];
+    u16 mField94; /* 0x94 */
+} UnkObj4D9188;
+typedef struct UnkObj4D9188_elem
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj4D9188_elem;
+
+void func_004D9188(UnkObj4D9188 *arg0)
+{
+    switch (arg0->mField94)
+    {
+    case 0x8de:
+    case 0x8df:
+        break;
+    case 0x8E0:
+    case 0x8E1:
+        ((struct { char pad00[0x40]; s32 flags; } *)arg0->mField04)->flags |= 2;
+        break;
+    case 0x8E6:
+    case 0x8E7:
+        ((struct { char pad00[0x40]; s32 flags; } *)arg0->mField04)->flags |= 8;
+        break;
+    case 0x8EC:
+    case 0x8ED:
+        ((struct { char pad00[0x40]; s32 flags; } *)arg0->mField04)->flags |= 1;
+        break;
+    case 0x8F2:
+    case 0x8F3:
+        ((struct { char pad00[0x40]; s32 flags; } *)arg0->mField04)->flags |= 4;
+        break;
+    case 0x8f4:
+    case 0x8f5:
+        break;
+    }
+}

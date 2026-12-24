@@ -269,11 +269,11 @@ void func_00175018(s32 arg0, s32 arg1)
 s32 func_00138890();
 
 /* Synthesized from m2c (0x001753A0) */
-void func_001753A0(s32 arg0)
+s32 func_001753A0(s32 arg0)
 {
     char sp[0xd0];
     func_005D9A18(sp, "assets/ts/models/%s/ps2/output/%s.raw", arg0, func_00138890());
-    func_00135A68(sp, data_00627BFC);
+    return func_00135A68(sp, data_00627BFC);
 }
 
 void matrixTrans(f32, f32, f32);
@@ -612,4 +612,19 @@ void func_001746E8(UnkObj1746E8 *arg0, s32 arg1, s32 arg2)
         } while (((UnkObj1746E8_var_s0 *)var_s0)->mField10 != -1);
     }
     return;
+}
+
+/* Synthesized from m2c (0x001757C0) */
+void func_001757C0(s32 arg0, s32 arg1)
+{
+    s32 i;
+    s32 id = preloadGetOb();
+    s32 *head = func_001753A0(arg0);
+    s32 *list = *head != 0 ? (s32 *)(*head + (s32)head) : ((void *)0);
+
+    for (i = 0; list[i * 4] != -1; i++)
+    {
+        func_00175018(i, list);
+    }
+    func_001756D0(head, id, arg1);
 }

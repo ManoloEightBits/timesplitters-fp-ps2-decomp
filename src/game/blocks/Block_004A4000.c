@@ -1018,3 +1018,19 @@ s32 func_004A7B58(void)
     }
     return 0;
 }
+
+void func_0014F8D0(void *, s32, void *, s32);
+
+/* Synthesized from m2c (0x004A5990) */
+typedef struct UnkObj4A5990
+{
+    char pad00[0x188];
+    u8 mField188; /* 0x188 */
+} UnkObj4A5990;
+
+void func_004A5990(UnkObj4A5990 *arg0)
+{
+    func_0014F8D0(arg0, func_00104B28(0xB68), func_004A58F8, 0);
+    *(u8 *)&data_006C59F8 = arg0->mField188;
+    return;
+}

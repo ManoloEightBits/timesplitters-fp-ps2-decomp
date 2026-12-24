@@ -769,3 +769,29 @@ void func_005200F0(UnkObj5200F0 *arg0)
     func_0010AAA8(font);
     func_00512C60();
 }
+
+/* Synthesized from m2c (0x00521E48) */
+typedef struct UnkObj521E48
+{
+    char pad00[0x38];
+    f32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+} UnkObj521E48;
+
+s32 func_00521E48(UnkObj521E48 *arg0)
+{
+    s32 i;
+
+    for (i = 0; i < 7; i++)
+    {
+        s32 y[2];
+
+        y[0] = i * 0x1C + 0x1C;
+        y[1] = i * 0x1C + 0x26;
+        if (arg0->mField38 >= 144.0f && arg0->mField38 <= 176.0f && arg0->mField3C >= (f32)y[0] && arg0->mField3C <= (f32)(y[1] + 10))
+        {
+            return i;
+        }
+    }
+    return -1;
+}
