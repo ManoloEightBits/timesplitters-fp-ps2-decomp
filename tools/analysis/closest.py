@@ -38,6 +38,7 @@ import loop_forms
 import reread_forms
 import return_forms
 import step_forms
+import switch_forms
 import synth_struct_batch as ssb
 import vector_forms
 import tsfp_paths  # noqa: E402
@@ -201,9 +202,11 @@ def climb_from(cand, body, end):
             forms.append(argument_forms.mixed(body, decls, externs))
         forms.append(condition_forms.literals(body, decls, draft_lab.W['game'].read))
         forms.append((form, decls) for form in condition_forms.commas(body))
+        forms.append((form, decls) for form in switch_forms.tails(body))
         forms.append((form, decls) for form in step_forms.forms(body))
         forms.append((body, declared) for declared in step_forms.nulls(body, decls))
         forms.append((form, decls) for form in step_forms.neighbours(body, decls))
+        forms.append((form, decls) for form in step_forms.global_pointers(body, decls))
         if best[0] < 6:
             forms.append((form, decls) for form in step_forms.pointers_in(body))
         if best[0] < 9:
@@ -253,7 +256,7 @@ def main():
         with ProcessPoolExecutor(args.workers, multiprocessing.get_context('fork')) as pool:
             done = list(pool.map(climb_or_say, [(k, end) for k in range(len(CANDS))], chunksize=6))
         near = sorted((best, f'{CANDS[k][0]:08X}') for k, first, best, *_ in done if 0 < best[0] < 3 and best < first)
-        solved = [(CANDS[k], body, decls) for k, first, best, body, decls, _ in done if first[0] and not best[0]]
+        solved = [(CANDS[k], body, decls) for k, _, best, body, decls, _ in done if not best[0]]
         print(f'{sum(best < first for _, first, best, *_ in done)} closer, {sum(late for *_, late in done)} out of time, '
               f'{len(solved)} match ({sum(cand[1] for cand, *_ in solved)} B); near: '
               + ' '.join(f'{addr}:{n}/{words}' for (n, words), addr in near))

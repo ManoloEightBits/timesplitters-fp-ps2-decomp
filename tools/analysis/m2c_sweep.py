@@ -469,7 +469,8 @@ def cmd_run(args):
     todo.sort(key=lambda a: sweep.sizes[a])  # large functions last, so most of the table fills early
     path = OUT / 'results.tsv'
     if args.redo and path.is_file():
-        kept = [r for a, r in load_results().items() if a not in set(todo)]
+        redo = set(todo)
+        kept = [r for a, r in load_results().items() if a in sweep.sizes and a not in redo]
         path.write_text('\t'.join(COLUMNS) + '\n' + ''.join('\t'.join(str(r[c]) for c in COLUMNS) + '\n'
                                                              for r in kept))
     if not path.is_file():

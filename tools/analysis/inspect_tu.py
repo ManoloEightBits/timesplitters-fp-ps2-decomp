@@ -123,9 +123,12 @@ def parse_func_boundaries(code, known=()):
     each `jr $ra`, leaving out false splits where a forward branch (beql/bnel, an if-return) jumps over an early
     `jr $ra`. A function can also end in a branch back to its epilogue or in a tail call (`j`): the code after one
     is a start only if it opens a stack frame at an address multiple of 8, because the cases of a switch can follow
-    such a branch too."""
+    such a branch too. A start that nothing calls or names is undone when a later branch goes back over it: it is the
+    rest of a function whose last cases come after its `jr $ra` (the split cuts those too)."""
     starts = set(split_starts() or ())
-    known = {a for a in known if code.piece(a)} | set(starts)
+    sure = {a for a in known if code.piece(a)}  # named or called; the split's own labels are not enough
+    known = sure | starts
+    over = []  # (target, branch) of the branches back
     starts |= known
     for lo, hi, _, data in code.pieces:
         words = struct.unpack_from('<%dI' % (len(data) // 4), data)
@@ -139,8 +142,11 @@ def parse_func_boundaries(code, known=()):
                 t = (pc & 0xF0000000) | ((w & 0x03FFFFFF) << 2)
                 if code.piece(t):
                     known.add(t)
+                    sure.add(t)
                     starts.add(t)
             back = backward_target(w, pc)
+            if back:
+                over.append((back, pc))
             while back and framed and back < framed[-1]:  # a branch back over it: still the same function
                 cand = framed.pop()
                 if cand not in known:
@@ -168,7 +174,11 @@ def parse_func_boundaries(code, known=()):
                         starts.add(cand)
                     elif cand not in known:
                         starts.discard(cand)
-    return sorted(starts)
+    starts = sorted(starts)
+    crossed = set()
+    for target, pc in over:
+        crossed.update(starts[bisect.bisect_right(starts, target):bisect.bisect_right(starts, pc)])
+    return [a for a in starts if a in sure or a not in crossed]
 
 
 def data_string(game, addr):

@@ -435,6 +435,14 @@ class TestFunctionEnds(unittest.TestCase):
                  self.FRAME, 0x1440FFF8, self.NOP, self.JR, self.NOP, self.NOP]
         self.assertNotIn(0x100020, self.starts(words))
 
+    CASES = [0x27BDFFF0, 0x24020001, 0x24020002, 0x03E00008, 0, 0, 0x24060001, 0x1000FFFA, 0, 0, 0x27BDFFF0, 0x03E00008, 0, 0]
+
+    def test_cases_after_the_return_are_part_of_the_function(self):
+        self.assertEqual(self.starts(self.CASES), [0x100000, 0x100028])
+
+    def test_code_after_the_return_that_is_called_is_a_function(self):
+        self.assertIn(0x100018, self.starts(self.CASES[:-3] + [0x0C040006, 0, 0x03E00008, 0, 0]))
+
 
 class TestGuidedVariants(unittest.TestCase):
     def test_sums_on_typed_pointers_are_in_bytes(self):
@@ -1502,6 +1510,27 @@ class SwitchForms(unittest.TestCase):
         self.assertIn('{\ncase 1:\n    goto case1_1;\ncase 0:', out)
         self.assertIn('case1_1:;\n    case 1: /* switch 2 */', out)
         self.assertEqual(switch_forms.at_home(out), out)
+
+
+class SharedEndings(unittest.TestCase):
+    def test_the_ending_is_written_in_each_case(self):
+        text = ('    case 1:\n        t = a * 2;\nblock_5:\n        r = t + 1;\n        break;\n    case 2:\n        t = a * 3;\n'
+                '        goto block_5;\n')
+        self.assertEqual(list(switch_forms.tails(text)),
+                         ['    case 1:\n        r = (a * 2) + 1;\n        break;\n    case 2:\n        r = (a * 3) + 1;\n'
+                          '        break;\n'])
+
+    def test_an_ending_with_a_condition_stays(self):
+        self.assertEqual(list(switch_forms.tails('block_1:\n    if (a)\n    {\n        b();\n    }\n    goto block_1;')), [])
+
+
+class GlobalPointers(unittest.TestCase):
+    def test_a_variable_that_holds_an_address(self):
+        body = '    data_00100000 = f(4);\n    p = i + data_00100000;\n    q = (Room *)data_00100000 + 1;\n    n = data_00200000;'
+        decls = ['extern s32 data_00100000;', 'extern s32 data_00200000;']
+        self.assertEqual(list(step_forms.global_pointers(body, decls)),
+                         ['    *(void **)&data_00100000 = (void *)(f(4));\n    p = i + ((s32)*(void **)&data_00100000);\n'
+                          '    q = (*(Room **)&data_00100000) + 1;\n    n = data_00200000;'])
 
 
 class DraftEdits(unittest.TestCase):

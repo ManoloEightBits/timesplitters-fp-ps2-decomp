@@ -13,6 +13,8 @@
 - neighbours: a variable up to 0x400 bytes after another one as a field of it. Two fields of one structure share the
   register of its address; the draft gives each address a variable of its own.
 - pointers_in: a field that a call receives as a pointer, not as an integer. The compiler may then load it before the others.
+- global_pointers: a variable declared s32 that the function adds to or casts to a pointer, read as a pointer. A store
+  through an s32 cannot change a pointer, so the compiler keeps or moves its loads (`func_00229E10`).
 
 A module of closest.py --climb. Reads no game data.
 """
@@ -155,6 +157,24 @@ def neighbours(body, decls, reach=0x400):
             for name, field in pairs:
                 out = re.sub(rf'\b{name}\b', field, out)
             yield out
+
+
+def as_pointer(body, name):
+    """The body with the s32 variable `name` read and written as a pointer."""
+    body = re.sub(rf'(?m)^( *){name} = (.*);$', rf'\1*(void **)&{name} = (void *)(\2);', body)
+    body = re.sub(rf'\((\w+) (\*+)\){name}\b', rf'(*(\1 *\2)&{name})', body)
+    return re.sub(rf'(?<![&\w]){name}\b', f'((s32)*(void **)&{name})', body)
+
+
+def global_pointers(body, decls):
+    """Forms with the s32 variables that hold an address read as pointers, all of them and one at a time."""
+    names = [m[1] for d in decls if (m := re.fullmatch(r'extern s32 (data_[0-9A-F]{8});', d))]
+    names = [n for n in names if re.search(rf'\(\w+ \*+\){n}\b|[+] {n}\b|(?<![&\w]){n} [+]', body)]
+    for picked in ([names] if len(names) > 1 else []) + [[n] for n in names]:
+        form = body
+        for name in picked:
+            form = as_pointer(form, name)
+        yield form
 
 
 def pointers_in(body, most=60):
