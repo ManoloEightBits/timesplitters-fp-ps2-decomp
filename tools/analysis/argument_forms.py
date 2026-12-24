@@ -206,18 +206,23 @@ def mixed(body, decls, externs=''):
         yield head[1] + ', '.join(own[k] for k in order) + head[3] + body[head.end():], decls
 
 
-def returned(body, decls):
+def returned(body, decls, block=''):
     """(body, declarations) with a callee whose result nobody takes declared with a result, or without it: a call that sets a
-    register is scheduled in another order."""
+    register is scheduled in another order. What the `block` declares cannot change, so there the call gets a cast."""
     def taken(name):
         return re.search(rf'(?:[=(,!&|+*/-] *|return ){name}\(', body)
-    known = {name for line in decls for name in re.findall(r'\b(func_[0-9A-F]{8})\(', line)}
-    for i, line in enumerate(decls):
-        m = re.match(r'(void|s32) (func_[0-9A-F]{8}\(.*)', line)
-        if m and not taken(m[2][:13]):
-            yield body, [*decls[:i], f'{"s32" if m[1] == "void" else "void"} {m[2]}', *decls[i + 1:]]
-    for name in dict.fromkeys(re.findall(r'(?m)^ +(func_[0-9A-F]{8})\(', body)):
-        if name not in known and not taken(name):
+    declared = {m[2]: (i, m) for i, line in enumerate(decls) for m in [re.match(r'(void|s32) ((?:func_)?\w+)(\([^;]*\);.*)', line)] if m}
+    for name in dict.fromkeys(re.findall(r'(?m)^ +(\w+)\(', body)):
+        if name in ('if', 'while', 'for', 'switch', 'return') or taken(name):
+            continue
+        m = re.search(rf'(?m)^(void|s32) {name}(\([^;\n]*\));', block)
+        if m:
+            cast = f'(({"s32" if m[1] == "void" else "void"} (*){m[2]}){name})('
+            yield re.sub(rf'(?m)^( +){name}\(', lambda q: q[1] + cast, body), decls
+        elif name in declared:
+            i, m = declared[name]
+            yield body, [*decls[:i], f'{"s32" if m[1] == "void" else "void"} {name}{m[3]}', *decls[i + 1:]]
+        elif not any(re.search(rf'\b{name}\(', line) for line in decls):
             yield from ((body, [*decls, f'{kind} {name}();']) for kind in ('void', 's32'))
 
 

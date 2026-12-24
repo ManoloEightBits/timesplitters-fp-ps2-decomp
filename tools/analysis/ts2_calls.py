@@ -262,9 +262,9 @@ def main():
             if len(where[n]) != 1 or a not in size2:
                 continue
             t, types = where[n][0], params.get(n, [])
-            one, two = accesses(mem1, t, size1[t]), accesses(mem2, a, size2[a])
-            for m in SequenceMatcher(None, [x for x, _ in one], [x for x, _ in two], autojunk=False).get_matching_blocks():
-                for (_, x), (_, y) in zip(one[m.a:m.a + m.size], two[m.b:m.b + m.size]):
+            left, right = accesses(mem1, t, size1[t]), accesses(mem2, a, size2[a])
+            for m in SequenceMatcher(None, [x for x, _ in left], [x for x, _ in right], autojunk=False).get_matching_blocks():
+                for (_, x), (_, y) in zip(left[m.a:m.a + m.size], right[m.b:m.b + m.size]):
                     if m.size > 1 and x and y and x[0] == y[0] and x[0] < len(types) and types[x[0]]:
                         found[types[x[0]]][x[1]][y[1]].add(n)
         for struct, offsets in sorted(found.items(), key=lambda q: -len(q[1])):

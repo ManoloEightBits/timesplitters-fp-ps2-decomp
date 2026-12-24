@@ -45,6 +45,7 @@ import synth_struct_batch  # noqa: E402
 import argument_forms  # noqa: E402
 import exit_forms  # noqa: E402
 import frame_forms  # noqa: E402
+import apply_names  # noqa: E402
 import copy_forms  # noqa: E402
 import type_forms  # noqa: E402
 import reread_forms  # noqa: E402
@@ -1083,6 +1084,8 @@ class TestFlipped(unittest.TestCase):
         body = '{\n    func_00100000(1);\n    x = func_00100008();\n    func_00100010();\n}\n'
         self.assertEqual([d for _, d in argument_forms.returned(body, decls)],
                          [['s32 func_00100000(s32);', decls[1]], [*decls, 'void func_00100010();'], [*decls, 's32 func_00100010();']])
+        block = 'void func_00100000(s32);\nf32 func_00100010();\n'
+        self.assertEqual([b.split('\n')[1] for b, _ in argument_forms.returned(body, decls, block)][0], '    ((s32 (*)(s32))func_00100000)(1);')
 
 
 class TestTypeForms(unittest.TestCase):
@@ -1131,6 +1134,26 @@ class TestTables(unittest.TestCase):
 
     def test_outside(self):
         self.assertEqual(list(reread_forms.tables('x = *(s32 *)((u8 *)(((arg1 * 0x3C) + &data_006834A8)) + 0x3C);')), [])
+
+
+class TestApplyNames(unittest.TestCase):
+    def test_symbols(self):
+        text = '0x00100000 func_00100000\n0x00100020 main\n0x00100040 func_00100040\n'
+        self.assertEqual(apply_names.renamed_symbols(text, {0x100000: 'padEnd', 0x100030: 'padReset'}),
+                         '0x00100000 padEnd\n0x00100020 main\n0x00100030 padReset\n0x00100040 func_00100040\n')
+        with self.assertRaises(SystemExit):
+            apply_names.renamed_symbols(text, {0x100020: 'padEnd'})
+
+    def test_code(self):
+        text = 'void func_00100000(s32);\n\nvoid func_00100000(s32 arg0)\n{\n    func_00100000(1);\n}\n'
+        out = apply_names.renamed_code(text, {0x100000: 'padEnd'}, {'padEnd': 'pad/pad.c'})
+        self.assertEqual(out, 'void padEnd(s32);\n\n// name: TS2 OPM53 SCUS-97176 symtab padEnd (pad/pad.c)\nvoid padEnd(s32 arg0)\n{\n    padEnd(1);\n}\n')
+        self.assertEqual(apply_names.renamed_code(out, {0x100000: 'padEnd'}, {'padEnd': 'pad/pad.c'}), out)
+
+    def test_duplicates(self):
+        text = '0x00100000 func_00100000\n0x00100000 padEnd\n0x00100020 func_00100020\n0x00100040 main\n0x00100040 func_00100040\n'
+        self.assertEqual(apply_names.without_duplicates(text, {'func_00100040'}),
+                         '0x00100000 padEnd\n0x00100020 func_00100020\n0x00100040 main\n0x00100040 func_00100040\n')
 
 
 class TestUnset(unittest.TestCase):

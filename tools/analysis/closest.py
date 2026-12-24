@@ -172,7 +172,7 @@ def climb_from(cand, body, end):
         if best[0] < 4:
             forms.append(argument_forms.mixed(body, decls, externs))
         if best[0] < 9:
-            forms.append(argument_forms.returned(body, decls))
+            forms.append(argument_forms.returned(body, decls, externs))
         if best[0] < 1:
             forms.append((form, decls) for form in itertools.chain(reread_forms.moved(body), reread_forms.reordered(body)))
         for form, declared in itertools.chain(*forms):
