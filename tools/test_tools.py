@@ -47,6 +47,7 @@ import exit_forms  # noqa: E402
 import frame_forms  # noqa: E402
 import hand_forms  # noqa: E402
 import apply_names  # noqa: E402
+import condition_forms  # noqa: E402
 import copy_forms  # noqa: E402
 import type_forms  # noqa: E402
 import reread_forms  # noqa: E402
@@ -1397,6 +1398,34 @@ class TestSpareCopies(unittest.TestCase):
         self.assertEqual(len(self.compare(both, {})[2]), 2)
         self.assertEqual(len(self.compare(both, {'_ZN1AD1Ev': 0xBAD})[2]), 2)
         self.assertEqual(len(self.compare(['_ZN1AD1Ev', 'func_1'], {'_ZN1AD1Ev': 0x100})[2]), 1)
+
+
+
+class ConditionForms(unittest.TestCase):
+    BODY = ('s32 f(s32 a)\n{\n    if ((a == 0) || (var_v0 = 1, (g(a) != 0)))\n    {\n        var_v0 = 0;\n    }\n'
+            '    return var_v0;\n}\n')
+
+    def test_the_assignment_leaves_the_condition(self):
+        out = list(condition_forms.commas(self.BODY))
+        self.assertIn('    if ((a == 0) || (g(a) != 0))\n', out[0])
+        self.assertNotIn('var_v0 = 1', out[0])
+        self.assertIn('    var_v0 = 1;\n    if ((a == 0) || (g(a) != 0))\n', out[1])
+        self.assertEqual(list(condition_forms.commas('    if (f(a, b) && (c))\n')), [])
+
+    def test_an_if_inside_the_other(self):
+        body = '    if ((a) && (var_v0 = 1, (b)) && (c))\n    {\n        g();\n    }\n'
+        self.assertIn('    if ((a))\n    {\n        var_v0 = 1;\n        if ((b) && (c))\n        {\n            g();\n        }\n    }\n',
+                      list(condition_forms.commas(body)))
+
+    def test_a_number_of_the_pool(self):
+        def read(at, size):
+            return struct.pack('<f', {0x74F45C: 70.0, 0x74F460: 0.5}[at])
+        decls = ['extern f32 data_0074F45C;', 'extern s32 data_0074F460;', 'extern s32 data_00600000;']
+        (out, left), = condition_forms.literals('    f32 *v;\n    v = &data_0074F45C;\n    f(*v);\n    p->a = (s32) data_0074F460;\n',
+                                                decls, read)
+        self.assertEqual(out, '    f32 v;\n    v = 70.0f;\n    f(v);\n    *(f32 *)&p->a = 0.5f;\n')
+        self.assertEqual(left, decls[2:])
+        self.assertEqual(list(condition_forms.literals('x', decls[2:], read)), [])
 
 
 if __name__ == '__main__':
