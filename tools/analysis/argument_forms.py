@@ -206,6 +206,21 @@ def mixed(body, decls, externs=''):
         yield head[1] + ', '.join(own[k] for k in order) + head[3] + body[head.end():], decls
 
 
+def returned(body, decls):
+    """(body, declarations) with a callee whose result nobody takes declared with a result, or without it: a call that sets a
+    register is scheduled in another order."""
+    def taken(name):
+        return re.search(rf'(?:[=(,!&|+*/-] *|return ){name}\(', body)
+    known = {name for line in decls for name in re.findall(r'\b(func_[0-9A-F]{8})\(', line)}
+    for i, line in enumerate(decls):
+        m = re.match(r'(void|s32) (func_[0-9A-F]{8}\(.*)', line)
+        if m and not taken(m[2][:13]):
+            yield body, [*decls[:i], f'{"s32" if m[1] == "void" else "void"} {m[2]}', *decls[i + 1:]]
+    for name in dict.fromkeys(re.findall(r'(?m)^ +(func_[0-9A-F]{8})\(', body)):
+        if name not in known and not taken(name):
+            yield from ((body, [*decls, f'{kind} {name}();']) for kind in ('void', 's32'))
+
+
 def main():
     known = definitions()
     ret, params = known[f'func_{int(sys.argv[1], 16):08X}']

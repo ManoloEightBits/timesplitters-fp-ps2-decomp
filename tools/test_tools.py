@@ -6,6 +6,7 @@ Usage:
 
 Needs neither the game nor a compiler, except find_pattern's import of rabbitizer (the analysis venv).
 """
+import re
 import struct
 import subprocess
 import sys
@@ -45,6 +46,7 @@ import argument_forms  # noqa: E402
 import exit_forms  # noqa: E402
 import frame_forms  # noqa: E402
 import copy_forms  # noqa: E402
+import type_forms  # noqa: E402
 import reread_forms  # noqa: E402
 import return_forms  # noqa: E402
 import table_forms  # noqa: E402
@@ -1053,6 +1055,7 @@ class TestCopyForms(unittest.TestCase):
         words = [0x3C080072, 0x8D0A9D08, 0x8D2B0000]
         memory = {0x719D08: struct.pack('<3f', 0.5, 0, 0.5)}
         self.assertEqual(copy_forms.constants_of(words, lambda at, _: memory[at]), [(0.5, 0.0, 0.5)])
+        self.assertEqual(copy_forms.constants_of(words, lambda at, _: None), [])
 
     def test_literals(self):
         body = '    f32 temp_f20;\n    temp_f20 = -2.0f;\n    f(temp_f20, x - temp_f20);\n'
@@ -1067,6 +1070,67 @@ class TestIntegerSums(unittest.TestCase):
         out = list(reread_forms.integer_sums(body))
         self.assertEqual(len(out), 3)
         self.assertIn('p = (i * 4) + (s32)q;\n    g((i * 8) + (s32)p);\n    h(i + j);', out[0])
+
+
+class TestFlipped(unittest.TestCase):
+    def test_flipped(self):
+        self.assertEqual(list(reread_forms.flipped('x = (a == 0) ? 1 : f(b, 2);')), ['x = (a != 0) ? f(b, 2) : 1;'])
+        self.assertEqual(list(reread_forms.flipped('g((a == 0) ? 1 : 2, 3);')), ['g((a != 0) ? 2 : 1, 3);'])
+        self.assertEqual(list(reread_forms.flipped('g(a, (b == 0) ? 1 : 2);')), ['g(a, (b != 0) ? 2 : 1);'])
+
+    def test_returned(self):
+        decls = ['void func_00100000(s32);', 's32 func_00100008();']
+        body = '{\n    func_00100000(1);\n    x = func_00100008();\n    func_00100010();\n}\n'
+        self.assertEqual([d for _, d in argument_forms.returned(body, decls)],
+                         [['s32 func_00100000(s32);', decls[1]], [*decls, 'void func_00100010();'], [*decls, 's32 func_00100010();']])
+
+
+class TestTypeForms(unittest.TestCase):
+    TYPES = 'typedef struct UnkObj10\n{\n    char pad00[0x4];\n    s32 mField04; /* 0x04 */\n} UnkObj10;\n'
+
+    def test_wanted(self):
+        self.assertEqual(type_forms.wanted(['  +4 OURS cvt.s.w $f0, $f0 | GAME ']), {'f32'})
+        self.assertEqual(type_forms.wanted(['  +4 OURS lw $t7, 0x0($a0) ; nop | GAME lbu $t7, 0x0($a0)']), {'u8'})
+        self.assertEqual(type_forms.wanted(['  +4 OURS cvt.s.w $f0, $f0 | GAME cvt.s.w $f1, $f1', '  +8 OURS nop | GAME lw $t0, 0x0($a0)']), set())
+
+    def test_forms(self):
+        body = 'void f(UnkObj10 *arg0) { x = arg0->mField04 + *(s32 *)p; }'
+        out = list(type_forms.forms(self.TYPES, '', body, ['extern s32 data_00600000;'], {'f32'}))
+        self.assertEqual(len(out), 3)
+        self.assertIn('*(f32 *)p', out[0][1])
+        self.assertIn('typedef struct UnkObj10_f\n', out[1][0])
+        self.assertIn('    f32 mField04;', out[1][0])
+        self.assertIn('void f(UnkObj10_f *arg0)', out[1][1])
+        self.assertEqual(out[2][2], ['extern f32 data_00600000;'])
+        again = list(type_forms.forms(self.TYPES, *out[1], {'s32'}))
+        self.assertIn('    s32 mField04;', again[0][0])
+
+    def test_global(self):
+        out = list(type_forms.forms('', '', 'x = data_00600000 + data_00600004->a; f(&data_00600000);', [], {'u8'}))
+        self.assertEqual([body for _, body, _ in out], ['x = *(u8 *)&data_00600000 + data_00600004->a; f(&data_00600000);'])
+
+    def test_width(self):
+        text = self.TYPES.replace('} Unk', '    char pad08[0x4];\n} Unk')
+        m = re.search(r'(s32) (mField04);', text)
+        self.assertIn('    u8 mField04; /* 0x04 */\n    char fill04[0x3];\n    char pad08', type_forms.with_field(text, m, 'u8'))
+        self.assertIsNone(type_forms.with_field(text, m, 's64'))
+
+    def test_settle(self):
+        def measure(types, body, decls):
+            good = 'f32 mField04' in types
+            return (0 if good else 1, 0), [] if good else ['OURS cvt.s.w $f0, $f0 | GAME ']
+        own, body, _ = type_forms.settle(self.TYPES, 'void f(UnkObj10 *arg0) { }', [], measure)
+        self.assertTrue(own.startswith('typedef struct UnkObj10_f'))
+        self.assertIn('UnkObj10_f *arg0', body)
+
+
+class TestTables(unittest.TestCase):
+    def test_field(self):
+        out = list(reread_forms.tables('x = *(s32 *)((u8 *)(((arg1 * 0x3C) + (u8 *)&data_006834A8)) + 0x10);'))
+        self.assertEqual(out, ['x = ((struct { char pad00[0x10]; s32 f; char end[0x28]; } *)&data_006834A8)[arg1].f;'])
+
+    def test_outside(self):
+        self.assertEqual(list(reread_forms.tables('x = *(s32 *)((u8 *)(((arg1 * 0x3C) + &data_006834A8)) + 0x3C);')), [])
 
 
 class TestUnset(unittest.TestCase):

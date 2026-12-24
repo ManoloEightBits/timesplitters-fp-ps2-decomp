@@ -22,6 +22,9 @@ import sys
 IF_ELSE = re.compile(r'(?m)^( +)if \((.*)\)\n\1\{\n((?:\1 .*\n|\n)*?)\1\}\n\1else\n\1\{\n((?:\1 .*\n|\n)*?)\1\}\n')
 OPERAND = r'(?:->|[^()&|<>=]|\([^&|]*\))+?'
 
+SIZES = {'s32': 4, 'u32': 4, 'f32': 4, 'u8': 1, 's8': 1, 'u16': 2, 's16': 2, 's64': 8, 'u64': 8}
+TABLE = re.compile(r'\*\((\w+ \*?)\*\)\(\(u8 \*\)\(\(\(([^;\n?&]{1,80}?) \* (0x[0-9A-F]+)\) \+ (?:\(s32\)|\(u8 \*\))?'
+                   r'&(data_[0-9A-F]{8})\)\) \+ (0x[0-9A-F]+|\d+)\)')
 
 def constants(body, decls, value_of):
     """(body, declarations) with each read-only float global as its number. value_of(address) gives the text, or None."""
@@ -148,6 +151,48 @@ def integer_sums(body):
         yield from (cast([m]) for m in spots[:8])
 
 
+def conditionals(body):
+    """(start of the condition, its end, first half, colon, end of the second half) of each `(a) ? b : c`."""
+    out = []
+    for m in re.finditer(r'\) \? ', body):
+        level = 0
+        for start in range(m.start(), -1, -1):
+            level += {')': 1, '(': -1}.get(body[start], 0)
+            if not level:
+                break
+        level, colon, end = 0, None, m.end()
+        while end < len(body) and level >= 0 and (level or body[end] not in ';,'):
+            level += {'(': 1, ')': -1}.get(body[end], 0)
+            if not level and body[end] == ':':
+                colon = end
+            end += level >= 0
+        if colon and body[start - 1] in ' (':
+            out.append((start, m.start() + 1, m.end(), colon, end))
+    return out
+
+
+def flipped(body):
+    """`a ? b : c` as `!a ? c : b`: which half is the default decides between `movz` and `movn`."""
+    for start, stop, first, colon, end in conditionals(body)[:12]:
+        yield (f'{body[:start]}({opposite(body[start + 1:stop - 1])}) ? {body[colon + 2:end]} : '
+               f'{body[first:colon - 1]}{body[end:]}')
+
+
+def tables(body):
+    """`*(s32 *)((u8 *)((i * 0x3C) + &table) + 0x10)` as `table[i].f`: the compiler adds the offset in the load, not to the address."""
+    def field(m):
+        kind, step, at = m[1].strip(), int(m[3], 16), int(m[5], 0)
+        size = 4 if '*' in kind else SIZES.get(kind)
+        if not size or at + size > step or m[2].count('(') != m[2].count(')'):
+            return m[0]
+        pad = f'char pad00[0x{at:X}]; ' if at else ''
+        end = f'char end[0x{step - at - size:X}]; ' if step - at - size else ''
+        return f'((struct {{ {pad}{kind} f; {end}}} *)&{m[4]})[{m[2]}].f'
+    out = TABLE.sub(field, body)
+    if out != body:
+        yield out
+
+
 def unset(body):
     """Variables read before anything sets them: m2c lost their first value. Each is one of the parameters of its type, or
     starts at 0 before the statement or the loops around the first use."""
@@ -172,7 +217,7 @@ def unset(body):
 
 
 def forms(body):
-    for rule in (unset, other_way, direct_fields, split_calls, one_variable, returning):
+    for rule in (unset, tables, flipped, other_way, direct_fields, split_calls, one_variable, returning):
         yield from rule(body)
 
 

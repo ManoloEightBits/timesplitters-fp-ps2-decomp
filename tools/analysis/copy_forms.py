@@ -87,7 +87,10 @@ def constants_of(words, read):
             high[rt] = (w & 0xFFFF) << 16
         elif op == 35 and rs in high and high[rs] + low in RODATA and high[rs] + low not in seen:
             seen.add(high[rs] + low)
-            values = struct.unpack('<3f', read(high[rs] + low, 12))
+            data = read(high[rs] + low, 12)
+            if not data or len(data) < 12:  # not in the file
+                continue
+            values = struct.unpack('<3f', data)
             if all(v == 0 or 1e-5 < abs(v) < 1e6 for v in values):
                 out.append(values)
     return out
