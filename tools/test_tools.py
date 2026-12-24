@@ -30,6 +30,7 @@ import diff_func  # noqa: E402
 import add_funcs  # noqa: E402
 import m2c_sweep  # noqa: E402
 import m2c_ee  # noqa: E402
+import data_refs  # noqa: E402
 import draft_to_c  # noqa: E402
 import lang_diff  # noqa: E402
 import pnach  # noqa: E402
@@ -1613,6 +1614,14 @@ class VectorScopes(unittest.TestCase):
     def test_a_brace_after_do_opens_a_block(self):
         text = '{\n    f32 a;\n    do {\n        f(a);\n    } while (0);\n}\n'
         self.assertEqual(vector_forms.triples(text), [])
+
+
+
+class DataReferences(unittest.TestCase):
+    def test_follows_lui_to_an_address_and_to_a_load(self):
+        # lui $t7, 0x75; addiu $t7, $t7, 0x4004; lui $t6, 0x72; lwc1 $f0, -0x4520($t6); lw $a0, 0($t7)
+        words = [0x3C0F0075, 0x25EF4004, 0x3C0E0072, 0xC5C0BAE0, 0x8DE40000]
+        self.assertEqual(data_refs.references(words), [(4, 'address', 0x754004), (12, 'memory', 0x71BAE0)])
 
 
 if __name__ == '__main__':

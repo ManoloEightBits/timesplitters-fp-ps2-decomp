@@ -657,6 +657,8 @@ def load_candidates(args, conv=None):
         if addr in named:
             continue
         row = rows[addr]
+        if getattr(args, 'only', None) and addr not in args.only:
+            continue
         if addr in matched or not _in_ranges(addr, ranges) or addr % 8:  # 4 mod 8: a piece of a function
             continue
         if row['status'] != args.status:

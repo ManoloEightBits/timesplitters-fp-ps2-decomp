@@ -67,7 +67,7 @@ def side(path, views):
     """Print both sides of each (address, form, start, end); the drafts are loaded once for all of them."""
     edits = runpy.run_path(path)['EDITS']
     wanted = {v[0] for v in views}
-    cands = {c[0]: c for c in map(closest.with_kept, draft_lab.load(0, 100000)) if c[0] in wanted}
+    cands = {c[0]: c for c in map(closest.with_kept, draft_lab.load(0, 100000, set(wanted)))}
     for address, number, start, end in views:
         print(f'== {address:08X} form {number}')
         if address not in cands:
@@ -85,10 +85,11 @@ def side(path, views):
 
 def keep(paths):
     """Save the forms that come nearer to the game than the ones kept; the ones that match are for `draft_lab.py`."""
-    cands = {c[0]: c for c in draft_lab.load(0, 100000)}
+    edits = [runpy.run_path(path)['EDITS'] for path in paths]
+    cands = {c[0]: c for c in draft_lab.load(0, 100000, {a for e in edits for a in e})}
     saved = 0
-    for path in paths:
-        for address, forms in runpy.run_path(path)['EDITS'].items():
+    for edit in edits:
+        for address, forms in edit.items():
             if address not in cands:
                 continue
             cand = cands[address]
@@ -122,7 +123,7 @@ def main(argv):
         side(argv[1], [(int(a, 16), int(n), int(s, 16), int(e, 16)) for a, n, s, e in zip(*(argv[k::4] for k in range(2, 6)))])
         return
     wanted = {int(a, 16) for a in argv[1:]} if argv[0] == 'read' else runpy.run_path(argv[1])['EDITS']
-    cands = {c[0]: c for c in map(closest.with_kept, draft_lab.load(0, 100000)) if c[0] in wanted}
+    cands = {c[0]: c for c in map(closest.with_kept, draft_lab.load(0, 100000, set(wanted)))}
     for address in sorted(set(wanted) - set(cands)):
         print(f'{address:08X}: no open draft')
     if argv[0] == 'read':
