@@ -116,6 +116,15 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `func_004D30D8`, `func_004D2CC8`, `func_003D4048`, `func_002ADFC8`, `func_0010F168`, `func_00540250`, `func_0019F120`,
      `func_002F18E0`, `func_004AD870`, `func_0053C108`. Small ones at half an instruction usually match when written again as plain C. `func_00445C38` matches
      alone and clashes with its block.
+   - **Six hours of permuter** (the owner's choice, 2026-12-24): `draft_permute.py run --near 24 --again --per-func 65 -w 4` searched 1,157
+     drafts in 5 hours (16.5 million tries). 21 matched and `func_004345D0` came from the trial before it: 22 functions, 3,780 bytes; 662 more
+     got closer. No match needed more than about 10,500 tries (some 25 s), so a later run gains nothing from more time for each function:
+     better another seed, or more drafts. 174 drafts are now at 3 words or less, the next ones to finish by hand.
+     The same day, from those saved forms: `polish` closed 5, `closest.py --saved N --climb` (with the new `step_forms.py`) 32 more, and 14
+     written again by hand as plain C, most at the first try. Run both after every permuter run. Still one step away:
+     `func_002C5D18`, `func_002E87A0`, `func_0036E100`, `func_00410858`, `func_0047DBD0`, `func_002BF6B8`, `func_0016AFE0`, `func_0048C728`,
+     `func_00310520`, `func_00358048`, `func_002E5160`, `func_004D3878`, `func_004B1F90`, `func_003D69A8`. Clash with their block:
+     `func_00445C38`, `setup_setControl`, `func_003B86B0`.
    - **Drafts that do not compile** (the owner's choice, 2026-12-22): from 1,045 to 521 of 6,629 (`draft_lab.py errors`, which
      counts them before the converter's repairs). Left: calls that disagree with the callee's parameters (149 too many, 99 too
      few), 123 uses of the result of a `void` function, 36 calls of something that is not a function. Most now need the real

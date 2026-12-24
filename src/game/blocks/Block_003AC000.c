@@ -159,7 +159,7 @@ void func_003AE700(UnkObj3AE700 *arg0)
     }
 }
 
-void func_002759A8(void *, f32, f32, f32);
+void matrixTrans(void *, f32, f32, f32);
 void func_003AD2E0(void *, s32, s32, f32, f32, f32);
 void func_00580458(s32, s32, void *);
 
@@ -213,7 +213,7 @@ void func_003AD8D8(UnkObj3AD8D8 *arg0)
         func_003AD2E0(arg0, ((UnkObj3AD8D8_temp_s0 *)temp_s0)->mField28, ((UnkObj3AD8D8_temp_s0 *)temp_s0)->mField30, (((UnkObj3AD8D8_temp_s0 *)temp_s0)->mField0C * temp_f22) / temp_f21, 0.0f, 0.0f);
         if (var_s2 == 4)
         {
-            func_002759A8(&sp0, 0.0f, 0.0f, ((UnkObj3AD8D8_elem *)(u8 *)(&data_006AB7E0))->mField1C);
+            matrixTrans(&sp0, 0.0f, 0.0f, ((UnkObj3AD8D8_elem *)(u8 *)(&data_006AB7E0))->mField1C);
             temp_a0 = ((UnkObj3AD8D8_elem *)(u8 *)(arg0->mField04))->mField10 + 0x180;
             func_00580458(temp_a0, temp_a0, &sp0);
             func_003AD2E0(arg0, 5, ((UnkObj3AD8D8_temp_s0 *)temp_s0)->mField2C, 0.0f, (((UnkObj3AD8D8_temp_s0 *)temp_s0)->mField00 * temp_f22) / temp_f21, 0.0f);
@@ -346,7 +346,7 @@ void func_003AEC60(void)
     return;
 }
 
-void func_002754B0(void *, f32);
+void matrixRotX(void *, f32);
 
 /* Synthesized from m2c (0x003ADA98) */
 typedef struct UnkObj3ADA98
@@ -404,10 +404,10 @@ void func_003ADA98(UnkObj3ADA98 *arg0)
     var_s5 = 0;
     temp_t1 = (*(s32 **)((u8 *)(arg0->mField04) + 4));
     temp_s2 = (*(void **)((u8 *)(((u8 *)temp_t1 - (*temp_t1 * 0xB0))) + 0x27C));
-    func_002759A8(&sp40, ((UnkObj3ADA98_temp_s2 *)temp_s2)->mField00, ((UnkObj3ADA98_temp_s2 *)temp_s2)->mField04, ((UnkObj3ADA98_temp_s2 *)temp_s2)->mField08);
-    func_002754B0(&sp0, (((UnkObj3ADA98_elem *)(u8 *)(&data_006AB7E0))->mField18 * 3.1415927f) / 1.8e+02f);
+    matrixTrans(&sp40, ((UnkObj3ADA98_temp_s2 *)temp_s2)->mField00, ((UnkObj3ADA98_temp_s2 *)temp_s2)->mField04, ((UnkObj3ADA98_temp_s2 *)temp_s2)->mField08);
+    matrixRotX(&sp0, (((UnkObj3ADA98_elem *)(u8 *)(&data_006AB7E0))->mField18 * 3.1415927f) / 1.8e+02f);
     func_00580458(&sp40, &sp40, &sp0);
-    func_002759A8(&sp0, -((UnkObj3ADA98_temp_s2 *)temp_s2)->mField00, -((UnkObj3ADA98_temp_s2 *)temp_s2)->mField04, -((UnkObj3ADA98_temp_s2 *)temp_s2)->mField08);
+    matrixTrans(&sp0, -((UnkObj3ADA98_temp_s2 *)temp_s2)->mField00, -((UnkObj3ADA98_temp_s2 *)temp_s2)->mField04, -((UnkObj3ADA98_temp_s2 *)temp_s2)->mField08);
     func_00580458(&sp40, &sp40, &sp0);
     temp_a0 = ((UnkObj3ADA98_elem *)(u8 *)(arg0->mField04))->mField10 + 0x3C0;
     func_00580458(temp_a0, temp_a0, &sp40);
@@ -426,5 +426,36 @@ void func_003ADA98(UnkObj3ADA98 *arg0)
         temp_a0_5 = ((UnkObj3ADA98_elem *)(u8 *)(arg0->mField04))->mField10 + (((UnkObj3ADA98_temp_s0_2 *)temp_s0_2)->mField28 << 6);
         func_00580458(temp_a0_5, temp_a0_5, &sp40);
     } while (var_s4 < 5);
+    return;
+}
+
+/* Synthesized from m2c (0x003AEA10) */
+typedef struct UnkObj3AEA10_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj3AEA10_elem;
+typedef struct UnkObj3AEA10_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj3AEA10_sp0;
+
+typedef struct UnkObj3AEA10_copy
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj3AEA10_copy;
+
+void func_003AEA10(s32 arg0)
+{
+    UnkObj3AEA10_copy sp0 = { 0.0f, 1.0f, 0.0f };
+
+    s32 tmp1 = arg0;
+    func_001E2720(0x1C, 0, tmp1, &sp0, 0, 0, 1, 0);
     return;
 }

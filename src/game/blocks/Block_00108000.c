@@ -7,7 +7,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 memAllocAlign64(s32, s32, s32);     // 0x00107B28
-s32 func_001086F0(s32 arg0);              // 0x001086F0
+s32 memdbAlloc(s32 arg0);              // 0x001086F0
 void func_001087A8();                 // 0x001087A8
 void memDynamicNextFreeNodeMinLength(s32);              // 0x00108A88
 void func_0010A1D0();                 // 0x0010A1D0
@@ -79,7 +79,7 @@ void func_001081B8()
 void func_00108738(s32 arg0)
 {
     data_007808F8 = (data_007808F8 + 0x3F) & ~0x3F;
-    func_001086F0((arg0 + 0x3F) & ~0x3F);
+    memdbAlloc((arg0 + 0x3F) & ~0x3F);
 }
 
 void func_00108780()
@@ -305,7 +305,7 @@ void func_00109AD0(s32 arg0, s32 arg1, s32 arg2)
 }
 
 void func_00108FE0();
-void func_001094C8();
+void func_001094C8(void);
 
 /* Synthesized from m2c (0x00109498) */
 void func_00109498(void)
@@ -368,7 +368,7 @@ void func_00108510(void)
     return;
 }
 
-void func_0010A0B8();
+void func_0010A0B8(void);
 
 /* Synthesized from m2c (0x0010A180) */
 void func_0010A180(void)
@@ -503,7 +503,8 @@ f32 func_0010B208(s32 arg0)
 extern s32 data_00614DF4;
 
 /* Synthesized from m2c (0x001086F0) */
-s32 func_001086F0(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab memdbAlloc (mem/memdb.c)
+s32 memdbAlloc(s32 arg0)
 {
     s32 old = data_007808F8;
 
@@ -774,4 +775,76 @@ f32 func_0010A810(s32 arg0, s32 arg1, f32 fparg0)
             return s;
     }
     return 1.0f;
+}
+
+void func_002C7E20(s32);
+
+/* Synthesized from m2c (0x001094C8) */
+typedef struct UnkObj1094C8_temp_s1
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj1094C8_temp_s1;
+
+void func_001094C8(void)
+{
+    s32 temp_a1;
+    s32 var_a1;
+    s32 var_s0;
+    s32 var_s2;
+    s32 var_t1;
+    void *temp_s1;
+
+    var_s2 = 0;
+    var_t1 = 0 * 0x10;
+    do
+    {
+        var_t1 = var_s2 * 0x10;
+        var_a1 = 0;
+        for (var_s0 = 0; var_s0 < *(s32 *)(var_t1 + (u8 *)&data_00780900); var_s0++)
+        {
+            var_a1 = temp_a1 = var_s0;
+            void *temp_s1 = func_00108E98(var_s2, var_a1);
+            if (func_00109BF0(var_s2, temp_a1))
+            {
+                func_002C7E20((((UnkObj1094C8_temp_s1 *)temp_s1))->mField18);
+            }
+        }
+        var_s2 += (1);
+    } while (var_s2 < 2);
+    return;
+}
+
+extern s32 data_00615DDC;
+s32 miscTextureGetNum(s32);
+
+/* Synthesized from m2c (0x0010A0B8) */
+typedef struct UnkObj10A0B8_var_s0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x30];
+    s32 mField34; /* 0x34 */
+} UnkObj10A0B8_var_s0;
+
+void func_0010A0B8(void)
+{
+    s32 *var_s0;
+
+    var_s0 = &data_00615870;
+    do
+    {
+        if (func_00109FD0(var_s0))
+        {
+            ((UnkObj10A0B8_var_s0 *)var_s0)->mField34 = miscTextureGetNum(((UnkObj10A0B8_var_s0 *)var_s0)->mField00);
+        }
+        var_s0 += 14;
+    } while ((s32) var_s0 < (s32) (&data_00615870 + 0x1C0));
+    data_00615DE8 = data_00615DE0 = 0;
+    data_00615DE4 = 1;
+    data_00615E04 = data_00615E00 = 1.0f;
+    data_00615E0C = data_00615E08 = 1.0f;
+    func_0010AAA8(0x15);
+    data_00615DDC = 0;
+    func_00109D88(0);
+    return;
 }

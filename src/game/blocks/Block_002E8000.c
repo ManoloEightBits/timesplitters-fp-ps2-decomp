@@ -853,3 +853,31 @@ block_11:
     }
     return;
 }
+
+s32 func_002E8248(s32, s32, s32);
+
+/* Synthesized from m2c (0x002E82E8) */
+typedef struct UnkObj2E82E8_temp_t1
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj2E82E8_temp_t1;
+typedef struct UnkObj2E82E8_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj2E82E8_elem;
+
+s32 func_002E82E8(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 result = 0;
+    s32 index = ((UnkObj2E82E8_elem *)((arg1 * 0x3C) + (u8 *)&data_006834A8))->mField10;
+
+    if (index != -1)
+    {
+        UnkObj2E82E8_temp_t1 *row = (void *)((s32)data_00682F2C + index * 0x29C);
+        return func_002E8248(arg0, row->mField14, arg2 * (row->mField18 < 1 ? 1 : row->mField18));
+    }
+    return result;
+}

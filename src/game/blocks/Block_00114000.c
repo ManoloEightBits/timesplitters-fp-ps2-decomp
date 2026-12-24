@@ -230,7 +230,8 @@ s32 func_001164E8(s32 *arg0, s32 arg1, s32 arg2)
 void func_00111CB0(s32);
 void func_00111D80(s32, f32);
 s32 func_00114348();
-void func_00114398(s32, s32, s32, s32, s32);
+struct UnkObj114398;
+void func_00114398(struct UnkObj114398 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 /* Synthesized from m2c (0x00114530) */
 void func_00114530(s32 arg0, s32 *arg1, s32 arg2)
@@ -568,4 +569,24 @@ f32 func_00114880(s32 arg0, s32 *arg1, f32 fparg0)
         else if (*arg1 == arg0) return value;
     }
     return fparg0;
+}
+
+/* Synthesized from m2c (0x00114398) */
+typedef struct UnkObj114398
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s16 mField08; /* 0x08 */
+} UnkObj114398;
+
+void func_00114398(UnkObj114398 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    if (arg2 >= 0)
+    {
+        s32 temp_a3 = arg3 != 0;
+        s32 flags = arg4 ? (2 | temp_a3) : temp_a3;
+        arg0->mField04 = arg2;
+        arg0->mField08 = flags;
+        arg0->mField00 = arg1;
+    }
 }

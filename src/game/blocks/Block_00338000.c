@@ -760,8 +760,8 @@ block_6:
     func_00113AC8((u8 *)&data_00828690 + 4, 0, 8, 0, data_00828690, temp_f20, temp_f21);
 }
 
-void func_00275630(void *, f32, f32, f32);
-void func_00275A10(void *, f32, f32, f32);
+void matrixRotZXY(void *, f32, f32, f32);
+void matrixSetTrans(void *, f32, f32, f32);
 void func_00276028(s32, void *, s32);
 void func_00276408(void *, f32 *);
 void func_00276CF8(void *, s32 *, s32, f32);
@@ -846,14 +846,14 @@ void func_0033AC30(UnkObj33AC30 *arg0)
     temp_t1 = (*(s32 **)((u8 *)(arg0->mField04) + 4));
     temp_s0 = ((UnkObj33AC30_elem *)(u8 *)(((u8 *)temp_t1 - (*temp_t1 * 0xB0))))->mField6C;
     temp_s2 = func_003960C0(0x5455524E);
-    func_00275630(&sp0, arg0->mFieldE0, 0.0f, arg0->mFieldE4);
+    matrixRotZXY(&sp0, arg0->mFieldE0, 0.0f, arg0->mFieldE4);
     sp40.mField00 = arg0->mField1C0;
     sp40.mField08 = arg0->mField1C8;
     sp40.mField04 = 0.0f;
     func_00276408(&sp0, &sp40);
     temp_f0 = fabsf(sp40.mField04);
     arg0->mFieldE8 = temp_f0;
-    func_00275A10(&sp0, 0.0f, temp_f0, 0.0f);
+    matrixSetTrans(&sp0, 0.0f, temp_f0, 0.0f);
     temp_t3 = arg0->mField04;
     func_00276028(((UnkObj33AC30_temp_t3 *)temp_t3)->mField10, &sp0, ((UnkObj33AC30_elem *)(u8 *)(((UnkObj33AC30_temp_t3 *)temp_t3)->mField04))->mField04);
     if (temp_s2 != ((void *)0))

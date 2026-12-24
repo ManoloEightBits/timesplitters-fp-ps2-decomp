@@ -818,3 +818,21 @@ s32 func_004BCB20(s32 arg0)
     }
     return var_t0;
 }
+
+extern char data_006C5B90;
+
+/* Synthesized from m2c (0x004BC5D8) */
+s32 func_004BC5D8(s32 arg0)
+{
+    s32 i;
+    struct Row4BC5D8 { char pad00[0x3C]; s32 (*mField3C)(s32); char pad40[0xC]; } *rows = (void *)&data_006C5B90;
+
+    for (i = 0; i < 16; i++)
+    {
+        if (rows[i].mField3C != NULL)
+        {
+            return rows[i].mField3C(arg0);
+        }
+    }
+    return 0;
+}

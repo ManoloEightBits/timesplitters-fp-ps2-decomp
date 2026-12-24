@@ -406,8 +406,8 @@ void func_00319170(UnkObj319170 *arg0)
     return;
 }
 
-void func_002754B0(void *, f32);
-void func_002759A8(void *, f32, f32, f32);
+void matrixRotX(void *, f32);
+void matrixTrans(void *, f32, f32, f32);
 void func_00580458(s32, void *, s32);
 void func_00580750(s32);
 
@@ -470,14 +470,14 @@ void func_00319A80(UnkObj319A80 *arg0)
     temp_t3 = arg0->mField04;
     temp_t1 = ((UnkObj319A80_temp_t3 *)temp_t3)->mField04;
     temp_s0_2 = (*(void **)((u8 *)(((u8 *)temp_t1 - (*temp_t1 * 0xB0))) + 0x6C));
-    func_002759A8(((UnkObj319A80_temp_t3 *)temp_t3)->mField10 + 0x80, -((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField00, -((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField04, -((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField08);
-    func_002754B0(sp, (((UnkObj319A80_temp_s2 *)temp_s2)->mField14 * -1e+01f * temp_f21) / temp_f20);
+    matrixTrans(((UnkObj319A80_temp_t3 *)temp_t3)->mField10 + 0x80, -((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField00, -((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField04, -((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField08);
+    matrixRotX(sp, (((UnkObj319A80_temp_s2 *)temp_s2)->mField14 * -1e+01f * temp_f21) / temp_f20);
     temp_a0 = ((UnkObj319A80_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80;
     func_00580458(temp_a0, sp, temp_a0);
-    func_002759A8(sp, ((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField00, ((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField04, ((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField08);
+    matrixTrans(sp, ((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField00, ((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField04, ((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField08);
     temp_a0_2 = ((UnkObj319A80_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80;
     func_00580458(temp_a0_2, sp, temp_a0_2);
-    func_002754B0(sp, (((UnkObj319A80_temp_s2 *)temp_s2)->mField10 * temp_f21) / temp_f20);
+    matrixRotX(sp, (((UnkObj319A80_temp_s2 *)temp_s2)->mField10 * temp_f21) / temp_f20);
     temp_a0_3 = ((UnkObj319A80_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80;
     func_00580458(temp_a0_3, sp, temp_a0_3);
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);

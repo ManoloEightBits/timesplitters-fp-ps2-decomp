@@ -475,3 +475,47 @@ void func_001FEDA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
         }
     }
 }
+
+extern f32 data_00803078;
+extern char data_00803090;
+extern char data_00803108;
+u32 func_00277E40();
+
+/* Synthesized from m2c (0x001FD8B0) */
+void func_001FD8B0(void)
+{
+    f32 *temp_t1;
+    f32 *temp_t3_2;
+    f32 *var_s1;
+    f32 temp_f0;
+    f32 temp_f20;
+    f32 temp_f0_2;
+    s32 var_s0;
+    f32 var_f0;
+    s32 var_t0;
+    u32 temp_v0;
+
+    var_s0 = 4;
+    temp_f20 = 2.3283064e-10f;
+    var_s1 = &data_00803078;
+    do
+    {
+        temp_v0 = func_00277E40();
+        var_f0 = (f32) (u32) temp_v0;
+        var_s0 -= 1;
+        *var_s1 = var_f0 * temp_f20;
+        var_s1 += 1;
+    } while (var_s0 >= 0);
+    var_t0 = 0;
+    while (var_t0 < 0x1E)
+    {
+        temp_f0 = (f32) var_t0;
+        temp_t3_2 = (var_t0 * 4) + &data_00803108;
+        temp_t1 = (var_t0 * 4) + &data_00803090;
+        temp_f0_2 = 1.0f - (temp_f0 / 3e+01f);
+        *temp_t3_2 = temp_f0_2;
+        var_t0++;
+        *temp_t1 = temp_f0_2;
+    }
+    return;
+}

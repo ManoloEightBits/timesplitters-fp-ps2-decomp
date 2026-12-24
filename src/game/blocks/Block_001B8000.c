@@ -229,7 +229,7 @@ extern char data_007FA8F0;
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
 void particleFree(void *);
-void func_00275530(void *, f32);
+void matrixRotY(void *, f32);
 void matrixScaleSet(void *, f32, f32, f32);
 void func_00580458(s32, s32, void *);
 
@@ -264,7 +264,7 @@ void func_001BB408(void)
         if (((void **)&data_007FA8C8)[i] != ((void *)0))
         {
             temp_s0 = ((UnkObj1BB408_temp_t3 *)((void **)&data_007FA8C8)[i])->mField18;
-            func_00275530(&sp0, (temp_f20 * 6e+02f * 3.1415927f) / 1.8e+02f);
+            matrixRotY(&sp0, (temp_f20 * 6e+02f * 3.1415927f) / 1.8e+02f);
             temp_f12 = (temp_f20 * 0.48f) + 1.0f;
             matrixScaleSet(&sp40, temp_f12, 1.0f, temp_f12);
             func_00580458(temp_s0, temp_s0, &sp40);
@@ -515,4 +515,56 @@ void func_001B8C48(UnkObj1B8C48 *arg0)
             }
         }
     }
+}
+
+/* Synthesized from m2c (0x001B9098) */
+typedef struct UnkObj1B9098
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+    char pad80[0xD0];
+    void *mField150; /* 0x150 */
+} UnkObj1B9098;
+typedef struct UnkObj1B9098_arg1
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj1B9098_arg1;
+typedef struct UnkObj1B9098_temp_t0
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+    char pad28[0x1C];
+    s32 mField44; /* 0x44 */
+} UnkObj1B9098_temp_t0;
+typedef struct UnkObj1B9098_temp_t3
+{
+    char pad00[0x118];
+    s32 mField118; /* 0x118 */
+} UnkObj1B9098_temp_t3;
+typedef struct UnkObj1B9098_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj1B9098_elem;
+
+s32 func_001B9098(UnkObj1B9098 *arg0, UnkObj1B9098_arg1 *arg1)
+{
+    UnkObj1B9098_temp_t0 *own = (void *)arg0->mField7C;
+    UnkObj1B9098_elem *other = (void *)((UnkObj1B9098_arg1 *)arg1)->mField7C;
+    UnkObj1B9098_temp_t3 *held = (void *)arg0->mField150;
+
+    if (held && held->mField118 == 0x400)
+    {
+        return 0;
+    }
+    if (own->mField24 & 8)
+    {
+        return 0;
+    }
+    if (data_00628E9D == 0xA || (own->mField44 != 2 && own->mField44 != 3) || other->mField0C == 0x100)
+    {
+        return 1;
+    }
+    return 0;
 }

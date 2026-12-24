@@ -1393,3 +1393,29 @@ void func_00530E40(UnkObj530E40 *arg0, s32 arg1, u32 arg2)
     }
     return;
 }
+
+void func_0055FA00(s32, s32, void *, s32, void *);
+
+/* Synthesized from m2c (0x00531470) */
+typedef struct UnkObj531470_sp0
+{
+    char pad00[0x4];
+} UnkObj531470_sp0;
+
+void func_00531470(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 sp0;
+    s32 sp4;
+    s32 var_s0;
+
+    var_s0 = arg1;
+    if (arg1 > 0)
+    {
+        do
+        {
+            var_s0 -= 8;
+            func_0055FA00(data_006EFFF0, arg0, &sp0, arg2, &sp4);
+        } while (var_s0 > 0);
+    }
+    return;
+}

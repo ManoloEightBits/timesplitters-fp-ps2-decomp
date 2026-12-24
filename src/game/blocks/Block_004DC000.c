@@ -449,3 +449,56 @@ void func_004DF768(UnkObj4DF768 *arg0, UnkObj4DF768_arg1 *arg1)
     arg0->mField3C += d.y;
     arg0->mField40 += d.z;
 }
+
+/* Synthesized from m2c (0x004DFA88) */
+typedef struct UnkObj4DFA88_temp_t2
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj4DFA88_temp_t2;
+typedef struct UnkObj4DFA88_temp_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj4DFA88_temp_t3;
+typedef struct UnkObj4DFA88_var_a7
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj4DFA88_var_a7;
+
+void func_004DFA88(void)
+{
+    s32 temp_t3_2;
+    s32 temp_t3_3;
+    s32 var_a5;
+    s32 var_a5_2;
+    s32 var_t1;
+    u32 *temp_a6;
+    void **var_t1_2;
+    void *temp_t2;
+    void *var_a7;
+
+    if (data_00831B64 == 1)
+    {
+        var_a5 = 0;
+        for (var_a5 = 0; var_a5 < data_00831B68; var_a5++)
+        {
+            var_t1 = var_a5 * 4;
+            temp_a6 = var_t1 + &data_00831B70;
+            var_a7 = propFromHandle64A4D4((u32 *)temp_a6);
+            if (var_a7 != ((void *)0))
+            {
+                temp_t3_2 = ((UnkObj4DFA88_var_a7 *)var_a7)->mField28 & 0xFF7FFFFF;
+                ((UnkObj4DFA88_var_a7 *)var_a7)->mField28 = temp_t3_2;
+                ((UnkObj4DFA88_var_a7 *)var_a7)->mField28 = (s32) (temp_t3_2 | *(s32 *)(var_t1 + &data_00831B78));
+            }
+        }
+        for (var_a5 = 0; var_a5 < data_00831B84; var_a5++)
+        {
+            temp_t2 = *((void **)((var_a5 * 4) + (u8 *)&data_00831B88));
+            temp_t3_3 = ((UnkObj4DFA88_temp_t2 *)temp_t2)->mField28;
+            ((UnkObj4DFA88_temp_t2 *)temp_t2)->mField28 = (s32) (temp_t3_3 & ~1);
+        }
+    }
+}

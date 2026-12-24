@@ -435,7 +435,7 @@ void func_00183FD0(void)
     data_007D3FB0 = 0;
 }
 
-void *func_001086F0(s32);
+void *memdbAlloc(s32);
 s32 func_00175AC8();
 s32 func_00175B18();
 s32 func_00175B68();
@@ -508,7 +508,7 @@ void *func_00181220(UnkObj181220 *arg0, s32 arg1, s32 arg2)
         }
         if ((var_s3 >= 0) && (var_s2 != 0))
         {
-            temp_v0 = func_001086F0(0x40);
+            temp_v0 = memdbAlloc(0x40);
             if (arg0->mField1A & 1 & 0xFF)
             {
                 func_005D7F08(temp_v0, 0, 0x40);

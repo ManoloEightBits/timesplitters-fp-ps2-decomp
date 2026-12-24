@@ -697,3 +697,32 @@ void func_002C0188(s32 arg0, UnkObj2C0188_arg1 *arg1, f32 fparg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x002C07F8) */
+typedef struct UnkObj2C07F8_var_t2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x30];
+    s32 mField34; /* 0x34 */
+} UnkObj2C07F8_var_t2;
+
+s32 func_002C07F8(s32 arg0)
+{
+    s32 i, k;
+
+    for (i = 0; i < 8; i++)
+    {
+        UnkObj2C07F8_var_t2 *row = (void *)((u8 *)&data_00815420 + i * 0x38);
+
+        if (row->mField00 == arg0 && (u32) (row->mField34 - 1) < 5)
+        {
+            return 0;
+        }
+    }
+    k = func_002BF2D8(arg0, -1);
+    if (k >= 0)
+    {
+        return func_002C4E58(k) == 1;
+    }
+    return 0;
+}

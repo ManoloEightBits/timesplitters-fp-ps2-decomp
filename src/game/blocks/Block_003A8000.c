@@ -375,7 +375,7 @@ loop_1:
 
 void func_00180648(s32, s32, s32);
 s32 func_00275420();
-void func_002759A8(s32, f32, f32, f32);
+void matrixTrans(s32, f32, f32, f32);
 
 /* Synthesized from m2c (0x003AB310) */
 typedef struct UnkObj3AB310
@@ -395,7 +395,7 @@ void func_003AB310(UnkObj3AB310 *arg0, UnkObj3AB310_arg1 *arg1)
     s32 temp_v0;
 
     temp_v0 = func_00275420();
-    func_002759A8(temp_v0, 0.0f, arg1->mField0C, 0.0f);
+    matrixTrans(temp_v0, 0.0f, arg1->mField0C, 0.0f);
     func_00180648(arg0->mField04, arg1->mField08, temp_v0);
     return;
 }

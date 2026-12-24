@@ -786,3 +786,28 @@ void func_00480EE0(UnkObj480EE0 *arg0, s32 arg1)
     }
     return;
 }
+
+/* Synthesized from m2c (0x00480550) */
+typedef struct UnkObj480550
+{
+    u16 mField00; /* 0x00 */
+    u16 mField02; /* 0x02 */
+    s16 mField04; /* 0x04 */
+} UnkObj480550;
+typedef struct UnkObj480550_data_006C3E60
+{
+    char pad00[0x264];
+    s32 mField264; /* 0x264 */
+    char pad268[0x2CC6];
+    u16 mField2F2E; /* 0x2F2E */
+    u16 mField2F30; /* 0x2F30 */
+} UnkObj480550_data_006C3E60;
+
+void func_00480550(UnkObj480550 *arg0)
+{
+    u16 y = arg0->mField02;
+    u16 x = arg0->mField00;
+    data_006C3E60->mField264 = arg0->mField04;
+    ((UnkObj480550_data_006C3E60 *)data_006C3E60)->mField2F30 = y;
+    ((UnkObj480550_data_006C3E60 *)data_006C3E60)->mField2F2E = x;
+}

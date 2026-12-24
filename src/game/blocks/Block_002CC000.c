@@ -223,7 +223,7 @@ void func_002CF920(void)
 }
 
 extern s32 data_00672E54;
-s32 func_001086F0();
+s32 memdbAlloc();
 
 /* Synthesized from m2c (0x002CF978) */
 s32 func_002CF978(s32 arg0)
@@ -237,7 +237,7 @@ s32 func_002CF978(s32 arg0)
         var_v0 = 0;
         break;
     case 0:
-        var_v0 = func_001086F0();
+        var_v0 = memdbAlloc();
         break;
     case 2:
         var_a1 = 2;
@@ -700,4 +700,30 @@ void func_002CC588(void)
     func_002CEC20();
     func_002CC550(0);
     return;
+}
+
+/* Synthesized from m2c (0x002CD2B8) */
+typedef struct UnkObj2CD2B8
+{
+    char pad00[0x62];
+    u8 mField62; /* 0x62 */
+} UnkObj2CD2B8;
+typedef struct UnkObj2CD2B8_elem
+{
+    char pad00[0x58];
+    u16 mField58; /* 0x58 */
+} UnkObj2CD2B8_elem;
+
+u32 GSBufferWidth(UnkObj2CD2B8 *arg0, s32 arg1)
+{
+    u16 temp_t3;
+    u32 var_v0;
+
+    char *tmp1 = (!((((UnkObj2CD2B8_elem *)(u8 *)(((arg1 * 2) + (u8 *)arg0)))->mField58) >= 0x41U));
+    var_v0 = (((UnkObj2CD2B8_elem *)(u8 *)(((arg1 * 2) + (u8 *)arg0)))->mField58) >> 6;
+    if (!(!tmp1))
+    {
+        var_v0 = (arg0->mField62 & 1) ? 2U : 1U;
+    }
+    return var_v0;
 }

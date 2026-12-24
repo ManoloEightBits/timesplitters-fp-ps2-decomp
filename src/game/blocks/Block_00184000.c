@@ -53,7 +53,8 @@ s32 func_00184678()
     return levellinks;
 }
 
-void *func_001846A0()
+// name: TS2 OPM53 SCUS-97176 symtab padFileInName (pad/pad.c)
+void *padFileInName()
 {
     func_005D9A18(&data_007D5CD0, "pad/data/level%d.raw", lvlevelnum);
     return &data_007D5CD0;
@@ -665,7 +666,7 @@ void func_00184010(void)
 
 extern char data_00624520;
 extern s32 data_006227BC;
-s32 func_001086F0(s32);
+s32 memdbAlloc(s32);
 void func_005806E8(s32, s32);
 
 /* Synthesized from m2c (0x00184400) */
@@ -718,7 +719,7 @@ void func_00184400(UnkObj184400 *arg0)
     if ((((UnkObj184400_temp_s0 *)temp_s0)->mField10 != 0) && (((UnkObj184400_temp_s0 *)temp_s0)->mField08 != 0))
     {
         var_s2 = 0;
-        ((UnkObj184400_temp_s0 *)temp_s0)->mField14 = func_001086F0(var_s1 << 6);
+        ((UnkObj184400_temp_s0 *)temp_s0)->mField14 = memdbAlloc(var_s1 << 6);
         if (var_s1 > 0)
         {
             do
@@ -739,4 +740,163 @@ void func_001855C8(s32, s32, s32, s32, s32, s32);
 void func_00185890(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     func_001855C8(arg0, arg1, 0, arg2, arg3, arg4);
+}
+
+/* Synthesized from m2c (0x00185168) */
+typedef struct UnkObj185168_var_t2
+{
+    char pad00[0x8];
+    s16 mField08; /* 0x08 */
+} UnkObj185168_var_t2;
+
+void *func_00185168(s32 arg0)
+{
+    s32 var_t1;
+    void *var_t2;
+    void *var_v0;
+
+    var_t1 = 0;
+    if (numplacementpads > 0)
+    {
+        var_t2 = levelplacementpads;
+        while (1)
+        {
+            var_v0 = var_t2;
+            UnkObj185168_var_t2 *tmp1 = ((UnkObj185168_var_t2 *)var_t2);
+            var_t2 = var_t2 + 0x20;
+            if (arg0 == tmp1->mField08)
+            {
+                break;
+            }
+            var_t1 += 1;
+            if (var_t1 >= numplacementpads)
+            {
+                goto block_4;
+            }
+        }
+    }
+    else
+    {
+block_4:
+        var_v0 = ((void *)0);
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x00187828) */
+void func_00187828(void)
+{
+    s32 *var_t2;
+    s32 var_t1;
+
+    s32 var_t3_2;
+    s32 var_t3;
+    var_t1 = numpads;
+    if (var_t1 != 4)
+    {
+        if (var_t1 > 0)
+        {
+            s32 tmp1 = var_t1;
+            var_t2 = levelpads + 4;
+            do
+            {
+                if ((*var_t2 & 1) && (numlinks > 0))
+                {
+                    var_t3 = numlinks;
+                    do
+                    {
+                        var_t3 -= 1;
+                    } while (var_t3);
+                }
+                var_t2 += 8;
+                tmp1 -= 1;
+            } while (tmp1);
+        }
+        var_t3_2 = numlinks;
+        if (var_t3_2 > 0)
+        {
+            do
+            {
+                var_t3_2 -= 1;
+            } while (var_t3_2);
+        }
+    }
+}
+
+extern f32 data_0065303C;
+s32 func_001A3B40(s32);
+s16 moveFindRoom(void *, f32, f32);
+
+/* Synthesized from m2c (0x00187690) */
+typedef struct UnkObj187690_temp_a0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj187690_temp_a0;
+typedef struct UnkObj187690_temp_s0
+{
+    char pad00[0xA];
+    s16 mField0A; /* 0x0A */
+} UnkObj187690_temp_s0;
+typedef struct UnkObj187690_temp_s0_2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x2];
+    s16 mField0A; /* 0x0A */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+} UnkObj187690_temp_s0_2;
+typedef struct UnkObj187690_temp_s0_3
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x2];
+    s16 mField0A; /* 0x0A */
+} UnkObj187690_temp_s0_3;
+
+void func_00187690(void)
+{
+    f32 temp_f20;
+    s32 *temp_a0;
+    s32 temp_s1;
+    s32 temp_t2_2;
+    s32 var_s2;
+    void *temp_s0;
+    void *temp_s0_2;
+    void *temp_s0_3;
+
+    var_s2 = 0;
+    if (numpads > 0)
+    {
+        temp_f20 = 0.01f;
+        do
+        {
+            temp_s1 = var_s2 << 5;
+            temp_a0 = temp_s1 + levelpads;
+            var_s2 += 1;
+            if ((((UnkObj187690_temp_a0 *)temp_a0)->mField04 & 1) && (func_001A3B40(((UnkObj187690_temp_a0 *)temp_a0)->mField00) == 0) && (temp_s0 = temp_s1 + levelpads, ((UnkObj187690_temp_s0 *)temp_s0)->mField0A = moveFindRoom(temp_s0 + 0xC, 1.25f, 0.1f), temp_s0_2 = temp_s1 + levelpads, (((UnkObj187690_temp_s0_2 *)temp_s0_2)->mField0A > 0)))
+            {
+                if ((lvlevelnum != 0x64) || (((UnkObj187690_temp_s0_2 *)temp_s0_2)->mField04 & 0x2000))
+                {
+                    ((UnkObj187690_temp_s0_2 *)temp_s0_2)->mField10 = (f32) (data_0065303C + temp_f20);
+                }
+            }
+        } while (var_s2 < numpads);
+    }
+    var_s2 = 0;
+    if (numplacementpads > 0)
+    {
+        do
+        {
+            temp_t2_2 = var_s2 << 5;
+            var_s2 += 1;
+            temp_s0_3 = temp_t2_2 + levelplacementpads;
+            if (((UnkObj187690_temp_s0_3 *)temp_s0_3)->mField04 & 1)
+            {
+                ((UnkObj187690_temp_s0_3 *)temp_s0_3)->mField0A = moveFindRoom(temp_s0_3 + 0xC, 1.25f, 0.0f);
+            }
+        } while (var_s2 < numplacementpads);
+    }
+    return;
 }

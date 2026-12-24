@@ -56,7 +56,7 @@ void func_0022F950(void)
 }
 
 extern char data_00660F38;
-void func_001FBD58(s32);
+void ipContrast(s32);
 
 /* Synthesized from m2c (0x0022E7A0) */
 typedef struct UnkObj22E7A0_elem
@@ -74,7 +74,7 @@ void func_0022E7A0(void)
         temp_f1 = (s32) (2.0f * (1.0f - data_00805228) * ((UnkObj22E7A0_elem *)(u8 *)(((currentview->num * 4) + &data_00660F38)))->mField44 * 4e+01f);
         if (temp_f1 > 0)
         {
-            func_001FBD58(temp_f1);
+            ipContrast(temp_f1);
         }
     }
     return;
@@ -213,7 +213,7 @@ block_8:
 
 void func_00229FE0();
 void func_0022A8C8();
-void func_0022EA88();
+void func_0022EA88(void);
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x0022EB40) */
@@ -332,5 +332,111 @@ void func_0022DCE0(void)
         data_00805230 = ((func_00277F18() * 0.2f) + 0.7f) * 6.2831855f;
         data_00805234 = ((func_00277F18() * 0.05f) + 0.1f) * 3.1415927f;
     }
+    return;
+}
+
+extern s32 data_00805200;
+void func_0022A6B8();
+void func_0022A798();
+void func_0022CF68();
+void weatherSet(s32, s32);
+
+/* Synthesized from m2c (0x0022EA88) */
+typedef struct UnkObj22EA88_var_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x14];
+    s32 mField44; /* 0x44 */
+    char pad48[0x14];
+    s32 mField5C; /* 0x5C */
+} UnkObj22EA88_var_t3;
+typedef struct UnkObj22EA88_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj22EA88_elem;
+
+void func_0022EA88(void)
+{
+    s32 *var_t3;
+    s32 var_t2;
+
+    weatherSet(0, 0);
+    *(f32 *)&((UnkObj22EA88_elem *)(u8 *)(&data_00805200))->mField00 = 0.0f;
+    UnkObj22EA88_elem *tmp2 = ((UnkObj22EA88_elem *)(u8 *)(&data_00805200));
+    *(f32 *)&tmp2->mField04 = 0.0f;
+    ((UnkObj22EA88_elem *)(u8 *)(&data_00805200))->mField08 = 0;
+    var_t3 = &data_00660F38;
+    var_t2 = 5;
+    do
+    {
+        ((UnkObj22EA88_var_t3 *)var_t3)->mField2C = 0;
+        var_t2 -= 1;
+        ((UnkObj22EA88_var_t3 *)var_t3)->mField44 = 0;
+        ((UnkObj22EA88_var_t3 *)var_t3)->mField5C = 0;
+        var_t3 += 1;
+    } while (var_t2 >= 0);
+    if (data_00805210 != 0)
+    {
+        func_0022A798();
+    }
+    if (data_00805214 != 0)
+    {
+        func_0022A6B8();
+    }
+    if (data_00805220 != 0)
+    {
+        func_0022CF68();
+    }
+    return;
+}
+
+/* Synthesized from m2c (0x0022CB48) */
+typedef struct UnkObj22CB48_temp_t3
+{
+    char pad00[0x10];
+    f32 mField10; /* 0x10 */
+} UnkObj22CB48_temp_t3;
+
+void *func_0022CB48(void **arg0, s32 arg1)
+{
+    f32 temp_f0;
+    f32 temp_f2;
+    f32 var_f1;
+    s32 var_s0;
+    void **var_t2;
+    void *temp_t3;
+    void *var_v0;
+
+    temp_f2 = func_00277F18();
+    var_s0 = arg1 - 1;
+    var_f1 = 0.0f;
+    if (var_s0 >= 0)
+    {
+        var_t2 = (4 * var_s0) + (s32)arg0;
+loop_2:
+        temp_t3 = *var_t2;
+        temp_f0 = ((UnkObj22CB48_temp_t3 *)temp_t3)->mField10;
+        var_t2 -= 1;
+        var_f1 += temp_f0;
+        var_v0 = temp_t3;
+        if (!(temp_f2 <= var_f1))
+        {
+            var_s0 -= 1;
+            if (var_s0 < 0)
+            {
+                goto block_4;
+            }
+            goto loop_2;
+        }
+    }
+    else
+    {
+block_4:
+        var_v0 = *arg0;
+    }
+    return var_v0;
     return;
 }

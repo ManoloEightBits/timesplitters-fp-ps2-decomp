@@ -663,7 +663,7 @@ void func_00236830(UnkObj236830 *arg0)
 extern char data_00669400;
 void func_0018F328(void *);
 void particleFree(void *);
-void func_00275530(void *, f32);
+void matrixRotY(void *, f32);
 
 /* Synthesized from m2c (0x00237CE8) */
 typedef struct UnkObj237CE8
@@ -758,7 +758,7 @@ void func_00237CE8(UnkObj237CE8 *arg0)
     if (temp_t3_2 != ((void *)0))
     {
         temp_s0 = ((UnkObj237CE8_temp_t3_2 *)temp_t3_2)->mField18;
-        func_00275530(&sp0, (temp_f20 * 3e+02f * 3.1415927f) / 1.8e+02f);
+        matrixRotY(&sp0, (temp_f20 * 3e+02f * 3.1415927f) / 1.8e+02f);
         temp_f12 = (temp_f20 * 1.6f) + 1.0f;
         matrixScaleSet(&sp40, temp_f12, (temp_f20 * 1.4f) + 1.0f, temp_f12);
         func_00580458(temp_s0, temp_s0, &sp40);

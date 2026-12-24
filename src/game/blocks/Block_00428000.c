@@ -548,3 +548,54 @@ s32 func_0042B340(void)
     }
     return var_v0;
 }
+
+extern s32 data_0074DED0;
+
+/* Synthesized from m2c (0x0042B898) */
+typedef struct UnkObj42B898_elem
+{
+    char pad00[0x85];
+    u8 mField85; /* 0x85 */
+    char pad86[0xE];
+    s32 mField94; /* 0x94 */
+    s32 mField98; /* 0x98 */
+} UnkObj42B898_elem;
+
+s32 func_0042B898(void)
+{
+    s32 *var_t2;
+    s32 var_t1;
+    s32 var_v0;
+
+    if (((UnkObj42B898_elem *)(u8 *)(&data_006B4D80))->mField85 != 2)
+    {
+        var_v0 = 0;
+        if (((UnkObj42B898_elem *)(u8 *)(&data_006B4D80))->mField85 == 9)
+        {
+            var_t1 = ((UnkObj42B898_elem *)(u8 *)(&data_006B4D80))->mField94;
+            goto block_3;
+        }
+    }
+    else
+    {
+        var_t1 = ((UnkObj42B898_elem *)(u8 *)(&data_006B4D80))->mField98;
+block_3:
+        var_v0 = 0;
+        var_t2 = &data_0074DED0;
+        while (1)
+        {
+            if (*var_t2 == var_t1)
+            {
+                break;
+            }
+            var_v0 += 1;
+            var_t2 += 1;
+            if (var_v0 >= 0xB)
+            {
+                var_v0 = -1;
+                break;
+            }
+        }
+    }
+    return var_v0;
+}

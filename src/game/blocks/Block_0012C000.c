@@ -669,3 +669,31 @@ void func_0012C440(s32 arg0, void *arg1, s32 arg2)
     }
     return;
 }
+
+/* Synthesized from m2c (0x0012F8F0) */
+typedef struct UnkObj12F8F0
+{
+    char pad00[0x120];
+    s32 mField120; /* 0x120 */
+    char pad124[0x4];
+    s32 mField128; /* 0x128 */
+    char pad12C[0x4C];
+    s32 mField178; /* 0x178 */
+} UnkObj12F8F0;
+
+s32 func_0012F8F0(UnkObj12F8F0 *arg0)
+{
+    s8 var_v0;
+
+    if (((void *)0) != arg0)
+    {
+        if (!(arg0->mField128))
+        {
+            return arg0->mField120;
+        }
+        return arg0->mField178;
+        /* Duplicate return node #5. Try simplifying control flow for better match */
+        return var_v0;
+    }
+    return 0;
+}

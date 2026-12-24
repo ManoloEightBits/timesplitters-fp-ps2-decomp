@@ -783,3 +783,24 @@ s32 func_00501AB0(s32 arg0)
     }
     return 0;
 }
+
+/* Synthesized from m2c (0x00502C80) */
+typedef struct UnkObj502C80_var_t2
+{
+    char pad00[0x963];
+    u8 mField963; /* 0x963 */
+} UnkObj502C80_var_t2;
+
+void *func_00502C80(void)
+{
+    s32 i;
+
+    for (i = 0; i < 20; i++)
+    {
+        if (((UnkObj502C80_var_t2 *)((u8 *)data_006EA144 + i * 0x968))->mField963 == 1)
+        {
+            return ((u8 *)data_006EA144 + i * 0x968);
+        }
+    }
+    return NULL;
+}

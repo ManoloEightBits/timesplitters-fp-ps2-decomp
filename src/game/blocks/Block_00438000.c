@@ -182,7 +182,7 @@ void func_0043BBA8(s32 arg0, UnkObj43BBA8_arg1 *arg1, UnkObj43BBA8_arg2 *arg2)
 
 extern s32 data_006B3CD0;
 void func_001226E8(s32, s32, s32, s32);
-void func_001229F0();
+void windowGfx();
 void dlFillRectangle(s32, s32, u32, s32, s32);
 
 /* Synthesized from m2c (0x00439A70) */
@@ -206,7 +206,7 @@ void func_00439A70(UnkObj439A70 *arg0)
 
     func_001226E8(0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
     func_002D0BF8(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
-    func_001229F0();
+    windowGfx();
     if (data_006B3CD0 >= 2)
     {
         temp_a0 = (s32) data_0066EBAC / 2;

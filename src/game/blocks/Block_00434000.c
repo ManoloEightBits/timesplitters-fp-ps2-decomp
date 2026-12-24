@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x00434000..0x00437FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -310,5 +311,42 @@ void func_004360E8(void)
         return;
     }
     func_00159008(data_006B3CD4, &data_006B3D18);
+    return;
+}
+
+extern u8 flashalpha;
+void func_002D29A0(s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x004345D0) */
+typedef struct UnkObj4345D0
+{
+    char pad00[0x188];
+    s32 mField188; /* 0x188 */
+} UnkObj4345D0;
+
+void func_004345D0(UnkObj4345D0 *arg0)
+{
+    s32 temp_s0;
+    s32 temp_s1;
+    s32 temp_s2;
+    s32 temp_s3;
+    s32 temp_s3_2;
+    s32 temp_s4;
+    s32 temp_s5;
+
+    if (arg0->mField188 == 4)
+    {
+        temp_s4 = flashalpha | 0x7F7F7F00;
+        temp_s3 = currentwindow->bottom;
+        temp_s2 = currentwindow->top + 5;
+        temp_s1 = currentwindow->right - 5;
+        temp_s0 = currentwindow->left + 5;
+        temp_s5 = temp_s3 - 5;
+        func_002D29A0(temp_s0, temp_s2, temp_s1, temp_s2, temp_s4);
+        func_002D29A0(temp_s0, temp_s5, temp_s1, temp_s5, temp_s4);
+        temp_s3_2 = temp_s3 - 6;
+        func_002D29A0(temp_s0, temp_s2, temp_s0, temp_s3_2, temp_s4);
+        func_002D29A0(temp_s1, temp_s2, temp_s1, temp_s3_2, temp_s4);
+    }
     return;
 }

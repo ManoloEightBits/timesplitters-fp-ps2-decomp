@@ -209,7 +209,7 @@ void func_003735C0(void)
     ((UnkObj3735C0_elem *)(u8 *)(&data_00828760))->mField04 = -1;
 }
 
-void func_00275530(s32, f32);
+void matrixRotY(s32, f32);
 void func_00580750(s32);
 
 /* Synthesized from m2c (0x00371C90) */
@@ -240,10 +240,10 @@ void func_00371C90(UnkObj371C90 *arg0)
     temp_f20 = 3.1415927f;
     temp_f21 = 1.8e+02f;
     func_00580750(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10);
-    func_00275530(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, (arg0->mFieldE0 * temp_f20) / temp_f21);
-    func_00275530(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80, (arg0->mFieldE4 * temp_f20) / temp_f21);
-    func_00275530(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0xC0, (arg0->mFieldE8 * temp_f20) / temp_f21);
-    func_00275530(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0x100, (arg0->mFieldD0 * temp_f20) / temp_f21);
+    matrixRotY(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, (arg0->mFieldE0 * temp_f20) / temp_f21);
+    matrixRotY(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80, (arg0->mFieldE4 * temp_f20) / temp_f21);
+    matrixRotY(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0xC0, (arg0->mFieldE8 * temp_f20) / temp_f21);
+    matrixRotY(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0x100, (arg0->mFieldD0 * temp_f20) / temp_f21);
     func_00580750(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0x140);
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
 }
@@ -708,7 +708,7 @@ void func_00373CD8(void)
     return;
 }
 
-void func_002759A8(s32, f32, f32, f32);
+void matrixTrans(s32, f32, f32, f32);
 void matrixScaleSet(s32, f32, f32, f32);
 
 /* Synthesized from m2c (0x00373E68) */
@@ -736,7 +736,7 @@ void func_00373E68(UnkObj373E68 *arg0)
     temp_f20 = ((UnkObj373E68_elem *)(u8 *)(arg0->mField7C))->mField04;
     func_00580750(((UnkObj373E68_elem *)(u8 *)(arg0->mField04))->mField10);
     matrixScaleSet(((UnkObj373E68_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, 1.0f, fabsf(temp_f20 / 0.484f) + 1.0f, 1.0f);
-    func_002759A8(((UnkObj373E68_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80, 0.0f, temp_f20, 0.0f);
+    matrixTrans(((UnkObj373E68_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80, 0.0f, temp_f20, 0.0f);
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
     return;
 }

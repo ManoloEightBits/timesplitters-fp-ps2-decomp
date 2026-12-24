@@ -168,3 +168,140 @@ s32 func_0029E4C8(UnkObj29E4C8 *arg0)
     }
     return 0;
 }
+
+/* Synthesized from m2c (0x0029E720) */
+typedef struct UnkObj29E720
+{
+    void *mField00; /* 0x00 */
+    char pad04[0xC0C];
+    u32 mFieldC10; /* 0xC10 */
+} UnkObj29E720;
+typedef struct UnkObj29E720_temp_t2
+{
+    char pad00[0x148];
+    s32 mField148; /* 0x148 */
+} UnkObj29E720_temp_t2;
+typedef struct UnkObj29E720_var_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x4C];
+    void *mField7C; /* 0x7C */
+} UnkObj29E720_var_t3;
+typedef struct UnkObj29E720_var_v0_2
+{
+    char pad00[0xA8];
+    s32 mFieldA8; /* 0xA8 */
+} UnkObj29E720_var_v0_2;
+typedef struct UnkObj29E720_elem
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj29E720_elem;
+
+s32 func_0029E720(UnkObj29E720 *arg0)
+{
+    s32 temp_t0_2;
+    s32 *var_t2;
+    s32 var_t1;
+    void *temp_t2;
+    void *var_t3;
+    s8 var_v0;
+    void *var_v0_2;
+
+    var_t3 = propFromHandle64A4D4((u32 *)&arg0->mFieldC10);
+    var_v0 = -1;
+    if (var_t3 != ((void *)0))
+    {
+        temp_t2 = ((UnkObj29E720_var_t3 *)var_t3)->mField7C;
+        var_t1 = 0;
+        temp_t0_2 = ((UnkObj29E720_temp_t2 *)temp_t2)->mField148;
+        if (temp_t0_2 > 0)
+        {
+            var_t2 = (s32 *)((u8 *)temp_t2 + 0x78);
+            var_v0_2 = temp_t2;
+            while (1)
+            {
+                if (*var_t2 == ((UnkObj29E720_elem *)(u8 *)(arg0->mField00))->mField2C)
+                {
+                    return ((UnkObj29E720_var_v0_2 *)var_v0_2)->mFieldA8;
+                }
+                var_t2 += 13;
+                var_t1 += 1;
+                if (var_t1 >= temp_t0_2)
+                {
+                    return -1;
+                }
+                var_v0_2 += 0x34;
+            }
+        }
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x0029E7C8) */
+typedef struct UnkObj29E7C8
+{
+    void *mField00; /* 0x00 */
+    char pad04[0xC0C];
+    u32 mFieldC10; /* 0xC10 */
+} UnkObj29E7C8;
+typedef struct UnkObj29E7C8_temp_t2
+{
+    char pad00[0x148];
+    s32 mField148; /* 0x148 */
+} UnkObj29E7C8_temp_t2;
+typedef struct UnkObj29E7C8_var_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x4C];
+    void *mField7C; /* 0x7C */
+} UnkObj29E7C8_var_t3;
+typedef struct UnkObj29E7C8_elem
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj29E7C8_elem;
+
+void *func_0029E7C8(UnkObj29E7C8 *arg0)
+{
+    s32 *var_t2;
+    s32 temp_t0_2;
+    s32 var_t1;
+    void *temp_t2;
+    void *var_t3;
+    void *var_v0;
+    void *var_v0_2;
+
+    var_t3 = propFromHandle64A4D4((u32 *)&arg0->mFieldC10);
+    var_v0 = ((void *)0);
+    if (((void *)0) != var_t3)
+    {
+        temp_t2 = ((UnkObj29E7C8_var_t3 *)var_t3)->mField7C;
+        temp_t0_2 = ((UnkObj29E7C8_temp_t2 *)temp_t2)->mField148;
+        var_t1 = 0;
+        if (temp_t0_2 > 0)
+        {
+            var_v0_2 = temp_t2;
+            var_t2 = (s32 *)((u8 *)temp_t2 + 0x78);
+            while (1)
+            {
+                if (*var_t2 == ((UnkObj29E7C8_elem *)(u8 *)(arg0->mField00))->mField2C)
+                {
+                    var_v0 = var_v0_2 + 0x78;
+                    break;
+                }
+                var_t1 += 1;
+                var_v0_2 += 0x34;
+                var_t2 += 13;
+                if (temp_t0_2 <= var_t1)
+                {
+                    var_v0 = ((void *)0);
+                    break;
+                }
+            }
+        }
+    }
+    return var_v0;
+}

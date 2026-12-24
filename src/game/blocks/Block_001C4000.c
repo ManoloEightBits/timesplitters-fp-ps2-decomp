@@ -450,7 +450,7 @@ void func_001C5D20(void)
 }
 
 void windowSetCurrent(void *);
-void func_001229F0();
+void windowGfx();
 void func_00308ED0();
 
 /* Synthesized from m2c (0x001C40F8) */
@@ -475,7 +475,7 @@ void func_001C40F8(void)
         if ((tmp1 & 1) && !(temp_t3 & 8))
         {
             windowSetCurrent((u8 *)currentview + 0x224);
-            func_001229F0();
+            windowGfx();
             temp_t3_2 = (u8 *)currentview + 0x224;
             char *tmp3 = (((UnkObj1C40F8_temp_t3_2 *)temp_t3_2))->mField14;
             func_002D0BF8(currentview->window.left, tmp3, ((UnkObj1C40F8_temp_t3_2 *)temp_t3_2)->mField04, ((UnkObj1C40F8_temp_t3_2 *)temp_t3_2)->mField18);
@@ -731,5 +731,42 @@ void camResetFlyData(UnkObj1C4208 *arg0)
     arg0->mField334 = (f32) ((UnkObj1C4208_temp_t3 *)temp_t3)->mField0C;
     arg0->mField338 = (f32) ((UnkObj1C4208_temp_t3 *)temp_t3)->mField10;
     arg0->mField33C = (f32) ((UnkObj1C4208_temp_t3 *)temp_t3)->mField14;
+    return;
+}
+
+/* Synthesized from m2c (0x001C7B38) */
+typedef struct UnkObj1C7B38
+{
+    char pad00[0x2E8];
+    f32 mField2E8; /* 0x2E8 */
+    f32 mField2EC; /* 0x2EC */
+    f32 mField2F0; /* 0x2F0 */
+    f32 mField2F4; /* 0x2F4 */
+    f32 mField2F8; /* 0x2F8 */
+    f32 mField2FC; /* 0x2FC */
+    f32 mField300; /* 0x300 */
+    char pad304[0xCD8];
+    f32 mFieldFDC; /* 0xFDC */
+    f32 mFieldFE0; /* 0xFE0 */
+    char padFE4[0x8];
+    f32 mFieldFEC; /* 0xFEC */
+    f32 mFieldFF0; /* 0xFF0 */
+    f32 mFieldFF4; /* 0xFF4 */
+} UnkObj1C7B38;
+
+void func_001C7B38(UnkObj1C7B38 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, f32 fparg5, f32 fparg6, f32 fparg7, f32 arg_sp0, f32 arg_sp8, f32 arg_sp10, f32 arg_sp18)
+{
+    arg0->mField2E8 = fparg2;
+    arg0->mField2EC = fparg3;
+    arg0->mField2F4 = fparg4;
+    arg0->mFieldFF4 = arg_sp18;
+    arg0->mField2F8 = arg_sp8;
+    arg0->mField2FC = (f32) arg_sp0;
+    arg0->mFieldFEC = fparg0;
+    arg0->mFieldFF0 = fparg1;
+    arg0->mField300 = arg_sp10;
+    arg0->mFieldFE0 = fparg6;
+    arg0->mFieldFDC = fparg7;
+    arg0->mField2F0 = fparg5;
     return;
 }

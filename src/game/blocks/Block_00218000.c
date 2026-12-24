@@ -166,3 +166,82 @@ s32 func_0021A8B8(UnkObj21A8B8 *arg0, UnkObj21A8B8_arg1 *arg1)
     }
     return ((((UnkObj21A8B8_elem *)(u8 *)(arg1->mField4C))->mField0C ^ 2) == 0) ? (var_v0 * 2) : var_v0;
 }
+
+/* Synthesized from m2c (0x0021AA38) */
+typedef struct UnkObj21AA38
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    void *mField0C; /* 0x0C */
+    s8 mField10; /* 0x10 */
+    s8 mField11; /* 0x11 */
+    s8 mField12; /* 0x12 */
+    char pad13[0x1];
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+    char pad38[0x8];
+    s32 mField40; /* 0x40 */
+    char pad44[0xC];
+    s32 mField50; /* 0x50 */
+    char pad54[0x14];
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    f32 mField70; /* 0x70 */
+    f32 mField74; /* 0x74 */
+} UnkObj21AA38;
+typedef struct UnkObj21AA38_arg1
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+} UnkObj21AA38_arg1;
+
+void func_0021AA38(UnkObj21AA38 *arg0, UnkObj21AA38_arg1 *arg1)
+{
+    f32 temp_f5;
+    f32 temp_f3;
+    f32 temp_f6;
+
+    temp_f5 = arg0->mField14 + arg1->mField08;
+    UnkObj21AA38_arg1 *tmp5 = arg1;
+    arg0->mField14 = temp_f5;
+    arg0->mField0C = tmp5;
+    temp_f6 = arg0->mField18 + arg1->mField0C;
+    arg0->mField04 = (s32) arg1->mField04;
+    arg0->mField18 = temp_f6;
+    arg0->mField50 = 2;
+    UnkObj21AA38_arg1 *tmp2 = arg1;
+    arg0->mField40 = 0;
+    f32 tmp3 = temp_f6;
+    __typeof__(tmp2->mField10) tmp6 = tmp2->mField10;
+    temp_f3 = arg0->mField1C + tmp6;
+    arg0->mField1C = temp_f3;
+    arg0->mField2C = (f32) (arg0->mField2C + tmp2->mField14);
+    UnkObj21AA38 *tmp1 = arg0;
+    tmp1->mField30 = (f32) (tmp1->mField30 + tmp2->mField18);
+    arg0->mField34 = (f32) (arg0->mField34 + tmp2->mField1C);
+    tmp1->mField12 = 1;
+    f32 tmp4 = temp_f5;
+    tmp1->mField11 = 0;
+    tmp1->mField68 = (f32) 1.0f;
+    tmp1->mField20 = tmp4;
+    tmp1->mField24 = tmp3;
+    tmp1->mField28 = temp_f3;
+    tmp1->mField6C = (f32) 1.0f;
+    tmp1->mField10 = 1;
+    tmp1->mField74 = tmp1->mField70 = (f32) 1.0f;
+    return;
+}

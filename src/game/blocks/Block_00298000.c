@@ -27,7 +27,7 @@ void func_0029B4A8(s32 arg0, s32 *arg1, s32 *arg2)
 
 extern void * data_0066D5DC;
 extern s32 data_0081458C;
-void *func_001086F0(s32);
+void *memdbAlloc(s32);
 
 /* Synthesized from m2c (0x00299C78) */
 typedef struct UnkObj299C78_temp_v0
@@ -74,7 +74,7 @@ void func_00299C78(void)
         do
         {
             temp_s0 = ((UnkObj299C78_var_s1 *)var_s1)->mField1E4;
-            temp_v0 = func_001086F0(0x18);
+            temp_v0 = memdbAlloc(0x18);
             ((UnkObj299C78_var_s1 *)var_s1)->mField1B8 = temp_v0;
             if (temp_v0 != ((void *)0))
             {
@@ -644,4 +644,62 @@ s32 func_0029AB80(s32 arg0, s32 arg1, UnkObj29AB80_arg2 *arg2, UnkObj29AB80_arg3
         func_00298068(temp_s2, var_s3, sp0, temp_s0 + 0x50);
     }
     return temp_v0;
+}
+
+/* Synthesized from m2c (0x0029BA38) */
+typedef struct UnkObj29BA38
+{
+    char pad00[0x40];
+    f32 mField40; /* 0x40 */
+    f32 mField44; /* 0x44 */
+    f32 mField48; /* 0x48 */
+    f32 mField4C; /* 0x4C */
+    f32 mField50; /* 0x50 */
+} UnkObj29BA38;
+typedef struct UnkObj29BA38_arg1
+{
+    char pad00[0x40];
+    f32 mField40; /* 0x40 */
+    f32 mField44; /* 0x44 */
+    f32 mField48; /* 0x48 */
+    f32 mField4C; /* 0x4C */
+    f32 mField50; /* 0x50 */
+} UnkObj29BA38_arg1;
+
+void func_0029BA38(UnkObj29BA38 *arg0, UnkObj29BA38_arg1 *arg1)
+{
+    f32 *temp_t2;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 temp_f3;
+    f32 temp_f5;
+    s32 var_a7;
+    s32 var_t0;
+    s32 var_t1;
+
+    temp_f3 = arg0->mField40;
+    var_a7 = 0;
+    temp_f2 = arg1->mField40;
+    temp_f5 = temp_f3 + temp_f2;
+    arg0->mField48 = (f32) (((temp_f3 * arg0->mField48) + (temp_f2 * arg1->mField48)) / temp_f5);
+    arg0->mField4C = (f32) (((temp_f3 * arg0->mField4C) + (temp_f2 * arg1->mField4C)) / temp_f5);
+    arg0->mField50 = (f32) (((temp_f3 * arg0->mField50) + (temp_f2 * arg1->mField50)) / temp_f5);
+    do
+    {
+        var_t1 = var_a7 * 0x10;
+        var_t0 = 2;
+loop_2:
+        temp_t2 = var_t1 + (s32)arg0;
+        temp_f1 = *(f32 *)(var_t1 + (s32)arg1);
+        var_t1 += 4;
+        var_t0 -= 1;
+        *temp_t2 += temp_f1;
+        if (var_t0 >= 0)
+        {
+            goto loop_2;
+        }
+        var_a7 += 1;
+    } while (var_a7 < 3);
+    arg0->mField44 = (f32) (arg0->mField44 + arg1->mField44);
+    arg0->mField40 = temp_f5;
 }

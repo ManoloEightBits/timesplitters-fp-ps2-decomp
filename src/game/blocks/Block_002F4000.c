@@ -408,7 +408,7 @@ extern f32 data_00826608;
 void func_00122868(f32, f32, f32);
 void func_00122898();
 void func_00122900();
-void func_001229F0();
+void windowGfx();
 s32 func_001813A8(s32);
 void func_00220CB0(s32);
 s32 func_0025C280();
@@ -472,7 +472,7 @@ void func_002F5FD8(void)
             }
             func_00122898();
             func_00122868(8355841.0f, data_0061ECD8, 0.0f);
-            func_001229F0();
+            windowGfx();
             dlSetBlend(0);
             dlSetZB(4);
             temp_s1 = func_001813A8(1);
@@ -492,7 +492,7 @@ void func_002F5FD8(void)
             func_002F5A78((u8 *)currentplayer + 0x190, temp_s2 + 0xB0);
             func_002F5A78((u8 *)currentplayer + 0x4F0, temp_s2 + 0x1E0);
             func_00122900();
-            func_001229F0();
+            windowGfx();
             dlSetPerspectiveMatrix(currentview->perspmtx);
         }
     }

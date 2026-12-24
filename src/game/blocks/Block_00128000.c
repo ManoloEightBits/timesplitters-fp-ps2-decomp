@@ -316,7 +316,7 @@ void func_00129F90(UnkObj129F90 *arg0, UnkObj129F90_arg1 *arg1, UnkObj129F90_arg
 
 extern f32 data_00622160;
 extern u8 data_00628E9D;
-void func_002754B0(void *, f32);
+void matrixRotX(void *, f32);
 s32 func_004EDF18(s32, s32);
 
 /* Synthesized from m2c (0x0012A478) */
@@ -393,7 +393,7 @@ void func_0012A478(UnkObj12A478 *arg0, UnkObj12A478_arg1 *arg1, UnkObj12A478_arg
                 {
                     data_00622160 = temp_f0 - 3.6e+02f;
                 }
-                func_002754B0(&sp0, (data_00622160 * 3.1415927f) / 1.8e+02f);
+                matrixRotX(&sp0, (data_00622160 * 3.1415927f) / 1.8e+02f);
                 temp_a0 = arg0->mField10 + (((UnkObj12A478_elem *)(u8 *)(arg0->mField88))->mField54 << 6);
                 func_00580458(temp_a0, temp_a0, &sp0);
             }

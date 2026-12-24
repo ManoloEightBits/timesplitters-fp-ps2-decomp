@@ -714,7 +714,8 @@ typedef struct UnkObj143948_elem
     s32 mField04; /* 0x04 */
 } UnkObj143948_elem;
 
-s32 func_00143948(void)
+// name: TS2 OPM53 SCUS-97176 symtab lvGetSkyPropNum (lv/lvsetup.c)
+s32 lvGetSkyPropNum(void)
 {
     s32 var_v0;
     void *temp_v0;
@@ -1027,4 +1028,76 @@ s32 func_00140A80(void)
             return 1;
     }
     return 0;
+}
+
+void func_0018C410(s32);
+
+/* Synthesized from m2c (0x00141178) */
+void func_00141178(void)
+{
+    s32 *var_s0;
+    s32 var_s1;
+
+    for (var_s1 = 0; var_s1 < 4; var_s1++)
+    {
+        __typeof__(((struct { s32 v; } *)&data_00628D10)) tmp1 = ((struct { s32 v; } *)&data_00628D10);
+        func_0018C410(tmp1[var_s1 + 1].v);
+    }
+    func_00141118();
+    return;
+}
+
+s32 func_005DA340();
+void func_005DA918(void *, s32, s32);
+
+/* Synthesized from m2c (0x00142650) */
+typedef struct UnkObj142650_var_s1
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x20];
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+} UnkObj142650_var_s1;
+
+s32 *func_00142650(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 *var_s1;
+    s32 *var_v0;
+    s32 temp_v0;
+    s32 temp_s2;
+    s32 var_t2;
+    void *temp_s0;
+
+    temp_v0 = func_005DA340();
+    temp_s2 = (temp_v0 >= 0x1F) ? 0x1E : temp_v0;
+    var_t2 = 0;
+    var_s1 = &data_00639798;
+    while (1)
+    {
+        if (((UnkObj142650_var_s1 *)var_s1)->mField00 == 0)
+        {
+            temp_s0 = (u8 *)var_s1 + 4;
+            func_005D7F08(temp_s0, 0, 0x1F);
+            func_005DA918(temp_s0, arg0, temp_s2);
+            var_v0 = var_s1;
+            ((UnkObj142650_var_s1 *)var_s1)->mField28 = arg2;
+            ((UnkObj142650_var_s1 *)var_s1)->mField24 = arg1;
+            ((UnkObj142650_var_s1 *)var_s1)->mField2C = ((UnkObj142650_var_s1 *)var_s1)->mField00 = 1;
+            ((UnkObj142650_var_s1 *)var_s1)->mField34 = ((UnkObj142650_var_s1 *)var_s1)->mField30 = 0;
+            ((UnkObj142650_var_s1 *)var_s1)->mField38 = 0;
+            break;
+        }
+        var_t2 += ((1));
+        var_s1 += 15;
+        if (var_t2 >= 0x88)
+        {
+            var_v0 = ((void *)0);
+            break;
+        }
+    }
+    return var_v0;
 }

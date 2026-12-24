@@ -1032,3 +1032,29 @@ void func_0051EED8(s32 arg0)
     func_00512240(func_00512990(arg0, 0), 3);
     return;
 }
+
+extern s32 data_006ED168;
+extern s32 data_008374A0;
+extern s32 data_008374A4;
+extern f32 data_00837D24;
+extern f32 data_00837D28;
+extern s32 data_00837D2C;
+extern s32 data_00837D1C;
+extern s32 data_00837D20;
+
+/* Synthesized from m2c (0x0051C360) */
+typedef struct UnkObj51C360_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj51C360_elem;
+
+void func_0051C360(void)
+{
+    data_00837D1C = 0;
+    data_00837D24 = 5.0f;
+    data_00837D20 = data_008374A4 = 0;
+    data_00837D28 = 5.5f;
+    ((UnkObj51C360_elem *)(u8 *)(&data_006ED168))->mField14 = (s32) (((UnkObj51C360_elem *)(u8 *)(&data_006ED168))->mField14 & ~1);
+    data_00837D2C = data_008374A0 = 0;
+}

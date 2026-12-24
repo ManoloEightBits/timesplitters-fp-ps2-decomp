@@ -497,7 +497,7 @@ five by itself, the rest is for `draft_lab.py try`.
 - **`0` where the callee takes a float** is `0.0f` (`func_0014E8F0`).
 - **Offset inside an element**: `*(T *)(&table + i * SIZE + 4)` puts the 4 in the address; `((S *)&table)[i].field` leaves it in the
   load (`func_00159008`).
-- **A value loaded first and never used** is the result (`func_001086F0` returns the counter from before).
+- **A value loaded first and never used** is the result (`memdbAlloc` returns the counter from before).
 - **"Too few arguments" in a block**: the caller takes the missing arguments itself and passes them on; they never leave their
   registers, so m2c shows neither. Give the caller those parameters (`passed_parameters`; not done for floats).
 - **"Void value not ignored" in a block**: the callee ends in a call and returns its result (`returned_result`), or the block
@@ -590,3 +590,17 @@ the first or second try. `condition_forms.py` only takes the assignment out, whi
 - **`v = &data_0074F45C; f(*v);`**: numbers of the source, `if (A) f(70.0f); else f(80.0f);` with the call written twice
   (`func_00469E90`, `func_00468708`).
 - **`y = (s32) ((f32) y + K)` step after step** where m2c has a float: the position is an integer all along (`func_00513B10`).
+
+### What a nearly matching draft usually lacks (2026-12-24)
+
+From some 60 drafts that differed in 1 to 6 words after the permuter:
+
+- **A pointer step in the wrong unit**: `addiu $t6, $t6, 0x4` against our `0x1` or `0x10`. The draft adds bytes to a typed pointer or elements to
+  a cast one. `step_forms.py` tries both; better still, `for (i = 0; i < n; i++)` over an array of structs.
+- **A search loop**: `while (1) { if (found) break; ... goto block; }` is `for (...) { if (found) { return &rows[i]; } } return NULL;`.
+- **A register lost to a missing argument**: `lw $a1` where ours has `lw $a0` means that the function hands on its own first parameter.
+- **A chain of comparisons with constants** (`beq 2`, `slti 3`, `beq 3`) is a `switch` with `return` in each case, also for the values that share a result.
+- **Characters skipped in a string**: `do { again = 0; switch (*text) { case '!': case '$': case '*': text++; again = 1; break; } } while (again);`.
+- **Stores of the same constant crossed**: exchange the two fields; the order of the listing is not that of the source.
+- Permuter leftovers (`__typeof__`, `tmpN`, `!(!x)`) mean that the natural form is still to be found: writing the function again finds it more
+  often than searching on.

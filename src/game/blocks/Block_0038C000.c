@@ -85,3 +85,21 @@ f32 func_0038C538(s32 arg0, s32 arg1)
     }
     return var_f20 / (f32) var_s2;
 }
+
+extern s32 data_008293A4;
+
+/* Synthesized from m2c (0x0038CBF0) */
+s32 func_0038CBF0(void)
+{
+    switch (data_008293A4)
+    {
+    case 1:
+        return 0;
+    case 2:
+        return 1;
+    case 3:
+        return 2;
+    default:
+        return 3;
+    }
+}

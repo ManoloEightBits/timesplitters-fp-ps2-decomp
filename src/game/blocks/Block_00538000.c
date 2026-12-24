@@ -683,3 +683,20 @@ void func_0053AEB8(s32 arg0)
     }
     return;
 }
+
+extern s32 data_00840C60;
+extern s32 data_00840C64;
+s32 func_00150F20();
+
+/* Synthesized from m2c (0x0053ACD0) */
+void func_0053ACD0(s32 arg0)
+{
+
+    int tmp1 = func_00150F20(arg0, 0x1C4);
+    int tmp3 = func_00150F20(arg0, 0x1C5);
+    s32 temp_s0 = 0xF ^ tmp1;
+    u32 temp_v0 = tmp3 ^ 0x12;
+    data_00840C60 = temp_s0 == 0;
+    data_00840C64 = temp_v0 == 0;
+    func_0055BE48(arg0, 0xD2);
+}

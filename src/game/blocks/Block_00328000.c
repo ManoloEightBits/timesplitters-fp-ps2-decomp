@@ -597,8 +597,8 @@ void func_0032B9D8(void)
     }
 }
 
-void func_002755B0(s32, f32);
-void func_00275A10(s32, f32, f32, f32);
+void matrixRotZ(s32, f32);
+void matrixSetTrans(s32, f32, f32, f32);
 void func_00580750(s32);
 
 /* Synthesized from m2c (0x0032B7C8) */
@@ -657,11 +657,11 @@ void func_0032B7C8(UnkObj32B7C8 *arg0)
             var_t0 = tmp1;
         } while (var_s1 < ((UnkObj32B7C8_elem *)(u8 *)(((UnkObj32B7C8_var_t1 *)tmp1)->mField04))->mField04);
     }
-    func_002755B0(((UnkObj32B7C8_var_t1 *)tmp1)->mField10 + 0x40, arg0->mFieldD0);
-    func_00275A10(((UnkObj32B7C8_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, arg0->mFieldB4, arg0->mFieldB8, arg0->mFieldBC);
-    func_002755B0(((UnkObj32B7C8_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80, arg0->mFieldD0);
-    func_002755B0(((UnkObj32B7C8_elem *)(u8 *)(arg0->mField04))->mField10 + 0xC0, arg0->mFieldD0);
-    func_00275A10(((UnkObj32B7C8_elem *)(u8 *)(arg0->mField04))->mField10 + 0xC0, -arg0->mFieldB4, -arg0->mFieldB8, -arg0->mFieldBC);
+    matrixRotZ(((UnkObj32B7C8_var_t1 *)tmp1)->mField10 + 0x40, arg0->mFieldD0);
+    matrixSetTrans(((UnkObj32B7C8_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, arg0->mFieldB4, arg0->mFieldB8, arg0->mFieldBC);
+    matrixRotZ(((UnkObj32B7C8_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80, arg0->mFieldD0);
+    matrixRotZ(((UnkObj32B7C8_elem *)(u8 *)(arg0->mField04))->mField10 + 0xC0, arg0->mFieldD0);
+    matrixSetTrans(((UnkObj32B7C8_elem *)(u8 *)(arg0->mField04))->mField10 + 0xC0, -arg0->mFieldB4, -arg0->mFieldB8, -arg0->mFieldBC);
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
 }
 

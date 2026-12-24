@@ -1200,8 +1200,8 @@ void func_0036E358(s32 arg0)
     data_0082874C = padNumFromExtref(arg0);
 }
 
-void func_00275630(void *, f32, f32, f32);
-void func_002759A8(void *, f32, f32, f32);
+void matrixRotZXY(void *, f32, f32, f32);
+void matrixTrans(void *, f32, f32, f32);
 f32 func_00278288(f32);
 void func_00580458(s32, s32, void *);
 
@@ -1249,13 +1249,13 @@ void func_0036DA30(UnkObj36DA30 *arg0, s32 arg1, s32 arg2, UnkObj36DA30_arg3 *ar
     temp_f20_2 = temp_f20 * func_00278288(arg3->mField04);
     temp_t1 = (*(s32 **)((u8 *)(arg0->mField04) + 4));
     temp_s0 = ((UnkObj36DA30_elem *)(u8 *)((((arg2 >> 0x10) * 0xB0) + ((u8 *)temp_t1 - (*temp_t1 * 0xB0)))))->mField6C + ((arg2 & 0xFFFF) * 0x18);
-    func_002759A8(sp, ((UnkObj36DA30_temp_s0 *)temp_s0)->mField00, ((UnkObj36DA30_temp_s0 *)temp_s0)->mField04, ((UnkObj36DA30_temp_s0 *)temp_s0)->mField08);
+    matrixTrans(sp, ((UnkObj36DA30_temp_s0 *)temp_s0)->mField00, ((UnkObj36DA30_temp_s0 *)temp_s0)->mField04, ((UnkObj36DA30_temp_s0 *)temp_s0)->mField08);
     temp_a0 = ((UnkObj36DA30_elem *)(u8 *)(arg0->mField04))->mField10 + temp_s2;
     func_00580458(temp_a0, temp_a0, sp);
-    func_00275630(sp, temp_f21, 0.0f, temp_f20_2);
+    matrixRotZXY(sp, temp_f21, 0.0f, temp_f20_2);
     temp_a0_2 = ((UnkObj36DA30_elem *)(u8 *)(arg0->mField04))->mField10 + temp_s2;
     func_00580458(temp_a0_2, temp_a0_2, sp);
-    func_002759A8(sp, -((UnkObj36DA30_temp_s0 *)temp_s0)->mField00, -((UnkObj36DA30_temp_s0 *)temp_s0)->mField04, -((UnkObj36DA30_temp_s0 *)temp_s0)->mField08);
+    matrixTrans(sp, -((UnkObj36DA30_temp_s0 *)temp_s0)->mField00, -((UnkObj36DA30_temp_s0 *)temp_s0)->mField04, -((UnkObj36DA30_temp_s0 *)temp_s0)->mField08);
     temp_a0_3 = ((UnkObj36DA30_elem *)(u8 *)(arg0->mField04))->mField10 + temp_s2;
     func_00580458(temp_a0_3, temp_a0_3, sp);
 }

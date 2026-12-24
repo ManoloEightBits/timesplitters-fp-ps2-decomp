@@ -900,3 +900,33 @@ s32 func_004B9458(s32 arg0, s32 arg1)
     func_004B91F0(temp_s0);
     { s32 n = data_006C3E60->mFieldDD10; data_006C3E60->mFieldDD10 = n + 1; return n; }
 }
+
+s32 func_0048DD38(s16);
+s32 func_004BBAF8(s32);
+s32 func_004BBC18();
+
+/* Synthesized from m2c (0x004BBE20) */
+typedef struct UnkObj4BBE20_elem
+{
+    char pad00[0xC];
+    s16 mField0C; /* 0x0C */
+} UnkObj4BBE20_elem;
+
+s32 func_004BBE20(void)
+{
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_v0 = func_004BBC18();
+    if (temp_v0 >= 0)
+    {
+        int tmp1 = (func_004BBAF8(temp_v0) * 0x220);
+        int tmp6 = (((*(s32 *)((u8 *)((((s32)data_006C3E60 + tmp1))) + 0x4238))) * 0xB4);
+        var_v0 = func_0048DD38(((UnkObj4BBE20_elem *)(u8 *)(((s32)data_006C3E60 + tmp6 + 0x81A8)))->mField0C) + 0x18;
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}

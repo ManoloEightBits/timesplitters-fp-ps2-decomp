@@ -209,7 +209,7 @@ void func_00200F38(void)
 }
 
 void func_001FB698(s32, s32, s32, s32, s32);
-void func_001FBD58(s32);
+void ipContrast(s32);
 
 /* Synthesized from m2c (0x00201008) */
 typedef struct UnkObj201008
@@ -229,7 +229,7 @@ void func_00201008(UnkObj201008 *arg0)
     {
         temp_f0_2 = temp_f0 / 0.2f;
         var_f20 = temp_f0_2 * temp_f0_2;
-        func_001FBD58((u32) ((1.0f - temp_f0_2) * 127.0f));
+        ipContrast((u32) ((1.0f - temp_f0_2) * 127.0f));
     }
     else
     {

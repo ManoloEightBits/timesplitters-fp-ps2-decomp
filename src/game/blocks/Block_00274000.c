@@ -6,7 +6,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_001086F0(s32);      // 0x001086F0
+void memdbAlloc(s32);      // 0x001086F0
 s32 func_00274328();          // 0x00274328
 void newrnd2();         // 0x00277DE0
 void func_005DA1B8(s32, s32); // 0x005DA1B8
@@ -141,7 +141,7 @@ s32 func_00275350(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, f3
 
 void func_00275420()
 {
-    func_001086F0(0x40);
+    memdbAlloc(0x40);
 }
 
 void func_002777F0()
@@ -185,7 +185,8 @@ typedef struct UnkObj275A10
     f32 mField38; /* 0x38 */
 } UnkObj275A10;
 
-void func_00275A10(UnkObj275A10 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
+// name: TS2 OPM53 SCUS-97176 symtab matrixSetTrans (util/matrix.c)
+void matrixSetTrans(UnkObj275A10 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
 {
     arg0->mField30 = fparg0;
     arg0->mField34 = fparg1;
@@ -409,7 +410,7 @@ void func_00276488(UnkObj276488 *arg0, UnkObj276488_arg1 *arg1)
 }
 
 struct UnkObj2759A8;
-void func_002759A8(struct UnkObj2759A8 *arg0, f32 fparg0, f32 fparg1, f32 fparg2);
+void matrixTrans(struct UnkObj2759A8 *arg0, f32 fparg0, f32 fparg1, f32 fparg2);
 void func_00276BC8(void *, s32, f32);
 void func_00580458(s32, s32, void *);
 void func_00580750();
@@ -426,11 +427,11 @@ void func_00276CF8(s32 arg0, s32 arg1, UnkObj276CF8_arg2 *arg2, f32 fparg0)
 {
     char sp[0x40];
     func_00580750();
-    func_002759A8(sp, arg2->mField00, arg2->mField04, arg2->mField08);
+    matrixTrans(sp, arg2->mField00, arg2->mField04, arg2->mField08);
     func_00580458(arg0, arg0, sp);
     func_00276BC8(sp, arg1, -fparg0);
     func_00580458(arg0, arg0, sp);
-    func_002759A8(sp, -arg2->mField00, -arg2->mField04, -arg2->mField08);
+    matrixTrans(sp, -arg2->mField00, -arg2->mField04, -arg2->mField08);
     func_00580458(arg0, arg0, sp);
 }
 
@@ -456,7 +457,8 @@ typedef struct UnkObj275A38
     f32 mField28; /* 0x28 */
 } UnkObj275A38;
 
-void func_00275A38(UnkObj275A38 *arg0, f32 fparg0)
+// name: TS2 OPM53 SCUS-97176 symtab matrixScale (util/matrix.c)
+void matrixScale(UnkObj275A38 *arg0, f32 fparg0)
 {
     func_00580750();
     arg0->mField00 = fparg0;
@@ -526,7 +528,8 @@ typedef struct UnkObj2754B0
     f32 mField28; /* 0x28 */
 } UnkObj2754B0;
 
-void func_002754B0(UnkObj2754B0 *arg0, f32 fparg0)
+// name: TS2 OPM53 SCUS-97176 symtab matrixRotX (util/matrix.c)
+void matrixRotX(UnkObj2754B0 *arg0, f32 fparg0)
 {
     f32 temp_f0;
     f32 temp_f20;
@@ -550,7 +553,8 @@ typedef struct UnkObj2755B0
     f32 mField14; /* 0x14 */
 } UnkObj2755B0;
 
-void func_002755B0(UnkObj2755B0 *arg0, f32 fparg0)
+// name: TS2 OPM53 SCUS-97176 symtab matrixRotZ (util/matrix.c)
+void matrixRotZ(UnkObj2755B0 *arg0, f32 fparg0)
 {
     f32 temp_f0;
     f32 temp_f20;
@@ -676,7 +680,8 @@ typedef struct UnkObj275530
     f32 mField28; /* 0x28 */
 } UnkObj275530;
 
-void func_00275530(UnkObj275530 *arg0, f32 fparg0)
+// name: TS2 OPM53 SCUS-97176 symtab matrixRotY (util/matrix.c)
+void matrixRotY(UnkObj275530 *arg0, f32 fparg0)
 {
     f32 temp_f0;
     f32 temp_f20;
@@ -699,7 +704,8 @@ typedef struct UnkObj2759A8
     f32 mField38; /* 0x38 */
 } UnkObj2759A8;
 
-void func_002759A8(UnkObj2759A8 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
+// name: TS2 OPM53 SCUS-97176 symtab matrixTrans (util/matrix.c)
+void matrixTrans(UnkObj2759A8 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
 {
     func_00580750();
     arg0->mField30 = fparg0;
@@ -960,7 +966,8 @@ typedef struct UnkObj275830
     f32 mField3C; /* 0x3C */
 } UnkObj275830;
 
-void func_00275830(UnkObj275830 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, f32 fparg5)
+// name: TS2 OPM53 SCUS-97176 symtab matrixTransRotZXY (util/matrix.c)
+void matrixTransRotZXY(UnkObj275830 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, f32 fparg5)
 {
     f32 temp_f0;
     f32 temp_f20;
@@ -1156,7 +1163,8 @@ typedef struct UnkObj275780
     f32 mField38; /* 0x38 */
 } UnkObj275780;
 
-void func_00275780(UnkObj275780 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+// name: TS2 OPM53 SCUS-97176 symtab matrixTransRotY (util/matrix.c)
+void matrixTransRotY(UnkObj275780 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
 {
     f32 temp_f0;
     f32 temp_f20;
@@ -1185,4 +1193,132 @@ s32 func_002752F8(f32 *arg0, f32 fparg0, f32 fparg1)
     if (*arg0 < fparg0) *arg0 += fparg1;
     else *arg0 -= fparg1;
     return 0;
+}
+
+/* Synthesized from m2c (0x00275630) */
+typedef struct UnkObj275630
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+} UnkObj275630;
+
+// name: TS2 OPM53 SCUS-97176 symtab matrixRotZXY (util/matrix.c)
+void matrixRotZXY(UnkObj275630 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    f32 temp_f0;
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f21;
+    f32 temp_f22;
+    f32 temp_f23;
+    f32 temp_f24;
+    f32 temp_f2;
+    f32 temp_f5;
+    f32 temp_f8;
+
+    temp_f20 = 1.5707964f;
+    temp_f23 = func_00278288(fparg0 - temp_f20);
+    temp_f21 = func_00278288(fparg0);
+    temp_f24 = func_00278288(fparg1 - temp_f20);
+    temp_f22 = func_00278288(fparg1);
+    temp_f20_2 = func_00278288(fparg2 - temp_f20);
+    temp_f0 = func_00278288(fparg2);
+    temp_f2 = temp_f23 * temp_f24;
+    temp_f8 = temp_f23 * temp_f22;
+    temp_f5 = (temp_f0 * temp_f22) + (temp_f20_2 * temp_f2);
+    arg0->mField3C = (f32) 1.0f;
+    arg0->mField00 = temp_f5;
+    *(f32 *)&arg0->mField0C = 0.0f;
+    *(f32 *)&arg0->mField1C = 0.0f;
+    *(f32 *)&arg0->mField2C = 0.0f;
+    *(f32 *)&arg0->mField30 = 0.0f;
+    *(f32 *)&arg0->mField34 = 0.0f;
+    *(f32 *)&arg0->mField38 = 0.0f;
+    arg0->mField20 = (f32) (temp_f21 * temp_f24);
+    arg0->mField08 = (f32) ((temp_f0 * -temp_f24) + (temp_f20_2 * temp_f8));
+    arg0->mField04 = (f32) (temp_f20_2 * temp_f21);
+    arg0->mField14 = (f32) (temp_f0 * temp_f21);
+    arg0->mField24 = (f32) -temp_f23;
+    arg0->mField10 = (f32) ((-temp_f20_2 * temp_f22) + (temp_f0 * temp_f2));
+    arg0->mField28 = (f32) (temp_f21 * temp_f22);
+    arg0->mField18 = (f32) ((temp_f20_2 * temp_f24) + (temp_f0 * temp_f8));
+    return;
+}
+
+/* Synthesized from m2c (0x00276F38) */
+typedef struct UnkObj276F38
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+} UnkObj276F38;
+typedef struct UnkObj276F38_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj276F38_arg1;
+typedef struct UnkObj276F38_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj276F38_arg2;
+typedef struct UnkObj276F38_arg3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj276F38_arg3;
+
+void func_00276F38(UnkObj276F38 *arg0, UnkObj276F38_arg1 *arg1, UnkObj276F38_arg2 *arg2, UnkObj276F38_arg3 *arg3)
+{
+    arg0->mField00 = (f32) arg1->mField00;
+    arg0->mField04 = (f32) arg1->mField04;
+    __typeof__(arg1->mField08) tmp3 = arg1->mField08;
+    UnkObj276F38 *tmp5 = arg0;
+    tmp5->mField08 = (f32) tmp3;
+    *(f32 *)&tmp5->mField0C = 0.0f;
+    UnkObj276F38_arg3 *tmp4 = arg3;
+    UnkObj276F38_arg3 *tmp1 = tmp4;
+    tmp5->mField10 = (f32) arg2->mField00;
+    tmp5->mField14 = (f32) arg2->mField04;
+    tmp5->mField18 = (f32) arg2->mField08;
+    *(f32 *)&tmp5->mField1C = 0.0f;
+    tmp5->mField20 = (f32) tmp1->mField00;
+    tmp5->mField24 = (f32) tmp1->mField04;
+    tmp5->mField28 = (f32) tmp4->mField08;
+    tmp5->mField3C = (f32) 1.0f;
+    UnkObj276F38 *tmp2 = tmp5;
+    *(f32 *)&tmp2->mField30 = 0.0f;
+    *(f32 *)&tmp2->mField34 = 0.0f;
+    *(f32 *)&tmp2->mField38 = 0.0f;
+    *(f32 *)&tmp2->mField2C = 0.0f;
 }

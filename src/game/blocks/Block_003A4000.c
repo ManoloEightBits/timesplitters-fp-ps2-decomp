@@ -58,3 +58,19 @@ void func_003A6990(void)
     }
     return;
 }
+
+/* Synthesized from m2c (0x003A6B90) */
+s32 func_003A6B90(s32 arg0)
+{
+    switch (arg0)
+    {
+    case 0:
+    case 1:
+        return 3;
+    case 2:
+        return 1;
+    case 3:
+        return 4;
+    }
+    return 0;
+}

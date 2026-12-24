@@ -8,7 +8,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_0016C528(s32, s32, s32);                                               // 0x0016C528
-void func_0016F018(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); // 0x0016F018
+void bgLineTest(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); // 0x0016F018
 extern s32 data_00646008;
 extern s32 data_0064600C;
 extern s32 data_0064606C;
@@ -93,7 +93,7 @@ void func_0016E3F0()
 
 void func_0016F360(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp8)
 {
-    func_0016F018(1, arg0, arg1, arg2, arg3, arg4, arg5, arg6, 0, arg7, arg_sp0, arg_sp8);
+    bgLineTest(1, arg0, arg1, arg2, arg3, arg4, arg5, arg6, 0, arg7, arg_sp0, arg_sp8);
 }
 
 s32 func_0016F910(s32 arg0)

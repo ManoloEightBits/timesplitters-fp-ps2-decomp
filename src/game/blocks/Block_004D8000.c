@@ -52,7 +52,8 @@ void func_004DBE48()
 {
 }
 
-void func_004DBF60()
+// name: TS2 OPM53 SCUS-97176 symtab creditsTextReset (fx/credits.c)
+void creditsTextReset()
 {
     data_006D6AC0 = 0;
     data_006D6AB4 = 0;
@@ -126,7 +127,8 @@ void func_004DC158();
 
 /* Synthesized from m2c (0x004DBED0) */
 
-void func_004DBED0(void)
+// name: TS2 OPM53 SCUS-97176 symtab creditsGfx (fx/credits.c)
+void creditsGfx(void)
 {
     func_002D0BF8(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
     dlSetBlend(1);
@@ -363,13 +365,14 @@ u32 func_004DB318(UnkObj4DB318 *arg0)
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
 extern f32 data_006D6AD8;
-void func_004DBF90();
+void creditsTextTick();
 
 /* Synthesized from m2c (0x004DBE68) */
-void func_004DBE68(void)
+// name: TS2 OPM53 SCUS-97176 symtab creditsTick (fx/credits.c)
+void creditsTick(void)
 {
     data_006D6AD8 += data_00669388 * (1.0f / (f32) data_0066EBA8);
-    func_004DBF90();
+    creditsTextTick();
 }
 
 extern void * data_006D12B4;
@@ -473,9 +476,10 @@ void func_004D87B8(void)
 }
 
 /* Synthesized from m2c (0x004DBE10) */
-void func_004DBE10(void)
+// name: TS2 OPM53 SCUS-97176 symtab creditsReset (fx/credits.c)
+void creditsReset(void)
 {
-    func_004DBF60();
+    creditsTextReset();
     data_006D6AD8 = 0;
 }
 
@@ -851,7 +855,7 @@ void func_004D8168(void)
 }
 
 void func_005806E8(s32, s32);
-void func_002759A8(s32, f32, f32, f32);
+void matrixTrans(s32, f32, f32, f32);
 
 /* Synthesized from m2c (0x004D8C88) */
 typedef struct UnkObj4D8C88
@@ -909,10 +913,10 @@ void func_004D8C88(UnkObj4D8C88 *arg0, UnkObj4D8C88_arg1 *arg1, UnkObj4D8C88_arg
     temp_t2 = arg0->mField04;
     func_00276028(((UnkObj4D8C88_temp_t2 *)temp_t2)->mField10, arg3, ((UnkObj4D8C88_elem *)(u8 *)(((UnkObj4D8C88_temp_t2 *)temp_t2)->mField04))->mField04);
     func_00580750(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10);
-    func_002759A8(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField10 << 6), arg2->mField2C * arg2->mField24, 0.0f, 0.0f);
-    func_002759A8(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField18 << 6), -arg2->mField2C * arg2->mField24, 0.0f, 0.0f);
-    func_002759A8(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField14 << 6), 2.0f * arg2->mField2C * arg2->mField24, 0.0f, 0.0f);
-    func_002759A8(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField1C << 6), 2.0f * -arg2->mField2C * arg2->mField24, 0.0f, 0.0f);
+    matrixTrans(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField10 << 6), arg2->mField2C * arg2->mField24, 0.0f, 0.0f);
+    matrixTrans(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField18 << 6), -arg2->mField2C * arg2->mField24, 0.0f, 0.0f);
+    matrixTrans(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField14 << 6), 2.0f * arg2->mField2C * arg2->mField24, 0.0f, 0.0f);
+    matrixTrans(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField1C << 6), 2.0f * -arg2->mField2C * arg2->mField24, 0.0f, 0.0f);
     if (arg1->mField44 & 1)
     {
         temp_s1 = ((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10;

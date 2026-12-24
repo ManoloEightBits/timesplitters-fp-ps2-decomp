@@ -268,14 +268,14 @@ void func_00231E68(void)
 
 extern s32 data_00660FC8;
 void preloadAddTexName(const char *, s32);
-s32 func_00143948();
+s32 lvGetSkyPropNum();
 
 /* Synthesized from m2c (0x00230BD8) */
 void func_00230BD8(void)
 {
     s32 temp_v0;
 
-    temp_v0 = func_00143948();
+    temp_v0 = lvGetSkyPropNum();
     if (temp_v0 >= 0)
     {
         func_0018C410(temp_v0);
@@ -287,12 +287,13 @@ void func_00230BD8(void)
     return;
 }
 
-void func_00230A18();
+void skyCloudsMeshesGfx();
 s32 dlSetZB(s32);
 s32 dlSetBlend(s32);
 
 /* Synthesized from m2c (0x002313F8) */
-void func_002313F8(void)
+// name: TS2 OPM53 SCUS-97176 symtab skyGfx (fx/sky.c)
+void skyGfx(void)
 {
     s32 temp_s0;
     s32 temp_s1;
@@ -301,7 +302,7 @@ void func_002313F8(void)
     {
         temp_s1 = dlSetBlend(1);
         temp_s0 = dlSetZB(0);
-        func_00230A18();
+        skyCloudsMeshesGfx();
         dlSetBlend(temp_s1);
         dlSetZB(temp_s0);
     }

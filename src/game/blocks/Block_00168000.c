@@ -147,7 +147,7 @@ void func_0016B4E8(s32);
 void func_00198550();
 void func_002262D8();
 void func_0022ED68();
-void func_002313F8();
+void skyGfx();
 void func_002D0BF8(s32, s32, s32, s32);
 void func_00309828(s32);
 void func_00383DF8();
@@ -177,7 +177,8 @@ typedef struct UnkObj16B8F0_elem
     s32 mField50; /* 0x50 */
 } UnkObj16B8F0_elem;
 
-void func_0016B8F0(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab bgGfx (bg/bg.c)
+void bgGfx(s32 arg0)
 {
     s32 temp_s3;
     void *temp_t3;
@@ -196,7 +197,7 @@ void func_0016B8F0(s32 arg0)
         {
             func_00193E18(currentview->num + 0xCF, 1);
         }
-        func_002313F8();
+        skyGfx();
     }
     func_0022ED68();
     dlSetZB(4);

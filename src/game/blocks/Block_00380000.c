@@ -571,3 +571,47 @@ void func_00383D00(UnkObj383D00 *arg0, f32 *arg1)
     *arg1 = sp0 - 9e+01f;
     return;
 }
+
+/* Synthesized from m2c (0x00383500) */
+typedef struct UnkObj383500
+{
+    char pad00[0x1C];
+    void *mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+} UnkObj383500;
+
+s32 func_00383500(UnkObj383500 *arg0)
+{
+    s32 temp_t1;
+    s32 var_t2;
+    s32 var_v0;
+    u16 *var_a0;
+    u16 var_t3;
+
+    temp_t1 = arg0->mField20;
+    var_t2 = 0;
+    if (temp_t1 > 0)
+    {
+        var_a0 = arg0->mField1C;
+        var_t3 = *var_a0;
+loop_2:
+        var_a0 = var_a0 + 10;
+        var_v0 = 1;
+        if (!(var_t3 & 0x200))
+        {
+            var_t2 += 1;
+            if (var_t2 < temp_t1)
+            {
+                var_t3 = *var_a0;
+                goto loop_2;
+            }
+            goto block_6;
+        }
+    }
+    else
+    {
+block_6:
+        var_v0 = 0;
+    }
+    return var_v0;
+}

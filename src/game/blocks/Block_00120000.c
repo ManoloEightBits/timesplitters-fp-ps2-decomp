@@ -9,7 +9,7 @@
 
 struct UnkObj122828;
 void func_00122828(struct UnkObj122828 *arg0, f32 fparg0, f32 fparg1, f32 fparg2);  // 0x00122828
-void func_00122A20(s32);  // 0x00122A20
+void windowGfxEx(s32);  // 0x00122A20
 
 // name: TS2 OPM53 SCUS-97176 symtab windowEnd (window/window.c)
 void windowEnd()
@@ -27,9 +27,10 @@ void func_00122868(f32 fparg0, f32 fparg1, f32 fparg2)
     func_00122828(currentwindow, fparg0, fparg1, fparg2);
 }
 
-void func_001229F0()
+// name: TS2 OPM53 SCUS-97176 symtab windowGfx (window/window.c)
+void windowGfx()
 {
-    func_00122A20(currentwindow);
+    windowGfxEx(currentwindow);
 }
 
 /* Synthesized from m2c (0x00122CF8) */
@@ -154,5 +155,39 @@ void func_00123C38(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     func_002DC440(temp_f22, fparg1, fparg2, temp_f21, arg2, sp4, fparg4, sp0, arg3, var_s2, spC, var_s0, var_s1);
     func_002DC440(fparg0, temp_f21, temp_f22, fparg3, sp0, arg3, fparg4, arg2, sp4, var_s3, var_s0, sp10, var_s6);
     func_002DC440(temp_f22, temp_f21, fparg2, fparg3, arg2, arg3, fparg4, sp0, sp4, var_s0, var_s1, var_s6, arg7);
+    return;
+}
+
+extern s32 data_0061ECDC;
+extern s32 data_0061ECE0;
+extern s32 data_0061ECE4;
+extern s32 data_0061ECE8;
+extern s32 data_0061ECEC;
+extern s32 data_0061ECF0;
+extern s32 data_0061ECF4;
+extern s32 data_0061ECF8;
+extern s32 data_0061ECFC;
+extern s32 data_0061ED00;
+extern s32 data_0066EBAC;
+extern s32 data_0066EBB0;
+
+/* Synthesized from m2c (0x001224C8) */
+void func_001224C8(void)
+{
+    s32 temp_a5;
+    s32 temp_a4;
+
+    temp_a5 = (s32) data_0066EBAC >> 1;
+    s32 tmp2 = temp_a5;
+    data_0061ECE0 = data_0066EBAC - 1;
+    temp_a4 = (s32) data_0066EBB0 >> 1;
+    data_0061ECE8 = data_0066EBAC;
+    data_0061ECDC = 0;
+    s32 tmp1 = data_0061ECE4 = temp_a5;
+    data_0061ECF0 = 0;
+    data_0061ECEC = tmp1;
+    data_0061ECF4 = data_0066EBB0 - 1;
+    data_0061ECFC = data_0066EBB0;
+    data_0061ED00 = data_0061ECF8 = temp_a4;
     return;
 }

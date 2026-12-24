@@ -667,3 +667,105 @@ void func_00520258(void *arg0, s32 arg1)
         var_a0 += 4;
     } while (var_t2 < 0x10);
 }
+
+void func_0021D000(void *, s32);
+void func_0021D060(void *, s32, s32);
+
+/* Synthesized from m2c (0x00523E38) */
+typedef struct UnkObj523E38
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj523E38;
+typedef struct UnkObj523E38_arg1
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj523E38_arg1;
+typedef struct UnkObj523E38_temp_t2_2
+{
+    char pad00[0x88];
+    void *mField88; /* 0x88 */
+} UnkObj523E38_temp_t2_2;
+typedef struct UnkObj523E38_var_s0
+{
+    char pad00[0x50];
+    void *mField50; /* 0x50 */
+} UnkObj523E38_var_s0;
+
+void func_00523E38(UnkObj523E38 *arg0, UnkObj523E38_arg1 *arg1)
+{
+    s32 i;
+    u8 *from;
+    u8 *to;
+
+    if (arg0 == NULL)
+    {
+        return;
+    }
+    from = (u8 *)arg0->mField7C;
+    if (from == NULL || arg1 == NULL)
+    {
+        return;
+    }
+    to = (u8 *)arg1->mField7C;
+    if (to == NULL)
+    {
+        return;
+    }
+    for (i = 0; i < 4; i++)
+    {
+        UnkObj523E38_temp_t2_2 *held;
+
+        func_0021D000(to + 0x50 + i * 4, from + 0xD30 + i * 4);
+        func_0021D060(((void **)(to + 0x50))[i], 0x10000001, 0x100000);
+        held = ((void **)(to + 0x50))[i];
+        if (held != NULL && held->mField88 == arg0)
+        {
+            held->mField88 = arg1;
+        }
+    }
+}
+
+void func_00512C60();
+
+/* Synthesized from m2c (0x005200F0) */
+typedef struct UnkObj5200F0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj5200F0;
+
+void func_005200F0(UnkObj5200F0 *arg0)
+{
+    s32 i, skip;
+    f32 y;
+    s32 font = func_0010AAA8(0x1A);
+
+    y = arg0->mField0C + 0.2f;
+    for (i = 0; i < 16 && y < (f32) arg0->mField10; i++)
+    {
+        u8 *text = func_00104B28(((s32 *)((u8 *)arg0 + 0x14))[i]);
+
+        do
+        {
+            skip = 0;
+            switch (*text)
+            {
+            case '!':
+            case '$':
+            case '*':
+                text++;
+                skip = 1;
+                break;
+            }
+        } while (skip);
+        func_0010D118(text, arg0->mField00, (f32) (arg0->mField04 + 4), y);
+        y += 14.0f;
+    }
+    func_0010AAA8(font);
+    func_00512C60();
+}

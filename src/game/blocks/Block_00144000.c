@@ -533,3 +533,40 @@ void func_001457B8(UnkObj1457B8 *arg0, UnkObj1457B8_arg1 *arg1)
         }
     }
 }
+
+extern s32 levelpads;
+extern s32 numpads;
+u32 func_00277E40();
+
+/* Synthesized from m2c (0x00144F48) */
+s32 func_00144F48(s32 arg0)
+{
+    s16 *var_t2;
+    s32 *var_t0;
+    s32 var_t1;
+    s32 var_s0;
+
+    var_s0 = var_t1 = 0;
+    s32 sp0[20];
+    s32 tmp1 = var_s0;
+    var_t2 = (s16 *)((u8 *)levelpads + 0xA);
+    u32 var_v0;
+    var_t0 = sp0;
+    do
+    {
+        if (*var_t2 == arg0)
+        {
+            *var_t0 = var_t1;
+            var_t0 += 1;
+            tmp1 += 1;
+        }
+        var_t2 += 16;
+        var_t1 += 1;
+    } while ((var_t1 < numpads) && (tmp1 < 0x14));
+    var_v0 = -1;
+    if (tmp1)
+    {
+        var_v0 = sp0[(func_00277E40() % (u32) tmp1)];
+    }
+    return var_v0;
+}

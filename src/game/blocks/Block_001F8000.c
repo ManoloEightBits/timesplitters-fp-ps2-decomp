@@ -206,7 +206,8 @@ void func_001FB8C8(s32 arg0, s32 arg1)
 }
 
 /* Synthesized from m2c (0x001FBD58) */
-void func_001FBD58(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab ipContrast (fx/imageproc.c)
+void ipContrast(s32 arg0)
 {
     s32 temp_a0;
     s32 temp_a1;
@@ -229,7 +230,8 @@ void func_001FBD58(s32 arg0)
 }
 
 /* Synthesized from m2c (0x001FBE40) */
-void func_001FBE40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+// name: TS2 OPM53 SCUS-97176 symtab ipColor (fx/imageproc.c)
+void ipColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     s32 temp_a0;
     s32 temp_a1;

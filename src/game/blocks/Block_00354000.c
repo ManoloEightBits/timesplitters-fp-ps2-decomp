@@ -114,7 +114,7 @@ void func_00357D20(void)
     }
 }
 
-void func_00275530(s32, f32);
+void matrixRotY(s32, f32);
 
 /* Synthesized from m2c (0x00355958) */
 typedef struct UnkObj355958
@@ -134,7 +134,7 @@ typedef struct UnkObj355958_elem
 
 void func_00355958(UnkObj355958 *arg0)
 {
-    func_00275530(((UnkObj355958_elem *)(u8 *)(arg0->mField04))->mField10, arg0->mFieldCC);
+    matrixRotY(((UnkObj355958_elem *)(u8 *)(arg0->mField04))->mField10, arg0->mFieldCC);
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
 }
 

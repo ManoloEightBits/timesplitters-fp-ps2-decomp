@@ -164,7 +164,7 @@ void func_002F59E8();
 void func_0038BD10();
 void func_00466CC8();
 void func_00485A78();
-void func_004DBE68();
+void creditsTick();
 void func_004E0960();
 s32 func_004F5550();
 s32 func_004F58D8(s32);
@@ -221,7 +221,7 @@ void func_003080B0(void)
         return;
     case 0x68:
         windowSetCurrent((s32)currentview + 0x224);
-        func_004DBE68();
+        creditsTick();
         func_00196CE8();
         func_00191288();
         func_00112138();
@@ -276,7 +276,7 @@ void func_003080B0(void)
         {
             if (((UnkObj3080B0_elem *)(u8 *)(&lvlevelnum))->mField00 == 0x38)
             {
-                func_004DBE68();
+                creditsTick();
             }
         }
         if (data_00628E9D != 0xA)
@@ -290,4 +290,20 @@ void func_003080B0(void)
         }
         return;
     }
+}
+
+extern s32 data_008275E8;
+
+/* Synthesized from m2c (0x00309BD0) */
+typedef struct UnkObj309BD0_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj309BD0_elem;
+
+void func_00309BD0(void)
+{
+    UnkObj309BD0_elem *tmp2 = ((UnkObj309BD0_elem *)(u8 *)(&data_008275E8));
+    *(f32 *)&tmp2->mField04 = 0.0f;
+    *(f32 *)&tmp2->mField00 = 0.0f;
 }

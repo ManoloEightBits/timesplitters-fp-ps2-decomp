@@ -276,7 +276,7 @@ void func_001753A0(s32 arg0)
     func_00135A68(sp, data_00627BFC);
 }
 
-void func_002759A8(f32, f32, f32);
+void matrixTrans(f32, f32, f32);
 void func_00580750();
 
 /* Synthesized from m2c (0x00175950) */
@@ -296,7 +296,7 @@ s32 func_00175950(s32 arg0, UnkObj175950_arg1 *arg1)
 
     if (arg1->mField0C & 0x10)
     {
-        func_002759A8(arg1->mField2C, arg1->mField30, arg1->mField34);
+        matrixTrans(arg1->mField2C, arg1->mField30, arg1->mField34);
         var_v0 = 1;
     }
     else

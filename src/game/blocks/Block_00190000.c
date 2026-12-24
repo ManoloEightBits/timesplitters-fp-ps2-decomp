@@ -90,13 +90,13 @@ void func_00191D70(UnkObj191D70 *arg0, UnkObj191D70_arg1 *arg1)
 }
 
 void dlSetPerspectiveMatrix(s32);
-void func_001229F0();
+void windowGfx();
 
 /* Synthesized from m2c (0x00193BB8) */
 
 void func_00193BB8(void)
 {
-    func_001229F0();
+    windowGfx();
     dlSetPerspectiveMatrix(currentview->perspmtx);
 }
 

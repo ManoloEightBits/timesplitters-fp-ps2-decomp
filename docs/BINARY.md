@@ -266,6 +266,25 @@ it otherwise, `camSetMode` and `camGetMode` write and read `0x00653A7C`, `padDel
 | `prop/prop.c` | `propSpawnProp` (`0x001906D0`), `propCheckSpawnProp` (`0x001908A0`) |
 | `util/spline.c` | `splineCatmullRomPoint3d` (`0x00278708`), `splineCatmullRomPoint1d` (`0x00278D18`) |
 
+**Fifth sweep (2026-12-24), 34 more**, most of them whole runs in the order of their TS2 file:
+
+- `util/matrix.c`, nine functions in a row before `matrixDoScaleX`, with the same code (first of all ours in eight): `matrixRotX` (`0x002754B0`),
+  `matrixRotY` (`0x00275530`), `matrixRotZ` (`0x002755B0`), `matrixRotZXY` (`0x00275630`), `matrixTransRotY` (`0x00275780`), `matrixTransRotZXY`
+  (`0x00275830`), `matrixTrans` (`0x002759A8`), `matrixSetTrans` (`0x00275A10`), `matrixScale` (`0x00275A38`).
+- `fx/credits.c`: `creditsReset` (`0x004DBE10`) calls `creditsTextReset` (`0x004DBF60`), `creditsTick` (`0x004DBE68`) calls `creditsTextTick`
+  (`0x004DBF90`), and `creditsGfx` (`0x004DBED0`) has the size and the calls of TS2's.
+- `fx/sky.c`: `skyGfx` (`0x002313F8`) makes the same five calls, `skyCloudsMeshesGfx` (`0x00230A18`) the same six, the last one `skyMeshGfx`
+  (`0x00230230`). They and `emCheckTextureMain` begin with `memdbAlloc` (`0x001086F0`, `mem/memdb.c`).
+- What draws a view: `lvGfxPlayer` (`0x003088D8`, `lv/lv.c`) repeats `windowSetCurrent`, `windowGfx`, `dlSetClipTag` and then calls `creditsGfx`,
+  `zbtestGfx` (`0x002CB078`) and `ipGfx` (`0x001FE470`); `windowGfx` (`0x001229F0`) only calls `windowGfxEx` (`0x00122A20`), the next one;
+  `bgGfx` (`0x0016B8F0`) calls `skyGfx` after the same changes of blend and Z. `ipGfx` calls `ipWhiten` (`0x001FBCE0`), `ipContrast`
+  (`0x001FBD58`) and `ipColor` (`0x001FBE40`), three in a row after `ipFishEye`.
+- `hittest/hittest.c`: `hittestMoveCircleToPoint` (`0x00116688`), called by the two after it, `hittestMoveCircleToLine` (`0x001167D0`) and
+  `hittestMoveCircleToCircle` (`0x001169F8`).
+- `bgLineTest` (`0x0016F018`, `bg/bg.c`) calls `memset`, `propLineTestRoom` (`0x00194608`, `prop/prop.c`) and `bgPortalCrossed`, as in TS2;
+  `lvGetSkyPropNum` (`0x00143948`, `lv/lvsetup.c`) reads the sky of `lvGetInfo`; `padFileInName` (`0x001846A0`, `pad/pad.c`) writes
+  `pad/data/level%d.raw`, the string of TS2's.
+
 **Variables and structs (2026-12-23)**, with `ts2_calls.py globals` and `fields`: 58 variables that functions of both games use at the
 same point. Several functions agree, or the neighbours in memory are the same ones in the same order, or the content of the table is
 identical (those of `inflate`). They are in `config/symbols.txt` under their TS2 name: `checkcards_free`, `checkcards_format`, `mkdir_overwriteok`, `mkdir_copyprotect`, `read_buffer`, `read_fd`, `write_buffer`, `write_len`, `write_overwriteok`, `write_fd`, `border`, `cplens`, `cplext`, `cpdist`, `cpdext`, `mask_bits`, `numpreload`, `flashalpha`, `bgNumRooms`, `levelpads`, `levellinks`, `levelplacementpads`, `leveldynaplacepads`, `lasthallroutecost`, `numpads`, `numlinks`, `numplacementpads`, `numLinksDisabled`, `linksDisabled`, `levelprops`, `particleTypeInfos`, `freeParticleGroups`, `s_Decals`, `s_MaxNumDecals`, `s_FootDecals`, `cloudSpeedU`, `cloudSpeedV`, `cloudScrollU`, `cloudScrollV`, `cloudsRot`, `updateframesi`, `newrndseedval`, `thistexbuf`, `s_CurrentDecodeMovie`, `TotalTextureMem`, `zbmode`, `dlBlendMode`, `dlFixedRGBA`, `bigbuffer`, `downloadbuffer`, `lvlevelnum`, `lvnumplayers`, `skies`, `mapdir1`, `ucodevtxs`, `ucodetris`, `fxtris`, `gfxtag`.
@@ -275,11 +294,8 @@ probably `inventory_s` (`0x23C` bytes). Those of `prop_s`, `emTexture_s`, `skyme
 Not named, because the votes disagree: `mcardstate`/`mcardresult` (`0x0061E614`), `weather`/`defaultweather` (`0x00660F38`), `num_props`
 (`0x0064AEB4`), `updateframesf`/`particleNumScale` (`0x0066EBA8`), and the `screen_*` of `window.c`, seen in one function.
 
-Likely but not named, for want of a second proof: `ipWhiten` (`0x001FBCE0`), `HitTestLineCylinder` (`0x00117FA0`), `padFileInName`
-(`0x001846A0`), `hallrouteCalc` (`0x00187F08` or `0x00188088`, which call the same), `emAllocTexture` (`0x002CE578` or `0x002CE408`), `bgLineTest` (`0x0016F018`), `camFlyIntroUpdate` (`0x001C4458`), `hittestMoveCircleToPoint`
-(`0x00116688`), `DistFromWallSq` (`0x001BCBA0`), `moveTestDoSlide` (`0x001BE3F0`), `weatherPreload` (`0x0022E8C8`), `padCreateDynaPlacePad` (`0x00189150`), `ricochetsfx` (`0x001D84C8`), `creditsTextTick`
-(`0x004DBF90`), `zbtestGfx` (`0x002CB078`), `zbtestAddPoint` (`0x002CB540`), `skyMeshGfx` (`0x00230230`), `GetXOffset` (`0x0010ABC0`). `pickupCheckDisappearance`
-(`0x001B6220`), `hittestLinePoly` (`0x00119510`), `padGetHallNum` (`0x00189298`), `loadbarSetAmountFileDone` (`0x0027B970`). `0x002CF230` is `handler` of `em/em.c`,
+Likely but not named, for want of a second proof: `HitTestLineCylinder` (`0x00117FA0`), `hallrouteCalc` (`0x00187F08` or `0x00188088`, which call the same), `emAllocTexture` (`0x002CE578` or `0x002CE408`), `moveTestDoSlide` (`0x001BE3F0`), `ricochetsfx` (`0x001D84C8`), `zbtestAddPoint` (`0x002CB540`), `GetXOffset` (`0x0010ABC0`). `pickupCheckDisappearance`
+(`0x001B6220`), `hittestLinePoly` (`0x00119510`), `propGfxRoom` (`0x00193E18`), `padGetHallNum` (`0x00189298`), `loadbarSetAmountFileDone` (`0x0027B970`). `0x002CF230` is `handler` of `em/em.c`,
 too common a word for a global name. `func_00277F18` stands where TS2 calls `newrnd`, but its code is another.
 
 Looked at and not named: `func_002D3698` and `func_002DB640` (both stand where TS2 calls `dlTextureRectangle`),

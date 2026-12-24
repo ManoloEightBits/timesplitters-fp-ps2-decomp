@@ -1145,7 +1145,7 @@ void func_0039F3C0();
 void func_0044C1C8();
 void func_00465FC8();
 void func_0048C910();
-void func_004DBE10();
+void creditsReset();
 void func_004E1DF8();
 void func_004E3D40();
 void func_004E5720();
@@ -1206,7 +1206,7 @@ block_8:
         func_00108510(3);
         func_001C9490();
         func_00104E68();
-        func_004DBE10();
+        creditsReset();
         func_00112858();
         break;
     case 0x69:
@@ -1294,7 +1294,7 @@ block_8:
         func_00388F58();
         func_001C5D20();
         func_002B4B50();
-        func_004DBE10();
+        creditsReset();
         func_0027E148();
         break;
     }

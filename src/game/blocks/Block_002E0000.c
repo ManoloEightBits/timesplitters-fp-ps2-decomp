@@ -103,7 +103,7 @@ void ImageMakePalette(UnkObj2E2740 *arg0, s32 arg1)
     }
 }
 
-void func_002E3038(s32, s32, s32);
+s32 func_002E3038(s32 arg0, s32 arg1, s32 arg2);
 void func_002E30B8(s32 arg0);
 void func_005D7F08(s32, s32, s32);
 typedef struct UnkObj2E2878
@@ -625,4 +625,41 @@ void RGBGetRow(UnkObj2E1E30 *arg0, u8 *arg1, s32 arg2, s32 arg3)
         func_005D7D54(arg1, bigbuffer + ((arg2 * temp_a2) + (arg3 * temp_a2 * arg0->mField08)) + 0x200, (s32) temp_a2);
     }
     return;
+}
+
+void func_005727E0(s32);
+s32 func_00572900(s32);
+s32 func_00572920(void *, s32);
+
+/* Synthesized from m2c (0x002E3038) */
+typedef struct UnkObj2E3038_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj2E3038_sp0;
+
+s32 func_002E3038(s32 arg0, s32 arg1, s32 arg2)
+{
+    UnkObj2E3038_sp0 sp0;
+    s32 temp_s0;
+    s32 var_v0;
+
+    var_v0 = 0;
+    if (arg2 > 0)
+    {
+        sp0.mField00 = arg1;
+        sp0.mField04 = arg0;
+        sp0.mField08 = arg2;
+        sp0.mField0C = 0;
+        func_005727E0(0);
+        temp_s0 = func_00572920(&sp0, 1);
+        do
+        {
+            var_v0 = arg2;
+        } while (func_00572900(temp_s0) >= 0);
+        var_v0 = arg2;
+    }
+    return var_v0;
 }

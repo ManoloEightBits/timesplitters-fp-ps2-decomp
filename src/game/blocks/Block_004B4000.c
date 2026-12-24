@@ -735,3 +735,67 @@ f32 func_004B57E8(void)
     }
     return 11.879999f;
 }
+
+extern f32 data_00645108;
+s32 func_00151108(s32);
+s32 guiGetIconTexNum(s32);
+s32 func_0048FE58(s16);
+void func_0049F848(f32, s32, void *, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x004B5BF8) */
+typedef struct UnkObj4B5BF8
+{
+    char pad00[0xF0];
+    f32 mFieldF0; /* 0xF0 */
+} UnkObj4B5BF8;
+typedef struct UnkObj4B5BF8_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj4B5BF8_arg2;
+typedef struct UnkObj4B5BF8_elem
+{
+    char pad00[0xE];
+    s16 mField0E; /* 0x0E */
+} UnkObj4B5BF8_elem;
+typedef struct UnkObj4B5BF8_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj4B5BF8_sp0;
+
+void func_004B5BF8(UnkObj4B5BF8 *arg0, s32 arg1, UnkObj4B5BF8_arg2 *arg2)
+{
+    UnkObj4B5BF8_sp0 sp0;
+    f32 temp_f0;
+    f32 temp_f3;
+    f32 temp_f4;
+    f32 temp_f1;
+    f32 temp_f5;
+    f32 temp_f6;
+
+    __typeof__(arg2->mField04) tmp1 = arg2->mField04;
+    temp_f5 = tmp1;
+    temp_f3 = 10.799999f * data_00645108;
+    sp0.mField00 = arg2->mField00;
+    sp0.mField08 = arg2->mField08;
+    temp_f4 = arg2->mField0C;
+    sp0.mField04 = temp_f5;
+    sp0.mField0C = temp_f4;
+    temp_f6 = temp_f4 - temp_f5;
+    if (temp_f3 < temp_f6)
+    {
+        temp_f1 = temp_f5 + (temp_f6 * 0.5f);
+        temp_f0 = 0.5f * temp_f3;
+        sp0.mField04 = temp_f1 - temp_f0;
+        sp0.mField0C = temp_f1 + temp_f0;
+    }
+    do {
+        func_0049F848(arg0->mFieldF0, func_00151108(arg1), &sp0, guiGetIconTexNum(0x42), func_0048FE58(((UnkObj4B5BF8_elem *)(u8 *)(data_006C3E60->mField11858))->mField0E), 0x0A0A0A20, 0);
+        return;
+    } while (0);
+}

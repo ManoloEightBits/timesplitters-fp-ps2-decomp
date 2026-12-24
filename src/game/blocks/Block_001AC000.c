@@ -344,7 +344,7 @@ void func_001AF0C8(UnkObj1AF0C8 *arg0)
 
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
-void func_002759A8(s32, f32, f32, f32);
+void matrixTrans(s32, f32, f32, f32);
 
 /* Synthesized from m2c (0x001ADB80) */
 typedef struct UnkObj1ADB80
@@ -419,7 +419,7 @@ void func_001ADB80(UnkObj1ADB80 *arg0)
             arg0->mFieldD0 = (temp_f4_2 + ((1.0f / (f32) data_0066EBA8) * 0.05f * 8.0f * data_00669388));
         }
     }
-    func_002759A8(((UnkObj1ADB80_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, 0.0f, arg0->mFieldD0, 0.0f);
+    matrixTrans(((UnkObj1ADB80_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, 0.0f, arg0->mFieldD0, 0.0f);
 }
 
 void func_001AE160(void *, void *);

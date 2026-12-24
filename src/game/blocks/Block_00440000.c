@@ -511,7 +511,7 @@ void func_00443690(UnkObj443690 *arg0)
     return;
 }
 
-void func_00440C10();
+void func_00440C10(s32 arg0);
 void func_00440CD8();
 extern f32 data_0074E734;
 extern s32 data_0082C518;
@@ -687,4 +687,19 @@ void func_00441638(s32 arg0)
         return;
     }
     func_00158560(arg0);
+}
+
+s32 func_004402F8();
+
+/* Synthesized from m2c (0x00440C10) */
+void func_00440C10(s32 arg0)
+{
+    data_0082C518 += 3;
+    if (data_0082C518 >= func_00440B80())
+    {
+        func_00159008(data_006B3CD4, func_004402F8());
+        return;
+    }
+    func_00158560(arg0);
+    return;
 }
