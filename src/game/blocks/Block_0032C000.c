@@ -612,3 +612,81 @@ void func_0032ED08(UnkObj32ED08 *arg0)
     func_002759A8(temp_s1, (func_0032ECA8() * 0.45f) + 0.55f, 0.0f, 0.0f);
     func_00180648(arg0->mField04, 0, temp_s1);
 }
+
+void func_00276CF8(s32, void *, s32, f32);
+void func_00580750(s32);
+
+/* Synthesized from m2c (0x0032DA38) */
+typedef struct UnkObj32DA38
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x20];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x50];
+    void *mField7C; /* 0x7C */
+} UnkObj32DA38;
+typedef struct UnkObj32DA38_temp_s3
+{
+    char pad00[0x40];
+    f32 mField40; /* 0x40 */
+} UnkObj32DA38_temp_s3;
+typedef struct UnkObj32DA38_temp_t1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj32DA38_temp_t1;
+typedef struct UnkObj32DA38_var_a4
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj32DA38_var_a4;
+typedef struct UnkObj32DA38_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x60];
+    s32 mField6C; /* 0x6C */
+} UnkObj32DA38_elem;
+typedef struct UnkObj32DA38_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj32DA38_sp0;
+
+typedef struct { f32 x, y, z; } UnkObj32DA38_copy;
+void func_0032DA38(UnkObj32DA38 *arg0)
+{
+    UnkObj32DA38_sp0 sp0;
+    s32 temp_s2;
+    s32 temp_t3;
+    s32 var_s0;
+    void *temp_s3;
+    void *temp_t1;
+    void *var_a4;
+
+    var_s0 = 0;
+    var_a4 = arg0->mField04;
+    temp_t1 = ((UnkObj32DA38_var_a4 *)var_a4)->mField04;
+    *(UnkObj32DA38_copy *)&sp0.mField00 = *(UnkObj32DA38_copy *)&((UnkObj32DA38_elem *)(u8 *)(""))->mField00;
+    temp_s3 = arg0->mField7C;
+    temp_s2 = ((UnkObj32DA38_elem *)(u8 *)((temp_t1 - (((UnkObj32DA38_temp_t1 *)temp_t1)->mField00 * 0xB0))))->mField6C;
+    if (((UnkObj32DA38_temp_t1 *)temp_t1)->mField04 > 0)
+    {
+        do
+        {
+            temp_t3 = var_s0 << 6;
+            var_s0 += 1;
+            func_00580750(((UnkObj32DA38_var_a4 *)var_a4)->mField10 + temp_t3);
+            var_a4 = arg0->mField04;
+        } while (var_s0 < ((UnkObj32DA38_elem *)(u8 *)(((UnkObj32DA38_var_a4 *)var_a4)->mField04))->mField04);
+    }
+    func_00276CF8(((UnkObj32DA38_var_a4 *)var_a4)->mField10 + 0x40, &sp0, temp_s2, ((UnkObj32DA38_temp_s3 *)temp_s3)->mField40);
+    arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
+    return;
+}

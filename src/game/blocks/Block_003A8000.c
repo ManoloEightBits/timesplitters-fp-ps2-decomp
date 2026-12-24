@@ -574,3 +574,54 @@ void func_003AA948(s32 arg0, f32 fparg0)
     func_0021D570(0, &data_0082B7C8, 0, arg0 + 0x64, &sp0);
     return;
 }
+
+extern s32 data_006AB560;
+extern s32 data_0082B6F0;
+extern s32 data_0082B780;
+void func_0021CFB0(void *);
+void func_003A88B8(s32);
+
+/* Synthesized from m2c (0x003A8AA0) */
+typedef struct UnkObj3A8AA0_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj3A8AA0_elem;
+typedef struct UnkObj3A8AA0_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj3A8AA0_sp0;
+
+typedef struct { f32 x, y, z; } UnkObj3A8AA0_copy;
+void func_003A8AA0(s32 arg0)
+{
+    UnkObj3A8AA0_copy sp0 = { 0.0f, 0.0f, 1.0f };
+    s32 temp_s1;
+    s32 var_s1;
+    void *temp_s1_2;
+    void *temp_s2;
+
+    var_s1 = 0;
+    if (data_006AB560 == 0)
+    {
+        var_s1 = 1;
+        goto block_2;
+    }
+    if (data_006AB560 < 2)
+    {
+block_2:
+        temp_s1 = var_s1 * 8;
+        temp_s2 = temp_s1 + (u8 *)&data_0082B780;
+        func_0021CFB0(temp_s2);
+        temp_s1_2 = temp_s1 + ((u8 *)&data_0082B780 + 4);
+        func_0021CFB0(temp_s1_2);
+        func_0021D570(temp_s2, &data_0082B6F0, 0x1000, &sp0, &sp0);
+        func_0021D570(temp_s1_2, &data_0082B6F0, 0x1000, &sp0, &sp0);
+        func_003A88B8(arg0);
+    }
+    return;
+}

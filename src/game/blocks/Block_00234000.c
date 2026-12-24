@@ -776,3 +776,95 @@ void func_00237CE8(UnkObj237CE8 *arg0)
     }
     return;
 }
+
+extern s32 data_00806208;
+extern s32 data_00806290;
+extern s32 data_00806318;
+extern s32 data_008063E8;
+extern s32 data_008064B8;
+void func_002217F0(void *, void *, s32, s32, f32, f32, f32);
+void func_00221950(void *);
+void func_002219F0(f32, f32, f32, f32);
+void func_00221B20(void *, s32, s32, s32, s32, s32, f32, f32);
+void func_00221C60(s32, s32, s32, f32, f32, f32, f32);
+void func_00221DA8(f32, f32, f32, f32, f32, f32);
+void func_00221E18(f32, f32, f32, f32);
+void func_00221ED8(f32, f32, f32, f32);
+void func_00221F10(f32);
+
+/* Synthesized from m2c (0x00235688) */
+typedef struct UnkObj235688_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj235688_elem;
+typedef struct UnkObj235688_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj235688_sp0;
+
+typedef struct UnkObj235688_copy
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj235688_copy;
+
+void func_00235688(void)
+{
+    UnkObj235688_copy sp0 = { 0.5f, 0.0f, 0.5f };
+    f32 temp_f21;
+    f32 temp_f22;
+    f32 temp_f23;
+    f32 temp_f24;
+    f32 temp_f25;
+    f32 temp_f26;
+    f32 temp_f27;
+    f32 temp_f28;
+    f32 temp_f29;
+    f32 temp_f30;
+    f32 temp_f31;
+
+    temp_f23 = 1.0f;
+    temp_f26 = 3.0f;
+    temp_f25 = 0.3f;
+    func_00221B20(&data_00806318, 0, 0, 1, 0x324, 0, temp_f26, temp_f23);
+    temp_f22 = 0.1f;
+    temp_f24 = 0.2f;
+    temp_f27 = 1.8e+02f;
+    temp_f28 = 3.6e+02f;
+    func_00221C60(0x1E1D0B00, 0x1F1D0B00, 0x0A090300, temp_f23, 0.0f, 0.0f, temp_f25);
+    temp_f31 = 1.4f;
+    temp_f30 = 2.273f;
+    temp_f21 = 0.5f;
+    temp_f29 = 5.0f;
+    func_00221E18(temp_f27, temp_f28, temp_f24, temp_f22);
+    func_00221ED8(temp_f31, temp_f30, temp_f22, temp_f24);
+    func_00221DA8(temp_f25, 0.049580001f, temp_f21, temp_f22, temp_f23, temp_f21);
+    func_00221F10(temp_f29);
+    func_002217F0(&data_00806180, &data_00806318, 1, 0x201, 0.0f, temp_f21, temp_f23);
+    func_002219F0(temp_f26, 0.0f, 20.0f, 0.0f);
+    func_00221950(&sp0);
+    func_00221B20(&data_008063E8, 0, 0, 1, 0x324, 0, temp_f26, temp_f23);
+    func_00221C60(0x3C434500, 0x3C434500, 0x14161700, temp_f23, 0.0f, 0.0f, temp_f25);
+    func_00221E18(temp_f27, temp_f28, temp_f24, temp_f22);
+    func_00221ED8(temp_f31, temp_f30, temp_f22, temp_f24);
+    func_00221DA8(temp_f25, 0.049580001f, temp_f21, temp_f22, temp_f23, temp_f21);
+    func_00221F10(temp_f29);
+    func_002217F0(&data_00806208, &data_008063E8, 1, 0x201, 0.0f, temp_f21, temp_f23);
+    func_002219F0(temp_f26, 0.0f, 20.0f, 0.0f);
+    func_00221950(&sp0);
+    func_00221B20(&data_008064B8, 0, 1, 1, 0x324, 0, temp_f25, temp_f23);
+    func_00221C60(0x70707F00, 0x7F7F7F00, 0x0F0F0000, temp_f23, 0.0f, 0.0f, temp_f21);
+    func_00221E18(temp_f27, temp_f28, temp_f22, temp_f22);
+    func_00221ED8(0.001f, 0.75f, -4.0f, 0.0f);
+    func_00221DA8(0.0f, 0.0f, 0.8f, temp_f22, temp_f23, 1.1f);
+    func_00221F10(4e+01f);
+    func_002217F0(&data_00806290, &data_008064B8, 0, 0, temp_f29, 0.0f, temp_f22);
+    func_002219F0(temp_f23, 0.0f, 3e+01f, 0.0f);
+    return;
+}

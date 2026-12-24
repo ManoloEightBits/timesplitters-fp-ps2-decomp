@@ -155,3 +155,100 @@ void func_00406440(UnkObj406440 *arg0)
     }
     arg0->mFieldC4 = var_f0;
 }
+
+extern s32 levelpads;
+s32 func_00185890(s32, s32 *, s32, s32, s32);
+s32 func_00185EA0(s16);
+void *func_00185F38(s32);
+s32 func_00186000(s32);
+s32 func_00186078(s32);
+f32 func_003B9CD8(void *, s32, f32);
+void *func_00185168(s32);
+
+/* Synthesized from m2c (0x004067D8) */
+typedef struct UnkObj4067D8
+{
+    char pad00[0x8];
+    s16 mField08; /* 0x08 */
+    char pad0A[0xE];
+    f32 mField18; /* 0x18 */
+} UnkObj4067D8;
+typedef struct UnkObj4067D8_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4067D8_elem;
+typedef struct UnkObj4067D8_sp0
+{
+    char pad00[0x50];
+} UnkObj4067D8_sp0;
+
+s32 func_004067D8(UnkObj4067D8 *arg0)
+{
+    UnkObj4067D8_sp0 sp0;
+    f32 temp_f0;
+    f32 temp_f0_2;
+    s32 i;
+    s32 temp_s0;
+    s32 temp_v0;
+    s32 var_s4;
+    void *temp_s5;
+
+    var_s4 = 0;
+    temp_v0 = func_00185890(func_00186078(func_00185EA0(arg0->mField08)), &sp0, 0x14, 0x1C0020, 0);
+    if (temp_v0 > 0)
+    {
+        temp_s5 = ((u8 *)arg0) + 0xC;
+        for (i = 0; i < temp_v0; i++)
+        {
+            temp_s0 = ((s32 *)&sp0)[i];
+            temp_f0 = func_003B9CD8(temp_s5, levelpads + (temp_s0 << 5) + 0xC, arg0->mField18);
+            if (3e+01f < temp_f0)
+            {
+                if (temp_f0 < 6e+01f)
+                {
+                    var_s4 |= 2;
+                }
+                else
+                {
+                    goto block_8;
+                }
+            }
+            else
+            {
+block_8:
+                if ((-6e+01f < temp_f0) && (temp_f0 < -3e+01f))
+                {
+                    var_s4 |= 4;
+                }
+                else if (((UnkObj4067D8_elem *)(u8 *)(func_00185F38(temp_s0)))->mField04 & 0x30000)
+                {
+                    temp_f0_2 = func_003B9CD8(temp_s5, func_00185168(func_00186000(temp_s0)) + 0xC, arg0->mField18);
+                    if (88.0f < temp_f0_2)
+                    {
+                        if (temp_f0_2 < 92.0f)
+                        {
+                            var_s4 |= 8;
+                        }
+                        else
+                        {
+                            goto block_16;
+                        }
+                    }
+                    else
+                    {
+block_16:
+                        if (temp_f0_2 < -88.0f)
+                        {
+                            if (-92.0f < temp_f0_2)
+                            {
+                                var_s4 |= 0x10;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return var_s4;
+}

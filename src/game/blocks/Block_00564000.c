@@ -968,3 +968,40 @@ void func_00566C48(void)
     }
     func_00597078(data_006FEE04);
 }
+
+/* Synthesized from m2c (0x00567B48) */
+typedef struct UnkObj567B48_data_006FEA40
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj567B48_data_006FEA40;
+typedef struct UnkObj567B48_temp_v0_2
+{
+    char pad00[0x3C];
+    s32 mField3C; /* 0x3C */
+} UnkObj567B48_temp_v0_2;
+typedef struct UnkObj567B48_sp0
+{
+    char pad00[0x10];
+} UnkObj567B48_sp0;
+
+void func_00567B48(s32 arg0, s32 arg1)
+{
+    UnkObj567B48_sp0 sp0;
+    void **temp_v0;
+    void *temp_v0_2;
+
+    func_005DA918(&data_0084C8C0, arg1, 0x1618);
+    func_005D9DB8(&data_0084C8C0, "@messaging.ea.com/");
+    func_005D9DB8(&data_0084C8C0, "CSO/TSFP-PS2-2005");
+    (*(void (**)(void **, s32 *, s32 *, s32 *))((u8 *)*(void **)data_006FEA40 + 0x54))(data_006FEA40, &data_006FF610, &data_0084C8C0, " ");
+    func_00562F78("CancelGameInvite", &data_006FF610, "Error Input CancelGameInvite");
+    temp_v0 = ((s32 (*)())((UnkObj567B48_data_006FEA40 *)(*(void **)data_006FEA40))->mField08)(data_006FEA40);
+    (*(void (**)(void **, s32 *, s32, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, 0, 0, 0x2710);
+    temp_v0_2 = func_00565800(arg1, &sp0);
+    if (temp_v0_2 != ((void *)0))
+    {
+        ((UnkObj567B48_temp_v0_2 *)temp_v0_2)->mField3C = (s32) (((UnkObj567B48_temp_v0_2 *)temp_v0_2)->mField3C & ~2);
+    }
+    return;
+}

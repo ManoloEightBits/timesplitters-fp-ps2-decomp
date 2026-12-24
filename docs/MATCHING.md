@@ -85,6 +85,17 @@ Consequences for the source:
   a `switch` moves the bound when the next value is a case too (`AccountListener::OnStateChange`).
 - **The type of a store decides what may move past it** (`func_0014EA20`: a pointer store, not `s32`).
 - **`index * size + (s32)base`** and `(u8 *)base + index * size` give the operands of `addu` in either order.
+- **m2c copies vectors and constants one by one.** Three members copied from the same place are a struct copy
+  (`func_0032DA38`); from a constant, the variable is initialised where it is declared (`vec v = { 0.5f, 0.0f, 0.5f };`,
+  `func_00235688`), with a type of 12 bytes: one of 16 is copied with `ld`. A literal m2c keeps in a variable is written
+  wherever it is used (`func_005094B0`), and `0x3D4B1466` given to a call that takes a float is that float.
+- **A variable that is read before anything sets it** is one of the parameters (36 of the 41 drafts the rule brings closer),
+  or m2c lost its `= 0` (`func_0030D200`). `copy_forms.py` and `reread_forms.py` try all of these.
+- **For the large ones, write the function again** as plain C from the draft: `for` loops with an index, one early `return`
+  per condition, a `switch`, no `goto` and no temporaries (`func_001B83D8`, 792 bytes, at the first try). The best to start
+  with are those where the smallest share of instructions differs, not the smallest number.
+- The same tail in two `case`s, written twice, lets a call reuse a parameter that is still in its register, which a
+  `/* fallthrough */` does not (`func_00373528`).
 - m2c's `0x6A0000` next to a load is the high half of an address shared by several branches, not another variable.
 - m2c drops leading arguments: when `$a0` still holds the function's own parameter, `func_X(0)` is
   `func_X(arg0, 0)`, and `func_X()` is `func_X(arg0)`. It also writes the address of a string as an integer

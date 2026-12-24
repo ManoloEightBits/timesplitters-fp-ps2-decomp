@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/gun.h"
 
 // Functions of 0x001B4000..0x001B7FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -444,4 +445,94 @@ void *func_001B54C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5,
     }
     return temp_v0;
     return;
+}
+
+extern s32 lvnumplayers;
+void func_00144028(s32);
+void func_002E7EB8(void *, s32);
+s32 func_002E8248(void *, s32, s32);
+s32 func_004F5550();
+
+/* Synthesized from m2c (0x001B7D60) */
+typedef struct UnkObj1B7D60
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj1B7D60;
+typedef struct UnkObj1B7D60_arg1
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+    char pad80[0xD0];
+    void *mField150; /* 0x150 */
+} UnkObj1B7D60_arg1;
+typedef struct UnkObj1B7D60_temp_a1
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj1B7D60_temp_a1;
+typedef struct UnkObj1B7D60_temp_s1
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    char pad18[0x28];
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+    s32 mField48; /* 0x48 */
+    s32 mField4C; /* 0x4C */
+} UnkObj1B7D60_temp_s1;
+typedef struct UnkObj1B7D60_temp_s2
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x38];
+    s32 mField44; /* 0x44 */
+} UnkObj1B7D60_temp_s2;
+typedef struct UnkObj1B7D60_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x40];
+    s16 mField50; /* 0x50 */
+    char pad52[0x506];
+    u8 mField558; /* 0x558 */
+} UnkObj1B7D60_elem;
+
+s32 func_001B7D60(UnkObj1B7D60 *arg0, UnkObj1B7D60_arg1 *arg1, s32 *arg2)
+{
+    s32 temp_a0;
+    s32 temp_a7;
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 temp_s0_3;
+    s32 temp_t1;
+    s32 var_v0;
+    void *temp_a1;
+    void *temp_s1;
+    void *temp_s2;
+
+    temp_s1 = arg0->mField7C;
+    temp_a0 = ((UnkObj1B7D60_temp_s1 *)temp_s1)->mField14;
+    temp_s2 = arg1->mField7C;
+    if ((u32) (temp_a0 - 1) < 0x45U)
+    {
+        func_00144028(temp_a0);
+    }
+    temp_a7 = ((UnkObj1B7D60_temp_s2 *)temp_s2)->mField44;
+    if (((temp_a7 == 1) && (((UnkObj1B7D60_elem *)(u8 *)(((((UnkObj1B7D60_temp_s1 *)temp_s1)->mField14 * 0x29C) + (s32)data_00682F2C)))->mField0C & 2)) || (var_v0 = 0, (temp_a7 == 0)))
+    {
+        temp_t1 = ((UnkObj1B7D60_temp_s2 *)temp_s2)->mField08;
+        if ((((UnkObj1B7D60_elem *)(u8 *)(((temp_t1 * 2) + temp_s1)))->mField50 == 0) && ((temp_s0 = temp_t1 < lvnumplayers, temp_s0_2 = (temp_s0 ^ 1) + func_002E8248(temp_s2, ((UnkObj1B7D60_temp_s1 *)temp_s1)->mField40, ((UnkObj1B7D60_temp_s1 *)temp_s1)->mField44), temp_s0_3 = temp_s0_2 + func_002E8248(temp_s2, ((UnkObj1B7D60_temp_s1 *)temp_s1)->mField48, ((UnkObj1B7D60_temp_s1 *)temp_s1)->mField4C), (((UnkObj1B7D60_elem *)(u8 *)(((s32)((UnkObj1B7D60_temp_s1 *)temp_s1)->mField14 + (s32)temp_s2)))->mField558 == 0)) || (temp_s0_3 != 0) || ((var_v0 = 0, (func_004F5550() != 0)) && (temp_a1 = arg1->mField150, (temp_a1 != ((void *)0))) && (((UnkObj1B7D60_temp_a1 *)temp_a1)->mField04 < 0))))
+        {
+            func_002E7EB8(temp_s2, ((UnkObj1B7D60_temp_s1 *)temp_s1)->mField14);
+            *arg2 = 1;
+            var_v0 = 1;
+            ((UnkObj1B7D60_elem *)(u8 *)(((((UnkObj1B7D60_temp_s2 *)temp_s2)->mField08 * 2) + temp_s1)))->mField50 = (s16) (data_0066EBA8 * 5);
+        }
+        else
+        {
+            var_v0 = 0;
+        }
+    }
+    return var_v0;
 }

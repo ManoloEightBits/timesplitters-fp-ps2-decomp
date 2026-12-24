@@ -347,3 +347,100 @@ void func_001BA9F0(s32 arg0, s32 arg1, s32 arg2)
     }
     func_001BAB08(arg0, arg1);
 }
+
+extern s32 lvlevelnum;
+void func_0018F328(void *);
+void *func_001A6E78(s32);
+s32 func_001B6CF8(void *, void *, void *);
+s32 func_001B6E40(void *, void *, void *);
+s32 func_001B6FE0(void *, void *, void *);
+s32 func_001B72D8(void *, void *, void *);
+s32 func_001B7440(void *, void *, void *, s32 *);
+s32 func_001B79D8(void *, void *, void *);
+s32 func_001B7D60(void *, void *, void *);
+s32 func_001B7ED8(void *, void *, void *, s32 *);
+s32 func_001B80B0(void *, void *, void *);
+s32 func_001B82A8(void *, void *, void *, s32 *);
+void func_0028F0E0(void *);
+void func_004CEE58(void *, void *);
+s32 func_004D6170(void *);
+s32 func_004FB280(void *, void *);
+void func_004FB328(void *, void *);
+
+/* Synthesized from m2c (0x001B83D8) */
+typedef struct UnkObj1B83D8
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+    s32 mField80; /* 0x80 */
+} UnkObj1B83D8;
+typedef struct UnkObj1B83D8_arg1
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+    char pad80[0xD0];
+    s32 mField150; /* 0x150 */
+} UnkObj1B83D8_arg1;
+typedef struct UnkObj1B83D8_temp_s0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x1C];
+    s32 mField20; /* 0x20 */
+} UnkObj1B83D8_temp_s0;
+typedef struct UnkObj1B83D8_temp_s3
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x8];
+    void *mField18; /* 0x18 */
+} UnkObj1B83D8_temp_s3;
+typedef struct UnkObj1B83D8_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    s32 mField10; /* 0x10 */
+} UnkObj1B83D8_elem;
+
+s32 func_001B83D8(UnkObj1B83D8 *arg0, UnkObj1B83D8_arg1 *arg1)
+{
+    s32 sp0;
+    s32 sp4;
+    s32 ret;
+    UnkObj1B83D8_temp_s3 *item;
+    UnkObj1B83D8_temp_s0 *def;
+    item = arg0->mField7C;
+    ret = 0;
+    def = item->mField18;
+    sp0 = 0;
+    sp4 = 0;
+    if (((UnkObj1B83D8_elem *)arg1->mField7C)->mField08 >= lvnumplayers && data_00628E9D == 0xA) return 0;
+    if (func_004FB280(arg0, arg1) == 0) return 0;
+    if (arg1->mField150 != 0 && (def->mField00 & 0x10)) return 0;
+    if ((def->mField00 & 4) && ((UnkObj1B83D8_elem *)func_001A6E78(def->mField20))->mField10 != 2) return 0;
+    if (lvlevelnum == 0x64 && (def->mField00 & 0x100) && func_004D6170(arg1) == 0) return 0;
+    switch (item->mField0C)
+    {
+    case 0x1: ret = func_001B79D8(arg0, arg1, &sp0); break;
+    case 0x10: ret = func_001B6E40(arg0, arg1, &sp0); break;
+    case 0x8: ret = func_001B6CF8(arg0, arg1, &sp0); break;
+    case 0x2: ret = func_001B7ED8(arg0, arg1, &sp0, &sp4); break;
+    case 0x80: ret = func_001B6FE0(arg0, arg1, &sp0); break;
+    case 0x40: ret = func_001B7440(arg0, arg1, &sp0, &sp4); break;
+    case 0x800: ret = func_001B7D60(arg0, arg1, &sp0); break;
+    case 0x400: ret = func_001B82A8(arg0, arg1, &sp0, &sp4); break;
+    case 0x200: ret = func_001B72D8(arg0, arg1, &sp0); break;
+    case 0x20: ret = func_001B80B0(arg0, arg1, &sp0); break;
+    }
+    if (ret != 0)
+    {
+        item->mField04 = arg1;
+        if (lvlevelnum == 0x64 && (data_00628E9D == 0xA || data_00628E9D == 3)) func_004CEE58(arg0, arg1);
+        if (arg0->mField80 != 0) func_0028F0E0(arg0);
+    }
+    if (sp0 != 0) func_004FB328(arg0, arg1);
+    if (ret != 0 && sp4 != 0 && arg0 != ((void *)0)) func_0018F328(arg0);
+    return ret;
+}
