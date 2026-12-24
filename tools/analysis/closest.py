@@ -202,6 +202,7 @@ def climb_from(cand, body, end):
         forms.append(condition_forms.literals(body, decls, draft_lab.W['game'].read))
         forms.append((form, decls) for form in condition_forms.commas(body))
         forms.append((form, decls) for form in step_forms.forms(body))
+        forms.append((body, declared) for declared in step_forms.nulls(body, decls))
         if best[0] < 9:
             forms.append(argument_forms.returned(body, decls, externs))
         if best[0] < 1:

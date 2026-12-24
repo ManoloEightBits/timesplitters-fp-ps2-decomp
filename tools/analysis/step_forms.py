@@ -8,6 +8,8 @@
 - sums: `(a + b)` with its operands the other way round, which decides the registers of an address;
 - stores: two fields that receive the same constant, exchanged. m2c writes stores in the order of the listing, the compiler
   moves them, and the draft keeps the order it moved them to.
+- choices: `x == 0 ? a : b` as `x != 0 ? b : a`, and the reverse: it decides between `movz` and `movn`;
+- nulls: a parameter that receives 0 in every call as a pointer. The compiler sets the registers of the call in another order.
 
 A module of closest.py --climb. Reads no game data.
 """
@@ -86,9 +88,52 @@ def stores(body, most=400):
             yield '\n'.join(out)
 
 
+CHOICE = re.compile(r'\((\(*[^()?;=!<>]*(?:\([^()?;]*\))?[^()?;=!<>]*\)*) (==|!=|<|>=|>|<=) (-?\w+)\) \? ([^?:;,()]+) : ([^?:;,()]+)(?=[;,)])')
+OPPOSITE = {'==': '!=', '!=': '==', '<': '>=', '>=': '<', '>': '<=', '<=': '>'}
+
+
+def choices(body):
+    """Each `(x == n) ? a : b` with the test turned round."""
+    found = [(m.span(), f'({m[1]} {OPPOSITE[m[2]]} {m[3]}) ? {m[5]} : {m[4]}') for m in CHOICE.finditer(body) if m[1].count('(') == m[1].count(')')]
+    if len(found) > 1:
+        out = body
+        for (start, end), text in reversed(found):
+            out = out[:start] + text + out[end:]
+        yield out
+    for (start, end), text in found:
+        yield body[:start] + text + body[end:]
+
+
+def nulls(body, decls):
+    """[declarations] with the parameters that are 0 in every call declared as pointers, for one function at a time."""
+    for i, decl in enumerate(decls):
+        m = re.fullmatch(r'(.*?\b(\w+))\(([^()]*)\);', decl)
+        if not m or 's32' not in m[3]:
+            continue
+        types, calls = m[3].split(', '), []
+        for call in re.finditer(rf'\b{m[2]}\(', body):
+            depth, args, start = 1, [], call.end()
+            for k in range(call.end(), len(body)):
+                char = body[k]
+                depth += (char == '(') - (char == ')')
+                if not depth or char == ',' and depth == 1:
+                    args.append(body[start:k].strip())
+                    start = k + 1
+                if not depth:
+                    break
+            calls.append(args)
+        if not calls or any(len(args) != len(types) for args in calls):
+            continue
+        zero = [n for n, kind in enumerate(types) if kind == 's32' and all(args[n] == '0' for args in calls)]
+        for picked in ([zero] if zero else []) + ([[n] for n in zero] if len(zero) > 1 else []):
+            new = [f'{m[1]}({", ".join("void *" if n in picked else kind for n, kind in enumerate(types))});']
+            yield [*decls[:i], *new, *decls[i + 1:]]
+
+
 def forms(body):
     yield from steps(body)
     yield from sums(body)
+    yield from choices(body)
 
 
 if __name__ == '__main__':

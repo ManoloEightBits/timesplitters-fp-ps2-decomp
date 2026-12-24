@@ -34,6 +34,7 @@ import draft_to_c  # noqa: E402
 import lang_diff  # noqa: E402
 import pnach  # noqa: E402
 import struct_fields  # noqa: E402
+import draft_edits  # noqa: E402
 import draft_lab  # noqa: E402
 import branch_forms  # noqa: E402
 import extra_arguments  # noqa: E402
@@ -1446,6 +1447,23 @@ class StepForms(unittest.TestCase):
     def test_stores_of_one_constant_change_places(self):
         out = list(step_forms.stores('    p->a = 0;\n    p->b = 1;\n    p->c = 0;'))
         self.assertEqual(out, ['    p->c = 0;\n    p->b = 1;\n    p->a = 0;'])
+
+
+class DraftEdits(unittest.TestCase):
+    def test_edits_of_a_draft(self):
+        body, decls = draft_edits.edited(0x100000, 'void func_00100000(s32 a)\n{\n    g(a);\n}', ['void g(s32);', 's32 h();'],
+                                         [('void func_', 's32 func_'), ('BODY', ' return h(); }'), ('DECL', 's32 g(void *);')])
+        self.assertEqual(body, 's32 func_00100000(s32 a)\n{ return h(); }')
+        self.assertEqual(decls, ['s32 h();', 's32 g(void *);'])
+
+
+class ChoicesAndNulls(unittest.TestCase):
+    def test_a_choice_turned_round(self):
+        self.assertEqual(list(step_forms.choices('x = (f(a) == 0) ? 1 : g;')), ['x = (f(a) != 0) ? g : 1;'])
+
+    def test_a_parameter_always_zero_is_a_pointer(self):
+        out = list(step_forms.nulls('f(g(1), 0, 2); f(3, 0, 0);', ['void f(s32, s32, s32);', 's32 g(s32);']))
+        self.assertEqual(out, [['void f(s32, void *, s32);', 's32 g(s32);']])
 
 
 class VectorScopes(unittest.TestCase):
