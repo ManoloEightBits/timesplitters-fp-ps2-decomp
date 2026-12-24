@@ -636,6 +636,13 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
   `beql` or one saved register too many (`func_002B0520`).
 - **A constant loaded once and copied (`mov.s`)** before a loop: the source computes the step before the loop (`f32 dt = speed * (1.0f / fps);`), and
   the loop has another `1.0f` (`func_004E88B0`).
+- **`if`/`else if` against `switch`**: `bne` over each body in turn is a chain of `if`; a `switch` puts its comparisons together first
+  (`func_004A2FE8`). In a `switch`, the bodies follow the order of the source, not that of the values (`func_001AE160`: `case 4` first).
+- **A store one place too late after a call**: the table holds pointers, not integers (`func_0041F480`: `void **slot`).
+- **`andi 0xFFFF` as soon as the function starts**: the parameter is a `u16` (`func_003B8498`).
+- **A local structure with constants** copied word by word from `.rodata` is an initialiser, `struct { f32 x, y, z; } s = { 1.0f, 0.0f, 1.0f };`, with
+  the size of the structure: the word after it is another constant (`func_002ADB88`).
+- **`x + -180.0f` is not `x - 180.0f`**: `add.s` with a negative constant is written as a sum (`func_003A8450`).
 - **A frame too large or too small by a round amount** with the rest equal is the length of a local array or structure: change only that
   (`func_003C20E8`, `func_0028BF58`: lists of 32).
 - **An index copied from its base after the test** (`daddu $s1, $a0` in the delay slot): the expression `table[arg0].field` written each time, without a

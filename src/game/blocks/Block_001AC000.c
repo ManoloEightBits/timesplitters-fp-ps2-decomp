@@ -99,7 +99,7 @@ void func_001ACAE8(void)
 
 struct UnkObj1AE078;
 struct UnkObj1AE078;
-void func_001AE078(struct UnkObj1AE078 *arg0);
+void func_001AE078(struct UnkObj1AE078 *arg0, s32 arg1);
 
 /* Synthesized from m2c (0x001AE100) */
 typedef struct UnkObj1AE100
@@ -109,13 +109,13 @@ typedef struct UnkObj1AE100
     s32 mField24; /* 0x24 */
 } UnkObj1AE100;
 
-void func_001AE100(UnkObj1AE100 *arg0)
+void func_001AE100(UnkObj1AE100 *arg0, s32 arg1)
 {
     if (arg0->mField20 <= 0.0f)
     {
         arg0->mField24 = 0;
         arg0->mField20 = (f32) 5.0f;
-        func_001AE078(arg0);
+        func_001AE078(arg0, arg1);
     }
 }
 
@@ -131,7 +131,7 @@ typedef struct UnkObj1AE078
     s32 mField18; /* 0x18 */
 } UnkObj1AE078;
 
-void func_001AE078(UnkObj1AE078 *arg0)
+void func_001AE078(UnkObj1AE078 *arg0, s32 arg1)
 {
     s32 (*temp_t3)();
     s32 temp_s1;
@@ -422,7 +422,8 @@ void func_001ADB80(UnkObj1ADB80 *arg0)
     matrixTrans(((UnkObj1ADB80_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, 0.0f, arg0->mFieldD0, 0.0f);
 }
 
-void func_001AE160(void *, void *);
+struct UnkObj1AE160;
+void func_001AE160(struct UnkObj1AE160 *arg0, s32 arg1);
 void func_001AE3A8(void *);
 
 /* Synthesized from m2c (0x001AE2F8) */
@@ -486,4 +487,81 @@ block_7:
         func_001AE3A8(arg0);
     }
     return;
+}
+
+s32 func_001ADDC0();
+
+/* Synthesized from m2c (0x001AE160) */
+typedef struct UnkObj1AE160
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x50];
+    void *mField7C; /* 0x7C */
+} UnkObj1AE160;
+typedef struct UnkObj1AE160_temp_s1
+{
+    char pad00[0xC];
+    u32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    char pad14[0x4];
+    s32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+} UnkObj1AE160_temp_s1;
+
+void func_001AE160(UnkObj1AE160 *arg0, s32 arg1)
+{
+    UnkObj1AE160_temp_s1 *data = (UnkObj1AE160_temp_s1 *)arg0->mField7C;
+
+    if (func_001ADDC0() != 0)
+    {
+        return;
+    }
+    data->mField1C = arg1;
+    switch (data->mField0C)
+    {
+    case 4:
+        data->mField24 = 0;
+        if (data->mField18 == 0)
+        {
+            func_001AE078(data, arg1);
+        }
+        break;
+    case 0:
+        func_001AE078(data, arg1);
+        break;
+    case 1:
+        if (data->mField10 & 0x40000)
+        {
+            if (data->mField18 != 0 ? (data->mField10 & 0x20000) : (data->mField10 & 0x10000))
+            {
+                func_001AE100(data, arg1);
+            }
+            else
+            {
+                func_001AE078(data, arg1);
+            }
+            data->mField10 &= 0xFFF8FFFF;
+        }
+        else if ((data->mField10 & 0x100000) && arg1 == data->mField1C)
+        {
+            func_001AE078(data, arg1);
+            data->mField10 &= 0xFFEFFFFF;
+        }
+        break;
+    case 2:
+        data->mField20 = 0;
+        func_001AE078(data, arg1);
+        arg0->mField28 |= 0x04000000;
+        break;
+    case 3:
+        if (data->mField18 == 0)
+        {
+            data->mField20 = 0;
+            func_001AE078(data, arg1);
+        }
+        break;
+    }
 }

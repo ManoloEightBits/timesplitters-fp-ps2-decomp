@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x0039C000..0x0039FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -769,4 +770,74 @@ void func_0039C238(UnkObj39C238 *arg0)
     func_00580458(temp_a0_6, temp_a0_6, &sp0);
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
     return;
+}
+
+extern char data_006AAA38;
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+void *func_0028ED90(s32);
+void *func_00294B28(s32);
+void func_003910D8(s32, s32, f32);
+
+/* Synthesized from m2c (0x0039D768) */
+typedef struct UnkObj39D768_temp_s1
+{
+    char pad00[0x14];
+    f32 mField14; /* 0x14 */
+} UnkObj39D768_temp_s1;
+typedef struct UnkObj39D768_temp_s2
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    f32 mField14; /* 0x14 */
+    char pad18[0x18];
+    f32 mField30; /* 0x30 */
+} UnkObj39D768_temp_s2;
+typedef struct UnkObj39D768_temp_v0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj39D768_temp_v0;
+typedef struct UnkObj39D768_elem
+{
+    char pad00[0x8];
+    f32 mField08; /* 0x08 */
+} UnkObj39D768_elem;
+
+s32 func_0039D768(s32 arg0)
+{
+    UnkObj39D768_temp_s1 *pos = (UnkObj39D768_temp_s1 *)func_00294C28(arg0);
+    UnkObj39D768_temp_s2 *data = *(UnkObj39D768_temp_s2 **)((u8 *)func_0028ED90(arg0) + 0x7C);
+    f32 *speed = (f32 *)func_00294B28(arg0);
+
+    if (pos->mField14 > 0.34f)
+    {
+        return 0;
+    }
+    if (speed[0] * speed[0] + speed[1] * speed[1] + speed[2] * speed[2] > 3.0f)
+    {
+        return 0;
+    }
+    if (data->mField04 == 4 || data->mField04 == 6 || data->mField04 == 7 || data->mField04 == 5)
+    {
+        if (data->mField14 > 0.0f && data->mField14 >= ((struct { char pad00[8]; f32 drag; char pad0C[8]; } *)&data_006AAA38)[data->mField00].drag)
+        {
+            data->mField14 -= ((struct { char pad00[8]; f32 drag; char pad0C[8]; } *)&data_006AAA38)[data->mField00].drag;
+        }
+        else if (data->mField14 < 0.0f && data->mField14 <= ((struct { char pad00[8]; f32 drag; char pad0C[8]; } *)&data_006AAA38)[data->mField00].drag)
+        {
+            data->mField14 += ((struct { char pad00[8]; f32 drag; char pad0C[8]; } *)&data_006AAA38)[data->mField00].drag;
+        }
+        else
+        {
+            data->mField14 = 0.0f;
+        }
+        return 1;
+    }
+    data->mField04 = 4;
+    func_003910D8(9, currentplayer->mField00, 1.0f);
+    data->mField30 += data_00669388 * (1.0f / (f32)data_0066EBA8);
+    return 1;
 }

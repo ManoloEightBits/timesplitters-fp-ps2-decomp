@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/player.h"
 
 // Functions of 0x00354000..0x00357FFF whose class and translation unit are not known yet.
@@ -382,7 +383,7 @@ void func_00354D20(UnkObj354D20 *arg0)
     func_005D7F08(data_008286F8 + 0x43C, 0, 0x10);
 }
 
-void func_00354808();
+void func_00354808(void);
 extern s32 data_00653740;
 extern s32 data_00693FE4;
 extern s32 data_00693FE8;
@@ -497,4 +498,56 @@ void func_00354A38(UnkObj354A38 *arg0)
         }
     }
     return;
+}
+
+extern s32 * thistexbuf;
+void dlFillRectangle(s32, s32, s32, s32, s32);
+s32 miscTextureGetNum(s32);
+void dlSelectTextureKick(s32);
+void dlSetZB(s32);
+void func_002D0488();
+void dlSetBlend(s32);
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00354808) */
+typedef struct UnkObj354808_elem
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+} UnkObj354808_elem;
+
+void func_00354808(void)
+{
+    s32 wide = currentwindow->width / 5;
+    s32 high = currentwindow->height / 3;
+    s32 w;
+    s32 h;
+    s32 x;
+    s32 y;
+
+    func_002D0488(1);
+    dlSetBlend(1);
+    dlSetZB(0);
+    if (data_00693FE4 != -1 && data_00693FE8 != 0)
+    {
+        dlSelectTextureKick(data_00693FE4);
+        w = ((UnkObj354808_elem *)((u8 *)*(s32 *)thistexbuf + data_00693FE4 * 0x68))->mField4C;
+        dlTextureRectangle(0, 0, currentwindow->width, currentwindow->height, 0, 0, w * 0x10, w * 0x10, 0x7F7F7F7F);
+    }
+    dlSelectTextureKick(miscTextureGetNum(0x1B));
+    w = ((UnkObj354808_elem *)((u8 *)*(s32 *)thistexbuf + miscTextureGetNum(0x1B) * 0x68))->mField4C;
+    h = ((UnkObj354808_elem *)((u8 *)*(s32 *)thistexbuf + miscTextureGetNum(0x1B) * 0x68))->mField4C;
+    func_002D0488(3);
+    dlSetBlend(1);
+    dlSetZB(0);
+    for (x = 0; x < 5; x++)
+    {
+        for (y = 0; y < 3; y++)
+        {
+            dlTextureRectangle(wide * x, high * y, wide * (x + 1), high * (y + 1), 0, 0, w * 0x10, h * 0x10, 0x0808087F);
+        }
+    }
+    func_002D0488(1);
+    dlSetBlend(2);
+    dlFillRectangle(0, 0, currentwindow->width, currentwindow->height, 0x7F6F000F);
 }

@@ -625,3 +625,72 @@ block_2:
     }
     return;
 }
+
+void func_001FA640(s32, void *, void *, void *, f32, f32, f32);
+s32 func_00277E40();
+void func_0018F328(void *);
+
+/* Synthesized from m2c (0x003A8450) */
+typedef struct UnkObj3A8450
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+    char pad38[0x2C];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    f32 mField70; /* 0x70 */
+    char pad74[0x40];
+    f32 mFieldB4; /* 0xB4 */
+    f32 mFieldB8; /* 0xB8 */
+    f32 mFieldBC; /* 0xBC */
+    f32 mFieldC0; /* 0xC0 */
+    char padC4[0x4];
+    f32 mFieldC8; /* 0xC8 */
+    char padCC[0x4];
+    f32 mFieldD0; /* 0xD0 */
+    char padD4[0xC];
+    f32 mFieldE0; /* 0xE0 */
+    f32 mFieldE4; /* 0xE4 */
+    f32 mFieldE8; /* 0xE8 */
+} UnkObj3A8450;
+typedef struct UnkObj3A8450_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj3A8450_sp0;
+
+void func_003A8450(UnkObj3A8450 *arg0)
+{
+    struct { f32 x; f32 y; f32 z; } move;
+
+    if (arg0->mFieldD0 == 0.0f)
+    {
+        move.x = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+        move.y = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+        move.z = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+        move.x *= 0.3f;
+        move.y *= 0.3f;
+        move.z *= 0.3f;
+        func_001FA640(1, arg0, (u8 *)arg0 + 0x64, &move, 1.3f, 0.0f, 0.2f);
+    }
+    arg0->mField34 = 0xD5;
+    arg0->mFieldB4 -= (arg0->mFieldB4 + -180.0f) * 0.001f;
+    arg0->mFieldB8 -= (f32)updateframesi * 9.8f * (1.0f / (f32)data_0066EBA8);
+    move.x = arg0->mFieldB4 * ((f32)updateframesi * (1.0f / (f32)data_0066EBA8));
+    move.y = arg0->mFieldB8 * ((f32)updateframesi * (1.0f / (f32)data_0066EBA8));
+    move.z = arg0->mFieldBC * ((f32)updateframesi * (1.0f / (f32)data_0066EBA8));
+    arg0->mField64 += move.x;
+    arg0->mField68 += move.y;
+    arg0->mField6C += move.z;
+    arg0->mFieldC0 += arg0->mFieldE0 * (f32)updateframesi * (1.0f / (f32)data_0066EBA8);
+    arg0->mField70 += arg0->mFieldE4 * (f32)updateframesi * (1.0f / (f32)data_0066EBA8);
+    arg0->mFieldC8 += arg0->mFieldE8 * (f32)updateframesi * (1.0f / (f32)data_0066EBA8);
+    if (arg0->mField68 < -6.0f)
+    {
+        func_0018F328(arg0);
+    }
+    return;
+}

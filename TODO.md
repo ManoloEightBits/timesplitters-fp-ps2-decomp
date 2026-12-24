@@ -145,7 +145,9 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      (9 functions). `closest.py --climb` now keeps what it brings closer: about 1,450 forms on 2026-12-24. Write the ones within 3 instructions as
      plain C (list: `closest.py --climb` prints them as "near"). `draft_permute.py` starts from them now: 157 of them, five minutes, 6 match and 55
      closer, so a long run at night is worth it. Third batch of the day, 41 functions: 33 by hand and 8 of the permuter. Open there with what
-     differs: `func_0014A628` (matches alone; its block declares `func_005DA340` as void, and it returns a value), `func_00410858` (0.5: `inRow = row` in the start values), `func_00159D68` (0.5: order of the stores), `func_001805D8` (0.5: registers),
+     differs: `func_0024F350` (0.5: the operands of the last `|`), `func_00282878` and its twin `func_00282BE8` (0.5: two registers), `func_00516AB8` (0.5:
+     two stores crossed), `func_003E7878` (2.5: `case 3` and the end of `case 4` share a loop), `func_0034AF48` and its twin `func_00364460` (2.5: the
+     load of `data_00669380`), `func_0026D830` (4.5: the order it saves its arguments in), `func_0014A628` (matches alone; its block declares `func_005DA340` as void, and it returns a value), `func_00410858` (0.5: `inRow = row` in the start values), `func_00159D68` (0.5: order of the stores), `func_001805D8` (0.5: registers),
      `func_002C65F0` (2.5: a store too early), `func_005654A8` (1.5: `beqzl`), `func_004D30D8`, `func_003D4048`, `func_004AC288` (0.5: one `addu` with
      its operands crossed), `func_002B0628` (1.5: `beqz` against `beql`), `func_00135A68` (0.5: registers), `func_002BF7E8` (0.5: a pointer that starts
      4 bytes in while the counter goes down), `func_0016B310` (15.5: the loads of the window's edges before the end of the loop), `func_002275D0`,
@@ -153,7 +155,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      Weather (`fx/weather.c`, `0x00228000` to `0x0022F500`): its state is one structure at `data_00660F38` (0x74 bytes) and four of 0x44 bytes
      at `data_00660DE8` for the fireflies; drops of 0x28 bytes, 100 or 32 for each player; textures of 0x68 bytes behind `data_00671420` (width at
      0x4C, height at 0x52, both u16). Next there: `func_0022C8E8` (0.5: the registers of `x` and the half height), `weatherRainRestart` (13.5: when
-     `*now` is read), `weatherWindTick` (14.5), `func_00228D98` (20.5: the order it saves its arguments in), `func_0022C068` (23.5),
+     `*now` is read), `weatherWindTick` (14.5), `func_00228D98` (20.5: the order it saves its arguments in), `func_0022C068` (23.5), `func_0022CCA0` (30.5: a random point in a polygon),
      `func_0022CCA0`, `func_0022F480` (19.5: the order of its first stores; two values come from the tables at `data_00719A38` and
      `data_00719A50`), `func_0022AB88`, `weatherSnowGfx`, `weatherRainGfx`.
      Sky (`0x0022FFE0` to `0x00231468`): only `skyMeshGfx`, `skyCloudsMeshesGfx` (4.5: where the address of the meshes is loaded among the stores

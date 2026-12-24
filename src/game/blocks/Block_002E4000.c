@@ -615,7 +615,7 @@ void func_002E6228(void)
     return;
 }
 
-void func_002E5D00();
+void func_002E5D00(s32 arg0, s32 arg1, s32 arg2);
 
 /* Synthesized from m2c (0x002E6288) */
 void func_002E6288(s32 arg0)
@@ -1196,4 +1196,173 @@ s32 func_002E5160(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         }
     }
     return var_v0;
+}
+
+extern s32 data_006875D0;
+extern s32 data_006875D4;
+extern s32 data_006B4D80;
+void func_00111F70();
+void func_00160E20(s32);
+void func_00161168(s32);
+void func_001E7040(s32);
+s32 func_00306130();
+
+/* Synthesized from m2c (0x002E5D00) */
+typedef struct UnkObj2E5D00_temp_s0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj2E5D00_temp_s0;
+typedef struct UnkObj2E5D00_temp_s0_2
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj2E5D00_temp_s0_2;
+typedef struct UnkObj2E5D00_temp_s1
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x44];
+    s32 mField4C; /* 0x4C */
+} UnkObj2E5D00_temp_s1;
+typedef struct UnkObj2E5D00_temp_s2
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x8];
+    s32 mField14; /* 0x14 */
+    char pad18[0x4];
+    s32 mField1C; /* 0x1C */
+    char pad20[0x10];
+    s32 mField30; /* 0x30 */
+    char pad34[0x20];
+    s32 mField54; /* 0x54 */
+} UnkObj2E5D00_temp_s2;
+typedef struct UnkObj2E5D00_var_s0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj2E5D00_var_s0;
+typedef struct UnkObj2E5D00_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+} UnkObj2E5D00_elem;
+
+void func_002E5D00(s32 arg0, s32 arg1, s32 arg2)
+{
+    typedef struct { s32 on; s32 a; s32 b; char pad0C[0x14]; } Part;
+    typedef struct { char pad00[4]; s32 model; char pad08[4]; Part parts[6]; char padCC[0x14]; } Set;
+    UnkObj2E5D00_temp_s2 *gun;
+    s32 i;
+
+    if (arg0 < 0)
+    {
+        return;
+    }
+    gun = (UnkObj2E5D00_temp_s2 *)((s32)data_00682F2C + arg0 * 0x29C);
+    if (arg2 == 0)
+    {
+        func_002E5AE8(gun->mField00, arg1);
+        if (gun->mField00 == -1)
+        {
+            func_002E5AE8(gun->mField04, arg1);
+        }
+        func_002E5AE8(gun->mField08, arg1);
+    }
+    if (data_00628E9D == 0xA || lvlevelnum == 0x64 || gun->mField14 == 0x16 || gun->mField1C == 0x16)
+    {
+        func_002E5BE8(arg1);
+    }
+    if (gun->mField14 == 0x17 || gun->mField1C == 0x17)
+    {
+        func_002E5AE8(0x74B, arg1);
+    }
+    if (gun->mField14 == 0x13 || gun->mField1C == 0x13 || gun->mField14 == 0x14 || gun->mField1C == 0x14 || gun->mField14 == 0x15 || gun->mField1C == 0x15)
+    {
+        func_002E5B90(arg1);
+    }
+    if (arg1 == 0)
+    {
+        for (i = 0; i < 2; i++)
+        {
+            UnkObj2E5D00_temp_s1 *hand = (UnkObj2E5D00_temp_s1 *)func_002E50F0(gun, i);
+            UnkObj2E5D00_var_s0 *names;
+
+            if ((data_006875D0 & (data_006875D4 & func_00306130()) & 4) && (lvlevelnum != 0x65 || ((UnkObj2E5D00_elem *)&data_006B4D80)->mField0C == 5))
+            {
+                names = (UnkObj2E5D00_var_s0 *)((u8 *)hand + 0x40);
+            }
+            else
+            {
+                names = (UnkObj2E5D00_var_s0 *)((u8 *)hand + 0x34);
+            }
+            func_00111F70(names->mField00);
+            func_00111F70(names->mField04);
+            func_00111F70(hand->mField4C);
+            func_001E7040(hand->mField04);
+        }
+        func_00111F70(gun->mField30);
+        if (arg0 == 0x17)
+        {
+            func_00111F70(0xCB1);
+        }
+        if (gun->mField54 == 9)
+        {
+            func_00161168(0x40000);
+        }
+        func_002E5160(0, arg0, 0, 0, 0);
+        if (gun->mField14 != 0)
+        {
+            s32 k;
+
+            func_00160E20(((Set *)&data_00673758)[gun->mField14].model);
+            for (k = 0; k < 4; k++)
+            {
+                Part *part = &((Set *)&data_00673758)[gun->mField14].parts[k];
+
+                if (part->on == 0)
+                {
+                    break;
+                }
+                if (part->a != -1)
+                {
+                    func_00160E20(part->a);
+                }
+                if (part->b != -1)
+                {
+                    func_00160E20(part->b);
+                }
+            }
+        }
+        if (gun->mField1C != 0 && gun->mField1C != gun->mField14)
+        {
+            s32 k;
+
+            func_00160E20(((Set *)&data_00673758)[gun->mField1C].model);
+            for (k = 0; k < 4; k++)
+            {
+                Part *part = &((Set *)&data_00673758)[gun->mField1C].parts[k];
+
+                if (part->on == 0)
+                {
+                    break;
+                }
+                if (part->a != -1)
+                {
+                    func_00160E20(part->a);
+                }
+                if (part->b != -1)
+                {
+                    func_00160E20(part->b);
+                }
+            }
+        }
+    }
+    return;
 }

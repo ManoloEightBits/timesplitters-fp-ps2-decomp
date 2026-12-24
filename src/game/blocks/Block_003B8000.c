@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/prop.h"
 #include "game/view.h"
 #include "game/player.h"
 
@@ -274,7 +275,7 @@ void func_003B9D98(UnkObj3B9D98 *arg0, UnkObj3B9D98_arg1 *arg1, f32 fparg0)
 
 extern s32 levelpads;
 extern s32 data_00653B00;
-void func_003B8498(s32, s32, s32, s32, s32);
+void func_003B8498(s32 arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4);
 s32 func_00134378(s32);
 s32 func_00141468();
 s32 func_00141490();
@@ -492,4 +493,120 @@ s32 func_003B9778(void)
         }
     }
     return 0;
+}
+
+extern s32 data_00628E50;
+f32 func_001BF6C0(s32);
+void func_001C0EF8(void *, s32, void *);
+void func_001D07A0(void *, s32);
+void func_001D3218(void *, s32, s32, f32);
+void func_0029FD00(void *, void *, s32, s32, s32);
+void func_002E77A8(void *);
+void func_002E7840(void *);
+void func_002E7898();
+void func_002E78C0();
+void func_0039CDC0();
+s32 func_0039CE30();
+void func_0039F298();
+s32 func_005129D0(void *);
+void func_00512A08(s32);
+
+/* Synthesized from m2c (0x003B8498) */
+typedef struct UnkObj3B8498_temp_s0
+{
+    char pad00[0x8];
+    void *mField08; /* 0x08 */
+    char pad0C[0x8];
+    void *mField14; /* 0x14 */
+    char pad18[0xEC];
+    f32 mField104; /* 0x104 */
+} UnkObj3B8498_temp_s0;
+typedef struct UnkObj3B8498_temp_s0_2
+{
+    char pad00[0x384];
+    f32 mField384; /* 0x384 */
+    f32 mField388; /* 0x388 */
+} UnkObj3B8498_temp_s0_2;
+typedef struct UnkObj3B8498_temp_s1
+{
+    char pad00[0x94];
+    s32 mField94; /* 0x94 */
+    char pad98[0x4];
+    s32 mField9C; /* 0x9C */
+    char padA0[0xB70];
+    u32 mFieldC10; /* 0xC10 */
+} UnkObj3B8498_temp_s1;
+typedef struct UnkObj3B8498_temp_t1
+{
+    char pad00[0x21C];
+    s32 mField21C; /* 0x21C */
+} UnkObj3B8498_temp_t1;
+typedef struct UnkObj3B8498_var_a0
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj3B8498_var_a0;
+typedef struct UnkObj3B8498_elem
+{
+    char pad00[0x4D];
+    u8 mField4D; /* 0x4D */
+    char pad4E[0x2];
+    s32 mField50; /* 0x50 */
+} UnkObj3B8498_elem;
+
+void func_003B8498(s32 arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4)
+{
+    UnkObj3B8498_temp_s0 *player = (UnkObj3B8498_temp_s0 *)&players[arg0];
+    UnkObj3B8498_temp_s1 *chr = *(UnkObj3B8498_temp_s1 **)((u8 *)player->mField14 + 0x7C);
+    s32 old = chr->mField9C;
+    void *prop;
+
+    if (arg4 != 0)
+    {
+        func_002E77A8(chr);
+        func_002E7898();
+    }
+    func_00512A08(func_005129D0(player));
+    prop = propFromHandle64A4D4((u32 *)&chr->mFieldC10);
+    if (prop != ((void *)0))
+    {
+        func_0029FD00(prop, player->mField14, 0, 0, 0);
+    }
+    if (func_0039CE30() == player->mField14)
+    {
+        func_0039CDC0();
+    }
+    func_0039F298();
+    func_001D3218(chr, arg1, arg2, player->mField104);
+    if (arg3 != 0 || (lvlevelnum == 4 && ((UnkObj3B8498_elem *)&data_00628E50)->mField4D == 0xA && lvnumplayers >= 2 && ((UnkObj3B8498_elem *)&data_00628E50)->mField50 & 0x200))
+    {
+        func_001D07A0(player, 2);
+        if (((UnkObj3B8498_temp_t1 *)player->mField08)->mField21C & 0x10000)
+        {
+            ((UnkObj3B8498_temp_t1 *)player->mField08)->mField21C &= 0xFFFEFFFF;
+        }
+        func_001C0EF8(player->mField08, 0, player->mField14);
+    }
+    {
+        UnkObj3B8498_temp_s0_2 *view = (UnkObj3B8498_temp_s0_2 *)player->mField08;
+
+        f32 range = func_001BF6C0((s32)currentview);
+
+        view->mField384 = range;
+        view->mField388 = range;
+    }
+    if (arg4 != 0)
+    {
+        func_002E78C0();
+        func_002E7840(chr);
+        if (chr->mField94 == 0)
+        {
+            chr->mField94 = old;
+            if (old == 0)
+            {
+                chr->mField94 = 1;
+            }
+        }
+    }
+    return;
 }

@@ -215,3 +215,70 @@ void func_0041F988(s32 arg0, s32 arg1)
     }
     return;
 }
+
+extern s32 levelpads;
+s32 func_00188F50(void *, s32, f32);
+s32 func_001B5638(s32, s32, s32, s32, f32 *, s32, s32, s32, s32, s32);
+s32 func_00277E40();
+s32 func_004F91B0();
+
+/* Synthesized from m2c (0x0041F480) */
+typedef struct UnkObj41F480
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+} UnkObj41F480;
+typedef struct UnkObj41F480_temp_s0_2
+{
+    char pad00[0x10];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj41F480_temp_s0_2;
+typedef struct UnkObj41F480_temp_s1
+{
+    char pad00[0xC];
+    f32 mField0C; /* 0x0C */
+} UnkObj41F480_temp_s1;
+typedef struct UnkObj41F480_elem
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj41F480_elem;
+typedef struct UnkObj41F480_sp10
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj41F480_sp10;
+
+void func_0041F480(UnkObj41F480 *arg0, s32 arg1)
+{
+    typedef struct { s32 id; char pad04[8]; f32 x; f32 y; f32 z; char pad18[8]; } Pad;
+    struct { f32 x; f32 y; f32 z; } pos;
+
+    if (func_004F91B0() == 0)
+    {
+        return;
+    }
+    if (arg1 == -1)
+    {
+        arg1 = func_00188F50((u8 *)arg0 + 0x64, arg0->mField34, 0.0f);
+        if (arg1 == -1)
+        {
+            return;
+        }
+    }
+    pos.x = (*(Pad **)&levelpads)[arg1].x + ((f32)(u32)func_00277E40() * 2.3283064e-10f * 0.5f - 0.25f);
+    pos.y = (*(Pad **)&levelpads)[arg1].y;
+    pos.z = (*(Pad **)&levelpads)[arg1].z + ((f32)(u32)func_00277E40() * 2.3283064e-10f * 0.5f - 0.25f);
+    {
+    void **slot = &((void **)&data_0082BB00)[data_006B0F50];
+
+    *slot = (void *)func_001B5638(1, 0x400, 0, 0, (f32 *)&pos, 0, 0, 0, 0, 0);
+    }
+    ((s32 *)&data_0082BB78)[data_006B0F50] = arg1;
+    (*(UnkObj41F480_elem **)((u8 *)((void **)&data_0082BB00)[data_006B0F50] + 0x7C))->mField38 = arg1;
+    data_006B0F50++;
+    return;
+}

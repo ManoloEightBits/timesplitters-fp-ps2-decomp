@@ -7,7 +7,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 memAlloc(s32, s32); // 0x001079D8
-void func_002ADB88();        // 0x002ADB88
+void func_002ADB88(void);        // 0x002ADB88
 extern char data_0066D820;
 extern s32 data_008147E4;
 extern s32 data_008147E8;
@@ -140,4 +140,108 @@ void func_002ADEF8(s32 arg0)
 
         elem0->mField02 = 1;
     }
+}
+
+extern s32 data_0066E030;
+extern s32 data_0066E034;
+extern s32 data_0066E9F0;
+extern s32 data_0066EAC0;
+extern s32 data_008147DC;
+extern s32 data_008147FC;
+extern s32 data_00814800;
+extern s32 data_00814804;
+extern s32 data_00814808;
+extern s32 data_0081480C;
+extern char data_0066E040;
+extern s32 data_0066E860;
+extern s32 data_008147D8;
+extern s32 data_008147E0;
+void func_002217F0(void *, void *, s32, s32, f32, f32, f32);
+void func_00221950(void *);
+void func_002219C0(f32, f32);
+void func_002219F0(f32, f32, f32, f32);
+void func_00221C60(s32, s32, s32, f32, f32, f32, f32);
+void func_00221DA8(f32, f32, f32, f32, f32, f32);
+void func_00221E18(f32, f32, f32, f32);
+void func_00221ED8(f32, f32, f32, f32);
+void func_00221F10(f32);
+extern char data_0071CB10;
+void func_00221B20(void *, s32, s32, s32, s32, s32, f32, f32);
+
+/* Synthesized from m2c (0x002ADB88) */
+typedef struct UnkObj2ADB88_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj2ADB88_elem;
+typedef struct UnkObj2ADB88_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj2ADB88_sp0;
+
+void func_002ADB88(void)
+{
+    typedef struct { char pad00[0x20]; s16 owner; char pad22[0xE]; } A;
+    typedef struct { char pad00[0x20]; s16 owner; char pad22[0x16]; } B;
+    typedef struct { s16 owner; char pad02[0x16]; } C;
+    typedef struct { char pad00[0x64]; s32 on; } D;
+    typedef struct { s32 words[3]; } Vec;
+    struct { f32 x; f32 y; f32 z; } scale = { 1.0f, 0.0f, 1.0f };
+    s32 i;
+    s32 k;
+
+    data_0081480C = 0;
+    data_00814810 = 0;
+    for (i = 0; i < 200; i++)
+    {
+        (*(A **)&data_008147EC)[i].owner = -1;
+    }
+    for (i = 0; i < 100; i++)
+    {
+        (*(B **)&data_008147E4)[i].owner = -1;
+        ((s32 *)&data_0066E860)[i] = -1;
+    }
+    for (i = 0; i < 30; i++)
+    {
+        (*(C **)&data_008147F0)[i].owner = -1;
+    }
+    for (i = 0; i < 20; i++)
+    {
+        (*(s16 **)&data_008147F8)[i] = i;
+    }
+    for (i = 0; i < 32; i++)
+    {
+        for (k = 0; k < 32; k++)
+        {
+            (*(s16 ***)&data_008147E8)[i][k] = -1;
+        }
+    }
+    for (i = 0; i < 20; i++)
+    {
+        ((D *)&data_0066E040)[i].on = 0;
+    }
+    data_00814808 = 0x14;
+    data_00814804 = 0;
+    data_008147FC = 0;
+    data_00814800 = 0;
+    data_0066E030 = 0;
+    data_008147D8 = 1;
+    data_008147E0 = 0;
+    data_008147DC = 1;
+    func_00221B20(&data_0066E9F0, 0, 1, 1, 0x324, 0, 0.3f, 1.0f);
+    func_00221C60(0x080820FF, 0x080810FF, 0, 0.4f, 0.0f, 0.0f, 0.2f);
+    func_00221E18(-2.3561945f, 0.1f, 0.0f, 0.0f);
+    func_00221ED8(0.001f, 0.75f, 0.0f, 0.0f);
+    func_00221DA8(0.3f, 0.04958f, 0.4f, 0.1f, 1.0f, 0.5f);
+    func_00221F10(0.01f);
+    func_002217F0(&data_0066EAC0, &data_0066E9F0, 1, 6, 1.0f, 0.0f, 0.1f);
+    func_002219F0(60.0f, 0.0f, 50.0f, 0.0f);
+    func_002219C0(0.0f, 0.0f);
+    func_00221950(&scale);
+    data_0066E034 = -1;
+    return;
 }
