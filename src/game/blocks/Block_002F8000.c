@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 
 // Functions of 0x002F8000..0x002FBFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -347,6 +348,204 @@ s32 func_002FA4E0(u32 arg0, UnkObj2FA4E0_arg1 *arg1, s32 arg2, s32 *arg3)
     case 23:
         func_00113DD8(arg2 + 0x100, 0, 1.0f, 0.2f);
         break;
+    }
+    return 0;
+}
+
+void func_0012D3F0(void *, s32, f32, f32);
+f32 func_00130E10(void *);
+void func_00191DF8(void *, void *, s32, s32);
+void matrixRotY(void *, f32);
+void func_00580458(f32 *, s32, void *);
+f32 func_005CB300(f32);
+
+/* Synthesized from m2c (0x002FBD28) */
+typedef struct UnkObj2FBD28
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x5C];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    f32 mField70; /* 0x70 */
+    char pad74[0x50];
+    f32 mFieldC4; /* 0xC4 */
+    char padC8[0xE0];
+    f32 mField1A8; /* 0x1A8 */
+    f32 mField1AC; /* 0x1AC */
+    f32 mField1B0; /* 0x1B0 */
+    char pad1B4[0x18];
+    f32 mField1CC; /* 0x1CC */
+} UnkObj2FBD28;
+typedef struct UnkObj2FBD28_arg1
+{
+    char pad00[0x8];
+    void *mField08; /* 0x08 */
+    char pad0C[0x20];
+    void *mField2C; /* 0x2C */
+    void *mField30; /* 0x30 */
+} UnkObj2FBD28_arg1;
+typedef struct UnkObj2FBD28_temp_t3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj2FBD28_temp_t3;
+typedef struct UnkObj2FBD28_temp_t3_2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj2FBD28_temp_t3_2;
+typedef struct UnkObj2FBD28_temp_t3_3
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj2FBD28_temp_t3_3;
+typedef struct UnkObj2FBD28_temp_t3_4
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x138];
+    f32 mField1A8; /* 0x1A8 */
+    f32 mField1AC; /* 0x1AC */
+    f32 mField1B0; /* 0x1B0 */
+} UnkObj2FBD28_temp_t3_4;
+typedef struct UnkObj2FBD28_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj2FBD28_elem;
+typedef struct UnkObj2FBD28_sp0
+{
+    char pad00[0x40];
+} UnkObj2FBD28_sp0;
+typedef struct UnkObj2FBD28_sp40
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x1C];
+} UnkObj2FBD28_sp40;
+typedef struct UnkObj2FBD28_sp80
+{
+    f32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x34];
+    f32 mField40; /* 0x40 */
+    f32 mField44; /* 0x44 */
+    f32 mField48; /* 0x48 */
+    char pad4C[0x4];
+    f32 mField50; /* 0x50 */
+    f32 mField54; /* 0x54 */
+    f32 mField58; /* 0x58 */
+    char pad5C[0x4];
+    f32 mField60; /* 0x60 */
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    char pad6C[0x4];
+    f32 mField70; /* 0x70 */
+    f32 mField74; /* 0x74 */
+    f32 mField78; /* 0x78 */
+    char pad7C[0x4];
+} UnkObj2FBD28_sp80;
+
+s32 func_002FBD28(UnkObj2FBD28 *arg0, UnkObj2FBD28_arg1 *arg1)
+{
+    f32 base[4][4];
+    f32 mtx[4][4];
+    f32 body[4][4];
+    f32 from[4];
+    f32 to[4];
+    f32 dir[4];
+    f32 way[4];
+    f32 angle;
+
+    if (arg1->mField2C != ((void *)0))
+    {
+        dir[0] = -((f32 *)arg1->mField2C)[0];
+        dir[1] = -((f32 *)arg1->mField2C)[1];
+        dir[2] = -((f32 *)arg1->mField2C)[2];
+    }
+    else if (arg1->mField30 != ((void *)0))
+    {
+        dir[0] = ((f32 *)arg1->mField30)[0];
+        dir[1] = ((f32 *)arg1->mField30)[1];
+        dir[2] = ((f32 *)arg1->mField30)[2];
+    }
+    else
+    {
+        dir[0] = arg0->mField64 - ((UnkObj2FBD28_temp_t3_4 *)arg1->mField08)->mField64;
+        dir[1] = arg0->mField68 - ((UnkObj2FBD28_temp_t3_4 *)arg1->mField08)->mField68;
+        dir[2] = arg0->mField6C - ((UnkObj2FBD28_temp_t3_4 *)arg1->mField08)->mField6C;
+    }
+    dir[1] = 0.0f;
+    {
+        f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            dir[0] *= scale;
+            dir[1] *= scale;
+            dir[2] *= scale;
+        }
+    }
+    angle = arg0->mField70 + func_00130E10(arg0);
+    matrixRotY(mtx, angle * 3.1415927f / 180.0f);
+    func_00191DF8(base, arg1->mField08, 0, 0);
+    if (((UnkObj2FBD28_elem *)arg0->mField04)->mField10 != 0)
+    {
+        func_00580458((f32 *)body, ((UnkObj2FBD28_elem *)*(void **)((u8 *)arg1->mField08 + 4))->mField10, base);
+    }
+    from[0] = arg0->mField64 + arg0->mField1A8;
+    from[1] = arg0->mField68 + arg0->mField1AC;
+    from[2] = arg0->mField6C + arg0->mField1B0;
+    to[0] = ((UnkObj2FBD28_temp_t3_4 *)arg1->mField08)->mField64 + ((UnkObj2FBD28_temp_t3_4 *)arg1->mField08)->mField1A8;
+    to[1] = ((UnkObj2FBD28_temp_t3_4 *)arg1->mField08)->mField68 + ((UnkObj2FBD28_temp_t3_4 *)arg1->mField08)->mField1AC;
+    to[2] = ((UnkObj2FBD28_temp_t3_4 *)arg1->mField08)->mField6C + ((UnkObj2FBD28_temp_t3_4 *)arg1->mField08)->mField1B0;
+    way[0] = dir[0];
+    way[1] = dir[1];
+    way[2] = dir[2];
+    if (arg0->mField1CC <= 0.0f)
+    {
+        if (mtx[2][0] * dir[0] + mtx[2][1] * dir[1] + mtx[2][2] * dir[2] > 0.0f)
+        {
+            func_0012D3F0(arg0, 0x95, 0.0f, 1.8f);
+        }
+        else
+        {
+            f32 turn = angle + 180.0f;
+
+            func_0012D3F0(arg0, 0x92, 0.0f, 1.8f);
+            turn = turn - func_005CB300((turn - -180.0f) / 360.0f) * 360.0f;
+            arg0->mFieldC4 = turn;
+            arg0->mField70 = turn;
+        }
+        return 1;
+    }
+    if (mtx[2][0] * dir[0] + mtx[2][1] * dir[1] + mtx[2][2] * dir[2] > 0.0f)
+    {
+        if (body[0][0] * dir[0] + body[0][1] * dir[1] + body[0][2] * dir[2] > 0.0f)
+        {
+            func_0012D3F0(arg0, 0x96, 0.0f, 1.8f);
+        }
+        else
+        {
+            func_0012D3F0(arg0, 0x97, 0.0f, 1.8f);
+        }
+    }
+    else if (body[0][0] * dir[0] + body[0][1] * dir[1] + body[0][2] * dir[2] > 0.0f)
+    {
+        func_0012D3F0(arg0, 0x93, 0.0f, 1.8f);
+    }
+    else
+    {
+        func_0012D3F0(arg0, 0x94, 0.0f, 1.8f);
     }
     return 0;
 }

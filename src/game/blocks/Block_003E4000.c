@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 
 void matrixRotY(f32);
 
@@ -88,4 +89,150 @@ s32 func_003E74C0(UnkObj3E74C0 *arg0, s32 arg1, UnkObj3E74C0_arg2 *arg2)
         var_v0 = ((((UnkObj3E74C0_temp_s0 *)temp_s0)->mField20 ^ 5) == 0) ? -1 : var_v0;
     }
     return var_v0;
+}
+
+extern char data_006B09E0;
+s32 bgPortalCrossed(void *, f32 *, s32, s32, s32, s32, s32);
+void func_001DFF18(s32, s32, s32, f32 *, f32 *, s32, f32);
+void func_001E62D0(s32, f32 *, f32 *, void *, s32, s32, s32, s32, f32, f32, s32, s32);
+void matrixVecMul(void *, f32 *);
+void func_00111B00(void *);
+void func_00111A00(void *);
+
+/* Synthesized from m2c (0x003E7B40) */
+typedef struct UnkObj3E7B40
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    char pad14[0x20];
+    s32 mField34; /* 0x34 */
+    char pad38[0x2C];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0xC];
+    s32 mField7C; /* 0x7C */
+} UnkObj3E7B40;
+typedef struct UnkObj3E7B40_arg3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj3E7B40_arg3;
+typedef struct UnkObj3E7B40_temp_a5
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj3E7B40_temp_a5;
+typedef struct UnkObj3E7B40_temp_t3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj3E7B40_temp_t3;
+typedef struct UnkObj3E7B40_elem
+{
+    char pad00[0x6C];
+    s32 mField6C; /* 0x6C */
+} UnkObj3E7B40_elem;
+typedef struct UnkObj3E7B40_sp20
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    char pad1C[0x4];
+} UnkObj3E7B40_sp20;
+typedef struct UnkObj3E7B40_sp40
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj3E7B40_sp40;
+typedef struct UnkObj3E7B40_sp50
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x18];
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    s8 mField28; /* 0x28 */
+    char pad29[0x7];
+} UnkObj3E7B40_sp50;
+
+typedef struct UnkObj3E7B40_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj3E7B40_vec;
+
+void func_003E7B40(UnkObj3E7B40 *arg0, s32 arg1, s32 arg2, UnkObj3E7B40_arg3 *arg3)
+{
+    f32 at[4];
+    f32 dir[4];
+    f32 to[4];
+    f32 rel[4];
+    UnkObj3E7B40_sp50 fx;
+    s32 packed = ((s32 *)&data_006B09E0)[arg1];
+    s32 *kind = (s32 *)((UnkObj3E7B40_temp_a5 *)arg0->mField04)->mField04;
+    u8 *spot = (u8 *)((UnkObj3E7B40_elem *)((u8 *)kind - *kind * 0xB0 + (packed >> 16) * 0xB0))->mField6C + (packed & 0xFFFF) * 0x18;
+    s32 room;
+
+    at[0] = ((f32 *)spot)[0];
+    at[1] = ((f32 *)spot)[1];
+    at[2] = ((f32 *)spot)[2];
+    if ((arg0->mField10 | arg0->mField0C) & 0xFFFF)
+    {
+        u8 *mtx = (u8 *)((UnkObj3E7B40_temp_a5 *)arg0->mField04)->mField10;
+
+        matrixVecMul(arg1 < 2 ? mtx + 0x100 : mtx + 0xC0, at);
+    }
+    matrixVecMul(arg2, at);
+    to[0] = arg3->mField00 + arg0->mField64;
+    to[1] = arg3->mField04 + arg0->mField68;
+    to[2] = arg3->mField08 + arg0->mField6C;
+    to[1] += at[1];
+    at[0] += arg0->mField64;
+    at[1] += arg0->mField68;
+    at[2] += arg0->mField6C;
+    dir[0] = to[0] - at[0];
+    dir[1] = to[1] - at[1];
+    dir[2] = to[2] - at[2];
+    {
+        f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            dir[0] *= scale;
+            dir[1] *= scale;
+            dir[2] *= scale;
+        }
+    }
+    at[0] += dir[0] * 0.2f;
+    at[1] += dir[1] * 0.2f;
+    at[2] += dir[2] * 0.2f;
+    rel[0] = at[0] - arg0->mField64;
+    rel[1] = at[1] - arg0->mField68;
+    rel[2] = at[2] - arg0->mField6C;
+    room = bgPortalCrossed((u8 *)arg0 + 0x64, rel, arg0->mField34, 0, 0, 0, 0);
+    func_001DFF18(0, 2, -1, at, dir, -1, 1.0f);
+    func_001E62D0(0x1E, at, dir, arg0, arg0->mField7C, 2, 0, room, 1.0f, 0.1f, 0x184, 1);
+    func_00111B00(&fx);
+    fx.mField28 = 1;
+    fx.mField00 = 0x4C4;
+    fx.mField1C = at[0];
+    fx.mField20 = at[1];
+    fx.mField24 = at[2];
+    func_00111A00(&fx);
 }

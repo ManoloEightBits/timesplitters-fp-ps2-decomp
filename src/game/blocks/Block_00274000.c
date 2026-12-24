@@ -1448,3 +1448,453 @@ void func_00274F90(UnkObj274F90 *arg0, UnkObj274F90_arg1 *arg1, UnkObj274F90_arg
     arg1->mField04 = arg2->mField08 * arg0->mField00 - arg2->mField00 * arg0->mField08;
     arg1->mField08 = arg2->mField00 * arg0->mField04 - arg2->mField04 * arg0->mField00;
 }
+
+/* Synthesized from m2c (0x00277140) */
+typedef struct UnkObj277140
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+} UnkObj277140;
+typedef struct UnkObj277140_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj277140_arg1;
+typedef struct UnkObj277140_elem
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj277140_elem;
+
+typedef struct UnkObj277140_arg1_f
+{
+    s32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj277140_arg1_f;
+
+typedef struct UnkObj277140_f
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+} UnkObj277140_f;
+
+void func_00277140(UnkObj277140_f *arg0, UnkObj277140_arg1_f *arg1)
+{
+    f32 along[4];
+    f32 side[4];
+    f32 up[3] = { 1.0f, 0.0f, 0.0f };
+    f32 dot;
+
+    if (fabsf(((f32 *)arg1)[0] * up[0] + ((f32 *)arg1)[1] * up[1] + ((f32 *)arg1)[2] * up[2]) > 0.999f)
+    {
+        up[0] = 0.0f;
+        up[1] = 0.0f;
+        up[2] = 1.0f;
+    }
+    dot = ((f32 *)arg1)[0] * up[0] + ((f32 *)arg1)[1] * up[1] + ((f32 *)arg1)[2] * up[2];
+    along[0] = ((f32 *)arg1)[0] * dot;
+    along[1] = ((f32 *)arg1)[1] * dot;
+    along[2] = ((f32 *)arg1)[2] * dot;
+    side[0] = up[0] - along[0];
+    side[1] = up[1] - along[1];
+    side[2] = up[2] - along[2];
+    {
+        f32 length = side[0] * side[0] + side[1] * side[1] + side[2] * side[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            side[0] *= scale;
+            side[1] *= scale;
+            side[2] *= scale;
+        }
+    }
+    {
+        f32 x = ((f32 *)arg1)[1] * side[2] - ((f32 *)arg1)[2] * side[1];
+        f32 y = ((f32 *)arg1)[2] * side[0] - ((f32 *)arg1)[0] * side[2];
+        f32 z = ((f32 *)arg1)[0] * side[1] - ((f32 *)arg1)[1] * side[0];
+
+        ((f32 *)arg0)[0] = x;
+        ((f32 *)arg0)[1] = y;
+        ((f32 *)arg0)[2] = z;
+        ((f32 *)arg0)[3] = 0.0f;
+        ((f32 *)arg0)[4] = ((f32 *)arg1)[0];
+        ((f32 *)arg0)[5] = ((f32 *)arg1)[1];
+        ((f32 *)arg0)[6] = ((f32 *)arg1)[2];
+        ((f32 *)arg0)[7] = 0.0f;
+        ((f32 *)arg0)[8] = side[0];
+        ((f32 *)arg0)[9] = side[1];
+        ((f32 *)arg0)[10] = side[2];
+        ((f32 *)arg0)[11] = 0.0f;
+        ((f32 *)arg0)[12] = 0.0f;
+        ((f32 *)arg0)[13] = 0.0f;
+        ((f32 *)arg0)[14] = 0.0f;
+        ((f32 *)arg0)[15] = 1.0f;
+    }
+}
+
+/* Synthesized from m2c (0x002772D8) */
+typedef struct UnkObj2772D8
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+} UnkObj2772D8;
+typedef struct UnkObj2772D8_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj2772D8_arg1;
+typedef struct UnkObj2772D8_elem
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj2772D8_elem;
+
+void func_002772D8(UnkObj2772D8 *arg0, UnkObj2772D8_arg1 *arg1)
+{
+    f32 along[4];
+    f32 side[4];
+    f32 up[3] = { 1.0f, 0.0f, 0.0f };
+    f32 scale;
+    f32 dot;
+
+    dot = arg1->mField00 * up[0] + arg1->mField04 * up[1] + arg1->mField08 * up[2];
+    if (fabsf(dot) > 0.9999f)
+    {
+        if (dot > 0.0f)
+        {
+            up[0] = 0.0f;
+            up[1] = 0.0f;
+            up[2] = -1.0f;
+        }
+        else
+        {
+            up[0] = 0.0f;
+            up[1] = 0.0f;
+            up[2] = 1.0f;
+        }
+    }
+    scale = arg1->mField00 * up[0] + arg1->mField04 * up[1] + arg1->mField08 * up[2];
+    along[0] = arg1->mField00 * scale;
+    along[1] = arg1->mField04 * scale;
+    along[2] = arg1->mField08 * scale;
+    side[0] = up[0] - along[0];
+    side[1] = up[1] - along[1];
+    side[2] = up[2] - along[2];
+    {
+        f32 length = side[0] * side[0] + side[1] * side[1] + side[2] * side[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            side[0] *= scale;
+            side[1] *= scale;
+            side[2] *= scale;
+        }
+    }
+    {
+        f32 x = side[1] * arg1->mField08 - side[2] * arg1->mField04;
+        f32 y = side[2] * arg1->mField00 - side[0] * arg1->mField08;
+        f32 z = side[0] * arg1->mField04 - side[1] * arg1->mField00;
+
+        ((f32 *)arg0)[0] = arg1->mField00;
+        ((f32 *)arg0)[1] = arg1->mField04;
+        ((f32 *)arg0)[2] = arg1->mField08;
+        ((f32 *)arg0)[3] = 0.0f;
+        ((f32 *)arg0)[4] = x;
+        ((f32 *)arg0)[5] = y;
+        ((f32 *)arg0)[6] = z;
+        ((f32 *)arg0)[7] = 0.0f;
+        ((f32 *)arg0)[8] = side[0];
+        ((f32 *)arg0)[9] = side[1];
+        ((f32 *)arg0)[10] = side[2];
+        ((f32 *)arg0)[11] = 0.0f;
+        ((f32 *)arg0)[12] = 0.0f;
+        ((f32 *)arg0)[13] = 0.0f;
+        ((f32 *)arg0)[14] = 0.0f;
+        ((f32 *)arg0)[15] = 1.0f;
+    }
+}
+
+/* Synthesized from m2c (0x00277490) */
+typedef struct UnkObj277490
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+} UnkObj277490;
+typedef struct UnkObj277490_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj277490_arg1;
+typedef struct UnkObj277490_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj277490_arg2;
+
+typedef struct UnkObj277490_f
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    s32 mField3C; /* 0x3C */
+} UnkObj277490_f;
+
+typedef struct UnkObj277490_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj277490_vec;
+
+void func_00277490(UnkObj277490_f *arg0, UnkObj277490_arg1 *arg1, UnkObj277490_arg2 *arg2)
+{
+    f32 along[4];
+    f32 side[4];
+    f32 scale;
+    f32 dot = arg1->mField00 * arg2->mField00 + arg1->mField04 * arg2->mField04 + arg1->mField08 * arg2->mField08;
+
+    if (fabsf(dot) > 0.9999f)
+    {
+        if (dot > 0.0f)
+        {
+            arg2->mField00 = 0.0f;
+            arg2->mField04 = 0.0f;
+            arg2->mField08 = -1.0f;
+        }
+        else
+        {
+            arg2->mField00 = 0.0f;
+            arg2->mField04 = 0.0f;
+            arg2->mField08 = 1.0f;
+        }
+    }
+    scale = arg1->mField00 * arg2->mField00 + arg1->mField04 * arg2->mField04 + arg1->mField08 * arg2->mField08;
+    along[0] = arg1->mField00 * scale;
+    along[1] = arg1->mField04 * scale;
+    along[2] = arg1->mField08 * scale;
+    side[0] = arg2->mField00 - along[0];
+    side[1] = arg2->mField04 - along[1];
+    side[2] = arg2->mField08 - along[2];
+    {
+        f32 length = side[0] * side[0] + side[1] * side[1] + side[2] * side[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            side[0] *= scale;
+            side[1] *= scale;
+            side[2] *= scale;
+        }
+    }
+    {
+        f32 x = side[1] * arg1->mField08 - side[2] * arg1->mField04;
+        f32 y = side[2] * arg1->mField00 - side[0] * arg1->mField08;
+        f32 z = side[0] * arg1->mField04 - side[1] * arg1->mField00;
+
+        ((f32 *)arg0)[0] = arg1->mField00;
+        ((f32 *)arg0)[1] = arg1->mField04;
+        ((f32 *)arg0)[2] = arg1->mField08;
+        ((f32 *)arg0)[3] = 0.0f;
+        ((f32 *)arg0)[4] = x;
+        ((f32 *)arg0)[5] = y;
+        ((f32 *)arg0)[6] = z;
+        ((f32 *)arg0)[7] = 0.0f;
+        ((f32 *)arg0)[8] = side[0];
+        ((f32 *)arg0)[9] = side[1];
+        ((f32 *)arg0)[10] = side[2];
+        ((f32 *)arg0)[11] = 0.0f;
+        ((f32 *)arg0)[12] = 0.0f;
+        ((f32 *)arg0)[13] = 0.0f;
+        ((f32 *)arg0)[14] = 0.0f;
+        ((f32 *)arg0)[15] = 1.0f;
+    }
+}
+
+/* Synthesized from m2c (0x00277640) */
+typedef struct UnkObj277640
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+} UnkObj277640;
+typedef struct UnkObj277640_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj277640_arg1;
+
+typedef struct UnkObj277640_f
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+    f32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+} UnkObj277640_f;
+
+void func_00277640(UnkObj277640_f *arg0, UnkObj277640_arg1 *arg1)
+{
+    f32 along[4];
+    f32 side[4];
+    f32 up[4];
+    f32 scale;
+    f32 dot = arg1->mField00 * ((f32 *)arg0)[8] + arg1->mField04 * ((f32 *)arg0)[9] + arg1->mField08 * ((f32 *)arg0)[10];
+
+    if (fabsf(dot) > 0.9999f)
+    {
+        s32 bits = (*(s32 *)&dot & 0x80000000) | 0x3F800000;
+        f32 sign = *(f32 *)&bits;
+
+        up[0] = ((f32 *)arg0)[0] * sign;
+        up[1] = ((f32 *)arg0)[1] * sign;
+        up[2] = ((f32 *)arg0)[2] * sign;
+    }
+    else
+    {
+        up[0] = ((f32 *)arg0)[8];
+        up[1] = ((f32 *)arg0)[9];
+        up[2] = ((f32 *)arg0)[10];
+    }
+    scale = arg1->mField00 * up[0] + arg1->mField04 * up[1] + arg1->mField08 * up[2];
+    along[0] = arg1->mField00 * scale;
+    along[1] = arg1->mField04 * scale;
+    along[2] = arg1->mField08 * scale;
+    side[0] = up[0] - along[0];
+    side[1] = up[1] - along[1];
+    side[2] = up[2] - along[2];
+    {
+        f32 length = side[0] * side[0] + side[1] * side[1] + side[2] * side[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            side[0] *= scale;
+            side[1] *= scale;
+            side[2] *= scale;
+        }
+    }
+    {
+        f32 x = arg1->mField04 * side[2] - arg1->mField08 * side[1];
+        f32 y = arg1->mField08 * side[0] - arg1->mField00 * side[2];
+        f32 z = arg1->mField00 * side[1] - arg1->mField04 * side[0];
+
+        ((f32 *)arg0)[0] = x;
+        ((f32 *)arg0)[1] = y;
+        ((f32 *)arg0)[2] = z;
+        ((f32 *)arg0)[3] = 0.0f;
+        ((f32 *)arg0)[4] = arg1->mField00;
+        ((f32 *)arg0)[5] = arg1->mField04;
+        ((f32 *)arg0)[6] = arg1->mField08;
+        ((f32 *)arg0)[7] = 0.0f;
+        ((f32 *)arg0)[8] = side[0];
+        ((f32 *)arg0)[9] = side[1];
+        ((f32 *)arg0)[10] = side[2];
+        ((f32 *)arg0)[11] = 0.0f;
+        ((f32 *)arg0)[12] = 0.0f;
+        ((f32 *)arg0)[13] = 0.0f;
+        ((f32 *)arg0)[14] = 0.0f;
+        ((f32 *)arg0)[15] = 1.0f;
+    }
+}

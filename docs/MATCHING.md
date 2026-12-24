@@ -207,6 +207,11 @@ Facts checked with all three: `-mabi=eabi` is the default (`.mdebug.eabi64`), `i
   `length = v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; if (length > 1e-07f) { scale = rsqrtf(1.0f, length); v[0] *= scale; ... }`. m2c keeps the
   coordinates in temporaries, which take other registers (`normalize_forms.py`). With several in one function each has its own `length`
   (`func_001F6A70`). m2c drafts it as `a / sqrtf(b)`, and the converter puts the inline where the game has the instruction.
+  A dot product worked out twice needs its own variable the second time (`func_002772D8`), and a cross product goes into three locals
+  that are stored afterwards (`func_00277140`).
+- **What m2c leaves out:** a store nobody reads (a position copied to the stack), an argument that is still in its register
+  (`func_001A8E08`) and the address of a constant table, which it writes `""` (`data_refs.py` finds it). An array on the stack that is
+  never used makes the frame 0x10 larger (`func_0027DA50`); a float constant the game loads before a loop can be a local (`step`, same function).
 - **Structure copies:** 651 `ldl` and 646 `sdl`, the unaligned 8-byte copies GCC makes for an assignment between
   structures; `inspect_tu.py --m2c` drafts them as `M2C_COPY<bytes>(dst, src)`.
 - **Frame pointer:** every function of the game's code sets `$fp` (`daddu $fp, $sp, $zero`), even an empty one

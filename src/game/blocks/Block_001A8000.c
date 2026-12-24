@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 
 // Functions of 0x001A8000..0x001ABFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -631,4 +632,138 @@ s32 func_001A98C0(s32 arg0, s32 arg1)
         return arg1 != 0 ? 0x668 : -1;
     }
     return -1;
+}
+
+void func_00191DF8(void *, void *, s32, s32);
+void matrixRotZXY(void *, f32, f32, f32);
+void matrixVecRotAligned(void *, f32 *);
+void func_0039A710(void *, f32 *);
+
+/* Synthesized from m2c (0x001A8E08) */
+typedef struct UnkObj1A8E08
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj1A8E08;
+typedef struct UnkObj1A8E08_arg3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj1A8E08_arg3;
+typedef struct UnkObj1A8E08_arg4
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj1A8E08_arg4;
+typedef struct UnkObj1A8E08_temp_s3
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    char pad10[0xC];
+    f32 mField1C; /* 0x1C */
+    char pad20[0x4];
+    f32 mField24; /* 0x24 */
+    char pad28[0x4];
+    f32 mField2C; /* 0x2C */
+    char pad30[0x38];
+    void *mField68; /* 0x68 */
+    char pad6C[0x160];
+    f32 mField1CC; /* 0x1CC */
+} UnkObj1A8E08_temp_s3;
+typedef struct UnkObj1A8E08_temp_t3
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x138];
+    f32 mField1A8; /* 0x1A8 */
+    f32 mField1AC; /* 0x1AC */
+    f32 mField1B0; /* 0x1B0 */
+} UnkObj1A8E08_temp_t3;
+typedef struct UnkObj1A8E08_sp0
+{
+    char pad00[0x40];
+} UnkObj1A8E08_sp0;
+typedef struct UnkObj1A8E08_sp40
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj1A8E08_sp40;
+typedef struct UnkObj1A8E08_sp80
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x1C];
+} UnkObj1A8E08_sp80;
+
+void func_001A8E08(UnkObj1A8E08 *arg0, s32 arg1, s32 arg2, UnkObj1A8E08_arg3 *arg3, UnkObj1A8E08_arg4 *arg4)
+{
+    f32 body[4][4];
+    f32 turn[4][4];
+    f32 mtx[4][4];
+    f32 at[4];
+    f32 base[4];
+    f32 a[4];
+    f32 b[4];
+    UnkObj1A8E08_temp_s3 *data = (UnkObj1A8E08_temp_s3 *)arg0->mField7C;
+
+    at[0] = 0.0f;
+    at[1] = 0.0f;
+    at[2] = 0.0f;
+    func_001A9198(arg0, a);
+    func_001A90E8(arg0, arg1, arg2, b);
+    at[0] = b[0] - a[0];
+    at[1] = b[1] - a[1];
+    at[2] = b[2] - a[2];
+    func_00191DF8(body, arg0, 0, 0);
+    matrixRotZXY(turn, data->mField1C * 3.1415927f / 180.0f, data->mField24 * 3.1415927f / 180.0f, data->mField2C * 3.1415927f / 180.0f);
+    func_00580458(mtx, body, turn);
+    func_0039A710(arg0, base);
+    matrixVecRotAligned(mtx, at);
+    at[0] += base[0];
+    at[1] += base[1];
+    at[2] += base[2];
+    if (arg3 != ((void *)0))
+    {
+        arg3->mField00 = at[0];
+        arg3->mField04 = at[1];
+        arg3->mField08 = at[2];
+    }
+    if (arg4 != ((void *)0))
+    {
+        if (data->mField0C == 0x17)
+        {
+            matrixRotZXY(turn, (data->mField1C + data->mField1CC) * 3.1415927f / 180.0f, data->mField24 * 3.1415927f / 180.0f, data->mField2C * 3.1415927f / 180.0f);
+            func_00580458(mtx, body, turn);
+        }
+        if (data->mField68 != ((void *)0))
+        {
+            arg4->mField00 = ((UnkObj1A8E08_temp_t3 *)data->mField68)->mField64 + ((UnkObj1A8E08_temp_t3 *)data->mField68)->mField1A8;
+            arg4->mField04 = ((UnkObj1A8E08_temp_t3 *)data->mField68)->mField68 + ((UnkObj1A8E08_temp_t3 *)data->mField68)->mField1AC;
+            arg4->mField08 = ((UnkObj1A8E08_temp_t3 *)data->mField68)->mField6C + ((UnkObj1A8E08_temp_t3 *)data->mField68)->mField1B0;
+            arg4->mField00 -= base[0];
+            arg4->mField04 -= base[1];
+            arg4->mField08 -= base[2];
+            {
+                f32 length = arg4->mField00 * arg4->mField00 + arg4->mField04 * arg4->mField04 + arg4->mField08 * arg4->mField08;
+                if (length > 1e-07f)
+                {
+                    f32 scale = rsqrtf(1.0f, length);
+
+                    arg4->mField00 *= scale;
+                    arg4->mField04 *= scale;
+                    arg4->mField08 *= scale;
+                }
+            }
+        }
+        else
+        {
+            arg4->mField00 = mtx[2][0];
+            arg4->mField04 = mtx[2][1];
+            arg4->mField08 = mtx[2][2];
+        }
+    }
+    return;
 }

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 #include "game/player.h"
 
 // Functions of 0x00338000..0x0033BFFF whose class and translation unit are not known yet.
@@ -907,4 +908,154 @@ void func_0033B470(UnkObj33B470 *arg0)
         ((UnkObj33B470_temp_t0 *)temp_t0)->mField40 = (f32) 1.98f;
         func_0018C060(arg0, 3, 0);
     }
+}
+
+void func_002041B0(s32, f32);
+s32 func_00206910(s32, s32, s32, void *, void *, f32);
+void matrixRotY(void *, f32);
+void matrixVecMul(void *, f32 *);
+s32 netGetNumLocalPlayers();
+
+/* Synthesized from m2c (0x0033AF08) */
+typedef struct UnkObj33AF08
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x5C];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    f32 mField70; /* 0x70 */
+    char pad74[0x5C];
+    f32 mFieldD0; /* 0xD0 */
+    char padD4[0xD0];
+    f32 mField1A4; /* 0x1A4 */
+} UnkObj33AF08;
+typedef struct UnkObj33AF08_elem
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj33AF08_elem;
+typedef struct UnkObj33AF08_sp0
+{
+    char pad00[0x40];
+} UnkObj33AF08_sp0;
+typedef struct UnkObj33AF08_sp50
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj33AF08_sp50;
+typedef struct UnkObj33AF08_sp60
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj33AF08_sp60;
+typedef struct UnkObj33AF08_sp70
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj33AF08_sp70;
+typedef struct UnkObj33AF08_sp80
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    char pad1C[0x4];
+} UnkObj33AF08_sp80;
+
+void func_0033AF08(UnkObj33AF08 *arg0)
+{
+    f32 mtx[4][4];
+    f32 from[4];
+    f32 at[4];
+    f32 to[4];
+    f32 dir[4];
+    f32 time = data_00669388 * (1.0f / (f32)data_0066EBA8);
+
+    to[0] = arg0->mField64;
+    to[1] = arg0->mField68;
+    to[2] = arg0->mField6C;
+    to[2] += 1.5f;
+    at[0] = to[0] - arg0->mField64;
+    at[1] = to[1] - arg0->mField68;
+    at[2] = to[2] - arg0->mField6C;
+    matrixRotY(mtx, arg0->mField70);
+    matrixVecMul(mtx, at);
+    from[0] = arg0->mField64 + at[0];
+    from[1] = arg0->mField68 + at[2];
+    from[2] = arg0->mField6C + at[2];
+    if (arg0->mField1A4 >= 0.0f)
+    {
+        f32 step = time * 5.0f;
+
+        if (fabsf(arg0->mFieldD0 - 15.0f) < step)
+        {
+            arg0->mFieldD0 = 15.0f;
+        }
+        else if (arg0->mFieldD0 < 15.0f)
+        {
+            arg0->mFieldD0 += step;
+        }
+        else if (arg0->mFieldD0 > 15.0f)
+        {
+            arg0->mFieldD0 -= step;
+        }
+        arg0->mField1A4 -= time;
+        arg0->mField70 += arg0->mFieldD0 * time;
+    }
+    else if (arg0->mField1A4 >= -2.0f)
+    {
+        if (arg0->mFieldD0 > 0.0f)
+        {
+            f32 near[4];
+            f32 tip[4];
+            s32 spark;
+
+            arg0->mFieldD0 -= time * 5.0f;
+            arg0->mField70 += arg0->mFieldD0 * time;
+            tip[0] = arg0->mField64;
+            tip[1] = arg0->mField68;
+            tip[2] = arg0->mField6C;
+            tip[2] += 1.5f;
+            near[0] = tip[0] - arg0->mField64;
+            near[1] = tip[1] - arg0->mField68;
+            near[2] = tip[2] - arg0->mField6C;
+            matrixRotY(mtx, arg0->mField70);
+            matrixVecMul(mtx, near);
+            to[0] = arg0->mField64 + near[0];
+            to[1] = arg0->mField68 + near[2];
+            to[2] = arg0->mField6C + near[2];
+            dir[0] = to[0] - from[0];
+            dir[1] = to[1] - from[1];
+            dir[2] = to[2] - from[2];
+            {
+                f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+                if (length > 1e-07f)
+                {
+                    f32 scale = rsqrtf(1.0f, length);
+
+                    dir[0] *= scale;
+                    dir[1] *= scale;
+                    dir[2] *= scale;
+                }
+            }
+            spark = func_00206910(0, 0x36, netGetNumLocalPlayers() == 1 ? 0 : 0x80000, to, dir, 0.0f);
+            func_002041B0(spark, func_00277F18());
+            arg0->mField1A4 -= time;
+        }
+        else
+        {
+            ((UnkObj33AF08_elem *)arg0->mField04)->mField40 = 0x23;
+            func_0018C060(arg0, 3, 0);
+        }
+    }
+    return;
 }

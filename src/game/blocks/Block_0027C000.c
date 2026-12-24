@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 
 // Functions of 0x0027C000..0x0027FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -415,4 +416,111 @@ void func_0027EAB8(UnkObj27EAB8 *arg0)
         var_f13 = 15.0f;
     }
     func_00113AC8(((u8 *)arg0) + 0x228, ((u8 *)arg0) + 0x64, var_a2, 0, var_f12, var_f13, 1.0f);
+}
+
+extern char data_00812B50;
+extern char data_0066B778;
+
+/* Synthesized from m2c (0x0027DA50) */
+typedef struct UnkObj27DA50_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj27DA50_arg1;
+typedef struct UnkObj27DA50_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj27DA50_arg2;
+typedef struct UnkObj27DA50_temp_t3
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+} UnkObj27DA50_temp_t3;
+typedef struct UnkObj27DA50_temp_t3_2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj27DA50_temp_t3_2;
+
+void func_0027DA50(s32 arg0, UnkObj27DA50_arg1 *arg1, UnkObj27DA50_arg2 *arg2, f32 fparg0)
+{
+    f32 dir[4];
+    f32 side[4];
+    f32 up[4];
+    f32 at[4];
+    f32 step = 0.0625f;
+    f32 along = 1.0f;
+    s32 i;
+
+    for (i = 16; i >= 0; i--)
+    {
+        f32 *in = (f32 *)&data_00812B50 + arg0 * 51 + i * 3;
+        f32 *out;
+        f32 a = in[0];
+        f32 b = in[2];
+        f32 left = 1.0f - along;
+        f32 x;
+        f32 y;
+        s32 axis;
+
+        dir[0] = arg2->mField00 - arg1->mField00;
+        dir[1] = arg2->mField04 - arg1->mField04;
+        dir[2] = arg2->mField08 - arg1->mField08;
+        {
+            f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+            if (length > 1e-07f)
+            {
+                f32 scale = rsqrtf(1.0f, length);
+
+                dir[0] *= scale;
+                dir[1] *= scale;
+                dir[2] *= scale;
+            }
+        }
+        x = fabsf(dir[0]);
+        y = fabsf(dir[1]);
+        if (x < y && x < fabsf(dir[2]))
+        {
+            axis = 0;
+        }
+        else if (y < fabsf(dir[2]))
+        {
+            axis = 1;
+        }
+        else
+        {
+            axis = 2;
+        }
+        switch (axis)
+        {
+        case 0:
+            side[0] = 0.0f;
+            side[1] = dir[2];
+            side[2] = -dir[1];
+            break;
+        case 1:
+            side[0] = -dir[2];
+            side[1] = 0.0f;
+            side[2] = dir[0];
+            break;
+        case 2:
+            side[0] = dir[1];
+            side[1] = -dir[0];
+            side[2] = 0.0f;
+            break;
+        }
+        up[0] = side[1] * dir[2] - side[2] * dir[1];
+        up[1] = side[2] * dir[0] - side[0] * dir[2];
+        up[2] = side[0] * dir[1] - side[1] * dir[0];
+        out = (f32 *)&data_0066B778 + i * 3;
+        out[0] = arg1->mField00 * along + arg2->mField00 * left + side[0] * a * fparg0 + up[0] * b * fparg0;
+        out[1] = arg1->mField04 * along + arg2->mField04 * left + side[1] * a * fparg0 + up[1] * b * fparg0;
+        out[2] = arg1->mField08 * along + arg2->mField08 * left + side[2] * a * fparg0 + up[2] * b * fparg0;
+        along -= step;
+    }
 }

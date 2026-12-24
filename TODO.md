@@ -157,11 +157,13 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      4 bytes in while the counter goes down), `func_0016B310` (15.5: the loads of the window's edges before the end of the loop), `func_002275D0`,
      `func_002E9D20`, `func_00142930` (1.5 each: one more copy of a parameter), `func_001ACFD0`, `func_004BA918`, `func_002C9B50`, `func_002E1930`.
      **Vectors made of length 1** (`rsqrt.s`, solved on 2026-12-24, `docs/MATCHING.md`): 190 drafts have one (330 KB) and 30 of them do not compile.
-     The first 33 were by hand and with `normalize_forms.py`, up to 1,360 bytes; go on by distance with `closest.py --climb`. Near:
-     `func_00354198` (936 bytes, 0.5: `$s0` and `$s1` exchanged), `func_002824E0` (0.5: two saves crossed), `func_0019F1F0` (960, 2.5: a `nop`),
+     The first 42 were by hand and with `normalize_forms.py`, up to 1,360 bytes; go on by distance with `closest.py --climb`. Near:
+     `func_00354198` (936 bytes, 0.5: `$s0` and `$s1` exchanged), `func_001CB1D0` (1,128, 0.5: `$t5` and `$t6` in the product `best * 0xEB0`),
+     `func_004C3FC0` (640, 0.5: `$f4` and `$f7`), `func_002824E0` (0.5: two saves crossed), `func_0019F1F0` (960, 2.5: a `nop`),
      `func_001F5260` (3.5), `func_002841A8` (760, 4.5: a flag from two bits), `func_001B4B90` (680, 4.5: the count tested twice), `func_001B4E38`
-     (856, 6.5: one more saved float), `func_004C3D50` (13.5). Read, not written: `func_0031DAE8` (1,280), `func_002A6998` (1,184),
-     `func_003E7B40` (744), `func_001D95A0` (848).
+     (856, 6.5: one more saved float), `func_002945A8` (640, 6.5: `mField20` is read again), `func_0036B128` (584, 6.5: order of three `+=`),
+     `func_004C3D50` (13.5), `func_001C9FA8` (16.5), `func_0021A338` (1,248, 20.5: a particle emitter), `func_002A6998` (1,184, 35.5: it copies two
+     positions nobody reads), `func_0031DAE8` (1,280, 56.5). Read, not written: `func_001D95A0` (848), `func_0050C178`, `func_004C4648`, `func_003EC540`.
      Weather (`fx/weather.c`, `0x00228000` to `0x0022F500`): its state is one structure at `data_00660F38` (0x74 bytes) and four of 0x44 bytes
      at `data_00660DE8` for the fireflies; drops of 0x28 bytes, 100 or 32 for each player; textures of 0x68 bytes behind `data_00671420` (width at
      0x4C, height at 0x52, both u16). Next there: `func_0022C8E8` (0.5: the registers of `x` and the half height), `weatherRainRestart` (13.5: when
