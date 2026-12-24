@@ -452,7 +452,7 @@ void func_00221AB8(f32 fparg0, f32 fparg1)
 void matrixRotX(void *, f32);
 void matrixRotY(void *, f32);
 void matrixRotZ(void *, f32);
-void func_002760A0(void *, s32);
+void matrixVecMul(void *, s32);
 void func_00580458(void *, void *, void *);
 
 /* Synthesized from m2c (0x00221748) */
@@ -476,7 +476,7 @@ void func_00221748(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2)
     func_00580458(&sp0, &sp0, &sp40);
     matrixRotX(&sp40, fparg0);
     func_00580458(&sp0, &sp0, &sp40);
-    func_002760A0(&sp0, arg0);
+    matrixVecMul(&sp0, arg0);
 }
 
 void func_005D7F08(s32, s32, s32);

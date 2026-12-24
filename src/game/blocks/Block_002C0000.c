@@ -136,7 +136,7 @@ s32 func_002C3F38(u32 arg0)
 
 void func_00112010();
 void func_00112318();
-void func_001128C0();
+void musicEnd();
 void func_002C4F78(s32);
 void func_002C65F0();
 void func_002C72D8(s32);
@@ -149,7 +149,7 @@ void func_002C2688()
     temp_s1 = data_0076E880;
     func_00112010();
     data_0076E880 = 1;
-    func_001128C0();
+    musicEnd();
     func_00112318();
     data_0076E880 = temp_s1;
     func_002C4F78(0);

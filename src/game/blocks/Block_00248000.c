@@ -76,7 +76,7 @@ block_3:
     return var_f1;
 }
 
-void *func_00248CC0();
+void *hudAddMessage();
 extern char data_00662908;
 
 /* Synthesized from m2c (0x00248720) */
@@ -90,7 +90,7 @@ void func_00248720(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     void *temp_v0;
 
-    temp_v0 = func_00248CC0();
+    temp_v0 = hudAddMessage();
     if (temp_v0 != ((void *)0))
     {
         ((UnkObj248720_temp_v0 *)temp_v0)->mField15C = arg3;

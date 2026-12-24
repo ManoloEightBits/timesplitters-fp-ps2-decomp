@@ -96,7 +96,8 @@ void func_003B91F8();
 void func_005D7F08(s32, s32, s32);
 
 /* Synthesized from m2c (0x001C9490) */
-void func_001C9490(void)
+// name: TS2 OPM53 SCUS-97176 symtab playerReset (player/player.c)
+void playerReset(void)
 {
     s32 temp_v0;
 
@@ -111,7 +112,7 @@ void func_001C9490(void)
 }
 
 void func_00249340(u32, s32);
-void func_00248CC0(s32, s32, s32, f32);
+void hudAddMessage(s32, s32, s32, f32);
 
 /* Synthesized from m2c (0x001CA380) */
 typedef struct UnkObj1CA380
@@ -132,7 +133,7 @@ void func_001CA380(UnkObj1CA380 *arg0, s32 arg1)
             func_00249340(temp_a0, -1);
             return;
         }
-        func_00248CC0(temp_a0, 3, arg1, 0.0f);
+        hudAddMessage(temp_a0, 3, arg1, 0.0f);
     }
     return;
 }
@@ -344,7 +345,7 @@ void func_001C9A28(UnkObj1C9A28 *arg0)
         func_00249340(arg0->mField04, -1);
         if (data_00628E9D == 0xA)
         {
-            func_00248CC0(arg0->mField04, 4, func_00104B28(0xE3D), 0);
+            hudAddMessage(arg0->mField04, 4, func_00104B28(0xE3D), 0);
         }
         else
         {

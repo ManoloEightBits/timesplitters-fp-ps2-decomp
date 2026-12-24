@@ -176,7 +176,7 @@ void func_00290C10(s32 arg0, UnkObj290C10_arg1 *arg1)
     func_00294960(arg0);
 }
 
-void func_00276408(void *, f32 *);
+void matrixVecRotAligned(void *, f32 *);
 void func_00290A50(s32, f32 *, f32 *);
 
 /* Synthesized from m2c (0x00290960) */
@@ -224,11 +224,11 @@ void func_00290960(s32 arg0, UnkObj290960_arg1 *arg1, UnkObj290960_arg2 *arg2)
     sp0.mField00 = arg2->mField00;
     sp0.mField04 = arg2->mField04;
     sp0.mField08 = arg2->mField08;
-    func_00276408(temp_s1, &sp0);
+    matrixVecRotAligned(temp_s1, &sp0);
     sp10.mField00 = arg1->mField00;
     sp10.mField04 = arg1->mField04;
     sp10.mField08 = arg1->mField08;
-    func_00276408(temp_s1, &sp10);
+    matrixVecRotAligned(temp_s1, &sp10);
     sp10.mField00 += ((UnkObj290960_temp_s1 *)temp_s1)->mField140;
     sp10.mField04 += ((UnkObj290960_temp_s1 *)temp_s1)->mField144;
     sp10.mField08 += ((UnkObj290960_temp_s1 *)temp_s1)->mField148;

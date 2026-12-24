@@ -106,7 +106,7 @@ void func_004C2CD0(void)
 extern s32 data_00653A58;
 extern void * data_006D12B4;
 void matrixRotZXY(void *, f32, f32, f32);
-void func_00276388(void *, void *);
+void matrixVecRot(void *, void *);
 void func_00580750(void *);
 
 /* Synthesized from m2c (0x004C3C40) */
@@ -138,7 +138,7 @@ void func_004C3C40(void)
     ((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField04 = 0.0f;
     func_00580750(sp);
     matrixRotZXY(sp, 0.0f, (((UnkObj4C3C40_data_006D12B4 *)data_006D12B4)->mField3C * 3.1415927f) / 1.8e+02f, (((UnkObj4C3C40_data_006D12B4 *)data_006D12B4)->mField40 * 3.1415927f) / 1.8e+02f);
-    func_00276388(sp, &data_00653A58);
+    matrixVecRot(sp, &data_00653A58);
     ((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField00 = (f32) (((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField00 + ((UnkObj4C3C40_data_006D12B4 *)data_006D12B4)->mField44);
     ((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField04 = (f32) (((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField04 + ((UnkObj4C3C40_data_006D12B4 *)data_006D12B4)->mField48);
     ((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField08 = (f32) (((UnkObj4C3C40_elem *)(u8 *)(&data_00653A58))->mField08 + ((UnkObj4C3C40_data_006D12B4 *)data_006D12B4)->mField4C);

@@ -1171,3 +1171,10 @@ void func_002E7A88(UnkObj2E7A88 *arg0, s32 arg1)
     }
     return;
 }
+
+/* Synthesized from m2c (0x002E6698) */
+void func_002E6698(s32 arg0)
+{
+    data_00826604 = arg0;
+    (*(f32 *)((u8 *)&data_00826604 + 0x4)) = 1.0f;
+}

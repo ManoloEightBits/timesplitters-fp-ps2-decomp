@@ -694,9 +694,9 @@ void func_001FB6F0(s32, s32, s32, s32, s32, s32);
 void func_001FDF68(s32, s32, s32, s32, s32);
 void dlSelectTextureKick(s32);
 void func_002D0488(s32);
-void func_002D0BF8(s32, s32, s32, s32);
+void dlSetClip(s32, s32, s32, s32);
 void func_002D1048(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_002D9A38(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_004E02D8(void *);
 void func_005E2D00(s32);
@@ -743,12 +743,12 @@ void func_004E0638(void)
         var_s2 = 0;
         dlSetBlend(1);
         func_005E2D00(0);
-        func_002D0BF8(temp_s5, temp_s4, temp_s3, temp_s6);
+        dlSetClip(temp_s5, temp_s4, temp_s3, temp_s6);
         func_002D1048(0x10, data_00672E14, data_00672E18, data_00672E1C, temp_s5, temp_s4, temp_s3, temp_s6, 0);
         dlSetZB(0);
         dlSelectTextureKick(-6);
         dlSetBlend(0);
-        func_002D3698(temp_s5, temp_s4, temp_s3, temp_s6, temp_s5 * 0x10, temp_s4 * 0x10, temp_s3 * 0x10, temp_s6 * 0x10, 0x5A5A5A7F);
+        dlTextureRectangle(temp_s5, temp_s4, temp_s3, temp_s6, temp_s5 * 0x10, temp_s4 * 0x10, temp_s3 * 0x10, temp_s6 * 0x10, 0x5A5A5A7F);
         if (data_00831F40 > 0)
         {
             var_s1 = &data_00831CE8;
@@ -778,7 +778,7 @@ void func_004E0638(void)
         dlSetZB(0);
         func_001FDF68(temp_s5, temp_s4, temp_s3, temp_s6, 0xE);
         dlSetBlend(1);
-        func_002D0BF8(temp_s5, temp_s4, temp_s3, temp_s6);
+        dlSetClip(temp_s5, temp_s4, temp_s3, temp_s6);
         func_001FB6F0(miscTextureGetNum(0x331), temp_s5, temp_s4, temp_s3, temp_s6, 0x14);
         if (data_00831F40 > 0)
         {

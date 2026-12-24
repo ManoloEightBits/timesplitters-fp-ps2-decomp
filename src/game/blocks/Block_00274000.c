@@ -270,7 +270,8 @@ typedef struct UnkObj2760A0_arg1
     f32 mField08; /* 0x08 */
 } UnkObj2760A0_arg1;
 
-void func_002760A0(UnkObj2760A0 *arg0, UnkObj2760A0_arg1 *arg1)
+// name: TS2 OPM53 SCUS-97176 symtab matrixVecMul (util/matrix.c)
+void matrixVecMul(UnkObj2760A0 *arg0, UnkObj2760A0_arg1 *arg1)
 {
     f32 temp_f1;
     f32 temp_f5;
@@ -785,7 +786,8 @@ typedef struct UnkObj276388_arg1
     f32 mField08; /* 0x08 */
 } UnkObj276388_arg1;
 
-void func_00276388(UnkObj276388 *arg0, UnkObj276388_arg1 *arg1)
+// name: TS2 OPM53 SCUS-97176 symtab matrixVecRot (util/matrix.c)
+void matrixVecRot(UnkObj276388 *arg0, UnkObj276388_arg1 *arg1)
 {
     f32 x;
     f32 y;

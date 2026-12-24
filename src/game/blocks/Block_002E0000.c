@@ -8,7 +8,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_00135B70();                         // 0x00135B70
-s32 func_00136138(s32, s32, s32);            // 0x00136138
+s32 fileLoadTo(s32, s32, s32);            // 0x00136138
 void func_002E0B58(s32, s32, s32, s32, s32); // 0x002E0B58
 void GetFormat(s32);                     // 0x002E23C0
 void func_002E29D8();                        // 0x002E29D8
@@ -44,7 +44,7 @@ void ImageGetDetails(s32 arg0)
 {
     bigbuffer = data_0060CD08;
     downloadbuffer = data_0060CD08 + 0x10480;
-    func_00136138(arg0, bigbuffer, func_00135B70());
+    fileLoadTo(arg0, bigbuffer, func_00135B70());
     GetFormat(bigbuffer);
 }
 

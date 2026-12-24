@@ -416,7 +416,7 @@ void dlSetZB(s32);
 void dlSetBlend(s32);
 void dlSetPerspectiveMatrix(void *);
 void func_002EB0D8(void *);
-s32 func_00193E18(s32, s32);
+s32 propGfxRoom(s32, s32);
 
 /* Synthesized from m2c (0x002F5FD8) */
 typedef struct UnkObj2F5FD8_temp_a1
@@ -476,12 +476,12 @@ void func_002F5FD8(void)
             dlSetBlend(0);
             dlSetZB(4);
             temp_s1 = func_001813A8(1);
-            func_00193E18(currentplayer->localnum + 0xCA, 0);
+            propGfxRoom(currentplayer->localnum + 0xCA, 0);
             dlSetBlend(1);
             dlSetZB(5);
-            func_00193E18(currentplayer->localnum + 0xCA, 2);
+            propGfxRoom(currentplayer->localnum + 0xCA, 2);
             dlSetZB(2);
-            func_00193E18(currentplayer->localnum + 0xCA, 1);
+            propGfxRoom(currentplayer->localnum + 0xCA, 1);
             func_001813A8(temp_s1);
             if (currentplayer->localnum >= 0)
             {

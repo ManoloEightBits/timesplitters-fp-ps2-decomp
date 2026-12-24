@@ -66,7 +66,7 @@ tools/py tools/analysis/cc_table.py tools/probes/fesl_bool.cpp --flags "$G" --fl
 
 In the game's binary no function has the frame pointer's `daddu $fp, $sp, $zero` in the delay slot of its first `jal`; ours
 had it there. `as` moves an instruction into the slot unless a label stands between the two, and the labels come from the
-line numbers of `-g`. `void f(void) { g(); return; }` gives the game's `func_00108510` with `-g` (0 words differ) and never
+line numbers of `-g`. `void f(void) { g(); return; }` gives the game's `memdbReset` with `-g` (0 words differ) and never
 without it, whatever the source form. With `-g` all 5,010 functions that matched before still match, and 133 drafts that
 were already right began to. In the libraries five Fesl functions match only with it (`func_005983E8`) and none only without.
 
@@ -402,7 +402,7 @@ five by itself, the rest is for `draft_lab.py try`.
 - **An argument too many**: what was left in a register looks like an argument. The definition of the callee, if we have
   it, says how many there are; integers and floats are counted apart.
 - **Runs of stores**: with more than five, move one at a time (`func_003FDEE8`: nine).
-- **A last call, once more**: `func_00307BF8`, `func_0042FBA0` and `func_0025FCA8` needed only the explicit `return;`.
+- **A last call, once more**: `lvEnd`, `func_0042FBA0` and `func_0025FCA8` needed only the explicit `return;`.
 - The order of the declarations changes nothing: 915 close drafts with every local moved gave no match. Nor does the order of the
   statements, as a rule: `draft_permute.py order` tried every one-step order on 508 near forms (2026-12-23) and 3 matched. When
   only the order of the instructions differs, look for another cause.
@@ -610,5 +610,14 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
 - **Flags tested bit by bit**: `(f & 1) && (f & 4)` compiles to `(f & 5) == 5` with another load order and the field read again after it.
 - **A jump table longer than the cases seen**: one more `case` shares the default.
 - **Copies with `ldl`/`ldr`** (`M2C_COPY16` in a loop) are one assignment of structs with 4-byte alignment.
+- **Two variables that are fields of one structure**: when a register that holds an address does not agree, look for two `data_XXXXXXXX` less than
+  0x400 bytes apart. `data_006B4E04` is the byte 0x84 of `data_006B4D80` (`func_0042B608`): written so, the last seven words matched.
+  `step_forms.py` tries it on every draft.
+- **Two loads for a call in the other order**: one of the fields is a pointer. A pointer and an integer are different alias classes, so a store
+  between them lets one load move (`func_00516848`: `*(void **)&arg0->mField04`). Also in `step_forms.py`.
+- **A base read again in every turn of a loop** where the game reads it once: the global is a pointer, not an `s32`, and the integers stored in
+  the loop cannot change it. The reverse (the game stores after a load of ours) means that the global is an `s32`: `data_006B3CD0` was declared
+  `u8` in one block (`func_0052D460`).
+- **A test of a missing object that jumps to the end of the function**: `if (p != NULL) { if (p->n < 0) { return; } ... }`, not one long `&&`.
 - Permuter leftovers (`__typeof__`, `tmpN`, `!(!x)`) mean that the natural form is still to be found: writing the function again finds it more
   often than searching on.

@@ -599,3 +599,66 @@ block_3:
     }
     return var_v0;
 }
+
+extern char data_006A7110;
+extern s32 data_006A7440;
+extern s32 data_006B3C10;
+extern u8 data_00628E9D;
+extern s8 data_006B4E04;
+s32 *func_0042B4E0();
+s32 *func_0042ECF0();
+void *lvGetARCADESetup(s8);
+void *func_00383E48(s32);
+s32 func_0042EC08();
+s32 func_004F5550();
+s32 func_004F58D8();
+extern char data_006B1170;
+
+/* Synthesized from m2c (0x0042B608) */
+typedef struct UnkObj42B608_temp_v0
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+} UnkObj42B608_temp_v0;
+typedef struct UnkObj42B608_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x10];
+    s32 mField20; /* 0x20 */
+} UnkObj42B608_elem;
+
+s32 *func_0042B608(s32 arg0)
+{
+    s32 pick = func_0042EC08();
+
+    if (func_004F5550() != 0 && (func_004F58D8() != 0 || lvlevelnum < 0x65) && arg0 == 0)
+    {
+        return &data_006B3C10;
+    }
+    if (((struct { char pad00[0xC]; s32 mField0C; char pad10[0x10]; s32 mField20; char pad24[0x60]; s8 mField84; } *)&data_006B4D80)->mField0C == 6)
+    {
+        UnkObj42B608_temp_v0 *item = func_00383E48(((struct { char pad00[0xC]; s32 mField0C; char pad10[0x10]; s32 mField20; char pad24[0x60]; s8 mField84; } *)&data_006B4D80)->mField20);
+
+        if (item->mField24 != -1)
+        {
+            return (s32 *)(&data_006A7110 + item->mField24 * 0x44);
+        }
+        return (s32 *)((u8 *)item + 0x28);
+    }
+    if (pick == 0 || (((struct { char pad00[0xC]; s32 mField0C; char pad10[0x10]; s32 mField20; char pad24[0x60]; s8 mField84; } *)&data_006B4D80)->mField0C == 9 && data_00628E9D == 0xA))
+    {
+        if (((struct { char pad00[0xC]; s32 mField0C; char pad10[0x10]; s32 mField20; char pad24[0x60]; s8 mField84; } *)&data_006B4D80)->mField0C == 9 || ((((struct { char pad00[0xC]; s32 mField0C; char pad10[0x10]; s32 mField20; char pad24[0x60]; s8 mField84; } *)&data_006B4D80)->mField0C == 11 || ((struct { char pad00[0xC]; s32 mField0C; char pad10[0x10]; s32 mField20; char pad24[0x60]; s8 mField84; } *)&data_006B4D80)->mField0C == 13 || ((struct { char pad00[0xC]; s32 mField0C; char pad10[0x10]; s32 mField20; char pad24[0x60]; s8 mField84; } *)&data_006B4D80)->mField0C == 12) && ((struct { char pad00[0xC]; s32 mField0C; char pad10[0x10]; s32 mField20; char pad24[0x60]; s8 mField84; } *)&data_006B4D80)->mField84 == 0x64))
+        {
+            return func_0042B4E0();
+        }
+        return (s32 *)(&data_006A7110 + ((UnkObj42B608_elem *)lvGetARCADESetup(((struct { char pad00[0xC]; s32 mField0C; char pad10[0x10]; s32 mField20; char pad24[0x60]; s8 mField84; } *)&data_006B4D80)->mField84))->mField04 * 0x44);
+    }
+    if (pick < 10)
+    {
+        return (s32 *)((u8 *)&data_006A7440 + pick * 0x44);
+    }
+    return func_0042ECF0();
+}

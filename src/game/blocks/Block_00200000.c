@@ -47,7 +47,8 @@ void func_00202980()
 {
 }
 
-void func_00203B88()
+// name: TS2 OPM53 SCUS-97176 symtab particlePreload (fx/particle.c)
+void particlePreload()
 {
 }
 

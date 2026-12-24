@@ -365,7 +365,7 @@ extern char data_006FEB08;
 s32 miscTextureGetNum(s32);
 void dlSelectTextureKick(s32);
 void dlSetBlend(s32);
-void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x005688D0) */
 typedef struct UnkObj5688D0_temp_s0
@@ -397,7 +397,7 @@ void func_005688D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     temp_t2 = ((UnkObj5688D0_temp_s0 *)temp_s0)->mField08;
     temp_a4 = ((UnkObj5688D0_temp_s0 *)temp_s0)->mField00;
     temp_a7 = ((UnkObj5688D0_temp_s0 *)temp_s0)->mField0C;
-    func_002D3698(temp_s1, temp_s2, temp_s1 + (s32) ((f32) (temp_t2 - temp_a4) * data_0060CDB0), temp_s2 + (temp_a7 - (((UnkObj5688D0_temp_s0 *)temp_s0)->mField04)), temp_a4 * 0x10, (((UnkObj5688D0_temp_s0 *)temp_s0)->mField04) * 0x10, temp_t2 * 0x10, temp_a7 * 0x10, arg3);
+    dlTextureRectangle(temp_s1, temp_s2, temp_s1 + (s32) ((f32) (temp_t2 - temp_a4) * data_0060CDB0), temp_s2 + (temp_a7 - (((UnkObj5688D0_temp_s0 *)temp_s0)->mField04)), temp_a4 * 0x10, (((UnkObj5688D0_temp_s0 *)temp_s0)->mField04) * 0x10, temp_t2 * 0x10, temp_a7 * 0x10, arg3);
 }
 
 /* Synthesized from m2c (0x0056A440) */

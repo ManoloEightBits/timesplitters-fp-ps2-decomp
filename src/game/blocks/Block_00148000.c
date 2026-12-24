@@ -229,7 +229,7 @@ s32 miscTextureGetNum(s32);
 void dlSelectTextureKick(s32);
 void dlSetBlend(s32);
 void dlFillRectangle(s32, s32, s32, s32, s32);
-void func_002D3698(s32, s32, s32, s32, s32, s32, u16, u16, s32);
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, u16, u16, s32);
 
 /* Synthesized from m2c (0x0014B730) */
 typedef struct UnkObj14B730_temp_s0
@@ -249,7 +249,7 @@ void func_0014B730(void)
     dlSelectTextureKick(temp_v0);
     dlSetBlend(1);
     temp_s0 = (temp_v0 * 0x68) + *thistexbuf;
-    func_002D3698(currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, 0, 0, ((UnkObj14B730_temp_s0 *)temp_s0)->mField4C, ((UnkObj14B730_temp_s0 *)temp_s0)->mField52, 0x12287F);
+    dlTextureRectangle(currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, 0, 0, ((UnkObj14B730_temp_s0 *)temp_s0)->mField4C, ((UnkObj14B730_temp_s0 *)temp_s0)->mField52, 0x12287F);
     dlFillRectangle(currentwindow->left, currentwindow->top, currentwindow->right + 1, (s32) ((f32) currentwindow->height * 0.15f), 0x7F);
     dlFillRectangle(currentwindow->left, (s32) ((f32) currentwindow->height * 0.88f), currentwindow->right + 1, currentwindow->bottom + 1, 0x7F);
     return;

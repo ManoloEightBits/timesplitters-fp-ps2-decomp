@@ -14,7 +14,7 @@ s32 func_001350E0(s32, s32, s32, s32, s32, s32); // 0x001350E0
 s32 func_001352C8();                             // 0x001352C8
 s32 func_00135B70();                             // 0x00135B70
 s32 func_00135BE8(s32, s32, s32 *);              // 0x00135BE8
-s32 func_00136138(s32, s32, s32);                // 0x00136138
+s32 fileLoadTo(s32, s32, s32);                // 0x00136138
 s32 func_002C7610();                             // 0x002C7610
 s32 func_002C7788(s32, s32, s32);                // 0x002C7788
 void func_002C79A0(s32);                         // 0x002C79A0
@@ -103,7 +103,7 @@ s32 func_00135BE8(s32 arg0, s32 arg1, s32 *arg2)
     {
         temp_v0_2 = memAllocAlign64(0x40, temp_v0, arg1);
         var_s2 = temp_v0_2;
-        var_s1 = func_00136138(arg0, temp_v0_2, var_s1);
+        var_s1 = fileLoadTo(arg0, temp_v0_2, var_s1);
     }
     if (arg2 != NULL)
     {
@@ -353,7 +353,8 @@ typedef struct UnkObj136138_temp_v0
     s32 mField0C; /* 0x0C */
 } UnkObj136138_temp_v0;
 
-s32 func_00136138(s32 arg0, s32 arg1, s32 arg2)
+// name: TS2 OPM53 SCUS-97176 symtab fileLoadTo (file/file.c)
+s32 fileLoadTo(s32 arg0, s32 arg1, s32 arg2)
 {
     s32 temp_a2;
     s32 temp_s0;

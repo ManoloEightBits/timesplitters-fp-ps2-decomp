@@ -763,7 +763,7 @@ block_6:
 void matrixRotZXY(void *, f32, f32, f32);
 void matrixSetTrans(void *, f32, f32, f32);
 void func_00276028(s32, void *, s32);
-void func_00276408(void *, f32 *);
+void matrixVecRotAligned(void *, f32 *);
 void func_00276CF8(void *, s32 *, s32, f32);
 void func_00580458(s32, s32, void *);
 
@@ -850,7 +850,7 @@ void func_0033AC30(UnkObj33AC30 *arg0)
     sp40.mField00 = arg0->mField1C0;
     sp40.mField08 = arg0->mField1C8;
     sp40.mField04 = 0.0f;
-    func_00276408(&sp0, &sp40);
+    matrixVecRotAligned(&sp0, &sp40);
     temp_f0 = fabsf(sp40.mField04);
     arg0->mFieldE8 = temp_f0;
     matrixSetTrans(&sp0, 0.0f, temp_f0, 0.0f);

@@ -600,7 +600,7 @@ void func_0036AA10(void **arg0)
 }
 
 extern char data_00669400;
-void func_00276388(s32, void *);
+void matrixVecRot(s32, void *);
 
 /* Synthesized from m2c (0x00369998) */
 typedef struct UnkObj369998
@@ -653,6 +653,6 @@ void func_00369998(UnkObj369998 *arg0)
     ((UnkObj369998_temp_s0 *)temp_s0)->mField14 = (f32) 1.0f;
     *(f32 *)&((UnkObj369998_temp_s0 *)temp_s0)->mField0C = 0.0f;
     *(f32 *)&((UnkObj369998_temp_s0 *)temp_s0)->mField10 = 0.0f;
-    func_00276388(((UnkObj369998_elem *)(u8 *)(arg0->mField04))->mField10, temp_s0);
-    func_00276388(((UnkObj369998_elem *)(u8 *)(arg0->mField04))->mField10, temp_s0 + 0xC);
+    matrixVecRot(((UnkObj369998_elem *)(u8 *)(arg0->mField04))->mField10, temp_s0);
+    matrixVecRot(((UnkObj369998_elem *)(u8 *)(arg0->mField04))->mField10, temp_s0 + 0xC);
 }

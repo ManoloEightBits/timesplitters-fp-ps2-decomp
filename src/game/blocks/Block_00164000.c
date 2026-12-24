@@ -300,8 +300,8 @@ void func_00166440(void)
 }
 
 extern char data_006BAC88;
-void func_002760A0(s32, s32);
-void func_00276388(s32, s32);
+void matrixVecMul(s32, s32);
+void matrixVecRot(s32, s32);
 
 /* Synthesized from m2c (0x00166BE8) */
 typedef struct UnkObj166BE8
@@ -319,8 +319,8 @@ void func_00166BE8(UnkObj166BE8 *arg0, UnkObj166BE8_arg1 *arg1, s32 arg2)
 {
     f32 temp_f0;
 
-    func_002760A0(arg2, ((u8 *)arg0) + 8);
-    func_00276388(arg2, ((u8 *)arg0) + 0x14);
+    matrixVecMul(arg2, ((u8 *)arg0) + 8);
+    matrixVecRot(arg2, ((u8 *)arg0) + 0x14);
     temp_f0 = arg0->mField24 + *(f32 *)((arg1->mField10 * 4) + (u8 *)&data_006BAC88);
     arg0->mField24 = temp_f0;
     if (3.6e+02f <= temp_f0)
@@ -345,8 +345,8 @@ void func_00166C88(UnkObj166C88 *arg0, UnkObj166C88_arg1 *arg1, s32 arg2)
 {
     f32 temp_f0;
 
-    func_002760A0(arg2, ((u8 *)arg0) + 8);
-    func_002760A0(arg2, ((u8 *)arg0) + 0x14);
+    matrixVecMul(arg2, ((u8 *)arg0) + 8);
+    matrixVecMul(arg2, ((u8 *)arg0) + 0x14);
     temp_f0 = arg0->mField24 + *(f32 *)((arg1->mField10 * 4) + (u8 *)&data_006BAC88);
     arg0->mField24 = temp_f0;
     if (3.6e+02f <= temp_f0)
@@ -374,12 +374,12 @@ void bgPortalTransform(UnkObj167108 *arg0, s32 arg1)
         var_s0 = ((u8 *)arg0) + 0x18;
         do
         {
-            func_002760A0(arg1, var_s0);
+            matrixVecMul(arg1, var_s0);
             var_s1 += 1;
             var_s0 += 0xC;
         } while (var_s1 < arg0->mField14);
     }
-    func_00276388(arg1, ((u8 *)arg0) + 8);
+    matrixVecRot(arg1, ((u8 *)arg0) + 8);
     return;
 }
 
@@ -757,7 +757,7 @@ void func_00167190(UnkObj167190 *arg0, s32 arg1)
         var_s0 = ((u8 *)arg0) + 0x18;
         do
         {
-            func_002760A0(arg1, var_s0);
+            matrixVecMul(arg1, var_s0);
             var_s1 += 1;
             var_s0 += 0xC;
         } while (var_s1 < arg0->mField14);
@@ -771,7 +771,7 @@ void func_00167190(UnkObj167190 *arg0, s32 arg1)
     arg0->mField3C = vec0.x;
     arg0->mField40 = vec0.y;
     arg0->mField44 = vec0.z;
-    func_00276388(arg1, ((u8 *)arg0) + 8);
+    matrixVecRot(arg1, ((u8 *)arg0) + 8);
     return;
 }
 

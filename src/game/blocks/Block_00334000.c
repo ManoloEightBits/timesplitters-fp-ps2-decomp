@@ -234,7 +234,7 @@ void func_00336F40(void)
 }
 
 s32 func_00104B28(s32);
-void func_00248CC0(s32, s32, s32, f32);
+void hudAddMessage(s32, s32, s32, f32);
 
 /* Synthesized from m2c (0x00337188) */
 typedef struct UnkObj337188_temp_s0
@@ -253,7 +253,7 @@ void func_00337188(void)
     void *temp_s0;
 
     temp_s0 = players->prop;
-    func_00248CC0(((UnkObj337188_elem *)(u8 *)(((UnkObj337188_temp_s0 *)temp_s0)->mField150))->mField04, 2, func_00104B28(0xF8E), 0.0f);
+    hudAddMessage(((UnkObj337188_elem *)(u8 *)(((UnkObj337188_temp_s0 *)temp_s0)->mField150))->mField04, 2, func_00104B28(0xF8E), 0.0f);
     return;
 }
 

@@ -60,7 +60,8 @@ void *padFileInName()
     return &data_007D5CD0;
 }
 
-void *func_001846F0()
+// name: TS2 OPM53 SCUS-97176 symtab padFileOutName (pad/pad.c)
+void *padFileOutName()
 {
     func_005D9A18(&data_007D5D10, "pad/data/level%d.s", lvlevelnum);
     return &data_007D5D10;

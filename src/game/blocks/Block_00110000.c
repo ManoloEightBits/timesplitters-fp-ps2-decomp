@@ -113,7 +113,8 @@ void func_00112740(f32 fparg0)
     data_00617788 = fparg0;
 }
 
-void func_00112858()
+// name: TS2 OPM53 SCUS-97176 symtab musicReset (sound/music.c)
+void musicReset()
 {
     func_00135380("pak/musicts.pak", 0, 1);
     func_002C2F70();
@@ -594,7 +595,8 @@ void func_00112828(void)
 void func_002C2B98();
 
 /* Synthesized from m2c (0x001128C0) */
-void func_001128C0(void)
+// name: TS2 OPM53 SCUS-97176 symtab musicEnd (sound/music.c)
+void musicEnd(void)
 {
     func_002C2B98();
     return;

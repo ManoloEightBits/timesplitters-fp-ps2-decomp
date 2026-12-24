@@ -207,7 +207,7 @@ void func_0013C8B8(s32 arg0)
 extern s32 data_007BA724;
 extern s32 data_00628F38;
 extern s32 data_006B4D80;
-void func_001128C0();
+void musicEnd();
 void func_0013E830(void *);
 void func_0013F0B0(void *);
 void func_0014A2A8(s32, s32);
@@ -246,7 +246,7 @@ void func_0013F530(void)
             func_0013F0B0(&sp0);
         }
         func_0013E830(&sp0);
-        func_001128C0();
+        musicEnd();
         data_007BA724 = 5;
         func_0013BB80(0xC);
     }

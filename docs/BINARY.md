@@ -107,13 +107,13 @@ Declared once, in `include/game/`; a block includes the header and never declare
 
 | Global | Type | Evidence |
 | :--- | :--- | :--- |
-| `players` (`0x00653AAC`) | `player_s *`, the players (`player.h`) | `func_001C9490` allocates `data_00687674 * 0x1430` bytes. *TimeSplitters 2* (OPM 53 symbols): `players`. |
+| `players` (`0x00653AAC`) | `player_s *`, the players (`player.h`) | `playerReset` allocates `data_00687674 * 0x1430` bytes. *TimeSplitters 2* (OPM 53 symbols): `players`. |
 | `currentplayer` (`0x00653AB0`) | `player_s *`, the current player | `func_004E5EB0` sets it to `players + i * 0x1430`. *TimeSplitters 2*: `currentplayer`, also the next word after `players`. |
 | `data_00687674` | `s32`, the number of players | The count of that allocation and of the loops over it. |
 | `data_00682F2C` | `gunInfo_s *`, the weapon types (`gun.h`) | Elements of 0x29C bytes, indexed by `+0x30` of a weapon (`chrgun_s.gunType` in *TimeSplitters 2*), with fire modes of 0x7C bytes from `+0x68` (`func_002E50F0`). |
 | `data_006834A8` | `UnkObj6834A8[0x46]` (`gun.h`) | Elements of 0x3C bytes; `+0x10` is a weapon type below 0x42 (`func_002F6B28`). A character holds indexes into it. |
 | `data_00643674` | `UnkObj643674 *` (`unk_00643674.h`) | Top of a stack of up to five (`func_0014C9F8` pushes, `func_0014CB10` pops); 342 drafts use it. Its purpose is not known. |
-| `currentview` (`0x00653A50`), `camAllViews` (`0x00653A48`) | `ViewDef_s *` (`view.h`) | `func_001BF608` allocates six of 0x1000 bytes and numbers them; `func_001C8970` sets the current one from `+0x08` of a player. *TimeSplitters 2*: `camAllViews`, `camNumViews` and `currentview` are three consecutive words of `cam/cam.c`, in this order. |
+| `currentview` (`0x00653A50`), `camAllViews` (`0x00653A48`) | `ViewDef_s *` (`view.h`) | `camReset` allocates six of 0x1000 bytes and numbers them; `func_001C8970` sets the current one from `+0x08` of a player. *TimeSplitters 2*: `camAllViews`, `camNumViews` and `currentview` are three consecutive words of `cam/cam.c`, in this order. |
 | `currentwindow` (`0x0061ED4C`) | `window_s *` (`view.h`) | `func_00249620` points it at a window that `func_00122738` has just filled, and puts the old one back. *TimeSplitters 2*: `currentwindow` (`window/window.c`). |
 | `data_006C3E60` | `UnkObj6C3E60 *` (`unk_006C3E60.h`) | `func_0048C728` allocates and clears 0x11948 bytes. Counts followed by their arrays: 30 elements of 0x220 bytes fit exactly between `+0x41E4` and the next count, and the count is compared with 0x1E; 130 of 0xB4 fit between `+0x81A8` and the next. TS2 has loose globals for its map editor, so no names come from there. |
 | `data_006B0A20` | `UnkObj6B0A20 *` (`unk_006B0A20.h`) | Allocated with 0x24A4 bytes; its purpose is not known. |
@@ -279,6 +279,15 @@ it otherwise, `camSetMode` and `camGetMode` write and read `0x00653A7C`, `padDel
   `zbtestGfx` (`0x002CB078`) and `ipGfx` (`0x001FE470`); `windowGfx` (`0x001229F0`) only calls `windowGfxEx` (`0x00122A20`), the next one;
   `bgGfx` (`0x0016B8F0`) calls `skyGfx` after the same changes of blend and Z. `ipGfx` calls `ipWhiten` (`0x001FBCE0`), `ipContrast`
   (`0x001FBD58`) and `ipColor` (`0x001FBE40`), three in a row after `ipFishEye`.
+- The life cycle of a level (2026-12-24): `lv/lv.c` keeps its order, nine functions in a row from `lvRestartBefore` (`0x00307200`) to `lvTickView`
+  (`0x00308410`), all but one called from `cpuMain` (`0x00102D78`) or the main loop. What they call confirms the rest, and each of these also keeps its place in its
+  file: `sky…` (Preload, Reset, ResetAfter, Restart, End, Tick), `weather…` (Restart, Reset, End, and those of rain, snow and fireflies),
+  `zbtest…` (Preload, Restart, Reset, RestartAfter, ResetAfter), `camRestart`, `camReset`, `camTick`, `creditsPreload`, `creditsEnd`, `musicReset`,
+  `musicEnd`, `playerReset`, `playerEnd`, `memdbRestart`, `memdbReset`, `animRestart`, `animReset` and `particlePreload`.
+- Drawing and others: `dlSetClip` (`0x002D0BF8`, the same size) and `dlTextureRectangle` (`0x002D3698`), by callers and place; `matrixVecMul`,
+  `matrixVecRot` and `matrixVecRotAligned`; `propGfxRoom`, `moveFindFloorRoom`, `moveFindFloor`, `padFileOutName`, `fileLoadTo` and `hudAddMessage`.
+- Looked at and left without a name: `0x0023E7A8` and `0x00199770` (Restart or Reset of `spray` and `starfield`), `0x0022D138`, `0x0016C870`,
+  `0x002DB640` (one of several `dlTextureRectangle…Float`), `0x003084A0`, and `0x00278288`, which `votes` gives for both `sinf` and `cosf`.
 - `hittest/hittest.c`: `hittestMoveCircleToPoint` (`0x00116688`), called by the two after it, `hittestMoveCircleToLine` (`0x001167D0`) and
   `hittestMoveCircleToCircle` (`0x001169F8`).
 - `bgLineTest` (`0x0016F018`, `bg/bg.c`) calls `memset`, `propLineTestRoom` (`0x00194608`, `prop/prop.c`) and `bgPortalCrossed`, as in TS2;
@@ -298,14 +307,14 @@ Likely but not named, for want of a second proof: `HitTestLineCylinder` (`0x0011
 (`0x001B6220`), `hittestLinePoly` (`0x00119510`), `propGfxRoom` (`0x00193E18`), `padGetHallNum` (`0x00189298`), `loadbarSetAmountFileDone` (`0x0027B970`). `0x002CF230` is `handler` of `em/em.c`,
 too common a word for a global name. `func_00277F18` stands where TS2 calls `newrnd`, but its code is another.
 
-Looked at and not named: `func_002D3698` and `func_002DB640` (both stand where TS2 calls `dlTextureRectangle`),
+Looked at and not named: `dlTextureRectangle` and `func_002DB640` (both stand where TS2 calls `dlTextureRectangle`),
 `func_00135C88` (`fileLoad` returns a buffer, ours takes one), `func_00136DB8` (`AllocMem` has a check ours lacks), and the C
 library (`func_005D7F08`, `func_005DA1B8`): with their real names GCC would replace calls by its own code.
 
 ### `ViewDef_s`
 
 The fields of TS2's `ViewDef_s` and `window_s` in the same order. Up to `particleScale` (`+0x268`) the offsets are the same;
-`pos` comes 0xC bytes later here and the vectors after it 0xA8 or more. What fixes each one: `func_001C1610` points the four
+`pos` comes 0xC bytes later here and the vectors after it 0xA8 or more. What fixes each one: `camTick` points the four
 matrix pointers at `+0x000`, `+0x080`, `+0x100` and `+0x180`; `func_00122738` computes every field of the window from its four
 edges; `func_001BEC10` stores `pos` and the room it finds for it twice (`room`, `lastroom`); `func_001BF1D8` starts `up` at
 (0, 1, 0) and `right` at (1, 0, 0); `func_001C3318` stores a tangent and then that by the aspect (the half height and half

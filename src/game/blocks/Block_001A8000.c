@@ -309,7 +309,7 @@ void func_001A90E8(UnkObj1A90E8 *arg0, s32 arg1, s32 arg2, s32 arg3)
 
 void matrixTransRotY(void *, f32, f32, f32, f32);
 void matrixTrans(void *, f32, f32, f32);
-void func_002760A0(void *, void *);
+void matrixVecMul(void *, void *);
 void func_00580458(void *, void *, void *);
 
 /* Synthesized from m2c (0x001A9198) */
@@ -438,7 +438,7 @@ void func_001A9198(UnkObj1A9198 *arg0, UnkObj1A9198_arg1 *arg1)
         arg1->mField00 = (f32) ((UnkObj1A9198_temp_s1_2 *)temp_s1_2)->mField00;
         arg1->mField04 = (f32) ((UnkObj1A9198_temp_s1_2 *)temp_s1_2)->mField04;
         arg1->mField08 = (f32) ((UnkObj1A9198_temp_s1_2 *)temp_s1_2)->mField08;
-        func_002760A0(&sp0, arg1);
+        matrixVecMul(&sp0, arg1);
         break;
     default:
         temp_t0 = ((UnkObj1A9198_temp_v0 *)temp_v0)->mField18;

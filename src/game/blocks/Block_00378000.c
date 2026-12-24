@@ -337,7 +337,7 @@ void func_0037B1B8(UnkObj37B1B8 *arg0)
 }
 
 void func_001B3C58(void **);
-void func_00248CC0(s32, s32, s32, f32);
+void hudAddMessage(s32, s32, s32, f32);
 s32 vafmt(const char *, s32, s32, s32);
 void func_0037B280(void *, void *);
 
@@ -406,7 +406,7 @@ void func_0037B3A8(void **arg0)
         temp_t1 = (currentplayer->localnum * 4) + &data_008292A8;
         *temp_t1 += data_0066EBA8 * 5;
         temp_s0_2 = func_00104B28(0x672);
-        func_00248CC0(0, 3, vafmt("%s +%d %s", temp_s0_2, 5, func_00104B28(0x1696)), 0.0f);
+        hudAddMessage(0, 3, vafmt("%s +%d %s", temp_s0_2, 5, func_00104B28(0x1696)), 0.0f);
         if (((UnkObj37B3A8_temp_s1 *)temp_s1)->mField20 != 0xE)
         {
             ((UnkObj37B3A8_temp_s1 *)temp_s1)->mField9DC = 0xE;
@@ -452,7 +452,7 @@ void func_0037AFC0(void)
     temp_t1 = (currentplayer->localnum * 4) + &data_008292A8;
     *temp_t1 += data_0066EBA8 * 5;
     temp_s0 = func_00104B28(0x672);
-    func_00248CC0(0, 3, vafmt("%s +%d %s", temp_s0, 5, func_00104B28(0x1696)), 0);
+    hudAddMessage(0, 3, vafmt("%s +%d %s", temp_s0, 5, func_00104B28(0x1696)), 0);
 }
 
 void func_001E2720(s32, s32, s32, void *, s32, s32, s32, f32);

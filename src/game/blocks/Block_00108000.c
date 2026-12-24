@@ -359,12 +359,13 @@ void memDynamicFree(s32 arg0)
     }
 }
 
-void func_00108360();
+void memdbRestart();
 
 /* Synthesized from m2c (0x00108510) */
-void func_00108510(void)
+// name: TS2 OPM53 SCUS-97176 symtab memdbReset (mem/memdb.c)
+void memdbReset(void)
 {
-    func_00108360();
+    memdbRestart();
     return;
 }
 

@@ -44,11 +44,13 @@ void func_004DBCD8(s32 arg0)
     func_004DBC18(arg0);
 }
 
-void func_004DBDF0()
+// name: TS2 OPM53 SCUS-97176 symtab creditsPreload (fx/credits.c)
+void creditsPreload()
 {
 }
 
-void func_004DBE48()
+// name: TS2 OPM53 SCUS-97176 symtab creditsEnd (fx/credits.c)
+void creditsEnd()
 {
 }
 
@@ -122,7 +124,7 @@ void dlFillRectangle(s32, s32, s32, s32, s32);
 void func_001FB8C8(u8, s32);
 void dlSetZB(s32);
 void dlSetBlend(s32);
-void func_002D0BF8(s32, s32, s32, s32);
+void dlSetClip(s32, s32, s32, s32);
 void func_004DC158();
 
 /* Synthesized from m2c (0x004DBED0) */
@@ -130,7 +132,7 @@ void func_004DC158();
 // name: TS2 OPM53 SCUS-97176 symtab creditsGfx (fx/credits.c)
 void creditsGfx(void)
 {
-    func_002D0BF8(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
+    dlSetClip(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
     dlSetBlend(1);
     dlSetZB(0);
     func_004DC158();

@@ -722,3 +722,65 @@ void func_0056EB68(s32 arg0, s32 arg1)
     (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF680, func_0056DDD8, data_0084FB08, 0x2710);
     return;
 }
+
+s32 func_004F0A28(s32);
+void func_00562F78(const char *, void *, const char *);
+void func_00591450(void *);
+void func_00591660(void *, s32);
+void func_00591680(void *, s32);
+void func_00591690(void *, s32);
+void func_005916A0(void *, const char *);
+void func_005916B0(void *, const char *);
+void func_005916C0(void *, const char *);
+void func_005916D0(void *, const char *);
+
+/* Synthesized from m2c (0x0056F740) */
+typedef struct UnkObj56F740
+{
+    char pad00[0x158];
+    s32 mField158; /* 0x158 */
+    s32 mField15C; /* 0x15C */
+} UnkObj56F740;
+typedef struct UnkObj56F740_sp0
+{
+    s64 mField00; /* 0x00 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj56F740_sp0;
+typedef struct UnkObj56F740_sp10
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj56F740_sp10;
+
+void func_0056F740(UnkObj56F740 *arg0)
+{
+    UnkObj56F740_sp0 sp0;
+    UnkObj56F740_sp10 sp10;
+    s32 temp_s1;
+    void **temp_v0;
+    void **temp_v0_2;
+    void **temp_v0_3;
+
+    temp_s1 = func_004F0A28(0);
+    sp0.mField00 = data_006FE5E0;
+    data_0084FB18 = 1;
+    data_0084FB10 = 0;
+    (*(s32 *)((u8 *)&data_0084FB10 + 0xC)) = 0;
+    sp0.mField08 = 1;
+    func_00591450(&sp10);
+    func_00591660(&sp10, 7);
+    func_00591680(&sp10, temp_s1);
+    func_00591690(&sp10, ((u8 *)arg0) + 0x20);
+    func_005916C0(&sp10, "Blah Blah");
+    func_005916D0(&sp10, "en_US");
+    func_005916B0(&sp10, "Blah");
+    func_005916A0(&sp10, "3.0");
+    temp_v0 = func_00594F48(data_006FEE04);
+    (*(void (**)(void **, s32 *, void *, s32, s32, s32, s32 *))((u8 *)(*temp_v0) + 0x10))(temp_v0, &data_006FF680, &sp0, 3, arg0->mField158, arg0->mField15C, &sp10);
+    func_00562F78("AddBlob", &data_006FF680, "Problem adding replay (input txn)");
+    temp_v0_2 = func_00594F48(data_006FEE04);
+    temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF680, func_0056F670, 0, 0xEA60);
+    return;
+}

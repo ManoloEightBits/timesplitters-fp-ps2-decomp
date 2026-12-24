@@ -419,7 +419,7 @@ void func_00364DC8(void)
 }
 
 void func_00191DF8(void *, void *, s32, s32);
-void func_002760A0(void *, void *);
+void matrixVecMul(void *, void *);
 
 /* Synthesized from m2c (0x00366658) */
 typedef struct UnkObj366658
@@ -489,7 +489,7 @@ void func_00366658(UnkObj366658 *arg0, s32 arg1, UnkObj366658_arg2 *arg2, UnkObj
     arg2->mField00 = (f32) ((UnkObj366658_temp_s0 *)temp_s0)->mField00;
     arg2->mField04 = (f32) ((UnkObj366658_temp_s0 *)temp_s0)->mField04;
     arg2->mField08 = (f32) ((UnkObj366658_temp_s0 *)temp_s0)->mField08;
-    func_002760A0(sp, arg2);
+    matrixVecMul(sp, arg2);
     arg3->mField00 = (f32) (arg0->mFieldC0 + ((UnkObj366658_temp_s0 *)temp_s0)->mField0C);
     arg3->mField04 = (f32) (arg0->mField70 + ((UnkObj366658_temp_s0 *)temp_s0)->mField10);
     arg3->mField08 = (f32) (arg0->mFieldC8 + ((UnkObj366658_temp_s0 *)temp_s0)->mField14);

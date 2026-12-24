@@ -11,7 +11,8 @@ void func_0018C410(s32);  // 0x0018C410
 void func_00235688();     // 0x00235688
 extern s32 data_0066100C;
 
-void func_00230F50()
+// name: TS2 OPM53 SCUS-97176 symtab skyEnd (fx/sky.c)
+void skyEnd()
 {
     data_0066100C = 0;
 }
@@ -236,7 +237,7 @@ void func_00232010(s32 arg0, s32 arg1, s32 arg2)
 }
 
 extern s32 data_00628EA0;
-void func_00230E18();
+void skyRestart();
 
 /* Synthesized from m2c (0x00230DC8) */
 typedef struct UnkObj230DC8_currentview
@@ -245,13 +246,14 @@ typedef struct UnkObj230DC8_currentview
     s32 mFieldE04; /* 0xE04 */
 } UnkObj230DC8_currentview;
 
-void func_00230DC8(void)
+// name: TS2 OPM53 SCUS-97176 symtab skyResetAfter (fx/sky.c)
+void skyResetAfter(void)
 {
     if ((currentview != ((void *)0)) && !(data_00628EA0 & 0x20000000))
     {
         ((UnkObj230DC8_currentview *)currentview)->mFieldE04 = 0;
     }
-    func_00230E18();
+    skyRestart();
     return;
 }
 
@@ -271,7 +273,8 @@ void preloadAddTexName(const char *, s32);
 s32 lvGetSkyPropNum();
 
 /* Synthesized from m2c (0x00230BD8) */
-void func_00230BD8(void)
+// name: TS2 OPM53 SCUS-97176 symtab skyPreload (fx/sky.c)
+void skyPreload(void)
 {
     s32 temp_v0;
 
@@ -501,7 +504,8 @@ extern s32 data_00805BF8;
 extern s32 data_00806118;
 
 /* Synthesized from m2c (0x00230C40) */
-void func_00230C40(void)
+// name: TS2 OPM53 SCUS-97176 symtab skyReset (fx/sky.c)
+void skyReset(void)
 {
     s32 *var_t3;
     s32 *var_t3_2;

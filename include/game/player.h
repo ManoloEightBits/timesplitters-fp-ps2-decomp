@@ -5,7 +5,7 @@
 #include "game/gun.h"
 #include "game/prop.h"
 
-/* State of one player, 0x1430 bytes: func_001C9490 allocates lvnumplayers of them at players, and
+/* State of one player, 0x1430 bytes: playerReset allocates lvnumplayers of them at players, and
    currentplayer points to the current one (func_004E5EB0: players + i * 0x1430).
    name: TS2 OPM53 SCUS-97176 STABS player_s (player/player.c), for the struct and for the fields that have a name.
    Each named field does here what its TS2 name says, in the same order (docs/BINARY.md, "player_s"). */

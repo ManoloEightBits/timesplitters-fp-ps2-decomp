@@ -426,7 +426,7 @@ s32 func_003834D0(s32 arg0)
 
 void func_00111A00(void *);
 void func_00111B00(void *);
-void func_00248CC0(s32, s32, s32, f32);
+void hudAddMessage(s32, s32, s32, f32);
 
 /* Synthesized from m2c (0x003820E8) */
 typedef struct UnkObj3820E8_temp_a0
@@ -472,7 +472,7 @@ void func_003820E8(void)
             {
                 if (((func_00383DB8(temp_a0) - *(s32 *)((currentplayer->localnum * 4) + (u8 *)&data_008292A8)) < (data_0066EBA8 * 0xA)) && !(((UnkObj3820E8_elem *)(u8 *)(&data_00628E50))->mField54 & 2))
                 {
-                    func_00248CC0(0, 3, func_00104B28(0xE40), 0.0f);
+                    hudAddMessage(0, 3, func_00104B28(0xE40), 0.0f);
                     func_00111B00(&sp0);
                     sp0.mField00 = 0xD4A;
                     func_00111A00(&sp0);

@@ -270,9 +270,9 @@ void func_002CDFA8(s32);
 void dlSelectTextureKick(s32);
 s32 func_002D0488(s32);
 void dlSetBlend(s32);
-void func_002D0BF8(s32, s32, s32, s32);
+void dlSetClip(s32, s32, s32, s32);
 void dlFillRectangle(s32, s32, s32, s32, s32);
-void func_002D3698(s32, s32, s32, s32, u32, u32, s32, s32, s32);
+void dlTextureRectangle(s32, s32, s32, s32, u32, u32, s32, s32, s32);
 
 /* Synthesized from m2c (0x001C6100) */
 typedef struct UnkObj1C6100_data_006538D4
@@ -309,11 +309,11 @@ void func_001C6100(void)
         temp_s0_2 = temp_s0 << 5;
         temp_s4 = func_00277EC0() % temp_s0_2;
         temp_s2 = func_00277EC0() % temp_s1;
-        func_002D0BF8(0, 0, 0xFF, 0xFF);
+        dlSetClip(0, 0, 0xFF, 0xFF);
         dlSelectTextureKick(temp_s3);
         dlSetBlend(1);
         dlFillRectangle(0, 0, 0x100, 0x100, 0);
-        func_002D3698(0, 0, 0x100, 0x100, temp_s4, temp_s2, temp_s0_2 + temp_s4, temp_s1 + temp_s2, 0x5A5A5A7F);
+        dlTextureRectangle(0, 0, 0x100, 0x100, temp_s4, temp_s2, temp_s0_2 + temp_s4, temp_s1 + temp_s2, 0x5A5A5A7F);
         func_002D0488(temp_s5);
         func_002CDFA8(func_001C5C78());
     }
@@ -478,7 +478,7 @@ void func_001C40F8(void)
             windowGfx();
             temp_t3_2 = (u8 *)currentview + 0x224;
             char *tmp3 = (((UnkObj1C40F8_temp_t3_2 *)temp_t3_2))->mField14;
-            func_002D0BF8(currentview->window.left, tmp3, ((UnkObj1C40F8_temp_t3_2 *)temp_t3_2)->mField04, ((UnkObj1C40F8_temp_t3_2 *)temp_t3_2)->mField18);
+            dlSetClip(currentview->window.left, tmp3, ((UnkObj1C40F8_temp_t3_2 *)temp_t3_2)->mField04, ((UnkObj1C40F8_temp_t3_2 *)temp_t3_2)->mField18);
             func_00308ED0();
         }
     }

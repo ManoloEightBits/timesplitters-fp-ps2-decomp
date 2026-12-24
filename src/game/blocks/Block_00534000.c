@@ -97,7 +97,7 @@ s32 func_00279C78(s32, f32);
 void dlSelectTextureKick(s32);
 void func_002D0488(s32);
 void func_002D1048(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 dlSetBlend(s32);
 
 /* Synthesized from m2c (0x00535598) */
@@ -133,7 +133,7 @@ void func_00535598(UnkObj535598 *arg0, s32 arg1, f32 fparg0)
     dlSelectTextureKick(arg1);
     dlSetBlend(6);
     temp_s3 = (arg1 * 0x68) + *thistexbuf;
-    func_002D3698((s32) arg0->mField00, (s32) arg0->mField04, (s32) arg0->mField08, (s32) arg0->mField0C, 0, 0, ((UnkObj535598_temp_s3 *)temp_s3)->mField4C * 0x10, ((UnkObj535598_temp_s3 *)temp_s3)->mField52 * 0x10, temp_s1);
+    dlTextureRectangle((s32) arg0->mField00, (s32) arg0->mField04, (s32) arg0->mField08, (s32) arg0->mField0C, 0, 0, ((UnkObj535598_temp_s3 *)temp_s3)->mField4C * 0x10, ((UnkObj535598_temp_s3 *)temp_s3)->mField52 * 0x10, temp_s1);
     dlSetBlend(1);
     func_002D0488(1);
     func_002D1048(8, data_00672E14, data_00672E18, data_00672E1C, (s32) arg0->mField00, (s32) arg0->mField04, (s32) arg0->mField08, (s32) arg0->mField0C, 0);

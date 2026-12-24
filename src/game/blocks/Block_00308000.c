@@ -47,7 +47,7 @@ void func_001982D0();
 void func_001C6100();
 void func_0022F950();
 void func_002611F8();
-void func_002D0BF8(s32, s32, s32, s32);
+void dlSetClip(s32, s32, s32, s32);
 void func_004E5EB0();
 
 /* Synthesized from m2c (0x00308860) */
@@ -55,7 +55,7 @@ void func_00308860(void)
 {
     if (func_0013B340() != 0)
     {
-        func_002D0BF8(0, 0, data_0066EBAC, data_0066EBB0);
+        dlSetClip(0, 0, data_0066EBAC, data_0066EBB0);
         func_0022F950();
         func_004E5EB0();
         func_001982D0();
@@ -138,7 +138,7 @@ extern u8 data_00628E9D;
 void func_001128F0();
 void windowSetCurrent(s32);
 void func_0014B478();
-void func_001C1610();
+void camTick();
 void particleTick();
 void func_0027C5E8();
 void func_00110E90();
@@ -181,7 +181,8 @@ typedef struct UnkObj3080B0_elem
     s32 mField7670; /* 0x7670 */
 } UnkObj3080B0_elem;
 
-void func_003080B0(void)
+// name: TS2 OPM53 SCUS-97176 symtab lvTickAfter (lv/lv.c)
+void lvTickAfter(void)
 {
     s32 var_a0;
 
@@ -202,7 +203,7 @@ void func_003080B0(void)
     case 0x66:
         windowSetCurrent((s32)currentview + 0x224);
         func_00485A78();
-        func_001C1610();
+        camTick();
         /* Duplicate return node #3. Try simplifying control flow for better match */
         func_00196CE8();
         func_00191288();
@@ -228,7 +229,7 @@ void func_003080B0(void)
         func_001128F0();
         return;
     case 0x69:
-        func_001C1610();
+        camTick();
         return;
     case 0x6A:
     case 0x6B:

@@ -1187,7 +1187,7 @@ s32 func_004D1BE8(UnkObj4D1BE8 *arg0)
     return var_v0;
 }
 
-void func_00248CC0(s32, s32, s32, f32);
+void hudAddMessage(s32, s32, s32, f32);
 
 /* Synthesized from m2c (0x004D2A08) */
 typedef struct UnkObj4D2A08
@@ -1211,7 +1211,7 @@ s32 func_004D2A08(UnkObj4D2A08 *arg0)
     {
         func_004CFA58(arg0);
         temp_a0 = ((UnkObj4D2A08_elem *)(u8 *)((((var_s2 * 0x1430)) + (s32)players)))->mField04;
-        func_00248CC0(temp_a0, 2, arg0->mField14, 0.0f);
+        hudAddMessage(temp_a0, 2, arg0->mField14, 0.0f);
     }
     arg0->mField18 = 3;
     return 0;

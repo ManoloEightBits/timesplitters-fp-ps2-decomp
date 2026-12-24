@@ -105,7 +105,7 @@ void func_00517F70(UnkObj517F70 *arg0)
 extern s32 * thistexbuf;
 s32 miscTextureGetNum(s32);
 void dlSelectTextureKick(s32);
-void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_005161D8(s32 arg0, s32 arg1);
 void func_00516238(s32 arg0, s32 arg1);
 void func_00516C78();
@@ -128,7 +128,7 @@ void func_005144A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     temp_v0 = miscTextureGetNum(arg2);
     dlSelectTextureKick(temp_v0);
     temp_s0 = (temp_v0 * 0x68) + *thistexbuf;
-    func_002D3698(arg0 - arg4, arg1 - arg4, arg0 + arg4, arg1 + arg4, 0, ((UnkObj5144A0_temp_s0 *)temp_s0)->mField52 * 0x10, ((UnkObj5144A0_temp_s0 *)temp_s0)->mField4C * 0x10, 0, arg3);
+    dlTextureRectangle(arg0 - arg4, arg1 - arg4, arg0 + arg4, arg1 + arg4, 0, ((UnkObj5144A0_temp_s0 *)temp_s0)->mField52 * 0x10, ((UnkObj5144A0_temp_s0 *)temp_s0)->mField4C * 0x10, 0, arg3);
 }
 
 /* Synthesized from m2c (0x00516328) */
@@ -1460,7 +1460,7 @@ typedef struct UnkObj5166D8_menu
     s32 mField28;
 } UnkObj5166D8_menu;
 
-void func_005166D8(s32 arg0)
+void func_005166D8(s32 arg0, s32 arg1)
 {
     s32 i;
     s32 j;
@@ -2494,7 +2494,7 @@ void func_00515DA0(s32 arg0, UnkObj515DA0_arg1 *v, s32 arg2)
         num = miscTextureGetNum(arg0);
         dlSelectTextureKick(num);
         
-        func_002D3698((s32) (v->mField38 - 2.0f), (s32) (v->mField3C - 2.0f), (s32) (v->mField38 + 14.0f), (s32) (v->mField3C + 14.0f), 0, (&((UnkObj515DA0_tex *)*thistexbuf)[num])->mField52 * 0x10, (&((UnkObj515DA0_tex *)*thistexbuf)[num])->mField4C * 0x10, 0, ((UnkObj515DA0_data_006EC848 *)(*(UnkObj515DA0_menu **)&data_006EC848)->mField00)->mField28);
+        dlTextureRectangle((s32) (v->mField38 - 2.0f), (s32) (v->mField3C - 2.0f), (s32) (v->mField38 + 14.0f), (s32) (v->mField3C + 14.0f), 0, (&((UnkObj515DA0_tex *)*thistexbuf)[num])->mField52 * 0x10, (&((UnkObj515DA0_tex *)*thistexbuf)[num])->mField4C * 0x10, 0, ((UnkObj515DA0_data_006EC848 *)(*(UnkObj515DA0_menu **)&data_006EC848)->mField00)->mField28);
     }
     if (data_006EC848 != 0 && *(s32 *)(*(UnkObj515DA0_menu **)&data_006EC848)->mField00 != 0)
     {
@@ -2507,7 +2507,7 @@ void func_00515DA0(s32 arg0, UnkObj515DA0_arg1 *v, s32 arg2)
     dlSetBlend(0xB);
     dlSelectTextureKick(num);
     for (y = data_006EC878; y < 0xFF; y += h * 2)
-        func_002D3698(0, y, 0x100, y + h * 2, 0, 0, w * 0x10, h * 0x10, (data_00628F80 / 3) & 1 ? 5 : 8);
+        dlTextureRectangle(0, y, 0x100, y + h * 2, 0, 0, w * 0x10, h * 0x10, (data_00628F80 / 3) & 1 ? 5 : 8);
     data_006EC878 -= (f32) updateframesi;
     if (data_006EC878 <= (f32) -(h * 2)) data_006EC878 += (f32) (h * 2);
     ((void (*)(s32))func_002CDFA8)(v->mField0C);
@@ -2515,4 +2515,121 @@ void func_00515DA0(s32 arg0, UnkObj515DA0_arg1 *v, s32 arg2)
     func_002D1048(0xF, data_00672E14, data_00672E18, data_00672E1C, 0, 0, 0x101, 0x101, 0);
     func_002D0488(1);
     dlSetZB(arg2);
+}
+
+void func_001805D8(s32, s32, s32);
+void dlSetClip(s32, s32, s32, s32);
+void func_00513B10(void *);
+s32 func_005167F0();
+
+/* Synthesized from m2c (0x00516848) */
+typedef struct UnkObj516848
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x74];
+    void *mField7C; /* 0x7C */
+} UnkObj516848;
+typedef struct UnkObj516848_temp_s1
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj516848_temp_s1;
+typedef struct UnkObj516848_temp_s2
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    void *mField10; /* 0x10 */
+    char pad14[0xC];
+    s32 mField20; /* 0x20 */
+    char pad24[0xC];
+    void *mField30; /* 0x30 */
+    char pad34[0x3C];
+    s32 mField70; /* 0x70 */
+} UnkObj516848_temp_s2;
+typedef struct UnkObj516848_temp_t2
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj516848_temp_t2;
+typedef struct UnkObj516848_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x1C];
+    s32 mField28; /* 0x28 */
+} UnkObj516848_elem;
+
+void func_00516848(UnkObj516848 *arg0)
+{
+    s32 clip;
+    s32 font;
+    s32 saved;
+    s32 (*check)() = *(s32 (**)())((u8 *)*(void ***)&data_006EC848 + 0x18);
+    UnkObj516848_temp_s2 *menu = arg0->mField7C;
+
+    if (check == ((void *)0) || check() != 0)
+    {
+        s32 (**page)(void *, s32 *) = menu->mField30;
+        UnkObj516848_temp_t2 *idle;
+
+        saved = dlSetZB(0);
+        clip = 0x381;
+        font = func_0010AAA8(0x1C);
+        dlSetClip(0, 0, 0xFF, 0xFF);
+        menu->mField0C = func_005167F0();
+        func_001805D8(*(void **)&arg0->mField04, ((UnkObj516848_elem *)menu->mField10)->mField28, menu->mField0C);
+        func_002D0488(2);
+        dlSetBlend(1);
+        dlFillRectangle(0, 0, 0x100, 0x100, 0x80);
+        func_002D0488(1);
+        idle = *(void **)((u8 *)((UnkObj516848_elem *)*(*(void ***)&data_006EC848)) + 0x48);
+        if (idle != ((void *)0) && menu->mField20 >= 0x7D1)
+        {
+            if (idle->mField0C != 0)
+            {
+                ((void (*)())idle->mField0C)();
+            }
+            clip = -1;
+        }
+        else
+        {
+            if (((UnkObj516848_elem *)*(*(void ***)&data_006EC848))->mField04 >= 0)
+            {
+                s32 id = miscTextureGetNum(((UnkObj516848_elem *)*(*(void ***)&data_006EC848))->mField04);
+                s32 c = ((UnkObj516848_elem *)*(*(void ***)&data_006EC848))->mField08;
+                UnkObj516848_temp_s1 *tex;
+
+                dlSelectTextureKick(id);
+                tex = (void *)((id * 0x68) + *(s32 *)thistexbuf);
+                dlTextureRectangle(0, 0, 0x100, 0x100, 0, tex->mField52 * 0x10, tex->mField4C * 0x10, 0, ((c & 0xFF) << 0x18) | ((c & 0xFF) << 0x10) | ((c & 0xFF) << 8) | 0x7F);
+            }
+            if (menu->mField70 != 0)
+            {
+                func_00517BD0(menu, &clip);
+                func_00512C60();
+            }
+            else
+            {
+                func_00513B10(menu);
+                if (page[2] != ((void *)0))
+                {
+                    page[2](menu, &clip);
+                }
+                func_005166D8(menu, page);
+                func_00512C60();
+                func_00514358(menu);
+                if (page[3] != ((void *)0))
+                {
+                    page[3](menu, &clip);
+                }
+            }
+        }
+        func_00515DA0(clip, menu, saved);
+        func_0010AAA8(font);
+    }
+    return;
 }

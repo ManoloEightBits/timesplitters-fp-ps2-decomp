@@ -93,7 +93,8 @@ s32 memAlloc(s32, s32);
 void func_0022B008();
 
 /* Synthesized from m2c (0x0022D0F8) */
-void func_0022D0F8(void)
+// name: TS2 OPM53 SCUS-97176 symtab weatherFireFlyReset (fx/weather.c)
+void weatherFireFlyReset(void)
 {
     data_00660F30 = memAlloc(0x1C20, 1);
     func_0022B008();
@@ -147,20 +148,21 @@ s32 func_0022F268(UnkObj22F268 *arg0)
     return var_v0;
 }
 
-void func_0022A018();
-void func_0022A918();
+void weatherSnowEnd();
+void weatherRainEnd();
 
 /* Synthesized from m2c (0x0022EBC8) */
-void func_0022EBC8(void)
+// name: TS2 OPM53 SCUS-97176 symtab weatherEnd (fx/weather.c)
+void weatherEnd(void)
 {
 
     if (data_00805210 != 0)
     {
-        func_0022A918();
+        weatherRainEnd();
     }
     if (data_00805214 != 0)
     {
-        func_0022A018();
+        weatherSnowEnd();
     }
     return;
 }
@@ -169,7 +171,7 @@ extern s32 data_00805220;
 void weatherWindTick();
 void func_0022A4F0();
 void func_0022A948();
-void func_0022D3E8();
+void weatherFireFlyTick();
 void func_0022DCE0(void);
 
 /* Synthesized from m2c (0x0022EC98) */
@@ -205,35 +207,36 @@ block_8:
     }
     if ((data_00805220 != 0) && (*temp_s0 == 5))
     {
-        func_0022D3E8();
+        weatherFireFlyTick();
     }
     func_0022E848();
     return;
 }
 
-void func_00229FE0();
-void func_0022A8C8();
-void func_0022EA88(void);
+void weatherSnowReset();
+void weatherRainReset();
+void weatherRestart(void);
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x0022EB40) */
-void func_0022EB40(void)
+// name: TS2 OPM53 SCUS-97176 symtab weatherReset (fx/weather.c)
+void weatherReset(void)
 {
 
     func_005D7F08(&data_00660F38, 0, 0x74);
     if (data_00805210 != 0)
     {
-        func_0022A8C8();
+        weatherRainReset();
     }
     if (data_00805214 != 0)
     {
-        func_00229FE0();
+        weatherSnowReset();
     }
     if (data_00805220 != 0)
     {
-        func_0022D0F8();
+        weatherFireFlyReset();
     }
-    func_0022EA88();
+    weatherRestart();
     return;
 }
 
@@ -337,8 +340,8 @@ void func_0022DCE0(void)
 
 extern s32 data_00805200;
 void func_0022A6B8();
-void func_0022A798();
-void func_0022CF68();
+void weatherRainRestart();
+void weatherFireFlyRestart();
 void weatherSet(s32, s32);
 
 /* Synthesized from m2c (0x0022EA88) */
@@ -358,7 +361,8 @@ typedef struct UnkObj22EA88_elem
     s32 mField08; /* 0x08 */
 } UnkObj22EA88_elem;
 
-void func_0022EA88(void)
+// name: TS2 OPM53 SCUS-97176 symtab weatherRestart (fx/weather.c)
+void weatherRestart(void)
 {
     s32 *var_t3;
     s32 var_t2;
@@ -380,7 +384,7 @@ void func_0022EA88(void)
     } while (var_t2 >= 0);
     if (data_00805210 != 0)
     {
-        func_0022A798();
+        weatherRainRestart();
     }
     if (data_00805214 != 0)
     {
@@ -388,7 +392,7 @@ void func_0022EA88(void)
     }
     if (data_00805220 != 0)
     {
-        func_0022CF68();
+        weatherFireFlyRestart();
     }
     return;
 }

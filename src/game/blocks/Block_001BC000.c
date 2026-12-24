@@ -88,7 +88,7 @@ extern s32 data_0065304C;
 extern f32 data_00653050;
 extern f32 data_00653A78;
 void *memAlloc(s32, s32);
-void func_001BF550();
+void camRestart();
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x001BF608) */
@@ -103,7 +103,8 @@ typedef struct UnkObj1BF608_var_t2
     s32 mField2A4; /* 0x2A4 */
 } UnkObj1BF608_var_t2;
 
-void func_001BF608(void)
+// name: TS2 OPM53 SCUS-97176 symtab camReset (cam/cam.c)
+void camReset(void)
 {
     s32 var_t1;
     void *temp_v0;
@@ -123,7 +124,7 @@ void func_001BF608(void)
         ((UnkObj1BF608_var_t2 *)var_t2)->mField2A4 = 0;
         var_t2 += 0x1000;
     } while (var_t1 < 6);
-    func_001BF550();
+    camRestart();
     data_00653048 = 0;
     data_00653050 = 2.0f;
     data_00653A78 = 1.0f;
@@ -470,7 +471,8 @@ typedef struct UnkObj1BC6E0_elem
     s32 mField40; /* 0x40 */
 } UnkObj1BC6E0_elem;
 
-f32 func_001BC6E0(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4)
+// name: TS2 OPM53 SCUS-97176 symtab moveFindFloorRoom (move/move.c)
+f32 moveFindFloorRoom(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4)
 {
     s32 sp0;
     s32 sp4;

@@ -8,7 +8,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_002D0BF8(s32, s32, s32, s32); // 0x002D0BF8
+void dlSetClip(s32, s32, s32, s32); // 0x002D0BF8
 void func_0030D0F8();                   // 0x0030D0F8
 void func_00511908();                   // 0x00511908
 extern s32 lvlevelnum;
@@ -35,7 +35,7 @@ s32 func_00512C38()
 
 void func_00512C60()
 {
-    func_002D0BF8(0, 0, 0xFF, 0xFF);
+    dlSetClip(0, 0, 0xFF, 0xFF);
 }
 
 /* Synthesized from m2c (0x00512240) */

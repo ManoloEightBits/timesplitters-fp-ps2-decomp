@@ -114,8 +114,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      One step away there: `func_00463BE0` (`$f23` and `$f24` swapped between the two factors that start at 1.0), `func_004667A8` (the
      store of `data_006B6BB8` comes one instruction earlier), `func_004628E8` and `func_00462AB0` (the two colours in `$s1` and `$s2`
      swapped). Not finished: `func_00462C70`, `func_004676D0`, `func_00464BA0`, `func_00465C38`, `func_0046C7D0`, `func_0046D8C8`,
-     `func_0046A880`, `func_004664A0`, `func_00464668`, `func_00460A38`, and outside it `func_002515D0`. Close elsewhere: `func_00516848` (624 bytes, the order of two
-     loads), `func_0026D830` (944 bytes, 4.5), `func_00142930` (2.5), `func_002047C8` (two registers swapped), `func_0029A930` (the
+     `func_0046A880`, `func_004664A0`, `func_00464668`, `func_00460A38`, and outside it `func_002515D0`. Close elsewhere: `func_0026D830` (944 bytes, 4.5), `func_00142930` (2.5), `func_002047C8` (two registers swapped), `func_0029A930` (the
      order of two stores), `func_00306518`, `func_0032E360`, `func_004B1F90`, `func_0015BC68`, `inventoryFreeItem`, `func_003D69A8`,
      `func_0049FF68`, `func_002BE650`, `func_001805D8`, `func_00397270`, `func_002E87A0`,
      `func_004D30D8`, `func_004D2CC8`, `func_003D4048`, `func_002ADFC8`, `func_0010F168`, `func_00540250`, `func_0019F120`,
@@ -126,9 +125,15 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      better another seed, or more drafts. 174 drafts are now at 3 words or less, the next ones to finish by hand.
      The same day, from those saved forms: `polish` closed 5, `closest.py --saved N --climb` (with the new `step_forms.py`) 32 more, and 14
      written again by hand as plain C, most at the first try. Run both after every permuter run. Still one step away:
-     `func_002E87A0`, `func_0036E100`, `func_00410858`, `func_0047DBD0`, `func_002BF6B8`, `func_0016AFE0`, `func_0048C728`,
+     `func_002E87A0`, `func_0036E100`, `func_00410858`, `func_002BF6B8`, `func_0016AFE0`, `func_0048C728`,
      `func_00310520`, `func_00358048`, `func_002E5160`, `func_004D3878`, `func_004B1F90`, `func_003D69A8`. Clash with their block:
      `func_003B86B0`, `func_002C5D18`.
+     Later that day 13 more: 7 by the search with two new rules of `step_forms.py` (neighbours, pointers_in), 6 by hand.
+     Now at 0.5 to 1.5: `func_004A21E8` (1,536 bytes: 0x43 goes in `$s1` in the first test), `func_0046C7D0` (`$s0` for `$s1`),
+     `func_0046D8C8` (4.5: the 0.0 of the call with 0x1743), `func_002ADFC8` (order of one sum), `func_0016C238` (the count in `$v0`),
+     `func_0016C920` and `func_0016C758` (the parameters copied before the loop, as an inline function would; one tried, the compiler
+     did not inline it), `func_002BE650`, `func_00165798`, `func_002C9B50`, `func_002C65F0`, `func_001A6ED8`, `func_0016CD30`.
+     Of the module 0x00460000, `func_00465C38` (23.5) and `func_00464BA0` are still far.
    - **Drafts that do not compile** (the owner's choice, 2026-12-22): from 1,045 to 521 of 6,629 (`draft_lab.py errors`, which
      counts them before the converter's repairs). Left: calls that disagree with the callee's parameters (149 too many, 99 too
      few), 123 uses of the result of a `void` function, 36 calls of something that is not a function. Most now need the real

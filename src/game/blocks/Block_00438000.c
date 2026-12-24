@@ -9,7 +9,7 @@ extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
 extern s32 data_006B4D8C;
 s32 func_00151C38();
-void func_002D0BF8(s32, s32, s32, s32);
+void dlSetClip(s32, s32, s32, s32);
 void func_00432F00(s32, s32, f32);
 
 /* Synthesized from m2c (0x0043BA60) */
@@ -23,7 +23,7 @@ void func_0043BA60(UnkObj43BA60 *arg0)
 {
     if (func_00151C38() == 0)
     {
-        func_002D0BF8(0, 0, data_0066EBAC, data_0066EBB0);
+        dlSetClip(0, 0, data_0066EBAC, data_0066EBB0);
         if ((u32) (data_006B4D8C - 0xB) >= 3U)
         {
             func_00432F00((s32) (data_006450FC + (data_00645104 * 93.0f)), (s32) (data_00645100 + (data_00645108 * 82.5f)), arg0->mFieldF0);
@@ -168,7 +168,7 @@ void func_0043BBA8(s32 arg0, UnkObj43BBA8_arg1 *arg1, UnkObj43BBA8_arg2 *arg2)
     temp_s1 = func_00499648(arg1->mField14);
     temp_f20 = arg2->mField0C - arg2->mField04;
     func_002D0B98(&sp10, &sp14, &sp18, &sp1C);
-    func_002D0BF8(sp10, sp14, sp18, (s32) ((f32) sp1C + temp_f21));
+    dlSetClip(sp10, sp14, sp18, (s32) ((f32) sp1C + temp_f21));
     temp_f2 = arg2->mField08 - (data_00645104 * 5.0f);
     sp0.mField08 = temp_f2;
     sp0.mField00 = temp_f2 - (temp_f20 * 1.3333333f * data_0060CDB0);
@@ -205,7 +205,7 @@ void func_00439A70(UnkObj439A70 *arg0)
     s32 temp_f0;
 
     func_001226E8(0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
-    func_002D0BF8(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
+    dlSetClip(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
     windowGfx();
     if (data_006B3CD0 >= 2)
     {

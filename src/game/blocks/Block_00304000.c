@@ -508,7 +508,7 @@ void func_00149838();
 void func_001708B8();
 void func_001744A0();
 void func_0018BC78();
-void func_001BF550();
+void camRestart();
 void func_001D70B8();
 void func_00231EB0();
 void func_0027C5C0();
@@ -517,7 +517,7 @@ void func_0028E950();
 void func_0028E9C8();
 void func_0028F748();
 void func_002ADB88();
-void func_002CAD78();
+void zbtestRestart();
 void func_002CBE68();
 void func_002CC588();
 void func_003022E0();
@@ -528,13 +528,14 @@ void func_004F0190();
 void func_00512540();
 
 /* Synthesized from m2c (0x00307200) */
-void func_00307200(void)
+// name: TS2 OPM53 SCUS-97176 symtab lvRestartBefore (lv/lv.c)
+void lvRestartBefore(void)
 {
     func_00149838();
     func_004F0190();
     func_00136398();
     func_002CC588();
-    func_002CAD78();
+    zbtestRestart();
     func_0028E9C8();
     func_0027C5C0();
     func_001744A0();
@@ -552,7 +553,7 @@ void func_00307200(void)
     func_00231EB0();
     func_00512540();
     func_001708B8();
-    func_001BF550();
+    camRestart();
     windowRestart();
     func_001122C8();
     func_0028F748();
@@ -564,7 +565,7 @@ void func_00307200(void)
 extern s32 lvlevelnum;
 void func_00112258();
 void windowReset();
-void func_00130880(s32);
+void animReset(s32);
 void func_00130BF0();
 void func_001364B8();
 void preloadReset();
@@ -573,9 +574,9 @@ void func_00163270();
 void func_001708F8();
 void func_00174520();
 void func_0018BDD8();
-void func_001BF608();
+void camReset();
 void func_001D0B30();
-void func_00230C40();
+void skyReset();
 void func_00231E68();
 void func_0027D9D8();
 void func_0027E1A0();
@@ -584,7 +585,7 @@ void func_0028E9F0();
 void func_0028F558();
 void func_002ADAA0();
 void func_002B44C8();
-void func_002CAE10();
+void zbtestReset();
 void func_002CBE48();
 void func_00391D08();
 void func_0048C7C0();
@@ -594,7 +595,8 @@ void func_005125F0();
 void func_00522710();
 
 /* Synthesized from m2c (0x00307308) */
-void func_00307308(void)
+// name: TS2 OPM53 SCUS-97176 symtab lvResetBefore (lv/lv.c)
+void lvResetBefore(void)
 {
     func_004F0110();
     func_001364B8();
@@ -602,11 +604,11 @@ void func_00307308(void)
     func_0027D9D8();
     func_002B44C8();
     func_00130BF0();
-    func_00130880(0);
+    animReset(0);
     preloadReset();
-    func_002CAE10();
+    zbtestReset();
     func_00161388();
-    func_00230C40();
+    skyReset();
     func_001136A8();
     func_00113D48();
     func_003AFC38();
@@ -619,7 +621,7 @@ void func_00307308(void)
     func_0028E9F0();
     func_00174520();
     func_0018BDD8();
-    func_001BF608();
+    camReset();
     windowReset();
     func_00112258();
     func_0028E808();
@@ -640,10 +642,10 @@ void func_00307308(void)
     return;
 }
 
-void func_00108360(s32);
+void memdbRestart(s32);
 void func_0010A0B8();
 void func_00112898();
-void func_00130680();
+void animRestart();
 void func_0016AE98();
 void func_00183380();
 void func_001848E8();
@@ -660,14 +662,14 @@ void func_001FACA0();
 void func_00203BA8();
 void func_002220A0();
 void func_002270C8();
-void func_0022EA88();
-void func_00230E18();
+void weatherRestart();
+void skyRestart();
 void func_0023E7A8();
 void func_0023F338();
 void func_00246D40();
 void func_0027DDC0();
 void func_002B4AE0();
-void func_002CAEE0();
+void zbtestRestartAfter();
 void func_002E6558();
 void func_00376850();
 void func_00389648();
@@ -680,10 +682,11 @@ void func_004EFC38();
 void func_00522750();
 
 /* Synthesized from m2c (0x00307600) */
-void func_00307600(void)
+// name: TS2 OPM53 SCUS-97176 symtab lvRestartAfter (lv/lv.c)
+void lvRestartAfter(void)
 {
-    func_00108360(3);
-    func_00130680();
+    memdbRestart(3);
+    animRestart();
     func_001D0AC8();
     func_0027DDC0();
     func_003D6948();
@@ -692,12 +695,12 @@ void func_00307600(void)
     func_0010A0B8();
     func_00203BA8();
     func_00522750();
-    func_00230E18();
-    func_002CAEE0();
+    skyRestart();
+    zbtestRestartAfter();
     func_00199770();
     func_0023F338();
     func_0016AE98();
-    func_0022EA88();
+    weatherRestart();
     func_0023E7A8();
     func_002270C8();
     func_001848E8();
@@ -780,7 +783,7 @@ void func_00109498();
 void func_0010A1B0();
 void func_00111670();
 void func_00112318();
-void func_001128C0();
+void musicEnd();
 void windowEnd();
 void func_00134D88();
 void func_001366F8();
@@ -791,7 +794,7 @@ void padEnd();
 void func_0018BF08();
 void func_00199950();
 void func_001B5490();
-void func_001CEA38();
+void playerEnd();
 void func_001D0C60();
 void func_001D88D8();
 void cartridgeEnd();
@@ -800,8 +803,8 @@ void func_001FB2F0();
 void func_00203E20();
 void func_00222378();
 void func_002273D0();
-void func_0022EBC8();
-void func_00230F50();
+void weatherEnd();
+void skyEnd();
 void func_0023E830();
 void func_0023F5E8();
 void func_00261408();
@@ -814,49 +817,50 @@ void func_00388F30();
 void func_0044C8A8();
 void func_00466068();
 void func_0048D218();
-void func_004DBE48();
+void creditsEnd();
 void func_004E5840();
 void func_004F04B0();
 
 /* Synthesized from m2c (0x00307BF8) */
-void func_00307BF8(void)
+// name: TS2 OPM53 SCUS-97176 symtab lvEnd (lv/lv.c)
+void lvEnd(void)
 {
     switch (lvlevelnum)
     {
     case 0x65:
-        func_001128C0();
-        func_001CEA38();
+        musicEnd();
+        playerEnd();
         func_0044C8A8();
         func_00109498();
         break;
     case 0x66:
-        func_001128C0();
-        func_001CEA38();
+        musicEnd();
+        playerEnd();
         func_0048D218();
         func_00203E20();
         break;
     case 0x67:
-        func_001128C0();
+        musicEnd();
         /* fallthrough */
     case 0x69:
-        func_001CEA38();
+        playerEnd();
         break;
     case 0x68:
-        func_001128C0();
-        func_001CEA38();
-        func_004DBE48();
+        musicEnd();
+        playerEnd();
+        creditsEnd();
         break;
     case 0x6A:
     case 0x6B:
-        func_001CEA38();
+        playerEnd();
         func_0044C8A8();
         break;
     default:
         func_00109498();
-        func_001128C0();
+        musicEnd();
         cartridgeEnd();
         func_00199950();
-        func_001CEA38();
+        playerEnd();
         func_001D88D8();
         func_002F6228();
         func_001F8E58();
@@ -867,7 +871,7 @@ void func_00307BF8(void)
         func_0016B260();
         func_00466068();
         func_00222378();
-        func_0022EBC8();
+        weatherEnd();
         func_0023E830();
         if (data_0076E880 == 0)
         {
@@ -876,7 +880,7 @@ void func_00307BF8(void)
         break;
     }
     func_00134D88();
-    func_00230F50();
+    skyEnd();
     func_0027F520();
     windowEnd();
     func_0023F5E8();
@@ -1102,10 +1106,10 @@ extern f32 data_0061ECD8;
 extern s32 data_00628E48;
 extern s32 data_0066EBB0;
 void func_00104E68();
-void func_00108510(s32);
+void memdbReset(s32);
 void func_0010A180();
 void func_001115D8();
-void func_00112858();
+void musicReset();
 void func_00122738(s32, s32, s32, s32, s32);
 void func_00122828(s32, f32, f32, f32);
 void func_001272C0();
@@ -1120,7 +1124,7 @@ void func_001ACAE8();
 void func_001B5450();
 s32 camCreateView(s32);
 void camSetType(s32, s32);
-void func_001C9490();
+void playerReset();
 void func_001D8898();
 void cartridgeReset();
 void func_001F8C28();
@@ -1128,14 +1132,14 @@ void func_001FAC70();
 void func_00203D98();
 void decalReset();
 void func_00227368();
-void func_0022EB40();
-void func_00230DC8();
+void weatherReset();
+void skyResetAfter();
 void func_0023E800();
 void func_0023F268();
 void func_00246FF0();
 void func_0027E148();
 void func_002B4B50();
-void func_002CAF00();
+void zbtestResetAfter();
 void func_002E3248(const char *, s32);
 void func_002E65E0();
 void func_00376788();
@@ -1152,7 +1156,8 @@ void func_004E5720();
 void func_00511BE0();
 
 /* Synthesized from m2c (0x00307760) */
-void func_00307760(void)
+// name: TS2 OPM53 SCUS-97176 symtab lvResetAfter (lv/lv.c)
+void lvResetAfter(void)
 {
     f32 temp_f12;
     s32 temp_s1;
@@ -1168,10 +1173,10 @@ void func_00307760(void)
     {
     case 0x65:
         func_00141560();
-        func_00108510(1);
-        func_00230DC8();
-        func_001C9490();
-        func_002CAF00();
+        memdbReset(1);
+        skyResetAfter();
+        playerReset();
+        zbtestResetAfter();
         func_001FAC70();
         func_00203D98();
         func_002B4B50();
@@ -1179,52 +1184,52 @@ void func_00307760(void)
         func_004E3D40();
         func_00104E68();
         func_0044C1C8();
-        func_00112858();
+        musicReset();
         func_0016B138();
         func_001D8898();
         break;
     case 0x66:
         func_00141560();
-        func_00108510(3);
-        func_001C9490();
+        memdbReset(3);
+        playerReset();
         func_00104E68();
-        func_00112858();
+        musicReset();
         func_001D8898();
         func_00203D98();
         func_002B4B50();
         func_0048C910();
         break;
     case 0x67:
-        func_00108510(1);
-        func_001C9490();
-        func_00112858();
+        memdbReset(1);
+        playerReset();
+        musicReset();
         func_0014B390();
 block_8:
         func_00104E68();
         break;
     case 0x68:
-        func_00108510(3);
-        func_001C9490();
+        memdbReset(3);
+        playerReset();
         func_00104E68();
         creditsReset();
-        func_00112858();
+        musicReset();
         break;
     case 0x69:
-        func_00108510(3);
-        func_001C9490();
+        memdbReset(3);
+        playerReset();
         func_002E3248("trailers/attract1", 1);
         break;
     case 0x6A:
     case 0x6B:
-        func_00108510(1);
-        func_001C9490();
+        memdbReset(1);
+        playerReset();
         func_00104E68();
         func_0044C1C8();
         break;
     default:
         if (data_00628E48 == 0)
         {
-            func_00108510(2);
+            memdbReset(2);
             temp_v0 = camCreateView(0);
             camSetType(temp_v0, 0x10);
             temp_s1 = temp_v0 + 0x224;
@@ -1233,10 +1238,10 @@ block_8:
             func_00122828(temp_s1, temp_f12, -temp_f12, 256.0f);
             func_00122738(temp_s1, 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
             func_00130BF0();
-            func_00130880(1);
-            func_00230DC8();
-            func_002CAF00();
-            func_00112858();
+            animReset(1);
+            skyResetAfter();
+            zbtestResetAfter();
+            musicReset();
             func_00203D98();
             func_004E1DF8();
             func_004E3D40();
@@ -1244,7 +1249,7 @@ block_8:
             func_0016B138();
             func_001833D8();
             func_002270C8();
-            func_0022EB40();
+            weatherReset();
             func_0023E800();
             func_001F8C28();
             func_001D8898();
@@ -1253,20 +1258,20 @@ block_8:
             func_002B4B50();
             goto block_8;
         }
-        func_00108510(3);
-        func_00130880(0);
+        memdbReset(3);
+        animReset(0);
         func_0038BAA0();
         func_00203D98();
         func_004E5720();
         func_004E1DF8();
         func_004E3D40();
-        func_00230DC8();
-        func_002CAF00();
+        skyResetAfter();
+        zbtestResetAfter();
         func_001F8C28();
         func_001998D8();
         func_0023F268();
         func_0016B138();
-        func_0022EB40();
+        weatherReset();
         func_0023E800();
         func_00227368();
         func_00184C18();
@@ -1278,11 +1283,11 @@ block_8:
         func_002E65E0();
         func_001D8898();
         cartridgeReset();
-        func_001C9490();
+        playerReset();
         func_00104E68();
         func_001FAC70();
         func_00465FC8();
-        func_00112858();
+        musicReset();
         func_001ACAE8();
         func_001833D8();
         func_00511BE0();

@@ -32,7 +32,7 @@ void func_002385B0(UnkObj2385B0 *arg0)
 }
 
 void func_002D0710(s32, s32);
-void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_002DDCF8(s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x0023A7E0) */
@@ -55,7 +55,7 @@ void func_0023A7E0(UnkObj23A7E0 *arg0)
 {
     func_002D0710(arg0->mField04, 5);
     func_002DDCF8(-2, 5, 3, 0, 0);
-    func_002D3698((s32) arg0->mField28, (s32) arg0->mField2C, (s32) arg0->mField30, (s32) arg0->mField34, arg0->mField08 * 0x10, arg0->mField0C * 0x10, arg0->mField10 * 0x10, arg0->mField14 * 0x10, 0x80808000);
+    dlTextureRectangle((s32) arg0->mField28, (s32) arg0->mField2C, (s32) arg0->mField30, (s32) arg0->mField34, arg0->mField08 * 0x10, arg0->mField0C * 0x10, arg0->mField10 * 0x10, arg0->mField14 * 0x10, 0x80808000);
 }
 
 f32 func_00277F18();

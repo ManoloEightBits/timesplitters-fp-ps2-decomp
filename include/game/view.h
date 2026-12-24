@@ -26,7 +26,7 @@ typedef struct window_s
     f32 zbufferbias;     /* 0x40 */
 } window_s;
 
-/* A view of the world, 0x1000 bytes: func_001BF608 allocates six at camAllViews; a player's is at +0x08 of player_s.
+/* A view of the world, 0x1000 bytes: camReset allocates six at camAllViews; a player's is at +0x08 of player_s.
    name: TS2 OPM53 SCUS-97176 STABS ViewDef_s (cam/cam.c). Each named field does here what its TS2 name says, in the
    same order (docs/BINARY.md, "ViewDef_s"). */
 typedef struct ViewDef_s
@@ -36,11 +36,11 @@ typedef struct ViewDef_s
     f32 mvpm[2][16];              /* 0x0100 */
     f32 imvm[2][16];              /* 0x0180 */
     u8 pad200[0x04];
-    void *perspmtx;               /* 0x0204: into pm (func_001C1610 sets the four) */
+    void *perspmtx;               /* 0x0204: into pm (camTick sets the four) */
     void *modelviewmtx;           /* 0x0208: into mvm */
     void *modelviewperspmtx;      /* 0x020C: into mvpm */
     void *inv_modelviewmtx;       /* 0x0210: into imvm */
-    s32 num;                      /* 0x0214: index in camAllViews (func_001BF608) */
+    s32 num;                      /* 0x0214: index in camAllViews (camReset) */
     u8 pad218[0x04];
     s32 flags;                    /* 0x021C */
     u8 pad220[0x04];

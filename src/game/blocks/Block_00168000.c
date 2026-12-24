@@ -8,7 +8,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 void func_00170718();         // 0x00170718
-void func_00193E18(s32, s32); // 0x00193E18
+void propGfxRoom(s32, s32); // 0x00193E18
 void func_00220CB0(s32);      // 0x00220CB0
 void func_00244088();         // 0x00244088
 s32 dlSetZB(s32);       // 0x002CFD50
@@ -31,13 +31,13 @@ void func_0016B870()
 {
     dlSetBlend(0);
     dlSetZB(4);
-    func_00193E18(0xD5, 0);
+    propGfxRoom(0xD5, 0);
     dlSetBlend(1);
     dlSetZB(5);
-    func_00193E18(0xD5, 2);
+    propGfxRoom(0xD5, 2);
     dlSetBlend(1);
     dlSetZB(2);
-    func_00193E18(0xD5, 1);
+    propGfxRoom(0xD5, 1);
     func_00220CB0(0xD5);
 }
 
@@ -148,7 +148,7 @@ void func_00198550();
 void func_002262D8();
 void func_0022ED68();
 void skyGfx();
-void func_002D0BF8(s32, s32, s32, s32);
+void dlSetClip(s32, s32, s32, s32);
 void func_00309828(s32);
 void func_00383DF8();
 void func_005E2D00(s32);
@@ -189,13 +189,13 @@ void bgGfx(s32 arg0)
     {
         if (((UnkObj16B8F0_currentview *)currentview)->mFieldE04 != 0)
         {
-            func_00193E18(currentview->num + 0xCF, 0);
+            propGfxRoom(currentview->num + 0xCF, 0);
         }
         dlSetBlend(1);
         dlSetZB(0xC);
         if (((UnkObj16B8F0_currentview *)currentview)->mFieldE04 != 0)
         {
-            func_00193E18(currentview->num + 0xCF, 1);
+            propGfxRoom(currentview->num + 0xCF, 1);
         }
         skyGfx();
     }
@@ -217,7 +217,7 @@ void bgGfx(s32 arg0)
         func_00383DF8();
     }
     temp_t3 = currentwindow;
-    func_002D0BF8(((UnkObj16B8F0_temp_t3 *)temp_t3)->mField00, ((UnkObj16B8F0_temp_t3 *)temp_t3)->mField14, ((UnkObj16B8F0_temp_t3 *)temp_t3)->mField04, ((UnkObj16B8F0_temp_t3 *)temp_t3)->mField18);
+    dlSetClip(((UnkObj16B8F0_temp_t3 *)temp_t3)->mField00, ((UnkObj16B8F0_temp_t3 *)temp_t3)->mField14, ((UnkObj16B8F0_temp_t3 *)temp_t3)->mField04, ((UnkObj16B8F0_temp_t3 *)temp_t3)->mField18);
     dlSetBlend(1);
     func_002262D8();
     dlSetZB(temp_s3);

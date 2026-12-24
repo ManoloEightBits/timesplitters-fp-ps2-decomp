@@ -537,7 +537,7 @@ void func_0053F220(void)
 extern s32 * thistexbuf;
 s32 miscTextureGetNum(s32);
 void dlSelectTextureKick(s32);
-void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x0053EAD8) */
 typedef struct UnkObj53EAD8
@@ -594,7 +594,7 @@ void func_0053EAD8(UnkObj53EAD8 *arg0, UnkObj53EAD8_arg1 *arg1, UnkObj53EAD8_arg
             temp_a0 = (s32) var_f20;
             temp_f0 = var_f20 + temp_f21;
             temp_t3 = (0x68 * temp_v0) + *thistexbuf;
-            func_002D3698(temp_a0, (s32) temp_f22, (s32) temp_f0, (s32) (temp_f22 + temp_f21), 0, 0, ((UnkObj53EAD8_temp_t3 *)temp_t3)->mField4C * 0x10, ((UnkObj53EAD8_temp_t3 *)temp_t3)->mField52 * 0x10, temp_s3);
+            dlTextureRectangle(temp_a0, (s32) temp_f22, (s32) temp_f0, (s32) (temp_f22 + temp_f21), 0, 0, ((UnkObj53EAD8_temp_t3 *)temp_t3)->mField4C * 0x10, ((UnkObj53EAD8_temp_t3 *)temp_t3)->mField52 * 0x10, temp_s3);
             var_f20 = temp_f0;
         } while (arg1->mField14 > var_s0);
     }

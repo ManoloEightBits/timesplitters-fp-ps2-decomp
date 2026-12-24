@@ -12,7 +12,8 @@ void func_001CCF30()
 {
 }
 
-void func_001CEA38()
+// name: TS2 OPM53 SCUS-97176 symtab playerEnd (player/player.c)
+void playerEnd()
 {
     currentplayer = 0;
 }

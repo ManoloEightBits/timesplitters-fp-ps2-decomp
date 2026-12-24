@@ -434,7 +434,7 @@ void *func_00158AE0();
 f32 func_00159848();
 void func_00260070(s32, s32, s32, s32, s32, f32, f32, f32);
 void dlSetZB(s32);
-void func_002D0BF8(s32, s32, s32, s32);
+void dlSetClip(s32, s32, s32, s32);
 f32 func_004610A8(s32);
 void func_00463160();
 
@@ -496,7 +496,7 @@ void func_00464018(void)
         }
         windowSetCurrent(&((struct { char pad00[0x224]; char w[4]; } *)currentplayer->view)->w);
         windowGfx();
-        func_002D0BF8(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
+        dlSetClip(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
         func_00260070(((UnkObj464018_elem *)currentplayer->prop)->mField268, 0x7F, 0x7F, 0x7F, 0x7F, (f32) currentwindow->left, (f32) currentwindow->top + func_004610A8(currentplayer->localnum), size * data_0060CDB0);
     }
     func_00463160();

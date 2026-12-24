@@ -163,7 +163,8 @@ void func_002CAD48(s32 arg0, s32 arg1)
     data_0067136C = arg1;
 }
 
-void func_002CAEE0()
+// name: TS2 OPM53 SCUS-97176 symtab zbtestRestartAfter (fx/zbtest.c)
+void zbtestRestartAfter()
 {
 }
 
@@ -495,19 +496,19 @@ void dlSetZB(s32);
 void func_002D0488(s32);
 void func_002D0710(s32, s32);
 void dlSetBlend(s32);
-void func_002D0BF8(s32, s32, s32, s32);
-void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void dlSetClip(s32, s32, s32, s32);
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x002CAAC0) */
 void func_002CAAC0(void)
 {
-    func_002D0BF8(0, 0, data_0066EBAC, data_0066EBB0);
+    dlSetClip(0, 0, data_0066EBAC, data_0066EBB0);
     func_002D0710(-2, 5);
     func_002D0488(2);
     dlSelectTextureKick(-2);
     dlSetBlend(0xE);
     dlSetZB(0);
-    func_002D3698(0, 0, (s32) data_0066EBAC >> 2, (s32) data_0066EBB0 >> 2, 0, 0, data_0066EBAC * 0x10, data_0066EBB0 * 0x10, 0x80808080);
+    dlTextureRectangle(0, 0, (s32) data_0066EBAC >> 2, (s32) data_0066EBB0 >> 2, 0, 0, data_0066EBAC * 0x10, data_0066EBB0 * 0x10, 0x80808080);
     func_00103688(-2, -1, -1, -1, -1, -1);
     func_00103528();
     func_002D0710(-6, -1);
@@ -533,7 +534,8 @@ extern s32 data_0081DC68;
 void func_002465B8();
 
 /* Synthesized from m2c (0x002CACF0) */
-void func_002CACF0(void)
+// name: TS2 OPM53 SCUS-97176 symtab zbtestPreload (fx/zbtest.c)
+void zbtestPreload(void)
 {
     s32 *var_t3;
     s32 var_t2;
@@ -649,7 +651,8 @@ void func_002C9D30(s32 arg0)
 extern s32 data_00671370;
 
 /* Synthesized from m2c (0x002CAF00) */
-void func_002CAF00(void)
+// name: TS2 OPM53 SCUS-97176 symtab zbtestResetAfter (fx/zbtest.c)
+void zbtestResetAfter(void)
 {
     s32 *var_s1;
     s32 *var_s2;
@@ -669,7 +672,7 @@ void func_002CAF00(void)
         var_s0 -= 1;
         var_s1 += 4;
     } while (var_s0 >= 0);
-    func_002CAEE0();
+    zbtestRestartAfter();
     return;
 }
 

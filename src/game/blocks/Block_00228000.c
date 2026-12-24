@@ -106,7 +106,8 @@ void func_0022B008();
 void func_0022C320();
 
 /* Synthesized from m2c (0x0022A8C8) */
-void func_0022A8C8(void)
+// name: TS2 OPM53 SCUS-97176 symtab weatherRainReset (fx/weather.c)
+void weatherRainReset(void)
 {
     func_0022C320();
     func_0022B008();
@@ -132,14 +133,16 @@ void func_0022B008(void)
 }
 
 /* Synthesized from m2c (0x0022A018) */
-void func_0022A018(void)
+// name: TS2 OPM53 SCUS-97176 symtab weatherSnowEnd (fx/weather.c)
+void weatherSnowEnd(void)
 {
     func_00229F80();
     return;
 }
 
 /* Synthesized from m2c (0x0022A918) */
-void func_0022A918(void)
+// name: TS2 OPM53 SCUS-97176 symtab weatherRainEnd (fx/weather.c)
+void weatherRainEnd(void)
 {
     func_00229F80();
     return;
@@ -187,7 +190,8 @@ void func_0022AFD0(void)
 }
 
 /* Synthesized from m2c (0x00229FE0) */
-void func_00229FE0(void)
+// name: TS2 OPM53 SCUS-97176 symtab weatherSnowReset (fx/weather.c)
+void weatherSnowReset(void)
 {
     func_0022C320();
     func_0022B008();

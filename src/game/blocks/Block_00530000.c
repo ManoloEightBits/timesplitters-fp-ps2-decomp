@@ -6,7 +6,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_00136138(const char *, void *, s32); // 0x00136138
+void fileLoadTo(const char *, void *, s32); // 0x00136138
 s32 func_00159008(s32, void *);                // 0x00159008
 void func_001591B8(s32);                       // 0x001591B8
 void func_00502318();                          // 0x00502318
@@ -307,7 +307,7 @@ void func_00531398()
 
 void func_005314F0()
 {
-    func_00136138("host0:overlay.bin", &data_01CC2280, 0x177000);
+    fileLoadTo("host0:overlay.bin", &data_01CC2280, 0x177000);
     data_006F0068 = 1;
 }
 

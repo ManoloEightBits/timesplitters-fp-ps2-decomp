@@ -1003,3 +1003,34 @@ s32 func_00375420(void *arg0, s32 arg1, s32 arg2)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x003766C0) */
+typedef struct UnkObj3766C0_var_v0
+{
+    char pad00[0x8];
+    u8 mField08; /* 0x08 */
+    char pad09[0x2];
+    u8 mField0B; /* 0x0B */
+} UnkObj3766C0_var_v0;
+
+void *func_003766C0(s32 arg0, s32 arg1, s32 arg2)
+{
+    typedef struct { char pad00[8]; u8 mField08; char p[2]; u8 mField0B; char pad0C[0x40]; } Item;
+    s32 found = 0;
+    s32 i;
+
+    for (i = 0; i < data_0069C2C4; i++)
+    {
+        Item *item = &((Item *)data_0069C2CC)[((s32 *)data_00828784)[i]];
+
+        if (item->mField08 == arg1 && (item->mField0B != 1 || arg2 != 0))
+        {
+            if (found == arg0)
+            {
+                return item;
+            }
+            found++;
+        }
+    }
+    return ((void *)0);
+}

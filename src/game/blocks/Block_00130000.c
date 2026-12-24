@@ -360,7 +360,8 @@ void func_001306E0();
 void func_00130960(s32);
 
 /* Synthesized from m2c (0x00130680) */
-void func_00130680(void)
+// name: TS2 OPM53 SCUS-97176 symtab animRestart (anim/anim.c)
+void animRestart(void)
 {
     data_00622150 = data_00622154;
     data_007A0568 = data_007A056C;

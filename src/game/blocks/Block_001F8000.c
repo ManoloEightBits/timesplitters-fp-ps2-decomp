@@ -121,7 +121,7 @@ void func_001FA870(s32 arg0)
 
 void dlSelectTextureKick(s32);
 s32 dlSetBlend(s32);
-void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x001FB310) */
 
@@ -147,7 +147,7 @@ void ipDefocus(s32 arg0, f32 fparg0)
             temp_f0 = (f32) var_s0;
             var_s0 += 1;
             temp_f0_2 = temp_f0 + fparg0;
-            func_002D3698(currentwindow->left, (s32) ((f32) temp_a5 + temp_f0_2), currentwindow->right, (s32) ((f32) temp_a7 + temp_f0_2), currentwindow->left * 0x10, temp_a5 * 0x10, currentwindow->right * 0x10, temp_a7 * 0x10, 0x7F7F7F3F);
+            dlTextureRectangle(currentwindow->left, (s32) ((f32) temp_a5 + temp_f0_2), currentwindow->right, (s32) ((f32) temp_a7 + temp_f0_2), currentwindow->left * 0x10, temp_a5 * 0x10, currentwindow->right * 0x10, temp_a7 * 0x10, 0x7F7F7F3F);
         } while (var_s0 < arg0);
     }
 }

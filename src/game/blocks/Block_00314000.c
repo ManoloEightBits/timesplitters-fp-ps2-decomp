@@ -217,7 +217,7 @@ void func_003178F0(void)
 void func_00191DF8(void *, void *, s32, s32);
 s32 func_001B5190(s32);
 void *func_001B5638(s32, s32, s32, s32, f32 *, s32, s32, s32, s32, s32);
-void func_00276388(void *, f32 *);
+void matrixVecRot(void *, f32 *);
 s32 func_00277E40();
 
 /* Synthesized from m2c (0x00317C18) */
@@ -295,7 +295,7 @@ void func_00317C18(UnkObj317C18 *arg0)
                     sp50.mField04 += 0.16f;
                     sp50.mField00 += 0.15f;
                 }
-                func_00276388(&sp10, &sp50);
+                matrixVecRot(&sp10, &sp50);
                 temp_s0 = ((((UnkObj317C18_elem *)(u8 *)(arg0->mField2E4))->mField04 ^ 0x484C5448) != 0) ? 0x10 : 8;
                 sp50.mField00 += arg0->mField64 + arg0->mField1A8;
                 temp_s0 = (!((((UnkObj317C18_elem *)(u8 *)(arg0->mField2E4))->mField04 ^ 0x484C5448) != 0)) ? 8 : 0x10;

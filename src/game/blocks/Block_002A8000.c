@@ -325,7 +325,7 @@ void func_002AB2F8(UnkObj2AB2F8 *arg0, s32 arg1)
 }
 
 void *func_001A8AF8(void *, void *, f32);
-void func_00276388(s32, void *);
+void matrixVecRot(s32, void *);
 
 /* Synthesized from m2c (0x002ABA68) */
 typedef struct UnkObj2ABA68
@@ -426,7 +426,7 @@ void func_002ABA68(UnkObj2ABA68 *arg0, s32 arg1, s32 arg2)
     sp0.mField00 = ((UnkObj2ABA68_temp_t3 *)temp_t3)->mField00;
     sp0.mField04 = ((UnkObj2ABA68_temp_t3 *)temp_t3)->mField04;
     sp0.mField08 = ((UnkObj2ABA68_temp_t3 *)temp_t3)->mField08;
-    func_00276388(temp_a0, &sp0);
+    matrixVecRot(temp_a0, &sp0);
     sp0.mField00 += arg0->mField64;
     sp0.mField04 = sp0.mField04 + (arg0->mField68);
     sp0.mField08 += arg0->mField6C;

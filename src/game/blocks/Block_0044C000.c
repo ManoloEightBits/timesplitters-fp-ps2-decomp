@@ -104,7 +104,7 @@ void func_00122868(f32, f32, f32);
 void windowGfx();
 void func_00158500(s32, s32);
 void dlSetBlend(s32);
-void func_002D0BF8(s32, s32, s32, s32);
+void dlSetClip(s32, s32, s32, s32);
 void func_00453A80();
 void func_00453B68();
 
@@ -120,7 +120,7 @@ void func_0044C7C0(void)
     temp_f12 = data_0061ECD8 + 8355841.0f;
     func_00122868(temp_f12, -temp_f12, 256.0f);
     windowGfx();
-    func_002D0BF8(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
+    dlSetClip(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
     if ((lvlevelnum == 0x65) || (lvlevelnum == 0x6A) || (lvlevelnum == 0x6B))
     {
         func_00453A80();
