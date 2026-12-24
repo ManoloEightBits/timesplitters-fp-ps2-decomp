@@ -748,3 +748,65 @@ void func_0015C868(UnkObj15C868 *arg0)
     }
     return;
 }
+
+void func_0015C930(void *);
+void func_0015CA68(void *);
+
+/* Synthesized from m2c (0x0015CDF0) */
+typedef struct UnkObj15CDF0
+{
+    char pad00[0x188];
+    s32 mField188; /* 0x188 */
+    char pad18C[0x98];
+    s32 mField224; /* 0x224 */
+} UnkObj15CDF0;
+
+void func_0015CDF0(UnkObj15CDF0 *arg0)
+{
+    func_0015CC70();
+    switch (arg0->mField188)
+    {
+    case 0x0:
+        func_0015CA68(arg0);
+        break;
+    case 0x3E9:
+        arg0->mField224 ^= 4;
+        arg0->mField224 &= ~0xA;
+        func_00158990(arg0);
+        break;
+    case 0x3E8:
+        func_0015C760(arg0);
+        break;
+    case 0x3EE:
+        func_0015CBD0(arg0);
+        break;
+    case 0x3ED:
+        func_0015C868(arg0);
+        break;
+    case 0x3EB:
+        func_0015C930(arg0);
+        break;
+    case 0x3EC:
+        func_0015C7A0(arg0);
+        break;
+    case 0x3EA:
+        if (arg0->mField224 & 8)
+        {
+            arg0->mField224 &= ~8;
+            if (!(arg0->mField224 & 0x4000))
+            {
+                arg0->mField224 |= 0x1000;
+            }
+        }
+        else if (arg0->mField224 & 0x1000)
+        {
+            arg0->mField224 &= ~0x1000;
+        }
+        else
+        {
+            arg0->mField224 |= 8;
+        }
+        func_00158990(arg0);
+        break;
+    }
+}

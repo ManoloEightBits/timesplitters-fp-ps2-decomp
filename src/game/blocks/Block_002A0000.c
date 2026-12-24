@@ -106,3 +106,104 @@ void func_002A3018(s32 arg0, UnkObj2A3018_arg1 *arg1, f32 fparg0)
     }
     return;
 }
+
+extern s32 data_00628F80;
+
+/* Synthesized from m2c (0x002A3658) */
+typedef struct UnkObj2A3658
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj2A3658;
+typedef struct UnkObj2A3658_temp_a7
+{
+    char pad00[0x9C];
+    s32 mField9C; /* 0x9C */
+} UnkObj2A3658_temp_a7;
+typedef struct UnkObj2A3658_temp_t1
+{
+    char pad00[0x58];
+    void *mField58; /* 0x58 */
+    char pad5C[0x4];
+    s32 mField60; /* 0x60 */
+    char pad64[0x4];
+    s32 mField68; /* 0x68 */
+    char pad6C[0x4D0];
+    f32 mField53C; /* 0x53C */
+} UnkObj2A3658_temp_t1;
+typedef struct UnkObj2A3658_var_t2
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    char pad10[0x20];
+    f32 mField30; /* 0x30 */
+    char pad34[0x18];
+    f32 mField4C; /* 0x4C */
+    f32 mField50; /* 0x50 */
+    f32 mField54; /* 0x54 */
+    f32 mField58; /* 0x58 */
+    f32 mField5C; /* 0x5C */
+    f32 mField60; /* 0x60 */
+} UnkObj2A3658_var_t2;
+
+void func_002A3658(UnkObj2A3658 *arg0)
+{
+    typedef struct { char pad00[8]; s32 flags; s32 since; char pad10[0x20]; f32 load; char pad34[0x18]; f32 a; f32 b; f32 c; f32 d; f32 turn; f32 push; } Wheel;
+    UnkObj2A3658_temp_t1 *data = (UnkObj2A3658_temp_t1 *)arg0->mField7C;
+    s32 recent = 0;
+    s32 i;
+
+    data->mField60 |= 0x10000;
+    UnkObj2A3658_temp_t1 *tmp1 = data;
+    for (i = 0; i < ((UnkObj2A3658_temp_a7 *)tmp1->mField58)->mField9C; i++)
+    {
+        Wheel *wheel = &((Wheel *)((u8 *)data + 0x17C))[i];
+        f32 speed = 0.0f;
+
+        if (wheel->load > 0.0f && (u32)(data_00628F80 - wheel->since) < 10)
+        {
+            recent++;
+        }
+        if (wheel->flags & 1)
+        {
+            if (data->mField68 == 2)
+            {
+                speed -= wheel->turn;
+            }
+            else
+            {
+                speed += wheel->turn;
+            }
+        }
+        if (wheel->d > 1.0f)
+        {
+            speed -= data->mField53C + wheel->push;
+        }
+        else if (wheel->d < -1.0f)
+        {
+            speed += data->mField53C + wheel->push;
+        }
+        else
+        {
+            wheel->c = wheel->d = 0.0f;
+        }
+        if (fabsf(wheel->turn) > 0.0f || fabsf(wheel->d) > 1.0f)
+        {
+            data->mField60 &= ~0x10000;
+        }
+        wheel->a = speed;
+        wheel->b = speed;
+        wheel->turn = 0.0f;
+        wheel->push = 0.0f;
+        wheel->a = speed;
+    }
+    if (recent != 0)
+    {
+        data->mField60 &= ~0x80000;
+    }
+    else
+    {
+        tmp1->mField60 |= 0x80000;
+    }
+}

@@ -835,3 +835,38 @@ s32 func_0049BBE0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     } while (var_s2 >= 0);
     return var_s3;
 }
+
+extern f32 data_006C3EA8;
+extern s32 data_0066EBAC;
+void dlSetZB(s32);
+void dlSetBlend(s32);
+void dlFillRectangle(s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00498058) */
+void func_00498058(void)
+{
+    s32 alpha;
+    s32 dark;
+    s32 light;
+    s32 top;
+    s32 bottom;
+
+    if (data_006C3EA8 > 0.0f)
+    {
+        alpha = (u32)(data_006C3EA8 * 127.0f) & 0xFF;
+        light = alpha | 0x7F7F7F00;
+        dark = alpha | 0x20202000;
+        top = (s32)(data_00645100 + data_00645108 * 6.5f);
+        bottom = (s32)(data_00645100 + data_00645108 * 93.5f);
+        dlSetBlend(1);
+        dlSetZB(0);
+        dlFillRectangle(0, top, data_0066EBAC, top + 6, alpha);
+        dlFillRectangle(0, top + 1, data_0066EBAC, top + 5, dark);
+        dlDrawAALine(0, top + 2, data_0066EBAC, top + 2, light);
+        dlFillRectangle(0, bottom, data_0066EBAC, bottom + 6, alpha);
+        dlFillRectangle(0, bottom + 1, data_0066EBAC, bottom + 5, dark);
+        dlDrawAALine(0, bottom + 2, data_0066EBAC, bottom + 2, light);
+        dlFillRectangle(0, top + 6, data_0066EBAC, bottom, alpha);
+    }
+    return;
+}

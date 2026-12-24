@@ -145,7 +145,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      (9 functions). `closest.py --climb` now keeps what it brings closer: about 1,450 forms on 2026-12-24. Write the ones within 3 instructions as
      plain C (list: `closest.py --climb` prints them as "near"). `draft_permute.py` starts from them now: 157 of them, five minutes, 6 match and 55
      closer, so a long run at night is worth it. Third batch of the day, 41 functions: 33 by hand and 8 of the permuter. Open there with what
-     differs: `func_002AB638` (0.5: order of the stores), `func_004D9F00`, `func_00139D88`, `func_004BB480`, `func_00141728`, `func_002A3658` (0.5: registers),
+     differs: `func_002AB638` (0.5: order of the stores), `func_004D9F00`, `func_00139D88`, `func_004BB480`, `func_00141728` (0.5: registers), `func_00188DA0`, `func_002493D0` (0.5), `func_004A1810` (6.5), `func_002C9B50`,
      `func_0056E5F0`, `func_002F6D48`, `func_002A6170` (1.5 to 2.5), `func_0039E308`, `func_003B9AA0`, `func_001FA950` (4.5), `func_0024F350` (0.5: the operands of the last `|`), `func_00282878` and its twin `func_00282BE8` (0.5: two registers), `func_00516AB8` (0.5:
      two stores crossed), `func_003E7878` (2.5: `case 3` and the end of `case 4` share a loop), `func_0034AF48` and its twin `func_00364460` (2.5: the
      load of `data_00669380`), `func_0026D830` (4.5: the order it saves its arguments in), `func_0014A628` (matches alone; its block declares `func_005DA340` as void, and it returns a value), `func_00410858` (0.5: `inRow = row` in the start values), `func_00159D68` (0.5: order of the stores), `func_001805D8` (0.5: registers),
@@ -160,7 +160,8 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `func_0022CCA0`, `func_0022F480` (19.5: the order of its first stores; two values come from the tables at `data_00719A38` and
      `data_00719A50`), `func_0022AB88`, `weatherSnowGfx`, `weatherRainGfx`.
      Sky (`0x0022FFE0` to `0x00231468`): only `skyMeshGfx`, `skyCloudsMeshesGfx` (4.5: where the address of the meshes is loaded among the stores
-     of the two packets; their order in the source does not matter) and `skyTick` are left. `zbtest`: only `zbtestGfx`.
+     of the two packets; their order in the source does not matter) and `skyTick` (5.5: 10 words, the order of two stores)
+     are left. `zbtest`: only `zbtestGfx` (9 words).
    - **Drafts that do not compile** (the owner's choice, 2026-12-22): from 1,045 to 521 of 6,629 (`draft_lab.py errors`, which
      counts them before the converter's repairs). Left: calls that disagree with the callee's parameters (149 too many, 99 too
      few), 123 uses of the result of a `void` function, 36 calls of something that is not a function. Most now need the real

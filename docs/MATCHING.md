@@ -650,6 +650,12 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
 - **A value moved to `$f12` before a division**: the source divides the variable first, `total /= count; f(p, total);` (`func_00373B18`).
 - **Which side of an `if`/`else` with the same call comes first** decides the delay slot: `if (x == 0) { f(1); } else { f(2); }` (`func_00220890`).
 - **A counter set to zero beside its loop**, not where it is declared, changes the registers saved (`func_001CC2A0`).
+- **A second `mfhi`, or a value held in two registers**: the variable is declared in each block that uses it, not once for the function
+  (`skyTick`: `u32 next;` in both branches; its first loop also has a counter of its own).
+- **A pointer to an array taken in the middle of the function** (`rates = data;` just before its first use) and not where it is declared, when the
+  game computes the address late (`skyTick`).
+- **A field read once for a store and a call** is a local: `id = item->a; slot->a = id; f(id, item->b);` (`func_003D07D8`).
+- **A `switch` with `default: continue;`** and `case 1` written before `case 0` gives `beqz` to a far body and `bnel` past the rest (`func_003D07D8`).
 - **A frame too large or too small by a round amount** with the rest equal is the length of a local array or structure: change only that
   (`func_003C20E8`, `func_0028BF58`: lists of 32).
 - **An index copied from its base after the test** (`daddu $s1, $a0` in the delay slot): the expression `table[arg0].field` written each time, without a
