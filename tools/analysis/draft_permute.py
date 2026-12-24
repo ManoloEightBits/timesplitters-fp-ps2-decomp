@@ -164,7 +164,7 @@ class Bench:
         return score_words(ours, theirs, diffs) + 3 * apart, len(diffs) + apart
 
 
-def search(k, per_func, stop_at, seed, near=0, known=None, size=40):
+def search(k, per_func, stop_at, seed, near=0, known=None, again=False, size=40):
     cand = W['cands'][k]
     if time.time() > stop_at:
         return None
@@ -178,7 +178,7 @@ def search(k, per_func, stop_at, seed, near=0, known=None, size=40):
         if near and pool[0][1] > near:
             return None
         holds = known and bench.batch([known['body']])[0] == tuple(known['best'])
-        if holds and pool[0][2] == known['old']:
+        if holds and not again and pool[0][2] == known['old']:
             return None  # searched before, and its score still holds
         first, best, seen, tries, errors = pool[0], pool[0], set(seeds), 0, 0
         end = min(stop_at, time.time() + per_func)
@@ -250,9 +250,8 @@ def cmd_run(args):
     stop_at, done, bad = time.time() + args.seconds, [], []
     print(f'{len(ks)} of {total} drafts, {args.workers} workers, up to {args.per_func} s each', flush=True)
     before = saved()
-    known = {} if args.again else before
     with pool_of(args.workers) as pool:
-        for fut in as_completed([pool.submit(search, k, args.per_func, stop_at, args.seed, args.near, known.get(W['cands'][k][0]))
+        for fut in as_completed([pool.submit(search, k, args.per_func, stop_at, args.seed, args.near, before.get(W['cands'][k][0]), args.again)
                                  for k in ks]):
             r = fut.result()
             if not r:
