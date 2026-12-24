@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x003D4000..0x003D7FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -12,7 +13,6 @@ extern s32 data_00628F8C;
 extern s32 updateframesi;
 extern s32 data_0066B964;
 extern s32 data_0066B968;
-extern s32 lvnumplayers;
 extern s32 data_0082BAF8;
 extern s8 data_00628E52;
 extern u8 data_00628E9D;
@@ -368,6 +368,71 @@ void func_003D69A8(void)
     if (data_006B0940 != 0)
     {
         func_005D7F08(data_006B0940, 0, 0x190);
+    }
+    return;
+}
+
+extern f32 data_0064A1A0;
+extern f32 lasthallroutecost;
+void func_00189110(s32, s32 **);
+s32 func_00281768(s32, void *, s32);
+
+/* Synthesized from m2c (0x003D6648) */
+typedef struct UnkObj3D6648_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x8];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x320];
+    s32 mField330; /* 0x330 */
+    s32 mField334; /* 0x334 */
+    char pad338[0x8];
+} UnkObj3D6648_sp0;
+
+void func_003D6648(void)
+{
+    UnkObj3D6648_sp0 path;
+    s32 *from;
+    s32 *to;
+    s32 size = (data_0064A340 + data_0064A340 * data_0064A340) * 4;
+    s32 i;
+    s32 j;
+    s32 **rows = (s32 **)memAlloc((size + 0xF) & ~0xF, 1);
+    s32 *row;
+
+    func_005D7F08(rows, 0, size);
+    data_006B0628 = rows;
+    row = (s32 *)&rows[data_0064A340];
+    for (i = 0; i < data_0064A340; i++)
+    {
+        rows[i] = row;
+        row += data_0064A340;
+    }
+    for (i = 0; i < data_0064A340; i++)
+    {
+        func_00189110(i, &from);
+        path.mField00 = *from;
+        func_003D6890(i, i, 0.0f);
+        for (j = 0; j < data_0064A340; j++)
+        {
+            if (i != j)
+            {
+                func_00189110(j, &to);
+                path.mField0C = *to;
+                path.mField330 = 0;
+                path.mField334 = 0;
+                data_0064A1A0 = 0.0f;
+                lasthallroutecost = 0.0f;
+                if (func_00281768(players->prop, &path, 0) >= 0)
+                {
+                    func_003D6890(i, j, lasthallroutecost + data_0064A1A0);
+                }
+                else
+                {
+                    func_003D6890(i, j, 3.4028235e+38f);
+                }
+            }
+        }
     }
     return;
 }

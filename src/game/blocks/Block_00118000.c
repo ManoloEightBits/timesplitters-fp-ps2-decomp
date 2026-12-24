@@ -36,3 +36,86 @@ s32 func_00119BC8(UnkObj119BC8 *arg0, UnkObj119BC8_arg1 *arg1)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x00119A28) */
+typedef struct UnkObj119A28
+{
+    s32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+    f32 mField2C; /* 0x2C */
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+} UnkObj119A28;
+typedef struct UnkObj119A28_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj119A28_arg1;
+typedef struct UnkObj119A28_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj119A28_arg2;
+
+void func_00119A28(UnkObj119A28 *arg0, UnkObj119A28_arg1 *arg1, UnkObj119A28_arg2 *arg2, f32 fparg0)
+{
+    arg0->mField04 = arg1->mField00;
+    arg0->mField08 = arg1->mField04;
+    arg0->mField0C = arg1->mField08;
+    arg0->mField1C = fparg0;
+    arg0->mField00 = fabsf(arg2->mField00) < 0.0001f && fabsf(arg2->mField04) < 0.0001f && fabsf(arg2->mField08) < 0.0001f;
+    if (arg0->mField00 != 0)
+    {
+        arg0->mField20 = arg1->mField00 - fparg0;
+        arg0->mField2C = arg1->mField00 + fparg0;
+        arg0->mField24 = arg1->mField04 - fparg0;
+        arg0->mField30 = arg1->mField04 + fparg0;
+        arg0->mField28 = arg1->mField08 - fparg0;
+        arg0->mField34 = arg1->mField08 + fparg0;
+        return;
+    }
+    arg0->mField10 = arg2->mField00;
+    arg0->mField14 = arg2->mField04;
+    arg0->mField18 = arg2->mField08;
+    if (arg2->mField00 < 0.0f)
+    {
+        arg0->mField20 = arg1->mField00 + arg2->mField00 - fparg0;
+        arg0->mField2C = arg1->mField00 + fparg0;
+    }
+    else
+    {
+        arg0->mField20 = arg1->mField00 - fparg0;
+        arg0->mField2C = arg1->mField00 + arg2->mField00 + fparg0;
+    }
+    if (arg2->mField04 < 0.0f)
+    {
+        arg0->mField24 = arg1->mField04 + arg2->mField04 - fparg0;
+        arg0->mField30 = arg1->mField04 + fparg0;
+    }
+    else
+    {
+        arg0->mField24 = arg1->mField04 - fparg0;
+        arg0->mField30 = arg1->mField04 + arg2->mField04 + fparg0;
+    }
+    if (arg2->mField08 < 0.0f)
+    {
+        arg0->mField28 = arg1->mField08 + arg2->mField08 - fparg0;
+        arg0->mField34 = arg1->mField08 + fparg0;
+    }
+    else
+    {
+        arg0->mField28 = arg1->mField08 - fparg0;
+        arg0->mField34 = arg1->mField08 + arg2->mField08 + fparg0;
+    }
+}

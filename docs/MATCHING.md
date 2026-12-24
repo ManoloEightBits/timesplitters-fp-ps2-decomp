@@ -656,6 +656,20 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
   game computes the address late (`skyTick`).
 - **A field read once for a store and a call** is a local: `id = item->a; slot->a = id; f(id, item->b);` (`func_003D07D8`).
 - **A `switch` with `default: continue;`** and `case 1` written before `case 0` gives `beqz` to a far body and `bnel` past the rest (`func_003D07D8`).
+- **An argument too many**: m2c passes every register that is live at a call. If ours sets an argument register that the game never
+  sets (`daddu $a2, $s1, $zero` only on our side), take it out of the call and the prototype (`func_0031D618`: seven words and a float);
+  if the game sets one that ours does not, add it (`func_00392438`: `func_00392858(data)`). Look at this before anything else.
+- **A call written in both branches of an `if`**, not a local with the value and one call after it, when the game sets the arguments twice
+  (`func_003D6648`); `>= 0` or `< 0` then decides which branch comes first.
+- **The test of the end inside the first `if`** (`func_00351128`, `func_0032D1F0`): `if (a) { ...; if (p) f(); }` and not
+  `if (a) { ... } if (p) f();` when a false `a` leaves the function.
+- **A pointer read again after a store through it**: the field is read as a word (`*(s32 *)((u8 *)p + 4)`), so the store may alias it; with a
+  pointer type GCC keeps the first value (`func_0031D618`, `func_0032D1F0`).
+- **A matrix or a pointer read before the first call** is a local set at its declaration, before the local that holds the call's result
+  (`func_00219F30`).
+- **Two values from one local** (`fade`, then `1.0f - fade`) take two registers when each has its own local (`func_002387E8`).
+- **An `addu` with its two operands crossed**: `index * size + (s32)base` (a sum of integers, cast to the pointer afterwards) puts the index
+  first; `base + index` and `index + (u8 *)base` put the pointer first whatever the order written (`func_00188DA0`, `func_002E78E8`).
 - **A frame too large or too small by a round amount** with the rest equal is the length of a local array or structure: change only that
   (`func_003C20E8`, `func_0028BF58`: lists of 32).
 - **An index copied from its base after the test** (`daddu $s1, $a0` in the delay slot): the expression `table[arg0].field` written each time, without a

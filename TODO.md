@@ -145,8 +145,12 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      (9 functions). `closest.py --climb` now keeps what it brings closer: about 1,450 forms on 2026-12-24. Write the ones within 3 instructions as
      plain C (list: `closest.py --climb` prints them as "near"). `draft_permute.py` starts from them now: 157 of them, five minutes, 6 match and 55
      closer, so a long run at night is worth it. Third batch of the day, 41 functions: 33 by hand and 8 of the permuter. Open there with what
-     differs: `func_002AB638` (0.5: order of the stores), `func_004D9F00`, `func_00139D88`, `func_004BB480`, `func_00141728` (0.5: registers), `func_00188DA0`, `func_002493D0` (0.5), `func_004A1810` (6.5), `func_002C9B50`,
-     `func_0056E5F0`, `func_002F6D48`, `func_002A6170` (1.5 to 2.5), `func_0039E308`, `func_003B9AA0`, `func_001FA950` (4.5), `func_0024F350` (0.5: the operands of the last `|`), `func_00282878` and its twin `func_00282BE8` (0.5: two registers), `func_00516AB8` (0.5:
+     differs: `func_002AB638` (0.5: order of the stores), `func_004D9F00`, `func_00139D88`, `func_004BB480`, `func_00141728` (0.5: registers), `func_002493D0` (0.5), `func_004A1810` (6.5), `func_002C9B50`,
+     `func_0019CCB0`, `func_00191B08` (0.5: registers), `func_002C2DA8` (1.5: a `nop` after the tail call), `func_001506A0` (1.5: the
+     first item is tested twice), `func_00203728` (1.5: a clamp), `func_00392438` (2.5: `xori` before a `movz`), `func_00273A30` (2.5), `func_0016F3D8`
+     (3.5: a pointer advanced before the call), `func_002D0710`, `func_00242888` (5.5), `func_001F5708` (6.5: nothing in the tree writes `rsqrt.s`
+     yet, 332 in the game), `func_00451F38` (8.5: one `ori` early), `func_001EC548` (10.5),
+     `func_0056E5F0`, `func_002F6D48`, `func_002A6170` (1.5 to 2.5), `func_0039E308`, `func_003B9AA0`, `func_001FA950` (4.5), `func_0024F350` (0.5: the operands of the last `|`), `func_00516AB8` (0.5:
      two stores crossed), `func_003E7878` (2.5: `case 3` and the end of `case 4` share a loop), `func_0034AF48` and its twin `func_00364460` (2.5: the
      load of `data_00669380`), `func_0026D830` (4.5: the order it saves its arguments in), `func_0014A628` (matches alone; its block declares `func_005DA340` as void, and it returns a value), `func_00410858` (0.5: `inRow = row` in the start values), `func_00159D68` (0.5: order of the stores), `func_001805D8` (0.5: registers),
      `func_002C65F0` (2.5: a store too early), `func_005654A8` (1.5: `beqzl`), `func_004D30D8`, `func_003D4048`, `func_004AC288` (0.5: one `addu` with

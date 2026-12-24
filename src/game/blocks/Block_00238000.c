@@ -193,7 +193,9 @@ void func_00239CE8(UnkObj239CE8 *arg0, s32 arg1)
 }
 
 void func_002379A0(f32);
-void func_002387E8();
+struct UnkObj2387E8;
+struct UnkObj2387E8_arg1;
+void func_002387E8(struct UnkObj2387E8 *arg0, struct UnkObj2387E8_arg1 *arg1);
 
 /* Synthesized from m2c (0x00238A20) */
 typedef struct UnkObj238A20
@@ -204,7 +206,7 @@ typedef struct UnkObj238A20
     s32 mField54; /* 0x54 */
 } UnkObj238A20;
 
-s32 func_00238A20(UnkObj238A20 *arg0)
+s32 func_00238A20(UnkObj238A20 *arg0, s32 arg1)
 {
     s32 temp_t3;
     s32 var_v0;
@@ -212,7 +214,7 @@ s32 func_00238A20(UnkObj238A20 *arg0)
     temp_t3 = arg0->mField04;
     if (temp_t3 & 0x2000)
     {
-        func_002387E8(arg0);
+        func_002387E8(arg0, arg1);
         goto block_2;
     }
     if (temp_t3 & 1)
@@ -473,4 +475,124 @@ void func_00238040(UnkObj238040 *arg0)
     {
 case1_default:;
     }
+}
+
+s32 fptoui(f32);
+void func_00180278(void *, s32, s32, s32, s32);
+void func_001802B0(void *, s32, s32, s32, f32);
+void func_002385E8(void *, void *, s32);
+void matrixScaleSet(void *, f32, f32, f32);
+void func_00580458(void *, void *, void *);
+void func_005806E8(s32, void *);
+
+/* Synthesized from m2c (0x002387E8) */
+typedef struct UnkObj2387E8
+{
+    void *mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0xC4];
+    f32 mFieldCC; /* 0xCC */
+} UnkObj2387E8;
+typedef struct UnkObj2387E8_arg1
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x20];
+    s32 mField28; /* 0x28 */
+} UnkObj2387E8_arg1;
+typedef struct UnkObj2387E8_temp_a1
+{
+    char pad00[0xD28];
+    void *mFieldD28; /* 0xD28 */
+} UnkObj2387E8_temp_a1;
+typedef struct UnkObj2387E8_temp_a1_2
+{
+    char pad00[0x208];
+    s32 mField208; /* 0x208 */
+} UnkObj2387E8_temp_a1_2;
+typedef struct UnkObj2387E8_temp_s0
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x148];
+    void *mField150; /* 0x150 */
+} UnkObj2387E8_temp_s0;
+typedef struct UnkObj2387E8_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj2387E8_elem;
+typedef struct UnkObj2387E8_sp0
+{
+    char pad00[0x40];
+} UnkObj2387E8_sp0;
+typedef struct UnkObj2387E8_sp40
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj2387E8_sp40;
+typedef struct UnkObj2387E8_sp80
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj2387E8_sp80;
+
+void func_002387E8(UnkObj2387E8 *arg0, UnkObj2387E8_arg1 *arg1)
+{
+    f32 scale[4][4];
+    f32 stretch[4][4];
+    f32 result[4][4];
+    UnkObj2387E8_temp_s0 *prop = *(UnkObj2387E8_temp_s0 **)arg0->mField00;
+    f32 length = 1.0f;
+    f32 alpha;
+    s32 i;
+
+    if (arg0->mField04 & 0x4000)
+    {
+        f32 fade = 2.0f * arg0->mFieldCC;
+        f32 left;
+
+        length += fade * 5.0f;
+        left = 1.0f - fade;
+        alpha = left * left;
+    }
+    else
+    {
+        alpha = arg0->mFieldCC;
+        if (alpha > 1.0f)
+        {
+            alpha = 1.0f;
+        }
+    }
+    func_001802B0(prop->mField04, 0x7F, 0x46, 0x1E, alpha);
+    func_00180278(arg1->mField04, 0x10, -1, 2, (u8)(u32)(alpha * 127.0f));
+    matrixScaleSet(scale, 1.0f, 1.4f, 1.4f);
+    if (length != 1.0f)
+    {
+        matrixScaleSet(stretch, 1.0f, length, 1.0f);
+    }
+    if (!(arg1->mField28 & 0x100))
+    {
+        for (i = 0; i < ((UnkObj2387E8_elem *)*(void **)((u8 *)arg1->mField04 + 4))->mField04; i++)
+        {
+            func_00580458(((UnkObj2387E8_elem *)arg1->mField04)->mField10 + (i << 6), ((UnkObj2387E8_elem *)prop->mField04)->mField10 + (i << 6), scale);
+            if (length != 1.0f)
+            {
+                func_00580458(result, stretch, ((UnkObj2387E8_elem *)arg1->mField04)->mField10 + (i << 6));
+                func_005806E8(((UnkObj2387E8_elem *)arg1->mField04)->mField10 + (i << 6), result);
+            }
+        }
+    }
+    if (prop->mField150 != ((void *)0))
+    {
+        UnkObj2387E8_temp_a1_2 *other = ((UnkObj2387E8_temp_a1 *)prop->mField150)->mFieldD28;
+
+        if (other != ((void *)0) && other->mField208 != 0)
+        {
+            func_002385E8(arg0, other, other->mField208);
+        }
+    }
+    return;
 }

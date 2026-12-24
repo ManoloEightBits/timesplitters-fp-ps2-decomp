@@ -762,3 +762,85 @@ void func_0032C9E8(UnkObj32C9E8 *arg0)
     }
     return;
 }
+
+void func_0032CBC0();
+void func_0032CF40();
+void func_0032D108();
+void func_00295AD8(void *, s32);
+void func_0018C060(void *, s32, void *);
+s32 func_0028EE00(void *, s32);
+void func_0028F7C8(s32, void *, s32, s32, s32);
+void func_00290408(s32, void *, void *);
+void func_00295490(void *);
+f32 func_00295520(s32);
+
+/* Synthesized from m2c (0x0032D1F0) */
+typedef struct UnkObj32D1F0
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x1C];
+    f32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+} UnkObj32D1F0;
+typedef struct UnkObj32D1F0_temp_s1
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x78];
+    s32 mField80; /* 0x80 */
+    char pad84[0x11C];
+    s32 mField1A0; /* 0x1A0 */
+    f32 mField1A4; /* 0x1A4 */
+    char pad1A8[0x24];
+    f32 mField1CC; /* 0x1CC */
+} UnkObj32D1F0_temp_s1;
+typedef struct UnkObj32D1F0_temp_t1
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj32D1F0_temp_t1;
+typedef struct UnkObj32D1F0_temp_t2_2
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj32D1F0_temp_t2_2;
+
+void func_0032D1F0(UnkObj32D1F0 *arg0)
+{
+    UnkObj32D1F0_temp_s1 *prop = (UnkObj32D1F0_temp_s1 *)arg0->mField00;
+    f32 left = 3.4028235e+38f;
+
+    if (prop->mField80 != 0)
+    {
+        left = func_00295520(prop->mField80);
+    }
+    if (arg0->mField24 != 0x17 || left < 0.2f)
+    {
+        prop->mField1CC -= arg0->mField20;
+        if (prop->mField1CC < 0.0f && !(((UnkObj32D1F0_temp_t1 *)*(s32 *)((u8 *)prop + 4))->mField40 & 8))
+        {
+            ((UnkObj32D1F0_temp_t1 *)*(s32 *)((u8 *)prop + 4))->mField40 &= ~4;
+            ((UnkObj32D1F0_temp_t1 *)*(s32 *)((u8 *)prop + 4))->mField40 |= 8;
+            prop->mField1A4 = (f32)(u32)func_00277E40() * 2.3283064e-10f + 4.0f;
+            prop->mField1A0 = 0;
+            func_0018C060(prop, 3, func_0032CBC0);
+            func_00295490(prop);
+            if (prop->mField80 == 0)
+            {
+                prop->mField80 = func_0028EE00(prop, 1);
+                if (prop->mField80 != 0)
+                {
+                    func_0028F7C8(prop->mField80, prop, 1, 0x1A, 0xC00);
+                }
+            }
+            if (prop->mField80 != 0)
+            {
+                func_00290408(prop->mField80, func_0032D108, func_0032CF40);
+            }
+        }
+        if (prop->mField80 != 0)
+        {
+            func_00295AD8(arg0, 0);
+        }
+    }
+}

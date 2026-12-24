@@ -219,3 +219,97 @@ void func_00439A70(UnkObj439A70 *arg0)
     }
     return;
 }
+
+extern s32 data_0082BFB0;
+extern u8 data_0082C5A8;
+extern s32 data_006875D4;
+extern s32 data_006B5438;
+s32 func_0010E7E8(s32);
+s32 func_00111EE8(s32);
+void func_00159190(void *);
+void func_00304A18(void *);
+s32 func_003061A0();
+s32 func_003061C0();
+void func_00434DA0();
+s32 func_00435610();
+void func_004360E8();
+void func_004E3EE0();
+void func_004E3F18(s32, s32, s32, s32, f32);
+s32 func_004F5550();
+
+/* Synthesized from m2c (0x00439860) */
+typedef struct UnkObj439860
+{
+    char pad00[0x1B4];
+    f32 mField1B4; /* 0x1B4 */
+} UnkObj439860;
+typedef struct UnkObj439860_var_s0
+{
+    char pad00[0x128];
+    f32 mField128; /* 0x128 */
+    f32 mField12C; /* 0x12C */
+    char pad130[0x10];
+    s32 mField140; /* 0x140 */
+    char pad144[0x10];
+    s32 mField154; /* 0x154 */
+} UnkObj439860_var_s0;
+typedef struct UnkObj439860_var_s0_2
+{
+    char pad00[0x13C];
+    s32 mField13C; /* 0x13C */
+    char pad140[0x14];
+    void *mField154; /* 0x154 */
+} UnkObj439860_var_s0_2;
+typedef struct UnkObj439860_elem
+{
+    char pad00[0x22C];
+    s32 mField22C; /* 0x22C */
+} UnkObj439860_elem;
+
+void func_00439860(UnkObj439860 *arg0)
+{
+    typedef struct { char pad00[0x128]; f32 fade; f32 zoom; char pad130[0xC]; s32 state; s32 colour; char pad144[0x10]; void *skin; char pad158[0x14]; } Player;
+    s32 ready = 1;
+    s32 i;
+
+    data_006875D4 = func_003061C0() & func_003061A0();
+    func_004E3EE0();
+    for (i = 0; i < data_006B3CD0; i++)
+    {
+        s32 colour = 0;
+        void *skin;
+        f32 alpha = ((Player *)&data_006B5438)[i].zoom * (1.0f - ((Player *)&data_006B5438)[i].fade) * arg0->mField1B4;
+
+        if (func_00435610() != 0)
+        {
+            skin = (void *)data_0082BFB0;
+        }
+        else
+        {
+            skin = ((Player *)&data_006B5438)[i].skin;
+            colour = ((Player *)&data_006B5438)[i].colour;
+        }
+        func_004E3F18(1, i, skin, colour, alpha);
+    }
+    for (i = 0; i < data_006B3CD0; i++)
+    {
+        if ((&data_0082C5A8)[i] != 6 || ((Player *)&data_006B5438)[i].state != 5 || func_00111EE8(((UnkObj439860_elem *)((Player *)&data_006B5438)[i].skin)->mField22C) != 0)
+        {
+            ready = 0;
+        }
+    }
+    if (ready != 0 && func_00151C38(arg0) == 0)
+    {
+        func_004360E8();
+    }
+    else if ((func_0010E7E8(0) & 0x10) && data_0082C5A8 == 2)
+    {
+        func_00434DA0();
+        func_00159190(arg0);
+    }
+    if (func_004F5550() != 0)
+    {
+        func_00304A18(arg0);
+    }
+    return;
+}

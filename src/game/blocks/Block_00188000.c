@@ -1066,3 +1066,83 @@ void *func_0018AC58(void)
     }
     return &((Slot *)levellinks)[at];
 }
+
+s32 func_002882D8(void *, void *, f32);
+
+/* Synthesized from m2c (0x00188DA0) */
+typedef struct UnkObj188DA0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj188DA0;
+typedef struct UnkObj188DA0_temp_a0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj188DA0_temp_a0;
+typedef struct UnkObj188DA0_temp_t2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x2];
+    s16 mField0A; /* 0x0A */
+} UnkObj188DA0_temp_t2;
+typedef struct UnkObj188DA0_temp_t3
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj188DA0_temp_t3;
+
+s32 func_00188DA0(UnkObj188DA0 *arg0, s32 *arg1, s32 arg2)
+{
+    typedef struct { s32 id; s32 flags; char pad08[2]; s16 kind; f32 x; f32 y; f32 z; char pad18[8]; } Pad;
+    s32 i;
+    s32 k;
+    s32 best = -1;
+    f32 least = 3.4028235e+38f;
+
+    for (i = 0; i < numpads; i++)
+    {
+        s32 ok = 0;
+
+        if (((Pad *)levelpads)[i].flags & 1)
+        {
+            for (k = 0; k < arg2; k++)
+            {
+                if (((Pad *)levelpads)[i].kind == arg1[k])
+                {
+                    ok = 1;
+                    break;
+                }
+            }
+            if (ok != 0)
+            {
+                Pad *pad = (Pad *)((i << 5) + (s32)levelpads);
+                f32 x = pad->x - arg0->mField00;
+                f32 y = pad->y - arg0->mField04;
+                f32 z = pad->z - arg0->mField08;
+                f32 dist = x * x + y * y + z * z;
+
+                if (pad->flags & 0x30000)
+                {
+                    if (dist < 12.25f && func_002882D8(pad, arg0, 0.866f) != 0)
+                    {
+                        ((Pad *)levelpads)[i].flags |= 0x40000;
+                        return i;
+                    }
+                }
+                else if (dist < least)
+                {
+                    least = dist;
+                    best = i;
+                }
+            }
+        }
+    }
+    return best;
+}

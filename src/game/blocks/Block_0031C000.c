@@ -441,3 +441,102 @@ void func_0031FA70(void)
         func_0021DA30((f32) (u32) func_00277E40() * 2.3283064e-10f * 3.0f);
     }
 }
+
+extern s32 data_00742560;
+void func_001146C8(s32, s32, s32, f32, f32, f32);
+void func_0012CF98(s32, f32);
+void func_001A0748(void *);
+void func_00224E10(void *);
+void func_00375BF8(s32, f32);
+
+/* Synthesized from m2c (0x0031D618) */
+typedef struct UnkObj31D618
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x10];
+    s32 mField14; /* 0x14 */
+} UnkObj31D618;
+typedef struct UnkObj31D618_temp_s0
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj31D618_temp_s0;
+typedef struct UnkObj31D618_temp_s2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj31D618_temp_s2;
+typedef struct UnkObj31D618_temp_s3
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x15C];
+    f32 mField1CC; /* 0x1CC */
+} UnkObj31D618_temp_s3;
+typedef struct UnkObj31D618_temp_v0
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj31D618_temp_v0;
+typedef struct UnkObj31D618_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x34];
+    s32 mField40; /* 0x40 */
+} UnkObj31D618_elem;
+typedef struct UnkObj31D618_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    char pad1C[0x4];
+} UnkObj31D618_sp0;
+
+void func_0031D618(UnkObj31D618 *arg0)
+{
+    typedef struct { s32 a; s32 b; s32 c; } Words;
+    UnkObj31D618_temp_s3 *prop = (UnkObj31D618_temp_s3 *)arg0->mField00;
+
+    prop->mField1CC = 3.4028235e+38f;
+    if (arg0->mField14 == 0x15)
+    {
+        Words angle;
+        f32 pos[3];
+        void *first;
+        void *wall;
+        void *third;
+
+        angle.a = ((Words *)&data_00742560)->a;
+        angle.b = ((Words *)&data_00742560)->b;
+        angle.c = ((Words *)&data_00742560)->c;
+        first = func_003960C0(0x4A514452);
+        wall = func_003960C0(0x57414C4C);
+        third = func_003960C0(0x43444831);
+        pos[0] = prop->mField64;
+        pos[1] = prop->mField68;
+        pos[2] = prop->mField6C;
+        ((s32 (*)(s32, s32, void *, void *, s32, void *, s32, f32))func_001E2720)(0x15, 0, (u8 *)prop + 0x64, &angle, 0, prop, 1, 0.0f);
+        func_001146C8(0x1DE, 0, 0, 0.0f, 1.0f, 1.0f);
+        func_00224E10(wall);
+        func_0018F328(prop);
+        ((UnkObj31D618_elem *)*(s32 *)((u8 *)wall + 4))->mField40 = 2;
+        ((UnkObj31D618_elem *)*(s32 *)((u8 *)third + 4))->mField40 = 0;
+        func_0012CF98(((UnkObj31D618_temp_s2 *)first)->mField04, 1.0f);
+        func_00375BF8(0x12, 0.0f);
+        func_00375BF8(7, 5.0f);
+    }
+    else
+    {
+        func_00375BF8(0x13, 0.0f);
+        func_001A0748(arg0);
+    }
+    return;
+}

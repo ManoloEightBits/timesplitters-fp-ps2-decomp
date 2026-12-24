@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 /* Synthesized from m2c (0x0021AB08) */
 typedef struct UnkObj21AB08
@@ -243,5 +244,161 @@ void func_0021AA38(UnkObj21AA38 *arg0, UnkObj21AA38_arg1 *arg1)
     tmp1->mField6C = (f32) 1.0f;
     tmp1->mField10 = 1;
     tmp1->mField74 = tmp1->mField70 = (f32) 1.0f;
+    return;
+}
+
+void propDrawLine(s32, f32 *, f32 *, s32);
+void propDrawRec(s32, f32 *, f32 *, f32 *, f32 *, s32);
+void dlSetClipTag(s32);
+s32 dlSetZB(s32);
+void dlSetBlend(s32);
+
+/* Synthesized from m2c (0x00219F30) */
+typedef struct UnkObj219F30
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj219F30;
+typedef struct UnkObj219F30_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj219F30_arg1;
+typedef struct UnkObj219F30_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj219F30_sp0;
+typedef struct UnkObj219F30_sp10
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj219F30_sp10;
+typedef struct UnkObj219F30_sp20
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj219F30_sp20;
+typedef struct UnkObj219F30_sp30
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj219F30_sp30;
+typedef struct UnkObj219F30_sp40
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj219F30_sp40;
+typedef struct UnkObj219F30_sp50
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj219F30_sp50;
+typedef struct UnkObj219F30_sp60
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj219F30_sp60;
+typedef struct UnkObj219F30_sp70
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj219F30_sp70;
+
+void func_00219F30(UnkObj219F30 *arg0, UnkObj219F30_arg1 *arg1)
+{
+    f32 corner[8][4];
+    f32 size = 0.025f;
+    s32 mtx = currentview->modelviewperspmtx;
+    s32 old = dlSetZB(0);
+
+    dlSetClipTag(0);
+    dlSetBlend(1);
+    corner[0][0] = arg0->mField00 - size;
+    corner[0][1] = arg0->mField04;
+    corner[0][2] = arg0->mField08;
+    corner[1][0] = arg0->mField00 + size;
+    corner[1][1] = arg0->mField04;
+    corner[1][2] = arg0->mField08;
+    propDrawLine(mtx, corner[0], corner[1], 0xFF0040);
+    corner[0][0] = arg0->mField00;
+    corner[0][1] = arg0->mField04;
+    corner[0][2] = arg0->mField08 - size;
+    corner[1][0] = arg0->mField00;
+    corner[1][1] = arg0->mField04;
+    corner[1][2] = arg0->mField08 + size;
+    propDrawLine(mtx, corner[0], corner[1], 0xFF0040);
+    corner[0][0] = arg0->mField00;
+    corner[0][1] = arg0->mField04 - size;
+    corner[0][2] = arg0->mField08;
+    corner[1][0] = arg0->mField00;
+    corner[1][1] = arg0->mField04 + size;
+    corner[1][2] = arg0->mField08;
+    propDrawLine(mtx, corner[0], corner[1], 0xFF0040);
+    corner[0][0] = arg1->mField00;
+    corner[0][1] = arg1->mField04;
+    corner[0][2] = arg1->mField14;
+    corner[1][0] = arg1->mField00;
+    corner[1][1] = arg1->mField10;
+    corner[1][2] = arg1->mField14;
+    corner[2][0] = arg1->mField0C;
+    corner[2][1] = arg1->mField10;
+    corner[2][2] = arg1->mField14;
+    corner[3][0] = arg1->mField0C;
+    corner[3][1] = arg1->mField04;
+    corner[3][2] = arg1->mField14;
+    corner[4][0] = arg1->mField0C;
+    corner[4][1] = arg1->mField04;
+    corner[4][2] = arg1->mField08;
+    corner[5][0] = arg1->mField0C;
+    corner[5][1] = arg1->mField10;
+    corner[5][2] = arg1->mField08;
+    corner[6][0] = arg1->mField00;
+    corner[6][1] = arg1->mField10;
+    corner[6][2] = arg1->mField08;
+    corner[7][0] = arg1->mField00;
+    corner[7][1] = arg1->mField04;
+    corner[7][2] = arg1->mField08;
+    propDrawLine(mtx, corner[0], corner[1], 0xC8C84040);
+    propDrawLine(mtx, corner[1], corner[2], 0xC8C84040);
+    propDrawLine(mtx, corner[2], corner[3], 0xC8C84040);
+    propDrawLine(mtx, corner[3], corner[0], 0xC8C84040);
+    propDrawLine(mtx, corner[4], corner[5], 0xC8C84040);
+    propDrawLine(mtx, corner[5], corner[6], 0xC8C84040);
+    propDrawLine(mtx, corner[6], corner[7], 0xC8C84040);
+    propDrawLine(mtx, corner[7], corner[4], 0xC8C84040);
+    propDrawLine(mtx, corner[0], corner[7], 0xC8C84040);
+    propDrawLine(mtx, corner[1], corner[6], 0xC8C84040);
+    propDrawLine(mtx, corner[2], corner[5], 0xC8C84040);
+    propDrawLine(mtx, corner[3], corner[4], 0xC8C84040);
+    propDrawRec(currentview->modelviewmtx, corner[0], corner[1], corner[2], corner[3], 0xC8C84010);
+    propDrawRec(currentview->modelviewmtx, corner[3], corner[2], corner[5], corner[4], 0xC8C84010);
+    propDrawRec(currentview->modelviewmtx, corner[4], corner[5], corner[6], corner[7], 0xC8C84010);
+    propDrawRec(currentview->modelviewmtx, corner[7], corner[6], corner[1], corner[0], 0xC8C84010);
+    propDrawRec(currentview->modelviewmtx, corner[1], corner[6], corner[5], corner[2], 0xC8C84010);
+    propDrawRec(currentview->modelviewmtx, corner[0], corner[3], corner[4], corner[7], 0xC8C84010);
+    dlSetClipTag(1);
+    dlSetZB(old);
     return;
 }
