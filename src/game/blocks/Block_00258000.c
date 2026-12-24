@@ -85,7 +85,7 @@ void func_0010AAA8(s32);
 void func_0010D118(s32, s32, f32, f32);
 void func_002577E8();
 void func_002597D0(s32, f32);
-s32 func_003071D8();
+s32 netGetNumLocalPlayers();
 s32 func_0039A8E0(void *);
 
 /* Synthesized from m2c (0x0025A808) */
@@ -127,7 +127,7 @@ void func_0025A808(void)
     {
         func_002597D0(0x7F, 0.59f);
     }
-    func_0010AAA8(!(func_003071D8() < 3) ? 3 : 7);
+    func_0010AAA8(!(netGetNumLocalPlayers() < 3) ? 3 : 7);
     func_0010D118(func_00104B28(((UnkObj25A808_temp_s0 *)temp_s0)->mField14), 0x64645064, (f32) (((UnkObj25A808_elem *)(u8 *)(&data_00668718))->mField00 + ((UnkObj25A808_temp_a7 *)currentwindow)->mField00) + 1e+01f, (f32) (((UnkObj25A808_elem *)(u8 *)(&data_00668718))->mField04 + ((UnkObj25A808_temp_a7 *)currentwindow)->mField14) + 1e+01f);
     func_002577E8();
     return;

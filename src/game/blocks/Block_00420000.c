@@ -4,7 +4,7 @@ extern void * data_0066BE20;
 extern s32 data_0066BF2C;
 extern s32 levelpads;
 s32 padNumFromExtref(s16);
-void *func_00185EA0(s32);
+void *padPtrFromExtref(s32);
 
 /* Synthesized from m2c (0x00422C40) */
 typedef struct UnkObj422C40
@@ -64,7 +64,7 @@ void *func_00422C40(UnkObj422C40 *arg0)
             temp_s0 = ((UnkObj422C40_temp_s1 *)temp_s1)->mField7C;
             if (!(!((temp_s0 != ((void *)0)) && (temp_t3 = ((UnkObj422C40_temp_s0 *)temp_s0)->mField1C0, (temp_t3 != -1)))))
             {
-                temp_v0 = func_00185EA0(temp_t3);
+                temp_v0 = padPtrFromExtref(temp_t3);
                 if (((UnkObj422C40_temp_s0 *)temp_s0)->mField10 == 5)
                 {
                     if ((((UnkObj422C40_elem *)(u8 *)(((padNumFromExtref(((UnkObj422C40_temp_v0 *)temp_v0)->mField08) << 5) + levelpads)))->mField04 & 0x40000000) || (temp_f2 = ((UnkObj422C40_temp_s1 *)temp_s1)->mField64 - arg0->mField64, temp_f1 = ((UnkObj422C40_temp_s1 *)temp_s1)->mField68 - arg0->mField68, temp_f0 = ((UnkObj422C40_temp_s1 *)temp_s1)->mField6C - arg0->mField6C, var_v0 = temp_s1, !(((temp_f2 * temp_f2) + (temp_f1 * temp_f1) + (temp_f0 * temp_f0)) < temp_f20)))

@@ -186,7 +186,8 @@ typedef struct UnkObj136CB0_temp_v0
     s32 mField04; /* 0x04 */
 } UnkObj136CB0_temp_v0;
 
-s32 func_00136CB0(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab fileGetSector (file/file.c)
+s32 fileGetSector(s32 arg0)
 {
     s32 temp_t1;
     void *temp_v0;
@@ -232,7 +233,7 @@ void func_00136398(void)
 }
 
 extern s32 lvlevelnum;
-s32 func_003071D8();
+s32 netGetNumLocalPlayers();
 
 /* Synthesized from m2c (0x00135E50) */
 s32 func_00135E50(void)
@@ -243,7 +244,7 @@ s32 func_00135E50(void)
     if (lvlevelnum < 0x53)
     {
         {
-            s32 value = (func_003071D8() < 2);
+            s32 value = (netGetNumLocalPlayers() < 2);
 
             var_v0 = value == 0;
         }

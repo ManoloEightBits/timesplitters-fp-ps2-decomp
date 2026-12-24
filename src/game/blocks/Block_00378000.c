@@ -137,7 +137,7 @@ void func_00378E18(UnkObj378E18 *arg0)
 
 extern char data_008292A8;
 extern void * data_00653B00;
-s32 func_00186000(s32);
+s32 padExtrefFromNum(s32);
 
 /* Synthesized from m2c (0x00378ED0) */
 typedef struct UnkObj378ED0
@@ -166,7 +166,7 @@ s32 func_00378ED0(UnkObj378ED0 *arg0)
             goto block_2;
         }
     }
-    else if ((arg0->mField50 == func_00186000(((UnkObj378ED0_data_00653B00 *)data_00653B00)->mField684)) || (arg0->mField54 == func_00186000(((UnkObj378ED0_data_00653B00 *)data_00653B00)->mField684)))
+    else if ((arg0->mField50 == padExtrefFromNum(((UnkObj378ED0_data_00653B00 *)data_00653B00)->mField684)) || (arg0->mField54 == padExtrefFromNum(((UnkObj378ED0_data_00653B00 *)data_00653B00)->mField684)))
     {
         var_v0 = 1;
     }
@@ -338,7 +338,7 @@ void func_0037B1B8(UnkObj37B1B8 *arg0)
 
 void func_001B3C58(void **);
 void func_00248CC0(s32, s32, s32, f32);
-s32 func_00274D68(const char *, s32, s32, s32);
+s32 vafmt(const char *, s32, s32, s32);
 void func_0037B280(void *, void *);
 
 /* Synthesized from m2c (0x0037B3A8) */
@@ -406,7 +406,7 @@ void func_0037B3A8(void **arg0)
         temp_t1 = (currentplayer->localnum * 4) + &data_008292A8;
         *temp_t1 += data_0066EBA8 * 5;
         temp_s0_2 = func_00104B28(0x672);
-        func_00248CC0(0, 3, func_00274D68("%s +%d %s", temp_s0_2, 5, func_00104B28(0x1696)), 0.0f);
+        func_00248CC0(0, 3, vafmt("%s +%d %s", temp_s0_2, 5, func_00104B28(0x1696)), 0.0f);
         if (((UnkObj37B3A8_temp_s1 *)temp_s1)->mField20 != 0xE)
         {
             ((UnkObj37B3A8_temp_s1 *)temp_s1)->mField9DC = 0xE;
@@ -452,7 +452,7 @@ void func_0037AFC0(void)
     temp_t1 = (currentplayer->localnum * 4) + &data_008292A8;
     *temp_t1 += data_0066EBA8 * 5;
     temp_s0 = func_00104B28(0x672);
-    func_00248CC0(0, 3, func_00274D68("%s +%d %s", temp_s0, 5, func_00104B28(0x1696)), 0);
+    func_00248CC0(0, 3, vafmt("%s +%d %s", temp_s0, 5, func_00104B28(0x1696)), 0);
 }
 
 void func_001E2720(s32, s32, s32, void *, s32, s32, s32, f32);

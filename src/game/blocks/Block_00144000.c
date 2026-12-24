@@ -7,7 +7,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 memAlloc(s32, s32);          // 0x001079D8
-s32 func_00144FF0();                  // 0x00144FF0
+s32 lvGetPseudoRandomPadExtref();                  // 0x00144FF0
 void func_00145A58();                 // 0x00145A58
 void func_00145C30();                 // 0x00145C30
 void func_005D7F08(void *, s32, s32); // 0x005D7F08
@@ -15,11 +15,12 @@ extern s32 data_007BB7E0;
 extern s32 data_007BB7E4;
 extern s32 data_007BB7F0;
 
-s32 func_00145590(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab lvGetPadExtrefFromData (lv/lvsetup.c)
+s32 lvGetPadExtrefFromData(s32 arg0)
 {
     if (arg0 < 0)
     {
-        return func_00144FF0();
+        return lvGetPseudoRandomPadExtref();
     }
     return arg0;
 }

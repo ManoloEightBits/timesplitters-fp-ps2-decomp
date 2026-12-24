@@ -541,7 +541,7 @@ void func_005195D0(void)
     } while (var_s1 >= 0);
 }
 
-s32 func_00186000(s32);
+s32 padExtrefFromNum(s32);
 
 /* Synthesized from m2c (0x0051BF70) */
 typedef struct UnkObj51BF70
@@ -566,7 +566,7 @@ s32 func_0051BF70(UnkObj51BF70 *arg0, UnkObj51BF70_arg1 *arg1)
 
     if (*(s32 *)arg0->mField2E4 == 0x4C435033)
     {
-        var_v0 = func_00186000(((UnkObj51BF70_elem *)(u8 *)(arg1->mField7C))->mField684) == 0x5A1;
+        var_v0 = padExtrefFromNum(((UnkObj51BF70_elem *)(u8 *)(arg1->mField7C))->mField684) == 0x5A1;
     }
     else
     {

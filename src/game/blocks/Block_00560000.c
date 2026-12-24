@@ -1339,3 +1339,52 @@ void func_005627A8(s32 *arg0, s64 *arg1)
     }
     return;
 }
+
+s32 ClanAmIAnApprovedMember(void *, s32, s32);
+s32 func_005F92C8(void *, s32, s32);
+
+/* Synthesized from m2c (0x00562828) */
+typedef struct UnkObj562828_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x32C];
+} UnkObj562828_sp0;
+
+typedef struct UnkObj562828_sp0_f
+{
+    s64 mField00; /* 0x00 */
+    char pad04[0x328];
+} UnkObj562828_sp0_f;
+
+s32 func_00562828(s32 *arg0, s64 *arg1)
+{
+    UnkObj562828_sp0_f sp0;
+    s32 sp330;
+    s32 temp_v0;
+
+    sp330 = 1;
+    temp_v0 = func_00562CB0(arg0, &sp0, &sp330);
+    if (temp_v0 == 2)
+    {
+        if (*arg0 == 0)
+        {
+            if (sp330 == 0)
+            {
+                *arg1 = 0;
+            }
+            else
+            {
+                if (!(func_005F92C8(&sp0, func_00501E90(0), 0) == 0))
+                {
+                    *arg1 = sp0.mField00;
+                }
+                else
+                {
+                    *arg1 = 0;
+                }
+                data_006FE218 = sp0.mField00;
+            }
+        }
+    }
+    return temp_v0;
+}

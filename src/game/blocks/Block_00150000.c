@@ -9,7 +9,7 @@
 
 void guiDrawArrowRight(s32); // 0x00161DD0
 void guiDrawArrowLeft(s32); // 0x00161E68
-void func_00161F00(s32); // 0x00161F00
+void guiDrawArrowUp(s32); // 0x00161F00
 void guiDrawCircle(s32); // 0x00161F98
 
 void func_00152C40(s32 arg0, s32 arg1)
@@ -17,7 +17,7 @@ void func_00152C40(s32 arg0, s32 arg1)
     switch (arg0)                                   /* irregular */
     {
     case 0:
-        func_00161F00(arg1);
+        guiDrawArrowUp(arg1);
         return;
     case 3:
         guiDrawArrowRight(arg1);

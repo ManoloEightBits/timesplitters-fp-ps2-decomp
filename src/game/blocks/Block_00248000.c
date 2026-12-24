@@ -298,7 +298,7 @@ void func_0024AD18(s32 *arg0)
 }
 
 extern s32 data_0080ED08;
-s32 func_003071D8();
+s32 netGetNumLocalPlayers();
 
 /* Synthesized from m2c (0x00248668) */
 typedef struct UnkObj248668_elem
@@ -335,14 +335,14 @@ void func_00248668(void)
         var_t3 += 1;
     } while (var_t2 >= 0);
     ((UnkObj248668_elem *)(u8 *)(&data_0080ED08))->mField04 = 1;
-    temp_v0 = func_003071D8() < 3;
+    temp_v0 = netGetNumLocalPlayers() < 3;
     ((UnkObj248668_elem *)(u8 *)(&data_0080ED08))->mField0C = 1;
     ((UnkObj248668_elem *)(u8 *)(&data_0080ED08))->mField10 = 1;
     ((UnkObj248668_elem *)(u8 *)(&data_0080ED08))->mField2C = 1;
     ((UnkObj248668_elem *)(u8 *)(&data_0080ED08))->mField08 = (s32) ((temp_v0 == 0) ? 1 : 3);
     ((UnkObj248668_elem *)(u8 *)(&data_0080ED08))->mField14 = 1;
     ((UnkObj248668_elem *)(u8 *)(&data_0080ED08))->mField34 = 1;
-    temp_v0_2 = func_003071D8() < 3;
+    temp_v0_2 = netGetNumLocalPlayers() < 3;
     ((UnkObj248668_elem *)(u8 *)(&data_0080ED08))->mField18 = temp_v0_2;
     ((UnkObj248668_elem *)(u8 *)(&data_0080ED08))->mField1C = 1;
     ((UnkObj248668_elem *)(u8 *)(&data_0080ED08))->mField20 = 1;
@@ -477,11 +477,11 @@ s32 func_00248290(s32 arg0)
     s32 temp_s1;
     s32 var_f0;
 
-    char *tmp2 = ((((func_003071D8() * 4)) + &data_006626B0));
+    char *tmp2 = ((((netGetNumLocalPlayers() * 4)) + &data_006626B0));
     temp_s1 = func_0010AAA8((*(s32 *)((u8 *)tmp2 - 4)));
     temp_f20 = (f32) (currentwindow->bottom - data_00668724);
     temp_s0 = (s32) ((temp_f20 - func_00252AF8()) - (data_00615DD8 * (f32) arg0));
-    if (func_003071D8() >= 2)
+    if (netGetNumLocalPlayers() >= 2)
     {
         var_f0 = (s32) ((f32) temp_s0 + (2.0f * (*(f32 *)((u8 *)&data_00661CFC))));
     }

@@ -10,8 +10,8 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 void func_00111F70(s32);    // 0x00111F70
-s32 func_00185F38();        // 0x00185F38
-s32 func_00186000(s32);     // 0x00186000
+s32 padPtrFromNum();        // 0x00185F38
+s32 padExtrefFromNum(s32);     // 0x00186000
 s32 func_00189298(s32);     // 0x00189298
 void func_0034C360(void);       // 0x0034C360
 extern s32 * data_008286A0;
@@ -28,22 +28,22 @@ s32 func_0034D468(s32 arg0)
     s32 var_v0;
     s32 var_v0_2;
 
-    temp_v0 = func_00189298(func_00185F38());
+    temp_v0 = func_00189298(padPtrFromNum());
     switch (temp_v0)
     {
     case 15:
-        var_v0_2 = func_00186000(arg0) ^ 0x567;
+        var_v0_2 = padExtrefFromNum(arg0) ^ 0x567;
 block_3:
         var_v0 = var_v0_2 == 0;
         break;
     case 17:
-        var_v0_2 = func_00186000(arg0) ^ 0x549;
+        var_v0_2 = padExtrefFromNum(arg0) ^ 0x549;
         goto block_3;
     case 33:
-        var_v0_2 = func_00186000(arg0) ^ 0x4AD;
+        var_v0_2 = padExtrefFromNum(arg0) ^ 0x4AD;
         goto block_3;
     case 37:
-        var_v0_2 = func_00186000(arg0) ^ 0x4EB;
+        var_v0_2 = padExtrefFromNum(arg0) ^ 0x4EB;
         goto block_3;
     default:
         var_v0 = 0;

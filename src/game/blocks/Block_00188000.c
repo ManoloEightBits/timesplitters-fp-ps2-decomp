@@ -303,7 +303,8 @@ extern s32 data_007DDA80;
 extern s32 data_007DDA84;
 
 /* Synthesized from m2c (0x00188228) */
-void func_00188228(void)
+// name: TS2 OPM53 SCUS-97176 symtab r_initroutes (pad/pad.c)
+void r_initroutes(void)
 {
     data_007DDA80 = -1;
     data_007DDA78 = -1;
@@ -372,12 +373,12 @@ s32 func_0018B6C8(s32 arg0, s32 arg1)
     return *(s32 *)((((func_0018B628(arg0) * 6) + arg1) * 4) + (u8 *)&data_007DDC00) != 0;
 }
 
-s32 func_00185F38();
+s32 padPtrFromNum();
 
 /* Synthesized from m2c (0x0018B4E0) */
 void func_0018B4E0(void)
 {
-    func_0018B510(func_00185F38());
+    func_0018B510(padPtrFromNum());
 }
 
 extern s32 data_0064A4D8;
@@ -736,7 +737,7 @@ s32 func_00189BB0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 
 extern s32 data_0064A354;
 extern s32 data_0064A35C;
-void *func_00185EA0(s16);
+void *padPtrFromExtref(s16);
 
 /* Synthesized from m2c (0x0018ABB8) */
 typedef struct UnkObj18ABB8
@@ -767,7 +768,7 @@ void func_0018ABB8(UnkObj18ABB8 *arg0)
     }
     if (var_t0 & 1)
     {
-        temp_v0 = func_00185EA0(arg0->mField08);
+        temp_v0 = padPtrFromExtref(arg0->mField08);
         ((UnkObj18ABB8_temp_v0 *)temp_v0)->mField04 = (s32) (((UnkObj18ABB8_temp_v0 *)temp_v0)->mField04 & ~0x200);
         data_0064A354 -= 1;
         arg0->mField04 = (s32) (arg0->mField04 & ~1);

@@ -192,7 +192,7 @@ void func_00229FE0(void)
     return;
 }
 
-void func_00228088(s32, f32);
+void weatherCalcWindAtTime(s32, f32);
 
 /* Synthesized from m2c (0x00228298) */
 typedef struct UnkObj228298_elem
@@ -201,9 +201,10 @@ typedef struct UnkObj228298_elem
     f32 mField20; /* 0x20 */
 } UnkObj228298_elem;
 
-void func_00228298(s32 arg0, s32 arg1, s32 arg2)
+// name: TS2 OPM53 SCUS-97176 symtab weatherGetWindAtPosition (fx/weather.c)
+void weatherGetWindAtPosition(s32 arg0, s32 arg1, s32 arg2)
 {
-    func_00228088(arg2, ((UnkObj228298_elem *)(u8 *)(&data_00660F38))->mField20 + weatherCalcPositionalTime(arg0));
+    weatherCalcWindAtTime(arg2, ((UnkObj228298_elem *)(u8 *)(&data_00660F38))->mField20 + weatherCalcPositionalTime(arg0));
     return;
 }
 
@@ -306,7 +307,7 @@ f32 func_00277F18();
 void func_002E0080(s32, s32, f32, f32);
 void func_002E0278(f32, f32, f32, f32, f32, f32);
 void func_002E0F48();
-s32 func_003071D8();
+s32 netGetNumLocalPlayers();
 void func_002DE528(void *, s32);
 
 /* Synthesized from m2c (0x0022A9B8) */
@@ -369,7 +370,7 @@ void func_0022A9B8(s32 arg0, s32 arg1)
                 }
             }
         }
-        var_s1 += func_003071D8();
+        var_s1 += netGetNumLocalPlayers();
     } while (var_s1 < 0x1B0);
     func_002E0F48();
     func_002DE668(arg0);

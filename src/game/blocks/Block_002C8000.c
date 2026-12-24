@@ -14,8 +14,8 @@ void func_00164368(s32);                   // 0x00164368
 void func_002C8ED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3); // 0x002C8ED0
 void func_002C8F68(s32 arg0, s32 arg1, s32 arg2, s32 arg3); // 0x002C8F68
 void func_002C9008(s32 arg0, s32 arg1, s32 arg2, s32 arg3); // 0x002C9008
-s32 func_004BD098();                       // 0x004BD098
-s32 func_004BD0B8();                       // 0x004BD0B8
+s32 MM_FileDirSize();                       // 0x004BD098
+s32 MM_FileMaxSize();                       // 0x004BD0B8
 s32 func_00545118();                       // 0x00545118
 void func_005DA1B8(void *, s32);           // 0x005DA1B8
 extern char data_006711A0;
@@ -59,7 +59,7 @@ s32 func_002C8CB0()
     s32 temp_s0;
 
     temp_s0 = mcardIconClusters(1) + 3;
-    return temp_s0 + ((u32) (func_004BD0B8() + 0x3FF) >> 0xA) + 1;
+    return temp_s0 + ((u32) (MM_FileMaxSize() + 0x3FF) >> 0xA) + 1;
 }
 
 s32 func_002C8D00()
@@ -92,28 +92,28 @@ void func_002C8DA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 s32 func_002C92E0()
 {
     func_001643B8(3);
-    func_002C8F68(&data_0061EB10, mapdir1, func_004BD098(), 0);
+    func_002C8F68(&data_0061EB10, mapdir1, MM_FileDirSize(), 0);
     return 0;
 }
 
 s32 func_002C9338()
 {
     func_001643B8(0);
-    func_002C8ED0(&data_0061EB10, mapdir1, func_004BD098(), 0);
+    func_002C8ED0(&data_0061EB10, mapdir1, MM_FileDirSize(), 0);
     return 0;
 }
 
 s32 func_002C9390()
 {
     func_001643B8(2);
-    func_002C8F68(&data_0061EB10, mapdir1, func_004BD098(), 0);
+    func_002C8F68(&data_0061EB10, mapdir1, MM_FileDirSize(), 0);
     return 0;
 }
 
 s32 func_002C93E8()
 {
     func_001643B8(2);
-    func_002C8F68(&data_0061EB10, mapdir1, func_004BD0B8(), 0);
+    func_002C8F68(&data_0061EB10, mapdir1, MM_FileMaxSize(), 0);
     return 0;
 }
 
@@ -194,7 +194,7 @@ void func_002CBEE0()
 {
 }
 
-s32 func_004BD1A8(u16);
+s32 MM_FileOffset(u16);
 
 /* Synthesized from m2c (0x002C9268) */
 typedef struct UnkObj2C9268
@@ -208,7 +208,7 @@ s32 func_002C9268(UnkObj2C9268 *arg0, s32 arg1)
 {
     s32 temp_s2;
 
-    temp_s2 = func_004BD1A8(arg0->mField24);
+    temp_s2 = MM_FileOffset(arg0->mField24);
     func_001643B8(1);
     func_002C8ED0(&data_0061EB10, arg1, arg0->mField26, temp_s2);
     return 0;
@@ -225,7 +225,7 @@ typedef struct UnkObj2C9440
 s32 func_002C9440(UnkObj2C9440 *arg0, s32 arg1)
 {
     func_001643B8(2);
-    func_002C8F68(&data_0061EB10, arg1, arg0->mField26, func_004BD1A8(arg0->mField24));
+    func_002C8F68(&data_0061EB10, arg1, arg0->mField26, MM_FileOffset(arg0->mField24));
     return 0;
 }
 
@@ -473,7 +473,7 @@ void func_002C8E38(void)
 /* Synthesized from m2c (0x002C8E88) */
 void func_002C8E88(void)
 {
-    func_002C8DA8(&data_0061EB10, mapdir1, func_004BD098(), 0);
+    func_002C8DA8(&data_0061EB10, mapdir1, MM_FileDirSize(), 0);
     return;
 }
 

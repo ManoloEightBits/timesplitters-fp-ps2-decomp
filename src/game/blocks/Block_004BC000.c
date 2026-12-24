@@ -11,7 +11,7 @@
 void func_00159190();     // 0x00159190
 struct UnkObj4BCCE8;
 u8 *MM_FileGetChunk(struct UnkObj4BCCE8 *arg0, s32 arg1);      // 0x004BCCE8
-s32 func_004BD098();      // 0x004BD098
+s32 MM_FileDirSize();      // 0x004BD098
 void func_004BE040();     // 0x004BE040
 extern s32 data_006C3EAC;
 
@@ -27,14 +27,16 @@ s32 func_004BCDA8()
     return var_v0;
 }
 
-s32 func_004BD098()
+// name: TS2 OPM53 SCUS-97176 symtab MM_FileDirSize (mapmaker/mmfile.c)
+s32 MM_FileDirSize()
 {
     return 0x6F0;
 }
 
-s32 func_004BD1A8(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab MM_FileOffset (mapmaker/mmfile.c)
+s32 MM_FileOffset(s32 arg0)
 {
-    return func_004BD098() + (arg0 << 0xF);
+    return MM_FileDirSize() + (arg0 << 0xF);
 }
 
 void func_004BDBE0()
@@ -65,7 +67,7 @@ void func_004BC448(void)
     func_004BC218();
 }
 
-void func_00138A58(s32, s32);
+void preloadAddFile(s32, s32);
 void *func_004CD140(s32);
 
 /* Synthesized from m2c (0x004BCAC8) */
@@ -85,7 +87,7 @@ void func_004BCAC8(void)
     {
         temp_v0 = func_004CD140(var_s0);
         var_s0 += 1;
-        func_00138A58(((UnkObj4BCAC8_temp_v0 *)temp_v0)->mField0C, 0);
+        preloadAddFile(((UnkObj4BCAC8_temp_v0 *)temp_v0)->mField0C, 0);
     } while (var_s0 < 8);
 }
 
@@ -193,7 +195,7 @@ typedef struct UnkObj4BD0F0_mapdir1
 // name: TS2 OPM53 SCUS-97176 symtab MM_FileDirReset (mapmaker/mmfile.c)
 void MM_FileDirReset(void)
 {
-    func_005D7F08(mapdir1, 0, func_004BD098());
+    func_005D7F08(mapdir1, 0, MM_FileDirSize());
     ((UnkObj4BD0F0_mapdir1 *)mapdir1)->mField04 = 0;
     ((UnkObj4BD0F0_mapdir1 *)mapdir1)->mField08 = 0;
 }
@@ -317,9 +319,10 @@ s32 func_004BC398(UnkObj4BC398 *arg0)
     return var_v0;
 }
 
-s32 func_004BD0B8()
+// name: TS2 OPM53 SCUS-97176 symtab MM_FileMaxSize (mapmaker/mmfile.c)
+s32 MM_FileMaxSize()
 {
-    return func_004BD098() + 0x140000;
+    return MM_FileDirSize() + 0x140000;
 }
 
 extern s32 data_0082F588;
@@ -479,17 +482,18 @@ extern s32 lvlevelnum;
 s32 memAlloc(s32, s32);
 
 /* Synthesized from m2c (0x004BD140) */
-void func_004BD140(void)
+// name: TS2 OPM53 SCUS-97176 symtab MM_FileReset (mapmaker/mmfile.c)
+void MM_FileReset(void)
 {
     s32 var_v0;
 
     if (lvlevelnum == 0x66)
     {
-        var_v0 = func_004BD0B8();
+        var_v0 = MM_FileMaxSize();
     }
     else
     {
-        var_v0 = func_004BD098();
+        var_v0 = MM_FileDirSize();
     }
     mapdir1 = memAlloc(var_v0, 1);
     MM_FileDirReset();
@@ -765,7 +769,7 @@ void func_004BFA38(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     return;
 }
 
-void *func_00138D18(s32);
+void *preloadGetFile(s32);
 void func_004CDBC0(s32);
 void func_005D7D54(void *, s32, s32);
 
@@ -793,7 +797,7 @@ s32 func_004BCB20(s32 arg0)
     void *temp_v0;
 
     func_005D7F08(data_006C3EAC, 0, 0x7FFC);
-    temp_v0 = func_00138D18(((UnkObj4BCB20_elem *)(u8 *)(func_004CD140(arg0)))->mField0C);
+    temp_v0 = preloadGetFile(((UnkObj4BCB20_elem *)(u8 *)(func_004CD140(arg0)))->mField0C);
     if (temp_v0 == ((void *)0))
     {
         var_t0 = 0;

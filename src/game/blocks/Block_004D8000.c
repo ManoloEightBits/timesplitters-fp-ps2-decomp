@@ -252,7 +252,7 @@ void func_004D89F8(void)
     func_004D8898();
 }
 
-void *func_00185EA0(s16);
+void *padPtrFromExtref(s16);
 
 /* Synthesized from m2c (0x004DAC88) */
 typedef struct UnkObj4DAC88
@@ -278,7 +278,7 @@ void func_004DAC88(UnkObj4DAC88 *arg0, UnkObj4DAC88_arg1 *arg1)
 {
     void *temp_v0;
 
-    temp_v0 = func_00185EA0(arg0->mField08);
+    temp_v0 = padPtrFromExtref(arg0->mField08);
     arg1->mField00 = (f32) ((UnkObj4DAC88_temp_v0 *)temp_v0)->mField0C;
     arg1->mField04 = (f32) ((UnkObj4DAC88_temp_v0 *)temp_v0)->mField10;
     arg1->mField08 = (f32) ((UnkObj4DAC88_temp_v0 *)temp_v0)->mField14;

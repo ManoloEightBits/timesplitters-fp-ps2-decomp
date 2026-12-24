@@ -905,8 +905,8 @@ void func_0036FE10(void)
     ((UnkObj36FE10_temp_v0_53 *)temp_v0_53)->mField04 = (s32) (((UnkObj36FE10_temp_v0_53 *)temp_v0_53)->mField04 | 0x20000);
 }
 
-s32 func_00185F38();
-s32 func_00186000(s32);
+s32 padPtrFromNum();
+s32 padExtrefFromNum(s32);
 s32 func_00189298(s32);
 
 /* Synthesized from m2c (0x0036CF10) */
@@ -916,14 +916,14 @@ s32 func_0036CF10(s32 arg0)
     s32 var_v0;
     u32 var_v0_2;
 
-    temp_v0 = func_00189298(func_00185F38());
+    temp_v0 = func_00189298(padPtrFromNum());
     switch (temp_v0)
     {
     case 5:
-        var_v0 = (u32) (func_00186000(arg0) - 0x446) < 8U;
+        var_v0 = (u32) (padExtrefFromNum(arg0) - 0x446) < 8U;
         break;
     case 11:
-        if ((u32) (func_00186000(arg0) - 0x432) < 2U)
+        if ((u32) (padExtrefFromNum(arg0) - 0x432) < 2U)
         {
             var_v0 = 0;
         }
@@ -933,15 +933,15 @@ s32 func_0036CF10(s32 arg0)
         }
         break;
     case 18:
-        var_v0_2 = func_00186000(arg0) - 0x578;
+        var_v0_2 = padExtrefFromNum(arg0) - 0x578;
 block_6:
         var_v0 = var_v0_2 < 7U;
         break;
     case 19:
-        var_v0_2 = func_00186000(arg0) - 0x508;
+        var_v0_2 = padExtrefFromNum(arg0) - 0x508;
         goto block_6;
     case 26:
-        var_v0 = (u32) (func_00186000(arg0) - 0x567) < 4U;
+        var_v0 = (u32) (padExtrefFromNum(arg0) - 0x567) < 4U;
         break;
     default:
         var_v0 = 0;
@@ -954,7 +954,7 @@ block_6:
         var_v0 = 1;
         break;
     case 30:
-        var_v0 = func_00186000(arg0) == 0x466;
+        var_v0 = padExtrefFromNum(arg0) == 0x466;
         break;
     }
     return var_v0;
@@ -1314,7 +1314,7 @@ s32 func_0036FD58(UnkObj36FD58 *arg0, s32 arg1)
     var_v0 = 0;
     if (arg1 == 3)
     {
-        temp_f0 = ((UnkObj36FD58_elem *)(u8 *)(func_00185F38((*(s32 *)((u8 *)(arg0->mField7C) + 0x684)))))->mField18;
+        temp_f0 = ((UnkObj36FD58_elem *)(u8 *)(padPtrFromNum((*(s32 *)((u8 *)(arg0->mField7C) + 0x684)))))->mField18;
         arg0->mField70 = temp_f0;
         var_v0 = -2;
         arg0->mFieldC4 = temp_f0;

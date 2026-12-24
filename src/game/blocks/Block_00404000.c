@@ -158,10 +158,10 @@ void func_00406440(UnkObj406440 *arg0)
 
 extern s32 levelpads;
 s32 func_00185890(s32, s32 *, s32, s32, s32);
-s32 func_00185EA0(s16);
-void *func_00185F38(s32);
-s32 func_00186000(s32);
-s32 func_00186078(s32);
+s32 padPtrFromExtref(s16);
+void *padPtrFromNum(s32);
+s32 padExtrefFromNum(s32);
+s32 padNumFromPtr(s32);
 f32 func_003B9CD8(void *, s32, f32);
 void *func_00185168(s32);
 
@@ -195,7 +195,7 @@ s32 func_004067D8(UnkObj4067D8 *arg0)
     void *temp_s5;
 
     var_s4 = 0;
-    temp_v0 = func_00185890(func_00186078(func_00185EA0(arg0->mField08)), &sp0, 0x14, 0x1C0020, 0);
+    temp_v0 = func_00185890(padNumFromPtr(padPtrFromExtref(arg0->mField08)), &sp0, 0x14, 0x1C0020, 0);
     if (temp_v0 > 0)
     {
         temp_s5 = ((u8 *)arg0) + 0xC;
@@ -221,9 +221,9 @@ block_8:
                 {
                     var_s4 |= 4;
                 }
-                else if (((UnkObj4067D8_elem *)(u8 *)(func_00185F38(temp_s0)))->mField04 & 0x30000)
+                else if (((UnkObj4067D8_elem *)(u8 *)(padPtrFromNum(temp_s0)))->mField04 & 0x30000)
                 {
-                    temp_f0_2 = func_003B9CD8(temp_s5, func_00185168(func_00186000(temp_s0)) + 0xC, arg0->mField18);
+                    temp_f0_2 = func_003B9CD8(temp_s5, func_00185168(padExtrefFromNum(temp_s0)) + 0xC, arg0->mField18);
                     if (88.0f < temp_f0_2)
                     {
                         if (temp_f0_2 < 92.0f)

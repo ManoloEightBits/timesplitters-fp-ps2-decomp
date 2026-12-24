@@ -10,7 +10,7 @@
 
 s32 func_00104B28(s32);                               // 0x00104B28
 s32 func_0024CBE0(s32, s32, s32, s32, f32, f32, f32); // 0x0024CBE0
-s32 func_00274D68(const char *, s32);                 // 0x00274D68
+s32 vafmt(const char *, s32);                 // 0x00274D68
 s32 func_0037F1E8();                                  // 0x0037F1E8
 extern s32 data_00668718;
 
@@ -19,7 +19,7 @@ void func_0024DBB0(s32 *arg0, f32 fparg0)
     s32 temp_s1;
 
     temp_s1 = func_00104B28(0x663);
-    *arg0 += func_0024CBE0(temp_s1, func_00274D68("%d", func_0037F1E8()), 0, 0x7F7F7F60, (f32) (data_00668718 + currentwindow->left), (f32) *arg0, fparg0);
+    *arg0 += func_0024CBE0(temp_s1, vafmt("%d", func_0037F1E8()), 0, 0x7F7F7F60, (f32) (data_00668718 + currentwindow->left), (f32) *arg0, fparg0);
 }
 
 void *func_001FAB90();
@@ -128,9 +128,9 @@ void func_0024DA40(s32 *arg0, f32 fparg0)
     temp_s0 = func_0037EC30();
     temp_s6 = func_0037EC08();
     temp_s4 = func_00104B28(0x666);
-    func_0024CBE0(temp_s4, func_00274D68("%d", temp_s0), 0, 0x7F7F7F60, (f32) (((UnkObj24DA40_elem *)(u8 *)(&data_00668718))->mField00 + currentwindow->left) + (data_00661CF8 * 72.0f), (f32) (((UnkObj24DA40_elem *)(u8 *)(&data_00668718))->mField04 + currentwindow->top), fparg0);
+    func_0024CBE0(temp_s4, vafmt("%d", temp_s0), 0, 0x7F7F7F60, (f32) (((UnkObj24DA40_elem *)(u8 *)(&data_00668718))->mField00 + currentwindow->left) + (data_00661CF8 * 72.0f), (f32) (((UnkObj24DA40_elem *)(u8 *)(&data_00668718))->mField04 + currentwindow->top), fparg0);
     temp_s0_2 = func_00104B28(0x664);
-    *arg0 += func_0024CBE0(temp_s0_2, func_00274D68("%d", temp_s6), 0, 0x7F7F7F60, (f32) (((UnkObj24DA40_elem *)(u8 *)(&data_00668718))->mField00 + currentwindow->left), (f32) *arg0, fparg0);
+    *arg0 += func_0024CBE0(temp_s0_2, vafmt("%d", temp_s6), 0, 0x7F7F7F60, (f32) (((UnkObj24DA40_elem *)(u8 *)(&data_00668718))->mField00 + currentwindow->left), (f32) *arg0, fparg0);
 }
 
 extern f32 data_00661CFC;

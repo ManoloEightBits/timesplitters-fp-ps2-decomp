@@ -90,7 +90,7 @@ s32 func_00461BE8(UnkObj461BE8 *arg0)
     return func_00461A88(arg0->mField04);
 }
 
-s32 func_003071D8();
+s32 netGetNumLocalPlayers();
 s32 func_00460D88(s32 arg0)
 {
     s32 var_v0;
@@ -101,7 +101,7 @@ s32 func_00460D88(s32 arg0)
         var_v0 = 0;
         if (arg0 == 1)
         {
-            var_v0 = func_003071D8() == 4;
+            var_v0 = netGetNumLocalPlayers() == 4;
         }
     }
     return var_v0;
@@ -269,7 +269,7 @@ void func_00461000(UnkObj461000 *arg0)
 
     func_00460F20(arg0);
     func_00157FB0(arg0);
-    if (func_003071D8() == 3)
+    if (netGetNumLocalPlayers() == 3)
     {
         if (arg0->mField38 == 2)
         {
@@ -278,7 +278,7 @@ void func_00461000(UnkObj461000 *arg0)
     }
     else
     {
-        if (func_003071D8() == 4)
+        if (netGetNumLocalPlayers() == 4)
         {
             temp_t2 = arg0->mField38;
             switch (temp_t2)

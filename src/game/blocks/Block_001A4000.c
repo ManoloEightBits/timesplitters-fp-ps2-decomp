@@ -342,7 +342,7 @@ void func_001A73E8(void)
 extern s32 data_0064DCA0;
 extern s32 data_007FA7F0;
 extern s32 data_007FA7F4;
-s32 func_003071D8();
+s32 netGetNumLocalPlayers();
 
 /* Synthesized from m2c (0x001A7450) */
 void func_001A7450(void)
@@ -360,9 +360,9 @@ void func_001A7450(void)
     } while (var_t2 >= 0);
     data_007FA7F0 = 0;
     data_007FA7F4 = 8;
-    if (func_003071D8() >= 2)
+    if (netGetNumLocalPlayers() >= 2)
     {
-        data_007FA7F4 = (s32) data_007FA7F4 / func_003071D8();
+        data_007FA7F4 = (s32) data_007FA7F4 / netGetNumLocalPlayers();
     }
 }
 

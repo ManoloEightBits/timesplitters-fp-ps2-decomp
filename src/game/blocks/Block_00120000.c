@@ -11,11 +11,13 @@ struct UnkObj122828;
 void func_00122828(struct UnkObj122828 *arg0, f32 fparg0, f32 fparg1, f32 fparg2);  // 0x00122828
 void func_00122A20(s32);  // 0x00122A20
 
-void func_001226A0()
+// name: TS2 OPM53 SCUS-97176 symtab windowEnd (window/window.c)
+void windowEnd()
 {
 }
 
-void func_001226C0(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab windowSetCurrent (window/window.c)
+void windowSetCurrent(s32 arg0)
 {
     currentwindow = arg0;
 }
@@ -54,7 +56,8 @@ void func_00122CF8(UnkObj122CF8 *arg0, UnkObj122CF8_arg1 *arg1)
 void windowRestart();
 
 /* Synthesized from m2c (0x00122670) */
-void func_00122670(void)
+// name: TS2 OPM53 SCUS-97176 symtab windowReset (window/window.c)
+void windowReset(void)
 {
     windowRestart();
     return;

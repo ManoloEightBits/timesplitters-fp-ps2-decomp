@@ -764,7 +764,7 @@ block_4:
 }
 
 extern s32 data_0066EBA4;
-void func_00274D68(void *, s32);
+void vafmt(void *, s32);
 
 /* Synthesized from m2c (0x00142EF8) */
 // name: TS2 OPM53 SCUS-97176 symtab demoFileName (game/demo.c)
@@ -773,11 +773,11 @@ void demoFileName(s32 arg0)
 
     if (data_0066EBA4 != 0)
     {
-        func_00274D68("host0:game/demos/paldemo%02d.raw", arg0);
+        vafmt("host0:game/demos/paldemo%02d.raw", arg0);
     }
     else
     {
-        func_00274D68("host0:game/demos/demo%02d.raw", arg0);
+        vafmt("host0:game/demos/demo%02d.raw", arg0);
     }
 }
 

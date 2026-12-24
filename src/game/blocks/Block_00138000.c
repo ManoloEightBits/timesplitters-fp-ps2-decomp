@@ -233,7 +233,7 @@ void gameFormatBagTagTime(char *arg0, s32 arg1)
 }
 
 extern s32 data_0060CD0C;
-char *func_00274D68(const char *, ...);
+char *vafmt(const char *, ...);
 char *func_005D9DB8(char *, const char *);
 
 // name: TS2 OPM53 SCUS-97176 symtab gameFormatTime (game/game.c)
@@ -274,15 +274,15 @@ void gameFormatTime(char *arg0, s32 arg1)
     }
     if (hours > 0)
     {
-        func_005D9DB8(arg0, func_00274D68("%d h", hours));
+        func_005D9DB8(arg0, vafmt("%d h", hours));
     }
     if (hours != 0 || mins > 0)
     {
-        func_005D9DB8(arg0, func_00274D68(" %d %s", mins % 60, func_00104B28(0x1695)));
+        func_005D9DB8(arg0, vafmt(" %d %s", mins % 60, func_00104B28(0x1695)));
     }
     if (rem_secs != 0 || tenths != 0)
     {
-        func_005D9DB8(arg0, func_00274D68(" %d.%d %s", rem_secs, tenths, func_00104B28(0x1696)));
+        func_005D9DB8(arg0, vafmt(" %d.%d %s", rem_secs, tenths, func_00104B28(0x1696)));
     }
 }
 

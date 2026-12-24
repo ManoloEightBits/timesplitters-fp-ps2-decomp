@@ -45,7 +45,7 @@ f32 func_0021A888(UnkObj21A888 *arg0)
     return ((UnkObj21A888_temp_t3 *)temp_t3)->mField04 + ((UnkObj21A888_temp_t3 *)temp_t3)->mField08;
 }
 
-void func_00108A48(s32);
+void memDynamicFree(s32);
 
 /* Synthesized from m2c (0x0021A818) */
 typedef struct UnkObj21A818
@@ -69,7 +69,7 @@ void func_0021A818(UnkObj21A818 *arg0)
         temp_t3 = arg0->mField40;
         if (temp_t3 != 0)
         {
-            func_00108A48(temp_t3);
+            memDynamicFree(temp_t3);
             if (arg0->mField04 & 1)
             {
                 arg0->mField50 = 1;

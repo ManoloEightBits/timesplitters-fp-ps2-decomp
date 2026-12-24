@@ -461,7 +461,7 @@ void func_001A1F90(UnkObj1A1F90 *arg0)
 
 struct UnkObj1A22E0;
 void func_001A22E0(struct UnkObj1A22E0 *arg0);
-void *func_00185F38(s32);
+void *padPtrFromNum(s32);
 
 /* Synthesized from m2c (0x001A2B88) */
 typedef struct UnkObj1A2B88
@@ -518,7 +518,7 @@ void func_001A2B88(UnkObj1A2B88 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
         do
         {
             var_s1 += 1;
-            temp_v0 = func_00185F38(((UnkObj1A2B88_var_s0 *)var_s0)->mFieldB4);
+            temp_v0 = padPtrFromNum(((UnkObj1A2B88_var_s0 *)var_s0)->mFieldB4);
             ((UnkObj1A2B88_temp_v0 *)temp_v0)->mField0A = (u16) arg0->mField34;
             ((UnkObj1A2B88_temp_v0 *)temp_v0)->mField0C = (f32) (((UnkObj1A2B88_var_s0 *)var_s0)->mFieldB8 + fparg0);
             ((UnkObj1A2B88_temp_v0 *)temp_v0)->mField10 = temp_f20;
@@ -1075,15 +1075,15 @@ void func_001A22E0(UnkObj1A22E0 *arg0)
     void *temp_s1;
 
     var_s2 = 0;
-    temp_v0 = func_00185AE0(func_00189298(func_00185F38(arg0->mFieldB4)), &sp0);
+    temp_v0 = func_00185AE0(func_00189298(padPtrFromNum(arg0->mFieldB4)), &sp0);
     if (temp_v0 > 0)
     {
         temp_f20 = 1.0f;
         do
         {
             temp_s1 = levellinks + (*(s32 *)((var_s2 * 4) + sp0) * 0x14);
-            temp_s0 = func_00185F38(((UnkObj1A22E0_temp_s1 *)temp_s1)->mField04);
-            if (temp_f20 < fabsf(((UnkObj1A22E0_temp_s0 *)temp_s0)->mField10 - ((UnkObj1A22E0_elem *)(u8 *)(func_00185F38(((UnkObj1A22E0_temp_s1 *)temp_s1)->mField08)))->mField10))
+            temp_s0 = padPtrFromNum(((UnkObj1A22E0_temp_s1 *)temp_s1)->mField04);
+            if (temp_f20 < fabsf(((UnkObj1A22E0_temp_s0 *)temp_s0)->mField10 - ((UnkObj1A22E0_elem *)(u8 *)(padPtrFromNum(((UnkObj1A22E0_temp_s1 *)temp_s1)->mField08)))->mField10))
             {
                 var_t3 = ((UnkObj1A22E0_temp_s1 *)temp_s1)->mField00 & 0xFFFEFFFF;
             }

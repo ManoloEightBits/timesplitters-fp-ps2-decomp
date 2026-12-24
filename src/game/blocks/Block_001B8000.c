@@ -80,7 +80,7 @@ void func_001BB688(s32 arg0)
     }
 }
 
-void func_00108A48(void *);
+void memDynamicFree(void *);
 
 /* Synthesized from m2c (0x001BBB00) */
 typedef struct UnkObj1BBB00
@@ -120,7 +120,7 @@ void func_001BBB00(UnkObj1BBB00 *arg0)
         }
         else
         {
-            func_00108A48(arg0->mField7C);
+            memDynamicFree(arg0->mField7C);
         }
     }
 }

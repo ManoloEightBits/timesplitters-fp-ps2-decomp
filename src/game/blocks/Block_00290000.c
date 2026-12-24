@@ -422,3 +422,94 @@ void func_00290CB0(s32 arg0, s32 arg1, UnkObj290CB0_arg2 *arg2)
     }
     return;
 }
+
+extern s32 data_00628F80;
+extern s32 data_0066EBA8;
+s32 func_00111928(void *, f32);
+void func_001141B0(s32, void *, f32, f32);
+void func_002752F8(void *, f32, f32);
+s32 func_003AED58(u16, s32, void *, s32 *, f32 *);
+
+/* Synthesized from m2c (0x00291760) */
+typedef struct UnkObj291760
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x5C];
+    s32 mField80; /* 0x80 */
+    char pad84[0x10];
+    u16 mField94; /* 0x94 */
+} UnkObj291760;
+typedef struct UnkObj291760_var_a0
+{
+    char pad00[0x1D4];
+    s32 mField1D4; /* 0x1D4 */
+    f32 mField1D8; /* 0x1D8 */
+} UnkObj291760_var_a0;
+
+void func_00291760(UnkObj291760 *arg0, f32 fparg0, f32 fparg1)
+{
+    s32 sp0;
+    s32 sp4;
+    f32 sp8;
+    f32 temp_f20;
+    f32 temp_f2;
+    f32 var_f1;
+    s32 temp_t3;
+    void *temp_s0;
+    void *var_a0;
+
+    temp_t3 = arg0->mField80;
+    if (temp_t3 != 0)
+    {
+        var_a0 = data_00814580 + ((temp_t3 & 0xFFFF) << 9);
+    }
+    else
+    {
+        var_a0 = ((void *)0);
+    }
+    if (!(fparg0 <= 0.0f))
+    {
+        if ((var_a0 != ((void *)0)) && (fparg0 > 0.0f))
+        {
+            temp_f2 = (f32) (data_00628F80 - ((UnkObj291760_var_a0 *)var_a0)->mField1D4) * (1.0f / (f32) data_0066EBA8);
+            ((UnkObj291760_var_a0 *)var_a0)->mField1D4 = (s32) data_00628F80;
+            if (!(temp_f2 < 0.05f))
+            {
+                if (0.5f < temp_f2)
+                {
+                    ((UnkObj291760_var_a0 *)var_a0)->mField1D8 = (f32) 1.0f;
+                }
+                else
+                {
+                    fparg0 *= ((UnkObj291760_var_a0 *)var_a0)->mField1D8;
+                }
+                func_002752F8(var_a0 + 0x1D8, 0.0f, 0.1f);
+                if (!(fparg0 <= 0.0f))
+                {
+                    goto block_11;
+                }
+            }
+        }
+        else
+        {
+block_11:
+            if (func_003AED58(arg0->mField94, arg0->mField20, &sp0, &sp4, &sp8) != 0)
+            {
+                temp_s0 = ((u8 *)arg0) + 0x64;
+                fparg0 *= sp8;
+                temp_f20 = (fparg0 * 2e+01f) + 1e+01f;
+                if (func_00111928(temp_s0, temp_f20) != 0)
+                {
+                    var_f1 = fparg1;
+                    if (!(fparg1 < fparg0))
+                    {
+                        var_f1 = fparg0;
+                    }
+                    func_001141B0(sp4 - (s32) (var_f1 * (f32) ((sp4 - sp0) + 1)), temp_s0, temp_f20, var_f1);
+                }
+            }
+        }
+    }
+    return;
+}

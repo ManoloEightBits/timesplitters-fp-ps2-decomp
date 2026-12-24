@@ -136,7 +136,7 @@ void func_00309828(s32 arg0)
 extern s32 data_00628E50;
 extern u8 data_00628E9D;
 void func_001128F0();
-void func_001226C0(s32);
+void windowSetCurrent(s32);
 void func_0014B478();
 void func_001C1610();
 void particleTick();
@@ -189,7 +189,7 @@ void func_003080B0(void)
     switch (((UnkObj3080B0_elem *)(u8 *)(&lvlevelnum))->mField00)
     {
     case 0x65:
-        func_001226C0((s32)currentview + 0x224);
+        windowSetCurrent((s32)currentview + 0x224);
         func_00196CE8();
         func_00191288();
         func_00112138();
@@ -200,7 +200,7 @@ void func_003080B0(void)
         particleTick();
         return;
     case 0x66:
-        func_001226C0((s32)currentview + 0x224);
+        windowSetCurrent((s32)currentview + 0x224);
         func_00485A78();
         func_001C1610();
         /* Duplicate return node #3. Try simplifying control flow for better match */
@@ -214,13 +214,13 @@ void func_003080B0(void)
         particleTick();
         return;
     case 0x67:
-        func_001226C0((s32)currentview + 0x224);
+        windowSetCurrent((s32)currentview + 0x224);
         func_00112138();
         func_001128F0();
         func_0014B478();
         return;
     case 0x68:
-        func_001226C0((s32)currentview + 0x224);
+        windowSetCurrent((s32)currentview + 0x224);
         func_004DBE68();
         func_00196CE8();
         func_00191288();
@@ -232,10 +232,10 @@ void func_003080B0(void)
         return;
     case 0x6A:
     case 0x6B:
-        func_001226C0((s32)currentview + 0x224);
+        windowSetCurrent((s32)currentview + 0x224);
         return;
     default:
-        func_001226C0((s32)currentview + 0x224);
+        windowSetCurrent((s32)currentview + 0x224);
         func_0016F800();
         if (((UnkObj3080B0_elem *)(u8 *)(&data_00628E50))->mField50 & 0x20000000)
         {

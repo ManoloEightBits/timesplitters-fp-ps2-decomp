@@ -267,7 +267,7 @@ void func_00231E68(void)
 }
 
 extern s32 data_00660FC8;
-void func_00138C30(const char *, s32);
+void preloadAddTexName(const char *, s32);
 s32 func_00143948();
 
 /* Synthesized from m2c (0x00230BD8) */
@@ -282,7 +282,7 @@ void func_00230BD8(void)
     }
     if ((data_00660FC8 != 0) && (data_00805BD8 == 0))
     {
-        func_00138C30("textures/misc/clouds256x256.raw", 0);
+        preloadAddTexName("textures/misc/clouds256x256.raw", 0);
     }
     return;
 }

@@ -277,7 +277,7 @@ void func_003B8498(s32, s32, s32, s32, s32);
 s32 func_00134378(s32);
 s32 func_00141468();
 s32 func_00141490();
-s32 func_00186078(s32);
+s32 padNumFromPtr(s32);
 s32 func_003928E0(s32);
 s32 func_003B86B0(s32);
 
@@ -313,7 +313,7 @@ void func_003B83B8(void)
             var_s0 = 0;
             var_t2 = ((UnkObj3B83B8_elem *)(u8 *)((*(void **)((u8 *)&data_00653B00))))->mField1534;
         }
-        func_003B8498(var_s0, func_00186078(func_003B86B0(levelpads + (var_t2 << 5))), 2, 1, 1);
+        func_003B8498(var_s0, padNumFromPtr(func_003B86B0(levelpads + (var_t2 << 5))), 2, 1, 1);
     }
 }
 

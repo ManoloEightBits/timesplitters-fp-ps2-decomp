@@ -363,7 +363,7 @@ void func_0010A928(void *, s32, f32);
 s32 func_0010AAA8(s32);
 f32 func_0010B208(void *);
 void func_0010D158(void *, s32, s32, f32, f32);
-s32 func_003071D8();
+s32 netGetNumLocalPlayers();
 
 /* Synthesized from m2c (0x0046F0F0) */
 
@@ -379,7 +379,7 @@ void func_0046F0F0(void)
 
     temp_f21 = 0.7f;
     temp_f22 = 0.5f;
-    temp_s2 = func_0010AAA8(!(func_003071D8() < 3) ? 9 : 0xB);
+    temp_s2 = func_0010AAA8(!(netGetNumLocalPlayers() < 3) ? 9 : 0xB);
     temp_v0 = func_00104B28(data_006B68B4);
     func_0010A928(temp_v0, 0, (f32) (currentwindow->right - currentwindow->left) * temp_f21);
     temp_f20 = currentwindow->midx;

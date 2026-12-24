@@ -106,7 +106,7 @@ void func_00371F88(void)
     }
 }
 
-void *func_00185EA0(s32);
+void *padPtrFromExtref(s32);
 
 /* Synthesized from m2c (0x00373678) */
 typedef struct UnkObj373678_temp_v0
@@ -121,7 +121,7 @@ void func_00373678(void)
 {
     void *temp_v0;
 
-    temp_v0 = func_00185EA0(0x545);
+    temp_v0 = padPtrFromExtref(0x545);
     if (temp_v0 != ((void *)0))
     {
         ((UnkObj373678_temp_v0 *)temp_v0)->mField14 = 0;

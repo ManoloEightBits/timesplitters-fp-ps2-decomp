@@ -222,7 +222,7 @@ void func_00382240(void)
     }
 }
 
-void func_00274D68(const char *, void *);
+void vafmt(const char *, void *);
 void func_00380FF0(void *, s32, u16);
 void *func_003812B0();
 
@@ -237,7 +237,7 @@ void func_00381200(s32 arg0, s32 arg1)
 {
     char sp[0x100];
     func_00380FF0(sp, arg1, ((UnkObj381200_elem *)(u8 *)(func_003812B0()))->mField02);
-    func_00274D68("%s", sp);
+    vafmt("%s", sp);
 }
 
 void *func_00381318();
@@ -253,7 +253,7 @@ void func_00381258(s32 arg0, s32 arg1)
 {
     char sp[0x100];
     func_00380FF0(sp, arg1, ((UnkObj381258_elem *)(u8 *)(func_00381318()))->mField02);
-    func_00274D68("%s", sp);
+    vafmt("%s", sp);
 }
 
 void func_002491E0(s32, s32, s32, f32, s32);

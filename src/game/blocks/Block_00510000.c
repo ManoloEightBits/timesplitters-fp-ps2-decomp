@@ -301,7 +301,8 @@ void func_00512A08(UnkObj512A08 *arg0)
 }
 
 extern void * data_006EC86C;
-void func_005122A8(void *);
+struct UnkObj5122A8;
+void func_005122A8(struct UnkObj5122A8 *arg0);
 void func_00517D10(void *, s32);
 s32 func_0010E7E8(s32);
 
@@ -512,4 +513,37 @@ block_6:
         var_v0 = 0;
     }
     return var_v0;
+}
+
+void func_00516238(void *, s32);
+
+/* Synthesized from m2c (0x005122A8) */
+typedef struct UnkObj5122A8
+{
+    char pad00[0x154];
+    s32 mField154; /* 0x154 */
+} UnkObj5122A8;
+typedef struct UnkObj5122A8_temp_t2
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj5122A8_temp_t2;
+
+void func_005122A8(UnkObj5122A8 *arg0)
+{
+    s32 found = -1;
+    s32 best = -1;
+    s32 i;
+    for (i = 0; i < arg0->mField154; i++)
+    {
+        s32 id = ((s32 *)((u8 *)arg0 + 0x12C))[i];
+        UnkObj5122A8_temp_t2 *item = (UnkObj5122A8_temp_t2 *)(id * 0x4C + (s32)data_006EC848->mField0C);
+        if (best < item->mField18 && (item->mField14 & 2))
+        {
+            best = item->mField18;
+            found = id;
+        }
+    }
+    if (best != -1) func_00516238(arg0, found);
 }

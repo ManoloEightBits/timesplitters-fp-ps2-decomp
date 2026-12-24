@@ -838,3 +838,93 @@ s32 func_004ACF50(UnkObj4ACF50 *arg0)
     }
     return var_v0;
 }
+
+void func_004AF398();
+
+/* Synthesized from m2c (0x004AF938) */
+typedef struct UnkObj4AF938_temp_v0
+{
+    char pad00[0x100];
+    s32 mField100; /* 0x100 */
+    void *mField104; /* 0x104 */
+    void *mField108; /* 0x108 */
+    void *mField10C; /* 0x10C */
+} UnkObj4AF938_temp_v0;
+typedef struct UnkObj4AF938_temp_v0_2
+{
+    char pad00[0xAC];
+    s32 mFieldAC; /* 0xAC */
+} UnkObj4AF938_temp_v0_2;
+typedef struct UnkObj4AF938_var_s1
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    void *mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+} UnkObj4AF938_var_s1;
+
+typedef struct UnkObj4AF938_menu
+{
+    struct { char pad00[0x14]; s32 mField14; void *mField18; s32 mField1C; } items[8];
+} UnkObj4AF938_menu;
+
+void *func_004AF938(void)
+{
+    void *item;
+    s32 i;
+    UnkObj4AF938_menu *menu = (void *)memAlloc(0x110, 0);
+    for (i = 0; i < data_006C3E60->mField41DC; i++)
+    {
+        item = func_004AEFC0(i + 1);
+        menu->items[i].mField18 = item;
+        menu->items[i].mField14 = ((UnkObj4AF938_temp_v0_2 *)item)->mFieldAC;
+        menu->items[i].mField1C = 0;
+    }
+    ((UnkObj4AF938_temp_v0 *)menu)->mField100 = 1;
+    ((UnkObj4AF938_temp_v0 *)menu)->mField104 = func_004AF730;
+    ((UnkObj4AF938_temp_v0 *)menu)->mField108 = func_004AF398;
+    ((UnkObj4AF938_temp_v0 *)menu)->mField10C = func_004AF878;
+    return menu;
+}
+
+extern s32 data_00628F80;
+extern char data_00669400;
+extern s32 data_0066EBB0;
+s32 miscTextureGetNum(s32);
+void func_001621D0(s32, s32, f32, f32, f32, f32);
+void dlSelectTextureKick(s32);
+s32 func_00279C78(f32, s32);
+
+/* Synthesized from m2c (0x004AE040) */
+void func_004AE040(f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    f32 temp_f0;
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f21;
+    f32 temp_f22;
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 temp_s1;
+    s32 temp_s1_2;
+    s32 temp_s1_3;
+    s32 temp_s2;
+
+    if ((fparg1 >= 0.0f) && (fparg1 <= (f32) data_0066EBB0))
+    {
+        temp_f22 = 127.0f;
+        temp_f0 = (f32) ((s32) data_00628F80 % 120) / 1.2e+02f;
+        temp_f20 = (*(f32 *)((((s32) ((((2.0f * (temp_f0 * temp_f0 * 3.1415927f)) - 1.5707964f) * 325.9493f) + 0.5f) & 0x7FF) * 4) + &data_00669400) * 0.5f) + 0.5f;
+        temp_f20_2 = temp_f20 * temp_f20 * 1e+02f;
+        temp_f21 = temp_f20_2 + 1e+01f;
+        temp_s2 = miscTextureGetNum(0);
+        temp_s1 = (u32) (temp_f20_2 + temp_f22) << 0x18;
+        temp_s0 = (u32) (temp_f21) & 0xFF;
+        temp_s1_2 = temp_s1 | (temp_s0 << 8);
+        temp_s0_2 = temp_s0 << 0x10;
+        temp_s1_3 = temp_s1_2 | (((u32) (fparg2 * temp_f22) & 0xFF) | temp_s0_2);
+        dlSelectTextureKick(temp_s2);
+        func_001621D0(0x24, func_00279C78(fparg2, temp_s1_3), fparg0, fparg1, fparg0 + 16.0f, fparg1 + 2e+01f);
+    }
+    return;
+}

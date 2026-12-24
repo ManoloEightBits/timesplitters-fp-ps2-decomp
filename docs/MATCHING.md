@@ -102,6 +102,10 @@ Consequences for the source:
   `0x10`: write `table[i].field`, not `*(s32 *)((u8 *)&table + i * 0x3C + 0x10)` (`tables` in `reread_forms.py`).
 - **A function that returns `counter++`** computes the new value in another register, with the old one in `$v0`. m2c shows a `void`
   function that adds one.
+- **When the block declares a callee the other way** (`void` or `s32`) and this caller needs the opposite, cast the call:
+  `((s32 (*)(s32))func_X)(1);`. The code is the same but for the order of the arguments (`func_0054A8D0`, `func_00447EF8`).
+- **Declare the array a function walks as an array of structs**, and drop m2c's pointers into it: `menu->items[i].field` in every
+  use, even repeated, gave `func_005163D8` (768 bytes) at once, where locals for the sums (`x`, `y`) did not.
 - **For the large ones, write the function again** as plain C from the draft: `for` loops with an index, one early `return`
   per condition, a `switch`, no `goto` and no temporaries (`func_001B83D8`, 792 bytes, at the first try). The best to start
   with are those where the smallest share of instructions differs, not the smallest number.

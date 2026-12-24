@@ -366,7 +366,7 @@ extern s32 lvnumplayers;
 s32 func_0010AAA8(s32);
 s32 func_00247470();
 f32 func_00252AF8();
-s32 func_003071D8();
+s32 netGetNumLocalPlayers();
 
 /* Synthesized from m2c (0x00247DD0) */
 s32 func_00247DD0(void)
@@ -375,7 +375,7 @@ s32 func_00247DD0(void)
     s32 *p;
     s32 var_s0;
 
-    p = (s32 *)&data_006626B0 + func_003071D8();
+    p = (s32 *)&data_006626B0 + netGetNumLocalPlayers();
     temp_s1 = func_0010AAA8(p[-1]);
     var_s0 = (s32) ((f32) (currentwindow->bottom - data_00668724) - data_00615DD8);
     if ((data_00628E9D != 0xA) || (lvnumplayers < 2) || (func_00247470() == 0))
@@ -428,7 +428,7 @@ s32 func_00247ED0(s32 arg0)
     s32 temp_s0;
     s32 temp_s0_2;
 
-    char *tmp2 = ((((func_003071D8() * 4)) + &data_00662698));
+    char *tmp2 = ((((netGetNumLocalPlayers() * 4)) + &data_00662698));
     temp_s0_2 = func_0010AAA8((*(s32 *)((u8 *)tmp2 - 4)));
     temp_s0 = (s32) ((f32) (func_00247DD0() - (s32) (data_00661CFC * 4.0f)) - (data_00615DD8 * (f32) arg0));
     func_0010AAA8(temp_s0_2);
@@ -501,10 +501,10 @@ s32 func_00247F88(s32 arg0)
     s32 temp_s0;
     u32 temp_s1;
 
-    char *entry = (func_003071D8() * 4) + &data_006626C8;
+    char *entry = (netGetNumLocalPlayers() * 4) + &data_006626C8;
 
     temp_s1 = func_0010AAA8(*(s32 *)(entry - 4));
-    if (func_003071D8() > 1)
+    if (netGetNumLocalPlayers() > 1)
     {
         temp_s0 = (s32) ((f32) (func_00247DD0() - (s32) (4.0f * data_00661CFC)) - (data_00615DD8 * (f32) arg0));
     }

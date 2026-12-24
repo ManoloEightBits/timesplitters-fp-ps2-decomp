@@ -1265,12 +1265,12 @@ void func_004CDC48(UnkObj4CDC48 *arg0)
 
 extern s32 data_006D1790;
 extern s32 data_006D1820;
-s32 func_003071D8();
+s32 netGetNumLocalPlayers();
 
 /* Synthesized from m2c (0x004CE058) */
 s32 func_004CE058(void)
 {
-    if (!(func_003071D8() < 2))
+    if (!(netGetNumLocalPlayers() < 2))
     {
         return (s32)&data_006D1820;
     }

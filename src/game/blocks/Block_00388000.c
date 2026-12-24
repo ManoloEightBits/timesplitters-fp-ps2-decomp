@@ -216,7 +216,7 @@ extern UnkObj6B00B0 data_006B00B0[];
 
 s32 func_00134AE8(void *);
 void func_00375BF8(s32, f32);
-s32 func_00186000(s32);
+s32 padExtrefFromNum(s32);
 s32 func_00375A08(s32);
 void *func_00286218(s32);
 s32 func_001A6E78(s32);
@@ -276,7 +276,7 @@ void func_003889E8(UnkArg3889E8 *arg0, s32 arg1)
 
                 if (player->prop->health > 0.0f)
                 {
-                    value = func_00186000(player->prop->chrdata->mField684);
+                    value = padExtrefFromNum(player->prop->chrdata->mField684);
                     if (value == cond->mField08 || value == cond->mField0C || value == cond->mField10 || value == cond->mField14)
                     {
                         func_00375BF8(data_0069C2C8, 0.0f);
@@ -295,7 +295,7 @@ void func_003889E8(UnkArg3889E8 *arg0, s32 arg1)
             prop = func_00286218(cond->mField04);
             if (prop != NULL)
             {
-                value = func_00186000(prop->chrdata->mField684);
+                value = padExtrefFromNum(prop->chrdata->mField684);
                 if (value == cond->mField08 || value == cond->mField0C || value == cond->mField10 || value == cond->mField14)
                 {
                     func_00375BF8(data_0069C2C8, 0.0f);
@@ -333,7 +333,7 @@ void func_003889E8(UnkArg3889E8 *arg0, s32 arg1)
             prop = func_003960C0(cond->mField04);
             if (prop != NULL && prop->type == 0x400000)
             {
-                value = func_00186000(*func_002A74D8(prop));
+                value = padExtrefFromNum(*func_002A74D8(prop));
                 if (value == cond->mField08 || value == cond->mField0C || value == cond->mField10 || value == cond->mField14)
                 {
                     func_00375BF8(data_0069C2C8, 0.0f);

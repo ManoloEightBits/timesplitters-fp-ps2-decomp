@@ -1156,3 +1156,116 @@ void func_00514DD0(UnkObj514DD0 *arg0, s32 arg1, UnkObj514DD0_arg2 *arg2)
         }
     }
 }
+
+void func_00512C60();
+f32 func_0010B208(s32);
+void func_0010D118(s32, s32, f32, f32);
+s32 func_00512CF0(void *, void *, f32);
+s32 func_005145D0(void *, void *, s32);
+s32 func_00104B28(s32);
+
+/* Synthesized from m2c (0x005163D8) */
+typedef struct UnkObj5163D8
+{
+    char pad00[0x18];
+    u16 mField18; /* 0x18 */
+    char pad1A[0xE];
+    void *mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+} UnkObj5163D8;
+typedef struct UnkObj5163D8_temp_a1
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj5163D8_temp_a1;
+typedef struct UnkObj5163D8_temp_s1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    char pad08[0x14];
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+} UnkObj5163D8_temp_s1;
+typedef struct UnkObj5163D8_temp_t2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj5163D8_temp_t2;
+typedef struct UnkObj5163D8_temp_t3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x8];
+    s32 mField14; /* 0x14 */
+} UnkObj5163D8_temp_t3;
+typedef struct UnkObj5163D8_temp_t3_2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x8];
+    s32 mField14; /* 0x14 */
+} UnkObj5163D8_temp_t3_2;
+typedef struct UnkObj5163D8_elem
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+    char pad08[0x24];
+    s32 mField2C; /* 0x2C */
+} UnkObj5163D8_elem;
+
+typedef struct UnkObj5163D8_item
+{
+    f32 mField00;
+    f32 mField04;
+    s32 mField08;
+    s32 mField0C;
+    s32 mField10;
+    s32 mField14;
+} UnkObj5163D8_item;
+
+typedef struct UnkObj5163D8_menu
+{
+    f32 mField00;
+    f32 mField04;
+    char pad08[0x14];
+    UnkObj5163D8_item *mField1C;
+    s32 mField20;
+    void (*mField24)(void *, void *);
+    char pad28[0x24];
+} UnkObj5163D8_menu;
+
+void func_005163D8(UnkObj5163D8 *arg0, s32 arg1)
+{
+    UnkObj5163D8_menu *menu = &((UnkObj5163D8_menu *)data_006EC848->mField0C)[arg1];
+    s32 ok = 1;
+    s32 i;
+    f32 scale = func_00516138(arg0, menu);
+    if (menu->mField00 != 0.0f) ok = func_00512CF0(arg0, menu, scale);
+    if (ok != 0)
+    {
+        for (i = 0; i < menu->mField20; i++)
+        {
+            if (menu->mField1C[i].mField08 >= 0)
+            {
+                s32 show = 1;
+                if (&menu->mField1C[i] == (void *)arg0->mField2C) show = func_005145D0(arg0, &menu->mField1C[i], arg1);
+                if (show != 0) func_005143C0((s32) (menu->mField00 + menu->mField1C[i].mField00), (s32) (menu->mField04 + menu->mField1C[i].mField04), menu->mField1C[i].mField08, menu->mField1C[i].mField14, 16.0f);
+            }
+            else
+            {
+                s32 text = func_00104B28(menu->mField1C[i].mField0C);
+                if ((void *)arg0->mField28 == &menu->mField1C[i] && arg0->mField28 == arg0->mField2C && arg0->mField18 != 0)
+                func_00515BB8((s32) ((menu->mField00 + ((UnkObj5163D8_item *)arg0->mField28)->mField00) + ((UnkObj5163D8_item *)arg0->mField28)->mField08), (s32) ((menu->mField04 + ((UnkObj5163D8_item *)arg0->mField28)->mField04) - 14.0f), (s32) ((menu->mField00 + ((UnkObj5163D8_item *)arg0->mField28)->mField00) - ((UnkObj5163D8_item *)arg0->mField28)->mField08), (s32) ((menu->mField04 + ((UnkObj5163D8_item *)arg0->mField28)->mField04) + 14.0f));
+                else
+                func_00515C98((s32) ((menu->mField00 + menu->mField1C[i].mField00) + menu->mField1C[i].mField08), (s32) ((menu->mField04 + menu->mField1C[i].mField04) - 14.0f), (s32) ((menu->mField00 + menu->mField1C[i].mField00) - menu->mField1C[i].mField08), (s32) ((menu->mField04 + menu->mField1C[i].mField04) + 14.0f), menu->mField1C[i].mField14);
+                func_0010D118(text, ((UnkObj5163D8_elem *)(data_006EC848->mField00))->mField2C, menu->mField00 + menu->mField1C[i].mField00 - func_0010B208(text) * 0.5f, menu->mField04 + menu->mField1C[i].mField04 - 11.0f);
+            }
+        }
+        if (menu->mField24 != 0) menu->mField24(arg0, menu);
+    }
+    func_00512C60();
+}

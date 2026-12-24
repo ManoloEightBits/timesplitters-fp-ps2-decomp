@@ -642,7 +642,7 @@ s32 func_004D4628(s32 arg0)
 }
 
 extern s32 levelpads;
-void *func_00185EA0(s32);
+void *padPtrFromExtref(s32);
 void *func_004D0DB8(s32);
 
 /* Synthesized from m2c (0x004D4FB8) */
@@ -686,7 +686,7 @@ s32 func_004D4FB8(UnkObj4D4FB8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     for (var_s1 = 0; var_s1 < ((UnkObj4D4FB8_temp_v0 *)temp_v0)->mField04; var_s1++)
     {
         temp_a6 = arg4;
-        temp_a5 = ((UnkObj4D4FB8_elem *)(u8 *)(func_00185EA0(((UnkObj4D4FB8_var_s0 *)((void *)((var_s1 * 4) + (u8 *)temp_v0)))->mField08)))->mField08 - 0x3E9;
+        temp_a5 = ((UnkObj4D4FB8_elem *)(u8 *)(padPtrFromExtref(((UnkObj4D4FB8_var_s0 *)((void *)((var_s1 * 4) + (u8 *)temp_v0)))->mField08)))->mField08 - 0x3E9;
         temp_t2 = ((UnkObj4D4FB8_var_s0 *)((void *)((var_s1 * 4) + (u8 *)temp_v0)))->mField30;
         temp_a3 = levelpads + (temp_a5 << 5);
         if (!temp_t2)

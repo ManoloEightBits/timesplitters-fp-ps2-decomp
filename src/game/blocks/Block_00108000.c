@@ -350,7 +350,8 @@ s32 func_00109BF0(s32 arg0, s32 arg1)
 
 void memDynamicFreeInternal(); // 0x001088E0
 
-void func_00108A48(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab memDynamicFree (mem/memdynamic.c)
+void memDynamicFree(s32 arg0)
 {
     if (arg0 != 0)
     {

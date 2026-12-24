@@ -1324,7 +1324,7 @@ s32 func_004D00A0(UnkObj4D00A0 *arg0)
     return 0;
 }
 
-void *func_00185EA0(s32);
+void *padPtrFromExtref(s32);
 
 /* Synthesized from m2c (0x004D0650) */
 typedef struct UnkObj4D0650
@@ -1364,7 +1364,7 @@ void func_004D0650(UnkObj4D0650 *arg0, s32 arg1)
     temp_t2 = arg0->mField10;
     if (temp_t2 >= 0x1F41)
     {
-        ((UnkObj4D0650_temp_s0 *)temp_s0)->mField14 = (s32) ((UnkObj4D0650_elem *)(u8 *)(func_00185EA0(temp_t2)))->mField08;
+        ((UnkObj4D0650_temp_s0 *)temp_s0)->mField14 = (s32) ((UnkObj4D0650_elem *)(u8 *)(padPtrFromExtref(temp_t2)))->mField08;
     }
     else
     {
@@ -1421,7 +1421,7 @@ void func_004D0858(UnkObj4D0858 *arg0, s32 arg1)
     temp_t2 = arg0->mField10;
     if (temp_t2 >= 0x1F41)
     {
-        ((UnkObj4D0858_temp_s0 *)temp_s0)->mField14 = (s32) ((UnkObj4D0858_elem *)(u8 *)(func_00185EA0(temp_t2)))->mField08;
+        ((UnkObj4D0858_temp_s0 *)temp_s0)->mField14 = (s32) ((UnkObj4D0858_elem *)(u8 *)(padPtrFromExtref(temp_t2)))->mField08;
     }
     else
     {

@@ -160,7 +160,7 @@ for neighbours that agree too; each was then read by hand. In every file our fun
 | `em/em.c` | `setToIPUtags` (`0x002CD5D8`), `setDMAtoIPU` (`0x002CD660`), `setDMAfromIPU` (`0x002CD6A8`), `getFlags` (`0x002CEEB0`), `DecodeMovieToMem` (`0x002CEF38`) | The two DMA helpers write the same IPU registers (`0x1000B400`, `0x1000B000`) with the same modes; the movie decoder calls nine functions in the same places. |
 | `em/image.c` | `MakeCSM1Palette` (`0x002E1930`), `OpenXPM` (`0x002E1A80`), `OpenRGB` (`0x002E1F90`), `GetFormat` (`0x002E23C0`), `ImageMakePalette` (`0x002E2740`) | The four `sscanf` formats of the XPM reader, the magic number of the SGI format (0x01DA) and the five format codes `GetFormat` compares; the palette maker calls the allocator, a clear and `MakeCSM1Palette`. |
 | `em/dl.c` | `dlSelectTextureKick` (`0x002CFAC0`), `dlFillRectangleFloat` (`0x002D1C28`), `dlFillRectangleColFloat` (`0x002D1E90`), `dlDrawAALine` (`0x002D2DF0`), `dlDrawTriangleStrip` (`0x002D2FE8`) | The GIF tag and register constants of each primitive; `dlSelectTextureKick` is called at the same place by eight of the pairs below and never contradicted. |
-| `front/gui.c` | `miscTextureGetNum` (`0x00160B68`), `guiAmountBarGfx` (`0x001614B0`), `guiDrawButton` (`0x001619B8`), `guiDrawBlueDPad` (`0x00161A90`), `guiDrawBlueDPadButton` (`0x00161B88`), `guiDrawBlueButton` (`0x00161C90`), `guiDrawArrowRight` (`0x00161DD0`), `guiDrawArrowLeft` (`0x00161E68`), `guiDrawCircle` (`0x00161F98`), `guiHGradient` (`0x001622A8`), `guiVGradient` (`0x00162330`), `guiTriGradient` (`0x001623B8`), `guiDrawRoundBox` (`0x00162440`) | The texture coordinates of each icon and the calls in the same places. The fourth arrow (`func_00161F00`) is not named: `guiDrawArrowUp` and `guiDrawArrowDown` look the same from outside, and we have only one of them. |
+| `front/gui.c` | `miscTextureGetNum` (`0x00160B68`), `guiAmountBarGfx` (`0x001614B0`), `guiDrawButton` (`0x001619B8`), `guiDrawBlueDPad` (`0x00161A90`), `guiDrawBlueDPadButton` (`0x00161B88`), `guiDrawBlueButton` (`0x00161C90`), `guiDrawArrowRight` (`0x00161DD0`), `guiDrawArrowLeft` (`0x00161E68`), `guiDrawCircle` (`0x00161F98`), `guiHGradient` (`0x001622A8`), `guiVGradient` (`0x00162330`), `guiTriGradient` (`0x001623B8`), `guiDrawRoundBox` (`0x00162440`) | The texture coordinates of each icon and the calls in the same places. The fourth arrow (`guiDrawArrowUp`) is not named: `guiDrawArrowUp` and `guiDrawArrowDown` look the same from outside, and we have only one of them. |
 | `mcard/mcard.c` | `makeIconSys` (`0x00114A40`), `mcardIconClusters` (`0x00114C60`), `mcardReset` (`0x00114CE8`), `mcardTick` (`0x00114DA8`), `mcardFileExists` (`0x00116278`), `mcardFileRead` (`0x001162C0`), `mcardFileWrite` (`0x00116348`) | The `host0:mcard/` file names, and the command each one stores: 10, 0x20 and 0x28. |
 | `file/inflate.c` | `huft_build` (`0x00136E28`), `inflate_codes` (`0x00137398`), `inflate_fixed` (`0x00137AE8`), `inflate_dynamic` (`0x00137C70`), `FlushOut` (`0x00138458`) | The code lengths of the fixed tables (144, 255, 280, 288), the 30 distances, and which calls which. |
 | `mem/mem.c` | `memAlloc` (`0x001079D8`) | The two marks of a block (0x41434F4C and 0x4D454D4C), a size and a period as arguments, and its place in `ImageMakePalette`. |
@@ -216,6 +216,30 @@ same functions in the same places), the constants or a reading of both side by s
 | `util/trig.c` | `trigMake` (`0x00277FC8`) |
 | `window/window.c` | `windowRestart` (`0x00122558`) |
 
+**Third sweep (2026-12-23), 46 more**, after `ts2_calls.py lay` worked again (a variable had taken the name of the function it
+calls). Most stand between two named neighbours with the same number of functions on both sides, and call the same functions in the
+same places: the `preloadAdd*` each call their `preloadGet*`, `fileGetSector` and `preloadInsert`; `emCreateTexture` calls `PowerOf2`
+and `GSBufferWidth` in the order of TS2; the `hr_` and `r_` routes repeat the calls of `hr_addnewroutes`. Others share constants:
+`emLoadTextureMovie` (0xFFFF0), `guiDrawArrowUp` (the four texture coordinates) and `particleBulletSmokeGroupGfx` (0x2F2F2F).
+
+| TS2 file | Functions |
+| --- | --- |
+| `em/em.c` | `GSBufferWidth` (`0x002CD2B8`), `emLoadTextureMovie` (`0x002CD6F8`), `emCreateTexture` (`0x002CDA50`), `emSetupTexture` (`0x002CDE08`) |
+| `file/file.c` | `fileGetSector` (`0x00136CB0`) |
+| `file/preload.c` | `preloadAddFile` (`0x00138A58`), `preloadAddOb` (`0x00138AF0`), `preloadAddObAfter` (`0x00138BB0`), `preloadAddTexName` (`0x00138C30`), `preloadGetFile` (`0x00138D18`), `preloadGetFileLocal` (`0x00138DC0`), `preloadGetOb` (`0x00138E78`), `preloadGetObAfter` (`0x00138F60`), `preloadGetTexName` (`0x00139018`), `preloadExec` (`0x001390D0`) |
+| `front/gui.c` | `guiDrawArrowUp` (`0x00161F00`) |
+| `fx/particle.c` | `particleBulletSmokeGroupGfx` (`0x00212488`) |
+| `fx/weather.c` | `weatherCalcWindAtTime` (`0x00228088`), `weatherGetWindAtPosition` (`0x00228298`) |
+| `lv/lvsetup.c` | `lvGetPseudoRandomPadExtref` (`0x00144FF0`), `lvGetPadExtrefFromData` (`0x00145590`) |
+| `mapmaker/mmfile.c` | `MM_FileDirSize` (`0x004BD098`), `MM_FileMaxSize` (`0x004BD0B8`), `MM_FileReset` (`0x004BD140`), `MM_FileOffset` (`0x004BD1A8`), `MM_FileEntryNew` (`0x004BD280`) |
+| `mem/memdynamic.c` | `memDynamicFree` (`0x00108A48`) |
+| `net/net.c` | `netGetNumLocalPlayers` (`0x003071D8`) |
+| `pad/pad.c` | `padPtrFromExtref` (`0x00185EA0`), `padPtrFromNum` (`0x00185F38`), `padExtrefFromNum` (`0x00186000`), `padNumFromPtr` (`0x00186078`), `hr_initroutes` (`0x001878E8`), `hr_deleteroute` (`0x00187B08`), `hr_calclinkcost` (`0x00187C30`), `hr_addnewroutes` (`0x00187CC0`), `r_initroutes` (`0x00188228`), `r_deleteroute` (`0x001883D0`) |
+| `util/matrix.c` | `matrixLook` (`0x00275BF0`), `matrixLookAt` (`0x00275DA8`) |
+| `util/misc.c` | `vafmt` (`0x00274D68`), `PowerOf2` (`0x00274DD0`) |
+| `util/quaternion.c` | `quaternionSlerp` (`0x002745D8`) |
+| `window/window.c` | `windowReset` (`0x00122670`), `windowEnd` (`0x001226A0`), `windowSetCurrent` (`0x001226C0`) |
+
 **Variables and structs (2026-12-23)**, with `ts2_calls.py globals` and `fields`: 58 variables that functions of both games use at the
 same point. Several functions agree, or the neighbours in memory are the same ones in the same order, or the content of the table is
 identical (those of `inflate`). They are in `config/symbols.txt` under their TS2 name: `checkcards_free`, `checkcards_format`, `mkdir_overwriteok`, `mkdir_copyprotect`, `read_buffer`, `read_fd`, `write_buffer`, `write_len`, `write_overwriteok`, `write_fd`, `border`, `cplens`, `cplext`, `cpdist`, `cpdext`, `mask_bits`, `numpreload`, `flashalpha`, `bgNumRooms`, `levelpads`, `levellinks`, `levelplacementpads`, `leveldynaplacepads`, `lasthallroutecost`, `numpads`, `numlinks`, `numplacementpads`, `numLinksDisabled`, `linksDisabled`, `levelprops`, `particleTypeInfos`, `freeParticleGroups`, `s_Decals`, `s_MaxNumDecals`, `s_FootDecals`, `cloudSpeedU`, `cloudSpeedV`, `cloudScrollU`, `cloudScrollV`, `cloudsRot`, `updateframesi`, `newrndseedval`, `thistexbuf`, `s_CurrentDecodeMovie`, `TotalTextureMem`, `zbmode`, `dlBlendMode`, `dlFixedRGBA`, `bigbuffer`, `downloadbuffer`, `lvlevelnum`, `lvnumplayers`, `skies`, `mapdir1`, `ucodevtxs`, `ucodetris`, `fxtris`, `gfxtag`.
@@ -225,9 +249,10 @@ probably `inventory_s` (`0x23C` bytes). Those of `prop_s`, `emTexture_s`, `skyme
 Not named, because the votes disagree: `mcardstate`/`mcardresult` (`0x0061E614`), `weather`/`defaultweather` (`0x00660F38`), `num_props`
 (`0x0064AEB4`), `updateframesf`/`particleNumScale` (`0x0066EBA8`), and the `screen_*` of `window.c`, seen in one function.
 
-Likely but not named, for want of a second proof: `bgLineTest` (`0x0016F018`), `camFlyIntroUpdate` (`0x001C4458`), `hittestMoveCircleToPoint`
-(`0x00116688`), `DistFromWallSq` (`0x001BCBA0`), `moveTestDoSlide` (`0x001BE3F0`), `weatherPreload` (`0x0022E8C8`), `weatherCalcWindAtTime`
-(`0x00228088`), `padCreateDynaPlacePad` (`0x00189150`), `ricochetsfx` (`0x001D84C8`), `fileLoadCD` (`0x002C7368`), `creditsTextTick`
+Likely but not named, for want of a second proof: `propSpawnProp` (`0x001906D0`), `lvGetLevelSetup` (`0x001441D8`), `lvGetInfo` (`0x00143848`),
+`dlFillRectangle` (`0x002D19D0`) and `ipWhiten` (`0x001FBCE0`), which support each other, `HitTestLineCylinder` (`0x00117FA0`), `padFileInName`
+(`0x001846A0`), `hallrouteCalc` (`0x00187F08` or `0x00188088`, which call the same), `emAllocTexture` (`0x002CE578` or `0x002CE408`), `bgLineTest` (`0x0016F018`), `camFlyIntroUpdate` (`0x001C4458`), `hittestMoveCircleToPoint`
+(`0x00116688`), `DistFromWallSq` (`0x001BCBA0`), `moveTestDoSlide` (`0x001BE3F0`), `weatherPreload` (`0x0022E8C8`), `padCreateDynaPlacePad` (`0x00189150`), `ricochetsfx` (`0x001D84C8`), `fileLoadCD` (`0x002C7368`), `creditsTextTick`
 (`0x004DBF90`), `zbtestGfx` (`0x002CB078`), `zbtestAddPoint` (`0x002CB540`), `skyMeshGfx` (`0x00230230`), `GetXOffset` (`0x0010ABC0`). `0x002CF230` is `handler` of `em/em.c`,
 too common a word for a global name. `func_00277F18` stands where TS2 calls `newrnd`, but its code is another.
 

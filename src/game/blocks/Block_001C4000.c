@@ -449,7 +449,7 @@ void func_001C5D20(void)
     data_007FAB6C = 0;
 }
 
-void func_001226C0(void *);
+void windowSetCurrent(void *);
 void func_001229F0();
 void func_00308ED0();
 
@@ -474,7 +474,7 @@ void func_001C40F8(void)
         s32 tmp1 = temp_t3;
         if ((tmp1 & 1) && !(temp_t3 & 8))
         {
-            func_001226C0((u8 *)currentview + 0x224);
+            windowSetCurrent((u8 *)currentview + 0x224);
             func_001229F0();
             temp_t3_2 = (u8 *)currentview + 0x224;
             char *tmp3 = (((UnkObj1C40F8_temp_t3_2 *)temp_t3_2))->mField14;

@@ -7,7 +7,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 struct UnkObj2CDE08_arg1;
-void func_002CDE08(s32 arg0, struct UnkObj2CDE08_arg1 *arg1, s32 *arg2); // 0x002CDE08
+void emSetupTexture(s32 arg0, struct UnkObj2CDE08_arg1 *arg1, s32 *arg2); // 0x002CDE08
 extern char data_00671AD8;
 extern void * thistexbuf;
 
@@ -39,7 +39,7 @@ void setDMAfromIPU(s32 arg0, s32 arg1)
 // name: TS2 OPM53 SCUS-97176 symtab emLoadTextureMem (em/em.c)
 void emLoadTextureMem(s32 arg0, s32 arg1, s32 arg2)
 {
-    func_002CDE08(arg1, arg0, arg2);
+    emSetupTexture(arg1, arg0, arg2);
 }
 
 void func_002CF5F8()
@@ -298,7 +298,7 @@ void func_002CFC88(void)
 }
 
 void func_002CDD98(s32 arg0, s32 *arg1);
-void func_002CDA50();
+void emCreateTexture();
 
 /* Synthesized from m2c (0x002CDE08) */
 typedef struct UnkObj2CDE08_arg1
@@ -309,13 +309,14 @@ typedef struct UnkObj2CDE08_arg1
     s32 mField0C; /* 0x0C */
 } UnkObj2CDE08_arg1;
 
-void func_002CDE08(s32 arg0, UnkObj2CDE08_arg1 *arg1, s32 *arg2)
+// name: TS2 OPM53 SCUS-97176 symtab emSetupTexture (em/em.c)
+void emSetupTexture(s32 arg0, UnkObj2CDE08_arg1 *arg1, s32 *arg2)
 {
-    func_002CDA50(arg1->mField08, arg1->mField0C, arg1->mField00, arg1->mField04, arg0, arg2, 0);
+    emCreateTexture(arg1->mField08, arg1->mField0C, arg1->mField00, arg1->mField04, arg0, arg2, 0);
     func_002CDD98(*arg2, arg1);
 }
 
-void func_002CD6F8(s32, void *, s32 *);
+void emLoadTextureMovie(s32, void *, s32 *);
 s32 func_00135C88(s32, s32, s32);
 s32 func_00135D08(s32);
 void emLoadTexture(s32, s32, void *);
@@ -338,7 +339,7 @@ void emLoadTextureName(s32 arg0, UnkObj2CE0D0_arg1 *arg1, s32 *arg2)
 
     if (func_005D7CC0((arg0 + func_005DA340()) - 3, "ipu", 4) == 0)
     {
-        func_002CD6F8(arg0, arg1, arg2);
+        emLoadTextureMovie(arg0, arg1, arg2);
         return;
     }
     if (func_005D7CC0((arg0 + func_005DA340(arg0, arg1, arg2)) - 3, "raw", 4) == 0)
@@ -359,7 +360,7 @@ void emLoadTextureName(s32 arg0, UnkObj2CE0D0_arg1 *arg1, s32 *arg2)
 block_10:
             var_v0 = func_00135C88(arg0, 1, 0);
         }
-        func_002CDE08(arg1, var_v0, arg2);
+        emSetupTexture(arg1, var_v0, arg2);
         return;
     }
     temp_v0 = func_002CD868(0);
@@ -505,7 +506,7 @@ void func_002CDE70(s32 arg0, s32 arg1, s32 *arg2)
     s32 temp_a0;
     void *temp_s0;
 
-    func_002CDA50(arg0, arg1, 0, 1, 0, arg2, 1);
+    emCreateTexture(arg0, arg1, 0, 1, 0, arg2, 1);
     temp_a0 = *arg2;
     temp_s0 = *(s32 *)thistexbuf + (temp_a0 * 0x68);
     ((UnkObj2CDE70_temp_s0 *)temp_s0)->mField1C = 0;
@@ -528,7 +529,7 @@ void func_002CE408(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 {
     void *temp_t3;
 
-    func_002CDA50(arg0, arg1, arg2, arg3, arg4, arg7, 0);
+    emCreateTexture(arg0, arg1, arg2, arg3, arg4, arg7, 0);
     temp_t3 = *(s32 *)thistexbuf + (*arg7 * 0x68);
     ((UnkObj2CE408_temp_t3 *)temp_t3)->mField10 = arg6;
     if (((UnkObj2CE408_temp_t3 *)temp_t3)->mField62 & 1 & 0xFF)

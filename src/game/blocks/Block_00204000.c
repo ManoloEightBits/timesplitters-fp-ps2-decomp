@@ -149,7 +149,7 @@ extern f32 data_00660150;
 s32 func_0016C600(s32, void *, void *, s32);
 void *particleGetGroup(s32, s32);
 f32 func_00277F18();
-s32 func_003071D8();
+s32 netGetNumLocalPlayers();
 
 /* Synthesized from m2c (0x00205610) */
 typedef struct UnkObj205610_arg1
@@ -201,7 +201,7 @@ void *particleNewBulletSmoke(s32 arg0, UnkObj205610_arg1 *arg1)
     temp_v0 = particleGetGroup(2, 1);
     temp_s3 = ((particlegroup_s *)temp_v0)->data;
     temp_s1 = temp_v0;
-    temp_v0_2 = func_003071D8();
+    temp_v0_2 = netGetNumLocalPlayers();
     *(f32 *)&((UnkObj205610_temp_s1 *)temp_s1)->mField0C = 0.0f;
     ((UnkObj205610_temp_s1 *)temp_s1)->mField14 = arg0;
     ((UnkObj205610_temp_s1 *)temp_s1)->mField10 = (f32) 2.0f;

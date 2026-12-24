@@ -410,7 +410,7 @@ s32 func_0014A398(void)
 extern s32 lvlevelnum;
 extern s32 data_007BB7DC;
 void func_00148D80(void *, s32, s32);
-void *func_00185EA0(s32);
+void *padPtrFromExtref(s32);
 void *func_001A8AF8(void *, void *, f32);
 void func_00288758(void *);
 void func_003966E8(void *);
@@ -492,7 +492,7 @@ void *func_00148B70(UnkObj148B70 *arg0, s32 arg1)
     }
     else
     {
-        temp_v0_2 = func_00185EA0(temp_a0);
+        temp_v0_2 = padPtrFromExtref(temp_a0);
         sp0.mField00 = ((UnkObj148B70_temp_v0_2 *)temp_v0_2)->mField0C;
         sp0.mField04 = ((UnkObj148B70_temp_v0_2 *)temp_v0_2)->mField10;
         sp0.mField08 = ((UnkObj148B70_temp_v0_2 *)temp_v0_2)->mField14;

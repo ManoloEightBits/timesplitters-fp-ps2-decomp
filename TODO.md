@@ -37,9 +37,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `func_004E2B60`, `func_0016AFE0`, `func_001C3318`, `func_00340280`, `func_003BA710`, `func_00469680`, `func_004E3D90`, `func_00374640`,
      `func_00480590`, `func_004B5AA0`, `func_0028AA10`, `func_002BE650`, `func_00514DD0`, `func_00512640`, `func_002DDBC0`,
      `func_004A3D60`, `func_00504190`, `func_002CB390`, `func_00176A78`; `func_001C7C68` is solved but clashes with its block.
-     Two instructions in another order (the arguments of `func_00151C98`): `func_0054A8D0`, `func_0054B5D0`, `func_0054FC68`; `func_00531070`
-     matches alone, but calls `func_00531140` without the argument that one takes. The
-     converter dropped `data_X = arg0;` until 2026-12-23: check with `draft_losses.py` after each change. Reordering statements (approved the same day) gave 3 matches in 508 and is closed.
+     The converter dropped `data_X = arg0;` until 2026-12-23: check with `draft_losses.py` after each change. Reordering statements (approved the same day) gave 3 matches in 508 and is closed.
    - **Typing the shared globals** (the owner's choice, 2026-12-22): done `currentview`, `currentwindow`, `data_006C3E60` and
      `data_006B0A20` (`docs/BINARY.md`, "Shared globals with a known type"). `data_0076E90C` (125) was
      tried: it is a DMA chain, but no one type fits and only 2 functions came out (`docs/MATCHING.md`, "Packets of the DMA chain";
@@ -75,7 +73,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      those functions. Tried and open, for reasons other than the vertices: `func_003F1838` (7 words) and `func_003483B0` (46 of 328), under `NON_MATCHING`;
      `func_00427E68` (the packing of the colour), `func_00123430` (vectors on the stack), `func_00428540` (which value goes in
      which saved register).
-   - **Name sweep** (asked for by the owner, 2026-12-22 and again 2026-12-23): 43 functions named from TS2, then 172 more
+   - **Name sweep** (asked for by the owner, 2026-12-22 and twice on 2026-12-23): 43 functions named from TS2, then 172 and 46 more
      (`docs/BINARY.md`, "Functions named from *TimeSplitters 2*"), and 6 kernel calls. Next: fifteen likely ones listed there, the
      gaps with the same number of functions on both sides (`ts2_match.py gaps`), and TS2's names for the fields and globals that the
      functions now named use, each checked in our code.
@@ -94,18 +92,19 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `argument_forms.py` the arguments m2c drops when the rest go on the stack. Missing: `func_002EEC40` and `func_002D8AE8` (the
      same, with arguments moved between registers), and matrices with a vector (`func_003729B0`). Close after the rules:
      `func_0048E238` (the order of one `addu`), `func_0034AF48` and `func_00364460`
-     (twins, one `lwc1`), `func_00516848` (one `lw`), `func_004B3AC0`, `func_003800B8`,
+     (twins, one `lwc1`), `func_004B3AC0`, `func_003800B8`,
      `func_004BFEC8`, `func_00197E78`, `func_001F70A8`, `func_003FE548`, `func_0029BD80`, `func_003964D0`, `func_00425F08`,
      `func_004F7E18`, `func_00159D68`. A full pass of converter and permuter after all these rules gave 2 functions: only a new
      cause makes another one worth its 20 minutes.
-     2026-12-23: the new cause was the **type of a load** (`type_forms.py`), with `movz`/`movn` and results nobody takes. Match
-     alone but clash with their block: `func_0054A8D0`, `func_0054B5D0`, `func_0054FC68` (they need `func_0014F210` or
-     `func_00151C98` to return `s32`, and some 29 siblings need `void`). Close: `func_005163D8` (768 bytes: two registers swapped),
-     `func_002047C8` (two registers swapped), `func_0029A930` (the order of two stores), `func_0026D830` (944 bytes), `func_00306518`,
-     `func_0032E360`, `func_004B1F90`, `func_0015BC68`, `func_001D6ED8`, `func_003D69A8`, `func_0049FF68`,
-     `func_001B8C48`, `func_002BE650`, `func_001805D8`, `func_00397270`, `func_003461A0`, `func_002E87A0`, `func_004D30D8`,
-     `func_004D2CC8`, `func_003D4048`. `func_005122A8` matches alone and clashes with its block. The last climb left 919 drafts
-     over 160 bytes out of time: give it longer when a new rule comes. Small ones at half an instruction usually match when written again as plain C.
+     2026-12-23: the new cause was the **type of a load** (`type_forms.py`), with `movz`/`movn` and results nobody takes; a cast on
+     the call (`argument_forms.returned`) placed the functions that clashed with their block for that. Large ones match when written
+     again with the structs they walk (`func_005163D8`, 768 bytes, at once). Close: `func_00516848` (624 bytes, the order of two
+     loads), `func_0026D830` (944 bytes, 4.5), `func_00142930` (2.5), `func_002047C8` (two registers swapped), `func_0029A930` (the
+     order of two stores), `func_00306518`, `func_0032E360`, `func_004B1F90`, `func_0015BC68`, `inventoryFreeItem`, `func_003D69A8`,
+     `func_0049FF68`, `func_001B8C48`, `func_002BE650`, `func_001805D8`, `func_00397270`, `func_003461A0`, `func_002E87A0`,
+     `func_004D30D8`, `func_004D2CC8`, `func_003D4048`, `func_002ADFC8`, `func_0010F168`, `func_00540250`, `func_0019F120`,
+     `func_002F18E0`, `func_004AD870`, `func_0053C108`. Small ones at half an instruction usually match when written again as plain C. `func_00445C38` matches
+     alone and clashes with its block.
    - **Drafts that do not compile** (the owner's choice, 2026-12-22): from 1,045 to 521 of 6,629 (`draft_lab.py errors`, which
      counts them before the converter's repairs). Left: calls that disagree with the callee's parameters (149 too many, 99 too
      few), 123 uses of the result of a `void` function, 36 calls of something that is not a function. Most now need the real

@@ -777,7 +777,7 @@ void func_0051FFE8(void)
 extern s32 data_006EDB40;
 extern s32 data_0066B924;
 extern char data_0066BF80;
-s32 func_00185F38(s32);
+s32 padPtrFromNum(s32);
 s32 func_00189298(s32);
 s32 func_001892E8(s32);
 void func_001D07A0(void *, s32);
@@ -869,7 +869,7 @@ void func_0051E430(UnkObj51E430 *arg0)
         do
         {
             temp_s1_2 = *(s32 *)((var_s0 * 4) + &data_0066BF80);
-            if (func_001892E8(func_00189298(func_00185F38(((UnkObj51E430_temp_s1_2 *)temp_s1_2)->mField684))) != 0xF)
+            if (func_001892E8(func_00189298(padPtrFromNum(((UnkObj51E430_temp_s1_2 *)temp_s1_2)->mField684))) != 0xF)
             {
                 if (func_00287A30(((UnkObj51E430_temp_s1_2 *)temp_s1_2)->mField00) != 0)
                 {

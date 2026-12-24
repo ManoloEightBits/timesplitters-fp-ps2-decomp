@@ -146,7 +146,8 @@ s32 padNumFromExtref(s32 arg0);
 s32 padNumFromPlacementExtref(s32 arg0);
 extern s32 levelpads;
 extern s32 levelplacementpads;
-s32 func_00185EA0(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab padPtrFromExtref (pad/pad.c)
+s32 padPtrFromExtref(s32 arg0)
 {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -213,7 +214,8 @@ typedef struct UnkObj187C30
     f32 mField0C; /* 0x0C */
 } UnkObj187C30;
 
-f32 func_00187C30(UnkObj187C30 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab hr_calclinkcost (pad/pad.c)
+f32 hr_calclinkcost(UnkObj187C30 *arg0)
 {
     f32 temp_f20;
     f32 temp_f20_2;
@@ -236,7 +238,7 @@ f32 func_00187C30(UnkObj187C30 *arg0)
 }
 
 s32 func_001851C8(s32, s32, s32, s32);
-s32 func_00186078();
+s32 padNumFromPtr();
 
 /* Synthesized from m2c (0x001853C0) */
 s32 func_001853C0(s32 arg0, s32 arg1)
@@ -247,8 +249,8 @@ s32 func_001853C0(s32 arg0, s32 arg1)
     {
         if (arg1 != 0)
         {
-            temp_s0 = func_00186078();
-            return func_001851C8(temp_s0, func_00186078(arg1), 0x10000, 0);
+            temp_s0 = padNumFromPtr();
+            return func_001851C8(temp_s0, padNumFromPtr(arg1), 0x10000, 0);
         }
         /* Duplicate return node #5. Try simplifying control flow for better match */
         return 0;
@@ -265,8 +267,8 @@ s32 func_001854C0(s32 arg0, s32 arg1)
     {
         if (arg1 != 0)
         {
-            temp_s0 = func_00186078();
-            return func_001851C8(temp_s0, func_00186078(arg1), 0, 0);
+            temp_s0 = padNumFromPtr();
+            return func_001851C8(temp_s0, padNumFromPtr(arg1), 0, 0);
         }
         /* Duplicate return node #5. Try simplifying control flow for better match */
         return 0;
@@ -280,7 +282,8 @@ extern s32 data_007D9BE0;
 extern s32 data_007D9BE4;
 
 /* Synthesized from m2c (0x001878E8) */
-void func_001878E8(void)
+// name: TS2 OPM53 SCUS-97176 symtab hr_initroutes (pad/pad.c)
+void hr_initroutes(void)
 {
     data_007D9BE0 = -1;
     data_007D9BD8 = -1;
@@ -342,8 +345,8 @@ s32 func_00185548(s32 arg0, s32 arg1)
     s32 temp_v0;
     s32 var_v0;
 
-    temp_s1 = func_00185EA0(arg0);
-    temp_v0 = func_001854C0(temp_s1, func_00185EA0(arg1));
+    temp_s1 = padPtrFromExtref(arg0);
+    temp_v0 = func_001854C0(temp_s1, padPtrFromExtref(arg1));
     if (temp_v0 != 0)
     {
         var_v0 = ((s32) (temp_v0 - levellinks) >> 2) * 0xCCCCCCCD;
@@ -399,7 +402,8 @@ s32 padNumFromExtref(s32 arg0)
 }
 
 /* Synthesized from m2c (0x00185F38) */
-s32 func_00185F38(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab padPtrFromNum (pad/pad.c)
+s32 padPtrFromNum(s32 arg0)
 {
     s32 s0 = 0;
 

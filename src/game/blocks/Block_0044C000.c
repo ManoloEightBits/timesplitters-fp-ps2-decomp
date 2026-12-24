@@ -98,7 +98,7 @@ extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
 extern s32 lvlevelnum;
 extern s32 data_006B59F0;
-void func_001226C0(void *);
+void windowSetCurrent(void *);
 void func_001226E8(s32, s32, s32, s32);
 void func_00122868(f32, f32, f32);
 void func_001229F0();
@@ -115,7 +115,7 @@ void func_0044C7C0(void)
     f32 temp_f12;
 
     dlSetBlend(1);
-    func_001226C0(&data_006B59F0);
+    windowSetCurrent(&data_006B59F0);
     func_001226E8(0, 0, data_0066EBAC, data_0066EBB0);
     temp_f12 = data_0061ECD8 + 8355841.0f;
     func_00122868(temp_f12, -temp_f12, 256.0f);

@@ -185,7 +185,7 @@ s32 func_003D3FA8(UnkObj3D3FA8 *arg0)
     }
 }
 
-void *func_00185F38(s32);
+void *padPtrFromNum(s32);
 void *func_003D1550(void *, s32);
 void func_005D7F08(void *, s32, s32);
 
@@ -265,7 +265,7 @@ void func_003D1068(UnkObj3D1068 *arg0, s32 arg1)
     var_s4 = 0;
     var_s5 = -1;
     sp0 = ((void *)0);
-    temp_s0 = func_00185F38(arg0->mField690);
+    temp_s0 = padPtrFromNum(arg0->mField690);
     var_f20 = 3.4028235e+38f;
     if (arg1 != 0)
     {

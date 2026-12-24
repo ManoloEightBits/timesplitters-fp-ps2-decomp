@@ -763,12 +763,12 @@ void func_00469C68(s32 arg0)
     return;
 }
 
-s32 func_003071D8();
+s32 netGetNumLocalPlayers();
 
 /* Synthesized from m2c (0x00468A50) */
 s32 func_00468A50(void)
 {
-    if ((lvlevelnum < 0x65) && !(func_003071D8() < 2))
+    if ((lvlevelnum < 0x65) && !(netGetNumLocalPlayers() < 2))
     {
         return 1;
     }

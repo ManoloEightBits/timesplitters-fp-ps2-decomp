@@ -91,7 +91,7 @@ s32 func_00288F20(UnkObj288F20 *arg0)
     return var_v0;
 }
 
-void *func_00185F38(s32);
+void *padPtrFromNum(s32);
 
 /* Synthesized from m2c (0x00288E68) */
 typedef struct UnkObj288E68
@@ -127,7 +127,7 @@ s32 func_00288E68(UnkObj288E68 *arg0, s32 arg1)
     temp_s0 = arg0->mField00;
     if ((u32) (arg1 - 0x1F40) < 0x15EU)
     {
-        temp_v0 = func_00185F38(arg1);
+        temp_v0 = padPtrFromNum(arg1);
         var_a0 = 0;
         if (temp_v0 != ((void *)0))
         {
@@ -560,4 +560,15 @@ void func_0028A448(s32 arg0)
             ((UnkObj28A448_temp_a5 *)temp_a5)->mField10 = 1;
         }
     }
+}
+
+/* Synthesized from m2c (0x00288C80) */
+s32 *func_00288C80(s32 arg0)
+{
+    s32 i;
+    for (i = 0; i < data_0066B940; i++)
+    {
+        if (((struct { s32 id; s32 b; } *)&data_0066BCB8)[i].id == arg0) return (s32 *)&((struct { s32 id; s32 b; } *)&data_0066BCB8)[i];
+    }
+    return 0;
 }

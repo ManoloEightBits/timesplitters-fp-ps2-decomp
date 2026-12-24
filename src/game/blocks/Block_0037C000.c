@@ -232,7 +232,7 @@ s32 padNumFromExtref(s32);
 void func_0018C060(void *, s32, void *);
 void func_001D31E8(void **, s32, s32);
 void func_00248CC0(s32, s32, s32, f32);
-s32 func_00274D68(s32, s32);
+s32 vafmt(s32, s32);
 void func_0037C238(void);
 
 /* Synthesized from m2c (0x0037C740) */
@@ -311,7 +311,7 @@ void func_0037C740(void)
         {
             ((UnkObj37C740_data_0069DDA0 *)data_0069DDA0)->mField18 = (s32) (((UnkObj37C740_data_0069DDA0 *)data_0069DDA0)->mField18 + 3);
         }
-        func_00248CC0(currentplayer->localnum, 3, func_00274D68(func_00104B28(0x681), ((UnkObj37C740_data_0069DDA0 *)data_0069DDA0)->mField10 + 1), 0.0f);
+        func_00248CC0(currentplayer->localnum, 3, vafmt(func_00104B28(0x681), ((UnkObj37C740_data_0069DDA0 *)data_0069DDA0)->mField10 + 1), 0.0f);
     }
     temp_f1 = ((UnkObj37C740_data_0069DDA0 *)data_0069DDA0)->mField04 - temp_f20;
     ((UnkObj37C740_data_0069DDA0 *)data_0069DDA0)->mField04 = temp_f1;

@@ -244,7 +244,8 @@ s32 func_00306DC0()
     return 1;
 }
 
-void func_003071D8()
+// name: TS2 OPM53 SCUS-97176 symtab netGetNumLocalPlayers (net/net.c)
+void netGetNumLocalPlayers()
 {
     func_004F6A08();
 }
@@ -358,7 +359,7 @@ void func_00305778(void)
     func_0014E8F0(&data_008273A0, -1, 0x30E04, 0, 0, 0.0f);
 }
 
-s32 func_00274D68();
+s32 vafmt();
 
 /* Synthesized from m2c (0x00305878) */
 void func_00305878(void)
@@ -368,7 +369,7 @@ void func_00305878(void)
 
     temp_s1 = func_00104B28(0xE11);
     temp_s0 = func_00104B28(0xE0A);
-    func_00104BA0(&data_008273A0, temp_s1, "s", func_00274D68("%s %s", temp_s0, func_003056F8()));
+    func_00104BA0(&data_008273A0, temp_s1, "s", vafmt("%s %s", temp_s0, func_003056F8()));
     func_0014E8F0(&data_008273A0, -1, 0x30E04, 0, 0, 0);
 }
 
@@ -562,7 +563,7 @@ void func_00307200(void)
 
 extern s32 lvlevelnum;
 void func_00112258();
-void func_00122670();
+void windowReset();
 void func_00130880(s32);
 void func_00130BF0();
 void func_001364B8();
@@ -619,7 +620,7 @@ void func_00307308(void)
     func_00174520();
     func_0018BDD8();
     func_001BF608();
-    func_00122670();
+    windowReset();
     func_00112258();
     func_0028E808();
     func_0028F558();
@@ -780,7 +781,7 @@ void func_0010A1B0();
 void func_00111670();
 void func_00112318();
 void func_001128C0();
-void func_001226A0();
+void windowEnd();
 void func_00134D88();
 void func_001366F8();
 void func_001633F8();
@@ -877,7 +878,7 @@ void func_00307BF8(void)
     func_00134D88();
     func_00230F50();
     func_0027F520();
-    func_001226A0();
+    windowEnd();
     func_0023F5E8();
     func_001B5490();
     func_001D0C60();
@@ -1435,7 +1436,7 @@ void func_00305DE0(void)
     sp0.mField00 = (!(data_006872E4 == 0)) ? 0xD11 : 0xD13;
     func_00111A00(&sp0);
     func_00306428(data_006872E4);
-    func_00305C78(func_00274D68("UNLOCK FEATURES: %d", data_006872E4));
+    func_00305C78(vafmt("UNLOCK FEATURES: %d", data_006872E4));
 }
 
 /* Synthesized from m2c (0x00304BD0) */

@@ -99,7 +99,7 @@ void func_002612C0(UnkObj2612C0 *arg0)
 
 extern f32 data_00661CFC;
 extern s32 data_00810EF4;
-s32 func_003071D8();
+s32 netGetNumLocalPlayers();
 
 /* Synthesized from m2c (0x00263BD8) */
 s32 func_00263BD8(void)
@@ -107,7 +107,7 @@ s32 func_00263BD8(void)
     s32 var_t3;
 
     var_t3 = 0;
-    if (func_003071D8() >= 2)
+    if (netGetNumLocalPlayers() >= 2)
     {
         var_t3 = (s32) (data_00661CFC * (f32) (((s32) data_00810EF4 / 2) + 6));
     }
@@ -145,7 +145,7 @@ void func_002611F8(void)
 {
     s32 var_s0;
 
-    for (var_s0 = 0; var_s0 < func_003071D8(); var_s0++)
+    for (var_s0 = 0; var_s0 < netGetNumLocalPlayers(); var_s0++)
     {
 
     }
@@ -165,7 +165,7 @@ void func_00261F98(void)
 
     if (data_00628EA0 & 1)
     {
-        var_s1 = func_003071D8() - 1;
+        var_s1 = netGetNumLocalPlayers() - 1;
         if (var_s1 >= 0)
         {
             do

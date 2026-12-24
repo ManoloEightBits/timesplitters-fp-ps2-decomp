@@ -590,7 +590,7 @@ void trigMake(void)
     } while (var_s0 < 0x800);
 }
 
-void func_00275BF0(f32, f32, f32, f32, f32, f32, f32, f32, f32);
+void matrixLook(f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
 /* Synthesized from m2c (0x00275DA8) */
 typedef struct UnkObj275DA8_arg1
@@ -612,14 +612,15 @@ typedef struct UnkObj275DA8_arg3
     f32 mField08; /* 0x08 */
 } UnkObj275DA8_arg3;
 
-void func_00275DA8(s32 arg0, UnkObj275DA8_arg1 *arg1, UnkObj275DA8_arg2 *arg2, UnkObj275DA8_arg3 *arg3)
+// name: TS2 OPM53 SCUS-97176 symtab matrixLookAt (util/matrix.c)
+void matrixLookAt(s32 arg0, UnkObj275DA8_arg1 *arg1, UnkObj275DA8_arg2 *arg2, UnkObj275DA8_arg3 *arg3)
 {
     f32 temp_f1;
     f32 temp_f2;
 
     temp_f1 = arg1->mField00;
     temp_f2 = arg1->mField04;
-    func_00275BF0(temp_f1, temp_f2, arg1->mField08, arg2->mField00 - temp_f1, arg2->mField04 - temp_f2, arg2->mField08 - arg1->mField08, arg3->mField00, arg3->mField04, arg3->mField08);
+    matrixLook(temp_f1, temp_f2, arg1->mField08, arg2->mField00 - temp_f1, arg2->mField04 - temp_f2, arg2->mField08 - arg1->mField08, arg3->mField00, arg3->mField04, arg3->mField08);
 }
 
 extern s32 data_006693C8;
@@ -746,7 +747,8 @@ extern s32 data_008115A0;
 void func_005DE780(void *, s32, s64 *);
 
 /* Synthesized from m2c (0x00274D68) */
-s32 *func_00274D68(s32 arg0, ...)
+// name: TS2 OPM53 SCUS-97176 symtab vafmt (util/misc.c)
+s32 *vafmt(s32 arg0, ...)
 {
     __builtin_va_list ap;
 

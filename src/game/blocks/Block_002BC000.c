@@ -294,7 +294,7 @@ void func_002BD800(s32 arg0, UnkObj2BD800_arg1 *arg1, UnkObj2BD800_arg2 *arg2)
 }
 
 extern s32 data_00628EA0;
-s32 func_003071D8();
+s32 netGetNumLocalPlayers();
 s32 func_0044B7A0();
 extern s32 lvnumplayers;
 
@@ -310,7 +310,7 @@ s32 func_002BEBF8(void)
         {
             if (func_004F5550() != 0)
             {
-                var_s0 = func_003071D8();
+                var_s0 = netGetNumLocalPlayers();
             }
             else
             {

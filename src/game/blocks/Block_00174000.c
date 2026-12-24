@@ -119,7 +119,7 @@ s32 func_00175BB8(UnkObj175BB8 *arg0)
 void func_001756D0(s32, void *, s32);
 s32 func_001359C8(s32, s32);
 s32 func_00135BE8(s32, s32, s32);
-void *func_00138E78();
+void *preloadGetOb();
 
 /* Synthesized from m2c (0x00175888) */
 typedef struct UnkObj175888_temp_v0
@@ -133,7 +133,7 @@ void func_00175888(s32 arg0, s32 arg1)
     s32 var_v0;
     void *temp_v0;
 
-    temp_v0 = func_00138E78();
+    temp_v0 = preloadGetOb();
     if (temp_v0 != ((void *)0))
     {
         var_v0 = ((UnkObj175888_temp_v0 *)temp_v0)->mField10;
@@ -325,7 +325,7 @@ void func_00174520(void)
     return;
 }
 
-void *func_00138F60();
+void *preloadGetObAfter();
 void func_00175160(s32, s32);
 
 /* Synthesized from m2c (0x001752B8) */
@@ -339,7 +339,7 @@ void func_001752B8(void)
 {
     void *temp_v0;
 
-    temp_v0 = func_00138F60();
+    temp_v0 = preloadGetObAfter();
     if (temp_v0 != ((void *)0))
     {
         func_00175160(((UnkObj1752B8_temp_v0 *)temp_v0)->mField10, 0);
