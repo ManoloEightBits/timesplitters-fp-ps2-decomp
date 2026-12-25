@@ -81,7 +81,7 @@ void func_0025BF88(void)
 
 extern s32 data_00668718;
 s32 func_00104B28(s32);
-void func_0010AAA8(s32);
+s32 func_0010AAA8(s32);
 void func_0010D118(s32, s32, f32, f32);
 void func_002577E8();
 void func_002597D0(s32, f32);
@@ -312,4 +312,104 @@ void func_0025A108(void)
     sp104 = (s32) ((f32) (currentwindow->bottom - ((UnkObj25A108_elem *)(u8 *)(&data_00668718))->mField0C) - (data_00615DD8 * temp_f21));
     func_0010CE38(&sp100, &sp104, &sp0, 0x64646480);
     return;
+}
+
+extern s32 data_006627AC;
+extern s32 data_00669380;
+extern s32 data_0066EBA8;
+extern s32 * data_00671420;
+f32 func_0010B208(void *);
+s32 func_0013B400();
+void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void *func_0039F310(void *);
+typedef struct UnkObj25A428_box
+{
+    s32 left;   /* 0x00 */
+    s32 top;    /* 0x04 */
+    s32 right;  /* 0x08 */
+    s32 bottom; /* 0x0C */
+} UnkObj25A428_box;
+typedef struct UnkObj25A428_temp_s0
+{
+    u8 pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj25A428_temp_s0;
+typedef struct UnkObj25A428_temp_t2
+{
+    u8 pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    u8 pad4E[0x52 - 0x4E];
+    u16 mField52; /* 0x52 */
+} UnkObj25A428_temp_t2;
+typedef struct UnkObj25A428_sp118
+{
+    u8 pad00[0x24];
+    s32 mField24; /* 0x24 */
+} UnkObj25A428_sp118;
+
+void func_0025A428(void)
+{
+    char text[0x100];
+    s32 x;
+    s32 y;
+    UnkObj25A428_sp118 *state;
+    s32 left = (((UnkObj25A428_box *)&data_00668718)->left + currentwindow->left) + 0xA;
+    UnkObj25A428_temp_s0 *thing = (UnkObj25A428_temp_s0 *)func_0039F310(currentplayer->prop);
+    s32 texture = func_00160B68(0x104);
+    s32 w = ((UnkObj25A428_temp_t2 *)(texture * 0x68 + *(s32 *)data_00671420))->mField4C * 0x10;
+    s32 h = ((UnkObj25A428_temp_t2 *)(texture * 0x68 + *(s32 *)data_00671420))->mField52 * 0x10;
+    s32 font = func_0010AAA8(data_00662678);
+
+    if (thing != NULL)
+    {
+        s32 message;
+
+        state = (UnkObj25A428_sp118 *)thing->mField7C;
+        if (func_0013B400() != 0)
+        {
+            message = func_00104B28(0x1608);
+        }
+        else
+        {
+            message = func_00104B28(0x15FB);
+        }
+        x = (s32)((f32)((currentwindow->right - ((UnkObj25A428_box *)&data_00668718)->right) - 0xA) - func_0010B208(message) - 10.0f - 16.0f);
+        y = (((UnkObj25A428_box *)&data_00668718)->top + currentwindow->top) + 0xA;
+        func_002D0960(1);
+        func_002CFAC0(texture);
+        func_002D3698(x, y, x + 0x10, y + 0x10, 0, 0, w, h, 0x7F7F7F7F);
+        data_006627AC = (data_006627AC + data_00669380) % (data_0066EBA8 * 2);
+        if (data_006627AC < data_0066EBA8)
+        {
+            x = (s32)((f32)((currentwindow->right - ((UnkObj25A428_box *)&data_00668718)->right) - 0xA) - func_0010B208(message));
+            y = (((UnkObj25A428_box *)&data_00668718)->top + currentwindow->top) + 0xA;
+            func_0010D158(message, 0x64646480, 0x1E1E1E80, (f32)x, (f32)y);
+        }
+        if (func_0013B400() == 0)
+        {
+            s32 indent = left + 0x19;
+            s32 line = func_00104B28(0x15FA);
+            f32 fx = (f32)indent;
+
+            x = left;
+            y = (s32)((f32)(currentwindow->bottom - ((UnkObj25A428_box *)&data_00668718)->bottom) - data_00615DD8 * 1.1f);
+            func_0010F408(0x20, text);
+            func_0010CE38(&x, &y, text, 0x64646480);
+            func_005DA1B8(text, line);
+            x = indent;
+            func_0010D158(text, 0x64646480, 0x1E1E1E80, fx, (f32)y);
+            if (!(state->mField24 & 1))
+            {
+                line = func_00104B28(0x15FC);
+                x = left;
+                y = (s32)((f32)y - data_00615DD8 * 1.1f);
+                func_0010F408(0x10, text);
+                func_0010CE38(&x, &y, text, 0x64646480);
+                func_005DA1B8(text, line);
+                x = indent;
+                func_0010D158(text, 0x64646480, 0x1E1E1E80, fx, (f32)y);
+            }
+            func_0010AAA8(font);
+        }
+    }
 }

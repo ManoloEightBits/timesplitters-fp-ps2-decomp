@@ -252,3 +252,25 @@ void func_00262D58(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     data_006627F4 = temp_s0;
     return;
 }
+
+s32 memAlloc(s32, s32);
+
+/* Synthesized from m2c (0x00261EE0) */
+void func_00261EE0(s32 arg0)
+{
+    s32 i;
+
+    if (data_00628EA0 & 1)
+    {
+        for (i = netGetNumLocalPlayers() - 1; i >= 0; i--)
+        {
+            s32 at = i * 4;
+            s32 *first = (s32 *)(at + (char *)&data_00810ED0);
+            s32 *second;
+
+            *first = memAlloc(0x80, 1);
+            second = (s32 *)(at + (char *)&data_00810EE0);
+            *second = memAlloc(0x80, 1);
+        }
+    }
+}

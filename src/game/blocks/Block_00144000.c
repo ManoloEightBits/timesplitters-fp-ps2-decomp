@@ -243,7 +243,7 @@ extern s32 data_0063BABC;
 extern s32 data_0063BAC0;
 extern s32 data_00628E50;
 s32 lvGetSTORYSetup(s32);
-s32 lvGetARCADESetup(s32);
+s32 lvGetARCADESetup(s32 arg0);
 
 /* Synthesized from m2c (0x001441D8) */
 typedef struct UnkObj1441D8_var_a7
@@ -567,6 +567,77 @@ s32 func_00144F48(s32 arg0)
     if (tmp1)
     {
         var_v0 = sp0[(func_00277E40() % (u32) tmp1)];
+    }
+    return var_v0;
+}
+
+extern char data_006A4510;
+
+/* Synthesized from m2c (0x001440C0) */
+typedef struct UnkObj1440C0_var_t1
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x18];
+    s32 mField24; /* 0x24 */
+} UnkObj1440C0_var_t1;
+typedef struct UnkObj1440C0_var_t3
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj1440C0_var_t3;
+typedef struct UnkObj1440C0_elem
+{
+    char pad00[0x4];
+    s16 mField04; /* 0x04 */
+    char pad06[0x86];
+    s32 mField8C; /* 0x8C */
+} UnkObj1440C0_elem;
+
+s32 lvGetARCADESetup(s32 arg0)
+{
+    s32 *var_t1;
+    s32 temp_t3;
+    s32 var_a7;
+    s32 var_t0;
+    s32 var_v0;
+    void *var_t3;
+
+    var_v0 = 0;
+    var_a7 = 0;
+    if (((UnkObj1440C0_elem *)(u8 *)(&data_006A4510))->mField04 != 0)
+    {
+        var_t0 = 0;
+        var_t1 = &data_006A4510;
+        do
+        {
+            var_t1 = var_t0 + &data_006A4510;
+            if (((UnkObj1440C0_var_t1 *)var_t1)->mField08 == arg0)
+            {
+                if (lvlevelnum < 0x65)
+                {
+                    if (((UnkObj1440C0_elem *)(u8 *)(&data_00628E50))->mField8C)
+                    {
+                        var_v0 = ((UnkObj1440C0_var_t1 *)var_t1)->mField24;
+                    }
+                    else
+                    {
+                        goto block_10;
+                    }
+                }
+                else
+                {
+                    var_t3 = var_t0 + &data_006A4510;
+block_10:
+                    var_t3 = var_t3 = var_t0 + &data_006A4510;
+                    var_v0 = ((UnkObj1440C0_var_t3 *)var_t3)->mField28;
+                }
+                break;
+            }
+            var_a7 += 1;
+            temp_t3 = var_a7 << 7;
+            var_t0 = temp_t3;
+        } while (!(((UnkObj1440C0_elem *)(u8 *)((temp_t3 + &data_006A4510)))->mField04 == 0));
     }
     return var_v0;
 }

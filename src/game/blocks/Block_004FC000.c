@@ -270,3 +270,29 @@ void func_004FF7E0(u8 *arg0)
     }
     return;
 }
+
+extern s32 data_006E6350;
+void func_004F4130(s32, s32, s32, s32, s32);
+s32 func_004FAB18(s32);
+
+/* Synthesized from m2c (0x004FEE20) */
+s32 func_004FEE20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+{
+    s32 var_a1;
+    if ((func_004F5550()) && (func_004FAB18(arg0)))
+    {
+        if (func_004F5858())
+        {
+            var_a1 = arg1;
+            func_004F4130(data_006E6350, var_a1, arg3, arg4, arg5);
+        }
+        else
+        {
+            char *value = var_a1;
+            value = arg2;
+            func_004F4130(data_006E6350, value, arg3, arg4, arg5);
+        }
+        return 1;
+    }
+    return 0;
+}

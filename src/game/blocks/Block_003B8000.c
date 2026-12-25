@@ -610,3 +610,25 @@ void func_003B8498(s32 arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4)
     }
     return;
 }
+
+s32 padNumFromExtref(s32);
+
+/* Synthesized from m2c (0x003B8BB8) */
+typedef struct UnkObj3B8BB8_temp_s0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj3B8BB8_temp_s0;
+typedef struct UnkObj3B8BB8_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj3B8BB8_elem;
+
+s32 func_003B8BB8(s32 arg0)
+{
+    UnkObj3B8BB8_temp_s0 *entry = (UnkObj3B8BB8_temp_s0 *)(data_006B0000 + arg0 * 0x238);
+    s32 pad = padNumFromExtref(((UnkObj3B8BB8_elem *)func_001496D0(entry->mField00, arg0))->mField04);
+
+    return entry->mField04 ? pad : -1;
+}

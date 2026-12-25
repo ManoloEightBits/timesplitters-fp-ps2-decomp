@@ -739,5 +739,20 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
 - **`slt $t7, $zero, $x` before a `beqz`**, where a test against 0 gives `blez`: the comparison is against a variable that holds 0
   (`func_004908D8`).
 - **A small struct passed by value** is read as halves from the stack (`sd $a1, 0($fp)`, `lh 0/2/4($fp)`); m2c shows an `s64`.
+- **The size of a texture** (`func_0024E9D8`, `func_0025A428`): `((T *)(texture * 0x68 + *(s32 *)data_00671420))->field` written out
+  at each read. With a variable for the image only the registers of the `mult` and the `lw` before it differ.
+- **A value clamped between 0 and 1** where the comparison with 1 comes twice (`func_00249FC0`): two macros, one inside the other,
+  `(1.0f < x ? 1.0f : x) < 0.0f ? 0.0f : (1.0f < x ? 1.0f : x)`.
+- **A call whose result nobody uses, after which the address of a global is loaded again** (`func_003071D8` in `func_002577E8`):
+  the call was the condition of an `if` with the same value on both sides. The branch is gone, but the block ended there.
+- **`j` to the callee at the end, where the game has `jal`** (`func_00249FC0`): an explicit `return;` after the `if` with the last call.
+- **`movz`/`movn` the other way round**: `x == 0 ? a : b` against `x != 0 ? b : a` (`func_00268840`).
+- **A global pointer loaded once for several reads** where ours loads it at each: a local with the pointer, set after the last call
+  before those reads (`func_00268840`).
+- **`table[f() - 1]` with the -1 inside the address** where the game has it in the `lw` (`func_00248060`): the table through a local pointer.
+- **A clamped value in a second variable** (`func_0026DBE0`, `func_00266600`): with the same variable on both sides the branch is a `bc1tl`
+  with a `mov.s`.
+- **A `sltiu` for a `switch` with a larger bound than its last case** (`func_00251828`): one more `case` that only breaks.
+- **The same call written in both branches** (`func_0024D2A0`): when the arguments of the only `jal` are set in different places.
 - **Several `or` of a colour in an order no expression gives**: an inline function with the level and the alpha as parameters
   (`func_0024F350`).

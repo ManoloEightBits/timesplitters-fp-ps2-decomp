@@ -350,7 +350,7 @@ void func_0024D678(s32 *arg0, f32 fparg0)
 }
 
 extern s32 lvlevelnum;
-void func_0024E9D8(void *);
+void func_0024E9D8(s32 *arg0, f32 fparg0);
 void func_0024EBF8(void *, f32);
 void func_0024F350(s32 *arg0, f32 fparg0);
 void func_0024F600(void *, f32);
@@ -361,7 +361,7 @@ void func_0024F858(s32 arg0, f32 fparg0)
     s32 sp0;
 
     sp0 = arg0;
-    func_0024E9D8(&sp0);
+    func_0024E9D8(&sp0, fparg0);
     func_0024EBF8(&sp0, fparg0);
     func_0024F350(&sp0, fparg0);
     if (lvlevelnum == 0x64)
@@ -569,4 +569,157 @@ void func_0024D720(s32 *arg0, s32 arg1, f32 fparg0)
     seconds = time / data_0066EBA8;
     text = vafmt("%02d:%02d.%01d", seconds / 60 % 60, seconds % 60, (s32)((f32)time / (f32)data_0066EBA8 * 10.0f) % 10);
     *arg0 += func_0024CBE0(func_00104B28(arg1 != 0 ? 0x15F6 : 0x15F4), text, 1, 0x7F7F7F60, (f32)(data_00668718 + currentwindow->left), (f32)*arg0, fparg0);
+}
+
+extern u8 data_00628E9D;
+s32 func_004CE840();
+
+/* Synthesized from m2c (0x0024D2A0) */
+typedef struct UnkObj24D2A0
+{
+    char pad00[0xA74];
+    s32 mFieldA74; /* 0xA74 */
+} UnkObj24D2A0;
+typedef struct UnkObj24D2A0_sp0
+{
+    char pad00[0x100];
+} UnkObj24D2A0_sp0;
+
+void func_0024D2A0(UnkObj24D2A0 *arg0, s32 *arg1, s32 arg2, f32 fparg0)
+{
+    UnkObj24D2A0_sp0 text;
+    s32 value = arg0->mFieldA74;
+    s32 colour = value < 0 ? 0x7F000060 : 0x7F7F7F60;
+
+    if (data_00628E9D == 0xA && lvlevelnum == 0x64)
+    {
+        func_005D9A18(&text, "%d", func_004CE840());
+    }
+    else
+    {
+        func_005D9A18(&text, "%d", value);
+    }
+    *arg1 += func_0024CBE0(func_00104B28(0x15F3), &text, 1, colour, (f32)(data_00668718 + currentwindow->left + arg2), (f32)*arg1, fparg0);
+}
+
+extern s32 data_00628BE0;
+s32 func_0013A260(s32);
+void gameFormatBagTagTime(void *, s32);
+extern s32 data_00628F8C;
+
+/* Synthesized from m2c (0x0024D3B0) */
+typedef struct UnkObj24D3B0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj24D3B0;
+typedef struct UnkObj24D3B0_elem
+{
+    s32 mField00; /* 0x00 */
+} UnkObj24D3B0_elem;
+typedef struct UnkObj24D3B0_sp0
+{
+    char pad00[0x100];
+} UnkObj24D3B0_sp0;
+
+void func_0024D3B0(UnkObj24D3B0 *arg0, s32 *arg1, s32 arg2, f32 fparg0)
+{
+    UnkObj24D3B0_sp0 text;
+    s32 value = 0;
+    s32 label = 0;
+
+    switch (data_00628E9D)
+    {
+    case 1:
+        value = func_0013A260(arg0->mField08);
+        label = func_00104B28(0x15F2);
+        break;
+    case 3:
+        if (data_00628F8C == 8)
+        {
+            value = data_00628BE0 - data_0066EBA8 * 3;
+        }
+        else
+        {
+            value = data_00628F80 - data_0066EBA8 * 3;
+        }
+        label = func_00104B28(0x15A0);
+        break;
+    }
+    if (value < 0)
+    {
+        value = 0;
+    }
+    gameFormatBagTagTime(&text, value);
+    *arg1 += func_0024CBE0(label, &text, 1, 0x7F7F7F60, (f32)(data_00668718 + currentwindow->left + arg2), (f32)*arg1, fparg0);
+}
+
+extern char data_0062827C;
+extern s32 data_00628EA0;
+extern u8 flashalpha;
+
+/* Synthesized from m2c (0x0024E9D8) */
+typedef struct UnkObj24E9D8_temp_a7
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj24E9D8_temp_a7;
+typedef struct UnkObj24E9D8_temp_s0
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj24E9D8_temp_s0;
+typedef struct UnkObj24E9D8_temp_t2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj24E9D8_temp_t2;
+typedef struct UnkObj24E9D8_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj24E9D8_elem;
+
+void func_0024E9D8(s32 *arg0, f32 fparg0)
+{
+    UnkObj24E9D8_temp_a7 *held = (UnkObj24E9D8_temp_a7 *)*(void **)((u8 *)*(void **)((u8 *)currentplayer->prop + 0x7C) + 0x80);
+
+    if (held != NULL)
+    {
+        UnkObj24E9D8_temp_s0 *gun = (UnkObj24E9D8_temp_s0 *)held->mField7C;
+        s32 y = *arg0;
+        s32 x = (s32)((f32)(data_00668718 + currentwindow->left) + data_00661CF8 * 64.0f * 0.5f);
+        s32 alpha = (u32)(fparg0 * (f32)flashalpha);
+        s32 colour;
+        s32 texture;
+        s32 w;
+        s32 h;
+        s32 width;
+        s32 height;
+
+        if (data_00628EA0 & 1)
+        {
+            colour = ((UnkObj24E9D8_elem *)(gun->mField1C * 0x14 + &data_0062827C))->mField04;
+        }
+        else
+        {
+            colour = 0x7F7F7F80;
+        }
+        colour = (colour & ~0xFF) | alpha;
+        texture = miscTextureGetNum(0xDE);
+        w = ((UnkObj24E9D8_temp_t2 *)(texture * 0x68 + *(s32 *)thistexbuf))->mField4C;
+        height = ((UnkObj24E9D8_temp_t2 *)(texture * 0x68 + *(s32 *)thistexbuf))->mField52;
+        h = height;
+        width = (s32)((f32)w * data_00661CF8);
+        height = (s32)((f32)height * data_00661CFC);
+        x -= width / 2;
+        if (fparg0 > 0.0f)
+        {
+            dlSelectTextureKick(texture);
+            dlTextureRectangle(x, y, x + width, y + height, 0, 0, w * 0x10, h * 0x10, colour);
+        }
+        *arg0 += height + (4 >> currentwindow->scaleshifty);
+    }
 }

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/view.h"
 
 // Functions of 0x00244000..0x00247FFF whose class and translation unit are not known yet.
@@ -362,7 +363,6 @@ extern s32 data_00668724;
 extern f32 data_00615DD8;
 extern u8 data_00628E9D;
 extern f32 data_00661CFC;
-extern s32 lvnumplayers;
 s32 func_0010AAA8(s32);
 s32 func_00247470();
 f32 func_00252AF8();
@@ -566,4 +566,19 @@ void func_002454A0(UnkObj2454A0 *arg0, UnkObj2454A0_arg1 *arg1)
     ((UnkObj2454A0_temp_s0 *)temp_s0)->mField18 = (f32) arg1->mField04;
     ((UnkObj2454A0_temp_s0 *)temp_s0)->mField1C = (f32) arg1->mField08;
     return;
+}
+
+extern f32 data_0071A394;
+s32 func_00100A50();
+
+/* Synthesized from m2c (0x002471B8) */
+f32 func_002471B8(void)
+{
+    s32 count = netGetNumLocalPlayers();
+
+    if (count == 4 || (count == 3 && currentplayer != NULL && currentplayer->localnum > 0))
+    {
+        return func_00100A50() ? 0.933f : 0.8f;
+    }
+    return 1.0f;
 }

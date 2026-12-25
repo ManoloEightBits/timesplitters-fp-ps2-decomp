@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "game/player.h"
+#include "game/view.h"
 
 extern char data_00673758;
 
@@ -26,7 +28,8 @@ f32 func_00252AF8(void)
 extern s32 * thistexbuf;
 s32 miscTextureGetNum(s32);
 u32 func_002515D0(s32, void *, s32);
-u32 func_00251828(s32, void *);
+struct UnkObj251828_arg1;
+s32 func_00251828(s32 arg0, struct UnkObj251828_arg1 *arg1);
 void dlSelectTextureKick(s32);
 void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -87,4 +90,226 @@ void func_00251BF0(s32 arg0, UnkObj251BF0_arg1 *arg1, s32 arg2, s32 arg3, s32 ar
         dlTextureRectangle(arg2 - temp_s4, arg3 - temp_s3, arg2 + temp_s4, arg3 + temp_s3, 0, 0, ((UnkObj251BF0_temp_t2 *)temp_t2)->mField4C * 0x10, ((UnkObj251BF0_temp_t2 *)temp_t2)->mField52 * 0x10, var_s2);
     }
     return;
+}
+
+extern char data_0080E800;
+extern s32 data_0080ED00;
+extern s32 data_00668718;
+
+/* Synthesized from m2c (0x002511C0) */
+typedef struct UnkObj2511C0_temp_t2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+} UnkObj2511C0_temp_t2;
+typedef struct UnkObj2511C0_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj2511C0_elem;
+
+void func_002511C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 fparg0)
+{
+    if (currentplayer->localnum != 0)
+    {
+        UnkObj2511C0_temp_t2 *hit = (UnkObj2511C0_temp_t2 *)(currentplayer->localnum * 0x140 + data_0080ED00 * 0x28 + &data_0080E800);
+
+        data_0080ED00 = (data_0080ED00 + 1) % 8;
+        hit->mField10 = arg0 - (data_00668718 + currentwindow->left);
+        hit->mField14 = arg1 - (((UnkObj2511C0_elem *)&data_00668718)->mField04 + currentwindow->top);
+        hit->mField00 = hit->mField04 = fparg0;
+        hit->mField08 = ((f32)arg0 - (f32)arg2) * 0.07f;
+        hit->mField1C = arg4;
+        hit->mField0C = 8.0f;
+        hit->mField20 = arg5;
+        hit->mField24 = arg6;
+        hit->mField18 = arg3;
+    }
+}
+
+extern f32 data_00661CF8;
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+void dlSetBlend(s32);
+
+/* Synthesized from m2c (0x002512C8) */
+typedef struct UnkObj2512C8_temp_s5
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+} UnkObj2512C8_temp_s5;
+typedef struct UnkObj2512C8_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x4A];
+    u16 mField52; /* 0x52 */
+} UnkObj2512C8_elem;
+
+void func_002512C8(void)
+{
+    s32 i;
+
+    if (currentplayer->localnum >= 0)
+    {
+        for (i = 0; i < 8; i++)
+        {
+            UnkObj2512C8_temp_s5 *hit = (UnkObj2512C8_temp_s5 *)(currentplayer->localnum * 0x140 + i * 0x28 + &data_0080E800);
+
+            if (!(hit->mField00 <= 0.0f))
+            {
+                f32 part = (hit->mField04 - hit->mField00) / hit->mField04;
+                s32 grow = (s32)(part * 8.0f);
+                s32 x = hit->mField10 + ((UnkObj2512C8_elem *)&data_00668718)->mField00 + ((s32)(hit->mField08 * part) + currentwindow->left);
+                s32 y = hit->mField14 + ((UnkObj2512C8_elem *)&data_00668718)->mField04 + ((s32)(hit->mField0C * part) + currentwindow->top);
+                s32 w = (s32)((f32)((hit->mField18 + grow) >> 1) * data_00661CF8);
+                s32 h = (s32)((f32)((hit->mField1C + grow) >> 1) * data_00661CFC);
+                s32 colour = (u8)(u32)((1.0f - part) * 80.0f) | 0x64646400;
+
+                dlSetBlend(2);
+                dlSelectTextureKick(hit->mField20);
+                dlTextureRectangle(x - w, y - h, x + w, y + h, 0, 0, hit->mField24 * 0x10, ((UnkObj2512C8_elem *)(hit->mField20 * 0x68 + *(s32 *)thistexbuf))->mField52 * 0x10, colour);
+                hit->mField00 -= data_00669388 * (1.0f / (f32)data_0066EBA8);
+            }
+        }
+    }
+}
+
+extern f32 data_00661CF4;
+extern f32 data_0071A958;
+extern f32 data_0071A95C;
+f32 func_0010B288(void *);
+s32 func_002E5810(s32);
+s32 netGetNumLocalPlayers();
+void func_005D9A18(void *, const char *, ...);
+typedef struct UnkObj251828_img
+{
+    u8 pad00[0x4C];
+    u16 w; /* 0x4C */
+    u8 pad4E[0x52 - 0x4E];
+    u16 h; /* 0x52 */
+} UnkObj251828_img;
+
+/* Synthesized from m2c (0x00251828) */
+typedef struct UnkObj251828_arg1
+{
+    u32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    f32 mField14; /* 0x14 */
+} UnkObj251828_arg1;
+typedef struct UnkObj251828_elem
+{
+    char pad00[0x52];
+    u16 mField52; /* 0x52 */
+} UnkObj251828_elem;
+typedef struct UnkObj251828_sp0
+{
+    char pad00[0x10];
+} UnkObj251828_sp0;
+
+s32 func_00251828(s32 arg0, UnkObj251828_arg1 *arg1)
+{
+    UnkObj251828_sp0 text;
+    f32 scale = data_00661CF4 * data_00661CFC;
+
+    switch (arg1->mField00)
+    {
+    case 1:
+    case 5:
+        func_005D9A18(&text, "%d", func_002E5810(arg0));
+        return (s32)func_0010B288(&text);
+    case 2:
+    case 6:
+    case 8:
+    case 9:
+        if (arg1->mField04 != -1)
+        {
+            return (s32)((f32)((UnkObj251828_img *)(*(s32 *)thistexbuf + miscTextureGetNum(arg1->mField04) * 0x68))->h * scale * arg1->mField14);
+        }
+        break;
+    case 3:
+        if (arg1->mField04 != -1)
+        {
+            return (s32)((f32)((UnkObj251828_img *)(*(s32 *)thistexbuf + miscTextureGetNum(arg1->mField04) * 0x68))->h * scale * 0.6f);
+        }
+        break;
+    case 4:
+        if (netGetNumLocalPlayers() >= 2)
+        {
+            func_005D9A18(&text, "%d", func_002E5810(arg0));
+            return (s32)func_0010B288(&text);
+        }
+        if (arg1->mField04 != -1)
+        {
+            return (s32)((f32)((UnkObj251828_img *)(*(s32 *)thistexbuf + miscTextureGetNum(arg1->mField04) * 0x68))->h * scale * 0.8f);
+        }
+        break;
+    case 18:
+        break;
+    }
+    return 0;
+}
+
+typedef struct UnkObj2520A0_img
+{
+    u8 pad00[0x4C];
+    u16 w; /* 0x4C */
+    u8 pad4E[0x52 - 0x4E];
+    u16 h; /* 0x52 */
+} UnkObj2520A0_img;
+
+/* Synthesized from m2c (0x002520A0) */
+typedef struct UnkObj2520A0_arg1
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj2520A0_arg1;
+typedef struct UnkObj2520A0_temp_t2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj2520A0_temp_t2;
+
+void func_002520A0(s32 arg0, UnkObj2520A0_arg1 *arg1, s32 arg2, s32 arg3, f32 fparg0, f32 fparg1)
+{
+    s32 texture = arg1->mField08;
+
+    if (texture != -1)
+    {
+        s32 w;
+        s32 h;
+        s32 x;
+        s32 colour;
+        s32 right;
+
+        texture = miscTextureGetNum(texture);
+        w = (s32)func_002515D0(arg0, arg1, 0) / 2;
+        h = (s32)func_00251828(arg0, arg1) / 2;
+        x = arg2 - w;
+        right = (s32)((f32)x + (f32)(w * 2) * fparg0);
+        colour = (u8)(u32)(fparg1 * 127.0f) | 0x7F7F7F00;
+        dlSetBlend(1);
+        dlSelectTextureKick(texture);
+        dlTextureRectangle(x, arg3 - h, right, arg3 + h, 0, 0, (s32)(fparg0 * (f32)((UnkObj2520A0_img *)(texture * 0x68 + *(s32 *)thistexbuf))->w) * 0x10, ((UnkObj2520A0_img *)(texture * 0x68 + *(s32 *)thistexbuf))->h * 0x10, colour);
+        func_00251BF0(arg0, arg1, arg2, arg3, 0, fparg1);
+    }
 }
