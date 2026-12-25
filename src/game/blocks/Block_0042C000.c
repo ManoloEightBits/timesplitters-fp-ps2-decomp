@@ -1041,3 +1041,67 @@ void func_0042DD20(s32 arg0)
     func_00152078();
     return;
 }
+
+extern char data_006DF0D8;
+extern s32 data_006B4D80;
+extern char data_006E0224;
+void *lvGetARCADESetup(s8);
+void *func_0042F0F8();
+extern s8 data_006B4E04;
+
+/* Synthesized from m2c (0x0042F1D0) */
+typedef struct UnkObj42F1D0_var_v0_2
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj42F1D0_var_v0_2;
+typedef struct UnkObj42F1D0_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x74];
+    s8 mField84; /* 0x84 */
+} UnkObj42F1D0_elem;
+
+void *func_0042F1D0(s32 arg0)
+{
+    s32 var_t0;
+    void *var_v0;
+    void *var_v0_2;
+
+    var_v0 = ((void *)0);
+    if (arg0 != 0)
+    {
+        if (arg0 == 1)
+        {
+            var_t0 = 0;
+            UnkObj42F1D0_elem *setup = ((UnkObj42F1D0_elem *)(u8 *)(&data_006B4D80));
+            if ((((UnkObj42F1D0_elem *)(u8 *)(&data_006B4D80))->mField0C == 9) || ((setup->mField0C >= 9) && ((u32) (((UnkObj42F1D0_elem *)(u8 *)(&data_006B4D80))->mField0C - 0xB) < 3U) && (((UnkObj42F1D0_elem *)(u8 *)(&data_006B4D80))->mField84 == 0x64)))
+            {
+                var_t0 = 1;
+            }
+            if (var_t0 != 0)
+            {
+                var_v0 = func_0042F0F8();
+            }
+            else
+            {
+                var_v0_2 = lvGetARCADESetup(data_006B4E04);
+                if (var_v0_2 == ((void *)0))
+                {
+                    var_v0_2 = lvGetARCADESetup(0x30);
+                }
+                var_v0 = (((UnkObj42F1D0_var_v0_2 *)var_v0_2)->mField08 * 0xA4) + &data_006DF0D8;
+            }
+        }
+        else if (arg0 < 0xC)
+        {
+            var_v0 = (arg0 * 0xA4) + &data_006E0224;
+        }
+        else
+        {
+            var_v0 = func_0042EAF0(arg0);
+        }
+    }
+    return var_v0;
+}

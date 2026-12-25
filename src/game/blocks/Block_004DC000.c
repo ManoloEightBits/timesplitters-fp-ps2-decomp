@@ -159,7 +159,7 @@ void func_004DCDD8(UnkObj4DCDD8 *arg0, f32 fparg0)
     return;
 }
 
-void func_004DF8E8(s32);
+void func_004DF8E8(s32 arg0);
 
 /* Synthesized from m2c (0x004DF8B0) */
 typedef struct UnkObj4DF8B0
@@ -500,5 +500,19 @@ void func_004DFA88(void)
             temp_t3_3 = ((UnkObj4DFA88_temp_t2 *)temp_t2)->mField28;
             ((UnkObj4DFA88_temp_t2 *)temp_t2)->mField28 = (s32) (temp_t3_3 & ~1);
         }
+    }
+}
+
+/* Synthesized from m2c (0x004DF8E8) */
+void func_004DF8E8(s32 arg0)
+{
+    s32 temp_t1;
+
+    if (data_00831B68 < 2)
+    {
+        temp_t1 = data_00831B68 * 4;
+        *(s32 *)(temp_t1 + &data_00831B70) = arg0;
+        *(s32 *)(temp_t1 + &data_00831B78) = 0;
+        data_00831B68 += 1;
     }
 }

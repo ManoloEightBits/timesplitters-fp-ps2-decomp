@@ -844,3 +844,23 @@ s32 func_00461718(void)
     }
     return 0;
 }
+
+s32 func_0013B3A0();
+s32 camGetMode();
+
+/* Synthesized from m2c (0x00460D18) */
+f32 func_00460D18(void)
+{
+    if (camGetMode() == 9 || data_00628F8C != 9)
+    {
+        return 0.0f;
+    }
+    else
+    {
+        if (func_0013B3A0() != 0)
+        {
+            return 1.0f;
+        }
+        return 0.3f;
+    }
+}

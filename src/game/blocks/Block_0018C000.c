@@ -865,3 +865,21 @@ s32 func_0018C348(s32 arg0)
     }
     return 0;
 }
+
+extern s32 data_0064A4D0;
+s32 func_0018B868(s32);
+
+/* Synthesized from m2c (0x0018D6E0) */
+s32 func_0018D6E0(void)
+{
+    s32 i;
+
+    for (i = data_0064A4D0 - 1; i >= 0; i--)
+    {
+        if (func_0018B868(i) == 0)
+        {
+            return i;
+        }
+    }
+    return -1;
+}

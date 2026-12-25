@@ -8,7 +8,7 @@
 
 s32 func_0010DFC8(s32);            // 0x0010DFC8
 void func_002BCD38(void);              // 0x002BCD38
-void func_002BE650(s32);           // 0x002BE650
+void func_002BE650(s32 arg0);           // 0x002BE650
 s32 func_002BEBF8(void);               // 0x002BEBF8
 s32 func_004F5550();               // 0x004F5550
 void func_005D7E04(s32, s32, s32); // 0x005D7E04
@@ -667,5 +667,73 @@ void func_002BC9F8(s32 arg0)
         UnkObj2BC9F8_temp_t2 *obj = *(void **)((u8 *)found[i] + 0x7C);
         obj->mField114 = 1;
         obj->mField34 = 2;
+    }
+}
+
+void func_0010F3D8(s32, s32);
+void func_0057E848(s32);
+void func_00580000();
+void func_00580120(s32);
+s32 func_005802E0(s32);
+
+/* Synthesized from m2c (0x002BE650) */
+typedef struct UnkObj2BE650_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj2BE650_elem;
+
+void func_002BE650(s32 arg0)
+{
+    s32 *var_t3;
+    s32 var_s0;
+
+    if (arg0 == 0)
+    {
+        data_006176A0 = 0;
+        UnkObj2BE650_elem *first = ((UnkObj2BE650_elem *)(u8 *)(&data_00617678));
+        *(f32 *)&first->mField00 = 0.0f;
+        *(f32 *)&first->mField04 = 0.0f;
+        var_s0 = 0;
+        while (var_s0 < 8)
+        {
+            ((struct { s32 v; } *)&data_006176E8)[var_s0].v = 0;
+            var_s0++;
+        }
+    }
+    var_s0 = 0;
+    func_00580000();
+    func_00580120(0);
+    func_00580120(1);
+    func_00580120(2);
+    func_00580120(3);
+    func_0057E848(0);
+    do
+    {
+        func_002BE5E8(var_s0);
+        var_s0 += 1;
+    } while (var_s0 < 8);
+    if (arg0 == 0)
+    {
+        if (func_005802E0(0) != 0)
+        {
+            ((UnkObj2BE650_elem *)(u8 *)(&data_0066EE40))->mField00 = func_0057FCE8(0);
+        }
+        else
+        {
+            ((UnkObj2BE650_elem *)(u8 *)(&data_0066EE40))->mField00 = 1;
+        }
+        if (func_005802E0(1) != 0)
+        {
+            ((UnkObj2BE650_elem *)(u8 *)(&data_0066EE40))->mField04 = func_0057FCE8(1);
+        }
+        else
+        {
+            ((UnkObj2BE650_elem *)(u8 *)(((u8 *)&data_0066EE40)))->mField04 = 1;
+        }
+        func_0010F3D8(0, 0);
+        func_0010F3D8(1, 4);
+        func_0010F3D8(2, 4);
+        func_0010F3D8(3, 0);
     }
 }

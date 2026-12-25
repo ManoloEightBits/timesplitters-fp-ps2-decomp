@@ -1197,3 +1197,28 @@ s32 func_001413D0(s32 arg0, f32 fparg0)
     level = (u32)(level * fparg0);
     return (((u32 *)&data_00628D70)[arg0] & ~0xFF) | level;
 }
+
+extern s32 data_00628EA4;
+
+/* Synthesized from m2c (0x001411D8) */
+s32 func_001411D8(void)
+{
+    s32 var_v0;
+
+    var_v0 = 4;
+    if (!(data_00628EA4 & 0x800000))
+    {
+        var_v0 = 3;
+        if (!(data_00628EA4 & 0x400000))
+        {
+            var_v0 = 2;
+            if (!(data_00628EA4 & 0x200000))
+            {
+                s32 bit = data_00628EA4 & 0x100000;
+
+                var_v0 = bit != 0;
+            }
+        }
+    }
+    return var_v0;
+}

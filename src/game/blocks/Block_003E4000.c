@@ -236,3 +236,127 @@ void func_003E7B40(UnkObj3E7B40 *arg0, s32 arg1, s32 arg2, UnkObj3E7B40_arg3 *ar
     fx.mField24 = at[2];
     func_00111A00(&fx);
 }
+
+void func_001278D8();
+void func_003E7600(void *, void *);
+void func_00580458(s32, void *, s32);
+void func_00580570(void *, void *);
+void func_005806E8(void *, s32);
+void matrixRotX(void *, f32);
+void matrixRotZ(void *, f32);
+
+/* Synthesized from m2c (0x003E7878) */
+typedef struct UnkObj3E7878
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    char pad14[0x5C];
+    f32 mField70; /* 0x70 */
+    char pad74[0x8];
+    void *mField7C; /* 0x7C */
+} UnkObj3E7878;
+typedef struct UnkObj3E7878_temp_s3
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x9C4];
+    f32 mField9E8; /* 0x9E8 */
+    f32 mField9EC; /* 0x9EC */
+} UnkObj3E7878_temp_s3;
+typedef struct UnkObj3E7878_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj3E7878_elem;
+typedef struct UnkObj3E7878_sp0
+{
+    char pad00[0x40];
+} UnkObj3E7878_sp0;
+typedef struct UnkObj3E7878_sp40
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj3E7878_sp40;
+typedef struct UnkObj3E7878_sp80
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj3E7878_sp80;
+typedef struct UnkObj3E7878_spC0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj3E7878_spC0;
+typedef struct UnkObj3E7878_sp100
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj3E7878_sp100;
+
+void func_003E7878(UnkObj3E7878 *arg0)
+{
+    typedef struct { f32 m[16]; } Mtx;
+    f32 a[16];
+    f32 b[16];
+    f32 root[16];
+    f32 inverse[16];
+    f32 turn[16];
+    UnkObj3E7878_temp_s3 *data = (UnkObj3E7878_temp_s3 *)arg0->mField7C;
+    s32 i;
+
+    func_001278D8();
+    if (!((arg0->mField10 | arg0->mField0C) & 0xFFFF))
+    {
+        return;
+    }
+    switch (data->mField20)
+    {
+    case 9:
+        func_003E75A0(a, arg0);
+        for (i = 1; i < 5; i++)
+        {
+            func_00580458((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], a, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
+        }
+        break;
+    case 4:
+        func_005806E8(root, (s32)((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10));
+        func_00580570(inverse, root);
+        matrixRotX(a, (data->mField9EC - arg0->mField70) * 3.1415927f / 180.0f);
+        for (i = 1; i < 5; i++)
+        {
+            func_00580458((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], inverse, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
+            func_00580458((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], a, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
+            func_00580458((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], root, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
+        }
+        /* fallthrough */
+    case 3:
+        matrixRotZ(turn, -(data->mField9E8 * 3.1415927f / 180.0f));
+        for (i = 0; i < ((UnkObj3E7878_elem *)*(void **)((u8 *)arg0->mField04 + 4))->mField04; i++)
+        {
+            func_00580458((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], turn, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
+        }
+        /* Not the original source: it gives no instruction, but without it the loop above loads the model in another order.
+           The game had something here that the compiler removed. */
+        i = 0;
+        break;
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+        func_003E75A0(a, arg0);
+        func_003E7600(b, arg0);
+        func_00580458((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[1], a, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[1]);
+        for (i = 2; i < 5; i++)
+        {
+            func_00580458((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], b, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
+            func_00580458((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], a, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
+        }
+        break;
+    }
+    return;
+}

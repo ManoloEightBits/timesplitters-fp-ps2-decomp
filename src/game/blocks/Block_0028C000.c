@@ -1018,3 +1018,125 @@ s32 func_0028C168(UnkObj28C168 *arg0, s32 arg1, s32 arg2, s32 arg3, void **arg4,
     }
     return 0;
 }
+
+/* Synthesized from m2c (0x0028C228) */
+typedef struct UnkObj28C228
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj28C228;
+typedef struct UnkObj28C228_temp_a0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0xBEC];
+    void *mFieldBF8; /* 0xBF8 */
+} UnkObj28C228_temp_a0;
+typedef struct UnkObj28C228_temp_t0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0xBEC];
+    void *mFieldBF8; /* 0xBF8 */
+} UnkObj28C228_temp_t0;
+typedef struct UnkObj28C228_temp_v1
+{
+    char pad00[0x74];
+    s32 mField74; /* 0x74 */
+} UnkObj28C228_temp_v1;
+typedef struct UnkObj28C228_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj28C228_elem;
+typedef struct UnkObj28C228_sp0
+{
+    char pad00[0x80];
+} UnkObj28C228_sp0;
+
+s32 func_0028C228(UnkObj28C228 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void **arg5, s32 arg6, void **arg7)
+{
+    UnkObj28C228_temp_a0 *self = (UnkObj28C228_temp_a0 *)arg0->mField7C;
+    UnkObj28C228_temp_v1 *held = (UnkObj28C228_temp_v1 *)self->mFieldBF8;
+    s32 count = 0;
+    void *found[32];
+    s32 i;
+
+    UnkObj28C228_temp_v1 *own = held;
+    if (held->mField74 >= 0)
+    {
+    for (i = 0; i < data_0066B924; i++)
+    {
+        UnkObj28C228_temp_t0 *other = (UnkObj28C228_temp_t0 *)(&data_0066BF80)[i];
+
+        if (other->mField08 != self->mField08
+            && (i < lvnumplayers || ((UnkObj28C228_elem *)other->mFieldBF8)->mField08 == own->mField74))
+        {
+            found[count++] = other;
+        }
+    }
+    return func_0028BD40(self, count, found, players->prop);
+    }
+    return (s32)players->prop;
+}
+
+/* Synthesized from m2c (0x0028C300) */
+typedef struct UnkObj28C300
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj28C300;
+typedef struct UnkObj28C300_temp_a0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0xBEC];
+    void *mFieldBF8; /* 0xBF8 */
+} UnkObj28C300_temp_a0;
+typedef struct UnkObj28C300_temp_t0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0xBEC];
+    void *mFieldBF8; /* 0xBF8 */
+} UnkObj28C300_temp_t0;
+typedef struct UnkObj28C300_temp_v1
+{
+    char pad00[0x74];
+    s32 mField74; /* 0x74 */
+} UnkObj28C300_temp_v1;
+typedef struct UnkObj28C300_elem
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj28C300_elem;
+typedef struct UnkObj28C300_sp0
+{
+    char pad00[0x80];
+} UnkObj28C300_sp0;
+
+s32 func_0028C300(UnkObj28C300 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void **arg5, s32 arg6, void **arg7)
+{
+    UnkObj28C300_temp_a0 *self = (UnkObj28C300_temp_a0 *)arg0->mField7C;
+    UnkObj28C300_temp_v1 *held = (UnkObj28C300_temp_v1 *)self->mFieldBF8;
+    s32 count = 0;
+    void *found[32];
+    s32 i;
+
+    UnkObj28C300_temp_v1 *own = held;
+    if (held->mField74 >= 0)
+    {
+    for (i = 0; i < data_0066B924; i++)
+    {
+        UnkObj28C300_temp_t0 *other = (UnkObj28C300_temp_t0 *)(&data_0066BF80)[i];
+
+        if (other->mField08 != self->mField08
+            && (i < lvnumplayers || ((UnkObj28C300_elem *)other->mFieldBF8)->mField28 == own->mField74))
+        {
+            found[count++] = other;
+        }
+    }
+    return func_0028BD40(self, count, found, players->prop);
+    }
+    return (s32)players->prop;
+}

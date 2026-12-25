@@ -845,3 +845,13 @@ void func_001D8AC8(s32 arg0, s32 arg1)
     }
     return;
 }
+
+/* Synthesized from m2c (0x001DAE68) */
+s32 func_001DAE68(s32 arg0)
+{
+    u16 temp_a0 = arg0;
+    s32 row = ((temp_a0 & 0xF) * 8);
+    s32 top = ((temp_a0 >> 0xC) << 0x1B);
+    s32 rest = ((((((temp_a0 >> 8) & 0xF))) << 0x13) | (((temp_a0 << 7) & 0x7800)));
+    return row | top | rest;
+}
