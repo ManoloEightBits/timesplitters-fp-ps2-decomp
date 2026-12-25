@@ -946,3 +946,32 @@ void func_001866A8(UnkObj1866A8 *arg0, UnkObj1866A8_arg1 *arg1)
         arg1->mField14 = vec0.z;
     }
 }
+
+typedef struct UnkObj186000_name
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    char pad18[0x8];
+} UnkObj186000_name;
+
+/* Synthesized from m2c (0x00186000) */
+s32 padExtrefFromNum(s32 arg0)
+{
+    if (arg0 == -1)
+    {
+        return -1;
+    }
+    if (arg0 >= 0x209E && arg0 < 0x20B2)
+    {
+        return -2;
+    }
+    if (arg0 >= 0x1F40 && arg0 < 0x209E)
+    {
+        return ((UnkObj186000_name *)levelplacementpads)[arg0 - 0x1F40].mField00;
+    }
+    return ((UnkObj186000_name *)levelpads)[arg0].mField00;
+}

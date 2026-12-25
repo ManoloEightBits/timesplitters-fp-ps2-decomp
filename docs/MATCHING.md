@@ -722,3 +722,22 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
   `(flags & mask) != 0` with `s64` parameters.
 - **A search that m2c gives with `goto` and two copies of the load** is `for (i = 0; i < n; i++) if (list[i] == wanted) return 1;`.
   The order of the operands of `beq` is the order of the comparison.
+
+### Tables behind a global pointer, and an index the compiler must not follow (2026-12-25)
+
+- **An entry taken from a table with a counter** (`data_0083138C`, the texts of a level: `func_004D1920`, `func_004D0548` and
+  the rest of their module): `item = (T *)(w->items + w->count++ * size)` as the first declaration; m2c shows three temps.
+- **A field written through a union.** `func_004D1920` and its three sisters write the index into `item->mField08` in a loop
+  and still read the table again on each turn, but not the other way round: the game stores it through a
+  `union { s32 i; f32 f; }`, which aliases everything. A plain `s32` lets the compiler move the reads.
+- **An array index typed as an array.** `(*(T **)&global)[i].field` and `i * size + global` give the two operands of the `addu` in
+  opposite orders; when only that `addu` differs, change one for the other.
+- **The place of a message** (`func_00271130` and 13 sisters, `func_00249620`): the sum is `(player ? height / 2 : 0) +
+  (y + window->top) + scale * 32.0f`, written inside the call; with one argument more (`func_00272168`), `player ? height / 2 + top : top`.
+- **A position rounded before it is passed** (`mfc1 $t5` then `mtc1 $t5`): `s32 x = (s32)(...);` and `(f32)x` in the call, not both casts
+  in the argument.
+- **`slt $t7, $zero, $x` before a `beqz`**, where a test against 0 gives `blez`: the comparison is against a variable that holds 0
+  (`func_004908D8`).
+- **A small struct passed by value** is read as halves from the stack (`sd $a1, 0($fp)`, `lh 0/2/4($fp)`); m2c shows an `s64`.
+- **Several `or` of a colour in an order no expression gives**: an inline function with the level and the alpha as parameters
+  (`func_0024F350`).

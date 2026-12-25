@@ -1146,3 +1146,80 @@ s32 func_00188DA0(UnkObj188DA0 *arg0, s32 *arg1, s32 arg2)
     }
     return best;
 }
+
+extern s32 numplacementpads;
+extern void * levelplacementpads;
+typedef struct UnkObj18AF00_name
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s16 mField08; /* 0x08 */
+    char pad0A[0x16];
+} UnkObj18AF00_name;
+typedef struct UnkObj18AF00_link
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x8];
+} UnkObj18AF00_link;
+
+/* Synthesized from m2c (0x0018AF00) */
+typedef struct UnkObj18AF00_temp_t2
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj18AF00_temp_t2;
+typedef struct UnkObj18AF00_var_t1
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj18AF00_var_t1;
+typedef struct UnkObj18AF00_var_t1_2
+{
+    char pad00[0x8];
+    s16 mField08; /* 0x08 */
+} UnkObj18AF00_var_t1_2;
+
+void func_0018AF00(void)
+{
+    s32 skipped = 0;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < numpads; i++)
+    {
+        if (!((*(UnkObj18AF00_name **)&levelpads)[i].mField04 & 1))
+        {
+            skipped++;
+        }
+        else
+        {
+            s32 number = i - skipped + 0x3E9;
+
+            if ((*(UnkObj18AF00_name **)&levelpads)[i].mField00 != number)
+            {
+                for (j = 0; j < numlinks; j++)
+                {
+                    if ((*(UnkObj18AF00_link **)&levellinks)[j].mField04 == (*(UnkObj18AF00_name **)&levelpads)[i].mField00)
+                    {
+                        (*(UnkObj18AF00_link **)&levellinks)[j].mField04 = number;
+                    }
+                    else if ((*(UnkObj18AF00_link **)&levellinks)[j].mField08 == (*(UnkObj18AF00_name **)&levelpads)[i].mField00)
+                    {
+                        (*(UnkObj18AF00_link **)&levellinks)[j].mField08 = number;
+                    }
+                }
+                for (j = 0; j < numplacementpads; j++)
+                {
+                    if ((*(UnkObj18AF00_name **)&levelplacementpads)[j].mField08 == (*(UnkObj18AF00_name **)&levelpads)[i].mField00)
+                    {
+                        (*(UnkObj18AF00_name **)&levelplacementpads)[j].mField08 = number;
+                    }
+                }
+                (*(UnkObj18AF00_name **)&levelpads)[i].mField00 = number;
+            }
+        }
+    }
+}

@@ -1067,3 +1067,169 @@ void func_004D6B28(UnkObj4D6B28 *arg0)
     }
     return;
 }
+
+extern s32 levelplacementpads;
+extern s32 leveldynaplacepads;
+extern s32 numpads;
+typedef struct UnkObj4D59E0_name
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    char pad18[0x8];
+} UnkObj4D59E0_name;
+typedef struct UnkObj4D59E0_prop
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj4D59E0_prop;
+
+/* Synthesized from m2c (0x004D59E0) */
+typedef struct UnkObj4D59E0_temp_a1
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj4D59E0_temp_a1;
+typedef struct UnkObj4D59E0_temp_t3
+{
+    char pad00[0xC];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj4D59E0_temp_t3;
+
+s32 func_004D59E0(s32 *arg0, void **arg1, s32 arg2)
+{
+    UnkObj4D59E0_prop *prop = *(UnkObj4D59E0_prop **)arg1;
+    f32 nearest = 3.4028235e+38f;
+    s32 best = 0;
+    s32 i;
+
+    if (arg2 == 1)
+    {
+        if (arg0[0] >= 0x1F40 && arg0[0] < 0x209E)
+        {
+            return ((UnkObj4D59E0_name *)levelplacementpads)[arg0[0] - 0x1F40].mField00;
+        }
+        if (arg0[0] >= 0x209E && arg0[0] < 0x20B2)
+        {
+            return ((UnkObj4D59E0_name *)leveldynaplacepads)[arg0[0] - 0x209E].mField00;
+        }
+        if (arg0[0] >= 0 && arg0[0] < numpads)
+        {
+            return ((UnkObj4D59E0_name *)levelpads)[arg0[0]].mField00;
+        }
+        return -1;
+    }
+    for (i = 0; i < arg2; i++)
+    {
+        UnkObj4D59E0_name *name = (UnkObj4D59E0_name *)(arg0[i] * 0x20 + levelpads);
+        f32 dx = prop->mField64 - name->mField0C;
+        f32 dy = prop->mField68 - name->mField10;
+        f32 dz = prop->mField6C - name->mField14;
+        f32 distance = dx * dx + dy * dy + dz * dz;
+
+        if (distance < nearest)
+        {
+            nearest = distance;
+            best = arg0[i];
+        }
+    }
+    if (best >= 0x1F40 && best < 0x209E)
+    {
+        return ((UnkObj4D59E0_name *)levelplacementpads)[best - 0x1F40].mField00;
+    }
+    if (best >= 0x209E && best < 0x20B2)
+    {
+        return ((UnkObj4D59E0_name *)leveldynaplacepads)[best - 0x209E].mField00;
+    }
+    if (best >= 0 && best < numpads)
+    {
+        return ((UnkObj4D59E0_name *)levelpads)[best].mField00;
+    }
+    return -1;
+}
+
+extern void * data_0083138C;
+typedef struct UnkObj4D7948_task
+{
+    char pad00[0xB4];
+    s32 mFieldB4; /* 0xB4 */
+    char padB8[0x84];
+    s32 mField13C; /* 0x13C */
+} UnkObj4D7948_task;
+typedef struct UnkObj4D7948_info
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+    s32 mField80; /* 0x80 */
+    char pad84[0x8];
+} UnkObj4D7948_info;
+typedef struct UnkObj4D7948_slot
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x84];
+    s32 mField88; /* 0x88 */
+} UnkObj4D7948_slot;
+typedef struct UnkObj4D7948_slots
+{
+    char pad00[0xB4];
+    UnkObj4D7948_slot mFieldB4[1]; /* 0xB4 */
+    char pad140[0x1810];
+    s32 mField1950; /* 0x1950 */
+} UnkObj4D7948_slots;
+typedef struct UnkObj4D7948_save
+{
+    char pad00[0x128];
+    UnkObj4D7948_info *mField128; /* 0x128 */
+} UnkObj4D7948_save;
+
+/* Synthesized from m2c (0x004D7948) */
+typedef struct UnkObj4D7948_data_0083138C
+{
+    char pad00[0x1950];
+    s32 mField1950; /* 0x1950 */
+} UnkObj4D7948_data_0083138C;
+typedef struct UnkObj4D7948_temp_t0
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+    s32 mField80; /* 0x80 */
+} UnkObj4D7948_temp_t0;
+typedef struct UnkObj4D7948_var_t1
+{
+    char pad00[0xB4];
+    s32 mFieldB4; /* 0xB4 */
+    char padB8[0x84];
+    s32 mField13C; /* 0x13C */
+} UnkObj4D7948_var_t1;
+typedef struct UnkObj4D7948_elem
+{
+    char pad00[0x128];
+    s32 mField128; /* 0x128 */
+} UnkObj4D7948_elem;
+
+s32 func_004D7948(s32 arg0)
+{
+    s32 i;
+    UnkObj4D7948_save *save = (UnkObj4D7948_save *)&data_006A7C78;
+    s32 n = ((UnkObj4D7948_slots *)data_0083138C)->mField1950;
+
+    for (i = 0; i < n; i++)
+    {
+        UnkObj4D7948_info *info = &save->mField128[((UnkObj4D7948_slots *)data_0083138C)->mFieldB4[i].mField88];
+
+        if (((UnkObj4D7948_slots *)data_0083138C)->mFieldB4[i].mField00 != 3 && info->mField80 == 7 && info->mField7C == arg0)
+        {
+            return 0;
+        }
+    }
+    return n != 0;
+}

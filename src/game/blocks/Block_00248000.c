@@ -631,3 +631,151 @@ void func_0024B680(UnkObj24B680 *arg0, s32 arg1)
         }
     }
 }
+
+extern s32 data_00662680;
+extern f32 data_0071A5F8;
+void func_0010B658(void *, void *, s32);
+s32 func_00247528();
+s32 func_00248060();
+
+/* Synthesized from m2c (0x002493D0) */
+typedef struct UnkObj2493D0
+{
+    char pad00[0x144];
+    f32 mField144; /* 0x144 */
+    f32 mField148; /* 0x148 */
+    f32 mField14C; /* 0x14C */
+} UnkObj2493D0;
+typedef struct UnkObj2493D0_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+} UnkObj2493D0_elem;
+
+void func_002493D0(UnkObj2493D0 *arg0)
+{
+    s32 width;
+    s32 height;
+    s32 colour;
+    s32 edge;
+    s32 middle;
+    s32 top;
+    s32 x;
+    f32 y;
+    f32 part;
+
+    colour = 0x4069697F;
+    edge = 0x507F;
+    if (func_00247528() != 0)
+    {
+        colour = 0x40;
+        edge = 0x7F7F7F7F;
+        dlSetBlend(1);
+    }
+    else
+    {
+        dlSetBlend(2);
+    }
+    func_00248500(&data_00662680, (s32)arg0 + 4);
+    func_0010B658(&width, &height, (s32)arg0 + 4);
+    middle = (((UnkObj2493D0_elem *)&data_00668718)->mField00 + currentwindow->left) + (((currentwindow->right - ((UnkObj2493D0_elem *)&data_00668718)->mField08) - (((UnkObj2493D0_elem *)&data_00668718)->mField00 + currentwindow->left)) >> 1) - (width >> 1);
+    top = func_00248060();
+    if (arg0->mField144 < arg0->mField14C)
+    {
+        part = arg0->mField144 / arg0->mField14C * 0.5f;
+    }
+    else if (arg0->mField144 >= arg0->mField14C + arg0->mField148)
+    {
+        part = (arg0->mField144 - (arg0->mField14C + arg0->mField148)) / arg0->mField14C * 0.5f + 0.5f;
+    }
+    else
+    {
+        part = 0.5f;
+    }
+    y = (f32)top;
+    x = (s32)((f32)(middle - ((currentwindow->right - ((UnkObj2493D0_elem *)&data_00668718)->mField08) - (((UnkObj2493D0_elem *)&data_00668718)->mField00 + currentwindow->left))) + 2.0f * ((f32)((currentwindow->right - ((UnkObj2493D0_elem *)&data_00668718)->mField08) - (((UnkObj2493D0_elem *)&data_00668718)->mField00 + currentwindow->left)) * part));
+    func_0010D158((u8 *)arg0 + 4, colour, edge, (f32)x, y);
+    x = (s32)((f32)(middle + ((currentwindow->right - ((UnkObj2493D0_elem *)&data_00668718)->mField08) - (((UnkObj2493D0_elem *)&data_00668718)->mField00 + currentwindow->left))) - 2.0f * ((f32)((currentwindow->right - ((UnkObj2493D0_elem *)&data_00668718)->mField08) - (((UnkObj2493D0_elem *)&data_00668718)->mField00 + currentwindow->left)) * part));
+    func_0010D158((u8 *)arg0 + 4, colour, edge, (f32)x, y);
+    return;
+}
+
+extern s32 data_0064A5FC;
+extern s32 data_0066EBB0;
+void func_00122738(void *, s32, s32, s32, s32);
+s32 func_0037FF38();
+typedef struct UnkObj249620_box
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj249620_box;
+
+/* Synthesized from m2c (0x00249620) */
+typedef struct UnkObj249620
+{
+    char pad00[0x144];
+    f32 mField144; /* 0x144 */
+    f32 mField148; /* 0x148 */
+    f32 mField14C; /* 0x14C */
+} UnkObj249620;
+typedef struct UnkObj249620_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x9448];
+    s32 mField9454; /* 0x9454 */
+} UnkObj249620_elem;
+typedef struct UnkObj249620_sp0
+{
+    char pad00[0x50];
+} UnkObj249620_sp0;
+
+void func_00249620(UnkObj249620 *arg0)
+{
+    window_s whole;
+    s32 width;
+    s32 height;
+    s32 middle;
+    s32 top;
+    s32 x;
+    f32 y;
+    f32 part;
+    s32 view = func_0037FF38();
+
+    if (view != 0)
+    {
+        s32 savedView = currentview;
+        window_s *savedWindow = currentwindow;
+
+        currentview = view;
+        func_00122738(&whole, 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
+        currentwindow = &whole;
+        func_00248500(&data_00662680, (s32)arg0 + 4);
+        dlSetBlend(2);
+        func_0010B658(&width, &height, (void *)((s32)arg0 + 4));
+        middle = (((UnkObj249620_box *)&data_00668718)->mField00 + currentwindow->left) + (((currentwindow->right - ((UnkObj249620_box *)&data_00668718)->mField08) - (((UnkObj249620_box *)&data_00668718)->mField00 + currentwindow->left)) >> 1) - (width >> 1);
+        top = func_00248060();
+        if (arg0->mField144 < arg0->mField14C)
+        {
+            part = arg0->mField144 / arg0->mField14C * 0.5f;
+        }
+        else if (arg0->mField144 >= arg0->mField14C + arg0->mField148)
+        {
+            part = (arg0->mField144 - (arg0->mField14C + arg0->mField148)) / arg0->mField14C * 0.5f + 0.5f;
+        }
+        else
+        {
+            part = 0.5f;
+        }
+        y = (f32)top;
+        x = (s32)((f32)(middle - ((currentwindow->right - ((UnkObj249620_box *)&data_00668718)->mField08) - (((UnkObj249620_box *)&data_00668718)->mField00 + currentwindow->left))) + 2.0f * ((f32)((currentwindow->right - ((UnkObj249620_box *)&data_00668718)->mField08) - (((UnkObj249620_box *)&data_00668718)->mField00 + currentwindow->left)) * part));
+        func_0010D158((u8 *)arg0 + 4, 0x4069697F, 0x507F, (f32)x, y);
+        x = (s32)((f32)(middle + ((currentwindow->right - ((UnkObj249620_box *)&data_00668718)->mField08) - (((UnkObj249620_box *)&data_00668718)->mField00 + currentwindow->left))) - 2.0f * ((f32)((currentwindow->right - ((UnkObj249620_box *)&data_00668718)->mField08) - (((UnkObj249620_box *)&data_00668718)->mField00 + currentwindow->left)) * part));
+        func_0010D158((u8 *)arg0 + 4, 0x4069697F, 0x507F, (f32)x, y);
+        currentwindow = savedWindow;
+        currentview = savedView;
+    }
+}

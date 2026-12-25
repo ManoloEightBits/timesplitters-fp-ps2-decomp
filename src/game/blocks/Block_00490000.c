@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_006C3E60.h"
 #include "game/view.h"
 
 // Functions of 0x00490000..0x00493FFF whose class and translation unit are not known yet.
@@ -80,4 +81,204 @@ void func_00490590(void)
     data_006C44E8 = currentwindow->width;
     data_006C44EC = currentwindow->height;
     func_00490448();
+}
+
+extern f32 data_00615DD8;
+extern s32 data_00643670;
+extern char data_00643678;
+extern s32 data_0066EBAC;
+extern s32 * thistexbuf;
+void dlSelectTextureKick(s32);
+s32 func_0010AAA8(s32);
+void func_0010D158(s32, s32, s32, f32, f32);
+s32 guiGetIconTexNum(s32);
+void func_002DB640(s32, s32, s32, s32, s32, f32, f32, f32, f32);
+s32 miscTextureGetNum(s32);
+typedef struct UnkObj4908D8_cell
+{
+    s16 x;
+    s16 y;
+    s16 z;
+} UnkObj4908D8_cell;
+s32 func_004C6418(UnkObj4908D8_cell);
+
+/* Synthesized from m2c (0x004908D8) */
+typedef struct UnkObj4908D8
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj4908D8;
+typedef struct UnkObj4908D8_temp_s0_2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj4908D8_temp_s0_2;
+typedef struct UnkObj4908D8_temp_t0
+{
+    char pad00[0x20];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+} UnkObj4908D8_temp_t0;
+typedef struct UnkObj4908D8_elem
+{
+    char pad00[0x1C];
+    u32 mField1C; /* 0x1C */
+} UnkObj4908D8_elem;
+
+void func_004908D8(UnkObj4908D8 *arg0, UnkObj4908D8_cell at, s32 arg2, s32 arg3)
+{
+    s32 show = 0;
+    s32 none = 0;
+    f32 x;
+    f32 y;
+    s32 level = (s32)((f32)data_006C3E60->mField264 - arg0->mField08);
+
+    if ((u32)level < (*(UnkObj4908D8_elem **)((u8 *)arg0 + arg0->mField0C * 4 + 0x2C))->mField1C)
+    {
+        if (func_004C6418(at) != 0)
+        {
+            x = at.x + arg0->mField00;
+            y = at.y + arg0->mField04;
+            if (at.z == level)
+            {
+                show = 1;
+            }
+        }
+        else
+        {
+            UnkObj4908D8_temp_t0 *camera = (UnkObj4908D8_temp_t0 *)(data_00643670 * 0x1E8 + (s32)&data_00643678);
+
+            show = 1;
+            x = (s32)(data_006C44F0 + (camera->mField20 - data_006C44E0) * data_006C4510);
+            y = (s32)(data_006C44F4 + (camera->mField24 - data_006C44E4) * data_006C4514);
+            x += 0.5f;
+            y += 0.5f;
+        }
+        if (show > none)
+        {
+            s32 font = func_0010AAA8(0x12);
+            s32 left = (s32)(data_006C44E0 + ((x + 0.5f - 0.25f) - data_006C44F0) * data_006C4508);
+            s32 top = (s32)(data_006C44E4 + ((y + 0.5f - 0.25f) - data_006C44F4) * data_006C450C);
+            s32 width = (s32)(data_006C4508 * 0.5f);
+            s32 height = (s32)(data_006C450C * 0.5f);
+
+            dlSelectTextureKick(guiGetIconTexNum(0x31));
+            func_002DB640(0, 0, 0x100, 0x100, arg2, (f32)left, (f32)top, (f32)(left + width), (f32)(top + height));
+            if (data_0066EBAC / 30.0f < data_006C4508 && arg3 != 0)
+            {
+                func_0010D158(arg3, 0x7F7F7F80, 0x0F0F0F40, data_006C44E0 + ((x - 0.1f) - data_006C44F0) * data_006C4508 + 4.0f, data_006C44E4 + ((y + 1.0f) - data_006C44F4) * data_006C450C - data_00615DD8);
+            }
+            else if (arg2 == 0x1020407F && data_0066EBAC / 30.0f < data_006C4508)
+            {
+                s32 image = miscTextureGetNum(3);
+                f32 x0 = data_006C44E0 + ((x - 0.5f) - data_006C44F0) * data_006C4508;
+                f32 y0 = data_006C44E4 + ((y - 0.5f) - data_006C44F4) * data_006C450C;
+                f32 size = data_006C4508 * 0.5f * 0.5f;
+                f32 x1 = x0 + size;
+                f32 y1 = y0 + size;
+
+                dlSelectTextureKick(image);
+                func_002DB640(0, 0, ((UnkObj4908D8_temp_s0_2 *)(image * 0x68 + *(s32 *)thistexbuf))->mField4C * 0x10, ((UnkObj4908D8_temp_s0_2 *)(image * 0x68 + *(s32 *)thistexbuf))->mField52 * 0x10, 0x5064787F, x0, y0, x1, y1);
+            }
+            func_0010AAA8(font);
+        }
+    }
+}
+
+extern s32 *data_00671420;
+typedef struct UnkObj490DB0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj490DB0;
+typedef struct UnkObj490DB0_temp_s0_2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj490DB0_temp_s0_2;
+typedef struct UnkObj490DB0_temp_t0
+{
+    char pad00[0x20];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+} UnkObj490DB0_temp_t0;
+typedef struct UnkObj490DB0_temp_t2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj490DB0_temp_t2;
+typedef struct UnkObj490DB0_elem
+{
+    char pad00[0x1C];
+    u32 mField1C; /* 0x1C */
+} UnkObj490DB0_elem;
+
+void func_00490DB0(UnkObj490DB0 *arg0, UnkObj4908D8_cell at, s32 arg2, s32 arg3, s32 arg4)
+{
+    s32 show = 0;
+    s32 none = 0;
+    f32 x;
+    f32 y;
+    s32 level = (s32)((f32)data_006C3E60->mField264 - arg0->mField08);
+
+    if ((u32)level < (*(UnkObj490DB0_elem **)((u8 *)arg0 + arg0->mField0C * 4 + 0x2C))->mField1C)
+    {
+        if (func_004C6418(at) != 0)
+        {
+            x = at.x + arg0->mField00;
+            y = at.y + arg0->mField04;
+            if (at.z == level)
+            {
+                show = 1;
+            }
+        }
+        else
+        {
+            UnkObj490DB0_temp_t0 *camera = (UnkObj490DB0_temp_t0 *)(data_00643670 * 0x1E8 + (s32)&data_00643678);
+
+            show = 1;
+            x = (s32)(data_006C44F0 + (camera->mField20 - data_006C44E0) * data_006C4510);
+            y = (s32)(data_006C44F4 + (camera->mField24 - data_006C44E4) * data_006C4514);
+            x += 0.5f;
+            y += 0.5f;
+        }
+        if (show > none)
+        {
+            s32 font = func_0010AAA8(0x12);
+            s32 left = (s32)(data_006C44E0 + ((x + 0.5f - 0.375f) - data_006C44F0) * data_006C4508);
+            s32 top = (s32)(data_006C44E4 + ((y + 0.5f - 0.375f) - data_006C44F4) * data_006C450C);
+            s32 width = (s32)(data_006C4508 * 0.75f);
+            s32 height = (s32)(data_006C450C * 0.75f);
+
+            func_002CFAC0(arg4);
+            func_002DB640(0, 0, ((UnkObj490DB0_temp_s0_2 *)(arg4 * 0x68 + *(s32 *)data_00671420))->mField4C * 0x10, ((UnkObj490DB0_temp_s0_2 *)(arg4 * 0x68 + *(s32 *)data_00671420))->mField52 * 0x10, arg2, (f32)left, (f32)top, (f32)(left + width), (f32)(top + height));
+            if (data_0066EBAC / 30.0f < data_006C4508 && arg3 != 0)
+            {
+                func_0010D158(arg3, 0x7F7F7F80, 0x0F0F0F40, data_006C44E0 + ((x - 0.1f) - data_006C44F0) * data_006C4508 + 4.0f, data_006C44E4 + ((y + 1.0f) - data_006C44F4) * data_006C450C - data_00615DD8);
+            }
+            else if (arg2 == 0x1020407F && data_0066EBAC / 30.0f < data_006C4508)
+            {
+                s32 image = func_00160B68(3);
+                f32 x0 = data_006C44E0 + ((x - 0.5f) - data_006C44F0) * data_006C4508;
+                f32 y0 = data_006C44E4 + ((y - 0.5f) - data_006C44F4) * data_006C450C;
+                f32 size = data_006C4508 * 0.5f * 0.5f;
+                f32 x1 = x0 + size;
+                f32 y1 = y0 + size;
+
+                func_002CFAC0(image);
+                func_002DB640(0, 0, ((UnkObj490DB0_temp_s0_2 *)(image * 0x68 + *(s32 *)data_00671420))->mField4C * 0x10, ((UnkObj490DB0_temp_s0_2 *)(image * 0x68 + *(s32 *)data_00671420))->mField52 * 0x10, 0x5064787F, x0, y0, x1, y1);
+            }
+            func_0010AAA8(font);
+        }
+    }
 }

@@ -10,7 +10,7 @@
 
 s32 func_00104B28(s32);                               // 0x00104B28
 s32 func_0024CBE0(s32, s32, s32, s32, f32, f32, f32); // 0x0024CBE0
-s32 vafmt(const char *, s32);                 // 0x00274D68
+s32 vafmt(const char *, ...);                 // 0x00274D68
 s32 func_0037F1E8();                                  // 0x0037F1E8
 extern s32 data_00668718;
 
@@ -352,7 +352,7 @@ void func_0024D678(s32 *arg0, f32 fparg0)
 extern s32 lvlevelnum;
 void func_0024E9D8(void *);
 void func_0024EBF8(void *, f32);
-void func_0024F350(void *, f32);
+void func_0024F350(s32 *arg0, f32 fparg0);
 void func_0024F600(void *, f32);
 
 /* Synthesized from m2c (0x0024F858) */
@@ -459,4 +459,114 @@ void func_0024FDF0(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 f
         func_0010A328(1.0f, 1.0f, 1.0f);
         func_0010AAA8(temp_s1_3);
     }
+}
+
+void gameConvertRankToString(void *, s32, s32, s32);
+
+/* Synthesized from m2c (0x0024D5B8) */
+typedef struct UnkObj24D5B8
+{
+    char pad00[0xA70];
+    s32 mFieldA70; /* 0xA70 */
+} UnkObj24D5B8;
+typedef struct UnkObj24D5B8_sp0
+{
+    char pad00[0x10];
+} UnkObj24D5B8_sp0;
+
+void func_0024D5B8(UnkObj24D5B8 *arg0, s32 *arg1, s32 arg2, f32 fparg0)
+{
+    char text[16];
+    s32 score = arg0->mFieldA70;
+
+    gameConvertRankToString(text, score, 0, 1);
+    *arg1 += func_0024CBE0(func_00104B28(0x15F8), text, 0, 0x7F7F7F60, (f32)(data_00668718 + currentwindow->left + arg2), (f32)*arg1, fparg0);
+}
+
+extern s32 data_00627F14;
+extern s32 data_00628F94;
+extern s32 data_00628F80;
+extern char data_00669400;
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 netGetNumLocalPlayers();
+extern s32 data_00628F98;
+static inline s32 grey(s32 level, s32 alpha)
+{
+    return (level << 0x10) | alpha | (level << 8) | 0x7F000000;
+}
+
+/* Synthesized from m2c (0x0024F350) */
+typedef struct UnkObj24F350_temp_s0
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    char pad18[0x100];
+    s32 mField118; /* 0x118 */
+} UnkObj24F350_temp_s0;
+typedef struct UnkObj24F350_temp_t3_2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj24F350_temp_t3_2;
+
+void func_0024F350(s32 *arg0, f32 fparg0)
+{
+    UnkObj24F350_temp_s0 *player = (UnkObj24F350_temp_s0 *)currentplayer;
+    s32 prop = (s32)player->mField14;
+    u32 alpha = (u32)(fparg0 * 127.0f);
+    s32 colour;
+    s32 texture;
+    s32 width;
+    s32 height;
+    s32 size;
+    s32 half;
+    s32 x;
+    s32 high;
+
+    if (player->mField118 == 0x10 || data_00627F14 == 0)
+    {
+        return;
+    }
+    if (prop == data_00628F94)
+    {
+        colour = (alpha & 0xFF) | 0x7F7F7F00;
+    }
+    else if (prop == data_00628F98)
+    {
+        s32 wave = (s32)((((f32 *)&data_00669400)[(s32)((f32)data_00628F80 * 0.12f * 325.9493f + 0.5f) & 0x7FF] + 1.0f) * 100.0f * 0.5f) + 0x1B;
+
+        colour = grey(wave, alpha);
+    }
+    else
+    {
+        return;
+    }
+    texture = miscTextureGetNum(0x1E2);
+    width = ((UnkObj24F350_temp_t3_2 *)((u8 *)*(s32 *)thistexbuf + texture * 0x68))->mField4C;
+    height = ((UnkObj24F350_temp_t3_2 *)((u8 *)*(s32 *)thistexbuf + texture * 0x68))->mField52;
+    size = netGetNumLocalPlayers() >= 3 ? 0x1E : 0x28;
+    half = size >> 1;
+    high = (s32)((f32)(s32)((f32)size * ((f32)height / (f32)width)) * data_00661CFC);
+    x = (s32)((f32)(data_00668718 + currentwindow->left) + data_00661CF8 * 64.0f * 0.5f);
+
+    dlSelectTextureKick(texture);
+    dlTextureRectangle(x - half, *arg0, x + half, *arg0 + high, 0, 0, width * 0x10, height * 0x10, colour);
+    *arg0 += high + (4 >> currentwindow->scaleshifty);
+    return;
+}
+
+extern s32 data_0066EBA8;
+s32 func_00381820();
+s32 func_00381770();
+void func_0024D720(s32 *arg0, s32 arg1, f32 fparg0)
+{
+    s32 time = arg1 ? func_00381820() : func_00381770();
+    s32 seconds;
+    s32 text;
+
+    seconds = time / data_0066EBA8;
+    text = vafmt("%02d:%02d.%01d", seconds / 60 % 60, seconds % 60, (s32)((f32)time / (f32)data_0066EBA8 * 10.0f) % 10);
+    *arg0 += func_0024CBE0(func_00104B28(arg1 != 0 ? 0x15F6 : 0x15F4), text, 1, 0x7F7F7F60, (f32)(data_00668718 + currentwindow->left), (f32)*arg0, fparg0);
 }

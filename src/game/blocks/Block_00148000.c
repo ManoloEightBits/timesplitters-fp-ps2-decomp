@@ -867,3 +867,41 @@ void func_00149490(void)
         }
     }
 }
+
+/* Synthesized from m2c (0x001495B0) */
+typedef struct UnkObj1495B0_temp_t2
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj1495B0_temp_t2;
+typedef struct UnkObj1495B0_var_v0
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    char pad14[0x4];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x6C];
+    s32 mField88; /* 0x88 */
+} UnkObj1495B0_var_v0;
+
+void func_001495B0(void)
+{
+    UnkObj1495B0_var_v0 *level = (UnkObj1495B0_var_v0 *)lvGetLevelSetup(lvlevelnum);
+    s32 i;
+
+    for (i = 0; i < level->mField10; i++)
+    {
+        func_001492D0(data_007BB7D8 + i * 0x14, 1);
+    }
+    for (i = 0; i < level->mField88; i++)
+    {
+        func_001492D0(data_007BB7DC + i * 0x14, 0);
+    }
+    for (i = 0; i < level->mField18; i++)
+    {
+        if ((*(UnkObj1495B0_temp_t2 ***)&data_0063BF34)[i] != NULL)
+        {
+            (*(UnkObj1495B0_temp_t2 ***)&data_0063BF34)[i]->mField28 = (*(s32 **)&data_007BB7E8)[i];
+        }
+    }
+}

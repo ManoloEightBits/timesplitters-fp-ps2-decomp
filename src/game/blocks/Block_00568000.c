@@ -738,7 +738,7 @@ void func_00568B60(void)
     return;
 }
 
-void func_00568CF8();
+void func_00568CF8(s32 arg0, u8 *arg1);
 u8 *func_005691F8(s32);
 
 /* Synthesized from m2c (0x00568EB8) */
@@ -991,4 +991,43 @@ void func_0056B3A8(s32 arg0)
         data_006FEDE4 = 0;
     }
     return;
+}
+
+/* Synthesized from m2c (0x00568CF8) */
+typedef struct UnkObj568CF8_data_006FEA40
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj568CF8_data_006FEA40;
+
+void func_00568CF8(s32 arg0, u8 *arg1)
+{
+    s32 temp_t2;
+    void **temp_v0;
+    void **temp_v0_2;
+
+    if (func_00598700() != 0)
+    {
+        if (func_00598710(arg0) == 0x66756C6C)
+        {
+            s32 slot = (data_0084C828 + 1) % 100;
+
+            (*(void (**)(void **, s32 *, s32, s32, s32, s32, s32))((u8 *)*(void **)data_006FEA40 + 0x40))(data_006FEA40, &data_006FF610, 2, data_0084DF10 + (slot * 0x28) + 8, 0, 0, 0);
+            temp_v0 = ((s32 (*)())((UnkObj568CF8_data_006FEA40 *)(*(void **)data_006FEA40))->mField08)(data_006FEA40);
+            (*(void (**)(void **, s32 *, s32, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, 0, 0, 0x2710);
+            (*(void (**)(void **, s32 *, s32, s32, s32, s32, s32, s32))((u8 *)*(void **)data_006FEA40 + 0x2C))(data_006FEA40, &data_006FF610, 2, arg1 + 8, 0, 0, 0, 0);
+            temp_v0_2 = ((s32 (*)())((UnkObj568CF8_data_006FEA40 *)(*(void **)data_006FEA40))->mField08)(data_006FEA40);
+            (*(void (**)(void **, s32 *, s32, s32, s32))((u8 *)(*temp_v0_2) + 0xC))(temp_v0_2, &data_006FF610, 0, 0, 0x2710);
+        }
+        else
+        {
+            func_00562F78("AddRoster", arg0, "Could not add user to blocked list");
+        }
+    }
+    else
+    {
+        *arg1 &= 0xFD;
+        temp_t2 = data_0084C82C + 1;
+        data_0084C82C = (temp_t2 < 0x65) ? temp_t2 : 0x64;
+    }
 }
