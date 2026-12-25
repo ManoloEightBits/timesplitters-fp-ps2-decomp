@@ -37,6 +37,7 @@ import pnach  # noqa: E402
 import struct_fields  # noqa: E402
 import closest  # noqa: E402
 import draft_edits  # noqa: E402
+import family_forms  # noqa: E402
 import draft_lab  # noqa: E402
 import branch_forms  # noqa: E402
 import extra_arguments  # noqa: E402
@@ -1639,6 +1640,15 @@ class AlignedDifferences(unittest.TestCase):
         ours = ['lw $s3, 0x8($sp)', 'nop']
         theirs = ['lw $s4, 0x8($sp)', 'nop', 'jr $ra']
         self.assertEqual(draft_edits.aligned(ours, theirs), [(0, ours[:1], theirs[:1]), (2, [], theirs[2:])])
+
+
+class FamilyForms(unittest.TestCase):
+    def test_carries_the_constant_and_the_name_that_change(self):
+        change = family_forms.changes('func_00100000(0x10, a);', 'func_00200000(0x20, a);')
+        self.assertEqual(family_forms.carried('func_00100000(0x10, b);', change), 'func_00200000(0x20, b);')
+
+    def test_refuses_another_structure(self):
+        self.assertIsNone(family_forms.changes('a = 1;', 'a = 1; b = 2;'))
 
 
 if __name__ == '__main__':
