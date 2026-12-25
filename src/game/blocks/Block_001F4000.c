@@ -703,3 +703,58 @@ void func_001F6A70(UnkObj1F6A70 *arg0)
     }
     return;
 }
+
+extern s32 data_00656220;
+
+/* Synthesized from m2c (0x001F5260) */
+typedef struct UnkObj1F5260_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj1F5260_arg1;
+typedef struct UnkObj1F5260_var_s0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj1F5260_var_s0;
+typedef struct UnkObj1F5260_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj1F5260_vec;
+
+void func_001F5260(s32 arg0, UnkObj1F5260_arg1 *arg1)
+{
+    f32 dir[4];
+    f32 x = arg1->mField00;
+    f32 y = arg1->mField04;
+    f32 z = arg1->mField08;
+
+    dir[0] = x;
+    dir[1] = y;
+    dir[2] = z;
+    {
+        f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            dir[0] *= scale;
+            dir[1] *= scale;
+            dir[2] *= scale;
+        }
+    }
+    dir[0] *= 12.5f;
+    dir[1] *= 12.5f;
+    dir[2] *= 12.5f;
+    {
+        s32 i;
+
+        for (i = 0; i <= 1; i++)
+        {
+            func_001F5368(arg0, arg1, (&data_00656220)[i * 2], (&data_00656220)[i * 2 + 1]);
+        }
+    }
+}

@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "game/clamp.h"
+#include "game/rsqrt.h"
 #include "game/view.h"
 
 extern void * data_006B0BAC;
@@ -339,4 +341,122 @@ block_8:
         var_v0 = var_s0;
     }
     return var_v0;
+}
+
+f32 func_00278378(f32);
+/* Synthesized from m2c (0x00407198) */
+typedef struct UnkObj407198
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0xC];
+    void *mField7C; /* 0x7C */
+} UnkObj407198;
+typedef struct UnkObj407198_temp_a0
+{
+    char pad00[0x18];
+    f32 mField18; /* 0x18 */
+} UnkObj407198_temp_a0;
+typedef struct UnkObj407198_temp_s1
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x9C4];
+    void *mField9CC; /* 0x9CC */
+} UnkObj407198_temp_s1;
+typedef struct UnkObj407198_temp_t2
+{
+    char pad00[0xB90];
+    f32 mFieldB90; /* 0xB90 */
+    f32 mFieldB94; /* 0xB94 */
+    f32 mFieldB98; /* 0xB98 */
+} UnkObj407198_temp_t2;
+typedef struct UnkObj407198_temp_t3
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0xC];
+    void *mField7C; /* 0x7C */
+} UnkObj407198_temp_t3;
+typedef struct UnkObj407198_temp_t3_2
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    char pad68[0x4];
+    f32 mField6C; /* 0x6C */
+} UnkObj407198_temp_t3_2;
+
+typedef struct UnkObj407198_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj407198_vec;
+
+void func_00407198(UnkObj407198 *arg0, s32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4)
+{
+    UnkObj407198_temp_s1 *data = (UnkObj407198_temp_s1 *)arg0->mField7C;
+
+    if (arg1 != ((void *)0))
+    {
+        f32 dir[4];
+        f32 way[4];
+        f32 dot;
+        UnkObj407198_temp_t3 *who = (UnkObj407198_temp_t3 *)data->mField04;
+        UnkObj407198_temp_t2 *aim = (UnkObj407198_temp_t2 *)who->mField7C;
+
+        dir[0] = aim->mFieldB90 - who->mField64;
+        dir[1] = aim->mFieldB94 - who->mField68;
+        dir[2] = aim->mFieldB98 - who->mField6C;
+        way[0] = arg0->mField64 - who->mField64;
+        way[1] = arg0->mField68 - who->mField68;
+        way[2] = arg0->mField6C - who->mField6C;
+        {
+            f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+            if (length > 1e-07f)
+            {
+                f32 scale = rsqrtf(1.0f, length);
+
+                dir[0] *= scale;
+                dir[1] *= scale;
+                dir[2] *= scale;
+            }
+        }
+        {
+            f32 length = way[0] * way[0] + way[1] * way[1] + way[2] * way[2];
+            if (length > 1e-07f)
+            {
+                f32 scale = rsqrtf(1.0f, length);
+
+                way[0] *= scale;
+                way[1] *= scale;
+                way[2] *= scale;
+            }
+        }
+        dot = dir[0] * way[0] + dir[2] * way[2];
+        *arg1 = 1.5707964f - func_00278378(clampf(dot, -1.0f, 1.0f)) < 0.17453292f;
+    }
+    if (arg2 != ((void *)0))
+    {
+        UnkObj407198_temp_t3_2 *who = (UnkObj407198_temp_t3_2 *)data->mField04;
+        f32 x = arg0->mField64 - who->mField64;
+        f32 z = arg0->mField6C - who->mField6C;
+
+        *arg2 = sqrtf(x * x + z * z);
+    }
+    if (arg3 != ((void *)0))
+    {
+        *arg3 = func_003B9CD8((u8 *)data->mField9CC + 0xC, (u8 *)data->mField04 + 0x64, ((UnkObj407198_temp_a0 *)data->mField9CC)->mField18);
+    }
+    if (arg4 != ((void *)0))
+    {
+        f32 far = *arg2 - 5.0f;
+
+        far = clampf(far, 0.0f, 20.0f);
+        *arg4 = far * 5.0f / 20.0f + 40.0f;
+    }
 }

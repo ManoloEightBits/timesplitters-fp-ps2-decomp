@@ -1,4 +1,7 @@
 #include "common/types.h"
+#include "game/clamp.h"
+#include "game/player.h"
+#include "game/rsqrt.h"
 
 // Functions of 0x003AC000..0x003AFFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -458,4 +461,228 @@ void func_003AEA10(s32 arg0)
     s32 tmp1 = arg0;
     func_001E2720(0x1C, 0, tmp1, &sp0, 0, 0, 1, 0);
     return;
+}
+
+void matrixRotY(void *, f32);
+void matrixRotZXY(void *, f32, f32, f32);
+void matrixVecMul(void *, f32 *);
+f32 func_005CB530(f32, f32);
+f32 func_005CB300(f32);
+
+/* Synthesized from m2c (0x003AC378) */
+typedef struct UnkObj3AC378
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x5C];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    f32 mField70; /* 0x70 */
+} UnkObj3AC378;
+typedef struct UnkObj3AC378_temp_s2
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x8];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    char pad1C[0x10];
+    s32 mField2C; /* 0x2C */
+} UnkObj3AC378_temp_s2;
+typedef struct UnkObj3AC378_temp_t3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj3AC378_temp_t3;
+typedef struct UnkObj3AC378_elem
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x60];
+    s32 mField6C; /* 0x6C */
+} UnkObj3AC378_elem;
+typedef struct UnkObj3AC378_sp30
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj3AC378_sp30;
+typedef struct UnkObj3AC378_sp70
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj3AC378_sp70;
+
+void func_003AC378(UnkObj3AC378 *arg0, s32 arg1)
+{
+    f32 axis[3] = {0.0f, 0.0f, 1.0f};
+    f32 at[4];
+    f32 way[4];
+    f32 turn[4][4];
+    f32 mtx[4][4];
+    UnkObj3AC378_temp_s2 *gun = (UnkObj3AC378_temp_s2 *)((u8 *)data_006AB7E0 + arg1 * 0x4C);
+    s32 packed;
+    s32 *kind;
+    f32 *spot;
+    f32 pitch;
+    f32 yaw;
+
+    if (arg1 != 4)
+    {
+        (*(void (**)(void *))((u8 *)gun + 0x38))(gun);
+    }
+    matrixRotZXY(mtx, gun->mField0C * 3.1415927f / 180.0f, (gun->mField00 + arg0->mField70) * 3.1415927f / 180.0f, 0.0f);
+    matrixVecMul(mtx, axis);
+    packed = gun->mField2C;
+    kind = *(s32 **)((u8 *)arg0->mField04 + 4);
+    spot = (f32 *)((u8 *)((UnkObj3AC378_elem *)((u8 *)kind - *kind * 0xB0 + (packed >> 16) * 0xB0))->mField6C + (packed & 0xFFFF) * 0x18);
+    at[0] = spot[0];
+    at[1] = spot[1];
+    at[2] = spot[2];
+    matrixTrans(mtx, arg0->mField64, arg0->mField68, arg0->mField6C);
+    matrixRotY(turn, arg0->mField70 * 3.1415927f / 180.0f);
+    func_00580458(mtx, mtx, turn);
+    matrixVecMul(mtx, at);
+    if (arg1 != 4)
+    {
+        at[1] += 0.7f;
+    }
+    way[0] = gun->mField10 - at[0];
+    way[1] = gun->mField14 - at[1];
+    way[2] = gun->mField18 - at[2];
+    {
+        f32 length = way[0] * way[0] + way[1] * way[1] + way[2] * way[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            way[0] *= scale;
+            way[1] *= scale;
+            way[2] *= scale;
+        }
+    }
+    {
+        f32 length = axis[0] * axis[0] + axis[1] * axis[1] + axis[2] * axis[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            axis[0] *= scale;
+            axis[1] *= scale;
+            axis[2] *= scale;
+        }
+    }
+    pitch = func_005CB530(way[1], sqrtf(way[0] * way[0] + way[2] * way[2])) * 180.0f / 3.1415927f;
+    yaw = func_005CB530(way[0], way[2]) * 180.0f / 3.1415927f - arg0->mField70;
+    yaw += 180.0f;
+    yaw = yaw - func_005CB300((yaw - -180.0f) / 360.0f) * 360.0f;
+    (*(void (**)(void *, void *, s32, f32, f32))((u8 *)gun + 0x40))(arg0, gun, way[2] * axis[0] - way[0] * axis[2] < 0.0f, yaw, pitch);
+}
+
+extern char data_00669400;
+f32 func_00278378(f32);
+typedef struct UnkObj3AC700_state
+{
+    char pad00[0x50];
+    void *mField50; /* 0x50 */
+    f32 mField54; /* 0x54 */
+} UnkObj3AC700_state;
+
+/* Synthesized from m2c (0x003AC700) */
+typedef struct UnkObj3AC700
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    f32 mField70; /* 0x70 */
+} UnkObj3AC700;
+typedef struct UnkObj3AC700_temp_s0
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x15C];
+    f32 mField1CC; /* 0x1CC */
+} UnkObj3AC700_temp_s0;
+typedef struct UnkObj3AC700_elem
+{
+    char pad00[0x54];
+    f32 mField54; /* 0x54 */
+} UnkObj3AC700_elem;
+
+typedef struct UnkObj3AC700_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj3AC700_vec;
+
+void func_003AC700(UnkObj3AC700 *arg0)
+{
+    f32 look[4];
+    f32 dir[4];
+    f32 best = 0.0f;
+    s32 i;
+
+    look[1] = 0.0f;
+    {
+        s32 turn = arg0->mField70 * 3.1415927f / 180.0f * 325.9493f + 0.5f;
+
+        look[0] = ((f32 *)&data_00669400)[turn & 0x7FF] * 5.0f;
+        look[2] = ((f32 *)&data_00669400)[(turn + 0x200) & 0x7FF] * 5.0f;
+    }
+    {
+        f32 length = look[0] * look[0] + look[1] * look[1] + look[2] * look[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            look[0] *= scale;
+            look[1] *= scale;
+            look[2] *= scale;
+        }
+    }
+    ((UnkObj3AC700_state *)&data_006AB7E0)->mField50 = ((void *)0);
+    for (i = 0; i < lvnumplayers; i++)
+    {
+        UnkObj3AC700_temp_s0 *who = (UnkObj3AC700_temp_s0 *)*(void **)((u8 *)players + i * 0x1430 + 0x14);
+
+        if (who->mField1CC > 0.0f)
+        {
+            f32 angle;
+
+            dir[0] = arg0->mField64 - who->mField64;
+            dir[1] = arg0->mField68 - who->mField68;
+            dir[2] = arg0->mField6C - who->mField6C;
+            {
+                f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+                if (length > 1e-07f)
+                {
+                    f32 scale = rsqrtf(1.0f, length);
+
+                    dir[0] *= scale;
+                    dir[1] *= scale;
+                    dir[2] *= scale;
+                }
+            }
+            angle = (1.5707964f - func_00278378(clampf(dir[0] * look[0] + dir[2] * look[2], -1.0f, 1.0f))) * 180.0f / 3.1415927f;
+            {
+                f32 low = -180.0f;
+                f32 range = 360.0f;
+
+                angle = angle - func_005CB300((angle - low) / range) * range;
+            }
+            if (__builtin_fabsf(best) < __builtin_fabsf(angle) || ((UnkObj3AC700_state *)&data_006AB7E0)->mField50 == ((void *)0))
+            {
+                best = angle;
+                ((UnkObj3AC700_state *)&data_006AB7E0)->mField50 = who;
+                ((UnkObj3AC700_state *)&data_006AB7E0)->mField54 = angle;
+            }
+        }
+    }
 }

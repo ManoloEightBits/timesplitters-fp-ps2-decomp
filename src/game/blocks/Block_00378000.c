@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 #include "game/player.h"
 
 // Functions of 0x00378000..0x0037BFFF whose class and translation unit are not known yet.
@@ -560,4 +561,46 @@ s32 func_0037BB30(void)
     if (id >= 0 && ((UnkObj37BB30_temp_s0 *)data_0066BF80)->mField684 == padNumFromExtref(id) && ((UnkObj37BB30_data_0066BF80 *)data_0066BF80)->mField80 != 0)
         return 1;
     return 0;
+}
+
+extern s32 data_00747A28;
+void func_0021D570(s32, s32, s32, void *, void *);
+void func_0021E170(f32);
+
+/* Synthesized from m2c (0x0037BFB8) */
+typedef struct UnkObj37BFB8
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj37BFB8;
+typedef struct UnkObj37BFB8_elem
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x9E0];
+    f32 mField9EC; /* 0x9EC */
+} UnkObj37BFB8_elem;
+
+void func_0037BFB8(UnkObj37BFB8 *arg0)
+{
+    f32 dir[3] = {-0.998763f, 0.049725f, 0.4f};
+    UnkObj37BFB8_elem *data = (UnkObj37BFB8_elem *)arg0->mField7C;
+
+    {
+        f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            dir[0] *= scale;
+            dir[1] *= scale;
+            dir[2] *= scale;
+        }
+    }
+    if (data->mField9EC > 1.6f && data->mField9EC < 1.9f)
+    {
+        func_0021D570(0, data_0069DDA0 + 0x90, 0, (u8 *)arg0 + 0x64, dir);
+        func_0021E170(1.0f);
+    }
 }

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 #include "game/player.h"
 
 // Functions of 0x0033C000..0x0033FFFF whose class and translation unit are not known yet.
@@ -638,4 +639,211 @@ void func_0033F548(void)
     ((UnkObj33F548_elem *)(u8 *)(&data_00691928))->mField58 = (f32) 1.9f;
     ((UnkObj33F548_elem *)(u8 *)(&data_00691928))->mField10 = (f32) 1.5f;
     return;
+}
+
+void func_002906D0(s32, void *, f32 *);
+void func_00295AB0(void *);
+
+/* Synthesized from m2c (0x0033C680) */
+typedef struct UnkObj33C680
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x4];
+    void *mField08; /* 0x08 */
+    char pad0C[0x18];
+    s32 mField24; /* 0x24 */
+    void *mField28; /* 0x28 */
+    void *mField2C; /* 0x2C */
+    void *mField30; /* 0x30 */
+} UnkObj33C680;
+typedef struct UnkObj33C680_temp_s1
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x15C];
+    f32 mField1CC; /* 0x1CC */
+} UnkObj33C680_temp_s1;
+typedef struct UnkObj33C680_temp_t1
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x5C];
+    s32 mField80; /* 0x80 */
+} UnkObj33C680_temp_t1;
+typedef struct UnkObj33C680_temp_t3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj33C680_temp_t3;
+typedef struct UnkObj33C680_temp_t3_2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj33C680_temp_t3_2;
+typedef struct UnkObj33C680_temp_t3_3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj33C680_temp_t3_3;
+
+void func_0033C680(UnkObj33C680 *arg0)
+{
+    f32 at[4];
+    f32 dir[4];
+    f32 hit[4];
+    UnkObj33C680_temp_s1 *who = (UnkObj33C680_temp_s1 *)arg0->mField00;
+
+    if (arg0->mField24 == 0)
+    {
+        if (arg0->mField28 != ((void *)0))
+        {
+            at[0] = ((UnkObj33C680_temp_t3 *)arg0->mField28)->mField00;
+            at[1] = ((UnkObj33C680_temp_t3 *)arg0->mField28)->mField04;
+            at[2] = ((UnkObj33C680_temp_t3 *)arg0->mField28)->mField08;
+        }
+        else
+        {
+            at[0] = who->mField64;
+            at[1] = who->mField68;
+            at[2] = who->mField6C;
+        }
+        if (arg0->mField2C != ((void *)0))
+        {
+            dir[0] = -((UnkObj33C680_temp_t3_2 *)arg0->mField2C)->mField00;
+            dir[1] = -((UnkObj33C680_temp_t3_2 *)arg0->mField2C)->mField04;
+            dir[2] = -((UnkObj33C680_temp_t3_2 *)arg0->mField2C)->mField08;
+        }
+        else if (arg0->mField30 != ((void *)0))
+        {
+            dir[0] = ((UnkObj33C680_temp_t3_3 *)arg0->mField30)->mField00;
+            dir[1] = ((UnkObj33C680_temp_t3_3 *)arg0->mField30)->mField04;
+            dir[2] = ((UnkObj33C680_temp_t3_3 *)arg0->mField30)->mField08;
+        }
+        else
+        {
+            dir[0] = who->mField64 - at[0];
+            dir[1] = who->mField68 - at[1];
+            dir[2] = who->mField6C - at[2];
+            {
+                f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+                if (length > 1e-07f)
+                {
+                    f32 scale = rsqrtf(1.0f, length);
+
+                    dir[0] *= scale;
+                    dir[1] *= scale;
+                    dir[2] *= scale;
+                }
+            }
+        }
+        if (who->mField1CC > 0.0f && arg0->mField24 == 0 && arg0->mField08 != ((void *)0) && ((UnkObj33C680_temp_t1 *)arg0->mField08)->mField20 == 0x400000)
+        {
+            func_002906D0(((UnkObj33C680_temp_t1 *)arg0->mField08)->mField80, at, hit);
+            if (fabsf(hit[0] * dir[0] + hit[1] * dir[1] + hit[2] * dir[2]) > 3.5f)
+            {
+                who->mField1CC = 0.0f;
+            }
+        }
+        func_00295AB0(arg0);
+    }
+}
+
+void func_001AF010(void *);
+void func_001B1808(void *);
+
+/* Synthesized from m2c (0x0033CE08) */
+typedef struct UnkObj33CE08
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x138];
+    f32 mField1A8; /* 0x1A8 */
+    f32 mField1AC; /* 0x1AC */
+    f32 mField1B0; /* 0x1B0 */
+} UnkObj33CE08;
+typedef struct UnkObj33CE08_temp_s1
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x138];
+    f32 mField1A8; /* 0x1A8 */
+    f32 mField1AC; /* 0x1AC */
+    f32 mField1B0; /* 0x1B0 */
+} UnkObj33CE08_temp_s1;
+typedef struct UnkObj33CE08_sp20
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj33CE08_sp20;
+typedef struct UnkObj33CE08_sp30
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x4];
+    void *mField08; /* 0x08 */
+    char pad0C[0x14];
+    f32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    char pad28[0x4];
+    f32 *mField2C; /* 0x2C */
+    char pad30[0x30];
+} UnkObj33CE08_sp30;
+
+typedef struct UnkObj33CE08_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj33CE08_vec;
+
+void func_0033CE08(UnkObj33CE08 *arg0, void **arg1)
+{
+    f32 to[4];
+    f32 from[4];
+    f32 dir[4];
+    UnkObj33CE08_sp30 hit;
+    UnkObj33CE08_temp_s1 *who;
+
+    if (func_00375A08(1) == 0)
+    {
+        who = (UnkObj33CE08_temp_s1 *)*arg1;
+        to[0] = who->mField64 + who->mField1A8;
+        to[1] = who->mField68 + who->mField1AC;
+        to[2] = who->mField6C + who->mField1B0;
+        from[0] = arg0->mField64 + arg0->mField1A8;
+        from[1] = arg0->mField68 + arg0->mField1AC;
+        from[2] = arg0->mField6C + arg0->mField1B0;
+        dir[0] = to[0] - from[0];
+        dir[1] = to[1] - from[1];
+        dir[2] = to[2] - from[2];
+        {
+            f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+            if (length > 1e-07f)
+            {
+                f32 scale = rsqrtf(1.0f, length);
+
+                dir[0] *= scale;
+                dir[1] *= scale;
+                dir[2] *= scale;
+            }
+        }
+        func_001AF010(&hit);
+        hit.mField00 = (void *)who;
+        *(f32 **)((u8 *)&hit + 0x28) = to;
+        hit.mField24 = 0x12;
+        hit.mField08 = (void *)arg0;
+        hit.mField2C = (void *)dir;
+        hit.mField20 = 2.0f;
+        func_001B1808(&hit);
+    }
 }

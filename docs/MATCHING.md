@@ -212,6 +212,16 @@ Facts checked with all three: `-mabi=eabi` is the default (`.mdebug.eabi64`), `i
 - **What m2c leaves out:** a store nobody reads (a position copied to the stack), an argument that is still in its register
   (`func_001A8E08`) and the address of a constant table, which it writes `""` (`data_refs.py` finds it). An array on the stack that is
   never used makes the frame 0x10 larger (`func_0027DA50`); a float constant the game loads before a loop can be a local (`step`, same function).
+- **A value kept between two limits** that tests the upper limit twice is an inline function, `clampf()` in `include/game/clamp.h` (our
+  name). The same expression as a macro or as statements gives one shared test (`func_00407198`, `func_003A9578`, `func_003AC700`).
+- **Constants loaded before a loop** can be locals of an inner block: `f32 low = -180.0f; f32 range = 360.0f;` around the line that uses
+  them (`func_003AC700`). A loop in a block of its own, with its counter declared there, can change the order of what comes before it
+  (`func_001F5260`).
+- **A choice with a side** (`back && left == 1`, `!back && right == 1`, both) keeps the game's jumps as a chain of `else if` with the same
+  assignment in each; one condition with `||` makes the compiler join them (`func_003A9578`). Between two loads that come out crossed,
+  exchange the two declarations.
+- **An array filled with zeros** of 12 bytes is a call to `func_005D7F08(v, 0, 0xC)` written out: `f32 v[3] = {0.0f}` calls `memset` by
+  name (`func_004C4648`).
 - **Structure copies:** 651 `ldl` and 646 `sdl`, the unaligned 8-byte copies GCC makes for an assignment between
   structures; `inspect_tu.py --m2c` drafts them as `M2C_COPY<bytes>(dst, src)`.
 - **Frame pointer:** every function of the game's code sets `$fp` (`daddu $fp, $sp, $zero`), even an empty one

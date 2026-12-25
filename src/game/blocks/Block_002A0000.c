@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 
 // Functions of 0x002A0000..0x002A3FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -205,5 +206,197 @@ void func_002A3658(UnkObj2A3658 *arg0)
     else
     {
         tmp1->mField60 |= 0x80000;
+    }
+}
+
+void func_00191DF8(void *, s32, s32, s32);
+void matrixRotZXY(void *, f32, f32, f32);
+void matrixVecRot(void *, f32 *);
+void *func_001A8DC8(s32);
+void *func_0029E7C8(s32);
+void **func_0029E870(s32);
+void func_00399FE0(s32, void *, void *);
+void func_001A8E08(s32, s32, s32, s32, void *);
+void func_0039A710(s32, void *);
+
+/* Synthesized from m2c (0x002A0C90) */
+typedef struct UnkObj2A0C90
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj2A0C90;
+typedef struct UnkObj2A0C90_arg1
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+    char pad80[0xD0];
+    void *mField150; /* 0x150 */
+} UnkObj2A0C90_arg1;
+typedef struct UnkObj2A0C90_temp_s0_2
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+} UnkObj2A0C90_temp_s0_2;
+typedef struct UnkObj2A0C90_temp_s1
+{
+    char pad00[0x20];
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    f32 mField28; /* 0x28 */
+} UnkObj2A0C90_temp_s1;
+typedef struct UnkObj2A0C90_temp_s3
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x8];
+    s32 mField0C; /* 0x0C */
+    char pad10[0xC];
+    f32 mField1C; /* 0x1C */
+    char pad20[0x4];
+    f32 mField24; /* 0x24 */
+    char pad28[0x4];
+    f32 mField2C; /* 0x2C */
+} UnkObj2A0C90_temp_s3;
+typedef struct UnkObj2A0C90_temp_s4
+{
+    char pad00[0x8];
+    void *mField08; /* 0x08 */
+    char pad0C[0xAC];
+    f32 mFieldB8; /* 0xB8 */
+    f32 mFieldBC; /* 0xBC */
+    f32 mFieldC0; /* 0xC0 */
+    f32 mFieldC4; /* 0xC4 */
+    f32 mFieldC8; /* 0xC8 */
+    f32 mFieldCC; /* 0xCC */
+} UnkObj2A0C90_temp_s4;
+typedef struct UnkObj2A0C90_temp_t2
+{
+    char pad00[0x26C];
+    void *mField26C; /* 0x26C */
+    char pad270[0xC4];
+    f32 mField334; /* 0x334 */
+    f32 mField338; /* 0x338 */
+    f32 mField33C; /* 0x33C */
+    char pad340[0x24];
+    f32 mField364; /* 0x364 */
+    f32 mField368; /* 0x368 */
+    f32 mField36C; /* 0x36C */
+    f32 mField370; /* 0x370 */
+    f32 mField374; /* 0x374 */
+    f32 mField378; /* 0x378 */
+} UnkObj2A0C90_temp_t2;
+typedef struct UnkObj2A0C90_temp_v0
+{
+    char pad00[0x40];
+    f32 mField40; /* 0x40 */
+    f32 mField44; /* 0x44 */
+    f32 mField48; /* 0x48 */
+} UnkObj2A0C90_temp_v0;
+typedef struct UnkObj2A0C90_elem
+{
+    s32 mField00; /* 0x00 */
+} UnkObj2A0C90_elem;
+typedef struct UnkObj2A0C90_sp0
+{
+    char pad00[0x20];
+} UnkObj2A0C90_sp0;
+
+void func_002A0C90(UnkObj2A0C90 *arg0, UnkObj2A0C90_arg1 *arg1)
+{
+    f32 mtx[4][4];
+    f32 org[4];
+    f32 at[4];
+    f32 way[4];
+    void *ride = arg1->mField7C;
+    UnkObj2A0C90_temp_s4 *eye = (UnkObj2A0C90_temp_s4 *)arg1->mField150;
+    void **slot;
+    UnkObj2A0C90_temp_s3 *car;
+    UnkObj2A0C90_temp_s0_2 *seat;
+    UnkObj2A0C90_temp_s1 *data;
+    UnkObj2A0C90_temp_v0 *kind;
+
+    slot = func_0029E870(ride);
+    seat = (UnkObj2A0C90_temp_s0_2 *)func_0029E7C8(ride);
+    car = (UnkObj2A0C90_temp_s3 *)*slot;
+    data = (UnkObj2A0C90_temp_s1 *)arg0->mField7C;
+    kind = (UnkObj2A0C90_temp_v0 *)func_001A8DC8(car->mField0C);
+    if (seat->mField30 == 4)
+    {
+        ((void (*)(s32, void *, void *))func_00399FE0)(((UnkObj2A0C90_elem *)*slot)->mField00, (u8 *)kind + 0x40, (u8 *)eye + 0xB8);
+        func_001A8E08(((UnkObj2A0C90_elem *)*slot)->mField00, 0, 0, 0, (u8 *)eye + 0xC4);
+    }
+    else
+    {
+        at[0] = kind->mField40;
+        at[1] = kind->mField44;
+        at[2] = kind->mField48;
+        matrixRotZXY(mtx, car->mField1C * 3.1415927f / 180.0f, car->mField24 * 3.1415927f / 180.0f, car->mField2C * 3.1415927f / 180.0f);
+        matrixVecRotAligned(mtx, at);
+        way[0] = mtx[2][0];
+        way[1] = mtx[2][1];
+        way[2] = mtx[2][2];
+        func_00191DF8(mtx, car->mField00, 0, 0);
+        matrixVecRotAligned(mtx, at);
+        matrixVecRot(mtx, way);
+        func_0039A710(car->mField00, org);
+        eye->mFieldB8 = at[0] + org[0];
+        eye->mFieldBC = at[1] + org[1];
+        eye->mFieldC0 = at[2] + org[2];
+        eye->mFieldC4 = way[0];
+        eye->mFieldC8 = way[1];
+        eye->mFieldCC = way[2];
+    }
+    if (eye->mField08 != ((void *)0))
+    {
+        UnkObj2A0C90_temp_t2 *gun = (UnkObj2A0C90_temp_t2 *)eye->mField08;
+
+        if (gun->mField26C != ((void *)0) && *(s32 *)gun->mField26C == 0)
+        {
+            gun->mField334 = eye->mFieldC4;
+            gun->mField338 = eye->mFieldC8;
+            gun->mField33C = eye->mFieldCC;
+            gun->mField364 = data->mField20;
+            gun->mField368 = data->mField24;
+            gun->mField36C = data->mField28;
+            {
+                f32 x = gun->mField368 * gun->mField33C - gun->mField36C * gun->mField338;
+                f32 y = gun->mField36C * gun->mField334 - gun->mField364 * gun->mField33C;
+                f32 z = gun->mField364 * gun->mField338 - gun->mField368 * gun->mField334;
+
+                gun->mField370 = x;
+                gun->mField374 = y;
+                gun->mField378 = z;
+            }
+            {
+                f32 length = gun->mField370 * gun->mField370 + gun->mField374 * gun->mField374 + gun->mField378 * gun->mField378;
+                if (length > 1e-07f)
+                {
+                    f32 scale = rsqrtf(1.0f, length);
+
+                    gun->mField370 *= scale;
+                    gun->mField374 *= scale;
+                    gun->mField378 *= scale;
+                }
+            }
+            {
+                f32 x = gun->mField338 * gun->mField378 - gun->mField33C * gun->mField374;
+                f32 y = gun->mField33C * gun->mField370 - gun->mField334 * gun->mField378;
+                f32 z = gun->mField334 * gun->mField374 - gun->mField338 * gun->mField370;
+
+                gun->mField364 = x;
+                gun->mField368 = y;
+                gun->mField36C = z;
+            }
+            {
+                f32 length = gun->mField364 * gun->mField364 + gun->mField368 * gun->mField368 + gun->mField36C * gun->mField36C;
+                if (length > 1e-07f)
+                {
+                    f32 scale = rsqrtf(1.0f, length);
+
+                    gun->mField364 *= scale;
+                    gun->mField368 *= scale;
+                    gun->mField36C *= scale;
+                }
+            }
+        }
     }
 }

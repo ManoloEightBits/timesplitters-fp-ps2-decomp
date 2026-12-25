@@ -567,3 +567,54 @@ s32 func_00287DE0(UnkObj287DE0 *arg0, UnkObj287DE0_arg1 *arg1, UnkObj287DE0_arg2
     }
     return dir[0] * arg1->mField00 + dir[1] * arg1->mField04 + dir[2] * arg1->mField08 > fparg0;
 }
+
+void func_00191DF8(void *, void *, s32, s32);
+
+/* Synthesized from m2c (0x00287EA0) */
+typedef struct UnkObj287EA0
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    char pad68[0x4];
+    f32 mField6C; /* 0x6C */
+} UnkObj287EA0;
+typedef struct UnkObj287EA0_arg1
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+} UnkObj287EA0_arg1;
+typedef struct UnkObj287EA0_sp0
+{
+    char pad00[0x20];
+} UnkObj287EA0_sp0;
+
+s32 func_00287EA0(UnkObj287EA0 *arg0, UnkObj287EA0_arg1 *arg1, f32 fparg0)
+{
+    f32 mtx[4][4];
+    f32 dir[4];
+
+    dir[0] = arg1->mField00 - arg0->mField64;
+    dir[1] = 0.0f;
+    dir[2] = arg1->mField08 - arg0->mField6C;
+    if (fparg0 != 0.0f)
+    {
+        {
+            f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+            if (length > 1e-07f)
+            {
+                f32 scale = rsqrtf(1.0f, length);
+
+                dir[0] *= scale;
+                dir[1] *= scale;
+                dir[2] *= scale;
+            }
+        }
+    }
+    func_00191DF8(mtx, arg0, 0, 0);
+    if (dir[0] * mtx[2][0] + dir[1] * mtx[2][1] + dir[2] * mtx[2][2] > fparg0)
+    {
+        return 1;
+    }
+    return 0;
+}

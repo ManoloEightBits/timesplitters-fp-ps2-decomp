@@ -49,7 +49,8 @@ void func_00294C58(s32 arg0, s32 arg1)
     func_005806E8(arg1, data_00814580 + ((arg0 & 0xFFFF) << 9) + 0x80);
 }
 
-void func_00295AD8(s32, s32);
+struct UnkObj295AD8;
+void func_00295AD8(struct UnkObj295AD8 *arg0, s32 arg1);
 void func_00295AB0(s32 arg0)
 {
     func_00295AD8(arg0, 1);
@@ -864,4 +865,198 @@ void func_00297DA8(s32 arg0, UnkObj297DA8_arg1 *arg1, UnkObj297DA8_arg2 *arg2, f
     body->mField120 += arg2->mField04 * dot;
     body->mField124 += arg2->mField08 * dot;
     return;
+}
+
+void func_00196E80();
+void func_00111CB0(s32);
+void func_0018C060(void *, s32, void *);
+void func_0018C3A8(void *, s32);
+void func_0018F328(void *);
+void func_001B3F60(void *);
+s32 func_001D8628(s32);
+void func_001E39E0(void *);
+void func_00224E10(void *);
+void func_00290A50(s32, void *, f32 *);
+f32 func_00295958(void *);
+void func_00296CF0(s32, void *, f32 *, f32);
+void func_002A2CE8(void *, void *);
+
+/* Synthesized from m2c (0x00295AD8) */
+typedef struct UnkObj295AD8
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+    char pad0C[0xC];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x4];
+    f32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    void *mField28; /* 0x28 */
+    void *mField2C; /* 0x2C */
+    void *mField30; /* 0x30 */
+} UnkObj295AD8;
+typedef struct UnkObj295AD8_temp_s0
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x4];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x38];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x10];
+    s32 mField80; /* 0x80 */
+    char pad84[0x18];
+    s32 mField9C; /* 0x9C */
+    char padA0[0xC8];
+    s32 mField168; /* 0x168 */
+    char pad16C[0x60];
+    f32 mField1CC; /* 0x1CC */
+    char pad1D0[0x8];
+    f32 mField1D8; /* 0x1D8 */
+    char pad1DC[0x4C];
+    s32 mField228; /* 0x228 */
+} UnkObj295AD8_temp_s0;
+typedef struct UnkObj295AD8_temp_t3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj295AD8_temp_t3;
+typedef struct UnkObj295AD8_temp_t3_2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj295AD8_temp_t3_2;
+typedef struct UnkObj295AD8_temp_t3_3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj295AD8_temp_t3_3;
+typedef struct UnkObj295AD8_sp20
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj295AD8_sp20;
+
+void func_00295AD8(UnkObj295AD8 *arg0, s32 arg1)
+{
+    f32 at[4];
+    f32 dir[4];
+    s32 given = 0;
+    UnkObj295AD8_temp_s0 *who = (UnkObj295AD8_temp_s0 *)arg0->mField00;
+    f32 force;
+
+    if ((arg0->mField18 != 0x17 && (void *)arg0->mField08 == (void *)who) || !(!(who->mField9C & 0x100000) || (func_001D8628(arg0->mField18) & 0x800) || arg0->mField18 == 0x17))
+    {
+        return;
+    }
+    if (who->mField1CC > 0.0f && who->mField1D8 > 0.0f)
+    {
+        if ((who->mField9C & 2) && (func_001D8628(arg0->mField18) & 0x800))
+        {
+            if (who->mField168 == 0)
+            {
+                if (who->mField228 != 0)
+                {
+                    func_00111CB0(who->mField228);
+                }
+                who->mField228 = 0;
+                func_0018C060(who, 5, func_00196E80);
+                func_00224E10(who);
+            }
+        }
+        else if (arg0->mField18 == 0x16 && who->mField168 != 0)
+        {
+            func_0018C060(who, 5, ((void *)0));
+        }
+    }
+    if (arg0->mField28 != ((void *)0))
+    {
+        at[0] = ((UnkObj295AD8_temp_t3 *)arg0->mField28)->mField00;
+        at[1] = ((UnkObj295AD8_temp_t3 *)arg0->mField28)->mField04;
+        at[2] = ((UnkObj295AD8_temp_t3 *)arg0->mField28)->mField08;
+    }
+    else
+    {
+        at[0] = who->mField64;
+        at[1] = who->mField68;
+        at[2] = who->mField6C;
+    }
+    if (arg0->mField2C != ((void *)0))
+    {
+        dir[0] = -((UnkObj295AD8_temp_t3_2 *)arg0->mField2C)->mField00;
+        dir[1] = -((UnkObj295AD8_temp_t3_2 *)arg0->mField2C)->mField04;
+        dir[2] = -((UnkObj295AD8_temp_t3_2 *)arg0->mField2C)->mField08;
+        given = 1;
+    }
+    else if (arg0->mField30 != ((void *)0))
+    {
+        dir[0] = ((UnkObj295AD8_temp_t3_3 *)arg0->mField30)->mField00;
+        dir[1] = ((UnkObj295AD8_temp_t3_3 *)arg0->mField30)->mField04;
+        dir[2] = ((UnkObj295AD8_temp_t3_3 *)arg0->mField30)->mField08;
+        given = 1;
+    }
+    else
+    {
+        dir[0] = who->mField64 - at[0];
+        dir[1] = who->mField68 - at[1];
+        dir[2] = who->mField6C - at[2];
+        {
+            f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+            if (length > 1e-07f)
+            {
+                f32 scale = rsqrtf(1.0f, length);
+
+                dir[0] *= scale;
+                dir[1] *= scale;
+                dir[2] *= scale;
+            }
+        }
+    }
+    force = func_00295958(arg0);
+    if (force > 0.0f && given != 0 && arg0->mField24 != 0 && arg0->mField24 != 0x17 && arg0->mField18 != 0x15 && arg0->mField18 != 0x16)
+    {
+        f32 push[4];
+
+        push[0] = dir[0] * force;
+        push[1] = dir[1] * force;
+        push[2] = dir[2] * force;
+        func_00290A50(who->mField80, at, push);
+    }
+    if (arg1 != 0 && (who->mField28 & 0x10) && who->mField1D8 > 0.0f)
+    {
+        who->mField1CC -= arg0->mField20;
+        if (who->mField1CC <= 0.0f)
+        {
+            who->mField1CC = 0.0f;
+            func_0018C3A8(who, 0);
+            func_0018C060(who, 5, ((void *)0));
+            func_001B3F60(who);
+            func_00295490(who);
+            if (who->mField28 & 0x10000)
+            {
+                func_001E39E0(who);
+            }
+            if (func_002955D8(who->mField80) & 0x200)
+            {
+                func_00296CF0(who->mField80, at, dir, force);
+            }
+            if (who->mField20 == 0x400000)
+            {
+                func_002A2CE8(who, arg0);
+            }
+            if (*(s32 (**)(void *, s32))((u8 *)who + 0x158) != ((void *)0))
+            {
+                (*(s32 (**)(void *, s32))((u8 *)who + 0x158))(who, 0);
+            }
+            func_0018F328(who);
+        }
+    }
 }

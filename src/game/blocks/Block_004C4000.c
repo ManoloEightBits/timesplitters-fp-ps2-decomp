@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/rsqrt.h"
 #include "game/unk_006C3E60.h"
 
 // Functions of 0x004C4000..0x004C7FFF whose class and translation unit are not known yet.
@@ -204,4 +205,131 @@ void func_004C4F28(void)
         var_s0 += 1;
         var_a0 = var_s0;
     } while (var_s0 < 0x2D);
+}
+
+extern char data_00653A58;
+void matrixTrans(void *, f32, f32, f32);
+void matrixVecMul(void *, void *);
+void func_00276CF8(void *, s32 *, void *, f32);
+void func_004C3D50(f32 *, f32 *);
+void func_004C3FC0(f32 *, f32 *);
+void func_004C4240();
+void func_004C4468();
+void func_00580458(void *, void *, void *);
+void func_00580750(void *);
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x004C4648) */
+typedef struct UnkObj4C4648_data_006D12B4
+{
+    char pad00[0x3C];
+    f32 mField3C; /* 0x3C */
+    f32 mField40; /* 0x40 */
+    char pad44[0x10];
+    f32 mField54; /* 0x54 */
+} UnkObj4C4648_data_006D12B4;
+typedef struct UnkObj4C4648_elem
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj4C4648_elem;
+typedef struct UnkObj4C4648_sp0
+{
+    char pad00[0x40];
+} UnkObj4C4648_sp0;
+typedef struct UnkObj4C4648_sp40
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj4C4648_sp40;
+typedef struct UnkObj4C4648_sp80
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj4C4648_sp80;
+typedef struct UnkObj4C4648_spC0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj4C4648_spC0;
+typedef struct UnkObj4C4648_spE0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj4C4648_spE0;
+typedef struct UnkObj4C4648_spF0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj4C4648_spF0;
+
+typedef struct UnkObj4C4648_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj4C4648_vec;
+
+void func_004C4648(void)
+{
+    f32 mtx[4][4];
+    f32 yaw[4][4];
+    f32 pitch[4][4];
+    f32 dir[3];
+    f32 turn[3];
+
+    func_005D7F08(dir, 0, 0xC);
+    func_005D7F08(turn, 0, 0xC);
+
+    f32 up[3] = {0.0f, 1.0f, 0.0f};
+    f32 side[3] = {1.0f, 0.0f, 0.0f};
+    f32 *box = (f32 *)&data_00653A58;
+    f32 height = ((UnkObj4C4648_data_006D12B4 *)data_006D12B4)->mField54;
+    f32 angle = ((UnkObj4C4648_data_006D12B4 *)data_006D12B4)->mField3C;
+    f32 tilt = ((UnkObj4C4648_data_006D12B4 *)data_006D12B4)->mField40;
+
+    dir[0] = box[3] - box[0];
+    dir[1] = box[4] - box[1];
+    dir[2] = box[5] - box[2];
+    {
+        f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            dir[0] *= scale;
+            dir[1] *= scale;
+            dir[2] *= scale;
+        }
+    }
+    if (data_006C3E60->mField200 != 0)
+    {
+        func_004C4240();
+    }
+    func_004C4468();
+    func_004C3D50(dir, turn);
+    func_004C3FC0(dir, turn);
+    matrixTrans(mtx, turn[0], turn[1], turn[2]);
+    matrixVecMul(mtx, box);
+    matrixVecMul(mtx, box + 3);
+    matrixVecMul(mtx, data_006D12B4 + 0x50);
+    ((UnkObj4C4648_data_006D12B4 *)data_006D12B4)->mField54 = height;
+    func_00580750(mtx);
+    func_00580750(yaw);
+    func_00580750(pitch);
+    func_00276CF8(pitch, side, box + 3, (((UnkObj4C4648_data_006D12B4 *)data_006D12B4)->mField40 - tilt) * 3.1415927f / 180.0f);
+    func_00276CF8(yaw, up, box + 3, (((UnkObj4C4648_data_006D12B4 *)data_006D12B4)->mField3C - angle) * 3.1415927f / 180.0f);
+    func_00580458(mtx, mtx, yaw);
+    func_00580458(mtx, mtx, pitch);
+    matrixVecMul(mtx, box);
 }

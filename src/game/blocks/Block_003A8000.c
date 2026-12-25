@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "game/clamp.h"
+#include "game/rsqrt.h"
 #include "game/player.h"
 
 // Functions of 0x003A8000..0x003ABFFF whose class and translation unit are not known yet.
@@ -693,4 +695,191 @@ void func_003A8450(UnkObj3A8450 *arg0)
         func_0018F328(arg0);
     }
     return;
+}
+
+extern void * data_006AB7E4;
+extern f32 data_00749EE0;
+extern f32 data_00749EEC;
+extern f32 data_00749F00;
+extern f32 data_00749F04;
+extern f32 data_00749F08;
+extern char data_00669400;
+void func_001AF010(void **);
+void func_001B18D0(void **);
+f32 func_00278378(f32);
+/* Synthesized from m2c (0x003A9578) */
+typedef struct UnkObj3A9578
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    f32 mField70; /* 0x70 */
+} UnkObj3A9578;
+typedef struct UnkObj3A9578_data_006AB7E4
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    char pad14[0x14];
+    s32 mField28; /* 0x28 */
+} UnkObj3A9578_data_006AB7E4;
+typedef struct UnkObj3A9578_temp_s2
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj3A9578_temp_s2;
+typedef struct UnkObj3A9578_sp20
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x4];
+    void *mField08; /* 0x08 */
+    char pad0C[0xC];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x4];
+    f32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    char pad2C[0x4];
+    s32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+    char pad38[0x10];
+    s32 mField48; /* 0x48 */
+    f32 mField4C; /* 0x4C */
+    f32 mField50; /* 0x50 */
+    char pad54[0xC];
+} UnkObj3A9578_sp20;
+
+typedef struct UnkObj3A9578_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj3A9578_vec;
+
+void func_003A9578(UnkObj3A9578 *arg0, void **arg1)
+{
+    f32 look[4];
+    f32 dir[4];
+    UnkObj3A9578_sp20 blow;
+    s32 back = 0;
+    UnkObj3A9578_temp_s2 *who = (UnkObj3A9578_temp_s2 *)*arg1;
+    s32 right = ((UnkObj3A9578_data_006AB7E4 *)data_006AB7E4)->mField28;
+    s32 left = ((UnkObj3A9578_data_006AB7E4 *)data_006AB7E4)->mField10;
+    f32 harm = -1.0f;
+    f32 angle;
+
+    look[1] = 0.0f;
+    {
+        s32 turn = arg0->mField70 * 3.1415927f / 180.0f * 325.9493f + 0.5f;
+
+        look[0] = ((f32 *)&data_00669400)[turn & 0x7FF] * 5.0f;
+        look[2] = ((f32 *)&data_00669400)[(turn + 0x200) & 0x7FF] * 5.0f;
+    }
+    {
+        f32 length = look[0] * look[0] + look[1] * look[1] + look[2] * look[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            look[0] *= scale;
+            look[1] *= scale;
+            look[2] *= scale;
+        }
+    }
+    dir[0] = arg0->mField64 - who->mField64;
+    dir[1] = arg0->mField68 - who->mField68;
+    dir[2] = arg0->mField6C - who->mField6C;
+    {
+        f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+        if (length > 1e-07f)
+        {
+            f32 scale = rsqrtf(1.0f, length);
+
+            dir[0] *= scale;
+            dir[1] *= scale;
+            dir[2] *= scale;
+        }
+    }
+    angle = (1.5707964f - func_00278378(clampf(dir[0] * look[0] + dir[2] * look[2], -1.0f, 1.0f))) * 180.0f / 3.1415927f;
+    angle = angle - func_005CB300((angle - -180.0f) / 360.0f) * 360.0f;
+    if (look[2] * dir[0] - look[0] * dir[2] > 0.0f)
+    {
+        back = 1;
+    }
+    if (angle < 45.0f)
+    {
+        if (back && left == 1)
+        {
+            harm = 1.0f;
+        }
+        else if (!back && right == 1)
+        {
+            harm = 1.0f;
+        }
+        else if (right == 1 && left == right)
+        {
+            harm = 1.0f;
+        }
+    }
+    else if (angle < 90.0f)
+    {
+        if (back)
+        {
+            if (left == 2)
+            {
+                harm = 0.7f;
+            }
+        }
+        else if (right == 2)
+        {
+            harm = 0.7f;
+        }
+    }
+    else if (angle < 135.0f)
+    {
+        if (back)
+        {
+            if (right == 2)
+            {
+                harm = 0.7f;
+            }
+        }
+        else if (left == 2)
+        {
+            harm = 0.7f;
+        }
+    }
+    else
+    {
+        if (back && left == 2)
+        {
+            harm = 1.0f;
+        }
+        else if (!back && right == 2)
+        {
+            harm = 1.0f;
+        }
+        else if (right == 2 && left == right)
+        {
+            harm = 1.0f;
+        }
+    }
+    if (harm > 0.0f)
+    {
+        func_001AF010(&blow);
+        blow.mField08 = arg0;
+        blow.mField18 = 0x24;
+        blow.mField00 = who;
+        blow.mField34 = 0.0f;
+        blow.mField20 = harm;
+        blow.mField48 = 0;
+        blow.mField4C = 0.85f;
+        blow.mField24 = 0;
+        blow.mField28 = 0;
+        blow.mField50 = 4.0f;
+        blow.mField30 = 0;
+        func_001B18D0(&blow);
+    }
 }
