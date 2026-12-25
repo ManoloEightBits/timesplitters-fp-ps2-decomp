@@ -385,7 +385,68 @@ def m_zero(lines, rng):
     return lines[:i] + [f'{m[1]}{m[3]} = 0;' if m[2] else f'{m[1]}*(f32 *)&{m[3]} = 0.0f;'] + lines[i + 1:]
 
 
-MUTATORS = [(m_zero, 3), (m_swap, 5), (m_move, 4), (m_wrap, 5), (m_unwrap, 2), (m_temp, 5), (m_inline, 3), (m_alias, 4), (m_reuse, 2),
+def blocks_of(lines, i):
+    """(end of the first branch, end of the second) of an if/else with braces whose condition is line i, or None."""
+    ind = indent_of(lines[i])
+    try:
+        e = lines.index(ind + '}', i + 1)
+        if lines[i + 1] != ind + '{' or lines[e + 1:e + 3] != [ind + 'else', ind + '{']:
+            return None
+        return e, lines.index(ind + '}', e + 3)
+    except (IndexError, ValueError):
+        return None
+
+
+def m_branches(lines, rng):
+    """The statement after an if/else written at the end of each branch, or the same last statement taken out of both."""
+    found = [(i, b) for i, x in enumerate(lines) if re.match(r'\s*if \(.*\)$', x) and (b := blocks_of(lines, i))]
+    if not found:
+        return None
+    i, (e, f) = rng.choice(found)
+    ind = indent_of(lines[i])
+    ends = [lines[e - 1].strip(), lines[f - 1].strip()]
+    if ends[0] == ends[1] and is_simple(lines[e - 1]) and not DECL.match(lines[e - 1]):
+        return lines[:e - 1] + lines[e:f - 1] + [lines[f], ind + ends[0]] + lines[f + 1:]
+    if f + 1 >= len(lines) or not is_simple(lines[f + 1]) or DECL.match(lines[f + 1]) or indent_of(lines[f + 1]) != ind:
+        return None
+    if any(re.match(r'(return|break|continue|goto)\b', x) for x in ends):
+        return None
+    last = '    ' + lines[f + 1]
+    return lines[:e] + [last] + lines[e:f] + [last, lines[f]] + lines[f + 2:]
+
+
+def m_nest(lines, rng):
+    """`if (a && b)` without an else as two ifs, one inside the other, or back."""
+    found = []
+    for i, x in enumerate(lines):
+        m = re.match(r'(\s*)if \((.*)\)$', x)
+        if not m or lines[i + 1:i + 2] != [m[1] + '{'] or m[1] + '}' not in lines[i + 2:]:
+            continue
+        e = lines.index(m[1] + '}', i + 2)
+        if lines[e + 1:e + 2] == [m[1] + 'else']:
+            continue
+        found.append((i, e, m[1], m[2]))
+    if not found:
+        return None
+    i, e, ind, cond = rng.choice(found)
+    inner = re.match(r'\s*if \((.*)\)$', lines[i + 2])
+    if inner and lines[i + 3] == ind + '    {' and lines[e - 1] == ind + '    }' and ind + '    }' not in lines[i + 4:e - 1]:
+        return lines[:i] + [f'{ind}if (({cond}) && ({inner[1]}))', ind + '{'] + [x[4:] for x in lines[i + 4:e - 1]] + lines[e:]
+    cuts, depth = [], 0
+    for k, c in enumerate(cond):
+        depth += (c == '(') - (c == ')')
+        if not depth and cond.startswith('||', k):
+            return None
+        if not depth and cond.startswith(' && ', k):
+            cuts.append(k)
+    if not cuts:
+        return None
+    k = rng.choice(cuts)
+    return (lines[:i] + [f'{ind}if ({cond[:k]})', ind + '{', f'{ind}    if ({cond[k + 4:]})', ind + '    {']
+            + ['    ' + x if x else x for x in lines[i + 2:e]] + [ind + '    }'] + lines[e:])
+
+
+MUTATORS = [(m_branches, 3), (m_nest, 2), (m_zero, 3), (m_swap, 5), (m_move, 4), (m_wrap, 5), (m_unwrap, 2), (m_temp, 5), (m_inline, 3), (m_alias, 4), (m_reuse, 2),
             (m_split_decl, 3), (m_type, 2), (m_commute, 4), (m_compare, 3), (m_if_else, 2), (m_loop, 2), (m_compound, 2),
             (m_paren, 2), (m_chain, 1)]
 

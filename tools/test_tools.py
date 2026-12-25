@@ -6,6 +6,7 @@ Usage:
 
 Needs neither the game nor a compiler, except find_pattern's import of rabbitizer (the analysis venv).
 """
+import random
 import re
 import struct
 import subprocess
@@ -37,6 +38,8 @@ import pnach  # noqa: E402
 import struct_fields  # noqa: E402
 import closest  # noqa: E402
 import draft_edits  # noqa: E402
+import draft_permute  # noqa: E402
+import mutations  # noqa: E402
 import family_forms  # noqa: E402
 import spellings  # noqa: E402
 import draft_lab  # noqa: E402
@@ -1629,6 +1632,36 @@ class DataReferences(unittest.TestCase):
         value = struct.unpack('<f', struct.pack('<f', -0.99876))[0]
         self.assertEqual(data_refs.shortest(value), -0.99876)
         self.assertEqual(data_refs.shortest(data_refs.FLOAT_MAX), 3.4028235e+38)
+
+
+class SearchRounds(unittest.TestCase):
+    def test_what_improved_goes_first_and_the_tired_stop(self):
+        r = lambda a, start, best, total: dict(addr=a, start=[start, 0], best=[best, 0], total=total)
+        self.assertEqual(draft_permute.next_round([r(1, 10, 9, 99999), r(2, 10, 2, 5), r(3, 8, 8, 5), r(4, 8, 8, 99999), r(5, 8, 0, 5)], 20000), [2, 1, 3])
+
+
+class BranchRewrites(unittest.TestCase):
+    IF = ['    if (a)', '    {', '        f();', '    }', '    else', '    {', '        g();', '    }', '    h(b);']
+
+    def test_a_statement_goes_into_both_branches_and_back(self):
+        rng = random.Random(1)
+        inside = mutations.m_branches(self.IF, rng)
+        self.assertEqual(inside, ['    if (a)', '    {', '        f();', '        h(b);', '    }', '    else', '    {', '        g();', '        h(b);', '    }'])
+        self.assertEqual(mutations.m_branches(inside, rng), self.IF)
+
+    def test_two_conditions_nest_and_join(self):
+        rng = random.Random(1)
+        nested = mutations.m_nest(['    if (a && (b || c))', '    {', '        f();', '    }'], rng)
+        self.assertEqual(nested, ['    if (a)', '    {', '        if ((b || c))', '        {', '            f();', '        }', '    }'])
+        self.assertIsNone(mutations.m_nest(['    if (a && b || c)', '    {', '        f();', '    }'], rng))
+
+
+class DeclaredNames(unittest.TestCase):
+    def test_a_type_is_not_known_by_its_first_member(self):
+        self.assertEqual(draft_edits.declared('typedef struct A\n{\n    char pad00[0x8];\n    s32 b;\n} A;'), 'A')
+        self.assertEqual(draft_edits.declared('extern s32 data_00669370;'), 'data_00669370')
+        self.assertEqual(draft_edits.declared('void func_00100000(s32, void *);'), 'func_00100000')
+        self.assertEqual(draft_edits.declared('#include "game/pulse.h"'), '#include "game/pulse.h"')
 
 
 class AlignedDifferences(unittest.TestCase):

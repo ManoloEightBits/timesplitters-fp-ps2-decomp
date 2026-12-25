@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Random search over rewrites of the converted drafts that are close to the game.
 
-  draft_permute.py run [--min-score 0.95 | --near WORDS] [--again] [--sample N] [--only ADDR ...] [--max-size N] [--per-func S] [--seconds S] [-w N] [--seed N]
+  draft_permute.py run [--min-score 0.95 | --near WORDS] [--again] [--sample N] [--only ADDR ...] [--max-size N] [--per-func S ...] [--tired TRIES] [--on-mains] [--seconds S] [-w N] [--seed N]
   draft_permute.py report                 what the runs so far found
   draft_permute.py apply [ADDR ...]       clean the matches and add them to their blocks
   draft_permute.py order [--near 6] [--per-func S] [ADDR ...]   every change of order from the best forms, step by step
@@ -9,7 +9,8 @@
 
 `run` takes the drafts that synth_struct_batch.py converts (with the score of the sweep), takes the closest form that closest.py
 kept of each one (unless --fresh), starts from the forms of its loops, jumps and returns, and rewrites them at random (mutations.py), keeping what comes closer to the game. About 40 candidates
-go in one compilation. --sample takes N of them at random, to know what a longer run would give. Nothing in src/ changes: the
+go in one compilation. A run goes on from the best form of the runs before. Several numbers after --per-func are rounds: a short one
+over every draft, then longer ones over what the last round improved (most matches come in the first 5,000 tries). --sample takes N of them at random, to know what a longer run would give. Nothing in src/ changes: the
 best body of each function goes to <work>/draft_permute/<ADDR>.json. `apply` undoes every change that a match does not need,
 and adds the function only if its whole block still matches. **Read each function it adds**: name the `tmpN` left.
 Paths from tsfp_paths.py; the game is read at run time.
@@ -191,7 +192,11 @@ def search(k, per_func, stop_at, seed, near=0, known=None, again=False, size=40)
         holds = known and bench.batch([known['body']])[0] == tuple(known['best'])
         if holds and not again and pool[0][2] == known['old']:
             return None  # searched before, and its score still holds
-        first, best, seen, tries, errors = pool[0], pool[0], set(seeds), 0, 0
+        first = pool[0]
+        if holds:  # go on from the best form of the runs before, not from the draft again
+            pool = sorted([*pool, (*known['best'], known['body'])], key=lambda p: p[0])
+        best, seen, tries, errors = pool[0], set(seeds), 0, 0
+        start = best[:2]
         end = min(stop_at, time.time() + per_func)
         while best[0] and time.time() < end:
             cands, spins = [], 0
@@ -219,6 +224,7 @@ def search(k, per_func, stop_at, seed, near=0, known=None, again=False, size=40)
             # The best ones, and some others at random so that the search does not stay on one line.
             pool = pool[:12] + rng.sample(pool[12:], min(12, len(pool) - 12)) if len(pool) > 12 else pool
         return dict(addr=bench.addr, size=bench.size, first=first[:2], best=best[:2], old=first[2], body=best[2], tries=tries, errors=errors,
+                    start=start, total=tries + (known.get('total', known['tries']) if holds else 0),
                     stale=not holds)
     except Exception as e:  # one bad draft must not end the run
         return dict(addr=cand[0], error=f'{type(e).__name__}: {str(e)[:100]}')
@@ -250,36 +256,63 @@ def pool_of(n):
     return ProcessPoolExecutor(n, multiprocessing.get_context('fork'))
 
 
+def on_mains():
+    """False only when the machine says that it runs on its battery."""
+    states = [p.read_text().strip() for p in Path('/sys/class/power_supply').glob('A*/online')]
+    return not states or '1' in states
+
+
+def next_round(results, tired):
+    """The functions worth more time: what the last round improved, the largest part of the way first; then the others not yet tired."""
+    left = [r for r in results if r['best'][0]]
+    moved = sorted((r for r in left if r['best'][0] < r['start'][0]), key=lambda r: r['best'][0] / r['start'][0])
+    return [r['addr'] for r in moved + sorted((r for r in left if r['best'][0] >= r['start'][0] and r['total'] < tired),
+                                              key=lambda r: r['best'][0])]
+
+
 def cmd_run(args):
     rows = m2c_sweep.load_results()
-    ks = [k for k, c in enumerate(W['cands'])
-          if (c[0] in args.only if args.only else args.near or float(rows[c[0]]['score'] or 0) >= args.min_score)]
-    total = len(ks)
-    if args.sample and args.sample < total:
-        ks = sorted(random.Random(args.seed).sample(ks, args.sample))
-    OUT.mkdir(parents=True, exist_ok=True)
-    stop_at, done, bad = time.time() + args.seconds, [], []
-    print(f'{len(ks)} of {total} drafts, {args.workers} workers, up to {args.per_func} s each', flush=True)
     before = saved()
+    spent = {a for a, r in before.items() if r.get('total', r['tries']) >= args.tired and r['best'][0] >= r.get('start', r['first'])[0]}
+    where = {c[0]: k for k, c in enumerate(W['cands'])}
+    chosen = [a for a in where if (a in args.only if args.only else
+                                   a not in spent and (args.near or float(rows[a]['score'] or 0) >= args.min_score))]
+    total = len(chosen)
+    if args.sample and args.sample < total:
+        chosen = sorted(random.Random(args.seed).sample(chosen, args.sample))
+    chosen.sort(key=lambda a: a in before)  # the ones never searched first
+    OUT.mkdir(parents=True, exist_ok=True)
+    stop_at, done, bad = time.time() + args.seconds, {}, []
+    print(f'{len(chosen)} of {total} drafts, {len(spent)} left out as tired, {args.workers} workers, rounds of {args.per_func} s', flush=True)
     with pool_of(args.workers) as pool:
-        for fut in as_completed([pool.submit(search, k, args.per_func, stop_at, args.seed, args.near, before.get(W['cands'][k][0]), args.again)
-                                 for k in ks]):
-            r = fut.result()
-            if not r:
-                continue
-            if 'error' in r:
-                bad.append(r)
-                continue
-            done.append(r)
-            old = before.get(r['addr'])
-            if r.pop('stale') or not old or r['best'][0] <= old['best'][0]:
-                (OUT / f"{r['addr']:08X}.json").write_text(json.dumps(r, indent=1))
-            word = 'MATCH' if not r['best'][0] else 'better' if r['best'][0] < r['first'][0] else 'same'
-            print(f"{word:6} {r['addr']:08X} {r['first'][1]:3} -> {r['best'][1]:3} of {r['size'] // 4:3} words ({r['tries']} tries, "
-                  f"{r['errors']} did not build)", flush=True)
-    ok = [r for r in done if not r['best'][0]]
-    print(f"{len(done)} searched, {sum(r['tries'] for r in done)} tries, {len(ok)} match ({sum(r['size'] for r in ok)} bytes), "
-          f"{sum(0 < r['best'][0] < r['first'][0] for r in done)} better, {len(bad)} not searched")
+        for number, per_func in enumerate(args.per_func):
+            if number:
+                chosen = next_round([done[a] for a in chosen if a in done], args.tired)
+            if not chosen or time.time() >= stop_at:
+                break
+            print(f'round {number + 1}: {len(chosen)} drafts, up to {per_func:g} s each', flush=True)
+            before = saved()
+            for fut in as_completed([pool.submit(search, where[a], per_func, stop_at, f'{args.seed}/{number}', args.near, before.get(a),
+                                                 args.again or bool(number)) for a in chosen]):
+                r = fut.result()
+                if not r:
+                    continue
+                if 'error' in r:
+                    bad.append(r)
+                    continue
+                a, old = r['addr'], before.get(r['addr'])
+                if r.pop('stale') or not old or r['best'][0] <= old['best'][0]:
+                    (OUT / f'{a:08X}.json').write_text(json.dumps(r, indent=1))
+                word = 'MATCH' if not r['best'][0] else 'better' if r['best'][0] < r['start'][0] else 'same'
+                print(f"{word:6} {a:08X} {r['start'][1]:3} -> {r['best'][1]:3} of {r['size'] // 4:3} words ({r['tries']} tries, "
+                      f"{r['errors']} did not build)", flush=True)
+                if a in done:
+                    r['tries'] += done[a]['tries']
+                    r['first'] = done[a]['first']
+                done[a] = r
+    ok = [r for r in done.values() if not r['best'][0]]
+    print(f"{len(done)} searched, {sum(r['tries'] for r in done.values())} tries, {len(ok)} match ({sum(r['size'] for r in ok)} bytes), "
+          f"{sum(0 < r['best'][0] < r['first'][0] for r in done.values())} better, {len(bad)} not searched")
     for e, g in itertools.groupby(sorted(bad, key=lambda r: r['error']), key=lambda r: r['error']):
         print('  ', e, ' '.join(f"{r['addr']:08X}" for r in list(g)[:8]))
 
@@ -426,7 +459,11 @@ def main():
     p.add_argument('--sample', type=int, default=0)
     p.add_argument('--only', nargs='+', type=hexa)
     p.add_argument('--max-size', type=int, default=2000)
-    p.add_argument('--per-func', type=float, default=40)
+    p.add_argument('--per-func', type=float, nargs='+', default=[40], metavar='S',
+                   help='seconds for each function; several numbers are rounds, each over what the one before improved')
+    p.add_argument('--tired', type=int, default=20000, metavar='TRIES',
+                   help='leave out the drafts with this many tries whose last run improved nothing')
+    p.add_argument('--on-mains', action='store_true', help='start only once the computer is plugged in')
     p.add_argument('--seconds', type=float, default=600)
     p.add_argument('--seed', type=int, default=1)
     q = sub.add_parser('report')
@@ -444,6 +481,10 @@ def main():
         x.add_argument('--fresh', action='store_true', help='from the converted drafts, not from the forms closest.py kept')
         x.add_argument('-w', '--workers', type=int, default=max(1, min(12, (os.cpu_count() or 4) - 4)))
     args = ap.parse_args()
+    if getattr(args, 'on_mains', False) and not on_mains():
+        print('on battery: waiting for the charger', flush=True)
+        while not on_mains():
+            time.sleep(20)
     verify.enter_sandbox()
     cands = draft_lab.load(0, getattr(args, 'max_size', 1 << 20))
     if not args.fresh:

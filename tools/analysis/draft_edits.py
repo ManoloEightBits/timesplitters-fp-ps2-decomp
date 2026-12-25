@@ -30,6 +30,15 @@ import closest
 import draft_lab
 
 
+def declared(text):
+    """The name a declaration gives: of the type, the function or the object; the text itself for an #include."""
+    if text.lstrip().startswith('#'):
+        return text.strip()
+    if text.lstrip().startswith('typedef'):
+        return re.search(r'(\w+)\s*;\s*$', text)[1]
+    return re.search(r'\w+(?=[(;\[])', text)[0]
+
+
 def compact(address, body):
     """The draft's C, shortened for reading only."""
     text = body.replace(f'UnkObj{address:08X}_'.replace('UnkObj00', 'UnkObj'), '').replace('(s32) ', '').replace('(f32) ', '')
@@ -47,8 +56,8 @@ def edited(address, body, decls, form):
             start = body.index('{', body.index(f'func_{address:08X}('))
             body = f'{body[:start]}{{{text}'
         elif what == 'DECL':
-            name = re.search(r'\w+(?=[(;\[])', text)[0]
-            decls = [d for d in decls if not re.search(rf'\b{name}[(;\[]', d)] + [text]
+            name = declared(text)
+            decls = [d for d in decls if declared(d) != name] + [text]
         elif what not in body:
             raise SystemExit(f'{address:08X}: the draft does not have {what!r}')
         else:
