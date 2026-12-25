@@ -38,6 +38,7 @@ import struct_fields  # noqa: E402
 import closest  # noqa: E402
 import draft_edits  # noqa: E402
 import family_forms  # noqa: E402
+import spellings  # noqa: E402
 import draft_lab  # noqa: E402
 import branch_forms  # noqa: E402
 import extra_arguments  # noqa: E402
@@ -1649,6 +1650,12 @@ class FamilyForms(unittest.TestCase):
 
     def test_refuses_another_structure(self):
         self.assertIsNone(family_forms.changes('a = 1;', 'a = 1; b = 2;'))
+
+
+class Spellings(unittest.TestCase):
+    def test_replaces_only_what_is_there_once(self):
+        self.assertEqual(spellings.spelled('int a = 1;', [('int', 's32'), ('1', '2')]), 's32 a = 2;')
+        self.assertIsNone(spellings.spelled('a = a;', [('a', 'b')]))
 
 
 if __name__ == '__main__':
