@@ -11,6 +11,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import verify  # noqa: E402
 
 DATA = range(0x5E0000, 0x900000)
+FLOAT_MAX = struct.unpack('<f', b'\xff\xff\x7f\x7f')[0]
+
+
+def shortest(value):
+    """The float with the fewest digits that still gives the same 32 bits: what goes in the source."""
+    if value != value or value in (float('inf'), float('-inf')):
+        return value
+    for digits in range(1, 18):
+        near = float(f'{value:.{digits}g}')
+        try:
+            if struct.pack('<f', near) == struct.pack('<f', value):
+                return near
+        except OverflowError:  # rounded up past the largest float
+            pass
+    return value
 
 
 def segments(elf):
@@ -50,7 +65,7 @@ def main(argv):
         print(f'== {address:08X}')
         for at, kind, data in references(struct.unpack_from(f'<{size // 4}I', elf, offset(parts, address))):
             where = offset(parts, data)
-            print(f'  +{at:X} {kind} {data:08X}', [round(x, 4) for x in struct.unpack_from('<4f', elf, where)] if where else 'bss')
+            print(f'  +{at:X} {kind} {data:08X}', [shortest(x) for x in struct.unpack_from('<4f', elf, where)] if where else 'bss')
 
 
 if __name__ == '__main__':

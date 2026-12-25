@@ -1623,6 +1623,23 @@ class DataReferences(unittest.TestCase):
         words = [0x3C0F0075, 0x25EF4004, 0x3C0E0072, 0xC5C0BAE0, 0x8DE40000]
         self.assertEqual(data_refs.references(words), [(4, 'address', 0x754004), (12, 'memory', 0x71BAE0)])
 
+    def test_prints_the_digits_that_give_the_same_float(self):
+        value = struct.unpack('<f', struct.pack('<f', -0.99876))[0]
+        self.assertEqual(data_refs.shortest(value), -0.99876)
+        self.assertEqual(data_refs.shortest(data_refs.FLOAT_MAX), 3.4028235e+38)
+
+
+class AlignedDifferences(unittest.TestCase):
+    def test_leaves_out_what_the_linker_fills(self):
+        ours = ['lui $t7, 0x0', 'lwc1 $f0, 0x0($t7)', 'jal func_80000000', 'nop']
+        theirs = ['lui $t7, 0x75', 'lwc1 $f0, -0x6100($t7)', 'jal func_80278378', 'nop']
+        self.assertEqual(draft_edits.aligned(ours, theirs), [])
+
+    def test_reports_a_register_and_a_missing_instruction(self):
+        ours = ['lw $s3, 0x8($sp)', 'nop']
+        theirs = ['lw $s4, 0x8($sp)', 'nop', 'jr $ra']
+        self.assertEqual(draft_edits.aligned(ours, theirs), [(0, ours[:1], theirs[:1]), (2, [], theirs[2:])])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -4,6 +4,7 @@
   draft_edits.py read ADDRESS ...    the C of each draft without casts, braces and temporaries, its prototypes and what differs
   draft_edits.py try FILE.py         compare the edited forms; the ones that match go to FILE_ok.py, for `draft_lab.py try --apply`
   draft_edits.py side FILE.py ADDRESS FORM START END ...    both sides of each form between two offsets (hex); several cost the same as one
+  draft_edits.py diff FILE.py ADDRESS FORM    only where the two sides differ, aligned; the numbers the linker fills in do not count
   draft_edits.py keep FILE.py ...    save each form that is nearer than the one kept, so that `draft_permute.py` starts from it
 
 FILE.py defines EDITS = {address: [form, ...]}; a form is a list of (what, text):
@@ -15,6 +16,7 @@ Compared with `draft_lab.py try`, the file only holds what changes: signature, t
 Reads the game at run time and stores none of it.
 """
 
+import difflib
 import json
 import multiprocessing
 import re
@@ -83,6 +85,33 @@ def side(path, views):
             print(f'{4 * k:4X} {ours:38} | {theirs}')
 
 
+def plain(text):
+    """An instruction without what cannot be compared before linking: call targets, branch distances, parts of addresses."""
+    text = re.sub(r'\. \+ 4 \+ .*', '', text)
+    if text.startswith('jal'):
+        return 'jal'
+    if text.startswith('lui') or re.match(r'(addiu|lw|lwc1|lbu|lh|sw|swc1) \$\w+, (\$[tsa]\d, )?-?0x[0-9A-F]+(\(\$[tsav]\d\))?$', text):
+        return re.sub(r'-?0x[0-9A-F]+', '#', text)
+    return text
+
+
+def aligned(ours, theirs):
+    """[(index in the game, our instructions, the game's)] of each stretch that differs once both sides are aligned."""
+    found = difflib.SequenceMatcher(None, [plain(t) for t in ours], [plain(t) for t in theirs], False).get_opcodes()
+    return [(r, ours[p:q], theirs[r:s]) for what, p, q, r, s in found if what != 'equal']
+
+
+def diff(path, address, number):
+    edits = runpy.run_path(path)['EDITS']
+    for cand in map(closest.with_kept, draft_lab.load(0, 100000, {address})):
+        res = closest.distance(cand, *edited(address, cand[3], cand[4], edits[address][number]))[2]
+        if not res:
+            print('does not compile')
+            return
+        for k, ours, theirs in aligned(*([draft_lab.text_of(w) for w in res[who]] for who in ('ours', 'theirs'))):
+            print(f'{4 * k:X}: OURS {" ; ".join(ours)}\n     GAME {" ; ".join(theirs)}')
+
+
 def keep(paths):
     """Save the forms that come nearer to the game than the ones kept; the ones that match are for `draft_lab.py`."""
     edits = [runpy.run_path(path)['EDITS'] for path in paths]
@@ -113,11 +142,14 @@ def keep(paths):
 
 
 def main(argv):
-    if len(argv) < 2 or argv[0] not in ('read', 'try', 'side', 'keep') or (argv[0] == 'side' and (len(argv) < 6 or len(argv) % 4 != 2)):
+    if len(argv) < 2 or argv[0] not in ('read', 'try', 'side', 'diff', 'keep') or (argv[0] == 'side' and (len(argv) < 6 or len(argv) % 4 != 2)) or (argv[0] == 'diff' and len(argv) != 4):
         raise SystemExit(__doc__)
     closest.start()
     if argv[0] == 'keep':
         keep(argv[1:])
+        return
+    if argv[0] == 'diff':
+        diff(argv[1], int(argv[2], 16), int(argv[3]))
         return
     if argv[0] == 'side':
         side(argv[1], [(int(a, 16), int(n), int(s, 16), int(e, 16)) for a, n, s, e in zip(*(argv[k::4] for k in range(2, 6)))])
