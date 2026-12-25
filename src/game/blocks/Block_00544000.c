@@ -1120,7 +1120,8 @@ void func_00547838(s32 arg0)
     func_00152078();
 }
 
-void func_005479C8();
+struct UnkObj5479C8;
+void func_005479C8(struct UnkObj5479C8 *arg0);
 void func_005395C8(s32);
 
 /* Synthesized from m2c (0x00547A98) */
@@ -1145,7 +1146,8 @@ void func_00547A98(s32 arg0)
     func_00152078();
 }
 
-void func_00547D88();
+struct UnkObj547D88;
+void func_00547D88(struct UnkObj547D88 *arg0);
 void func_00541668(s32);
 
 /* Synthesized from m2c (0x00547E98) */
@@ -1418,4 +1420,102 @@ void func_005472E0(UnkObj5472E0 *arg0)
     func_00157FB0(data_00643674);
     func_00157FF0(data_00643674);
     func_00152078();
+}
+
+extern s32 data_006F6830;
+void func_00539518();
+
+/* Synthesized from m2c (0x005479C8) */
+typedef struct UnkObj5479C8
+{
+    char pad00[0x188];
+    s32 mField188; /* 0x188 */
+} UnkObj5479C8;
+typedef struct UnkObj5479C8_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj5479C8_sp0;
+
+void func_005479C8(UnkObj5479C8 *arg0)
+{    UnkObj5479C8_sp0 sp0;
+    s32 temp_s0;
+    s32 temp_t2;
+
+    temp_t2 = arg0->mField188;
+    switch (temp_t2)                                /* irregular */
+    {
+    case 0x3F:
+        break;
+    case 0x41:
+        func_00539518();
+        break;
+    case 0x42:
+        if (data_00644FC8 != 0)
+        {
+            temp_s0 = *(s32 *)data_00644FC4;
+            func_00111B00(&sp0);
+            sp0.mField00 = temp_s0;
+            func_00111A00(&sp0);
+        }
+        func_00159008(data_006B3CD4, &data_006F6830);
+        break;
+    }
+    return;
+}
+
+extern s32 data_006F6790;
+extern s32 data_006F66C0;
+
+/* Synthesized from m2c (0x00547D88) */
+typedef struct UnkObj547D88
+{
+    char pad00[0x188];
+    s32 mField188; /* 0x188 */
+} UnkObj547D88;
+typedef struct UnkObj547D88_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj547D88_sp0;
+typedef struct UnkObj547D88_sp30
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj547D88_sp30;
+
+void func_00547D88(UnkObj547D88 *arg0)
+{    UnkObj547D88_sp0 sp0;
+    UnkObj547D88_sp30 sp30;
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 temp_t2;
+
+    temp_t2 = arg0->mField188;
+    switch (temp_t2)                                /* irregular */
+    {
+    case 0x47:
+        break;
+    case 0x49:
+        if (data_00644FC8 != 0)
+        {
+            temp_s0_2 = *(s32 *)data_00644FC4;
+            func_00111B00(&sp0);
+            sp0.mField00 = temp_s0_2;
+            func_00111A00(&sp0);
+        }
+        func_00159008(data_006B3CD4, &data_006F6790);
+        break;
+    case 0x4A:
+        if (data_00644FC8 != 0)
+        {
+            temp_s0 = *(s32 *)data_00644FC4;
+            func_00111B00(&sp30);
+            sp30.mField00 = temp_s0;
+            func_00111A00(&sp30);
+        }
+        func_00159008(data_006B3CD4, &data_006F66C0);
+        break;
+    }
+    return;
 }

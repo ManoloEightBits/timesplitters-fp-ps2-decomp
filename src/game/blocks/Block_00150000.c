@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/pulse.h"
 #include "game/unk_00643674.h"
 
 // Functions of 0x00150000..0x00153FFF whose class and translation unit are not known yet.
@@ -1324,5 +1325,72 @@ void func_00151870(UnkObj151870 *arg0)
             arg0->mField1B4 = 1.0f - arg0->mField1B0 / ((struct { char pad00[0x38]; f32 in; f32 out; } *)arg0->mField1C)->out;
         }
         break;
+    }
+}
+
+extern s32 data_00669370;
+extern char data_00669400;
+extern s32 data_0066EBA8;
+s32 func_0014C0B0(void *, s32);
+s32 func_0014C0E0(void *, s32);
+s32 func_002798B0(s32, s32, f32);
+s32 func_00279C78(s32, f32);
+
+/* Synthesized from m2c (0x00153938) */
+typedef struct UnkObj153938
+{
+    char pad00[0xF0];
+    f32 mFieldF0; /* 0xF0 */
+} UnkObj153938;
+typedef struct UnkObj153938_arg1
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj153938_arg1;
+
+void func_00153938(UnkObj153938 *arg0, UnkObj153938_arg1 *arg1, s32 *arg2, s32 *arg3)
+{
+    s32 busy = func_001538F8(arg0);
+    f32 light = arg0->mFieldF0;
+    s32 colour;
+    s32 edge;
+
+    if (busy == 0 && (arg1->mField28 & 1))
+    {
+        s32 kind = 3;
+
+        if (func_00151108(arg1) != 0)
+        {
+            kind = 4;
+        }
+
+        colour = func_00279C78(func_0014C0B0(arg1, kind), light);
+        edge = func_00279C78(func_0014C0E0(arg1, kind), light);
+    }
+    else if (func_00151108(arg1) != 0)
+    {
+        f32 beat = light * ((sineIn((f32 *)&data_00669400, 2.0f * (secondsIn((volatile s32 *)&data_00669370, &data_0066EBA8) * 3.1415927f)) + 1.0f) * 0.3f + 0.4f);
+        colour = func_00279C78(func_0014C0B0(arg1, 1), beat);
+        edge = func_00279C78(func_0014C0E0(arg1, 1), beat);
+    }
+    else if (busy != 0 || (arg1->mField28 & 8))
+    {
+        colour = func_00279C78(func_0014C0B0(arg1, 0), light);
+        edge = func_00279C78(func_0014C0E0(arg1, 0), light);
+        colour = func_002798B0(colour, 0, 0.5f);
+        edge = func_002798B0(edge, 0, 0.5f);
+    }
+    else
+    {
+        colour = func_00279C78(func_0014C0B0(arg1, 0), light);
+        edge = func_00279C78(func_0014C0E0(arg1, 0), light);
+    }
+    if (arg2 != 0)
+    {
+        *arg2 = colour;
+    }
+    if (arg3 != 0)
+    {
+        *arg3 = edge;
     }
 }

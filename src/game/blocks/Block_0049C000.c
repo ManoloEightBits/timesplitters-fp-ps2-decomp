@@ -1356,3 +1356,27 @@ void *func_0049FF68(s32 arg0, s32 arg1)
     return var_v0;
     return;
 }
+
+extern s32 data_006C53B8;
+extern s32 data_006C5450;
+
+/* Synthesized from m2c (0x0049FD58) */
+typedef struct UnkObj49FD58
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj49FD58;
+
+s32 func_0049FD58(UnkObj49FD58 *arg0)
+{
+    s32 i;
+
+    for (i = 0; i < data_006C5450; i++)
+    {
+        if (arg0->mField10 == (&data_006C53B8)[i])
+        {
+            return 1;
+        }
+    }
+    return 0;
+}

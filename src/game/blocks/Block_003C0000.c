@@ -224,3 +224,21 @@ s32 func_003C20E8(UnkObj3C20E8 *arg0, s32 arg1, s32 arg2, f32 fparg0)
     ((UnkObj3C20E8_temp_s5 *)data)->mFieldE98 = func_00111A00(&sound);
     return 1;
 }
+
+extern s32 data_0066BE20;
+extern s32 data_0066BF2C;
+
+/* Synthesized from m2c (0x003C22C0) */
+s32 func_003C22C0(s32 arg0)
+{
+    s32 i;
+
+    for (i = 0; i < data_0066BF2C; i++)
+    {
+        if ((&data_0066BE20)[i] == arg0)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}

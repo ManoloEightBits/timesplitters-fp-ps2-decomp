@@ -960,3 +960,26 @@ s32 func_00513F70(UnkObj513F70 *v, s32 arg1)
     }
     return done;
 }
+
+/* Synthesized from m2c (0x005123E0) */
+typedef struct UnkObj5123E0
+{
+    char pad00[0x12C];
+    s32 mField12C; /* 0x12C */
+    char pad130[0x24];
+    s32 mField154; /* 0x154 */
+} UnkObj5123E0;
+
+s32 func_005123E0(UnkObj5123E0 *arg0, s32 arg1)
+{
+    s32 i;
+
+    for (i = 0; i < arg0->mField154; i++)
+    {
+        if ((&arg0->mField12C)[i] == arg1)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}

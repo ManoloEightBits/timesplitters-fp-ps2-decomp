@@ -836,3 +836,25 @@ s32 func_004BC5D8(s32 arg0)
     }
     return 0;
 }
+
+/* Synthesized from m2c (0x004BC488) */
+typedef struct UnkObj4BC488
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+} UnkObj4BC488;
+
+s32 func_004BC488(UnkObj4BC488 *arg0, s32 arg1)
+{
+    s32 i;
+
+    for (i = 0; i < arg0->mField20; i++)
+    {
+        if ((&arg0->mField24)[i * 2] == arg1)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}

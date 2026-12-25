@@ -342,7 +342,7 @@ void func_005196E0(void)
     func_00427438(-1);
 }
 
-void func_00519A40();
+void func_00519A40(s32 arg0);
 void func_00519B88();
 extern s32 data_008376D0;
 void func_00512240(s32, s32);
@@ -1204,4 +1204,41 @@ s32 func_005197F0(UnkObj5197F0 *arg0, UnkObj5197F0_arg1 *arg1, f32 fparg0)
     arg0->mField38 += step * dx;
     arg0->mField3C += step * dy;
     return fabsf(arg1->mField00 - arg0->mField38) < 2.0f && fabsf(arg1->mField04 - arg0->mField3C) < 2.0f;
+}
+
+extern s32 data_00628F80;
+s32 func_0010AAA8(s32);
+void func_0010D4B0(s32, s32, s32, f32, f32);
+void func_005141A0(s32, f32, f32);
+void func_00515BB8(s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00519A40) */
+typedef struct UnkObj519A40_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+} UnkObj519A40_elem;
+
+void func_00519A40(s32 arg0)
+{
+    s32 *box = (s32 *)&data_006ED0C0;
+
+    func_00515BB8(box[1] + 0xF, box[3] + 0x23, box[1] + 0x78, box[3] + 0x14);
+    func_005141A0(arg0, (f32)(box[1] + 0x11), (f32)(box[3] + 0x14));
+    if (data_00837D10 != 0)
+    {
+        s32 font = func_0010AAA8(0x1A);
+
+        if (data_00628F80 >> 5 & 1)
+        {
+            func_0010D4B0(func_00104B28(0x1137), 0, 0, (f32)(box[1] + 0xF), (f32)(box[3] + 0x2D));
+        }
+        else
+        {
+            func_0010D4B0(func_00104B28(0x1137), 0x7F17177F, 0x7F, (f32)(box[1] + 0xF), (f32)(box[3] + 0x2D));
+        }
+        func_0010AAA8(font);
+    }
 }

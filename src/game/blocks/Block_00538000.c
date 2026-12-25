@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/pulse.h"
 #include "game/unk_00643674.h"
 
 // Functions of 0x00538000..0x0053BFFF whose class and translation unit are not known yet.
@@ -745,6 +746,228 @@ void func_00538688(UnkObj538688 *arg0)
             if (func_004F07C0() != 0)
             {
                 func_00502290(((UnkObj538688_elem *)(u8 *)(arg0->mField194))->mField14);
+            }
+        }
+    }
+}
+
+extern char data_006287E0;
+extern s32 data_00669370;
+extern char data_00669400;
+extern s32 data_0066EBA8;
+void func_0010AAA8(s32);
+void func_0010CE38(s32 *, s32 *, s32, s32);
+void func_0010D158(s32, s32, s32, f32, f32);
+s32 func_00279C78(s32, f32);
+void dlSetBlend(s32);
+void func_0042C200(void *, s32, void *, s32);
+s32 miscTextureGetNum(s32);
+
+/* Synthesized from m2c (0x005396B0) */
+typedef struct UnkObj5396B0
+{
+    char pad00[0x20];
+    void *mField20; /* 0x20 */
+    char pad24[0xCC];
+    f32 mFieldF0; /* 0xF0 */
+    char padF4[0xA0];
+    s32 mField194; /* 0x194 */
+} UnkObj5396B0;
+typedef struct UnkObj5396B0_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj5396B0_arg2;
+typedef struct UnkObj5396B0_temp_s1
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    char pad10[0x7818];
+    s32 mField7828; /* 0x7828 */
+} UnkObj5396B0_temp_s1;
+typedef struct UnkObj5396B0_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj5396B0_elem;
+typedef struct UnkObj5396B0_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj5396B0_sp0;
+
+void func_005396B0(UnkObj5396B0 *arg0, s32 arg1, UnkObj5396B0_arg2 *arg2)
+{
+    s32 on = 0;
+    s32 edge = 0;
+    s32 colour;
+    f32 height = arg2->mField0C - arg2->mField04;
+    f32 gap = height * 0.05f;
+    f32 width = height * 0.9f * 1.3333333f;
+    UnkObj5396B0_temp_s1 *style = (UnkObj5396B0_temp_s1 *)arg0->mField20;
+    s32 left;
+    s32 top;
+
+    if (arg1 == arg0->mField194)
+    {
+        f32 light;
+
+        on = 1;
+        light = arg0->mFieldF0 * ((sineIn((f32 *)&data_00669400, 2.0f * (secondsIn((volatile s32 *)&data_00669370, &data_0066EBA8) * 3.1415927f)) + 1.0f) * 0.3f + 0.4f);
+        colour = func_00279C78(style->mField08, light);
+        edge = func_00279C78(style->mField0C, light);
+    }
+    else
+    {
+        colour = func_00279C78(style->mField08, arg0->mFieldF0);
+    }
+    dlSetBlend(1);
+    func_0010AAA8(0x15);
+    left = (s32)(arg2->mField00 + 20.0f);
+    top = (s32)(arg2->mField04 + 10.0f);
+    if (data_006F0114 < 0)
+    {
+        if (on)
+        {
+            func_0010D158(func_00104B28(0x19E1), colour, edge, (f32)left, (f32)top);
+        }
+        else
+        {
+            func_0010CE38(&left, &top, func_00104B28(0x19E1), colour);
+        }
+    }
+    else
+    {
+        if (on)
+        {
+            func_0010D158(func_00104B28(*(s32 *)&(&data_006287E0)[data_006F0114 * 0x3C]), colour, edge, (f32)left, (f32)top);
+        }
+        else
+        {
+            func_0010CE38(&left, &top, func_00104B28(*(s32 *)&(&data_006287E0)[data_006F0114 * 0x3C]), colour);
+        }
+        {
+            f32 box[4];
+
+            box[0] = arg2->mField08 - (width + 20.0f);
+            box[2] = arg2->mField08 - 20.0f;
+            box[1] = arg2->mField04 + gap;
+            box[3] = arg2->mField0C - gap;
+            func_0042C200(arg0, arg1, box, miscTextureGetNum(((UnkObj5396B0_elem *)&(&data_006287E0)[data_006F0114 * 0x3C])->mField0C));
+        }
+    }
+}
+
+extern s32 data_006F0110;
+extern char data_006283D0;
+void func_0042CBE8(void *, s32, void *, s32);
+
+/* Synthesized from m2c (0x00539A10) */
+typedef struct UnkObj539A10
+{
+    char pad00[0x20];
+    void *mField20; /* 0x20 */
+    char pad24[0xCC];
+    f32 mFieldF0; /* 0xF0 */
+    char padF4[0xA0];
+    s32 mField194; /* 0x194 */
+} UnkObj539A10;
+typedef struct UnkObj539A10_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj539A10_arg2;
+typedef struct UnkObj539A10_temp_s1
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    char pad10[0x7C28];
+    s32 mField7C38; /* 0x7C38 */
+} UnkObj539A10_temp_s1;
+typedef struct UnkObj539A10_elem
+{
+    char pad00[0x18];
+    s16 mField18; /* 0x18 */
+    char pad1A[0x4];
+    s16 mField1E; /* 0x1E */
+} UnkObj539A10_elem;
+typedef struct UnkObj539A10_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj539A10_sp0;
+
+void func_00539A10(UnkObj539A10 *arg0, s32 arg1, UnkObj539A10_arg2 *arg2)
+{
+    s32 on = 0;
+    s32 edge = 0;
+    s32 colour;
+    f32 height = arg2->mField0C - arg2->mField04;
+    f32 gap = height * 0.05f;
+    f32 width = height * 0.9f * 1.3333333f;
+    UnkObj539A10_temp_s1 *style = (UnkObj539A10_temp_s1 *)arg0->mField20;
+    s32 left;
+    s32 top;
+
+    if (arg1 == arg0->mField194)
+    {
+        f32 light;
+
+        on = 1;
+        light = arg0->mFieldF0 * ((sineIn((f32 *)&data_00669400, 2.0f * (secondsIn((volatile s32 *)&data_00669370, &data_0066EBA8) * 3.1415927f)) + 1.0f) * 0.3f + 0.4f);
+        colour = func_00279C78(style->mField08, light);
+        edge = func_00279C78(style->mField0C, light);
+    }
+    else
+    {
+        colour = func_00279C78(style->mField08, arg0->mFieldF0);
+    }
+    dlSetBlend(1);
+    func_0010AAA8(0x15);
+    left = (s32)(arg2->mField00 + 20.0f);
+    top = (s32)(arg2->mField04 + 5.0f);
+    if (data_006F0110 < 0)
+    {
+        if (on)
+        {
+            func_0010D158(func_00104B28(0x19E2), colour, edge, (f32)left, (f32)top);
+        }
+        else
+        {
+            func_0010CE38(&left, &top, func_00104B28(0x19E2), colour);
+        }
+    }
+    else
+    {
+        if (on)
+        {
+            func_0010D158(func_00104B28(((UnkObj539A10_elem *)&(&data_006283D0)[data_006F0110 << 5])->mField18), colour, edge, (f32)left, (f32)top);
+        }
+        else
+        {
+            func_0010CE38(&left, &top, func_00104B28(((UnkObj539A10_elem *)&(&data_006283D0)[data_006F0110 << 5])->mField18), colour);
+        }
+        {
+            f32 box[4];
+            s16 picture = ((UnkObj539A10_elem *)&(&data_006283D0)[data_006F0110 << 5])->mField1E;
+
+            box[0] = arg2->mField08 - (width + 20.0f);
+            box[2] = arg2->mField08 - 20.0f;
+            box[1] = arg2->mField04 + gap;
+            box[3] = arg2->mField0C - gap;
+            if (picture != -1)
+            {
+                func_0042CBE8(arg0, arg1, box, miscTextureGetNum(picture));
             }
         }
     }

@@ -78,6 +78,7 @@ void func_00464228(UnkObj464228 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
 }
 
 #include "game/vertex.h"
+#include "game/pulse.h"
 
 typedef struct UnkObj4649C0_vertex
 {
@@ -808,4 +809,11 @@ s32 func_00466178(u32 arg0)
         var_v0 = 0;
     }
     return var_v0;
+}
+
+extern s32 data_00669370;
+/* Synthesized from m2c (0x00465128) */
+f32 func_00465128(f32 fparg0)
+{
+    return fparg0 * ((sineIn((f32 *)&data_00669400, 2.0f * (secondsIn((volatile s32 *)&data_00669370, &data_0066EBA8) * 3.1415927f)) + 1.0f) * 0.15f + 0.5f);
 }

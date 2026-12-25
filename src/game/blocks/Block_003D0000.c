@@ -186,7 +186,8 @@ s32 func_003D3FA8(UnkObj3D3FA8 *arg0)
 }
 
 void *padPtrFromNum(s32);
-void *func_003D1550(void *, s32);
+struct UnkObj3D1550_arg1;
+void *func_003D1550(s32 arg0, struct UnkObj3D1550_arg1 *arg1);
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x003D1068) */
@@ -428,4 +429,32 @@ void func_003D07D8(void)
         }
     }
     return;
+}
+
+/* Synthesized from m2c (0x003D1550) */
+typedef struct UnkObj3D1550_arg1
+{
+    char pad00[0xE];
+    s16 mField0E; /* 0x0E */
+} UnkObj3D1550_arg1;
+typedef struct UnkObj3D1550_var_t2
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj3D1550_var_t2;
+
+void *func_003D1550(s32 arg0, UnkObj3D1550_arg1 *arg1)
+{
+    s32 i;
+
+    for (i = 0; i < arg1->mField0E; i++)
+    {
+        s32 *entry = (s32 *)((u8 *)arg1 + 0x14 + i * 0x14);
+
+        if (*entry == arg0)
+        {
+            return entry;
+        }
+    }
+    return 0;
 }

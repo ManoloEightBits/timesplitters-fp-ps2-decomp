@@ -707,3 +707,18 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
   other way (`func_003B4428`).
 - **A call written in both branches** instead of a value chosen before it: `func_0019F1F0`, `func_00288418`, `func_00333C30`.
 - **`movn` against `movz`**: turn the `a ? b : c` round (`func_004DA6B0`).
+
+### What families of nearly equal functions needed (2026-12-24)
+
+- **The frame counter is volatile.** `data_00669370` read with `lw; mtc1` instead of `lwc1` is `*(volatile s32 *)&data_00669370`.
+  The pulse of the menu's texts is `sine(2.0f * (seconds * 3.1415927f))`, with two inline
+  functions, `sineIn` and `secondsIn` in `include/game/pulse.h` (our names).
+- **An inline function that names a symbol its block already declares** is dropped by our tools and becomes a call. Pass the
+  addresses to it as parameters.
+- **A menu switch whose tests start below its first case** (`beq; slti; bnez; beq`, then the epilogue): an empty case two below
+  the first one, the others in ascending order. One below does not give it. The real value of that case is not known.
+- **Two cases that end in the same call** with another text: write the call in each case; the compiler joins them.
+- **A 64-bit flag test that is cut and sign-extended** (`sltu; dsll32; dsra32`): an inline function that returns `s32` from
+  `(flags & mask) != 0` with `s64` parameters.
+- **A search that m2c gives with `goto` and two copies of the load** is `for (i = 0; i < n; i++) if (list[i] == wanted) return 1;`.
+  The order of the operands of `beq` is the order of the comparison.

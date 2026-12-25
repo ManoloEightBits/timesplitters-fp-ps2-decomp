@@ -408,3 +408,25 @@ void func_003A20B8(UnkObj3A20B8 *arg0)
     func_003A1FF8(&((Bolt *)data_006AAB40)[slot]);
     func_0039F4E0(&((Bolt *)data_006AAB40)[slot], func_003960C0(0x57525448));
 }
+
+/* Synthesized from m2c (0x003A0020) */
+typedef struct UnkObj3A0020_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x10];
+    s32 mField14; /* 0x14 */
+} UnkObj3A0020_elem;
+
+s32 func_003A0020(s32 arg0)
+{
+    s32 i;
+
+    for (i = 0; i < ((UnkObj3A0020_elem *)&data_006AAAC8)->mField14; i++)
+    {
+        if (((s32 *)(UnkObj3A0020_elem *)&data_006AAAC8)[i] == arg0)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}

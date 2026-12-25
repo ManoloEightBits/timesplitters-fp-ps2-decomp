@@ -521,3 +521,100 @@ void func_0040C8D0(UnkObj40C8D0 *arg0, UnkObj40C8D0_arg1 *arg1, UnkObj40C8D0_arg
     arg3->mField08 = (a.x * b.y) - (a.y * b.x);
     *arg4 = (arg3->mField00 * arg0->mField00) + (arg3->mField04 * arg0->mField04) + (arg3->mField08 * arg0->mField08);
 }
+
+extern s32 data_006B0E28;
+
+/* Synthesized from m2c (0x0040E0D8) */
+typedef struct UnkObj40E0D8_temp_s0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+} UnkObj40E0D8_temp_s0;
+typedef struct UnkObj40E0D8_temp_t2
+{
+    char pad00[0x1C];
+    f32 mField1C; /* 0x1C */
+    char pad20[0x4];
+    f32 mField24; /* 0x24 */
+} UnkObj40E0D8_temp_t2;
+typedef struct UnkObj40E0D8_temp_t2_2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj40E0D8_temp_t2_2;
+typedef struct UnkObj40E0D8_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0xE24];
+    s32 mFieldE28; /* 0xE28 */
+} UnkObj40E0D8_elem;
+
+typedef struct UnkObj40E0D8_temp_s0_f
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+} UnkObj40E0D8_temp_s0_f;
+
+void func_0040E0D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0)
+{
+    s32 from[3] = {arg0, arg1, arg2};
+    s32 i;
+    s32 next = 0;
+
+    (&data_006B0E28)[0] = 0;
+    for (i = 0; i < 0x320; i++)
+    {
+        UnkObj40E0D8_temp_s0_f *drop = (UnkObj40E0D8_temp_s0_f *)(i * 0x28 + data_006B0D20);
+
+        if (drop->mField18 > 0.0f)
+        {
+            drop->mField18 -= 0.005f;
+            if (drop->mField18 > 0.0f)
+            {
+                drop->mField04 += *(f32 *)&drop->mField10;
+                if (drop->mField04 > fparg0)
+                {
+                    drop->mField04 = fparg0;
+                    drop->mField00 += 2.0f * drop->mField0C;
+                    drop->mField08 += 2.0f * drop->mField14;
+                }
+                else
+                {
+                    drop->mField00 += drop->mField0C;
+                    drop->mField08 += drop->mField14;
+                }
+                (&data_006B0E28)[0]++;
+                ((f32 *)(i * 0x28 + data_006B0D20))[9] += ((f32 *)(i * 0x28 + data_006B0D20))[7];
+            }
+            else
+            {
+                drop->mField18 = 0.0f;
+            }
+        }
+        else if (next < 3)
+        {
+            if (((s32 *)arg3)[next] == 1)
+            {
+                f32 *at = (f32 *)from[next];
+
+                drop->mField00 = at[0];
+                drop->mField04 = at[1];
+                drop->mField08 = at[2];
+                drop->mField18 = 1.0f - (u32)func_00277E40() * 2.3283064e-10f * 0.1f;
+                (&data_006B0E28)[0]++;
+            }
+            next++;
+        }
+    }
+}

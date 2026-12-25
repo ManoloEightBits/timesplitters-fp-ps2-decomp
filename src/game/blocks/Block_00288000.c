@@ -758,3 +758,331 @@ s32 func_00288418(UnkObj288418 *arg0, UnkObj288418_arg1 *arg1, s32 arg2)
     }
     return 0;
 }
+
+typedef struct UnkObj28B0E8_slot
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x58];
+} UnkObj28B0E8_slot;
+
+/* Synthesized from m2c (0x0028B0E8) */
+typedef struct UnkObj28B0E8_data_0066B914
+{
+    char pad00[0x74];
+    s32 mField74; /* 0x74 */
+} UnkObj28B0E8_data_0066B914;
+typedef struct UnkObj28B0E8_temp_a3
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj28B0E8_temp_a3;
+typedef struct UnkObj28B0E8_temp_a7
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+    s32 mField3C; /* 0x3C */
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+    char pad48[0x28];
+    s32 mField70; /* 0x70 */
+} UnkObj28B0E8_temp_a7;
+
+void func_0028B0E8(s32 arg0)
+{
+    UnkObj28B0E8_temp_a7 *goal = (UnkObj28B0E8_temp_a7 *)((u8 *)((UnkObj28B0E8_data_0066B914 *)data_0066B914)->mField74 + arg0 * 0x98);
+    UnkObj28B0E8_temp_a3 *mark = (UnkObj28B0E8_temp_a3 *)((u8 *)data_0066C8B0 + arg0 * 0x18);
+    s32 i;
+    s32 j;
+
+    mark->mField10 = 0;
+    for (i = 0; i < lvnumplayers; i++)
+    {
+        s32 kind = *(s32 *)((*(s32 *)((u8 *)data_00653B00 + i * 0xEB0 + 0x684) << 5) + (s32)levelpads);
+
+        if (kind != -1 && (kind == goal->mField38 || kind == goal->mField3C || kind == goal->mField40 || kind == goal->mField44))
+        {
+            for (j = 0; j < 0x14; j++)
+            {
+                if (((s32)goal->mField70 >> j & 1) && ((UnkObj28B0E8_slot *)&data_0066C110)[j].mField04 != 0)
+                {
+                    mark->mField10 = 1;
+                }
+            }
+        }
+    }
+}
+
+typedef struct UnkObj28B1F0_slot
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x54];
+} UnkObj28B1F0_slot;
+
+/* Synthesized from m2c (0x0028B1F0) */
+typedef struct UnkObj28B1F0_data_0066B914
+{
+    char pad00[0x74];
+    s32 mField74; /* 0x74 */
+} UnkObj28B1F0_data_0066B914;
+typedef struct UnkObj28B1F0_temp_a3
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj28B1F0_temp_a3;
+typedef struct UnkObj28B1F0_temp_a7
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+    s32 mField3C; /* 0x3C */
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+    char pad48[0x28];
+    s32 mField70; /* 0x70 */
+} UnkObj28B1F0_temp_a7;
+
+void func_0028B1F0(s32 arg0)
+{
+    UnkObj28B1F0_temp_a7 *goal = (UnkObj28B1F0_temp_a7 *)((u8 *)((UnkObj28B1F0_data_0066B914 *)data_0066B914)->mField74 + arg0 * 0x98);
+    UnkObj28B1F0_temp_a3 *mark = (UnkObj28B1F0_temp_a3 *)((u8 *)data_0066C8B0 + arg0 * 0x18);
+    s32 i;
+    s32 j;
+
+    mark->mField10 = 0;
+    for (i = 0; i < lvnumplayers; i++)
+    {
+        s32 kind = *(s32 *)((*(s32 *)((u8 *)data_00653B00 + i * 0xEB0 + 0x684) << 5) + (s32)levelpads);
+
+        if (kind != -1 && (kind == goal->mField38 || kind == goal->mField3C || kind == goal->mField40 || kind == goal->mField44))
+        {
+            for (j = 0; j < 0x14; j++)
+            {
+                if (((s32)goal->mField70 >> j & 1) && ((UnkObj28B1F0_slot *)&data_0066C110)[j].mField08 != 0)
+                {
+                    mark->mField10 = 1;
+                }
+            }
+        }
+    }
+}
+
+typedef struct UnkObj28B2F8_slot
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x58];
+} UnkObj28B2F8_slot;
+
+/* Synthesized from m2c (0x0028B2F8) */
+typedef struct UnkObj28B2F8_data_0066B914
+{
+    char pad00[0x74];
+    s32 mField74; /* 0x74 */
+} UnkObj28B2F8_data_0066B914;
+typedef struct UnkObj28B2F8_temp_a4
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj28B2F8_temp_a4;
+typedef struct UnkObj28B2F8_temp_a7
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+    s32 mField3C; /* 0x3C */
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+    char pad48[0x28];
+    s32 mField70; /* 0x70 */
+} UnkObj28B2F8_temp_a7;
+
+void func_0028B2F8(s32 arg0)
+{
+    UnkObj28B2F8_temp_a7 *goal = (UnkObj28B2F8_temp_a7 *)((u8 *)((UnkObj28B2F8_data_0066B914 *)data_0066B914)->mField74 + arg0 * 0x98);
+    UnkObj28B2F8_temp_a4 *mark = (UnkObj28B2F8_temp_a4 *)((u8 *)data_0066C8B0 + arg0 * 0x18);
+    s32 i;
+    s32 j;
+
+    mark->mField10 = 0;
+    for (i = 0; i < lvnumplayers; i++)
+    {
+        s32 kind = *(s32 *)((*(s32 *)((u8 *)data_00653B00 + i * 0xEB0 + 0x684) << 5) + (s32)levelpads);
+
+        if (kind != -1 && (kind == goal->mField38 || kind == goal->mField3C || kind == goal->mField40 || kind == goal->mField44))
+        {
+            mark->mField10 = 3;
+            for (j = 0; j < 0x14; j++)
+            {
+                if (((s32)goal->mField70 >> j & 1) && ((UnkObj28B2F8_slot *)&data_0066C110)[j].mField04 != 0)
+                {
+                    mark->mField10 = 2;
+                }
+            }
+        }
+    }
+}
+
+typedef struct UnkObj28B408_slot
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x54];
+} UnkObj28B408_slot;
+
+/* Synthesized from m2c (0x0028B408) */
+typedef struct UnkObj28B408_data_0066B914
+{
+    char pad00[0x74];
+    s32 mField74; /* 0x74 */
+} UnkObj28B408_data_0066B914;
+typedef struct UnkObj28B408_temp_a4
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj28B408_temp_a4;
+typedef struct UnkObj28B408_temp_a7
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+    s32 mField3C; /* 0x3C */
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+    char pad48[0x28];
+    s32 mField70; /* 0x70 */
+} UnkObj28B408_temp_a7;
+
+void func_0028B408(s32 arg0)
+{
+    UnkObj28B408_temp_a7 *goal = (UnkObj28B408_temp_a7 *)((u8 *)((UnkObj28B408_data_0066B914 *)data_0066B914)->mField74 + arg0 * 0x98);
+    UnkObj28B408_temp_a4 *mark = (UnkObj28B408_temp_a4 *)((u8 *)data_0066C8B0 + arg0 * 0x18);
+    s32 i;
+    s32 j;
+
+    mark->mField10 = 0;
+    for (i = 0; i < lvnumplayers; i++)
+    {
+        s32 kind = *(s32 *)((*(s32 *)((u8 *)data_00653B00 + i * 0xEB0 + 0x684) << 5) + (s32)levelpads);
+
+        if (kind != -1 && (kind == goal->mField38 || kind == goal->mField3C || kind == goal->mField40 || kind == goal->mField44))
+        {
+            mark->mField10 = 3;
+            for (j = 0; j < 0x14; j++)
+            {
+                if (((s32)goal->mField70 >> j & 1) && ((UnkObj28B408_slot *)&data_0066C110)[j].mField08 != 0)
+                {
+                    mark->mField10 = 2;
+                }
+            }
+        }
+    }
+}
+
+typedef struct UnkObj28B628_slot
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x54];
+} UnkObj28B628_slot;
+
+/* Synthesized from m2c (0x0028B628) */
+typedef struct UnkObj28B628_data_0066B914
+{
+    char pad00[0x74];
+    s32 mField74; /* 0x74 */
+} UnkObj28B628_data_0066B914;
+typedef struct UnkObj28B628_temp_a4
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj28B628_temp_a4;
+typedef struct UnkObj28B628_temp_a7
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+    s32 mField3C; /* 0x3C */
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+    char pad48[0x28];
+    s32 mField70; /* 0x70 */
+} UnkObj28B628_temp_a7;
+
+void func_0028B628(s32 arg0)
+{
+    UnkObj28B628_temp_a7 *goal = (UnkObj28B628_temp_a7 *)((u8 *)((UnkObj28B628_data_0066B914 *)data_0066B914)->mField74 + arg0 * 0x98);
+    UnkObj28B628_temp_a4 *mark = (UnkObj28B628_temp_a4 *)((u8 *)data_0066C8B0 + arg0 * 0x18);
+    s32 i;
+    s32 j;
+
+    mark->mField10 = 0;
+    for (i = 0; i < lvnumplayers; i++)
+    {
+        s32 kind = *(s32 *)((*(s32 *)((u8 *)data_00653B00 + i * 0xEB0 + 0x684) << 5) + (s32)levelpads);
+
+        if (kind != -1 && (kind == goal->mField38 || kind == goal->mField3C || kind == goal->mField40 || kind == goal->mField44))
+        {
+            mark->mField10 = 2;
+            for (j = 0; j < 0x14; j++)
+            {
+                if (((s32)goal->mField70 >> j & 1) && ((UnkObj28B628_slot *)&data_0066C110)[j].mField08 != 0)
+                {
+                    mark->mField10 = 3;
+                }
+            }
+        }
+    }
+}
+
+typedef struct UnkObj28B518_slot
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x58];
+} UnkObj28B518_slot;
+
+/* Synthesized from m2c (0x0028B518) */
+typedef struct UnkObj28B518_data_0066B914
+{
+    char pad00[0x74];
+    s32 mField74; /* 0x74 */
+} UnkObj28B518_data_0066B914;
+typedef struct UnkObj28B518_temp_a4
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj28B518_temp_a4;
+typedef struct UnkObj28B518_temp_a7
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+    s32 mField3C; /* 0x3C */
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+    char pad48[0x28];
+    s32 mField70; /* 0x70 */
+} UnkObj28B518_temp_a7;
+
+void func_0028B518(s32 arg0)
+{
+    UnkObj28B518_temp_a7 *goal = (UnkObj28B518_temp_a7 *)((u8 *)((UnkObj28B518_data_0066B914 *)data_0066B914)->mField74 + arg0 * 0x98);
+    UnkObj28B518_temp_a4 *mark = (UnkObj28B518_temp_a4 *)((u8 *)data_0066C8B0 + arg0 * 0x18);
+    s32 i;
+    s32 j;
+
+    mark->mField10 = 0;
+    for (i = 0; i < lvnumplayers; i++)
+    {
+        s32 kind = *(s32 *)((*(s32 *)((u8 *)data_00653B00 + i * 0xEB0 + 0x684) << 5) + (s32)levelpads);
+
+        if (kind != -1 && (kind == goal->mField38 || kind == goal->mField3C || kind == goal->mField40 || kind == goal->mField44))
+        {
+            mark->mField10 = 2;
+            for (j = 0; j < 0x14; j++)
+            {
+                if (((s32)goal->mField70 >> j & 1) && ((UnkObj28B518_slot *)&data_0066C110)[j].mField04 != 0)
+                {
+                    mark->mField10 = 3;
+                }
+            }
+        }
+    }
+}

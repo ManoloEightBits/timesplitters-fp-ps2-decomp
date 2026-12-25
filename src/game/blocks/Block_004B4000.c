@@ -919,3 +919,25 @@ void func_004B75B0(UnkObj4B75B0 *arg0)
     func_00159008(*(void **)&arg0->mField2C, ((UnkObj4B75B0_temp_s0 *)temp_s0)->mField20);
     return;
 }
+
+/* Synthesized from m2c (0x004B7ED0) */
+typedef struct UnkObj4B7ED0
+{
+    char pad00[0x88];
+    s32 mField88; /* 0x88 */
+    s32 mField8C; /* 0x8C */
+} UnkObj4B7ED0;
+
+s32 func_004B7ED0(UnkObj4B7ED0 *arg0, s32 arg1)
+{
+    s32 i;
+
+    for (i = 0; i < arg0->mField88; i++)
+    {
+        if (arg1 == (&arg0->mField8C)[i])
+        {
+            return 1;
+        }
+    }
+    return 0;
+}

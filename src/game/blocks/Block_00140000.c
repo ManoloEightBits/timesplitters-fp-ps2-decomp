@@ -1164,3 +1164,36 @@ void func_00141BD8(f32 fparg0)
     data_00628F88 = 0.2f;
     return;
 }
+
+extern char data_00628D40;
+
+/* Synthesized from m2c (0x001412A0) */
+s32 func_001412A0(s32 arg0, f32 fparg0)
+{
+    u32 level = ((u32 *)&data_00628D40)[arg0] & 0xFF;
+
+    level = (u32)(level * fparg0);
+    return (((u32 *)&data_00628D40)[arg0] & ~0xFF) | level;
+}
+
+extern char data_00628D58;
+
+/* Synthesized from m2c (0x00141338) */
+s32 func_00141338(s32 arg0, f32 fparg0)
+{
+    u32 level = ((u32 *)&data_00628D58)[arg0] & 0xFF;
+
+    level = (u32)(level * fparg0);
+    return (((u32 *)&data_00628D58)[arg0] & ~0xFF) | level;
+}
+
+extern char data_00628D70;
+
+/* Synthesized from m2c (0x001413D0) */
+s32 func_001413D0(s32 arg0, f32 fparg0)
+{
+    u32 level = ((u32 *)&data_00628D70)[arg0] & 0xFF;
+
+    level = (u32)(level * fparg0);
+    return (((u32 *)&data_00628D70)[arg0] & ~0xFF) | level;
+}

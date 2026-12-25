@@ -850,3 +850,18 @@ void func_0018CF08(s32 arg0, UnkObj18CF08_arg1 *arg1, UnkObj18CF08_arg2 *arg2, U
     arg4->mField04 = (f32) (arg1->mField04 + arg3->mField04);
     arg4->mField08 = (f32) (arg1->mField08 + arg3->mField08);
 }
+
+/* Synthesized from m2c (0x0018C348) */
+s32 func_0018C348(s32 arg0)
+{
+    s32 i;
+
+    for (i = 0; i < data_0064AEBC; i++)
+    {
+        if ((&data_007DDAA0)[i] == arg0)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}

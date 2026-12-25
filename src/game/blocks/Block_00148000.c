@@ -823,3 +823,47 @@ s32 func_0014A1A8(s32 arg0)
     }
     return found;
 }
+
+extern s32 data_0063BF34;
+extern s32 data_007BB7E8;
+void func_00149208(s32, s32);
+
+/* Synthesized from m2c (0x00149490) */
+typedef struct UnkObj149490_temp_t3
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj149490_temp_t3;
+typedef struct UnkObj149490_var_v0
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    char pad14[0x4];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x6C];
+    s32 mField88; /* 0x88 */
+} UnkObj149490_var_v0;
+
+void func_00149490(void)
+{
+    UnkObj149490_var_v0 *level = (UnkObj149490_var_v0 *)lvGetLevelSetup(lvlevelnum);
+    s32 i;
+
+    for (i = 0; i < level->mField10; i++)
+    {
+        func_00149208(data_007BB7D8 + i * 0x14, 1);
+    }
+    for (i = 0; i < level->mField88; i++)
+    {
+        func_00149208(data_007BB7DC + i * 0x14, 0);
+    }
+    for (i = 0; i < level->mField18; i++)
+    {
+        UnkObj149490_temp_t3 *item = (*(UnkObj149490_temp_t3 ***)&data_0063BF34)[i];
+
+        if (((*(UnkObj149490_temp_t3 ***)&data_0063BF34)[i]) != ((void *)0))
+        {
+            (*(s32 **)&data_007BB7E8)[i] = ((*(UnkObj149490_temp_t3 ***)&data_0063BF34)[i])->mField28;
+        }
+    }
+}

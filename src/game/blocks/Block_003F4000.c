@@ -1,5 +1,6 @@
 #include "common/types.h"
 #include "game/unk_006B0A20.h"
+#include "game/pulse.h"
 
 /* Synthesized from m2c (0x003F6360) */
 typedef struct UnkObj3F6360
@@ -249,4 +250,23 @@ void func_003F4F40(void)
     func_0040EB00(var_a0);
     data_006B0A20 = memAlloc(0x24A4, 1);
     func_003F4D18();
+}
+
+extern s32 data_00669370;
+extern char data_00669400;
+/* Synthesized from m2c (0x003F6198) */
+typedef struct UnkObj3F6198
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x8];
+    f32 mField0C; /* 0x0C */
+} UnkObj3F6198;
+
+void func_003F6198(UnkObj3F6198 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    arg0->mField0C = arg4 != 0 ? (sineIn((f32 *)&data_00669400, 2.0f * (secondsIn((volatile s32 *)&data_00669370, &data_0066EBA8) * 3.1415927f)) + 1.0f) * 0.25f + 0.6f : 0.6f;
+    if (arg3 != 0)
+    {
+        arg0->mField00 += 0.03f;
+    }
 }
