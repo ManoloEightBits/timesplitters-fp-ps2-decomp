@@ -333,3 +333,48 @@ void func_004C4648(void)
     func_00580458(mtx, mtx, pitch);
     matrixVecMul(mtx, box);
 }
+
+/* Synthesized from m2c (0x004C48F8) */
+typedef struct UnkObj4C48F8_data_006D12B4
+{
+    char pad00[0x3C];
+    f32 mField3C; /* 0x3C */
+    char pad40[0x34];
+    f32 mField74; /* 0x74 */
+    f32 mField78; /* 0x78 */
+    char pad7C[0x4];
+    s32 mField80; /* 0x80 */
+} UnkObj4C48F8_data_006D12B4;
+
+void func_004C48F8(s32 arg0)
+{
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 var_f0;
+
+    if (((UnkObj4C48F8_data_006D12B4 *)data_006D12B4)->mField80 & 4)
+    {
+        ((UnkObj4C48F8_data_006D12B4 *)data_006D12B4)->mField3C = (f32) (((UnkObj4C48F8_data_006D12B4 *)data_006D12B4)->mField3C + (data_0083105C * data_00831060));
+    }
+    temp_f2 = ((UnkObj4C48F8_data_006D12B4 *)data_006D12B4)->mField74;
+    if ((temp_f2 != 15656.342f) && (((UnkObj4C48F8_data_006D12B4 *)data_006D12B4)->mField80 & 0x80))
+    {
+        if ((temp_f2 > 1.0f) || ((temp_f2 < -1.0f)))
+        {
+            temp_f1 = temp_f2 / 5.0f;
+            var_f0 = ((UnkObj4C48F8_data_006D12B4 *)data_006D12B4)->mField3C + temp_f1;
+            ((UnkObj4C48F8_data_006D12B4 *)data_006D12B4)->mField74 = (f32) (temp_f2 - temp_f1);
+            ((UnkObj4C48F8_data_006D12B4 *)data_006D12B4)->mField3C = var_f0;
+        }
+        else
+        {
+            var_f0 = ((UnkObj4C48F8_data_006D12B4 *)data_006D12B4)->mField78;
+            ((UnkObj4C48F8_data_006D12B4 *)data_006D12B4)->mField74 = (f32) 15656.342f;
+            ((UnkObj4C48F8_data_006D12B4 *)data_006D12B4)->mField3C = var_f0;
+        }
+    }
+    if (arg0 != 0)
+    {
+        func_004C4648();
+    }
+}

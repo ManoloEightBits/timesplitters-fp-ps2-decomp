@@ -663,3 +663,47 @@ s32 func_002E3038(s32 arg0, s32 arg1, s32 arg2)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x002E2E08) */
+typedef struct UnkObj2E2E08_arg4
+{
+    char pad00[0x44];
+    s32 mField44; /* 0x44 */
+    s32 mField48; /* 0x48 */
+    s32 mField4C; /* 0x4C */
+} UnkObj2E2E08_arg4;
+
+void func_002E2E08(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3, UnkObj2E2E08_arg4 *arg4, s32 arg5)
+{
+    s32 temp_hi;
+    s32 temp_t0;
+    s32 temp_t1;
+    s32 temp_t2;
+
+    temp_t2 = arg4->mField48;
+    temp_t0 = arg4->mField4C;
+    temp_hi = (s32) (((arg5 + temp_t2) - temp_t0) - 0x400) % temp_t2;
+    if ((u32) (arg5 - temp_t0) < 0x400U)
+    {
+        *arg0 = arg4->mField44;
+        *arg1 = 0;
+        *arg2 = arg4->mField44;
+        goto block_2;
+    }
+    temp_t1 = temp_hi / 0x400 * 0x400;
+    if ((temp_t2 - temp_t0) >= temp_t1)
+    {
+        *arg0 = arg4->mField44 + temp_t0;
+        *arg1 = temp_t1;
+        *arg2 = 0;
+block_2:
+        *arg3 = 0;
+    }
+    else
+    {
+        *arg0 = arg4->mField44 + temp_t0;
+        *arg1 = arg4->mField48 - arg4->mField4C;
+        *arg2 = arg4->mField44;
+        *arg3 = temp_t1 - (arg4->mField48 - arg4->mField4C);
+    }
+}

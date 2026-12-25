@@ -797,3 +797,90 @@ void func_004E0638(void)
     }
     return;
 }
+
+extern s32 lvlevelnum;
+s32 netGetNumLocalPlayers();
+s32 func_004E32C0();
+
+/* Synthesized from m2c (0x004E35E0) */
+typedef struct UnkObj4E35E0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    u32 mField30; /* 0x30 */
+    u32 mField34; /* 0x34 */
+} UnkObj4E35E0_arg1;
+
+s32 func_004E35E0(s32 arg0, UnkObj4E35E0_arg1 *arg1)
+{
+    f32 temp_f4;
+    s32 temp_a5;
+    f32 temp_f4_2;
+    f32 temp_f5;
+    f32 temp_f5_2;
+    s32 temp_t0_2;
+    s32 temp_a6;
+    s32 temp_t1_2;
+    s32 temp_t2_2;
+    s32 temp_t3_2;
+    s32 var_v0;
+    u32 temp_t0;
+    u32 temp_t1;
+    u32 temp_t2;
+    u32 temp_t3;
+
+    if (func_004E32C0() != 0)
+    {
+        arg1->mField34 = arg1->mField30 = 0x100U;
+        if (lvlevelnum == 0x65)
+        {
+            if (netGetNumLocalPlayers() >= 3)
+            {
+                temp_t3 = arg1->mField30;
+                temp_t2 = arg1->mField34;
+                arg1->mField30 = (u32) ((s32) (temp_t3 + (temp_t3 >> 0x1F)) >> 1);
+                arg1->mField34 = (u32) ((s32) (temp_t2 + (temp_t2 >> 0x1F)) >> 1);
+            }
+            if (netGetNumLocalPlayers() >= 2)
+            {
+                arg1->mField34 = (u32) ((s32) arg1->mField34 / 2);
+            }
+        }
+        temp_t2_2 = arg1->mField10;
+        var_v0 = 1;
+        temp_a5 = arg1->mField14;
+        temp_t1 = arg1->mField30;
+        temp_t3_2 = arg1->mField18 - temp_t2_2;
+        temp_t0 = arg1->mField34;
+        temp_a6 = arg1->mField1C - temp_a5;
+        arg1->mField20 = 0;
+        arg1->mField24 = 0;
+        temp_t1_2 = ((((s32) temp_t1 >= temp_t3_2) ? temp_t3_2 : (s32) temp_t1) + 0x3F) & ~0x3F;
+        temp_t0_2 = ((((s32) temp_t0 >= temp_a6) ? temp_a6 : (s32) temp_t0) + 0x1F) & ~0x1F;
+        arg1->mField28 = temp_t1_2;
+        arg1->mField2C = temp_t0_2;
+        temp_f4 = (f32) temp_t1_2 / (f32) temp_t3_2;
+        temp_f5 = (f32) temp_t0_2 / (f32) temp_a6;
+        temp_f4_2 = temp_f4 * ((f32) currentwindow->left - (f32) (temp_t2_2 + 1));
+        temp_f5_2 = temp_f5 * ((f32) currentwindow->top - (f32) (temp_a5 + 1));
+        arg1->mField04 = temp_f5_2;
+        arg1->mField00 = temp_f4_2;
+        arg1->mField08 = (f32) ((temp_f4 * (f32) currentwindow->width) + temp_f4_2);
+        arg1->mField0C = (f32) ((temp_f5 * (f32) currentwindow->height) + temp_f5_2);
+    }
+    else
+    {
+        var_v0 = 0;
+    }
+    return var_v0;
+}

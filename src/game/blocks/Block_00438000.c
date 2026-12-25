@@ -313,3 +313,28 @@ void func_00439860(UnkObj439860 *arg0)
     }
     return;
 }
+
+extern u8 data_006B4E06;
+void func_00151798(s32, s32);
+s32 func_0013B628(u8);
+s32 func_00142138();
+s32 func_00151020(s32, s32);
+s32 func_00430868();
+void func_0043A4E0(s32, s32, s32);
+
+/* Synthesized from m2c (0x0043A7C8) */
+void func_0043A7C8(s32 arg0)
+{
+    s32 temp_s2;
+
+    temp_s2 = data_006B3CD0;
+    func_0043A4E0(arg0, 1, func_00142138());
+    if (func_004F5550() == 0 && func_0013B628(data_006B4E06) > temp_s2 + func_00430868())
+    {
+        func_00151798(func_00151020(arg0, 0x13), 1);
+    }
+    else
+    {
+        func_00151798(func_00151020(arg0, 0x13), 0);
+    }
+}

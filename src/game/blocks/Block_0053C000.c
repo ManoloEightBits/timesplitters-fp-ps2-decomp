@@ -857,3 +857,26 @@ void func_0053EF18(UnkObj53EF18 *arg0, UnkObj53EF18_arg1 *arg1, UnkObj53EF18_arg
     func_0010CEB8(&x, &y, label.text, colour);
     return;
 }
+
+s32 func_00561C68(void *, s64 *);
+
+/* Synthesized from m2c (0x0053F780) */
+void func_0053F780(s32 arg0)
+{
+    s32 sp0;
+    s64 sp8;
+
+    if (func_00561C68(&sp0, &sp8) == 2)
+    {
+        if (sp0 == 0)
+        {
+            data_008415F0 = sp8;
+            func_0055BE48(arg0, 0x4F);
+        }
+        else
+        {
+            func_0055BE48(arg0, sp0);
+        }
+    }
+    return;
+}

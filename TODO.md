@@ -125,6 +125,10 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      had never been searched. Now it works in rounds (15, 45, 120 s) over every draft within 120 words, goes on from its best form, leaves out
      the exhausted ones, and has two rewrites more: a statement into or out of both branches, and nested conditions. Third run started on
      2026-12-25 at 04:46 (`--near 120 --max-size 800 --seed 3`, 3,544 drafts, 4 workers).
+     It ended with 35 matches (9,288 bytes) in 2,988 functions: 33 in the round of 15 s, 2 in the round of 45 s, which got through 962 of
+     its 2,572; the third never began. Next time: several short passes with other seeds instead of longer ones. 34 are in and most were
+     cleaned by hand; `func_005623B8` still clashes with its block. Match, but not yet as the original must have been: `func_00448188`
+     (`list` starts from a variable with no value) and `func_004A1810` (`shown` starts from the wrong argument).
    - **Six hours of permuter** (the owner's choice, 2026-12-24): `draft_permute.py run --near 24 --again --per-func 65 -w 4` searched 1,157
      drafts in 5 hours (16.5 million tries). 21 matched and `func_004345D0` came from the trial before it: 22 functions, 3,780 bytes; 662 more
      got closer. No match needed more than about 10,500 tries (some 25 s), so a later run gains nothing from more time for each function:

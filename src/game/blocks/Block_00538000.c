@@ -972,3 +972,24 @@ void func_00539A10(UnkObj539A10 *arg0, s32 arg1, UnkObj539A10_arg2 *arg2)
         }
     }
 }
+
+void func_00538240();
+
+/* Synthesized from m2c (0x00538760) */
+void func_00538760(void)
+{
+
+    s32 i;
+
+    for (i = 0; i < 8; i++)
+    {
+        if (func_004F5858() != 0)
+        {
+            func_0014E8F0(0, i, 0x20000, func_00538688, func_00538240, 4.0f);
+        }
+        else
+        {
+            func_0014E8F0(0, i, 0x20004, func_00538688, func_00538240, 4.0f);
+        }
+    }
+}

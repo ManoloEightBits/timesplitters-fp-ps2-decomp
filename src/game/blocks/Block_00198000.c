@@ -334,3 +334,89 @@ void func_00198478(UnkObj198478 *arg0)
     }
     return;
 }
+
+extern s32 updateframesi;
+void func_001AF010(void *);
+void func_001B18D0(void *);
+s32 func_004F5550();
+
+/* Synthesized from m2c (0x001981B0) */
+typedef struct UnkObj1981B0
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0x134];
+    s32 mField1A4; /* 0x1A4 */
+    f32 mField1A8; /* 0x1A8 */
+    f32 mField1AC; /* 0x1AC */
+    f32 mField1B0; /* 0x1B0 */
+    char pad1B4[0x5C];
+    s32 mField210; /* 0x210 */
+} UnkObj1981B0;
+typedef struct UnkObj1981B0_sp0
+{
+    void *mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x8];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    char pad1C[0x4];
+    f32 mField20; /* 0x20 */
+    char pad24[0x4];
+    f32 *mField28; /* 0x28 */
+    char pad2C[0x4];
+    s32 *mField30; /* 0x30 */
+    char pad34[0x2C];
+} UnkObj1981B0_sp0;
+typedef struct UnkObj1981B0_sp70
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj1981B0_sp70;
+
+void func_001981B0(UnkObj1981B0 *arg0)
+{
+    UnkObj1981B0_sp0 sp0;
+    u16 sp60;
+    UnkObj1981B0_sp70 sp70;
+    s32 temp_t1;
+    s32 temp_t3;
+
+    temp_t1 = arg0->mField1A4;
+    if (temp_t1 > 0)
+    {
+        arg0->mField1A4 = (s32) (temp_t1 - updateframesi);
+    }
+    else
+    {
+        func_005D7F08(&sp60, 0, 0xC);
+        sp70.mField00 = arg0->mField64 + arg0->mField1A8;
+        sp70.mField08 = arg0->mField6C + arg0->mField1B0;
+        sp70.mField04 = arg0->mField68 + arg0->mField1AC + 0.01f;
+        func_0018C060(arg0, 3, 0);
+        func_001AF010(&sp0);
+        __builtin_memcpy(&temp_t3, &arg0->mField210, 4);
+        sp0.mField08 = sp0.mField04 = temp_t3;
+        sp0.mField20 = 0.1f;
+        sp0.mField00 = arg0;
+        if (func_004F5550() != 0)
+        {
+            sp0.mField14 = 3;
+            sp0.mField18 = 3;
+        }
+        else
+        {
+            sp0.mField14 = 0x15;
+            sp0.mField18 = 0x15;
+        }
+        sp0.mField30 = &sp60;
+        sp0.mField28 = &sp70;
+        func_001B18D0(&sp0);
+    }
+    return;
+}

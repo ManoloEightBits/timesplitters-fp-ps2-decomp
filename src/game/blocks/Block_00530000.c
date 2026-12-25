@@ -1402,7 +1402,7 @@ typedef struct UnkObj531470_sp0
     char pad00[0x4];
 } UnkObj531470_sp0;
 
-void func_00531470(s32 arg0, s32 arg1, s32 arg2)
+void func_00531470(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     s32 sp0;
     s32 sp4;
@@ -1416,6 +1416,53 @@ void func_00531470(s32 arg0, s32 arg1, s32 arg2)
             var_s0 -= 8;
             func_0055FA00(data_006EFFF0, arg0, &sp0, arg2, &sp4);
         } while (var_s0 > 0);
+    }
+    return;
+}
+
+extern s32 data_0083BA80;
+void func_005D7E04(void *, void *, s32);
+
+/* Synthesized from m2c (0x00530ED8) */
+typedef struct UnkObj530ED8
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj530ED8;
+
+void func_00530ED8(UnkObj530ED8 *arg0)
+{
+    s32 sp0;
+    s32 temp_t3;
+    s32 temp_t3_2;
+    u32 temp_s3;
+    void *temp_s1;
+
+    if ((data_006EFFE8 != 0) && (arg0->mField00 != 0))
+    {
+        temp_t3 = arg0->mField04;
+        if (temp_t3 >= 8)
+        {
+            temp_s3 = arg0->mField04 / 8 * 8;
+            temp_s3 = (temp_s3 >= 9U) ? 8U : temp_s3;
+            temp_s1 = ((u8 *)arg0) + 8;
+            sp0 = 0x140;
+            func_00531470(temp_s1, temp_s3, &data_0083BA80, &sp0);
+            if (func_00530A50(&data_0083BA80, sp0) != 0)
+            {
+                arg0->mField00 = 0;
+            }
+            temp_t3_2 = arg0->mField04;
+            if (temp_t3_2 != temp_s3)
+            {
+                func_005D7E04(temp_s1, ((u8 *)arg0) + temp_s3 + 8, temp_t3_2 - temp_s3);
+            }
+            arg0->mField04 = (s32) (arg0->mField04 - temp_s3);
+        }
+        else
+        {
+            arg0->mField00 = 0;
+        }
     }
     return;
 }

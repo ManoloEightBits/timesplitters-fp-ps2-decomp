@@ -707,7 +707,7 @@ s32 func_0018B628(s32 arg0)
 
 extern s32 lvlevelnum;
 void *lvGetLevelSetup(s32);
-void func_00189A08(s32, s32, s32, s32, s32, void *);
+void func_00189A08(s32 arg0, s32 (*arg1)(s32, s32, s32), s32 arg2, s32 arg3, s32 arg4, s32 *arg5);
 
 /* Synthesized from m2c (0x00189BB0) */
 typedef struct UnkObj189BB0_temp_v0
@@ -1222,4 +1222,86 @@ void func_0018AF00(void)
             }
         }
     }
+}
+
+extern s32 data_0064A1C0;
+
+/* Synthesized from m2c (0x00189A08) */
+typedef struct UnkObj189A08_sp10
+{
+    char pad00[0x64];
+    s32 mField64; /* 0x64 */
+} UnkObj189A08_sp10;
+typedef struct UnkObj189A08_temp_s3
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj189A08_temp_s3;
+typedef struct UnkObj189A08_temp_v0
+{
+    char pad00[0x68];
+    s32 mField68; /* 0x68 */
+} UnkObj189A08_temp_v0;
+
+void func_00189A08(s32 arg0, s32 (*arg1)(s32, s32, s32), s32 arg2, s32 arg3, s32 arg4, s32 *arg5)
+{
+    s32 sp0;
+    s32 sp4;
+    s32 sp8;
+    s32 spC;
+    void *sp10;
+    s32 temp_a1;
+    s32 temp_t2;
+    s32 temp_t3;
+    s32 var_s1;
+    s32 var_s2;
+    s32 var_s5;
+    void *temp_s3;
+    void *temp_v0;
+
+    sp0 = arg2;
+    sp4 = arg3;
+    sp8 = arg4;
+    temp_v0 = lvGetLevelSetup(lvlevelnum);
+    sp10 = temp_v0;
+    if (data_0064A1C0 < 0xA)
+    {
+        temp_a1 = (~0 != arg0) ? arg0 : 0;
+        spC = arg0 + 1;
+        if (arg0 == -1)
+        {
+            spC = ((UnkObj189A08_temp_v0 *)temp_v0)->mField68;
+        }
+        var_s2 = temp_a1;
+        if (temp_a1 < spC)
+        {
+            var_s5 = temp_a1 * 0x58;
+            do
+            {
+                temp_s3 = ((UnkObj189A08_sp10 *)sp10)->mField64 + var_s5;
+                if ((arg1 == ((void *)0)) || (arg1(-1, var_s2, sp0) != 0))
+                {
+                    temp_t2 = *arg5;
+                    if (temp_t2 < sp8)
+                    {
+                        *(s32 *)((temp_t2 * 4) + sp4) = var_s2;
+                        *arg5 = temp_t2 + 1;
+                    }
+                }
+                for (var_s1 = 0; var_s1 < ((UnkObj189A08_temp_s3 *)temp_s3)->mField04; var_s1++)
+                {
+                    temp_t3 = *((s32 *)((var_s1 * 4) + (u8 *)(temp_s3 + 8)));
+                    if (temp_t3 < 0)
+                    {
+                        data_0064A1C0 += 1;
+                        func_00189A08(~temp_t3, arg1, sp0, sp4, sp8, arg5);
+                        data_0064A1C0 -= 1;
+                    }
+                }
+                var_s2 += 1;
+                var_s5 += 0x58;
+            } while (var_s2 < spC);
+        }
+    }
+    return;
 }

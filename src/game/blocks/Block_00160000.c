@@ -748,7 +748,7 @@ s32 func_00162D00(void)
     return (s32)data_00714960;
 }
 
-void guiRestart();
+void guiRestart(void);
 
 /* Synthesized from m2c (0x00161410) */
 // name: TS2 OPM53 SCUS-97176 symtab guiReset (front/gui.c)
@@ -1342,6 +1342,97 @@ block_10:
         var_a5 = 0x20;
         var_a6 = 0x3F;
         goto block_10;
+    }
+    return;
+}
+
+extern s32 data_00615DA8;
+extern s32 data_00644E58;
+extern s32 * data_00644FC4;
+extern s32 data_00644FC8;
+extern s32 data_007CB1F8;
+void *preloadGetTexName(void *);
+extern s32 data_00644E80;
+
+/* Synthesized from m2c (0x001611E0) */
+typedef struct UnkObj1611E0_temp_v0
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj1611E0_temp_v0;
+typedef struct UnkObj1611E0_var_s0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    void *mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+} UnkObj1611E0_var_s0;
+typedef struct UnkObj1611E0_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    char pad18[0x8];
+    s32 mField20; /* 0x20 */
+} UnkObj1611E0_elem;
+
+void guiRestart(void)
+{
+    s32 *temp_t3;
+    s32 *var_s0;
+    s32 *var_s1;
+    s32 *var_t3;
+    s32 *var_s0_2;
+    s32 var_s2;
+    void *temp_v0;
+
+    data_00644FC8 = 1;
+    var_s0 = &data_0063D2D8;
+    data_00644FC8 = 1;
+    do
+    {
+        if (((UnkObj1611E0_var_s0 *)var_s0)->mField08 != 0x40000000)
+        {
+            ((UnkObj1611E0_var_s0 *)var_s0)->mField14 = -1;
+        }
+        temp_t3 = ((UnkObj1611E0_var_s0 *)var_s0)->mField10;
+        if (temp_t3 != ((void *)0))
+        {
+            temp_v0 = preloadGetTexName(temp_t3);
+            if (temp_v0 != ((void *)0))
+            {
+                ((UnkObj1611E0_var_s0 *)var_s0)->mField14 = (s32) ((UnkObj1611E0_temp_v0 *)temp_v0)->mField14;
+            }
+        }
+        var_s0 += 6;
+    } while ((s32) var_s0 < (s32) (&data_0063D2D8 + 0x5F40));
+    ((UnkObj1611E0_elem *)(u8 *)(&data_00615DA8))->mField00 = miscTextureGetNum(0x2A0);
+    var_s2 = 0x4A;
+    ((UnkObj1611E0_elem *)(u8 *)(&data_00615DA8))->mField04 = miscTextureGetNum(0x2A1);
+    ((UnkObj1611E0_elem *)(u8 *)(&data_00615DA8))->mField08 = miscTextureGetNum(0x2A2);
+    ((UnkObj1611E0_elem *)(u8 *)(&data_00615DA8))->mField0C = miscTextureGetNum(0x2A3);
+    ((UnkObj1611E0_elem *)(u8 *)(&data_00615DA8))->mField10 = miscTextureGetNum(0x2A4);
+    ((UnkObj1611E0_elem *)(u8 *)(&data_00615DA8))->mField20 = miscTextureGetNum(0x2A6);
+    for (var_s2 = 0; var_s2 < 0x4B; var_s2++)
+    {
+        if (*((s32 *)(((u8 *)&data_00644FD0 + (var_s2 * 4)))) >= 0)
+        {
+            *((s32 *)((u8 *)&data_00644FD0 + (var_s2 * 4))) = ((UnkObj1611E0_elem *)(u8 *)(preloadGetTexName(((s32 *)((u8 *)&data_007CB1F8 + (var_s2 * 0x26))))))->mField14;
+        }
+    }
+    if (lvlevelnum < 0x65)
+    {
+        var_t3 = &data_00644E58;
+        data_00644FC4 = var_t3;
+    }
+    else
+    {
+        var_t3 = (s32 *)&data_00644E80;
+        data_00644FC4 = var_t3;
     }
     return;
 }

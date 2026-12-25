@@ -1034,3 +1034,79 @@ void *func_003766C0(s32 arg0, s32 arg1, s32 arg2)
     }
     return ((void *)0);
 }
+
+extern s32 data_0066B924;
+void func_003A2608(f32, f32, f32);
+
+/* Synthesized from m2c (0x00377E50) */
+typedef struct UnkObj377E50
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj377E50;
+typedef struct UnkObj377E50_data_0069C3A8
+{
+    char pad00[0x4];
+    s16 mField04; /* 0x04 */
+    char pad06[0x2];
+    s16 mField08; /* 0x08 */
+    u8 mField0A; /* 0x0A */
+    u8 mField0B; /* 0x0B */
+    u8 mField0C; /* 0x0C */
+    char pad0D[0x3];
+    f32 mField10; /* 0x10 */
+    char pad14[0x10];
+    s32 mField24; /* 0x24 */
+    char pad28[0x4];
+    s32 mField2C; /* 0x2C */
+} UnkObj377E50_data_0069C3A8;
+
+s32 func_00377E50(UnkObj377E50 *arg0)
+{
+    s16 temp_t2;
+    s16 temp_t2_2;
+    s32 var_t0;
+    u8 temp_t1;
+    temp_t2 = ((UnkObj377E50_data_0069C3A8 *)data_0069C3A8)->mField04;
+    var_t0 = 0x435A5332;
+    if (temp_t2 != 1)
+    {
+        if (temp_t2 < 2)
+        {
+            var_t0 = 0x435A5331;
+            if (temp_t2 != 0)
+            {
+                goto block_3;
+            }
+        }
+        else
+        {
+            var_t0 = 0x435A5333;
+            if (temp_t2 != 2)
+            {
+                var_t0 = 0x435A5334;
+                if (temp_t2 != 3)
+                {
+block_3:
+                    var_t0 = 0x435A5335;
+                }
+            }
+        }
+    }
+    if ((((UnkObj377E50_data_0069C3A8 *)data_0069C3A8)->mField10 <= 0.0f) && ((s32) ((UnkObj377E50_data_0069C3A8 *)data_0069C3A8)->mField0A < ((UnkObj377E50_data_0069C3A8 *)data_0069C3A8)->mField24) && (var_t0 >= arg0->mField28) && (data_0066B924 < 0xC))
+    {
+        ((UnkObj377E50_data_0069C3A8 *)data_0069C3A8)->mField10 = (f32) ((UnkObj377E50_data_0069C3A8 *)data_0069C3A8)->mField2C;
+        ((UnkObj377E50_data_0069C3A8 *)data_0069C3A8)->mField0C = (u8) (((UnkObj377E50_data_0069C3A8 *)data_0069C3A8)->mField0C + 1);
+        ((UnkObj377E50_data_0069C3A8 *)data_0069C3A8)->mField0A = (u8) (((UnkObj377E50_data_0069C3A8 *)data_0069C3A8)->mField0A + 1);
+        if ((data_00628EB8 == 0) && (temp_t2_2 = ((UnkObj377E50_data_0069C3A8 *)data_0069C3A8)->mField08, ((temp_t2_2 < 3) == 0)) && (temp_t1 = ((UnkObj377E50_data_0069C3A8 *)data_0069C3A8)->mField0B, (((s32) temp_t1 < (temp_t2_2 - 2)) != 0)))
+        {
+            if (((UnkObj377E50_data_0069C3A8 *)data_0069C3A8)->mField0A == (((s32) ((UnkObj377E50_data_0069C3A8 *)data_0069C3A8)->mField24 / (s32) (temp_t2_2 - 1)) * (temp_t1 + 1)))
+            {
+                func_003A2608(7.63f, 0.0f, -2.26f);
+                ((UnkObj377E50_data_0069C3A8 *)data_0069C3A8)->mField0B = (u8) (((UnkObj377E50_data_0069C3A8 *)data_0069C3A8)->mField0B + 1);
+            }
+        }
+        return 1;
+    }
+    return 0;
+}

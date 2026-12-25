@@ -1062,3 +1062,77 @@ void func_004A2FE8(UnkObj4A2FE8 *arg0)
     func_001582D8(data_00643674, 90.5f - arg0->mField64);
     return;
 }
+
+void func_0049FB70();
+extern char data_006B6BD0;
+void func_0014E9B0(s32, s32, s32);
+void func_0014EA20();
+void func_0014EAD0(s32, s32, s32, s32, void *, f32, f32);
+void func_0014ED80(s32, s32, s32, s32, s32);
+void func_0014F1C8(f32);
+
+/* Synthesized from m2c (0x004A1810) */
+typedef struct UnkObj4A1810
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj4A1810;
+typedef struct UnkObj4A1810_temp_s0
+{
+    char pad00[0x2];
+    s16 mField02; /* 0x02 */
+    char pad04[0xB8];
+    s32 mFieldBC; /* 0xBC */
+} UnkObj4A1810_temp_s0;
+typedef struct UnkObj4A1810_temp_t3_2
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj4A1810_temp_t3_2;
+typedef struct UnkObj4A1810_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj4A1810_elem;
+
+void func_004A1810(UnkObj4A1810 *arg0, s32 arg1)
+{
+    s32 (*temp_t2)();
+    s32 temp_s1;
+    s32 temp_s2;
+    s32 temp_t3;
+    s32 var_s4;
+    void *temp_s0;
+    void *temp_t3_2;
+
+    if (func_004A1788(arg0) != 0)
+    {
+        var_s4 = 0;
+        func_0014ED80(func_00104B28(arg0->mField00), -1, 0, 0, 0);
+        func_0014E9B0(1, 1, ((data_006C3E60->mField254 ^ 4) == 0) ? 4 : 5);
+        for (var_s4 = 0; var_s4 < arg0->mField08; var_s4++)
+        {
+            s32 temp_s2 = *(s32 *)((var_s4 * 4) + arg0->mField04);
+            temp_s0 = (temp_s2 * 0xC4) + &data_006B6F48;
+            temp_t3_2 = (((UnkObj4A1810_temp_s0 *)temp_s0)->mField02 * 0x18) + &data_006B6BD0;
+            temp_s1 = ((UnkObj4A1810_temp_t3_2 *)temp_t3_2)->mField0C;
+            void *shown = arg0;
+            temp_t2 = ((UnkObj4A1810_temp_t3_2 *)temp_t3_2)->mField10;
+            if ((((void *)0) == temp_t2) || ((shown = arg1, (temp_t2())) && (shown = temp_s1, (temp_s1 == 0))))
+            {
+                shown = arg1;
+            }
+            if (((UnkObj4A1810_elem *)(u8 *)(((data_006C3E68 * 0x1C) + temp_s0)))->mField0C != -1)
+            {
+                func_0014EAD0(0, temp_s2, 0, shown, func_0049FB70, 8.639999f, 10.799999f);
+                func_0014E4D0(((UnkObj4A1810_temp_s0 *)temp_s0)->mFieldBC);
+            }
+        }
+        func_0014EA20();
+        func_0014EEA8();
+        func_0014F1C8(0.0f);
+    }
+    return;
+}

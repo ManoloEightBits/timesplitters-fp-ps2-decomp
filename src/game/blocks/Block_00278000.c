@@ -158,7 +158,7 @@ void func_00279F50(void)
 }
 
 extern s32 data_0066B55C;
-void func_00279F98();
+void func_00279F98(void);
 void func_0027A0D8(s32);
 
 /* Synthesized from m2c (0x0027A048) */
@@ -465,5 +465,33 @@ void func_00278488(UnkObj278488 *arg0, f32 fparg0, f32 fparg1)
     arg0->mField00 = axis[0];
     arg0->mField04 = axis[1];
     arg0->mField08 = axis[2];
+    return;
+}
+
+f32 func_00277F18();
+
+/* Synthesized from m2c (0x00279F98) */
+void func_00279F98(void)
+{
+    f32 temp_f20;
+    f32 temp_f21;
+    s32 *temp_t3;
+    s32 *var_s0;
+    s32 temp_t1;
+    s32 var_s1;
+
+    var_s1 = 0x17;
+    temp_f21 = 23.0f;
+    var_s0 = &data_00812AE8;
+    temp_f20 = 0.5f;
+    do
+    {
+        var_s1 -= 1;
+        temp_t3 = &(&data_00812AE8)[(s32) ((func_00277F18() * 23.0f) + 0.5f)];
+        temp_t1 = *var_s0;
+        *var_s0 = *temp_t3;
+        *temp_t3 = temp_t1;
+        var_s0 += 1;
+    } while (var_s1 >= 0);
     return;
 }

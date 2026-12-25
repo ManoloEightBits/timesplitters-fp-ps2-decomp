@@ -2633,3 +2633,11 @@ void func_00516848(UnkObj516848 *arg0)
     }
     return;
 }
+
+s32 func_00512358();
+
+/* Synthesized from m2c (0x00515B60) */
+s32 func_00515B60(s32 arg0, s32 arg1)
+{
+    return (data_006EC848->mField0C + (arg1 * 0x4C)) == func_00512358();
+}
