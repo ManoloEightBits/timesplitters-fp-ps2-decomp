@@ -74,7 +74,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `func_00427E68` (the packing of the colour), `func_00123430` (vectors on the stack), `func_00428540` (which value goes in
      which saved register).
    - **Name sweep** (asked for by the owner, 2026-12-22, twice on 2026-12-23, twice on 2026-12-24 and on 2026-12-26): 43 functions named from TS2, then 172, 46, 48, 34 and 25 more
-     (`docs/BINARY.md`, "Functions named from *TimeSplitters 2*"), and 6 kernel calls. Next: eight likely ones listed there, the
+     (`docs/BINARY.md`, "Functions named from *TimeSplitters 2*"), 11 more globals on 2026-12-26, and 6 kernel calls. Next: eight likely ones listed there, the
      gaps with the same number of functions on both sides (`ts2_match.py gaps`), and TS2's names for the fields and globals that the
      functions now named use, each checked in our code.
    - **Medium functions by hand** (the owner's choice, 2026-12-22): `draft_lab.py rank` lists them. Closest and still open:

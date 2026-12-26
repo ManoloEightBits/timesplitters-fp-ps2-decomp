@@ -19,7 +19,7 @@ void func_004D8628();      // 0x004D8628
 s32 func_004DBC18(s32 arg0);      // 0x004DBC18
 extern char data_006D1A30;
 extern s32 data_006D6AB4;
-extern s32 data_006D6AC0;
+extern s32 creditspagetime;
 
 void func_004D8110()
 {
@@ -58,7 +58,7 @@ void creditsEnd()
 // name: TS2 OPM53 SCUS-97176 symtab creditsTextReset (fx/credits.c)
 void creditsTextReset()
 {
-    data_006D6AC0 = 0;
+    creditspagetime = 0;
     data_006D6AB4 = 0;
 }
 
@@ -142,7 +142,7 @@ void creditsGfx(void)
     dlFillRectangle(0, 0, data_0066EBAC, data_0066EBB0, 0xF);
 }
 
-extern s32 data_0064606C;
+extern s32 roomprops;
 
 /* Synthesized from m2c (0x004DAD78) */
 typedef struct UnkObj4DAD78_elem
@@ -153,7 +153,7 @@ typedef struct UnkObj4DAD78_elem
 
 s32 func_004DAD78(void)
 {
-    return ((UnkObj4DAD78_elem *)(u8 *)(*(s32 *)((currentplayer->mFieldDF8 * 4) + data_0064606C)))->mField8C == 0x16;
+    return ((UnkObj4DAD78_elem *)(u8 *)(*(s32 *)((currentplayer->mFieldDF8 * 4) + roomprops)))->mField8C == 0x16;
 }
 
 s32 func_004DB220(s32);

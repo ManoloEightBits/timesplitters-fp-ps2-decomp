@@ -8,7 +8,7 @@
 
 extern s32 data_0064A4D0;
 extern s32 data_0064AEB4;
-extern s32 data_0064AEB8;
+extern s32 max_props;
 
 void func_00196CE8()
 {
@@ -17,7 +17,7 @@ void func_00196CE8()
 // name: TS2 OPM53 SCUS-97176 symtab propRoomForMoreProps (prop/prop.c)
 s32 propRoomForMoreProps(s32 arg0)
 {
-    return ((data_0064AEB4 - data_0064AEB8) + arg0 + 4) < data_0064A4D0;
+    return ((data_0064AEB4 - max_props) + arg0 + 4) < data_0064A4D0;
 }
 
 void propSwipeTest();

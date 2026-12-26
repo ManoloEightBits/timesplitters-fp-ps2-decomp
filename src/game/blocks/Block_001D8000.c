@@ -327,7 +327,7 @@ void func_001D86A8(UnkObj1D86A8 *arg0)
     arg0->mField140 = -1;
 }
 
-extern s32 data_0064606C;
+extern s32 roomprops;
 void func_0017CA68();
 void func_0017CAD8(void *);
 void func_0017CB40(void *);
@@ -397,9 +397,9 @@ void func_001DA130(UnkObj1DA130 *arg0)
 block_6:
         func_0017CB40(&sp0);
         func_001E6088(arg0);
-        if (func_0017D208(((UnkObj1DA130_elem *)(u8 *)(*(s32 *)((arg0->mFieldF4 * 4) + data_0064606C)))->mField04, ((u8 *)arg0) + 0x20, ((u8 *)arg0) + 0x68, 1, ((u8 *)arg0) + 0x114, ((u8 *)arg0) + 0x120, 0) != 0)
+        if (func_0017D208(((UnkObj1DA130_elem *)(u8 *)(*(s32 *)((arg0->mFieldF4 * 4) + roomprops)))->mField04, ((u8 *)arg0) + 0x20, ((u8 *)arg0) + 0x68, 1, ((u8 *)arg0) + 0x114, ((u8 *)arg0) + 0x120, 0) != 0)
         {
-            arg0->mField12C = (s32) *(s32 *)((arg0->mFieldF4 * 4) + data_0064606C);
+            arg0->mField12C = (s32) *(s32 *)((arg0->mFieldF4 * 4) + roomprops);
             func_0017CA68();
             func_0017CB40(((u8 *)arg0) + 0x130);
             func_0017CAD8(&sp0);

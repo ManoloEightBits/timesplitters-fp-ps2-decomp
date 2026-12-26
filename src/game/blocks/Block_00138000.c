@@ -13,7 +13,7 @@ void Inflate();                 // 0x00138740
 void func_001398A8();                 // 0x001398A8
 void func_005D7D54(s32, s32, s32);    // 0x005D7D54
 void func_005D7F08(void *, s32, s32); // 0x005D7F08
-s32 func_005DA074(s32);               // 0x005DA074
+s32 func_005DA074();                  // 0x005DA074
 void func_005DA1B8(s32, s32);         // 0x005DA1B8
 extern char data_00627E38;
 extern s32 data_0060CD08;
@@ -822,4 +822,91 @@ void func_0013A798(UnkObj13A798 *arg0, s32 arg1, s32 arg2)
             }
         }
     }
+}
+
+typedef struct PreloadEntry_s
+{
+    u16 type;
+    u16 unk2;
+    s32 unk4;
+    s32 unk8;
+    char *name;
+    s32 unk10;
+    s32 unk14;
+} PreloadEntry_s;
+
+// name: TS2 OPM53 SCUS-97176 symtab preloadGetFile (file/preload.c)
+PreloadEntry_s *preloadGetFile(char *arg0)
+{
+    s32 i;
+
+    if (arg0 == NULL)
+    {
+        return NULL;
+    }
+    for (i = 0; i < numpreload; i++)
+    {
+        if (((PreloadEntry_s *)&data_007A09C8)[i].type == 0 && func_005DA074(((PreloadEntry_s *)&data_007A09C8)[i].name, arg0) == 0)
+        {
+            return &((PreloadEntry_s *)&data_007A09C8)[i];
+        }
+    }
+    return NULL;
+}
+
+// name: TS2 OPM53 SCUS-97176 symtab preloadGetFileLocal (file/preload.c)
+PreloadEntry_s *preloadGetFileLocal(char *arg0)
+{
+    s32 i;
+
+    if (arg0 == NULL)
+    {
+        return NULL;
+    }
+    for (i = 0; i < numpreload; i++)
+    {
+        if (((PreloadEntry_s *)&data_007A09C8)[i].type == 4 && func_005DA074(((PreloadEntry_s *)&data_007A09C8)[i].name, arg0) == 0)
+        {
+            return &((PreloadEntry_s *)&data_007A09C8)[i];
+        }
+    }
+    return NULL;
+}
+
+// name: TS2 OPM53 SCUS-97176 symtab preloadGetObAfter (file/preload.c)
+PreloadEntry_s *preloadGetObAfter(char *arg0)
+{
+    s32 i;
+
+    if (arg0 == NULL)
+    {
+        return NULL;
+    }
+    for (i = 0; i < numpreload; i++)
+    {
+        if (((PreloadEntry_s *)&data_007A09C8)[i].type == 6 && func_005DA074(((PreloadEntry_s *)&data_007A09C8)[i].name, arg0) == 0)
+        {
+            return &((PreloadEntry_s *)&data_007A09C8)[i];
+        }
+    }
+    return NULL;
+}
+
+// name: TS2 OPM53 SCUS-97176 symtab preloadGetTexName (file/preload.c)
+PreloadEntry_s *preloadGetTexName(char *arg0)
+{
+    s32 i;
+
+    if (arg0 == NULL)
+    {
+        return NULL;
+    }
+    for (i = 0; i < numpreload; i++)
+    {
+        if (((PreloadEntry_s *)&data_007A09C8)[i].type == 2 && func_005DA074(((PreloadEntry_s *)&data_007A09C8)[i].name, arg0) == 0)
+        {
+            return &((PreloadEntry_s *)&data_007A09C8)[i];
+        }
+    }
+    return NULL;
 }

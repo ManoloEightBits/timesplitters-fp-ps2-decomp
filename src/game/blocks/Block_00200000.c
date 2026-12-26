@@ -240,7 +240,7 @@ void func_00201008(UnkObj201008 *arg0)
     return;
 }
 
-extern s32 data_006600F8;
+extern s32 particleGroups;
 extern s32 data_0076E880;
 void particleFree(s32);
 
@@ -251,20 +251,20 @@ void func_00203E20(void)
     s32 var_s0;
     s32 var_s1;
 
-    if (data_006600F8 != 0)
+    if (particleGroups != 0)
     {
         var_s1 = 0;
         var_s0 = 0x63;
         do
         {
             var_s0 -= 1;
-            temp_a0_2 = data_006600F8 + var_s1;
+            temp_a0_2 = particleGroups + var_s1;
             var_s1 += 0xD0;
             particleFree(temp_a0_2);
         } while (var_s0 >= 0);
         if (data_0076E880 == 0)
         {
-            data_006600F8 = 0;
+            particleGroups = 0;
         }
     }
 }
@@ -419,11 +419,11 @@ void particleReset(void)
 
     if (data_00628E48 == 0)
     {
-        data_006600F8 = memAlloc(0x5140, 0);
+        particleGroups = memAlloc(0x5140, 0);
     }
     else
     {
-        data_006600F8 = memAlloc(0x5140, 1);
+        particleGroups = memAlloc(0x5140, 1);
     }
     func_0021CA68();
     func_00245110();

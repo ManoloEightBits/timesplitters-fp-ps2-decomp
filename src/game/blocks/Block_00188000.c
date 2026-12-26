@@ -382,7 +382,7 @@ void func_0018B4E0(void)
     func_0018B510(padPtrFromNum());
 }
 
-extern s32 data_0064A4D8;
+extern s32 propspawninfos;
 extern s32 levelprops;
 extern s32 data_0064DC98;
 extern s32 data_0064DCC0;
@@ -400,7 +400,7 @@ void func_0018BF08(void)
         levelprops = 0;
         data_0064DC98 = 0;
         data_0064DCC0 = 0;
-        data_0064A4D8 = 0;
+        propspawninfos = 0;
         data_0064DCC4 = 0;
     }
     func_001A2468();
@@ -490,7 +490,7 @@ extern s32 data_0064BA98;
 extern s32 data_007DDBE8;
 extern s32 data_0064A4D0;
 extern s32 data_0064AEB4;
-extern s32 data_0064AEB8;
+extern s32 max_props;
 void func_001278D8();
 void func_0018D880();
 void func_00193848();
@@ -513,12 +513,12 @@ void func_0018BC78(void)
     data_0064B078 = 0;
     data_0064B07C = 0;
     data_0064AEBC = 0;
-    data_0064AEB8 = 0;
+    max_props = 0;
     func_005D7F08(&data_0064B3E0, 0, 0x358);
     func_005D7F08(&data_0064B740, 0, 0x358);
     func_005D7F08(levelprops, 0, data_0064A4D0 * 0x300);
     func_005D7F08(&data_0064AEC0, 0, 0x1C0);
-    func_005D7F08(data_0064A4D8, 0, 0x190);
+    func_005D7F08(propspawninfos, 0, 0x190);
     func_0018D880();
     func_001A4430();
     func_001A2428();
@@ -819,7 +819,7 @@ s32 func_00189F30(UnkObj189F30 *arg0, s32 arg1, s32 arg2)
     return var_s1;
 }
 
-extern s32 data_0064A850;
+extern s32 p_numroomprops;
 extern void * data_007DDBE0;
 s32 memAlloc(s32, s32);
 void func_0018D8D0();
@@ -841,9 +841,9 @@ void func_0018BDD8(void)
     temp_t1 = (lvlevelnum == 0x65) ? 0x14 : 0x226;
     data_0064A4D0 = temp_t1;
     levelprops = memAlloc(((temp_t1 * 0x300) + 0xF) & ~0xF, 1);
-    data_0064A4D8 = memAlloc(0x190, 1);
+    propspawninfos = memAlloc(0x190, 1);
     data_007DDBE0 = memAlloc(0x5340, 1);
-    func_005D7F08(&data_0064A850, 0, 0x358);
+    func_005D7F08(&p_numroomprops, 0, 0x358);
     func_005D7F08(&data_0064B3E0, 0, 0x358);
     func_005D7F08(&data_0064B740, 0, 0x358);
     func_001A4470();

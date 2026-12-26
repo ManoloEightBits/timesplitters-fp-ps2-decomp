@@ -268,7 +268,7 @@ void func_00231E68(void)
     data_0066106C = func_00522778(func_00232F68, 1);
 }
 
-extern s32 data_00660FC8;
+extern s32 cloudsEnabled;
 void preloadAddTexName(const char *, s32);
 s32 lvGetSkyPropNum();
 
@@ -283,7 +283,7 @@ void skyPreload(void)
     {
         func_0018C410(temp_v0);
     }
-    if ((data_00660FC8 != 0) && (data_00805BD8 == 0))
+    if ((cloudsEnabled != 0) && (data_00805BD8 == 0))
     {
         preloadAddTexName("textures/misc/clouds256x256.raw", 0);
     }
@@ -301,7 +301,7 @@ void skyGfx(void)
     s32 temp_s0;
     s32 temp_s1;
 
-    if (data_00660FC8 != 0)
+    if (cloudsEnabled != 0)
     {
         temp_s1 = dlSetBlend(1);
         temp_s0 = dlSetZB(0);
@@ -520,10 +520,10 @@ void skyReset(void)
     cloudsRot = 0;
     cloudSpeedU = 0.02f;
     cloudSpeedV = 0.011f;
-    data_00660FC8 = 1;
+    cloudsEnabled = 1;
     if ((lvGetSkySetting() == ((void *)0)) || (((*(s32 *)((u8 *)(lvGetSkySetting()) + 0x10)) == 0) && ((*(s32 *)((u8 *)(lvGetSkySetting()) + 0x14)) == 0)))
     {
-        data_00660FC8 = 0;
+        cloudsEnabled = 0;
         var_t3 = &data_00805BD8;
     }
     *var_t3 = 0;
@@ -575,7 +575,7 @@ void func_00232598(UnkObj232598 *arg0)
     return;
 }
 
-extern s32 data_00660FB0;
+extern s32 skytexnum;
 void func_0022FAA8(void *);
 
 /* Synthesized from m2c (0x002306D8) */
@@ -631,7 +631,7 @@ void skyCloudsMeshesReset(void)
             mesh->r = r;
             mesh->g = g;
             mesh->b = b;
-            mesh->texture = data_00660FB0;
+            mesh->texture = skytexnum;
             mesh->mField108 = data_00805BC8;
             mesh->mField10C = data_00805BCC;
             func_0022FAA8(mesh);
@@ -660,7 +660,7 @@ void skyRestart(void)
 {
     typedef struct { s32 words[15]; } Setup;
 
-    if (data_00660FC8 != 0)
+    if (cloudsEnabled != 0)
     {
         if (data_00805BD8 != 0)
         {
@@ -668,7 +668,7 @@ void skyRestart(void)
         }
         else
         {
-            data_00660FB0 = ((UnkObj230E18_elem *)preloadGetTexName(&data_00719B48))->mField14;
+            skytexnum = ((UnkObj230E18_elem *)preloadGetTexName(&data_00719B48))->mField14;
         }
         skyCloudsMeshesReset();
     }

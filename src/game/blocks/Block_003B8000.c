@@ -457,7 +457,7 @@ void func_003B9580(s32 arg0)
     func_00377310();
 }
 
-extern s32 data_00653A4C;
+extern s32 camNumViews;
 void *padPtrFromNum();
 
 /* Synthesized from m2c (0x003B9778) */
@@ -479,7 +479,7 @@ s32 func_003B9778(void)
 {
     UnkObj3B9778_temp_a2 *t = (void *)padPtrFromNum();
     s32 i;
-    for (i = 0; i < data_00653A4C; i++)
+    for (i = 0; i < camNumViews; i++)
     {
         UnkObj3B9778_var_t0 *c = (void *)((s32)camAllViews + i * 0x1000);
         if (c->mField21C & 0x80000000)

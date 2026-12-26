@@ -425,7 +425,7 @@ void func_001BEC10(UnkObj1BEC10 *arg0, UnkObj1BEC10_arg1 *arg1, s32 arg2)
     }
 }
 
-extern s32 data_00653A4C;
+extern s32 camNumViews;
 
 /* Synthesized from m2c (0x001BF710) */
 // name: TS2 OPM53 SCUS-97176 symtab camSetMode (cam/cam.c)
@@ -435,9 +435,9 @@ void camSetMode(s32 arg0)
     s32 var_t1;
 
     data_00653A7C = arg0;
-    if ((arg0 != 0) && (data_00653A4C > 0))
+    if ((arg0 != 0) && (camNumViews > 0))
     {
-        var_t1 = data_00653A4C;
+        var_t1 = camNumViews;
         var_t2 = (s32)camAllViews + 0x26C;
         do
         {
@@ -451,7 +451,7 @@ void camSetMode(s32 arg0)
 extern s32 data_00653034;
 extern f32 data_00653038;
 extern s32 bgNumRooms;
-extern s32 data_0064606C;
+extern s32 roomprops;
 f32 func_001967D8(s32, s32, s32 *, s32 *);
 f32 func_001BC4C8(s32, s32, s32, s32, void *);
 
@@ -500,7 +500,7 @@ f32 moveFindFloorRoom(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4)
     }
     else
     {
-        temp_t3 = *(s32 *)((arg0 * 4) + data_0064606C);
+        temp_t3 = *(s32 *)((arg0 * 4) + roomprops);
         var_f20 = func_001BC4C8(((UnkObj1BC6E0_temp_t3 *)temp_t3)->mField1E0, ((UnkObj1BC6E0_temp_t3 *)temp_t3)->mField1F0, ((UnkObj1BC6E0_elem *)(u8 *)(((UnkObj1BC6E0_temp_t3 *)temp_t3)->mField04))->mField40, arg1, &sp0);
         if (data_00653038 < var_f20)
         {

@@ -115,7 +115,7 @@ extern s32 data_00645FF8;
 extern s32 data_00646008;
 extern s32 data_00646034;
 extern s32 bgNumRooms;
-extern s32 data_0064606C;
+extern s32 roomprops;
 extern s32 data_00646070;
 extern s32 data_0076E880;
 void func_002C7E20(s32);
@@ -129,7 +129,7 @@ void func_0016B260(void)
         data_00646008 = 0;
         data_007CC280 = 0;
         data_00645FF8 = 0;
-        data_0064606C = 0;
+        roomprops = 0;
         data_00646060 = 0;
         bgNumRooms = 0;
         if ((data_00646070 != 0) && (data_00646034 != -1))

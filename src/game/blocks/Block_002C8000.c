@@ -351,7 +351,7 @@ s32 func_002CBB80(void)
     return *(s32 *)((data_0081D3CC * 4) + (u8 *)&data_0081D3E0) == data_0081D3C0;
 }
 
-extern char data_00671358;
+extern char zbval;
 extern s32 data_00671390;
 extern s32 data_0081D3C4;
 extern char data_0081D3D0;
@@ -378,7 +378,7 @@ s32 zbtestStartAddGlow(s32 arg0, s32 arg1, s32 arg2)
     if (temp_t0 < 0x44)
     {
         var_v0 = 1;
-        temp_t3 = *(s32 *)(temp_a7 + (u8 *)&data_00671358) + (temp_t0 * 0xFC);
+        temp_t3 = *(s32 *)(temp_a7 + (u8 *)&zbval) + (temp_t0 * 0xFC);
         ((UnkObj2CB4C0_temp_t3 *)temp_t3)->mField00 = arg0;
         ((UnkObj2CB4C0_temp_t3 *)temp_t3)->mField04 = arg1;
         ((UnkObj2CB4C0_temp_t3 *)temp_t3)->mField08 = arg2;
@@ -428,7 +428,7 @@ void zbtestEnd(void)
     if (data_0076E880 == 0)
     {
         data_00671350 = 0;
-        var_t2 = &data_00671358;
+        var_t2 = &zbval;
         var_t3 = 3;
         do
         {
@@ -751,8 +751,8 @@ void zbtestReset(void)
     {
         for (i = 0; i < 4; i++)
         {
-            ((s32 *)&data_00671358)[i] = memAlloc(0x42F0, 1);
-            func_005D7F08(((s32 *)&data_00671358)[i], 0, 0x42F0);
+            ((s32 *)&zbval)[i] = memAlloc(0x42F0, 1);
+            func_005D7F08(((s32 *)&zbval)[i], 0, 0x42F0);
         }
     }
     zbtestRestart();

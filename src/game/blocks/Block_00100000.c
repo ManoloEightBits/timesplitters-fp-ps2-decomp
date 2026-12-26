@@ -122,7 +122,7 @@ s32 func_00101DA8(void)
 
 extern s32 data_0060CD0C;
 extern s32 data_0066EBB4;
-extern s32 data_0066EBB8;
+extern s32 myargv;
 void func_0010257C(s32);
 void bossMakeAll();
 void func_00104068();
@@ -144,7 +144,7 @@ void func_00100690(void)
     func_00104068();
     bossMakeAll();
     func_005D7F08(&data_0060CD10, 0, 0x98);
-    func_002E46F0(data_0066EBB4, data_0066EBB8);
+    func_002E46F0(data_0066EBB4, myargv);
     func_0013E830(&data_0060CD10);
     if (((UnkObj100690_elem *)(u8 *)(&data_0060CD10))->mField4C != 0x67)
     {
@@ -353,7 +353,7 @@ s32 bossIsNextParm(void)
 {
     s32 var_v0;
 
-    if ((data_00780028 <= 0) || ((data_00780028 + 1) >= data_0066EBB4) || (var_v0 = 1, (*(*(s8 **)((u8 *)(((data_00780028 * 4) + data_0066EBB8)) + 4)) == 0x2D)))
+    if ((data_00780028 <= 0) || ((data_00780028 + 1) >= data_0066EBB4) || (var_v0 = 1, (*(*(s8 **)((u8 *)(((data_00780028 * 4) + myargv)) + 4)) == 0x2D)))
     {
         var_v0 = 0;
     }
@@ -544,7 +544,7 @@ s32 bossCheckParm(s8 *arg0)
         s32 i;
         for (i = 1; i < data_0066EBB4; i++)
         {
-            if (func_005D9D18(arg0, ((s32 *)(*(s32 *)&data_0066EBB8))[i]) == 0)
+            if (func_005D9D18(arg0, ((s32 *)(*(s32 *)&myargv))[i]) == 0)
             {
                 data_00780028 = i;
                 return i;
@@ -566,7 +566,7 @@ s32 bossGetNextParm(void)
     {
         temp_t2 = ((s32)*(void **)&data_00780028) + 1;
         *(void **)&data_00780028 = (void *)(temp_t2);
-        var_v0 = *(s32 *)((temp_t2 * 4) + ((s32)*(void **)&data_0066EBB8));
+        var_v0 = *(s32 *)((temp_t2 * 4) + ((s32)*(void **)&myargv));
     }
     else
     {

@@ -12,7 +12,7 @@ s32 func_0016C528(s32, s32, s32);                                               
 void bgLineTest(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); // 0x0016F018
 extern s32 data_00646008;
 extern s32 data_0064600C;
-extern s32 data_0064606C;
+extern s32 roomprops;
 
 s32 func_0016C600(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
@@ -25,7 +25,7 @@ s32 func_0016C600(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 
 s32 func_0016CC48(s32 arg0)
 {
-    return *(s32 *)((arg0 * 4) + data_0064606C);
+    return *(s32 *)((arg0 * 4) + roomprops);
 }
 
 void func_0016E218()
@@ -521,7 +521,7 @@ s32 func_0016CD80(s32 arg0, s32 arg1)
 
     if (arg1 != 0)
     {
-        var_v0 = ((UnkObj16CD80_elem *)(u8 *)(*(s32 *)((arg0 * 4) + data_0064606C)))->mField1F0;
+        var_v0 = ((UnkObj16CD80_elem *)(u8 *)(*(s32 *)((arg0 * 4) + roomprops)))->mField1F0;
     }
     else
     {
@@ -731,7 +731,7 @@ f32 func_0016F598(UnkObj16F598 *arg0, UnkObj16F598_arg1 *arg1, UnkObj16F598_arg2
     return ((1.5707964f - func_00278378(var_f12)) * 1.8e+02f) / 3.1415927f;
 }
 
-extern s32 data_00653A4C;
+extern s32 camNumViews;
 
 /* Synthesized from m2c (0x0016CEF0) */
 typedef struct UnkObj16CEF0_temp_t2
@@ -760,7 +760,7 @@ void func_0016CEF0(void)
         temp_s1 = ((UnkObj16CEF0_temp_t2 *)temp_t2)->mField20;
         if (temp_s1 != 0)
         {
-            for (j = 0; j < data_00653A4C; j++)
+            for (j = 0; j < camNumViews; j++)
             {
                 if ((temp_s1 >> j) & 1)
                 {

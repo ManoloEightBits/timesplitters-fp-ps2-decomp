@@ -560,7 +560,7 @@ s32 propGetAimProp(void)
     return var_s6;
 }
 
-extern s32 data_0064AEB8;
+extern s32 max_props;
 void func_00111CB0(s32);
 void func_0018F368(void *);
 struct UnkObj18FE08;
@@ -695,7 +695,7 @@ void func_0018F3D0(UnkObj18F3D0 *arg0)
     }
     arg0->mField2C = 0;
     arg0->mField28 = (s32) (arg0->mField28 | 0x80000000);
-    data_0064AEB8 += 1;
+    max_props += 1;
     return;
 }
 
