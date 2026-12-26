@@ -377,7 +377,7 @@ void setup_setControls(s32 arg0)
 
 extern s32 data_006B6BC0;
 void func_00468868();
-void func_00469A40();
+void func_00469A40(void);
 
 /* Synthesized from m2c (0x00469AD0) */
 void func_00469AD0(void)
@@ -2014,4 +2014,36 @@ void func_00469680(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         }
     }
     return;
+}
+
+extern s32 data_006B66B0;
+
+/* Synthesized from m2c (0x00469A40) */
+void func_00469A40(void)
+{
+    s32 var_t0;
+    u32 var_t1;
+    s32 temp_t3;
+
+    s32 *var_t2 = &data_006B66B0;
+    s32 *ptr;
+    var_t0 = 0;
+    do
+    {
+        temp_t3 = var_t0 * 4;
+        var_t1 = 0;
+        *(s32 *)(temp_t3 + &data_0082E9F8) = -1;
+        ptr = var_t2;
+        while (8U > var_t1)
+        {
+            if (var_t0 == *ptr)
+            {
+                *(s32 *)(temp_t3 + &data_0082E9F8) = var_t1 + 1;
+                break;
+            }
+            var_t1 += 1;
+            ptr++;
+        }
+        var_t0 += 1;
+    } while (var_t0 < 0x17);
 }

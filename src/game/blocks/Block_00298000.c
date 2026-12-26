@@ -481,7 +481,7 @@ s32 func_0029BEB0(s32 arg0)
 
 void func_00276488(void *, void *);
 void func_00298068(void *, void *, void *, void *);
-s32 func_0029A838();
+s32 func_0029A838(void);
 void func_0029AB10(void *, void *, void *);
 
 /* Synthesized from m2c (0x0029AB80) */
@@ -745,4 +745,40 @@ void func_0029B930(UnkObj29B930 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
     arg0->mField48 += fparg0;
     arg0->mField4C += fparg1;
     arg0->mField50 += fparg2;
+}
+
+/* Synthesized from m2c (0x0029A838) */
+typedef struct UnkObj29A838_var_t2
+{
+    char pad00[0x60];
+    s32 mField60; /* 0x60 */
+    char pad64[0x1C];
+    s32 mField80; /* 0x80 */
+} UnkObj29A838_var_t2;
+
+s32 func_0029A838(void)
+{
+    s32 var_t1;
+    s32 var_v0;
+    u16 var_t0;
+    void *var_t2;
+    var_v0 = -1;
+    var_t1 = 0;
+    var_t2 = data_00814558;
+    do
+    {
+        if (((UnkObj29A838_var_t2 *)var_t2)->mField60 == 0)
+        {
+            ((UnkObj29A838_var_t2 *)var_t2)->mField80 = 0;
+            data_0081455C += 1;
+            ((UnkObj29A838_var_t2 *)var_t2)->mField60 = 1;
+            var_v0 = var_t1;
+            var_t0 = 0;
+            var_t0 += 1;
+            break;
+        }
+        var_t1 += 1;
+        var_t2 += 0x90;
+    } while (var_t1 < 0x5D);
+    return var_v0;
 }
