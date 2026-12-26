@@ -820,7 +820,7 @@ extern char data_006708B0;
 extern char data_006708B8;
 extern s32 data_008193A8;
 extern s32 data_008193AC;
-s32 func_002C6030(s16, s16);
+s32 func_002C6030(s32 arg0, s32 arg1);
 
 /* Synthesized from m2c (0x002C5EF0) */
 void func_002C5EF0(s32 arg0, s32 arg1)
@@ -952,6 +952,29 @@ s32 func_002C7788(s32 arg0, s32 arg1, s32 arg2)
             }
             var_v0 = func_00577AB8(((UnkObj2C7788_temp_v0 *)temp_v0)->mField10, offset, var_v0_2);
         }
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x002C6030) */
+s32 func_002C6030(s32 arg0, s32 arg1)
+{
+    s32 temp_t3;
+    s32 var_t0;
+    s32 var_v0;
+
+    var_v0 = arg1;
+    var_t0 = 0;
+    if (arg1 >= 0x4000)
+    {
+        var_t0 = 1;
+        var_v0 = 0x7FFF - arg1;
+    }
+    temp_t3 = var_v0 * arg0;
+    var_v0 = temp_t3 / 0x1000;
+    if (var_t0 == 1)
+    {
+        var_v0 = 0x7FFF - var_v0;
     }
     return var_v0;
 }
