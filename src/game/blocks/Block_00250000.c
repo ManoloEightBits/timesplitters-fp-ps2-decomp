@@ -27,7 +27,8 @@ f32 func_00252AF8(void)
 
 extern s32 * thistexbuf;
 s32 miscTextureGetNum(s32);
-u32 func_002515D0(s32, void *, s32);
+struct UnkObj2515D0_arg1;
+s32 func_002515D0(s32 arg0, struct UnkObj2515D0_arg1 *arg1, s32 arg2);
 struct UnkObj251828_arg1;
 s32 func_00251828(s32 arg0, struct UnkObj251828_arg1 *arg1);
 void dlSelectTextureKick(s32);
@@ -311,5 +312,151 @@ void func_002520A0(s32 arg0, UnkObj2520A0_arg1 *arg1, s32 arg2, s32 arg3, f32 fp
         dlSelectTextureKick(texture);
         dlTextureRectangle(x, arg3 - h, right, arg3 + h, 0, 0, (s32)(fparg0 * (f32)((UnkObj2520A0_img *)(texture * 0x68 + *(s32 *)thistexbuf))->w) * 0x10, ((UnkObj2520A0_img *)(texture * 0x68 + *(s32 *)thistexbuf))->h * 0x10, colour);
         func_00251BF0(arg0, arg1, arg2, arg3, 0, fparg1);
+    }
+}
+
+s32 func_00251538(s32);
+f32 func_0010B208(const char *);
+typedef struct UnkObj2515D0_img
+{
+    u8 pad00[0x4C];
+    u16 w; /* 0x4C */
+    u8 pad4E[0x52 - 0x4E];
+    u16 h; /* 0x52 */
+} UnkObj2515D0_img;
+
+/* Synthesized from m2c (0x002515D0) */
+typedef struct UnkObj2515D0_arg1
+{
+    u32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    f32 mField14; /* 0x14 */
+    char pad18[0x4];
+    void *mField1C; /* 0x1C */
+} UnkObj2515D0_arg1;
+typedef struct UnkObj2515D0_elem
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+} UnkObj2515D0_elem;
+
+s32 func_002515D0(s32 arg0, UnkObj2515D0_arg1 *arg1, s32 arg2)
+{
+    f32 scale = arg1->mField14 * data_00661CF4;
+
+    switch (arg1->mField00)
+    {
+    case 1:
+        return func_00251538(func_002E5810(arg0));
+    case 3:
+        return (s32)((f32)(func_002E5810(arg0) / 30) * scale) + 0x10;
+    case 4:
+        if (arg1->mField1C != NULL)
+        {
+            s32 count = *(s32 *)arg1->mField1C;
+            s32 shift = -1;
+            s32 rows;
+            s32 per;
+            s32 all;
+
+            do
+            {
+                shift++;
+                all = count << shift;
+                for (per = all; per >= 2 && (arg2 < per || arg2 % per != 0); per--)
+                {
+                }
+                rows = arg2 / per;
+            } while (rows >= 2 && (all >> 2) < rows);
+            if (netGetNumLocalPlayers() >= 3 && rows >= 2)
+            {
+                return func_00251538(arg2);
+            }
+            return (s32)((f32)(((UnkObj2515D0_img *)(miscTextureGetNum(arg1->mField04) * 0x68 + *(s32 *)thistexbuf))->w / count * per) * scale);
+        }
+    default:
+    case 18:
+        return 0;
+    case 5:
+        return (s32)func_0010B208("00");
+    case 2:
+    case 6:
+    case 8:
+    case 9:
+        if (arg1->mField04 != -1)
+        {
+            return (s32)((f32)((UnkObj2515D0_img *)(*(s32 *)thistexbuf + miscTextureGetNum(arg1->mField04) * 0x68))->w * scale);
+        }
+        return 0;
+    }
+}
+
+s32 fptoui(f32);
+typedef struct UnkObj251D68_img
+{
+    u8 pad00[0x4C];
+    u16 w; /* 0x4C */
+    u8 pad4E[0x52 - 0x4E];
+    u16 h; /* 0x52 */
+} UnkObj251D68_img;
+
+/* Synthesized from m2c (0x00251D68) */
+typedef struct UnkObj251D68_arg1
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj251D68_arg1;
+typedef struct UnkObj251D68_temp_t2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj251D68_temp_t2;
+
+void func_00251D68(s32 arg0, UnkObj251D68_arg1 *arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0, f32 fparg1)
+{
+    f32 scale = data_00661CF4;
+
+    if (arg1->mField04 != -1 && arg1->mField08 != -1)
+    {
+        s32 texture = miscTextureGetNum(arg1->mField08);
+        s32 w;
+        s32 u0;
+        s32 u1 = 8;
+        u0 = 8;
+        s32 halfWidth = (s32)func_002515D0(arg0, arg1, 0) / 2;
+        s32 halfHeight = (s32)func_00251828(arg0, arg1) / 2;
+        s32 cap = (s32)(scale * 8.0f);
+        w = ((UnkObj251D68_img *)(texture * 0x68 + *(s32 *)thistexbuf))->w;
+        s32 h = ((UnkObj251D68_img *)(texture * 0x68 + *(s32 *)thistexbuf))->h;
+        s32 colour = (u8)(u32)(fparg1 * 127.0f) | 0x7F7F7F00;
+        s32 x0;
+        s32 x1;
+
+        if (arg4 != 0)
+        {
+            s32 end = (arg2 + halfWidth) - cap;
+
+            u0 = (s32)(fparg0 * (f32)(w - 0x10)) + 8;
+            x0 = (s32)((f32)end - (f32)((halfWidth - cap) * 2) * fparg0);
+            x1 = end;
+        }
+        else
+        {
+            x0 = (arg2 - halfWidth) + cap;
+            u1 = (s32)(fparg0 * (f32)(w - 0x10)) + 8;
+            x1 = (s32)((f32)x0 + (f32)((halfWidth - cap) * 2) * fparg0);
+        }
+        dlSetBlend(1);
+        dlSelectTextureKick(texture);
+        dlTextureRectangle(x0, arg3 - halfHeight, x1, arg3 + halfHeight, u0 * 0x10, 0, u1 * 0x10, h * 0x10, colour);
+        texture = miscTextureGetNum(arg1->mField04);
+        dlSelectTextureKick(texture);
+        dlTextureRectangle((arg2 - halfWidth), arg3 - halfHeight, (arg2 - halfWidth) + cap, arg3 + halfHeight, 0, 0, 0x80, h * 0x10, colour);
+        dlTextureRectangle((arg2 + halfWidth) - cap, arg3 - halfHeight, (arg2 + halfWidth), arg3 + halfHeight, ((w - 8) << 4), 0, w * 0x10, h * 0x10, colour);
+        dlTextureRectangle((arg2 - halfWidth) + cap, arg3 - halfHeight, (arg2 + halfWidth) - cap, arg3 + halfHeight, 0x80, 0, ((w - 8) << 4), h * 0x10, colour);
     }
 }

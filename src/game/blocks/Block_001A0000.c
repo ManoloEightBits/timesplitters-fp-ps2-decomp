@@ -1039,7 +1039,7 @@ void func_001A3C50(UnkObj1A3C50 *arg0)
 
 extern s32 levellinks;
 s32 func_00185AE0(s32, void *);
-s32 func_00189298(void *);
+s32 padGetHallNum(void *);
 
 /* Synthesized from m2c (0x001A22E0) */
 typedef struct UnkObj1A22E0
@@ -1075,7 +1075,7 @@ void func_001A22E0(UnkObj1A22E0 *arg0)
     void *temp_s1;
 
     var_s2 = 0;
-    temp_v0 = func_00185AE0(func_00189298(padPtrFromNum(arg0->mFieldB4)), &sp0);
+    temp_v0 = func_00185AE0(padGetHallNum(padPtrFromNum(arg0->mFieldB4)), &sp0);
     if (temp_v0 > 0)
     {
         temp_f20 = 1.0f;
@@ -1131,7 +1131,7 @@ void func_001A2260(UnkObj1A2260 *arg0)
     s32 temp_t3;
     s32 var_v0;
 
-    var_v0 = func_00185AE0(func_00189298(padPtrFromNum(arg0->mFieldB4)), &sp0);
+    var_v0 = func_00185AE0(padGetHallNum(padPtrFromNum(arg0->mFieldB4)), &sp0);
     if (var_v0 > 0)
     {
         var_t1 = sp0;

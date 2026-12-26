@@ -13,7 +13,7 @@ s32 dlSetZB(s32);                      // 0x002CFD50
 s32 func_002D0488(s32);                      // 0x002D0488
 s32 dlSetBlend(s32);                      // 0x002D0960
 void dlFillRectangle(s32, s32, s32, s32, s32); // 0x002D19D0
-void func_002D29A0(s32, s32, s32, s32, s32); // 0x002D29A0
+void dlDrawLine(s32, s32, s32, s32, s32); // 0x002D29A0
 extern s32 lvlevelnum;
 extern s32 data_006EC7D0;
 
@@ -25,10 +25,10 @@ void func_00515BB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     temp_s4 = arg1 + 1;
     temp_s5 = arg0 + 1;
     dlFillRectangle(temp_s5, temp_s4, arg2 - 1, arg3 - 1, 0x14);
-    func_002D29A0(arg0, arg1, arg2, arg1, 0x50);
-    func_002D29A0(temp_s5, arg3, arg2 + 1, arg3, -0xC4);
-    func_002D29A0(arg0, temp_s4, arg0, arg3, 0x50);
-    func_002D29A0(arg2, temp_s4, arg2, arg3, -0xC4);
+    dlDrawLine(arg0, arg1, arg2, arg1, 0x50);
+    dlDrawLine(temp_s5, arg3, arg2 + 1, arg3, -0xC4);
+    dlDrawLine(arg0, temp_s4, arg0, arg3, 0x50);
+    dlDrawLine(arg2, temp_s4, arg2, arg3, -0xC4);
 }
 
 void func_005167C8()
@@ -395,10 +395,10 @@ void func_00515C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     temp_s5 = arg1 + 1;
     temp_s7 = arg0 + 1;
     dlFillRectangle(temp_s7, temp_s5, arg2 - 1, arg3 - 1, (arg4 & 0xFF) | ~0xFF);
-    func_002D29A0(arg0, arg1, arg2, arg1, (((arg4 + 0x3C) & 0xFF) | ~0xFF));
-    func_002D29A0(temp_s7, arg3, arg2 + 1, arg3, ((arg4 + 0x3C) & 0xFF));
-    func_002D29A0(arg0, temp_s5, arg0, arg3, (((arg4 + 0x3C) & 0xFF) | ~0xFF));
-    func_002D29A0(arg2, temp_s5, arg2, arg3, ((arg4 + 0x3C) & 0xFF));
+    dlDrawLine(arg0, arg1, arg2, arg1, (((arg4 + 0x3C) & 0xFF) | ~0xFF));
+    dlDrawLine(temp_s7, arg3, arg2 + 1, arg3, ((arg4 + 0x3C) & 0xFF));
+    dlDrawLine(arg0, temp_s5, arg0, arg3, (((arg4 + 0x3C) & 0xFF) | ~0xFF));
+    dlDrawLine(arg2, temp_s5, arg2, arg3, ((arg4 + 0x3C) & 0xFF));
 }
 
 /* Synthesized from m2c (0x005173C8) */

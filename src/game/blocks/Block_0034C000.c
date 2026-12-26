@@ -12,7 +12,7 @@
 void func_00111F70(s32);    // 0x00111F70
 s32 padPtrFromNum();        // 0x00185F38
 s32 padExtrefFromNum(s32);     // 0x00186000
-s32 func_00189298(s32);     // 0x00189298
+s32 padGetHallNum(s32);     // 0x00189298
 void func_0034C360(void);       // 0x0034C360
 extern s32 * data_008286A0;
 
@@ -28,7 +28,7 @@ s32 func_0034D468(s32 arg0)
     s32 var_v0;
     s32 var_v0_2;
 
-    temp_v0 = func_00189298(padPtrFromNum());
+    temp_v0 = padGetHallNum(padPtrFromNum());
     switch (temp_v0)
     {
     case 15:

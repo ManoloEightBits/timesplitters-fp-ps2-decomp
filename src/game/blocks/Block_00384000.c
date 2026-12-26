@@ -22,7 +22,7 @@ void func_00384CE0(UnkObj384CE0 *arg0, UnkObj384CE0_arg1 *arg1)
 }
 
 s32 padPtrFromNum(s32);
-s32 func_00189298(s32);
+s32 padGetHallNum(s32);
 s32 func_00384068(s32 *, s32, s32, s32);
 f32 func_003D6820(s32, s32);
 
@@ -46,14 +46,14 @@ s32 func_00384410(s32 arg0)
     var_s2 = -1;
     temp_s1 = func_00384068(&sp0, 0, 0, 0xA);
     var_f20 = 3.4028235e+38f;
-    temp_s3 = func_00189298(padPtrFromNum(arg0));
+    temp_s3 = padGetHallNum(padPtrFromNum(arg0));
     if (temp_s1 > 0)
     {
         var_s0 = temp_s1;
         var_s1 = &sp0;
         do
         {
-            temp_f0 = func_003D6820(temp_s3, func_00189298(padPtrFromNum(*var_s1)));
+            temp_f0 = func_003D6820(temp_s3, padGetHallNum(padPtrFromNum(*var_s1)));
             if ((var_s2 == -1) || (temp_f0 < var_f20))
             {
                 var_f20 = temp_f0;

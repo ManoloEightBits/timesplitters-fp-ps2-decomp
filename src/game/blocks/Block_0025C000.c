@@ -590,7 +590,7 @@ void func_0025F258(s32 arg0, f32 fparg0)
     return;
 }
 
-extern s32 data_00661CFC;
+extern f32 data_00661CFC;
 extern s32 data_00668718;
 f32 func_0010B208(void *);
 void func_0010D118(void *, s32, f32, f32);
@@ -764,4 +764,77 @@ void func_0025DCC0(void)
             }
         }
     }
+}
+
+typedef struct UnkObj25D428
+{
+    char pad00[0x1720];
+    f32 mField1720; /* 0x1720 */
+    char pad1724[0xC];
+    f32 mField1730; /* 0x1730 */
+} UnkObj25D428;
+typedef struct UnkObj25D428_arg1
+{
+    char pad00[0x1CC];
+    f32 mField1CC; /* 0x1CC */
+    char pad1D0[0x8];
+    f32 mField1D8; /* 0x1D8 */
+} UnkObj25D428_arg1;
+typedef struct UnkObj25D428_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+} UnkObj25D428_elem;
+
+extern s32 data_0066871C;
+extern f32 data_00661CF8;
+void func_002501D8(s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
+s32 func_00100A50();
+typedef struct UnkObj25D428_box
+{
+    s32 left;   /* 0x00 */
+    s32 top;    /* 0x04 */
+    s32 right;  /* 0x08 */
+    s32 bottom; /* 0x0C */
+} UnkObj25D428_box;
+
+void func_0025D428(UnkObj25D428 *arg0, UnkObj25D428_arg1 *arg1, s32 arg2, s32 arg3, f32 fparg0)
+{
+    f32 centre;
+    f32 half;
+    f32 left;
+    f32 right;
+    f32 top;
+    f32 bottom;
+    f32 level;
+    f32 part;
+    f32 glow;
+    s32 steps;
+    s32 before;
+
+    centre = (f32)((((UnkObj25D428_box *)&data_00668718)->left + currentwindow->left) + (((currentwindow->right - ((UnkObj25D428_box *)&data_00668718)->right) - (((UnkObj25D428_box *)&data_00668718)->left + currentwindow->left)) >> 1));
+    half = data_00661CF8 * 50.0f;
+    left = func_00100A50() != 0 ? centre - half * 1.333f : centre - half;
+    centre = (f32)((((UnkObj25D428_box *)&data_00668718)->left + currentwindow->left) + (((currentwindow->right - ((UnkObj25D428_box *)&data_00668718)->right) - (((UnkObj25D428_box *)&data_00668718)->left + currentwindow->left)) >> 1));
+    half = data_00661CF8 * 50.0f;
+    right = func_00100A50() != 0 ? centre + half * 1.333f : centre + half;
+    top = (f32)(data_0066871C + currentwindow->top);
+    bottom = top + data_00661CFC * 40.0f;
+    level = ((1.0f < (arg1 != NULL ? 1.0f - arg1->mField1CC / arg1->mField1D8 : 1.0f - fparg0) ? 1.0f : (arg1 != NULL ? 1.0f - arg1->mField1CC / arg1->mField1D8 : 1.0f - fparg0)) < 0.0f ? 0.0f : (1.0f < (arg1 != NULL ? 1.0f - arg1->mField1CC / arg1->mField1D8 : 1.0f - fparg0) ? 1.0f : (arg1 != NULL ? 1.0f - arg1->mField1CC / arg1->mField1D8 : 1.0f - fparg0)));
+    steps = (s32)(level * 6.0f);
+    before = (s32)(arg0->mField1720 * 6.0f);
+    part = ((1.0f < (6.0f - (f32)steps) * 0.16666666f ? 1.0f : (6.0f - (f32)steps) * 0.16666666f) < 0.0f ? 0.0f : (1.0f < (6.0f - (f32)steps) * 0.16666666f ? 1.0f : (6.0f - (f32)steps) * 0.16666666f));
+    glow = -1.0f;
+    if (before < steps)
+    {
+        arg0->mField1730 = 1.0f;
+    }
+    if (arg0->mField1730 > 0.0f)
+    {
+        glow = ((1.0f < part + 0.16666666f ? 1.0f : part + 0.16666666f) < 0.0f ? 0.0f : (1.0f < part + 0.16666666f ? 1.0f : part + 0.16666666f));
+        part = ((1.0f < part + arg0->mField1730 * 0.16666666f ? 1.0f : part + arg0->mField1730 * 0.16666666f) < 0.0f ? 0.0f : (1.0f < part + arg0->mField1730 * 0.16666666f ? 1.0f : part + arg0->mField1730 * 0.16666666f));
+    }
+    arg0->mField1720 = level;
+    func_002501D8(0, arg2, arg3, 0, left, top, right, bottom, part, glow, arg0->mField1730, func_00247038());
 }

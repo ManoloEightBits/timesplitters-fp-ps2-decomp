@@ -445,7 +445,7 @@ void preloadReset(void)
 }
 
 void func_00136118(s32, s32);
-void func_0027B970(f32);
+void loadbarSetAmountFileDone(f32);
 void func_0027BA00(s32);
 void emLoadTextureName(s32, s32, s32);
 void emLoadTextureNum(s32, s32, s32);
@@ -488,10 +488,10 @@ void func_00139700(void)
             }
             var_s1 += 1;
             var_s0 = ((UnkObj139700_var_s0 *)var_s0)->mField18;
-            func_0027B970((f32) var_s1 / (f32) data_007BA198);
+            loadbarSetAmountFileDone((f32) var_s1 / (f32) data_007BA198);
         } while (var_s0 != ((void *)0));
     }
-    func_0027B970(1.0f);
+    loadbarSetAmountFileDone(1.0f);
     return;
 }
 

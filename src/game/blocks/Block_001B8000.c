@@ -364,7 +364,7 @@ s32 func_001B82A8(void *, void *, void *, s32 *);
 void func_0028F0E0(void *);
 void func_004CEE58(void *, void *);
 s32 func_004D6170(void *);
-s32 func_004FB280(void *, void *);
+s32 netShouldProcessPickup(void *, void *);
 void func_004FB328(void *, void *);
 
 /* Synthesized from m2c (0x001B83D8) */
@@ -417,7 +417,7 @@ s32 func_001B83D8(UnkObj1B83D8 *arg0, UnkObj1B83D8_arg1 *arg1)
     sp0 = 0;
     sp4 = 0;
     if (((UnkObj1B83D8_elem *)arg1->mField7C)->mField08 >= lvnumplayers && data_00628E9D == 0xA) return 0;
-    if (func_004FB280(arg0, arg1) == 0) return 0;
+    if (netShouldProcessPickup(arg0, arg1) == 0) return 0;
     if (arg1->mField150 != 0 && (def->mField00 & 0x10)) return 0;
     if ((def->mField00 & 4) && ((UnkObj1B83D8_elem *)func_001A6E78(def->mField20))->mField10 != 2) return 0;
     if (lvlevelnum == 0x64 && (def->mField00 & 0x100) && func_004D6170(arg1) == 0) return 0;

@@ -244,7 +244,8 @@ typedef struct UnkObj278810_vec
     f32 z;
 } UnkObj278810_vec;
 
-f32 func_00278810(UnkObj278810 *arg0, UnkObj278810_arg1 *arg1, UnkObj278810_arg2 *arg2, UnkObj278810_arg3 *arg3, UnkObj278810_arg4 *arg4, f32 fparg0)
+// name: TS2 OPM53 SCUS-97176 symtab splineCatmullRomPoint2d (util/spline.c)
+f32 splineCatmullRomPoint2d(UnkObj278810 *arg0, UnkObj278810_arg1 *arg1, UnkObj278810_arg2 *arg2, UnkObj278810_arg3 *arg3, UnkObj278810_arg4 *arg4, f32 fparg0)
 {
     UnkObj278810_vec vec0;
     f32 temp_f12;

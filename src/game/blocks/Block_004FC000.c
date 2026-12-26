@@ -134,7 +134,8 @@ typedef struct UnkObj4FC0A0_elem
     s32 mField08; /* 0x08 */
 } UnkObj4FC0A0_elem;
 
-s32 func_004FC0A0(UnkObj4FC0A0 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab netIsAIChrLocal (net/net.c)
+s32 netIsAIChrLocal(UnkObj4FC0A0 *arg0)
 {
     s32 var_a7;
     s32 var_v0;

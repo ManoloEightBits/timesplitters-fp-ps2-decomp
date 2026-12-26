@@ -753,6 +753,25 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
 - **A clamped value in a second variable** (`func_0026DBE0`, `func_00266600`): with the same variable on both sides the branch is a `bc1tl`
   with a `mov.s`.
 - **A `sltiu` for a `switch` with a larger bound than its last case** (`func_00251828`): one more `case` that only breaks.
+- **An expression kept in a stack slot or a register too early** (`func_00251D68`): the edges of the bar were not variables but
+  `(arg2 - halfWidth)` written at each use; with variables gcse moves later sums into the branches (52 instructions away; 15 without).
+- **Two variables with swapped stack slots**: the slots follow the order of declaration, not of assignment (`s32 w; s32 u0; s32 u1 = 8;
+  u0 = 8;` in `func_00251D68`).
+- **A `move` of a value just computed** (`daddu $s4, $t7, $zero`): a local with its own name in the branch, copied after its use.
+- **An unexplained `nop` before a `default`** (`func_002515D0`): the last `if`/`return` pair written the other way round; the blocks of the
+  `switch` follow the order of the cases in the source, `default` included.
+- **`li $a0` in the delay slots of branches before other calls** is the argument of the call the branch goes to, not theirs
+  (`func_00248210`: m2c wrote `f(1)` for calls without arguments).
+- **A loop counter that starts at -1 and is incremented first**: `for (i = 0;; i++)` does not give it; `i = -1; do { i++; ...` does.
+- **Conversions of arguments placed before a call that another argument makes** (`func_002646C8`): the call went through an `inline`
+  function whose parameters are in another order; `drawAt(text, (f32)x, (f32)y, colour)` converts `x` and `y` before it computes `colour`.
+- **A loop that keeps the nearest of several values** (`func_00256810`): an `inline` function with its own locals; the order of
+  declaration of two locals decides which one gets the register and which the stack.
+- **Parameters that stay on the stack in the wrong slots** (`func_0024F8D0`): m2c lists the integers first, but registers do not show
+  how integers and floats alternate. With the floats first the slots agree; the callers' prototype has to change too.
+- **Registers rotated between a size and a colour** (`func_0024F8D0`): the size computed again in a branch was a local of that branch.
+- **Constants stored by the `case`s of a `switch`** (`func_00246D40`): each `case` assigns the global itself; the compiler joins the stores.
+- **`lhu` where ours gives `lh`** (`func_002646C8`): the prototype took an `s16`; with `s32` each caller reads its own field type.
 - **The same call written in both branches** (`func_0024D2A0`): when the arguments of the only `jal` are set in different places.
 - **Several `or` of a colour in an order no expression gives**: an inline function with the level and the alpha as parameters
   (`func_0024F350`).

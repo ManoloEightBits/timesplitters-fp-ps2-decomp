@@ -592,7 +592,7 @@ s32 func_004AF040(void)
 }
 
 extern s32 data_0082F504;
-void func_002D2B98(s32, f32, f32, f32, f32);
+void dlDrawLineFloat(s32, f32, f32, f32, f32);
 s32 func_004994A0(void *, f32 *);
 
 /* Synthesized from m2c (0x004AEE90) */
@@ -607,7 +607,7 @@ void func_004AEE90(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2)
         sp4 = fparg2;
         if (func_004994A0(&sp0, &sp4) != 0)
         {
-            func_002D2B98(arg0, fparg0, sp0, fparg0, sp4);
+            dlDrawLineFloat(arg0, fparg0, sp0, fparg0, sp4);
         }
     }
 }

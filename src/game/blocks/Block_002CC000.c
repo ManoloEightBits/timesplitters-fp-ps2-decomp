@@ -673,7 +673,7 @@ extern s32 data_0081DCF8;
 extern s32 data_0081DD00;
 extern s32 data_0081DD04;
 extern s32 data_0081DD08;
-void func_002CEC20();
+void emClearAllTexPages();
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x002CC588) */
@@ -697,7 +697,7 @@ void func_002CC588(void)
     func_005D7F08(&data_0081DCF8, 0, 8);
     data_0081DD00 = 0;
     data_0081DD04 = 0;
-    func_002CEC20();
+    emClearAllTexPages();
     func_002CC550(0);
     return;
 }

@@ -379,7 +379,7 @@ f32 func_0010B288(s32);
 void func_0010D158(s32, s32, s32, f32, f32);
 s32 miscTextureGetNum(s32);
 s32 func_00247688(s32);
-void func_0024F8D0(s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+void func_0024F8D0(f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32, s32);
 void dlSelectTextureKick(s32);
 void func_00247710(f32, f32, f32, f32, f32, s32);
 void func_002DB8F0(f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -447,7 +447,7 @@ void func_0024FDF0(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 f
     func_002DB8F0(fparg2, temp_f22, temp_f27, temp_f28, temp_s1_2, 0, 0, temp_s2_2, temp_s0, temp_s0, temp_s0, temp_s0);
     func_002DB8F0(fparg0, temp_f26, temp_f29, temp_f25, temp_s1_2, 0, 0, temp_s2_2, temp_s0, temp_s0, temp_s0, temp_s0);
     func_002DB8F0(fparg2, temp_f26, temp_f27, temp_f25, temp_s1_2, 0, 0, temp_s2_2, temp_s0, temp_s0, temp_s0, temp_s0);
-    func_0024F8D0(arg0, 0, 0, fparg0, fparg1, fparg2, fparg3, fparg4, fparg5, fparg6, 0.0f, fparg7);
+    func_0024F8D0(fparg0, fparg1, fparg2, fparg3, fparg4, fparg5, fparg6, 0.0f, fparg7, arg0, 0, 0);
     if (arg1 != 0)
     {
         temp_s1_3 = func_0010AAA8(2);
@@ -721,5 +721,119 @@ void func_0024E9D8(s32 *arg0, f32 fparg0)
             dlTextureRectangle(x, y, x + width, y + height, 0, 0, w * 0x10, h * 0x10, colour);
         }
         *arg0 += height + (4 >> currentwindow->scaleshifty);
+    }
+}
+
+typedef struct UnkObj24F8D0_temp_t2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj24F8D0_temp_t2;
+typedef struct UnkObj24F8D0_temp_t2_2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj24F8D0_temp_t2_2;
+
+extern s32 * data_00671420;
+s32 fptoui(f32);
+
+void func_0024F8D0(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, f32 fparg5, f32 fparg6, f32 fparg7, f32 fparg8, s32 arg0, s32 arg1, s32 arg2)
+{
+    f32 sx = data_00661CF8;
+    f32 sy = data_00661CFC;
+    s32 id = miscTextureGetNum(0xD9);
+    s32 h = ((UnkObj24F8D0_temp_t2 *)(id * 0x68 + *(s32 *)thistexbuf))->mField52;
+    s32 w = ((UnkObj24F8D0_temp_t2 *)(id * 0x68 + *(s32 *)thistexbuf))->mField4C;
+    f32 wide = fparg2 - fparg0;
+    f32 left = (fparg0 + fparg2) * 0.5f - wide * 0.5f;
+    f32 middle = (fparg1 + fparg3) * 0.5f;
+    f32 capw = sx * (f32)w;
+    f32 caph = sy * (f32)(h >> 1);
+    f32 right = left + wide;
+    f32 x1 = left + capw;
+    f32 top = middle - caph;
+    f32 bottom = middle + caph;
+    f32 x2 = right - capw;
+    f32 from = left + sx * 10.0f;
+    f32 to = right - sx * 9.0f;
+    s32 colour;
+    s32 bar;
+    f32 span;
+    f32 high;
+    s32 u;
+    s32 v;
+
+    if (arg1 != 0)
+    {
+        colour = (u32)(fparg8 * 48.0f) << 0x18;
+    }
+    else if (arg2 != 0)
+    {
+        colour = ((u32)(fparg8 * 48.0f) << 0x18) | 0x7F7F7F;
+    }
+    else
+    {
+        colour = func_00247688((u32)(fparg8 * 48.0f));
+    }
+    span = to - from;
+    dlSelectTextureKick(id);
+    u = w * 0x10;
+    v = h * 0x10;
+    func_002DB8F0(left, top, x1, bottom, 0, 0, u, v, colour, colour, colour, colour);
+    func_002DB8F0(right, top, x2, bottom, 0, 0, u, v, colour, colour, colour, colour);
+    func_002DB8F0(x1, top, x2, bottom, u, 0, u, v, colour, colour, colour, colour);
+    if (arg0 != 0)
+    {
+        colour = arg0;
+    }
+    id = miscTextureGetNum(0xDA);
+    h = ((UnkObj24F8D0_temp_t2 *)(id * 0x68 + *(s32 *)thistexbuf))->mField52;
+    w = ((UnkObj24F8D0_temp_t2 *)(id * 0x68 + *(s32 *)thistexbuf))->mField4C;
+    left = from + span * fparg7;
+    x1 = left + span * fparg4;
+    high = sy * (f32)(h >> 1);
+    top = middle - high;
+    bottom = middle + high;
+    dlSelectTextureKick(id);
+    if (fparg5 < 0.0f)
+    {
+        func_002DB8F0(left, top, x1, bottom, w * 0x10, 0, w * 0x10, h * 0x10, colour, colour, colour, colour);
+    }
+    else
+    {
+        f32 pulse = ((f32 *)&data_00669400)[(s32)(((2.0f * fparg6 - 0.5f) * 3.1415927f) * 325.9493f + 0.5f) & 0x7FF] * 0.5f + 0.5f;
+        s32 alpha = (s32)(fparg8 * (pulse * 79.0f + 48.0f));
+        f32 change = fabsf(fabsf(fparg4) - fparg5);
+        s32 glow;
+        s32 barWide;
+        s32 barHigh;
+
+        alpha = alpha < 0 ? 0 : alpha > 0x7F ? 0x7F : alpha;
+        glow = (s32)(fparg8 * pulse * 127.0f);
+        glow = glow < 0 ? 0 : glow > 0x7F ? 0x7F : glow;
+        colour = (glow << 0x18) | 0x60;
+        if (arg1 != 0)
+        {
+            bar = alpha << 0x18;
+        }
+        else if (arg2 != 0)
+        {
+            bar = (alpha << 0x18) | 0x7F7F7F;
+        }
+        else
+        {
+            bar = func_00247688(alpha);
+        }
+        barWide = w * 0x10;
+        barHigh = h * 0x10;
+        func_002DB8F0(left, top, x1, bottom, barWide, 0, barWide, barHigh, bar, bar, bar, bar);
+        left = from + span * (fparg7 + fparg4);
+        x1 = left + (fparg4 >= 0.0f ? span * change : span * -change);
+        func_002DB8F0(left, top, x1, bottom, barWide, 0, barWide, barHigh, colour, colour, colour, colour);
     }
 }

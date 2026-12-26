@@ -535,7 +535,8 @@ typedef struct UnkObj4691A0_elem
     s32 mFieldCC; /* 0xCC */
 } UnkObj4691A0_elem;
 
-void func_004691A0(UnkObj4691A0 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab setup_setSwitchAimControl (menu/ingame.c)
+void setup_setSwitchAimControl(UnkObj4691A0 *arg0)
 {
     s32 temp_a7;
     s32 var_t2;
@@ -697,7 +698,7 @@ void func_00469D38(UnkObj469D38 *arg0)
         }
         else
         {
-            func_004691A0(arg0);
+            setup_setSwitchAimControl(arg0);
         }
         ((UnkObj469D38_elem *)(u8 *)(((data_00643670 * 0x1E8) + &data_00643678)))->mField1E0 = (s32) arg0->mField188;
     }

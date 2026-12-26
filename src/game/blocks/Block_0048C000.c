@@ -8,7 +8,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_002D2B98(f32, f32, f32, f32); // 0x002D2B98
+void dlDrawLineFloat(f32, f32, f32, f32); // 0x002D2B98
 void func_005D7F08();                   // 0x005D7F08
 extern f32 data_006C44F0;
 extern f32 data_006C44F4;
@@ -77,7 +77,7 @@ void func_0048FFD0(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
 
     temp_f14 = (f32) data_006C44E0;
     temp_f15 = (f32) data_006C44E4;
-    func_002D2B98(temp_f14 + ((fparg0 - data_006C44F0) * data_006C4508), temp_f15 + ((fparg1 - data_006C44F4) * data_006C450C), temp_f14 + ((fparg2 - data_006C44F0) * data_006C4508), temp_f15 + ((fparg3 - data_006C44F4) * data_006C450C));
+    dlDrawLineFloat(temp_f14 + ((fparg0 - data_006C44F0) * data_006C4508), temp_f15 + ((fparg1 - data_006C44F4) * data_006C450C), temp_f14 + ((fparg2 - data_006C44F0) * data_006C4508), temp_f15 + ((fparg3 - data_006C44F4) * data_006C450C));
 }
 
 /* Synthesized from m2c (0x0048E2F8) */

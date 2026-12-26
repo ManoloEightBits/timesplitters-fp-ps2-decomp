@@ -1136,3 +1136,112 @@ void func_0024BED0(UnkObj24BED0 *arg0)
         }
     }
 }
+
+s32 func_00248210(void)
+{
+    if (netGetNumLocalPlayers() >= 2 || (data_00628E9D == 0xA && netGetNumLocalPlayers() == 1 && func_0013B318() != 0))
+    {
+        return func_00248060();
+    }
+    return func_00247F88(1);
+}
+
+extern char data_006626C8;
+extern char data_00669400;
+s8 *func_005D9EE4(s8 *, s32);
+typedef struct UnkObj24B0F8_box
+{
+    s32 left;   /* 0x00 */
+    s32 top;    /* 0x04 */
+    s32 right;  /* 0x08 */
+    s32 bottom; /* 0x0C */
+} UnkObj24B0F8_box;
+
+/* Synthesized from m2c (0x0024B0F8) */
+typedef struct UnkObj24B0F8
+{
+    char pad00[0x144];
+    f32 mField144; /* 0x144 */
+    f32 mField148; /* 0x148 */
+    f32 mField14C; /* 0x14C */
+} UnkObj24B0F8;
+
+void func_0024B0F8(UnkObj24B0F8 *arg0)
+{
+    s32 *fonts = (s32 *)&data_006626C8;
+    s32 old = func_0010AAA8(fonts[netGetNumLocalPlayers() - 1]);
+    s8 *text = (s8 *)func_0010AE18((u8 *)arg0 + 4, (f32)((currentwindow->right - ((UnkObj24B0F8_box *)&data_00668718)->right) - (((UnkObj24B0F8_box *)&data_00668718)->left + currentwindow->left)));
+    s32 i;
+    s32 lines;
+    s32 y;
+    s32 slide;
+
+    dlSetBlend(1);
+    lines = 1;
+    for (i = 0; text[i] != 0; i++)
+    {
+        if (text[i] == 0xA)
+        {
+            lines++;
+        }
+    }
+    y = func_00247F88(lines);
+    if (arg0->mField144 < arg0->mField14C)
+    {
+        slide = (s32)((1.0f - ((f32 *)&data_00669400)[(s32)((arg0->mField144 / arg0->mField14C * 0.5f * 3.1415927f) * 325.9493f + 0.5f) & 0x7FF]) * (f32)((currentwindow->right - ((UnkObj24B0F8_box *)&data_00668718)->right) - (((UnkObj24B0F8_box *)&data_00668718)->left + currentwindow->left)));
+    }
+    else if (arg0->mField144 - (arg0->mField14C + arg0->mField148) >= 0.0f)
+    {
+        slide = (s32)-((1.0f - ((f32 *)&data_00669400)[((s32)((arg0->mField144 - (arg0->mField14C + arg0->mField148)) / arg0->mField14C * 0.5f * 3.1415927f * 325.9493f + 0.5f) + 0x200) & 0x7FF]) * (f32)((currentwindow->right - ((UnkObj24B0F8_box *)&data_00668718)->right) - (((UnkObj24B0F8_box *)&data_00668718)->left + currentwindow->left)));
+    }
+    else
+    {
+        slide = 0;
+    }
+    i = 0;
+    func_005DA340(text);
+    do
+    {
+        s8 *end = func_005D9EE4(text, 0xA);
+        s32 colour;
+        s32 edge;
+
+        if (func_00247528() != 0)
+        {
+            colour = 0x40;
+            edge = 0x7F7F7F7F;
+        }
+        else
+        {
+            colour = 0x7F7F7F7F;
+            edge = 0x160A3240;
+        }
+        if (end != NULL)
+        {
+            *end = 0;
+        }
+        if (text[i] == 0x7E)
+        {
+            colour = 0x40787880;
+            edge = 0x5080;
+            i++;
+        }
+        else if (text[i] == 0x60)
+        {
+            i++;
+            y = (s32)((f32)y + data_00615DD8 * 0.5f);
+        }
+        if (text[i] != 0)
+        {
+            func_0010D158(&text[i], colour, edge, (f32)(s32)((f32)((((UnkObj24B0F8_box *)&data_00668718)->left + currentwindow->left) + (((currentwindow->right - ((UnkObj24B0F8_box *)&data_00668718)->right) - (((UnkObj24B0F8_box *)&data_00668718)->left + currentwindow->left)) >> 1)) - func_0010B208(&text[i]) * 0.5f + (f32)slide), (f32)y);
+        }
+        i = i + func_005DA340(&text[i]) + 1;
+        y = (s32)((f32)y + data_00615DD8);
+        if (end != NULL)
+        {
+            *end = 0xA;
+        }
+    } while (i < func_005DA340(text));
+    func_0010AAA8(old);
+    return;
+}

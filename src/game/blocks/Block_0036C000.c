@@ -908,7 +908,7 @@ void func_0036FE10(void)
 
 s32 padPtrFromNum();
 s32 padExtrefFromNum(s32);
-s32 func_00189298(s32);
+s32 padGetHallNum(s32);
 
 /* Synthesized from m2c (0x0036CF10) */
 s32 func_0036CF10(s32 arg0)
@@ -917,7 +917,7 @@ s32 func_0036CF10(s32 arg0)
     s32 var_v0;
     u32 var_v0_2;
 
-    temp_v0 = func_00189298(padPtrFromNum());
+    temp_v0 = padGetHallNum(padPtrFromNum());
     switch (temp_v0)
     {
     case 5:

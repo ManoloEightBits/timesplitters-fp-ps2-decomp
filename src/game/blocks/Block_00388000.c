@@ -1210,7 +1210,7 @@ s32 func_0038AD18(UnkObj38AD18 *arg0, UnkObj38AD18_arg1 *arg1)
 }
 
 s32 padPtrFromNum(s32);
-s32 func_00189298(s32);
+s32 padGetHallNum(s32);
 
 /* Synthesized from m2c (0x0038ADB0) */
 typedef struct UnkObj38ADB0
@@ -1231,7 +1231,7 @@ s32 func_0038ADB0(UnkObj38ADB0 *arg0, UnkObj38ADB0_arg1 *arg1)
 {
     if (arg1 != 0)
     {
-        s32 t = func_00189298(padPtrFromNum(arg1->mField684));
+        s32 t = padGetHallNum(padPtrFromNum(arg1->mField684));
         if ((arg0->mField04 >= 0 && t == arg0->mField04) || (arg0->mField08 >= 0 && t == arg0->mField08) || (arg0->mField0C >= 0 && t == arg0->mField0C) || (arg0->mField10 >= 0 && t == arg0->mField10))
             return 1;
         return 0;
@@ -1260,7 +1260,7 @@ s32 func_0038AE50(UnkObj38AE50 *arg0, UnkObj38AE50_arg1 *arg1)
 {
     if (arg1 != 0)
     {
-        s32 t = func_001892E8(func_00189298(padPtrFromNum(arg1->mField684)));
+        s32 t = func_001892E8(padGetHallNum(padPtrFromNum(arg1->mField684)));
         if ((arg0->mField04 >= 0 && t == arg0->mField04) || (arg0->mField08 >= 0 && t == arg0->mField08) || (arg0->mField0C >= 0 && t == arg0->mField0C) || (arg0->mField10 >= 0 && t == arg0->mField10))
             return 1;
         return 0;

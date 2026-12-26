@@ -299,7 +299,7 @@ void func_005257A8(void)
 
 extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
-void func_002D29A0(s32, s32, s32, s32, s32);
+void dlDrawLine(s32, s32, s32, s32, s32);
 void dlSetZB(s32);
 void dlSetBlend(s32);
 
@@ -347,9 +347,9 @@ void func_005257F0(f32 fparg0, f32 fparg1)
     dlSetBlend(2);
     dlSetZB(0);
     temp_f0 = (s32) var_f20;
-    func_002D29A0(0, temp_f0, data_0066EBAC, temp_f0, 0x7F00007F);
+    dlDrawLine(0, temp_f0, data_0066EBAC, temp_f0, 0x7F00007F);
     temp_f0_2 = (s32) var_f21;
-    func_002D29A0(temp_f0_2, 0, temp_f0_2, data_0066EBB0, 0x7F00007F);
+    dlDrawLine(temp_f0_2, 0, temp_f0_2, data_0066EBB0, 0x7F00007F);
 }
 
 s32 func_00396398(s32, void **, s32);

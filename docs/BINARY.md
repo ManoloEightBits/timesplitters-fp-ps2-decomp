@@ -294,6 +294,23 @@ it otherwise, `camSetMode` and `camGetMode` write and read `0x00653A7C`, `padDel
   `lvGetSkyPropNum` (`0x00143948`, `lv/lvsetup.c`) reads the sky of `lvGetInfo`; `padFileInName` (`0x001846A0`, `pad/pad.c`) writes
   `pad/data/level%d.raw`, the string of TS2's.
 
+**Sixth sweep (2026-12-26), 25 more**, from `ts2_calls.py sweep` and `ts2_match.py gaps`, each with at least two proofs
+(order between named neighbours, callers/callees or constants):
+
+- `boss/boss.c`: `bossCheckParm` (`0x00100388`, `strcasecmp` loop over `argv`), `bossIsNextParm` (`0x00100440`), `bossGetNextParm`
+  (`0x001004A8`), `bossMakeAll` (`0x00100540`, calls `trigMake` and 35 `*Make` init functions).
+- `em/dl.c`, `em/em.c`: `dlDrawLine` (`0x002D29A0`) and `dlDrawLineFloat` (`0x002D2B98`, 4-4 gap before `dlDrawAALine` and the same
+  GIF tag constants `48, 1812234248, 807452672, 32769`), `emClearAllTexPages` (`0x002CEC20`, 1-1 gap and three `memset` calls).
+- `fx/particle.c`, `fx/zbtest.c`: `particleRestart` (`0x00203BA8`), `particleReset` (`0x00203D98`), `particleBulletSparkGroupGfx`
+  (`0x00211C30`), `particleSpriteSparkGfx` (`0x00211F30`), `zbtestSetExtraGlowTypes` (`0x002CAD48`, 1-1 gap, called by `bgPreloadTextures`).
+- `menu/ingame.c`, `net/net.c`: `setup_setSwitchAimControl` (`0x004691A0`, 1-1 gap between `setup_setDPad` and `setup_setControls`),
+  `netShouldProcessPickup` (`0x004FB280`), `netIsAIChrLocal` (`0x004FC0A0`).
+- `pad/pad.c`, `prop/prop.c`: `hallrouteCalc` (`0x00187F08`), `padGetHallNum` (`0x00189298`), `propGlassLineTest` (`0x00242020`),
+  `propGlassSwipeTest` (`0x002420D0`), `propGlassSwipeTestRoom` (`0x00242308`), `propGlassMoveTest` (`0x00242460`),
+  `propGlassMoveTestRoom` (`0x00242678`).
+- `util/loadbar.c`, `util/spline.c`: `loadbarSetAmountFileDone` (`0x0027B970`), `splineCatmullRomPoint2d` (`0x00278810`),
+  `splineCatmullRomGfx` (`0x00278978`).
+
 **Variables and structs (2026-12-23)**, with `ts2_calls.py globals` and `fields`: 58 variables that functions of both games use at the
 same point. Several functions agree, or the neighbours in memory are the same ones in the same order, or the content of the table is
 identical (those of `inflate`). They are in `config/symbols.txt` under their TS2 name: `checkcards_free`, `checkcards_format`, `mkdir_overwriteok`, `mkdir_copyprotect`, `read_buffer`, `read_fd`, `write_buffer`, `write_len`, `write_overwriteok`, `write_fd`, `border`, `cplens`, `cplext`, `cpdist`, `cpdext`, `mask_bits`, `numpreload`, `flashalpha`, `bgNumRooms`, `levelpads`, `levellinks`, `levelplacementpads`, `leveldynaplacepads`, `lasthallroutecost`, `numpads`, `numlinks`, `numplacementpads`, `numLinksDisabled`, `linksDisabled`, `levelprops`, `particleTypeInfos`, `freeParticleGroups`, `s_Decals`, `s_MaxNumDecals`, `s_FootDecals`, `cloudSpeedU`, `cloudSpeedV`, `cloudScrollU`, `cloudScrollV`, `cloudsRot`, `updateframesi`, `newrndseedval`, `thistexbuf`, `s_CurrentDecodeMovie`, `TotalTextureMem`, `zbmode`, `dlBlendMode`, `dlFixedRGBA`, `bigbuffer`, `downloadbuffer`, `lvlevelnum`, `lvnumplayers`, `skies`, `mapdir1`, `ucodevtxs`, `ucodetris`, `fxtris`, `gfxtag`.
@@ -303,8 +320,7 @@ probably `inventory_s` (`0x23C` bytes). Those of `prop_s`, `emTexture_s`, `skyme
 Not named, because the votes disagree: `mcardstate`/`mcardresult` (`0x0061E614`), `weather`/`defaultweather` (`0x00660F38`), `num_props`
 (`0x0064AEB4`), `updateframesf`/`particleNumScale` (`0x0066EBA8`), and the `screen_*` of `window.c`, seen in one function.
 
-Likely but not named, for want of a second proof: `HitTestLineCylinder` (`0x00117FA0`), `hallrouteCalc` (`0x00187F08` or `0x00188088`, which call the same), `emAllocTexture` (`0x002CE578` or `0x002CE408`), `moveTestDoSlide` (`0x001BE3F0`), `ricochetsfx` (`0x001D84C8`), `zbtestAddPoint` (`0x002CB540`), `GetXOffset` (`0x0010ABC0`). `pickupCheckDisappearance`
-(`0x001B6220`), `hittestLinePoly` (`0x00119510`), `propGfxRoom` (`0x00193E18`), `padGetHallNum` (`0x00189298`), `loadbarSetAmountFileDone` (`0x0027B970`). `0x002CF230` is `handler` of `em/em.c`,
+Likely but not named, for want of a second proof: `HitTestLineCylinder` (`0x00117FA0`), `emAllocTexture` (`0x002CE578` or `0x002CE408`), `moveTestDoSlide` (`0x001BE3F0`), `ricochetsfx` (`0x001D84C8`), `zbtestAddPoint` (`0x002CB540`), `GetXOffset` (`0x0010ABC0`), `pickupCheckDisappearance` (`0x001B6220`), `hittestLinePoly` (`0x00119510`). `0x002CF230` is `handler` of `em/em.c`,
 too common a word for a global name. `func_00277F18` stands where TS2 calls `newrnd`, but its code is another.
 
 Looked at and not named: `dlTextureRectangle` and `func_002DB640` (both stand where TS2 calls `dlTextureRectangle`),
@@ -344,7 +360,7 @@ own data at `+0x7C`, so a read through it does not prove a character. Names from
 For mods and the port: what has to grow, besides the memory, to have more of something. Add a row whenever a limit shows up in the
 code; "layout only" means that no comparison has been found yet.
 
-**The heap is a fixed block.** `.memBufSection` (`0x00873A80`, `0x1787C00` bytes, 24,094 KB) is a NOBITS section, and `func_00100540`
+**The heap is a fixed block.** `.memBufSection` (`0x00873A80`, `0x1787C00` bytes, 24,094 KB) is a NOBITS section, and `bossMakeAll`
 passes its address and size, both constants, to `func_00107650`, which splits it:
 
 | Part | Size | `memAlloc(size, kind)` |
@@ -359,7 +375,7 @@ Kind 4 only advances its own pointer (`data_00614DD0`) and checks nothing. Kinds
 **The executable fills the console's 32 MB.** Everything ends at `0x01FFB680`. At boot `func_002BD0A8` prints
 `Free Memory: %dK` with `0x01FFF400 - 0x01FFB680` (15 KB), and `#  WARNING - MEMORY USED > 32MB  #` if the end is past that mark. It measures
 the size of the linked program, not the use of the heap at run time. So the heap cannot grow on a retail console unless something else
-shrinks; with more memory (a port, or an emulator with 128 MB) the section and the constant of `func_00100540` must change together.
+shrinks; with more memory (a port, or an emulator with 128 MB) the section and the constant of `bossMakeAll` must change together.
 
 | Limit | Value | Where | Evidence |
 | :--- | ---: | :--- | :--- |

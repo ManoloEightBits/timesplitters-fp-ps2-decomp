@@ -124,7 +124,7 @@ extern s32 data_0060CD0C;
 extern s32 data_0066EBB4;
 extern s32 data_0066EBB8;
 void func_0010257C(s32);
-void func_00100540();
+void bossMakeAll();
 void func_00104068();
 void func_001040C0();
 void func_00105138();
@@ -142,7 +142,7 @@ typedef struct UnkObj100690_elem
 void func_00100690(void)
 {
     func_00104068();
-    func_00100540();
+    bossMakeAll();
     func_005D7F08(&data_0060CD10, 0, 0x98);
     func_002E46F0(data_0066EBB4, data_0066EBB8);
     func_0013E830(&data_0060CD10);
@@ -275,7 +275,8 @@ void func_00580750(void *);      // 0x00580750
 extern s32 data_00669330;
 extern s32 data_00873A80;
 
-void func_00100540()
+// name: TS2 OPM53 SCUS-97176 symtab bossMakeAll (boss/boss.c)
+void bossMakeAll()
 {
     func_00100508();
     func_00104510();
@@ -347,7 +348,8 @@ void func_001009B8(void)
 extern s32 data_00780028;
 
 /* Synthesized from m2c (0x00100440) */
-s32 func_00100440(void)
+// name: TS2 OPM53 SCUS-97176 symtab bossIsNextParm (boss/boss.c)
+s32 bossIsNextParm(void)
 {
     s32 var_v0;
 
@@ -534,7 +536,8 @@ typedef struct UnkObj100388_elem
     s32 mField00; /* 0x00 */
 } UnkObj100388_elem;
 
-s32 func_00100388(s8 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab bossCheckParm (boss/boss.c)
+s32 bossCheckParm(s8 *arg0)
 {
     if (*arg0 != 0)
     {
@@ -553,12 +556,13 @@ s32 func_00100388(s8 *arg0)
 }
 
 /* Synthesized from m2c (0x001004A8) */
-s32 func_001004A8(void)
+// name: TS2 OPM53 SCUS-97176 symtab bossGetNextParm (boss/boss.c)
+s32 bossGetNextParm(void)
 {
     s32 temp_t2;
     s32 var_v0;
 
-    if (func_00100440() != 0)
+    if (bossIsNextParm() != 0)
     {
         temp_t2 = ((s32)*(void **)&data_00780028) + 1;
         *(void **)&data_00780028 = (void *)(temp_t2);

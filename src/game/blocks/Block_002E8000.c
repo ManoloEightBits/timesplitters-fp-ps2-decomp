@@ -737,13 +737,13 @@ s32 func_002EA250(s32 arg0, s32 arg1, s32 arg2)
 
 extern s32 data_0062204C;
 s32 func_004F5550();
-s32 func_004FC0A0(s32);
+s32 netIsAIChrLocal(s32);
 
 /* Synthesized from m2c (0x002E8640) */
 void func_002E8640(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
 
-    if (((func_004F5550() == 0) || ((func_004FC0A0(*arg0) != 0))) && (data_0062204C == 0))
+    if (((func_004F5550() == 0) || ((netIsAIChrLocal(*arg0) != 0))) && (data_0062204C == 0))
     {
         func_002E8378(arg0, arg1, arg2, arg3, arg4);
     }

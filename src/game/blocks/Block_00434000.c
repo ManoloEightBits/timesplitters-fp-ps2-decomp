@@ -315,7 +315,7 @@ void func_004360E8(void)
 }
 
 extern u8 flashalpha;
-void func_002D29A0(s32, s32, s32, s32, s32);
+void dlDrawLine(s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x004345D0) */
 typedef struct UnkObj4345D0
@@ -342,11 +342,11 @@ void func_004345D0(UnkObj4345D0 *arg0)
         temp_s1 = currentwindow->right - 5;
         temp_s0 = currentwindow->left + 5;
         temp_s5 = temp_s3 - 5;
-        func_002D29A0(temp_s0, temp_s2, temp_s1, temp_s2, temp_s4);
-        func_002D29A0(temp_s0, temp_s5, temp_s1, temp_s5, temp_s4);
+        dlDrawLine(temp_s0, temp_s2, temp_s1, temp_s2, temp_s4);
+        dlDrawLine(temp_s0, temp_s5, temp_s1, temp_s5, temp_s4);
         temp_s3_2 = temp_s3 - 6;
-        func_002D29A0(temp_s0, temp_s2, temp_s0, temp_s3_2, temp_s4);
-        func_002D29A0(temp_s1, temp_s2, temp_s1, temp_s3_2, temp_s4);
+        dlDrawLine(temp_s0, temp_s2, temp_s0, temp_s3_2, temp_s4);
+        dlDrawLine(temp_s1, temp_s2, temp_s1, temp_s3_2, temp_s4);
     }
     return;
 }

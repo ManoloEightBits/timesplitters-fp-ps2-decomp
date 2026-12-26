@@ -406,14 +406,15 @@ void func_00200298(void)
 extern s32 data_00628E48;
 extern f32 data_0080360C;
 s32 memAlloc(s32, s32);
-void func_00203BA8();
+void particleRestart();
 void func_0021CA68();
 void func_00245110();
 void func_002461F8();
 void func_004DC8D8();
 
 /* Synthesized from m2c (0x00203D98) */
-void func_00203D98(void)
+// name: TS2 OPM53 SCUS-97176 symtab particleReset (fx/particle.c)
+void particleReset(void)
 {
 
     if (data_00628E48 == 0)
@@ -428,6 +429,6 @@ void func_00203D98(void)
     func_00245110();
     func_002461F8();
     func_004DC8D8();
-    func_00203BA8();
+    particleRestart();
     data_0080360C = 1.0f;
 }

@@ -233,7 +233,7 @@ void func_00246218(void)
     return;
 }
 
-void func_00246D40();
+void func_00246D40(void);
 void func_00261EE0();
 void func_00271078();
 void func_004DFE68();
@@ -581,4 +581,97 @@ f32 func_002471B8(void)
         return func_00100A50() ? 0.933f : 0.8f;
     }
     return 1.0f;
+}
+
+extern s32 data_00661CE0;
+extern f32 data_00661CF4;
+extern s32 data_00668728;
+extern f32 data_0071A378;
+extern s32 data_0080D230;
+extern f32 data_0080D234;
+extern s32 data_0080D238;
+extern s32 data_0080E7D8;
+extern s32 data_0080E800;
+extern s32 data_0080ED00;
+extern s32 data_0060CDA8;
+extern s32 data_0060CDAC;
+extern f32 data_0060CDB4;
+extern s32 data_00661CE4;
+extern s32 data_00661CE8;
+extern s32 data_00661CEC;
+extern s32 data_00661CF8;
+extern s32 data_00662908;
+extern s32 data_006686F8;
+extern s32 data_0066EBAC;
+void func_00248668();
+void func_00255750();
+void func_002614F8();
+void func_00261F98();
+void func_00262D18();
+void func_00267958();
+void func_002710D0();
+void func_004E00C0();
+void func_004E5790();
+void func_005D7F08(void *, s32, s32);
+extern s32 data_00662674;
+extern f32 data_0071A374;
+extern f32 data_0071A370;
+
+/* Synthesized from m2c (0x00246D40) */
+typedef struct UnkObj246D40_elem
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x1CF4];
+    f32 mField1CF8; /* 0x1CF8 */
+} UnkObj246D40_elem;
+
+void func_00246D40(void)
+{
+    s32 count = netGetNumLocalPlayers();
+    s32 i;
+
+    switch (count)
+    {
+    case 1:
+        data_00661CF4 = 1.0f;
+        break;
+    case 2:
+        data_00661CF4 = 0.8f;
+        break;
+    default:
+        data_00661CF4 = 0.7f;
+        break;
+    }
+    (*(f32 *)&data_00661CF8) = (f32)data_0066EBAC * 0.001953125f;
+    data_00661CFC = data_0060CDB4 * ((f32)(u32)data_0060CDA8 / (f32)(u32)data_0060CDAC / 1.3333333f);
+    (*(f32 *)&data_00661CF8) = func_00100A50() != 0 ? (*(f32 *)&data_00661CF8) * 0.75f : (*(f32 *)&data_00661CF8);
+    data_00661CFC = func_00100A50() != 0 ? data_00661CFC * 0.75f : data_00661CFC;
+    data_0080D248 = 0;
+    func_005D7F08(&data_00662908, 0, 0x5DF0);
+    func_005D7F08(&data_006686F8, 0, 0x20);
+    func_005D7F08(&data_0080E800, 0, 0x500);
+    data_0080ED00 = 0;
+    func_005D7F08(&data_0080D238, 0, 0x10);
+    data_0080D230 = 0;
+    data_0080D234 = 0.5f;
+    data_00668728 = 0;
+    data_00661CE4 = 0;
+    data_00661CE8 = 0;
+    data_00661CEC = 0;
+    func_00248668();
+    func_002710D0();
+    func_00255750();
+    func_004E5790();
+    data_00661CE0 = 0;
+    func_002614F8();
+    func_00262D18();
+    func_00267958();
+    func_00271078();
+    for (i = 0; i < 10; i++)
+    {
+        ((s32 *)&data_0080E7D8)[i] = 0;
+    }
+    func_004E00C0();
+    func_00261F98();
+    data_00662674 = -1;
 }

@@ -84,7 +84,7 @@ s32 func_00104B28(s32);
 s32 func_0010AAA8(s32);
 void func_0010D118(s32, s32, f32, f32);
 void func_002577E8();
-void func_002597D0(s32, f32);
+void func_002597D0(s32 arg0, f32 fparg0);
 s32 netGetNumLocalPlayers();
 s32 func_0039A8E0(void *);
 
@@ -315,12 +315,12 @@ void func_0025A108(void)
 }
 
 extern s32 data_006627AC;
-extern s32 data_00669380;
+extern s32 updateframesi;
 extern s32 data_0066EBA8;
-extern s32 * data_00671420;
+extern s32 * thistexbuf;
 f32 func_0010B208(void *);
 s32 func_0013B400();
-void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void *func_0039F310(void *);
 typedef struct UnkObj25A428_box
 {
@@ -355,9 +355,9 @@ void func_0025A428(void)
     UnkObj25A428_sp118 *state;
     s32 left = (((UnkObj25A428_box *)&data_00668718)->left + currentwindow->left) + 0xA;
     UnkObj25A428_temp_s0 *thing = (UnkObj25A428_temp_s0 *)func_0039F310(currentplayer->prop);
-    s32 texture = func_00160B68(0x104);
-    s32 w = ((UnkObj25A428_temp_t2 *)(texture * 0x68 + *(s32 *)data_00671420))->mField4C * 0x10;
-    s32 h = ((UnkObj25A428_temp_t2 *)(texture * 0x68 + *(s32 *)data_00671420))->mField52 * 0x10;
+    s32 texture = miscTextureGetNum(0x104);
+    s32 w = ((UnkObj25A428_temp_t2 *)(texture * 0x68 + *(s32 *)thistexbuf))->mField4C * 0x10;
+    s32 h = ((UnkObj25A428_temp_t2 *)(texture * 0x68 + *(s32 *)thistexbuf))->mField52 * 0x10;
     s32 font = func_0010AAA8(data_00662678);
 
     if (thing != NULL)
@@ -375,10 +375,10 @@ void func_0025A428(void)
         }
         x = (s32)((f32)((currentwindow->right - ((UnkObj25A428_box *)&data_00668718)->right) - 0xA) - func_0010B208(message) - 10.0f - 16.0f);
         y = (((UnkObj25A428_box *)&data_00668718)->top + currentwindow->top) + 0xA;
-        func_002D0960(1);
-        func_002CFAC0(texture);
-        func_002D3698(x, y, x + 0x10, y + 0x10, 0, 0, w, h, 0x7F7F7F7F);
-        data_006627AC = (data_006627AC + data_00669380) % (data_0066EBA8 * 2);
+        dlSetBlend(1);
+        dlSelectTextureKick(texture);
+        dlTextureRectangle(x, y, x + 0x10, y + 0x10, 0, 0, w, h, 0x7F7F7F7F);
+        data_006627AC = (data_006627AC + updateframesi) % (data_0066EBA8 * 2);
         if (data_006627AC < data_0066EBA8)
         {
             x = (s32)((f32)((currentwindow->right - ((UnkObj25A428_box *)&data_00668718)->right) - 0xA) - func_0010B208(message));
@@ -411,5 +411,62 @@ void func_0025A428(void)
             }
             func_0010AAA8(font);
         }
+    }
+}
+
+void dlSetZB(s32);
+typedef struct UnkObj2597D0_img
+{
+    u8 pad00[0x4C];
+    u16 w; /* 0x4C */
+    u8 pad4E[0x52 - 0x4E];
+    u16 h; /* 0x52 */
+} UnkObj2597D0_img;
+
+/* Synthesized from m2c (0x002597D0) */
+typedef struct UnkObj2597D0_temp_t2
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj2597D0_temp_t2;
+typedef struct UnkObj2597D0_temp_t3
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj2597D0_temp_t3;
+
+void func_002597D0(s32 arg0, f32 fparg0)
+{
+    s32 colour = arg0 & 0xFF;
+    s32 midx = currentwindow->midx;
+    f32 size = (f32)(s32)((f32)currentwindow->height * fparg0);
+    s32 midy = currentwindow->midy;
+    s32 left = (s32)((f32)midx - size * data_00661CF8);
+    s32 right = (s32)((f32)midx + size * data_00661CF8);
+    s32 top = (s32)((f32)midy - size * data_00661CFC);
+    s32 bottom = (s32)((f32)midy + size * data_00661CFC);
+    s32 texture = miscTextureGetNum(0x295);
+    s32 w = ((UnkObj2597D0_img *)(texture * 0x68 + *(s32 *)thistexbuf))->w * 0x10;
+    s32 h = ((UnkObj2597D0_img *)(texture * 0x68 + *(s32 *)thistexbuf))->h * 0x10;
+
+    dlSetBlend(1);
+    dlSetZB(0);
+    dlSelectTextureKick(texture);
+    dlTextureRectangle(left, top, midx, midy, 0, 0, w, h, colour);
+    dlTextureRectangle(left, midy, midx, bottom, 0, h, w, 0, colour);
+    dlTextureRectangle(midx, top, right, midy, w, 0, 0, h, colour);
+    dlTextureRectangle(midx, midy, right, bottom, w, h, 0, 0, colour);
+    if (currentwindow->left < left)
+    {
+        dlFillRectangle(currentwindow->left, currentwindow->top, left, currentwindow->bottom, colour);
+    }
+    if (right < currentwindow->right)
+    {
+        dlFillRectangle(right, currentwindow->top, currentwindow->right, currentwindow->bottom, colour);
     }
 }

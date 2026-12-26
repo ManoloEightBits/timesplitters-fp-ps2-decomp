@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/view.h"
 
 extern char data_00810EF8;
@@ -41,9 +42,8 @@ extern s32 data_00668718;
 extern char data_00669400;
 extern s32 data_0066EBA8;
 extern s32 lvlevelnum;
-extern s32 lvnumplayers;
 s32 func_0010AAA8(s32);
-s32 func_00104B28(s16);
+s32 func_00104B28(s32);
 f32 func_0010B288(s32);
 void *func_0013B488(s32);
 void func_00266470(s32, s32, s32, s32, f32, f32);
@@ -112,5 +112,211 @@ void func_00266600(void)
         dlSetZB(filter);
         dlSetBlend(blend);
         func_0010AAA8(font);
+    }
+}
+
+extern char data_00661D00;
+extern s32 data_006627B8;
+extern s32 data_006627C8;
+extern f32 data_00661CF8;
+extern f32 data_00661CFC;
+extern char data_00662908;
+extern s32 * thistexbuf;
+s32 miscTextureGetNum(s32);
+void func_0024C490();
+void dlSelectTextureKick(s32);
+void func_002DB640(s32, s32, s32, s32, s32, f32, f32, f32, f32);
+typedef struct UnkObj267670_img
+{
+    u8 pad00[0x4C];
+    u16 w; /* 0x4C */
+    u8 pad4E[0x52 - 0x4E];
+    u16 h; /* 0x52 */
+} UnkObj267670_img;
+
+/* Synthesized from m2c (0x00267670) */
+typedef struct UnkObj267670_currentplayer
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0xDF8];
+    s32 mFieldE00; /* 0xE00 */
+    char padE04[0xC];
+    f32 mFieldE10; /* 0xE10 */
+    f32 mFieldE14; /* 0xE14 */
+    char padE18[0x58C];
+    void *mField13A4; /* 0x13A4 */
+} UnkObj267670_currentplayer;
+typedef struct UnkObj267670_temp_s0_2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj267670_temp_s0_2;
+typedef struct UnkObj267670_temp_s1
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+} UnkObj267670_temp_s1;
+typedef struct UnkObj267670_temp_t2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj267670_temp_t2;
+typedef struct UnkObj267670_temp_t3_2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj267670_temp_t3_2;
+typedef struct UnkObj267670_elem
+{
+    char pad00[0x78];
+    s32 mField78; /* 0x78 */
+} UnkObj267670_elem;
+
+void func_00267670(void)
+{
+    s32 *hud = (s32 *)(currentplayer->localnum * 0x177C + &data_00662908);
+    UnkObj267670_temp_s1 *sight = (UnkObj267670_temp_s1 *)(*hud * 0x1C + &data_00661D00);
+    s32 old = dlSetZB(0xC);
+
+    func_0024C490();
+    if (((UnkObj267670_elem *)currentplayer->mField13A4)->mField78 != 0 || currentplayer->mFieldE00 != 0)
+    {
+        f32 x = (f32)(currentwindow->left + currentwindow->halfwidth + (s32)(((UnkObj267670_currentplayer *)currentplayer)->mFieldE10 * (f32)(s32)((f32)currentwindow->halfwidth * 0.8f)));
+        f32 y = (f32)(currentwindow->top + currentwindow->halfheight + (s32)(((UnkObj267670_currentplayer *)currentplayer)->mFieldE14 * (f32)(s32)((f32)currentwindow->halfheight * 0.8f)));
+
+        if (sight->mField0C != -1)
+        {
+            s32 texture = miscTextureGetNum(sight->mField0C);
+            f32 size = sight->mField10;
+            s32 font = data_006627B8;
+            s32 colour = data_006627C8;
+
+            dlSetBlend(font);
+            dlSelectTextureKick(texture);
+            if (*hud == 0x28)
+            {
+                func_002DB640(0, 0, ((UnkObj267670_img *)(texture * 0x68 + *(s32 *)thistexbuf))->w * 0x10, ((UnkObj267670_img *)(texture * 0x68 + *(s32 *)thistexbuf))->h * 0x10, colour, x - size * data_00661CF8, y - size * 0.5f * data_00661CFC, x + size * data_00661CF8, y);
+                func_002DB640(0, ((UnkObj267670_img *)(texture * 0x68 + *(s32 *)thistexbuf))->h * 0x10, ((UnkObj267670_img *)(texture * 0x68 + *(s32 *)thistexbuf))->w * 0x10, 0, colour, x - size * data_00661CF8, y, x + size * data_00661CF8, y + size * 0.5f * data_00661CFC);
+            }
+            else
+            {
+                func_002DB640(0, 0, ((UnkObj267670_img *)(texture * 0x68 + *(s32 *)thistexbuf))->w * 0x10, ((UnkObj267670_img *)(texture * 0x68 + *(s32 *)thistexbuf))->h * 0x10, colour, x - size * data_00661CF8, y - size * data_00661CFC, x + size * data_00661CF8, y + size * data_00661CFC);
+            }
+        }
+    }
+    dlSetZB(old);
+}
+
+typedef struct UnkObj2646C8_temp_s4
+{
+    char pad00[0x2];
+    u16 mField02; /* 0x02 */
+    u16 mField04; /* 0x04 */
+} UnkObj2646C8_temp_s4;
+typedef struct UnkObj2646C8_temp_t3
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj2646C8_temp_t3;
+typedef struct UnkObj2646C8_var_t3
+{
+    char pad00[0x84];
+    s32 mField84; /* 0x84 */
+} UnkObj2646C8_var_t3;
+typedef struct UnkObj2646C8_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x10];
+    s32 mField18; /* 0x18 */
+} UnkObj2646C8_elem;
+
+extern void * data_00664070;
+extern char data_0062827C;
+extern s32 data_00628290;
+extern s32 data_00687670;
+s32 fptoui(f32);
+void func_0010A328(f32, f32, f32);
+void func_0010A928(s32, s32, f32);
+f32 func_0010B208(s32);
+void func_0010D118(s32, s32, f32, f32);
+s32 func_003071D8();
+s32 func_004D69D0(s32, s32);
+s32 func_004F6AA0(s32);
+static inline void drawAt(s32 text, f32 x, f32 y, s32 colour)
+{
+    func_0010D118(text, colour, x, y);
+}
+
+void func_002646C8(s32 arg0, s32 arg1, f32 fparg0)
+{
+    u16 *names = *(u16 **)&data_00664070;
+    s32 first = 0;
+    s32 mixed = 0;
+    s32 i;
+
+    for (i = netGetNumLocalPlayers() - 1; i >= 0; i--)
+    {
+        UnkObj2646C8_temp_t3 *player = (UnkObj2646C8_temp_t3 *)((s32)players + func_004F6AA0(i) * 0x1430);
+
+        if (first != 0 && first != ((UnkObj2646C8_var_t3 *)*(void **)((u8 *)player->mField14 + 0x7C))->mField84)
+        {
+            mixed = 1;
+            break;
+        }
+        first = ((UnkObj2646C8_var_t3 *)*(void **)((u8 *)player->mField14 + 0x7C))->mField84;
+    }
+    if (names != NULL && first > 0)
+    {
+        if (mixed)
+        {
+            s32 one = func_00104B28(names[1]);
+            s32 two = func_00104B28(names[2]);
+            s32 old = func_0010AAA8(0x13);
+            s32 x;
+            s32 y;
+
+            if (lvlevelnum == 0x64)
+            {
+                one = func_004D69D0(0, -1);
+                two = func_004D69D0(1, -1);
+            }
+            func_0010A928(one, 0, data_00661CF8 * 200.0f);
+            x = (s32)((f32)arg0 - (data_00661CF8 * 4.0f + func_0010B208(one)));
+            y = (s32)((f32)arg1 - func_0010B288(one) * 0.5f);
+            drawAt(one, (f32)x, (f32)y, (((UnkObj2646C8_elem *)&data_00628290)->mField04 & ~0xFF) | (u32)(fparg0 * 96.0f));
+            func_0010A928(two, 0, data_00661CF8 * 200.0f);
+            x = (s32)((f32)arg0 + data_00661CF8 * 4.0f);
+            y = (s32)((f32)arg1 - func_0010B288(two) * 0.5f);
+            drawAt(two, (f32)x, (f32)y, (((UnkObj2646C8_elem *)&data_00628290)->mField18 & ~0xFF) | (u32)(fparg0 * 96.0f));
+            func_0010A328(1.0f, 1.0f, 1.0f);
+            func_0010AAA8(old);
+        }
+        else
+        {
+            s32 one = func_00104B28(first == 1 ? names[1] : names[2]);
+            s32 old = func_0010AAA8(0x13);
+            s32 x;
+            s32 y;
+
+            if (lvlevelnum == 0x64)
+            {
+                one = func_004D69D0(first != 1, -1);
+            }
+            func_0010A928(one, 0, data_00661CF8 * 200.0f);
+            x = (s32)((f32)arg0 - func_0010B208(one) * 0.5f);
+            y = (s32)((f32)arg1 - func_0010B288(one) * 0.5f);
+            drawAt(one, (f32)x, (f32)y, (((UnkObj2646C8_elem *)(first * 0x14 + &data_0062827C))->mField04 & ~0xFF) | (u32)(fparg0 * 96.0f));
+            func_0010A328(1.0f, 1.0f, 1.0f);
+            func_0010AAA8(old);
+        }
     }
 }

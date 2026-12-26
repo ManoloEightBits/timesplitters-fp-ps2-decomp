@@ -511,7 +511,7 @@ void func_00519B88(UnkObj519B88 *arg0, UnkObj519B88_arg1 *arg1, s32 arg2, s32 ar
 }
 
 void dlFillRectangle(s32, s32, s32, s32, s32);
-void func_002D29A0(s16, s16, s16, s16, s32);
+void dlDrawLine(s16, s16, s16, s16, s32);
 
 /* Synthesized from m2c (0x005195D0) */
 typedef struct UnkObj5195D0_var_s0
@@ -535,7 +535,7 @@ void func_005195D0(void)
     do
     {
         var_s1 -= 1;
-        func_002D29A0(((UnkObj5195D0_var_s0 *)var_s0)->mField00, ((UnkObj5195D0_var_s0 *)var_s0)->mField04, ((UnkObj5195D0_var_s0 *)var_s0)->mField02, ((UnkObj5195D0_var_s0 *)var_s0)->mField06, var_s2 | 0x4040D200);
+        dlDrawLine(((UnkObj5195D0_var_s0 *)var_s0)->mField00, ((UnkObj5195D0_var_s0 *)var_s0)->mField04, ((UnkObj5195D0_var_s0 *)var_s0)->mField02, ((UnkObj5195D0_var_s0 *)var_s0)->mField06, var_s2 | 0x4040D200);
         var_s0 = (s32 *)((u8 *)var_s0 + 8);
         var_s2 = (var_s2 + 8) & 0xFF;
     } while (var_s1 >= 0);

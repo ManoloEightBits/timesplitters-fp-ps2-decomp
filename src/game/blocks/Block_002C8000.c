@@ -157,7 +157,8 @@ void *func_002C9CF8(s32 arg0)
     return (arg0 * 0x4C) + &data_006711A0;
 }
 
-void func_002CAD48(s32 arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab zbtestSetExtraGlowTypes (fx/zbtest.c)
+void zbtestSetExtraGlowTypes(s32 arg0, s32 arg1)
 {
     data_00671368 = arg0;
     data_0067136C = arg1;
