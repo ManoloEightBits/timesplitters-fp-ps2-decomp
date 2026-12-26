@@ -1022,3 +1022,112 @@ void func_00540870(void)
     func_005622F0(&sp0);
     return;
 }
+
+#ifdef NON_MATCHING
+#include "game/pulse.h"
+
+extern s32 data_00669370;
+extern char data_00669400;
+extern s32 data_0066EBA8;
+s32 func_00279C78(s32, f32);
+s32 func_005685D8(s32, s32);
+void func_005689D0(s32, s32, s32, s32, s32);
+void func_002D0960(s32);
+f32 func_0010B208(s32);
+f32 func_0010B288(s32);
+s32 func_0010AD48(s32);
+void func_0010D158(s32, s32, s32, f32, f32);
+
+typedef struct UnkObj542208_style
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj542208_style;
+
+typedef struct UnkObj542208_unk1C
+{
+    char pad00[0x44];
+    s32 mField44; /* 0x44 */
+} UnkObj542208_unk1C;
+
+typedef struct UnkObj542208_arg0
+{
+    char pad00[0x1C];
+    UnkObj542208_unk1C *mField1C; /* 0x1C */
+    UnkObj542208_style *mField20; /* 0x20 */
+    char pad24[0xCC];
+    f32 mFieldF0; /* 0xF0 */
+    char padF4[0xA0];
+    s32 mField194; /* 0x194 */
+} UnkObj542208_arg0;
+
+typedef struct UnkObj542208_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj542208_arg2;
+
+/* 0x00542208, 696 bytes: draws a pulsing menu button label with optional icon (text 0x1B2C).
+   16 of 173 instructions differ: only the $s3/$s4/$s5 assignment for text/style/arg0 and scheduling
+   lw $t7, 0x194($s4) before mul.s $f21, $f0, $f4. Tried: moving cx/cy and x/y declarations, removing
+   the style local, f32*/s32* pointers, and reordering on=0. */
+void func_00542208(UnkObj542208_arg0 *arg0, s32 arg1, UnkObj542208_arg2 *arg2)
+{
+    s32 on = 0;
+    s32 text = func_00104B28(0x1B2C);
+    f32 cx = (arg2->mField00 + arg2->mField08) * 0.5f;
+    f32 cy = (arg2->mField04 + arg2->mField0C) * 0.5f;
+    UnkObj542208_style *style = arg0->mField20;
+    s32 colour = style->mField00;
+    s32 edge;
+    s32 x = 0;
+    s32 y = 0;
+
+    if (arg1 == arg0->mField194)
+    {
+        f32 light;
+
+        on = 1;
+        light = arg0->mFieldF0 * ((sineIn((f32 *)&data_00669400, 2.0f * (secondsIn((volatile s32 *)&data_00669370, &data_0066EBA8) * 3.1415927f)) + 1.0f) * 0.3f + 0.4f);
+        colour = func_00279C78(style->mField08, light);
+        edge = func_00279C78(style->mField0C, light);
+    }
+    else
+    {
+        edge = 0;
+        colour = func_00279C78(colour, arg0->mFieldF0);
+    }
+    {
+        s32 icon = -1;
+
+        if (func_005685D8(0, 1) != 0)
+        {
+            icon = 3;
+        }
+        if (icon >= 0)
+        {
+            func_005689D0(icon, (s32)(arg2->mField00 + 10.0f), (s32)arg2->mField04, (s32)arg2->mField0C, colour);
+        }
+    }
+    func_002D0960(1);
+    func_0010AAA8(arg0->mField1C->mField44);
+    x = (s32)(cx - (func_0010B208(text) * 0.5f));
+    y = (s32)(cy - (func_0010B288(text) * 0.5f));
+    {
+        s32 draw = func_0010AD48(text);
+
+        if (on)
+        {
+            func_0010D158(draw, colour, edge, (f32)x, (f32)y);
+        }
+        else
+        {
+            func_0010CE38(&x, &y, (void *)draw, colour);
+        }
+    }
+}
+#endif

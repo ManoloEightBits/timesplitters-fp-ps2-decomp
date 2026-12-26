@@ -1519,3 +1519,188 @@ void func_00547D88(UnkObj547D88 *arg0)
     }
     return;
 }
+
+#ifdef NON_MATCHING
+#include "game/pulse.h"
+
+extern s32 data_00669370;
+extern char data_00669400;
+extern s32 data_0066EBA8;
+s32 func_00279C78(s32, f32);
+s32 func_00569600(s32, s32);
+s32 func_005681B8(s32, s32);
+void func_005688D0(s32, s32, s32, s32);
+void func_005689D0(s32, s32, s32, s32, s32);
+void func_002D0960(s32);
+s32 func_00468A50(void);
+void func_0010AAA8(s32);
+f32 func_0010B208(s32);
+f32 func_0010B288(s32);
+s32 func_0010AD48(s32);
+void func_0010D158(s32, s32, s32, f32, f32);
+void func_0010CE38(s32 *, s32 *, s32, s32);
+
+typedef struct UnkObj544210_style
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj544210_style;
+
+typedef struct UnkObj544210_unk1C
+{
+    char pad00[0x44];
+    s32 mField44; /* 0x44 */
+    s32 mField48; /* 0x48 */
+} UnkObj544210_unk1C;
+
+typedef struct UnkObj544210_arg0
+{
+    char pad00[0x1C];
+    UnkObj544210_unk1C *mField1C; /* 0x1C */
+    UnkObj544210_style *mField20; /* 0x20 */
+    char pad24[0xCC];
+    f32 mFieldF0; /* 0xF0 */
+    char padF4[0xA0];
+    s32 mField194; /* 0x194 */
+} UnkObj544210_arg0;
+
+typedef struct UnkObj544210_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj544210_arg2;
+
+/* 0x00544210, 728 bytes: draws a pulsing menu button label with icon (text 0x1A14).
+   13 of 181 instructions differ: same $s4/$s5 (arg0/text) swap and lw $t7, 0x194($s4) vs mul.s $f21
+   scheduling as func_00542208. */
+void func_00544210(UnkObj544210_arg0 *arg0, s32 arg1, UnkObj544210_arg2 *arg2)
+{
+    s32 on = 0;
+    s32 text = func_00104B28(0x1A14);
+    UnkObj544210_style *style = arg0->mField20;
+    s32 colour = style->mField00;
+    s32 edge;
+    f32 cx = (arg2->mField00 + arg2->mField08) * 0.5f;
+    f32 cy = (arg2->mField04 + arg2->mField0C) * 0.5f;
+    s32 x = 0;
+    s32 y = 0;
+
+    if (arg1 == arg0->mField194)
+    {
+        f32 light;
+
+        on = 1;
+        light = arg0->mFieldF0 * ((sineIn((f32 *)&data_00669400, 2.0f * (secondsIn((volatile s32 *)&data_00669370, &data_0066EBA8) * 3.1415927f)) + 1.0f) * 0.3f + 0.4f);
+        colour = func_00279C78(style->mField08, light);
+        edge = func_00279C78(style->mField0C, light);
+    }
+    else
+    {
+        edge = 0;
+        colour = func_00279C78(colour, arg0->mFieldF0);
+    }
+    {
+        s32 icon = -1;
+
+        if (func_00569600(0, 0) != 0)
+        {
+            icon = 1;
+        }
+        else if (func_005681B8(0, 0) != 0)
+        {
+            icon = 3;
+        }
+        if (icon >= 0)
+        {
+            func_005688D0(icon, (s32)(arg2->mField00 + 10.0f), (s32)(arg2->mField04 + 5.0f), colour);
+        }
+    }
+    func_002D0960(1);
+    func_0010AAA8(arg0->mField1C->mField44);
+    x = (s32)(cx - (func_0010B208(text) * 0.5f));
+    y = (s32)(cy - (func_0010B288(text) * 0.5f));
+    {
+        s32 draw = func_0010AD48(text);
+
+        if (on)
+        {
+            func_0010D158(draw, colour, edge, (f32)x, (f32)y);
+        }
+        else
+        {
+            func_0010CE38(&x, &y, draw, colour);
+        }
+    }
+}
+
+/* 0x00544590, 744 bytes: draws a pulsing menu button label with icon (text 0x1A02).
+   Same $s4/$s5 (arg0/text) swap and lw $t7, 0x194($s4) vs mul.s $f21 scheduling as func_00542208,
+   plus ternary on func_00468A50() for the unk1C->unk48/unk44 cold block. */
+void func_00544590(UnkObj544210_arg0 *arg0, s32 arg1, UnkObj544210_arg2 *arg2)
+{
+    s32 on = 0;
+    s32 text = func_00104B28(0x1A02);
+    UnkObj544210_style *style = arg0->mField20;
+    s32 colour = style->mField00;
+    s32 edge;
+    f32 cx = (arg2->mField00 + arg2->mField08) * 0.5f;
+    f32 cy = (arg2->mField04 + arg2->mField0C) * 0.5f;
+    s32 x = 0;
+    s32 y = 0;
+
+    if (arg1 == arg0->mField194)
+    {
+        f32 light;
+
+        on = 1;
+        light = arg0->mFieldF0 * ((sineIn((f32 *)&data_00669400, 2.0f * (secondsIn((volatile s32 *)&data_00669370, &data_0066EBA8) * 3.1415927f)) + 1.0f) * 0.3f + 0.4f);
+        colour = func_00279C78(style->mField08, light);
+        edge = func_00279C78(style->mField0C, light);
+    }
+    else
+    {
+        edge = 0;
+        colour = func_00279C78(colour, arg0->mFieldF0);
+    }
+    {
+        s32 icon = -1;
+
+        if (func_00569600(0, 0) != 0)
+        {
+            icon = 1;
+        }
+        else if (func_005681B8(0, 0) != 0)
+        {
+            icon = 3;
+        }
+        if (icon >= 0)
+        {
+            func_005689D0(icon, (s32)(arg2->mField00 + 10.0f), (s32)arg2->mField04, (s32)arg2->mField0C, colour);
+        }
+    }
+    func_002D0960(1);
+    {
+        UnkObj544210_unk1C *unk1C = arg0->mField1C;
+
+        func_0010AAA8(func_00468A50() != 0 ? unk1C->mField48 : unk1C->mField44);
+    }
+    x = (s32)(cx - (func_0010B208(text) * 0.5f));
+    y = (s32)(cy - (func_0010B288(text) * 0.5f));
+    {
+        s32 draw = func_0010AD48(text);
+
+        if (on)
+        {
+            func_0010D158(draw, colour, edge, (f32)x, (f32)y);
+        }
+        else
+        {
+            func_0010CE38(&x, &y, draw, colour);
+        }
+    }
+}
+#endif
