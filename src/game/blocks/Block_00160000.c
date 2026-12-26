@@ -1436,3 +1436,104 @@ void guiRestart(void)
     }
     return;
 }
+
+typedef struct Unk163FD8_arg0_s
+{
+    char pad00[0x40];
+    s32 unk40;
+} Unk163FD8_arg0_s;
+
+typedef struct Unk163FD8_item_s
+{
+    s32 unk0;
+    s32 unk4;
+    char pad08[0x208 - 0x08];
+    s32 unk208;
+    f32 unk20C;
+    char pad210[0x4];
+    void (*unk214)(void);
+} Unk163FD8_item_s;
+
+s32 func_001504F0(void *, void *, s32, f32, f32, f32, f32, f32);
+
+void func_00163FD8(Unk163FD8_arg0_s *arg0, s32 arg1, s32 arg2, void (*arg3)(void), f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, f32 fparg5)
+{
+    if (data_00645760 != 0)
+    {
+        Unk163FD8_item_s *item = (Unk163FD8_item_s *)func_001636A0((UnkObj1636A0 *)arg0, arg2);
+
+        item->unk208 = arg1;
+        item->unk0 = 2;
+        item->unk214 = arg3;
+        arg0->unk40 &= ~2;
+        arg0->unk40 &= ~0x20000;
+        item->unk20C = fparg0;
+        item->unk4 = func_001504F0(arg0, (char *)item + 8, 0, fparg1, fparg2, fparg3, fparg4, fparg5);
+    }
+    else if (arg3 != NULL)
+    {
+        arg3();
+    }
+}
+
+void func_00164100(Unk163FD8_arg0_s *arg0, s32 arg1, s32 arg2, void (*arg3)(void), f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, f32 fparg5)
+{
+    if (data_00645760 != 0)
+    {
+        Unk163FD8_item_s *item = (Unk163FD8_item_s *)func_001636A0((UnkObj1636A0 *)arg0, arg2);
+
+        item->unk208 = arg1;
+        item->unk0 = 3;
+        item->unk214 = arg3;
+        arg0->unk40 &= ~2;
+        arg0->unk40 &= ~0x20000;
+        item->unk20C = fparg0;
+        item->unk4 = func_001504F0(arg0, (char *)item + 8, 0, fparg1, fparg2, fparg3, fparg4, fparg5);
+    }
+    else if (arg3 != NULL)
+    {
+        arg3();
+    }
+}
+
+s32 func_001503A0(void *, void *, s32);
+
+void func_00163E28(Unk163FD8_arg0_s *arg0, s32 arg1, s32 arg2, void (*arg3)(void), f32 fparg0)
+{
+    if (data_00645760 != 0)
+    {
+        Unk163FD8_item_s *item = (Unk163FD8_item_s *)func_001636A0((UnkObj1636A0 *)arg0, arg2);
+
+        item->unk208 = arg1;
+        item->unk0 = 2;
+        item->unk20C = fparg0;
+        item->unk214 = arg3;
+        arg0->unk40 &= ~2;
+        arg0->unk40 &= ~0x20000;
+        item->unk4 = func_001503A0(arg0, (char *)item + 8, 0);
+    }
+    else if (arg3 != NULL)
+    {
+        arg3();
+    }
+}
+
+void func_00163F00(Unk163FD8_arg0_s *arg0, s32 arg1, s32 arg2, void (*arg3)(void), f32 fparg0)
+{
+    if (data_00645760 != 0)
+    {
+        Unk163FD8_item_s *item = (Unk163FD8_item_s *)func_001636A0((UnkObj1636A0 *)arg0, arg2);
+
+        item->unk208 = arg1;
+        item->unk0 = 3;
+        item->unk20C = fparg0;
+        item->unk214 = arg3;
+        arg0->unk40 &= ~2;
+        arg0->unk40 &= ~0x20000;
+        item->unk4 = func_001503A0(arg0, (char *)item + 8, 0);
+    }
+    else if (arg3 != NULL)
+    {
+        arg3();
+    }
+}
