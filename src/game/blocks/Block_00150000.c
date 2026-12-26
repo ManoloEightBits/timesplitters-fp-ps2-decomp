@@ -1469,3 +1469,55 @@ void func_001527E8(UnkObj1527E8 *arg0, s32 arg1, s32 arg2)
     dlTextureRectangle(temp_s6, temp_s7, sp14, sp18, temp_s1_2, temp_s2, 0, 0, arg1);
     return;
 }
+
+void func_0014F568();
+
+/* Synthesized from m2c (0x001501A0) */
+typedef struct UnkObj1501A0_temp_v0
+{
+    char pad00[0x1C8];
+    s32 mField1C8; /* 0x1C8 */
+} UnkObj1501A0_temp_v0;
+typedef struct UnkObj1501A0_elem
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj1501A0_elem;
+
+void *func_001501A0(s32 arg0, s32 arg1, s32 arg2, s32 (*arg3)(s32), s32 arg4, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4)
+{
+    s32 temp_s6;
+    void *temp_v0;
+
+    temp_s6 = func_001600F0(5);
+    temp_v0 = func_0014C798(arg0, 0, 2);
+    func_0014C9F8(temp_v0);
+    func_00151C98(0x100, "", 0, 0, fparg0);
+    func_0014DF50(0, 8e+01f);
+    func_0014E8F0(arg1, -1, 0x20C04, ((void *)0), 0, 2.0f);
+    if (arg4 >= 0)
+    {
+        ((UnkObj1501A0_elem *)(u8 *)(func_0014E360()))->mField1C = arg4;
+    }
+    func_0014F430(1);
+    func_0014E8F0(func_00104B28(0x359), 0, 0x30400, func_0014F568, 0, 1.0f);
+    func_0014E008();
+    if (arg3 != ((void *)0))
+    {
+        ((void (*)(void))arg3)();
+        func_0014CB10();
+        ((UnkObj1501A0_temp_v0 *)temp_v0)->mField1C8 = arg2;
+    }
+    else
+    {
+        func_00159588(0, func_00104B28(0x19C7), 0, 0);
+        func_0014CB10();
+        ((UnkObj1501A0_temp_v0 *)temp_v0)->mField1C8 = arg2;
+    }
+    func_00158230(temp_v0, fparg1, fparg2, fparg3, fparg4);
+    func_00158378(arg0, temp_v0);
+    func_001600F0(temp_s6);
+    func_00154CB8();
+    return temp_v0;
+    return;
+}

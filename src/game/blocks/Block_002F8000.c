@@ -549,3 +549,121 @@ s32 func_002FBD28(UnkObj2FBD28 *arg0, UnkObj2FBD28_arg1 *arg1)
     }
     return 0;
 }
+
+void func_0018C410(s32);
+void func_002E5520(void *, s32, s32);
+
+/* Synthesized from m2c (0x002FAFA8) */
+typedef struct UnkObj2FAFA8_arg1
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+    char pad3C[0xAC];
+    s32 mFieldE8; /* 0xE8 */
+    f32 mFieldEC; /* 0xEC */
+} UnkObj2FAFA8_arg1;
+
+s32 func_002FAFA8(u32 arg0, UnkObj2FAFA8_arg1 *arg1, s32 arg2)
+{
+    s32 var_a0;
+    s32 temp_a0;
+    s32 temp_t2;
+    s32 temp_t2_2;
+    s32 var_a1;
+    s32 var_v0;
+
+    switch (arg0)
+    {
+    case 0:
+        func_00111F70(0xC8F);
+        func_00111F70(0xC83);
+        func_0018C410(0x743);
+        func_00160E20(0xCA);
+        /* fallthrough */
+    default:
+block_3:
+        var_v0 = 0;
+        break;
+    case 3:
+        func_002FAF40(arg1, arg1->mField38);
+        var_v0 = 1;
+        break;
+    case 17:
+        temp_a0 = arg1->mFieldE8;
+        if (temp_a0 != 0x15)
+        {
+            if (temp_a0 < 0x16)
+            {
+                if (temp_a0 != 0xC)
+                {
+                    var_v0 = 1;
+                }
+                else
+                {
+                    var_a0 = 0xC83;
+                    func_002F0F50(var_a0, arg2, 1);
+                    var_v0 = 1;
+                }
+                var_v0 = 1;
+            }
+            else
+            {
+                if ((temp_a0 == 0x19) || (temp_a0 == 0x1A))
+                {
+                    func_002F0F50(0xC8F, arg2, 1);
+                }
+                var_v0 = 1;
+            }
+        }
+        else
+        {
+            func_002F0FE0(0xCBB, arg2, 1, 0.2f);
+            var_v0 = 1;
+        }
+        break;
+    case 18:
+        temp_t2 = arg1->mFieldE8;
+        if ((temp_t2 == 7) || (temp_t2 == 0x1A))
+        {
+            func_002E5520(arg1, 0, 0);
+        }
+        var_v0 = 0;
+        break;
+    case 19:
+        temp_t2_2 = arg1->mFieldE8;
+        if (temp_t2_2 == 0x19)
+        {
+            if (arg1->mFieldEC > 0.05f)
+            {
+                var_a1 = 1;
+                func_002FAF40(arg1, var_a1);
+                var_v0 = 0;
+                break;
+            }
+            goto block_26;
+        }
+block_26:
+        if (temp_t2_2 == 0x1A)
+        {
+            if (!(arg1->mFieldEC > 1.2f))
+            {
+                goto block_29;
+            }
+            goto block_32;
+        }
+block_29:
+        var_v0 = 0;
+        if ((temp_t2_2 == 7) && (arg1->mFieldEC > 0.05f))
+        {
+block_32:
+            var_a1 = 0;
+            func_002FAF40(arg1, var_a1);
+            goto block_3;
+        }
+        break;
+    case 23:
+        func_00113DD8(arg2 + 0x100, 0, 1.0f, 0.2f);
+        goto block_3;
+    }
+    return var_v0;
+}

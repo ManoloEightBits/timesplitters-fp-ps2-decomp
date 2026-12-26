@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/view.h"
 #include "game/unk_006C3E60.h"
 #include "game/unk_00643674.h"
@@ -277,7 +278,7 @@ void func_00479750(UnkObj479750 *arg0)
 extern s32 data_006B68F0;
 extern s32 data_0082E9D0;
 void func_00159008(s32, void *);
-void func_00479408();
+void func_00479408(void);
 s32 func_004612A0();
 
 /* Synthesized from m2c (0x00478C30) */
@@ -675,5 +676,40 @@ void func_0047B0A8(UnkObj47B0A8 *arg0, s32 arg1, s32 arg2, f32 *arg3, f32 *arg4,
         *arg4 = temp_f2_2 - 1.0f;
         *arg6 = temp_f2_2;
         break;
+    }
+}
+
+extern s32 data_006B6A08;
+extern s32 data_006B6A28;
+extern s32 data_006B6A78;
+s32 func_004F5550();
+s32 func_004F6AA0(s32);
+
+/* Synthesized from m2c (0x00479408) */
+typedef struct UnkObj479408_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj479408_elem;
+
+void func_00479408(void)
+{
+    s32 *var_a1;
+
+    if ((func_004F5550() != 0) && !(((UnkObj479408_elem *)(u8 *)(((func_004F6AA0(0) * 0x1430) + (s32)players)))->mField0C & 0x40000) && (*(s32 *)data_0082D8A8 & 4))
+    {
+        var_a1 = &data_006B6A08;
+        func_00159008(data_0082E9D0, var_a1);
+    }
+    else
+    {
+        if (netGetNumLocalPlayers() == 1)
+        {
+            func_00159008(data_0082E9D0, &data_006B6A28);
+        }
+        else
+        {
+            func_00159008(data_0082E9D0, &data_006B6A78);
+        }
     }
 }

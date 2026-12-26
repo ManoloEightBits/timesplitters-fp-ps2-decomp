@@ -1169,3 +1169,29 @@ void func_00542DF8(void)
     func_005D9DB8((&data_0083C290 + 0x50), "...");
     func_0014E8F0((&data_0083C290 + 0x50), 0, 0x20C00, func_00542B20, 0, 0);
 }
+
+s32 func_005627A8(void *, s64 *);
+void func_00562EF8();
+
+/* Synthesized from m2c (0x00540958) */
+void func_00540958(s32 arg0)
+{
+    s32 sp0;
+    s32 var_a1;
+
+    if (func_005627A8(&sp0, &data_008415F0) == 2)
+    {
+        if ((!sp0) && (*(s64 *)&data_008415F0))
+        {
+            var_a1 = 0x55;
+            func_0055BE48(arg0, var_a1);
+        }
+        else
+        {
+            func_00562EF8();
+            var_a1 = 0x56;
+            func_0055BE48(arg0, var_a1);
+        }
+    }
+    return;
+}

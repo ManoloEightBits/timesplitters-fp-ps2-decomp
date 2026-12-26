@@ -1031,3 +1031,142 @@ void func_00568CF8(s32 arg0, u8 *arg1)
         data_0084C82C = (temp_t2 < 0x65) ? temp_t2 : 0x64;
     }
 }
+
+void func_001048F8(s32);              // 0x001048F8
+void func_004F2100();                 // 0x004F2100
+s32 func_0052F748();                  // 0x0052F748
+void func_00565708(s32);              // 0x00565708
+void func_00567E60(s32, s32, s32);    // 0x00567E60
+u8 *func_00569028(s32 arg0);               // 0x00569028
+void func_005696D0(s32, s32);         // 0x005696D0
+void func_0056AB30();                 // 0x0056AB30
+void func_0056B858(s32, void *);      // 0x0056B858
+s32 func_0056BD78();                  // 0x0056BD78
+void func_005D7F08(void *, s32, s32); // 0x005D7F08
+extern s32 * data_0084DF18;
+extern s32 data_006B3E48;
+extern s32 data_006FEA04;
+extern s32 data_006FEA24;
+extern s32 data_006FEA28;
+extern s32 data_006FEA40;
+extern s32 data_006FEBCC;
+extern s32 data_006FEBD0;
+extern s32 data_006FEBD4;
+extern s32 data_006FEBD8;
+extern s32 data_006FEBE0;
+extern s32 data_006FEBE4;
+extern s32 data_006FEBE8;
+extern s32 data_006FEBFC;
+extern s32 data_006FEC0C;
+extern s32 data_006FEC10;
+extern s32 data_006FEC14;
+extern s32 data_006FEDF0;
+extern s32 data_006FEE04;
+extern s32 data_0070B778;
+extern s32 data_0084C834;
+extern s32 data_0084DF20;
+extern s32 data_0084DF24;
+extern s32 data_0084DF30;
+extern s32 data_0084DF38;
+extern s32 data_0084E4A8;
+extern s32 data_0084EB20;
+s8 *func_005D9EE4(s32, s8);
+extern s32 data_006FEA2C;
+extern s32 data_006FEA30;
+extern s32 data_0084C838;
+void func_005DA918();
+void func_005D7D54();
+extern s32 data_0066EBA8;
+extern s32 data_006FEA1C;
+extern s32 data_006FEA20;
+extern s32 data_006FEB04;
+extern f32 data_0060CDB0;
+extern char data_006FEB08;
+s32 func_00160B68(s32);
+void func_002CFAC0(s32);
+void func_002D0960(s32);
+void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 data_0084C820;
+extern s32 data_0084C82C;
+extern s32 data_0084C830;
+extern s32 data_0084DF10;
+extern u16 data_006FEC50;
+void func_00562F78(const char *, s32, const char *);
+s32 func_00598700();
+s32 func_00598710(s32);
+extern s32 data_0084E3D0;
+extern s32 data_0084E57C;
+extern s32 data_006FEDE0;
+extern s32 data_006FE9FC;
+extern s32 data_006FEA00;
+extern s32 data_006FEA34;
+s32 func_005DA074(s32, s32);
+extern s32 data_006FEC54;
+extern char data_006FEC58;
+extern char data_0084E3E0;
+void func_005D9A18(void *, const char *, ...);
+extern void * data_006E3D18;
+extern s32 data_0084EB24;
+extern s32 data_006FEC00;
+s32 func_004F0B70();
+void func_00565B08();
+extern s32 data_006FEAEC;
+extern s32 data_006FF610;
+extern s32 data_006FEA94;
+extern s32 data_0084C824;
+extern s32 data_0084C828;
+void func_005989F0(void *);
+void func_00568CF8(s32 arg0, u8 *arg1);
+u8 *func_005691F8(s32);
+extern s32 data_006FED58;
+extern s32 data_006FEDB8;
+extern s32 data_006FEDC8;
+extern s32 data_006FEDD8;
+extern s32 data_0084E3D8;
+extern s32 data_006FCD88;
+extern s32 data_006FEBF8;
+extern s32 data_006FEC04;
+extern s32 data_006FEC28;
+extern s32 data_0084DF28;
+extern void * data_006E6350;
+s32 func_004F0A28(s32);
+void func_00569940(void *, s32);
+extern s32 data_0084E580;
+extern s32 data_0084E584;
+extern s32 data_006FEBEC;
+extern s32 data_006FEBF0;
+extern s32 data_006FEBF4;
+extern s32 data_006FEC18;
+extern s32 data_006FEDE4;
+extern s32 data_0084E3D4;
+extern s32 data_0084E590;
+void func_0056AF68(void **, void *);
+typedef struct UnkObj56A790_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj56A790_elem;
+extern s32 data_006FEBDC;
+void func_0056A790(void)
+{
+    if ((*(void ***)((u8 *)&data_006FEBCC)) != ((void *)0))
+    {
+        if ((*(s32 (**)(void **))((u8 *)(*(*(void ***)((u8 *)&data_006FEBCC))) + 0x64))((*(void ***)((u8 *)&data_006FEBCC))) == 0)
+        {
+            ((UnkObj56A790_elem *)(u8 *)(&data_006FEBD4))->mField08 = 1;
+        }
+        else if (data_006FEBD4)
+        {
+            data_006FEBDC = 0;
+            if (func_004F0B70())
+            {
+                (*(void (**)(void **))((u8 *)(*(*(void ***)((u8 *)&data_006FEBCC))) + 0x70))((*(void ***)((u8 *)&data_006FEBCC)));
+            }
+            else
+            {
+                data_006FEBDC = 1;
+            }
+        }
+    }
+    return;
+}

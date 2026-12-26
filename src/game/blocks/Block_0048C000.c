@@ -1389,3 +1389,35 @@ case1_0x37:;
         return 0;
     }
 }
+
+s32 func_0047A248();
+
+/* Synthesized from m2c (0x0048F4C0) */
+s32 func_0048F4C0(s32 arg0)
+{
+    s32 n = arg0;
+    s32 temp_s0;
+    s32 var_v0;
+
+    if (func_0047A248())
+    {
+        var_v0 = func_0048F3F8(arg0);
+    }
+    else if (arg0 != 9)
+    {
+        if ((n > 8) && ((u32) 2U > (arg0 - 0x35)))
+        {
+            temp_s0 = func_0048F448(0x35);
+            var_v0 = temp_s0 + func_0048F448(0x36);
+        }
+        else
+        {
+            var_v0 = func_0048F448(arg0);
+        }
+    }
+    else
+    {
+        var_v0 = func_004A7BD0();
+    }
+    return var_v0;
+}

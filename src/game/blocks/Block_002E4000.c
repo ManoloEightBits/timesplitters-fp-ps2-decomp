@@ -1448,3 +1448,99 @@ void func_002E78E8(UnkObj2E78E8 *arg0, s32 arg1)
     }
     return;
 }
+
+#include "game/player.h"
+#include "game/chrdata.h"
+#include "game/gun.h"
+extern s32 data_00687674;
+void func_002E51B8();                 // 0x002E51B8
+void func_005D7F08(void *, s32, s32); // 0x005D7F08
+extern s32 data_00826440;
+extern s32 data_00826444;
+extern s32 data_00826600;
+extern s32 data_00826610;
+extern s32 data_00826750;
+s32 func_002E5770();
+f32 func_0012F9C0(s32);
+s32 func_0012F8F0(s32);
+extern s32 data_0066EBA8;
+extern char data_00673758;
+s32 func_0012F7E0(void *, s32);
+extern char data_006283D0;
+extern u8 data_00628E9D;
+extern char data_006DC1D0;
+extern s32 data_00826280;
+void func_00577940(s32);
+void func_0057A7C8(s32);
+void func_005C7B38();
+extern s32 data_00673748;
+extern s32 data_00826604;
+extern s32 data_00826608;
+void func_004E8980(s32, s32);
+void func_004EA760(s32);
+void func_00396F70();
+void func_00397008();
+void func_00397060();
+void func_00397098();
+void func_003970D8();
+void func_0018B7B0(void *);
+void func_0018B5B0(s32, void *);
+void func_0018B668(s32, s32, void *);
+void func_0048C480();
+void func_00193190(s32);
+void func_002E5D00(s32 arg0, s32 arg1, s32 arg2);
+void func_002E68B8(f32);
+void func_002E81B8();
+void func_002E7C48();
+extern s32 data_00628E50;
+extern s32 data_00687670;
+void func_001F7EC8(void);
+void func_002E62B8(s32);
+s32 func_002E93F8();
+extern s32 data_0082660C;
+s8 func_002E9980(s32);
+s32 func_002E6B68();
+extern s32 data_0067372C;
+void func_00577CF8(s32, s32, s32);
+void func_00578228(s32, s32, s32 *);
+s32 func_005C7B70(s32, s32, s32, void *);
+void *func_00143DC8();
+void func_002E8248(s32, s32, s32);
+s32 func_002E9DB8();
+extern s32 data_006875D0;
+extern s32 data_006875D4;
+extern s32 data_006B4D80;
+void func_00111F70();
+void func_00160E20(s32);
+void func_00161168(s32);
+void func_001E7040(s32);
+s32 func_00306130();
+void func_0026A288(s32);
+s32 func_002E88D8(void *, s32, s32);
+typedef struct UnkObj2E5AE8_sp0
+{
+    char pad00[0x10];
+} UnkObj2E5AE8_sp0;
+void func_0018C410(void);
+s32 func_0018E768(s32, s32, void *, void *, s32, s32);
+void func_0018F3D0(s32);
+void func_002E5AE8(s32 arg0, s32 arg1)
+{
+    UnkObj2E5AE8_sp0 sp0;
+    s8 sp10;
+
+    if ((-1 != arg0) && (arg0 < 0x9C7))
+    {
+        if (arg1)
+        {
+            func_005D7F08(&sp0, 0, 0xC);
+            func_005D7F08(&sp10, 0, 0xC);
+            func_0018F3D0(func_0018E768(1, arg0, &sp0, &sp10, 0, 0));
+        }
+        else
+        {
+            func_0018C410();
+        }
+    }
+    return;
+}

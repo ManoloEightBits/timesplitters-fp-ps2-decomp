@@ -928,3 +928,91 @@ void func_004AE040(f32 fparg0, f32 fparg1, f32 fparg2)
     }
     return;
 }
+
+extern s32 data_0060CD0C;
+extern char data_006C5B90;
+extern char data_006C6178;
+void func_0014F8D0(void *, void *, void *, s32);
+s8 *vafmt(const char *, s8 *, s8 *);
+void func_005DA1B8(void *, s8 *);
+
+/* Synthesized from m2c (0x004AE3F8) */
+typedef struct UnkObj4AE3F8
+{
+    char pad00[0xC0];
+    s32 mFieldC0; /* 0xC0 */
+} UnkObj4AE3F8;
+typedef struct UnkObj4AE3F8_arg1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x9C];
+    s32 mFieldA4; /* 0xA4 */
+} UnkObj4AE3F8_arg1;
+typedef struct UnkObj4AE3F8_temp_s5
+{
+    char pad00[0x3C];
+    s32 mField3C; /* 0x3C */
+} UnkObj4AE3F8_temp_s5;
+typedef struct UnkObj4AE3F8_elem
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+    char pad24[0x41C4];
+    u8 mField41E8; /* 0x41E8 */
+} UnkObj4AE3F8_elem;
+
+void func_004AE3F8(UnkObj4AE3F8 *arg0, UnkObj4AE3F8_arg1 *arg1)
+{
+    s32 *var_a0;
+    s32 temp_t0;
+    s8 *temp_s0;
+    s8 *temp_s3;
+    s8 *var_a1;
+    s8 *var_a2;
+    void *temp_s5;
+
+    if (arg1 != ((void *)0))
+    {
+        temp_t0 = arg1->mField00;
+        if (temp_t0 != 0)
+        {
+            if (arg1->mField04 != 8)
+            {
+                goto block_3;
+            }
+        }
+        else
+        {
+block_3:
+            if (!(((UnkObj4AE3F8_elem *)(u8 *)(((arg1->mField04 * 0x4C) + &data_006C5B90)))->mField20 & 0x10))
+            {
+                func_00159508(arg0, 3, func_00104B28(((UnkObj4AE3F8_elem *)(u8 *)(((temp_t0 * 0x34) + &data_006C6178)))->mField1C), 0, 0);
+                if (arg0->mFieldC0 & 0x80)
+                {
+                    u8 *slot = (u8 *)data_006C3E60 + (arg1->mFieldA4 * 0x220);
+                    temp_s5 = (((UnkObj4AE3F8_elem *)slot)->mField41E8 * 0x44) + &data_006C6330;
+                    if (data_0060CD0C == 1)
+                    {
+                        var_a0 = "%s \"%s\" ?";
+                        var_a1 = func_00104B28(0xA44);
+                        var_a2 = ((u8 *)arg1) + 0x20;
+                        temp_s3 = vafmt(var_a0, var_a1, var_a2);
+                    }
+                    else
+                    {
+                        s8 *str = func_00104B28(0xA44);
+                        s8 *fmt = "%s '%s'?";
+                        var_a2 = ((u8 *)arg1) + 0x20;
+                        temp_s3 = vafmt(fmt, str, var_a2);
+                    }
+                    temp_s0 = vafmt("%s \n %s", temp_s3, func_00104B28(((UnkObj4AE3F8_temp_s5 *)temp_s5)->mField3C));
+                    func_005DA1B8(data_006C3E60, (*(s8 *)func_00104B28(((UnkObj4AE3F8_temp_s5 *)temp_s5)->mField3C) != 0) ? temp_s0 : temp_s3);
+                    data_006C3E60->mField11858 = arg1;
+                    func_0014F8D0(arg0, data_006C3E60, func_004ADE60, 0);
+                }
+            }
+        }
+    }
+}

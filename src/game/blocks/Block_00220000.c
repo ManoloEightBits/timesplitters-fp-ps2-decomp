@@ -743,3 +743,120 @@ void func_00220890(UnkObj220890 *arg0)
     arg0->mField80 |= 1 << currentview->num;
     return;
 }
+
+extern char data_00803C28;
+extern s32 data_00804628;
+
+/* Synthesized from m2c (0x00223178) */
+typedef struct UnkObj223178
+{
+    char pad00[0x80];
+    void *mField80; /* 0x80 */
+    void *mField84; /* 0x84 */
+    void *mField88; /* 0x88 */
+    void *mField8C; /* 0x8C */
+    char pad90[0x2];
+    u16 mField92; /* 0x92 */
+    char pad94[0x5];
+    u8 mField99; /* 0x99 */
+} UnkObj223178;
+typedef struct UnkObj223178_temp_t0
+{
+    char pad00[0x84];
+    void *mField84; /* 0x84 */
+} UnkObj223178_temp_t0;
+typedef struct UnkObj223178_temp_t2_2
+{
+    char pad00[0x88];
+    void *mField88; /* 0x88 */
+} UnkObj223178_temp_t2_2;
+typedef struct UnkObj223178_temp_t2_4
+{
+    char pad00[0x8C];
+    void *mField8C; /* 0x8C */
+} UnkObj223178_temp_t2_4;
+typedef struct UnkObj223178_temp_t3
+{
+    char pad00[0x80];
+    s32 mField80; /* 0x80 */
+} UnkObj223178_temp_t3;
+typedef struct UnkObj223178_temp_t3_2
+{
+    char pad00[0x80];
+    void *mField80; /* 0x80 */
+} UnkObj223178_temp_t3_2;
+
+void func_00223178(UnkObj223178 *arg0)
+{
+    s32 *temp_t2;
+    s32 temp_t2_3;
+    u8 temp_t1;
+    void *temp_t0;
+    void *temp_t2_2;
+    void *temp_t2_4;
+    void *temp_t3;
+    void *temp_t3_2;
+
+    temp_t0 = arg0->mField80;
+    temp_t3 = arg0->mField84;
+    if (temp_t0 == ((void *)0))
+    {
+        if (temp_t3 == ((void *)0))
+        {
+            temp_t1 = arg0->mField99;
+            if (temp_t1 != 0)
+            {
+                temp_t2 = (((arg0->mField92 * 0xD5) + temp_t1) * 4) + &data_00803C28;
+                if (*temp_t2 == arg0)
+                {
+                    *temp_t2 = 0;
+                }
+            }
+        }
+        else
+        {
+            goto block_11;
+        }
+    }
+    else
+    {
+        if (temp_t3 == ((void *)0))
+        {
+            *(void **)((((arg0->mField92 * 0xD5) + arg0->mField99) * 4) + &data_00803C28) = temp_t0;
+            (*(void **)((u8 *)(arg0->mField80) + 0x84)) = ((void *)0);
+            goto block_16;
+        }
+block_11:
+        if (!(temp_t0 != ((void *)0)))
+        {
+            ((UnkObj223178_temp_t3 *)temp_t3)->mField80 = 0;
+            arg0->mField84 = ((void *)0);
+        }
+        else
+        {
+            ((UnkObj223178_temp_t0 *)temp_t0)->mField84 = temp_t3;
+            temp_t3_2 = arg0->mField84;
+            arg0->mField84 = ((void *)0);
+            ((UnkObj223178_temp_t3_2 *)temp_t3_2)->mField80 = temp_t0;
+block_16:
+            arg0->mField80 = ((void *)0);
+        }
+    }
+    temp_t2_2 = arg0->mField8C;
+    if (temp_t2_2 != ((void *)0))
+    {
+        ((UnkObj223178_temp_t2_2 *)temp_t2_2)->mField88 = (void *) arg0->mField88;
+    }
+    else
+    {
+        temp_t2_3 = data_00804628;
+        data_00804628 = (((s32) arg0 ^ temp_t2_3) == 0) ? 0 : temp_t2_3;
+    }
+    temp_t2_4 = arg0->mField88;
+    if (temp_t2_4 != ((void *)0))
+    {
+        ((UnkObj223178_temp_t2_4 *)temp_t2_4)->mField8C = (void *) arg0->mField8C;
+    }
+    arg0->mField88 = arg0->mField8C = ((void *)0);
+    arg0->mField99 = 0U;
+}
