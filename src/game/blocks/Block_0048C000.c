@@ -289,7 +289,7 @@ void func_0048C648(void)
 }
 
 extern char data_006B6BD0;
-void func_00104B28(s32);
+s32 func_00104B28(s32);
 
 /* Synthesized from m2c (0x0048F5C0) */
 // name: TS2 OPM53 SCUS-97176 symtab MM_ItemGroupName (mapmaker/mm_objs.c)
@@ -406,7 +406,7 @@ typedef struct UnkObj48E168_elem
     s32 mField8C; /* 0x8C */
 } UnkObj48E168_elem;
 
-void func_0048E168(s32 arg0)
+s32 func_0048E168(s32 arg0)
 {
     s32 temp_v0;
     s32 var_a0;
@@ -417,7 +417,7 @@ void func_0048E168(s32 arg0)
     {
         var_a0 = ((UnkObj48E168_elem *)(u8 *)(((temp_v0 * 0xE0) + &data_00673758)))->mField8C;
     }
-    func_00104B28(var_a0);
+    return func_00104B28(var_a0);
 }
 
 struct UnkObj48E7A8;
@@ -486,7 +486,7 @@ void *func_0048E060(s32 arg0)
 }
 
 extern char data_006B6F48;
-s32 func_0048DE98(s32);
+s32 func_0048DE98(s32 arg0);
 
 /* Synthesized from m2c (0x0048DF60) */
 void func_0048DF60(s32 *arg0)
@@ -761,13 +761,13 @@ typedef struct UnkObj48DFC0_temp_s0
     s16 mField0A; /* 0x0A */
 } UnkObj48DFC0_temp_s0;
 
-void func_0048DFC0(s32 arg0)
+s32 func_0048DFC0(s32 arg0)
 {
     void *temp_s0;
 
     int tmp1 = func_0042F1D0(func_0049CFA0());
     temp_s0 = (arg0 * 8) + tmp1;
-    func_00104B28(func_0042B100(((UnkObj48DFC0_temp_s0 *)temp_s0)->mField04, ((UnkObj48DFC0_temp_s0 *)temp_s0)->mField0A));
+    return func_00104B28(func_0042B100(((UnkObj48DFC0_temp_s0 *)temp_s0)->mField04, ((UnkObj48DFC0_temp_s0 *)temp_s0)->mField0A));
 }
 
 /* Synthesized from m2c (0x0048EC38) */
@@ -931,9 +931,9 @@ void func_0048FF10(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
 }
 
 /* Synthesized from m2c (0x0048E0D0) */
-void func_0048E0D0(s32 arg0)
+s32 func_0048E0D0(s32 arg0)
 {
-    func_00104B28(*(s32 *)func_0048E060(arg0));
+    return func_00104B28(*(s32 *)func_0048E060(arg0));
 }
 
 void func_0048E378(s16 *arg0, s16 *arg1, s32 arg2, s32 arg3);
@@ -1263,4 +1263,129 @@ s32 func_0048E238(u32 arg0)
         }
     }
     return var_v0;
+}
+
+/* Synthesized from m2c (0x0048E5C8) */
+s32 func_0048E610();
+
+void func_0048E5C8(s32 arg0, s32 arg1)
+{
+    func_0048E610(func_0048E610(arg0, arg1, 0), arg1, 0);
+}
+
+/* Synthesized from m2c (0x0048DE98) */
+s32 func_0048DE98(s32 arg0)
+{
+    u32 temp_a0;
+
+    temp_a0 = arg0 - 0x11;
+    if (temp_a0 < 0x31U)
+    {
+        switch (arg0)
+        {
+        case 0x21:
+            goto case1_0x21;
+        case 0x22:
+            goto case1_0x22;
+        case 0x23:
+            goto case1_0x23;
+        case 0x24:
+            goto case1_0x24;
+        case 0x25:
+            goto case1_0x25;
+        case 0x26:
+            goto case1_0x26;
+        case 0x27:
+            goto case1_0x27;
+        case 0x28:
+            goto case1_0x28;
+        case 0x29:
+            goto case1_0x29;
+        case 0x2A:
+            goto case1_0x2A;
+        case 0x2B:
+            goto case1_0x2B;
+        case 0x2C:
+            goto case1_0x2C;
+        case 0x2D:
+            goto case1_0x2D;
+        case 0x2E:
+            goto case1_0x2E;
+        case 0x2F:
+            goto case1_0x2F;
+        case 0x30:
+            goto case1_0x30;
+        case 0x31:
+            goto case1_0x31;
+        case 0x32:
+            goto case1_0x32;
+        case 0x33:
+            goto case1_0x33;
+        case 0x34:
+            goto case1_0x34;
+        case 0x35:
+            goto case1_0x35;
+        case 0x36:
+            goto case1_0x36;
+        case 0x37:
+            goto case1_0x37;
+        case 0x11:
+        case 0x12:
+        case 0x13:
+        case 0x14:
+        case 0x15:
+        case 0x16:
+            return func_0048E0D0(temp_a0);
+        case 0x17:
+        case 0x18:
+        case 0x19:
+        case 0x1A:
+        case 0x1B:
+        case 0x1C:
+            return func_0048E168(arg0 - 0x17);
+        case 0x1D:
+        case 0x1E:
+        case 0x1F:
+        case 0x20:
+            return func_00104B28(*(s16 *)((arg0 * 0xC4) + (u8 *)&data_006B6F48));
+        case 0x38:
+        case 0x39:
+        case 0x3A:
+        case 0x3B:
+        case 0x3C:
+        case 0x3D:
+        case 0x3E:
+        case 0x3F:
+        case 0x40:
+        case 0x41:
+            return func_0048DFC0(arg0 - 0x38);
+        }
+    }
+    else
+    {
+case1_0x21:;
+case1_0x22:;
+case1_0x23:;
+case1_0x24:;
+case1_0x25:;
+case1_0x26:;
+case1_0x27:;
+case1_0x28:;
+case1_0x29:;
+case1_0x2A:;
+case1_0x2B:;
+case1_0x2C:;
+case1_0x2D:;
+case1_0x2E:;
+case1_0x2F:;
+case1_0x30:;
+case1_0x31:;
+case1_0x32:;
+case1_0x33:;
+case1_0x34:;
+case1_0x35:;
+case1_0x36:;
+case1_0x37:;
+        return 0;
+    }
 }

@@ -1016,3 +1016,41 @@ void func_005676B0(s32 arg0)
     func_00568EB8(0, sp0, arg0);
     return;
 }
+
+s32 func_005DA340(s8 *);
+
+/* Synthesized from m2c (0x005658D8) */
+s32 func_005658D8(s32 arg0, s32 *arg1, s8 *arg2)
+{
+    s32 temp_a1;
+    s32 temp_s3;
+    s32 var_v0;
+    s8 *temp_t2;
+    s8 *temp_v0;
+    s8 *temp_v0_2;
+
+    var_v0 = 0;
+    temp_t2 = arg0 + *arg1;
+    if (*temp_t2 != 0)
+    {
+        temp_v0 = func_005D9EE4(temp_t2, 0x3B);
+        if (NULL == temp_v0)
+        {
+            func_005DA918(arg2, arg0 + *arg1, 0x37);
+            *arg1 += func_005DA340(arg2);
+            temp_v0_2 = func_005D9EE4(arg2, 0x40);
+        }
+        else
+        {
+            func_005DA918(arg2, arg0 + (*arg1), (temp_v0 - arg0) - (*arg1));
+            *arg1 = (temp_v0 - arg0) + 1;
+            temp_v0_2 = func_005D9EE4(arg2, 0x40);
+        }
+        if (temp_v0_2 != NULL)
+        {
+            *temp_v0_2 = 0;
+        }
+        var_v0 = 1;
+    }
+    return var_v0;
+}

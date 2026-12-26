@@ -128,3 +128,69 @@ void func_001E3C78(s32 arg0, s32 arg1)
         }
     }
 }
+
+extern s32 roomprops;
+s32 func_0016CD30(s32, s32);
+s32 func_0016CD80(s32, s32);
+void func_0019E470(s32, s32, void *, s32, f32);
+f32 func_001BC4C8(s32, s32, s32, s32, s32, f32);
+void func_002041B0(s32, f32);
+s32 func_00205E78(s32, s32, s32, s32, void *, f32);
+s32 func_00277E40();
+s32 netGetNumLocalPlayers();
+
+/* Synthesized from m2c (0x001E31D8) */
+typedef struct UnkObj1E31D8
+{
+    char pad00[0xF4];
+    s32 mFieldF4; /* 0xF4 */
+} UnkObj1E31D8;
+typedef struct UnkObj1E31D8_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj1E31D8_arg1;
+typedef struct UnkObj1E31D8_elem
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj1E31D8_elem;
+typedef struct UnkObj1E31D8_sp0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj1E31D8_sp0;
+
+void func_001E31D8(UnkObj1E31D8 *arg0, UnkObj1E31D8_arg1 *arg1, s32 arg2)
+{
+    UnkObj1E31D8_sp0 sp0;
+    f32 temp_f20;
+    s32 temp_s0;
+
+    if (arg2 & 4)
+    {
+        sp0.mField00 = arg1->mField00 * 1.5f;
+        sp0.mField04 = arg1->mField04 * 1.5f;
+        sp0.mField08 = arg1->mField08 * 1.5f;
+        func_00205E78(0, 0x6C, (!(netGetNumLocalPlayers() ^ 1)) ? 0 : 0x80000, (((u8 *)arg0) + 0x20), &sp0, 0.0f);
+    }
+    if (arg2 & 1)
+    {
+        func_002041B0(func_00205E78(0, 0x11, (!(netGetNumLocalPlayers() ^ 1)) ? 0 : 0x80000, ((u8 *)arg0) + 0x20, ((void *)0), 0.0f), 0.5f);
+    }
+    s32 var_t3 = arg2 & 2;
+    if (var_t3)
+    {
+        temp_s0 = func_0016CD30(arg0->mFieldF4, 1);
+        temp_f20 = func_001BC4C8(temp_s0, func_0016CD80(arg0->mFieldF4, 1), ((UnkObj1E31D8_elem *)(u8 *)((*(void **)((u8 *)(*(s32 *)((arg0->mFieldF4 * 4) + roomprops)) + 4))))->mField40, (((u8 *)arg0) + 0x20), 0, 0.0f);
+        sp0.mField00 = arg1->mField00 * 0.15f;
+        var_t3 = arg2 & 2;
+        sp0.mField04 = arg1->mField04 * 0.15f;
+        sp0.mField08 = arg1->mField08 * 0.15f;
+        func_0019E470(0xD, (((u8 *)arg0) + 0x20), &sp0, (func_00277E40() & 7) + 4, temp_f20);
+    }
+    return;
+}

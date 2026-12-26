@@ -523,3 +523,40 @@ void func_00447BE8(void)
     func_00159008(data_006B3CD4, &data_006B4BB0);
     return;
 }
+
+extern f32 data_00615DD8;
+extern f32 data_00645104;
+void func_0010A328(f32, f32, f32);
+void func_0010A8A8(s32, s32, s32, f32);
+void func_0010AAA8(s32);
+s32 func_00279C78(s32, f32);
+f32 func_00446970(s32, s32, s32, s32, s32, s32, s32, f32, f32, f32);
+s32 func_0010D158(s32, s32, s32, f32, f32);
+
+/* Synthesized from m2c (0x00446F50) */
+typedef struct UnkObj446F50_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj446F50_arg1;
+
+f32 func_00446F50(s32 arg0, UnkObj446F50_arg1 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+{
+    f32 temp_f20;
+    f32 temp_f20_2;
+    s32 temp_s2;
+    f32 temp_f21;
+
+    temp_f20 = arg1->mField04;
+    temp_f21 = func_00446970(0, 0, func_00279C78(arg2, *(f32 *)&data_006B61D8 * *(f32 *)&data_006B61D8), arg5, arg4, arg5, 0, arg1->mField00, temp_f20, arg1->mField0C - arg1->mField04);
+    temp_s2 = arg0 + 4;
+    temp_f20_2 = (arg1->mField08 - temp_f21) - data_00645104;
+    func_0010AAA8(3);
+    temp_f20 = ((arg1->mField04 + arg1->mField0C) * 0.5f) - (data_00615DD8 * 2.0f);
+    func_0010A8A8(temp_s2, 0, 1, temp_f20_2);
+    func_0010D158(temp_s2, arg2, arg3, temp_f21, temp_f20);
+    func_0010A328(1.0f, 1.0f, 1.0f);
+    return temp_f21;
+}

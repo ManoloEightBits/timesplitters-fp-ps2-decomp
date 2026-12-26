@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x00238000..0x0023BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -595,4 +596,113 @@ void func_002387E8(UnkObj2387E8 *arg0, UnkObj2387E8_arg1 *arg1)
         }
     }
     return;
+}
+
+s32 PowerOf2(s32);
+void func_002CE4B8(s32, s32, s32, s32, void *);
+
+/* Synthesized from m2c (0x0023A570) */
+typedef struct UnkObj23A570_arg1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    s32 mField3C; /* 0x3C */
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+    f32 mField48; /* 0x48 */
+} UnkObj23A570_arg1;
+
+s32 func_0023A570(s32 arg0, UnkObj23A570_arg1 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
+{
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f1;
+    f32 temp_f1_2;
+    f32 temp_f4;
+    f32 temp_f5;
+    f32 temp_f6;
+    f32 temp_f6_2;
+    f32 var_f0;
+    s32 temp_a0;
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 temp_t1;
+    s32 var_v0;
+
+    func_005D7F08(arg1, 0, 0x4C);
+    arg1->mField00 = -1;
+    arg1->mField04 = -1;
+    arg1->mField08 = arg2;
+    arg1->mField0C = arg3;
+    arg1->mField10 = arg4;
+    temp_f4 = (f32) (arg4 - arg2);
+    arg1->mField14 = arg5;
+    temp_f5 = (f32) arg6;
+    arg1->mField18 = (f32) (currentwindow->left - arg2);
+    arg1->mField20 = (f32) currentwindow->width;
+    arg1->mField1C = (f32) (currentwindow->top - arg3);
+    arg1->mField24 = (f32) currentwindow->height;
+    *(f32 *)&arg1->mField28 = 0.0f;
+    arg1->mField34 = (f32) (arg5 - arg3);
+    *(f32 *)&arg1->mField2C = 0.0f;
+    arg1->mField48 = (f32) 1.0f;
+    arg1->mField30 = temp_f4;
+    if (temp_f5 < temp_f4)
+    {
+        arg1->mField48 = (f32) (temp_f5 / temp_f4);
+    }
+    temp_f6 = arg1->mField34;
+    temp_f0 = (f32) arg7;
+    if (temp_f0 < temp_f6)
+    {
+        temp_f1 = temp_f0 / temp_f6;
+        var_f0 = arg1->mField48;
+        if (!(var_f0 < temp_f1))
+        {
+            var_f0 = temp_f1;
+        }
+        arg1->mField48 = var_f0;
+    }
+    temp_f0_2 = arg1->mField48;
+    temp_f6_2 = temp_f6 * temp_f0_2;
+    arg1->mField3C = arg1->mField38 = 0;
+    temp_f1_2 = arg1->mField30 * temp_f0_2;
+    temp_t1 = ((s32) temp_f6_2 + 0x1F) & ~0x1F;
+    temp_a0 = ((s32) temp_f1_2 + 0x3F) & ~0x3F;
+    arg1->mField34 = temp_f6_2;
+    temp_t1 = ((s32) temp_f6_2 + 0x1F) & ~0x1F;
+    arg1->mField30 = temp_f1_2;
+    temp_a0 = ((s32) temp_f1_2 + 0x3F) & ~0x3F;
+    arg1->mField20 = (f32) (arg1->mField20 * temp_f0_2);
+    arg1->mField24 = (f32) (arg1->mField24 * temp_f0_2);
+    arg1->mField18 = (f32) (arg1->mField18 * temp_f0_2);
+    arg1->mField40 = temp_a0;
+    arg1->mField1C = (f32) (arg1->mField1C * temp_f0_2);
+    arg1->mField44 = temp_t1;
+    if ((temp_a0 <= 0) || (temp_t1 <= 0))
+    {
+        var_v0 = 0;
+    }
+    else
+    {
+        temp_s0 = 1 << PowerOf2(temp_a0);
+        func_002CE4B8(temp_s0, 1 << PowerOf2(arg1->mField44), 3, 0, arg1);
+        temp_s0_2 = 1 << PowerOf2(arg1->mField40);
+        func_002CE4B8(temp_s0_2, 1 << PowerOf2(arg1->mField44), 3, 0, ((u8 *)arg1) + 4);
+        var_v0 = 1;
+    }
+    return var_v0;
 }

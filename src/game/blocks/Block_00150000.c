@@ -538,7 +538,8 @@ void func_001517D0(s32 arg0, s32 arg1, s32 arg2)
     return;
 }
 
-void func_001527E8(s32, s32, s32);
+struct UnkObj1527E8;
+void func_001527E8(struct UnkObj1527E8 *arg0, s32 arg1, s32 arg2);
 s32 dlSetZB(s32);
 s32 func_002D0488(s32);
 s32 dlSetBlend(s32);
@@ -1393,4 +1394,78 @@ void func_00153938(UnkObj153938 *arg0, UnkObj153938_arg1 *arg1, s32 *arg2, s32 *
     {
         *arg3 = edge;
     }
+}
+
+extern s32 * thistexbuf;
+s32 miscTextureGetNum(s32);
+void dlSelectTextureKick(s32);
+void dlFillRectangle(s32, s32, s32, s32, s32);
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x001527E8) */
+typedef struct UnkObj1527E8
+{
+    char pad00[0xC8];
+    f32 mFieldC8; /* 0xC8 */
+    f32 mFieldCC; /* 0xCC */
+    f32 mFieldD0; /* 0xD0 */
+    f32 mFieldD4; /* 0xD4 */
+    f32 mFieldD8; /* 0xD8 */
+    f32 mFieldDC; /* 0xDC */
+} UnkObj1527E8;
+typedef struct UnkObj1527E8_temp_t3
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj1527E8_temp_t3;
+
+void func_001527E8(UnkObj1527E8 *arg0, s32 arg1, s32 arg2)
+{
+    f32 temp_f2;
+    s32 temp_f1;
+    s32 sp10;
+    s32 sp14;
+    s32 temp_s1_2;
+    f32 temp_f0;
+    f32 temp_f3;
+    f32 temp_f7;
+    s32 temp_f4;
+    s32 temp_s2;
+    s32 temp_s3;
+    s32 temp_s5;
+    s32 temp_s6;
+    s32 temp_s7;
+    s32 temp_v0;
+    u16 temp_s1;
+    void *temp_t3;
+
+    temp_f2 = (f32) arg2;
+    temp_f3 = arg0->mFieldC8;
+    temp_f0 = arg0->mFieldCC;
+    temp_f7 = arg0->mFieldD8;
+    temp_f1 = (s32) (temp_f3 - temp_f2);
+    temp_f4 = (s32) (temp_f0 - temp_f2);
+    sp10 = temp_f1;
+    sp14 = (s32) (temp_f3 + arg0->mFieldD0 + temp_f2);
+    temp_s5 = (s32) ((f32) temp_f1 + temp_f7);
+    temp_f4 = (s32) (temp_f0 - temp_f2);
+    s32 sp18 = ((s32) (temp_f0 + arg0->mFieldD4 + temp_f2));
+    temp_s3 = (s32) ((f32) temp_f4 + arg0->mFieldDC);
+    temp_s6 = (s32) ((f32) sp14 - temp_f7);
+    temp_s7 = (s32) ((f32) ((s32) (temp_f0 + arg0->mFieldD4 + temp_f2)) - arg0->mFieldDC);
+    temp_v0 = miscTextureGetNum(0x11C);
+    temp_s1 = ((UnkObj1527E8_temp_t3 *)((temp_v0 * 0x68) + *(s32 *)thistexbuf))->mField4C;
+    temp_s2 = ((UnkObj1527E8_temp_t3 *)((temp_v0 * 0x68) + *(s32 *)thistexbuf))->mField52 * 0x10;
+    dlSelectTextureKick(temp_v0);
+    temp_s1_2 = temp_s1 * 0x10;
+    dlFillRectangle(temp_s5, temp_f4, temp_s6, sp18, arg1);
+    dlFillRectangle(sp10, temp_s3, temp_s5, temp_s7, arg1);
+    dlFillRectangle(temp_s6, temp_s3, sp14, temp_s7, arg1);
+    dlTextureRectangle(sp10, temp_f4, temp_s5, temp_s3, 0, 0, temp_s1_2, temp_s2, arg1);
+    dlTextureRectangle(temp_s6, temp_f4, sp14, temp_s3, temp_s1_2, 0, 0, temp_s2, arg1);
+    dlTextureRectangle(sp10, temp_s7, temp_s5, sp18, 0, temp_s2, temp_s1_2, 0, arg1);
+    dlTextureRectangle(temp_s6, temp_s7, sp14, sp18, temp_s1_2, temp_s2, 0, 0, arg1);
+    return;
 }

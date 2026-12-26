@@ -910,3 +910,147 @@ PreloadEntry_s *preloadGetTexName(char *arg0)
     }
     return NULL;
 }
+
+/* Synthesized from m2c (0x0013BC78) */
+s32 func_0013BC78(s32 arg0, s32 arg1)
+{
+    s32 var_v0;
+
+    if ((arg0 != 0x3A) && (arg0 != 0x19) && (arg0 != 0x3B))
+    {
+        switch (arg1)
+        {
+        case 0x71:
+            goto case1_0x71;
+        case 0x76:
+            goto case1_0x76;
+        case 0x77:
+            goto case1_0x77;
+        case 0x78:
+            goto case1_0x78;
+        case 0x79:
+            goto case1_0x79;
+        case 0x7A:
+            goto case1_0x7A;
+        case 0x7B:
+            goto case1_0x7B;
+        case 0x7C:
+            goto case1_0x7C;
+        case 0x7D:
+            goto case1_0x7D;
+        case 0x7E:
+            goto case1_0x7E;
+        case 0x7F:
+            goto case1_0x7F;
+        case 0x80:
+            goto case1_0x80;
+        case 0x81:
+            goto case1_0x81;
+        case 0x82:
+            goto case1_0x82;
+        case 0x83:
+            goto case1_0x83;
+        case 0x84:
+            goto case1_0x84;
+        case 0x85:
+            goto case1_0x85;
+        case 0x86:
+            goto case1_0x86;
+        case 0x87:
+            goto case1_0x87;
+        case 0x88:
+            goto case1_0x88;
+        case 0x89:
+            goto case1_0x89;
+        case 0x8A:
+            goto case1_0x8A;
+        case 0x8B:
+            goto case1_0x8B;
+        case 0x8C:
+            goto case1_0x8C;
+        case 0x8D:
+            goto case1_0x8D;
+        case 0x8E:
+            goto case1_0x8E;
+        case 0x8F:
+            goto case1_0x8F;
+        case 0x90:
+            goto case1_0x90;
+        case 0x91:
+            goto case1_0x91;
+        case 0x92:
+            goto case1_0x92;
+        case 0x93:
+            goto case1_0x93;
+        case 0x94:
+            goto case1_0x94;
+        case 0x95:
+            goto case1_0x95;
+        case 0x96:
+            goto case1_0x96;
+        case 0x97:
+            goto case1_0x97;
+        case 0x98:
+            goto case1_0x98;
+        case 0x99:
+            goto case1_0x99;
+        case 0x9A:
+            goto case1_0x9A;
+        case 0x9C:
+            goto case1_0x9C;
+        case 0xA0:
+            goto case1_0xA0;
+        case 0xA3:
+            goto case1_0xA3;
+        default:
+            var_v0 = 0;
+            break;
+        }
+    }
+    else
+    {
+case1_0x71:;
+case1_0x76:;
+case1_0x77:;
+case1_0x78:;
+case1_0x79:;
+case1_0x7A:;
+case1_0x7B:;
+case1_0x7C:;
+case1_0x7D:;
+case1_0x7E:;
+case1_0x7F:;
+case1_0x80:;
+case1_0x81:;
+case1_0x82:;
+case1_0x83:;
+case1_0x84:;
+case1_0x85:;
+case1_0x86:;
+case1_0x87:;
+case1_0x88:;
+case1_0x89:;
+case1_0x8A:;
+case1_0x8B:;
+case1_0x8C:;
+case1_0x8D:;
+case1_0x8E:;
+case1_0x8F:;
+case1_0x90:;
+case1_0x91:;
+case1_0x92:;
+case1_0x93:;
+case1_0x94:;
+case1_0x95:;
+case1_0x96:;
+case1_0x97:;
+case1_0x98:;
+case1_0x99:;
+case1_0x9A:;
+case1_0x9C:;
+case1_0xA0:;
+case1_0xA3:;
+        return 1;
+    }
+    return var_v0;
+}

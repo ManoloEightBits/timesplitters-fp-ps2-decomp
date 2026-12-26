@@ -923,3 +923,68 @@ s32 func_0052F3C8(s32 *arg0, s32 arg1, s32 *arg2)
     }
     return var_v0;
 }
+
+extern s32 data_006EECA0;
+extern char data_006EED38;
+extern s32 data_00839580;
+extern s32 data_0083A900;
+extern s32 data_0083B100;
+void func_0052E978(s32);
+s32 func_0058D738(const char *, s32, void *);
+s32 func_0058D9D0(const char *, void *, void *);
+void func_0058DB10(void);
+void func_0058DC88(void *);
+s32 func_0058E000();
+void func_0058E9B0(s32);
+s32 func_005D7CC0(void *, void *, s32);
+
+/* Synthesized from m2c (0x0052F068) */
+void func_0052F068(void)
+{
+    s32 temp_s1;
+    s8 var_a0;
+    u8 var_a0_2;
+
+    if (!data_006EECA0)
+    {
+        temp_s1 = func_0058D738("mc0:", 7, &data_006EED00);
+        var_a0 = 9;
+        if ((func_005D7CC0(&data_0083A900, &data_006EED00, 0x800)) || (temp_s1 != data_0083B100))
+        {
+            /* Duplicate return node #3. Try simplifying control flow for better match */
+            func_004F54D8(var_a0);
+            func_001644B0(0);
+            func_002C91C0(0);
+            return;
+        }
+        if (!(func_0052EFF8(data_00839548) == 0))
+        {
+            var_a0_2 = 3;
+            func_0052E978(var_a0_2);
+        }
+        else
+        {
+            var_a0_2 = 2;
+            func_0052E978(var_a0_2);
+        }
+        var_a0 = 0xA;
+        if (func_0058D9D0("mc0:", (0xC8 * data_00839548) + &data_006EED38, &data_00839580) >= 0)
+        {
+            func_0058DB10();
+            func_0058DC88(&data_00839580);
+            if (func_0058E000() < 0)
+            {
+                func_004F54D8(5);
+                return;
+            }
+            func_0058E9B0(0);
+            data_006EECA0 = 1;
+        }
+        else
+        {
+            func_004F54D8(var_a0);
+            func_001644B0(0);
+            func_002C91C0(0);
+        }
+    }
+}

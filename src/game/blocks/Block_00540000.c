@@ -1032,7 +1032,7 @@ extern s32 data_0066EBA8;
 s32 func_00279C78(s32, f32);
 s32 func_005685D8(s32, s32);
 void func_005689D0(s32, s32, s32, s32, s32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 f32 func_0010B208(s32);
 f32 func_0010B288(s32);
 s32 func_0010AD48(s32);
@@ -1113,7 +1113,7 @@ void func_00542208(UnkObj542208_arg0 *arg0, s32 arg1, UnkObj542208_arg2 *arg2)
             func_005689D0(icon, (s32)(arg2->mField00 + 10.0f), (s32)arg2->mField04, (s32)arg2->mField0C, colour);
         }
     }
-    func_002D0960(1);
+    dlSetBlend(1);
     func_0010AAA8(arg0->mField1C->mField44);
     x = (s32)(cx - (func_0010B208(text) * 0.5f));
     y = (s32)(cy - (func_0010B288(text) * 0.5f));
@@ -1131,3 +1131,41 @@ void func_00542208(UnkObj542208_arg0 *arg0, s32 arg1, UnkObj542208_arg2 *arg2)
     }
 }
 #endif
+
+extern s32 data_0083C240;
+extern char data_0083C290;
+void func_005D9DB8(void *, const char *);
+s8 *func_005D9EE4(void *, s32);
+s32 func_005DA340(void *);
+void func_005DA5B0(void *, void *, s32);
+
+/* Synthesized from m2c (0x00542DF8) */
+void func_00542DF8(void)
+{
+    s32 *temp_s3;
+    s8 *temp_v0;
+
+    if (data_006F0540 != 0)
+    {
+        func_005D9A18(&data_0083C240, "%s: %s\n", func_00104B28(0x1B39), &data_006F6318);
+        func_0014E8F0(&data_0083C240, 0, 0x20C04, NULL, 0, 0);
+    }
+    else
+    {
+        func_005D9A18(&data_0083C240, "%s: %s\n", func_00104B28(0x1B39), &data_00841618);
+        temp_v0 = func_005D9EE4(&data_0083C240, 0x40);
+        if (temp_v0 != NULL)
+        {
+            *temp_v0 = 0;
+        }
+        func_0014E8F0(&data_0083C240, 0, 0x20C04, NULL, 0, 0);
+    }
+    func_005D9A18(&data_0083C290, "%s: ", func_00104B28(0x1B8E));
+    func_005DA5B0(&data_0083C290, &data_00842C00, 0x4C - func_005DA340(&data_0083C290));
+    func_005D9DB8(&data_0083C290, "...");
+    func_0014E8F0(&data_0083C290, 0, 0x20C00, func_00542B70, 0, 0);
+    func_005D9A18((&data_0083C290 + 0x50), "%s: ", func_00104B28(0x1B8F));
+    func_005DA5B0((&data_0083C290 + 0x50), &data_00842B30, 0x4C - func_005DA340((&data_0083C290 + 0x50)));
+    func_005D9DB8((&data_0083C290 + 0x50), "...");
+    func_0014E8F0((&data_0083C290 + 0x50), 0, 0x20C00, func_00542B20, 0, 0);
+}

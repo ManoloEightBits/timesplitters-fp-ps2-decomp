@@ -975,3 +975,51 @@ s32 padExtrefFromNum(s32 arg0)
     }
     return ((UnkObj186000_name *)levelpads)[arg0].mField00;
 }
+
+extern s32 data_0064A198;
+extern s32 data_0064A340;
+extern s32 data_0064A348;
+extern s32 data_0064A34C;
+extern s32 data_0064A350;
+extern s32 data_0064A354;
+extern u8 data_00628E9D;
+void preloadAddFile(s32, s32);
+s32 func_005D7F08(s32, s32, s32);
+
+/* Synthesized from m2c (0x00184740) */
+void padPreload(void)
+{
+    levelpads = memAlloc(0x12C00, 1);
+    func_005D7F08(levelpads, 0, 0x12C00);
+    levellinks = memAlloc(0x157C0, 1);
+    func_005D7F08(levellinks, 0, 0x157C0);
+    if (data_00628E9D != 10)
+    {
+        data_0064A198 = memAlloc(0x19C80, 1);
+        func_005D7F08(data_0064A198, 0, 0x19C80);
+    }
+    if (lvlevelnum == 100)
+    {
+        levelplacementpads = memAlloc(0xA000, 1);
+        func_005D7F08(levelplacementpads, 0, 0xA000);
+    }
+    else
+    {
+        levelplacementpads = memAlloc(0x2BC0, 1);
+        func_005D7F08(levelplacementpads, 0, 0x2BC0);
+    }
+    leveldynaplacepads = memAlloc(0x280, 1);
+    func_005D7F08(leveldynaplacepads, 0, 0x280);
+    if (!(lvlevelnum != 100))
+    {
+        numlinks = numpads = 0;
+        data_0064A348 = numplacementpads = 0;
+        data_0064A350 = data_0064A34C = 0;
+        data_0064A340 = data_0064A354 = 0;
+    }
+    else
+    {
+        preloadAddFile(padFileInName(), 0);
+    }
+    return;
+}
