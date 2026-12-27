@@ -57,9 +57,9 @@ def rewrite(addr, sdef, body, words):
     if top is None or at < 0 or re.search(r'\bsp\[(?!0x40\];)', body[at:]):
         return sdef, body
     head, rest = body[:at], body[at:]
-    decls = {int(m[2], 16): m[1].strip() for m in re.finditer(rf'(?m)^    ([\w ]+?[ *]+){SLOT};$', rest)}
-    arrays = re.findall(rf'(?m)^    [\w ]+?[ *]+{SLOT}\[', rest)
-    code = re.sub(r'(?m)^    [\w ]+?[ *]+sp\w*(?:\[\w+\])?;\n', '', rest)
+    decls = {int(m[2], 16): m[1].strip() for m in re.finditer(rf'(?m)^    (?!(?:return|goto)\b)([\w ]+?[ *]+){SLOT};$', rest)}
+    arrays = re.findall(rf'(?m)^    (?!(?:return|goto)\b)[\w ]+?[ *]+{SLOT}\[', rest)
+    code = re.sub(r'(?m)^    (?!(?:return|goto)\b)[\w ]+?[ *]+sp\w*(?:\[\w+\])?;\n', '', rest)
     starts = {int(x, 16) for x in re.findall(rf'&{SLOT}\b', code)} | ({0} if re.search(r'\bsp\b', code) else set())
     if not starts or arrays or max(starts) >= top:
         return sdef, body
