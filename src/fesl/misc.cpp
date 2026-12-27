@@ -292,8 +292,14 @@ s32 GameSortField::GetAttributeNamePtr() const
 
 class HTTPAction {
 public:
+    ~HTTPAction();
+    virtual void Dummy();
     s32 GetStatus() const;
 };
+
+HTTPAction::~HTTPAction()
+{
+}
 
 s32 HTTPAction::GetStatus() const
 {

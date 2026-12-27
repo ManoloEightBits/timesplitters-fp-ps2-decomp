@@ -27,6 +27,7 @@ public:
     s32 GetPlayerId() const;
     void SetPlayerId(int arg1);
     bool operator<(PlayerRef& o);
+    bool operator==(PlayerRef& o);
 };
 
 PlayerRef::PlayerRef()
@@ -47,6 +48,11 @@ void PlayerRef::SetPlayerId(int arg1)
 bool PlayerRef::operator<(PlayerRef& o)
 {
     return *((s32 *)this) < *((s32 *)&o);
+}
+
+bool PlayerRef::operator==(PlayerRef& o)
+{
+    return *((s32 *)this) == *((s32 *)&o);
 }
 
 class PlayerSortField {

@@ -65,6 +65,7 @@ public:
     s32 GetGameId() const;
     void SetGameId(int arg1);
     bool operator<(GameRef& o);
+    bool operator==(GameRef& o);
 };
 
 GameRef::GameRef()
@@ -85,6 +86,11 @@ void GameRef::SetGameId(int arg1)
 bool GameRef::operator<(GameRef& o)
 {
     return *((s32 *)this) < *((s32 *)&o);
+}
+
+bool GameRef::operator==(GameRef& o)
+{
+    return *((s32 *)this) == *((s32 *)&o);
 }
 
 class GameSortField {
@@ -200,6 +206,7 @@ public:
     s32 GetLobbyId() const;
     void SetLobbyId(int arg1);
     bool operator<(const LobbyRef& o);
+    bool operator==(const LobbyRef& o);
 };
 
 LobbyRef::LobbyRef()
@@ -220,6 +227,11 @@ void LobbyRef::SetLobbyId(int arg1)
 bool LobbyRef::operator<(const LobbyRef& o)
 {
     return *((s32 *)this) < *((s32 *)&o);
+}
+
+bool LobbyRef::operator==(const LobbyRef& o)
+{
+    return *((s32 *)this) == *((s32 *)&o);
 }
 
 class LobbyTemplateRef {
@@ -290,9 +302,20 @@ s32 TransactorPacketize::ShouldFragment(Fesl::Transaction* arg1)
 
 class TransactorPacketizeFeslConn {
 public:
+    TransactorPacketizeFeslConn();
+    ~TransactorPacketizeFeslConn();
+    virtual void Dummy();
     void SetTransactionId(Fesl::Transaction* arg1, int arg2);
     s32 IsIncomingRequest(Fesl::Transaction* arg1);
 };
+
+TransactorPacketizeFeslConn::TransactorPacketizeFeslConn()
+{
+}
+
+TransactorPacketizeFeslConn::~TransactorPacketizeFeslConn()
+{
+}
 
 void TransactorPacketizeFeslConn::SetTransactionId(Fesl::Transaction* arg1, int arg2)
 {
@@ -306,9 +329,20 @@ s32 TransactorPacketizeFeslConn::IsIncomingRequest(Fesl::Transaction* arg1)
 
 class TransactorPacketizeMessengerConn {
 public:
+    TransactorPacketizeMessengerConn();
+    ~TransactorPacketizeMessengerConn();
+    virtual void Dummy();
     s32 GetOutgoingCode(Fesl::Transaction* arg1, bool arg2, bool arg3);
     s32 IsIncomingRequest(Fesl::Transaction* arg1);
 };
+
+TransactorPacketizeMessengerConn::TransactorPacketizeMessengerConn()
+{
+}
+
+TransactorPacketizeMessengerConn::~TransactorPacketizeMessengerConn()
+{
+}
 
 s32 TransactorPacketizeMessengerConn::GetOutgoingCode(Fesl::Transaction* arg1, bool arg2, bool arg3)
 {
@@ -322,9 +356,20 @@ s32 TransactorPacketizeMessengerConn::IsIncomingRequest(Fesl::Transaction* arg1)
 
 class TransactorPacketizeTheaterConn {
 public:
+    TransactorPacketizeTheaterConn();
+    ~TransactorPacketizeTheaterConn();
+    virtual void Dummy();
     s32 GetOutgoingCode(Fesl::Transaction* arg1, bool arg2, bool arg3);
     s32 IsIncomingRequest(Fesl::Transaction* arg1);
 };
+
+TransactorPacketizeTheaterConn::TransactorPacketizeTheaterConn()
+{
+}
+
+TransactorPacketizeTheaterConn::~TransactorPacketizeTheaterConn()
+{
+}
 
 s32 TransactorPacketizeTheaterConn::GetOutgoingCode(Fesl::Transaction* arg1, bool arg2, bool arg3)
 {

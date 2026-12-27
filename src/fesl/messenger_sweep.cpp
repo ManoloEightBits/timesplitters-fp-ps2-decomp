@@ -1,7 +1,11 @@
 #include "common/types.h"
 
 namespace Fesl {
-class Transaction;
+class Transaction {
+public:
+    s32 GetBuffer() const;
+    s32 GetSize() const;
+};
 
 class MessengerAuthenticateResult {
 public:
@@ -86,11 +90,23 @@ s32 MessengerMutualRosterNoticeResult::GetGroup()
 class MessengerPingResult {
 public:
     MessengerPingResult(Fesl::Transaction* arg1);
+    s32 GetData();
+    s32 GetSize();
 };
 
 MessengerPingResult::MessengerPingResult(Fesl::Transaction* arg1)
 {
     *((s32 *)this) = ((s32)arg1);
+}
+
+s32 MessengerPingResult::GetData()
+{
+    return (*((Transaction **)this))->GetBuffer();
+}
+
+s32 MessengerPingResult::GetSize()
+{
+    return (*((Transaction **)this))->GetSize();
 }
 
 class MessengerPresenceResult {

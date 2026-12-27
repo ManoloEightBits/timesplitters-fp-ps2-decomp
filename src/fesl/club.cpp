@@ -176,8 +176,15 @@ void ClubGetClubResult::Reset()
 
 class ClubGetMembersResult {
 public:
+    ClubGetMembersResult(Fesl::Transaction *arg1);
     void Reset();
 };
+
+ClubGetMembersResult::ClubGetMembersResult(Fesl::Transaction *arg1)
+{
+    *((s32 *)this) = (s32)arg1;
+    Reset();
+}
 
 void ClubGetMembersResult::Reset()
 {

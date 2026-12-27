@@ -14,10 +14,19 @@ typedef struct UnkObj5FCDE0
 } UnkObj5FCDE0;
 
 namespace Fesl {
+class Transaction;
+
 class RankingGetStatsResult {
 public:
+    RankingGetStatsResult(Transaction *arg1);
     void Reset();
 };
+
+RankingGetStatsResult::RankingGetStatsResult(Transaction *arg1)
+{
+    *((s32 *)this) = (s32)arg1;
+    Reset();
+}
 
 void RankingGetStatsResult::Reset()
 {
@@ -26,8 +35,15 @@ void RankingGetStatsResult::Reset()
 
 class RankingGetTopNResult {
 public:
+    RankingGetTopNResult(Transaction *arg1);
     void Reset();
 };
+
+RankingGetTopNResult::RankingGetTopNResult(Transaction *arg1)
+{
+    *((s32 *)this) = (s32)arg1;
+    Reset();
+}
 
 void RankingGetTopNResult::Reset()
 {

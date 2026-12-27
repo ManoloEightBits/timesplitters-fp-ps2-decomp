@@ -163,8 +163,15 @@ u8 AccountGetAccountResult::AllowThirdPartyEmail() const
 
 class AccountGetCountryListResult {
 public:
+    AccountGetCountryListResult(Fesl::Transaction *arg1);
     void Reset();
 };
+
+AccountGetCountryListResult::AccountGetCountryListResult(Fesl::Transaction *arg1)
+{
+    *((s32 *)this) = (s32)arg1;
+    Reset();
+}
 
 void AccountGetCountryListResult::Reset()
 {
@@ -173,8 +180,15 @@ void AccountGetCountryListResult::Reset()
 
 class AccountGetSubAccountsResult {
 public:
+    AccountGetSubAccountsResult(Fesl::Transaction *arg1);
     void Reset();
 };
+
+AccountGetSubAccountsResult::AccountGetSubAccountsResult(Fesl::Transaction *arg1)
+{
+    *((s32 *)this) = (s32)arg1;
+    Reset();
+}
 
 void AccountGetSubAccountsResult::Reset()
 {
@@ -203,8 +217,15 @@ s64 AccountLoginSubAccountResult::GetUserId() const
 
 class AccountSuggestScreenNamesResult {
 public:
+    AccountSuggestScreenNamesResult(Fesl::Transaction *arg1);
     void Reset();
 };
+
+AccountSuggestScreenNamesResult::AccountSuggestScreenNamesResult(Fesl::Transaction *arg1)
+{
+    *((s32 *)this) = (s32)arg1;
+    Reset();
+}
 
 void AccountSuggestScreenNamesResult::Reset()
 {
@@ -213,8 +234,15 @@ void AccountSuggestScreenNamesResult::Reset()
 
 class AccountSuggestSubScreenNamesResult {
 public:
+    AccountSuggestSubScreenNamesResult(Fesl::Transaction *arg1);
     void Reset();
 };
+
+AccountSuggestSubScreenNamesResult::AccountSuggestSubScreenNamesResult(Fesl::Transaction *arg1)
+{
+    *((s32 *)this) = (s32)arg1;
+    Reset();
+}
 
 void AccountSuggestSubScreenNamesResult::Reset()
 {
