@@ -8,7 +8,7 @@
 
 void func_005D5AE0(s32);           // 0x005D5AE0
 void func_005D5E48(s32, s32);      // 0x005D5E48
-void func_005D6D88(s32, s32, s32); // 0x005D6D88
+void func_005D6D88(); // 0x005D6D88
 s32 func_005D74F8();      // 0x005D74F8
 void func_005D7E04(s32, s32);      // 0x005D7E04
 void func_005D9EE4();              // 0x005D9EE4
@@ -277,5 +277,14 @@ void func_005D6700(s32 *arg0, s32 arg1, s32 arg2)
     {
         *arg0 = ((UnkObj5D6700_elem *)(u8 *)(&data_00774B80))->mField00;
     }
+    return;
+}
+
+/* Synthesized from m2c (0x005D6EB8) */
+void func_005D6EB8(s32 arg0, s32 arg1)
+{
+    s32 sp0;
+
+    func_005D6D88(arg0, arg1, &sp0);
     return;
 }

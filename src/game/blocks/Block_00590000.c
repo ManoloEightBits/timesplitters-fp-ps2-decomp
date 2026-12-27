@@ -951,7 +951,7 @@ void func_00591E20(UnkObj591E20 *arg0)
     return;
 }
 
-void func_00592EC0(void *, s32);
+void func_00592EC0(s32 arg0, s32 arg1);
 
 /* Synthesized from m2c (0x00591E68) */
 typedef struct UnkObj591E68
@@ -1114,5 +1114,71 @@ void func_00593498(s32 **arg0)
 {
     *arg0 = &data_0070BC78;
     func_005949C8();
+    return;
+}
+
+/* Synthesized from m2c (0x00592EC0) */
+void func_00592EC0(s32 arg0, s32 arg1)
+{
+    void **temp_v0;
+
+    temp_v0 = func_0058FD98();
+    (*(void (**)(void **, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, arg0, 0);
+    return;
+}
+
+extern s32 data_0076FFA0;
+extern s32 data_0076FFA8;
+extern s32 data_0076FFD0;
+void func_00598988(s32, const char *, void *, s32);
+void func_005D9A90(void *, void *, void *);
+
+/* Synthesized from m2c (0x00593020) */
+typedef struct UnkObj593020
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj593020;
+typedef struct UnkObj593020_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x1C];
+} UnkObj593020_sp0;
+
+void func_00593020(UnkObj593020 *arg0, s32 arg1)
+{
+    UnkObj593020_sp0 sp0;
+
+    arg0->mField00 = func_00598768(arg1, &data_0076FFA0, 0);
+    arg0->mField04 = func_00598768(arg1, "resultCode", 0);
+    arg0->mField08 = func_00598768(arg1, &data_0076FFD0, 0);
+    func_00598988(arg1, "bufferPtr", &sp0, 0x20);
+    func_005D9A90(&sp0, &data_0076FFA8, ((u8 *)arg0) + 0xC);
+    return;
+}
+
+/* Synthesized from m2c (0x005930C8) */
+typedef struct UnkObj5930C8
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj5930C8;
+typedef struct UnkObj5930C8_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x1C];
+} UnkObj5930C8_sp0;
+
+void func_005930C8(UnkObj5930C8 *arg0, s32 arg1)
+{
+    UnkObj5930C8_sp0 sp0;
+
+    arg0->mField00 = func_00598768(arg1, &data_0076FFA0, 0);
+    arg0->mField04 = func_00598768(arg1, "resultCode", 0);
+    arg0->mField08 = func_00598768(arg1, &data_0076FFD0, 0);
+    func_00598988(arg1, "bufferPtr", &sp0, 0x20);
+    func_005D9A90(&sp0, &data_0076FFA8, ((u8 *)arg0) + 0xC);
     return;
 }
