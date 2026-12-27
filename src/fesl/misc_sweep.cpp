@@ -18,10 +18,19 @@ public:
     s32 TheaterServiceNoAlloc();
 };
 
+class Address {
+public:
+    s32 GetAddress() const;
+};
+
+class InternetAddress : public Address {
+};
+
 class AriesUdpImpl {
 public:
     s32 Idle(unsigned long arg1);
     s32 GetReceiver();
+    s32 IsIncomingRaw(const InternetAddress *addr, const void *buf, int len);
 };
 
 s32 AriesUdpImpl::Idle(unsigned long arg1)
@@ -32,6 +41,11 @@ s32 AriesUdpImpl::Idle(unsigned long arg1)
 s32 AriesUdpImpl::GetReceiver()
 {
     return ((s32)this) + 4;
+}
+
+s32 AriesUdpImpl::IsIncomingRaw(const InternetAddress *addr, const void *, int)
+{
+    return addr->GetAddress() == ((s32 *)this)[5];
 }
 
 class ConfigObjectImpl {
@@ -271,6 +285,8 @@ class NameValuePair {
 public:
     s32 GetName() const;
     void SetName(char const* arg1);
+    void SetValue(char const* arg1);
+    void Set(char const* arg1, char const* arg2);
 };
 
 s32 NameValuePair::GetName() const
@@ -281,6 +297,12 @@ s32 NameValuePair::GetName() const
 void NameValuePair::SetName(char const* arg1)
 {
     *((s32 *)this) = ((s32)arg1);
+}
+
+void NameValuePair::Set(char const* arg1, char const* arg2)
+{
+    SetName(arg1);
+    SetValue(arg2);
 }
 
 class TransactorPacketize {

@@ -3,10 +3,15 @@
 extern "C" {
     void func_00597230();
     s32 func_00598768(void *, const char *, s32);
+    void func_005989F0(void *);
 }
 
 namespace Fesl {
-class Transaction;
+class Transaction {
+public:
+    void SetKind(int);
+    void SetAllowedServiceState(int);
+};
 
 class TheaterConnectResult {
 public:
@@ -332,6 +337,18 @@ s64 TheaterReserveTuple::GetUserId()
 void TheaterReserveTuple::SetUserId(long arg1)
 {
     *((s64 *)this) = arg1;
+}
+
+class TheaterServiceImpl {
+public:
+    void InitTxn(Fesl::Transaction *t, int kind);
+};
+
+void TheaterServiceImpl::InitTxn(Fesl::Transaction *t, int kind)
+{
+    func_005989F0(t);
+    t->SetKind(kind);
+    t->SetAllowedServiceState(3);
 }
 
 } // namespace Fesl

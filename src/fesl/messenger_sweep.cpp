@@ -1,10 +1,16 @@
 #include "common/types.h"
 
+extern "C" {
+    void func_005989F0(void *);
+}
+
 namespace Fesl {
 class Transaction {
 public:
     s32 GetBuffer() const;
     s32 GetSize() const;
+    void SetKind(int);
+    void SetAllowedServiceState(int);
 };
 
 class MessengerAuthenticateResult {
@@ -226,11 +232,19 @@ s32 MessengerRosterResult::GetGroup()
 class MessengerServiceImpl {
 public:
     void XBLSetupCrossTitleJoin(char const* arg1);
+    void InitTxn(Fesl::Transaction *t, int kind);
 };
 
 void MessengerServiceImpl::XBLSetupCrossTitleJoin(char const* arg1)
 {
 
+}
+
+void MessengerServiceImpl::InitTxn(Fesl::Transaction *t, int kind)
+{
+    func_005989F0(t);
+    t->SetKind(kind);
+    t->SetAllowedServiceState(3);
 }
 
 class MessengerUserResult {
