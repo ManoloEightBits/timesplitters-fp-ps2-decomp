@@ -489,7 +489,21 @@ def legal_c(sdef, body, decls, ctx):
         where = f'(u8 *)({base})' if not re.fullmatch(r'&?\w+', base) else f'(u8 *){base}'
         off = '' if off in ('0', '0x0') else f' - {off[1:]}' if off.startswith('-') else f' + {off}'
         out = f'{out[:m.start()]}(*({typ})({where}{off})){out[end:]}'
-    out = re.sub(r'\bM2C_BITWISE\((\w+), (\w+)\)', r'(*(\1 *)&\2)', out)
+    while True:
+        starts = [m for m in re.finditer(r'\bM2C_BITWISE\(', out)]
+        if not starts:
+            break
+        m = starts[-1]
+        end = _balanced_end(out, m.end() - 1)
+        args = _arguments(out[m.end():end - 1]) if end > 0 else []
+        if len(args) != 2:
+            break
+        typ, expr = args
+        if re.fullmatch(r'\w+', expr):
+            rep = f'(*({typ} *)&{expr})'
+        else:
+            rep = f'({{ __typeof__({expr}) _bw = ({expr}); *({typ} *)&_bw; }})'
+        out = f'{out[:m.start()]}{rep}{out[end:]}'
     out, sdef = dtc.ctype(out), dtc.ctype(sdef)
     decls = [dtc.ctype(d) for d in decls]
     voids = set(re.findall(r'(?m)^    void \*(mField\w+);', sdef))
