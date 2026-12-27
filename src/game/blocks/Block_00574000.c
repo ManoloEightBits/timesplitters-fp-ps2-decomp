@@ -95,7 +95,7 @@ void func_005754E8(s32 arg0)
     *(s32 *)((arg0 * 0xC) + data_008508AC) = 0;
 }
 
-void func_00575408();
+void func_00575408(void);
 extern s32 data_007008AC;
 void func_00575A88()
 {
@@ -218,4 +218,18 @@ s32 func_00575158(s32 arg0, s32 arg1)
 {
     *(s32 *)((arg0 * 4) + (u8 *)&data_00850A40) = arg1;
     return arg1;
+}
+
+extern s32 data_007008A8;
+extern s32 data_00850894;
+s32 func_00572290(s32, s32);
+s32 func_00573110(s32);
+
+/* Synthesized from m2c (0x00575408) */
+void func_00575408(void)
+{
+    func_00573110(5);
+    func_00572290(5, data_00850894);
+    data_007008A8 = 0;
+    return;
 }

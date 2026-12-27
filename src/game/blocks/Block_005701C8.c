@@ -386,3 +386,24 @@ s32 func_00571968(u32 arg0)
     }
     return 0;
 }
+
+extern char data_00850380;
+
+/* Synthesized from m2c (0x00573840) */
+typedef struct UnkObj573840_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj573840_elem;
+
+s32 *func_00573840(s32 arg0)
+{
+    void *temp_a0;
+
+    ((UnkObj573840_elem *)(u8 *)(&data_00850380))->mField00 = arg0;
+    temp_a0 = &data_00850380 + 0x10;
+    *(f32 *)&((UnkObj573840_elem *)(u8 *)(&data_00850380))->mField04 = 0.0f;
+    (*(void **)((u8 *)&data_00850380 + 0xC)) = temp_a0;
+    (*(void **)((u8 *)&data_00850380 + 8)) = temp_a0;
+    return &data_00850380;
+}

@@ -11,7 +11,8 @@ s32 func_00573030();                    // 0x00573030
 void func_0057C430();                   // 0x0057C430
 void func_005D8160(s32, s32);           // 0x005D8160
 void func_005D8BE0(s32, s32, s32);      // 0x005D8BE0
-void func_005D9568(s32);                // 0x005D9568
+struct UnkObj5D9568;
+s32 func_005D9568(struct UnkObj5D9568 *arg0);                // 0x005D9568
 void func_005D95D0(s32, s32, s32);      // 0x005D95D0
 void func_005D9658(s32, s32);           // 0x005D9658
 void func_005D9720(s32, s32);           // 0x005D9720
@@ -169,4 +170,44 @@ s32 func_005D9378(UnkObj5D9378 *arg0)
         return func_005D5700(arg0);
     }
     return 0;
+}
+
+s32 *func_005D74F8(s32, s32);
+
+/* Synthesized from m2c (0x005D9568) */
+typedef struct UnkObj5D9568
+{
+    char pad00[0x1D4];
+    void *mField1D4; /* 0x1D4 */
+} UnkObj5D9568;
+
+s32 func_005D9568(UnkObj5D9568 *arg0)
+{
+    s32 *var_v0;
+    s32 var_t3;
+    s32 var_t3_2;
+
+    if (arg0->mField1D4 == ((void *)0))
+    {
+        var_v0 = func_005D74F8(arg0, 0x80);
+        arg0->mField1D4 = var_v0;
+        var_t3 = -1;
+        if (var_v0 != ((void *)0))
+        {
+            var_t3_2 = 0;
+            do
+            {
+                *var_v0 = 0;
+                var_t3_2 += 1;
+                var_v0 += 1;
+            } while (var_t3_2 < 0x20);
+            goto block_4;
+        }
+    }
+    else
+    {
+block_4:
+        var_t3 = 0;
+    }
+    return var_t3;
 }

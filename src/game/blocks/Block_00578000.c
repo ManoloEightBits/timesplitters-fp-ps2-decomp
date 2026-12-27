@@ -146,3 +146,26 @@ s32 func_0057B690(s32 arg0, s32 arg1)
 {
     return func_0057B568(arg0, "all", arg1, 1);
 }
+
+void func_0057C080();
+extern s32 data_00700C88;
+void func_00572210(s32, void *);
+
+/* Synthesized from m2c (0x0057BB68) */
+s32 func_0057BB68(s32 arg0)
+{
+    data_00700C88 = arg0;
+    func_00572210(1, func_0057C080);
+    func_00572210(2, func_0057C080);
+    func_00572210(3, func_0057C080);
+    return arg0;
+}
+
+/* Synthesized from m2c (0x0057B2C0) */
+void func_0057B2C0(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 sp0;
+
+    func_0057ACF0(arg0, arg1, arg2, &sp0);
+    return;
+}

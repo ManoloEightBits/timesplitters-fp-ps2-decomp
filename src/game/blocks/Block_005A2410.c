@@ -413,3 +413,92 @@ void func_005A3200(UnkObj5A3200 *arg0)
     func_005A30C8(arg0);
     return;
 }
+
+extern s32 data_0070C020;
+
+/* Synthesized from m2c (0x005A2460) */
+void func_005A2460(s32 **arg0)
+{
+    *arg0 = &data_0070C020;
+    func_005A2498(arg0);
+    func_005C8640(arg0);
+}
+
+extern s32 data_0070C098;
+void func_005949C8();
+
+/* Synthesized from m2c (0x005A2570) */
+void func_005A2570(s32 **arg0)
+{
+    *arg0 = &data_0070C098;
+    func_005949C8();
+    func_005C8640(arg0);
+}
+
+extern s32 data_0070C110;
+
+/* Synthesized from m2c (0x005A26F0) */
+void func_005A26F0(s32 **arg0)
+{
+    *arg0 = &data_0070C110;
+    func_005949C8();
+    func_005C8640(arg0);
+}
+
+s32 func_00598988(s32, const char *, void *, s32);
+
+/* Synthesized from m2c (0x005A2788) */
+typedef struct UnkObj5A2788
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x480];
+    s32 mField484; /* 0x484 */
+    s32 mField488; /* 0x488 */
+    char pad48C[0x4];
+    s64 mField490; /* 0x490 */
+} UnkObj5A2788;
+
+void func_005A2788(UnkObj5A2788 *arg0, s32 arg1)
+{
+    arg0->mField00 = arg1;
+    arg0->mField484 = func_00598768(arg1, "theaterPort", 0);
+    arg0->mField488 = func_00598768(arg0->mField00, "messengerPort", 0);
+    func_00598988(arg0->mField00, "theaterIp", ((u8 *)arg0) + 4, 0x40);
+    func_00598988(arg0->mField00, "messengerIp", ((u8 *)arg0) + 0x44, 0x40);
+    func_00598988(arg0->mField00, "addressRemapping", ((u8 *)arg0) + 0x84, 0x400);
+    arg0->mField490 = func_00598768(arg0->mField00, "activityTimeoutSecs", 0xC8);
+    return;
+}
+
+/* Synthesized from m2c (0x005A2840) */
+typedef struct UnkObj5A2840
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x480];
+    s32 mField484; /* 0x484 */
+    s32 mField488; /* 0x488 */
+    char pad48C[0x4];
+    s64 mField490; /* 0x490 */
+} UnkObj5A2840;
+
+void func_005A2840(UnkObj5A2840 *arg0, s32 arg1)
+{
+    arg0->mField00 = arg1;
+    arg0->mField484 = func_00598768(arg1, "theaterPort", 0);
+    arg0->mField488 = func_00598768(arg0->mField00, "messengerPort", 0);
+    func_00598988(arg0->mField00, "theaterIp", ((u8 *)arg0) + 4, 0x40);
+    func_00598988(arg0->mField00, "messengerIp", ((u8 *)arg0) + 0x44, 0x40);
+    func_00598988(arg0->mField00, "addressRemapping", ((u8 *)arg0) + 0x84, 0x400);
+    arg0->mField490 = func_00598768(arg0->mField00, "activityTimeoutSecs", 0xC8);
+    return;
+}
+
+extern s32 data_0070C1A8;
+
+/* Synthesized from m2c (0x005A2DF0) */
+void func_005A2DF0(s32 **arg0)
+{
+    *arg0 = &data_0070C1A8;
+    func_005949C8();
+    func_005C8640(arg0);
+}

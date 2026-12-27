@@ -8,7 +8,7 @@
 
 void func_005DDA00();              // 0x005DDA00
 void func_005DFE88(s32, s32, s32); // 0x005DFE88
-void func_005DFF10(s32);           // 0x005DFF10
+s32 *func_005DFF10(s32 arg0);           // 0x005DFF10
 extern s32 data_00707460;
 
 void func_005DD9B8(s32 arg0, s32 arg1, s32 arg2)
@@ -126,4 +126,12 @@ s32 func_005DC008(s32 arg0, UnkObj5DC008_arg1 *arg1)
         arg1->mField04 = 0;
     }
     return var_v0;
+}
+
+extern s32 data_0076E448;
+
+/* Synthesized from m2c (0x005DFF10) */
+s32 *func_005DFF10(s32 arg0)
+{
+    return &data_0076E448;
 }

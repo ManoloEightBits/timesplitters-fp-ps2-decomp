@@ -207,3 +207,37 @@ s32 func_005BEA20(s32 arg0)
 {
     return func_005BA368(&data_0076A6D0, 0x40, arg0);
 }
+
+/* Synthesized from m2c (0x005BE7B8) */
+typedef struct UnkObj5BE7B8_var_a0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj5BE7B8_var_a0;
+
+void func_005BE7B8(void *arg0, s32 arg1, f32 *arg2)
+{
+    f32 *var_a2;
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f1_2;
+    s32 var_a1;
+    void *var_a0;
+
+    var_a0 = arg0;
+    var_a1 = arg1;
+    var_a2 = arg2;
+    if (var_a1 > 0)
+    {
+        do
+        {
+            temp_f1 = ((UnkObj5BE7B8_var_a0 *)var_a0)->mField00;
+            var_a1 -= 1;
+            temp_f0 = ((UnkObj5BE7B8_var_a0 *)var_a0)->mField04;
+            temp_f1_2 = temp_f1 * temp_f1;
+            var_a0 += 8;
+            *var_a2 = temp_f1_2 + (temp_f0 * temp_f0);
+            var_a2 += 1;
+        } while (var_a1 > 0);
+    }
+}

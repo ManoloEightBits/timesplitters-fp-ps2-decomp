@@ -503,3 +503,32 @@ s32 func_00580100(void)
 {
     return func_0057FFA0(0);
 }
+
+extern s32 data_00702018;
+void func_00581BC0(s32, s32, s32);
+s32 func_00572570(s32);
+
+/* Synthesized from m2c (0x00581398) */
+s32 func_00581398(void)
+{
+    if (data_00702014 >= 0)
+    {
+        func_00581BC0(0, 0, 0);
+        func_00572570(data_00702014);
+        data_00702014 = -1;
+        func_00572570(data_00702018);
+    }
+    return 1;
+}
+
+/* Synthesized from m2c (0x00583E78) */
+typedef struct UnkObj583E78
+{
+    char pad00[0x40];
+    void *mField40; /* 0x40 */
+} UnkObj583E78;
+
+s32 func_00583E78(UnkObj583E78 *arg0)
+{
+    return *(s32 *)arg0->mField40;
+}

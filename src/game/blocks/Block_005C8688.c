@@ -212,3 +212,65 @@ s32 func_005C98A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     return (!(arg4 != arg2)) ? 6 : 1;
 }
+
+/* Synthesized from m2c (0x005C8758) */
+typedef struct UnkObj5C8758_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj5C8758_elem;
+
+s32 func_005C8758(void **arg0)
+{
+    return ((UnkObj5C8758_elem *)(u8 *)((*(void **)((u8 *)(*arg0) - 4))))->mField04;
+}
+
+extern s32 data_0070C928;
+
+/* Synthesized from m2c (0x005C96A8) */
+void func_005C96A8(s32 **arg0)
+{
+    *arg0 = &data_0070C928;
+    func_005C94D8(arg0);
+    func_005C8640(arg0);
+}
+
+/* Synthesized from m2c (0x005C9A28) */
+typedef struct UnkObj5C9A28
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj5C9A28;
+typedef struct UnkObj5C9A28_arg3
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj5C9A28_arg3;
+typedef struct UnkObj5C9A28_arg5
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj5C9A28_arg5;
+typedef struct UnkObj5C9A28_arg7
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj5C9A28_arg7;
+
+s32 func_005C9A28(UnkObj5C9A28 *arg0, s32 arg1, s32 arg2, UnkObj5C9A28_arg3 *arg3, s32 arg4, UnkObj5C9A28_arg5 *arg5, s32 arg6, UnkObj5C9A28_arg7 *arg7)
+{
+
+    if ((arg4 == arg6) && (arg0->mField04 == arg5->mField04))
+    {
+        arg7->mField08 = arg2;
+    }
+    else if (arg0->mField04 == arg3->mField04)
+    {
+        arg7->mField00 = arg4;
+        arg7->mField04 = arg2;
+        arg7->mField0C = 1;
+    }
+    return 0;
+}

@@ -123,3 +123,11 @@ void func_005AFE98(UnkObj5AFE98 *arg0, s32 arg1, s32 arg2)
 {
     func_005AB130(arg0->mField04, 0x504C5654, arg1, (func_005B13C0(arg0->mField58, arg2) != 0) ? 0 : 0x6E74666E);
 }
+
+void func_005DA918(s32, s32, s32);
+
+/* Synthesized from m2c (0x005AEF10) */
+void func_005AEF10(s32 arg0, s32 arg1)
+{
+    func_005DA918(arg0 + 0x180, arg1, 0x20);
+}

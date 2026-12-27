@@ -146,3 +146,20 @@ s32 func_005C7DA0(void)
     }
     return func_005C7DE8(0, 0, 0, 6, &data_00863918);
 }
+
+/* Synthesized from m2c (0x005C7FC0) */
+typedef struct UnkObj5C7FC0_elem
+{
+    s8 mField00; /* 0x00 */
+    char pad01[0x3];
+    s8 mField04; /* 0x04 */
+} UnkObj5C7FC0_elem;
+
+s32 func_005C7FC0(void)
+{
+    if (((UnkObj5C7FC0_elem *)(u8 *)(&data_00704D10))->mField00 == 0)
+    {
+        func_005C7F50();
+    }
+    return ((UnkObj5C7FC0_elem *)(u8 *)(&data_00704D10))->mField04 == 0x54;
+}
