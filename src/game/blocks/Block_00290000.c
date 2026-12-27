@@ -523,11 +523,6 @@ typedef struct UnkObj291240_arg1
     char pad20[0x14];
     void *mField34; /* 0x34 */
 } UnkObj291240_arg1;
-typedef struct UnkObj291240_temp_t3
-{
-    char pad00[0x1C];
-    f32 mField1C; /* 0x1C */
-} UnkObj291240_temp_t3;
 typedef struct UnkObj291240_var_t2
 {
     char pad00[0x1C];
@@ -565,30 +560,6 @@ void func_005806E8(void *, void *);
 void func_00580750(void *);
 
 /* Synthesized from m2c (0x00290440) */
-typedef struct UnkObj290440_sp0
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    f32 mField18; /* 0x18 */
-    char pad1C[0x4];
-    f32 mField20; /* 0x20 */
-    f32 mField24; /* 0x24 */
-    f32 mField28; /* 0x28 */
-    char pad2C[0x4];
-    s32 mField30; /* 0x30 */
-    s32 mField34; /* 0x34 */
-    s32 mField38; /* 0x38 */
-    char pad3C[0x4];
-} UnkObj290440_sp0;
-typedef struct UnkObj290440_sp40
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x3C];
-} UnkObj290440_sp40;
 
 void func_00290440(s32 arg0, s32 *arg1, s32 arg2)
 {

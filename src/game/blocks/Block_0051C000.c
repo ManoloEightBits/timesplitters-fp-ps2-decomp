@@ -1094,13 +1094,6 @@ void func_005141A0(s32, f32, f32);
 void func_00515BB8(s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x0051EC58) */
-typedef struct UnkObj51EC58_elem
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-    char pad08[0x4];
-    s32 mField0C; /* 0x0C */
-} UnkObj51EC58_elem;
 
 void func_0051EC58(s32 arg0)
 {

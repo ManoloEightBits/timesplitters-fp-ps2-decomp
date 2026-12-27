@@ -794,17 +794,6 @@ typedef struct UnkObj39D768_temp_s2
     char pad18[0x18];
     f32 mField30; /* 0x30 */
 } UnkObj39D768_temp_s2;
-typedef struct UnkObj39D768_temp_v0
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-} UnkObj39D768_temp_v0;
-typedef struct UnkObj39D768_elem
-{
-    char pad00[0x8];
-    f32 mField08; /* 0x08 */
-} UnkObj39D768_elem;
 
 s32 func_0039D768(s32 arg0)
 {

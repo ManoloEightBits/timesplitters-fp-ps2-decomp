@@ -268,17 +268,6 @@ void func_004EB9F0(UnkObj4EB9F0 *arg0)
 extern s32 data_0066EBA8;
 
 /* Synthesized from m2c (0x004E88B0) */
-typedef struct UnkObj4E88B0_var_t3
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    f32 mField0C; /* 0x0C */
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    f32 mField18; /* 0x18 */
-    f32 mField1C; /* 0x1C */
-} UnkObj4E88B0_var_t3;
 
 s32 func_004E88B0(void)
 {

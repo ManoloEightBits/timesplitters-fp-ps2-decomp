@@ -525,35 +525,6 @@ void func_0040C8D0(UnkObj40C8D0 *arg0, UnkObj40C8D0_arg1 *arg1, UnkObj40C8D0_arg
 extern s32 data_006B0E28;
 
 /* Synthesized from m2c (0x0040E0D8) */
-typedef struct UnkObj40E0D8_temp_s0
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    f32 mField0C; /* 0x0C */
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    f32 mField18; /* 0x18 */
-} UnkObj40E0D8_temp_s0;
-typedef struct UnkObj40E0D8_temp_t2
-{
-    char pad00[0x1C];
-    f32 mField1C; /* 0x1C */
-    char pad20[0x4];
-    f32 mField24; /* 0x24 */
-} UnkObj40E0D8_temp_t2;
-typedef struct UnkObj40E0D8_temp_t2_2
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-} UnkObj40E0D8_temp_t2_2;
-typedef struct UnkObj40E0D8_elem
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0xE24];
-    s32 mFieldE28; /* 0xE28 */
-} UnkObj40E0D8_elem;
 
 typedef struct UnkObj40E0D8_temp_s0_f
 {

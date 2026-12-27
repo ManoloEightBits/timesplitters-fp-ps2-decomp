@@ -38,11 +38,11 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `func_00480590`, `func_004B5AA0`, `func_0028AA10`, `func_002BE650`, `func_00514DD0`, `func_00512640`, `func_002DDBC0`,
      `func_004A3D60`, `func_00504190`, `func_002CB390`, `func_00176A78`; `func_001C7C68` is solved but clashes with its block.
      The converter dropped `data_X = arg0;` until 2026-12-23: check with `draft_losses.py` after each change. Reordering statements (approved the same day) gave 3 matches in 508 and is closed.
-   - **Typing the shared globals** (the owner's choice, 2026-12-22): done `currentview`, `currentwindow`, `data_006C3E60` and
-     `data_006B0A20` (`docs/BINARY.md`, "Shared globals with a known type"). `data_0076E90C` (125) was
+   - **Typing the shared globals** (the owner's choice, 2026-12-22): done `currentview`, `currentwindow`, `data_006C3E60`,
+     `data_006B0A20`, `data_0066B914` (`include/game/unk_0066B914.h`, 136 files updated on 2026-12-27) and `data_0083138C`
+     (`include/game/unk_0083138C.h`, 3 files updated on 2026-12-27) (`docs/BINARY.md`, "Shared globals with a known type"). `data_0076E90C` (125) was
      tried: it is a DMA chain, but no one type fits and only 2 functions came out (`docs/MATCHING.md`, "Packets of the DMA chain";
-     start again from `func_00123FA8`). Next by number of unmatched drafts: `data_0066B914` (72), `data_0083138C` (44). Start with
-     `use_types.py --draft`.
+     start again from `func_00123FA8`).
    - **Objects on the stack** (2026-12-22, `docs/MATCHING.md`, "Objects at the bottom of the stack"): m2c lost their first fields.
      Fixed in `m2c_ee.py`, 2,813 drafts swept again, 118 functions so far. 1,304 drafts have such an object: 52 are within 10
      words and 167 within 30, and 276 do not compile. Arrays on the stack and small
@@ -204,20 +204,20 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      split in two halves, calls through a pointer whose result is dropped: 104 functions. The converter's last pass took all it
      could. About 480 drafts under 300 bytes still have a `goto loop_`, 340 of them 20 words or more away; then
      `goto block_N` (`branch_forms.py`: `switch`, one result variable): 48 more, few for the 1,778 drafts that have one, since
-     most differ for other reasons too. `memcpy` (75 drafts) and `double` arithmetic (11) are few. Close by one word:
-     `func_004A1788`, `func_004A5808`, `func_004A9E90`, `func_00512430`, `func_0014B390` (cases 6 and 7 of its `switch`),
-     `func_0056CAC0`; by two, `func_002A7970`, `func_0056FA80`.
+     most differ for other reasons too. `memcpy` (75 drafts) and `double` arithmetic (11) are few. Close:
+     `func_0014B390` (1 word, cases 6 and 7 of its `switch`), `func_002A7970`, `func_0056FA80` (2 words; `func_004A1788`,
+     `func_004A5808`, `func_004A9E90`, `func_00512430`, `func_0056CAC0` now match).
    - **Callees that return a dropped value** (2026-12-22, `docs/MATCHING.md`): 80 functions so far, 67 of them menus in
      `0x00550000`.
    - **The menus of `0x00430000`-`0x00540000`** (the owner's choice, 2026-12-22): 123 functions with the rest of the game that the same
      rules reached: a call written in each branch, `0.0f` where m2c wrote `0`, `return;` together with a dropped result, and one
      prototype for the menu functions in every block (`one_prototype.py`). Open: drafts that do not compile for a callee with
-     too many arguments (`func_00104B28`) or too few (`func_0014E8F0`, `func_005D9A18`). Close: `func_0043BD30`,
-     `func_00468618`, `func_004A5990`, `func_00535DC0` (1 word), `func_0043F488`, `func_00447EF8`, `func_005204B8`,
-     `func_00539300` (2). `func_0014E8F0` is still `void` where it is defined.
-   - Larger drafts a few words away (2026-12-22): `func_005139E8` (1), `func_0051FCF0`, `func_00569940`,
-     `func_0051B228`, `func_0051B588`, `func_001C3318`, `func_0022AE80` (2), `func_0018F3D0`,
-     `func_004100D0`, `func_00323858` (4). In several, an offset is multiplied by the size of what the pointer points to.
+     too many arguments (`func_00104B28`) or too few (`func_0014E8F0`, `func_005D9A18`). (`func_0043BD30`, `func_00468618`,
+     `func_004A5990`, `func_00535DC0`, `func_0043F488`, `func_00447EF8`, `func_005204B8`, `func_00539300` now match.) `func_0014E8F0`
+     is still `void` where it is defined.
+   - Larger drafts a few words away (2026-12-22): `func_00569940`, `func_001C3318`, `func_004100D0`, `func_00323858` (4). In several,
+     an offset is multiplied by the size of what the pointer points to. (`func_005139E8`, `func_0051FCF0`, `func_0051B228`,
+     `func_0051B588`, `func_0022AE80`, `func_0018F3D0` now match.)
    - More causes from `near --status regs` and `near --status diff --max-diffs 6`.
    - Doubtful spots of the compiler map: `func_0059AA70` matches only with the older compiler, alone among Fesl's
      functions; the C library's string functions (`0x005D7BE0`, `0x005D9DB8`) look like the older one too.

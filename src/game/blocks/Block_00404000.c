@@ -390,12 +390,6 @@ typedef struct UnkObj407198_temp_t3_2
     f32 mField6C; /* 0x6C */
 } UnkObj407198_temp_t3_2;
 
-typedef struct UnkObj407198_vec
-{
-    f32 x;
-    f32 y;
-    f32 z;
-} UnkObj407198_vec;
 
 void func_00407198(UnkObj407198 *arg0, s32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4)
 {

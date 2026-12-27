@@ -651,10 +651,6 @@ typedef struct UnkObj2BC9F8_temp_t2
     char pad38[0xDC];
     s32 mField114; /* 0x114 */
 } UnkObj2BC9F8_temp_t2;
-typedef struct UnkObj2BC9F8_sp0
-{
-    char pad00[0x10];
-} UnkObj2BC9F8_sp0;
 
 void func_002BC9F8(s32 arg0)
 {

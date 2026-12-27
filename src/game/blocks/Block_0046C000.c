@@ -833,19 +833,6 @@ typedef struct UnkObj46C558_data_00644FC4
     char pad00[0x8];
     s32 mField08; /* 0x08 */
 } UnkObj46C558_data_00644FC4;
-typedef struct UnkObj46C558_var_t3
-{
-    char pad00[0x180];
-    f32 mField180; /* 0x180 */
-} UnkObj46C558_var_t3;
-typedef struct UnkObj46C558_elem
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x17C];
-    f32 mField180; /* 0x180 */
-    char pad184[0x34EC];
-    s32 mField3670; /* 0x3670 */
-} UnkObj46C558_elem;
 typedef struct UnkObj46C558_sp0
 {
     s32 mField00; /* 0x00 */

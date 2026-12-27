@@ -720,18 +720,6 @@ typedef struct UnkObj249620
     f32 mField148; /* 0x148 */
     f32 mField14C; /* 0x14C */
 } UnkObj249620;
-typedef struct UnkObj249620_elem
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x4];
-    s32 mField08; /* 0x08 */
-    char pad0C[0x9448];
-    s32 mField9454; /* 0x9454 */
-} UnkObj249620_elem;
-typedef struct UnkObj249620_sp0
-{
-    char pad00[0x50];
-} UnkObj249620_sp0;
 
 void func_00249620(UnkObj249620 *arg0)
 {
@@ -791,12 +779,6 @@ typedef struct UnkObj248060_box
 } UnkObj248060_box;
 
 /* Synthesized from m2c (0x00248060) */
-typedef struct UnkObj248060_temp_t0
-{
-    char pad00[0x14];
-    s32 mField14; /* 0x14 */
-    s32 mField18; /* 0x18 */
-} UnkObj248060_temp_t0;
 
 s32 func_00248060(void)
 {
@@ -854,12 +836,6 @@ typedef struct UnkObj249E40_box
 } UnkObj249E40_box;
 
 /* Synthesized from m2c (0x00249E40) */
-typedef struct UnkObj249E40_elem
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x4];
-    s32 mField08; /* 0x08 */
-} UnkObj249E40_elem;
 
 void func_00249E40(s32 arg0)
 {
@@ -902,29 +878,11 @@ typedef struct UnkObj249FC0
     char pad14C[0x4];
     f32 mField150; /* 0x150 */
 } UnkObj249FC0;
-typedef struct UnkObj249FC0_temp_a7
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-} UnkObj249FC0_temp_a7;
 typedef struct UnkObj249FC0_temp_s1
 {
     char pad00[0x8];
     s32 mField08; /* 0x08 */
 } UnkObj249FC0_temp_s1;
-typedef struct UnkObj249FC0_var_s0
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x4];
-    s32 mField08; /* 0x08 */
-} UnkObj249FC0_var_s0;
-typedef struct UnkObj249FC0_elem
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x4];
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-} UnkObj249FC0_elem;
 
 void func_00249FC0(UnkObj249FC0 *arg0, f32 fparg0)
 {
@@ -962,7 +920,7 @@ void func_00249FC0(UnkObj249FC0 *arg0, f32 fparg0)
     }
     middle = (((UnkObj249FC0_box *)&data_00668718)->left + currentwindow->left) + (((currentwindow->right - ((UnkObj249FC0_box *)&data_00668718)->right) - (((UnkObj249FC0_box *)&data_00668718)->left + currentwindow->left)) >> 1);
     x = (s32)((f32)middle - func_0010B208((u8 *)arg0 + 4) * 0.5f);
-    if (func_0010B208((u8 *)arg0 + 4) < (f32)((UnkObj249FC0_elem *)currentwindow)->mField0C)
+    if (func_0010B208((u8 *)arg0 + 4) < (f32)currentwindow->width)
     {
         func_0010D158((u8 *)arg0 + 4, colour, edge, (f32)x, (f32)y);
     }
@@ -1001,18 +959,6 @@ typedef struct UnkObj24A2B0_temp_s0
     char pad00[0x1710];
     s32 mField1710; /* 0x1710 */
 } UnkObj24A2B0_temp_s0;
-typedef struct UnkObj24A2B0_elem
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x1CF0];
-    f32 mField1CFC; /* 0x1CFC */
-} UnkObj24A2B0_elem;
-typedef struct UnkObj24A2B0_sp0
-{
-    char pad00[0x200];
-} UnkObj24A2B0_sp0;
 
 void func_0024A2B0(UnkObj24A2B0 *arg0)
 {

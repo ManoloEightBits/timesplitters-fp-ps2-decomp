@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_0066B914.h"
 #include "game/player.h"
 
 // Functions of 0x003D4000..0x003D7FFF whose class and translation unit are not known yet.
@@ -188,15 +189,8 @@ void func_003D4270(s32 arg0)
     func_003D41C8((arg0 == 1) ? 2 : 1);
 }
 
-extern void * data_0066B914;
 
 /* Synthesized from m2c (0x003D6948) */
-typedef struct UnkObj3D6948_data_0066B914
-{
-    char pad00[0x3C];
-    s32 mField3C; /* 0x3C */
-    s32 mField40; /* 0x40 */
-} UnkObj3D6948_data_0066B914;
 
 void func_003D6948(void)
 {
@@ -205,10 +199,10 @@ void func_003D6948(void)
 
     if (data_0066B914 != ((void *)0))
     {
-        var_t2 = ((UnkObj3D6948_data_0066B914 *)data_0066B914)->mField40;
+        var_t2 = data_0066B914->mField40;
         if (var_t2 > 0)
         {
-            var_t3 = ((UnkObj3D6948_data_0066B914 *)data_0066B914)->mField3C + 0x3E;
+            var_t3 = data_0066B914->mField3C + 0x3E;
             do
             {
                 *var_t3 = 0;
@@ -331,11 +325,6 @@ extern s32 data_006B0950;
 extern s32 data_006B0960;
 
 /* Synthesized from m2c (0x003D69A8) */
-typedef struct UnkObj3D69A8_var_t0
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-} UnkObj3D69A8_var_t0;
 
 void func_003D69A8(void)
 {

@@ -657,11 +657,6 @@ typedef struct UnkObj220890_temp_s2
     s32 mField10; /* 0x10 */
     s32 mField14; /* 0x14 */
 } UnkObj220890_temp_s2;
-typedef struct UnkObj220890_temp_t1
-{
-    char pad00[0x214];
-    s32 mField214; /* 0x214 */
-} UnkObj220890_temp_t1;
 typedef struct UnkObj220890_temp_t3
 {
     char pad00[0x28];

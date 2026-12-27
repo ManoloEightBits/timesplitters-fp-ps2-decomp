@@ -126,3 +126,4 @@ void func_001C0EF8(void *arg0, s32 arg1, s32 arg2)
     func_001C0840(arg0, (arg1 * 0xC0) + &data_00653080, arg2);
     return;
 }
+

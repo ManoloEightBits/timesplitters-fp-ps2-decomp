@@ -626,10 +626,6 @@ typedef struct UnkObj28C3D8_elem
     char pad00[0x8];
     s32 mField08; /* 0x08 */
 } UnkObj28C3D8_elem;
-typedef struct UnkObj28C3D8_sp0
-{
-    char pad00[0x80];
-} UnkObj28C3D8_sp0;
 
 s32 func_0028C3D8(UnkObj28C3D8 *arg0, s32 arg1, s32 arg2, s32 arg3, void **arg4, s32 arg5, void **arg6)
 {
@@ -727,21 +723,6 @@ typedef struct UnkObj28E260_temp_t3
     char pad00[0x4];
     s32 mField04; /* 0x04 */
 } UnkObj28E260_temp_t3;
-typedef struct UnkObj28E260_temp_t3_2
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj28E260_temp_t3_2;
-typedef struct UnkObj28E260_temp_t3_4
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj28E260_temp_t3_4;
-typedef struct UnkObj28E260_temp_t3_5
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj28E260_temp_t3_5;
 
 void func_0028E260(UnkObj28E260 *arg0)
 {
@@ -978,22 +959,6 @@ typedef struct UnkObj28C168_temp_a3
     char pad00[0x74];
     s32 mField74; /* 0x74 */
 } UnkObj28C168_temp_a3;
-typedef struct UnkObj28C168_temp_t0
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-    char pad0C[0xBEC];
-    void *mFieldBF8; /* 0xBF8 */
-} UnkObj28C168_temp_t0;
-typedef struct UnkObj28C168_elem
-{
-    char pad00[0x28];
-    s32 mField28; /* 0x28 */
-} UnkObj28C168_elem;
-typedef struct UnkObj28C168_sp0
-{
-    char pad00[0x80];
-} UnkObj28C168_sp0;
 
 s32 func_0028C168(UnkObj28C168 *arg0, s32 arg1, s32 arg2, s32 arg3, void **arg4, s32 arg5, void **arg6)
 {
@@ -1049,10 +1014,6 @@ typedef struct UnkObj28C228_elem
     char pad00[0x8];
     s32 mField08; /* 0x08 */
 } UnkObj28C228_elem;
-typedef struct UnkObj28C228_sp0
-{
-    char pad00[0x80];
-} UnkObj28C228_sp0;
 
 s32 func_0028C228(UnkObj28C228 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void **arg5, s32 arg6, void **arg7)
 {
@@ -1110,10 +1071,6 @@ typedef struct UnkObj28C300_elem
     char pad00[0x28];
     s32 mField28; /* 0x28 */
 } UnkObj28C300_elem;
-typedef struct UnkObj28C300_sp0
-{
-    char pad00[0x80];
-} UnkObj28C300_sp0;
 
 s32 func_0028C300(UnkObj28C300 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void **arg5, s32 arg6, void **arg7)
 {

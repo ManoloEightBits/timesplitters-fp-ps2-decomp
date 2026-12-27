@@ -459,12 +459,6 @@ f32 func_00114880(s32 arg0, s32 *arg1, f32 fparg0);
 void func_002752F8(f32 *, f32, f32);
 
 /* Synthesized from m2c (0x001148F8) */
-typedef struct UnkObj1148F8_temp_t3_2
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-    void *mField08; /* 0x08 */
-} UnkObj1148F8_temp_t3_2;
 typedef struct UnkObj1148F8_elem
 {
     char pad00[0x2A0];

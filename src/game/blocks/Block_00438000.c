@@ -243,23 +243,6 @@ typedef struct UnkObj439860
     char pad00[0x1B4];
     f32 mField1B4; /* 0x1B4 */
 } UnkObj439860;
-typedef struct UnkObj439860_var_s0
-{
-    char pad00[0x128];
-    f32 mField128; /* 0x128 */
-    f32 mField12C; /* 0x12C */
-    char pad130[0x10];
-    s32 mField140; /* 0x140 */
-    char pad144[0x10];
-    s32 mField154; /* 0x154 */
-} UnkObj439860_var_s0;
-typedef struct UnkObj439860_var_s0_2
-{
-    char pad00[0x13C];
-    s32 mField13C; /* 0x13C */
-    char pad140[0x14];
-    void *mField154; /* 0x154 */
-} UnkObj439860_var_s0_2;
 typedef struct UnkObj439860_elem
 {
     char pad00[0x22C];

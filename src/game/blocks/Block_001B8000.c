@@ -470,11 +470,6 @@ typedef struct UnkObj1B8C48_temp_s0
     char padC4[0xC];
     f32 mFieldD0; /* 0xD0 */
 } UnkObj1B8C48_temp_s0;
-typedef struct UnkObj1B8C48_var_t2
-{
-    char pad00[0x50];
-    u16 mField50; /* 0x50 */
-} UnkObj1B8C48_var_t2;
 
 void func_001B8C48(UnkObj1B8C48 *arg0)
 {

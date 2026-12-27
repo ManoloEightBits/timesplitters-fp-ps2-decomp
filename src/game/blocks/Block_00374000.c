@@ -1005,13 +1005,6 @@ s32 func_00375420(void *arg0, s32 arg1, s32 arg2)
 }
 
 /* Synthesized from m2c (0x003766C0) */
-typedef struct UnkObj3766C0_var_v0
-{
-    char pad00[0x8];
-    u8 mField08; /* 0x08 */
-    char pad09[0x2];
-    u8 mField0B; /* 0x0B */
-} UnkObj3766C0_var_v0;
 
 void *func_003766C0(s32 arg0, s32 arg1, s32 arg2)
 {

@@ -386,25 +386,6 @@ typedef struct UnkObj2FBD28_arg1
     void *mField2C; /* 0x2C */
     void *mField30; /* 0x30 */
 } UnkObj2FBD28_arg1;
-typedef struct UnkObj2FBD28_temp_t3
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-} UnkObj2FBD28_temp_t3;
-typedef struct UnkObj2FBD28_temp_t3_2
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-} UnkObj2FBD28_temp_t3_2;
-typedef struct UnkObj2FBD28_temp_t3_3
-{
-    char pad00[0x64];
-    f32 mField64; /* 0x64 */
-    f32 mField68; /* 0x68 */
-    f32 mField6C; /* 0x6C */
-} UnkObj2FBD28_temp_t3_3;
 typedef struct UnkObj2FBD28_temp_t3_4
 {
     char pad00[0x64];
@@ -421,38 +402,6 @@ typedef struct UnkObj2FBD28_elem
     char pad00[0x10];
     s32 mField10; /* 0x10 */
 } UnkObj2FBD28_elem;
-typedef struct UnkObj2FBD28_sp0
-{
-    char pad00[0x40];
-} UnkObj2FBD28_sp0;
-typedef struct UnkObj2FBD28_sp40
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x1C];
-} UnkObj2FBD28_sp40;
-typedef struct UnkObj2FBD28_sp80
-{
-    f32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x34];
-    f32 mField40; /* 0x40 */
-    f32 mField44; /* 0x44 */
-    f32 mField48; /* 0x48 */
-    char pad4C[0x4];
-    f32 mField50; /* 0x50 */
-    f32 mField54; /* 0x54 */
-    f32 mField58; /* 0x58 */
-    char pad5C[0x4];
-    f32 mField60; /* 0x60 */
-    f32 mField64; /* 0x64 */
-    f32 mField68; /* 0x68 */
-    char pad6C[0x4];
-    f32 mField70; /* 0x70 */
-    f32 mField74; /* 0x74 */
-    f32 mField78; /* 0x78 */
-    char pad7C[0x4];
-} UnkObj2FBD28_sp80;
 
 s32 func_002FBD28(UnkObj2FBD28 *arg0, UnkObj2FBD28_arg1 *arg1)
 {

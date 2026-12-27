@@ -310,26 +310,6 @@ void func_001E2720(s32, s32, s32, void *, s32, s32, s32, f32);
 u32 func_00277E40();
 
 /* Synthesized from m2c (0x0035C538) */
-typedef struct UnkObj35C538_elem
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-} UnkObj35C538_elem;
-typedef struct UnkObj35C538_sp0
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj35C538_sp0;
-typedef struct UnkObj35C538_sp20
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj35C538_sp20;
 
 void func_0035C538(void)
 {

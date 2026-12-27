@@ -1308,11 +1308,6 @@ block_11:
 }
 
 /* Synthesized from m2c (0x005627A8) */
-typedef struct UnkObj5627A8_sp0
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x32C];
-} UnkObj5627A8_sp0;
 
 typedef struct UnkObj5627A8_sp0_f
 {
@@ -1344,11 +1339,6 @@ s32 ClanAmIAnApprovedMember(void *, s32, s32);
 s32 func_005F92C8(void *, s32, s32);
 
 /* Synthesized from m2c (0x00562828) */
-typedef struct UnkObj562828_sp0
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x32C];
-} UnkObj562828_sp0;
 
 typedef struct UnkObj562828_sp0_f
 {

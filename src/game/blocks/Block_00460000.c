@@ -488,13 +488,6 @@ typedef struct UnkObj462128_temp_v0_4
     char pad60[0x154];
     f32 mField1B4; /* 0x1B4 */
 } UnkObj462128_temp_v0_4;
-typedef struct UnkObj462128_var_s0_2
-{
-    char pad00[0x18];
-    f32 mField18; /* 0x18 */
-    char pad1C[0x24];
-    f32 mField40; /* 0x40 */
-} UnkObj462128_var_s0_2;
 typedef struct UnkObj462128_elem
 {
     s32 mField00; /* 0x00 */

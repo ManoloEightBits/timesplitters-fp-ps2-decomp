@@ -855,13 +855,6 @@ typedef struct UnkObj4AF938_temp_v0_2
     char pad00[0xAC];
     s32 mFieldAC; /* 0xAC */
 } UnkObj4AF938_temp_v0_2;
-typedef struct UnkObj4AF938_var_s1
-{
-    char pad00[0x14];
-    s32 mField14; /* 0x14 */
-    void *mField18; /* 0x18 */
-    s32 mField1C; /* 0x1C */
-} UnkObj4AF938_var_s1;
 
 typedef struct UnkObj4AF938_menu
 {

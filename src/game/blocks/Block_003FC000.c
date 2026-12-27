@@ -257,17 +257,6 @@ typedef struct UnkObj3FCC08
     f32 mField10; /* 0x10 */
     f32 mField14; /* 0x14 */
 } UnkObj3FCC08;
-typedef struct UnkObj3FCC08_sp0
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x4];
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    f32 mField18; /* 0x18 */
-    char pad1C[0x4];
-} UnkObj3FCC08_sp0;
 
 typedef struct UnkObj3FCC08_sp0_f
 {

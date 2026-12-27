@@ -46,17 +46,6 @@ typedef struct UnkObj26DBE0_box
 f32 func_00252AF8();
 
 /* Synthesized from m2c (0x0026DBE0) */
-typedef struct UnkObj26DBE0_elem
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x4];
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-} UnkObj26DBE0_elem;
-typedef struct UnkObj26DBE0_sp0
-{
-    char pad00[0x100];
-} UnkObj26DBE0_sp0;
 
 void func_0026DBE0(void)
 {

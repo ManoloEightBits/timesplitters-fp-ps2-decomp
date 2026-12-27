@@ -1633,18 +1633,6 @@ s32 func_00306518(void)
 void *func_00141FF8(s32);
 
 /* Synthesized from m2c (0x00306428) */
-typedef struct UnkObj306428_elem
-{
-    char pad00[0x49C];
-    s32 mField49C; /* 0x49C */
-    char pad4A0[0x750];
-    s32 mFieldBF0; /* 0xBF0 */
-    s32 mFieldBF4; /* 0xBF4 */
-    char padBF8[0x8];
-    s32 mFieldC00; /* 0xC00 */
-    char padC04[0x8];
-    s32 mFieldC0C; /* 0xC0C */
-} UnkObj306428_elem;
 
 void func_00306428(s32 arg0)
 {

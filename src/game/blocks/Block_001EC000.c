@@ -139,19 +139,6 @@ typedef struct UnkObj1EC338
     char pad00[0x110];
     s32 mField110; /* 0x110 */
 } UnkObj1EC338;
-typedef struct UnkObj1EC338_elem
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-} UnkObj1EC338_elem;
-typedef struct UnkObj1EC338_sp0
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj1EC338_sp0;
 
 void func_001EC338(UnkObj1EC338 *arg0)
 {

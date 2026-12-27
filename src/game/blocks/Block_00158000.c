@@ -1167,12 +1167,6 @@ typedef struct UnkObj15A848_temp_t2
     char padA8[0x168];
     f32 mField210; /* 0x210 */
 } UnkObj15A848_temp_t2;
-typedef struct UnkObj15A848_elem
-{
-    f32 mField00; /* 0x00 */
-    char pad04[0x4278];
-    f32 mField427C; /* 0x427C */
-} UnkObj15A848_elem;
 
 void func_0015A848(UnkObj15A848 *arg0, UnkObj15A848_arg1 *arg1)
 {

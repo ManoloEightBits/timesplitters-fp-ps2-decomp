@@ -268,19 +268,6 @@ typedef struct UnkObj30D200_temp_v0_2
     char pad00[0x28];
     s32 mField28; /* 0x28 */
 } UnkObj30D200_temp_v0_2;
-typedef struct UnkObj30D200_elem
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-} UnkObj30D200_elem;
-typedef struct UnkObj30D200_sp0
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj30D200_sp0;
 
 typedef struct UnkObj30D200_copy
 {

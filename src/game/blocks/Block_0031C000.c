@@ -457,11 +457,6 @@ typedef struct UnkObj31D618
     char pad04[0x10];
     s32 mField14; /* 0x14 */
 } UnkObj31D618;
-typedef struct UnkObj31D618_temp_s0
-{
-    char pad00[0x4];
-    void *mField04; /* 0x04 */
-} UnkObj31D618_temp_s0;
 typedef struct UnkObj31D618_temp_s2
 {
     char pad00[0x4];
@@ -476,11 +471,6 @@ typedef struct UnkObj31D618_temp_s3
     char pad70[0x15C];
     f32 mField1CC; /* 0x1CC */
 } UnkObj31D618_temp_s3;
-typedef struct UnkObj31D618_temp_v0
-{
-    char pad00[0x4];
-    void *mField04; /* 0x04 */
-} UnkObj31D618_temp_v0;
 typedef struct UnkObj31D618_elem
 {
     s32 mField00; /* 0x00 */
@@ -489,17 +479,6 @@ typedef struct UnkObj31D618_elem
     char pad0C[0x34];
     s32 mField40; /* 0x40 */
 } UnkObj31D618_elem;
-typedef struct UnkObj31D618_sp0
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x4];
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    f32 mField18; /* 0x18 */
-    char pad1C[0x4];
-} UnkObj31D618_sp0;
 
 void func_0031D618(UnkObj31D618 *arg0)
 {
@@ -555,44 +534,11 @@ typedef struct UnkObj31FB98_data_00827B90
     f32 mField764; /* 0x764 */
     f32 mField768; /* 0x768 */
 } UnkObj31FB98_data_00827B90;
-typedef struct UnkObj31FB98_temp_s0
-{
-    char pad00[0x764];
-    f32 mField764; /* 0x764 */
-    f32 mField768; /* 0x768 */
-} UnkObj31FB98_temp_s0;
 typedef struct UnkObj31FB98_temp_v0_4
 {
     char pad00[0x4];
     s32 mField04; /* 0x04 */
 } UnkObj31FB98_temp_v0_4;
-typedef struct UnkObj31FB98_elem
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-} UnkObj31FB98_elem;
-typedef struct UnkObj31FB98_sp10
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj31FB98_sp10;
-typedef struct UnkObj31FB98_sp20
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj31FB98_sp20;
-typedef struct UnkObj31FB98_sp30
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj31FB98_sp30;
 
 s32 func_0031FB98(void)
 {

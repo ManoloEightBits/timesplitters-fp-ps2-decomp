@@ -535,13 +535,6 @@ typedef struct UnkObj1F5708
     char pad00[0x1A4];
     s32 mField1A4; /* 0x1A4 */
 } UnkObj1F5708;
-typedef struct UnkObj1F5708_sp0
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj1F5708_sp0;
 
 void func_001F5708(UnkObj1F5708 *arg0)
 {
@@ -713,17 +706,6 @@ typedef struct UnkObj1F5260_arg1
     f32 mField04; /* 0x04 */
     f32 mField08; /* 0x08 */
 } UnkObj1F5260_arg1;
-typedef struct UnkObj1F5260_var_s0
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-} UnkObj1F5260_var_s0;
-typedef struct UnkObj1F5260_vec
-{
-    f32 x;
-    f32 y;
-    f32 z;
-} UnkObj1F5260_vec;
 
 void func_001F5260(s32 arg0, UnkObj1F5260_arg1 *arg1)
 {

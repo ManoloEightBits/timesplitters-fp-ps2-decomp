@@ -320,16 +320,6 @@ typedef struct UnkObj29E400_temp_t0
     char pad04[0xC0C];
     u32 mFieldC10; /* 0xC10 */
 } UnkObj29E400_temp_t0;
-typedef struct UnkObj29E400_temp_t2
-{
-    char pad00[0x148];
-    s32 mField148; /* 0x148 */
-} UnkObj29E400_temp_t2;
-typedef struct UnkObj29E400_var_t1
-{
-    char pad00[0xA8];
-    s32 mFieldA8; /* 0xA8 */
-} UnkObj29E400_var_t1;
 typedef struct UnkObj29E400_var_t3
 {
     char pad00[0x2C];

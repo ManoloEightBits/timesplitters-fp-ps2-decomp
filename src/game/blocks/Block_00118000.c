@@ -122,16 +122,6 @@ void func_00119A28(UnkObj119A28 *arg0, UnkObj119A28_arg1 *arg1, UnkObj119A28_arg
 }
 
 /* Synthesized from m2c (0x00119970) */
-typedef struct UnkObj119970_temp_t3
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-} UnkObj119970_temp_t3;
-typedef struct UnkObj119970_var_t2
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-} UnkObj119970_var_t2;
 
 s32 func_00119970(s32 arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fparg2)
 {

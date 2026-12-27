@@ -309,19 +309,6 @@ typedef struct UnkObj351C38
     char pad00[0x7C];
     s32 mField7C; /* 0x7C */
 } UnkObj351C38;
-typedef struct UnkObj351C38_elem
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-} UnkObj351C38_elem;
-typedef struct UnkObj351C38_sp0
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj351C38_sp0;
 
 typedef struct UnkObj351C38_copy
 {

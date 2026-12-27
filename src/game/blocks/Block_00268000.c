@@ -227,20 +227,6 @@ typedef struct UnkObj268840_currentplayer
     char padE18[0x4];
     s32 mFieldE1C; /* 0xE1C */
 } UnkObj268840_currentplayer;
-typedef struct UnkObj268840_temp_t2
-{
-    char pad00[0x4C];
-    u16 mField4C; /* 0x4C */
-    char pad4E[0x4];
-    u16 mField52; /* 0x52 */
-} UnkObj268840_temp_t2;
-typedef struct UnkObj268840_elem
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-} UnkObj268840_elem;
 
 void func_00268840(void)
 {
@@ -283,18 +269,6 @@ extern u8 data_00628E9D;
 s32 netGetNumLocalPlayers();
 
 /* Synthesized from m2c (0x00268E30) */
-typedef struct UnkObj268E30_temp_a6
-{
-    char pad00[0x14];
-    s32 mField14; /* 0x14 */
-    s32 mField18; /* 0x18 */
-} UnkObj268E30_temp_a6;
-typedef struct UnkObj268E30_temp_a6_2
-{
-    char pad00[0x14];
-    s32 mField14; /* 0x14 */
-    s32 mField18; /* 0x18 */
-} UnkObj268E30_temp_a6_2;
 typedef struct UnkObj268E30_elem
 {
     char pad00[0x4];

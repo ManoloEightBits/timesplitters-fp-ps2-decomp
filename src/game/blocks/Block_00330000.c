@@ -489,19 +489,6 @@ typedef struct UnkObj333C30_temp_v0_4
     char pad00[0x4];
     s32 mField04; /* 0x04 */
 } UnkObj333C30_temp_v0_4;
-typedef struct UnkObj333C30_elem
-{
-    f32 mField00; /* 0x00 */
-    char pad04[0x3840];
-    f32 mField3844; /* 0x3844 */
-} UnkObj333C30_elem;
-typedef struct UnkObj333C30_sp20
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj333C30_sp20;
 
 void func_00333C30(UnkObj333C30 *arg0)
 {

@@ -374,19 +374,6 @@ void func_00221E18(f32, f32, f32, f32);
 void func_00221ED8(f32, f32, f32, f32);
 
 /* Synthesized from m2c (0x005094B0) */
-typedef struct UnkObj5094B0_elem
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-} UnkObj5094B0_elem;
-typedef struct UnkObj5094B0_sp0
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj5094B0_sp0;
 
 typedef struct UnkObj5094B0_copy
 {

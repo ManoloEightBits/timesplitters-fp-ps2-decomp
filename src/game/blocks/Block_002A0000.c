@@ -132,21 +132,6 @@ typedef struct UnkObj2A3658_temp_t1
     char pad6C[0x4D0];
     f32 mField53C; /* 0x53C */
 } UnkObj2A3658_temp_t1;
-typedef struct UnkObj2A3658_var_t2
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-    char pad10[0x20];
-    f32 mField30; /* 0x30 */
-    char pad34[0x18];
-    f32 mField4C; /* 0x4C */
-    f32 mField50; /* 0x50 */
-    f32 mField54; /* 0x54 */
-    f32 mField58; /* 0x58 */
-    f32 mField5C; /* 0x5C */
-    f32 mField60; /* 0x60 */
-} UnkObj2A3658_var_t2;
 
 void func_002A3658(UnkObj2A3658 *arg0)
 {
@@ -295,10 +280,6 @@ typedef struct UnkObj2A0C90_elem
 {
     s32 mField00; /* 0x00 */
 } UnkObj2A0C90_elem;
-typedef struct UnkObj2A0C90_sp0
-{
-    char pad00[0x20];
-} UnkObj2A0C90_sp0;
 
 void func_002A0C90(UnkObj2A0C90 *arg0, UnkObj2A0C90_arg1 *arg1)
 {

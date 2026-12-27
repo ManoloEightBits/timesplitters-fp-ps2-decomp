@@ -64,12 +64,6 @@ typedef struct UnkObj266600_temp_s0
     s16 mField00; /* 0x00 */
     s16 mField02; /* 0x02 */
 } UnkObj266600_temp_s0;
-typedef struct UnkObj266600_elem
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x8];
-    s32 mField0C; /* 0x0C */
-} UnkObj266600_elem;
 
 void func_00266600(void)
 {
@@ -147,33 +141,12 @@ typedef struct UnkObj267670_currentplayer
     char padE18[0x58C];
     void *mField13A4; /* 0x13A4 */
 } UnkObj267670_currentplayer;
-typedef struct UnkObj267670_temp_s0_2
-{
-    char pad00[0x4C];
-    u16 mField4C; /* 0x4C */
-    char pad4E[0x4];
-    u16 mField52; /* 0x52 */
-} UnkObj267670_temp_s0_2;
 typedef struct UnkObj267670_temp_s1
 {
     char pad00[0xC];
     s32 mField0C; /* 0x0C */
     f32 mField10; /* 0x10 */
 } UnkObj267670_temp_s1;
-typedef struct UnkObj267670_temp_t2
-{
-    char pad00[0x4C];
-    u16 mField4C; /* 0x4C */
-    char pad4E[0x4];
-    u16 mField52; /* 0x52 */
-} UnkObj267670_temp_t2;
-typedef struct UnkObj267670_temp_t3_2
-{
-    char pad00[0x4C];
-    u16 mField4C; /* 0x4C */
-    char pad4E[0x4];
-    u16 mField52; /* 0x52 */
-} UnkObj267670_temp_t3_2;
 typedef struct UnkObj267670_elem
 {
     char pad00[0x78];
@@ -215,12 +188,6 @@ void func_00267670(void)
     dlSetZB(old);
 }
 
-typedef struct UnkObj2646C8_temp_s4
-{
-    char pad00[0x2];
-    u16 mField02; /* 0x02 */
-    u16 mField04; /* 0x04 */
-} UnkObj2646C8_temp_s4;
 typedef struct UnkObj2646C8_temp_t3
 {
     char pad00[0x14];

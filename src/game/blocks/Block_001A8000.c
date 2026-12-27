@@ -683,20 +683,6 @@ typedef struct UnkObj1A8E08_temp_t3
     f32 mField1AC; /* 0x1AC */
     f32 mField1B0; /* 0x1B0 */
 } UnkObj1A8E08_temp_t3;
-typedef struct UnkObj1A8E08_sp0
-{
-    char pad00[0x40];
-} UnkObj1A8E08_sp0;
-typedef struct UnkObj1A8E08_sp40
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x3C];
-} UnkObj1A8E08_sp40;
-typedef struct UnkObj1A8E08_sp80
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x1C];
-} UnkObj1A8E08_sp80;
 
 void func_001A8E08(UnkObj1A8E08 *arg0, s32 arg1, s32 arg2, UnkObj1A8E08_arg3 *arg3, UnkObj1A8E08_arg4 *arg4)
 {

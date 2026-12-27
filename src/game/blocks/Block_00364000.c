@@ -752,11 +752,6 @@ typedef struct UnkObj366F90
     char pad00[0x7C];
     void *mField7C; /* 0x7C */
 } UnkObj366F90;
-typedef struct UnkObj366F90_temp_a0
-{
-    char pad00[0x2C];
-    s32 mField2C; /* 0x2C */
-} UnkObj366F90_temp_a0;
 typedef struct UnkObj366F90_temp_s0
 {
     char pad00[0x14];

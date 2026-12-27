@@ -1397,10 +1397,6 @@ void func_00530E40(UnkObj530E40 *arg0, s32 arg1, u32 arg2)
 void func_0055FA00(s32, s32, void *, s32, void *);
 
 /* Synthesized from m2c (0x00531470) */
-typedef struct UnkObj531470_sp0
-{
-    char pad00[0x4];
-} UnkObj531470_sp0;
 
 void func_00531470(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {

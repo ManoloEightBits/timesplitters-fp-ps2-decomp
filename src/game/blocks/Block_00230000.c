@@ -579,24 +579,6 @@ extern s32 skytexnum;
 void func_0022FAA8(void *);
 
 /* Synthesized from m2c (0x002306D8) */
-typedef struct UnkObj2306D8_temp_s0
-{
-    char pad00[0xD8];
-    s32 mFieldD8; /* 0xD8 */
-    s32 mFieldDC; /* 0xDC */
-    f32 mFieldE0; /* 0xE0 */
-    f32 mFieldE4; /* 0xE4 */
-    f32 mFieldE8; /* 0xE8 */
-    f32 mFieldEC; /* 0xEC */
-    f32 mFieldF0; /* 0xF0 */
-    f32 mFieldF4; /* 0xF4 */
-    f32 mFieldF8; /* 0xF8 */
-    f32 mFieldFC; /* 0xFC */
-    f32 mField100; /* 0x100 */
-    s32 mField104; /* 0x104 */
-    s32 mField108; /* 0x108 */
-    s32 mField10C; /* 0x10C */
-} UnkObj2306D8_temp_s0;
 typedef struct UnkObj2306D8_elem
 {
     char pad00[0x18];

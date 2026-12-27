@@ -282,28 +282,6 @@ void func_00426AE8(s32 arg0, s32 arg1)
 f32 func_00278288(f32);
 
 /* Synthesized from m2c (0x004263D8) */
-typedef struct UnkObj4263D8_var_s0
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-} UnkObj4263D8_var_s0;
-typedef struct UnkObj4263D8_var_s1
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-} UnkObj4263D8_var_s1;
-typedef struct UnkObj4263D8_var_t2
-{
-    f32 mField00; /* 0x00 */
-    char pad04[0x4];
-    f32 mField08; /* 0x08 */
-} UnkObj4263D8_var_t2;
-typedef struct UnkObj4263D8_sp0
-{
-    char pad00[0x120];
-} UnkObj4263D8_sp0;
 
 void func_004263D8(s32 arg0)
 {

@@ -434,18 +434,6 @@ typedef struct UnkObj27DA50_arg2
     f32 mField04; /* 0x04 */
     f32 mField08; /* 0x08 */
 } UnkObj27DA50_arg2;
-typedef struct UnkObj27DA50_temp_t3
-{
-    f32 mField00; /* 0x00 */
-    char pad04[0x4];
-    f32 mField08; /* 0x08 */
-} UnkObj27DA50_temp_t3;
-typedef struct UnkObj27DA50_temp_t3_2
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-} UnkObj27DA50_temp_t3_2;
 
 void func_0027DA50(s32 arg0, UnkObj27DA50_arg1 *arg1, UnkObj27DA50_arg2 *arg2, f32 fparg0)
 {

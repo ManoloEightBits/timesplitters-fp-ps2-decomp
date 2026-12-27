@@ -525,20 +525,6 @@ typedef struct UnkObj2387E8_elem
     char pad08[0x8];
     s32 mField10; /* 0x10 */
 } UnkObj2387E8_elem;
-typedef struct UnkObj2387E8_sp0
-{
-    char pad00[0x40];
-} UnkObj2387E8_sp0;
-typedef struct UnkObj2387E8_sp40
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x3C];
-} UnkObj2387E8_sp40;
-typedef struct UnkObj2387E8_sp80
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x3C];
-} UnkObj2387E8_sp80;
 
 void func_002387E8(UnkObj2387E8 *arg0, UnkObj2387E8_arg1 *arg1)
 {

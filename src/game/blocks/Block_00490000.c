@@ -210,13 +210,6 @@ typedef struct UnkObj490DB0_temp_t0
     f32 mField20; /* 0x20 */
     f32 mField24; /* 0x24 */
 } UnkObj490DB0_temp_t0;
-typedef struct UnkObj490DB0_temp_t2
-{
-    char pad00[0x4C];
-    u16 mField4C; /* 0x4C */
-    char pad4E[0x4];
-    u16 mField52; /* 0x52 */
-} UnkObj490DB0_temp_t2;
 typedef struct UnkObj490DB0_elem
 {
     char pad00[0x1C];

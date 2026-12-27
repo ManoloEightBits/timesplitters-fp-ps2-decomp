@@ -709,31 +709,6 @@ void func_00466CC8(void)
 extern char data_00643678;
 
 /* Synthesized from m2c (0x00467FC8) */
-typedef struct UnkObj467FC8
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-    s32 mField10; /* 0x10 */
-    s32 mField14; /* 0x14 */
-    char pad18[0x1C];
-    s32 mField34; /* 0x34 */
-    s32 mField38; /* 0x38 */
-} UnkObj467FC8;
-typedef struct UnkObj467FC8_elem
-{
-    char pad00[0x184];
-    s32 mField184; /* 0x184 */
-    s32 mField188; /* 0x188 */
-    s32 mField18C; /* 0x18C */
-    s32 mField190; /* 0x190 */
-    s32 mField194; /* 0x194 */
-    s32 mField198; /* 0x198 */
-    char pad19C[0x1C];
-    s32 mField1B8; /* 0x1B8 */
-    s32 mField1BC; /* 0x1BC */
-} UnkObj467FC8_elem;
 
 s32 func_00467FC8(s32 *arg0)
 {

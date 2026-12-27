@@ -1450,37 +1450,6 @@ void func_00274F90(UnkObj274F90 *arg0, UnkObj274F90_arg1 *arg1, UnkObj274F90_arg
 }
 
 /* Synthesized from m2c (0x00277140) */
-typedef struct UnkObj277140
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    f32 mField18; /* 0x18 */
-    s32 mField1C; /* 0x1C */
-    f32 mField20; /* 0x20 */
-    f32 mField24; /* 0x24 */
-    f32 mField28; /* 0x28 */
-    s32 mField2C; /* 0x2C */
-    s32 mField30; /* 0x30 */
-    s32 mField34; /* 0x34 */
-    s32 mField38; /* 0x38 */
-    f32 mField3C; /* 0x3C */
-} UnkObj277140;
-typedef struct UnkObj277140_arg1
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-} UnkObj277140_arg1;
-typedef struct UnkObj277140_elem
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-} UnkObj277140_elem;
 
 typedef struct UnkObj277140_arg1_f
 {
@@ -1590,12 +1559,6 @@ typedef struct UnkObj2772D8_arg1
     f32 mField04; /* 0x04 */
     f32 mField08; /* 0x08 */
 } UnkObj2772D8_arg1;
-typedef struct UnkObj2772D8_elem
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-} UnkObj2772D8_elem;
 
 void func_002772D8(UnkObj2772D8 *arg0, UnkObj2772D8_arg1 *arg1)
 {
@@ -1664,25 +1627,6 @@ void func_002772D8(UnkObj2772D8 *arg0, UnkObj2772D8_arg1 *arg1)
 }
 
 /* Synthesized from m2c (0x00277490) */
-typedef struct UnkObj277490
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    f32 mField18; /* 0x18 */
-    s32 mField1C; /* 0x1C */
-    f32 mField20; /* 0x20 */
-    f32 mField24; /* 0x24 */
-    f32 mField28; /* 0x28 */
-    s32 mField2C; /* 0x2C */
-    s32 mField30; /* 0x30 */
-    s32 mField34; /* 0x34 */
-    s32 mField38; /* 0x38 */
-    f32 mField3C; /* 0x3C */
-} UnkObj277490;
 typedef struct UnkObj277490_arg1
 {
     f32 mField00; /* 0x00 */
@@ -1716,12 +1660,6 @@ typedef struct UnkObj277490_f
     s32 mField3C; /* 0x3C */
 } UnkObj277490_f;
 
-typedef struct UnkObj277490_vec
-{
-    f32 x;
-    f32 y;
-    f32 z;
-} UnkObj277490_vec;
 
 void func_00277490(UnkObj277490_f *arg0, UnkObj277490_arg1 *arg1, UnkObj277490_arg2 *arg2)
 {
@@ -1788,25 +1726,6 @@ void func_00277490(UnkObj277490_f *arg0, UnkObj277490_arg1 *arg1, UnkObj277490_a
 }
 
 /* Synthesized from m2c (0x00277640) */
-typedef struct UnkObj277640
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    f32 mField18; /* 0x18 */
-    s32 mField1C; /* 0x1C */
-    f32 mField20; /* 0x20 */
-    f32 mField24; /* 0x24 */
-    f32 mField28; /* 0x28 */
-    s32 mField2C; /* 0x2C */
-    s32 mField30; /* 0x30 */
-    s32 mField34; /* 0x34 */
-    s32 mField38; /* 0x38 */
-    f32 mField3C; /* 0x3C */
-} UnkObj277640;
 typedef struct UnkObj277640_arg1
 {
     f32 mField00; /* 0x00 */

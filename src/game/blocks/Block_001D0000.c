@@ -400,11 +400,6 @@ void func_001D31E8(s32 arg0, s32 arg1, s32 arg2)
 }
 
 /* Synthesized from m2c (0x001D37C8) */
-typedef struct UnkObj1D37C8_temp_t1
-{
-    char pad00[0x2C];
-    s32 mField2C; /* 0x2C */
-} UnkObj1D37C8_temp_t1;
 
 void *func_001D37C8(void)
 {

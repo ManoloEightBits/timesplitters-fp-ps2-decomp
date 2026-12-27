@@ -169,19 +169,6 @@ extern char data_0071CB10;
 void func_00221B20(void *, s32, s32, s32, s32, s32, f32, f32);
 
 /* Synthesized from m2c (0x002ADB88) */
-typedef struct UnkObj2ADB88_elem
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-} UnkObj2ADB88_elem;
-typedef struct UnkObj2ADB88_sp0
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj2ADB88_sp0;
 
 void func_002ADB88(void)
 {

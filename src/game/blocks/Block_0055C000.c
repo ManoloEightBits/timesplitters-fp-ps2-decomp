@@ -296,10 +296,6 @@ typedef struct UnkObj55CF40_elem
     char pad04[0x736C];
     s32 mField7370; /* 0x7370 */
 } UnkObj55CF40_elem;
-typedef struct UnkObj55CF40_sp0
-{
-    char pad00[0x4];
-} UnkObj55CF40_sp0;
 
 s32 func_0055CF40(f32 *arg0)
 {

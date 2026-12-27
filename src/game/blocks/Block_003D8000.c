@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_0066B914.h"
 #include "game/rsqrt.h"
 #include "game/player.h"
 
@@ -149,7 +150,6 @@ s32 func_003DABB0(void)
 
 extern void ** data_006B06E0;
 extern f32 data_006B0938;
-extern void * data_0066B914;
 
 /* Synthesized from m2c (0x003DA5C0) */
 typedef struct UnkObj3DA5C0
@@ -161,11 +161,6 @@ typedef struct UnkObj3DA5C0
     char pad70[0xC];
     void *mField7C; /* 0x7C */
 } UnkObj3DA5C0;
-typedef struct UnkObj3DA5C0_data_0066B914
-{
-    char pad00[0x3C];
-    s32 mField3C; /* 0x3C */
-} UnkObj3DA5C0_data_0066B914;
 typedef struct UnkObj3DA5C0_temp_t3
 {
     char pad00[0x64];
@@ -194,7 +189,7 @@ s16 func_003DA5C0(UnkObj3DA5C0 *arg0)
     var_v0 = 1;
     if (!(data_006B0938 < ((temp_f2 * temp_f2) + (temp_f1 * temp_f1) + (temp_f0 * temp_f0))))
     {
-        var_v0 = ((UnkObj3DA5C0_elem *)(u8 *)((((*(s32 *)((u8 *)(arg0->mField7C) + 0x9F4)) * 0x48) + ((UnkObj3DA5C0_data_0066B914 *)data_0066B914)->mField3C)))->mField3E;
+        var_v0 = ((UnkObj3DA5C0_elem *)(u8 *)((((*(s32 *)((u8 *)(arg0->mField7C) + 0x9F4)) * 0x48) + data_0066B914->mField3C)))->mField3E;
     }
     return var_v0;
 }
@@ -209,11 +204,6 @@ typedef struct UnkObj3DA7F8
     char pad70[0xC];
     void *mField7C; /* 0x7C */
 } UnkObj3DA7F8;
-typedef struct UnkObj3DA7F8_data_0066B914
-{
-    char pad00[0x3C];
-    s32 mField3C; /* 0x3C */
-} UnkObj3DA7F8_data_0066B914;
 typedef struct UnkObj3DA7F8_temp_t3
 {
     char pad00[0x64];
@@ -242,7 +232,7 @@ s16 func_003DA7F8(UnkObj3DA7F8 *arg0)
     var_v0 = 1;
     if (!(data_006B0938 < ((temp_f2 * temp_f2) + (temp_f1 * temp_f1) + (temp_f0 * temp_f0))))
     {
-        var_v0 = ((UnkObj3DA7F8_elem *)(u8 *)((((*(s32 *)((u8 *)(arg0->mField7C) + 0x9F4)) * 0x48) + ((UnkObj3DA7F8_data_0066B914 *)data_0066B914)->mField3C)))->mField3E;
+        var_v0 = ((UnkObj3DA7F8_elem *)(u8 *)((((*(s32 *)((u8 *)(arg0->mField7C) + 0x9F4)) * 0x48) + data_0066B914->mField3C)))->mField3E;
     }
     return var_v0;
 }
@@ -255,11 +245,6 @@ typedef struct UnkObj3DAC20
     char pad00[0x7C];
     void *mField7C; /* 0x7C */
 } UnkObj3DAC20;
-typedef struct UnkObj3DAC20_data_0066B914
-{
-    char pad00[0x3C];
-    s32 mField3C; /* 0x3C */
-} UnkObj3DAC20_data_0066B914;
 typedef struct UnkObj3DAC20_elem
 {
     char pad00[0x14];
@@ -268,7 +253,7 @@ typedef struct UnkObj3DAC20_elem
 
 void func_003DAC20(UnkObj3DAC20 *arg0)
 {
-    func_003964D0(((UnkObj3DAC20_elem *)(u8 *)((((*(s32 *)((u8 *)(arg0->mField7C) + 0x9F4)) * 0x48) + ((UnkObj3DAC20_data_0066B914 *)data_0066B914)->mField3C)))->mField14, ((u8 *)arg0) + 0x64, 1);
+    func_003964D0(((UnkObj3DAC20_elem *)(u8 *)((((*(s32 *)((u8 *)(arg0->mField7C) + 0x9F4)) * 0x48) + data_0066B914->mField3C)))->mField14, ((u8 *)arg0) + 0x64, 1);
 }
 
 void func_003960C0(s32);
@@ -279,11 +264,6 @@ typedef struct UnkObj3DABD8
     char pad00[0x7C];
     void *mField7C; /* 0x7C */
 } UnkObj3DABD8;
-typedef struct UnkObj3DABD8_data_0066B914
-{
-    char pad00[0x3C];
-    s32 mField3C; /* 0x3C */
-} UnkObj3DABD8_data_0066B914;
 typedef struct UnkObj3DABD8_elem
 {
     char pad00[0x14];
@@ -294,7 +274,7 @@ void func_003DABD8(UnkObj3DABD8 *arg0)
 {
     s32 temp_a7;
 
-    temp_a7 = ((UnkObj3DABD8_data_0066B914 *)data_0066B914)->mField3C;
+    temp_a7 = data_0066B914->mField3C;
     func_003960C0(((UnkObj3DABD8_elem *)(u8 *)((((*(s32 *)((u8 *)(arg0->mField7C) + 0x9F4)) * 0x48) + temp_a7)))->mField14);
 }
 
@@ -304,11 +284,6 @@ typedef struct UnkObj3DBD08
     char pad00[0x7C];
     void *mField7C; /* 0x7C */
 } UnkObj3DBD08;
-typedef struct UnkObj3DBD08_data_0066B914
-{
-    char pad00[0x3C];
-    void *mField3C; /* 0x3C */
-} UnkObj3DBD08_data_0066B914;
 typedef struct UnkObj3DBD08_temp_a7
 {
     char pad00[0x20];
@@ -336,7 +311,7 @@ void func_003DBD08(UnkObj3DBD08 *arg0, s32 arg1)
     void *temp_t1;
 
     temp_a7 = arg0->mField7C;
-    temp_t1 = ((UnkObj3DBD08_data_0066B914 *)data_0066B914)->mField3C;
+    temp_t1 = data_0066B914->mField3C;
     var_t0 = 0;
     if (((UnkObj3DBD08_temp_t1 *)temp_t1)->mField08 != 0xC)
     {
@@ -415,11 +390,6 @@ typedef struct UnkObj3DA578
     char pad00[0x7C];
     void *mField7C; /* 0x7C */
 } UnkObj3DA578;
-typedef struct UnkObj3DA578_data_0066B914
-{
-    char pad00[0x3C];
-    s32 mField3C; /* 0x3C */
-} UnkObj3DA578_data_0066B914;
 typedef struct UnkObj3DA578_elem
 {
     char pad00[0x14];
@@ -430,7 +400,7 @@ void func_003DA578(UnkObj3DA578 *arg0)
 {
     s32 temp_a7;
 
-    temp_a7 = ((UnkObj3DA578_data_0066B914 *)data_0066B914)->mField3C;
+    temp_a7 = data_0066B914->mField3C;
     func_00389558(((UnkObj3DA578_elem *)(u8 *)((((*(s32 *)((u8 *)(arg0->mField7C) + 0x9F4)) * 0x48) + temp_a7)))->mField14);
 }
 
@@ -442,11 +412,6 @@ typedef struct UnkObj3DAEE8
     char pad00[0x7C];
     void *mField7C; /* 0x7C */
 } UnkObj3DAEE8;
-typedef struct UnkObj3DAEE8_data_0066B914
-{
-    char pad00[0x3C];
-    s32 mField3C; /* 0x3C */
-} UnkObj3DAEE8_data_0066B914;
 typedef struct UnkObj3DAEE8_elem
 {
     char pad00[0x14];
@@ -457,7 +422,7 @@ void func_003DAEE8(UnkObj3DAEE8 *arg0)
 {
     s32 temp_a7;
 
-    temp_a7 = ((UnkObj3DAEE8_data_0066B914 *)data_0066B914)->mField3C;
+    temp_a7 = data_0066B914->mField3C;
     func_003965D8(((UnkObj3DAEE8_elem *)(u8 *)((((*(s32 *)((u8 *)(arg0->mField7C) + 0x9F4)) * 0x48) + temp_a7)))->mField14);
 }
 
@@ -507,16 +472,6 @@ extern s32 data_006B0950;
 extern s32 data_006B0940;
 
 /* Synthesized from m2c (0x003DB9C8) */
-typedef struct UnkObj3DB9C8_data_0066B914
-{
-    char pad00[0x3C];
-    s32 mField3C; /* 0x3C */
-} UnkObj3DB9C8_data_0066B914;
-typedef struct UnkObj3DB9C8_elem
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj3DB9C8_elem;
 
 void func_003DB9C8(void)
 {
@@ -525,7 +480,7 @@ void func_003DB9C8(void)
     Pad *pads;
 
     data_006B0950 = 0;
-    pads = ((Pad *)((UnkObj3DB9C8_data_0066B914 *)data_0066B914)->mField3C);
+    pads = ((Pad *)data_0066B914->mField3C);
     i = 0;
     do
     {
@@ -540,7 +495,7 @@ void func_003DB9C8(void)
             }
         }
         i++;
-    } while (((Pad *)((UnkObj3DB9C8_data_0066B914 *)data_0066B914)->mField3C)[i].end != 0xC);
+    } while (((Pad *)data_0066B914->mField3C)[i].end != 0xC);
 }
 
 s32 func_00287DE0(void *, void *, void *, f32);

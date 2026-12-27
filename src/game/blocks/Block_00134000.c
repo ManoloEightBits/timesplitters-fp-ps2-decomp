@@ -1040,12 +1040,6 @@ block_6:
 s32 func_005DA074(s32, s32);
 
 /* Synthesized from m2c (0x001352C8) */
-typedef struct UnkObj1352C8_elem
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x638];
-    s32 mField63C; /* 0x63C */
-} UnkObj1352C8_elem;
 
 s32 func_001352C8(s32 arg0)
 {

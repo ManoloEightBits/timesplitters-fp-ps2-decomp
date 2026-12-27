@@ -687,11 +687,6 @@ typedef struct UnkObj523E38_temp_t2_2
     char pad00[0x88];
     void *mField88; /* 0x88 */
 } UnkObj523E38_temp_t2_2;
-typedef struct UnkObj523E38_var_s0
-{
-    char pad00[0x50];
-    void *mField50; /* 0x50 */
-} UnkObj523E38_var_s0;
 
 void func_00523E38(UnkObj523E38 *arg0, UnkObj523E38_arg1 *arg1)
 {

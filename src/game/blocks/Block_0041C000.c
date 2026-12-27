@@ -228,29 +228,11 @@ typedef struct UnkObj41F480
     char pad00[0x34];
     s32 mField34; /* 0x34 */
 } UnkObj41F480;
-typedef struct UnkObj41F480_temp_s0_2
-{
-    char pad00[0x10];
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-} UnkObj41F480_temp_s0_2;
-typedef struct UnkObj41F480_temp_s1
-{
-    char pad00[0xC];
-    f32 mField0C; /* 0x0C */
-} UnkObj41F480_temp_s1;
 typedef struct UnkObj41F480_elem
 {
     char pad00[0x38];
     s32 mField38; /* 0x38 */
 } UnkObj41F480_elem;
-typedef struct UnkObj41F480_sp10
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj41F480_sp10;
 
 void func_0041F480(UnkObj41F480 *arg0, s32 arg1)
 {

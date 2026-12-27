@@ -385,12 +385,6 @@ typedef struct UnkObj1CCE08_currentview
     char pad00[0x3B8];
     s32 mField3B8; /* 0x3B8 */
 } UnkObj1CCE08_currentview;
-typedef struct UnkObj1CCE08_temp_a1
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-    void *mField08; /* 0x08 */
-} UnkObj1CCE08_temp_a1;
 typedef struct UnkObj1CCE08_temp_a1_2
 {
     s32 mField00; /* 0x00 */
@@ -416,15 +410,15 @@ void func_001CCE08(void)
     temp_t2 = (*(s32 (**)(s32, void *))((u8 *)currentplayer + 0x1420));
     if (temp_t2 != ((void *)0))
     {
-        temp_t2(((UnkObj1CCE08_elem *)(u8 *)(((UnkObj1CCE08_temp_a1 *)currentplayer)->mField08))->mField26C, currentplayer);
+        temp_t2(((UnkObj1CCE08_elem *)(u8 *)(currentplayer->view))->mField26C, currentplayer);
     }
-    temp_a0 = ((UnkObj1CCE08_temp_a1 *)currentplayer)->mField04;
+    temp_a0 = currentplayer->localnum;
     if (temp_a0 >= 0)
     {
         if (func_0024B720(temp_a0) != 0)
         {
             temp_t2_2 = ((UnkObj1CCE08_temp_a1_2 *)currentplayer)->mField141C;
-            if (!(temp_t2_2 & 4) && ((!(temp_t2_2 & 2) && (func_0010E7E8(((UnkObj1CCE08_temp_a1_2 *)currentplayer)->mField00) & currentplayer->mField20)) || ((((UnkObj1CCE08_temp_a1_2 *)currentplayer)->mField141C & 2) && (func_0010E7E8(((UnkObj1CCE08_temp_a1_2 *)currentplayer)->mField00) & currentplayer->mField24))))
+            if (!(temp_t2_2 & 4) && ((!(temp_t2_2 & 2) && (func_0010E7E8(currentplayer->mField00) & currentplayer->mField20)) || ((((UnkObj1CCE08_temp_a1_2 *)currentplayer)->mField141C & 2) && (func_0010E7E8(currentplayer->mField00) & currentplayer->mField24))))
             {
                 func_0010E970(currentplayer->mField00);
                 func_001CCCC8(currentplayer);

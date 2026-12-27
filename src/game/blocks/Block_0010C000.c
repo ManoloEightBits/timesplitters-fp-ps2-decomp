@@ -752,11 +752,6 @@ extern f32 data_0070D7D0;
 extern f32 data_0070D7D4;
 
 /* Synthesized from m2c (0x0010F168) */
-typedef struct UnkObj10F168_elem
-{
-    char pad00[0x18];
-    s32 mField18; /* 0x18 */
-} UnkObj10F168_elem;
 
 void func_0010F168(s32 arg0, s32 arg1, f32 fparg0)
 {

@@ -507,13 +507,6 @@ typedef struct UnkObj317120_sp0
     f32 mField08; /* 0x08 */
     char pad0C[0x4];
 } UnkObj317120_sp0;
-typedef struct UnkObj317120_sp10
-{
-    s32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj317120_sp10;
 
 void func_00317120(void)
 {

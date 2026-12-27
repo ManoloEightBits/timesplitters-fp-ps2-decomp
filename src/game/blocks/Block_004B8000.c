@@ -648,16 +648,6 @@ typedef struct UnkObj4B9300
     s32 mField80; /* 0x80 */
     s32 mField84; /* 0x84 */
 } UnkObj4B9300;
-typedef struct UnkObj4B9300_temp_t2_2
-{
-    char pad00[0x11490];
-    s32 mField11490; /* 0x11490 */
-} UnkObj4B9300_temp_t2_2;
-typedef struct UnkObj4B9300_temp_t2_3
-{
-    char pad00[0x115D4];
-    s32 mField115D4; /* 0x115D4 */
-} UnkObj4B9300_temp_t2_3;
 typedef struct UnkObj4B9300_elem
 {
     char pad00[0x20];

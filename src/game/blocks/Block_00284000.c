@@ -449,11 +449,6 @@ typedef struct UnkObj285DE0_temp_v0
     char pad00[0x4];
     s32 mField04; /* 0x04 */
 } UnkObj285DE0_temp_v0;
-typedef struct UnkObj285DE0_var_t3
-{
-    char pad00[0x2C];
-    s32 mField2C; /* 0x2C */
-} UnkObj285DE0_var_t3;
 typedef struct UnkObj285DE0_elem
 {
     char pad00[0x70];
@@ -584,10 +579,6 @@ typedef struct UnkObj287EA0_arg1
     char pad04[0x4];
     f32 mField08; /* 0x08 */
 } UnkObj287EA0_arg1;
-typedef struct UnkObj287EA0_sp0
-{
-    char pad00[0x20];
-} UnkObj287EA0_sp0;
 
 s32 func_00287EA0(UnkObj287EA0 *arg0, UnkObj287EA0_arg1 *arg1, f32 fparg0)
 {

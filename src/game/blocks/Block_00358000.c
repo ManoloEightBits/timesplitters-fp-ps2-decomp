@@ -579,23 +579,10 @@ typedef struct UnkObj35B778
     char pad84[0x11C];
     s32 mField1A0; /* 0x1A0 */
 } UnkObj35B778;
-typedef struct UnkObj35B778_elem
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-} UnkObj35B778_elem;
 typedef struct UnkObj35B778_sp0
 {
     char pad00[0x40];
 } UnkObj35B778_sp0;
-typedef struct UnkObj35B778_sp40
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj35B778_sp40;
 typedef struct UnkObj35B778_sp50
 {
     f32 mField00; /* 0x00 */

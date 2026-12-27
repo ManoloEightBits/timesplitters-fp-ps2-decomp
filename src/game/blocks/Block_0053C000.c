@@ -831,15 +831,6 @@ typedef struct UnkObj53EF18_elem
     char pad00[0x44];
     s32 mField44; /* 0x44 */
 } UnkObj53EF18_elem;
-typedef struct UnkObj53EF18_sp0
-{
-    char pad00[0x4];
-} UnkObj53EF18_sp0;
-typedef struct UnkObj53EF18_sp4
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x78];
-} UnkObj53EF18_sp4;
 
 void func_0053EF18(UnkObj53EF18 *arg0, UnkObj53EF18_arg1 *arg1, UnkObj53EF18_arg2 *arg2)
 {

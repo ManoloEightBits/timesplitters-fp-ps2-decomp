@@ -472,13 +472,6 @@ typedef struct UnkObj22D388_arg1
     s32 mField04; /* 0x04 */
     s32 mField08; /* 0x08 */
 } UnkObj22D388_arg1;
-typedef struct UnkObj22D388_temp_v0
-{
-    char pad00[0x24];
-    s32 mField24; /* 0x24 */
-    s32 mField28; /* 0x28 */
-    s32 mField2C; /* 0x2C */
-} UnkObj22D388_temp_v0;
 
 void func_0022D388(s32 arg0, UnkObj22D388_arg1 *arg1)
 {
@@ -500,18 +493,6 @@ void func_0022D388(s32 arg0, UnkObj22D388_arg1 *arg1)
 extern s32 data_00660F00;
 
 /* Synthesized from m2c (0x0022EC20) */
-typedef struct UnkObj22EC20_elem
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x4];
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-    s32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    f32 mField18; /* 0x18 */
-    f32 mField1C; /* 0x1C */
-    s32 mField20; /* 0x20 */
-} UnkObj22EC20_elem;
 
 void weatherSet(s32 arg0, s32 *arg1)
 {
@@ -539,17 +520,6 @@ void weatherSet(s32 arg0, s32 *arg1)
 extern s32 data_00646008;
 
 /* Synthesized from m2c (0x0022CBD0) */
-typedef struct UnkObj22CBD0
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x3C];
-    f32 mField40; /* 0x40 */
-} UnkObj22CBD0;
-typedef struct UnkObj22CBD0_elem
-{
-    char pad00[0xAC];
-    f32 mFieldAC; /* 0xAC */
-} UnkObj22CBD0_elem;
 
 s32 func_0022CBD0(s32 *arg0)
 {
@@ -592,11 +562,6 @@ typedef struct UnkObj22C378_arg1
     char pad218[0x120];
     f32 mField338; /* 0x338 */
 } UnkObj22C378_arg1;
-typedef struct UnkObj22C378_elem
-{
-    char pad00[0x44];
-    f32 mField44; /* 0x44 */
-} UnkObj22C378_elem;
 
 void func_0022C378(UnkObj22C378 *arg0, UnkObj22C378_arg1 *arg1, f32 fparg0)
 {
@@ -626,30 +591,6 @@ s32 func_0018E8D0(s32, void *, void *, s32, s32);
 void func_0022AFD0();
 
 /* Synthesized from m2c (0x0022CF68) */
-typedef struct UnkObj22CF68_var_s0
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0xC];
-    s32 mField10; /* 0x10 */
-    char pad14[0x10];
-    s32 mField24; /* 0x24 */
-    s32 mField28; /* 0x28 */
-    s32 mField2C; /* 0x2C */
-    char pad30[0x4];
-    s32 mField34; /* 0x34 */
-    s32 mField38; /* 0x38 */
-    s32 mField3C; /* 0x3C */
-    f32 mField40; /* 0x40 */
-} UnkObj22CF68_var_s0;
-typedef struct UnkObj22CF68_elem
-{
-    char pad00[0xAC];
-    f32 mFieldAC; /* 0xAC */
-} UnkObj22CF68_elem;
-typedef struct UnkObj22CF68_sp0
-{
-    char pad00[0x10];
-} UnkObj22CF68_sp0;
 
 void weatherFireFlyRestart(void)
 {
@@ -706,15 +647,6 @@ typedef struct UnkObj22F2C0
     f32 mField04; /* 0x04 */
     f32 mField08; /* 0x08 */
 } UnkObj22F2C0;
-typedef struct UnkObj22F2C0_temp_t2
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    f32 mField0C; /* 0x0C */
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-} UnkObj22F2C0_temp_t2;
 
 s32 weatherIsInsideWeatherBounds(UnkObj22F2C0 *arg0, s32 arg1, s32 *arg2, s32 arg3)
 {
@@ -753,19 +685,6 @@ extern s32 lvnumplayers;
 void *lvGetLevelSetup(s32);
 
 /* Synthesized from m2c (0x0022E8C8) */
-typedef struct UnkObj22E8C8_temp_v0
-{
-    char pad00[0x94];
-    s32 mField94; /* 0x94 */
-    s32 mField98; /* 0x98 */
-} UnkObj22E8C8_temp_v0;
-typedef struct UnkObj22E8C8_elem
-{
-    char pad00[0x4D];
-    u8 mField4D; /* 0x4D */
-    char pad4E[0x2];
-    s32 mField50; /* 0x50 */
-} UnkObj22E8C8_elem;
 
 void weatherPreload(void)
 {
@@ -829,42 +748,6 @@ void dlSetBlend(s32);
 void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x0022C580) */
-typedef struct UnkObj22C580_temp_s0_2
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0xC];
-    f32 mField18; /* 0x18 */
-    f32 mField1C; /* 0x1C */
-    char pad20[0x4];
-    s32 mField24; /* 0x24 */
-} UnkObj22C580_temp_s0_2;
-typedef struct UnkObj22C580_temp_t1
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    char pad18[0xC];
-    s32 mField24; /* 0x24 */
-} UnkObj22C580_temp_t1;
-typedef struct UnkObj22C580_temp_t2
-{
-    char pad00[0x4C];
-    u16 mField4C; /* 0x4C */
-    char pad4E[0x4];
-    u16 mField52; /* 0x52 */
-} UnkObj22C580_temp_t2;
-typedef struct UnkObj22C580_elem
-{
-    char pad00[0x28];
-    s32 mField28; /* 0x28 */
-    char pad2C[0x1E8];
-    s32 mField214; /* 0x214 */
-} UnkObj22C580_elem;
 
 void func_0022C580(s32 arg0, s32 arg1)
 {
@@ -916,59 +799,6 @@ extern char data_00806118;
 u32 func_00277E40();
 
 /* Synthesized from m2c (0x0022F6A0) */
-typedef struct UnkObj22F6A0_var_t2_2
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    char pad08[0x38];
-    f32 mField40; /* 0x40 */
-    f32 mField44; /* 0x44 */
-} UnkObj22F6A0_var_t2_2;
-typedef struct UnkObj22F6A0_var_t3
-{
-    f32 mField00; /* 0x00 */
-    char pad04[0x44];
-    f32 mField48; /* 0x48 */
-    char pad4C[0x434];
-    f32 mField480; /* 0x480 */
-    char pad484[0x44];
-    f32 mField4C8; /* 0x4C8 */
-} UnkObj22F6A0_var_t3;
-typedef struct UnkObj22F6A0_var_t3_2
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    char pad08[0x3C];
-    f32 mField44; /* 0x44 */
-    f32 mField48; /* 0x48 */
-    f32 mField4C; /* 0x4C */
-    char pad50[0x4C0];
-    f32 mField510; /* 0x510 */
-} UnkObj22F6A0_var_t3_2;
-typedef struct UnkObj22F6A0_var_t3_3
-{
-    f32 mField00; /* 0x00 */
-    char pad04[0x50C];
-    f32 mField510; /* 0x510 */
-} UnkObj22F6A0_var_t3_3;
-typedef struct UnkObj22F6A0_elem
-{
-    char pad00[0x10];
-    s32 mField10; /* 0x10 */
-} UnkObj22F6A0_elem;
-typedef struct UnkObj22F6A0_sp4
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x3C];
-    f32 mField40; /* 0x40 */
-} UnkObj22F6A0_sp4;
-typedef struct UnkObj22F6A0_sp4C8
-{
-    f32 mField00; /* 0x00 */
-    char pad04[0x40];
-    f32 mField44; /* 0x44 */
-    char pad48[0x510];
-} UnkObj22F6A0_sp4C8;
 
 void func_0022F6A0(s32 arg0)
 {
@@ -1043,12 +873,6 @@ typedef struct UnkObj22FFE0
     f32 mFieldF0; /* 0xF0 */
     f32 mFieldF4; /* 0xF4 */
 } UnkObj22FFE0;
-typedef struct UnkObj22FFE0_var_t2
-{
-    char pad00[0xC];
-    f32 mField0C; /* 0x0C */
-    f32 mField10; /* 0x10 */
-} UnkObj22FFE0_var_t2;
 
 void skyMeshTick(UnkObj22FFE0 *arg0)
 {

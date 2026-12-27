@@ -548,11 +548,6 @@ void func_004E10B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 void func_00180308(s32, s32);
 
 /* Synthesized from m2c (0x004E0528) */
-typedef struct UnkObj4E0528_temp_t3
-{
-    char pad00[0x2C];
-    s32 mField2C; /* 0x2C */
-} UnkObj4E0528_temp_t3;
 typedef struct UnkObj4E0528_var_a7
 {
     char pad00[0x4];
@@ -702,11 +697,6 @@ s32 func_004E02D8(void *);
 void func_005E2D00(s32);
 
 /* Synthesized from m2c (0x004E0638) */
-typedef struct UnkObj4E0638_temp_t3
-{
-    char pad00[0x2C];
-    s32 mField2C; /* 0x2C */
-} UnkObj4E0638_temp_t3;
 typedef struct UnkObj4E0638_var_s0
 {
     char pad00[0x4];

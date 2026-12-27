@@ -795,18 +795,6 @@ void func_0052DEC0(s32 arg0)
 extern s32 data_006EECA4;
 
 /* Synthesized from m2c (0x0052EF68) */
-typedef struct UnkObj52EF68_temp_t2
-{
-    char pad00[0x30];
-    s32 mField30; /* 0x30 */
-} UnkObj52EF68_temp_t2;
-typedef struct UnkObj52EF68_elem
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-    char pad08[0x28];
-    s32 mField30; /* 0x30 */
-} UnkObj52EF68_elem;
 
 typedef struct UnkObj52EF68_e2
 {

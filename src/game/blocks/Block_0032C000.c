@@ -799,11 +799,6 @@ typedef struct UnkObj32D1F0_temp_t1
     char pad00[0x40];
     s32 mField40; /* 0x40 */
 } UnkObj32D1F0_temp_t1;
-typedef struct UnkObj32D1F0_temp_t2_2
-{
-    char pad00[0x40];
-    s32 mField40; /* 0x40 */
-} UnkObj32D1F0_temp_t2_2;
 
 void func_0032D1F0(UnkObj32D1F0 *arg0)
 {

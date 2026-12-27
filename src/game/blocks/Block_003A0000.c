@@ -229,20 +229,6 @@ typedef struct UnkObj3A3CC0_sp0
     f32 *mField30; /* 0x30 */
     char pad34[0x2C];
 } UnkObj3A3CC0_sp0;
-typedef struct UnkObj3A3CC0_sp60
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj3A3CC0_sp60;
-typedef struct UnkObj3A3CC0_sp70
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj3A3CC0_sp70;
 
 void func_003A3CC0(UnkObj3A3CC0 *arg0, UnkObj3A3CC0_arg1 *arg1, f32 fparg0)
 {
@@ -289,61 +275,6 @@ typedef struct UnkObj3A20B8
     s32 mField04; /* 0x04 */
     f32 mField08; /* 0x08 */
 } UnkObj3A20B8;
-typedef struct UnkObj3A20B8_temp_s0
-{
-    char pad00[0x1C];
-    f32 mField1C; /* 0x1C */
-} UnkObj3A20B8_temp_s0;
-typedef struct UnkObj3A20B8_temp_s0_2
-{
-    char pad00[0x1C];
-    f32 mField1C; /* 0x1C */
-    s32 mField20; /* 0x20 */
-    f32 mField24; /* 0x24 */
-    char pad28[0x18];
-    f32 mField40; /* 0x40 */
-} UnkObj3A20B8_temp_s0_2;
-typedef struct UnkObj3A20B8_temp_s0_3
-{
-    char pad00[0x48];
-    f32 mField48; /* 0x48 */
-} UnkObj3A20B8_temp_s0_3;
-typedef struct UnkObj3A20B8_temp_s1
-{
-    char pad00[0x44];
-    f32 mField44; /* 0x44 */
-} UnkObj3A20B8_temp_s1;
-typedef struct UnkObj3A20B8_temp_s3
-{
-    char pad00[0x20];
-    f32 mField20; /* 0x20 */
-} UnkObj3A20B8_temp_s3;
-typedef struct UnkObj3A20B8_temp_s3_2
-{
-    char pad00[0x50];
-    f32 mField50; /* 0x50 */
-} UnkObj3A20B8_temp_s3_2;
-typedef struct UnkObj3A20B8_temp_s4
-{
-    char pad00[0x24];
-    f32 mField24; /* 0x24 */
-} UnkObj3A20B8_temp_s4;
-typedef struct UnkObj3A20B8_temp_t1
-{
-    char pad00[0x40];
-    f32 mField40; /* 0x40 */
-    f32 mField44; /* 0x44 */
-    f32 mField48; /* 0x48 */
-    f32 mField4C; /* 0x4C */
-} UnkObj3A20B8_temp_t1;
-typedef struct UnkObj3A20B8_temp_t3
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x5C];
-    s32 mField60; /* 0x60 */
-    f32 mField64; /* 0x64 */
-    f32 mField68; /* 0x68 */
-} UnkObj3A20B8_temp_t3;
 typedef struct UnkObj3A20B8_elem
 {
     char pad00[0x5C];

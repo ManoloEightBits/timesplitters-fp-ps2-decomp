@@ -429,21 +429,6 @@ typedef struct UnkObj2F5FD8_temp_a2
     char pad00[0x30];
     s32 mField30; /* 0x30 */
 } UnkObj2F5FD8_temp_a2;
-typedef struct UnkObj2F5FD8_temp_a2_2
-{
-    char pad00[0x30];
-    s32 mField30; /* 0x30 */
-} UnkObj2F5FD8_temp_a2_2;
-typedef struct UnkObj2F5FD8_temp_a2_3
-{
-    char pad00[0x30];
-    s32 mField30; /* 0x30 */
-} UnkObj2F5FD8_temp_a2_3;
-typedef struct UnkObj2F5FD8_temp_a2_4
-{
-    char pad00[0x30];
-    s32 mField30; /* 0x30 */
-} UnkObj2F5FD8_temp_a2_4;
 typedef struct UnkObj2F5FD8_sp0
 {
     char pad00[0x40];

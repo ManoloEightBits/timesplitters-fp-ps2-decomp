@@ -675,11 +675,6 @@ typedef struct UnkObj31A0E8_temp_v0
     char pad2C[0x50];
     void *mField7C; /* 0x7C */
 } UnkObj31A0E8_temp_v0;
-typedef struct UnkObj31A0E8_var_t3
-{
-    char pad00[0x24];
-    f32 mField24; /* 0x24 */
-} UnkObj31A0E8_var_t3;
 typedef struct UnkObj31A0E8_elem
 {
     f32 mField00; /* 0x00 */

@@ -94,12 +94,6 @@ typedef struct UnkObj25A808_temp_a0
     char pad00[0x7C];
     void *mField7C; /* 0x7C */
 } UnkObj25A808_temp_a0;
-typedef struct UnkObj25A808_temp_a7
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x10];
-    s32 mField14; /* 0x14 */
-} UnkObj25A808_temp_a7;
 typedef struct UnkObj25A808_temp_s0
 {
     char pad00[0x14];
@@ -128,7 +122,7 @@ void func_0025A808(void)
         func_002597D0(0x7F, 0.59f);
     }
     func_0010AAA8(!(netGetNumLocalPlayers() < 3) ? 3 : 7);
-    func_0010D118(func_00104B28(((UnkObj25A808_temp_s0 *)temp_s0)->mField14), 0x64645064, (f32) (((UnkObj25A808_elem *)(u8 *)(&data_00668718))->mField00 + ((UnkObj25A808_temp_a7 *)currentwindow)->mField00) + 1e+01f, (f32) (((UnkObj25A808_elem *)(u8 *)(&data_00668718))->mField04 + ((UnkObj25A808_temp_a7 *)currentwindow)->mField14) + 1e+01f);
+    func_0010D118(func_00104B28(((UnkObj25A808_temp_s0 *)temp_s0)->mField14), 0x64645064, (f32) (((UnkObj25A808_elem *)(u8 *)(&data_00668718))->mField00 + currentwindow->left) + 1e+01f, (f32) (((UnkObj25A808_elem *)(u8 *)(&data_00668718))->mField04 + currentwindow->top) + 1e+01f);
     func_002577E8();
     return;
 }
@@ -424,21 +418,6 @@ typedef struct UnkObj2597D0_img
 } UnkObj2597D0_img;
 
 /* Synthesized from m2c (0x002597D0) */
-typedef struct UnkObj2597D0_temp_t2
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    char pad08[0xC];
-    s32 mField14; /* 0x14 */
-    s32 mField18; /* 0x18 */
-} UnkObj2597D0_temp_t2;
-typedef struct UnkObj2597D0_temp_t3
-{
-    char pad00[0x4C];
-    u16 mField4C; /* 0x4C */
-    char pad4E[0x4];
-    u16 mField52; /* 0x52 */
-} UnkObj2597D0_temp_t3;
 
 void func_002597D0(s32 arg0, f32 fparg0)
 {

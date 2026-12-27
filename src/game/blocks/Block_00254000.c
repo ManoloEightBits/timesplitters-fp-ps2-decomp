@@ -90,13 +90,6 @@ typedef struct UnkObj256810_temp_s3
     char pad28[0x44];
     void *mField6C; /* 0x6C */
 } UnkObj256810_temp_s3;
-typedef struct UnkObj256810_temp_t2
-{
-    char pad00[0x4C];
-    u16 mField4C; /* 0x4C */
-    char pad4E[0x4];
-    u16 mField52; /* 0x52 */
-} UnkObj256810_temp_t2;
 typedef struct UnkObj256810_temp_t3
 {
     char pad00[0xC1C];
@@ -118,11 +111,6 @@ typedef struct UnkObj256810_elem
     char pad34[0xB0];
     s32 mFieldE4; /* 0xE4 */
 } UnkObj256810_elem;
-typedef struct UnkObj256810_sp10
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x7C];
-} UnkObj256810_sp10;
 
 void func_00256810(void)
 {

@@ -727,11 +727,6 @@ typedef struct UnkObj32A568_temp_v0
     char pad00[0x7C];
     void *mField7C; /* 0x7C */
 } UnkObj32A568_temp_v0;
-typedef struct UnkObj32A568_elem
-{
-    char pad00[0xA0];
-    s32 mFieldA0; /* 0xA0 */
-} UnkObj32A568_elem;
 
 void func_0032A568(void)
 {

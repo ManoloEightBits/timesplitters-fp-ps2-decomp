@@ -393,19 +393,6 @@ typedef struct UnkObj345858
     char pad00[0x80];
     s32 mField80; /* 0x80 */
 } UnkObj345858;
-typedef struct UnkObj345858_elem
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-} UnkObj345858_elem;
-typedef struct UnkObj345858_sp0
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj345858_sp0;
 
 typedef struct UnkObj345858_copy
 {

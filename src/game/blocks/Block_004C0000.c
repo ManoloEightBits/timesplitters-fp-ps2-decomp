@@ -243,11 +243,6 @@ typedef struct UnkObj4C02E0_data_006D12B4
     char pad00[0x5A0];
     s32 mField5A0; /* 0x5A0 */
 } UnkObj4C02E0_data_006D12B4;
-typedef struct UnkObj4C02E0_temp_t2
-{
-    char pad00[0x5A0];
-    s32 mField5A0; /* 0x5A0 */
-} UnkObj4C02E0_temp_t2;
 typedef struct UnkObj4C02E0_elem
 {
     char pad00[0xA4];

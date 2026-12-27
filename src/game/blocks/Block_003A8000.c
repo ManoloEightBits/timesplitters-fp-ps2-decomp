@@ -584,19 +584,6 @@ void func_0021CFB0(void *);
 void func_003A88B8(s32);
 
 /* Synthesized from m2c (0x003A8AA0) */
-typedef struct UnkObj3A8AA0_elem
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-} UnkObj3A8AA0_elem;
-typedef struct UnkObj3A8AA0_sp0
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj3A8AA0_sp0;
 
 typedef struct { f32 x, y, z; } UnkObj3A8AA0_copy;
 void func_003A8AA0(s32 arg0)
@@ -656,13 +643,6 @@ typedef struct UnkObj3A8450
     f32 mFieldE4; /* 0xE4 */
     f32 mFieldE8; /* 0xE8 */
 } UnkObj3A8450;
-typedef struct UnkObj3A8450_sp0
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj3A8450_sp0;
 
 void func_003A8450(UnkObj3A8450 *arg0)
 {
@@ -751,12 +731,6 @@ typedef struct UnkObj3A9578_sp20
     char pad54[0xC];
 } UnkObj3A9578_sp20;
 
-typedef struct UnkObj3A9578_vec
-{
-    f32 x;
-    f32 y;
-    f32 z;
-} UnkObj3A9578_vec;
 
 void func_003A9578(UnkObj3A9578 *arg0, void **arg1)
 {

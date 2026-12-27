@@ -793,13 +793,6 @@ typedef struct UnkObj5396B0_elem
     char pad00[0xC];
     s32 mField0C; /* 0x0C */
 } UnkObj5396B0_elem;
-typedef struct UnkObj5396B0_sp0
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    f32 mField0C; /* 0x0C */
-} UnkObj5396B0_sp0;
 
 void func_005396B0(UnkObj5396B0 *arg0, s32 arg1, UnkObj5396B0_arg2 *arg2)
 {
@@ -899,13 +892,6 @@ typedef struct UnkObj539A10_elem
     char pad1A[0x4];
     s16 mField1E; /* 0x1E */
 } UnkObj539A10_elem;
-typedef struct UnkObj539A10_sp0
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    f32 mField0C; /* 0x0C */
-} UnkObj539A10_sp0;
 
 void func_00539A10(UnkObj539A10 *arg0, s32 arg1, UnkObj539A10_arg2 *arg2)
 {

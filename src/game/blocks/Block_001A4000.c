@@ -591,11 +591,6 @@ typedef struct UnkObj1A56E8
     char pad68[0x1C];
     s32 mField84; /* 0x84 */
 } UnkObj1A56E8;
-typedef struct UnkObj1A56E8_temp_a0
-{
-    char pad00[0x2C];
-    s32 mField2C; /* 0x2C */
-} UnkObj1A56E8_temp_a0;
 
 void func_001A56E8(UnkObj1A56E8 *arg0)
 {

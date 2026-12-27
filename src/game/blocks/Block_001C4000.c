@@ -573,11 +573,6 @@ typedef struct UnkObj1C7C68_temp_t1_3
     char pad00[0x21C];
     s32 mField21C; /* 0x21C */
 } UnkObj1C7C68_temp_t1_3;
-typedef struct UnkObj1C7C68_temp_t3
-{
-    char pad00[0x2C];
-    s32 mField2C; /* 0x2C */
-} UnkObj1C7C68_temp_t3;
 typedef struct UnkObj1C7C68_elem
 {
     s32 mField00; /* 0x00 */

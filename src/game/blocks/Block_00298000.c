@@ -497,38 +497,6 @@ typedef struct UnkObj29AB80_arg3
     f32 mField04; /* 0x04 */
     f32 mField08; /* 0x08 */
 } UnkObj29AB80_arg3;
-typedef struct UnkObj29AB80_temp_s0
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    f32 mField18; /* 0x18 */
-    char pad1C[0x4];
-    f32 mField20; /* 0x20 */
-    f32 mField24; /* 0x24 */
-    f32 mField28; /* 0x28 */
-    char pad2C[0x4];
-    f32 mField30; /* 0x30 */
-    f32 mField34; /* 0x34 */
-    f32 mField38; /* 0x38 */
-    char pad3C[0x4];
-    f32 mField40; /* 0x40 */
-    f32 mField44; /* 0x44 */
-    char pad48[0x18];
-    s32 mField60; /* 0x60 */
-    f32 mField64; /* 0x64 */
-    f32 mField68; /* 0x68 */
-    s32 mField6C; /* 0x6C */
-    s32 mField70; /* 0x70 */
-    s32 mField74; /* 0x74 */
-    s32 mField78; /* 0x78 */
-    s32 mField7C; /* 0x7C */
-    char pad80[0x4];
-    s32 mField84; /* 0x84 */
-} UnkObj29AB80_temp_s0;
 typedef struct UnkObj29AB80_temp_s2
 {
     char pad00[0x140];

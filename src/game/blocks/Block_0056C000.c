@@ -790,15 +790,6 @@ void func_00594250(void *, s32);
 void func_005DA918(void *, void *, s32);
 
 /* Synthesized from m2c (0x0056DBC0) */
-typedef struct UnkObj56DBC0_sp0
-{
-    char pad00[0x4];
-} UnkObj56DBC0_sp0;
-typedef struct UnkObj56DBC0_sp4
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x48];
-} UnkObj56DBC0_sp4;
 
 void func_0056DBC0(s32 arg0)
 {

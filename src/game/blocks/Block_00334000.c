@@ -585,10 +585,6 @@ typedef struct UnkObj337D50_temp_v0
     char pad00[0x19C];
     s32 mField19C; /* 0x19C */
 } UnkObj337D50_temp_v0;
-typedef struct UnkObj337D50_sp0
-{
-    char pad00[0x40];
-} UnkObj337D50_sp0;
 
 void func_00337D50(s32 arg0)
 {
@@ -650,22 +646,6 @@ typedef struct UnkObj3341C0_temp_t1
     f32 mField04; /* 0x04 */
     f32 mField08; /* 0x08 */
 } UnkObj3341C0_temp_t1;
-typedef struct UnkObj3341C0_sp0
-{
-    char pad00[0x40];
-} UnkObj3341C0_sp0;
-typedef struct UnkObj3341C0_sp40
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj3341C0_sp40;
-typedef struct UnkObj3341C0_sp50
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-} UnkObj3341C0_sp50;
 
 void func_003341C0(UnkObj3341C0 *arg0)
 {

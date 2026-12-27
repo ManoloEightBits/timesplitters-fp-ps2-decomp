@@ -740,12 +740,6 @@ typedef struct UnkObj16CEF0_temp_t2
     u16 mField20; /* 0x20 */
     u16 mField22; /* 0x22 */
 } UnkObj16CEF0_temp_t2;
-typedef struct UnkObj16CEF0_elem
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x3A48];
-    s32 mField3A4C; /* 0x3A4C */
-} UnkObj16CEF0_elem;
 
 void func_0016CEF0(void)
 {
@@ -802,18 +796,6 @@ typedef struct UnkObj16F718_sp0
 {
     char pad00[0x10];
 } UnkObj16F718_sp0;
-typedef struct UnkObj16F718_sp10
-{
-    f32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    char pad08[0x8];
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    char pad18[0x8];
-    f32 mField20; /* 0x20 */
-    f32 mField24; /* 0x24 */
-    char pad28[0x8];
-} UnkObj16F718_sp10;
 
 typedef struct UnkObj16F718_sp10_f
 {

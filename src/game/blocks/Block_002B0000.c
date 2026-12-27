@@ -275,31 +275,6 @@ typedef struct UnkObj2B0520
     char pad04[0x4];
     f32 mField08; /* 0x08 */
 } UnkObj2B0520;
-typedef struct UnkObj2B0520_temp_s0
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x10];
-    s32 mField14; /* 0x14 */
-    f32 mField18; /* 0x18 */
-    char pad1C[0x1A];
-    s16 mField36; /* 0x36 */
-} UnkObj2B0520_temp_s0;
-typedef struct UnkObj2B0520_temp_t1
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    char pad08[0xC];
-    s32 mField14; /* 0x14 */
-    char pad18[0x4C];
-    s32 mField64; /* 0x64 */
-} UnkObj2B0520_temp_t1;
-typedef struct UnkObj2B0520_sp0
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj2B0520_sp0;
 
 s32 func_002B0520(UnkObj2B0520 *arg0, s32 arg1)
 {

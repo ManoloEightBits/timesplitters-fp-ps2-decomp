@@ -878,10 +878,6 @@ typedef struct UnkObj543350_elem
     char pad12A[0x1];
     u8 mField12B; /* 0x12B */
 } UnkObj543350_elem;
-typedef struct UnkObj543350_sp0
-{
-    char pad00[0x4];
-} UnkObj543350_sp0;
 
 void func_00543350(s32 arg0)
 {

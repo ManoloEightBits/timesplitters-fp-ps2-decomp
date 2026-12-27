@@ -383,31 +383,7 @@ typedef struct UnkObj278488
     f32 mField04; /* 0x04 */
     f32 mField08; /* 0x08 */
 } UnkObj278488;
-typedef struct UnkObj278488_sp0
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    f32 mField18; /* 0x18 */
-    char pad1C[0x4];
-} UnkObj278488_sp0;
-typedef struct UnkObj278488_sp20
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj278488_sp20;
 
-typedef struct UnkObj278488_vec
-{
-    f32 x;
-    f32 y;
-    f32 z;
-} UnkObj278488_vec;
 
 void func_00278488(UnkObj278488 *arg0, f32 fparg0, f32 fparg1)
 {

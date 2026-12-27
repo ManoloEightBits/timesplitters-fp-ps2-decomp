@@ -559,11 +559,6 @@ void func_001750B0(s32);
 void func_0018F328(void *);
 
 /* Synthesized from m2c (0x00184118) */
-typedef struct UnkObj184118_data_0064A160
-{
-    char pad00[0x24];
-    s32 mField24; /* 0x24 */
-} UnkObj184118_data_0064A160;
 typedef struct UnkObj184118_temp_s0
 {
     char pad00[0x4];

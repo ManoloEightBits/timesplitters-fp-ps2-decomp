@@ -531,10 +531,6 @@ s32 func_00101850(s32 *arg0)
 }
 
 /* Synthesized from m2c (0x00100388) */
-typedef struct UnkObj100388_elem
-{
-    s32 mField00; /* 0x00 */
-} UnkObj100388_elem;
 
 // name: TS2 OPM53 SCUS-97176 symtab bossCheckParm (boss/boss.c)
 s32 bossCheckParm(s8 *arg0)

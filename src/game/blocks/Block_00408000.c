@@ -34,11 +34,6 @@ extern char data_006B0CC0;
 extern char data_006B0CF0;
 
 /* Synthesized from m2c (0x004085F0) */
-typedef struct UnkObj4085F0_elem
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj4085F0_elem;
 
 typedef struct UnkObj4085F0_two
 {

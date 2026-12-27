@@ -366,19 +366,6 @@ typedef struct UnkObj16B310
     f32 mField120; /* 0x120 */
     f32 mField124; /* 0x124 */
 } UnkObj16B310;
-typedef struct UnkObj16B310_temp_t1
-{
-    char pad00[0x4];
-    s16 mField04; /* 0x04 */
-    s16 mField06; /* 0x06 */
-    s16 mField08; /* 0x08 */
-    s16 mField0A; /* 0x0A */
-} UnkObj16B310_temp_t1;
-typedef struct UnkObj16B310_temp_t3_2
-{
-    char pad00[0x3BC];
-    s32 mField3BC; /* 0x3BC */
-} UnkObj16B310_temp_t3_2;
 
 void func_0016B310(UnkObj16B310 *arg0)
 {

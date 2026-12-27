@@ -779,13 +779,6 @@ typedef struct UnkObj33CE08_temp_s1
     f32 mField1AC; /* 0x1AC */
     f32 mField1B0; /* 0x1B0 */
 } UnkObj33CE08_temp_s1;
-typedef struct UnkObj33CE08_sp20
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj33CE08_sp20;
 typedef struct UnkObj33CE08_sp30
 {
     void *mField00; /* 0x00 */
@@ -799,12 +792,6 @@ typedef struct UnkObj33CE08_sp30
     char pad30[0x30];
 } UnkObj33CE08_sp30;
 
-typedef struct UnkObj33CE08_vec
-{
-    f32 x;
-    f32 y;
-    f32 z;
-} UnkObj33CE08_vec;
 
 void func_0033CE08(UnkObj33CE08 *arg0, void **arg1)
 {
@@ -847,3 +834,4 @@ void func_0033CE08(UnkObj33CE08 *arg0, void **arg1)
         func_001B1808(&hit);
     }
 }
+

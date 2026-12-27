@@ -356,11 +356,6 @@ void *func_00158A30();
 s32 func_0049E4F0();
 
 /* Synthesized from m2c (0x00484FB8) */
-typedef struct UnkObj484FB8_temp_t2
-{
-    char pad00[0x25C];
-    s32 mField25C; /* 0x25C */
-} UnkObj484FB8_temp_t2;
 typedef struct UnkObj484FB8_elem
 {
     char pad00[0xC];
@@ -387,7 +382,7 @@ s32 func_00484FB8(void)
         else
         {
 block_4:
-            if (!(((UnkObj484FB8_temp_t2 *)data_006C3E60)->mField25C & 0x80))
+            if (!(data_006C3E60->mField25C & 0x80))
             {
                 if (func_001589D8(((UnkObj484FB8_elem *)(u8 *)(((data_00643670 * 0x1E8) + &data_00643678)))->mField0C) == data_006C3E58)
                 {
@@ -397,7 +392,7 @@ block_4:
             else
             {
 block_7:
-                if (!(((UnkObj484FB8_temp_t2 *)data_006C3E60)->mField25C & 0x20))
+                if (!(data_006C3E60->mField25C & 0x20))
                 {
                     if (func_0049E4F0() == 0)
                     {

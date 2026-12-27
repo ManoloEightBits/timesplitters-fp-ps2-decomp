@@ -469,10 +469,6 @@ typedef struct UnkObj24D5B8
     char pad00[0xA70];
     s32 mFieldA70; /* 0xA70 */
 } UnkObj24D5B8;
-typedef struct UnkObj24D5B8_sp0
-{
-    char pad00[0x10];
-} UnkObj24D5B8_sp0;
 
 void func_0024D5B8(UnkObj24D5B8 *arg0, s32 *arg1, s32 arg2, f32 fparg0)
 {
@@ -613,10 +609,6 @@ typedef struct UnkObj24D3B0
     char pad00[0x8];
     s32 mField08; /* 0x08 */
 } UnkObj24D3B0;
-typedef struct UnkObj24D3B0_elem
-{
-    s32 mField00; /* 0x00 */
-} UnkObj24D3B0_elem;
 typedef struct UnkObj24D3B0_sp0
 {
     char pad00[0x100];
@@ -731,13 +723,6 @@ typedef struct UnkObj24F8D0_temp_t2
     char pad4E[0x4];
     u16 mField52; /* 0x52 */
 } UnkObj24F8D0_temp_t2;
-typedef struct UnkObj24F8D0_temp_t2_2
-{
-    char pad00[0x4C];
-    u16 mField4C; /* 0x4C */
-    char pad4E[0x4];
-    u16 mField52; /* 0x52 */
-} UnkObj24F8D0_temp_t2_2;
 
 extern s32 * data_00671420;
 s32 fptoui(f32);

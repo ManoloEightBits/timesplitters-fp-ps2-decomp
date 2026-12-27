@@ -598,21 +598,6 @@ typedef struct UnkObj1D6ED8_arg1
     void *mField14; /* 0x14 */
     void *mField18; /* 0x18 */
 } UnkObj1D6ED8_arg1;
-typedef struct UnkObj1D6ED8_temp_t1
-{
-    char pad00[0x14];
-    void *mField14; /* 0x14 */
-} UnkObj1D6ED8_temp_t1;
-typedef struct UnkObj1D6ED8_temp_t2
-{
-    char pad00[0x18];
-    void *mField18; /* 0x18 */
-} UnkObj1D6ED8_temp_t2;
-typedef struct UnkObj1D6ED8_temp_t2_2
-{
-    char pad00[0x14];
-    void *mField14; /* 0x14 */
-} UnkObj1D6ED8_temp_t2_2;
 
 void inventoryFreeItem(UnkObj1D6ED8 *arg0, UnkObj1D6ED8_arg1 *arg1)
 {

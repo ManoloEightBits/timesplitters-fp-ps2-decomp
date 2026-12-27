@@ -794,37 +794,7 @@ typedef struct UnkObj297DA8_temp_s0
     f32 mField144; /* 0x144 */
     f32 mField148; /* 0x148 */
 } UnkObj297DA8_temp_s0;
-typedef struct UnkObj297DA8_sp0
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x4];
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    f32 mField18; /* 0x18 */
-    char pad1C[0x4];
-    f32 mField20; /* 0x20 */
-    f32 mField24; /* 0x24 */
-    f32 mField28; /* 0x28 */
-    char pad2C[0x4];
-} UnkObj297DA8_sp0;
 
-typedef struct UnkObj297DA8_sp0_f
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    f32 mField18; /* 0x18 */
-    char pad1C[0x4];
-    f32 mField20; /* 0x20 */
-    f32 mField24; /* 0x24 */
-    f32 mField28; /* 0x28 */
-    char pad2C[0x4];
-} UnkObj297DA8_sp0_f;
 
 void func_00297DA8(s32 arg0, UnkObj297DA8_arg1 *arg1, UnkObj297DA8_arg2 *arg2, f32 fparg0)
 {
@@ -937,13 +907,6 @@ typedef struct UnkObj295AD8_temp_t3_3
     f32 mField04; /* 0x04 */
     f32 mField08; /* 0x08 */
 } UnkObj295AD8_temp_t3_3;
-typedef struct UnkObj295AD8_sp20
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj295AD8_sp20;
 
 void func_00295AD8(UnkObj295AD8 *arg0, s32 arg1)
 {

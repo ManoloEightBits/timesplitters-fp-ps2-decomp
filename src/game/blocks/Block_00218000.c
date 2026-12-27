@@ -269,62 +269,6 @@ typedef struct UnkObj219F30_arg1
     f32 mField10; /* 0x10 */
     f32 mField14; /* 0x14 */
 } UnkObj219F30_arg1;
-typedef struct UnkObj219F30_sp0
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj219F30_sp0;
-typedef struct UnkObj219F30_sp10
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj219F30_sp10;
-typedef struct UnkObj219F30_sp20
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj219F30_sp20;
-typedef struct UnkObj219F30_sp30
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj219F30_sp30;
-typedef struct UnkObj219F30_sp40
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj219F30_sp40;
-typedef struct UnkObj219F30_sp50
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj219F30_sp50;
-typedef struct UnkObj219F30_sp60
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj219F30_sp60;
-typedef struct UnkObj219F30_sp70
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj219F30_sp70;
 
 void func_00219F30(UnkObj219F30 *arg0, UnkObj219F30_arg1 *arg1)
 {

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_0066B914.h"
 #include "game/prop.h"
 #include "game/view.h"
 #include "game/player.h"
@@ -123,17 +124,11 @@ block_4:
     return var_v0;
 }
 
-extern void * data_0066B914;
 extern s32 data_0066C8B0;
 void func_0028A658();
 s32 func_003B9828(s32, void *);
 
 /* Synthesized from m2c (0x003B9A08) */
-typedef struct UnkObj3B9A08_data_0066B914
-{
-    char pad00[0x74];
-    s32 mField74; /* 0x74 */
-} UnkObj3B9A08_data_0066B914;
 typedef struct UnkObj3B9A08_temp_s1
 {
     char pad00[0x10];
@@ -152,7 +147,7 @@ void func_003B9A08(s32 arg0)
 
     temp_s1 = data_0066C8B0 + (arg0 * 0x18);
     func_0028A658();
-    if ((((UnkObj3B9A08_temp_s1 *)temp_s1)->mField10 != 1) && (func_003B9828(((UnkObj3B9A08_elem *)(u8 *)(((arg0 * 0x98) + ((UnkObj3B9A08_data_0066B914 *)data_0066B914)->mField74)))->mField30, &sp0) == sp0))
+    if ((((UnkObj3B9A08_temp_s1 *)temp_s1)->mField10 != 1) && (func_003B9828(((UnkObj3B9A08_elem *)(u8 *)(((arg0 * 0x98) + data_0066B914->mField74)))->mField30, &sp0) == sp0))
     {
         ((UnkObj3B9A08_temp_s1 *)temp_s1)->mField10 = 1;
     }
@@ -541,11 +536,6 @@ typedef struct UnkObj3B8498_temp_t1
     char pad00[0x21C];
     s32 mField21C; /* 0x21C */
 } UnkObj3B8498_temp_t1;
-typedef struct UnkObj3B8498_var_a0
-{
-    char pad00[0x2C];
-    s32 mField2C; /* 0x2C */
-} UnkObj3B8498_var_a0;
 typedef struct UnkObj3B8498_elem
 {
     char pad00[0x4D];

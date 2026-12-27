@@ -215,11 +215,6 @@ typedef struct UnkObj251828_arg1
     char pad08[0xC];
     f32 mField14; /* 0x14 */
 } UnkObj251828_arg1;
-typedef struct UnkObj251828_elem
-{
-    char pad00[0x52];
-    u16 mField52; /* 0x52 */
-} UnkObj251828_elem;
 typedef struct UnkObj251828_sp0
 {
     char pad00[0x10];
@@ -282,13 +277,6 @@ typedef struct UnkObj2520A0_arg1
     char pad00[0x8];
     s32 mField08; /* 0x08 */
 } UnkObj2520A0_arg1;
-typedef struct UnkObj2520A0_temp_t2
-{
-    char pad00[0x4C];
-    u16 mField4C; /* 0x4C */
-    char pad4E[0x4];
-    u16 mField52; /* 0x52 */
-} UnkObj2520A0_temp_t2;
 
 void func_002520A0(s32 arg0, UnkObj2520A0_arg1 *arg1, s32 arg2, s32 arg3, f32 fparg0, f32 fparg1)
 {
@@ -335,11 +323,6 @@ typedef struct UnkObj2515D0_arg1
     char pad18[0x4];
     void *mField1C; /* 0x1C */
 } UnkObj2515D0_arg1;
-typedef struct UnkObj2515D0_elem
-{
-    char pad00[0x4C];
-    u16 mField4C; /* 0x4C */
-} UnkObj2515D0_elem;
 
 s32 func_002515D0(s32 arg0, UnkObj2515D0_arg1 *arg1, s32 arg2)
 {
@@ -408,13 +391,6 @@ typedef struct UnkObj251D68_arg1
     s32 mField04; /* 0x04 */
     s32 mField08; /* 0x08 */
 } UnkObj251D68_arg1;
-typedef struct UnkObj251D68_temp_t2
-{
-    char pad00[0x4C];
-    u16 mField4C; /* 0x4C */
-    char pad4E[0x4];
-    u16 mField52; /* 0x52 */
-} UnkObj251D68_temp_t2;
 
 void func_00251D68(s32 arg0, UnkObj251D68_arg1 *arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0, f32 fparg1)
 {

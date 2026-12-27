@@ -129,35 +129,11 @@ typedef struct UnkObj3E7B40_temp_a5
     char pad08[0x8];
     s32 mField10; /* 0x10 */
 } UnkObj3E7B40_temp_a5;
-typedef struct UnkObj3E7B40_temp_t3
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-} UnkObj3E7B40_temp_t3;
 typedef struct UnkObj3E7B40_elem
 {
     char pad00[0x6C];
     s32 mField6C; /* 0x6C */
 } UnkObj3E7B40_elem;
-typedef struct UnkObj3E7B40_sp20
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    f32 mField18; /* 0x18 */
-    char pad1C[0x4];
-} UnkObj3E7B40_sp20;
-typedef struct UnkObj3E7B40_sp40
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj3E7B40_sp40;
 typedef struct UnkObj3E7B40_sp50
 {
     s32 mField00; /* 0x00 */
@@ -169,12 +145,6 @@ typedef struct UnkObj3E7B40_sp50
     char pad29[0x7];
 } UnkObj3E7B40_sp50;
 
-typedef struct UnkObj3E7B40_vec
-{
-    f32 x;
-    f32 y;
-    f32 z;
-} UnkObj3E7B40_vec;
 
 void func_003E7B40(UnkObj3E7B40 *arg0, s32 arg1, s32 arg2, UnkObj3E7B40_arg3 *arg3)
 {
@@ -273,30 +243,6 @@ typedef struct UnkObj3E7878_elem
     char pad08[0x8];
     s32 mField10; /* 0x10 */
 } UnkObj3E7878_elem;
-typedef struct UnkObj3E7878_sp0
-{
-    char pad00[0x40];
-} UnkObj3E7878_sp0;
-typedef struct UnkObj3E7878_sp40
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x3C];
-} UnkObj3E7878_sp40;
-typedef struct UnkObj3E7878_sp80
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x3C];
-} UnkObj3E7878_sp80;
-typedef struct UnkObj3E7878_spC0
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x3C];
-} UnkObj3E7878_spC0;
-typedef struct UnkObj3E7878_sp100
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x3C];
-} UnkObj3E7878_sp100;
 
 void func_003E7878(UnkObj3E7878 *arg0)
 {

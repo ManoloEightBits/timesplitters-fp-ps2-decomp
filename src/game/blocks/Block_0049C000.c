@@ -1205,13 +1205,6 @@ void func_0049D520(void)
 }
 
 /* Synthesized from m2c (0x0049E988) */
-typedef struct UnkObj49E988_elem
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-    char pad10[0xB0];
-    s32 mFieldC0; /* 0xC0 */
-} UnkObj49E988_elem;
 
 s32 func_0049E988(void)
 {
@@ -1236,12 +1229,6 @@ s32 func_0049E988(void)
 s32 func_004BCDF8(s32, s32);
 
 /* Synthesized from m2c (0x0049F6C8) */
-typedef struct UnkObj49F6C8_temp_a0
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-} UnkObj49F6C8_temp_a0;
 
 s32 func_0049F6C8(s32 arg0)
 {

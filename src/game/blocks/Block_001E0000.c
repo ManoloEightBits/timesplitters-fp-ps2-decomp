@@ -104,12 +104,6 @@ void func_001E3BC8(UnkObj1E3BC8 *arg0, s32 arg1)
 void func_005D7F08(s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x001E3C78) */
-typedef struct UnkObj1E3C78_temp_t3_2
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x158];
-    s32 mField15C; /* 0x15C */
-} UnkObj1E3C78_temp_t3_2;
 
 void func_001E3C78(s32 arg0, s32 arg1)
 {

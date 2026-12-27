@@ -1076,11 +1076,6 @@ typedef struct UnkObj48D8E8_var_s1
     char pad00[0x4];
     s32 mField04; /* 0x04 */
 } UnkObj48D8E8_var_s1;
-typedef struct UnkObj48D8E8_elem
-{
-    char pad00[0xDD98];
-    s32 mFieldDD98; /* 0xDD98 */
-} UnkObj48D8E8_elem;
 
 void func_0048D8E8(void *arg0, s32 arg1, s32 arg2)
 {

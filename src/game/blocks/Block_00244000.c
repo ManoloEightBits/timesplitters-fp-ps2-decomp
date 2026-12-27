@@ -618,12 +618,6 @@ extern f32 data_0071A374;
 extern f32 data_0071A370;
 
 /* Synthesized from m2c (0x00246D40) */
-typedef struct UnkObj246D40_elem
-{
-    f32 mField00; /* 0x00 */
-    char pad04[0x1CF4];
-    f32 mField1CF8; /* 0x1CF8 */
-} UnkObj246D40_elem;
 
 void func_00246D40(void)
 {

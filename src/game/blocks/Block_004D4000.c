@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_0083138C.h"
 
 // Functions of 0x004D4000..0x004D7FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -1090,20 +1091,6 @@ typedef struct UnkObj4D59E0_prop
 } UnkObj4D59E0_prop;
 
 /* Synthesized from m2c (0x004D59E0) */
-typedef struct UnkObj4D59E0_temp_a1
-{
-    char pad00[0x64];
-    f32 mField64; /* 0x64 */
-    f32 mField68; /* 0x68 */
-    f32 mField6C; /* 0x6C */
-} UnkObj4D59E0_temp_a1;
-typedef struct UnkObj4D59E0_temp_t3
-{
-    char pad00[0xC];
-    f32 mField0C; /* 0x0C */
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-} UnkObj4D59E0_temp_t3;
 
 s32 func_004D59E0(s32 *arg0, void **arg1, s32 arg2)
 {
@@ -1157,14 +1144,6 @@ s32 func_004D59E0(s32 *arg0, void **arg1, s32 arg2)
     return -1;
 }
 
-extern void * data_0083138C;
-typedef struct UnkObj4D7948_task
-{
-    char pad00[0xB4];
-    s32 mFieldB4; /* 0xB4 */
-    char padB8[0x84];
-    s32 mField13C; /* 0x13C */
-} UnkObj4D7948_task;
 typedef struct UnkObj4D7948_info
 {
     char pad00[0x7C];
@@ -1192,35 +1171,12 @@ typedef struct UnkObj4D7948_save
 } UnkObj4D7948_save;
 
 /* Synthesized from m2c (0x004D7948) */
-typedef struct UnkObj4D7948_data_0083138C
-{
-    char pad00[0x1950];
-    s32 mField1950; /* 0x1950 */
-} UnkObj4D7948_data_0083138C;
-typedef struct UnkObj4D7948_temp_t0
-{
-    char pad00[0x7C];
-    s32 mField7C; /* 0x7C */
-    s32 mField80; /* 0x80 */
-} UnkObj4D7948_temp_t0;
-typedef struct UnkObj4D7948_var_t1
-{
-    char pad00[0xB4];
-    s32 mFieldB4; /* 0xB4 */
-    char padB8[0x84];
-    s32 mField13C; /* 0x13C */
-} UnkObj4D7948_var_t1;
-typedef struct UnkObj4D7948_elem
-{
-    char pad00[0x128];
-    s32 mField128; /* 0x128 */
-} UnkObj4D7948_elem;
 
 s32 func_004D7948(s32 arg0)
 {
     s32 i;
     UnkObj4D7948_save *save = (UnkObj4D7948_save *)&data_006A7C78;
-    s32 n = ((UnkObj4D7948_slots *)data_0083138C)->mField1950;
+    s32 n = data_0083138C->mField1950;
 
     for (i = 0; i < n; i++)
     {
@@ -1376,7 +1332,6 @@ s32 func_00383EE8();
 extern s32 data_0064A190;
 extern s32 data_0064A194;
 extern s32 data_0064A1C4;
-extern void * data_0083138C;
 s32 func_004D5B50(s16, s32, s32);
 s32 func_004D4BC8(s32, s32, s32);
 s32 func_004D4A50(s32);
@@ -1391,13 +1346,6 @@ typedef struct UnkObj4D6940
     s32 mField134; /* 0x134 */
     void *mField138; /* 0x138 */
 } UnkObj4D6940;
-typedef struct UnkObj4D6940_var_t1
-{
-    s32 mField00; /* 0x00 */
-    u8 mField04; /* 0x04 */
-    char pad05[0x87];
-    s32 mField8C; /* 0x8C */
-} UnkObj4D6940_var_t1;
 typedef struct UnkObj4D6940_elem
 {
     char pad00[0xC];

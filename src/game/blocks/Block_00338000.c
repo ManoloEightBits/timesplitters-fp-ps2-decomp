@@ -817,13 +817,6 @@ typedef struct UnkObj33AC30_sp40
     f32 mField08; /* 0x08 */
     char pad0C[0x4];
 } UnkObj33AC30_sp40;
-typedef struct UnkObj33AC30_sp50
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj33AC30_sp50;
 
 typedef struct UnkObj33AC30_copy
 {
@@ -936,40 +929,6 @@ typedef struct UnkObj33AF08_elem
     char pad00[0x40];
     s32 mField40; /* 0x40 */
 } UnkObj33AF08_elem;
-typedef struct UnkObj33AF08_sp0
-{
-    char pad00[0x40];
-} UnkObj33AF08_sp0;
-typedef struct UnkObj33AF08_sp50
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-} UnkObj33AF08_sp50;
-typedef struct UnkObj33AF08_sp60
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj33AF08_sp60;
-typedef struct UnkObj33AF08_sp70
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-} UnkObj33AF08_sp70;
-typedef struct UnkObj33AF08_sp80
-{
-    f32 mField00; /* 0x00 */
-    f32 mField04; /* 0x04 */
-    f32 mField08; /* 0x08 */
-    char pad0C[0x4];
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    f32 mField18; /* 0x18 */
-    char pad1C[0x4];
-} UnkObj33AF08_sp80;
 
 void func_0033AF08(UnkObj33AF08 *arg0)
 {

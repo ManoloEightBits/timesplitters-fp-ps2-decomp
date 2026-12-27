@@ -761,18 +761,6 @@ typedef struct UnkObj13A798_temp_t2_2
     char pad00[0x8];
     u16 mField08; /* 0x08 */
 } UnkObj13A798_temp_t2_2;
-typedef struct UnkObj13A798_var_s3
-{
-    char pad00[0x4E];
-    u8 mField4E; /* 0x4E */
-} UnkObj13A798_var_s3;
-typedef struct UnkObj13A798_elem
-{
-    char pad00[0x4E];
-    u8 mField4E; /* 0x4E */
-    char pad4F[0x1D];
-    s32 mField6C; /* 0x6C */
-} UnkObj13A798_elem;
 
 void func_0013A798(UnkObj13A798 *arg0, s32 arg1, s32 arg2)
 {

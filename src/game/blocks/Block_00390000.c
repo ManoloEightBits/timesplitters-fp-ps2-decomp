@@ -471,10 +471,6 @@ void func_004DF940(s32);
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x00391E60) */
-typedef struct UnkObj391E60_sp0
-{
-    char pad00[0x10];
-} UnkObj391E60_sp0;
 
 void func_00391E60(s32 arg0, s32 arg1)
 {

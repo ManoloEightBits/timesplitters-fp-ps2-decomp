@@ -608,38 +608,6 @@ typedef struct UnkObj25C438_box
 } UnkObj25C438_box;
 
 /* Synthesized from m2c (0x0025C438) */
-typedef struct UnkObj25C438_var_s3
-{
-    char pad00[0x200];
-    s32 mField200; /* 0x200 */
-} UnkObj25C438_var_s3;
-typedef struct UnkObj25C438_elem
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    char pad0C[0x1CF0];
-    f32 mField1CFC; /* 0x1CFC */
-} UnkObj25C438_elem;
-typedef struct UnkObj25C438_sp0
-{
-    char pad00[0x100];
-} UnkObj25C438_sp0;
-typedef struct UnkObj25C438_sp100
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0xFC];
-} UnkObj25C438_sp100;
-typedef struct UnkObj25C438_sp200
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x1C];
-} UnkObj25C438_sp200;
-typedef struct UnkObj25C438_sp220
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x1C];
-} UnkObj25C438_sp220;
 
 void func_0025C438(void)
 {
@@ -780,12 +748,6 @@ typedef struct UnkObj25D428_arg1
     char pad1D0[0x8];
     f32 mField1D8; /* 0x1D8 */
 } UnkObj25D428_arg1;
-typedef struct UnkObj25D428_elem
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x4];
-    s32 mField08; /* 0x08 */
-} UnkObj25D428_elem;
 
 extern s32 data_0066871C;
 extern f32 data_00661CF8;

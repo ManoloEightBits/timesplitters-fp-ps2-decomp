@@ -1213,13 +1213,6 @@ void func_005141A0(s32, f32, f32);
 void func_00515BB8(s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x00519A40) */
-typedef struct UnkObj519A40_elem
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-    char pad08[0x4];
-    s32 mField0C; /* 0x0C */
-} UnkObj519A40_elem;
 
 void func_00519A40(s32 arg0)
 {

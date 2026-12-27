@@ -508,21 +508,6 @@ typedef struct UnkObj2AB148_temp_a0_3
     char pad00[0x28];
     s32 mField28; /* 0x28 */
 } UnkObj2AB148_temp_a0_3;
-typedef struct UnkObj2AB148_temp_s2
-{
-    char pad00[0x148];
-    s32 mField148; /* 0x148 */
-} UnkObj2AB148_temp_s2;
-typedef struct UnkObj2AB148_temp_s4
-{
-    char pad00[0x16C];
-    s32 mField16C; /* 0x16C */
-} UnkObj2AB148_temp_s4;
-typedef struct UnkObj2AB148_temp_t3
-{
-    char pad00[0x2C];
-    s32 mField2C; /* 0x2C */
-} UnkObj2AB148_temp_t3;
 typedef struct UnkObj2AB148_var_s0
 {
     char pad00[0x78];

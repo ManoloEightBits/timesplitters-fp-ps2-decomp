@@ -787,18 +787,6 @@ void zbtestRestart(void)
 extern char data_0081D3F0;
 
 /* Synthesized from m2c (0x002CB750) */
-typedef struct UnkObj2CB750_temp_t1_2
-{
-    s32 mField00; /* 0x00 */
-    char pad04[0x4];
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
-    f32 mField10; /* 0x10 */
-    f32 mField14; /* 0x14 */
-    s32 mField18; /* 0x18 */
-    s32 mField1C; /* 0x1C */
-    s32 mField20; /* 0x20 */
-} UnkObj2CB750_temp_t1_2;
 
 void zbtestDrawGlow(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 fparg0, f32 fparg1)
 {
