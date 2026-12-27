@@ -84,6 +84,7 @@ public:
     s32 GetIP();
     s32 GetInternalIP();
     s32 GetPersistentId();
+    void *GetXuid();
 };
 
 s32 TheaterEnterGameNoticeResult::GetTicket()
@@ -109,6 +110,11 @@ s32 TheaterEnterGameNoticeResult::GetInternalIP()
 s32 TheaterEnterGameNoticeResult::GetPersistentId()
 {
     return ((s32)this) + 0x204;
+}
+
+void *TheaterEnterGameNoticeResult::GetXuid()
+{
+    return *(char *)((s32)this + 0x1D4) == 0 ? 0 : (void *)((s32)this + 0x1D4);
 }
 
 class TheaterEnterGameResult {

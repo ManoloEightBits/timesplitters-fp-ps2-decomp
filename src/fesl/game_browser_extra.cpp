@@ -73,4 +73,63 @@ s32 GameBrowserImpl::GetServiceHubImpl()
     return ((UnkObj5FF100 *)this)->mField0C;
 }
 
+class PlayerRef { public: s32 GetPlayerId() const; };
+class GameRef { public: s32 GetGameId() const; };
+class LobbyRef { public: s32 GetLobbyId() const; };
+class LobbyTemplateRef { public: s32 GetLobbyTemplateId() const; };
+
+class GameBrowserPlayerImpl {
+public:
+    s32 GetOrdering();
+};
+s32 GameBrowserPlayerImpl::GetOrdering()
+{
+    return ((PlayerRef *)((s32)this + 8))->GetPlayerId();
+}
+
+class GameBrowserHostedPlayerImpl {
+public:
+    s32 GetOrdering();
+};
+s32 GameBrowserHostedPlayerImpl::GetOrdering()
+{
+    return ((PlayerRef *)((s32)this + 8))->GetPlayerId();
+}
+
+class GameBrowserGameImpl {
+public:
+    s32 GetOrdering();
+};
+s32 GameBrowserGameImpl::GetOrdering()
+{
+    return ((GameRef *)((s32)this + 8))->GetGameId();
+}
+
+class GameBrowserHostedGameImpl {
+public:
+    s32 GetOrdering();
+};
+s32 GameBrowserHostedGameImpl::GetOrdering()
+{
+    return ((GameRef *)((s32)this + 8))->GetGameId();
+}
+
+class GameBrowserLobbyImpl {
+public:
+    s32 GetOrdering();
+};
+s32 GameBrowserLobbyImpl::GetOrdering()
+{
+    return ((LobbyRef *)((s32)this + 8))->GetLobbyId();
+}
+
+class GameBrowserLobbyTemplateImpl {
+public:
+    s32 GetOrdering();
+};
+s32 GameBrowserLobbyTemplateImpl::GetOrdering()
+{
+    return ((LobbyTemplateRef *)((s32)this + 8))->GetLobbyTemplateId();
+}
+
 } // namespace Fesl

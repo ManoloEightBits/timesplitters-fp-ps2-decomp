@@ -1,7 +1,15 @@
 #include "common/types.h"
 
+extern "C" {
+    u32 func_005DA340(s32);
+    s32 func_00598988(s32, const char *, char *, unsigned int);
+}
+
 namespace Fesl {
-class Transaction;
+class Transaction {
+public:
+    s32 GetBuffer() const;
+};
 
 class AccountCountryListItem {
 public:
@@ -66,11 +74,23 @@ s32 AccountGetAccountResult::GetCountryDescription() const
 class AccountGetTermsOfServiceResult {
 public:
     AccountGetTermsOfServiceResult(Fesl::Transaction* arg1);
+    u32 GetTosSize();
+    s32 GetTos(char *buf, unsigned int size);
 };
 
 AccountGetTermsOfServiceResult::AccountGetTermsOfServiceResult(Fesl::Transaction* arg1)
 {
     *((s32 *)this) = ((s32)arg1);
+}
+
+u32 AccountGetTermsOfServiceResult::GetTosSize()
+{
+    return func_005DA340((*((Transaction **)this))->GetBuffer());
+}
+
+s32 AccountGetTermsOfServiceResult::GetTos(char *buf, unsigned int size)
+{
+    return func_00598988(*((s32 *)this), "tos", buf, size);
 }
 
 class AccountLoginResult {

@@ -8,6 +8,8 @@ template <class T>
 class HeapArray {
 public:
     HeapArray();
+    ~HeapArray();
+    void Clear();
     s32 NumElements() const;
     T *Array() const;
     T *ElementAt(int index) const;
@@ -20,6 +22,33 @@ private:
 template <class T>
 HeapArray<T>::HeapArray() : mField00(0), mField04(0)
 {
+}
+
+template <class T>
+HeapArray<T>::~HeapArray()
+{
+    Clear();
+}
+
+template <class T>
+class SortedArray : public HeapArray<T> {
+public:
+    SortedArray();
+    s32 NumElements() const;
+
+private:
+    s32 mField08;
+};
+
+template <class T>
+SortedArray<T>::SortedArray() : HeapArray<T>(), mField08(0)
+{
+}
+
+template <class T>
+s32 SortedArray<T>::NumElements() const
+{
+    return HeapArray<T>::NumElements();
 }
 
 template <class T>
@@ -77,5 +106,21 @@ template s32 HeapArray<GameBrowserLobbyImpl>::NumElements() const;
 template s32 HeapArray<GameBrowserGameImpl>::NumElements() const;
 template s32 HeapArray<GameBrowserPlayerImpl>::NumElements() const;
 template s32 HeapArray<GameBrowserHostedPlayerImpl>::NumElements() const;
+template HeapArray<HeapString>::~HeapArray();
+template HeapArray<NameValuePair>::~HeapArray();
+template HeapArray<GameBrowserLobbyTemplateImpl>::~HeapArray();
+template HeapArray<GameBrowserLobbyImpl>::~HeapArray();
+template HeapArray<GameBrowserGameImpl>::~HeapArray();
+template HeapArray<GameBrowserPlayerImpl>::~HeapArray();
+template HeapArray<GameBrowserHostedPlayerImpl>::~HeapArray();
+template SortedArray<GameBrowserLobbyTemplateImpl>::SortedArray();
+template SortedArray<GameBrowserLobbyImpl>::SortedArray();
+template SortedArray<GameBrowserGameImpl>::SortedArray();
+template SortedArray<GameBrowserPlayerImpl>::SortedArray();
+template SortedArray<GameBrowserHostedPlayerImpl>::SortedArray();
+template s32 SortedArray<GameBrowserLobbyTemplateImpl>::NumElements() const;
+template s32 SortedArray<GameBrowserLobbyImpl>::NumElements() const;
+template s32 SortedArray<GameBrowserGameImpl>::NumElements() const;
+template s32 SortedArray<GameBrowserPlayerImpl>::NumElements() const;
 
 } // namespace Fesl

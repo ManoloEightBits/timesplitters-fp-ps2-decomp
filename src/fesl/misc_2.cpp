@@ -31,8 +31,14 @@ class AriesPacket;
 
 class FeedbackReputationResult {
 public:
+    FeedbackReputationResult();
     void Clear();
 };
+
+FeedbackReputationResult::FeedbackReputationResult()
+{
+    Clear();
+}
 
 void FeedbackReputationResult::Clear()
 {

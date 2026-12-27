@@ -2,10 +2,21 @@
 
 extern "C" {
     void func_005FEA10(s32, s32, s32);
+    u32 func_005DA340(s32);
 }
 
 namespace Fesl {
-class Transaction;
+class Transaction {
+public:
+    s32 GetCode() const;
+    s32 GetBuffer() const;
+};
+
+class ServiceHubImpl {
+public:
+    s32 MessengerServiceNoAlloc();
+    s32 TheaterServiceNoAlloc();
+};
 
 class AriesUdpImpl {
 public:
@@ -307,6 +318,9 @@ public:
     virtual void Dummy();
     void SetTransactionId(Fesl::Transaction* arg1, int arg2);
     s32 IsIncomingRequest(Fesl::Transaction* arg1);
+    s32 GetTransactionId(Fesl::Transaction* arg1);
+    s32 IsFragment(Fesl::Transaction* arg1);
+    s32 ShouldFragment(Fesl::Transaction* arg1);
 };
 
 TransactorPacketizeFeslConn::TransactorPacketizeFeslConn()
@@ -327,6 +341,21 @@ s32 TransactorPacketizeFeslConn::IsIncomingRequest(Fesl::Transaction* arg1)
     return 0;
 }
 
+s32 TransactorPacketizeFeslConn::GetTransactionId(Fesl::Transaction* arg1)
+{
+    return arg1->GetCode() & 0xFFFFFF;
+}
+
+s32 TransactorPacketizeFeslConn::IsFragment(Fesl::Transaction* arg1)
+{
+    return (arg1->GetCode() >> 0x1D) & 1;
+}
+
+s32 TransactorPacketizeFeslConn::ShouldFragment(Fesl::Transaction* arg1)
+{
+    return func_005DA340(arg1->GetBuffer()) >= 0x801U;
+}
+
 class TransactorPacketizeMessengerConn {
 public:
     TransactorPacketizeMessengerConn();
@@ -334,6 +363,8 @@ public:
     virtual void Dummy();
     s32 GetOutgoingCode(Fesl::Transaction* arg1, bool arg2, bool arg3);
     s32 IsIncomingRequest(Fesl::Transaction* arg1);
+    s32 GetErrorCode(Fesl::Transaction* arg1);
+    s32 GetService(Fesl::ServiceHubImpl* arg1, Fesl::Transaction* arg2);
 };
 
 TransactorPacketizeMessengerConn::TransactorPacketizeMessengerConn()
@@ -354,6 +385,16 @@ s32 TransactorPacketizeMessengerConn::IsIncomingRequest(Fesl::Transaction* arg1)
     return 0;
 }
 
+s32 TransactorPacketizeMessengerConn::GetErrorCode(Fesl::Transaction* arg1)
+{
+    return arg1->GetCode();
+}
+
+s32 TransactorPacketizeMessengerConn::GetService(Fesl::ServiceHubImpl* arg1, Fesl::Transaction* arg2)
+{
+    return arg1->MessengerServiceNoAlloc();
+}
+
 class TransactorPacketizeTheaterConn {
 public:
     TransactorPacketizeTheaterConn();
@@ -361,6 +402,8 @@ public:
     virtual void Dummy();
     s32 GetOutgoingCode(Fesl::Transaction* arg1, bool arg2, bool arg3);
     s32 IsIncomingRequest(Fesl::Transaction* arg1);
+    s32 GetErrorCode(Fesl::Transaction* arg1);
+    s32 GetService(Fesl::ServiceHubImpl* arg1, Fesl::Transaction* arg2);
 };
 
 TransactorPacketizeTheaterConn::TransactorPacketizeTheaterConn()
@@ -379,6 +422,16 @@ s32 TransactorPacketizeTheaterConn::GetOutgoingCode(Fesl::Transaction* arg1, boo
 s32 TransactorPacketizeTheaterConn::IsIncomingRequest(Fesl::Transaction* arg1)
 {
     return 0;
+}
+
+s32 TransactorPacketizeTheaterConn::GetErrorCode(Fesl::Transaction* arg1)
+{
+    return arg1->GetCode();
+}
+
+s32 TransactorPacketizeTheaterConn::GetService(Fesl::ServiceHubImpl* arg1, Fesl::Transaction* arg2)
+{
+    return arg1->TheaterServiceNoAlloc();
 }
 
 class Utilities {
