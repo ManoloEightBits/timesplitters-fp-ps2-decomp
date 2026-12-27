@@ -1020,7 +1020,7 @@ void func_0049CDF0(s32 arg0)
 
 void func_0049C860(s32 arg0);
 extern s32 data_006C3E7C;
-extern s32 data_00628E50;
+extern s32 lvinfo;
 void func_0014DFD0(s32, f32, f32, f32);
 void func_0014E4D0(s32);
 void func_0014EEA8();
@@ -1043,7 +1043,7 @@ void func_0049C9D8(UnkObj49C9D8 *arg0)
     f32 temp_f23;
     f32 temp_f24;
 
-    func_0049C990(&data_00628E50);
+    func_0049C990(&lvinfo);
     temp_f21 = 5.0f;
     temp_f24 = 0.1f;
     temp_f23 = 6.0f;

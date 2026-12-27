@@ -723,7 +723,7 @@ void func_002E77E8(UnkObj2E77E8 *arg0)
     ((UnkObj2E77E8_temp_s0 *)temp_s0)->mField0C = (s32) (((UnkObj2E77E8_temp_s0 *)temp_s0)->mField0C | 0x4000);
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 extern s32 lvlevelnum;
 void func_001F7EC8(void);
 void func_002E62B8(s32);
@@ -739,7 +739,7 @@ typedef struct UnkObj2E63E8_elem
 
 void func_002E63E8(void)
 {
-    if (!(((UnkObj2E63E8_elem *)(u8 *)(&data_00628E50))->mField50 & 0x100000) || ((lvlevelnum != 0x64) && (lvlevelnum != 0x66) && !(((UnkObj2E63E8_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40) && (((UnkObj2E63E8_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA)))
+    if (!(((UnkObj2E63E8_elem *)(u8 *)(&lvinfo))->mField50 & 0x100000) || ((lvlevelnum != 0x64) && (lvlevelnum != 0x66) && !(((UnkObj2E63E8_elem *)(u8 *)(&lvinfo))->mField50 & 0x40) && (((UnkObj2E63E8_elem *)(u8 *)(&lvinfo))->mField4D == 0xA)))
     {
         func_001F7EC8();
         func_002E62B8(0);
@@ -1492,7 +1492,7 @@ void func_002E5D00(s32 arg0, s32 arg1, s32 arg2);
 void func_002E68B8(f32);
 void func_002E81B8();
 void func_002E7C48();
-extern s32 data_00628E50;
+extern s32 lvinfo;
 extern s32 data_00687670;
 void func_001F7EC8(void);
 void func_002E62B8(s32);

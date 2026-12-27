@@ -230,7 +230,7 @@ s32 func_003B4F20(UnkObj3B4F20 *arg0)
     return var_s1;
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 extern u8 data_00628E9E;
 void func_00232690(s32, s32);
 void func_003DD730();
@@ -254,11 +254,11 @@ void func_003B66F8(UnkObj3B66F8 *arg0)
     s32 temp_s2;
 
     temp_s2 = ((UnkObj3B66F8_elem *)(u8 *)((*(void **)((u8 *)((*(void **)((u8 *)(arg0->mField00) + 0x150))) + 0x14))))->mField7C;
-    if (((UnkObj3B66F8_elem *)(u8 *)(&data_00628E50))->mField4E == 0x12)
+    if (((UnkObj3B66F8_elem *)(u8 *)(&lvinfo))->mField4E == 0x12)
     {
         func_003DD730();
     }
-    if ((((UnkObj3B66F8_elem *)(u8 *)(&data_00628E50))->mField4E & 0xFF) == 0xC)
+    if ((((UnkObj3B66F8_elem *)(u8 *)(&lvinfo))->mField4E & 0xFF) == 0xC)
     {
         if (arg0->mField04 == arg0->mField00)
         {

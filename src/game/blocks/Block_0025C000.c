@@ -497,7 +497,7 @@ block_10:
     }
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 
 /* Synthesized from m2c (0x0025C850) */
 typedef struct UnkObj25C850_elem
@@ -510,7 +510,7 @@ typedef struct UnkObj25C850_elem
 
 void func_0025C850(s32 arg0, s32 arg1)
 {
-    if (((UnkObj25C850_elem *)(u8 *)(&data_00628E50))->mField4D != 0xA || lvnumplayers < 2 || (((UnkObj25C850_elem *)(u8 *)(&data_00628E50))->mField50 & 0x200) != 0 || arg1 != 0)
+    if (((UnkObj25C850_elem *)(u8 *)(&lvinfo))->mField4D != 0xA || lvnumplayers < 2 || (((UnkObj25C850_elem *)(u8 *)(&lvinfo))->mField50 & 0x200) != 0 || arg1 != 0)
     {
         data_00661CE4 = arg1;
         data_00661CEC = 1;
@@ -529,7 +529,7 @@ typedef struct UnkObj25C7C8_elem
 
 void func_0025C7C8(s32 arg0, s32 arg1)
 {
-    if (((UnkObj25C7C8_elem *)(u8 *)(&data_00628E50))->mField4D != 0xA || lvnumplayers < 2 || (((UnkObj25C7C8_elem *)(u8 *)(&data_00628E50))->mField50 & 0x200) != 0 || arg1 != 0)
+    if (((UnkObj25C7C8_elem *)(u8 *)(&lvinfo))->mField4D != 0xA || lvnumplayers < 2 || (((UnkObj25C7C8_elem *)(u8 *)(&lvinfo))->mField50 & 0x200) != 0 || arg1 != 0)
     {
         data_00661CE4 = arg1;
         data_00661CE8 = 1.0f;

@@ -291,7 +291,7 @@ void func_00519670(void)
     func_00427438(((UnkObj519670_elem *)(u8 *)(&data_00837078))->mField00);
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 extern s32 data_00628F8C;
 void func_0013C8B8(s32);
 void func_0035C510();
@@ -308,7 +308,7 @@ void func_0051B940(void)
     if (data_00628F8C == 7)
     {
         func_0035C510();
-        ((UnkObj51B940_elem *)(u8 *)(&data_00628E50))->mField54 = (s32) (((UnkObj51B940_elem *)(u8 *)(&data_00628E50))->mField54 | 0x10000);
+        ((UnkObj51B940_elem *)(u8 *)(&lvinfo))->mField54 = (s32) (((UnkObj51B940_elem *)(u8 *)(&lvinfo))->mField54 | 0x10000);
         func_0013C8B8(0);
     }
 }

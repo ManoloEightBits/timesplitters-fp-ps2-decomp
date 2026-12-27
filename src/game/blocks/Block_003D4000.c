@@ -219,7 +219,7 @@ void func_003D6948(void)
     }
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 
 /* Synthesized from m2c (0x003D65E8) */
 typedef struct UnkObj3D65E8_elem
@@ -235,9 +235,9 @@ s32 func_003D65E8(void)
     s32 var_v0;
 
     var_v0 = 0;
-    if (((UnkObj3D65E8_elem *)(u8 *)(&data_00628E50))->mField02 != 0)
+    if (((UnkObj3D65E8_elem *)(u8 *)(&lvinfo))->mField02 != 0)
     {
-        var_v0 = ((UnkObj3D65E8_elem *)(u8 *)(&data_00628E50))->mField4D == 2;
+        var_v0 = ((UnkObj3D65E8_elem *)(u8 *)(&lvinfo))->mField4D == 2;
     }
     return var_v0;
 }

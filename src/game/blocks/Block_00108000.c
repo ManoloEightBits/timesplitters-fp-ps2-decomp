@@ -243,7 +243,7 @@ void func_00109018(void)
 
 extern s32 data_00614DEC;
 extern s32 data_007808F0;
-extern s32 data_007808F4;
+extern s32 memdbbuffer;
 
 /* Synthesized from m2c (0x00108698) */
 void func_00108698(void)
@@ -252,8 +252,8 @@ void func_00108698(void)
     s32 temp_t2;
 
     temp_t2 = data_007808F8 - data_007808F0;
-    temp_a7 = data_007808F4;
-    data_007808F4 = data_007808F0;
+    temp_a7 = memdbbuffer;
+    memdbbuffer = data_007808F0;
     data_00614DEC = (data_00614DEC < temp_t2) ? temp_t2 : data_00614DEC;
     data_007808F0 = temp_a7;
     data_007808F8 = temp_a7;

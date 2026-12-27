@@ -204,7 +204,7 @@ void func_00285A18(UnkObj285A18 *arg0, UnkObj285A18_arg1 *arg1)
     ((UnkObj285A18_temp_t0 *)temp_t0)->mField9B4 = 0;
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 void func_00287AA8(s32);
 
 /* Synthesized from m2c (0x00287C68) */
@@ -237,7 +237,7 @@ void func_00287C68(void)
         temp_a0 = data_00653B00 + ((var_s1 * 0xEB0));
         if (!(((UnkObj287C68_temp_a0 *)temp_a0)->mField2C & 2))
         {
-            if (!(((UnkObj287C68_elem *)(u8 *)(&data_00628E50))->mField4D != 0xA))
+            if (!(((UnkObj287C68_elem *)(u8 *)(&lvinfo))->mField4D != 0xA))
             {
                 var_t3 = ((UnkObj287C68_temp_a0 *)temp_a0)->mField10;
             }

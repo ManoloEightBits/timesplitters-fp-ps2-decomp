@@ -465,7 +465,7 @@ void func_004ECE20(UnkObj4ECE20 *arg0)
 }
 
 extern char data_006DE300;
-extern s32 data_00628E50;
+extern s32 lvinfo;
 
 /* Synthesized from m2c (0x004EDF18) */
 typedef struct UnkObj4EDF18_elem
@@ -482,7 +482,7 @@ s32 func_004EDF18(s32 arg0, s32 arg1)
 {
     s32 var_v0;
 
-    if ((!(arg1 & 1) || (var_v0 = 1, ((((UnkObj4EDF18_elem *)(u8 *)(((arg0 * 0x14) + &data_006DE300)))->mField10 & arg1) == 0))) && ((((UnkObj4EDF18_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA) || (var_v0 = 0, ((((UnkObj4EDF18_elem *)(u8 *)(&data_00628E50))->mField50 & 0x80000) != 0))))
+    if ((!(arg1 & 1) || (var_v0 = 1, ((((UnkObj4EDF18_elem *)(u8 *)(((arg0 * 0x14) + &data_006DE300)))->mField10 & arg1) == 0))) && ((((UnkObj4EDF18_elem *)(u8 *)(&lvinfo))->mField4D == 0xA) || (var_v0 = 0, ((((UnkObj4EDF18_elem *)(u8 *)(&lvinfo))->mField50 & 0x80000) != 0))))
     {
         var_v0 = ((UnkObj4EDF18_elem *)(u8 *)(((arg0 * 0x14) + &data_006DE300)))->mField10 & arg1;
     }

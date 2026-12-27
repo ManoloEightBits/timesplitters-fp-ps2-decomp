@@ -166,7 +166,7 @@ void func_0010DEE0(void)
 extern s32 data_006E3D14;
 extern char data_007818C8;
 extern char data_00781B68;
-extern char data_00781E08;
+extern char playercontrollers;
 
 /* Synthesized from m2c (0x0010E868) */
 typedef struct UnkObj10E868_elem
@@ -188,7 +188,7 @@ s32 func_0010E868(s32 arg0)
         }
         else
         {
-            var_v0 = ((UnkObj10E868_elem *)(u8 *)(((*(s32 *)((arg0 * 4) + (u8 *)&data_00781E08) * 0x54) + &data_007818C8)))->mField14;
+            var_v0 = ((UnkObj10E868_elem *)(u8 *)(((*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8)))->mField14;
         }
     }
     return var_v0;
@@ -211,7 +211,7 @@ void func_0010EAA0(s32 arg0, s32 arg1)
     }
     else
     {
-        var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&data_00781E08) * 0x54) + &data_007818C8;
+        var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8;
     }
     ((UnkObj10EAA0_elem *)(u8 *)(((arg1 * 4) + var_a0)))->mField18 = 0x80;
 }
@@ -229,7 +229,7 @@ void func_0010EB18(s32 arg0, f32 fparg0)
         }
         else
         {
-            var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&data_00781E08) * 0x54) + &data_007818C8;
+            var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8;
         }
         *var_a0 = fparg0;
     }
@@ -253,7 +253,7 @@ u8 func_0010EC38(s32 arg0, s32 arg1)
     }
     else
     {
-        var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&data_00781E08) * 0x54) + &data_007818C8;
+        var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8;
     }
     var_v0 = 0x80;
     if (data_00617670 == 0)
@@ -284,7 +284,7 @@ s32 func_0010EEF8(s32 arg0)
         }
         else
         {
-            var_v0_2 = (*(s32 *)((arg0 * 4) + (u8 *)&data_00781E08) * 0x54) + &data_007818C8;
+            var_v0_2 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8;
         }
         var_v0 = ((UnkObj10EEF8_var_v0_2 *)var_v0_2)->mField4C;
     }
@@ -294,7 +294,7 @@ s32 func_0010EEF8(s32 arg0)
 /* Synthesized from m2c (0x0010F3D8) */
 void func_0010F3D8(s32 arg0, s32 arg1)
 {
-    *(s32 *)((arg0 * 4) + (u8 *)&data_00781E08) = arg1;
+    *(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) = arg1;
 }
 
 void func_0010E8E8();
@@ -312,7 +312,7 @@ void func_0010E970(s32 arg0)
     }
     else
     {
-        var_s0 = (*(s32 *)((arg0 * 4) + (u8 *)&data_00781E08) * 0x54) + &data_007818C8;
+        var_s0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8;
     }
     func_0010E8E8(arg0, 0xFFFF);
     var_t0 = var_s0 + 0x18;
@@ -361,7 +361,7 @@ s32 func_0010E0B0(s32 arg0)
 /* Synthesized from m2c (0x0010DFC8) */
 s32 func_0010DFC8(s32 arg0)
 {
-    return *(s32 *)((arg0 * 4) + (u8 *)&data_00781E08);
+    return *(s32 *)((arg0 * 4) + (u8 *)&playercontrollers);
 }
 
 /* Synthesized from m2c (0x0010E7E8) */
@@ -384,7 +384,7 @@ s32 func_0010E7E8(s32 arg0)
         }
         else
         {
-            var_v0 = ((UnkObj10E7E8_elem *)(u8 *)(((*(s32 *)((arg0 * 4) + (u8 *)&data_00781E08) * 0x54) + &data_007818C8)))->mField10;
+            var_v0 = ((UnkObj10E7E8_elem *)(u8 *)(((*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8)))->mField10;
         }
     }
     return var_v0;
@@ -409,7 +409,7 @@ void func_0010E8E8(s32 arg0, s32 arg1)
     }
     else
     {
-        var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&data_00781E08) * 0x54) + &data_007818C8;
+        var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8;
     }
     ((UnkObj10E8E8_var_a0 *)var_a0)->mField50 = (s32) (((UnkObj10E8E8_var_a0 *)var_a0)->mField50 | arg1);
     ((UnkObj10E8E8_var_a0 *)var_a0)->mField10 = (s32) (((UnkObj10E8E8_var_a0 *)var_a0)->mField10 & ~arg1);
@@ -644,7 +644,7 @@ f32 func_0010EB90(s32 arg0, s32 arg1)
         }
         else
         {
-            var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&data_00781E08) * 0x54) + &data_007818C8;
+            var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8;
         }
         return func_0010E170(((UnkObj10EB90_elem *)(u8 *)(((arg1 * 4) + (u8 *)var_a0)))->mField18, *var_a0);
     }
@@ -769,7 +769,7 @@ void func_0010F168(s32 arg0, s32 arg1, f32 fparg0)
     }
     else
     {
-        slot = &((Slot *)&data_007818C8)[((s32 *)&data_00781E08)[arg0]];
+        slot = &((Slot *)&data_007818C8)[((s32 *)&playercontrollers)[arg0]];
     }
     if (data_00617670 == 0)
     {
@@ -785,9 +785,9 @@ void func_0010F168(s32 arg0, s32 arg1, f32 fparg0)
 }
 
 extern u16 data_006176A0;
-extern char data_00781E08;
+extern char playercontrollers;
 
 s32 func_0010FA78(s32 arg0)
 {
-    return ((u32)(u16)data_006176A0 >> *(s32 *)((arg0 * 4) + &data_00781E08)) & 1;
+    return ((u32)(u16)data_006176A0 >> *(s32 *)((arg0 * 4) + &playercontrollers)) & 1;
 }

@@ -264,7 +264,7 @@ extern s32 data_0068A6D0;
 extern s32 data_0068AB08;
 extern s32 data_0068AB18;
 extern s32 data_0068AB28;
-extern s32 data_00628E50;
+extern s32 lvinfo;
 extern u8 data_00628E9D;
 extern s32 levelpads;
 void func_00134038(s32, void *, s32);
@@ -569,7 +569,7 @@ void func_00326930(void)
     ((UnkObj326930_temp_s0 *)data_00827B90)->mField7BC = -1;
     ((UnkObj326930_temp_s0 *)data_00827B90)->mField7B8 = -1;
     ((UnkObj326930_temp_s0 *)data_00827B90)->mField680 = (f32) 1.0f;
-    if (((UnkObj326930_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40)
+    if (((UnkObj326930_elem *)(u8 *)(&lvinfo))->mField50 & 0x40)
     {
         func_0031FB60();
         func_00325558();
@@ -681,7 +681,7 @@ void func_00326930(void)
         func_00376250(0x281);
         func_003765A8(func_003AE878);
         func_00375E10(data_0069C2C8);
-        if ((((UnkObj326930_elem *)(u8 *)(&data_00628E50))->mField4D != 0xA) || (((lvnumplayers < 2) != 0)))
+        if ((((UnkObj326930_elem *)(u8 *)(&lvinfo))->mField4D != 0xA) || (((lvnumplayers < 2) != 0)))
         {
             func_00376228(6, 0xEEE, 0, 0, 0);
             func_003762E0(0x7B5);

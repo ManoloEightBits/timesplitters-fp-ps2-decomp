@@ -1423,7 +1423,7 @@ void func_0036F980(void)
     }
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 void func_0036CAF0(void);
 void func_0036CBA8(void);
 
@@ -1448,13 +1448,13 @@ void func_0036CE08(void)
     func_00111B00(&sp0);
     sp0.mField00 = 0x1C;
     func_00111A00(&sp0);
-    if (!(((UnkObj36CE08_elem *)(u8 *)(&data_00628E50))->mField4D != 3))
+    if (!(((UnkObj36CE08_elem *)(u8 *)(&lvinfo))->mField4D != 3))
     {
         func_0036CAF0();
     }
     else
     {
-        if (((UnkObj36CE08_elem *)(u8 *)(&data_00628E50))->mField8C != 0)
+        if (((UnkObj36CE08_elem *)(u8 *)(&lvinfo))->mField8C != 0)
         {
             func_0036CBA8();
         }

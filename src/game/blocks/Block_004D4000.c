@@ -457,7 +457,7 @@ s32 func_004D53D8(UnkObj4D53D8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     return var_v0;
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 void func_004D47F0();
 s32 memAlloc(s32, s32);
 void memFree(s32);
@@ -501,7 +501,7 @@ void func_004D6C58(UnkObj4D6C58 *arg0)
     s32 var_s6;
     void *temp_s4;
 
-    if (((UnkObj4D6C58_elem *)(u8 *)(&data_00628E50))->mField4D == 3)
+    if (((UnkObj4D6C58_elem *)(u8 *)(&lvinfo))->mField4D == 3)
     {
         func_004D6B28(arg0);
         for (var_s6 = 0; var_s6 < arg0->mFieldE8; var_s6++)
@@ -526,7 +526,7 @@ void func_004D6C58(UnkObj4D6C58 *arg0)
                     ((UnkObj4D6C58_temp_s4 *)temp_s4)->mField10 = 2;
                     ((UnkObj4D6C58_temp_s4 *)temp_s4)->mField14 = 3;
                     func_004D68D8(arg0, var_s6);
-                    if (((UnkObj4D6C58_elem *)(u8 *)(&data_00628E50))->mField02 > 0)
+                    if (((UnkObj4D6C58_elem *)(u8 *)(&lvinfo))->mField02 > 0)
                     {
                         func_004D6060((var_s6 + 1));
                     }
@@ -1321,7 +1321,7 @@ s32 func_004D4C78(void)
         {
             temp_s1 = **(s32 **)(temp_s4 + data_006D1EC8) + ((var_s0 * 0xC));
             temp_a0 = temp_s1;
-            if ((func_004D4A50(temp_a0)) && (((UnkObj4D4C78_elem *)(u8 *)(&data_00628E50))->mField02 > 0))
+            if ((func_004D4A50(temp_a0)) && (((UnkObj4D4C78_elem *)(u8 *)(&lvinfo))->mField02 > 0))
             {
                 func_004D5CF8(temp_s7);
                 func_004D6638(temp_s7);
@@ -1352,7 +1352,7 @@ void func_004D6748(s32 arg0, s32 arg1, u16 *arg2, s32 arg3);
 s32 func_004D67A8(s32, s32, void *, s32);
 void func_005D7F08(void *, s32, s32);
 s32 *func_004D5340(s32 arg0);
-extern s32 data_00628E50;
+extern s32 lvinfo;
 void func_004D47F0();
 s32 func_001079D8(s32, s32);
 void func_00107C90(s32);

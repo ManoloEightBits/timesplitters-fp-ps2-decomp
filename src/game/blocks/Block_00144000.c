@@ -241,7 +241,7 @@ void func_00145DC8(s32 arg0)
 extern s32 data_0063BAB8;
 extern s32 data_0063BABC;
 extern s32 data_0063BAC0;
-extern s32 data_00628E50;
+extern s32 lvinfo;
 s32 lvGetSTORYSetup(s32);
 s32 lvGetARCADESetup(s32 arg0);
 
@@ -260,10 +260,10 @@ typedef struct UnkObj1441D8_elem
 // name: TS2 OPM53 SCUS-97176 symtab lvGetLevelSetup (lv/lvsetup.c)
 s32 lvGetLevelSetup(s32 arg0)
 {
-    if (data_0063BABC != arg0 || ((UnkObj1441D8_elem *)(u8 *)&data_00628E50)->mField4D != data_0063BAC0)
+    if (data_0063BABC != arg0 || ((UnkObj1441D8_elem *)(u8 *)&lvinfo)->mField4D != data_0063BAC0)
     {
         data_0063BABC = arg0;
-        data_0063BAC0 = ((UnkObj1441D8_elem *)(u8 *)&data_00628E50)->mField4D;
+        data_0063BAC0 = ((UnkObj1441D8_elem *)(u8 *)&lvinfo)->mField4D;
         if (data_0063BAC0 == 0xA)
         {
             data_0063BAB8 = lvGetSTORYSetup(arg0);
@@ -401,11 +401,11 @@ void func_00145E00(void)
             var_a1 = var_s0;
         } while (var_s0 < 2);
     }
-    if (((UnkObj145E00_var_t3 *)&data_00628E50)->mField4E == 0xA)
+    if (((UnkObj145E00_var_t3 *)&lvinfo)->mField4E == 0xA)
     {
         func_00145DC8(func_001BAB08(0x400, 0));
     }
-    if (((UnkObj145E00_var_t3 *)&data_00628E50)->mField4D == 0xA)
+    if (((UnkObj145E00_var_t3 *)&lvinfo)->mField4D == 0xA)
     {
         func_0028D548();
     }
@@ -616,7 +616,7 @@ s32 lvGetARCADESetup(s32 arg0)
             {
                 if (lvlevelnum < 0x65)
                 {
-                    if (((UnkObj1440C0_elem *)(u8 *)(&data_00628E50))->mField8C)
+                    if (((UnkObj1440C0_elem *)(u8 *)(&lvinfo))->mField8C)
                     {
                         var_v0 = ((UnkObj1440C0_var_t1 *)var_t1)->mField24;
                     }

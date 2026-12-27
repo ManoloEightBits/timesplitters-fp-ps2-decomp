@@ -666,7 +666,7 @@ void func_0046DDB0(UnkObj46DDB0 *arg0)
 }
 
 void func_0046E848();
-extern s32 data_00628E50;
+extern s32 lvinfo;
 
 /* Synthesized from m2c (0x0046E930) */
 typedef struct UnkObj46E930_elem
@@ -679,8 +679,8 @@ void func_0046E930(void)
 {
     func_0014E8F0(func_00104B28(0xAD1), 1, 0, func_0046E848, 0, 0);
     func_0014E8F0(func_00104B28(0xAD2), 2, 0, func_0046E848, 0, 0);
-    func_0014E8F0(func_00104B28(0xAD3), 3, (((UnkObj46E930_elem *)(u8 *)(&data_00628E50))->mField4C & 0xFFFF00) != 0x40900, func_0046E848, 0, 0);
-    func_0014E8F0(func_00104B28(0xAD4), 4, (((UnkObj46E930_elem *)(u8 *)(&data_00628E50))->mField4C & 0xFFFF00) != 0x40900, func_0046E848, 0, 0);
+    func_0014E8F0(func_00104B28(0xAD3), 3, (((UnkObj46E930_elem *)(u8 *)(&lvinfo))->mField4C & 0xFFFF00) != 0x40900, func_0046E848, 0, 0);
+    func_0014E8F0(func_00104B28(0xAD4), 4, (((UnkObj46E930_elem *)(u8 *)(&lvinfo))->mField4C & 0xFFFF00) != 0x40900, func_0046E848, 0, 0);
 }
 
 /* Synthesized from m2c (0x0046C758) */
@@ -980,7 +980,7 @@ void func_0046EA48(UnkObj46EA48 *arg0)
     }
     if (func_004F5550() == 0)
     {
-        if (((UnkObj46EA48_elem *)&data_00628E50)->mField4D == 0xA)
+        if (((UnkObj46EA48_elem *)&lvinfo)->mField4D == 0xA)
         {
             func_0014E8F0(func_00104B28(0x174D), -1, 0, func_0046E110, NULL, 0.0f);
         }
@@ -995,7 +995,7 @@ void func_0046EA48(UnkObj46EA48 *arg0)
             func_00151798(func_0014E360(), data_006B6BB8 > 0);
         }
     }
-    if (!(((UnkObj46EA48_elem *)&data_00628E50)->mField50 & 0x10000000))
+    if (!(((UnkObj46EA48_elem *)&lvinfo)->mField50 & 0x10000000))
     {
         if (func_004F5550() != 0 && arg0->mField38 == 0)
         {
@@ -1003,7 +1003,7 @@ void func_0046EA48(UnkObj46EA48 *arg0)
         }
         if (func_004F5550() == 0)
         {
-            if ((((UnkObj46EA48_elem *)&data_00628E50)->mField50 & 0x04000000))
+            if ((((UnkObj46EA48_elem *)&lvinfo)->mField50 & 0x04000000))
             {
                 func_0014E8F0(func_00104B28(0x1751), -1, 0, func_0046E488, NULL, 0.0f);
             }

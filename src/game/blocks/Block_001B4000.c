@@ -355,7 +355,7 @@ void func_001B5450(void)
     return;
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 s32 *func_00185168(s32);
 s32 padNumFromExtref(s32);
 void *padPtrFromNum(s32);
@@ -411,7 +411,7 @@ void *func_001B54C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5,
     sp20 = arg4;
     if (arg5 == ((void *)0))
     {
-        if (((UnkObj1B54C0_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA)
+        if (((UnkObj1B54C0_elem *)(u8 *)(&lvinfo))->mField4D == 0xA)
         {
             var_s0 = &data_00650490;
         }
@@ -428,7 +428,7 @@ void *func_001B54C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5,
     temp_v0 = func_001B5638(arg0, arg1, arg2, arg3, &sp10, var_s0, arg6, arg7, arg_sp0, arg_sp8);
     temp_t0 = ((UnkObj1B54C0_temp_v0 *)temp_v0)->mField7C;
     ((UnkObj1B54C0_temp_t0 *)temp_t0)->mField38 = temp_v0_2;
-    if (((UnkObj1B54C0_elem *)(u8 *)(&data_00628E50))->mField4D == 6)
+    if (((UnkObj1B54C0_elem *)(u8 *)(&lvinfo))->mField4D == 6)
     {
         temp_v0_4 = func_00185168(sp20);
         if (temp_v0_4 != ((void *)0))
@@ -601,7 +601,7 @@ s32 func_001B7ED8(UnkObj1B7ED8 *arg0, UnkObj1B7ED8_arg1 *arg1, s32 *arg2, s32 *a
     {
         func_00144028(own->mField14);
     }
-    if (!(((UnkObj1B7ED8_elem *)&data_00628E50)->mField4E == 0x11 && other->mField08 == ((UnkObj1B7ED8_elem *)&data_00628E50)->mField90))
+    if (!(((UnkObj1B7ED8_elem *)&lvinfo)->mField4E == 0x11 && other->mField08 == ((UnkObj1B7ED8_elem *)&lvinfo)->mField90))
     {
         if ((other->mField44 == 1 && (((UnkObj1B7ED8_elem *)((own->mField14 * 0x29C) + (s32)data_00682F2C))->mField0C & 2)) || other->mField44 == 0)
         {
@@ -754,9 +754,9 @@ void func_001B6A80(UnkObj1B6A80 *arg0)
                 goto block_31;
             }
 block_12:
-            if (((UnkObj1B6A80_var_t3_2 *)&data_00628E50)->mField4D == 0xA)
+            if (((UnkObj1B6A80_var_t3_2 *)&lvinfo)->mField4D == 0xA)
             {
-                if (!(((UnkObj1B6A80_var_t3_2 *)&data_00628E50)->mField50 & 0x40))
+                if (!(((UnkObj1B6A80_var_t3_2 *)&lvinfo)->mField50 & 0x40))
                 {
                     var_f20 = ((UnkObj1B6A80_temp_a7 *)temp_a7)->mField10;
                 }

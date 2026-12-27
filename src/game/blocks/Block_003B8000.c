@@ -495,7 +495,7 @@ s32 func_003B9778(void)
     return 0;
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 f32 func_001BF6C0(s32);
 void func_001C0EF8(void *, s32, void *);
 void func_001D07A0(void *, s32);
@@ -578,7 +578,7 @@ void func_003B8498(s32 arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4)
     }
     func_0039F298();
     func_001D3218(chr, arg1, arg2, player->mField104);
-    if (arg3 != 0 || (lvlevelnum == 4 && ((UnkObj3B8498_elem *)&data_00628E50)->mField4D == 0xA && lvnumplayers >= 2 && ((UnkObj3B8498_elem *)&data_00628E50)->mField50 & 0x200))
+    if (arg3 != 0 || (lvlevelnum == 4 && ((UnkObj3B8498_elem *)&lvinfo)->mField4D == 0xA && lvnumplayers >= 2 && ((UnkObj3B8498_elem *)&lvinfo)->mField50 & 0x200))
     {
         func_001D07A0(player, 2);
         if (((UnkObj3B8498_temp_t1 *)player->mField08)->mField21C & 0x10000)

@@ -373,7 +373,7 @@ void func_00392A48(u8 *arg0)
     return;
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 void func_001C7C68(s32);
 s32 func_00100A50();
 void func_0010EE10(s32, s32);
@@ -401,7 +401,7 @@ void func_00391D70(void)
     s32 var_s1;
     void *temp_a0;
 
-    ((UnkObj391D70_elem *)(u8 *)(&data_00628E50))->mField50 = (s32) (((UnkObj391D70_elem *)(u8 *)(&data_00628E50))->mField50 | 0x200);
+    ((UnkObj391D70_elem *)(u8 *)(&lvinfo))->mField50 = (s32) (((UnkObj391D70_elem *)(u8 *)(&lvinfo))->mField50 | 0x200);
     func_001414E8();
     for (var_s1 = 0; var_s1 < lvnumplayers; var_s1++)
     {

@@ -1045,7 +1045,7 @@ extern char data_006D72F8;
 extern s32 data_006D7358;
 extern char data_006D7C70;
 s32 func_001438A0();
-extern char data_00628E50;
+extern char lvinfo;
 
 /* Synthesized from m2c (0x00112B48) */
 typedef struct UnkObj112B48_elem
@@ -1081,7 +1081,7 @@ s32 func_00112B48(s32 arg0)
         }
         else
         {
-            if ((((UnkObj112B48_elem *)(u8 *)((void *)&data_00628E50))->mField4D != 0xA) || (var_t3 = &data_006182D0, ((((UnkObj112B48_elem *)(u8 *)((void *)&data_00628E50))->mField50 & 0x40) != 0)))
+            if ((((UnkObj112B48_elem *)(u8 *)((void *)&lvinfo))->mField4D != 0xA) || (var_t3 = &data_006182D0, ((((UnkObj112B48_elem *)(u8 *)((void *)&lvinfo))->mField50 & 0x40) != 0)))
             {
                 var_a0 = *(s32 *)((4 * *var_t3) + &data_006D72F8);
             }

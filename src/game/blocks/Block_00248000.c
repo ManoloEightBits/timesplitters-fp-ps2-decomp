@@ -1056,7 +1056,7 @@ void func_0024A2B0(UnkObj24A2B0 *arg0)
 }
 
 extern s32 data_00628F9C;
-extern s32 data_00628E50;
+extern s32 lvinfo;
 extern s32 data_00653B00;
 s32 func_00104B28(s32);
 void func_00111A00(void *);
@@ -1102,23 +1102,23 @@ void func_0024BED0(UnkObj24BED0 *arg0)
     s32 text;
     s32 i;
 
-    if (((UnkObj24BED0_elem *)&data_00628E50)->mField4D == 9 && ((UnkObj24BED0_elem *)&data_00628E50)->mField4E != 0xA && ((UnkObj24BED0_elem *)&data_00628E50)->mField5C > 0)
+    if (((UnkObj24BED0_elem *)&lvinfo)->mField4D == 9 && ((UnkObj24BED0_elem *)&lvinfo)->mField4E != 0xA && ((UnkObj24BED0_elem *)&lvinfo)->mField5C > 0)
     {
-        if (((UnkObj24BED0_elem *)&data_00628E50)->mField50 & 1)
+        if (((UnkObj24BED0_elem *)&lvinfo)->mField50 & 1)
         {
-            left = ((UnkObj24BED0_elem *)&data_00628E50)->mField5C - func_0013A188(arg0->mField84);
+            left = ((UnkObj24BED0_elem *)&lvinfo)->mField5C - func_0013A188(arg0->mField84);
         }
         else if (func_004F5858() != 0)
         {
-            left = ((UnkObj24BED0_elem *)&data_00628E50)->mField5C - func_0013A260(arg0->mField08);
+            left = ((UnkObj24BED0_elem *)&lvinfo)->mField5C - func_0013A260(arg0->mField08);
         }
         else
         {
-            left = ((UnkObj24BED0_elem *)&data_00628E50)->mField5C - ((UnkObj24BED0_elem *)(arg0->mField08 * 0xEB0 + data_00653B00))->mFieldA74;
+            left = ((UnkObj24BED0_elem *)&lvinfo)->mField5C - ((UnkObj24BED0_elem *)(arg0->mField08 * 0xEB0 + data_00653B00))->mFieldA74;
         }
-        if ((((UnkObj24BED0_elem *)&data_00628E50)->mField4E != 0x12 || arg0->mField00 == data_00628F9C) && left == 1)
+        if ((((UnkObj24BED0_elem *)&lvinfo)->mField4E != 0x12 || arg0->mField00 == data_00628F9C) && left == 1)
         {
-            if (((UnkObj24BED0_elem *)&data_00628E50)->mField50 & 1)
+            if (((UnkObj24BED0_elem *)&lvinfo)->mField50 & 1)
             {
                 text = vafmt("%s\n%s", func_00104B28(arg0->mField84 + 0xAD0), func_00104B28(0x18AC));
             }

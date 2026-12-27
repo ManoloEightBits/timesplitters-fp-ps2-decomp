@@ -294,22 +294,22 @@ typedef struct UnkObj628E50
     s32 mField50;
 } UnkObj628E50;
 
-extern UnkObj628E50 data_00628E50;
+extern UnkObj628E50 lvinfo;
 
 s32 func_0013BB20(void)
 {
     s32 var_v0 = 0;
 
-    if (data_00628E50.mField4D != 0xA)
+    if (lvinfo.mField4D != 0xA)
     {
-        var_v0 = data_00628E50.mField50 & 0x8000;
+        var_v0 = lvinfo.mField50 & 0x8000;
     }
     return var_v0;
 }
 
 s32 func_0013BBB8(void)
 {
-    return (data_00628E50.mField4D != 0xA) && ((data_00628E50.mField50 & 0x40) == 0);
+    return (lvinfo.mField4D != 0xA) && ((lvinfo.mField50 & 0x40) == 0);
 }
 
 extern void * data_007BA19C;
@@ -576,10 +576,10 @@ s32 func_0013B3A0(void)
     s32 var_v0;
 
     var_v0 = 0;
-    if ((((UnkObj13B3A0_elem *)(u8 *)((u8 *)&data_00628E50))->mField4D == 0xA) && (lvlevelnum != 0x64) && (lvlevelnum != 0x38))
+    if ((((UnkObj13B3A0_elem *)(u8 *)((u8 *)&lvinfo))->mField4D == 0xA) && (lvlevelnum != 0x64) && (lvlevelnum != 0x38))
     {
         {
-            s32 value = (((UnkObj13B3A0_elem *)(u8 *)((u8 *)&data_00628E50))->mField50 & 0x40);
+            s32 value = (((UnkObj13B3A0_elem *)(u8 *)((u8 *)&lvinfo))->mField50 & 0x40);
 
             var_v0 = value == 0;
         }
@@ -666,12 +666,12 @@ f32 func_0013BBF8(void)
     f32 var_f0;
 
     var_f0 = 1.6f;
-    if (!(((UnkObj13BBF8_elem *)(u8 *)((u8 *)&data_00628E50))->mField50 & 0x40))
+    if (!(((UnkObj13BBF8_elem *)(u8 *)((u8 *)&lvinfo))->mField50 & 0x40))
     {
-        if (((UnkObj13BBF8_elem *)(u8 *)((u8 *)&data_00628E50))->mField4D == 0xA)
+        if (((UnkObj13BBF8_elem *)(u8 *)((u8 *)&lvinfo))->mField4D == 0xA)
         {
             var_f0 = 4.0f;
-            if (!(((UnkObj13BBF8_elem *)(u8 *)((u8 *)&data_00628E50))->mField54 & 0x10000))
+            if (!(((UnkObj13BBF8_elem *)(u8 *)((u8 *)&lvinfo))->mField54 & 0x10000))
             {
                 var_f0 = 1.75f;
             }
@@ -778,15 +778,15 @@ void func_0013A798(UnkObj13A798 *arg0, s32 arg1, s32 arg2)
 {
     UnkObj13A798_temp_s1 *chr;
 
-    if (arg0 != NULL && ((UnkObj13A798_temp_s2 *)&data_00628E50)->mField4E == 0x12 && arg0->mField00 != data_00628F9C)
+    if (arg0 != NULL && ((UnkObj13A798_temp_s2 *)&lvinfo)->mField4E == 0x12 && arg0->mField00 != data_00628F9C)
     {
         return;
     }
-    if (((UnkObj13A798_temp_s2 *)&data_00628E50)->mField4E == 0x13 && ((UnkObj13A798_temp_t1 *)((arg1 * 0xEB0) + data_00653B00))->mField08 >= lvnumplayers && func_001D2820(((UnkObj13A798_temp_t1 *)((arg1 * 0xEB0) + data_00653B00))->mField48))
+    if (((UnkObj13A798_temp_s2 *)&lvinfo)->mField4E == 0x13 && ((UnkObj13A798_temp_t1 *)((arg1 * 0xEB0) + data_00653B00))->mField08 >= lvnumplayers && func_001D2820(((UnkObj13A798_temp_t1 *)((arg1 * 0xEB0) + data_00653B00))->mField48))
     {
         return;
     }
-    if (arg0 != NULL && ((UnkObj13A798_temp_s2 *)&data_00628E50)->mField4E == 0x13 && arg0->mField08 >= lvnumplayers && func_001D2820(arg0->mField48))
+    if (arg0 != NULL && ((UnkObj13A798_temp_s2 *)&lvinfo)->mField4E == 0x13 && arg0->mField08 >= lvnumplayers && func_001D2820(arg0->mField48))
     {
         ((UnkObj13A798_temp_t0 *)((arg1 * 2) + ((UnkObj13A798_data_00628F94 *)data_00628F94)->mField7C + 0xA10))->mField08 += arg2;
         return;
@@ -795,7 +795,7 @@ void func_0013A798(UnkObj13A798 *arg0, s32 arg1, s32 arg2)
     {
         chr = (void *)(data_00653B00 + arg1 * 0xEB0);
         chr->mFieldA5A++;
-        if (((UnkObj13A798_temp_s2 *)&data_00628E50)->mField6C != 0 && (s16) chr->mFieldA68 > 0)
+        if (((UnkObj13A798_temp_s2 *)&lvinfo)->mField6C != 0 && (s16) chr->mFieldA68 > 0)
         {
             chr->mFieldA68--;
         }
@@ -803,15 +803,15 @@ void func_0013A798(UnkObj13A798 *arg0, s32 arg1, s32 arg2)
         {
             ((UnkObj13A798_temp_t2_2 *)((arg1 * 2) + ((u8 *)arg0) + 0xA10))->mField08 += arg2;
         }
-        if (((UnkObj13A798_temp_s2 *)&data_00628E50)->mField4D == 9 && ((UnkObj13A798_temp_s2 *)&data_00628E50)->mField6C == 0 && ((UnkObj13A798_temp_s2 *)&data_00628E50)->mField4E != 0xA)
+        if (((UnkObj13A798_temp_s2 *)&lvinfo)->mField4D == 9 && ((UnkObj13A798_temp_s2 *)&lvinfo)->mField6C == 0 && ((UnkObj13A798_temp_s2 *)&lvinfo)->mField4E != 0xA)
         {
-            if (((UnkObj13A798_temp_s2 *)&data_00628E50)->mField50 & 0x10)
+            if (((UnkObj13A798_temp_s2 *)&lvinfo)->mField50 & 0x10)
             {
                 func_0013A208(chr->mField84, -arg2);
             }
             if ((void *)arg0 == (void *)chr)
             {
-                if (((UnkObj13A798_temp_s2 *)&data_00628E50)->mField50 & 0x20)
+                if (((UnkObj13A798_temp_s2 *)&lvinfo)->mField50 & 0x20)
                 {
                     func_0013A208(chr->mField84, -arg2);
                 }

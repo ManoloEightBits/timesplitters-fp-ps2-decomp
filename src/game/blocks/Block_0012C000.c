@@ -324,7 +324,7 @@ void func_0012E6F8(s32 arg0, s32 arg1, s32 arg2, UnkObj12E6F8_arg3 *arg3)
     arg3->mField08 = (f32) (arg3->mField08 * 0.01f);
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 extern f32 data_00628F88;
 void *func_001BF528();
 
@@ -357,7 +357,7 @@ void func_0012FC60(UnkObj12FC60 *arg0, f32 fparg0)
     void *temp_t3;
 
     var_f20 = fparg0;
-    if ((((UnkObj12FC60_elem *)(u8 *)(&data_00628E50))->mField50 & 0x800) && !(((UnkObj12FC60_elem *)(u8 *)(&data_00628E50))->mField54 & 0x02000000) && (func_001BF528() != ((void *)0)) && (((UnkObj12FC60_elem *)(u8 *)(func_001BF528()))->mField218 != 0x1B))
+    if ((((UnkObj12FC60_elem *)(u8 *)(&lvinfo))->mField50 & 0x800) && !(((UnkObj12FC60_elem *)(u8 *)(&lvinfo))->mField54 & 0x02000000) && (func_001BF528() != ((void *)0)) && (((UnkObj12FC60_elem *)(u8 *)(func_001BF528()))->mField218 != 0x1B))
     {
         var_f20 *= data_00628F88;
     }
@@ -539,7 +539,7 @@ void func_0012DEC8(UnkObj12DEC8 *arg0, s32 arg1, f32 fparg0)
     u32 temp_t2;
 
     var_f20 = fparg0;
-    if ((((UnkObj12DEC8_elem *)(u8 *)(&data_00628E50))->mField50 & 0x800) && !(((UnkObj12DEC8_elem *)(u8 *)(&data_00628E50))->mField54 & 0x02000000) && (func_001BF528() != ((void *)0)) && (((UnkObj12DEC8_elem *)(u8 *)(func_001BF528()))->mField218 != 0x1B) && (var_f20 > 0.0f))
+    if ((((UnkObj12DEC8_elem *)(u8 *)(&lvinfo))->mField50 & 0x800) && !(((UnkObj12DEC8_elem *)(u8 *)(&lvinfo))->mField54 & 0x02000000) && (func_001BF528() != ((void *)0)) && (((UnkObj12DEC8_elem *)(u8 *)(func_001BF528()))->mField218 != 0x1B) && (var_f20 > 0.0f))
     {
         arg0->mField1B0 = var_f20;
         var_f20 *= var_f20 / (var_f20 * data_00628F88);
@@ -696,4 +696,12 @@ s32 func_0012F8F0(UnkObj12F8F0 *arg0)
         return var_v0;
     }
     return 0;
+}
+
+extern char data_006227C0;
+extern char data_00624520;
+
+s64 func_0012C948(s32 arg0)
+{
+    return *(s64 *)(*(s16 *)((arg0 * 2) + &data_00624520) * 8 + &data_006227C0);
 }

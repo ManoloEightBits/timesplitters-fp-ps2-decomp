@@ -40,7 +40,7 @@ f32 func_001B2460(s32 arg0)
     return var_f0;
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 extern char data_0064F7F0;
 extern f32 data_0064F80C;
 
@@ -57,9 +57,9 @@ f32 func_001B2890(void)
 {
     f32 var_f0;
 
-    if (((UnkObj1B2890_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA)
+    if (((UnkObj1B2890_elem *)(u8 *)(&lvinfo))->mField4D == 0xA)
     {
-        var_f0 = *(f32 *)((((UnkObj1B2890_elem *)(u8 *)(&data_00628E50))->mField4F * 4) + (u8 *)&data_0064F7F0);
+        var_f0 = *(f32 *)((((UnkObj1B2890_elem *)(u8 *)(&lvinfo))->mField4F * 4) + (u8 *)&data_0064F7F0);
     }
     else
     {
@@ -83,9 +83,9 @@ f32 func_001B28E8(void)
 {
     f32 var_f0;
 
-    if (((UnkObj1B28E8_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA)
+    if (((UnkObj1B28E8_elem *)(u8 *)(&lvinfo))->mField4D == 0xA)
     {
-        var_f0 = *(f32 *)((((UnkObj1B28E8_elem *)(u8 *)(&data_00628E50))->mField4F * 4) + (u8 *)&data_0064F800);
+        var_f0 = *(f32 *)((((UnkObj1B28E8_elem *)(u8 *)(&lvinfo))->mField4F * 4) + (u8 *)&data_0064F800);
     }
     else
     {
@@ -408,13 +408,13 @@ f32 func_001B2558(void)
     f32 var_f1;
 
     var_f1 = 1.0f;
-    if (((UnkObj1B2558_elem *)(u8 *)(&data_00628E50))->mField50 & 0x08000040)
+    if (((UnkObj1B2558_elem *)(u8 *)(&lvinfo))->mField50 & 0x08000040)
     {
         var_f1 = ((UnkObj1B2558_elem *)(u8 *)((*(void **)((u8 *)(func_00380AB0()) + 0x6C))))->mField04;
     }
-    if (((UnkObj1B2558_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA)
+    if (((UnkObj1B2558_elem *)(u8 *)(&lvinfo))->mField4D == 0xA)
     {
-        return ((f32 *)&data_0064F798)[((UnkObj1B2558_elem *)(u8 *)(&data_00628E50))->mField4F] * var_f1;
+        return ((f32 *)&data_0064F798)[((UnkObj1B2558_elem *)(u8 *)(&lvinfo))->mField4F] * var_f1;
     }
     else
     {

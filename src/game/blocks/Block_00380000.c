@@ -170,7 +170,7 @@ s32 func_003826D0(s32 arg0)
     return (s32) (((f32) (s32) (((f32) arg0 * 1e+01f) / temp_f2) * temp_f2) / 1e+01f);
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 void func_00161168(s32);
 void func_00381380(void);
 
@@ -190,17 +190,17 @@ void func_003814E0(void)
     s32 var_s0;
 
     var_s0 = 0;
-    temp_s2 = ((UnkObj3814E0_elem *)(u8 *)(&data_00628E50))->mField50;
-    temp_s3 = ((UnkObj3814E0_elem *)(u8 *)(&data_00628E50))->mField68;
-    ((UnkObj3814E0_elem *)(u8 *)(&data_00628E50))->mField50 = (s32) (temp_s2 | 0x40);
+    temp_s2 = ((UnkObj3814E0_elem *)(u8 *)(&lvinfo))->mField50;
+    temp_s3 = ((UnkObj3814E0_elem *)(u8 *)(&lvinfo))->mField68;
+    ((UnkObj3814E0_elem *)(u8 *)(&lvinfo))->mField50 = (s32) (temp_s2 | 0x40);
     do
     {
-        ((UnkObj3814E0_elem *)(u8 *)(&data_00628E50))->mField68 = var_s0;
+        ((UnkObj3814E0_elem *)(u8 *)(&lvinfo))->mField68 = var_s0;
         var_s0 += 1;
         func_00381380();
     } while (var_s0 < 0x15);
-    ((UnkObj3814E0_elem *)(u8 *)(&data_00628E50))->mField50 = temp_s2;
-    ((UnkObj3814E0_elem *)(u8 *)(&data_00628E50))->mField68 = temp_s3;
+    ((UnkObj3814E0_elem *)(u8 *)(&lvinfo))->mField50 = temp_s2;
+    ((UnkObj3814E0_elem *)(u8 *)(&lvinfo))->mField68 = temp_s3;
     func_00161168(0x400000);
 }
 
@@ -471,13 +471,13 @@ void challengeMessagesTick(void)
             temp_a0 = ((UnkObj3820E8_temp_v0 *)temp_v0)->mField1C + var_s0;
             if ((((UnkObj3820E8_temp_a0 *)temp_a0)->mField04 == 0) && (((UnkObj3820E8_temp_a0 *)temp_a0)->mField00 & 1 & 0xFFFF))
             {
-                if (((func_00383DB8(temp_a0) - *(s32 *)((currentplayer->localnum * 4) + (u8 *)&data_008292A8)) < (data_0066EBA8 * 0xA)) && !(((UnkObj3820E8_elem *)(u8 *)(&data_00628E50))->mField54 & 2))
+                if (((func_00383DB8(temp_a0) - *(s32 *)((currentplayer->localnum * 4) + (u8 *)&data_008292A8)) < (data_0066EBA8 * 0xA)) && !(((UnkObj3820E8_elem *)(u8 *)(&lvinfo))->mField54 & 2))
                 {
                     hudAddMessage(0, 3, func_00104B28(0xE40), 0.0f);
                     func_00111B00(&sp0);
                     sp0.mField00 = 0xD4A;
                     func_00111A00(&sp0);
-                    ((UnkObj3820E8_elem *)(u8 *)(&data_00628E50))->mField54 = (s32) (((UnkObj3820E8_elem *)(u8 *)(&data_00628E50))->mField54 | 2);
+                    ((UnkObj3820E8_elem *)(u8 *)(&lvinfo))->mField54 = (s32) (((UnkObj3820E8_elem *)(u8 *)(&lvinfo))->mField54 | 2);
                 }
             }
             var_s1 += 1;
@@ -691,9 +691,9 @@ typedef struct UnkObj381380_elem
 void func_00381380(void)
 {
     data_0069CE80 = 0;
-    if (((UnkObj381380_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40)
+    if (((UnkObj381380_elem *)(u8 *)(&lvinfo))->mField50 & 0x40)
     {
-        switch (((UnkObj381380_elem *)(u8 *)(&data_00628E50))->mField68)
+        switch (((UnkObj381380_elem *)(u8 *)(&lvinfo))->mField68)
         {
         default:
             goto case1_default;

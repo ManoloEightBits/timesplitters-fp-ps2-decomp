@@ -138,7 +138,7 @@ void func_001CA380(UnkObj1CA380 *arg0, s32 arg1)
     return;
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 s32 func_00104B28(s32);
 void func_002491E0(s32, s32, s32, f32, s32);
 
@@ -168,7 +168,7 @@ typedef struct UnkObj1C9980_elem
 
 void func_001C9980(UnkObj1C9980 *arg0, UnkObj1C9980_arg1 *arg1)
 {
-    if ((((UnkObj1C9980_elem *)(u8 *)(&data_00628E50))->mField4D != 0xA) && (arg0->mField08 != 0) && (arg1->mField08 != ((UnkObj1C9980_elem *)(u8 *)((*(void **)((u8 *)(arg0->mField14) + 0x7C))))->mField08) && !(((UnkObj1C9980_elem *)(u8 *)(&data_00628E50))->mField50 & 0x800000))
+    if ((((UnkObj1C9980_elem *)(u8 *)(&lvinfo))->mField4D != 0xA) && (arg0->mField08 != 0) && (arg1->mField08 != ((UnkObj1C9980_elem *)(u8 *)((*(void **)((u8 *)(arg0->mField14) + 0x7C))))->mField08) && !(((UnkObj1C9980_elem *)(u8 *)(&lvinfo))->mField50 & 0x800000))
     {
         func_002491E0(arg0->mField04, func_00104B28(0x15EF), arg1->mField08, 0.0f, 0);
     }
@@ -274,20 +274,20 @@ void func_001C8730(void)
     s32 var_s1;
     u8 var_a0;
 
-    if (!(((UnkObj1C8730_elem *)(u8 *)(&data_00628E50))->mField50 & 0x20000000) && (lvlevelnum != 0x65) && (lvlevelnum != 0x66) && (lvlevelnum != 0x67) && (lvlevelnum != 0x68) && (lvlevelnum != 0x69) && (lvlevelnum != 0x6A) && (lvlevelnum != 0x6B))
+    if (!(((UnkObj1C8730_elem *)(u8 *)(&lvinfo))->mField50 & 0x20000000) && (lvlevelnum != 0x65) && (lvlevelnum != 0x66) && (lvlevelnum != 0x67) && (lvlevelnum != 0x68) && (lvlevelnum != 0x69) && (lvlevelnum != 0x6A) && (lvlevelnum != 0x6B))
     {
         for (var_s1 = 0; var_s1 < lvnumplayers; var_s1++)
         {
-            if (!(!(((UnkObj1C8730_elem *)(u8 *)(&data_00628E50))->mField50 & 0x800000)))
+            if (!(!(((UnkObj1C8730_elem *)(u8 *)(&lvinfo))->mField50 & 0x800000)))
             {
-                ((UnkObj1C8730_elem *)(u8 *)((var_s1 + func_00142F40())))->mField24 = (u8) *((u8 *)&data_00628E50 + 0x14 + var_s1);
+                ((UnkObj1C8730_elem *)(u8 *)((var_s1 + func_00142F40())))->mField24 = (u8) *((u8 *)&lvinfo + 0x14 + var_s1);
                 var_a0 = ((UnkObj1C8730_elem *)(u8 *)((var_s1 + func_00142F40())))->mField24;
             }
             else
             {
-                var_a0 = *((u8 *)&data_00628E50 + 0x14 + var_s1);
+                var_a0 = *((u8 *)&lvinfo + 0x14 + var_s1);
             }
-            if (!(((UnkObj1C8730_elem *)(u8 *)(&data_00628E50))->mField50 & 0x100000))
+            if (!(((UnkObj1C8730_elem *)(u8 *)(&lvinfo))->mField50 & 0x100000))
             {
                 func_001D4770(var_a0, var_a0);
             }

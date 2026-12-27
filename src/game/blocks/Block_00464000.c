@@ -128,7 +128,7 @@ void func_004649C0(UnkObj4649C0 *arg0, s32 arg1, u32 arg2)
 extern s32 data_006B6890;
 extern s32 data_0082E9EC;
 extern s32 data_0082E9F0;
-extern s32 data_00628E50;
+extern s32 lvinfo;
 extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
 extern char data_0082D8A8;
@@ -178,9 +178,9 @@ void func_00466AF0(u32 arg0)
     {
         temp_s3 = arg0 * 4;
         temp_s2 = *(s32 *)(temp_s3 + (u8 *)&data_0082D8A8);
-        if ((func_00466178(currentplayer->localnum) != 0) && (((UnkObj466AF0_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40))
+        if ((func_00466178(currentplayer->localnum) != 0) && (((UnkObj466AF0_elem *)(u8 *)(&lvinfo))->mField50 & 0x40))
         {
-            if (((UnkObj466AF0_elem *)(u8 *)(&data_00628E50))->mField68 == 0x13)
+            if (((UnkObj466AF0_elem *)(u8 *)(&lvinfo))->mField68 == 0x13)
             {
                 temp_a2 = data_0066EBAC - 1;
                 func_001226E8(0, 0, (s32) (temp_a2 + (temp_a2 >> 0x1F)) >> 1, data_0066EBB0 - 1);
@@ -634,7 +634,7 @@ void func_00466290(u32 arg0)
     if (arg0 < 4)
     {
         item = ((void **)&data_0082D8A8)[arg0];
-        if ((((UnkObj466290_elem *)&data_00628E50)->mField50 & 0x40) && ((UnkObj466290_elem *)&data_00628E50)->mField68 == 0x13)
+        if ((((UnkObj466290_elem *)&lvinfo)->mField50 & 0x40) && ((UnkObj466290_elem *)&lvinfo)->mField68 == 0x13)
         {
             func_001226E8(0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
         }
@@ -861,7 +861,7 @@ void func_004667A8(u32 arg0)
         func_00111B00(sp0);
         sp0[0] = 0xD6A;
         func_00111A00(sp0);
-        if ((((UnkObj4667A8_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40) && (((UnkObj4667A8_elem *)(u8 *)(&data_00628E50))->mField68 == 0x13))
+        if ((((UnkObj4667A8_elem *)(u8 *)(&lvinfo))->mField50 & 0x40) && (((UnkObj4667A8_elem *)(u8 *)(&lvinfo))->mField68 == 0x13))
         {
             func_00122738((s32)currentview + 0x224, 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
         }

@@ -748,7 +748,7 @@ s32 weatherIsInsideWeatherBounds(UnkObj22F2C0 *arg0, s32 arg1, s32 *arg2, s32 ar
 }
 
 extern s32 data_00805218;
-extern s32 data_00628E50;
+extern s32 lvinfo;
 extern s32 lvnumplayers;
 void *lvGetLevelSetup(s32);
 
@@ -802,7 +802,7 @@ void weatherPreload(void)
             }
         }
     }
-    if (!(((Options *)&data_00628E50)->flags & 0x100000) && ((Options *)&data_00628E50)->mode == 0xA && lvnumplayers >= 2)
+    if (!(((Options *)&lvinfo)->flags & 0x100000) && ((Options *)&lvinfo)->mode == 0xA && lvnumplayers >= 2)
     {
         data_00805210 = 0;
     }

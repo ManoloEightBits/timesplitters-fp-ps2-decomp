@@ -429,7 +429,7 @@ s32 func_00282BE8(UnkObj282BE8 *arg0, s32 arg1)
     return 0;
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 extern f32 data_00628F88;
 extern s32 updateframesi;
 extern f32 data_00669388;
@@ -510,7 +510,7 @@ void func_00280C00(UnkObj280C00 *arg0, s32 arg1)
             if (arg1 != 1)
             {
                 var_f20 = ((UnkObj280C00_temp_s1 *)temp_s1)->mFieldB34 * data_00669388;
-                if ((((UnkObj280C00_elem *)(u8 *)(&data_00628E50))->mField50 & 0x800) && !(((UnkObj280C00_elem *)(u8 *)(&data_00628E50))->mField54 & 0x02000000) && (func_001BF528() != ((void *)0)) && (((UnkObj280C00_elem *)(u8 *)(func_001BF528()))->mField218 != 0x1B))
+                if ((((UnkObj280C00_elem *)(u8 *)(&lvinfo))->mField50 & 0x800) && !(((UnkObj280C00_elem *)(u8 *)(&lvinfo))->mField54 & 0x02000000) && (func_001BF528() != ((void *)0)) && (((UnkObj280C00_elem *)(u8 *)(func_001BF528()))->mField218 != 0x1B))
                 {
                     var_f20 *= data_00628F88;
                 }

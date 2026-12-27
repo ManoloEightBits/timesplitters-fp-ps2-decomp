@@ -576,7 +576,7 @@ void *func_00501DB0(s32 arg0)
     return (((UnkObj501DB0_temp_a0 *)temp_a0)->mField08 == 0) ? ((void *)0) : temp_a0;
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 extern s32 lvlevelnum;
 extern char data_006E41B0;
 extern s32 data_006E64A4;
@@ -626,11 +626,11 @@ void func_005001F0(UnkObj5001F0 *arg0)
             func_004F8858(arg0);
         }
         func_004FEA70(arg0);
-        if ((((UnkObj5001F0_elem *)(u8 *)(&data_00628E50))->mField4E == 5) || (((UnkObj5001F0_elem *)(u8 *)(&data_00628E50))->mField4E == 6))
+        if ((((UnkObj5001F0_elem *)(u8 *)(&lvinfo))->mField4E == 5) || (((UnkObj5001F0_elem *)(u8 *)(&lvinfo))->mField4E == 6))
         {
             func_00500338(arg0, 0);
         }
-        if ((((UnkObj5001F0_elem *)(u8 *)(&data_00628E50))->mField4E == 9) || (((UnkObj5001F0_elem *)(u8 *)(&data_00628E50))->mField4E == 7))
+        if ((((UnkObj5001F0_elem *)(u8 *)(&lvinfo))->mField4E == 9) || (((UnkObj5001F0_elem *)(u8 *)(&lvinfo))->mField4E == 7))
         {
             temp_v0 = func_00500130(arg0);
             for (i = 0; i < arg0->mField20; i++)

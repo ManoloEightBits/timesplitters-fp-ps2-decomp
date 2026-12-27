@@ -315,7 +315,7 @@ void func_0027C770(s32 arg0, s32 arg1)
     return;
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 void func_003D0970();
 void func_003D4388();
 s32 func_003D65E8();
@@ -336,7 +336,7 @@ void func_0027E578(void)
     {
         func_003D4388();
     }
-    if ((((UnkObj27E578_var_t3 *)&data_00628E50)->mField4D == 3) && (((UnkObj27E578_var_t3 *)&data_00628E50)->mField02 > 0))
+    if ((((UnkObj27E578_var_t3 *)&lvinfo)->mField4D == 3) && (((UnkObj27E578_var_t3 *)&lvinfo)->mField02 > 0))
     {
         func_003D0970();
     }

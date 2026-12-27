@@ -142,7 +142,7 @@ void func_0016B260(void)
     return;
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 void func_0016B4E8(s32);
 void func_00198550();
 void func_002262D8();
@@ -202,17 +202,17 @@ void bgGfx(s32 arg0)
     func_0022ED68();
     dlSetZB(4);
     func_00309828(0);
-    if (!(((UnkObj16B8F0_elem *)(u8 *)(&data_00628E50))->mField50 & 0x20000200))
+    if (!(((UnkObj16B8F0_elem *)(u8 *)(&lvinfo))->mField50 & 0x20000200))
     {
         func_0016B870();
     }
     func_0016B4E8(arg0);
-    if (((UnkObj16B8F0_elem *)(u8 *)(&data_00628E50))->mField50 & 0x20000200)
+    if (((UnkObj16B8F0_elem *)(u8 *)(&lvinfo))->mField50 & 0x20000200)
     {
         func_0016B870();
     }
     func_00198550();
-    if (((UnkObj16B8F0_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40)
+    if (((UnkObj16B8F0_elem *)(u8 *)(&lvinfo))->mField50 & 0x40)
     {
         func_00383DF8();
     }
@@ -225,7 +225,7 @@ void bgGfx(s32 arg0)
     return;
 }
 
-extern s32 data_00646000;
+extern s32 leveltextures;
 extern s32 data_00646004;
 void func_00176DE0(s32 *, s32, s32, s32, s32);
 
@@ -271,7 +271,7 @@ void func_001686B8(UnkObj1686B8 *arg0)
             int tmp2 = ((var_s3 * 0xB4));
             temp_t2 = (*(s32 **)((u8 *)((arg0->mField00 + tmp2)) + 0xB4));
             temp_s1 = (u8 *)temp_t2 - (*temp_t2 * 0xB0);
-            func_00176DE0(temp_t2, data_00646000, arg0->mField30, data_00646004, arg0->mField34);
+            func_00176DE0(temp_t2, leveltextures, arg0->mField30, data_00646004, arg0->mField34);
             temp_t1 = ((UnkObj1686B8_temp_s1 *)temp_s1)->mField78;
             if (temp_t1 != ((void *)0))
             {

@@ -28,7 +28,7 @@ extern s32 data_0066B96C;
 extern s32 data_0066B970;
 extern s32 data_006B0F50;
 extern s32 data_0082BB00;
-extern s32 data_00628E50;
+extern s32 lvinfo;
 extern s32 * data_0066B95C;
 extern s32 * data_0066B960;
 void func_003D4400();
@@ -46,10 +46,10 @@ typedef struct UnkObj41A880_elem
 void func_0041A880(void)
 {
 
-    if (((UnkObj41A880_elem *)(u8 *)(&data_00628E50))->mField4D == 3)
+    if (((UnkObj41A880_elem *)(u8 *)(&lvinfo))->mField4D == 3)
     {
         func_005D7F08(data_0066B95C, 0, 0x548);
-        if (((UnkObj41A880_elem *)(u8 *)(&data_00628E50))->mField02 > 0)
+        if (((UnkObj41A880_elem *)(u8 *)(&lvinfo))->mField02 > 0)
         {
             func_005D7F08(data_0066B960, 0, 0x96C);
         }

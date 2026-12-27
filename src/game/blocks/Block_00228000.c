@@ -214,7 +214,7 @@ void weatherGetWindAtPosition(s32 arg0, s32 arg1, s32 arg2)
     return;
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 void *func_001FAB90();
 void func_0022C580(s32, s32);
 void dlSetBlend(s32);
@@ -265,7 +265,7 @@ void func_0022AE80(void)
 
     if (((UnkObj22AE80_elem *)(u8 *)(((currentview->num * 4) + (u8 *)&data_00660F38)))->mField2C != 0)
     {
-        if (!(((UnkObj22AE80_elem *)(u8 *)(&data_00628E50))->mField50 & 0x20000000))
+        if (!(((UnkObj22AE80_elem *)(u8 *)(&lvinfo))->mField50 & 0x20000000))
         {
             func_0022C580(0x70, 0x40);
         }
@@ -280,7 +280,7 @@ void func_0022AE80(void)
     temp_f3 = ((UnkObj22AE80_temp_t2 *)temp_t2)->mField5C;
     temp_f4 = ((UnkObj22AE80_temp_t2 *)temp_t2)->mField44;
     var_f20 = (((temp_f3 * 4e+01f) + (temp_f4 * 3e+01f)) - (temp_f3 * 15.0f * temp_f5)) - (temp_f5 * 25.0f * temp_f4);
-    if (((UnkObj22AE80_var_s0 *)&data_00628E50)->mField50 & 0x20000000)
+    if (((UnkObj22AE80_var_s0 *)&lvinfo)->mField50 & 0x20000000)
     {
         var_f20 *= 0.3f;
     }

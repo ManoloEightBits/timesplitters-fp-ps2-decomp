@@ -139,7 +139,7 @@ void func_0037F6C0(void)
     data_008292C0 = 0;
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 
 /* Synthesized from m2c (0x0037FF38) */
 typedef struct UnkObj37FF38_data_0069E878
@@ -159,10 +159,10 @@ s32 func_0037FF38(void)
 {
     s32 var_v0;
 
-    if (((UnkObj37FF38_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40)
+    if (((UnkObj37FF38_elem *)(u8 *)(&lvinfo))->mField50 & 0x40)
     {
         var_v0 = 0;
-        if (((UnkObj37FF38_elem *)(u8 *)(&data_00628E50))->mField68 == 0x13)
+        if (((UnkObj37FF38_elem *)(u8 *)(&lvinfo))->mField68 == 0x13)
         {
             var_v0 = ((UnkObj37FF38_data_0069E878 *)data_0069E878)->mField10;
         }

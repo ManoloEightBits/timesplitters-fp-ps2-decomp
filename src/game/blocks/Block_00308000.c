@@ -133,7 +133,7 @@ void func_00309828(s32 arg0)
     }
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 extern u8 data_00628E9D;
 void func_001128F0();
 void windowSetCurrent(s32);
@@ -238,7 +238,7 @@ void lvTickAfter(void)
     default:
         windowSetCurrent((s32)currentview + 0x224);
         func_0016F800();
-        if (((UnkObj3080B0_elem *)(u8 *)(&data_00628E50))->mField50 & 0x20000000)
+        if (((UnkObj3080B0_elem *)(u8 *)(&lvinfo))->mField50 & 0x20000000)
         {
             func_001D92C0();
             func_0023FC60();
@@ -273,7 +273,7 @@ void lvTickAfter(void)
         func_001858C8();
         func_00110E90();
         func_00466CC8();
-        if (((UnkObj3080B0_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA)
+        if (((UnkObj3080B0_elem *)(u8 *)(&lvinfo))->mField4D == 0xA)
         {
             if (((UnkObj3080B0_elem *)(u8 *)(&lvlevelnum))->mField00 == 0x38)
             {

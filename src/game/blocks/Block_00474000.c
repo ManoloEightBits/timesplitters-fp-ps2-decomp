@@ -212,7 +212,7 @@ void func_004749A0(void)
 }
 
 extern f32 data_00615DD8;
-extern char data_00628E50;
+extern char lvinfo;
 extern f32 data_00645108;
 void func_0010AAA8(s32);
 f32 func_0010B208(void *);
@@ -252,7 +252,7 @@ f32 func_00475350(UnkObj475350 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0, 
     do
     {
         temp_s1 = var_s0 + 1;
-        if (((UnkObj475350_elem *)(u8 *)((var_s0 + &data_00628E50)))->mField70 == 1)
+        if (((UnkObj475350_elem *)(u8 *)((var_s0 + &lvinfo)))->mField70 == 1)
         {
             if (arg3 != 0)
             {

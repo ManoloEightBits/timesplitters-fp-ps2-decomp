@@ -315,7 +315,7 @@ s32 func_00461430(void)
     return 0;
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 s32 func_001C7C18();
 
 /* Synthesized from m2c (0x00460C98) */
@@ -329,7 +329,7 @@ typedef struct UnkObj460C98_elem
 
 s32 func_00460C98(void)
 {
-    if (((UnkObj460C98_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA && lvnumplayers >= 2 && (func_001C7C18() != 0 || (((UnkObj460C98_elem *)(u8 *)(&data_00628E50))->mField50 & 0x200)))
+    if (((UnkObj460C98_elem *)(u8 *)(&lvinfo))->mField4D == 0xA && lvnumplayers >= 2 && (func_001C7C18() != 0 || (((UnkObj460C98_elem *)(u8 *)(&lvinfo))->mField50 & 0x200)))
         return 1;
     return 0;
 }
@@ -574,7 +574,7 @@ void func_00462128(void)
             }
         }
     }
-    if ((((UnkObj462128_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40) && ((UnkObj462128_elem *)(u8 *)(&data_00628E50))->mField68 == 0x13)
+    if ((((UnkObj462128_elem *)(u8 *)(&lvinfo))->mField50 & 0x40) && ((UnkObj462128_elem *)(u8 *)(&lvinfo))->mField68 == 0x13)
     {
         func_00122738((temp_s4 + 0x384), 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
     }

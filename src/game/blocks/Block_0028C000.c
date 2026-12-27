@@ -423,7 +423,7 @@ extern s32 data_0066C900;
 extern char data_0066CBF8;
 extern u32 data_00814500;
 extern u32 data_00814504;
-extern s32 data_00628E50;
+extern s32 lvinfo;
 extern s32 data_00628F80;
 extern s32 data_00628F8C;
 extern s32 data_0066EBA8;
@@ -455,7 +455,7 @@ void func_0028E070(s32 arg0)
     s32 temp_v0;
     void *temp_s1;
 
-    if (((((UnkObj28E070_elem *)(u8 *)(&data_00628E50))->mField4D != 0xA) || (((UnkObj28E070_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40)) && (arg0 >= 0) && (arg0 < 0x37) && ((data_00628F8C == 5) || (data_0066C900 == 0)) && (data_0081450C <= 0) && ((temp_s1 = (arg0 * 0xC) + &data_0066CBF8, ((((UnkObj28E070_temp_s1 *)temp_s1)->mField04 < 0x32) == 0)) || !((f32) (data_00628F80 - ((UnkObj28E070_temp_s1 *)temp_s1)->mField08) < ((f32) data_0066EBA8 * 3e+01f))) && ((func_00111EE8(data_008144FC) == 0) || ((u32) data_00814500 >= 0x37U) || (((UnkObj28E070_temp_s1 *)temp_s1)->mField04 >= ((UnkObj28E070_elem *)(u8 *)(((data_00814500 * 0xC) + &data_0066CBF8)))->mField04)))
+    if (((((UnkObj28E070_elem *)(u8 *)(&lvinfo))->mField4D != 0xA) || (((UnkObj28E070_elem *)(u8 *)(&lvinfo))->mField50 & 0x40)) && (arg0 >= 0) && (arg0 < 0x37) && ((data_00628F8C == 5) || (data_0066C900 == 0)) && (data_0081450C <= 0) && ((temp_s1 = (arg0 * 0xC) + &data_0066CBF8, ((((UnkObj28E070_temp_s1 *)temp_s1)->mField04 < 0x32) == 0)) || !((f32) (data_00628F80 - ((UnkObj28E070_temp_s1 *)temp_s1)->mField08) < ((f32) data_0066EBA8 * 3e+01f))) && ((func_00111EE8(data_008144FC) == 0) || ((u32) data_00814500 >= 0x37U) || (((UnkObj28E070_temp_s1 *)temp_s1)->mField04 >= ((UnkObj28E070_elem *)(u8 *)(((data_00814500 * 0xC) + &data_0066CBF8)))->mField04)))
     {
         if ((u32) data_00814504 < 0x37U)
         {

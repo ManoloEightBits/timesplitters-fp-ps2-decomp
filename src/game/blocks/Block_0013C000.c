@@ -90,7 +90,7 @@ void func_0013C718(void)
     func_0013C640();
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 void func_001344A0();
 s32 func_0013BB60();
 void func_0013C8B8(s32 arg0);
@@ -107,7 +107,7 @@ void func_0013CA98(void)
     func_001344A0();
     if (func_0013BB60() != 0)
     {
-        ((UnkObj13CA98_elem *)(u8 *)(&data_00628E50))->mField54 = (s32) (((UnkObj13CA98_elem *)(u8 *)(&data_00628E50))->mField54 | 0x8000);
+        ((UnkObj13CA98_elem *)(u8 *)(&lvinfo))->mField54 = (s32) (((UnkObj13CA98_elem *)(u8 *)(&lvinfo))->mField54 | 0x8000);
         func_0013C8B8(0);
     }
     return;
@@ -184,7 +184,7 @@ void func_0013C8B8(s32 arg0)
     {
         if (arg0 != 0)
         {
-            if ((((UnkObj13C8B8_elem *)(u8 *)(&data_00628E50))->mField4D != 3) && (((UnkObj13C8B8_elem *)(u8 *)(&data_00628E50))->mField4D != 7))
+            if ((((UnkObj13C8B8_elem *)(u8 *)(&lvinfo))->mField4D != 3) && (((UnkObj13C8B8_elem *)(u8 *)(&lvinfo))->mField4D != 7))
             {
                 data_00627F08 = 1;
                 gameRankingMessages();
@@ -193,7 +193,7 @@ void func_0013C8B8(s32 arg0)
         else
         {
         }
-        if (((UnkObj13C8B8_var_s0 *)&data_00628E50)->mField50 & 0x08000040)
+        if (((UnkObj13C8B8_var_s0 *)&lvinfo)->mField50 & 0x08000040)
         {
             func_0013BB80(8);
             func_00382D58();
@@ -477,13 +477,13 @@ void func_0013D808(void)
 {
     s32 var_s0;
 
-    if (((UnkObj13D808_elem *)(u8 *)(&data_00628E50))->mField60 != 0)
+    if (((UnkObj13D808_elem *)(u8 *)(&lvinfo))->mField60 != 0)
     {
         var_s0 = 0;
         while (1)
         {
             var_s0 += 1;
-            if (!(!(func_0013A188(var_s0) == ((UnkObj13D808_elem *)(u8 *)(&data_00628E50))->mField60)))
+            if (!(!(func_0013A188(var_s0) == ((UnkObj13D808_elem *)(u8 *)(&lvinfo))->mField60)))
             {
                 func_0013C8B8(1);
                 break;

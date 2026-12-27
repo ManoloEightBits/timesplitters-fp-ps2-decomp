@@ -629,7 +629,7 @@ void *func_001D8C90(s32 arg0)
     return temp_s0;
 }
 
-extern char data_00656168;
+extern char ricochetsoundarrays;
 extern f32 data_0061E60C;
 void func_001141B0(s32, s32, f32, f32);
 u32 func_00277E40();
@@ -646,7 +646,7 @@ void ricochetsfx(s32 arg0, s32 arg1, s32 arg2)
     {
         if (!(arg2 & 0x10000))
         {
-            temp_s1 = *(s32 **)((arg0 * 4) + &data_00656168);
+            temp_s1 = *(s32 **)((arg0 * 4) + &ricochetsoundarrays);
             var_t2 = temp_s1;
             if (*temp_s1 != 0)
             {

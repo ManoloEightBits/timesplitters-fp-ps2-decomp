@@ -503,7 +503,7 @@ s32 func_00134A78(s32 arg0)
     return var_v0;
 }
 
-extern s32 data_00628E50;
+extern s32 lvinfo;
 extern s32 lvnumplayers;
 s32 func_00134378(s32);
 s32 func_00134E18(s32 arg0, s32 arg1);
@@ -532,9 +532,9 @@ void func_001344A0(void)
     {
         if (func_00134E18(temp_v0, 0) == 1)
         {
-            if (((UnkObj1344A0_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA)
+            if (((UnkObj1344A0_elem *)(u8 *)(&lvinfo))->mField4D == 0xA)
             {
-                var_t3 = &data_00628E50;
+                var_t3 = &lvinfo;
                 if (lvnumplayers >= 2)
                 {
                     func_003B83B8();
@@ -551,9 +551,9 @@ void func_001344A0(void)
     else
     {
 block_5:
-        var_t3 = &data_00628E50;
+        var_t3 = &lvinfo;
 block_6:
-        if ((((UnkObj1344A0_var_t3 *)(&data_00628E50))->mField4D == 0xA) && (lvnumplayers > 1))
+        if ((((UnkObj1344A0_var_t3 *)(&lvinfo))->mField4D == 0xA) && (lvnumplayers > 1))
         {
             temp_v0_2 = func_00134378(1);
             if ((temp_v0_2 != -1) && (func_00134E18(temp_v0_2, 0) == 1))
@@ -900,7 +900,7 @@ s32 func_00135DE8(void)
 {
     s32 var_v0;
 
-    if (((((UnkObj135DE8_elem *)(u8 *)(&data_00628E50))->mField4D == 0xA) && (lvlevelnum != 0x64) && !(((UnkObj135DE8_elem *)(u8 *)(&data_00628E50))->mField50 & 0x40)) && !(lvlevelnum == 0x38))
+    if (((((UnkObj135DE8_elem *)(u8 *)(&lvinfo))->mField4D == 0xA) && (lvlevelnum != 0x64) && !(((UnkObj135DE8_elem *)(u8 *)(&lvinfo))->mField50 & 0x40)) && !(lvlevelnum == 0x38))
     {
         var_v0 = 0;
     }
