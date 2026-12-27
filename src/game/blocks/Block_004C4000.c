@@ -173,7 +173,7 @@ void func_004C6360(UnkObj4C6360 *arg0)
     arg0->mField00 = (s16) (s32) (data_006C44F0 + ((((UnkObj4C6360_temp_t0 *)temp_t0)->mField20 - (f32) data_006C44E0) * data_006C4510));
 }
 
-extern char data_006BB528;
+extern char tileset1;
 
 /* Synthesized from m2c (0x004C5F00) */
 typedef struct UnkObj4C5F00_elem
@@ -184,7 +184,7 @@ typedef struct UnkObj4C5F00_elem
 
 s32 func_004C5F00(s32 arg0)
 {
-    int tmp3 = ((u8) (((UnkObj4C5F00_elem *)(u8 *)((((arg0 * 0x140) + &data_006BB528)))))->mField12 >> 1);
+    int tmp3 = ((u8) (((UnkObj4C5F00_elem *)(u8 *)((((arg0 * 0x140) + &tileset1)))))->mField12 >> 1);
     return tmp3 & 1;
 }
 

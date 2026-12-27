@@ -221,7 +221,7 @@ s32 func_0048F448(s32 arg0)
     return var_s1;
 }
 
-extern char data_006BB528;
+extern char tileset1;
 
 /* Synthesized from m2c (0x0048F600) */
 typedef struct UnkObj48F600_temp_a0
@@ -237,7 +237,7 @@ s32 MM_TileBufferSize(s32 arg0)
 {
     void *temp_a0;
 
-    temp_a0 = (arg0 * 0x140) + &data_006BB528;
+    temp_a0 = (arg0 * 0x140) + &tileset1;
     return (((UnkObj48F600_temp_a0 *)temp_a0)->mField14 * ((UnkObj48F600_temp_a0 *)temp_a0)->mField1C * ((UnkObj48F600_temp_a0 *)temp_a0)->mField18 * 4) + 0x140;
 }
 

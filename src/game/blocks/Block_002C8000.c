@@ -353,7 +353,7 @@ s32 func_002CBB80(void)
 }
 
 extern char zbval;
-extern s32 data_00671390;
+extern s32 CurrentAddIndex;
 extern s32 data_0081D3C4;
 extern char data_0081D3D0;
 
@@ -373,7 +373,7 @@ s32 zbtestStartAddGlow(s32 arg0, s32 arg1, s32 arg2)
     s32 var_v0;
     void *temp_t3;
 
-    data_00671390 = 0;
+    CurrentAddIndex = 0;
     temp_a7 = data_0081D3C4 * 4;
     temp_t0 = *(s32 *)(temp_a7 + (u8 *)&data_0081D3D0);
     if (temp_t0 < 0x44)

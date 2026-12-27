@@ -586,7 +586,7 @@ void func_0022C378(UnkObj22C378 *arg0, UnkObj22C378_arg1 *arg1, f32 fparg0)
     }
 }
 
-extern s32 data_00660F34;
+extern s32 roomVisibilityAllViews;
 s32 func_0018E8D0(s32, void *, void *, s32, s32);
 void func_0022AFD0();
 
@@ -633,7 +633,7 @@ void weatherFireFlyRestart(void)
     {
         ((f32 (*)[9])data_00660F30)[k][8] = -1.0f;
     }
-    data_00660F34 = 0;
+    roomVisibilityAllViews = 0;
 }
 
 extern s32 bgNumRooms;

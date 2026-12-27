@@ -893,7 +893,7 @@ void func_004CC000(s32 arg0)
     }
 }
 
-extern char data_006BB528;
+extern char tileset1;
 
 /* Synthesized from m2c (0x004CC2C8) */
 typedef struct UnkObj4CC2C8_temp_s1
@@ -918,7 +918,7 @@ void func_004CC2C8(s32 arg0)
     }
     else
     {
-        func_005D9A18(arg0, func_00104B28(0xCEB), func_00104B28(((UnkObj4CC2C8_elem *)(u8 *)(((((UnkObj4CC2C8_temp_s1 *)temp_s1)->mField10 * 0x140) + &data_006BB528)))->mField08));
+        func_005D9A18(arg0, func_00104B28(0xCEB), func_00104B28(((UnkObj4CC2C8_elem *)(u8 *)(((((UnkObj4CC2C8_temp_s1 *)temp_s1)->mField10 * 0x140) + &tileset1)))->mField08));
     }
 }
 
@@ -947,7 +947,7 @@ void func_004CC370(s32 arg0)
     }
     else
     {
-        func_005D9A18(arg0, func_00104B28(0xCED), func_00104B28(((UnkObj4CC370_elem *)(u8 *)(((((UnkObj4CC370_temp_s1 *)temp_s1)->mField10 * 0x140) + &data_006BB528)))->mField08));
+        func_005D9A18(arg0, func_00104B28(0xCED), func_00104B28(((UnkObj4CC370_elem *)(u8 *)(((((UnkObj4CC370_temp_s1 *)temp_s1)->mField10 * 0x140) + &tileset1)))->mField08));
     }
 }
 
@@ -976,7 +976,7 @@ void func_004CC470(s32 arg0)
     }
     else
     {
-        func_005D9A18(arg0, func_00104B28(0xCEF), func_00104B28(((UnkObj4CC470_elem *)(u8 *)(((((UnkObj4CC470_temp_s1 *)temp_s1)->mField10 * 0x140) + &data_006BB528)))->mField08));
+        func_005D9A18(arg0, func_00104B28(0xCEF), func_00104B28(((UnkObj4CC470_elem *)(u8 *)(((((UnkObj4CC470_temp_s1 *)temp_s1)->mField10 * 0x140) + &tileset1)))->mField08));
     }
 }
 

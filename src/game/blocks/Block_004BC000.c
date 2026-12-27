@@ -161,7 +161,7 @@ void func_004BE8F8(UnkObj4BE8F8 *arg0)
     }
 }
 
-extern char data_006BB528;
+extern char tileset1;
 
 /* Synthesized from m2c (0x004BFE10) */
 typedef struct UnkObj4BFE10_elem
@@ -172,7 +172,7 @@ typedef struct UnkObj4BFE10_elem
 
 s32 func_004BFE10(s32 arg0)
 {
-    return ((UnkObj4BFE10_elem *)(u8 *)(((arg0 * 0x140) + &data_006BB528)))->mField10 - 1;
+    return ((UnkObj4BFE10_elem *)(u8 *)(((arg0 * 0x140) + &tileset1)))->mField10 - 1;
 }
 
 /* Synthesized from m2c (0x004BCD78) */
@@ -881,7 +881,7 @@ void func_004BE708(void *);
 void func_00158990(void *);
 s32 func_001589D8(s32);
 s32 func_002C9738();
-extern char data_006BB528;
+extern char tileset1;
 extern void * data_006D1288;
 void func_005D7F08(void *, s32, s32);
 void func_002C91C0(s32);

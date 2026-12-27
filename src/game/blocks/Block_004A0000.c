@@ -299,7 +299,7 @@ void func_004A36D8(s32 arg0)
     return;
 }
 
-extern char data_006BB528;
+extern char tileset1;
 
 /* Synthesized from m2c (0x004A1FC0) */
 typedef struct UnkObj4A1FC0_elem
@@ -310,7 +310,7 @@ typedef struct UnkObj4A1FC0_elem
 
 void func_004A1FC0(void)
 {
-    func_00104B28(((UnkObj4A1FC0_elem *)(u8 *)((((*(s32 *)((u8 *)(data_006C3E60->mField2F18) + 0x10)) * 0x140) + &data_006BB528)))->mField08);
+    func_00104B28(((UnkObj4A1FC0_elem *)(u8 *)((((*(s32 *)((u8 *)(data_006C3E60->mField2F18) + 0x10)) * 0x140) + &tileset1)))->mField08);
 }
 
 void func_004A39B8();
@@ -943,7 +943,7 @@ void func_004A0100(UnkObj4A0100 *arg0)
     {
         temp_a7 = *(void **)((temp_t3 * 4) + &data_006C42D8);
         temp_s1 = data_006C3E60;
-        temp_s0 = (*(void **)((u8 *)((*(void **)((u8 *)(((((UnkObj4A0100_elem *)(u8 *)(((temp_t3 * 0x140) + &data_006BB528)))->mField10 * 4) + temp_s1)) + 0x4064))) + 4));
+        temp_s0 = (*(void **)((u8 *)((*(void **)((u8 *)(((((UnkObj4A0100_elem *)(u8 *)(((temp_t3 * 0x140) + &tileset1)))->mField10 * 4) + temp_s1)) + 0x4064))) + 4));
         temp_f20 = (f32) -((UnkObj4A0100_temp_a7 *)temp_a7)->mField14 * 0.5f;
         temp_f21 = (f32) -((UnkObj4A0100_temp_a7 *)temp_a7)->mField18 * 0.5f;
         ((UnkObj4A0100_temp_s1 *)temp_s1)->mField2F7C = func_0048EE20(arg0->mField188, 0, 0, ((UnkObj4A0100_temp_s0 *)temp_s0)->mField40 - func_0049A5C8(temp_t3), temp_f20, temp_f21);
