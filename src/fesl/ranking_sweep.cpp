@@ -55,14 +55,22 @@ s32 RankingResult::GetText()
     return ((s32)this) + 0x54;
 }
 
+enum RankingUpdate {};
+
 class RankingStatUpdate {
 public:
     s32 GetUpdateType() const;
+    void SetUpdateType(RankingUpdate arg1);
 };
 
 s32 RankingStatUpdate::GetUpdateType() const
 {
     return *((s32 *)this);
+}
+
+void RankingStatUpdate::SetUpdateType(RankingUpdate arg1)
+{
+    *((s32 *)this) = (s32)arg1;
 }
 
 class RankingUserUpdate {

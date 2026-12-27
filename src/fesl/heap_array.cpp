@@ -9,6 +9,7 @@ class HeapArray {
 public:
     HeapArray();
     s32 NumElements() const;
+    T *Array() const;
     T *ElementAt(int index) const;
 
 private:
@@ -25,6 +26,12 @@ template <class T>
 s32 HeapArray<T>::NumElements() const
 {
     return mField04;
+}
+
+template <class T>
+T *HeapArray<T>::Array() const
+{
+    return mField00;
 }
 
 template <class T>
@@ -62,6 +69,7 @@ template HeapArray<GameBrowserGameImpl>::HeapArray();
 template HeapArray<GameBrowserPlayerImpl>::HeapArray();
 template HeapArray<GameBrowserHostedPlayerImpl>::HeapArray();
 template HeapString *HeapArray<HeapString>::ElementAt(int) const;
+template NameValuePair *HeapArray<NameValuePair>::Array() const;
 template NameValuePair *HeapArray<NameValuePair>::ElementAt(int) const;
 template s32 HeapArray<HeapString>::NumElements() const;
 template s32 HeapArray<GameBrowserLobbyTemplateImpl>::NumElements() const;

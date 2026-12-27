@@ -21,4 +21,16 @@ s32 HTTPFileServiceImpl::GetTransactor()
     return ((s32)this) + 0xC;
 }
 
+class TransactionKind;
+class Transaction;
+
+class HTTPFileServiceTransactor {
+public:
+    void SetCallback(const TransactionKind& kind, void (*cb)(Transaction*, void*), void* ctx);
+};
+
+void HTTPFileServiceTransactor::SetCallback(const TransactionKind&, void (*)(Transaction*, void*), void*)
+{
+}
+
 } // namespace Fesl

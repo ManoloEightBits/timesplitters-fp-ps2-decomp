@@ -26,6 +26,7 @@ public:
     PlayerRef();
     s32 GetPlayerId() const;
     void SetPlayerId(int arg1);
+    bool operator<(PlayerRef& o);
 };
 
 PlayerRef::PlayerRef()
@@ -43,14 +44,26 @@ void PlayerRef::SetPlayerId(int arg1)
     *((s32 *)this) = arg1;
 }
 
+bool PlayerRef::operator<(PlayerRef& o)
+{
+    return *((s32 *)this) < *((s32 *)&o);
+}
+
 class PlayerSortField {
 public:
+    enum Type {};
     s32 GetType() const;
+    void SetType(Type arg1);
 };
 
 s32 PlayerSortField::GetType() const
 {
     return *((s32 *)this);
+}
+
+void PlayerSortField::SetType(Type arg1)
+{
+    *((s32 *)this) = (s32)arg1;
 }
 
 } // namespace Fesl

@@ -64,6 +64,7 @@ public:
     GameRef();
     s32 GetGameId() const;
     void SetGameId(int arg1);
+    bool operator<(GameRef& o);
 };
 
 GameRef::GameRef()
@@ -81,14 +82,26 @@ void GameRef::SetGameId(int arg1)
     *((s32 *)this) = arg1;
 }
 
+bool GameRef::operator<(GameRef& o)
+{
+    return *((s32 *)this) < *((s32 *)&o);
+}
+
 class GameSortField {
 public:
+    enum Type {};
     s32 GetType() const;
+    void SetType(Type arg1);
 };
 
 s32 GameSortField::GetType() const
 {
     return *((s32 *)this);
+}
+
+void GameSortField::SetType(Type arg1)
+{
+    *((s32 *)this) = (s32)arg1;
 }
 
 class HeapList {
@@ -186,6 +199,7 @@ public:
     LobbyRef();
     s32 GetLobbyId() const;
     void SetLobbyId(int arg1);
+    bool operator<(const LobbyRef& o);
 };
 
 LobbyRef::LobbyRef()
@@ -201,6 +215,11 @@ s32 LobbyRef::GetLobbyId() const
 void LobbyRef::SetLobbyId(int arg1)
 {
     *((s32 *)this) = arg1;
+}
+
+bool LobbyRef::operator<(const LobbyRef& o)
+{
+    return *((s32 *)this) < *((s32 *)&o);
 }
 
 class LobbyTemplateRef {
@@ -337,6 +356,18 @@ s32 Utilities::CheckFlags(int arg1, int arg2)
 void Utilities::ClearFlags(int* arg1, int arg2)
 {
     *((s32 *)this) &= ~((s32)arg1);
+}
+
+class AllocatorImpl {
+public:
+    static s32 InstanceNoCheck();
+};
+
+extern "C" s32 data_0076EFB4;
+
+s32 AllocatorImpl::InstanceNoCheck()
+{
+    return data_0076EFB4;
 }
 
 } // namespace Fesl
