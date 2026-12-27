@@ -28,6 +28,8 @@ class ServiceHubImpl;
 
 class ServiceImpl {
 public:
+    ServiceImpl();
+    ServiceImpl(ServiceHubImpl *hub);
     virtual void Slot0();
 
 private:
@@ -37,7 +39,7 @@ private:
 /* An interface with N virtual methods. */
 #define SLOTS_4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 
-class AccountServiceImplSlots {
+class AccountService {
 public:
     SLOTS_4(SlotA)
     SLOTS_4(SlotB)
@@ -47,48 +49,54 @@ public:
     virtual void Last0();
 };
 
-class AccountServiceImpl : public AccountServiceImplSlots, public ServiceImpl {
+class AccountServiceImpl : public AccountService, public ServiceImpl {
 public:
+    AccountServiceImpl(ServiceHubImpl *hub);
     virtual void SlotA0();
     virtual ~AccountServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
 };
 
+AccountServiceImpl::AccountServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
 AccountServiceImpl::~AccountServiceImpl() { func_0058F2C8(this); }
 
-class ClubServiceImplSlots {
+class ClubService {
 public:
     SLOTS_4(SlotA)
     SLOTS_4(SlotB)
     SLOTS_4(SlotC)
 };
 
-class ClubServiceImpl : public ClubServiceImplSlots, public ServiceImpl {
+class ClubServiceImpl : public ClubService, public ServiceImpl {
 public:
+    ClubServiceImpl(ServiceHubImpl *hub);
     virtual void SlotA0();
     virtual ~ClubServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
 };
 
+ClubServiceImpl::ClubServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
 ClubServiceImpl::~ClubServiceImpl() { func_00590090(this); }
 
-class BlobServiceImplSlots {
+class BlobService {
 public:
     SLOTS_4(SlotA)
     SLOTS_4(SlotB)
     SLOTS_4(SlotC)
 };
 
-class BlobServiceImpl : public BlobServiceImplSlots, public ServiceImpl {
+class BlobServiceImpl : public BlobService, public ServiceImpl {
 public:
+    BlobServiceImpl(ServiceHubImpl *hub);
     virtual void SlotA0();
     virtual ~BlobServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
 };
 
+BlobServiceImpl::BlobServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
 BlobServiceImpl::~BlobServiceImpl() { func_005905E8(this); }
 
-class MessengerServiceImplSlots {
+class MessengerService {
 public:
     SLOTS_4(SlotA)
     SLOTS_4(SlotB)
@@ -100,32 +108,36 @@ public:
     virtual void Last1();
 };
 
-class MessengerServiceImpl : public MessengerServiceImplSlots, public ServiceImpl {
+class MessengerServiceImpl : public MessengerService, public ServiceImpl {
 public:
+    MessengerServiceImpl(ServiceHubImpl *hub);
     virtual void SlotA0();
     virtual ~MessengerServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
 };
 
+MessengerServiceImpl::MessengerServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
 MessengerServiceImpl::~MessengerServiceImpl() { func_00593470(this); }
 
-class RankingServiceImplSlots {
+class RankingService {
 public:
     SLOTS_4(SlotA)
     SLOTS_4(SlotB)
     SLOTS_4(SlotC)
 };
 
-class RankingServiceImpl : public RankingServiceImplSlots, public ServiceImpl {
+class RankingServiceImpl : public RankingService, public ServiceImpl {
 public:
+    RankingServiceImpl(ServiceHubImpl *hub);
     virtual void SlotA0();
     virtual ~RankingServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
 };
 
+RankingServiceImpl::RankingServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
 RankingServiceImpl::~RankingServiceImpl() { func_00594198(this); }
 
-class TheaterServiceImplSlots {
+class TheaterService {
 public:
     SLOTS_4(SlotA)
     SLOTS_4(SlotB)
@@ -135,27 +147,31 @@ public:
     SLOTS_4(SlotF)
 };
 
-class TheaterServiceImpl : public TheaterServiceImplSlots, public ServiceImpl {
+class TheaterServiceImpl : public TheaterService, public ServiceImpl {
 public:
+    TheaterServiceImpl(ServiceHubImpl *hub);
     virtual void SlotA0();
     virtual ~TheaterServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
 };
 
+TheaterServiceImpl::TheaterServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
 TheaterServiceImpl::~TheaterServiceImpl() { func_005971A8(this); }
 
-class ChunkServiceImplSlots {
+class ChunkService {
 public:
     SLOTS_4(SlotA)
 };
 
-class ChunkServiceImpl : public ChunkServiceImplSlots, public ServiceImpl {
+class ChunkServiceImpl : public ChunkService, public ServiceImpl {
 public:
+    ChunkServiceImpl(ServiceHubImpl *hub);
     virtual void SlotA0();
     virtual ~ChunkServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
 };
 
+ChunkServiceImpl::ChunkServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
 ChunkServiceImpl::~ChunkServiceImpl() { func_005A2520(this); }
 
 class FeedbackServiceImplSlots {
