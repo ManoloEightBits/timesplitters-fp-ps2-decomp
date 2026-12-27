@@ -3,6 +3,8 @@
 extern "C" {
     void func_005FEA10(s32, s32, s32);
     u32 func_005DA340(s32);
+    u32 func_005A0120();
+    void func_00592EC0(void *, u32);
 }
 
 namespace Fesl {
@@ -493,7 +495,11 @@ s32 AllocatorImpl::InstanceNoCheck()
 class IncomingFragmentData {
 public:
     IncomingFragmentData();
+    ~IncomingFragmentData();
     void Clear();
+    static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
+private:
+    u8 pad00[0xC];
 };
 
 IncomingFragmentData::IncomingFragmentData()
@@ -504,12 +510,33 @@ IncomingFragmentData::IncomingFragmentData()
 class TransactionState {
 public:
     TransactionState();
+    ~TransactionState();
     void Clear();
+
+private:
+    u8 pad00[0x20];
+    IncomingFragmentData *mField20;
 };
 
 TransactionState::TransactionState()
 {
     Clear();
+}
+
+TransactionState::~TransactionState()
+{
+    delete mField20;
+    Clear();
+}
+
+class FeslThreadsPs2 {
+public:
+    static u64 GetCurMillis();
+};
+
+u64 FeslThreadsPs2::GetCurMillis()
+{
+    return func_005A0120();
 }
 
 class LookUpCallbackData {

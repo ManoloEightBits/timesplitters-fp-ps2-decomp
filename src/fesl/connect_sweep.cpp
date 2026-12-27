@@ -1,6 +1,15 @@
 #include "common/types.h"
 
+extern "C" {
+    void func_005989F0(void *);
+    void func_005988A0(void *, const char *, const char *);
+}
+
 namespace Fesl {
+class Transaction {
+public:
+    void SetKind(int);
+};
 class ConnectHelloResult {
 public:
     s32 GetTheaterHost();
@@ -36,11 +45,19 @@ s32 ConnectMemCheckResult::GetCMCKKey()
 class ConnectServiceImpl {
 public:
     void Idle(unsigned long arg1);
+    void InitTxn(Transaction *t, const char *name);
 };
 
 void ConnectServiceImpl::Idle(unsigned long arg1)
 {
 
+}
+
+void ConnectServiceImpl::InitTxn(Transaction *t, const char *name)
+{
+    func_005989F0(t);
+    t->SetKind(0x66737973);
+    func_005988A0(t, "TXN", name);
 }
 
 } // namespace Fesl

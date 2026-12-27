@@ -20,11 +20,17 @@ void func_005ABC08(void *self);
 void func_005ABB80(void *self);
 void func_005AD450(s32);
 void func_005A2410(void *self);
+void func_005989F0(void *);
+void func_005988A0(void *, const char *, const char *);
 }
 
 namespace Fesl {
 
 class ServiceHubImpl;
+class Transaction {
+public:
+    void SetKind(int);
+};
 
 class ServiceImpl {
 public:
@@ -52,6 +58,7 @@ public:
 class AccountServiceImpl : public AccountService, public ServiceImpl {
 public:
     AccountServiceImpl(ServiceHubImpl *hub);
+    void InitTxn(Transaction *t, const char *name);
     virtual void SlotA0();
     virtual ~AccountServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
@@ -59,6 +66,12 @@ public:
 
 AccountServiceImpl::AccountServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
 AccountServiceImpl::~AccountServiceImpl() { func_0058F2C8(this); }
+void AccountServiceImpl::InitTxn(Transaction *t, const char *name)
+{
+    func_005989F0(t);
+    t->SetKind(0x61636374);
+    func_005988A0(t, "TXN", name);
+}
 
 class ClubService {
 public:
@@ -70,6 +83,7 @@ public:
 class ClubServiceImpl : public ClubService, public ServiceImpl {
 public:
     ClubServiceImpl(ServiceHubImpl *hub);
+    void InitTxn(Transaction *t, const char *name);
     virtual void SlotA0();
     virtual ~ClubServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
@@ -77,6 +91,12 @@ public:
 
 ClubServiceImpl::ClubServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
 ClubServiceImpl::~ClubServiceImpl() { func_00590090(this); }
+void ClubServiceImpl::InitTxn(Transaction *t, const char *name)
+{
+    func_005989F0(t);
+    t->SetKind(0x636C7562);
+    func_005988A0(t, "TXN", name);
+}
 
 class BlobService {
 public:
@@ -88,6 +108,7 @@ public:
 class BlobServiceImpl : public BlobService, public ServiceImpl {
 public:
     BlobServiceImpl(ServiceHubImpl *hub);
+    void InitTxn(Transaction *t, const char *name) const;
     virtual void SlotA0();
     virtual ~BlobServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
@@ -95,6 +116,12 @@ public:
 
 BlobServiceImpl::BlobServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
 BlobServiceImpl::~BlobServiceImpl() { func_005905E8(this); }
+void BlobServiceImpl::InitTxn(Transaction *t, const char *name) const
+{
+    func_005989F0(t);
+    t->SetKind(0x626C6F62);
+    func_005988A0(t, "TXN", name);
+}
 
 class MessengerService {
 public:
@@ -129,6 +156,7 @@ public:
 class RankingServiceImpl : public RankingService, public ServiceImpl {
 public:
     RankingServiceImpl(ServiceHubImpl *hub);
+    void InitTxn(Transaction *t, const char *name);
     virtual void SlotA0();
     virtual ~RankingServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
@@ -136,6 +164,12 @@ public:
 
 RankingServiceImpl::RankingServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
 RankingServiceImpl::~RankingServiceImpl() { func_00594198(this); }
+void RankingServiceImpl::InitTxn(Transaction *t, const char *name)
+{
+    func_005989F0(t);
+    t->SetKind(0x72616E6B);
+    func_005988A0(t, "TXN", name);
+}
 
 class TheaterService {
 public:
@@ -166,6 +200,7 @@ public:
 class ChunkServiceImpl : public ChunkService, public ServiceImpl {
 public:
     ChunkServiceImpl(ServiceHubImpl *hub);
+    void InitTxn(Transaction *t, const char *name);
     virtual void SlotA0();
     virtual ~ChunkServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
@@ -173,36 +208,60 @@ public:
 
 ChunkServiceImpl::ChunkServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
 ChunkServiceImpl::~ChunkServiceImpl() { func_005A2520(this); }
+void ChunkServiceImpl::InitTxn(Transaction *t, const char *name)
+{
+    func_005989F0(t);
+    t->SetKind(0x63686E6B);
+    func_005988A0(t, "TXN", name);
+}
 
-class FeedbackServiceImplSlots {
+class FeedbackService {
 public:
     SLOTS_4(SlotA)
     virtual void Last0();
 };
 
-class FeedbackServiceImpl : public FeedbackServiceImplSlots, public ServiceImpl {
+class FeedbackServiceImpl : public FeedbackService, public ServiceImpl {
 public:
+    FeedbackServiceImpl(ServiceHubImpl *hub);
+    void InitTxn(Transaction *t, const char *name);
     virtual void SlotA0();
     virtual ~FeedbackServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
 };
 
+FeedbackServiceImpl::FeedbackServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
 FeedbackServiceImpl::~FeedbackServiceImpl() { func_005A2DA0(this); }
+void FeedbackServiceImpl::InitTxn(Transaction *t, const char *name)
+{
+    func_005989F0(t);
+    t->SetKind(0x6664626B);
+    func_005988A0(t, "TXN", name);
+}
 
-class RecordServiceImplSlots {
+class RecordService {
 public:
     SLOTS_4(SlotA)
     virtual void Last0();
 };
 
-class RecordServiceImpl : public RecordServiceImplSlots, public ServiceImpl {
+class RecordServiceImpl : public RecordService, public ServiceImpl {
 public:
+    RecordServiceImpl(ServiceHubImpl *hub);
+    void InitTxn(Transaction *t, const char *name);
     virtual void SlotA0();
     virtual ~RecordServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
 };
 
+RecordServiceImpl::RecordServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
 RecordServiceImpl::~RecordServiceImpl() { func_005ABC08(this); }
+void RecordServiceImpl::InitTxn(Transaction *t, const char *name)
+{
+    func_005989F0(t);
+    t->SetKind(0x72656370);
+    func_005988A0(t, "TXN", name);
+}
 
 class FeslNamingImplSlots {
 public:
