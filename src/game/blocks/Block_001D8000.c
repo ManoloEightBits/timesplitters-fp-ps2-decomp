@@ -635,7 +635,8 @@ void func_001141B0(s32, s32, f32, f32);
 u32 func_00277E40();
 
 /* Synthesized from m2c (0x001D84C8) */
-void func_001D84C8(s32 arg0, s32 arg1, s32 arg2)
+// name: TS2 OPM53 SCUS-97176 symtab ricochetsfx (gun/bullet.c)
+void ricochetsfx(s32 arg0, s32 arg1, s32 arg2)
 {
     s32 *temp_s1;
     s32 *var_t2;

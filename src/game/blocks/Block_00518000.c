@@ -1242,3 +1242,39 @@ void func_00519A40(s32 arg0)
         func_0010AAA8(font);
     }
 }
+
+void func_00111A00(s32 *);
+void func_00111B00(s32 *);
+
+void func_0051B9B0(s32 arg0)
+{
+    struct { s32 mField00; char pad[0x2C]; } sp0;
+    struct { s32 mField00; char pad[0x2C]; } sp30;
+    struct { s32 mField00; char pad[0x2C]; } sp60;
+    s32 *var_a0;
+    void *var_s0;
+
+    if (!arg0)
+    {
+        func_00111B00((s32 *)&sp0);
+        sp0.mField00 = 0x566;
+        var_a0 = (s32 *)&sp0;
+    }
+    else
+    {
+        if (arg0 & 1)
+        {
+            var_s0 = &sp30;
+            func_00111B00(var_s0);
+            sp30.mField00 = 0x564;
+        }
+        else
+        {
+            var_s0 = &sp60;
+            func_00111B00(var_s0);
+            sp60.mField00 = 0x565;
+        }
+        var_a0 = (s32 *)var_s0;
+    }
+    func_00111A00(var_a0);
+}

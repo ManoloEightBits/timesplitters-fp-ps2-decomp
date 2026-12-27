@@ -452,7 +452,8 @@ typedef struct UnkObj3820E8_sp0
     char pad04[0x2C];
 } UnkObj3820E8_sp0;
 
-void func_003820E8(void)
+// name: TS2 OPM53 SCUS-97176 symtab challengeMessagesTick (game/challenge.c)
+void challengeMessagesTick(void)
 {
     UnkObj3820E8_sp0 sp0;
     s32 var_s0;

@@ -311,6 +311,17 @@ it otherwise, `camSetMode` and `camGetMode` write and read `0x00653A7C`, `padDel
 - `util/loadbar.c`, `util/spline.c`: `loadbarSetAmountFileDone` (`0x0027B970`), `splineCatmullRomPoint2d` (`0x00278810`),
   `splineCatmullRomGfx` (`0x00278978`).
 
+**Seventh sweep (2026-12-27), 10 more**, from `ts2_calls.py sweep` and `ts2_match.py gaps`, verified against m2c drafts:
+
+- `em/dl.c`, `fx/zbtest.c`: `dlFillQuad3D` (`0x002D2660`, 4 3D vertices and 4 colours between `dlFillRectangleColFloat` and `dlDrawLine`),
+  `zbtestEndAddGlow` (`0x002CB540`), `zbtestAddPoint` (`0x002CB608`), `zbtestGetOffset` (`0x002CB710`, 3-3 gap between `zbtestStartAddGlow`
+  and `zbtestDrawGlow`, tile-4x4 offset and `zbval` slot fill).
+- `game/challenge.c`, `game/stats.c`: `challengeMessagesTick` (`0x003820E8`, `hudAddMessage` + sound when timer `< data_0066EBA8 * 10`),
+  `StatsGetAverage` (`0x0038C538`, float sum divided by count over `0..arg1`).
+- `gun/bullet.c`, `prop/prop.c`, `prop/special.c`, `text/text.c`: `ricochetsfx` (`0x001D84C8`, random sound from `data_00656168` or `0x10000` flag),
+  `pickupCheckDisappearance` (`0x001B6220`, `unk1A4` countdown, flash and free), `specialCleanUpBeforeDeleteGib` (`0x0019EAE0`, removes entry from
+  `data_007F71A8` list), `GetXOffset` (`0x0010ABC0`, glyph advance and kerning in `text/text.c` before `textParse`).
+
 **Variables and structs (2026-12-23)**, with `ts2_calls.py globals` and `fields`: 58 variables that functions of both games use at the
 same point. Several functions agree, or the neighbours in memory are the same ones in the same order, or the content of the table is
 identical (those of `inflate`). They are in `config/symbols.txt` under their TS2 name: `checkcards_free`, `checkcards_format`, `mkdir_overwriteok`, `mkdir_copyprotect`, `read_buffer`, `read_fd`, `write_buffer`, `write_len`, `write_overwriteok`, `write_fd`, `border`, `cplens`, `cplext`, `cpdist`, `cpdext`, `mask_bits`, `numpreload`, `flashalpha`, `bgNumRooms`, `levelpads`, `levellinks`, `levelplacementpads`, `leveldynaplacepads`, `lasthallroutecost`, `numpads`, `numlinks`, `numplacementpads`, `numLinksDisabled`, `linksDisabled`, `levelprops`, `particleTypeInfos`, `freeParticleGroups`, `s_Decals`, `s_MaxNumDecals`, `s_FootDecals`, `cloudSpeedU`, `cloudSpeedV`, `cloudScrollU`, `cloudScrollV`, `cloudsRot`, `updateframesi`, `newrndseedval`, `thistexbuf`, `s_CurrentDecodeMovie`, `TotalTextureMem`, `zbmode`, `dlBlendMode`, `dlFixedRGBA`, `bigbuffer`, `downloadbuffer`, `lvlevelnum`, `lvnumplayers`, `skies`, `mapdir1`, `ucodevtxs`, `ucodetris`, `fxtris`, `gfxtag`. Added on 2026-12-26 (11 more): `zbval`, `roomprops`, `propspawninfos`, `max_props`, `particleGroups`, `skytexnum`, `camNumViews`, `cloudsEnabled`, `p_numroomprops`, `myargv`, `creditspagetime`.

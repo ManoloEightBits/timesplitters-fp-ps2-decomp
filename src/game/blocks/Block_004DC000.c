@@ -516,3 +516,25 @@ void func_004DF8E8(s32 arg0)
         data_00831B68 += 1;
     }
 }
+
+void func_004DEA10(u8 *arg0)
+{
+    s32 var_t2_2;
+    u8 *var_t2;
+    u8 *var_t3;
+
+    var_t2 = arg0;
+    do
+    {
+        var_t2_2 = 0;
+        var_t3 = var_t2;
+        do
+        {
+            var_t3 = var_t2 + var_t2_2;
+            *(u8 *)(var_t3 + 0x1E0) = 0;
+            var_t2_2 += 1;
+        } while (!(var_t2_2 >= 0x14));
+        var_t2 += 0x14;
+    } while ((s32)var_t2 < (s32)(arg0 + 0x78));
+    *(s32 *)(arg0 + 0x1DC) = 0;
+}

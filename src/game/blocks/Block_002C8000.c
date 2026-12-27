@@ -169,7 +169,8 @@ void zbtestRestartAfter()
 {
 }
 
-s32 func_002CB710(s32 arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab zbtestGetOffset (fx/zbtest.c)
+s32 zbtestGetOffset(s32 arg0, s32 arg1)
 {
     return ((((s32) data_0066EBAC >> 2) * (arg1 >> 2)) + (arg0 >> 2)) * 4;
 }

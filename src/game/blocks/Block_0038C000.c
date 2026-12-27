@@ -65,7 +65,8 @@ s32 func_0038CC48(f32 fparg0)
 }
 
 /* Synthesized from m2c (0x0038C538) */
-f32 func_0038C538(s32 arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab StatsGetAverage (game/stats.c)
+f32 StatsGetAverage(s32 arg0, s32 arg1)
 {
     f32 var_f20;
     s32 temp_a1;

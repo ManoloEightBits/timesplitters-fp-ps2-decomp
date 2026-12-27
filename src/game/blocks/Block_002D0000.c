@@ -337,3 +337,18 @@ void func_002D1BF0(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
     dlFillRectangleFloat(fparg0, fparg1, fparg2, fparg3, 1.0f);
     return;
 }
+
+extern s32 *data_00671420;
+extern s32 data_0066EBB0;
+
+extern s32 *data_00671420;
+extern s32 data_0066EBB0;
+
+s32 func_002D0EB0(s32 arg0)
+{
+    if (arg0 < 0)
+    {
+        return data_0066EBB0;
+    }
+    return *(u16 *)((0x68 * arg0) + (u8 *)(*data_00671420) + 0x52);
+}

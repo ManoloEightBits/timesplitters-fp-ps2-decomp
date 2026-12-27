@@ -446,7 +446,7 @@ s32 func_001B83D8(UnkObj1B83D8 *arg0, UnkObj1B83D8_arg1 *arg1)
 }
 
 void func_001B8DA0(void *);
-s32 func_001B6220(void *);
+s32 pickupCheckDisappearance(void *);
 void func_001B6700(void *);
 void func_001B9570(void *);
 
@@ -496,7 +496,7 @@ void func_001B8C48(UnkObj1B8C48 *arg0)
         }
         func_001B9570(arg0);
         temp_t2 = arg0->mField28;
-        if ((temp_t2 & 2) && ((temp_t2 & 1) || ((temp_t3 = ((UnkObj1B8C48_temp_s0 *)temp_s0)->mField18, (temp_t3 != ((void *)0))) && (*temp_t3 & 8))) && (var_t2 = temp_s0, (func_001B6220(arg0) == 0)))
+        if ((temp_t2 & 2) && ((temp_t2 & 1) || ((temp_t3 = ((UnkObj1B8C48_temp_s0 *)temp_s0)->mField18, (temp_t3 != ((void *)0))) && (*temp_t3 & 8))) && (var_t2 = temp_s0, (pickupCheckDisappearance(arg0) == 0)))
         {
             for (i = 0; i < 32; i++)
             {

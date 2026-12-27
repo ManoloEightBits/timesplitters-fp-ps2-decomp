@@ -110,7 +110,8 @@ typedef struct UnkObj1B6220_temp_t2
     s32 mField04; /* 0x04 */
 } UnkObj1B6220_temp_t2;
 
-s32 func_001B6220(UnkObj1B6220 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab pickupCheckDisappearance (prop/prop.c)
+s32 pickupCheckDisappearance(UnkObj1B6220 *arg0)
 {
     f32 temp_f1;
     f32 temp_f2;

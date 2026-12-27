@@ -777,3 +777,73 @@ void func_00369CB8(UnkObj369CB8 *arg0)
     }
     return;
 }
+
+void func_0036B590();
+extern s32 data_00696F50;
+extern f32 data_006970A4;
+extern f32 data_006970A8;
+extern s32 data_0069778C;
+extern s32 data_00697950;
+void func_001CCB98(void *, void *, void *, s32, s32, s32);
+void func_001CCCC8();
+void *func_002862D0(s32, s32);
+void func_003609F0(void *, s32);
+void func_00366088();
+void func_00366590();
+void func_0036AB10();
+void func_0036B128();
+void func_0036B3D8(void *);
+void func_0036BC30();
+void func_00111B00(void *);
+void func_00111A00(void *);
+
+void func_0036BCC8(void)
+{
+    struct { s32 mField00; char pad[0x2C]; } sp0;
+    u8 *temp_v0;
+
+    func_003609F0(&data_00696F50, 4);
+    func_00366088();
+    func_00366590();
+    func_0036AB10();
+    func_0036BC30();
+    if ((data_00697780) && (data_00697788 != 0) && (func_00375A08(4) == 0))
+    {
+        temp_v0 = func_002862D0(0x42494752, 3);
+        if (((void *)0) != temp_v0)
+        {
+            *(void **)((u8 *)data_00697788 + 0xE98) = temp_v0;
+            *(s32 *)(temp_v0 + 0x28) &= ~1;
+            if (*(f32 *)(temp_v0 + 0x1CC) >= 0.0f)
+            {
+                data_0069778C = 0;
+            }
+            func_0036B3D8(temp_v0);
+            if (*(s32 *)((u8 *)data_00697788 + 0x118) != 0x100)
+            {
+                data_006970A8 = data_006970A4 = 0.0f;
+                func_00111B00(&sp0);
+                sp0.mField00 = 0x4E7;
+                func_00111A00(&sp0);
+                func_001CCB98((void *)data_00697788, &data_00697950, func_0036B590, 4, 0x26, 0);
+            }
+            if ((*(f32 *)(temp_v0 + 0x1CC) >= 0.0f) && (data_00697784) && (!data_0069777C))
+            {
+                *(s32 *)(temp_v0 + 0x28) |= 1;
+                func_00375BF8(4, 0.0f);
+                if (*(s32 *)((u8 *)data_00697788 + 0x118) == 0x100)
+                {
+                    func_001CCCC8(data_00697788);
+                }
+                *(void **)((u8 *)data_00697788 + 0xE98) = NULL;
+                data_00697780 = 0;
+                data_00697788 = 0;
+                func_0018C3A8(temp_v0, 0);
+            }
+        }
+    }
+    else
+    {
+        func_0036B128();
+    }
+}

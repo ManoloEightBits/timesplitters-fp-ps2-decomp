@@ -783,3 +783,11 @@ void func_0010F168(s32 arg0, s32 arg1, f32 fparg0)
         }
     }
 }
+
+extern u16 data_006176A0;
+extern char data_00781E08;
+
+s32 func_0010FA78(s32 arg0)
+{
+    return ((u32)(u16)data_006176A0 >> *(s32 *)((arg0 * 4) + &data_00781E08)) & 1;
+}
