@@ -917,3 +917,13 @@ block_23:
     }
     return;
 }
+
+s32 func_005DA1B8();
+
+void func_0015F0D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    func_005DA1B8(&data_007CAD98, arg0);
+    func_005DA1B8(&data_007CAD98 + 0x100, arg1);
+    func_005DA1B8(&data_007CAD98 + 0x200, arg2);
+    func_005DA1B8(&data_007CAD98 + 0x300, arg3);
+}
