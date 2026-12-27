@@ -211,3 +211,64 @@ block_4:
     }
     return var_t3;
 }
+
+extern s32 data_00774B80;
+s32 func_00572C20(s32, s32, s32);
+
+/* Synthesized from m2c (0x005D8078) */
+typedef struct UnkObj5D8078_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4B7C];
+    s32 mField4B80; /* 0x4B80 */
+} UnkObj5D8078_elem;
+
+void func_005D8078(s32 *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    ((UnkObj5D8078_elem *)(u8 *)(&data_00774B80))->mField00 = 0;
+    if ((func_00572C20(arg1, arg2, arg3) == -1) && (((UnkObj5D8078_elem *)(u8 *)(&data_00774B80))->mField00 != 0))
+    {
+        *arg0 = ((UnkObj5D8078_elem *)(u8 *)(&data_00774B80))->mField00;
+    }
+    return;
+}
+
+s32 func_00572C60(s32);
+
+/* Synthesized from m2c (0x005D9518) */
+typedef struct UnkObj5D9518_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4B7C];
+    s32 mField4B80; /* 0x4B80 */
+} UnkObj5D9518_elem;
+
+void func_005D9518(s32 *arg0, s32 arg1)
+{
+    ((UnkObj5D9518_elem *)(u8 *)(&data_00774B80))->mField00 = 0;
+    if ((func_00572C60(arg1) == -1) && (((UnkObj5D9518_elem *)(u8 *)(&data_00774B80))->mField00 != 0))
+    {
+        *arg0 = ((UnkObj5D9518_elem *)(u8 *)(&data_00774B80))->mField00;
+    }
+    return;
+}
+
+s32 func_00572D38(s32, s32);
+
+/* Synthesized from m2c (0x005D9840) */
+typedef struct UnkObj5D9840_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4B7C];
+    s32 mField4B80; /* 0x4B80 */
+} UnkObj5D9840_elem;
+
+void func_005D9840(s32 *arg0, s32 arg1, s32 arg2)
+{
+    ((UnkObj5D9840_elem *)(u8 *)(&data_00774B80))->mField00 = 0;
+    if ((func_00572D38(arg1, arg2) == -1) && (((UnkObj5D9840_elem *)(u8 *)(&data_00774B80))->mField00 != 0))
+    {
+        *arg0 = ((UnkObj5D9840_elem *)(u8 *)(&data_00774B80))->mField00;
+    }
+    return;
+}

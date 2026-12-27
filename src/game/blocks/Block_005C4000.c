@@ -163,3 +163,54 @@ s32 func_005C7FC0(void)
     }
     return ((UnkObj5C7FC0_elem *)(u8 *)(&data_00704D10))->mField04 == 0x54;
 }
+
+void func_005C6390();
+extern s32 data_00703164;
+extern s32 data_00703188;
+void func_00575470(s32, void *, s32);
+s32 func_0057C3E0();
+void func_0057C430();
+
+/* Synthesized from m2c (0x005C63E8) */
+s32 func_005C63E8(void)
+{
+    s32 temp_s0;
+
+    data_00703164 = 1;
+    temp_s0 = func_0057C3E0();
+    func_00575470(0x80000012, func_005C6390, 0);
+    if (temp_s0 != 0)
+    {
+        func_0057C430();
+    }
+    data_00703164 = 0;
+    data_00703188 = 1;
+    return 1;
+}
+
+extern s32 data_00704CC0;
+void func_005735D8(s32);
+s32 func_00576470(void *);
+
+/* Synthesized from m2c (0x005C6A10) */
+s32 func_005C6A10(s32 arg0)
+{
+    if (arg0 == 0)
+    {
+        if (data_00703150 > 0)
+        {
+            func_00575010("S cmd wait\n");
+        }
+        while (1)
+        {
+            if (!(func_00576470(&data_00704CC0) != 0))
+            {
+                break;
+
+            }
+            func_005735D8(0xFA0);
+        }
+        return 0;
+    }
+    return func_00576470(&data_00704CC0);
+}

@@ -169,3 +169,12 @@ void func_0057B2C0(s32 arg0, s32 arg1, s32 arg2)
     func_0057ACF0(arg0, arg1, arg2, &sp0);
     return;
 }
+
+/* Synthesized from m2c (0x0057B528) */
+void func_0057B528(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 sp0;
+
+    func_0057B300(arg0, arg1, arg2, &sp0, 0);
+    return;
+}

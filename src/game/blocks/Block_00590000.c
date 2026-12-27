@@ -1036,3 +1036,83 @@ void func_00592F00(s32 arg0)
     (*(void (**)(void **, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, arg0, 0);
     return;
 }
+
+/* Synthesized from m2c (0x00590090) */
+void func_00590090(s32 **arg0)
+{
+    *arg0 = &data_0070B9F8;
+    func_005949C8();
+    return;
+}
+
+/* Synthesized from m2c (0x005900B8) */
+void func_005900B8(s32 **arg0)
+{
+    *arg0 = &data_0070B9F8;
+    func_005949C8();
+    return;
+}
+
+/* Synthesized from m2c (0x005905E8) */
+void func_005905E8(s32 **arg0)
+{
+    *arg0 = &data_0070BA88;
+    func_005949C8();
+    return;
+}
+
+/* Synthesized from m2c (0x00590610) */
+void func_00590610(s32 **arg0)
+{
+    *arg0 = &data_0070BA88;
+    func_005949C8();
+    return;
+}
+
+/* Synthesized from m2c (0x00592F88) */
+void func_00592F88(s32 **arg0)
+{
+    *arg0 = &data_0070BBC0;
+    func_005949C8();
+    return;
+}
+
+/* Synthesized from m2c (0x00592FB0) */
+void func_00592FB0(s32 **arg0)
+{
+    *arg0 = &data_0070BBC0;
+    func_005949C8();
+    return;
+}
+
+/* Synthesized from m2c (0x005931F8) */
+void func_005931F8(s32 **arg0)
+{
+    *arg0 = &data_0070BBE0;
+    func_005933A8();
+    return;
+}
+
+/* Synthesized from m2c (0x00593220) */
+void func_00593220(s32 **arg0)
+{
+    *arg0 = &data_0070BBE0;
+    func_005933A8();
+    return;
+}
+
+/* Synthesized from m2c (0x00593470) */
+void func_00593470(s32 **arg0)
+{
+    *arg0 = &data_0070BC78;
+    func_005949C8();
+    return;
+}
+
+/* Synthesized from m2c (0x00593498) */
+void func_00593498(s32 **arg0)
+{
+    *arg0 = &data_0070BC78;
+    func_005949C8();
+    return;
+}

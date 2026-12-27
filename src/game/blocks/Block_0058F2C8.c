@@ -303,7 +303,7 @@ s32 func_0058F420(UnkObj58F420 *arg0, s32 arg1, s32 *arg2, s32 arg3)
     return var_v0;
 }
 
-void **func_0058FD98();
+s32 func_0058FD98(void);
 
 /* Synthesized from m2c (0x0058FE48) */
 void func_0058FE48(s32 arg0)
@@ -322,5 +322,59 @@ void func_0058FEC8(s32 arg0)
 
     temp_v0 = func_0058FD98();
     (*(void (**)(void **, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, arg0, 0);
+    return;
+}
+
+/* Synthesized from m2c (0x0058F2C8) */
+void func_0058F2C8(s32 **arg0)
+{
+    *arg0 = &data_0070B860;
+    func_005949C8();
+    return;
+}
+
+/* Synthesized from m2c (0x0058F2F0) */
+void func_0058F2F0(s32 **arg0)
+{
+    *arg0 = &data_0070B860;
+    func_005949C8();
+    return;
+}
+
+extern s32 data_0076EFB4;
+void func_005D8110(const char *);
+
+/* Synthesized from m2c (0x0058FD98) */
+typedef struct UnkObj58FD98_elem
+{
+    s32 mField00; /* 0x00 */
+} UnkObj58FD98_elem;
+
+s32 func_0058FD98(void)
+{
+    s32 var_v0;
+
+    var_v0 = ((UnkObj58FD98_elem *)(u8 *)(&data_0076EFB4))->mField00;
+    if (var_v0 == 0)
+    {
+        func_005D8110("no FESL allocator defined\n");
+        var_v0 = (*(s32 *)((u8 *)&data_0076EFB4));
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x0058FF40) */
+void func_0058FF40(s32 **arg0)
+{
+    *arg0 = &data_0070B950;
+    func_005A2498();
+    return;
+}
+
+/* Synthesized from m2c (0x0058FF68) */
+void func_0058FF68(s32 **arg0)
+{
+    *arg0 = &data_0070B950;
+    func_005A2498();
     return;
 }

@@ -747,3 +747,118 @@ void func_00381380(void)
 case1_default:;
     }
 }
+
+extern f32 data_00747CF0;
+extern f32 data_00747CF4;
+void *func_00142078(s32, s32);
+
+/* Synthesized from m2c (0x00380CA8) */
+typedef struct UnkObj380CA8_temp_s2
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    s32 mField10; /* 0x10 */
+} UnkObj380CA8_temp_s2;
+typedef struct UnkObj380CA8_temp_v0
+{
+    char pad00[0x2];
+    u16 mField02; /* 0x02 */
+} UnkObj380CA8_temp_v0;
+typedef struct UnkObj380CA8_var_s3
+{
+    char pad00[0x68];
+    s32 mField68; /* 0x68 */
+} UnkObj380CA8_var_s3;
+typedef struct UnkObj380CA8_elem
+{
+    char pad00[0xC];
+    u32 mField0C; /* 0x0C */
+    char pad10[0x8];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x38];
+    s32 mField54; /* 0x54 */
+} UnkObj380CA8_elem;
+
+s32 func_00380CA8(void)
+{
+    s32 temp_s0;
+    s32 temp_v0_2;
+    s32 var_s1;
+    s32 var_t3_2;
+    s32 var_v0;
+    u32 temp_t2;
+    void *temp_s2;
+    void *temp_v0;
+
+    if (((UnkObj380CA8_elem *)(u8 *)(func_00380AB0()))->mField18 & 8)
+    {
+        var_v0 = 1;
+        if (((UnkObj380CA8_elem *)(u8 *)(&lvinfo))->mField54 & 0xC00000)
+        {
+            goto block_2;
+        }
+    }
+    else
+    {
+block_2:
+        temp_s2 = func_00142078(0, ((UnkObj380CA8_var_s3 *)&lvinfo)->mField68);
+        temp_v0 = func_00381318(((UnkObj380CA8_var_s3 *)&lvinfo)->mField68);
+        if (temp_v0 != ((void *)0))
+        {
+            temp_v0_2 = func_00380B08();
+            var_s1 = temp_v0_2;
+            temp_s0 = ((UnkObj380CA8_temp_s2 *)temp_s2)->mField08;
+            if (((UnkObj380CA8_temp_v0 *)temp_v0)->mField02 == 2)
+            {
+                if (data_0066EBA8 != 0x3C)
+                {
+                    var_s1 = (s32) ((f32) temp_v0_2 * 9.6e+02f);
+                }
+                else
+                {
+                    var_s1 = (s32) ((f32) temp_v0_2 * 8e+02f);
+                }
+            }
+            var_v0 = 3;
+            if (((UnkObj380CA8_temp_s2 *)temp_s2)->mField10 != 0)
+            {
+                temp_t2 = ((UnkObj380CA8_elem *)(u8 *)(func_00381318(((UnkObj380CA8_var_s3 *)&lvinfo)->mField68)))->mField0C;
+                switch (temp_t2)
+                {
+                default:
+                    goto case1_default;
+                case 0:
+                case 1:
+                    var_t3_2 = var_s1 < temp_s0;
+block_11:
+                    var_v0 = 3;
+                    if (var_t3_2 == 0)
+                    {
+                        goto block_12;
+                    }
+                    break;
+                case 2:
+                    var_v0 = 3;
+                    if (var_s1 != temp_s0)
+                    {
+                        goto block_12;
+                    }
+                    break;
+                case 3:
+                case 4:
+                case 5:
+                    var_t3_2 = temp_s0 < var_s1;
+                    goto block_11;
+                }
+            }
+        }
+        else
+        {
+            case1_default:;
+block_12:
+            var_v0 = 1;
+        }
+    }
+    return var_v0;
+}

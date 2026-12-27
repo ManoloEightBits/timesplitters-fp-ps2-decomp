@@ -932,3 +932,35 @@ s32 func_005978C8(UnkObj5978C8 *arg0, s32 arg1, s32 arg2, s32 arg3)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x00594198) */
+void func_00594198(s32 **arg0)
+{
+    *arg0 = &data_0070BD40;
+    func_005949C8(arg0);
+    return;
+}
+
+/* Synthesized from m2c (0x005941C0) */
+void func_005941C0(s32 **arg0)
+{
+    *arg0 = &data_0070BD40;
+    func_005949C8(arg0);
+    return;
+}
+
+/* Synthesized from m2c (0x005971A8) */
+void func_005971A8(s32 **arg0)
+{
+    *arg0 = &data_0070BE38;
+    func_005949C8(arg0);
+    return;
+}
+
+/* Synthesized from m2c (0x005971D0) */
+void func_005971D0(s32 **arg0)
+{
+    *arg0 = &data_0070BE38;
+    func_005949C8(arg0);
+    return;
+}

@@ -407,3 +407,50 @@ s32 *func_00573840(s32 arg0)
     (*(void **)((u8 *)&data_00850380 + 8)) = temp_a0;
     return &data_00850380;
 }
+
+s32 func_00573A80(s32, s32);
+s32 func_00573CC8(void);
+
+/* Synthesized from m2c (0x00572B28) */
+s32 func_00572B28(s32 arg0, s32 arg1, s32 arg2)
+{
+    if ((u32) (arg0 - 1) < 2U)
+    {
+        if (data_00700898 == 0)
+        {
+            if (func_00573CC8() != 0)
+            {
+                data_00700898 = 1;
+                goto block_4;
+            }
+            goto block_5;
+        }
+block_4:
+        return func_00573A80(arg1, arg2);
+    }
+block_5:
+    return -1;
+}
+
+s32 func_00573BF8(s32, s32);
+
+/* Synthesized from m2c (0x00572BA8) */
+s32 func_00572BA8(s32 arg0, s32 arg1, s32 arg2)
+{
+    if (arg0 == 0)
+    {
+        if (data_00700898 == 0)
+        {
+            if (func_00573CC8() != 0)
+            {
+                data_00700898 = 1;
+                goto block_4;
+            }
+            goto block_5;
+        }
+block_4:
+        return func_00573BF8(arg1, arg2);
+    }
+block_5:
+    return -1;
+}
