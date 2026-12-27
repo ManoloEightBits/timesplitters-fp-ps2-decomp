@@ -234,10 +234,19 @@ s32 FeedbackReputationResult::GetScore()
     return ((UnkObj5FE770 *)this)->mField08;
 }
 
+class Transaction;
+
 class FeedbackReputationScoreResult {
 public:
+    FeedbackReputationScoreResult(Fesl::Transaction *arg1);
     void Reset();
 };
+
+FeedbackReputationScoreResult::FeedbackReputationScoreResult(Fesl::Transaction *arg1)
+{
+    *((s32 *)this) = (s32)arg1;
+    Reset();
+}
 
 void FeedbackReputationScoreResult::Reset()
 {
@@ -292,8 +301,8 @@ s32 GameSortField::GetAttributeNamePtr() const
 
 class HTTPAction {
 public:
-    ~HTTPAction();
     virtual void Dummy();
+    virtual ~HTTPAction();
     s32 GetStatus() const;
 };
 

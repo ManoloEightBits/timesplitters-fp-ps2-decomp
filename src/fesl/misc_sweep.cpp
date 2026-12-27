@@ -314,8 +314,8 @@ s32 TransactorPacketize::ShouldFragment(Fesl::Transaction* arg1)
 class TransactorPacketizeFeslConn {
 public:
     TransactorPacketizeFeslConn();
-    ~TransactorPacketizeFeslConn();
     virtual void Dummy();
+    virtual ~TransactorPacketizeFeslConn();
     void SetTransactionId(Fesl::Transaction* arg1, int arg2);
     s32 IsIncomingRequest(Fesl::Transaction* arg1);
     s32 GetTransactionId(Fesl::Transaction* arg1);
@@ -359,8 +359,8 @@ s32 TransactorPacketizeFeslConn::ShouldFragment(Fesl::Transaction* arg1)
 class TransactorPacketizeMessengerConn {
 public:
     TransactorPacketizeMessengerConn();
-    ~TransactorPacketizeMessengerConn();
     virtual void Dummy();
+    virtual ~TransactorPacketizeMessengerConn();
     s32 GetOutgoingCode(Fesl::Transaction* arg1, bool arg2, bool arg3);
     s32 IsIncomingRequest(Fesl::Transaction* arg1);
     s32 GetErrorCode(Fesl::Transaction* arg1);
@@ -398,8 +398,8 @@ s32 TransactorPacketizeMessengerConn::GetService(Fesl::ServiceHubImpl* arg1, Fes
 class TransactorPacketizeTheaterConn {
 public:
     TransactorPacketizeTheaterConn();
-    ~TransactorPacketizeTheaterConn();
     virtual void Dummy();
+    virtual ~TransactorPacketizeTheaterConn();
     s32 GetOutgoingCode(Fesl::Transaction* arg1, bool arg2, bool arg3);
     s32 IsIncomingRequest(Fesl::Transaction* arg1);
     s32 GetErrorCode(Fesl::Transaction* arg1);
@@ -466,6 +466,39 @@ extern "C" s32 data_0076EFB4;
 s32 AllocatorImpl::InstanceNoCheck()
 {
     return data_0076EFB4;
+}
+
+class IncomingFragmentData {
+public:
+    IncomingFragmentData();
+    void Clear();
+};
+
+IncomingFragmentData::IncomingFragmentData()
+{
+    Clear();
+}
+
+class TransactionState {
+public:
+    TransactionState();
+    void Clear();
+};
+
+TransactionState::TransactionState()
+{
+    Clear();
+}
+
+class LookUpCallbackData {
+public:
+    LookUpCallbackData();
+    void Clear();
+};
+
+LookUpCallbackData::LookUpCallbackData()
+{
+    Clear();
 }
 
 } // namespace Fesl

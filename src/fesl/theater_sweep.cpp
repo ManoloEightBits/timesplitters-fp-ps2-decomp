@@ -2,6 +2,7 @@
 
 extern "C" {
     void func_00597230();
+    s32 func_00598768(void *, const char *, s32);
 }
 
 namespace Fesl {
@@ -197,8 +198,14 @@ s32 TheaterGetGameListResult::GetGameDataCount()
 
 class TheaterGetLobbyListResult {
 public:
+    TheaterGetLobbyListResult(Fesl::Transaction* arg1);
     s32 GetLobbyCount();
 };
+
+TheaterGetLobbyListResult::TheaterGetLobbyListResult(Fesl::Transaction* arg1)
+{
+    *((s32 *)this) = func_00598768(arg1, "NUM-LOBBIES", 0);
+}
 
 s32 TheaterGetLobbyListResult::GetLobbyCount()
 {
@@ -259,8 +266,14 @@ s32 TheaterPlayerDataResult::GetName()
 
 class TheaterPlayerEnteredResult {
 public:
+    TheaterPlayerEnteredResult(Fesl::Transaction* arg1);
     s32 GetPlayerId();
 };
+
+TheaterPlayerEnteredResult::TheaterPlayerEnteredResult(Fesl::Transaction* arg1)
+{
+    *((s32 *)this) = func_00598768(arg1, "PID", 0);
+}
 
 s32 TheaterPlayerEnteredResult::GetPlayerId()
 {
@@ -291,8 +304,14 @@ s32 TheaterRegionDataResult::GetLocale()
 
 class TheaterRemovePlayerResult {
 public:
+    TheaterRemovePlayerResult(Fesl::Transaction* arg1);
     s32 GetPlayerId();
 };
+
+TheaterRemovePlayerResult::TheaterRemovePlayerResult(Fesl::Transaction* arg1)
+{
+    *((s32 *)this) = func_00598768(arg1, "PID", 0);
+}
 
 s32 TheaterRemovePlayerResult::GetPlayerId()
 {

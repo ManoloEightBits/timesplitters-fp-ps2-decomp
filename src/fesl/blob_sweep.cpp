@@ -1,10 +1,22 @@
 #include "common/types.h"
 
+extern "C" {
+    s64 func_00598808(void *, const char *, s32);
+}
+
 namespace Fesl {
+class Transaction;
+
 class BlobAddBlobResult {
 public:
+    BlobAddBlobResult(Fesl::Transaction* arg1);
     s64 GetBlobId() const;
 };
+
+BlobAddBlobResult::BlobAddBlobResult(Fesl::Transaction* arg1)
+{
+    *((s64 *)this) = func_00598808(arg1, "blobId", 0);
+}
 
 s64 BlobAddBlobResult::GetBlobId() const
 {

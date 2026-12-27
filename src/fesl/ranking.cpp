@@ -51,4 +51,24 @@ void RankingGetTopNResult::Reset()
     ((UnkObj5FCDE0 *)this)->mField08 = 0;
 }
 
+class RankingGetRankedStatsResult : public RankingGetStatsResult {
+public:
+    RankingGetRankedStatsResult(Transaction *arg1);
+};
+
+RankingGetRankedStatsResult::RankingGetRankedStatsResult(Transaction *arg1)
+    : RankingGetStatsResult(arg1)
+{
+}
+
+class RankingGetTopNAndStatsResult : public RankingGetTopNResult {
+public:
+    RankingGetTopNAndStatsResult(Transaction *arg1);
+};
+
+RankingGetTopNAndStatsResult::RankingGetTopNAndStatsResult(Transaction *arg1)
+    : RankingGetTopNResult(arg1)
+{
+}
+
 } // namespace Fesl
