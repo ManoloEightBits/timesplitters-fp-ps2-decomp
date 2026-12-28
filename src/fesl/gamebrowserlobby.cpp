@@ -662,4 +662,24 @@ int GameBrowserGameImpl::func_005A8D78(GameBrowserPlayerImpl *a, GameBrowserPlay
     return result;
 }
 
+void GameBrowserGameImpl::SetPing(int ping)
+{
+    mPing = ping;
+}
+
+int GameBrowserGameImpl::GetOrdering()
+{
+    return mGameRef.GetGameId();
+}
+
+int GameBrowserLobbyTemplateImpl::GetOrdering()
+{
+    return mLobbyTemplateRef.GetLobbyTemplateId();
+}
+
+int GameBrowserLobbyImpl::GetOrdering()
+{
+    return mLobbyRef.GetLobbyId();
+}
+
 } // namespace Fesl

@@ -42,118 +42,7 @@ public:
 
 extern "C" Fesl::Allocator *func_0058FD98();
 
-typedef struct UnkObj5FE768
-{
-    char pad00[0x8];
-    u8 mField08; /* 0x08 */
-} UnkObj5FE768;
-
-typedef struct UnkObj5FE770
-{
-    char pad00[0x8];
-    u8 mField08; /* 0x08 */
-} UnkObj5FE770;
-
-typedef struct UnkObj5FE7A8
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FE7A8;
-
-typedef struct UnkObj5FE8F8
-{
-    s32 mField00; /* 0x00 */
-    s8 mField04; /* 0x04 */
-    char pad05[0x3];
-    u8 mField08; /* 0x08 */
-} UnkObj5FE8F8;
-
-typedef struct UnkObj5FE920
-{
-    char pad00[0x4];
-    s8 mField04; /* 0x04 */
-} UnkObj5FE920;
-
-typedef struct UnkObj5FE928
-{
-    char pad00[0x4];
-    u8 mField04; /* 0x04 */
-} UnkObj5FE928;
-
-typedef struct UnkObj5FE930
-{
-    char pad00[0x8];
-    u8 mField08; /* 0x08 */
-} UnkObj5FE930;
-
-typedef struct UnkObj5FE938
-{
-    char pad00[0x8];
-    u8 mField08; /* 0x08 */
-} UnkObj5FE938;
-
-typedef struct UnkObj5FE9B0
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FE9B0;
-
-typedef struct UnkObj5FE9C0
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FE9C0;
-
-typedef struct UnkObj5FEDF0
-{
-    char pad00[0x20];
-    s32 mField20; /* 0x20 */
-} UnkObj5FEDF0;
-
-typedef struct UnkObj5FEDF8
-{
-    char pad00[0x830];
-    s32 mField830; /* 0x830 */
-} UnkObj5FEDF8;
-
-typedef struct UnkObj5FEE00
-{
-    char pad00[0x28];
-    s32 mField28; /* 0x28 */
-} UnkObj5FEE00;
-
-typedef struct UnkObj5FEE08
-{
-    char pad00[0x28];
-    s32 mField28; /* 0x28 */
-} UnkObj5FEE08;
-
-typedef struct UnkObj605138
-{
-    char pad00[0x8];
-    s8 mField08; /* 0x08 */
-} UnkObj605138;
-
-typedef struct UnkObj60BAF0
-{
-    char pad00[0xD4];
-    s32 mFieldD4; /* 0xD4 */
-} UnkObj60BAF0;
-
-typedef struct UnkObj60C2A8
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-} UnkObj60C2A8;
-
-typedef struct UnkObj60C410
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj60C410;
-
 namespace Fesl {
-class TransactorPacketize;
 
 class ConfigObjectImpl {
 public:
@@ -223,19 +112,23 @@ class Transaction;
 
 class FeedbackReputationScoreResult {
 public:
-    FeedbackReputationScoreResult(Fesl::Transaction *arg1);
+    FeedbackReputationScoreResult(Transaction *t);
     void Reset();
+
+private:
+    Transaction *mTransaction; /* 0x00 */
+    s32 mField04;              /* 0x04 */
 };
 
-FeedbackReputationScoreResult::FeedbackReputationScoreResult(Fesl::Transaction *arg1)
+FeedbackReputationScoreResult::FeedbackReputationScoreResult(Transaction *t)
 {
-    *((s32 *)this) = (s32)arg1;
+    mTransaction = t;
     Reset();
 }
 
 void FeedbackReputationScoreResult::Reset()
 {
-    ((UnkObj5FE7A8 *)this)->mField04 = 0;
+    mField04 = 0;
 }
 
 class GameSortField {
@@ -348,24 +241,47 @@ public:
 
 ListenerData::ListenerData()
 {
-    ((UnkObj60C2A8 *)this)->mField00 = 0;
-    ((UnkObj60C2A8 *)this)->mField04 = 0;
+    mField00 = 0;
+    mField04 = 0;
 }
 
 class NameValuePair {
 public:
-    s32 GetValue() const;
-    void SetValue(char const* arg1);
+    const char *GetName() const;
+    void SetName(const char *name);
+    const char *GetValue() const;
+    void SetValue(const char *value);
+    void Set(const char *name, const char *value);
+
+private:
+    const char *mName;  /* 0x00 */
+    const char *mValue; /* 0x04 */
 };
 
-s32 NameValuePair::GetValue() const
+const char *NameValuePair::GetName() const
 {
-    return ((UnkObj5FE9B0 *)this)->mField04;
+    return mName;
 }
 
-void NameValuePair::SetValue(char const* arg1)
+void NameValuePair::SetName(const char *name)
 {
-    ((UnkObj5FE9C0 *)this)->mField04 = ((s32)arg1);
+    mName = name;
+}
+
+const char *NameValuePair::GetValue() const
+{
+    return mValue;
+}
+
+void NameValuePair::SetValue(const char *value)
+{
+    mValue = value;
+}
+
+void NameValuePair::Set(const char *name, const char *value)
+{
+    SetName(name);
+    SetValue(value);
 }
 
 class StateMachineListener;
@@ -397,7 +313,7 @@ StateMachineImpl::~StateMachineImpl()
 
 s32 StateMachineImpl::GetState()
 {
-    return ((UnkObj60C410 *)this)->mField04;
+    return mField04;
 }
 
 void StateMachineImpl::AddListener(StateMachineListener *listener, void *data)
@@ -442,34 +358,6 @@ void StateMachineImpl::ChangeState(int state, void *data)
             p++;
         }
     }
-}
-
-class TransactorImpl {
-public:
-    s32 GetTransport();
-    s32 GetStateMachine();
-    s32 GetPacketize();
-    void SetPacketize(Fesl::TransactorPacketize* arg1);
-};
-
-s32 TransactorImpl::GetTransport()
-{
-    return ((UnkObj5FEDF0 *)this)->mField20;
-}
-
-s32 TransactorImpl::GetStateMachine()
-{
-    return ((UnkObj5FEDF8 *)this)->mField830;
-}
-
-s32 TransactorImpl::GetPacketize()
-{
-    return ((UnkObj5FEE00 *)this)->mField28;
-}
-
-void TransactorImpl::SetPacketize(Fesl::TransactorPacketize* arg1)
-{
-    ((UnkObj5FEE08 *)this)->mField28 = ((s32)arg1);
 }
 
 } // namespace Fesl

@@ -178,4 +178,19 @@ const char *GameBrowserHostedPlayerImpl::GetTicket()
     return mTicket.Get();
 }
 
+int GameBrowserPlayerImpl::GetOrdering()
+{
+    return mPlayerRef.GetPlayerId();
+}
+
+void GameBrowserHostedPlayerImpl::SetIndex(int index)
+{
+    mIndex = index;
+}
+
+int GameBrowserHostedPlayerImpl::GetOrdering()
+{
+    return mPlayerRef.GetPlayerId();
+}
+
 } // namespace Fesl

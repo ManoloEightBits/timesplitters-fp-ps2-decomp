@@ -206,30 +206,6 @@ void LobbyTemplateRef::SetLobbyTemplateId(int arg1)
     *((s32 *)this) = arg1;
 }
 
-class NameValuePair {
-public:
-    s32 GetName() const;
-    void SetName(char const* arg1);
-    void SetValue(char const* arg1);
-    void Set(char const* arg1, char const* arg2);
-};
-
-s32 NameValuePair::GetName() const
-{
-    return *((s32 *)this);
-}
-
-void NameValuePair::SetName(char const* arg1)
-{
-    *((s32 *)this) = ((s32)arg1);
-}
-
-void NameValuePair::Set(char const* arg1, char const* arg2)
-{
-    SetName(arg1);
-    SetValue(arg2);
-}
-
 class TransactorPacketize {
 public:
     bool GetErrorString(Fesl::Transaction const* arg1, char* arg2, unsigned int arg3);

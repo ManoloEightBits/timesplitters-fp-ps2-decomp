@@ -294,6 +294,10 @@ private:
     AsyncCallback *func_0059ABF0(const TransactionKind *kind);
     void func_0059ADA8(TransactionState *state, unsigned long timeout);
     void func_0059AE18(unsigned long now);
+    AriesTransport *GetTransport();
+    StateMachine *GetStateMachine();
+    TransactorPacketize *GetPacketize();
+    void SetPacketize(TransactorPacketize *packetize);
 
     s32 mLastId;                   /* 0x0C */
     s32 mNumCallbacks;             /* 0x10: the highest one used, plus one */
@@ -808,6 +812,26 @@ void TransactorImpl::func_0059AE18(unsigned long now)
     if (none) {
         mNextTimeout = next;
     }
+}
+
+AriesTransport *TransactorImpl::GetTransport()
+{
+    return mTransport;
+}
+
+StateMachine *TransactorImpl::GetStateMachine()
+{
+    return mStateMachine;
+}
+
+TransactorPacketize *TransactorImpl::GetPacketize()
+{
+    return mPacketize;
+}
+
+void TransactorImpl::SetPacketize(TransactorPacketize *packetize)
+{
+    mPacketize = packetize;
 }
 
 } // namespace Fesl

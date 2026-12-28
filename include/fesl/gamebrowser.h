@@ -821,6 +821,7 @@ public:
     virtual PlayerRef GetPlayerRef();
     virtual long GetUserId();
     virtual const char *GetAttribute(const char *name);
+    int GetOrdering();
     void func_005AA298();
     void func_005AA2A8(TheaterPlayerDataResult *result, GameBrowserImpl *browser);
     void func_005AA3F0(TheaterPlayerDataResult *result);
@@ -859,6 +860,7 @@ public:
     virtual int SetAttribute(const char *name, const char *value);
     virtual int GetState();
     virtual const char *GetTicket();
+    int GetOrdering();
     void SetIndex(int index);
     void func_005AA768();
     void func_005AA790(TheaterEnterGameHostRequestResult *result, GameBrowserImpl *browser);
@@ -912,6 +914,7 @@ public:
     virtual GameBrowserHostedPlayerImpl *FindPlayer(PlayerRef player);
     virtual void SetPersistentId(const char *id);
     virtual void SetSecret(const char *secret);
+    int GetOrdering();
     void func_005A92B0();
     GameBrowserHostedPlayerImpl *func_005A9640();
     void func_005A96C8(GameBrowserHostedPlayerImpl *player);
@@ -994,6 +997,7 @@ public:
     virtual void func_005A8D08(int (*compare)(GameBrowserPlayerImpl *, GameBrowserPlayerImpl *));
     virtual void func_005A8D30(int count, const PlayerSortField *fields);
     void SetPing(int ping);
+    int GetOrdering();
     void func_005A8358();
     void func_005A83D8(TheaterGetGameDataResult *result, GameBrowserImpl *browser, bool listed, int id);
     void func_005A8698(TheaterGetGameDataResult *result);
@@ -1045,6 +1049,7 @@ public:
     virtual const char *GetName();
     virtual const char *GetLocale();
     virtual LobbyTemplateRef GetLobbyTemplateRef();
+    int GetOrdering();
     void func_005A80C0(TheaterRegionDataResult *result, GameBrowserImpl *browser);
 
 private:
@@ -1085,6 +1090,7 @@ public:
     virtual const char *GetLocale();
     virtual bool func_005A79B0();
     virtual LobbyRef GetLobbyRef();
+    int GetOrdering();
     virtual int GetGamesPassed();
     virtual int GetFavoriteGames();
     virtual int GetFavoritePlayers();

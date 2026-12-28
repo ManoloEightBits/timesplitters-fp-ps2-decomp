@@ -264,4 +264,9 @@ void DemanglerProbe::func_00592E28()
     mField08 = false;
 }
 
+void GameBrowserDemangler::SetListener(GameBrowserDemanglerListener *listener)
+{
+    mListener = listener;
+}
+
 } // namespace Fesl

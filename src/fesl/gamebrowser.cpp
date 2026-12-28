@@ -1208,6 +1208,35 @@ void PlayerEntryRequestImpl::SetSelfJoin(bool selfJoin)
     mSelfJoin = selfJoin;
 }
 
+int GameBrowserImpl::GetPort()
+{
+    int port = mMappedPort;
+    if (port == 0) {
+        port = mPort;
+    }
+    return port;
+}
+
+GameBrowserListener *GameBrowserImpl::GetGameBrowserListener()
+{
+    return mListener;
+}
+
+GameBrowserPinger *GameBrowserImpl::GetGameBrowserPinger()
+{
+    return mPinger;
+}
+
+GameBrowserHostedGameImpl *GameBrowserImpl::GetHostedGameImpl()
+{
+    return mHostedGame;
+}
+
+ServiceHubImpl *GameBrowserImpl::GetServiceHubImpl()
+{
+    return mHub;
+}
+
 void PlayerEntryRequestImpl::func_005A7440()
 {
     mState = 0;

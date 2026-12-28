@@ -174,4 +174,9 @@ void GameBrowserHostedGameImpl::func_005A96E8(int *numActive, int *numOthers)
     *numOthers = others;
 }
 
+int GameBrowserHostedGameImpl::GetOrdering()
+{
+    return mGameRef.GetGameId();
+}
+
 } // namespace Fesl
