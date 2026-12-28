@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x002C8000..0x002CBFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -457,7 +458,7 @@ s32 func_002C99F0()
     return (u32) (func_00164528() - 4) < 3U;
 }
 
-void func_002C90A8();
+void func_002C90A8(void);
 
 /* Synthesized from m2c (0x002C8218) */
 void func_002C8218(void)
@@ -827,4 +828,66 @@ void zbtestDrawGlow(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
         glow->mField1C = (s32)((f32)glow->mField1C * 0.3f);
     }
     glow->mField20 = arg5;
+}
+
+extern s32 data_0081D3A0;
+extern s32 data_0064575C;
+
+/* Synthesized from m2c (0x002C90A8) */
+void func_002C90A8(void)
+{
+    void *tmp1 = &data_006451B8;
+    s32 var_t2;
+
+    for (var_t2 = 0; var_t2 < 8; var_t2++)
+    {
+        *((s32 *)((u8 *)(tmp1 + 4) + (var_t2 * 4))) = 1;
+    }
+    data_0064575C = -1;
+    data_0081D3A0 = 0;
+}
+
+/* Synthesized from m2c (0x002CB390) */
+typedef struct UnkObj2CB390_temp_t2
+{
+    s32 mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+    void *mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    char pad14[0x4];
+    s32 mField18; /* 0x18 */
+} UnkObj2CB390_temp_t2;
+
+s32 func_002CB390(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    s32 *temp_a7;
+    s32 temp_s0;
+    s32 temp_t1;
+    s32 temp_v0;
+    s32 var_a6;
+    void *temp_t2;
+
+    if (*(s32 *)((data_0081D3C4 * 4) + &data_0081D3D0) < 0x44)
+    {
+        temp_s0 = zbtestGetOffset((s32) fparg0, (s32) fparg1);
+        temp_v0 = (u32) (currentwindow->zbufferoffset + (currentwindow->zbufferrange * fparg2));
+        var_a6 = 1;
+        temp_t1 = data_0081D3C4 * 4;
+        temp_a7 = temp_t1 + &data_0081D3D0;
+        temp_t2 = *(s32 *)(temp_t1 + &zbval) + (*temp_a7 * 0xFC);
+        ((UnkObj2CB390_temp_t2 *)temp_t2)->mField18 = 0xFF;
+        ((UnkObj2CB390_temp_t2 *)temp_t2)->mField00 = arg0;
+        ((UnkObj2CB390_temp_t2 *)temp_t2)->mField0C = temp_s0;
+        ((UnkObj2CB390_temp_t2 *)temp_t2)->mField10 = temp_v0;
+        ((UnkObj2CB390_temp_t2 *)temp_t2)->mField04 = arg1;
+        ((UnkObj2CB390_temp_t2 *)temp_t2)->mField08 = arg2;
+        ((UnkObj2CB390_temp_t2 *)temp_t2)->mField18 = 0xFF;
+        *temp_a7 = *temp_a7 + 1;
+    }
+    else
+    {
+        var_a6 = 0;
+    }
+    return var_a6;
 }

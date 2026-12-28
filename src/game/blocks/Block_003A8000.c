@@ -10,6 +10,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_003AAF40();   // 0x003AAF40
+extern const f32 data_00749FD8[3];
 extern s32 data_006AB830;
 
 s32 func_003AAEA8()
@@ -569,9 +570,9 @@ void func_003AA948(s32 arg0, f32 fparg0)
 {
     UnkObj3AA948_sp0 sp0;
 
-    sp0.mField00 = ((UnkObj3AA948_elem *)(u8 *)(""))->mField00;
-    sp0.mField04 = ((UnkObj3AA948_elem *)(u8 *)(""))->mField04;
-    sp0.mField08 = ((UnkObj3AA948_elem *)(u8 *)(""))->mField08;
+    sp0.mField00 = ((UnkObj3AA948_elem *)(u8 *)(&data_00749FD8))->mField00;
+    sp0.mField04 = ((UnkObj3AA948_elem *)(u8 *)(&data_00749FD8))->mField04;
+    sp0.mField08 = ((UnkObj3AA948_elem *)(u8 *)(&data_00749FD8))->mField08;
     ((UnkObj3AA948_elem *)(u8 *)(&data_0082B7C8))->mField3C = fparg0;
     func_0021D570(0, &data_0082B7C8, 0, arg0 + 0x64, &sp0);
     return;

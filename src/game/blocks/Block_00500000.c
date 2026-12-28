@@ -804,3 +804,32 @@ void *func_00502C80(void)
     }
     return NULL;
 }
+
+extern s32 * data_006E6350;
+
+/* Synthesized from m2c (0x00501598) */
+s32 func_00501598(s32 arg0)
+{
+    void *tmp1 = &data_006E41B0;
+    s32 var_t1;
+    s32 var_v0;
+    u8 *var_t0;
+
+    var_t1 = 0;
+    var_t0 = tmp1 + 0x34;
+loop_1:
+    if ((var_t1 == arg0) || (var_v0 = var_t1, ((*var_t0 & 1 & 0xFF) == 0)))
+    {
+        var_t1 += 1;
+        var_t0 += 0x30C;
+        if (var_t1 >= 8)
+        {
+            var_v0 = *(s32 *)data_006E6350;
+        }
+        else
+        {
+            goto loop_1;
+        }
+    }
+    return var_v0;
+}

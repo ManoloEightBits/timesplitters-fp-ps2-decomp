@@ -347,15 +347,15 @@ void preloadExecAfter(void)
     }
 }
 
-s32 func_0013B438();       // 0x0013B438
+s32 func_0013B438(s32 arg0);       // 0x0013B438
 extern char data_00627F18;
 
-void *func_0013B488()
+void *func_0013B488(s32 arg0)
 {
     s32 temp_v0;
     void *var_v0;
 
-    temp_v0 = func_0013B438();
+    temp_v0 = func_0013B438(arg0);
     if (temp_v0 >= 0)
     {
         var_v0 = (temp_v0 * 0x44) + &data_00627F18;
@@ -1039,6 +1039,103 @@ case1_0x9C:;
 case1_0xA0:;
 case1_0xA3:;
         return 1;
+    }
+    return var_v0;
+}
+
+extern char data_007A5978;
+s32 fileGetSector(void *);
+void func_001395A0(void *);
+
+/* Synthesized from m2c (0x00139648) */
+typedef struct UnkObj139648_temp_s0
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x2];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    void *mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+} UnkObj139648_temp_s0;
+typedef struct UnkObj139648_sp0
+{
+    char pad00[0x80];
+} UnkObj139648_sp0;
+
+void func_00139648(s32 arg0, s32 arg1, s32 arg2)
+{
+    UnkObj139648_sp0 sp0;
+    s32 temp_v0;
+    void *temp_s0;
+
+    temp_s0 = (data_007BA198 * 0x1C) + &data_007A5978;
+    ((UnkObj139648_temp_s0 *)temp_s0)->mField04 = arg0;
+    ((UnkObj139648_temp_s0 *)temp_s0)->mField00 = 3;
+    ((UnkObj139648_temp_s0 *)temp_s0)->mField10 = arg1;
+    func_005D9A18(&sp0, "host0:textures/%06x%s", arg0, ".raw");
+    temp_v0 = fileGetSector(&sp0);
+    ((UnkObj139648_temp_s0 *)temp_s0)->mField14 = arg2;
+    ((UnkObj139648_temp_s0 *)temp_s0)->mField0C = temp_v0;
+    ((UnkObj139648_temp_s0 *)temp_s0)->mField14 = arg2;
+    ((UnkObj139648_temp_s0 *)temp_s0)->mField18 = 0.0f;
+    data_007BA198 += 1;
+    func_001395A0(temp_s0);
+}
+
+/* Synthesized from m2c (0x0013B438) */
+s32 func_0013B438(s32 arg0)
+{
+    void *tmp1 = &data_00627F18;
+    s16 temp_t3;
+    s32 var_t1;
+
+    var_t1 = 0;
+    s32 var_v0;
+    while (1)
+    {
+        temp_t3 = *((s16 *)((u8 *)(tmp1 + 6) + var_t1 * 0x44));
+        if (arg0 == temp_t3)
+        {
+            var_v0 = var_t1;
+            break;
+        }
+        var_t1 = var_t1 + 1;
+        if (var_t1 >= 0xD)
+        {
+            var_v0 = -1;
+            break;
+        }
+    }
+    return var_v0;
+}
+
+extern char data_006287E0;
+
+/* Synthesized from m2c (0x0013B530) */
+s32 func_0013B530(s32 arg0)
+{
+    s32 var_v0;
+    void *tmp1 = &data_006287E0;
+    s32 temp_t3;
+    s32 var_t1;
+
+    var_t1 = 0;
+    while (1)
+    {
+        temp_t3 = *((s32 *)((u8 *)(tmp1 + 8) + var_t1 * 0x3C));
+        if (temp_t3 == arg0)
+        {
+            var_v0 = var_t1;
+            break;
+        }
+        var_t1 += 1;
+        if (var_t1 >= 0x11)
+        {
+            var_v0 = -1;
+            break;
+        }
     }
     return var_v0;
 }

@@ -641,3 +641,12 @@ s32 func_00133A28(void)
     func_0012CE88(func_0012F7A8(), &sp0, 0);
     return sp0;
 }
+
+void func_00133B48(s32, s32);
+
+/* Synthesized from m2c (0x00133BD0) */
+void func_00133BD0(s32 arg0, s32 arg1)
+{
+    u16 tmp1 = (u16) arg1;
+    func_00133B48(*(s32 *)func_0012F7A8(), (s16) tmp1 & 0xFFFF);
+}

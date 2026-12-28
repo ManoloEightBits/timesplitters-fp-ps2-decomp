@@ -50,7 +50,7 @@ void func_004628A8(UnkObj4628A8 *arg0, s32 arg1, s32 arg2)
     }
 }
 
-s32 func_00461790(s32);
+s32 func_00461790(s32 arg0);
 s32 func_00461950(s32);
 s32 func_00461A88(s32);
 
@@ -856,4 +856,32 @@ f32 func_00460D18(void)
         }
         return 0.3f;
     }
+}
+
+/* Synthesized from m2c (0x00461790) */
+s32 func_00461790(s32 arg0)
+{
+    void *tmp2 = &data_006B6580;
+    s32 *var_t2;
+
+    s32 var_t1 = 0;
+    var_t2 = tmp2 + 4;
+    s8 var_t3;
+loop_1:
+    if (arg0 != *var_t2)
+    {
+        var_t1 += 1;
+        var_t3 = var_t1 < 0xC;
+        var_t2 += 3;
+        if (var_t3)
+        {
+            goto loop_1;
+        }
+    }
+    else
+    {
+        var_t3 = var_t1 < 0xC;
+    }
+    void *tmp1 = var_t3;
+    return tmp1 ? var_t1 : -1;
 }

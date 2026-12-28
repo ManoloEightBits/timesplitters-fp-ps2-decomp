@@ -361,3 +361,56 @@ void func_003C7558(UnkObj3C7558 *arg0)
     func_003C7BB0(arg0);
     return;
 }
+
+extern f32 data_0074B098;
+extern f32 data_0074B09C;
+void func_003C20E8(void *, s32, s32, f32);
+
+/* Synthesized from m2c (0x003C7D00) */
+typedef struct UnkObj3C7D00
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj3C7D00;
+typedef struct UnkObj3C7D00_temp_s0
+{
+    char pad00[0x20];
+    u32 mField20; /* 0x20 */
+    char pad24[0xB18];
+    f32 mFieldB3C; /* 0xB3C */
+} UnkObj3C7D00_temp_s0;
+
+void func_003C7D00(UnkObj3C7D00 *arg0)
+{
+    s32 var_a1;
+    f32 var_f;
+    void *temp_s0;
+
+    temp_s0 = arg0->mField7C;
+    switch (((UnkObj3C7D00_temp_s0 *)temp_s0)->mField20)
+    {
+    case 0:
+    case 3:
+    case 5:
+    case 6:
+        break;
+    case 1:
+        var_a1 = 0x105B;
+        var_f = 15.0f;
+block_3:
+        if (var_f <= ((UnkObj3C7D00_temp_s0 *)temp_s0)->mFieldB3C)
+        {
+            func_003C20E8(arg0, var_a1, 0, 20.0f);
+            ((UnkObj3C7D00_temp_s0 *)temp_s0)->mFieldB3C = 0;
+        }
+        break;
+    case 2:
+        var_f = 10.0f;
+        var_a1 = 0x105D;
+        goto block_3;
+    case 4:
+        var_f = 10.0f;
+        var_a1 = 0x105E;
+        goto block_3;
+    }
+}

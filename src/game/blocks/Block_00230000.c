@@ -660,3 +660,35 @@ void skyRestart(void)
     func_002319F8(((UnkObj230E18_elem *)lvGetInfo())->mField14 != 0);
     return;
 }
+
+void func_00180278(s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00232088) */
+typedef struct UnkObj232088_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj232088_elem;
+
+void func_00232088(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    s32 temp_a0;
+    s32 temp_v0;
+    s32 var_s0;
+    void **var_s1;
+
+    u8 tmp1 = (u8) arg4;
+    arg4 = func_00231ED8();
+    if (arg4 > 0)
+    {
+        var_s0 = arg4;
+        var_s1 = &data_00806140;
+        do
+        {
+            temp_a0 = ((UnkObj232088_elem *)(u8 *)(*var_s1))->mField04;
+            var_s0 -= 1;
+            func_00180278(temp_a0, arg2, -1, arg3, (s8) 0xFF & tmp1);
+            var_s1 += 1;
+        } while (var_s0);
+    }
+}

@@ -542,3 +542,98 @@ s32 func_00507B30(s32 arg0)
     }
     return func_0010E7E8(arg0) | var_s1;
 }
+
+extern u32 data_00836ACC;
+void func_00111A00(void *);
+void func_00111B00(void *);
+void *func_00150F88(void *);
+void func_00504A48(void *);
+void func_00504E68(void *);
+void func_005690C8(s32, s32, void *);
+
+/* Synthesized from m2c (0x00504190) */
+typedef struct UnkObj504190
+{
+    char pad00[0x194];
+    void *mField194; /* 0x194 */
+} UnkObj504190;
+typedef struct UnkObj504190_temp_s1
+{
+    char pad00[0x8];
+    u32 mField08; /* 0x08 */
+} UnkObj504190_temp_s1;
+typedef struct UnkObj504190_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj504190_elem;
+typedef struct UnkObj504190_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj504190_sp0;
+
+void func_00504190(UnkObj504190 *arg0)
+{
+    void *tmp1 = &data_006EA418;
+    UnkObj504190_sp0 sp0;
+    u32 temp_t0;
+    void *temp_s1;
+
+    temp_s1 = func_00150F88(arg0->mField194);
+    *(s32 *)((func_005040E0(arg0) * 4) + tmp1) = ((UnkObj504190_elem *)(u8 *)(arg0->mField194))->mField14;
+    if (temp_s1 == ((void *)0))
+    {
+        data_00836ACC = 0;
+    }
+    else
+    {
+        if (lvlevelnum >= 0x65)
+        {
+            func_00111B00(&sp0);
+            sp0.mField00 = 0xD1E;
+            func_00111A00(&sp0);
+        }
+        temp_t0 = ((UnkObj504190_temp_s1 *)temp_s1)->mField08;
+        switch (temp_t0)
+        {
+        case 1:
+            func_00504340(arg0);
+            break;
+        case 2:
+            func_00504468(arg0);
+            break;
+        case 3:
+            func_005048F8(arg0);
+            break;
+        case 4:
+            func_00504850(arg0);
+            break;
+        case 5:
+            func_00504510(arg0);
+            break;
+        case 6:
+            func_00504E68(arg0);
+            break;
+        case 7:
+            func_00505140(arg0);
+            break;
+        case 8:
+            func_00504648(arg0);
+            break;
+        case 9:
+            func_00504A48(arg0);
+            break;
+        case 10:
+            func_005049A0(arg0);
+            break;
+        case 11:
+            func_005690C8(0, 0, (func_005040E0(arg0) * 0x37) + &data_008369F0);
+            break;
+        case 12:
+            func_00504DF0(arg0);
+            break;
+        }
+        data_00836ACC = ((UnkObj504190_temp_s1 *)temp_s1)->mField08;
+    }
+}

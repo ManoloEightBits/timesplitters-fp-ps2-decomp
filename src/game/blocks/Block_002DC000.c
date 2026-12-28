@@ -253,3 +253,28 @@ void func_002DDA40(void)
     func_002DDA10();
     return;
 }
+
+void func_002DDE60();
+
+/* Synthesized from m2c (0x002DDDB8) */
+typedef struct UnkObj2DDDB8_temp_t2
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    void *mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj2DDDB8_temp_t2;
+
+void func_002DDDB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    void *temp_t2;
+
+    func_002DDE60();
+    temp_t2 = gfxtag;
+    ((UnkObj2DDDB8_temp_t2 *)temp_t2)->mField00 = 0x10000000;
+    ((UnkObj2DDDB8_temp_t2 *)temp_t2)->mField04 = 0;
+    ((UnkObj2DDDB8_temp_t2 *)temp_t2)->mField0C = 0.0f;
+    gfxtag = temp_t2 + 0x10;
+    ((UnkObj2DDDB8_temp_t2 *)temp_t2)->mField08 = 0x1400006D;
+    func_002DDE60(arg0, arg1, arg2, arg3, arg4);
+}

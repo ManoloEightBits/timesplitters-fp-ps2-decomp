@@ -1009,3 +1009,75 @@ block_3:
         }
     }
 }
+
+extern s32 data_00643670;
+extern char data_00643678;
+void *func_001589D8(s32);
+void func_004BA748(void *);
+void func_004BB7A0();
+
+/* Synthesized from m2c (0x004AC288) */
+typedef struct UnkObj4AC288_data_006C3E60
+{
+    char pad00[0x284];
+    s32 mField284; /* 0x284 */
+    char pad288[0x2C88];
+    s16 mField2F10; /* 0x2F10 */
+    char pad2F12[0xE];
+    s32 mField2F20; /* 0x2F20 */
+} UnkObj4AC288_data_006C3E60;
+typedef struct UnkObj4AC288_temp_s0_2
+{
+    char pad00[0xE];
+    s16 mField0E; /* 0x0E */
+} UnkObj4AC288_temp_s0_2;
+typedef struct UnkObj4AC288_temp_s7
+{
+    char pad00[0x88];
+    s32 mField88; /* 0x88 */
+} UnkObj4AC288_temp_s7;
+typedef struct UnkObj4AC288_elem
+{
+    char pad00[0xA4];
+    s32 mFieldA4; /* 0xA4 */
+    char padA8[0x18];
+    s32 mFieldC0; /* 0xC0 */
+} UnkObj4AC288_elem;
+
+void func_004AC288(void)
+{
+    s16 temp_t2;
+    u32 var_s6;
+    s32 var_s2;
+    void *temp_s0;
+    void *temp_s0_2;
+    s32 temp_t3;
+    void *temp_s7;
+
+    temp_t2 = data_006C3E60->mField2F10;
+    if (temp_t2 < 0)
+    {
+        var_s6 = data_006C3E60->mField2F20;
+    }
+    else
+    {
+        var_s6 = temp_t2;
+    }
+    void *tmp3 = ((u8 *)data_006C3E60 + ((((UnkObj4AC288_data_006C3E60 *)data_006C3E60))->mField284 * 0xB4) + 0x81A8);
+    temp_s0 = (u8 *)data_006C3E60 + (((UnkObj4AC288_elem *)(u8 *)tmp3)->mFieldA4 * 0x220);
+    temp_s7 = temp_s0 + 0x41E4;
+    if (((UnkObj4AC288_elem *)(u8 *)(func_001589D8((((struct { char pad00[0xC]; s32 f; char end[0x1D8]; } *)&data_00643678)[data_00643670].f))))->mFieldC0 & 0x20)
+    {
+        for (var_s2 = 0; var_s2 < ((UnkObj4AC288_temp_s7 *)temp_s7)->mField88; var_s2++)
+        {
+            temp_t3 = *((s32 *)((var_s2 * 4) + (u8 *)(temp_s0 + 0x4270))) * 0xB4;
+            temp_s0_2 = (u8 *)data_006C3E60 + temp_t3 + 0x81A8;
+            if (((UnkObj4AC288_temp_s0_2 *)temp_s0_2)->mField0E == var_s6)
+            {
+                func_004BA748(temp_s0_2);
+                func_004ABB70(temp_s0_2);
+                func_004BB7A0();
+            }
+        }
+    }
+}

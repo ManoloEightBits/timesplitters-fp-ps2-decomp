@@ -899,7 +899,7 @@ void func_0049D740()
 
 extern s32 data_006C3EA4;
 void func_0013E830(void *);
-void func_005D7F08(void *, s32, s32);
+s32 func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x0049D6E8) */
 typedef struct UnkObj49D6E8_sp0
@@ -1390,4 +1390,63 @@ void func_0049C860(s32 arg0)
         return;
     }
     func_0049BCC0(arg0);
+}
+
+extern s32 data_0082F228;
+extern char data_006283D0;
+s32 func_00499A60(s32);
+void func_005D9A18(void *, const char *, ...);
+void func_005DA1B8(void *, s32);
+
+/* Synthesized from m2c (0x0049C300) */
+typedef struct UnkObj49C300
+{
+    char pad00[0x188];
+    s32 mField188; /* 0x188 */
+} UnkObj49C300;
+typedef struct UnkObj49C300_temp_s1
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+    char pad0C[0xC];
+    s32 mField18; /* 0x18 */
+} UnkObj49C300_temp_s1;
+typedef struct UnkObj49C300_temp_s2
+{
+    char pad00[0x18];
+    s16 mField18; /* 0x18 */
+} UnkObj49C300_temp_s2;
+
+void func_0049C300(UnkObj49C300 *arg0)
+{
+    void *temp_s1;
+    void *temp_s2;
+
+    s32 temp_s0;
+    temp_s1 = (arg0->mField188 * 0x24) + &data_006C49D0;
+    __typeof__(((UnkObj49C300_temp_s1 *)temp_s1)) tmp1 = ((UnkObj49C300_temp_s1 *)temp_s1);
+    if (!(tmp1->mField08 == -1))
+    {
+        __typeof__(func_00499A60(arg0->mField188)) tmp5 = func_00499A60(arg0->mField188);
+        temp_s2 = (((UnkObj49C300_temp_s1 *)temp_s1)->mField00 << 5) + &data_006283D0;
+        __typeof__(func_00499A60(arg0->mField188)) tmp2 = tmp5;
+        func_005D7F08(&data_0082F228, 0, 0x80);
+        temp_s0 = tmp2;
+        func_00479CB8(0x1575);
+        if (temp_s0)
+        {
+            func_005D9A18(&data_0082F228, func_00104B28(0xA93), (func_00104B28(((UnkObj49C300_temp_s2 *)temp_s2)->mField18)), func_00104B28(0xA7A));
+        }
+        else if (((UnkObj49C300_temp_s1 *)temp_s1)->mField18 & 4)
+        {
+            __typeof__(((UnkObj49C300_temp_s1 *)temp_s1)) tmp4 = ((UnkObj49C300_temp_s1 *)temp_s1);
+            func_005D9A18(&data_0082F228, (func_00104B28(tmp4->mField08)), func_00104B28(((UnkObj49C300_temp_s2 *)temp_s2)->mField18));
+        }
+        else
+        {
+            func_005DA1B8(&data_0082F228, func_00104B28(((UnkObj49C300_temp_s1 *)temp_s1)->mField08));
+        }
+        func_0014FA80(arg0, &data_0082F228, 0);
+    }
 }

@@ -507,3 +507,14 @@ block_5:
     func_005933A8();
     func_0058FBC8();
 }
+
+/* Synthesized from m2c (0x0055CD38) */
+s32 func_0055CD38(s64 arg0)
+{
+    void *tmp1 = &data_00842EB0;
+    data_00842EA8 = 1;
+    (*(s64 *)((u8 *)tmp1 + 0x168)) = arg0;
+    data_00845CB0 = 0;
+    (*(s64 *)((u8 *)tmp1 + 0x150)) = 0;
+    return 0;
+}

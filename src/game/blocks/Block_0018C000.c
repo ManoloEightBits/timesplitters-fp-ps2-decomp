@@ -9,7 +9,7 @@
 
 s32 func_0018C3C8(s32 arg0);                              // 0x0018C3C8
 void func_0018D880(void);                             // 0x0018D880
-void func_0018E768(s32, s32, s32, s32, s32, s32); // 0x0018E768
+void *func_0018E768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5); // 0x0018E768
 extern s32 data_007DDF08;
 
 void func_0018D8D0()
@@ -882,4 +882,62 @@ s32 func_0018D6E0(void)
         }
     }
     return -1;
+}
+
+void func_001457B8(void *, s32);
+
+/* Synthesized from m2c (0x0018E768) */
+typedef struct UnkObj18E768_temp_v0
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x70];
+    u16 mField94; /* 0x94 */
+    char pad96[0xC6];
+    s32 mField15C; /* 0x15C */
+} UnkObj18E768_temp_v0;
+typedef struct UnkObj18E768_elem
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj18E768_elem;
+
+void *func_0018E768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+{
+    s32 (*temp_t2)(void *, s32);
+    s32 var_s1;
+    void *temp_s3;
+    void *temp_v0;
+    void *var_v0;
+
+    temp_s3 = data_00685E90 + (*(s16 *)((arg1 * 2) + (u8 *)&data_006A7DE8) * 0x30);
+    arg2 = func_0018E100(arg1, arg2, arg3);
+    var_v0 = ((void *)0);
+    if (arg2 != ((void *)0))
+    {
+        ((UnkObj18E768_temp_v0 *)arg2)->mField20 = arg0;
+        if (lvlevelnum != 0x66)
+        {
+            func_0018B720(arg2, 0, arg4);
+        }
+        func_001457B8(arg2, arg5);
+        if (arg0 != 0x100000)
+        {
+            temp_t2 = (*(s32 (**)(void *, s32))((u8 *)temp_s3 + 0x2C));
+            if (temp_t2 != ((void *)0))
+            {
+                temp_t2(arg2, arg5);
+            }
+        }
+        var_s1 = ((((UnkObj18E768_temp_v0 *)arg2)->mField15C) || (func_0018B6C8(((UnkObj18E768_temp_v0 *)arg2)->mField20, 2) != 0)) ? 1 : 0;
+        if (!((!var_s1) && (((UnkObj18E768_elem *)(u8 *)(((*(s16 *)((((UnkObj18E768_temp_v0 *)arg2)->mField94 * 2) + (u8 *)&data_006A7DE8) * 0x30) + data_00685E90)))->mField1C != -1)))
+        {
+        }
+        else
+        {
+            func_0018C060(arg2, 2, func_001278D8);
+        }
+        var_v0 = arg2;
+    }
+    return var_v0;
 }

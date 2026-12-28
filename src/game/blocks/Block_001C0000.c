@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x001C0000..0x001C3FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -127,3 +128,39 @@ void func_001C0EF8(void *arg0, s32 arg1, s32 arg2)
     return;
 }
 
+extern s32 data_007FAB40;
+extern s32 data_007FAB50;
+
+/* Synthesized from m2c (0x001C3508) */
+typedef struct UnkObj1C3508_elem
+{
+    f32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    void *mField08; /* 0x08 */
+} UnkObj1C3508_elem;
+
+void func_001C3508(void)
+{
+    void *tmp3 = &data_007FAB50;
+    void *tmp2 = &data_007FAB40;
+    f32 *var_t2;
+    s32 var_t3;
+
+    ((UnkObj1C3508_elem *)(u8 *)tmp2)->mField08 = 0;
+    *(void **)&((UnkObj1C3508_elem *)(u8 *)tmp3)->mField04 = (void *)0;
+    *(s32 *)&((UnkObj1C3508_elem *)(u8 *)tmp2)->mField00 = 0;
+    ((UnkObj1C3508_elem *)(u8 *)tmp3)->mField00 = 0.0f;
+    ((UnkObj1C3508_elem *)(u8 *)tmp2)->mField04 = 0;
+    *(f32 *)&((UnkObj1C3508_elem *)(u8 *)tmp3)->mField08 = 0.0f;
+    if (camNumViews > 0)
+    {
+        var_t3 = camNumViews;
+        var_t2 = (s32)camAllViews + 0x3B8;
+        do
+        {
+            *var_t2 = 1.0f;
+            var_t3 -= 1;
+            var_t2 += 1024;
+        } while (var_t3 != 0);
+    }
+}

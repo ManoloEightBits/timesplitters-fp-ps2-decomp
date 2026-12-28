@@ -514,7 +514,7 @@ void func_004BD418()
     return;
 }
 
-void func_004BD468(s32);
+void func_004BD468(s32 arg0);
 
 /* Synthesized from m2c (0x004BD4D0) */
 typedef struct UnkObj4BD4D0_mapdir1
@@ -862,10 +862,10 @@ s32 func_004BC488(UnkObj4BC488 *arg0, s32 arg1)
 #include "game/unk_006C3E60.h"
 #include "game/unk_00643674.h"
 void func_00159190();     // 0x00159190
-s32 func_004BD098();      // 0x004BD098
+s32 MM_FileDirSize();      // 0x004BD098
 extern s32 data_006C3EAC;
 void func_004BC218();
-void func_00138A58(s32, s32);
+void preloadAddFile(s32, s32);
 void *func_004CD140(s32);
 extern s32 data_006D1244;
 extern s32 data_006D1278;
@@ -882,7 +882,7 @@ void func_00158990(void *);
 s32 func_001589D8(s32);
 s32 func_002C9738();
 extern char tileset1;
-extern void * data_006D1288;
+extern void * mapdir1;
 void func_005D7F08(void *, s32, s32);
 void func_002C91C0(s32);
 extern s32 data_006D1268;
@@ -907,12 +907,12 @@ extern s8 data_0082F544;
 extern s32 data_0082F558;
 extern s32 data_0082F5B8;
 extern s32 data_006C3E58;
-extern s32 data_00687670;
-s32 func_001079D8(s32, s32);
+extern s32 lvlevelnum;
+s32 memAlloc(s32, s32);
 extern s32 data_006D1248;
 extern s32 data_0082F564;
 void func_002C9810();
-void func_004BD468(s32);
+
 s32 func_00104B28(s32);
 void func_005DA918(void *, s32, s32);
 void func_0014E8F0(s32, s32, s32, s32, s32, f32);
@@ -932,9 +932,9 @@ extern s32 data_0082F568;
 void func_00163738(s32, s32, s32, void *);
 void func_0015F088(void);
 s32 func_00162D80(s32, s32);
-s16 func_004BD1E8();
+s16 MM_FileGetFreeBlock();
 void func_005DA1B8(s8 *, void *);
-void *func_00138D18(s32);
+void *preloadGetFile(s32);
 void func_004CDBC0(s32);
 void func_005D7D54(void *, s32, s32);
 extern char data_006C5B90;
@@ -951,4 +951,77 @@ void func_004BE040(void)
     }
     func_004BDFF0();
     return;
+}
+
+/* Synthesized from m2c (0x004BD318) */
+typedef struct UnkObj4BD318_temp_t1
+{
+    char pad00[0x8];
+    u32 mField08; /* 0x08 */
+} UnkObj4BD318_temp_t1;
+
+void MM_FileEntryDelete(u32 arg0)
+{
+    void *temp_a0;
+    s32 temp_a2 = ((UnkObj4BD318_temp_t1 *)mapdir1)->mField08;
+
+    temp_a2 = ((UnkObj4BD318_temp_t1 *)mapdir1)->mField08;
+    if (arg0 < temp_a2)
+    {
+        if ((s32) arg0 < (temp_a2 - 1))
+        {
+            temp_a0 = (arg0 * 0x2C) + (s32) mapdir1;
+            func_005D7D54(temp_a0 + 0xC, temp_a0 + 0x38, ((temp_a2 - arg0) * 0x2C) - 0x2C);
+        }
+        ((UnkObj4BD318_temp_t1 *)mapdir1)->mField08 = (s32) (((UnkObj4BD318_temp_t1 *)mapdir1)->mField08 - 1);
+    }
+}
+
+/* Synthesized from m2c (0x004BD468) */
+typedef struct UnkObj4BD468_data_006D1288
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4BD468_data_006D1288;
+
+void func_004BD468(s32 arg0)
+{
+    s32 *tmp1 = &data_0082F550;
+    s32 var_t0;
+
+    var_t0 = 0;
+    if (data_0082F558 == 1)
+    {
+        var_t0 = ~((UnkObj4BD468_data_006D1288 *)mapdir1)->mField04 != 0;
+    }
+    (*tmp1) = var_t0;
+    func_00159008(data_0082F560, &data_006D1268);
+    return;
+}
+
+extern char data_006737E4;
+void func_0018C410(s32);
+s32 func_001D6DB0(void *);
+
+/* Synthesized from m2c (0x004BFE48) */
+typedef struct UnkObj4BFE48_var_s0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4BFE48_var_s0;
+
+void func_004BFE48(void)
+{
+    void *tmp1 = &data_006737E4;
+    void *var_s0;
+
+    var_s0 = tmp1 + 0xE0;
+    do
+    {
+        if (((UnkObj4BFE48_var_s0 *)var_s0)->mField04 != -1)
+        {
+            func_0018C410(func_001D6DB0(var_s0));
+        }
+        var_s0 += 0xE0;
+    } while ((s32) var_s0 < (s32) (tmp1 + 0x2680));
 }

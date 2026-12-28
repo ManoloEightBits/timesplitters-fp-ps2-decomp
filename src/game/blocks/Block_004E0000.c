@@ -455,7 +455,6 @@ typedef struct UnkObj4E1258_sp10
 void func_004E1258(UnkObj4E1258 *arg0)
 {
     UnkObj4E1258_sp0 sp0;
-    UnkObj4E1258_sp10 sp10;
     f32 temp_f20;
     f32 var_f0;
     f32 var_f4;
@@ -464,9 +463,7 @@ void func_004E1258(UnkObj4E1258 *arg0)
     u32 temp_v0_2;
     u32 temp_v0_3;
 
-    sp10.mField00 = ((UnkObj4E1258_elem *)(u8 *)(""))->mField00;
-    sp10.mField04 = ((UnkObj4E1258_elem *)(u8 *)(""))->mField04;
-    sp10.mField08 = ((UnkObj4E1258_elem *)(u8 *)(""))->mField08;
+    f32 sp10[3] = {0.0f, -1.0f, 0.0f};
     temp_v0 = func_00277E40();
     var_f7 = (f32) (u32) temp_v0;
     sp0.mField00 = arg0->mField64 + arg0->mField1A8;
@@ -480,7 +477,7 @@ void func_004E1258(UnkObj4E1258 *arg0)
     temp_v0_3 = func_00277E40();
     var_f0 = (f32) (u32) temp_v0_3;
     sp0.mField08 += ((var_f0 * 2.3283064e-10f) - 0.5f) * 0.3f * arg0->mField1C8;
-    func_00224288(miscTextureGetNum(0x3B5), 1, 0x7F1E1E32, 4, 1, arg0->mField34, &sp0, &sp10, temp_f20);
+    func_00224288(miscTextureGetNum(0x3B5), 1, 0x7F1E1E32, 4, 1, arg0->mField34, &sp0, sp10, temp_f20);
 }
 
 s32 func_004E09D8();

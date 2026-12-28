@@ -560,3 +560,34 @@ f32 func_00446F50(s32 arg0, UnkObj446F50_arg1 *arg1, s32 arg2, s32 arg3, s32 arg
     func_0010A328(1.0f, 1.0f, 1.0f);
     return temp_f21;
 }
+
+extern s32 data_006B4D80;
+s32 func_00141FF8(s32);
+
+/* Synthesized from m2c (0x00444870) */
+typedef struct UnkObj444870_elem
+{
+    char pad00[0xBB4];
+    s8 mFieldBB4; /* 0xBB4 */
+} UnkObj444870_elem;
+
+s32 func_00444870(void)
+{
+    void *tmp1 = &data_006B4D80;
+    s32 var_s0;
+    s32 var_s1;
+    s8 temp_t2;
+
+    var_s0 = 0;
+    var_s1 = 0;
+    do
+    {
+        temp_t2 = ((UnkObj444870_elem *)(u8 *)((var_s0 + func_00141FF8((*(s32 *)((u8 *)tmp1 + 0x14))))))->mFieldBB4;
+        var_s0 += 1;
+        if (temp_t2 != 0)
+        {
+            var_s1 = (var_s1 + 1);
+        }
+    } while (var_s0 < 0x3B);
+    return var_s1;
+}

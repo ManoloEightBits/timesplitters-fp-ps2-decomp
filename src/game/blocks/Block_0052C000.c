@@ -976,3 +976,29 @@ void func_0052F068(void)
         }
     }
 }
+
+extern s32 data_00839274;
+
+/* Synthesized from m2c (0x0052E568) */
+s32 func_0052E568(void)
+{
+    s32 var_t1;
+
+    if (func_002C9758() == 1)
+    {
+        var_t1 = 1;
+        if (!(data_00839274 == 4))
+        {
+            var_t1 = 2;
+            if (data_00839274 != 5)
+            {
+                var_t1 = -1;
+            }
+        }
+    }
+    else
+    {
+        var_t1 = 0;
+    }
+    return var_t1;
+}

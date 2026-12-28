@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 /* Synthesized from m2c (0x003EA440) */
 typedef struct UnkObj3EA440
@@ -154,4 +155,86 @@ s32 func_003EBA48(s32 arg0)
     }
     var_a1 = 0x19C;
     return func_0012F8C0(arg0, var_a1);
+}
+
+extern s32 data_0074C200;
+extern s32 data_006B0A30;
+void dlSetBlend(s32);
+void func_003F19B0(void *, s32, f32);
+void func_0040E550(s32, f32);
+
+/* Synthesized from m2c (0x003EBAB0) */
+typedef struct UnkObj3EBAB0_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x3E7C];
+    s32 mField3E88; /* 0x3E88 */
+    char pad3E8C[0xD44];
+    s32 mField4BD0; /* 0x4BD0 */
+    char pad4BD4[0x4];
+    s32 mField4BD8; /* 0x4BD8 */
+    char pad4BDC[0x8];
+    s32 mField4BE4; /* 0x4BE4 */
+} UnkObj3EBAB0_elem;
+typedef struct UnkObj3EBAB0_sp0
+{
+    void *mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    void *mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj3EBAB0_sp0;
+
+void func_003EBAB0(void)
+{
+    UnkObj3EBAB0_sp0 sp0;
+    s32 var_a1;
+    f32 var_f12;
+    s32 temp_a0;
+    s32 temp_t0;
+    void *var_a0;
+
+    if ((*(void **)((u8 *)&data_006B0A30)) != ((void *)0))
+    {
+        temp_t0 = ((UnkObj3EBAB0_elem *)(u8 *)((*(void **)((u8 *)&data_006B0A30))))->mField3E88;
+        if (temp_t0 == 1)
+        {
+            if (lvlevelnum == temp_t0)
+            {
+                dlSetBlend(1);
+                func_0040E550(currentview->modelviewmtx, 2.5f);
+            }
+            else
+            {
+                if (((UnkObj3EBAB0_elem *)(u8 *)((*(void **)((u8 *)&data_006B0A30))))->mField4BD0 != 0)
+                {
+                    dlSetBlend(1);
+                    func_0040E550(currentview->modelviewmtx, 1.75f);
+                    temp_a0 = ((UnkObj3EBAB0_elem *)(u8 *)((*(void **)((u8 *)&data_006B0A30))))->mField4BD8;
+                    if (temp_a0 != 0)
+                    {
+                        if (((UnkObj3EBAB0_elem *)(u8 *)((*(void **)((u8 *)&data_006B0A30))))->mField4BE4 == 7)
+                        {
+                            var_a0 = &sp0;
+                            sp0.mField00 = ((UnkObj3EBAB0_elem *)(u8 *)(&data_0074C200))->mField00;
+                            var_f12 = 2e+01f;
+                            var_a1 = 0;
+                            sp0.mField04 = ((UnkObj3EBAB0_elem *)(u8 *)(&data_0074C200))->mField04;
+                            sp0.mField08 = ((UnkObj3EBAB0_elem *)(u8 *)(&data_0074C200))->mField08;
+                            func_003F19B0(var_a0, var_a1, (u32) var_f12);
+                        }
+                        else
+                        {
+                            var_a0 = temp_a0 + 0x64;
+                            f32 tmp2 = var_f12;
+                            var_a1 = 1;
+                            tmp2 = 2e+01f;
+                            func_003F19B0(var_a0, var_a1, tmp2);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

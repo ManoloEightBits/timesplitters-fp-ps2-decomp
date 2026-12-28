@@ -1778,3 +1778,36 @@ block_3:
     }
     return var_v0;
 }
+
+void func_00113C40(s32, f32, f32, f32);
+void func_0018C060(s32, s32, s32);
+void func_0018C3A8(s32, s32);
+void func_001E2720(s32, s32, s32, void *, s32, s32, s32, f32);
+
+/* Synthesized from m2c (0x0036ECE0) */
+typedef struct UnkObj36ECE0_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj36ECE0_elem;
+typedef struct UnkObj36ECE0_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj36ECE0_sp0;
+
+void func_0036ECE0(s32 arg0)
+{
+    f32 sp0[3] = {0.0f, -1.0f, 0.0f};
+
+    func_001E2720(0x21, 0x17, arg0 + 0x64, sp0, 0, arg0, 1, 0.0f);
+    func_0018C060(arg0, 3, 0);
+    func_0018C060(arg0, 2, 0);
+    func_0018C060(arg0, 0xA, 0);
+    func_0018C3A8(arg0, 0);
+    func_00113C40(0x4F0, 0.1f, 1.0f, 0.95f);
+    func_0018F328(arg0);
+}

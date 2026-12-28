@@ -545,3 +545,52 @@ void func_0034C360(void)
     func_002219F0(12.0f, 0.0f, 3e+01f, 0.0f);
 }
 
+/* Synthesized from m2c (0x0034DE00) */
+s32 func_0034DE00(s32 arg0)
+{
+    s32 temp_v0_2;
+    s32 var_v0;
+    u32 temp_v0;
+
+    temp_v0 = padGetHallNum(padPtrFromNum());
+    switch (temp_v0)
+    {
+    case 5:
+        temp_v0_2 = padExtrefFromNum(arg0);
+        if (temp_v0_2 >= 0x50B)
+        {
+            if (temp_v0_2 < 0x50F)
+            {
+                var_v0 = 1;
+            }
+            else
+            {
+                var_v0 = 1;
+                if (temp_v0_2 != 0x5E0)
+                {
+                    goto block_7;
+                }
+            }
+            var_v0 = 1;
+        }
+        else
+        {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 6:
+        case 7:
+        case 8:
+        case 35:
+block_7:
+            var_v0 = 0;
+        }
+        break;
+    default:
+        var_v0 = 1;
+        break;
+    }
+    return var_v0;
+}

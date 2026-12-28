@@ -802,3 +802,40 @@ void func_00366F90(UnkObj366F90 *arg0)
     } while (var_s3 >= 0);
     return;
 }
+
+/* Synthesized from m2c (0x00367518) */
+typedef struct UnkObj367518
+{
+    char pad00[0x68];
+    f32 mField68; /* 0x68 */
+    char pad6C[0x10];
+    void *mField7C; /* 0x7C */
+    char pad80[0x50];
+    f32 mFieldD0; /* 0xD0 */
+} UnkObj367518;
+typedef struct UnkObj367518_arg1
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+} UnkObj367518_arg1;
+typedef struct UnkObj367518_elem
+{
+    char pad00[0xA];
+    u16 mField0A; /* 0x0A */
+} UnkObj367518_elem;
+
+f32 func_00367518(UnkObj367518 *arg0, UnkObj367518_arg1 *arg1)
+{
+    f32 temp_f3;
+    f32 var_f0;
+    f32 var_f4;
+
+    var_f4 = 2.5f;
+    if (((UnkObj367518_elem *)(u8 *)(arg0->mField7C))->mField0A == 0)
+    {
+        var_f4 = 25.0f;
+    }
+    var_f0 = (arg0->mFieldD0 * arg0->mFieldD0) - (var_f4 * 4.0f * (arg0->mField68 - arg1->mField04));
+    var_f0 = (!(var_f0 > 0.0f)) ? 0.0f : var_f0;
+    return (sqrtf(var_f0) - arg0->mFieldD0) / (var_f4 * 2.0f);
+}

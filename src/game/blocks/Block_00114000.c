@@ -654,3 +654,26 @@ void func_00117EA8(UnkObj117EA8 *arg0, UnkObj117EA8_arg1 *arg1, UnkObj117EA8_arg
         arg0->mField08 *= temp_f0_3;
     }
 }
+
+extern s32 data_0079EA28;
+extern s32 data_0079EA38;
+s32 func_00135C88(const char *, s32, void *);
+
+/* Synthesized from m2c (0x00114CE8) */
+typedef struct UnkObj114CE8_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj114CE8_elem;
+
+void mcardReset(void)
+{
+    void *tmp1 = &data_0079EA28;
+    (*(s32 **)((u8 *)tmp1)) = "tssave.ico";
+    (*(s32 **)((u8 *)tmp1 + 4)) = "tsmaps.ico";
+    (*(s32 **)((u8 *)tmp1 + 8)) = "tsmaps.ico";
+    ((UnkObj114CE8_elem *)(u8 *)(&data_0079EA38))->mField00 = func_00135C88("host0:mcard/tssave.ico", 1, &data_0079EA48);
+    ((UnkObj114CE8_elem *)(u8 *)(&data_0079EA38))->mField04 = func_00135C88("host0:mcard/tsmaps.ico", 1, &data_0079EA48 + 4);
+    ((UnkObj114CE8_elem *)(u8 *)(&data_0079EA38))->mField08 = 0;
+}

@@ -512,3 +512,18 @@ void func_0027DA50(s32 arg0, UnkObj27DA50_arg1 *arg1, UnkObj27DA50_arg2 *arg2, f
         along -= step;
     }
 }
+
+/* Synthesized from m2c (0x0027C210) */
+typedef struct UnkObj27C210
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj27C210;
+
+void func_0027C210(UnkObj27C210 *arg0, s32 *arg1)
+{
+    *arg1 = arg0->mField04;
+    arg0->mField04 = arg1;
+    arg0->mField08 = (s32) (arg0->mField08 + 1);
+}

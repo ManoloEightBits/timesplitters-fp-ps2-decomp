@@ -1537,3 +1537,78 @@ void func_00163F00(Unk163FD8_arg0_s *arg0, s32 arg1, s32 arg2, void (*arg3)(void
         arg3();
     }
 }
+
+void func_00160E20(s32);
+
+/* Synthesized from m2c (0x00161168) */
+void func_00161168(s32 arg0)
+{
+    void *tmp1 = &data_0063D2D8;
+    s32 var_s0;
+
+    s32 *var_s1 = tmp1 + 8;
+    for (var_s0 = 0; var_s0 < 0x3F8; var_s0++)
+    {
+        if (*var_s1 & arg0)
+        {
+            func_00160E20(var_s0);
+        }
+        var_s1 += 6;
+    }
+}
+
+extern s32 data_00645114;
+extern s32 data_00645118;
+
+/* Synthesized from m2c (0x00161388) */
+typedef struct UnkObj161388_var_t1
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    s32 mField10; /* 0x10 */
+} UnkObj161388_var_t1;
+
+void func_00161388(void)
+{
+    s32 *tmp1 = &data_00645114;
+    s32 *var_t1;
+    s32 temp_v0;
+
+    temp_v0 = memAlloc(0x5000, 1);
+    (*tmp1) = temp_v0;
+    data_00645118 = temp_v0;
+    var_t1 = &data_0063D2D8;
+    do
+    {
+        if ((((UnkObj161388_var_t1 *)var_t1)->mField08 != 0x40000000) || (lvlevelnum == 0x67))
+        {
+            ((UnkObj161388_var_t1 *)var_t1)->mField10 = 0;
+        }
+        var_t1 += 6;
+    } while ((s32) var_t1 < (s32) (&data_0063D2D8 + 0x5F40));
+}
+
+/* Synthesized from m2c (0x001619B8) */
+typedef struct UnkObj1619B8_temp_t3
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj1619B8_temp_t3;
+
+void guiDrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    s32 temp_a2;
+    s32 temp_s1;
+    u16 temp_s0;
+    void *temp_t3;
+
+    arg2 = *(s32 *)((arg2 * 4) + (u32) (&data_00615DA8));
+    temp_t3 = (arg2 * 0x68) + *(s32 *)(*(&thistexbuf));
+    temp_s0 = ((UnkObj1619B8_temp_t3 *)temp_t3)->mField4C;
+    temp_s1 = ((UnkObj1619B8_temp_t3 *)temp_t3)->mField52 * 0x10;
+    dlSelectTextureKick(arg2);
+    dlTextureRectangle(arg0, arg1, arg0 + 0x18, arg1 + 0x16, 0, 0, temp_s0 * 0x10, temp_s1, (!(!arg3)) ? 0x7F7F7F7F : 0x5F5F5F3F);
+}

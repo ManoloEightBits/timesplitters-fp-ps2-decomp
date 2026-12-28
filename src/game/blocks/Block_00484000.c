@@ -439,3 +439,14 @@ s32 func_004844F0(void)
     }
     return 0;
 }
+
+/* Synthesized from m2c (0x004853F8) */
+void func_004853F8(void)
+{
+    s32 *tmp1 = &data_006C3E68;
+    if (func_004853C0() != 0)
+    {
+        (*tmp1) = data_006C3E60->mField204;
+        data_006C3E60->mField238 = (s32) (data_006C3E60->mField238 | 0x12);
+    }
+}

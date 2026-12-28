@@ -63,7 +63,7 @@ s32 func_003928B8()
 
 extern u8 data_00628E9D;
 void func_00392A48(u8 *arg0);
-void func_00392AD8(s16);
+void func_00392AD8(s32 arg0);
 
 /* Synthesized from m2c (0x00392B78) */
 typedef struct UnkObj392B78
@@ -510,4 +510,27 @@ void func_00391E60(s32 arg0, s32 arg1)
         break;
     }
     return;
+}
+
+extern char data_006DF0D8;
+
+/* Synthesized from m2c (0x00392AD8) */
+void func_00392AD8(s32 arg0)
+{
+    s16 temp_t3;
+    s32 *temp_s2;
+    s32 var_s1;
+
+    int tmp2 = ((u8) 0x1B + arg0);
+    temp_s2 = ((tmp2 * 0xA4)) + &data_006DF0D8;
+    var_s1 = 0;
+    while (var_s1 < *temp_s2)
+    {
+        temp_t3 = *((s16 *)((var_s1 * 8) + (u8 *)((u8 *)temp_s2 + 4)));
+        if (temp_t3 != -1)
+        {
+            func_001D4770(temp_t3, temp_t3);
+        }
+        var_s1++;
+    }
 }

@@ -862,3 +862,91 @@ block_12:
     }
     return var_v0;
 }
+
+extern s8 data_00828DA0;
+extern char data_00828EA0;
+
+/* Synthesized from m2c (0x00381D18) */
+void func_00381D18(s8 **arg0, s8 **arg1)
+{
+    char *tmp1 = &data_00828DA0;
+    s8 *temp_t1;
+
+    *arg0 = ((void *)0);
+    *arg1 = ((void *)0);
+    if ((*tmp1) != 0)
+    {
+        *arg0 = tmp1;
+    }
+    temp_t1 = (currentplayer->localnum * 0xFF) + &data_00828EA0;
+    if (*temp_t1 != 0)
+    {
+        *arg1 = temp_t1;
+    }
+}
+
+extern char data_008290A0;
+
+/* Synthesized from m2c (0x00381ED8) */
+void func_00381ED8(s8 **arg0, s8 **arg1, s8 **arg2)
+{
+    char *tmp1 = &data_00828DA0;
+    s8 *temp_t2;
+    s8 *temp_t2_2;
+
+    *arg0 = ((void *)0);
+    *arg1 = ((void *)0);
+    *arg2 = ((void *)0);
+    if ((*tmp1) != 0)
+    {
+        *arg0 = tmp1;
+    }
+    temp_t2 = (currentplayer->localnum * 0xFF) + &data_00828EA0;
+    if (*temp_t2 != 0)
+    {
+        *arg1 = temp_t2;
+    }
+    temp_t2_2 = (currentplayer->localnum * 0xFF) + &data_008290A0;
+    if (*temp_t2_2 != 0)
+    {
+        *arg2 = temp_t2_2;
+    }
+}
+
+extern s32 data_0069CC60;
+extern s32 data_0069CD20;
+extern s32 data_0069CDA0;
+s32 padNumFromExtref(s32);
+
+/* Synthesized from m2c (0x00383A70) */
+typedef struct UnkObj383A70_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x14];
+    s32 mField1C; /* 0x1C */
+} UnkObj383A70_elem;
+
+s32 func_00383A70(void)
+{
+    void *tmp1 = &data_0069CDA0;
+    void *tmp2 = &data_0069CC60;
+    s32 *var_t3;
+
+    switch (data_00628EB8)                          /* irregular */
+    {
+    default:
+        return -1;
+    case 6:
+        var_t3 = tmp2;
+        return padNumFromExtref(((UnkObj383A70_elem *)(u8 *)(((((UnkObj383A70_elem *)(u8 *)(((currentplayer->mField00 * 0x34) + data_0069CE80)))->mField04 << 5) + (u8 *)var_t3)))->mField1C);
+    case 8:
+        var_t3 = tmp1;
+        /* Duplicate return node #6. Try simplifying control flow for better match */
+        return padNumFromExtref(((UnkObj383A70_elem *)(u8 *)(((((UnkObj383A70_elem *)(u8 *)(((currentplayer->mField00 * 0x34) + data_0069CE80)))->mField04 << 5) + (u8 *)var_t3)))->mField1C);
+    case 7:
+        var_t3 = &data_0069CD20;
+        /* Duplicate return node #6. Try simplifying control flow for better match */
+        return padNumFromExtref(((UnkObj383A70_elem *)(u8 *)(((((UnkObj383A70_elem *)(u8 *)(((currentplayer->mField00 * 0x34) + data_0069CE80)))->mField04 << 5) + (u8 *)var_t3)))->mField1C);
+    }
+}

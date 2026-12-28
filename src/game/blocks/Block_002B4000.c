@@ -7,7 +7,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 memAllocAlign64(s32, s32, s32);  // 0x00107B28
-void func_002B4420();              // 0x002B4420
+void func_002B4420(void);              // 0x002B4420
 void func_002B4AE0();              // 0x002B4AE0
 extern s32 data_0066EB48;
 
@@ -396,4 +396,33 @@ void func_002B4CF8(void)
     func_002217F0(&data_00814E60, &data_00814C00, 0, 1, 2.0f, 0.3f, 0.1f);
     func_002219F0(2e+01f, 0.0f, 3e+01f, 0.6f);
     func_002219C0(0.0f, 0.0f);
+}
+
+extern char data_00814818;
+f32 func_002B4308(s32, f32, f32);
+
+/* Synthesized from m2c (0x002B4420) */
+void func_002B4420(void)
+{
+    void *tmp1 = &data_00814818;
+    f32 *var_s1;
+    f32 temp_f0;
+    f32 temp_f21;
+    f32 temp_f22;
+    f32 var_f20;
+    s32 var_s0;
+
+    var_s0 = 0x5F;
+    var_f20 = 0.0f;
+    temp_f22 = 0.010526315f;
+    temp_f21 = 48.0f;
+    var_s1 = tmp1 + 0x17C;
+    do
+    {
+        var_s0 -= 1;
+        temp_f0 = func_002B4308(1, var_f20 * temp_f21, 0.5f);
+        var_f20 += temp_f22;
+        *var_s1 = temp_f0;
+        var_s1 -= 1;
+    } while (var_s0 >= 0);
 }

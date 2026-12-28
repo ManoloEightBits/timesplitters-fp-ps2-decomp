@@ -256,7 +256,7 @@ s32 func_00431970(s32 arg0)
 extern s32 data_006B3CD4;
 void func_00112920();
 void func_001591B8(s32);
-void func_00432730();
+void func_00432730(void);
 void func_00433190();
 s32 func_00461108(s32);
 
@@ -894,4 +894,15 @@ block_8:
     func_00151850(func_0014E360(), func_00430D98);
     temp_s0 = func_0014E360();
     func_00150970(temp_s0, ((UnkObj430E08_elem *)(u8 *)(func_00142138()))->mField6A8);
+}
+
+extern s32 data_0066EC00;
+extern s32 data_006B3CC4;
+
+/* Synthesized from m2c (0x00432730) */
+void func_00432730(void)
+{
+    void *tmp1 = &data_0066EC00;
+    (*(s64 *)((u8 *)tmp1 + 0x18)) = (s64) (((*(s64 *)((u8 *)tmp1 + 0x18)) & ~0xFFF) | (((data_006B3CC4 * 4) + 0x2A4) & 0xFFC));
+    (*(s64 *)((u8 *)tmp1 + 0x40)) = (s64) (((*(s64 *)((u8 *)tmp1 + 0x40)) & ~0xFFF) | ((s32) (*(s64 *)((u8 *)tmp1 + 0x18)) & 0xFFF));
 }

@@ -334,3 +334,9 @@ void func_004C03F0(UnkObj4C03F0 *arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x004C2A78) */
+s32 func_004C2A78(u32 arg0)
+{
+    return (((arg0 >> 0x17) & 0xFE) << 0x18) | ((((arg0 * 2) & 0xFE00)) | ((s16) (((arg0 >> 0xF) & 0xFE)) << 0x10)) | (arg0 & 0xFF);
+}

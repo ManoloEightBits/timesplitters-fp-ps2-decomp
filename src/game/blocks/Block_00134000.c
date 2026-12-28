@@ -1059,3 +1059,16 @@ s32 func_001352C8(s32 arg0)
     }
     return found;
 }
+
+/* Synthesized from m2c (0x00134338) */
+typedef struct UnkObj134338_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj134338_elem;
+
+s32 func_00134338(void)
+{
+    void *tmp1 = &data_007A0598;
+    return ((UnkObj134338_elem *)(u8 *)((((*(s32 *)((u8 *)tmp1 + 0x2C)) * 0x18) + (*(s32 *)((u8 *)tmp1 + 8)))))->mField0C;
+}

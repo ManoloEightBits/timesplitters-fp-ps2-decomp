@@ -465,7 +465,7 @@ void func_00564B10(s32 arg0)
     (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, func_00564A30, 0, 0x2710);
 }
 
-void func_00564FD8();
+void func_00564FD8(s32 arg0);
 
 /* Synthesized from m2c (0x00565028) */
 void func_00565028(s32 arg0)
@@ -1053,4 +1053,48 @@ s32 func_005658D8(s32 arg0, s32 *arg1, s8 *arg2)
         var_v0 = 1;
     }
     return var_v0;
+}
+
+/* Synthesized from m2c (0x00564FD8) */
+void func_00564FD8(s32 arg0)
+{
+    s32 var_t2;
+
+    if (!(func_00562F78("DisablePersona", arg0, "Error Disabling Persona") == 0))
+    {
+        var_t2 = -1;
+        data_0084C810 = (s32) var_t2;
+    }
+    else
+    {
+        var_t2 = 2;
+        data_0084C810 = (s32) var_t2;
+    }
+}
+
+/* Synthesized from m2c (0x00567D00) */
+typedef struct UnkObj567D00_arg2
+{
+    void *mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+} UnkObj567D00_arg2;
+typedef struct UnkObj567D00_temp_v0
+{
+    char pad00[0x6C];
+    s32 mField6C; /* 0x6C */
+    s32 mField70; /* 0x70 */
+} UnkObj567D00_temp_v0;
+
+void func_00567D00(s32 arg0, s32 arg1, UnkObj567D00_arg2 *arg2)
+{
+    s32 sp0;
+    void *temp_v0;
+
+    sp0 = -1;
+    arg1 = func_00565800(arg1, &sp0);
+    if (arg1 != ((void *)0))
+    {
+        arg2->mField00 = (s32) ((UnkObj567D00_temp_v0 *)arg1)->mField6C;
+        arg2->mField04 = ((UnkObj567D00_temp_v0 *)arg1)->mField70;
+    }
 }

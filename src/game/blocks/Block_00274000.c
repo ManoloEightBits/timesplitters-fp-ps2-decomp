@@ -1817,3 +1817,45 @@ void func_00277640(UnkObj277640_f *arg0, UnkObj277640_arg1 *arg1)
         ((f32 *)arg0)[15] = 1.0f;
     }
 }
+
+void func_00580750(s32);
+
+/* Synthesized from m2c (0x00275448) */
+void func_00275448(s32 arg0, s32 arg1)
+{
+    s32 var_s0;
+    s32 var_s1;
+
+    arg1 = arg1 - 1;
+    if (arg1 != -1)
+    {
+        var_s0 = (arg1 << 6) + arg0;
+        do
+        {
+            arg1 -= 1;
+            func_00580750(var_s0);
+            var_s0 -= 0x40;
+        } while (arg1 != -1);
+    }
+}
+
+void func_005806E8(s32, s32);
+
+/* Synthesized from m2c (0x00276028) */
+void func_00276028(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 var_s0;
+    s32 var_s1;
+
+    arg2 = arg2 - 1;
+    if (arg2 != -1)
+    {
+        var_s0 = (arg2 << 6) + arg0;
+        do
+        {
+            func_005806E8(var_s0, arg1);
+            arg2 -= 1;
+            var_s0 -= 0x40;
+        } while (arg2 != -1);
+    }
+}

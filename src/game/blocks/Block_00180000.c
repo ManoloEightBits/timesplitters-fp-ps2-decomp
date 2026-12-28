@@ -576,3 +576,35 @@ s32 func_00181C68(UnkObj181C68 *arg0, UnkObj181C68_arg1 *arg1, s32 arg2)
     }
     return var_t1;
 }
+
+/* Synthesized from m2c (0x00180728) */
+typedef struct UnkObj180728
+{
+    void *mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+    char pad08[0x1AC];
+    s32 mField1B4; /* 0x1B4 */
+} UnkObj180728;
+typedef struct UnkObj180728_temp_t2
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj180728_temp_t2;
+
+s32 func_00180728(UnkObj180728 *arg0)
+{
+    s32 temp_s0;
+    s32 temp_v0;
+    void *temp_t2;
+
+    temp_s0 = ((*(s32 *)arg0->mField04 * 0x3C) + 0xF) & ~0xF;
+    temp_v0 = memdbAlloc(temp_s0);
+    arg0->mField1B4 = temp_v0;
+    if (temp_v0 != 0)
+    {
+        func_005D7F08(temp_v0, 0, temp_s0);
+    }
+    temp_t2 = arg0->mField00;
+    *(void **)&((UnkObj180728_temp_t2 *)temp_t2)->mField18 = (void *)((s32) (((UnkObj180728_temp_t2 *)temp_t2)->mField18 | 4));
+    return arg0->mField1B4;
+}

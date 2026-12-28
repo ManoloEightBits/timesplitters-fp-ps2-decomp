@@ -303,7 +303,7 @@ void func_002520A0(s32 arg0, UnkObj2520A0_arg1 *arg1, s32 arg2, s32 arg3, f32 fp
     }
 }
 
-s32 func_00251538(s32);
+s32 func_00251538(s32 arg0);
 f32 func_0010B208(const char *);
 typedef struct UnkObj2515D0_img
 {
@@ -435,4 +435,14 @@ void func_00251D68(s32 arg0, UnkObj251D68_arg1 *arg1, s32 arg2, s32 arg3, s32 ar
         dlTextureRectangle((arg2 + halfWidth) - cap, arg3 - halfHeight, (arg2 + halfWidth), arg3 + halfHeight, ((w - 8) << 4), 0, w * 0x10, h * 0x10, colour);
         dlTextureRectangle((arg2 - halfWidth) + cap, arg3 - halfHeight, (arg2 + halfWidth) - cap, arg3 + halfHeight, 0x80, 0, ((w - 8) << 4), h * 0x10, colour);
     }
+}
+
+/* Synthesized from m2c (0x00251538) */
+s32 func_00251538(s32 arg0)
+{
+
+    s32 temp_s0 = (!(!(arg0 / 1000))) + (!(!(arg0 / 100)));
+    void *tmp6 = ((s32) temp_s0 + 2);
+    int tmp2 = ((!(((arg0 / 10)))) ? (temp_s0 + 1) : tmp6);
+    return (func_0010B208("0") * (f32) tmp2);
 }

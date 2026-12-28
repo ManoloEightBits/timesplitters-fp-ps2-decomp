@@ -604,3 +604,22 @@ s32 func_00154E08(UnkObj154E08 *arg0)
     }
     return var_v0;
 }
+
+extern s32 data_00643670;
+
+/* Synthesized from m2c (0x00154CB8) */
+void func_00154CB8(void)
+{
+    void *tmp1 = &data_00643678;
+    f32 *var_t2;
+    s32 var_t1;
+
+    var_t1 = 0xC;
+    var_t2 = (data_00643670 * 0x1E8) + tmp1 + 0x7C;
+    do
+    {
+        *var_t2 = -0.2f;
+        var_t1 -= 1;
+        var_t2 += 1;
+    } while (var_t1 >= 0);
+}

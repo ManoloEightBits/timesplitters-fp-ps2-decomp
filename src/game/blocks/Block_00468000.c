@@ -10,7 +10,7 @@
 
 s32 func_0014E2A0(s32);                      // 0x0014E2A0
 void func_00469458();                        // 0x00469458
-void func_00469548(s32, s32, s32);           // 0x00469548
+void func_00469548(s32 arg0, s32 arg1, s32 arg2);           // 0x00469548
 void func_004695D8(s32, s32, s32, s32);      // 0x004695D8
 void func_00469680(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4); // 0x00469680
 
@@ -388,7 +388,7 @@ void func_00469AD0(void)
     return;
 }
 
-void *func_00151020(s32, s32);
+void *func_00151020();
 
 /* Synthesized from m2c (0x0046A150) */
 typedef struct UnkObj46A150
@@ -828,7 +828,7 @@ extern f32 data_0074F41C;
 void func_00151FE8(s32);
 s32 func_00467FC8(void *);
 void func_004684E8(s32 arg0);
-s32 func_004689D0(s32);
+s32 func_004689D0(s32 arg0);
 
 /* Synthesized from m2c (0x00468708) */
 typedef struct UnkObj468708
@@ -1859,4 +1859,56 @@ void func_00469A40(void)
         }
         var_t0 += 1;
     } while (var_t0 < 0x17);
+}
+
+/* Synthesized from m2c (0x004689D0) */
+s32 func_004689D0(s32 arg0)
+{
+    s32 var_t2;
+
+    if (lvlevelnum < 0x65)
+    {
+        var_t2 = 0;
+        if (netGetNumLocalPlayers() >= 3)
+        {
+            var_t2 = 1;
+            void *tmp2 = ((s32) arg0 - 1);
+            var_t2 = (netGetNumLocalPlayers() != 4) ? 2U > tmp2 : var_t2;
+        }
+    }
+    else
+    {
+        var_t2 = 0;
+    }
+    return var_t2;
+}
+
+/* Synthesized from m2c (0x00469548) */
+typedef struct UnkObj469548_elem
+{
+    char pad00[0xC8];
+    s32 mFieldC8; /* 0xC8 */
+    char padCC[0xB8];
+    s32 mField184; /* 0x184 */
+} UnkObj469548_elem;
+
+void func_00469548(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 var_a7;
+    s32 var_t0;
+    s32 temp_a6;
+    temp_a6 = ((UnkObj469548_elem *)(u8 *)(func_00151020()))->mFieldC8;
+    var_t0 = 0;
+    var_a7 = 0 * 4;
+    void *tmp1 = &data_00643678;
+    do
+    {
+        var_a7 = var_t0 * 4;
+        var_t0 += 1;
+        if (!(!(*(s32 *)(var_a7 + &data_0082E9F8) == temp_a6)))
+        {
+            ((UnkObj469548_elem *)(u8 *)((var_a7 + ((data_00643670 * 0x1E8) + (s32) tmp1))))->mField184 = arg2;
+            break;
+        }
+    } while (var_t0 < 0xF);
 }

@@ -192,15 +192,12 @@ typedef struct UnkObj3178F0_sp0
 
 void func_003178F0(void)
 {
-    UnkObj3178F0_sp0 sp0;
     void *temp_s0;
     void *temp_v0;
 
     temp_v0 = func_003960C0(0x54524545);
     temp_s0 = temp_v0;
-    sp0.mField00 = ((UnkObj3178F0_elem *)(u8 *)(""))->mField00;
-    sp0.mField04 = ((UnkObj3178F0_elem *)(u8 *)(""))->mField04;
-    sp0.mField08 = ((UnkObj3178F0_elem *)(u8 *)(""))->mField08;
+    f32 sp0[3] = {0.0f, 1.0f, 0.0f};
     if (temp_v0 != ((void *)0))
     {
         func_00317370();
@@ -209,7 +206,7 @@ void func_003178F0(void)
         ((UnkObj3178F0_temp_s0 *)temp_s0)->mFieldC8 = (f32) 0.1f;
         ((UnkObj3178F0_temp_s0 *)temp_s0)->mField32 = 2;
         ((UnkObj3178F0_temp_s0 *)temp_s0)->mField1A0 = 1;
-        func_0021D570(0, &data_0068A148, 0x1000, temp_s0 + 0x64, &sp0);
+        func_0021D570(0, &data_0068A148, 0x1000, temp_s0 + 0x64, sp0);
         func_0018C060(temp_s0, 3, func_003176E8);
     }
 }

@@ -17,3 +17,14 @@ void func_002BBFA8()
     func_00111F70(0x4C5);
     func_00111F70(0xCFB);
 }
+
+/* Synthesized from m2c (0x002BB198) */
+s32 func_002BB198(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0)
+{
+    s32 var_v0;
+
+    int tmp1 = arg3;
+    arg3 = tmp1 | (arg2 & 0xFF);
+    arg3 = arg0 ? tmp1 | ((s32) ((f32) (arg1 & 0xFF) * fparg0) & 0xFF) : arg3;
+    return arg3;
+}

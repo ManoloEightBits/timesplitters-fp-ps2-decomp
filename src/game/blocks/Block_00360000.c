@@ -80,7 +80,6 @@ typedef struct UnkObj361118_sp0
 
 void func_00361118(void **arg0)
 {
-    UnkObj361118_sp0 sp0;
     void *temp_s0;
     void *temp_v0;
 
@@ -97,10 +96,8 @@ void func_00361118(void **arg0)
             temp_s0 = ((UnkObj361118_temp_v0 *)temp_v0)->mField7C;
             if ((temp_s0 != ((void *)0)) && (func_0021D038(((UnkObj361118_temp_s0 *)temp_s0)->mField11C) == 0))
             {
-                sp0.mField00 = ((UnkObj361118_elem *)(u8 *)(""))->mField00;
-                sp0.mField04 = ((UnkObj361118_elem *)(u8 *)(""))->mField04;
-                sp0.mField08 = ((UnkObj361118_elem *)(u8 *)(""))->mField08;
-                func_0021D570(temp_s0 + 0x11C, &data_00695F28, 0x08001000, temp_v0 + 0x64, &sp0);
+                f32 sp0[3] = {0.0f, 0.0f, 1.0f};
+                func_0021D570(temp_s0 + 0x11C, &data_00695F28, 0x08001000, temp_v0 + 0x64, sp0);
             }
         }
     }

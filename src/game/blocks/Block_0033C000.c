@@ -512,7 +512,6 @@ typedef struct UnkObj33E090_sp0
 typedef struct { f32 x, y, z; } UnkObj33E090_copy;
 void func_0033E090(UnkObj33E090 *arg0)
 {
-    UnkObj33E090_sp0 sp0;
     f32 temp_f20;
     s32 *temp_t1;
     s32 temp_s1;
@@ -520,11 +519,11 @@ void func_0033E090(UnkObj33E090 *arg0)
 
     temp_a4 = arg0->mField04;
     temp_t1 = ((UnkObj33E090_temp_a4 *)temp_a4)->mField04;
-    *(UnkObj33E090_copy *)&sp0.mField00 = *(UnkObj33E090_copy *)&((UnkObj33E090_elem *)(u8 *)(""))->mField00;
+    f32 sp0[3] = {1.0f, 0.0f, 0.0f};
     temp_s1 = ((UnkObj33E090_elem *)(u8 *)(((u8 *)temp_t1 - (*temp_t1 * 0xB0))))->mField6C;
     sceVu0UnitMatrix(((UnkObj33E090_temp_a4 *)temp_a4)->mField10);
     temp_f20 = arg0->mField1A4 - 0.19634955f;
-    func_00276CF8(((UnkObj33E090_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, &sp0, temp_s1, arg0->mField1A4 + (temp_f20 * (func_00277F18() - 0.5f) * 0.02f));
+    func_00276CF8(((UnkObj33E090_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, sp0, temp_s1, arg0->mField1A4 + (temp_f20 * (func_00277F18() - 0.5f) * 0.02f));
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
     return;
 }
@@ -834,4 +833,3 @@ void func_0033CE08(UnkObj33CE08 *arg0, void **arg1)
         func_001B1808(&hit);
     }
 }
-

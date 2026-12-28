@@ -972,3 +972,20 @@ void func_0016F940(UnkObj16F940 *arg0, UnkObj16F940_arg1 *arg1, UnkObj16F940_arg
     }
     arg0->mField0C = -(arg0->mField00 * arg1->mField00 + arg0->mField04 * arg1->mField04 + arg0->mField08 * arg1->mField08);
 }
+
+/* Synthesized from m2c (0x0016CD30) */
+typedef struct UnkObj16CD30_elem
+{
+    char pad00[0x44];
+    s16 mField44; /* 0x44 */
+    char pad46[0x19A];
+    s32 mField1E0; /* 0x1E0 */
+} UnkObj16CD30_elem;
+
+s32 func_0016CD30(s32 arg0, s32 arg1)
+{
+    s32 var_v0;
+
+    var_v0 = (arg1) ? ((UnkObj16CD30_elem *)(u8 *)(*(s32 *)((arg0 * 4) + *(s32 *)&roomprops)))->mField1E0 : ((UnkObj16CD30_elem *)(u8 *)(func_0016CCE8(arg0)))->mField44;
+    return var_v0;
+}

@@ -717,3 +717,45 @@ void func_004F5CA8(UnkObj4F5CA8 *arg0)
     arg0->mField10C = -1;
     return;
 }
+
+s32 func_005021D0();
+
+/* Synthesized from m2c (0x004F5A40) */
+s32 func_004F5A40(s32 arg0)
+{
+    void *tmp5 = &data_006E41B0;
+    s32 var_t3;
+    s32 var_v0;
+
+    if (func_00502680() == 0)
+    {
+        if (func_005021D0() >= arg0)
+        {
+            goto block_3;
+        }
+        var_t3 = -1;
+    }
+    else
+    {
+block_3:
+        var_v0 = 0;
+        u8 *var_t2 = tmp5 + 0x34;
+        int tmp1 = (u16) var_v0;
+        while (1)
+        {
+            if (!(*var_t2 & 0xFF & 1))
+            {
+                var_t3 = tmp1;
+                break;
+            }
+            tmp1 += 1;
+            var_t2 += 0x30C;
+            if (tmp1 > 7)
+            {
+                var_t3 = -1;
+                break;
+            }
+        }
+    }
+    return var_t3;
+}

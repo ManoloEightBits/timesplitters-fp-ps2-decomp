@@ -519,3 +519,24 @@ void func_001FD8B0(void)
     }
     return;
 }
+
+extern char data_0065ACB0;
+extern s32 data_0065AFB0;
+
+/* Synthesized from m2c (0x001FFD08) */
+void func_001FFD08(void)
+{
+    void *tmp1 = &data_0065ACB0;
+    s32 *var_t3;
+    s32 var_t2;
+
+    var_t2 = 0x1F;
+    var_t3 = tmp1 + 0x2FC;
+    do
+    {
+        *var_t3 = 0;
+        var_t2 -= 1;
+        var_t3 -= 6;
+    } while (var_t2 >= 0);
+    data_0065AFB0 = 0;
+}

@@ -454,3 +454,33 @@ void func_004E4140(s32 arg0, s32 arg1, s32 arg2, UnkObj4E4140_arg3 *arg3, f32 fp
     }
     return;
 }
+
+extern f32 data_00832BBC;
+
+/* Synthesized from m2c (0x004E4258) */
+void func_004E4258(f32 fparg0)
+{
+    f32 var_f0;
+
+    var_f0 = 1.0f;
+    f32 *tmp2 = &data_00832BBC;
+    f32 tmp1 = (u8) var_f0;
+    if (fparg0 > 1.0f)
+    {
+block_4:
+    }
+    else
+    {
+        tmp1 = 0.0f;
+        if (!(fparg0 < 0.0f))
+        {
+            tmp1 = fparg0;
+            if (fparg0 > 1.0f)
+            {
+                tmp1 = 1.0f;
+                goto block_4;
+            }
+        }
+    }
+    (*tmp2) = tmp1;
+}

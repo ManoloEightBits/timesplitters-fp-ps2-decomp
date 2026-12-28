@@ -830,7 +830,8 @@ void func_00569FF8(void)
 
 extern void * data_006E6350;
 s32 func_004F0A28(s32);
-void func_00569940(void *, s32);
+struct UnkObj569940;
+void func_00569940(struct UnkObj569940 *arg0, s32 arg1);
 
 /* Synthesized from m2c (0x0056A320) */
 typedef struct UnkObj56A320
@@ -1082,10 +1083,10 @@ extern s32 data_006FEA20;
 extern s32 data_006FEB04;
 extern f32 data_0060CDB0;
 extern char data_006FEB08;
-s32 func_00160B68(s32);
-void func_002CFAC0(s32);
-void func_002D0960(s32);
-void func_002D3698(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 miscTextureGetNum(s32);
+void dlSelectTextureKick(s32);
+void dlSetBlend(s32);
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 data_0084C820;
 extern s32 data_0084C82C;
 extern s32 data_0084C830;
@@ -1130,7 +1131,7 @@ extern s32 data_006FEC28;
 extern s32 data_0084DF28;
 extern void * data_006E6350;
 s32 func_004F0A28(s32);
-void func_00569940(void *, s32);
+
 extern s32 data_0084E580;
 extern s32 data_0084E584;
 extern s32 data_006FEBEC;
@@ -1171,3 +1172,176 @@ void func_0056A790(void)
     return;
 }
 
+extern s32 data_006FEAFC;
+extern s32 data_006FF680;
+
+/* Synthesized from m2c (0x00568448) */
+typedef struct UnkObj568448_data_006FEA40
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj568448_data_006FEA40;
+
+void func_00568448(s32 arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4)
+{
+    data_006FEA20 = (*(&data_006FEA1C)) = 0;
+    void **var_t1;
+    (*(&data_006FEB04)) = 0;
+    s32 *var_a4;
+
+    data_006FEA1C = 0;
+    data_006FEA20 = 0;
+    data_006FEB04 = 0;
+    var_a4 = ">RECC";
+    if (arg0 != 0)
+    {
+        if (arg0 == 1)
+        {
+            var_t1 = data_006FEA40;
+            var_a4 = arg2;
+        }
+        else
+        {
+            goto block_6;
+        }
+        (*(void (**)(void **, s32 *, s32, s32, s32 *, s32, s32))(((u8 *)(*var_t1) + 0x5C)))(var_t1, &data_006FF680, 1, arg1, var_a4, arg3, arg4);
+    }
+    else
+    {
+block_6:
+        do {
+            void **tmp8 = var_t1;
+            tmp8 = data_006FEA40;
+            (*(void (**)(void **, s32 *, s32, s32, s32 *, s32, s32))(((u8 *)(*tmp8) + 0x5C)))(tmp8, &data_006FF680, 1, arg1, var_a4, arg3, arg4);
+        } while (0);
+    }
+    s32 *tmp4 = arg2;
+    tmp4 = ((s32 (*)())((UnkObj568448_data_006FEA40 *)(*(void **)data_006FEA40))->mField08)(data_006FEA40);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*tmp4) + 0xC))(tmp4, &data_006FF680, func_00565B08, data_006FEAFC, 0x2710);
+    func_00562F78("Broadcast", &data_006FF610, "Broadcast message sending.");
+}
+
+/* Synthesized from m2c (0x00569940) */
+typedef struct UnkObj569940
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    char pad1C[0x4];
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    s32 mField3C; /* 0x3C */
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+    s32 mField48; /* 0x48 */
+    s32 mField4C; /* 0x4C */
+    s32 mField50; /* 0x50 */
+    s32 mField54; /* 0x54 */
+    s32 mField58; /* 0x58 */
+    char pad5C[0x4];
+    s32 mField60; /* 0x60 */
+} UnkObj569940;
+typedef struct UnkObj569940_elem
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj569940_elem;
+
+void func_00569940(UnkObj569940 *arg0, s32 arg1)
+{
+    void *tmp1 = &data_0084E3E0;
+    func_005D7F08(tmp1, 0, 0xC8);
+    func_005D7F08(&data_006FEC58, 0, 0xFA);
+    data_006FEC54 = 0;
+    if (arg1 != 0)
+    {
+        ((UnkObj569940_elem *)(u8 *)tmp1)->mField04 = arg1;
+        data_006FEC54 = 1;
+        (*(s32 **)((u8 *)&data_0084E3E0)) = "signon";
+    }
+    func_00569898("privatematch", arg0->mField10);
+    func_00569898("levelnum", arg0->mField14);
+    func_00569898("publicslots", arg0->mField08);
+    func_00569898("friendslots", arg0->mField04);
+    func_00569898("filledslots", arg0->mField0C);
+    func_00569898("gametype", arg0->mField18);
+    func_00569898("displayradar", arg0->mField2C);
+    func_00569898("scorelimit", arg0->mField20);
+    func_00569898("timelimit", arg0->mField24);
+    func_00569898("teamplay", arg0->mField28);
+    func_00569898("oneshotkills", arg0->mField30);
+    func_00569898("friendlyfire", arg0->mField34);
+    func_00569898("scorelosses", arg0->mField38);
+    func_00569898("scoresuicides", arg0->mField3C);
+    func_00569898("spawnwithgun", arg0->mField40);
+    func_00569898("nobagshoot", arg0->mField44);
+    func_00569898("autorespawn", arg0->mField48);
+    func_00569898("powerups", arg0->mField4C);
+    func_00569898("characterability", arg0->mField50);
+    func_00569898("handicaps", arg0->mField58);
+    func_00569898("numlives", arg0->mField60);
+    func_00569898("numplayers", arg0->mField54);
+}
+
+u32 func_00277E40();
+void **func_00592198();
+
+/* Synthesized from m2c (0x0056A460) */
+typedef struct UnkObj56A460_data_006FEBCC
+{
+    char pad00[0x50];
+    s32 mField50; /* 0x50 */
+} UnkObj56A460_data_006FEBCC;
+
+void func_0056A460(void)
+{
+    s32 temp_v0;
+    s32 var_s3;
+    s32 var_s4;
+    s32 var_s6;
+    u32 temp_s5;
+    void **temp_s0;
+    void **temp_v0_2;
+
+    var_s6 = 0;
+    if (((void *)0) != data_006FEBCC)
+    {
+        void *tmp1 = var_s6;
+        var_s3 = 0;
+        temp_v0 = ((s32 (*)())((UnkObj56A460_data_006FEBCC *)(*(void **)data_006FEBCC))->mField50)(data_006FEBCC);
+        if (temp_v0 > 0)
+        {
+            var_s4 = 0;
+            temp_s5 = func_00277E40() % (u32) temp_v0;
+            do
+            {
+                temp_v0_2 = (*(void **(**)(void **, s32))((u8 *)*(void **)data_006FEBCC + 0x54))(data_006FEBCC, var_s4);
+                if ((*(s32 (**)(void **))((u8 *)(*temp_v0_2) + 0x10))(temp_v0_2))
+                {
+                    var_s3 = (var_s3 + 1);
+                }
+                if ((s32) temp_s5 < var_s3)
+                {
+                    tmp1 = 1;
+                    data_006FEC10 = temp_v0_2;
+                    temp_s0 = func_00592198();
+                    (*(void (**)(void **, s32, s32 *, s32))((u8 *)(*temp_s0) + 8))(temp_s0, 0, "!!! Using lobby %s\n", (*(s32 (**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2));
+                }
+                var_s4 = (s32) (var_s4 + 1) % temp_v0;
+            } while (!tmp1);
+        }
+        else
+        {
+            data_006FEC10 = ((void *)0);
+        }
+    }
+}

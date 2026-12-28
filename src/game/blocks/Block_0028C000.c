@@ -1097,3 +1097,51 @@ s32 func_0028C300(UnkObj28C300 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, vo
     }
     return (s32)players->prop;
 }
+
+extern char data_00814518;
+
+/* Synthesized from m2c (0x0028ED00) */
+f32 func_0028ED00(void)
+{
+    void *tmp1 = &data_00814518;
+    f32 *var_t3;
+    f32 var_f1;
+    s32 var_t2;
+
+    var_f1 = 0.0f;
+    var_t2 = 0xE;
+    var_t3 = tmp1 + 0x38;
+    do
+    {
+        var_t2 -= 1;
+        var_f1 += *var_t3;
+        var_t3 -= 1;
+    } while (var_t2 != -1);
+    return var_f1 / 15.0f;
+}
+
+extern s32 data_00814554;
+extern s32 data_0066D5DC;
+void func_0028F438();
+
+/* Synthesized from m2c (0x0028F748) */
+void func_0028F748(void)
+{
+    func_0028F438();
+    void *tmp3 = &data_00814518;
+    __typeof__(data_0066D5D8) *tmp2 = &data_0066D5D8;
+    f32 *var_t3;
+    s32 var_t2;
+
+    (*(&data_0066D5DC)) = 0;
+    var_t2 = 0xE;
+    (*tmp2) = 0;
+    var_t3 = tmp3 + 0x38;
+    do
+    {
+        *var_t3 = 1.0f;
+        var_t2 -= 1;
+        var_t3 -= 1;
+    } while (var_t2 != -1);
+    data_00814554 = 0;
+}

@@ -849,3 +849,13 @@ void func_0010A0B8(void)
     func_00109D88(0);
     return;
 }
+
+/* Synthesized from m2c (0x0010B248) */
+f32 func_0010B248(s32 arg0)
+{
+    f32 sp0;
+    s32 sp4;
+
+    func_0010B6C8(&sp0, &sp4, arg0, 1);
+    return sp0;
+}

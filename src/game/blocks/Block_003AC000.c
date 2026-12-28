@@ -139,7 +139,6 @@ typedef struct UnkObj3AE700_sp10
 void func_003AE700(UnkObj3AE700 *arg0)
 {
     UnkObj3AE700_sp0 sp0;
-    UnkObj3AE700_sp10 sp10;
     f32 temp_f0;
     f32 temp_f21;
 
@@ -148,16 +147,14 @@ void func_003AE700(UnkObj3AE700 *arg0)
     arg0->mField1A4 = temp_f0;
     if (temp_f0 <= 0.0f)
     {
-        sp10.mField04 = ((UnkObj3AE700_elem *)(u8 *)(""))->mField04;
-        sp10.mField00 = ((UnkObj3AE700_elem *)(u8 *)(""))->mField00;
-        sp10.mField08 = ((UnkObj3AE700_elem *)(u8 *)(""))->mField08;
+        f32 sp10[3] = {1.0f, 0.4f, 0.0f};
         sp0.mField00 = arg0->mField64 + arg0->mField1A8;
         sp0.mField04 = arg0->mField68 + arg0->mField1AC;
         sp0.mField08 = arg0->mField6C + arg0->mField1B0;
-        func_0019E470(0, &sp0, &sp10, (func_00277E40() % 6U) + 8, arg0->mField218);
-        func_001E2720(0x12, 0x17, &sp0, &sp10, 0, 0, 1, 0.0f);
+        func_0019E470(0, &sp0, sp10, (func_00277E40() % 6U) + 8, arg0->mField218);
+        func_001E2720(0x12, 0x17, &sp0, sp10, 0, 0, 1, 0.0f);
         sp0.mField04 -= temp_f21;
-        func_001E2720(0x16, 0x17, &sp0, &sp10, 0, 0, 1, 0.4f);
+        func_001E2720(0x16, 0x17, &sp0, sp10, 0, 0, 1, 0.4f);
         func_0018F328(arg0);
     }
 }
@@ -255,17 +252,11 @@ typedef struct UnkObj3AEB00_sp10
 
 void func_003AEB00(void)
 {
-    UnkObj3AEB00_sp0 sp0;
-    UnkObj3AEB00_sp10 sp10;
 
-    sp0.mField00 = ((UnkObj3AEB00_elem *)(u8 *)(&data_0074A340))->mField00;
-    sp0.mField04 = ((UnkObj3AEB00_elem *)(u8 *)(&data_0074A340))->mField04;
-    sp0.mField08 = ((UnkObj3AEB00_elem *)(u8 *)(&data_0074A340))->mField08;
-    sp10.mField00 = ((UnkObj3AEB00_elem *)(u8 *)(""))->mField00;
-    sp10.mField04 = ((UnkObj3AEB00_elem *)(u8 *)(""))->mField04;
-    sp10.mField08 = ((UnkObj3AEB00_elem *)(u8 *)(""))->mField08;
-    func_0021D570(0, &data_0082BA60, 0, &sp0, &sp10);
-    func_001E2720(0x13, 0, &sp0, &sp10, 0, 0, 1, 0);
+    f32 sp0[3] = {-1.51f, 0.4f, 15.14f};
+    f32 sp10[3] = {0.0f, 1.0f, 0.0f};
+    func_0021D570(0, &data_0082BA60, 0, sp0, sp10);
+    func_001E2720(0x13, 0, sp0, sp10, 0, 0, 1, 0);
     return;
 }
 
@@ -295,17 +286,11 @@ typedef struct UnkObj3AEBB0_sp10
 
 void func_003AEBB0(void)
 {
-    UnkObj3AEBB0_sp0 sp0;
-    UnkObj3AEBB0_sp10 sp10;
 
-    sp0.mField00 = ((UnkObj3AEBB0_elem *)(u8 *)(&data_0074A360))->mField00;
-    sp0.mField04 = ((UnkObj3AEBB0_elem *)(u8 *)(&data_0074A360))->mField04;
-    sp0.mField08 = ((UnkObj3AEBB0_elem *)(u8 *)(&data_0074A360))->mField08;
-    sp10.mField00 = ((UnkObj3AEBB0_elem *)(u8 *)(""))->mField00;
-    sp10.mField04 = ((UnkObj3AEBB0_elem *)(u8 *)(""))->mField04;
-    sp10.mField08 = ((UnkObj3AEBB0_elem *)(u8 *)(""))->mField08;
-    func_0021D570(0, &data_0082BA60, 0, &sp0, &sp10);
-    func_001E2720(0x13, 0, &sp0, &sp10, 0, 0, 1, 0);
+    f32 sp0[3] = {-0.81f, 0.4f, 1.98f};
+    f32 sp10[3] = {0.0f, 1.0f, 0.0f};
+    func_0021D570(0, &data_0082BA60, 0, sp0, sp10);
+    func_001E2720(0x13, 0, sp0, sp10, 0, 0, 1, 0);
     return;
 }
 
@@ -335,17 +320,11 @@ typedef struct UnkObj3AEC60_sp10
 
 void func_003AEC60(void)
 {
-    UnkObj3AEC60_sp0 sp0;
-    UnkObj3AEC60_sp10 sp10;
 
-    sp0.mField00 = ((UnkObj3AEC60_elem *)(u8 *)(&data_0074A380))->mField00;
-    sp0.mField04 = ((UnkObj3AEC60_elem *)(u8 *)(&data_0074A380))->mField04;
-    sp0.mField08 = ((UnkObj3AEC60_elem *)(u8 *)(&data_0074A380))->mField08;
-    sp10.mField00 = ((UnkObj3AEC60_elem *)(u8 *)(""))->mField00;
-    sp10.mField04 = ((UnkObj3AEC60_elem *)(u8 *)(""))->mField04;
-    sp10.mField08 = ((UnkObj3AEC60_elem *)(u8 *)(""))->mField08;
-    func_0021D570(0, &data_0082BA60, 0, &sp0, &sp10);
-    func_001E2720(0x13, 0, &sp0, &sp10, 0, 0, 1, 0);
+    f32 sp0[3] = {-10.2f, -0.85f, 17.11f};
+    f32 sp10[3] = {0.0f, 1.0f, 0.0f};
+    func_0021D570(0, &data_0082BA60, 0, sp0, sp10);
+    func_001E2720(0x13, 0, sp0, sp10, 0, 0, 1, 0);
     return;
 }
 

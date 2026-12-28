@@ -1275,3 +1275,35 @@ s32 func_00110E08(s32 arg0)
     }
     return var_v0;
 }
+
+extern s32 data_0076E884;
+extern s32 data_00628EA0;
+void *lvGetLevelSetup(s32);
+
+/* Synthesized from m2c (0x00113370) */
+typedef struct UnkObj113370_temp_v0
+{
+    char pad00[0x120];
+    s32 mField120; /* 0x120 */
+} UnkObj113370_temp_v0;
+
+void func_00113370(void)
+{
+    s32 var_a0;
+    void *temp_v0;
+
+    if (!(data_00628EA0 & 0x20000000))
+    {
+        if (data_0076E884 != 0)
+        {
+            var_a0 = func_00113A70();
+            func_001129A8(var_a0, 1);
+        }
+        else
+        {
+            void *tmp2 = var_a0;
+            temp_v0 = lvGetLevelSetup(lvlevelnum);
+            func_001129A8(((temp_v0 != ((void *)0)) ? ((UnkObj113370_temp_v0 *)temp_v0)->mField120 : 0), 1);
+        }
+    }
+}

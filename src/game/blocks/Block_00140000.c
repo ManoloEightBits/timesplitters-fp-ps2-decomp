@@ -1222,3 +1222,44 @@ s32 func_001411D8(void)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x00140DF8) */
+typedef struct UnkObj140DF8_elem
+{
+    char pad00[0xBF4];
+    s32 mFieldBF4; /* 0xBF4 */
+    char padBF8[0x8];
+    s32 mFieldC00; /* 0xC00 */
+} UnkObj140DF8_elem;
+
+s32 func_00140DF8(s32 arg0, s32 arg1)
+{
+    s32 temp_s1;
+    s32 temp_s4;
+    s32 var_s0;
+    s32 var_s2;
+
+    var_s0 = 0;
+    var_s2 = 0;
+    temp_s4 = arg1 * 4;
+    arg1 = 0;
+    var_s2 = arg1;
+    do
+    {
+        temp_s1 = 1 << arg1;
+        if (((UnkObj140DF8_elem *)(u8 *)((temp_s4 + func_00141FF8(arg0))))->mFieldBF4 & temp_s1)
+        {
+            var_s2 += 1;
+            var_s0 += 1;
+        }
+        else
+        {
+            if (((UnkObj140DF8_elem *)(u8 *)((temp_s4 + func_00141FF8(arg0))))->mFieldC00 & temp_s1)
+            {
+                var_s2 = (var_s2 + 1);
+            }
+        }
+        arg1 += 1;
+    } while (arg1 < 0xD);
+    return var_s2;
+}

@@ -180,3 +180,46 @@ void func_0044DCC8(void)
     }
     return;
 }
+
+void *func_00383E48(s32);
+
+/* Synthesized from m2c (0x0044C948) */
+typedef struct UnkObj44C948_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x76];
+    u8 mField86; /* 0x86 */
+} UnkObj44C948_elem;
+
+s32 func_0044C948(void)
+{
+    s32 *tmp1 = &data_006B4D80;
+    if (!((((UnkObj44C948_elem *)(u8 *)(tmp1))->mField0C - 6) >= 2U))
+    {
+        return ((UnkObj44C948_elem *)(u8 *)(func_00383E48((*(s32 *)((u8 *)tmp1 + 0x20)))))->mField04;
+    }
+    return ((UnkObj44C948_elem *)(u8 *)(tmp1))->mField86;
+}
+
+/* Synthesized from m2c (0x0044C998) */
+typedef struct UnkObj44C998_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    char pad10[0x74];
+    s8 mField84; /* 0x84 */
+} UnkObj44C998_elem;
+
+s32 func_0044C998(void)
+{
+    s32 *tmp1 = &data_006B4D80;
+    if (!((((UnkObj44C998_elem *)(u8 *)(tmp1))->mField0C - 6) >= 2U))
+    {
+        return ((UnkObj44C998_elem *)(u8 *)(func_00383E48((*(s32 *)((u8 *)tmp1 + 0x20)))))->mField08;
+    }
+    return ((UnkObj44C998_elem *)(u8 *)(tmp1))->mField84;
+}

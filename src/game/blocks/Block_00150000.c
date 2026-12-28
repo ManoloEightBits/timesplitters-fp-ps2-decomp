@@ -659,13 +659,13 @@ void func_00151568(s32 arg0, s32 arg1, s32 arg2, f32 fparg0)
     }
 }
 
-void func_00151640();
-void func_00151698(s32, f32);
+void func_00151640(s32 arg0, f32 fparg0);
+void func_00151698(s32 arg0, f32 fparg0);
 
 /* Synthesized from m2c (0x001516F0) */
 void func_001516F0(s32 arg0, f32 fparg0, f32 fparg1)
 {
-    func_00151640();
+    func_00151640(arg0, fparg0);
     func_00151698(arg0, fparg1);
     return;
 }
@@ -1424,4 +1424,75 @@ void *func_001501A0(s32 arg0, s32 arg1, s32 arg2, s32 (*arg3)(s32), s32 arg4, f3
     func_00154CB8();
     return temp_v0;
     return;
+}
+
+/* Synthesized from m2c (0x00150CD8) */
+typedef struct UnkObj150CD8
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x98];
+    s32 mFieldC8; /* 0xC8 */
+    char padCC[0x8];
+    s32 mFieldD4; /* 0xD4 */
+} UnkObj150CD8;
+
+void func_00150CD8(UnkObj150CD8 *arg0)
+{
+    s32 var_t3;
+
+    if (arg0->mFieldC8 != arg0->mFieldD4)
+    {
+        var_t3 = arg0->mField2C | 8;
+        arg0->mField2C = var_t3;
+    }
+    else
+    {
+        void *tmp1 = var_t3;
+        arg0->mField2C = tmp1 = arg0->mField2C & ~8;
+    }
+}
+
+/* Synthesized from m2c (0x00151640) */
+typedef struct UnkObj151640_elem
+{
+    char pad00[0x1C];
+    f32 mField1C; /* 0x1C */
+} UnkObj151640_elem;
+
+void func_00151640(s32 arg0, f32 fparg0)
+{
+    f32 var_f0;
+
+    if (arg0 != 0)
+    {
+        var_f0 = 0.0f;
+        data_00643674->mField11C = var_f0 = (!(fparg0 < 0.0f)) ? fparg0 : var_f0;
+    }
+    else
+    {
+        data_00643674->mField11C = (f32) ((UnkObj151640_elem *)(u8 *)(data_00643674->mField1C))->mField1C;
+    }
+}
+
+/* Synthesized from m2c (0x00151698) */
+typedef struct UnkObj151698_elem
+{
+    char pad00[0x20];
+    f32 mField20; /* 0x20 */
+} UnkObj151698_elem;
+
+void func_00151698(s32 arg0, f32 fparg0)
+{
+    f32 var_f0;
+
+    if (arg0)
+    {
+        var_f0 = 0.0f;
+        data_00643674->mField120 = var_f0 = (!(fparg0 < 0.0f)) ? fparg0 : var_f0;
+    }
+    else
+    {
+        data_00643674->mField120 = (f32) ((UnkObj151698_elem *)(u8 *)(data_00643674->mField1C))->mField20;
+    }
 }

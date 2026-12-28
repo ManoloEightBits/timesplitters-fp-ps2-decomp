@@ -472,3 +472,30 @@ void func_00279F98(void)
     } while (var_s1 >= 0);
     return;
 }
+
+/* Synthesized from m2c (0x00279D20) */
+s32 func_00279D20(u32 arg0, f32 fparg0)
+{
+    f32 var_f0_2;
+    f32 var_f12;
+    f32 var_f0;
+    s32 temp_s3;
+    u32 temp_s0_2;
+    temp_s0_2 = (arg0 >> 0x10) & 0xFF;
+    u32 temp_t1_2;
+    u32 temp_t1;
+    u32 temp_s1;
+
+    temp_t1 = arg0 >> 0x18;
+    temp_s1 = (arg0 >> 8) & 0xFF;
+    temp_t1_2 = temp_t1 & 0xFF;
+    temp_s0_2 = (arg0 >> 0x10) & 0xFF;
+    var_f0 = (f32) (u32) temp_t1_2;
+    temp_s3 = (u32) (fparg0 * var_f0);
+    var_f0_2 = (f32) temp_s0_2;
+    u32 temp_s0 = (fparg0 * var_f0_2);
+    var_f12 = (f32) temp_s1;
+    u32 tmp1 = ((u32) (fparg0 * var_f12) & 0xFF);
+    u8 tmp2 = ((u8) arg0 & 0xFF);
+    return (temp_s3 << 0x18) | tmp2 | ((tmp1 << 8) | ((temp_s0 & 0xFF) << 0x10));
+}

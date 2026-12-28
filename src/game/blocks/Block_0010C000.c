@@ -786,3 +786,83 @@ s32 func_0010FA78(s32 arg0)
 {
     return ((u32)(u16)data_006176A0 >> *(s32 *)((arg0 * 4) + &playercontrollers)) & 1;
 }
+
+/* Synthesized from m2c (0x0010E050) */
+s32 func_0010E050(void)
+{
+    s32 var_a7;
+    s32 var_t0;
+    s32 var_v0;
+
+    var_a7 = 0;
+    var_v0 = 0;
+    if (data_00617670 == 0)
+    {
+        for (var_t0 = 0; var_t0 < 8; var_t0++)
+        {
+            if (((struct { char a[0x4]; s32 v; char b[0x4C]; } *)&data_007818C8)[var_t0].v != 0)
+            {
+                var_a7 = (var_a7 + 1);
+            }
+        }
+        var_v0 = var_a7;
+    }
+    return var_v0;
+}
+
+extern s32 data_00617680;
+
+/* Synthesized from m2c (0x0010E0E8) */
+s32 func_0010E0E8(void)
+{
+    void *tmp1 = &data_007818C8;
+    s32 *var_t2;
+    s32 var_a7;
+    s32 var_t1;
+    s32 var_v0;
+
+    var_a7 = 0;
+    var_v0 = 0;
+    if (data_00617670 == 0)
+    {
+        var_t2 = &playercontrollers;
+        s32 *var_t0 = tmp1 + 4;
+        var_t1 = 0;
+        do
+        {
+            if (*var_t0)
+            {
+                if (var_a7 <= 3)
+                {
+                    *var_t2 = var_t1;
+                }
+                var_a7 += 1;
+                var_t2 += 1;
+            }
+            var_t1 = var_t1 + 1;
+            var_t0 += 21;
+        } while (var_t1 < 8);
+        var_v0 = var_a7;
+        data_00617680 = var_a7;
+    }
+    return var_v0;
+}
+
+/* Synthesized from m2c (0x0010F220) */
+typedef struct UnkObj10F220_elem
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj10F220_elem;
+
+void func_0010F220(s32 arg0, s32 arg1, s32 arg2)
+{
+    void *var_a0;
+
+    void *tmp4 = (u8) arg2;
+    arg0 = data_006E3D14 ? (arg0 * 0x54) + (&data_00781B68) : (*(s32 *)((arg0 * 4) + &playercontrollers) * 0x54) + &data_007818C8;
+    if (!data_00617670)
+    {
+        ((UnkObj10F220_elem *)(u8 *)(((arg1 * 4) + arg0)))->mField18 = ((u16) tmp4) & 0xFF;
+    }
+}
