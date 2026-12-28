@@ -1,0 +1,22 @@
+# Mistakes of the original game
+
+Written by `tools/analysis/original_bugs.py write` from the `BUG` marks in the source: do not edit it by hand. The code keeps
+every one of them, byte for byte. How to find and mark them: `docs/STANDARDS.md`, "Original bugs".
+
+3 sure, 1 suspected.
+
+| Address | Kind | State | What happens | Function |
+|---|---|---|---|---|
+| `0x005B05C0` | wrong-field | suspected | the names are of detailed attributes, but the values come from the basic ones; GetDetailedAttribute exists. | `LanTheaterEmulator::func_005B05C0` (`src/fesl/lantheateremulator.cpp`) |
+| `0x005F9890` | wrong-field | sure | an answer without ATTR empties mGroup, which was just read; mAttribute keeps what was in memory. | `MessengerRosterResult::MessengerRosterResult` (`include/fesl/messengerconstructors.h`) |
+| `0x005FC138` | overflow | sure | reads up to 0x100 bytes of GROUP into mGroup, which has 0x80; a long one runs over mChange, mStatus and what follows. | `MessengerMutualRosterNoticeResult::MessengerMutualRosterNoticeResult` (`src/fesl/messengerresults.cpp`) |
+| `0x00602A28` | uninitialized | sure | error has no value if the request's header is not 0 or 1. | `HTTPActionGet::SetUpNonBlock` (`src/fesl/httpfileservice.cpp`) |
+
+## Kinds
+
+- **overflow:** writes or reads outside an array.
+- **uninitialized:** uses a value nobody set.
+- **wrong-field:** reads or writes another field, variable or function than the one meant.
+- **logic:** a condition or a computation that cannot do what it is for.
+- **leak:** something taken and never given back.
+- **null:** uses a pointer that can be null.

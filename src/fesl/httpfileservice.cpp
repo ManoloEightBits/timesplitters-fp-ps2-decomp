@@ -224,6 +224,7 @@ void HTTPActionGet::SetUpNonBlock(Transaction *request, unsigned long timeout, T
         error = func_005A0F18(mField14, url, 3);
         break;
     }
+    /* BUG(uninitialized): error has no value if the request's header is not 0 or 1. */
     if (error != 0) {
         func_005A0EA0(mField14);
         mField14 = 0;

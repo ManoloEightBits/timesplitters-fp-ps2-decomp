@@ -507,7 +507,6 @@ extern s32 data_00806118;
 // name: TS2 OPM53 SCUS-97176 symtab skyReset (fx/sky.c)
 void skyReset(void)
 {
-    s32 *var_t3;
     s32 *var_t3_2;
     s32 temp_s1_2;
     s32 temp_s1_4;
@@ -524,9 +523,8 @@ void skyReset(void)
     if ((lvGetSkySetting() == ((void *)0)) || (((*(s32 *)((u8 *)(lvGetSkySetting()) + 0x10)) == 0) && ((*(s32 *)((u8 *)(lvGetSkySetting()) + 0x14)) == 0)))
     {
         cloudsEnabled = 0;
-        var_t3 = &data_00805BD8;
     }
-    *var_t3 = 0;
+    data_00805BD8 = 0;
     data_00805BD4 = 0;
     if (lvGetSkySetting() != ((void *)0))
     {

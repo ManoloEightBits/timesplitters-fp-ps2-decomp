@@ -52,6 +52,7 @@ import game_idioms  # noqa: E402
 import normalize_forms  # noqa: E402
 import loop_forms  # noqa: E402
 import one_prototype  # noqa: E402
+import original_bugs  # noqa: E402
 import result_types  # noqa: E402
 import synth_struct_batch  # noqa: E402
 import argument_forms  # noqa: E402
@@ -864,6 +865,32 @@ class TestOnePrototype(unittest.TestCase):
                          's32 func_00100010(s32);\n\nvoid g(void)\n{\n    func_00100010(1);\n}\n')
 
 
+class TestOriginalBugs(unittest.TestCase):
+    SOURCE = ('Box::Box(int n)\n{\n    if (!memcpy(mName, n, 0x20)) {\n        n = 0;\n    }\n}\n\nvoid func_00100010(void)\n{\n'
+              '    /* BUG?(logic): one\n       two. */\n    f();\n}\n')
+
+    def test_entries_with_their_address(self):
+        entries, problems = original_bugs.collect([('a.c', self.SOURCE), ('b.c', self.SOURCE.replace('00100010', '00100020'))], {})
+        self.assertEqual(problems, [])
+        self.assertEqual(entries, [('BUG?', 'logic', 'one two.', [(0x100010, 'func_00100010', 'a.c'), (0x100020, 'func_00100020', 'b.c')])])
+        self.assertIn('0 sure, 1 suspected.', original_bugs.document(entries))
+
+    def test_marks_badly_written(self):
+        text = self.SOURCE.replace('BUG?(logic): one', 'BUG one')
+        self.assertEqual(len(original_bugs.collect([('a.c', text)], {})[1]), 1)
+        self.assertIn("kind 'odd'", original_bugs.collect([('a.c', self.SOURCE.replace('logic', 'odd'))], {})[1][0])
+
+    def test_methods_and_constructors(self):
+        symbols = {'_ZN4Fesl3BoxC1Ei': 0x20, '_ZN4Fesl3Box3GetEv': 0x30}
+        self.assertEqual(original_bugs.address_of('Box::Box', symbols), 0x20)
+        self.assertEqual(original_bugs.address_of('Box::Get', symbols), 0x30)
+
+    def test_size_larger_than_the_array(self):
+        types = original_bugs.types_with_arrays('class Box {\npublic:\n    char mName[0x10]; /* 0x04 */\n};\n')
+        found = [what for _, what in original_bugs.larger_sizes(self.SOURCE, types)]
+        self.assertEqual(found, ['memcpy(mName, n, 0x20) fills 0x20 of 0x10 bytes'])
+
+
 class TestResultTypes(unittest.TestCase):
     HEAD = 'void func_00100010(s32);\ns32 func_00100020(void);\nf32 func_00100030(void);\n'
 
@@ -1440,13 +1467,13 @@ class TestSpareCopies(unittest.TestCase):
         for name in ('func_00100000', '_ZN4Fesl4ABC14SendEv', '_ZN4Fesl5XXXC1E', '_ZNK4Fesl9HeapArrayINS_10HeapStringEE9ElementAtEi'):
             self.assertIsNone(verify.copy_group(name), name)
 
-    def compare(self, functions, addresses):
+    def compare(self, functions, addresses, discarded=None):
         words = [0x03E00008, 0]
         real = verify.object_functions, verify.compare_function
         verify.object_functions = lambda path: [(n, '', words, {}) for n in functions]
         verify.compare_function = lambda game, address, w, n, a: ([0] if address == 0xBAD else [], 0, words)
         try:
-            return verify.compare_object('x.o', None, addresses)
+            return verify.compare_object('x.o', None, addresses, discarded=discarded)
         finally:
             verify.object_functions, verify.compare_function = real
             verify.SPARE_COPIES.clear()
@@ -1457,6 +1484,18 @@ class TestSpareCopies(unittest.TestCase):
         self.assertEqual(len(self.compare(both, {})[2]), 2)
         self.assertEqual(len(self.compare(both, {'_ZN1AD1Ev': 0xBAD})[2]), 2)
         self.assertEqual(len(self.compare(['_ZN1AD1Ev', 'func_1'], {'_ZN1AD1Ev': 0x100})[2]), 1)
+
+    def test_copy_the_linker_threw_away(self):
+        both, at = ['_ZN1AC1Ev', '_ZN1AC2Ev'], {'_ZN1AC1Ev': 0x100, '_ZN1AC2Ev': 0xBAD}
+        self.assertEqual(len(self.compare(both, at)[2]), 1)  # not in the list
+        self.assertEqual(self.compare(both, at, {'_ZN1AC2Ev'}), (8, 1, []))
+        self.assertEqual(len(self.compare(both[1:], at, {'_ZN1AC2Ev'})[2]), 1)  # no copy that matches here
+
+    def test_thrown_away_copies_name_two_files_that_exist(self):
+        for (path, name), owner in verify.DISCARDED_COPIES.items():
+            self.assertTrue((verify.ROOT / path).is_file() and (verify.ROOT / owner).is_file())
+            self.assertIsNotNone(verify.copy_group(name))
+            self.assertNotIn(name, verify.discarded_in(verify.ROOT / owner))
 
 
 

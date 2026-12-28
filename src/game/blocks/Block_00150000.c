@@ -1027,6 +1027,7 @@ s32 func_00151930(UnkObj151930 *arg0)
             } while (temp_t3 != ((void *)0));
         }
     }
+    /* NOT A BUG: the game starts from 0 on every path; var_v0 is left from m2c, and no other form has matched. */
     char *tmp1 = var_v0;
     if (func_001601A8() & 0x1000)
     {

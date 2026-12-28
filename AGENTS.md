@@ -10,6 +10,7 @@ How to work here, whichever agent you are. `CLAUDE.md` and `GEMINI.md` only impo
 - `docs/MATCHING.md`: the compiler candidates, how to choose one, and the source patterns the compiler needs; read it
   before trying variants.
 - `docs/TOOLS.md`: machine setup, compilers, the network sandbox, and every tool.
+- `docs/BUGS.md`: the mistakes of the original game, written from the `BUG` marks in the source (`docs/STANDARDS.md`, "Original bugs").
 
 The project follows `../whirl-tour-ps2-decomp` (also on GitHub), whose tools are being ported: its `AGENTS.md`,
 `docs/TOOLS.md` and `docs/MATCHING.md` explain them.

@@ -487,7 +487,7 @@ void LanTheaterEmulator::func_005B03D0(Transaction *t, int gid, const char *ip)
     }
 }
 
-/* Its details. They are read with GetBasicAttribute too. */
+/* Its details. */
 void LanTheaterEmulator::func_005B05C0(Transaction *t, int gid)
 {
     char text[0x40];
@@ -499,6 +499,7 @@ void LanTheaterEmulator::func_005B05C0(Transaction *t, int gid)
     for (int i = 0; i < count; i++) {
         const char *name = names->ElementAt(i)->Get();
         func_005D9A18(text, "D-%.60s", name);
+        /* BUG?(wrong-field): the names are of detailed attributes, but the values come from the basic ones; GetDetailedAttribute exists. */
         func_005988A0(t, text, hosted->GetBasicAttribute(name));
     }
     func_005988A0(t, "UGID", hosted->GetPersistentId());

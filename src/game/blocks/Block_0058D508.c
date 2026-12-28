@@ -597,6 +597,7 @@ void func_0058E710(char *arg0, UnkObj58E120 *arg1, UnkObj8597F0 *arg2)
     }
     else if (arg1->mField28 == 4)
     {
+        /* NOT A BUG: with this kind of connection the answer has another layout, with 0x80 bytes here. */
         func_005DA918(arg2->mField08, arg0 + 0x80, 0x80);
     }
     if (func_005DA760(arg0, "ABORT", 5) == 0)

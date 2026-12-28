@@ -1081,9 +1081,9 @@ s32 func_00112B48(s32 arg0)
         }
         else
         {
-            if ((((UnkObj112B48_elem *)(u8 *)((void *)&lvinfo))->mField4D != 0xA) || (var_t3 = &data_006182D0, ((((UnkObj112B48_elem *)(u8 *)((void *)&lvinfo))->mField50 & 0x40) != 0)))
+            if ((((UnkObj112B48_elem *)(u8 *)((void *)&lvinfo))->mField4D != 0xA) || (((((UnkObj112B48_elem *)(u8 *)((void *)&lvinfo))->mField50 & 0x40) != 0)))
             {
-                var_a0 = *(s32 *)((4 * *var_t3) + &data_006D72F8);
+                var_a0 = *(s32 *)((4 * data_006182D0) + &data_006D72F8);
             }
             else
             {
