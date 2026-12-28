@@ -1049,3 +1049,18 @@ void func_002C71D0(void)
     data_00671188 = var_t0;
 }
 
+extern s32 data_006708EC;
+extern void (*data_006708E8)(s32);
+void func_005D7280(s32);
+
+void func_002C69A8(s32 arg0)
+{
+    data_006708EC -= 1;
+    if (data_006708E8 == NULL)
+    {
+        func_005D7280(arg0);
+        return;
+    }
+    data_006708E8(arg0);
+}
+

@@ -1308,3 +1308,92 @@ void func_00113370(void)
     }
 }
 
+void *memAlloc(s32 size, s32 align);
+
+typedef struct UnkObj1133F8_entry
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj1133F8_entry;
+
+typedef struct UnkObj1133F8
+{
+    s32 *mField00; /* 0x00 */
+    s32 mField04;  /* 0x04 */
+    s32 mField08;  /* 0x08 */
+} UnkObj1133F8;
+
+extern UnkObj1133F8_entry data_006182E0[];
+
+#ifdef NON_MATCHING
+/* 97 vs 96 insns; $s0/$s1 swapped and mField00/mField04 store order */
+void func_001133F8(s32 arg0, UnkObj1133F8 *arg1, s32 arg2)
+{
+    UnkObj1133F8_entry *entry;
+    s32 *arr;
+    s32 count;
+    s32 id;
+    s32 minVal;
+    s32 maxVal;
+    s32 i;
+
+    id = arg0;
+    if (id == 0x4F)
+    {
+        id = 0x14;
+    }
+    arg1->mField08 = 0x1D57;
+    minVal = 0x1D57;
+    maxVal = 0;
+    entry = data_006182E0;
+    do
+    {
+        if (entry->mField00 == id)
+        {
+            s32 val = entry->mField04;
+            if (val < minVal)
+            {
+                arg1->mField08 = val;
+                minVal = val;
+            }
+            if (maxVal < entry->mField04)
+            {
+                maxVal = entry->mField04;
+            }
+        }
+        entry++;
+    } while ((s32)entry < (s32)((u8 *)data_006182E0 + 0x62E8));
+    count = (maxVal - minVal) + 1;
+    arg1->mField04 = count;
+    if (count <= 0)
+    {
+        arg1->mField00 = NULL;
+        arg1->mField04 = 0;
+    }
+    else
+    {
+        UnkObj1133F8_entry *entry2;
+        arr = (s32 *)memAlloc(((count * 4) + 0xF) & ~0xF, 1);
+        arg1->mField00 = arr;
+        for (i = 0; i < arg1->mField04; i++)
+        {
+            arr[i] = -1;
+        }
+        entry2 = data_006182E0;
+        do
+        {
+            if (entry2->mField00 == id)
+            {
+                arg1->mField00[entry2->mField04 - arg1->mField08] = entry2->mField08;
+                if (arg2 != 0)
+                {
+                    func_00111F70(entry2->mField08);
+                }
+            }
+            entry2++;
+        } while ((s32)entry2 < (s32)((u8 *)data_006182E0 + 0x62E8));
+    }
+}
+#endif
+

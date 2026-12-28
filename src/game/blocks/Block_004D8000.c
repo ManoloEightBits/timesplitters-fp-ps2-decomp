@@ -1538,3 +1538,111 @@ void func_004DADC0(UnkObj4DADC0 *arg0)
         func_001E2720(0x2C, 0, &sp10, sp0, temp_a4, temp_a4, 1, 0.0f);
     }
 }
+
+typedef struct UnkObj4D9F00_sub
+{
+    u8 pad00[0x04];
+    s32 *mField04; /* 0x04 */
+    u8 pad08[0x38];
+    s32 mField40;  /* 0x40 */
+} UnkObj4D9F00_sub;
+
+typedef struct UnkObj4D9F00
+{
+    u8 pad00[0x04];
+    UnkObj4D9F00_sub *mField04; /* 0x04 */
+} UnkObj4D9F00;
+
+typedef struct UnkObj4D9F00_info
+{
+    u8 pad00[0x10];
+    s32 mField10;  /* 0x10 */
+    u8 pad14[0x0C];
+    s32 mField20;  /* 0x20 */
+    s32 mField24;  /* 0x24 */
+    u8 pad28[0x08];
+    s32 mField30;  /* 0x30 */
+    s32 mField34;  /* 0x34 */
+    u8 pad38[0x44];
+    s32 mField7C;  /* 0x7C */
+    u8 pad80[0x04];
+    s32 mField84;  /* 0x84 */
+    u8 pad88[0x04];
+    s32 mField8C;  /* 0x8C */
+    u8 pad90[0x20];
+    void (*mFieldB0)(void *); /* 0xB0 */
+} UnkObj4D9F00_info;
+
+typedef struct UnkObj4D9F00_item
+{
+    u8 pad00[0x50];
+    s32 mField50;  /* 0x50 */
+    u8 pad54[0x5C];
+} UnkObj4D9F00_item;
+
+UnkObj4D9F00_info *func_00397230(s32);
+
+#ifdef NON_MATCHING
+/* 107 vs 109 insns; commutative addu + lw $v0 scheduling */
+void func_004D9F00(UnkObj4D9F00 *arg0)
+{
+    f32 mtx[16];
+    s32 flags = 0;
+    s32 idx = -1;
+    s32 *base = arg0->mField04->mField04;
+
+    if (lvlevelnum == 0x64 && func_004D9D30((void *)arg0) != 0)
+    {
+        func_004D9D58(arg0);
+    }
+    sceVu0UnitMatrix(mtx);
+    if (lvlevelnum == 0x66)
+    {
+        UnkObj4D9F00_info *info;
+        s32 i10;
+        s32 i20;
+        s32 i24;
+        s32 n;
+
+        if (data_006D12B4 != NULL)
+        {
+            idx = func_004DA4A0(data_006C3E68, ((UnkObj4DA2B8_data_006D12B4 *)data_006D12B4)->mField88);
+        }
+        info = func_00397230(idx);
+        i10 = info->mField10;
+        if (i10 >= 0)
+        {
+            flags = ((UnkObj4D9F00_item *)((u8 *)base - (*base * 0xB0)))[i10].mField50;
+        }
+        i20 = info->mField20;
+        if (i20 >= 0)
+        {
+            flags |= ((UnkObj4D9F00_item *)((u8 *)base - (*base * 0xB0)))[i20].mField50;
+        }
+        i24 = info->mField24;
+        if (i24 >= 0)
+        {
+            flags |= ((UnkObj4D9F00_item *)((u8 *)base - (*base * 0xB0)))[i24].mField50;
+            flags |= info->mField8C;
+            flags |= info->mField7C;
+        }
+        n = info->mField30;
+        flags |= info->mField84;
+        if (n > 0)
+        {
+            s32 *p = &info->mField34;
+            do
+            {
+                n--;
+                flags |= ((UnkObj4D9F00_item *)((u8 *)base - (*base * 0xB0)))[*p].mField50;
+                p += 3;
+            } while (n != 0);
+        }
+        arg0->mField04->mField40 |= flags;
+        if (info->mFieldB0 != NULL)
+        {
+            info->mFieldB0(arg0);
+        }
+    }
+}
+#endif

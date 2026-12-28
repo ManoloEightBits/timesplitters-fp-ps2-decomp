@@ -659,3 +659,69 @@ void func_004C9B18(s32 arg0)
     }
     ((UnkObj4C9B18_temp_t1 *)temp_t1)->mField44 = var_t3;
 }
+
+void *memcpy(void *, const void *, u32);
+void func_004BCD78(void *);
+
+typedef struct UnkObj4CB7E0_seg
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj4CB7E0_seg;
+
+typedef struct UnkObj4CB7E0
+{
+    u8 pad00[0x04];
+    s32 mField04;                /* 0x04 */
+    u8 pad08[0x04];
+    u8 *mField0C;                /* 0x0C */
+    u8 pad10[0x04];
+    UnkObj4CB7E0_seg *mField14;  /* 0x14 */
+} UnkObj4CB7E0;
+
+#ifdef NON_MATCHING
+/* 96 vs 95 insns; count caching in $s0 */
+void func_004CB7E0(u8 *arg0, UnkObj4CB7E0 *arg1)
+{
+    s32 off = 0;
+    s32 i;
+    s32 count;
+
+    func_004CB370(arg0, "NEW BEFORE RECONSTRUCT");
+    for (i = 0; i < arg1->mField04; i++)
+    {
+        UnkObj4CB7E0_seg *seg = &arg1->mField14[i];
+        memcpy(arg0 + seg->mField00, arg1->mField0C + off, seg->mField04);
+        off += seg->mField04;
+    }
+    func_004CB370(arg0, "NEW");
+    func_004CB370(data_00831170, "UNDOSAVE");
+    count = arg1->mField04;
+    if (count > 0)
+    {
+        UnkObj4CB7E0_seg *seg = arg1->mField14;
+        s32 rem = count;
+        do
+        {
+            s32 n = seg->mField04;
+            if (n > 0)
+            {
+                do
+                {
+                    n--;
+                } while (n != 0);
+            }
+            rem--;
+            seg++;
+        } while (rem != 0);
+    }
+    off = 0;
+    for (i = 0; i < arg1->mField04; i++)
+    {
+        UnkObj4CB7E0_seg *seg = &arg1->mField14[i];
+        memcpy(arg1->mField0C + off, (u8 *)data_00831170 + seg->mField00, seg->mField04);
+        off += seg->mField04;
+    }
+    func_004BCD78(arg0);
+}
+#endif

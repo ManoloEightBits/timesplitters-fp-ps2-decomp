@@ -162,3 +162,127 @@ void func_00193190(UnkObj193190 *arg0, s32 arg1, s32 arg2)
         }
     }
 }
+
+typedef struct UnkObj191B08_out
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj191B08_out;
+
+typedef struct UnkObj191B08_in
+{
+    u8 pad00[0x64];
+    f32 mField64;
+    f32 mField68;
+    f32 mField6C;
+    u8 pad70[0x138];
+    f32 mField1A8;
+    f32 mField1AC;
+    f32 mField1B0;
+    u8 pad1B4[0x10C];
+    s32 mField2C0;
+    f32 mField2C4[3];
+} UnkObj191B08_in;
+
+void func_00191B08(UnkObj191B08_out *arg0, UnkObj191B08_in *arg1, s32 arg2, s32 arg3)
+{
+    s32 idx = arg2 - 1;
+
+    arg2 = (arg1->mField2C0 >> (arg2 * 2)) & 3;
+    switch (arg2)
+    {
+    case 0:
+        switch (arg3)
+        {
+        case 0:
+            arg0->x = arg1->mField64;
+            arg0->y = arg1->mField68;
+            arg0->z = arg1->mField6C;
+            break;
+        case 1:
+            arg0->x = arg1->mField1A8;
+            arg0->y = arg1->mField1AC;
+            arg0->z = arg1->mField1B0;
+            break;
+        case 2:
+            arg0->x = arg1->mField64 + arg1->mField1A8;
+            arg0->y = arg1->mField68 + arg1->mField1AC;
+            arg0->z = arg1->mField6C + arg1->mField1B0;
+            break;
+        }
+        break;
+    case 1:
+    {
+        f32 m = arg1->mField2C4[idx];
+        f32 v = m - (arg1->mField64 - m);
+        switch (arg3)
+        {
+        case 0:
+            arg0->x = v;
+            arg0->y = arg1->mField68;
+            arg0->z = arg1->mField6C;
+            break;
+        case 1:
+            arg0->x = -arg1->mField1A8;
+            arg0->y = arg1->mField1AC;
+            arg0->z = arg1->mField1B0;
+            break;
+        case 2:
+            arg0->x = v - arg1->mField1A8;
+            arg0->y = arg1->mField68 + arg1->mField1AC;
+            arg0->z = arg1->mField6C + arg1->mField1B0;
+            break;
+        }
+        break;
+    }
+    case 2:
+    {
+        f32 m = arg1->mField2C4[idx];
+        f32 v = m - (arg1->mField68 - m);
+        switch (arg3)
+        {
+        case 0:
+            arg0->x = arg1->mField64;
+            arg0->y = v;
+            arg0->z = arg1->mField6C;
+            break;
+        case 1:
+            arg0->x = arg1->mField1A8;
+            arg0->y = -arg1->mField1AC;
+            arg0->z = arg1->mField1B0;
+            break;
+        case 2:
+            arg0->x = arg1->mField64 + arg1->mField1A8;
+            arg0->y = v - arg1->mField1AC;
+            arg0->z = arg1->mField6C + arg1->mField1B0;
+            break;
+        }
+        break;
+    }
+    case 3:
+    {
+        f32 m = arg1->mField2C4[idx];
+        f32 v = m - (arg1->mField6C - m);
+        switch (arg3)
+        {
+        case 0:
+            arg0->x = arg1->mField64;
+            arg0->y = arg1->mField68;
+            arg0->z = v;
+            break;
+        case 1:
+            arg0->x = arg1->mField1A8;
+            arg0->y = arg1->mField1AC;
+            arg0->z = -arg1->mField1B0;
+            break;
+        case 2:
+            arg0->x = arg1->mField64 + arg1->mField1A8;
+            arg0->y = arg1->mField68 + arg1->mField1AC;
+            arg0->z = v - arg1->mField1B0;
+            break;
+        }
+        break;
+    }
+    }
+}

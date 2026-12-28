@@ -629,3 +629,107 @@ block_10:
     }
     return var_v0;
 }
+
+s32 func_0018C3C8(s32);
+void *func_0019CF90(s32, void *, void *, s32, s32, s32, void *);
+void *func_0018E8D0(s32, void *, void *, s32, void *);
+void func_00148D80(void *, s32, s32);
+void func_00288988(void *, void *);
+void func_00288938(void *, s32);
+void func_00376488(void *);
+s32 func_00188DA0(void *, void *, s32);
+void func_00396720(s32, void *);
+void func_003966E8(void *);
+void func_00396830(s32, void *);
+void func_0012D6B8(void *, s16, f32, f32, f32);
+
+typedef struct UnkObj145888_arg0
+{
+    s32 mField00;    /* 0x00 */
+    s32 mField04;    /* 0x04 */
+    s32 mField08;    /* 0x08 */
+    s32 mField0C;    /* 0x0C */
+    u8 mField10[0x0C];
+    u8 mField1C[0x0C];
+    s32 mField28;    /* 0x28 */
+    s32 mField2C;    /* 0x2C */
+    s32 mField30;    /* 0x30 */
+    u8 pad34[0x04];
+    s16 mField38;    /* 0x38 */
+    u8 pad3A[0x02];
+    f32 mField3C;    /* 0x3C */
+} UnkObj145888_arg0;
+
+typedef struct UnkObj145888_ret
+{
+    u8 pad00[0x2C];
+    s32 mField2C;    /* 0x2C */
+    s8 mField30;     /* 0x30 */
+    u8 pad31[0x07];
+    u8 mField38[0x2C];
+    u8 mField64[0x1C];
+    s32 mField80;    /* 0x80 */
+    u8 pad84[0x8C];
+    s32 mField110;   /* 0x110 */
+    s32 mField114;   /* 0x114 */
+    u8 pad118[0x1CC];
+    void *mField2E4; /* 0x2E4 */
+} UnkObj145888_ret;
+
+#ifdef NON_MATCHING
+/* 114 vs 116 insns; switch (0x400/0x80) tree emits slti 0x401 in game */
+void *func_00145888(UnkObj145888_arg0 *arg0, s32 arg1, s32 arg2)
+{
+    UnkObj145888_ret *ret = NULL;
+    s16 a38;
+
+    data_0063BAC4 = (s32)arg0;
+    switch (func_0018C3C8(arg0->mField0C))
+    {
+    case 0x400:
+        break;
+    case 0x80:
+        ret = (UnkObj145888_ret *)func_0019CF90(arg0->mField0C, arg0->mField10, arg0->mField1C, arg0->mField28, 0, 0, arg0);
+        break;
+    default:
+        ret = (UnkObj145888_ret *)func_0018E8D0(arg0->mField0C, arg0->mField10, arg0->mField1C, 0, arg0);
+        break;
+    }
+    if (ret != NULL)
+    {
+        ret->mField2E4 = arg0;
+        if (ret->mField80 != 0)
+        {
+            arg0->mField08 |= 0x10000;
+        }
+        func_00148D80(ret, arg0->mField08, arg0->mField2C);
+        func_00288988(arg0, ret);
+        if (arg0->mField08 & 1)
+        {
+            if (arg0->mField0C == 0x34)
+            {
+                func_00288938(ret, padNumFromExtref(arg0->mField28));
+            }
+        }
+        if (arg0->mField08 & 0x4000)
+        {
+            func_00376488(ret);
+        }
+        ret->mField110 = func_00188DA0(ret->mField64, ret->mField38, ret->mField30);
+        ret->mField114 = arg0->mField30;
+        func_00396720(arg0->mField00, ret);
+        func_003966E8(ret);
+        func_00396830(arg0->mField04, ret);
+        if (arg2 != 0 && data_007BB7D8 != 0)
+        {
+            *(s32 *)(arg1 * 0x14 + data_007BB7D8) = ret->mField2C;
+        }
+        a38 = arg0->mField38;
+        if (a38 >= 0)
+        {
+            func_0012D6B8(ret, a38, 0.0f, arg0->mField3C, 1.0f);
+        }
+    }
+    return ret;
+}
+#endif

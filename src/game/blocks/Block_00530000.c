@@ -12,7 +12,7 @@ s32 func_00159008(s32, void *);                // 0x00159008
 void func_001591B8(s32);                       // 0x001591B8
 void func_00502318();                          // 0x00502318
 void func_005025D8();                          // 0x005025D8
-void func_00530110(s32);                       // 0x00530110
+void func_00530110(s8 *);                      // 0x00530110
 void func_00530798();                          // 0x00530798
 s32 func_00530BB0();                           // 0x00530BB0
 void func_00530CD0();                          // 0x00530CD0
@@ -1546,4 +1546,17 @@ void func_00533D00(void)
     func_00159588(0, func_00104B28(0x19C7), 0, 0);
     func_00159588(1, func_00104B28(0x19C8), 0, 0);
     func_00152078();
+}
+
+void *memset(void *, s32, u32);
+
+void func_00530110(s8 *arg0)
+{
+    if (arg0 != NULL)
+    {
+        memset(arg0 + 1, 0, 0x20);
+        memset(arg0 + 0x21, 0, 0x10);
+        *arg0 = 0;
+        memset(arg0 + 0x31, 0, 0x38);
+    }
 }

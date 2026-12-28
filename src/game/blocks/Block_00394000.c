@@ -554,3 +554,113 @@ s32 func_00396148(s32 arg0)
     }
     return res;
 }
+
+extern u8 data_00628E9D;
+extern s32 data_00628EA0;
+void func_00395870(void *arg0, s32 arg1, s32 *arg2);
+
+typedef struct UnkObj395B50_elem
+{
+    u8 pad00[0x08];
+    s32 mField08; /* 0x08 */
+    u8 pad0C[0x10];
+    u8 mField1C;  /* 0x1C */
+    u8 pad1D[0x03];
+} UnkObj395B50_elem;
+
+typedef struct UnkObj395B50
+{
+    u8 pad00[0x24];
+    UnkObj395B50_elem *mField24; /* 0x24 */
+    s32 mField28;                /* 0x28 */
+} UnkObj395B50;
+
+#ifdef NON_MATCHING
+/* 136 vs 132 insns; loop preheader/register differences */
+void func_00395B50(UnkObj395B50 *arg0)
+{
+    s32 indices[32];
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 count;
+    s32 n;
+    UnkObj395B50_elem *elem;
+
+    if (data_00628E9D == 3)
+    {
+        if (data_006A7C28 > 0)
+        {
+            i = 0;
+            do
+            {
+                s32 id = i + 1;
+                j = 0;
+                do
+                {
+                    n = arg0->mField28;
+                    count = 0;
+                    if (n > 0)
+                    {
+                        for (k = 0; k < n; k++)
+                        {
+                            elem = &arg0->mField24[k];
+                            if (elem->mField1C == id && ((j == 0 && (elem->mField08 & 0x80)) || (j == 1 && (elem->mField08 & 0x100))))
+                            {
+                                indices[count++] = k;
+                            }
+                        }
+                    }
+                    if (count < 0x10)
+                    {
+                        func_00395870(arg0, count, indices);
+                    }
+                    j++;
+                } while (j < 2);
+                i = id;
+            } while (i < data_006A7C28);
+        }
+    }
+    else if (data_00628EA0 & 1)
+    {
+        for (i = 0; i < 4; i++)
+        {
+            n = arg0->mField28;
+            count = 0;
+            if (n > 0)
+            {
+                for (k = 0; k < n; k++)
+                {
+                    if ((arg0->mField24[k].mField08 >> (i + 2)) & 1)
+                    {
+                        indices[count++] = k;
+                    }
+                }
+            }
+            if (count < 0x10)
+            {
+                func_00395870(arg0, count, indices);
+            }
+        }
+    }
+    else
+    {
+        n = arg0->mField28;
+        if (n < 0x10)
+        {
+            count = 0;
+            if (n > 0)
+            {
+                for (k = 0; k < n; k++)
+                {
+                    if (arg0->mField24[k].mField08 & 3)
+                    {
+                        indices[count++] = k;
+                    }
+                }
+            }
+            func_00395870(arg0, count, indices);
+        }
+    }
+}
+#endif

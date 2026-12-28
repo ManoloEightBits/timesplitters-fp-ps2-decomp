@@ -313,3 +313,84 @@ s32 func_002B0520(UnkObj2B0520 *arg0, s32 arg1)
     }
     return ret;
 }
+
+extern s32 data_008147DC;
+
+typedef struct UnkObj2B0AB0_vec3
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj2B0AB0_vec3;
+
+typedef struct UnkObj2B0AB0_entry
+{
+    f32 x;          /* 0x00 */
+    f32 y;          /* 0x04 */
+    f32 z;          /* 0x08 */
+    u8 pad0C[0x14]; /* 0x0C */
+    s16 mField20;   /* 0x20 */
+    s16 mField22;   /* 0x22 */
+    u8 pad24[0x14]; /* 0x24 */
+} UnkObj2B0AB0_entry;
+
+typedef struct UnkObj2B0AB0_pool
+{
+    u8 pad00[0x08];
+    s32 mField08;   /* 0x08 */
+    u8 pad0C[0x2A];
+    s16 mField36;   /* 0x36 */
+    u8 pad38[0x30];
+} UnkObj2B0AB0_pool;
+
+typedef struct UnkObj2B0AB0_cfg
+{
+    u8 pad00[0x54];
+    f32 mField54;   /* 0x54 */
+} UnkObj2B0AB0_cfg;
+
+/* 85 vs 87 insns; found in $v0 vs $t1 and bestIdx init */
+#ifdef NON_MATCHING
+/* 85 vs 87 insns; found in $v0 vs $t1 and bestIdx init */
+s32 func_002B0AB0(UnkObj2B0AB0_vec3 *arg0)
+{
+    f32 bestDist = 100.0f;
+    s32 found = 0;
+    s32 bestIdx = -1;
+
+    if (data_008147E0 != 0)
+    {
+        UnkObj2B0AB0_entry *entry = (UnkObj2B0AB0_entry *)data_008147E4;
+        s32 i = 0;
+
+        do
+        {
+            s16 state = entry->mField20;
+            if ((state == 0 || state == 4) && entry->mField22 == 0)
+            {
+                f32 dx = entry->x - arg0->x;
+                f32 dy = entry->y - arg0->y;
+                f32 dz = entry->z - arg0->z;
+                f32 dist = dx * dx + dy * dy + dz * dz;
+                if (dist < bestDist)
+                {
+                    bestDist = dist;
+                    bestIdx = i;
+                }
+            }
+            i++;
+            entry++;
+        } while (i < 0x64);
+        if (bestIdx != -1)
+        {
+            UnkObj2B0AB0_pool *pool = &((UnkObj2B0AB0_pool *)&data_0066E040)[((s32 *)&data_0066E860)[bestIdx]];
+            UnkObj2B0AB0_cfg *cfg = &((UnkObj2B0AB0_cfg *)&data_0066DD38)[pool->mField08];
+            found = 1;
+            data_008147DC = 0;
+            ((UnkObj2B0AB0_entry *)data_008147E4)[bestIdx].mField22 = (s16)(s32)(cfg->mField54 * (f32)data_0066EBA8);
+            pool->mField36 = 1;
+        }
+    }
+    return found;
+}
+#endif

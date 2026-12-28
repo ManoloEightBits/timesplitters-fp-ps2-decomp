@@ -427,3 +427,91 @@ void func_0016B310(UnkObj16B310 *arg0)
         arg0->mField124 = (f32)currentwindow->bottom;
     }
 }
+
+void sprintf(char *, const char *, ...);
+void func_001746E8(s32, void *, s32);
+void texinfoRelocate(s32, void *);
+void emLoadTextureMem(s32, void *, void *);
+void func_00139648(s32, void *, void *);
+void zbtestSetExtraGlowTypes(s32, s32);
+
+typedef struct UnkObj16A8F0_file
+{
+    u8 pad00[0x10];
+    void *mField10; /* 0x10 */
+} UnkObj16A8F0_file;
+
+UnkObj16A8F0_file *preloadGetFile(char *);
+
+typedef struct UnkObj16A8F0_hdr
+{
+    s32 mField00;   /* 0x00 */
+    u8 pad04[0x10];
+    s32 mField14;   /* 0x14 */
+    s32 mField18;   /* 0x18 */
+    s32 mField1C;   /* 0x1C */
+    u8 pad20[0x08];
+    s32 mField28;   /* 0x28 */
+} UnkObj16A8F0_hdr;
+
+typedef struct UnkObj16A8F0_tex
+{
+    s32 mField00;   /* 0x00 */
+    u8 pad04[0x08];
+    s32 mField0C;   /* 0x0C */
+} UnkObj16A8F0_tex;
+
+void bgPreloadTextures(void)
+{
+    char buf[64];
+    UnkObj16A8F0_hdr *hdr;
+    s32 off28;
+    s32 off00;
+    s32 p28;
+    s32 p00;
+    s32 i;
+
+    if ((u32)(lvlevelnum - 0x64) >= 6U && lvlevelnum != 0x6B && lvlevelnum != 0x6A)
+    {
+        sprintf(buf, "assets/ts/models/level%d/level%d/ps2/output/level%d.raw", lvlevelnum, lvlevelnum, lvlevelnum);
+        hdr = (UnkObj16A8F0_hdr *)preloadGetFile(buf)->mField10;
+        if (hdr->mField1C != 0)
+        {
+            data_00646070 = 1;
+        }
+        off28 = hdr->mField28;
+        off00 = hdr->mField00;
+        p28 = (off28 == 0) ? 0 : (off28 + (s32)hdr);
+        p00 = (off00 == 0) ? 0 : (off00 + (s32)hdr);
+        data_00646004 = p28;
+        leveltextures = p00;
+        func_001746E8(p28, hdr, p00);
+        if (leveltextures != 0)
+        {
+            texinfoRelocate(leveltextures, hdr);
+            i = 0;
+            while (((s32 *)leveltextures)[i * 4] != -1)
+            {
+                UnkObj16A8F0_tex *tex = (UnkObj16A8F0_tex *)(i * 0x10 + leveltextures);
+                s32 id = tex->mField00;
+                if (id != 0x40000000)
+                {
+                    s32 flags = tex->mField0C;
+                    if (flags & 0x200000)
+                    {
+                        if (flags & 0x10000000)
+                        {
+                            emLoadTextureMem(id, tex, tex);
+                        }
+                        else
+                        {
+                            func_00139648(id, tex, tex);
+                        }
+                    }
+                }
+                i++;
+            }
+        }
+        zbtestSetExtraGlowTypes(hdr->mField14, hdr->mField18);
+    }
+}
