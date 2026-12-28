@@ -1,32 +1,66 @@
 #include "common/types.h"
 
-typedef struct UnkObj5FCF68
-{
-    char pad00[0x28];
-    s64 mField28; /* 0x28 */
-} UnkObj5FCF68;
-
-typedef struct UnkObj5FCF70
-{
-    char pad00[0x30];
-    s32 mField30; /* 0x30 */
-} UnkObj5FCF70;
+extern "C" {
+extern s32 data_0076EA80;
+extern s32 data_0076EA88;
+s32 func_00598768(void *, const void *, s32);
+s32 func_00598988(void *, const void *, void *, s32);
+}
 
 namespace Fesl {
+
+class Transaction;
+
 class RecordGetRecordResult {
 public:
+    RecordGetRecordResult(Transaction *t);
+    const char *GetLastModified();
+    s32 GetState();
     s64 GetTTL();
     void Reset();
+
+private:
+    Transaction *mTransaction;  /* 0x00 */
+    char mLastModified[0x20];   /* 0x04 */
+    s32 mState;                 /* 0x24 */
+    s64 mTTL;                   /* 0x28 */
+    s32 mField30;               /* 0x30 */
 };
+
+RecordGetRecordResult::RecordGetRecordResult(Transaction *t)
+{
+    mTransaction = t;
+    func_00598988(t, "LastModified", mLastModified, sizeof(mLastModified));
+    mState = func_00598768(mTransaction, &data_0076EA80, 0);
+    mTTL = func_00598768(mTransaction, &data_0076EA88, 0);
+    Reset();
+}
+
+const char *RecordGetRecordResult::GetLastModified()
+{
+    return mLastModified;
+}
+
+s32 RecordGetRecordResult::GetState()
+{
+    switch (mState) {
+    case 0:
+        return 0;
+    case 1:
+        return 1;
+    default:
+        return -1;
+    }
+}
 
 s64 RecordGetRecordResult::GetTTL()
 {
-    return ((UnkObj5FCF68 *)this)->mField28;
+    return mTTL;
 }
 
 void RecordGetRecordResult::Reset()
 {
-    ((UnkObj5FCF70 *)this)->mField30 = 0;
+    mField30 = 0;
 }
 
 } // namespace Fesl

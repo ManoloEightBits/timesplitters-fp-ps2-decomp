@@ -1178,6 +1178,21 @@ void GameBrowserImpl::func_005A7428(PlayerEntryRequestImpl *request)
     request->func_005A7440();
 }
 
+HeapArray<HeapString> *GameBrowserImpl::GetBasicAttributeNames()
+{
+    return &mBasicNames;
+}
+
+HeapArray<HeapString> *GameBrowserImpl::GetDetailedAttributeNames()
+{
+    return &mDetailedNames;
+}
+
+HeapArray<HeapString> *GameBrowserImpl::GetPlayerAttributeNames()
+{
+    return &mPlayerNames;
+}
+
 void PlayerEntryRequestImpl::func_005A7440()
 {
     mState = 0;

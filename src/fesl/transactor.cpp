@@ -410,11 +410,7 @@ void TransactorImpl::PacketArrived(AriesPacket &packet)
     }
 }
 
-#ifdef NON_MATCHING
-/* Writes a packet to the log. 11 of 161 words, all in the last lines of the loop: the game sets `first` in each arm of a
-   branch (`bnel`, 1 in its delay slot; 0 after `p++`), and here the test becomes a value. With `while ((n = ...) != 0)`
-   and if/else the body is identical, but it lands after the end of the function. Tried: every loop form, the arms in both
-   orders, `switch`, `goto`, `continue`, both types of `n` and `first`. */
+/* Writes a packet to the log. */
 void TransactorImpl::func_00599940(AriesPacket &packet, const char *tag)
 {
     if (tag != 0) {
@@ -445,20 +441,21 @@ void TransactorImpl::func_00599940(AriesPacket &packet, const char *tag)
     while (true) {
         char line[64];
         s32 n = func_0059F0C0(p, line, sizeof(line), "");
-        const char *separator = first ? "" : ", ";
         p += n;
         if (n == 0) {
             break;
         }
+        const char *separator = first ? "" : ", ";
         func_00592198()->Log2(0x80, "%s%.120s", separator, line);
-        first = *p != '\n';
         if (*p == '\n') {
             p++;
+            first = false;
+        } else {
+            first = true;
         }
     }
     func_00592198()->Log2(0, "}\n");
 }
-#endif
 
 /* A request from the server: calls the function registered for its kind. */
 bool TransactorImpl::func_00599BC8(Transaction *t)

@@ -167,18 +167,47 @@ ConfigObjectImpl::ConfigObjectImpl()
 
 class FeedbackReputationResult {
 public:
-    void SetScore(int arg1);
+    FeedbackReputationResult();
+    void Clear();
+    void SetUserId(long userId);
+    s64 GetUserId();
+    void SetScore(int score);
     s32 GetScore();
+
+private:
+    s64 mUserId; /* 0x00 */
+    s32 mScore;  /* 0x08 */
 };
 
-void FeedbackReputationResult::SetScore(int arg1)
+FeedbackReputationResult::FeedbackReputationResult()
 {
-    ((UnkObj5FE768 *)this)->mField08 = arg1;
+    Clear();
+}
+
+void FeedbackReputationResult::Clear()
+{
+    mUserId = 0;
+    mScore = 0;
+}
+
+void FeedbackReputationResult::SetUserId(long userId)
+{
+    mUserId = userId;
+}
+
+s64 FeedbackReputationResult::GetUserId()
+{
+    return mUserId;
+}
+
+void FeedbackReputationResult::SetScore(int score)
+{
+    mScore = score;
 }
 
 s32 FeedbackReputationResult::GetScore()
 {
-    return ((UnkObj5FE770 *)this)->mField08;
+    return mScore;
 }
 
 class Transaction;

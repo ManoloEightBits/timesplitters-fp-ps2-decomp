@@ -84,22 +84,6 @@ ConfigObjectImpl::~ConfigObjectImpl()
 
 }
 
-class FeedbackReputationResult {
-public:
-    void SetUserId(long arg1);
-    s64 GetUserId();
-};
-
-void FeedbackReputationResult::SetUserId(long arg1)
-{
-    *((s64 *)this) = arg1;
-}
-
-s64 FeedbackReputationResult::GetUserId()
-{
-    return *((s64 *)this);
-}
-
 class FeslNamingImpl {
 public:
     s32 GetDefaultMessengerHostname() const;

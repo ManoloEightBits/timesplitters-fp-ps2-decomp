@@ -1,177 +1,234 @@
 #include "common/types.h"
 
-typedef struct UnkObj5FB070
-{
-    s32 mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-} UnkObj5FB070;
-
-typedef struct UnkObj5FB190
-{
-    char pad00[0x224];
-    s32 mField224; /* 0x224 */
-} UnkObj5FB190;
-
-typedef struct UnkObj5FB198
-{
-    char pad00[0x8];
-    s64 mField08; /* 0x08 */
-} UnkObj5FB198;
-
-typedef struct UnkObj5FB1B0
-{
-    char pad00[0x20];
-    s32 mField20; /* 0x20 */
-} UnkObj5FB1B0;
-
-typedef struct UnkObj5FB1B8
-{
-    char pad00[0x24];
-    s32 mField24; /* 0x24 */
-} UnkObj5FB1B8;
-
-typedef struct UnkObj5FB1C0
-{
-    char pad00[0x28];
-    s64 mField28; /* 0x28 */
-} UnkObj5FB1C0;
-
-typedef struct UnkObj5FB208
-{
-    char pad00[0x88];
-    s32 mField88; /* 0x88 */
-} UnkObj5FB208;
-
-typedef struct UnkObj5FB210
-{
-    char pad00[0x8C];
-    f32 mField8C; /* 0x8C */
-} UnkObj5FB210;
-
-typedef struct UnkObj5FB218
-{
-    char pad00[0x90];
-    s32 mField90; /* 0x90 */
-} UnkObj5FB218;
-
-typedef struct UnkObj5FB260
-{
-    char pad00[0x8];
-    s64 mField08; /* 0x08 */
-} UnkObj5FB260;
-
-typedef struct UnkObj5FB268
-{
-    char pad00[0x10];
-    s32 mField10; /* 0x10 */
-} UnkObj5FB268;
-
-typedef struct UnkObj5FB270
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FB270;
-
-typedef struct UnkObj5FB278
-{
-    char pad00[0x8];
-    u8 mField08; /* 0x08 */
-} UnkObj5FB278;
+extern "C" {
+void func_00591020();
+s64 func_00598808(void *, const char *, s32);
+}
 
 namespace Fesl {
+
+class Transaction;
+
+class BlobAddBlobResult {
+public:
+    BlobAddBlobResult(Transaction *t);
+    s64 GetBlobId() const;
+
+private:
+    s64 mBlobId; /* 0x00 */
+};
+
+BlobAddBlobResult::BlobAddBlobResult(Transaction *t)
+{
+    mBlobId = func_00598808(t, "blobId", 0);
+}
+
+s64 BlobAddBlobResult::GetBlobId() const
+{
+    return mBlobId;
+}
+
 class BlobGetBlobContentResult {
 public:
     s64 GetBlobId() const;
     s32 GetBlobSize() const;
+
+private:
+    u8 pad00[0x08];
+    s64 mBlobId;    /* 0x08 */
+    s32 mBlobSize;  /* 0x10 */
 };
 
 s64 BlobGetBlobContentResult::GetBlobId() const
 {
-    return ((UnkObj5FB260 *)this)->mField08;
+    return mBlobId;
 }
 
 s32 BlobGetBlobContentResult::GetBlobSize() const
 {
-    return ((UnkObj5FB268 *)this)->mField10;
+    return mBlobSize;
 }
 
 class BlobGetBlobInfoResult {
 public:
     void Reset();
     s64 GetBlobId() const;
+    const char *GetOwner() const;
     s32 GetBlobType() const;
     s32 GetBlobFormat() const;
     s64 GetThumbnailBlobId() const;
+    const char *GetCreateDate() const;
+    const char *GetUpdateDate() const;
+    const char *GetCreator() const;
+    const char *GetBlobName() const;
     s32 GetDownloadCount() const;
     f32 GetRating() const;
     s32 GetReviewCount() const;
+    const char *GetVersion() const;
+    const char *GetShortDescription() const;
+    const char *GetLongDescription() const;
+    const char *GetLocale() const;
+
+private:
+    u8 pad00[0x08];
+    s64 mBlobId;                    /* 0x08 */
+    char mOwner[0x10];              /* 0x10 */
+    s32 mBlobType;                  /* 0x20 */
+    s32 mBlobFormat;                /* 0x24 */
+    s64 mThumbnailBlobId;           /* 0x28 */
+    char mCreateDate[0x0C];         /* 0x30 */
+    char mUpdateDate[0x0C];         /* 0x3C */
+    char mCreator[0x20];            /* 0x48 */
+    char mBlobName[0x20];           /* 0x68 */
+    s32 mDownloadCount;             /* 0x88 */
+    f32 mRating;                    /* 0x8C */
+    s32 mReviewCount;               /* 0x90 */
+    char mVersion[0x20];            /* 0x94 */
+    char mShortDescription[0x50];   /* 0xB4 */
+    char mLongDescription[0xFF];    /* 0x104 */
+    char mLocale[0x21];             /* 0x203 */
+    s32 mField224;                  /* 0x224 */
 };
 
 void BlobGetBlobInfoResult::Reset()
 {
-    ((UnkObj5FB190 *)this)->mField224 = 0;
+    mField224 = 0;
 }
 
 s64 BlobGetBlobInfoResult::GetBlobId() const
 {
-    return ((UnkObj5FB198 *)this)->mField08;
+    return mBlobId;
+}
+
+const char *BlobGetBlobInfoResult::GetOwner() const
+{
+    return mOwner;
 }
 
 s32 BlobGetBlobInfoResult::GetBlobType() const
 {
-    return ((UnkObj5FB1B0 *)this)->mField20;
+    return mBlobType;
 }
 
 s32 BlobGetBlobInfoResult::GetBlobFormat() const
 {
-    return ((UnkObj5FB1B8 *)this)->mField24;
+    return mBlobFormat;
 }
 
 s64 BlobGetBlobInfoResult::GetThumbnailBlobId() const
 {
-    return ((UnkObj5FB1C0 *)this)->mField28;
+    return mThumbnailBlobId;
+}
+
+const char *BlobGetBlobInfoResult::GetCreateDate() const
+{
+    return mCreateDate;
+}
+
+const char *BlobGetBlobInfoResult::GetUpdateDate() const
+{
+    return mUpdateDate;
+}
+
+const char *BlobGetBlobInfoResult::GetCreator() const
+{
+    return mCreator;
+}
+
+const char *BlobGetBlobInfoResult::GetBlobName() const
+{
+    return mBlobName;
 }
 
 s32 BlobGetBlobInfoResult::GetDownloadCount() const
 {
-    return ((UnkObj5FB208 *)this)->mField88;
+    return mDownloadCount;
 }
 
 f32 BlobGetBlobInfoResult::GetRating() const
 {
-    return ((UnkObj5FB210 *)this)->mField8C;
+    return mRating;
 }
 
 s32 BlobGetBlobInfoResult::GetReviewCount() const
 {
-    return ((UnkObj5FB218 *)this)->mField90;
+    return mReviewCount;
+}
+
+const char *BlobGetBlobInfoResult::GetVersion() const
+{
+    return mVersion;
+}
+
+const char *BlobGetBlobInfoResult::GetShortDescription() const
+{
+    return mShortDescription;
+}
+
+const char *BlobGetBlobInfoResult::GetLongDescription() const
+{
+    return mLongDescription;
+}
+
+const char *BlobGetBlobInfoResult::GetLocale() const
+{
+    return mLocale;
 }
 
 class BlobListBlobInfoResult {
 public:
     void Reset();
     u8 ThereAreMoreBlobChunks();
+
+private:
+    u8 pad00[0x04];
+    s32 mField04;                 /* 0x04 */
+    u8 mThereAreMoreBlobChunks;   /* 0x08 */
 };
 
 void BlobListBlobInfoResult::Reset()
 {
-    ((UnkObj5FB270 *)this)->mField04 = 0;
+    mField04 = 0;
 }
 
 u8 BlobListBlobInfoResult::ThereAreMoreBlobChunks()
 {
-    return ((UnkObj5FB278 *)this)->mField08;
+    return mThereAreMoreBlobChunks;
 }
 
 class BlobQueryElement {
 public:
     BlobQueryElement();
+
+private:
+    s32 mField00;
+    s32 mField04;
 };
 
 BlobQueryElement::BlobQueryElement()
 {
-    ((UnkObj5FB070 *)this)->mField00 = 0;
-    ((UnkObj5FB070 *)this)->mField04 = 0;
+    mField00 = 0;
+    mField04 = 0;
+}
+
+class BlobTopNBlobDownloadsResult {
+public:
+    BlobTopNBlobDownloadsResult(Transaction *t);
+};
+
+BlobTopNBlobDownloadsResult::BlobTopNBlobDownloadsResult(Transaction *t)
+{
+    func_00591020();
+}
+
+class BlobTopNBlobRatingsResult {
+public:
+    BlobTopNBlobRatingsResult(Transaction *t);
+};
+
+BlobTopNBlobRatingsResult::BlobTopNBlobRatingsResult(Transaction *t)
+{
+    func_00591020();
 }
 
 } // namespace Fesl

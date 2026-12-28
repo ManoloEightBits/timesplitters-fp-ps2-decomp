@@ -1,100 +1,11 @@
 #include "common/types.h"
 
-typedef struct UnkObj5FEB90
-{
-    void *mField00; /* 0x00 */
-    s32 mField04; /* 0x04 */
-} UnkObj5FEB90;
-
-typedef struct UnkObj5FEBA8
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FEBA8;
-
-typedef struct UnkObj5FEE70
-{
-    char pad00[0x3C0];
-    s32 mField3C0; /* 0x3C0 */
-} UnkObj5FEE70;
-
-typedef struct UnkObj5FEE78
-{
-    char pad00[0x10];
-    s32 mField10; /* 0x10 */
-} UnkObj5FEE78;
-
-typedef struct UnkObj5FEEA0
-{
-    char pad00[0x34C];
-    s32 mField34C; /* 0x34C */
-} UnkObj5FEEA0;
-
-typedef struct UnkObj5FEEA8
-{
-    char pad00[0x358];
-    s32 mField358; /* 0x358 */
-} UnkObj5FEEA8;
-
-typedef struct UnkObj5FEEB0
-{
-    char pad00[0x35C];
-    s32 mField35C; /* 0x35C */
-} UnkObj5FEEB0;
-
-typedef struct UnkObj5FEEB8
-{
-    char pad00[0x350];
-    s32 mField350; /* 0x350 */
-} UnkObj5FEEB8;
-
-typedef struct UnkObj5FEEC0
-{
-    char pad00[0x354];
-    s32 mField354; /* 0x354 */
-} UnkObj5FEEC0;
-
-typedef struct UnkObj5FEEC8
-{
-    char pad00[0x3A0];
-    s32 mField3A0; /* 0x3A0 */
-} UnkObj5FEEC8;
-
-typedef struct UnkObj5FEED0
-{
-    char pad00[0x3BC];
-    s32 mField3BC; /* 0x3BC */
-} UnkObj5FEED0;
-
-typedef struct UnkObj5FEED8
-{
-    char pad00[0x360];
-    s32 mField360; /* 0x360 */
-} UnkObj5FEED8;
-
-typedef struct UnkObj5FEEF0
-{
-    char pad00[0x364];
-    s32 mField364; /* 0x364 */
-} UnkObj5FEEF0;
-
-typedef struct UnkObj5FEEF8
-{
-    char pad00[0x368];
-    s32 mField368; /* 0x368 */
-} UnkObj5FEEF8;
-
-typedef struct UnkObj5FEF00
-{
-    char pad00[0x36C];
-    s32 mField36C; /* 0x36C */
-} UnkObj5FEF00;
-
 extern "C" {
-    extern s32 data_0070B850;
+extern s32 data_0070B850;
 }
 
 namespace Fesl {
+
 class ServiceHubImpl {
 public:
     s32 GetSharedConn();
@@ -110,88 +21,147 @@ public:
     s32 BlobServiceNoAlloc();
     s32 HTTPFileServiceNoAlloc();
     s32 ChunkServiceNoAlloc();
+    s32 GetTheaterConnAddress();
+    s32 GetMachineId();
+    s32 GetMacAddr();
+    s64 GetActivityTimeout();
+    void SetActivityTimeout(unsigned long timeout);
+
+private:
+    u8 pad00[0x10];
+    s32 mNaming;               /* 0x10 */
+    u8 pad14[0x273];
+    char mMachineId[0x60];     /* 0x287 */
+    char mMacAddr[0x59];       /* 0x2E7 */
+    s64 mActivityTimeout;      /* 0x340 */
+    u8 pad348[0x04];
+    s32 mAccountService;       /* 0x34C */
+    s32 mRankingService;       /* 0x350 */
+    s32 mRecordService;        /* 0x354 */
+    s32 mClubService;          /* 0x358 */
+    s32 mConnectService;       /* 0x35C */
+    s32 mFeedbackService;      /* 0x360 */
+    s32 mBlobService;          /* 0x364 */
+    s32 mHTTPFileService;      /* 0x368 */
+    s32 mChunkService;         /* 0x36C */
+    u8 pad370[0x30];
+    s32 mMessengerService;     /* 0x3A0 */
+    u8 pad3A4[0x08];
+    s32 mTheaterConnAddress;   /* 0x3AC */
+    u8 pad3B0[0x0C];
+    s32 mTheaterService;       /* 0x3BC */
+    s32 mSharedConn;           /* 0x3C0 */
 };
 
 s32 ServiceHubImpl::GetSharedConn()
 {
-    return ((UnkObj5FEE70 *)this)->mField3C0;
+    return mSharedConn;
 }
 
 s32 ServiceHubImpl::GetNaming()
 {
-    return ((UnkObj5FEE78 *)this)->mField10;
+    return mNaming;
 }
 
 s32 ServiceHubImpl::AccountServiceNoAlloc()
 {
-    return ((UnkObj5FEEA0 *)this)->mField34C;
+    return mAccountService;
 }
 
 s32 ServiceHubImpl::ClubServiceNoAlloc()
 {
-    return ((UnkObj5FEEA8 *)this)->mField358;
+    return mClubService;
 }
 
 s32 ServiceHubImpl::ConnectServiceNoAlloc()
 {
-    return ((UnkObj5FEEB0 *)this)->mField35C;
+    return mConnectService;
 }
 
 s32 ServiceHubImpl::RankingServiceNoAlloc()
 {
-    return ((UnkObj5FEEB8 *)this)->mField350;
+    return mRankingService;
 }
 
 s32 ServiceHubImpl::RecordServiceNoAlloc()
 {
-    return ((UnkObj5FEEC0 *)this)->mField354;
+    return mRecordService;
 }
 
 s32 ServiceHubImpl::MessengerServiceNoAlloc()
 {
-    return ((UnkObj5FEEC8 *)this)->mField3A0;
+    return mMessengerService;
 }
 
 s32 ServiceHubImpl::TheaterServiceNoAlloc()
 {
-    return ((UnkObj5FEED0 *)this)->mField3BC;
+    return mTheaterService;
 }
 
 s32 ServiceHubImpl::FeedbackServiceNoAlloc()
 {
-    return ((UnkObj5FEED8 *)this)->mField360;
+    return mFeedbackService;
 }
 
 s32 ServiceHubImpl::BlobServiceNoAlloc()
 {
-    return ((UnkObj5FEEF0 *)this)->mField364;
+    return mBlobService;
 }
 
 s32 ServiceHubImpl::HTTPFileServiceNoAlloc()
 {
-    return ((UnkObj5FEEF8 *)this)->mField368;
+    return mHTTPFileService;
 }
 
 s32 ServiceHubImpl::ChunkServiceNoAlloc()
 {
-    return ((UnkObj5FEF00 *)this)->mField36C;
+    return mChunkService;
+}
+
+s32 ServiceHubImpl::GetTheaterConnAddress()
+{
+    return (s32)&mTheaterConnAddress;
+}
+
+s32 ServiceHubImpl::GetMachineId()
+{
+    return (s32)mMachineId;
+}
+
+s32 ServiceHubImpl::GetMacAddr()
+{
+    return (s32)mMacAddr;
+}
+
+s64 ServiceHubImpl::GetActivityTimeout()
+{
+    return mActivityTimeout;
+}
+
+void ServiceHubImpl::SetActivityTimeout(unsigned long timeout)
+{
+    mActivityTimeout = timeout;
 }
 
 class ServiceImpl {
 public:
-    ServiceImpl(Fesl::ServiceHubImpl* arg1);
-    s32 GetServiceHubImpl();
+    ServiceImpl(ServiceHubImpl *hub);
+    ServiceHubImpl *GetServiceHubImpl();
+
+private:
+    void *mVtable;          /* 0x00 */
+    ServiceHubImpl *mHub;   /* 0x04 */
 };
 
-ServiceImpl::ServiceImpl(Fesl::ServiceHubImpl* arg1)
+ServiceImpl::ServiceImpl(ServiceHubImpl *hub)
 {
-    ((UnkObj5FEB90 *)this)->mField04 = ((s32)arg1);
-    ((UnkObj5FEB90 *)this)->mField00 = &data_0070B850;
+    mHub = hub;
+    mVtable = &data_0070B850;
 }
 
-s32 ServiceImpl::GetServiceHubImpl()
+ServiceHubImpl *ServiceImpl::GetServiceHubImpl()
 {
-    return ((UnkObj5FEBA8 *)this)->mField04;
+    return mHub;
 }
 
 } // namespace Fesl

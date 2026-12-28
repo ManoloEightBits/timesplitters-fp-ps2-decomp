@@ -7,13 +7,13 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (2026-12-28, for the next agent)
 
-State: 10,376 functions, 24.740% of the EE code, SHA-1 identical, nothing half done. First run `python3 tools/check_all.py` and
+State: 10,378 functions, 24.755% of the EE code, SHA-1 identical, nothing half done. First run `python3 tools/check_all.py` and
 `tools/py tools/test_tools.py`; read `docs/MATCHING.md`, "Global objects" and "Exceptions". Then, in this order:
 
 1. **More game C++** between the limits of `.ctors`: `0x0055C000..0x005701C8` is matched between 21% and 57% by block and still in C blocks
    (`func_0056C6B0`, `func_0056C7A0` and `func_0056CBE8` are done in `src/game/online/fesl_match.cpp`, and `func_00565B08` in `src/game/online/messenger_callback.cpp`).
 2. The game's three functions of global objects that match but are written by hand (`func_00564088`, `func_005696D0`, `func_0056FB08`).
-3. Fesl's classes still split in several files, and the two under `NON_MATCHING` (item 8, "Fesl", below).
+3. Remaining Fesl classes split across files (`misc*.cpp`, `service_destructors.cpp`; item 8, "Fesl", below).
 
 Done earlier on 2026-12-28:
 - All 14 Fesl global-object files (`src/fesl/globals_*.cpp`: `0x0058F5D8`, `0x00590340`, `0x00591AB0`, `0x00593170`, `0x005934F8`,
@@ -21,6 +21,10 @@ Done earlier on 2026-12-28:
   removing the hand-written `_GLOBAL__I_` / `_GLOBAL__D_` stubs from `src/game/blocks/`.
 - `func_00565B08` (4,416 bytes, game C++ with exceptions) in `src/game/online/messenger_callback.cpp`.
 - `func_0056C6B0`, `func_0056C7A0` (452 bytes) and `func_0056CBE8` in `src/game/online/fesl_match.cpp`.
+- Both `NON_MATCHING` functions of Fesl (`ClubMemberListItem::Init` and `TransactorImpl::func_00599940`) now match, and
+  `record*.cpp`, `game_browser_sweep.cpp`, `blob*.cpp`, `club*.cpp`, `ranking*.cpp`, `account*.cpp`, `player_sweep.cpp`,
+  `connect_sweep.cpp`, `service_sweep.cpp` and `misc_2.cpp` are consolidated into `record.cpp`, `gamebrowser.cpp`, `blob.cpp`,
+  `club.cpp`, `ranking.cpp`, `account.cpp`, `player.cpp`, `connect.cpp`, `service.cpp` and `misc.cpp`.
 
 How the last hard ones came out (`FeslPacketSenderImpl::Idle`, 1,848 bytes): get the length right first, then mark alternatives in a
 copy of the file and let `source_combos.py` try them, a few groups at a time; what decided was the order of the cases, which variables the cases
@@ -301,9 +305,10 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      (`docs/STANDARDS.md`, "Original bugs"; `docs/BUGS.md`; `original_bugs.py`).
    - The messenger service is complete: its answers in `messengerresults.cpp` and, for the copies a file of the game emitted,
      `src/game/online/messenger_results.cpp` (`include/fesl/messenger.h`); its requests in `messengerservice.cpp`.
-   - Other classes still have their methods in two or more files (`*_2.cpp`, `*_sweep.cpp`, `misc.cpp`, with `UnkObj` casts): give each one
-     its fields in one file, as with those (`drop_class.py` takes out the old ones).
-   - Under `NON_MATCHING`, with a note of what was tried: `TransactorImpl::func_00599940` (11 of 161), `ClubMemberListItem::Init` (2 words of 45).
+   - Both `NON_MATCHING` of Fesl (`TransactorImpl::func_00599940` and `ClubMemberListItem::Init`) now match (2026-12-28);
+     `record*.cpp`, `game_browser_sweep.cpp`, `blob*.cpp`, `club*.cpp`, `ranking*.cpp`, `account*.cpp`, `player_sweep.cpp`,
+     `connect_sweep.cpp`, `service_sweep.cpp` and `misc_2.cpp` are consolidated.
+     Remaining split files: `misc*.cpp`, `service_destructors.cpp`.
    - The listeners the game emitted (`0x005F8050..0x005FAC50`) are complete: `src/game/online/listeners.cpp` and `packet_sender.cpp`.
    - **C/C++ runtime (the owner's choice, 2026-12-28):** the 15 near misses are done, and the two stretches of gcc 2.96
      (`docs/MATCHING.md`) are complete. Left: find the compiler of `0x005B15E0..0x005B1BC0`.

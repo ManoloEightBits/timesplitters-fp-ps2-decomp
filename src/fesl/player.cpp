@@ -1,148 +1,131 @@
 #include "common/types.h"
 
-typedef struct UnkObj5FE830
-{
-    s32 mField00; /* 0x00 */
-    s8 mField04; /* 0x04 */
-    char pad05[0x3];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE830;
-
-typedef struct UnkObj5FE858
-{
-    char pad00[0x4];
-    s8 mField04; /* 0x04 */
-} UnkObj5FE858;
-
-typedef struct UnkObj5FE860
-{
-    char pad00[0x4];
-    u8 mField04; /* 0x04 */
-} UnkObj5FE860;
-
-typedef struct UnkObj5FE868
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE868;
-
-typedef struct UnkObj5FE870
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FE870;
-
-typedef struct UnkObj5FF010
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj5FF010;
-
-typedef struct UnkObj5FF018
-{
-    char pad00[0x20];
-    s32 mField20; /* 0x20 */
-} UnkObj5FF018;
-
-typedef struct UnkObj5FF020
-{
-    char pad00[0x24];
-    s32 mField24; /* 0x24 */
-} UnkObj5FF020;
-
-typedef struct UnkObj5FF028
-{
-    char pad00[0xC];
-    s32 mField0C; /* 0x0C */
-} UnkObj5FF028;
-
-typedef struct UnkObj5FF030
-{
-    char pad00[0x10];
-    s32 mField10; /* 0x10 */
-} UnkObj5FF030;
-
-typedef struct UnkObj5FF038
-{
-    char pad00[0x14];
-    s32 mField14; /* 0x14 */
-} UnkObj5FF038;
-
-typedef struct UnkObj5FF058
-{
-    char pad00[0x74];
-    s32 mField74; /* 0x74 */
-} UnkObj5FF058;
-
-typedef struct UnkObj5FF070
-{
-    char pad00[0x4];
-    s32 mField04; /* 0x04 */
-} UnkObj5FF070;
-
-typedef struct UnkObj5FF078
-{
-    char pad00[0x78];
-    s32 mField78; /* 0x78 */
-} UnkObj5FF078;
+extern "C" {
+void func_005FEB08(void *);
+}
 
 namespace Fesl {
+
 class PlayerEntryRequestImpl {
 public:
+    s32 GetGameBrowser();
     s32 GetState() const;
-    s32 GetGameRef() const;
-    s32 GetLobbyRef() const;
     s32 GetQueueLength() const;
     s32 GetQueuePosition() const;
     s32 GetPlayerRef() const;
+    void GetTicket() const;
+    s32 GetGameRef() const;
+    s32 GetLobbyRef() const;
     s32 GetHostAddress() const;
-    s32 GetGameBrowser();
     s32 GetRejectionCode() const;
+    const char *GetPersistentId() const;
+
+private:
+    u8 pad00[0x04];
+    s32 mGameBrowser;          /* 0x04 */
+    s32 mState;                /* 0x08 */
+    s32 mQueueLength;          /* 0x0C */
+    s32 mQueuePosition;        /* 0x10 */
+    s32 mPlayerRef;            /* 0x14 */
+    u8 mTicket[0x08];          /* 0x18 */
+    s32 mGameRef;              /* 0x20 */
+    s32 mLobbyRef;             /* 0x24 */
+    u8 pad28[0x4C];
+    s32 mHostAddress;          /* 0x74 */
+    s32 mRejectionCode;        /* 0x78 */
+    char mPersistentId[0x20];  /* 0x7C */
 };
+
+s32 PlayerEntryRequestImpl::GetGameBrowser()
+{
+    return mGameBrowser;
+}
 
 s32 PlayerEntryRequestImpl::GetState() const
 {
-    return ((UnkObj5FF010 *)this)->mField08;
-}
-
-s32 PlayerEntryRequestImpl::GetGameRef() const
-{
-    return ((UnkObj5FF018 *)this)->mField20;
-}
-
-s32 PlayerEntryRequestImpl::GetLobbyRef() const
-{
-    return ((UnkObj5FF020 *)this)->mField24;
+    return mState;
 }
 
 s32 PlayerEntryRequestImpl::GetQueueLength() const
 {
-    return ((UnkObj5FF028 *)this)->mField0C;
+    return mQueueLength;
 }
 
 s32 PlayerEntryRequestImpl::GetQueuePosition() const
 {
-    return ((UnkObj5FF030 *)this)->mField10;
+    return mQueuePosition;
 }
 
 s32 PlayerEntryRequestImpl::GetPlayerRef() const
 {
-    return ((UnkObj5FF038 *)this)->mField14;
+    return mPlayerRef;
+}
+
+void PlayerEntryRequestImpl::GetTicket() const
+{
+    func_005FEB08((void *)mTicket);
+}
+
+s32 PlayerEntryRequestImpl::GetGameRef() const
+{
+    return mGameRef;
+}
+
+s32 PlayerEntryRequestImpl::GetLobbyRef() const
+{
+    return mLobbyRef;
 }
 
 s32 PlayerEntryRequestImpl::GetHostAddress() const
 {
-    return ((UnkObj5FF058 *)this)->mField74;
-}
-
-s32 PlayerEntryRequestImpl::GetGameBrowser()
-{
-    return ((UnkObj5FF070 *)this)->mField04;
+    return mHostAddress;
 }
 
 s32 PlayerEntryRequestImpl::GetRejectionCode() const
 {
-    return ((UnkObj5FF078 *)this)->mField78;
+    return mRejectionCode;
+}
+
+const char *PlayerEntryRequestImpl::GetPersistentId() const
+{
+    return mPersistentId;
+}
+
+class PlayerRef {
+public:
+    PlayerRef();
+    s32 GetPlayerId() const;
+    void SetPlayerId(int id);
+    bool operator<(PlayerRef &o);
+    bool operator==(PlayerRef &o);
+
+private:
+    s32 mPlayerId; /* 0x00 */
+};
+
+PlayerRef::PlayerRef()
+{
+    mPlayerId = 0;
+}
+
+s32 PlayerRef::GetPlayerId() const
+{
+    return mPlayerId;
+}
+
+void PlayerRef::SetPlayerId(int id)
+{
+    mPlayerId = id;
+}
+
+bool PlayerRef::operator<(PlayerRef &o)
+{
+    return mPlayerId < o.mPlayerId;
+}
+
+bool PlayerRef::operator==(PlayerRef &o)
+{
+    return mPlayerId == o.mPlayerId;
 }
 
 class PlayerSortField {
@@ -150,44 +133,61 @@ public:
     enum Type {};
     PlayerSortField(Type type, bool ascending, const char *name);
     PlayerSortField();
-    void SetAscendingSort(bool arg1);
-    u8 IsAscendingSort() const;
-    void SetAttributeNamePtr(char const* arg1);
-    s32 GetAttributeNamePtr() const;
+    void SetAscendingSort(bool ascending);
+    bool IsAscendingSort() const;
+    void SetAttributeNamePtr(const char *name);
+    const char *GetAttributeNamePtr() const;
+    Type GetType() const;
+    void SetType(Type type);
+
+private:
+    Type mType;                /* 0x00 */
+    bool mAscending;           /* 0x04 */
+    const char *mAttributeName;/* 0x08 */
 };
 
 PlayerSortField::PlayerSortField(Type type, bool ascending, const char *name)
 {
-    ((UnkObj5FE830 *)this)->mField00 = type;
-    ((UnkObj5FE830 *)this)->mField04 = ascending;
-    ((UnkObj5FE830 *)this)->mField08 = (s32)name;
+    mType = type;
+    mAscending = ascending;
+    mAttributeName = name;
 }
 
 PlayerSortField::PlayerSortField()
 {
-    ((UnkObj5FE830 *)this)->mField00 = 0;
-    ((UnkObj5FE830 *)this)->mField04 = 1;
-    ((UnkObj5FE830 *)this)->mField08 = 0;
+    mType = (Type)0;
+    mAscending = true;
+    mAttributeName = 0;
 }
 
-void PlayerSortField::SetAscendingSort(bool arg1)
+void PlayerSortField::SetAscendingSort(bool ascending)
 {
-    ((UnkObj5FE858 *)this)->mField04 = arg1;
+    mAscending = ascending;
 }
 
-u8 PlayerSortField::IsAscendingSort() const
+bool PlayerSortField::IsAscendingSort() const
 {
-    return ((UnkObj5FE860 *)this)->mField04;
+    return mAscending;
 }
 
-void PlayerSortField::SetAttributeNamePtr(char const* arg1)
+void PlayerSortField::SetAttributeNamePtr(const char *name)
 {
-    ((UnkObj5FE868 *)this)->mField08 = ((s32)arg1);
+    mAttributeName = name;
 }
 
-s32 PlayerSortField::GetAttributeNamePtr() const
+const char *PlayerSortField::GetAttributeNamePtr() const
 {
-    return ((UnkObj5FE870 *)this)->mField08;
+    return mAttributeName;
+}
+
+PlayerSortField::Type PlayerSortField::GetType() const
+{
+    return mType;
+}
+
+void PlayerSortField::SetType(Type type)
+{
+    mType = type;
 }
 
 } // namespace Fesl
