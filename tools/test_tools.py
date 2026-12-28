@@ -26,6 +26,7 @@ import find_pattern  # noqa: E402
 import linkonce  # noqa: E402
 import rebuild  # noqa: E402
 import split_symbols  # noqa: E402
+import class_file  # noqa: E402
 import inspect_tu  # noqa: E402
 import diff_func  # noqa: E402
 import add_funcs  # noqa: E402
@@ -1829,6 +1830,24 @@ class TidyMatches(unittest.TestCase):
         got = self.steps('    s32 tmp1 = g(arg0);\n    h(tmp1);\n    return;')
         self.assertTrue(any('    h(g(arg0));\n' in x for x in got))
         self.assertTrue(any(x.endswith('h(tmp1);\n}') for x in got))
+
+
+class ClassFile(unittest.TestCase):
+    BLOCK = ('void func_00100000(s32);\nvoid func_00100010(s32);\n\n'
+             '/* Synthesized from m2c (0x00100020) */\ntypedef struct UnkObj100020\n{\n    s32 mField00;\n} UnkObj100020;\n\n'
+             'void func_00100020(UnkObj100020 *arg0)\n{\n    if (arg0)\n    {\n        func_00100000(1);\n    }\n}\n\n'
+             'void func_00100030(void)\n{\n    func_00100010(2);\n}\n')
+
+    def test_address_in_a_mangled_name(self):
+        self.assertEqual(class_file.address_in_name('_ZN4Fesl3Lan13func_005AAC20Ev'), 0x5AAC20)
+        self.assertIsNone(class_file.address_in_name('_ZN4Fesl3Lan4IdleEm'))
+
+    def test_moves_a_function_out_with_its_types_and_declarations(self):
+        left = class_file.drop_unused_declarations(class_file.drop_from_block(self.BLOCK, 0x100020))
+        self.assertEqual(left, 'void func_00100010(s32);\n\nvoid func_00100030(void)\n{\n    func_00100010(2);\n}\n')
+
+    def test_a_declaration_is_not_a_definition(self):
+        self.assertIsNone(class_file.drop_from_block(self.BLOCK, 0x100000))
 
 
 if __name__ == '__main__':

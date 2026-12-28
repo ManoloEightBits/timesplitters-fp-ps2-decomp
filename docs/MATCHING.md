@@ -90,6 +90,12 @@ flag since 2026-12-28; everything matched there comes out the same without it.
 - **One index for two loops** (`unsigned int i;` before both) where the second starts by copying the first one's zero.
 - **The order of the cases** of a `switch` shows in the jump table: the first block after the jump is the first in the
   source (`MessengerServiceImpl::SetPresence` begins with case 2).
+- **A constant loaded into a scratch register inside a loop**, next to other values reloaded from the stack, is a variable
+  set before the loop (`u32 max = 0x7E0;`) that got no register; written as a literal, it is compared as an immediate
+  (`TransactorImpl::func_0059A448`).
+- **Declare a constructor without a body** when the game calls it: inline, it stores the vtable at the place of the `new`.
+- **Convert a whole class at once** with `class_file.py`: the functions already in the blocks become methods, and the
+  layout they show makes the missing ones match at the first try (66 of 67 in `transactor.cpp` and `lantransport.cpp`).
 - **`verify.py` does not compare the text of a string** that no symbol names: a wrong letter still "matches".
   `rebuild.py` does, and lists the function as kept because it "uses data from its own object file that the game's copy
   doesn't confirm". That was `"I"` for `"B"` in `MessengerServiceImpl::AddRoster`.
