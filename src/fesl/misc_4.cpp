@@ -1,6 +1,19 @@
 #include "common/types.h"
 
+extern "C" {
+void func_005AE090(s32);
+}
+
 namespace Fesl {
+
+class Address {
+public:
+    void SetAddress(unsigned int addr);
+    void SetPort(int port);
+
+private:
+    u8 pad00[0x10];
+};
 
 class InternetAddress {
 public:
@@ -29,13 +42,30 @@ AriesPacket::AriesPacket()
 
 class DemanglerImpl {
 public:
+    void Reset();
     void SetCallback(void (*callback)(InternetAddress *, void *), void *arg);
 
 private:
-    u8 pad00[0x2C];
+    u8 pad00[0x08];
+    s32 mField08;                                 /* 0x08 */
+    u8 pad0C[0x04];
+    Address mAddr;                                /* 0x10 */
+    s64 mField20;                                 /* 0x20 */
+    u8 pad28[0x04];
     void (*mCallback)(InternetAddress *, void *); /* 0x2C */
     void *mCallbackArg;                           /* 0x30 */
 };
+
+void DemanglerImpl::Reset()
+{
+    if (mField08 != 0) {
+        func_005AE090(mField08);
+        mField08 = 0;
+    }
+    mAddr.SetAddress(0);
+    mAddr.SetPort(0);
+    mField20 = 0;
+}
 
 void DemanglerImpl::SetCallback(void (*callback)(InternetAddress *, void *), void *arg)
 {

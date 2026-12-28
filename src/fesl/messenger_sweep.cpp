@@ -1,6 +1,8 @@
 #include "common/types.h"
 
 extern "C" {
+    s32 func_00598768(void *, const char *, s32);
+    s32 func_00598988(void *, const char *, void *, s32);
     void func_005989F0(void *);
 }
 
@@ -15,9 +17,26 @@ public:
 
 class MessengerAuthenticateResult {
 public:
+    MessengerAuthenticateResult(Fesl::Transaction *t);
     s32 GetUser();
     s32 GetTitle() const;
+
+private:
+    Fesl::Transaction *mField00;
+    char mField04[0x80];
+    char mField84[0x80];
+    s32 mField104;
 };
+
+MessengerAuthenticateResult::MessengerAuthenticateResult(Fesl::Transaction *t)
+{
+    mField00 = t;
+    func_00598988(t, "USER", mField04, 0x80);
+    if (func_00598988(mField00, "TITL", mField84, 0x80) == 0) {
+        mField84[0] = 0;
+    }
+    mField104 = func_00598768(mField00, "TIID", 0);
+}
 
 s32 MessengerAuthenticateResult::GetUser()
 {
@@ -69,8 +88,21 @@ s32 MessengerGameInviteNoticeResult::GetAdditionalInfo()
 
 class MessengerGetEmailForwardingResult {
 public:
+    MessengerGetEmailForwardingResult(Fesl::Transaction *t);
     s32 GetEmail();
+
+private:
+    Fesl::Transaction *mField00;
+    char mField04[0x40];
+    char mField44[0x08];
 };
+
+MessengerGetEmailForwardingResult::MessengerGetEmailForwardingResult(Fesl::Transaction *t)
+{
+    mField00 = t;
+    func_00598988(t, "ADDR", mField04, 0x40);
+    func_00598988(mField00, "ENAB", mField44, 8);
+}
 
 s32 MessengerGetEmailForwardingResult::GetEmail()
 {
@@ -233,6 +265,8 @@ class MessengerServiceImpl {
 public:
     void XBLSetupCrossTitleJoin(char const* arg1);
     void InitTxn(Fesl::Transaction *t, int kind);
+    void Disconnect(Fesl::Transaction *t);
+    void GetEmailForwarding(Fesl::Transaction *t);
 };
 
 void MessengerServiceImpl::XBLSetupCrossTitleJoin(char const* arg1)
@@ -245,6 +279,16 @@ void MessengerServiceImpl::InitTxn(Fesl::Transaction *t, int kind)
     func_005989F0(t);
     t->SetKind(kind);
     t->SetAllowedServiceState(3);
+}
+
+void MessengerServiceImpl::Disconnect(Fesl::Transaction *t)
+{
+    InitTxn(t, 0x44495343);
+}
+
+void MessengerServiceImpl::GetEmailForwarding(Fesl::Transaction *t)
+{
+    InitTxn(t, 0x45504754);
 }
 
 class MessengerUserResult {

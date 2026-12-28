@@ -5,19 +5,39 @@ extern "C" {
     u32 func_005DA340(s32);
     u32 func_005A0120();
     void func_00592EC0(void *, u32);
+    void func_00599020(void *);
 }
+
+namespace Fesl {
+class Allocator {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void *Alloc(s32 size, s32 align);
+    virtual void Free(void *p, s32 align);
+};
+} // namespace Fesl
+
+extern "C" Fesl::Allocator *func_0058FD98();
 
 namespace Fesl {
 class Transaction {
 public:
     s32 GetCode() const;
     s32 GetBuffer() const;
+    s32 GetKind() const;
 };
 
 class ServiceHubImpl {
 public:
+    s32 AccountServiceNoAlloc();
+    s32 ClubServiceNoAlloc();
+    s32 ConnectServiceNoAlloc();
     s32 MessengerServiceNoAlloc();
+    s32 RankingServiceNoAlloc();
+    s32 RecordServiceNoAlloc();
     s32 TheaterServiceNoAlloc();
+    s32 FeedbackServiceNoAlloc();
 };
 
 class Address {
@@ -30,10 +50,26 @@ class InternetAddress : public Address {
 
 class AriesUdpImpl {
 public:
+    void Clear();
     s32 Idle(unsigned long arg1);
     s32 GetReceiver();
     s32 IsIncomingRaw(const InternetAddress *addr, const void *buf, int len);
+
+private:
+    u8 pad00[0x08];
+    s32 mField08;
+    s32 mField0C;
+    s32 mField10;
+    s32 mField14;
 };
+
+void AriesUdpImpl::Clear()
+{
+    mField08 = 0;
+    mField0C = 0;
+    mField10 = 0;
+    mField14 = 0;
+}
 
 s32 AriesUdpImpl::Idle(unsigned long arg1)
 {
@@ -345,6 +381,7 @@ public:
     s32 GetTransactionId(Fesl::Transaction* arg1);
     s32 IsFragment(Fesl::Transaction* arg1);
     s32 ShouldFragment(Fesl::Transaction* arg1);
+    s32 GetService(Fesl::ServiceHubImpl* hub, Fesl::Transaction* t);
 };
 
 TransactorPacketizeFeslConn::TransactorPacketizeFeslConn()
@@ -378,6 +415,26 @@ s32 TransactorPacketizeFeslConn::IsFragment(Fesl::Transaction* arg1)
 s32 TransactorPacketizeFeslConn::ShouldFragment(Fesl::Transaction* arg1)
 {
     return func_005DA340(arg1->GetBuffer()) >= 0x801U;
+}
+
+s32 TransactorPacketizeFeslConn::GetService(Fesl::ServiceHubImpl* hub, Fesl::Transaction* t)
+{
+    switch (t->GetKind()) {
+    default:
+        return 0;
+    case 0x636C7562:
+        return hub->ClubServiceNoAlloc();
+    case 0x61636374:
+        return hub->AccountServiceNoAlloc();
+    case 0x66737973:
+        return hub->ConnectServiceNoAlloc();
+    case 0x72656370:
+        return hub->RecordServiceNoAlloc();
+    case 0x72616E6B:
+        return hub->RankingServiceNoAlloc();
+    case 0x6664626B:
+        return hub->FeedbackServiceNoAlloc();
+    }
 }
 
 class TransactorPacketizeMessengerConn {
@@ -499,12 +556,27 @@ public:
     void Clear();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
 private:
-    u8 pad00[0xC];
+    s32 mField00;
+    s32 mField04;
+    void *mField08;
 };
 
 IncomingFragmentData::IncomingFragmentData()
 {
     Clear();
+}
+
+IncomingFragmentData::~IncomingFragmentData()
+{
+    func_0058FD98()->Free(mField08, 1);
+    Clear();
+}
+
+void IncomingFragmentData::Clear()
+{
+    mField04 = 0;
+    mField00 = 0;
+    mField08 = 0;
 }
 
 class TransactionState {
@@ -543,11 +615,45 @@ class LookUpCallbackData {
 public:
     LookUpCallbackData();
     void Clear();
+
+private:
+    s32 mField00;
+    s32 mField04;
+    s32 mField08;
+    s32 mField0C;
 };
 
 LookUpCallbackData::LookUpCallbackData()
 {
     Clear();
+}
+
+void LookUpCallbackData::Clear()
+{
+    mField00 = 0;
+    mField04 = 0;
+    mField08 = 0;
+    mField0C = 0;
+}
+
+class AsyncCallback {
+public:
+    AsyncCallback();
+
+private:
+    u8 mField00;
+    u8 pad01[3];
+    u8 pad04[0x0C];
+    s32 mField10;
+    s32 mField14;
+};
+
+AsyncCallback::AsyncCallback()
+{
+    mField00 = 0;
+    func_00599020(pad04);
+    mField10 = 0;
+    mField14 = 0;
 }
 
 } // namespace Fesl

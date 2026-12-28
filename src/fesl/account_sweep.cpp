@@ -2,6 +2,9 @@
 
 extern "C" {
     u32 func_005DA340(s32);
+    s32 func_00598768(s32, const char *, s32);
+    s64 func_00598808(s32, const char *, s64);
+    u8 func_00598878(s32, const char *, u8);
     s32 func_00598988(s32, const char *, char *, unsigned int);
 }
 
@@ -29,9 +32,22 @@ s32 AccountCountryListItem::GetISOCode() const
 
 class AccountGameSpyPreAuthResult {
 public:
+    AccountGameSpyPreAuthResult(Fesl::Transaction *t);
     s32 GetTicket() const;
     s32 GetChallenge() const;
+
+private:
+    s32 mField00;
+    char mField04[0x100];
+    char mField104[0x100];
 };
+
+AccountGameSpyPreAuthResult::AccountGameSpyPreAuthResult(Fesl::Transaction *t)
+{
+    mField00 = (s32)t;
+    func_00598988((s32)t, "ticket", mField04, 0x100);
+    func_00598988(mField00, "challenge", mField104, 0x100);
+}
 
 s32 AccountGameSpyPreAuthResult::GetTicket() const
 {
@@ -45,11 +61,41 @@ s32 AccountGameSpyPreAuthResult::GetChallenge() const
 
 class AccountGetAccountResult {
 public:
+    AccountGetAccountResult(Fesl::Transaction *t);
     s32 GetEmail() const;
     s32 GetParentalEmail() const;
     s32 GetCountryCode() const;
     s32 GetCountryDescription() const;
+
+private:
+    s32 mField00;
+    u8 pad04[0x04];
+    s64 mField08;
+    s32 mField10;
+    s32 mField14;
+    s32 mField18;
+    char mField1C[0x40];
+    char mField5C[0x40];
+    char mField9C[0x04];
+    char mFieldA0[0x80];
+    u8 mField120;
+    u8 mField121;
 };
+
+AccountGetAccountResult::AccountGetAccountResult(Fesl::Transaction *t)
+{
+    mField00 = (s32)t;
+    mField08 = func_00598808((s32)t, "userId", 0);
+    mField10 = func_00598768(mField00, "DOBMonth", 0);
+    mField14 = func_00598768(mField00, "DOBDay", 0);
+    mField18 = func_00598768(mField00, "DOBYear", 0);
+    func_00598988(mField00, "email", mField1C, 0x40);
+    func_00598988(mField00, "parentalEmail", mField5C, 0x40);
+    func_00598988(mField00, "countryCode", mField9C, 4);
+    func_00598988(mField00, "countryDesc", mFieldA0, 0x80);
+    mField120 = func_00598878(mField00, "eaMailFlag", 0);
+    mField121 = func_00598878(mField00, "thirdPartyMailFlag", 0);
+}
 
 s32 AccountGetAccountResult::GetEmail() const
 {
@@ -95,9 +141,27 @@ s32 AccountGetTermsOfServiceResult::GetTos(char *buf, unsigned int size)
 
 class AccountLoginResult {
 public:
+    AccountLoginResult(Fesl::Transaction *t);
     s32 GetLkey() const;
     s32 GetEncryptedInfo() const;
+
+private:
+    s32 mField00;
+    char mField04[0x40];
+    u8 pad44[0x04];
+    s64 mField48;
+    char mField50[0x200];
 };
+
+AccountLoginResult::AccountLoginResult(Fesl::Transaction *t)
+{
+    mField00 = (s32)t;
+    func_00598988((s32)t, "lkey", mField04, 0x40);
+    mField48 = func_00598808(mField00, "userId", 0);
+    if (func_00598988(mField00, "encryptedLoginInfo", mField50, 0x200) == 0) {
+        mField50[0] = 0;
+    }
+}
 
 s32 AccountLoginResult::GetLkey() const
 {

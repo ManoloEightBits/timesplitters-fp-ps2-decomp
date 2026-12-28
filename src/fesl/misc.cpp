@@ -1,5 +1,12 @@
 #include "common/types.h"
 
+extern "C" {
+void func_00592EC0(void *, u32);
+void func_005A0EA0(s32);
+void func_005ABE98();
+void func_005DA918(void *, const char *, s32);
+}
+
 typedef struct UnkObj5FE768
 {
     char pad00[0x8];
@@ -299,8 +306,12 @@ s32 GameSortField::GetAttributeNamePtr() const
     return ((UnkObj5FE938 *)this)->mField08;
 }
 
+class ServiceHubImpl;
+enum HTTPActionStatus {};
+
 class HTTPAction {
 public:
+    HTTPAction(ServiceHubImpl *hub, HTTPActionStatus status);
     virtual void Dummy();
     virtual ~HTTPAction();
     s32 GetStatus() const;
@@ -315,10 +326,41 @@ s32 HTTPAction::GetStatus() const
     return ((UnkObj6027F8 *)this)->mField20;
 }
 
-class HTTPActionGet {
+class HTTPActionGet : public HTTPAction {
 public:
+    HTTPActionGet(ServiceHubImpl *hub, HTTPActionStatus status);
+    virtual void Dummy();
+    virtual ~HTTPActionGet();
     void CancelNonBlock();
+
+private:
+    u8 pad04[0x10];
+    s32 mField14;
+    u8 pad18[0x0C];
+    s32 mField24;
+    s32 mField28;
+    s32 mField2C;
+    s32 mField30;
+    s32 mField34;
+    s32 mField38;
 };
+
+HTTPActionGet::HTTPActionGet(ServiceHubImpl *hub, HTTPActionStatus status)
+    : HTTPAction(hub, status)
+{
+    mField14 = 0;
+    mField2C = 0;
+    mField30 = 0;
+    mField24 = 0;
+    mField38 = 0;
+}
+
+HTTPActionGet::~HTTPActionGet()
+{
+    if (mField14 != 0) {
+        func_005A0EA0(mField14);
+    }
+}
 
 void HTTPActionGet::CancelNonBlock()
 {
@@ -329,7 +371,17 @@ class HostedLanGame {
 public:
     s32 GetPlayers();
     s32 GetMaxPlayers();
+    void SetGameName(const char *s);
+
+private:
+    u8 pad00[0x0C];
+    char mField0C[0x80];
 };
+
+void HostedLanGame::SetGameName(const char *s)
+{
+    func_005DA918(mField0C, s, 0x80);
+}
 
 s32 HostedLanGame::GetPlayers()
 {
@@ -341,15 +393,42 @@ s32 HostedLanGame::GetMaxPlayers()
     return ((UnkObj60CC78 *)this)->mField04;
 }
 
+class InternetAddress {
+public:
+    InternetAddress();
+private:
+    u8 pad00[0x10];
+};
+
 class HostedLanPlayer {
 public:
+    HostedLanPlayer();
     s32 GetPid();
     void SetPid(int arg1);
     s32 GetRemoteGid();
     void SetRemoteGid(int arg1);
+    void SetRemoteIp(const char *s);
     s32 GetActivationTimeout();
     void SetActivationTimeout(int arg1);
+
+private:
+    InternetAddress mAddr;
+    s32 mField10;
+    s32 mField14;
+    char mField18[0x20];
+    s32 mField38;
 };
+
+HostedLanPlayer::HostedLanPlayer()
+{
+    mField10 = 0;
+    mField38 = -1;
+}
+
+void HostedLanPlayer::SetRemoteIp(const char *s)
+{
+    func_005DA918(mField18, s, 0x20);
+}
 
 s32 HostedLanPlayer::GetPid()
 {
@@ -383,10 +462,22 @@ void HostedLanPlayer::SetActivationTimeout(int arg1)
 
 class LanGame {
 public:
+    LanGame(int arg1);
     s32 GetGid();
     s32 GetGdatBuffer();
     s32 GetGdatBufferSize();
+
+private:
+    InternetAddress mAddr;
+    s32 mField10;
+    s32 mField14;
 };
+
+LanGame::LanGame(int arg1)
+{
+    mField10 = arg1;
+    mField14 = 0;
+}
 
 s32 LanGame::GetGid()
 {
@@ -406,6 +497,9 @@ s32 LanGame::GetGdatBufferSize()
 class ListenerData {
 public:
     ListenerData();
+private:
+    s32 mField00;
+    s32 mField04;
 };
 
 ListenerData::ListenerData()
@@ -432,8 +526,26 @@ void NameValuePair::SetValue(char const* arg1)
 
 class StateMachineImpl {
 public:
+    StateMachineImpl();
+    virtual void Dummy();
+    virtual ~StateMachineImpl();
+    static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
     s32 GetState();
+
+private:
+    s32 mField04;
+    ListenerData mField08[8];
 };
+
+StateMachineImpl::StateMachineImpl()
+{
+    mField04 = 0;
+}
+
+StateMachineImpl::~StateMachineImpl()
+{
+    func_005ABE98();
+}
 
 s32 StateMachineImpl::GetState()
 {

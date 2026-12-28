@@ -3,6 +3,7 @@
 extern "C" {
     void func_00597230();
     s32 func_00598768(void *, const char *, s32);
+    void func_00598988(void *, const char *, void *, s32);
     void func_005989F0(void *);
 }
 
@@ -41,9 +42,20 @@ s32 TheaterCreateGameResult::GetPersistentId()
 
 class TheaterDisconnectNoticeResult {
 public:
+    TheaterDisconnectNoticeResult(Fesl::Transaction *t);
     s32 GetType();
     s32 GetReason();
+
+private:
+    s32 mField00;
+    char mField04[0x100];
 };
+
+TheaterDisconnectNoticeResult::TheaterDisconnectNoticeResult(Fesl::Transaction *t)
+{
+    mField00 = func_00598768(t, "TYPE", 0);
+    func_00598988(t, "REASON", mField04, 0x100);
+}
 
 s32 TheaterDisconnectNoticeResult::GetType()
 {
@@ -251,8 +263,19 @@ s32 TheaterLobbyDataResult::GetLocale()
 
 class TheaterLoginResult {
 public:
+    TheaterLoginResult(Fesl::Transaction *t);
     s32 GetName();
+
+private:
+    Fesl::Transaction *mField00;
+    char mField04[0x80];
 };
+
+TheaterLoginResult::TheaterLoginResult(Fesl::Transaction *t)
+{
+    mField00 = t;
+    func_00598988(t, "NAME", mField04, 0x80);
+}
 
 s32 TheaterLoginResult::GetName()
 {
@@ -342,6 +365,9 @@ void TheaterReserveTuple::SetUserId(long arg1)
 class TheaterServiceImpl {
 public:
     void InitTxn(Fesl::Transaction *t, int kind);
+    void GetRegionList(Fesl::Transaction *t);
+    void RemoveGame(Fesl::Transaction *t);
+    void Ping(Fesl::Transaction *t);
 };
 
 void TheaterServiceImpl::InitTxn(Fesl::Transaction *t, int kind)
@@ -349,6 +375,21 @@ void TheaterServiceImpl::InitTxn(Fesl::Transaction *t, int kind)
     func_005989F0(t);
     t->SetKind(kind);
     t->SetAllowedServiceState(3);
+}
+
+void TheaterServiceImpl::GetRegionList(Fesl::Transaction *t)
+{
+    InitTxn(t, 0x524C5354);
+}
+
+void TheaterServiceImpl::RemoveGame(Fesl::Transaction *t)
+{
+    InitTxn(t, 0x5247414D);
+}
+
+void TheaterServiceImpl::Ping(Fesl::Transaction *t)
+{
+    InitTxn(t, 0x50494E47);
 }
 
 } // namespace Fesl

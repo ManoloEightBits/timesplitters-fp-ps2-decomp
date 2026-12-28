@@ -1,5 +1,30 @@
 #include "common/types.h"
 
+extern "C" {
+void func_0059B7F0(void *);
+void func_005A7528(void *);
+void func_005A7F98(void *);
+void func_005A8208(void *);
+void func_005AA190(void *);
+void func_005AA5E0(void *);
+}
+
+inline void *operator new(unsigned int, void *p) { return p; }
+
+namespace Fesl {
+
+class Allocator {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void *Alloc(s32 size, s32 align);
+    virtual void Free(void *p, s32 align);
+};
+
+} // namespace Fesl
+
+extern "C" Fesl::Allocator *func_0058FD98();
+
 namespace Fesl {
 
 /* Growable array. In the game only the members each user needs exist, so only those are instantiated here; the
@@ -10,11 +35,12 @@ public:
     HeapArray();
     ~HeapArray();
     void Clear();
+    void Allocate(int count);
     s32 NumElements() const;
     T *Array() const;
     T *ElementAt(int index) const;
 
-private:
+protected:
     T *mField00;
     s32 mField04; /* number of elements */
 };
@@ -34,15 +60,27 @@ template <class T>
 class SortedArray : public HeapArray<T> {
 public:
     SortedArray();
+    void Clear();
+    void Allocate(int count);
     s32 NumElements() const;
 
 private:
-    s32 mField08;
+    T **mField08;
 };
 
 template <class T>
 SortedArray<T>::SortedArray() : HeapArray<T>(), mField08(0)
 {
+}
+
+template <class T>
+void SortedArray<T>::Clear()
+{
+    if (mField08 != 0) {
+        func_0058FD98()->Free(mField08, 0);
+        mField08 = 0;
+    }
+    HeapArray<T>::Clear();
 }
 
 template <class T>
@@ -72,22 +110,84 @@ T *HeapArray<T>::ElementAt(int index) const
     return 0;
 }
 
+template <class T>
+void HeapArray<T>::Allocate(int count)
+{
+    Clear();
+    int i = 0;
+    mField00 = (T *)func_0058FD98()->Alloc(count * sizeof(T), 0);
+    for (; i < count; i++) {
+        T *p = &mField00[i];
+        if (p != 0) {
+            new (p) T();
+        }
+    }
+    mField04 = count;
+}
+
+template <class T>
+void SortedArray<T>::Allocate(int count)
+{
+    HeapArray<T>::Allocate(count);
+    mField08 = (T **)func_0058FD98()->Alloc(count * 4, 0);
+    int offset = 0;
+    for (int i = 0; i < count; i++) {
+        mField08[i] = (T *)((u8 *)this->mField00 + offset);
+        offset += sizeof(T);
+    }
+}
+
 /* Elements of 8 bytes: ElementAt scales the index by 8. */
 class HeapString {
+public:
+    HeapString() { func_0059B7F0(this); }
+private:
     s32 mField00;
     s32 mField04;
 };
 
 class NameValuePair {
+public:
+    NameValuePair() {}
+private:
     s32 mField00;
     s32 mField04;
 };
 
-class GameBrowserLobbyTemplateImpl;
-class GameBrowserLobbyImpl;
-class GameBrowserGameImpl;
-class GameBrowserPlayerImpl;
-class GameBrowserHostedPlayerImpl;
+class GameBrowserLobbyTemplateImpl {
+public:
+    GameBrowserLobbyTemplateImpl() { func_005A7F98(this); }
+private:
+    u8 pad00[0x1C];
+};
+
+class GameBrowserLobbyImpl {
+public:
+    GameBrowserLobbyImpl() { func_005A7528(this); }
+private:
+    u8 pad00[0x44];
+};
+
+class GameBrowserGameImpl {
+public:
+    GameBrowserGameImpl() { func_005A8208(this); }
+private:
+    u8 pad00[0x88];
+};
+
+class GameBrowserPlayerImpl {
+public:
+    GameBrowserPlayerImpl() { func_005AA190(this); }
+private:
+    u8 pad00[0x30];
+};
+
+class GameBrowserHostedPlayerImpl {
+public:
+    GameBrowserHostedPlayerImpl() { func_005AA5E0(this); }
+private:
+    u8 pad00[0x38];
+};
 
 /* The game has one copy of each constructor (C1 or C2); verify.py ignores the other (docs/STANDARDS.md). */
 template HeapArray<HeapString>::HeapArray();
@@ -122,5 +222,24 @@ template s32 SortedArray<GameBrowserLobbyTemplateImpl>::NumElements() const;
 template s32 SortedArray<GameBrowserLobbyImpl>::NumElements() const;
 template s32 SortedArray<GameBrowserGameImpl>::NumElements() const;
 template s32 SortedArray<GameBrowserPlayerImpl>::NumElements() const;
+template void HeapArray<HeapString>::Allocate(int);
+template void HeapArray<NameValuePair>::Allocate(int);
+template void HeapArray<GameBrowserLobbyTemplateImpl>::Allocate(int);
+template void HeapArray<GameBrowserLobbyImpl>::Allocate(int);
+template void HeapArray<GameBrowserGameImpl>::Allocate(int);
+template void HeapArray<GameBrowserPlayerImpl>::Allocate(int);
+template void HeapArray<GameBrowserHostedPlayerImpl>::Allocate(int);
+template void SortedArray<GameBrowserLobbyTemplateImpl>::Clear();
+template void SortedArray<GameBrowserLobbyImpl>::Clear();
+template void SortedArray<GameBrowserGameImpl>::Clear();
+template void SortedArray<GameBrowserPlayerImpl>::Clear();
+template void SortedArray<GameBrowserHostedPlayerImpl>::Clear();
+#ifdef NON_MATCHING
+template void SortedArray<GameBrowserLobbyTemplateImpl>::Allocate(int);
+template void SortedArray<GameBrowserLobbyImpl>::Allocate(int);
+template void SortedArray<GameBrowserGameImpl>::Allocate(int);
+template void SortedArray<GameBrowserPlayerImpl>::Allocate(int);
+template void SortedArray<GameBrowserHostedPlayerImpl>::Allocate(int);
+#endif
 
 } // namespace Fesl
