@@ -1846,6 +1846,11 @@ class ClassFile(unittest.TestCase):
         left = class_file.drop_unused_declarations(class_file.drop_from_block(self.BLOCK, 0x100020))
         self.assertEqual(left, 'void func_00100010(s32);\n\nvoid func_00100030(void)\n{\n    func_00100010(2);\n}\n')
 
+    def test_the_flags_come_from_a_function_the_file_defines(self):
+        text = 'extern "C" {\nvoid func_005D9A90(void *);\n}\n\nvoid A::func_005A3108(int a)\n{\n    func_005D9A90(this);\n}\n'
+        self.assertEqual(class_file.first_defined(text), 0x5A3108)
+        self.assertIsNone(class_file.first_defined('void func_005D9A90(void *);\n'))
+
     def test_a_declaration_is_not_a_definition(self):
         self.assertIsNone(class_file.drop_from_block(self.BLOCK, 0x100000))
 

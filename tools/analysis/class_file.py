@@ -37,6 +37,12 @@ def address_in_name(name):
     return int(m[1], 16) if m else None
 
 
+def first_defined(text):
+    """The address of the first `func_XXXXXXXX` the source defines: one it only calls may be of another library."""
+    m = re.search(r'(?m)^[A-Za-z_][^\n;]*\bfunc_([0-9A-F]{8})\([^;{]*\)(?: const)?\n\{', text)
+    return int(m[1], 16) if m else None
+
+
 def linkonce_names():
     out = subprocess.run([sys.executable, str(ROOT / 'tools/analysis/linkonce.py'), '--symbols'],
                          capture_output=True, text=True, check=True, stdin=subprocess.DEVNULL).stdout
@@ -98,7 +104,8 @@ def main():
     with tempfile.TemporaryDirectory(dir=ROOT / 'build') as tmp:
         obj = Path(tmp) / 'class.o'
         # any address of the file chooses its compiler and flags; the first function with an address will do
-        first = address_in_name(src.read_text()) or 0
+        text = src.read_text()
+        first = first_defined(text) or (hints[0][1] if hints else address_in_name(text)) or 0
         verify.compile_source(src, obj, compiler=verify.pick_compiler(addr=first), cflags=verify.cflags_for_addr(first),
                               cwd=ROOT)
         funcs = verify.object_functions(obj)
