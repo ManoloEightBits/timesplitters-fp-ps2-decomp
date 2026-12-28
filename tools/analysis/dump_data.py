@@ -97,7 +97,10 @@ def main():
 
     addr = int(args.addr, 16)
     image = Image(SLUS)
-    names = {a: s for s, a in verify.load_symbols().items()}
+    game = verify.GameImage(SLUS)
+    names = {a: s for s, (a, _) in game.linkonce('t').items()}
+    names.update((a, s) for s, a in verify.load_symbols().items())
+    vtables = {a: a + size for a, size in game.linkonce('d').values()}
     matched = tsfp_paths.matched_addresses(names)
 
     if args.string:
@@ -109,10 +112,16 @@ def main():
         print('  header   offset_to_top=%d  typeinfo=0x%08X %s' % (top, rtti, describe(image, rtti, names, matched)))
         for slot in range(args.n or 64):
             a = addr + 8 + 4 * slot
+            if a >= vtables.get(addr, a + 1):
+                break  # the end of the class's own section
             func = image.word(a)
-            if func and image.section_of(func) != '.text':
+            if func > 0xFFFF0000:  # the header of a second base: minus its offset in the object
+                print('  slot %2d  second vtable, base at +0x%X' % (slot, 0x100000000 - func))
+                continue
+            section = image.section_of(func) if func else None
+            if func and section != '.text' and not section.startswith('.gnu.linkonce.t'):
                 break
-            if not func and slot > 0:
+            if not func and slot > 0 and addr not in vtables:
                 break
             what = describe(image, func, names, matched) if func else '(null)'
             print('  slot %2d  0x%08X  %s' % (slot, func, what))

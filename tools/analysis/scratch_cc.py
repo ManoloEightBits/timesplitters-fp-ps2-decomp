@@ -198,7 +198,7 @@ def main():
     if ARGS.vs is not None:
         CFLAGS = verify.cflags_for_addr(ARGS.vs)
     elif ARGS.compiler or ARGS.source == '-':
-        CFLAGS = verify.LIBRARY_CFLAGS if COMPILER_DIR == verify.SDK_COMPILER else verify.CFLAGS
+        CFLAGS = verify.SDK_CFLAGS if COMPILER_DIR == verify.SDK_COMPILER else verify.CFLAGS
     else:
         CFLAGS = verify.cflags_for(ARGS.source)
 

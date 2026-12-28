@@ -21,7 +21,8 @@ run         The whole batch in one step: plan, emit, fixcompile, syms, prune, th
             the address-based symbols nothing uses any more). Prints what went in and why the rest did not.
 emit        Appends the functions to their block file (a section "Converted from m2c sweep drafts"), with the
             declarations of their callees and globals, and records the batch in <sweep>/draft_to_c.json.
-            Functions are free C functions func_<addr> with the draft's types (M2C_UNK is s32). A callee that the
+            Functions are free C functions func_<addr> with the draft's types (M2C_UNK is s32). A C++ method they call is declared as func_<addr>.
+            A callee that the
             same batch converts is declared with its own signature; others with m2c's prototype, where a parameter
             that receives a string literal becomes const char *. When the callers in one file give a callee
             different parameter lists (m2c infers each from its caller), it is declared without a prototype
@@ -214,6 +215,20 @@ def traps(head, body):
     return out
 
 
+def callees_by_address(text, n2a):
+    """The C++ methods a draft calls (`_ZN4Fesl...` in its prototypes), as func_<addr>: C cannot declare them, and
+    `syms` gives the address a second symbol."""
+    for line in text.split('\n'):
+        m = PROTO.match(line)
+        if not m:
+            if not line.strip():
+                break
+            continue
+        if m.group(2).startswith('_Z') and m.group(2) in n2a:
+            text = re.sub(r'\b%s\b' % m.group(2), 'func_%08X' % n2a[m.group(2)], text)
+    return text
+
+
 def own_name(name, addr):
     """Whether a symbol at `addr` is a real name (not func_<addr> with some parameters)."""
     return name != 'func_%08X' % addr and not (ADDR_FUNC.match(name) and int(ADDR_FUNC.match(name).group(1), 16) == addr)
@@ -244,7 +259,7 @@ class Converter:
             return None, 'reads struct fields'
         if 'void* compiled as char*' in self.notes.get(addr, ''):
             d = m2c_sweep.VOID_PTR.sub('char *', d)
-        lines = d.split('\n')
+        lines = callees_by_address(d, self.n2a).split('\n')
         protos, externs, i = {}, [], 0
         while i < len(lines) and lines[i].strip():
             m, ex = PROTO.match(lines[i]), EXTERN.match(lines[i])

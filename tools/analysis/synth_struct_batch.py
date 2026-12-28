@@ -110,7 +110,7 @@ def _strip_draft_header(draft_text, addr, conv):
     Returns (func_text, header_decls, datasyms, None) or (None, None, None, reason)."""
     if conv is None:
         return draft_text, [], {}, None
-    lines = draft_text.split('\n')
+    lines = dtc.callees_by_address(draft_text, conv.n2a).split('\n')
     protos, externs, i = {}, [], 0
     while i < len(lines) and lines[i].strip():
         m, ex = dtc.PROTO.match(lines[i]), dtc.EXTERN.match(lines[i])

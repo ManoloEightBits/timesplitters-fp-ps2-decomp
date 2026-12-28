@@ -58,11 +58,17 @@ CPPFLAGS = ['-nostdinc', '-Iinclude', '-Isrc']
 # runtime, Fesl, Sony's) do not (docs/BINARY.md, "Code regions"). No RTTI anywhere but the C++ runtime.
 # -g changes code: the labels of the line numbers keep `as` from moving an instruction into the delay slot of the
 # next statement's call (docs/MATCHING.md, "The game was built with -g").
-CFLAGS = ['-O2', '-g', '-G0', '-fno-rtti', '-fno-exceptions', '-fno-omit-frame-pointer']
-LIBRARY_CFLAGS = ['-O2', '-g', '-G0', '-fno-rtti', '-fno-exceptions']
+# -G8 (the compiler's default): short strings go to .sdata, as in the game, and only the variables a file defines
+# itself are read through $gp; `extern` ones are not (docs/MATCHING.md, "-G8"). Sony's SDK libraries need -G0.
+CFLAGS = ['-O2', '-g', '-G8', '-fno-rtti', '-fno-exceptions', '-fno-omit-frame-pointer']
+SDK_CFLAGS = ['-O2', '-g', '-G0', '-fno-rtti', '-fno-exceptions']
+LIBRARY_CFLAGS = ['-O2', '-g', '-G8', '-fno-rtti', '-fno-exceptions']
+# Fesl reads its fields again after every store through a pointer (docs/MATCHING.md, "-fno-strict-aliasing").
+FESL_CFLAGS = LIBRARY_CFLAGS + ['-fno-strict-aliasing']
 # Where each kind of code lives: the game's in .text up to 0x005701C8 and in the first 63 linkonce functions;
 # the libraries' after them. Other addresses (the overlay, .obInstGfx) are not decided yet: game flags.
 LIBRARY_RANGES = ((0x005701C8, 0x005E13C8), (0x005FAC50, 0x0060CCE0))  # .init and .fini (crt) with them, as in progress.py
+FESL_RANGES = ((0x0058F2C8, 0x005ABF58), (0x005FAC50, 0x0060CCE0))  # but for the SDK_RANGES inside
 LINKONCE_START = 0x005F8050  # the .gnu.linkonce.t functions (their own split segment)
 ASFLAGS = ['-G0', '-O2']  # what the driver passes to `as` (besides -mdebug, which only adds debug sections)
 
@@ -322,6 +328,10 @@ def pick_compiler(override=None, addr=None, source=None):
 
 def cflags_for_addr(addr):
     """Compiler flags for code at this address of the game."""
+    if any(lo <= addr < hi for lo, hi in SDK_RANGES):
+        return SDK_CFLAGS
+    if any(lo <= addr < hi for lo, hi in FESL_RANGES):
+        return FESL_CFLAGS
     return LIBRARY_CFLAGS if any(lo <= addr < hi for lo, hi in LIBRARY_RANGES) else CFLAGS
 
 
@@ -342,14 +352,14 @@ def block_addr(source):
 
 
 def cflags_for(source):
-    """Compiler flags for a source file: those of its address for Block_<address>.c, LIBRARY_CFLAGS for
+    """Compiler flags for a source file: those of its address for Block_<address>.c, FESL_CFLAGS for
     library sources outside blocks (such as src/online/), else the game's."""
     addr = block_addr(source)
     if addr is not None:
         return cflags_for_addr(addr)
     parts = Path(source).parts
     if 'fesl' in parts or ('online' in parts and 'game' not in parts):
-        return LIBRARY_CFLAGS
+        return FESL_CFLAGS
     return CFLAGS
 
 
@@ -463,6 +473,9 @@ def resolve(word, kind, target):
 def compare_function(game, address, words, notes, addresses):
     """(differing word indexes, unchecked relocation count, the game's words) for one compiled function."""
     data = game.read(address, 4 * len(words))
+    if data is None and game.read(address, 4) is not None:  # longer than its own (linkonce) section: the excess differs
+        size = next(n for n in range(4 * len(words) - 4, 0, -4) if game.read(address, n) is not None)
+        data = game.read(address, size) + b''.join(struct.pack('<I', ~w & 0xFFFFFFFF) for w in words[size // 4:])
     if data is None:
         raise VerifyError('0x%08X..+0x%X is not inside one section of the game' % (address, 4 * len(words)))
     theirs = list(struct.unpack('<%dI' % len(words), data))

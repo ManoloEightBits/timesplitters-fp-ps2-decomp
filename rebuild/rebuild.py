@@ -159,55 +159,67 @@ def same_data(ro_bytes, ro_relocs, symbols, ours, game, theirs, text_index, base
 
 def resolve_local_data(source, dest, addresses, game):
     """Copy the object `source` to `dest`, pointing the %hi/%lo pairs of each function at the game's copy of the
-    local data they address (see same_data()) and removing those relocations. Returns the functions resolved."""
+    local data they address (see same_data(); with -G8 the short strings are in .sdata) and removing those relocations.
+    A variable the object defines and config/symbols.txt has (a $gp-relative one, say) is taken from its address
+    in the game. Returns the functions resolved."""
     obj = verify.Elf32(source)
     data = bytearray(obj.data)
     symbols = obj.symbols()
     index_of = {s['name']: i for i, s in enumerate(obj.sections)}
     resolved = set()
-    ro_index = index_of.get('.rodata') or index_of.get('.rdata')
-    if ro_index is not None:
-        ro_bytes = obj.contents(obj.sections[ro_index])
-        ro_relocs = obj.relocations(ro_index)
-        for rel_sec in obj.sections:
-            target = obj.sections[rel_sec['info']] if rel_sec['type'] == verify.SHT_REL else None
-            name = function_of(target['name']) if target is not None else None
-            if name is None or name not in addresses:
-                continue
-            base = addresses[name]
-            sites = []
-            for pos in range(rel_sec['offset'], rel_sec['offset'] + rel_sec['size'], 8):
-                r_offset, r_info = struct.unpack_from('<II', data, pos)
-                sym = symbols[r_info >> 8]
-                if sym[4] == ro_index and sym[3] in (STT_SECTION, STT_OBJECT):
-                    sites.append((pos, r_offset, r_info & 0xFF, sym[1] if sym[3] == STT_OBJECT else 0))
-            if not sites or any(kind not in (R_MIPS_HI16, R_MIPS_LO16) for _, _, kind, _ in sites):
-                continue
-            ours = lambda offset: struct.unpack_from('<I', data, target['offset'] + offset)[0]
-            words_of = [ours(o) for o in range(0, target['size'] & ~3, 4)]
-            words = {offset: game.read(base + offset, 4) for _, offset, _, _ in sites}
-            if None in words.values():
-                continue
-            theirs = {offset: struct.unpack('<I', w)[0] for offset, w in words.items()}
-            highs = {theirs[o] & 0xFFFF for _, o, kind, _ in sites if kind == R_MIPS_HI16}
-            targets, ok = set(), True
-            for _, offset, kind, start in sites:
-                if kind == R_MIPS_HI16:
-                    ok = ok and ours(offset) & 0xFFFF == 0
+    local = {index_of[n]: (obj.contents(obj.sections[index_of[n]]), obj.relocations(index_of[n]))
+             for n in ('.rodata', '.rdata', '.sdata') if n in index_of}
+    for rel_sec in obj.sections:
+        target = obj.sections[rel_sec['info']] if rel_sec['type'] == verify.SHT_REL else None
+        name = function_of(target['name']) if target is not None else None
+        if name is None:
+            continue
+        base = addresses.get(name)  # None: a copy the game lacks; only its uses of the vtables, which are cut, matter
+        sites = []
+        for pos in range(rel_sec['offset'], rel_sec['offset'] + rel_sec['size'], 8):
+            r_offset, r_info = struct.unpack_from('<II', data, pos)
+            sym = symbols[r_info >> 8]
+            if sym[3] == STT_OBJECT and sym[0] in addresses and 0 < sym[4] < len(obj.sections):
+                at = target['offset'] + r_offset
+                word = verify.resolve(struct.unpack_from('<I', data, at)[0], r_info & 0xFF, addresses[sym[0]])
+                if word is not None:
+                    struct.pack_into('<I', data, at, word)
+                    struct.pack_into('<I', data, pos + 4, R_MIPS_NONE)
                     continue
-                fits = {t for t in ((h << 16) + sext16(theirs[offset] & 0xFFFF) for h in highs)
-                        if same_data(ro_bytes, ro_relocs, symbols, start + sext16(ours(offset) & 0xFFFF), game, t,
-                                     rel_sec['info'], base, is_float=loads_float(words_of, offset))}
-                ok = ok and len(fits) == 1
-                targets |= fits
-            ok = ok and all(any((t + 0x8000) >> 16 & 0xFFFF == theirs[o] & 0xFFFF for t in targets)
-                            for _, o, kind, _ in sites if kind == R_MIPS_HI16)
-            if not ok:
+            if sym[4] in local and sym[3] in (STT_SECTION, STT_OBJECT):
+                sites.append((pos, r_offset, r_info & 0xFF, sym[1] if sym[3] == STT_OBJECT else 0, sym[4]))
+        if base is None or not sites or any(site[2] not in (R_MIPS_HI16, R_MIPS_LO16) for site in sites):
+            continue
+        ours = lambda offset: struct.unpack_from('<I', data, target['offset'] + offset)[0]
+        words_of = [ours(o) for o in range(0, target['size'] & ~3, 4)]
+        words = {offset: game.read(base + offset, 4) for _, offset, _, _, _ in sites}
+        if None in words.values():
+            continue
+        theirs = {offset: struct.unpack('<I', w)[0] for offset, w in words.items()}
+        highs = {theirs[o] & 0xFFFF for _, o, kind, _, _ in sites if kind == R_MIPS_HI16}
+        targets, ok = set(), True
+        pair = None  # the assembler puts the %hi of a %lo right before it
+        for _, offset, kind, start, section in sites:
+            if kind == R_MIPS_HI16:
+                ok = ok and ours(offset) & 0xFFFF == 0
+                pair = offset
                 continue
-            for pos, offset, _, _ in sites:
-                struct.pack_into('<I', data, target['offset'] + offset, ours(offset) & 0xFFFF0000 | theirs[offset] & 0xFFFF)
-                struct.pack_into('<I', data, pos + 4, R_MIPS_NONE)
-            resolved.add(name)
+            fits = {t for t in ((h << 16) + sext16(theirs[offset] & 0xFFFF) for h in highs)
+                    if same_data(*local[section], symbols, start + sext16(ours(offset) & 0xFFFF), game, t,
+                                 rel_sec['info'], base, is_float=loads_float(words_of, offset))}
+            if len(fits) > 1 and pair is not None and ours(pair) >> 16 & 31 == ours(offset) >> 21 & 31:
+                # an empty string is found at many addresses: the one its own %hi gives
+                fits &= {((theirs[pair] & 0xFFFF) << 16) + sext16(theirs[offset] & 0xFFFF)}
+            ok = ok and len(fits) == 1
+            targets |= fits
+        ok = ok and all(any((t + 0x8000) >> 16 & 0xFFFF == theirs[o] & 0xFFFF for t in targets)
+                        for _, o, kind, _, _ in sites if kind == R_MIPS_HI16)
+        if not ok:
+            continue
+        for pos, offset, _, _, _ in sites:
+            struct.pack_into('<I', data, target['offset'] + offset, ours(offset) & 0xFFFF0000 | theirs[offset] & 0xFFFF)
+            struct.pack_into('<I', data, pos + 4, R_MIPS_NONE)
+        resolved.add(name)
     Path(dest).write_bytes(data)
     return resolved
 

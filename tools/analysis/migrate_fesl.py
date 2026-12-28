@@ -242,7 +242,7 @@ def probe_group(cpp_text, group_items, game, addresses, linkonce_syms=None, foun
     matched_addrs = set()
     try:
         verify.compile_source(src.relative_to(verify.ROOT), obj.relative_to(verify.ROOT),
-                              compiler=verify.COMPILER, cflags=verify.LIBRARY_CFLAGS, cwd=verify.ROOT)
+                              compiler=verify.COMPILER, cflags=verify.FESL_CFLAGS, cwd=verify.ROOT)
         for sym, _sec, words, notes in verify.object_functions(obj):
             if found is not None and sym in linkonce_syms and sym not in by_mangled:
                 diffs, _, _ = verify.compare_function(game, linkonce_syms[sym], words, notes, addresses)

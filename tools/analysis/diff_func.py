@@ -187,12 +187,26 @@ def qualified_name(symbol):
     return full
 
 
+def _parameter_count(parameters):
+    """How many parameters a parameter list has: its commas outside brackets."""
+    depth, commas = 0, 0
+    for ch in parameters:
+        depth += {'(': 1, '<': 1, ')': -1, '>': -1}.get(ch, 0)
+        commas += ch == ',' and depth == 0
+    return commas + 1 if parameters.strip() not in ('', 'void') else 0
+
+
 def function_span(text, symbol):
     """(line_start, open_brace, close_brace) of the definition of `symbol` in `text`: by its qualified name, or by
     its last part when it is defined inside its class."""
     qual = qualified_name(symbol)
-    for name in dict.fromkeys((qual, qual.rsplit('::', 1)[-1])):
-        found = []
+    wanted = None
+    if symbol.startswith('_Z'):
+        import linkonce
+        wanted = _parameter_count(linkonce.demangle([symbol])[symbol][len(qual) + 1:].rsplit(')', 1)[0])
+    parts = re.sub(r'<.*>(?=::)', '<T>', qual).split('::')  # a member of a class template, by its generic definition
+    for name in ('::'.join(parts[i:]) for i in range(len(parts))):  # sources write it inside namespaces
+        found, counts = [], []
         for m in re.finditer(r'(?<![\w:~])%s\s*\(' % re.escape(name), text):
             i, depth = m.end(), 1
             while i < len(text) and depth:  # skip the parameter list
@@ -217,6 +231,9 @@ def function_span(text, symbol):
                     break
                 i += 1
             found.append((text.rfind('\n', 0, m.start()) + 1, open_brace, i))
+            counts.append(_parameter_count(text[m.end():open_brace].rsplit(')', 1)[0]))
+        if len(found) > 1 and wanted is not None:  # overloads: the one with as many parameters as the symbol
+            found = [f for f, n in zip(found, counts) if n == wanted] or found
         if len(found) == 1:
             return found[0]
         if found:

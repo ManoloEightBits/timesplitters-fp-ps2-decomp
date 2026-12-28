@@ -451,6 +451,15 @@ and map uploads with `AddBlob` (`0x800A`-byte blobs, `formattype=6`). In the exe
 codes are not there as contiguous bytes, so they are built as immediates or live in the overlay. It describes what a
 handler does; it gives no names for Fesl's code beyond those the binary carries.
 
+### The files of Fesl found so far (2026-12-28)
+
+From the paths in the assertions: `httpfileservice.cpp` (`HTTPAction`, `HTTPActionGet`, `HTTPFileServiceTransactor`,
+`HTTPFileServiceImpl`; `0x00602758..0x00603C27`) and `ariesudp.cpp` (`AriesUdpImpl`). `Transactor`, `Demangler`,
+`AriesConn` and `ConnectService` are names of vtables. The virtual methods of `Transactor` are, in order: destructor,
+`Block`, `Nonblock` (callback), `Respond`, `SetCallback`, `Cancel`, `Nonblock`; those of the listener of a connection:
+`ConnMade`, `ConnBroken`, `ConnError`, `PacketArrived` (from the thunks of `TransactorImpl`). An Aries packet over UDP is
+three big-endian words (type, code, length with the header) and at most 0x200 bytes in all.
+
 ## Other builds of the engine (research of 2026-12-21)
 
 | Build | Symbols | Use here |
@@ -480,8 +489,9 @@ There are no `GCC`, `SN Systems` or `ProDG` strings and no `.comment` section. W
   The split makes a function of that rest; `inspect_tu.parse_func_boundaries` joins it.
   Nine more were cut in 25 pieces after a branch that ends in a tail call (`j`): the rest closes a stack frame it never opened.
 - **Size:** 13,461 `jr $ra` in `.text`: on the order of 11 to 13 thousand functions (Whirl Tour: ~7,100).
-- **`$gp`:** only 344 loads/stores and 18 `addiu` relative to `$gp`. Almost all code uses `-G0` and some part
-  (libraries or crt) uses `-G8`: `verify.py` will have to resolve `R_MIPS_GPREL16` relocations, which Whirl did not need.
+- **`$gp`:** only 344 loads/stores and 18 `addiu` relative to `$gp`, in Fesl and in `0x00102000..0x00104000` of the
+  game. All was built with `-G8` but Sony's SDK (`-G0`); there are few because this compiler uses `$gp` only for the
+  variables the same file defines (`docs/MATCHING.md`, "`-G8`").
 - **Exceptions:** `.eh_frame` and a 356-byte `.gcc_except_table`. Most code is built without exceptions; which region has
   them is to be found (in Whirl it was the runtime's C++ support).
 - **Libraries recognizable by their strings:** `Fesl` (EA's network library: `Fesl::InternetAddress`,

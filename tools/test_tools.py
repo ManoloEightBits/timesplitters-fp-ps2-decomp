@@ -1691,5 +1691,21 @@ class Spellings(unittest.TestCase):
         self.assertIsNone(spellings.spelled('a = a;', [('a', 'b')]))
 
 
+class FeslTools(unittest.TestCase):
+    def test_callees_by_address(self):
+        import draft_to_c
+        draft = 's32 _ZN4Fesl1A3GetEv(s32);   /* extern */\n\nvoid func_00100000(s32 a)\n{\n    _ZN4Fesl1A3GetEv(a);\n}\n'
+        out = draft_to_c.callees_by_address(draft, {'_ZN4Fesl1A3GetEv': 0x5FE000})
+        self.assertNotIn('_ZN', out)
+        self.assertEqual(out.count('func_005FE000'), 2)
+
+    def test_unwrap_passing(self):
+        import unwrap_passing
+        good = 'int A::Get(int x)\n{\n    return x;\n}\n'
+        bad = 'A::A(int x, void (*f)(int, int))\n    : y(x)\n{\n}\n'
+        out = unwrap_passing.unwrap('#ifdef NON_MATCHING\n%s\n%s#endif\n' % (good, bad), {('A::A', 2)})
+        self.assertEqual(out, '%s\n#ifdef NON_MATCHING\n%s#endif\n' % (good, bad))
+
+
 if __name__ == '__main__':
     unittest.main()

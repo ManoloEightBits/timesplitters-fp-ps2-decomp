@@ -5,13 +5,16 @@ patterns learned on ee-gcc 2.95.3 in `whirl-tour-ps2-decomp` that have to be che
 
 ## The compiler and flags (provisional, 2026-12-21)
 
-**`ee-gcc3.2-030926`**, assembled with its own GNU `as` (`-G0 -O2`), with two flag sets that go by address
+**`ee-gcc3.2-030926`**, assembled with its own GNU `as` (`-O2`), with three flag sets that go by address
 (`tools/verify.py`, `cflags_for_addr`):
 
 | Code | Flags | Where (`docs/BINARY.md`, "Code regions") |
 | :--- | :--- | :--- |
-| The game's | `-O2 -g -G0 -fno-rtti -fno-exceptions -fno-omit-frame-pointer` | `.text` `0x00100000..0x005701C8`, linkonce `0x005F8050..0x005FAC50` |
-| The libraries' (C++ runtime, Fesl) | `-O2 -g -G0 -fno-rtti -fno-exceptions` | `.text` `0x005701C8..0x005E1388`, linkonce `0x005FAC50..0x0060CCE0` |
+| The game's | `-O2 -g -G8 -fno-rtti -fno-exceptions -fno-omit-frame-pointer` | `.text` `0x00100000..0x005701C8`, linkonce `0x005F8050..0x005FAC50` |
+| The C/C++ runtime's | `-O2 -g -G8 -fno-rtti -fno-exceptions` | the rest of `.text` `0x005701C8..0x005E1388` |
+| Fesl's | the runtime's and `-fno-strict-aliasing` | `.text` `0x0058F2C8..0x005ABF58`, linkonce `0x005FAC50..0x0060CCE0` |
+
+Sony's SDK, in four stretches between them, has another compiler and `-G0` ("Sony's libraries in four stretches").
 
 It is provisional: 11 probe functions so far, all small. Confirm it with larger functions as they are matched,
 and look again if a construction fails with every flag tried.
@@ -20,7 +23,7 @@ and look again if a construction fails with every flag tried.
 build and flag set and compared with the game by `tools/analysis/cc_table.py`:
 
 ```bash
-G="-O2 -g -G0 -fno-rtti -fno-exceptions -fno-omit-frame-pointer"; L="-O2 -g -G0 -fno-rtti -fno-exceptions"
+G="-O2 -g -G8 -fno-rtti -fno-exceptions -fno-omit-frame-pointer"; L="-O2 -g -G8 -fno-rtti -fno-exceptions"
 tools/py tools/analysis/cc_table.py tools/probes/listeners.cpp --flags "$G" --flags "$L"
 tools/py tools/analysis/cc_table.py tools/probes/fesl_bool.cpp --flags "$G" --flags "$L"
 ```
@@ -44,9 +47,51 @@ tools/py tools/analysis/cc_table.py tools/probes/fesl_bool.cpp --flags "$G" --fl
   nor the `sll`/`sra` and 16-bit forms), where 13 thousand functions built by 040921 would almost surely have some.
 - **beta2** fails most game probes (register choice and scheduling) and the Fesl bitfield.
 - `-fno-rtti` and `-fno-exceptions` do not change these probes; they come from the data: no typeinfo for any class
-  but the C++ runtime's, and 356 bytes of `.gcc_except_table`. `-G0`: the globals are reached with `lui` and an
-  offset; `-G8` gives the same code for these probes (extern globals), and the 344 `$gp`-relative accesses of the
-  binary are still to be placed.
+  but the C++ runtime's, and 356 bytes of `.gcc_except_table`. `-G0` and `-G8` give the same code for these probes;
+  see the next section.
+
+### `-G8`: which variables go through `$gp` (2026-12-28)
+
+`-G8` is the compiler's default, and it is what the game and Fesl were built with. This compiler reads through `$gp` only
+the variables of 8 bytes or less that **the same file defines**; an `extern` one is reached with `lui` and an offset, as
+with `-G0`. Strings of up to 7 characters go to `.sdata`, also reached with `lui`.
+
+- Evidence: `"TXN"` is in `.sdata` (0x0076EB48), and the string `"ID"` lies right before the pointer to it (0x0077218C),
+  which Fesl reads through `$gp`. Every function that matched with `-G0` still matches, but for 69 of Sony's.
+- The `$gp` accesses are in Fesl and in one stretch of the game (`0x00102000..0x00104000`).
+- A function that reads a variable through `$gp` therefore needs it **defined** in its file, with its value
+  (`const char *D_00771F5C = "errorCode";`) and its address in `config/symbols.txt`. The object's data is not linked:
+  `rebuild.py` points the function at the game's copy.
+
+### `-fno-strict-aliasing` in Fesl (2026-12-28)
+
+Fesl reads a field again after any store through a pointer of another type, and keeps the order of such loads and stores.
+Without the flag its functions differ in registers and in loads moved or missing, which no source form cures. The
+game does not have it (601 functions stop matching), nor does the C library (`func_005DC100`, `func_005DD940`).
+Whether `0x005AEAE8..0x005B4FF8` does is not known: it has the runtime's flags for now.
+
+### Writing Fesl's classes (2026-12-28)
+
+- **Write the real class**, with its virtual methods in the order of the vtable (`dump_data.py ADDR --vtable` names
+  them) and its bases in the order of the second vtables. The compiler then makes the thunks (`_ZThn4_...`) by itself, next
+  to the method they lead to. `rebuild.py` leaves the vtables it emits out.
+- **Which register an indirect call goes through** tells whether it returns something: `$v0` if it does, even when nobody
+  uses it, and `$t7` or `$t6` if it is `void`. It settles the type of `Assert()`, `Respond()`, `DisconnectSocket()`.
+- **A `bool` result** is worked out in `$t7` and moved to `$v0`, and such a function does not end in a tail call.
+- **`if (x < 0) { error; return; }` first**, with the error written again in the last `else`, where the game shares one
+  error block between two tests that are far apart (`HTTPFileServiceTransactor::Block`).
+- **A call in each branch**, not `cond ? a : b` as an argument, where the game sets every argument twice
+  (`BlobServiceImpl::SetUpListAndTopNTransactions`).
+- **A size worked out before a call to a global object's method** is a local: `u32 size = n * 0x23;` and then
+  `func_0058FD98()->Alloc(size, 0)`; inside the call it is worked out after the object is fetched.
+- **`switch` that sets a variable**, with `break` and `default`, and one `return` at the end, where the constants 1, 2 and 0
+  are loaded in the delay slots (`TheaterGameRemovedResult::GetType`).
+- **One index for two loops** (`unsigned int i;` before both) where the second starts by copying the first one's zero.
+- **The order of the cases** of a `switch` shows in the jump table: the first block after the jump is the first in the
+  source (`MessengerServiceImpl::SetPresence` begins with case 2).
+- **`verify.py` does not compare the text of a string** that no symbol names: a wrong letter still "matches".
+  `rebuild.py` does, and lists the function as kept because it "uses data from its own object file that the game's copy
+  doesn't confirm". That was `"I"` for `"B"` in `MessengerServiceImpl::AddRoster`.
 
 ## What other projects say about the compiler (research of 2026-12-21)
 
@@ -132,7 +177,7 @@ Consequences for the source:
 
 ### Sony's libraries in four stretches (2026-12-22)
 
-`verify.SDK_RANGES` are built with `ee-gcc2.9-991111-01`; Fesl and the rest, between them, with 3.2:
+`verify.SDK_RANGES` are built with `ee-gcc2.9-991111-01` and `-G0`; Fesl and the rest, between them, with 3.2:
 `0x005701C8..0x0058F2C8`, `0x0059C2C0..0x005A2410`, `0x005ABF58..0x005AEAE8` and `0x005B4FF8..0x005C8688`.
 Two independent tests agree on them:
 - Every draft and every matching function there, compiled with both: 30 match only with 2.9 and some 300 only with 3.2,
