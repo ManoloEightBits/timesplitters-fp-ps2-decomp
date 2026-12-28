@@ -27,6 +27,7 @@ import linkonce  # noqa: E402
 import rebuild  # noqa: E402
 import split_symbols  # noqa: E402
 import class_file  # noqa: E402
+import drop_class  # noqa: E402
 import inspect_tu  # noqa: E402
 import diff_func  # noqa: E402
 import add_funcs  # noqa: E402
@@ -1853,6 +1854,28 @@ class ClassFile(unittest.TestCase):
 
     def test_a_declaration_is_not_a_definition(self):
         self.assertIsNone(class_file.drop_from_block(self.BLOCK, 0x100000))
+
+
+class DropClassTest(unittest.TestCase):
+    """drop_class.py takes a class out of a file and leaves the others alone."""
+
+    TEXT = ('extern "C" {\nvoid func_00100000(void *);\nvoid func_00100010(void *);\n}\n\n'
+            'typedef struct UnkObj1\n{\n    s32 mField00;\n} UnkObj1;\n\n'
+            'class Lan {\npublic:\n    Lan();\n    s32 Get();\n};\n\n'
+            'class LanGame {\npublic:\n    void Run();\n};\n\n'
+            '#ifdef NON_MATCHING\n/* 2 words */\nLan::Lan()\n{\n    func_00100000(this);\n}\n#endif\n\n'
+            '/* reads it */\ns32 Lan::Get()\n{\n    if (this) {\n        return ((UnkObj1 *)this)->mField00;\n    }\n\n'
+            '    return 0;\n}\n\n'
+            '/* stays */\nvoid LanGame::Run()\n{\n    func_00100010(this);\n}\n')
+
+    def test_takes_out_the_class_its_methods_and_what_only_they_used(self):
+        left = drop_class.drop_unused(drop_class.drop_class(self.TEXT, 'Lan'))
+        self.assertEqual(left, 'extern "C" {\nvoid func_00100010(void *);\n}\n\n'
+                               'class LanGame {\npublic:\n    void Run();\n};\n\n'
+                               '/* stays */\nvoid LanGame::Run()\n{\n    func_00100010(this);\n}\n')
+
+    def test_a_class_not_there_changes_nothing(self):
+        self.assertEqual(drop_class.drop_class(self.TEXT, 'Game'), self.TEXT)
 
 
 if __name__ == '__main__':

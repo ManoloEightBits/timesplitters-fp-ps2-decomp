@@ -41,7 +41,7 @@ def group_file(cls_name):
     for prefix, fname in (
         ('Blob', 'blob.cpp'),
         ('Account', 'account.cpp'),
-        ('Theater', 'theater.cpp'),
+        ('Theater', 'theaterresults.cpp'),
         ('Ranking', 'ranking.cpp'),
         ('Club', 'club.cpp'),
         ('Messenger', 'messenger.cpp'),
