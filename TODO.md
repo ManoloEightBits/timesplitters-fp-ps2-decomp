@@ -13,7 +13,7 @@ State: 10,378 functions, 24.755% of the EE code, SHA-1 identical, nothing half d
 1. **More game C++** between the limits of `.ctors`: `0x0055C000..0x005701C8` is matched between 21% and 57% by block and still in C blocks
    (`func_0056C6B0`, `func_0056C7A0` and `func_0056CBE8` are done in `src/game/online/fesl_match.cpp`, and `func_00565B08` in `src/game/online/messenger_callback.cpp`).
 2. ~~The game's three functions of global objects that match but are written by hand (`func_00564088`, `func_005696D0`, `func_0056FB08`).~~ Done (`src/game/online/globals_00564088.cpp`, `src/game/online/globals_005696D0.cpp`, `src/game/online/fesl_lobby.cpp`).
-3. Remaining Fesl classes split across `misc.cpp`, `misc_sweep.cpp` and `service_destructors.cpp` (item 8, "Fesl", below).
+3. Remaining Fesl classes split across `misc.cpp` and `service_destructors.cpp` (`misc_sweep.cpp` consolidated into `misc.cpp`; item 8, "Fesl", below).
 
 Done earlier on 2026-12-28:
 - All 14 Fesl global-object files (`src/fesl/globals_*.cpp`: `0x0058F5D8`, `0x00590340`, `0x00591AB0`, `0x00593170`, `0x005934F8`,
@@ -316,7 +316,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    - Both `NON_MATCHING` of Fesl (`TransactorImpl::func_00599940` and `ClubMemberListItem::Init`) now match (2026-12-28);
      `record*.cpp`, `game_browser*.cpp`, `blob*.cpp`, `club*.cpp`, `ranking*.cpp`, `account*.cpp`, `player_sweep.cpp`,
      `connect_sweep.cpp`, `service_sweep.cpp`, `misc_2.cpp` and `misc_4.cpp` are consolidated (`demangler.cpp`, `naming.cpp`,
-     `misc.cpp` has no `UnkObj` left). Remaining split files: `misc_sweep.cpp`, `service_destructors.cpp`.
+     `demangler.cpp`, `naming.cpp`, `misc.cpp` (`misc_sweep.cpp` consolidated into `misc.cpp`, no `UnkObj` left). Remaining split file: `service_destructors.cpp`.
    - The listeners the game emitted (`0x005F8050..0x005FAC50`) are complete: `src/game/online/listeners.cpp` and `packet_sender.cpp`.
    - **C/C++ runtime (the owner's choice, 2026-12-28):** the 15 near misses are done, and the two stretches of gcc 2.96
      (`docs/MATCHING.md`) are complete. Left: find the compiler of `0x005B15E0..0x005B1BC0`.
