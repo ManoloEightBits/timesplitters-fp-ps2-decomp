@@ -74,26 +74,6 @@ public:
 class InternetAddress : public Address {
 };
 
-class ConfigObjectImpl {
-public:
-    ~ConfigObjectImpl();
-};
-
-ConfigObjectImpl::~ConfigObjectImpl()
-{
-
-}
-
-class FeslNamingImpl {
-public:
-    s32 GetDefaultMessengerHostname() const;
-};
-
-s32 FeslNamingImpl::GetDefaultMessengerHostname() const
-{
-    return ((s32)this) + 0x90;
-}
-
 class GameRef {
 public:
     GameRef();
@@ -126,23 +106,6 @@ bool GameRef::operator<(GameRef& o)
 bool GameRef::operator==(GameRef& o)
 {
     return *((s32 *)this) == *((s32 *)&o);
-}
-
-class GameSortField {
-public:
-    enum Type {};
-    s32 GetType() const;
-    void SetType(Type arg1);
-};
-
-s32 GameSortField::GetType() const
-{
-    return *((s32 *)this);
-}
-
-void GameSortField::SetType(Type arg1)
-{
-    *((s32 *)this) = (s32)arg1;
 }
 
 class HeapList {

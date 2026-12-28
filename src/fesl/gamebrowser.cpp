@@ -1193,6 +1193,21 @@ HeapArray<HeapString> *GameBrowserImpl::GetPlayerAttributeNames()
     return &mPlayerNames;
 }
 
+void GameBrowserImpl::SetState(GameBrowserState state)
+{
+    mState = state;
+}
+
+u8 PlayerEntryRequestImpl::IsSelfJoin()
+{
+    return mSelfJoin;
+}
+
+void PlayerEntryRequestImpl::SetSelfJoin(bool selfJoin)
+{
+    mSelfJoin = selfJoin;
+}
+
 void PlayerEntryRequestImpl::func_005A7440()
 {
     mState = 0;

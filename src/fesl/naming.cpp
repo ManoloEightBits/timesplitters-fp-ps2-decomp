@@ -54,7 +54,7 @@ public:
     virtual s32 GetTheaterConnHost(const char *a, const char *b, void (*callback)(void *, int, int), void *arg);
     virtual void SetDefaultTheater(const char *host, int port);
     virtual void SetDefaultMessenger(const char *host, int port);
-    virtual s32 GetDefaultMessengerHostname() const;
+    virtual const char *GetDefaultMessengerHostname() const;
     virtual s32 GetDefaultMessengerPort() const;
 };
 
@@ -76,6 +76,8 @@ public:
     virtual void SetDefaultMessenger(const char *host, int port);
     virtual void Idle(unsigned long now);
     s32 FindFreeCallbackStruct();
+    const char *GetDefaultMessengerHostname() const;
+    s32 GetDefaultMessengerPort() const;
 
 private:
     LookUpCallbackData mLookups[4]; /* 0x08 */
@@ -98,6 +100,16 @@ FeslNamingImpl::FeslNamingImpl(ServiceHubImpl *hub)
 
 FeslNamingImpl::~FeslNamingImpl()
 {
+}
+
+const char *FeslNamingImpl::GetDefaultMessengerHostname() const
+{
+    return mDefaultMessengerHost;
+}
+
+s32 FeslNamingImpl::GetDefaultMessengerPort() const
+{
+    return mDefaultMessengerPort;
 }
 
 s32 FeslNamingImpl::GetAddress(const char *host, int port, void (*callback)(void *, int, int), void *arg)

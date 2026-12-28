@@ -45,13 +45,13 @@ extern "C" Fesl::Allocator *func_0058FD98();
 typedef struct UnkObj5FE768
 {
     char pad00[0x8];
-    s32 mField08; /* 0x08 */
+    u8 mField08; /* 0x08 */
 } UnkObj5FE768;
 
 typedef struct UnkObj5FE770
 {
     char pad00[0x8];
-    s32 mField08; /* 0x08 */
+    u8 mField08; /* 0x08 */
 } UnkObj5FE770;
 
 typedef struct UnkObj5FE7A8
@@ -65,7 +65,7 @@ typedef struct UnkObj5FE8F8
     s32 mField00; /* 0x00 */
     s8 mField04; /* 0x04 */
     char pad05[0x3];
-    s32 mField08; /* 0x08 */
+    u8 mField08; /* 0x08 */
 } UnkObj5FE8F8;
 
 typedef struct UnkObj5FE920
@@ -83,13 +83,13 @@ typedef struct UnkObj5FE928
 typedef struct UnkObj5FE930
 {
     char pad00[0x8];
-    s32 mField08; /* 0x08 */
+    u8 mField08; /* 0x08 */
 } UnkObj5FE930;
 
 typedef struct UnkObj5FE938
 {
     char pad00[0x8];
-    s32 mField08; /* 0x08 */
+    u8 mField08; /* 0x08 */
 } UnkObj5FE938;
 
 typedef struct UnkObj5FE9B0
@@ -158,11 +158,20 @@ class TransactorPacketize;
 class ConfigObjectImpl {
 public:
     ConfigObjectImpl();
+    ~ConfigObjectImpl();
+
+private:
+    u8 pad00[0x08];
+    u8 mField08; /* 0x08 */
 };
 
 ConfigObjectImpl::ConfigObjectImpl()
 {
-    ((UnkObj605138 *)this)->mField08 = 0;
+    mField08 = 0;
+}
+
+ConfigObjectImpl::~ConfigObjectImpl()
+{
 }
 
 class FeedbackReputationResult {
@@ -229,59 +238,66 @@ void FeedbackReputationScoreResult::Reset()
     ((UnkObj5FE7A8 *)this)->mField04 = 0;
 }
 
-class FeslNamingImpl {
-public:
-    s32 GetDefaultMessengerPort() const;
-};
-
-s32 FeslNamingImpl::GetDefaultMessengerPort() const
-{
-    return ((UnkObj60BAF0 *)this)->mFieldD4;
-}
-
 class GameSortField {
 public:
     enum Type {};
     GameSortField(Type type, bool ascending, const char *name);
     GameSortField();
-    void SetAscendingSort(bool arg1);
-    u8 IsAscendingSort() const;
-    void SetAttributeNamePtr(char const* arg1);
-    s32 GetAttributeNamePtr() const;
+    void SetAscendingSort(bool ascending);
+    bool IsAscendingSort() const;
+    void SetAttributeNamePtr(const char *name);
+    const char *GetAttributeNamePtr() const;
+    Type GetType() const;
+    void SetType(Type type);
+
+private:
+    Type mType;                 /* 0x00 */
+    bool mAscending;            /* 0x04 */
+    const char *mAttributeName; /* 0x08 */
 };
 
 GameSortField::GameSortField(Type type, bool ascending, const char *name)
 {
-    ((UnkObj5FE8F8 *)this)->mField00 = type;
-    ((UnkObj5FE8F8 *)this)->mField04 = ascending;
-    ((UnkObj5FE8F8 *)this)->mField08 = (s32)name;
+    mType = type;
+    mAscending = ascending;
+    mAttributeName = name;
 }
 
 GameSortField::GameSortField()
 {
-    ((UnkObj5FE8F8 *)this)->mField00 = 0;
-    ((UnkObj5FE8F8 *)this)->mField04 = 1;
-    ((UnkObj5FE8F8 *)this)->mField08 = 0;
+    mType = (Type)0;
+    mAscending = true;
+    mAttributeName = 0;
 }
 
-void GameSortField::SetAscendingSort(bool arg1)
+void GameSortField::SetAscendingSort(bool ascending)
 {
-    ((UnkObj5FE920 *)this)->mField04 = arg1;
+    mAscending = ascending;
 }
 
-u8 GameSortField::IsAscendingSort() const
+bool GameSortField::IsAscendingSort() const
 {
-    return ((UnkObj5FE928 *)this)->mField04;
+    return mAscending;
 }
 
-void GameSortField::SetAttributeNamePtr(char const* arg1)
+void GameSortField::SetAttributeNamePtr(const char *name)
 {
-    ((UnkObj5FE930 *)this)->mField08 = ((s32)arg1);
+    mAttributeName = name;
 }
 
-s32 GameSortField::GetAttributeNamePtr() const
+const char *GameSortField::GetAttributeNamePtr() const
 {
-    return ((UnkObj5FE938 *)this)->mField08;
+    return mAttributeName;
+}
+
+GameSortField::Type GameSortField::GetType() const
+{
+    return mType;
+}
+
+void GameSortField::SetType(Type type)
+{
+    mType = type;
 }
 
 class ServiceHubImpl;

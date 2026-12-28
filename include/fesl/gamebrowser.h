@@ -755,7 +755,8 @@ public:
     virtual int GetRejectionCode() const;
     virtual const char *GetPersistentId() const;
     GameBrowserImpl *GetGameBrowser();
-    bool IsSelfJoin();
+    u8 IsSelfJoin();
+    void SetSelfJoin(bool selfJoin);
     void func_005A3108(const char *reason);
     void func_005A7440();
 

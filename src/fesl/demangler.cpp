@@ -203,34 +203,4 @@ void DemanglerImpl::SetCallback(void (*callback)(InternetAddress *, void *), voi
     mCallbackArg = arg;
 }
 
-/* The enumerators are not known. */
-enum GameBrowserState {
-    GAME_BROWSER_STATE_0 = 0
-};
-
-class GameBrowserImpl {
-public:
-    void SetState(GameBrowserState state);
-
-private:
-    u8 pad00[0x30];
-    GameBrowserState mState; /* 0x30 */
-};
-
-void GameBrowserImpl::SetState(GameBrowserState state) { mState = state; }
-
-class PlayerEntryRequestImpl {
-public:
-    u8 IsSelfJoin();
-    void SetSelfJoin(bool selfJoin);
-
-private:
-    u8 pad00[0xA0];
-    u32 mBits0 : 8;     /* 0xA0 */
-    u32 mSelfJoin : 1;  /* 0xA0, bit 8 */
-};
-
-u8 PlayerEntryRequestImpl::IsSelfJoin() { return mSelfJoin; }
-void PlayerEntryRequestImpl::SetSelfJoin(bool selfJoin) { mSelfJoin = selfJoin; }
-
 } // namespace Fesl
