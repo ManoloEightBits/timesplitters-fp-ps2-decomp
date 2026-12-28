@@ -1002,3 +1002,45 @@ s32 func_0052E568(void)
     }
     return var_t1;
 }
+
+extern s32 data_0060CD0C;
+void func_0014DF90(s32, f32);
+void func_0014E008();
+void func_0014F430(s32);
+
+/* Synthesized from m2c (0x0052DA20) */
+typedef struct UnkObj52DA20
+{
+    char pad00[0x3C];
+    s32 mField3C; /* 0x3C */
+} UnkObj52DA20;
+typedef struct UnkObj52DA20_elem
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+} UnkObj52DA20_elem;
+
+void func_0052DA20(UnkObj52DA20 *arg0)
+{
+    s32 *curPlayer = &data_00643670;
+    f32 temp_f20;
+    s32 temp_s0;
+
+    temp_s0 = (data_0060CD0C != 0) ? 0x12 : 0x15;
+    temp_f20 = 1.0f;
+    s32 y = (u8)temp_s0;
+    func_00151C98(0x20100, func_00104B28(0x39B), 0, 0, 45.0f);
+    arg0->mField3C = (s32) (1 << (*curPlayer));
+    func_0014E8F0(func_00104B28(0x39B), -3, 0x30204, 0, 0, 6.6f);
+    func_0014F430(1);
+    func_0014F1C8(temp_f20);
+    func_0014DF90(0, 31.22f);
+    func_0052B950(arg0, 0x40);
+    func_0014E008();
+    func_0014F1C8(temp_f20);
+    func_0014F430(0);
+    ((UnkObj52DA20_elem *)(u8 *)(func_0014E8F0(0, -4, 0x30004, 0, 0, 6.875f)))->mField1C = y;
+    func_00158030(data_00643674);
+    func_00151FB8();
+    return;
+}

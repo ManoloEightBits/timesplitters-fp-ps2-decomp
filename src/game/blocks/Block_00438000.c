@@ -415,3 +415,30 @@ void func_0043BD30(void)
     func_00158030(data_00643674);
     return;
 }
+
+typedef struct UnkObj43BB28 {
+    u8 pad00[0x0C];
+    s32 mField0C;
+    u8 pad10[0x1C];
+    s32 mField2C;
+    u8 pad30[0x54];
+    u8 mField84;
+} UnkObj43BB28;
+extern UnkObj43BB28 data_006B4D80;
+extern u8 data_00628BA8;
+extern s32 data_006A7C78;
+extern s32 data_006B3CD4;
+extern s32 data_006B3ED0;
+extern s32 data_006C3EAC;
+void *func_004BCCE8(s32, s32);
+void func_00159008(s32, void *);
+void func_0043BB28(void)
+{
+    s32 temp_t0 = *(s32 *)func_004BCCE8(data_006C3EAC, 0xC77668);
+    data_006B4D80.mField0C = 9;
+    data_006B4D80.mField2C = 0x10;
+    data_006B4D80.mField84 = data_00628BA8;
+    data_006A7C78 = temp_t0;
+    func_00159008(data_006B3CD4, &data_006B3ED0);
+    return;
+}

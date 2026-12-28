@@ -1081,3 +1081,40 @@ void func_004AC288(void)
         }
     }
 }
+
+/* Synthesized from m2c (0x004AFA08) */
+typedef struct UnkObj4AFA08_temp_t1
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj4AFA08_temp_t1;
+
+void *func_004AFA08(s32 arg0, s32 arg1)
+{
+    u32 var_t3;
+    s32 temp_t3;
+    void *var_v0;
+    s32 var_t0;
+    void *temp_t1;
+
+    var_t0 = 0;
+    temp_t3 = data_006C3E60->mField41DC;
+    var_v0 = ((void *)0);
+    if (temp_t3 != 0)
+    {
+        s16 count = (s16)temp_t3;
+        var_t3 = 0 << 5;
+        do
+        {
+            var_t3 = var_t0 << 5;
+            var_t0 += 1;
+            temp_t1 = var_t3 + arg1;
+            if (((UnkObj4AFA08_temp_t1 *)temp_t1)->mField18 == arg0)
+            {
+                var_v0 = temp_t1;
+                break;
+            }
+        } while (var_t0 < (u16)count);
+    }
+    return var_v0;
+}

@@ -663,7 +663,9 @@ void func_00158030(s32 arg0)
     return;
 }
 
-void func_00158378(s32, s32);
+struct UnkObj158378;
+struct UnkObj158378_arg1;
+void func_00158378(struct UnkObj158378 *arg0, struct UnkObj158378_arg1 *arg1);
 struct UnkObj158440;
 void *func_00158440(struct UnkObj158440 *arg0, s32 arg1);
 
@@ -1641,4 +1643,49 @@ f32 func_001580A8(UnkObj1580A8 *arg0, f32 fparg0, f32 fparg1)
         var_f13 -= 1e+02f - ((UnkObj1580A8_elem *)(u8 *)(arg0->mField1C))->mField80;
     }
     return fparg0 + var_f3 + (((var_f13 - var_f3) - arg0->mField64) * 0.5f);
+}
+
+void func_00151B98(void *);
+
+/* Synthesized from m2c (0x00158378) */
+typedef struct UnkObj158378
+{
+    char pad00[0x16C];
+    void *mField16C; /* 0x16C */
+    s32 mField170; /* 0x170 */
+} UnkObj158378;
+typedef struct UnkObj158378_arg1
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x24];
+    s32 mField2C; /* 0x2C */
+} UnkObj158378_arg1;
+typedef struct UnkObj158378_data_00643E1C
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj158378_data_00643E1C;
+
+void func_00158378(UnkObj158378 *arg0, UnkObj158378_arg1 *arg1)
+{
+    if ((data_00643E1C == ((void *)0)) || (((UnkObj158378_data_00643E1C *)data_00643E1C)->mField04 != 0))
+    {
+        if (!(arg0 != ((void *)0)))
+        {
+            func_00151B98(arg1);
+        }
+        else
+        {
+            arg0->mField16C = ((void *)0);
+            *(void **)&arg0->mField170 = (void *)0;
+            if ((arg1 != ((void *)0)) && (arg1->mField2C == arg0))
+            {
+                arg0->mField16C = arg1;
+                arg0->mField170 = (s32) arg1->mField04;
+                func_00151B98(arg1);
+            }
+        }
+    }
+    return;
 }

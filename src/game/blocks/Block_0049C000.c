@@ -1450,3 +1450,66 @@ void func_0049C300(UnkObj49C300 *arg0)
         func_0014FA80(arg0, &data_0082F228, 0);
     }
 }
+
+typedef struct UnkObj49F768 {
+    s32 mField00;
+    s32 *mField04;
+    s32 mField08;
+} UnkObj49F768;
+
+s32 func_0049F768(void *arg0, s32 arg1, s32 arg2)
+{
+    UnkObj49F768 *p = (UnkObj49F768 *)arg0;
+    s32 *var_t2;
+    s32 temp_t3;
+    s32 temp_a7;
+    s32 var_a5;
+    s32 var_t0;
+    s32 var_a6;
+    s32 var_v0;
+
+    var_a6 = 1;
+    var_a5 = 0;
+    if (arg1 > 0)
+    {
+        while (1)
+        {
+            var_t0 = 0;
+            temp_a7 = p->mField08;
+            if (temp_a7 > 0)
+            {
+                var_t2 = p->mField04;
+                while (1)
+                {
+                    temp_t3 = *var_t2;
+                    var_v0 = var_a6 + var_t0;
+                    if (arg2 == temp_t3)
+                    {
+                        break;
+                    }
+                    var_t0 += 1;
+                    var_t2++;
+                    if (var_t0 >= temp_a7)
+                    {
+                        goto block_5;
+                    }
+                }
+                break;
+            }
+block_5:
+            var_a6 += temp_a7;
+            var_a5 += 1;
+            p++;
+            if (var_a5 >= arg1)
+            {
+                goto block_6;
+            }
+        }
+    }
+    else
+    {
+block_6:
+        var_v0 = var_a6;
+    }
+    return var_v0;
+}

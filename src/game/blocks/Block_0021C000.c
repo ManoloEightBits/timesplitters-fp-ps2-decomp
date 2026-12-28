@@ -1014,3 +1014,62 @@ void func_0021E358(UnkObj21E358 *arg0)
     }
     return;
 }
+
+typedef struct UnkObj21C400_elem {
+    f32 mField00;
+    f32 mField04;
+} UnkObj21C400_elem;
+
+f32 func_0021C400(UnkObj21C400_elem *arg0, s32 arg1, f32 fparg0)
+{
+    f32 temp_f3;
+    s32 var_a1;
+    f32 temp_f4;
+    void *temp_t3;
+    f32 *var_t3;
+    void *temp_t2;
+    f32 var_f0;
+    void *temp_t3_2;
+    s32 tmp1;
+
+    var_f0 = 0.5f;
+    if (arg1)
+    {
+        if ((1 == arg1) || (fparg0 <= arg0->mField00))
+        {
+            var_f0 = arg0->mField04;
+        }
+        else
+        {
+            temp_t3 = ((u8 *)arg0) + (arg1 * 8);
+            if ((*(f32 *)((u8 *)temp_t3 - 0x8)) <= fparg0)
+            {
+                var_f0 = ((UnkObj21C400_elem *)((u8 *)temp_t3 - 8))->mField04;
+            }
+            else
+            {
+                var_a1 = arg1 - 1;
+                if (var_a1)
+                {
+                    var_t3 = (f32 *)((8 * var_a1) + (s32)arg0);
+                    do
+                    {
+                        if (!(!(*var_t3 <= fparg0)))
+                        {
+                            break;
+                        }
+                        var_t3 -= 2;
+                        var_a1 -= 1;
+                    } while (var_a1);
+                }
+                temp_t3_2 = (void *)((8 * var_a1) + (u32)arg0);
+                tmp1 = 1 + var_a1;
+                temp_t2 = (void *)((tmp1 * 8) + (u32)arg0);
+                temp_f3 = ((UnkObj21C400_elem *)temp_t3_2)->mField00;
+                temp_f4 = ((UnkObj21C400_elem *)temp_t3_2)->mField04;
+                var_f0 = temp_f4 + ((((UnkObj21C400_elem *)temp_t2)->mField04 - temp_f4) * ((fparg0 - temp_f3) / (((UnkObj21C400_elem *)temp_t2)->mField00 - temp_f3)));
+            }
+        }
+    }
+    return var_f0;
+}
