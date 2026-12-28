@@ -223,6 +223,16 @@ C, 60 functions of the second stretch match with 2.96.
 - **2.96 never ends on some of m2c's drafts.** `verify.py` kills the compiler with all it started when the time is over, and
   `m2c_sweep.py` gives each draft 10 seconds.
 
+### What only the rebuild sees (2026-12-28)
+
+`verify.py` compares instructions, not the data they point to nor what a function lacks at its end. After `draft_permute.py apply` or
+`polish`, the functions that `rebuild.py` reports as not linked are wrong source, not a limit of the linker. The cases found:
+- **`((T *)(""))->mField00`**: a constant that starts with a zero byte, taken for an empty string. The source is an initialized
+  local, `f32 v[3] = {0.0f, -1.0f, 0.0f};` (`vector_inits.py`; 14 functions of `src/` had it).
+- **A `case` in the wrong group**, which only the jump table shows, or a whole `case` missing at the end of the function.
+- **A float constant converted to an integer** (`(s32)2.5f` in a field that holds 2.5).
+- A constant read again from memory, where the compiler would keep it in a register: a `? :` in between ends the block it looks at.
+
 ### Rewrites that brought the permuter back (2026-12-28)
 
 The permuter had stopped giving (3 functions in 5.6 million tries). Seven new rewrites in `mutations.py`, from the forms found by hand,

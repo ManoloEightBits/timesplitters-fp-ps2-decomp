@@ -1797,5 +1797,39 @@ class PermuteSession(unittest.TestCase):
         self.assertEqual((dict(count), found), ({'better': 1, 'MATCH': 1}, ['00200000']))
 
 
+class VectorInits(unittest.TestCase):
+    TEXT = ('void f(s32 arg0)\n{\n    UnkObj1_sp0 sp0;\n\n    sp0.mField08 = ((UnkObj1_elem *)(u8 *)(""))->mField08;\n'
+            '    sp0.mField00 = ((UnkObj1_elem *)(u8 *)(""))->mField00;\n'
+            '    *(void **)&sp0.mField04 = (void *)(((UnkObj1_elem *)(u8 *)(""))->mField04);\n    g(&sp0, sp0.mField04);\n}')
+
+    def test_copy_becomes_an_initializer(self):
+        import vector_inits
+        found = vector_inits.copies(self.TEXT)
+        self.assertEqual(vector_inits.rewritten(self.TEXT, 'sp0', found['sp0'], (0.0, -1.0, 0.1)).split('\n')[2:],
+                         ['', '    f32 sp0[3] = {0.0f, -1.0f, 0.1f};', '    g(sp0, sp0[1]);', '}'])
+
+    def test_two_words_are_not_a_vector(self):
+        import vector_inits
+        self.assertEqual(vector_inits.copies(self.TEXT.replace('mField08', 'mField0C')), {})
+
+
+class TidyMatches(unittest.TestCase):
+    def steps(self, body, head=''):
+        import tidy_matches
+        text = head + 'void f(s32 arg0)\n{\n' + body + '\n}'
+        return list(tidy_matches.steps(text, next(tidy_matches.FUNCTION.finditer(text))))
+
+    def test_punned_store_gives_the_field_its_type(self):
+        head = 'typedef struct UnkObj1\n{\n    s32 mField04; /* 0x04 */\n} UnkObj1;\n\n'
+        got = self.steps('    *(void **)&((UnkObj1 *)p)->mField04 = (void *)arg0;', head)
+        self.assertTrue(got[0].endswith('    ((UnkObj1 *)p)->mField04 = arg0;\n}'))
+        self.assertTrue(any('    void *mField04;' in x for x in got))
+
+    def test_single_use_and_last_return(self):
+        got = self.steps('    s32 tmp1 = g(arg0);\n    h(tmp1);\n    return;')
+        self.assertTrue(any('    h(g(arg0));\n' in x for x in got))
+        self.assertTrue(any(x.endswith('h(tmp1);\n}') for x in got))
+
+
 if __name__ == '__main__':
     unittest.main()

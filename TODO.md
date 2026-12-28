@@ -75,8 +75,10 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      which saved register).
    - **Five hours of permuter with new rewrites** (the owner's choice, 2026-12-28; `docs/MATCHING.md`, "Rewrites that brought the permuter
      back"): `permute_session.py start --hours 5 -w 7 --on-mains`, beside Whirl Tour's night run. The trial before it, 261 drafts for 4
-     seconds each, gave 34 matches, 33 of which fit in their blocks. To do when it ends: `draft_permute.py apply`, read what it adds, and
-     `polish --apply`.
+     seconds each, gave 34 matches, 33 of which fit in their blocks. **Result:** 2,711 drafts, 26.2 million tries, 132 matches, 131 added;
+     then `vector_inits.py drafts` 4, `polish --near 8` 11 and `closest.py --saved 8 --climb` 3: 149 functions in all. Not solved:
+     `func_005623B8` (does not match by itself) and `func_00375AC8` (clashes with its block). The tidied bodies still have `tmp` names,
+     most of them a pointer to a global. Next: the 1,894 drafts farther than 60 words or never searched, and new causes for the near ones.
    - **Name sweep** (asked for by the owner, 2026-12-22, twice on 2026-12-23, twice on 2026-12-24, on 2026-12-26 and on 2026-12-28): 43 functions named from TS2, then 172, 46, 48, 34 and 25 more
      (`docs/BINARY.md`, "Functions named from *TimeSplitters 2*"), 11 more globals on 2026-12-26, and 6 kernel calls; on 2026-12-28, 154 in the
      libraries (`docs/BINARY.md`, "Library functions named from *TimeSplitters 2*") and none in the game. Next: eight likely ones listed there, the
