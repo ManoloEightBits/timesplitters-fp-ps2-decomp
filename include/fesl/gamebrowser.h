@@ -217,6 +217,8 @@ inline GameRef::GameRef() { mGameId = 0; }
 inline LobbyRef::LobbyRef() { mLobbyId = 0; }
 inline int GameRef::GetGameId() const { return mGameId; }
 inline void GameRef::SetGameId(int id) { mGameId = id; }
+inline int LobbyRef::GetLobbyId() const { return mLobbyId; }
+inline void LobbyRef::SetLobbyId(int id) { mLobbyId = id; }
 #endif
 
 class LobbyTemplateRef {

@@ -1443,3 +1443,57 @@ void func_005609D0(s32 arg0)
     temp_s1 = ((s32 (*)())((UnkObj5609D0_data_006FDE58 *)(*(void **)data_006FDE58))->mField14)(data_006FDE58);
     (*(void (**)(void **, s32, s32))((u8 *)*(void **)data_006FCD84 + 0x5C))(data_006FCD84, temp_s1, ((s32 (*)())((UnkObj5609D0_data_006FDE54 *)(*(void **)data_006FDE54))->mField0C)(data_006FDE54));
 }
+
+typedef struct UnkObj560CF0 {
+    s32 mField00;
+    s32 mField04;
+    s32 mField08;
+    s32 mField0C;
+    s32 mField10;
+} UnkObj560CF0;
+
+extern s32 data_00845E98;
+extern UnkObj560CF0 *D_006FDE84;
+
+#ifdef NON_MATCHING
+/* 25/25 insns, instruction scheduling order differs */
+void func_00560CF0(void)
+{
+    UnkObj560CF0 *obj = (UnkObj560CF0 *)func_00560C68();
+    obj->mField0C = 0;
+    obj->mField10 = 0;
+    obj->mField04 = data_00845E98;
+    obj->mField00 = 3;
+    D_006FDE84 = obj;
+    obj->mField08 = 0x96000;
+    data_006FDE80 = (s32)obj;
+}
+#endif
+
+extern s32 D_00757028;
+extern s32 D_00757000;
+
+void func_00561588(s32 arg0)
+{
+    if (func_00598700(arg0) != 0)
+    {
+        s32 err;
+        func_00562F78(&D_00757028, arg0, &D_00757000);
+        err = func_00598710(arg0);
+        data_006FDEB4 = err;
+        func_00562D50(err);
+        if (data_006FDEB4 == 0x7DC || data_006FDEB4 == 0x7D6)
+        {
+            data_006FDEB4 = 0x378;
+        }
+        else if (data_006FDEB4 == 0x7DE)
+        {
+            data_006FDEB4 = 0x379;
+        }
+    }
+    else
+    {
+        data_006FDEB4 = 0;
+    }
+    data_006FDEB0 = 1;
+}

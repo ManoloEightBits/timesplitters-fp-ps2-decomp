@@ -1332,3 +1332,283 @@ void func_0056A460(void)
         }
     }
 }
+
+extern s32 data_006FEBDC;
+extern s32 data_006FEBD8;
+extern s32 data_006FEBD4;
+extern s32 data_006FEBE4;
+extern s32 data_006FEC14;
+void func_0056CBE8(void);
+void **func_005982E8(void);
+
+s32 func_0056A838(void)
+{
+    s32 ret;
+    void **ts;
+    func_0056CBE8();
+    ts = func_005982E8();
+    (*(void (**)(void **, s32))((u8 *)(*ts) + 8))(ts, 0x64);
+    if (data_006FEBDC != 0)
+    {
+        data_006FEBD8 = 0;
+        data_006FEBD4 = 0;
+        return 1;
+    }
+    if (data_006FEBD4 == 0)
+    {
+        data_006FEBD8 = 0;
+        return 1;
+    }
+    return 0;
+}
+
+#ifdef NON_MATCHING
+/* 32/42 match in C; ee-g++ prologue ordering (sd $fp before sd $s0) + arg0 saved inside if (n > 0) */
+s32 func_0056AA88(s32 arg0)
+{
+    if (data_006FEBE4 != 0)
+    {
+        s32 n = data_006FEC14;
+        if (n > 0)
+        {
+            s32 i = 0;
+            do
+            {
+                void **lobby = (void **)data_006FEC10;
+                func_0056AF68((*(void **(**)(void **, s32))((u8 *)(*lobby) + 0x38))(lobby, i), (void *)arg0);
+                arg0 += 0xCC;
+                i++;
+            } while (i < n);
+        }
+        return n;
+    }
+    return 0;
+}
+#endif
+
+typedef struct UnkObj5685D8 {
+    u8 pad00[0x17F];
+    u8 mField17F;
+    u8 pad180[8];
+    s32 mField188;
+    u8 pad18C[4];
+} UnkObj5685D8;
+extern s32 data_0066EBA8;
+
+#ifdef NON_MATCHING
+/* 46/45, 61/62: scheduling/branch diffs */
+s32 func_005685D8(s32 arg0, s32 arg1)
+{
+    u8 *p = (u8 *)data_0084C834;
+    s32 i = 0;
+    do
+    {
+        u8 flags = *(p + 0x17F);
+        if (!(flags & 1))
+        {
+            i++;
+            p += 0x190;
+            continue;
+        }
+        {
+            s32 ok0 = 0;
+            s32 ok1 = (arg1 != 0) ? ((flags & 4) == 0) : 0;
+            if (arg0 != 0)
+            {
+                ok0 = *(s32 *)(p + 0x188) < (data_0066EBA8 * 0xA);
+            }
+            if (arg0 != 0 && arg1 != 0)
+            {
+                if (ok0 && ok1)
+                {
+                    return 1;
+                }
+            }
+            else
+            {
+                if (ok0 || ok1)
+                {
+                    return 1;
+                }
+            }
+        }
+        i++;
+        p += 0x190;
+    } while (i < 0x14);
+    return 0;
+}
+#endif
+
+s32 func_00568708(void)
+{
+    UnkObj5685D8 *arr = (UnkObj5685D8 *)data_0084C834;
+    s32 count = 0;
+    s32 i;
+    for (i = 0; i < 0x14; i++)
+    {
+        count += arr[i].mField17F & 1;
+    }
+    return count;
+}
+
+extern s32 *thistexbuf;
+extern f32 D_00757F44;
+s32 miscTextureGetNum(s32);
+void func_002D0960(s32);
+void dlSelectTextureKick(s32);
+
+typedef struct UnkObj5687D8_tex {
+    u8 pad00[0x4C];
+    s16 mField4C;
+    u8 pad4E[4];
+    s16 mField52;
+} UnkObj5687D8_tex;
+
+#ifdef NON_MATCHING
+void func_005687D8(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 tex = miscTextureGetNum(0x299);
+    s32 y = arg1 - 2;
+    s32 color = (arg2 & 0xFF) | 0x7F7F7F00;
+    UnkObj5687D8_tex *info;
+    func_002D0960(1);
+    dlSelectTextureKick(tex);
+    info = (UnkObj5687D8_tex *)((tex * 0x68) + *thistexbuf);
+    dlTextureRectangle(arg0, y, arg0 + (s32)(data_0060CDB0 * D_00757F44), arg1 + 0x12, 0, 0, info->mField4C * 8, info->mField52 * 4, color);
+}
+
+s32 func_005D7CC0(const void *, const void *, s32); /* memcmp */
+
+s32 func_00569300(s32 unused, const void *arg1)
+{
+    s32 i = 0;
+    if ((data_006FE9FC != 0) && (data_006FEA00 > 0))
+    {
+        s32 off = 0;
+        do
+        {
+            u8 *p = (u8 *)data_006FEA34 + off;
+            s32 flags = *(s32 *)(p + 0x3C);
+            off += 0x78;
+            if (flags & 0x10)
+            {
+                return 0;
+            }
+            if (func_005D7CC0(p + 0x60, arg1, 8) == 0)
+            {
+                return 1;
+            }
+            i++;
+        } while (i < data_006FEA00);
+    }
+    return 0;
+}
+
+s32 func_00569488(s32 unused, const char *arg1)
+{
+    s32 i = 0;
+    if ((data_006FE9FC != 0) && (data_006FEA00 > 0))
+    {
+        s32 off = 0;
+        do
+        {
+            u8 *p = (u8 *)data_006FEA34 + off;
+            off += 0x78;
+            if (func_005DA074((s32)(p + 4), (s32)arg1) == 0)
+            {
+                return 1;
+            }
+            i++;
+        } while (i < data_006FEA00);
+    }
+    return 0;
+}
+#endif
+
+s32 func_00569600(s32 unused, s32 arg1)
+{
+    s32 i = 0;
+    if (data_006FE9FC != 0)
+    {
+        if (data_006FEA00 > 0)
+        {
+            u8 *p = (u8 *)data_006FEA34;
+            do
+            {
+                if ((*(s32 *)(p + 0x3C)) & 0x10)
+                {
+                    if ((arg1 == 0) || (*(u16 *)(p + 0x76) < (data_0066EBA8 * 0xA)))
+                    {
+                        return 1;
+                    }
+                }
+                i++;
+                p += 0x78;
+            } while (i < data_006FEA00);
+        }
+    }
+    return 0;
+}
+
+u8 *func_00569028(s32);
+
+#ifdef NON_MATCHING
+u8 *func_005691F8(s32 arg0)
+{
+    u8 *found = func_00569028(arg0);
+    if (found == NULL)
+    {
+        u8 *base = (u8 *)data_0084DF10;
+        u8 *slot = base + (data_0084C828 * 0x28);
+        if (*slot & 4)
+        {
+            s32 i = 0;
+            u8 *p = base;
+            do
+            {
+                if (!(*p & 4))
+                {
+                    slot = p;
+                    break;
+                }
+                i++;
+                p += 0x28;
+            } while (i < 0x64);
+        }
+        func_005DA918((s32)(slot + 8), arg0, 0x20);
+        *slot |= 4;
+        {
+            s8 *at = func_005D9EE4((s32)(slot + 8), '@');
+            if (at != NULL)
+            {
+                *at = 0;
+            }
+        }
+        found = slot;
+        data_0084C828 = (data_0084C828 + 1) % 100;
+    }
+    return found;
+}
+
+extern s32 data_006FCD84;
+extern s32 D_006FEC30[];
+
+void func_005697C8(s32 arg0, s32 arg1, s32 arg2)
+{
+    void **obj = (void **)data_006FEBCC;
+    if (obj != NULL || (obj = (void **)data_006FCD84, obj != NULL))
+    {
+        s32 ok = (*(s32 (**)(void **))((u8 *)(*obj) + 0x64))(obj);
+        if (arg1 != 0 && ok != 0)
+        {
+            D_006FEC30[arg2] = arg0;
+            obj = (void **)data_006FEBCC;
+            if (obj == NULL)
+            {
+                obj = (void **)data_006FCD84;
+            }
+            (*(void (**)(void **, s32, s32))((u8 *)(*obj) + 0x78))(obj, arg0, arg1);
+        }
+    }
+}
+#endif

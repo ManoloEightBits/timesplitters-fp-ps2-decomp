@@ -1085,3 +1085,232 @@ void func_00567D00(s32 arg0, s32 arg1, UnkObj567D00_arg2 *arg2)
         arg2->mField04 = ((UnkObj567D00_temp_v0 *)arg1)->mField70;
     }
 }
+
+s32 func_00502410(void);
+void func_00565258(s32);
+void func_005653A0(s32, s32, s32);
+
+s32 func_005643E0(void)
+{
+    s32 v = func_00502410();
+    if (v == 3)
+    {
+        v = 2;
+    }
+    if (v == -1)
+    {
+        v = 2;
+    }
+    return v;
+}
+
+/* NON_MATCHING: 15/17 insns match; only daddu $a1,$a3 vs daddu $a0,$zero at +0x014..+0x018 are swapped. */
+#ifdef NON_MATCHING
+void func_005654A8(s32 arg0, s32 unused1, s32 unused2, s32 arg3)
+{
+    if (arg3 != 0)
+    {
+        arg0 = 0;
+        func_005653A0(arg0, arg3, 0);
+        return;
+    }
+    func_00565258(arg0);
+}
+#endif
+
+extern s32 D_007575E0;
+extern s32 D_007575C8;
+extern u8 D_007575F0;
+s32 func_0058F558(s32 *, void *, s32);
+void func_005DA918(void *, void *, s32);
+
+#ifdef NON_MATCHING
+/* 61/61, 50/54, 53/53, 53/53, 66/66, 60/60+nop: ee-g++ prologue/scheduling diffs */
+void func_00564870(s32 arg0)
+{
+    if (func_00562F78(&D_007575E0, arg0, &D_007575C8) != 0)
+    {
+        data_0084C7F8 = -1;
+    }
+    else
+    {
+        struct { s32 tr; s32 idx; } iter;
+        u8 buf[0x80];
+        s32 i = 0;
+        u8 *dst = func_0052FEF0();
+        iter.tr = arg0;
+        data_0084C7F8 = 2;
+        buf[0] = D_007575F0;
+        func_005D7F08(&buf[1], 0, 0x7F);
+        iter.idx = 0;
+        while (func_0058F558(&iter.tr, buf, 0x80) != 0 && i < 4)
+        {
+            i++;
+            func_005DA918(dst + 0x31, buf, 0xD);
+            dst[0x3E] = 1;
+            dst += 0xE;
+        }
+    }
+}
+
+extern s32 D_00757690;
+extern s32 D_00757670;
+extern s32 D_007576A0;
+extern s32 D_007576A8;
+extern u8 D_006FE560;
+extern s64 data_006FE5E0;
+void func_00598988(s32, void *, void *, s32);
+s64 func_00598808(s32, void *, s32);
+void func_00501EC0(s32, s64 *);
+
+void func_00564A30(s32 arg0)
+{
+    if (func_00562F78(&D_00757690, arg0, &D_00757670) != 0)
+    {
+        data_0084C7FC = -1;
+    }
+    else
+    {
+        s32 sp0 = arg0;
+        u8 buf[0x44];
+        s64 uid;
+        s64 uid2;
+        data_0084C7FC = 2;
+        func_00598988(arg0, &D_007576A0, buf, 0x40);
+        uid = func_00598808(sp0, &D_007576A8, 0);
+        func_005DA918(&D_006FE560, buf, 0x80);
+        data_006FE5E0 = uid;
+        uid2 = uid;
+        func_00501EC0(0, &uid2);
+    }
+}
+
+extern s32 D_007576E0;
+extern s32 D_007576D8;
+s32 func_0058F3A0(s32 *, void *, s32);
+
+void func_00564C18(s32 arg0)
+{
+    if (func_00562F78(&D_007576E0, arg0, &D_007576D8) != 0)
+    {
+        data_0084C800 = -1;
+    }
+    else
+    {
+        struct { s32 tr; s32 idx; } iter;
+        u8 buf[0x10];
+        s32 i;
+        iter.tr = arg0;
+        i = 0;
+        data_0084C800 = 2;
+        iter.idx = 0;
+        while (func_0058F3A0(&iter.tr, buf, 0x20) != 0 && i < 5)
+        {
+            func_005DA918((u8 *)data_0084C804 + (i << 5), buf, 0x20);
+            i++;
+        }
+        data_0084C808 = i;
+    }
+}
+
+extern s32 D_00757718;
+extern s32 D_007576F8;
+
+void func_00564DF8(s32 arg0)
+{
+    if (func_00562F78(&D_00757718, arg0, &D_007576F8) != 0)
+    {
+        data_0084C80C = -1;
+    }
+    else
+    {
+        struct { s32 tr; s32 idx; } iter;
+        u8 buf[0x10];
+        s32 i;
+        iter.tr = arg0;
+        i = 0;
+        data_0084C80C = 2;
+        iter.idx = 0;
+        while (func_0058F3A0(&iter.tr, buf, 0xC) != 0 && i < 5)
+        {
+            func_005DA918((u8 *)data_0084C804 + (i << 5), buf, 0xD);
+            i++;
+        }
+        data_0084C808 = i;
+    }
+}
+
+extern s32 data_006FEE04;
+extern s32 data_006FF610;
+extern s32 D_00757788;
+extern s32 D_007577B0;
+void **func_00595E88(s32);
+
+void func_005653A0(s32 arg0, s32 arg1, s32 arg2)
+{
+    data_0084C818 = 1;
+    if (arg0 == 0)
+    {
+        s32 sp20 = arg1;
+        void **svc = func_00595E88(data_006FEE04);
+        void **trans;
+        (*(void (**)(void **, s32 *, s32, s32 *, s32, s64, s32, s32, s32, s32, s32))((u8 *)(*svc) + 0x14))(
+            svc, &data_006FF610, 1, &sp20, 1, data_006FE5E0, 0, func_00565180(arg2), 0, 0, 0);
+        func_00562F78(&D_00757788, (s32)&data_006FF610, &D_007577B0);
+        svc = func_00595E88(data_006FEE04);
+        trans = (*(void **(**)(void **))((u8 *)(*svc) + 8))(svc);
+        (*(void (**)(void **, s32 *, void *, s32, s32))((u8 *)(*trans) + 0xC))(
+            trans, &data_006FF610, func_00565210, 0, 0x2710);
+    }
+}
+
+s32 func_00104B28(s32);
+
+s32 func_00565590(u32 arg0, s32 arg1)
+{
+    if (arg1 == 0)
+    {
+        switch (arg0)
+        {
+        case 0:
+            return func_00104B28(0x1BC4);
+        case 1:
+            return func_00104B28(0x1BC5);
+        case 2:
+            return func_00104B28(0x1BC7);
+        case 3:
+            return func_00104B28(0x1BC6);
+        case 4:
+            return func_00104B28(0x1BC8);
+        case 5:
+            return func_00104B28(0x1BC9);
+        case 6:
+            return func_00104B28(0x1BCA);
+        case 7:
+            return func_00104B28(0x1BCB);
+        case 8:
+            return func_00104B28(0x1BCC);
+        case 9:
+            return func_00104B28(0x1BCD);
+        default:
+            return 0;
+        }
+    }
+    else if (arg1 == 1)
+    {
+        if (arg0 == 0xA)
+        {
+            return func_00104B28(0x1BCE);
+        }
+        return 0;
+    }
+    else if (arg1 == 2)
+    {
+        if (arg0 == 0xB)
+        {
+            return func_00104B28(0x1C27);
+        }
+    }
+    return 0;
+}
+#endif

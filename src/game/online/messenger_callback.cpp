@@ -800,3 +800,27 @@ extern "C" void func_00565B08(Transaction *t, u32 type)
         break;
     }
 }
+
+extern struct UnkObj565688 {
+    s8 mField00;
+    u8 pad01[0x17E];
+    u8 mField17F;
+    u8 pad180[8];
+    s32 mField188;
+    u8 pad18C[4];
+} *data_0084C834;
+
+extern "C" char *func_00565688(void)
+{
+    for (s32 i = 0; i < 0x14; i++)
+    {
+        if ((u8)((data_0084C834[i].mField17F ^ 1) & 1))
+        {
+            data_0084C834[i].mField00 = i;
+            data_0084C834[i].mField17F = 1;
+            data_0084C834[i].mField188 = 0;
+            return (char *)&data_0084C834[i];
+        }
+    }
+    return NULL;
+}

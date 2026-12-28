@@ -518,3 +518,215 @@ s32 func_0055CD38(s64 arg0)
     (*(s64 *)((u8 *)tmp1 + 0x150)) = 0;
     return 0;
 }
+
+s64 func_005632E0(void);
+
+typedef struct UnkObj55CCD8 {
+    u8 pad00[0x150];
+    s64 mField150;
+    u8 pad158[0x18];
+} UnkObj55CCD8;
+
+s32 func_0055CCD8(void)
+{
+    s64 id = func_005632E0();
+    return id == ((UnkObj55CCD8 *)&data_00842EB0)[data_00845CB0].mField150;
+}
+
+extern s32 D_006F76A8[];
+
+s32 func_0055D730(s32 arg0)
+{
+    u32 i;
+    for (i = 0; i < 0x1BU; i++)
+    {
+        if (arg0 == D_006F76A8[i])
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+s32 func_005B6810(s32, f32, f32);
+s32 func_005B6958(s32, f32, f32, f32);
+s32 func_005B69E0(s32, f32);
+s32 func_005B6A28(s32, f32, f32);
+
+typedef struct UnkObj55FB08_a0 {
+    s32 mField00;
+    s32 mField04;
+} UnkObj55FB08_a0;
+
+typedef struct UnkObj55FB08_a1 {
+    f32 mField00;
+    f32 mField04;
+    f32 mField08;
+    f32 mField0C;
+    f32 mField10;
+    f32 mField14;
+    f32 mField18;
+} UnkObj55FB08_a1;
+
+#ifdef NON_MATCHING
+/* 37/39 insns match; missing daddu $t7, $v0, $zero in delay slots */
+s32 func_0055FB08(UnkObj55FB08_a0 *arg0, UnkObj55FB08_a1 *arg1)
+{
+    s32 res;
+    do
+    {
+        res = func_005B6810(arg0->mField04, arg1->mField00, arg1->mField04);
+        if (res != 0) break;
+        res = func_005B6958(arg0->mField04, arg1->mField08, arg1->mField0C, arg1->mField10);
+        if (res != 0) break;
+        res = func_005B69E0(arg0->mField04, arg1->mField14);
+        if (res != 0) break;
+        res = func_005B6A28(arg0->mField04, arg1->mField18, arg1->mField04);
+    } while (0);
+    return res;
+}
+#endif
+
+s32 func_005B60D8(s32, f32, f32);
+s32 func_005B6220(s32, f32, f32, f32);
+s32 func_005B62A8(s32, f32);
+s32 func_005B62F0(s32, f32, f32);
+
+#ifdef NON_MATCHING
+/* 37/39 insns match; missing daddu $t7, $v0, $zero in delay slots */
+s32 func_0055FBA8(s32 *arg0, UnkObj55FB08_a1 *arg1)
+{
+    s32 res;
+    do
+    {
+        res = func_005B60D8(*arg0, arg1->mField00, arg1->mField04);
+        if (res != 0) break;
+        res = func_005B6220(*arg0, arg1->mField08, arg1->mField0C, arg1->mField10);
+        if (res != 0) break;
+        res = func_005B62A8(*arg0, arg1->mField14);
+        if (res != 0) break;
+        res = func_005B62F0(*arg0, arg1->mField18, arg1->mField04);
+    } while (0);
+    return res;
+}
+#endif
+
+typedef struct UnkObj55F958 {
+    s32 mField00;
+    u8 pad04[8];
+    s32 mField0C;
+    s32 mField10;
+    s32 mField14;
+    s16 mField18;
+    u8 pad1A[2];
+} UnkObj55F958;
+
+s32 func_005B6410(s32, void *);
+void func_005B53D8(s32, s32);
+
+#ifdef NON_MATCHING
+/* 42/42 insns; res=0 vs res=8 register/branch scheduling diff */
+s32 func_0055F958(UnkObj55F958 *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    s32 res;
+    void *p = &arg0->mField0C;
+    func_005D7F08(p, 0, 0x18);
+    arg0->mField0C = arg1;
+    arg0->mField18 = 9;
+    arg0->mField14 = arg2;
+    if (func_005B6410(arg0->mField00, p) == 0)
+    {
+        func_005B53D8(arg0->mField00, arg3);
+        res = 8;
+    }
+    else
+    {
+        res = 0;
+    }
+    return res;
+}
+
+extern u8 D_00845E50[];
+void func_005B97B0(s32);
+s32 func_005B8250(void *);
+s32 func_005B7848(void *);
+s32 func_005B6560(void *);
+void func_0055F8F0(s32 **);
+void func_005B5160(s32);
+void func_005B5298(s32, s32);
+void func_005B5328(s32, s32);
+
+/* 52/52 insns; ret in $s0 vs $t6 */
+s32 *func_0055F820(void)
+{
+    u8 buf[0x70];
+    s32 *ptr = NULL;
+    s32 *ret;
+    func_005B97B0(1);
+    ptr = (s32 *)D_00845E50;
+    func_005D7F08(D_00845E50, 0, 0x3C);
+    ret = NULL;
+    if (ptr != NULL)
+    {
+        ret = NULL;
+        if (func_005B8250(buf) == 0)
+        {
+            if ((func_005B7848((u8 *)ptr + 4) != 0) || (func_005B6560(ptr) != 0))
+            {
+                func_0055F8F0(&ptr);
+                ret = NULL;
+            }
+            else
+            {
+                func_005B5160(*ptr);
+                func_005B5298(*ptr, 0x5DC);
+                func_005B5328(*ptr, 0x32);
+                ret = ptr;
+            }
+        }
+    }
+    return ret;
+}
+
+extern void *D_006F7364;
+extern s32 D_006F7368;
+extern struct {
+    s32 mField00;
+    s32 mField04;
+    s32 mField08;
+    s32 mField0C;
+    s32 mField10;
+    s32 mField14;
+    s32 mField18;
+    s32 mField1C;
+    void *mField20;
+} D_00845CB8;
+extern u8 D_00845CE0[];
+void func_0056ECF8(void *, void *, s32);
+
+/* 55/55 insns; $a0/$a1 setup order for strcpy */
+s32 func_0055F740(u8 *arg0)
+{
+    if (data_006F7360 == 0)
+    {
+        char *str;
+        D_006F7364 = arg0;
+        str = func_00104B28(0x22E);
+        func_005DA1B8((char *)arg0, str);
+        *(s32 *)(arg0 + 0x20) = 0;
+        D_00845CB8.mField00 = 4;
+        D_00845CB8.mField0C = 0;
+        D_00845CB8.mField10 = 0x7FFFFFFF;
+        D_00845CB8.mField14 = 0x2710;
+        D_00845CB8.mField08 = 0x7FFFFFFF;
+        D_00845CB8.mField04 = 0;
+        D_00845CB8.mField18 = 0;
+        D_00845CB8.mField1C = 0;
+        func_005D7F08(D_00845CE0, 0, 0x170);
+        D_00845CB8.mField20 = D_00845CE0;
+        D_006F7368 = 1;
+        func_0056ECF8(&D_00845CB8, &data_00842EB0, 0x20);
+    }
+    return 0;
+}
+#endif
