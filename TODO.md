@@ -20,7 +20,8 @@ Done earlier on 2026-12-28:
   `0x00594768`, `0x00597C08`, `0x0059B288`, `0x0059B348`, `0x0059B408`, `0x005A25A8`, `0x005A2B90`, `0x005A2F48`, `0x005ABD50`),
   removing the hand-written `_GLOBAL__I_` / `_GLOBAL__D_` stubs from `src/game/blocks/`.
 - `func_00565B08` (4,416 bytes, game C++ with exceptions) in `src/game/online/messenger_callback.cpp`.
-- `func_0056C6B0`, `func_0056C7A0` (452 bytes) and `func_0056CBE8` in `src/game/online/fesl_match.cpp`.
+- `func_0056C610`, `func_0056C6B0`, `func_0056C7A0` (452 bytes) and `func_0056CBE8` in `src/game/online/fesl_match.cpp`.
+- `src/game/online/globals_0056DCB8.cpp` (`0x0056CEE0..0x0056DD68`): `func_0056CF10`, `func_0056D1F8`, `func_0056D7C8`, `func_0056D7F0`, `func_0056DA18`, `func_0056DB40`, `func_0056DBC0`, `func_0056DC08` (with `func_0056D478` under `NON_MATCHING`, 98/108 instructions match, 10 prologue scheduling diffs).
 - `TransactorImpl` getters/setter and `NameValuePair` moved to `transactor.cpp` and `misc.cpp` (eliminating all `UnkObj` in `misc.cpp`
   and dropping `NameValuePair` from `misc_sweep.cpp`), and `game_browser.cpp` / `game_browser_extra.cpp` consolidated into
   `gamebrowser*.cpp`.

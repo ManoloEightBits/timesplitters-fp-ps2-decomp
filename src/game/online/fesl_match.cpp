@@ -47,16 +47,18 @@ s32 func_0052FF58();
 void func_0055BE48(s32, s32);
 s32 func_00562F78(const char *, Fesl::Transaction *, const char *);
 s32 func_00563358();
-s32 func_0056C610();
+const char *func_0056C610();
 void func_0056C7A0(Fesl::Transaction *, void *);
 void func_0058FBB0(void *, void *);
-void func_00593280(const char *, const char *, s32, const char *, s32, s32);
+void func_00593280(const char *, const char *, const char *, const char *, s32, s32);
 s32 func_00593398();
 s64 func_00598808(Fesl::Transaction *, const char *, s64);
 bool func_00598988(Fesl::Transaction *, const char *, char *, s32);
 class UnkObj006FEE04 *func_00595E38(s32);
 
 extern FeslPacketSenderImpl data_006FCD88;
+extern s32 data_0060CD0C;
+extern s32 data_0066EBA0;
 extern s32 data_00687670;
 extern u8 data_006B4D84;
 extern s32 D_006F0070;
@@ -92,6 +94,28 @@ void func_0056C550(void)
     {
         func_00593CE0(&data_006FEE00, 1);
         data_006FF6B4 = 0;
+    }
+}
+
+const char *func_0056C610(void)
+{
+    if (data_0066EBA0 == 1)
+    {
+        return "en_US";
+    }
+    switch (data_0060CD0C)
+    {
+    case 0:
+    default:
+        return "en_UK";
+    case 1:
+        return "fr_FR";
+    case 2:
+        return "de";
+    case 3:
+        return "it";
+    case 4:
+        return "es";
     }
 }
 
