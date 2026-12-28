@@ -5,12 +5,6 @@
 
 s32 func_00592E40(s32);            // 0x00592E40
 
-void func_005A25A8(s32, s32);      // 0x005A25A8
-
-void func_005A2B90(s32, s32);      // 0x005A2B90
-
-void func_005A2F48(s32, s32);      // 0x005A2F48
-
 void func_005C8640();              // 0x005C8640
 
 void func_005FEA10(s32, s32, s32); // 0x005FEA10
@@ -41,11 +35,6 @@ void func_005A24B8(s32 **arg0)
     func_005C8640();
 }
 
-void func_005A2638()
-{
-    func_005A25A8(1, 0xFFFF);
-}
-
 void func_005A2728(s32 arg0, s32 arg1)
 {
     func_00608530(arg1, arg0);
@@ -59,11 +48,6 @@ void func_005A2748(s32 arg0, s32 arg1)
 void func_005A2768(s32 arg0, s32 arg1)
 {
     func_00608888(arg1, arg0);
-}
-
-void func_005A2CB0()
-{
-    func_005A2B90(1, 0xFFFF);
 }
 
 void func_005A2D18(s32 **arg0)
@@ -100,11 +84,6 @@ void func_005A2F18(s32 arg0, s32 arg1)
 s32 func_005A2F38(s32 arg0)
 {
     return arg0 + 8;
-}
-
-void func_005A2FD8()
-{
-    func_005A2F48(1, 0xFFFF);
 }
 
 typedef struct UnkObj5A39E8

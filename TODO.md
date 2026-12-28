@@ -7,27 +7,20 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (2026-12-28, for the next agent)
 
-State: 10,355 functions, 24.499% of the EE code, SHA-1 identical, nothing half done. First run `python3 tools/check_all.py` and
+State: 10,376 functions, 24.740% of the EE code, SHA-1 identical, nothing half done. First run `python3 tools/check_all.py` and
 `tools/py tools/test_tools.py`; read `docs/MATCHING.md`, "Global objects" and "Exceptions". Then, in this order:
 
-1. **Fesl's functions made from global objects**, by size in bytes: `0x00593170` (72), `0x0059B288` (112),
-   `0x0059B348` (112), `0x0059B408` (112), `0x005A25A8` (144), `0x005A2F48` (144), `0x005ABD50` (240), `0x005A2B90`
-   (288), `0x00591AB0` (528), `0x00590340` (576), `0x00594768` (576), `0x0058F5D8` (1008), `0x005934F8` (1440),
-   `0x00597C08` (1728). Nobody wrote them: write the objects of each file and the compiler makes them, as in
-   `src/game/online/globals_*.cpp`. `docs/BINARY.md`, "Where the C++ files end", has the limits of each file.
-   - See one with `tools/py tools/analysis/annotate.py 59B288:0x90`. Those of `0x0059B288..0x0059B498` are three alike: start there.
-     Each builds and destroys one object, a `TransactorPacketizeFeslConn`, a `TransactorPacketizeMessengerConn` and a
-     `TransactorPacketizeTheaterConn` (the first is declared in `src/fesl/misc_sweep.cpp`).
-   - Fesl has `-G8`, so a global of 8 bytes or less is reached through `$gp`; its files are in `src/fesl/`.
-   - The function that calls it (`func_0059B2F8`...) is written by hand in `src/game/blocks/`: take it out when the object's file
-     makes it, and add the names to `config/symbols.txt` (`verify.py` prints the ones without an address).
-2. **`func_00565B08`** (4,416 bytes), not started: game C++ with exceptions, that reads the answers of the messenger service
-   (`include/fesl/messenger.h`). It goes in a file of `src/game/online/`, which gives it the right flags. Its draft is in
-   `$TSFP_SWEEP/drafts/00565B08.c`; the C library's functions have to be declared `throw()`.
-3. **More game C++** between the limits of `.ctors`: `0x0055C000..0x005701C8` is matched between 21% and 57% by block and still in C blocks.
-   `func_0056C7A0` (the end of the log-in, 452 bytes), `func_0056C6B0` and `func_0056CBE8` are next to what is done in `fesl_match.cpp`.
-4. The game's three functions of point 1 that match but are written by hand (`func_00564088`, `func_005696D0`, `func_0056FB08`).
-5. Fesl's classes still split in several files, and the two under `NON_MATCHING` (item 8, "Fesl", below).
+1. **More game C++** between the limits of `.ctors`: `0x0055C000..0x005701C8` is matched between 21% and 57% by block and still in C blocks
+   (`func_0056C6B0`, `func_0056C7A0` and `func_0056CBE8` are done in `src/game/online/fesl_match.cpp`, and `func_00565B08` in `src/game/online/messenger_callback.cpp`).
+2. The game's three functions of global objects that match but are written by hand (`func_00564088`, `func_005696D0`, `func_0056FB08`).
+3. Fesl's classes still split in several files, and the two under `NON_MATCHING` (item 8, "Fesl", below).
+
+Done earlier on 2026-12-28:
+- All 14 Fesl global-object files (`src/fesl/globals_*.cpp`: `0x0058F5D8`, `0x00590340`, `0x00591AB0`, `0x00593170`, `0x005934F8`,
+  `0x00594768`, `0x00597C08`, `0x0059B288`, `0x0059B348`, `0x0059B408`, `0x005A25A8`, `0x005A2B90`, `0x005A2F48`, `0x005ABD50`),
+  removing the hand-written `_GLOBAL__I_` / `_GLOBAL__D_` stubs from `src/game/blocks/`.
+- `func_00565B08` (4,416 bytes, game C++ with exceptions) in `src/game/online/messenger_callback.cpp`.
+- `func_0056C6B0`, `func_0056C7A0` (452 bytes) and `func_0056CBE8` in `src/game/online/fesl_match.cpp`.
 
 How the last hard ones came out (`FeslPacketSenderImpl::Idle`, 1,848 bytes): get the length right first, then mark alternatives in a
 copy of the file and let `source_combos.py` try them, a few groups at a time; what decided was the order of the cases, which variables the cases

@@ -6,7 +6,6 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_00597C08(s32, s32);      // 0x00597C08
 void func_00598370(void *);        // 0x00598370
 struct UnkObj598430;
 void func_00598430(struct UnkObj598430 *arg0);        // 0x00598430
@@ -14,9 +13,6 @@ void func_005984C8(s32, s32);      // 0x005984C8
 void func_00599940(s32, void *);   // 0x00599940
 void func_0059A940(s32 arg0, struct UnkObj59A940_arg1 *arg1, s32 arg2); // 0x0059A940
 s32 func_0059AAD8();               // 0x0059AAD8
-void func_0059B288(s32, s32);      // 0x0059B288
-void func_0059B348(s32, s32);      // 0x0059B348
-void func_0059B408(s32, s32);      // 0x0059B408
 struct UnkObj59BA68;
 void func_0059BA68(struct UnkObj59BA68 *arg0);              // 0x0059BA68
 void func_0059BC88();              // 0x0059BC88
@@ -25,11 +21,6 @@ void func_005C8640();              // 0x005C8640
 s32 func_005DA340();               // 0x005DA340
 extern s32 data_00702DD8;
 extern s32 data_0070BF28;
-
-void func_005982C8()
-{
-    func_00597C08(1, 0xFFFF);
-}
 
 void *func_005982E8()
 {
@@ -90,36 +81,6 @@ s32 func_0059B010(s32 *arg0, s32 arg1)
         return 0;
     }
     return -1;
-}
-
-void func_0059B2F8()
-{
-    func_0059B288(1, 0xFFFF);
-}
-
-void func_0059B318()
-{
-    func_0059B288(0, 0xFFFF);
-}
-
-void func_0059B3B8()
-{
-    func_0059B348(1, 0xFFFF);
-}
-
-void func_0059B3D8()
-{
-    func_0059B348(0, 0xFFFF);
-}
-
-void func_0059B478()
-{
-    func_0059B408(1, 0xFFFF);
-}
-
-void func_0059B498()
-{
-    func_0059B408(0, 0xFFFF);
 }
 
 s32 func_0059B4B8(s32 arg0)

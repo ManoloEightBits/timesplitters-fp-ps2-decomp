@@ -3,8 +3,6 @@
 // Functions of 0x0058F2C8..0x0058FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
-void func_0058F5D8(s32, s32); // 0x0058F5D8
-
 void func_0058FBE0();         // 0x0058FBE0
 
 void func_0058FC78();         // 0x0058FC78
@@ -14,11 +12,6 @@ void func_005C8640();         // 0x005C8640
 extern s32 data_0070B8D8;
 
 extern s32 data_0070B978;
-
-void func_0058F9C8()
-{
-    func_0058F5D8(1, 0xFFFF);
-}
 
 void func_0058FA28(s32 **arg0)
 {

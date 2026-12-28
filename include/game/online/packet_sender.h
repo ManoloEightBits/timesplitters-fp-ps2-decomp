@@ -77,7 +77,7 @@ public:
         func_005B1E68(mField1020, data_006FFFB4, 4, to, text, 0, 0);
     }
 
-    u8 pad04[0x04];
+    s32 mField04;                    /* 0x04 */
     Fesl::PacketReceiver *mReceiver; /* 0x08 */
     u8 pad0C[0x1000];
     s32 mPort;                       /* 0x100C */

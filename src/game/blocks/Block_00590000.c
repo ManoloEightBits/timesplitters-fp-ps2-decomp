@@ -6,13 +6,9 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_00590340(s32, s32);      // 0x00590340
-void func_00591AB0(s32, s32);      // 0x00591AB0
 void func_00591D10();              // 0x00591D10
 void func_00591D50();              // 0x00591D50
-void func_00593170(s32, s32);      // 0x00593170
 void func_005933A8();              // 0x005933A8
-void func_005934F8(s32, s32);      // 0x005934F8
 void func_005A0490(s32);           // 0x005A0490
 void func_005A0668(s32, s32, s32); // 0x005A0668
 void func_005A09F8();              // 0x005A09F8
@@ -40,11 +36,6 @@ void func_00590028(s32 **arg0)
     func_005C8640();
 }
 
-void func_00590580()
-{
-    func_00590340(1, 0xFFFF);
-}
-
 void func_00591660(s32 *arg0, s32 arg1)
 {
     *arg0 = arg1;
@@ -63,11 +54,6 @@ void func_005919E0(s32 *arg0, s32 arg1)
 s32 func_005919E8(s32 *arg0)
 {
     return *arg0;
-}
-
-void func_00591CC0()
-{
-    func_00591AB0(1, 0xFFFF);
 }
 
 void func_00591CE0()
@@ -93,11 +79,6 @@ void func_00593018()
 {
 }
 
-void func_005931B8()
-{
-    func_00593170(1, 0xFFFF);
-}
-
 void func_005931D8(s32 **arg0)
 {
     *arg0 = &data_0070BBE0;
@@ -118,11 +99,6 @@ void func_00593248(s32 **arg0)
 s32 func_00593398()
 {
     return data_00770DDC;
-}
-
-void func_00593A98()
-{
-    func_005934F8(1, 0xFFFF);
 }
 
 s32 func_00593BC8(s32 *arg0)
