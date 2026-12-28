@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Random search over rewrites of the converted drafts that are close to the game.
 
-  draft_permute.py run [--min-score 0.95 | --near WORDS] [--again] [--sample N] [--only ADDR ...] [--max-size N] [--per-func S ...] [--tired TRIES] [--on-mains] [--seconds S] [-w N] [--seed N]
+  draft_permute.py run [--min-score 0.95 | --near WORDS] [--within WORDS] [--again] [--sample N] [--only ADDR ...] [--max-size N] [--per-func S ...] [--tired TRIES] [--on-mains] [--seconds S] [-w N] [--seed N]
   draft_permute.py report                 what the runs so far found
   draft_permute.py apply [ADDR ...]       clean the matches and add them to their blocks
   draft_permute.py order [--near 6] [--per-func S] [ADDR ...]   every change of order from the best forms, step by step
@@ -273,6 +273,11 @@ def next_round(results, tired):
                                               key=lambda r: r['best'][0])]
 
 
+def within(addresses, before, words):
+    """The addresses whose best form so far is this close to the game, the nearest first."""
+    return sorted((a for a in addresses if a in before and before[a]['best'][1] <= words), key=lambda a: before[a]['best'])
+
+
 def cmd_run(args):
     rows = m2c_sweep.load_results()
     before = saved()
@@ -283,7 +288,10 @@ def cmd_run(args):
     total = len(chosen)
     if args.sample and args.sample < total:
         chosen = sorted(random.Random(args.seed).sample(chosen, args.sample))
-    chosen.sort(key=lambda a: a in before)  # the ones never searched first
+    if args.within:
+        chosen = within(chosen, before, args.within)
+    else:
+        chosen.sort(key=lambda a: a in before)  # the ones never searched first
     OUT.mkdir(parents=True, exist_ok=True)
     stop_at, done, bad = time.time() + args.seconds, {}, []
     print(f'{len(chosen)} of {total} drafts, {len(spent)} left out as tired, {args.workers} workers, rounds of {args.per_func} s', flush=True)
@@ -458,6 +466,7 @@ def main():
     p.add_argument('--min-score', type=float, default=0.95)
     p.add_argument('--near', type=int, default=0, metavar='WORDS',
                    help='instead of the score: every draft whose converted form is at most this many words apart')
+    p.add_argument('--within', type=int, default=0, metavar='WORDS', help='only those whose saved form is this close, the nearest first')
     p.add_argument('--again', action='store_true', help='also the drafts searched before from the same form')
     p.add_argument('--sample', type=int, default=0)
     p.add_argument('--only', nargs='+', type=hexa)

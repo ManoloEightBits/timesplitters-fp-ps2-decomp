@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """A long run of draft_permute.py that does not hold the repository: it works on a copy, so src/ can change meanwhile.
 
-  permute_session.py start [--hours 5] [--per-func S ...] [-w N] [--seed N] [--on-mains] [--dry-run]
+  permute_session.py start [--hours 5] [--within WORDS] [--per-func S ...] [-w N] [--seed N] [--on-mains] [--dry-run]
   permute_session.py status       what the last session has found so far
   permute_session.py stop         ends it; what each finished function gave is kept
 
 `start` makes a git worktree in <work>/permute_session/repo with the files as they are now, uncommitted ones included, saves a copy of
-<work>/draft_permute, and leaves the run in the background, with the computer kept awake. Every open draft is searched again, also those
-draft_permute.py calls tired: use it when mutations.py or the converter have new forms. The matches go to <work>/draft_permute as
+<work>/draft_permute, and leaves the run in the background, with the computer kept awake. The drafts within 60 words are searched
+again, the nearest first, also those draft_permute.py calls tired: use it when mutations.py or the converter have new forms. The matches go to <work>/draft_permute as
 usual: afterwards, in the repository, `draft_permute.py apply`, then `polish --apply`, then check_all.py.
 """
 import argparse
@@ -66,7 +66,7 @@ def start(args):
         raise SystemExit('a session is running: permute_session.py status')
     if shutil.disk_usage(WORK).free < 2 << 30:
         raise SystemExit('less than 2 GB free')
-    command = ['tools/py', 'tools/analysis/draft_permute.py', 'run', '--near', str(args.near), '--again', '--tired', '100000000',
+    command = ['tools/py', 'tools/analysis/draft_permute.py', 'run', '--near', '10000', '--within', str(args.within), '--again', '--tired', '100000000',
                '--per-func', *map(str, args.per_func), '--seconds', str(int(args.hours * 3600)), '--seed', str(args.seed), '-w', str(args.workers)]
     if args.on_mains:
         command.append('--on-mains')
@@ -112,7 +112,7 @@ def main():
     sub = ap.add_subparsers(dest='cmd', required=True)
     s = sub.add_parser('start')
     s.add_argument('--hours', type=float, default=5)
-    s.add_argument('--near', type=int, default=10000, metavar='WORDS', help='only drafts this close (default: all)')
+    s.add_argument('--within', type=int, default=60, metavar='WORDS', help='only drafts whose saved form is this close; 0: all')
     s.add_argument('--per-func', type=float, nargs='+', default=[10, 45, 120], metavar='S')
     s.add_argument('-w', '--workers', type=int, default=12, help='fewer when something else is running')
     s.add_argument('--seed', type=int, default=int(time.strftime('%j')))

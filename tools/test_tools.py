@@ -1785,6 +1785,11 @@ class NewMutations(unittest.TestCase):
 
 
 class PermuteSession(unittest.TestCase):
+    def test_within_takes_the_nearest_first(self):
+        import draft_permute
+        before = {1: {'best': [9, 5]}, 2: {'best': [200, 90]}, 3: {'best': [2, 1]}}
+        self.assertEqual(draft_permute.within([1, 2, 3, 4], before, 60), [3, 1])
+
     def test_summary_keeps_the_best_of_each_function(self):
         import permute_session
         log = 'better 00100000   9 ->   4 of  20 words\nsame   00100000   4 ->   4 of  20 words\nMATCH  00200000   2 ->   0 of  30 words\n'
