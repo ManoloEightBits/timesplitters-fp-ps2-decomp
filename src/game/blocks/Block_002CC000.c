@@ -727,3 +727,16 @@ u32 GSBufferWidth(UnkObj2CD2B8 *arg0, s32 arg1)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x002CE578) */
+s32 func_002CE578(s32 arg0)
+{
+    s32 sp0;
+    emCreateTexture(0, 0, 1, 1, 0, &sp0, 0);
+    ImageMakePalette(*(s32 *)thistexbuf + (sp0 * 0x68), arg0);
+    if (arg0 != 0)
+    {
+        func_002CE600(sp0);
+    }
+    return sp0;
+}

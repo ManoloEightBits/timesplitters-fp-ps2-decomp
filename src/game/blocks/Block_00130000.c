@@ -633,3 +633,11 @@ s32 func_00130908(void)
     }
     return var_s0;
 }
+
+/* Synthesized from m2c (0x00133A28) */
+s32 func_00133A28(void)
+{
+    s32 sp0;
+    func_0012CE88(func_0012F7A8(), &sp0, 0);
+    return sp0;
+}

@@ -114,7 +114,7 @@ typedef struct UnkObj12CE48
     f32 mField08; /* 0x08 */
 } UnkObj12CE48;
 
-void func_0012CE48(UnkObj12CE48 *arg0)
+void func_0012CE48(UnkObj12CE48 *arg0, s32 arg1, s32 arg2)
 {
     func_0012CD08(*(s32 *)((arg0->mField04 * 4) + data_006227BC), arg0->mField08);
 }
@@ -704,4 +704,14 @@ extern char data_00624520;
 s64 func_0012C948(s32 arg0)
 {
     return *(s64 *)(*(s16 *)((arg0 * 2) + &data_00624520) * 8 + &data_006227C0);
+}
+
+/* Synthesized from m2c (0x0012D0B8) */
+s32 func_0012D0B8(s32 arg0)
+{
+    s32 sp0;
+    s32 sp4;
+
+    func_0012CE48(arg0 + 0xD0, &sp0, &sp4);
+    return sp0;
 }

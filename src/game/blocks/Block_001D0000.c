@@ -530,3 +530,118 @@ s32 func_001D3570(s32 arg0)
     }
     return var_v0;
 }
+
+f32 func_00118B28(f32 *, f32 *, f32 *, s32, s32);
+void func_00191DF8(void *, void *, s32, s32);
+void matrixVecMulAligned(s32, f32 *);
+void func_00276488(void *, f32 *);
+
+/* Synthesized from m2c (0x001D1340) */
+typedef struct UnkObj1D1340
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x5C];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj1D1340;
+typedef struct UnkObj1D1340_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj1D1340_arg1;
+typedef struct UnkObj1D1340_temp_s0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    char pad18[0x4];
+    u16 mField1C; /* 0x1C */
+    u16 mField1E; /* 0x1E */
+} UnkObj1D1340_temp_s0;
+typedef struct UnkObj1D1340_temp_s3
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj1D1340_temp_s3;
+typedef struct UnkObj1D1340_sp0
+{
+    char pad00[0x40];
+} UnkObj1D1340_sp0;
+typedef struct UnkObj1D1340_sp40
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj1D1340_sp40;
+typedef struct UnkObj1D1340_sp50
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj1D1340_sp50;
+typedef struct UnkObj1D1340_sp60
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj1D1340_sp60;
+
+s32 func_001D1340(UnkObj1D1340 *arg0, UnkObj1D1340_arg1 *arg1)
+{
+    UnkObj1D1340_sp0 sp0;
+    UnkObj1D1340_sp40 sp40;
+    UnkObj1D1340_sp50 sp50;
+    UnkObj1D1340_sp60 sp60;
+    s32 sp70;
+    f32 temp_f0;
+    f32 var_f20;
+    s32 *temp_s4;
+    s32 temp_s5;
+    s32 var_s2;
+    void *temp_s0;
+    void *temp_s3;
+
+    temp_s3 = arg0->mField04;
+    var_f20 = 3.4028235e+38f;
+    temp_s4 = ((UnkObj1D1340_temp_s3 *)temp_s3)->mField04;
+    sp70 = -1;
+    temp_s5 = (u8 *)temp_s4 - (*temp_s4 * 0xB0);
+    func_00191DF8(&sp0, arg0, 0, 0);
+    sp40.mField00 = arg1->mField00 - arg0->mField64;
+    sp40.mField04 = arg1->mField04 - arg0->mField68;
+    sp40.mField08 = arg1->mField08 - arg0->mField6C;
+    func_00276488(&sp0, &sp40);
+    for (var_s2 = 0; var_s2 < *temp_s4; var_s2++)
+    {
+        temp_s0 = *((void **)((var_s2 * 0xB0) + (u8 *)(temp_s5 + 0xA0)));
+        if (temp_s0 != ((void *)0))
+        {
+            sp50.mField00 = ((UnkObj1D1340_temp_s0 *)temp_s0)->mField00;
+            sp50.mField04 = ((UnkObj1D1340_temp_s0 *)temp_s0)->mField04;
+            sp50.mField08 = ((UnkObj1D1340_temp_s0 *)temp_s0)->mField08;
+            sp60.mField00 = ((UnkObj1D1340_temp_s0 *)temp_s0)->mField0C;
+            sp60.mField04 = ((UnkObj1D1340_temp_s0 *)temp_s0)->mField10;
+            sp60.mField08 = ((UnkObj1D1340_temp_s0 *)temp_s0)->mField14;
+            matrixVecMulAligned(((UnkObj1D1340_temp_s3 *)temp_s3)->mField10 + (((UnkObj1D1340_temp_s0 *)temp_s0)->mField1C << 6), &sp50);
+            matrixVecMulAligned(((UnkObj1D1340_temp_s3 *)temp_s3)->mField10 + (((UnkObj1D1340_temp_s0 *)temp_s0)->mField1E << 6), &sp60);
+            temp_f0 = func_00118B28(&sp40, &sp50, &sp60, 0, 0);
+            if (temp_f0 < var_f20)
+            {
+                var_f20 = temp_f0;
+                sp70 = var_s2;
+            }
+        }
+    }
+    return sp70;
+}
