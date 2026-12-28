@@ -268,6 +268,12 @@ def classify(obj, addresses, discarded=()):
     return linked, kept
 
 
+def defined_variables(obj, addresses):
+    """The variables with an address in the game that an object defines itself."""
+    return sorted({name for name, _, _, kind, shndx in obj.symbols()
+                   if kind == STT_OBJECT and 0 < shndx < len(obj.sections) and name in addresses})
+
+
 def compile_functions(source, addresses, game):
     """Compile one source with -ffunction-sections (cached by its content and flags), settle its local data and
     rename the functions that cannot be linked. Returns (object, {linked function: size}, {kept function: why})."""
@@ -298,7 +304,9 @@ def compile_functions(source, addresses, game):
         renamed.write_bytes(text.encode('latin-1'))
         verify.assemble(renamed.relative_to(ROOT), relinked.relative_to(ROOT), compiler)
         resolve_local_data(relinked, settled, addresses, game)
-    binutils('objcopy', '-R', '.gnu.linkonce.d.*', '-R', '.gnu.linkonce.r.*', settled, obj)
+    # The variables come from the game's data: those a file defines must not hide their addresses from the other files.
+    local = [arg for name in defined_variables(verify.Elf32(settled), addresses) for arg in ('-L', name)]
+    binutils('objcopy', '-R', '.gnu.linkonce.d.*', '-R', '.gnu.linkonce.r.*', *local, settled, obj)
     return obj, linked, kept
 
 

@@ -74,7 +74,9 @@ import ts2_match  # noqa: E402
 import use_struct  # noqa: E402
 import use_types  # noqa: E402
 import ts2_symbols  # noqa: E402
+import annotate  # noqa: E402
 import body_variants  # noqa: E402
+import source_combos  # noqa: E402
 import store_perms  # noqa: E402
 import variant_sweep  # noqa: E402
 
@@ -94,6 +96,15 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertEqual(verify.resolve(0x8F820000, verify.R_MIPS_GPREL16, target), 0x8F820010)
         self.assertEqual(verify.resolve(0x8F820004, verify.R_MIPS_GPREL16, verify.GP - 8), 0x8F82FFFC)
 
+    def test_name_global_constructors(self):
+        made = b'_Z41__static_initialization_and_destruction_0ii'
+        asm = b'\t.ent\t' + made + b'\n' + made + b':\n\tj\t$31\n_GLOBAL__I_gA:\n\tj\t' + made + b'\n'
+        out = verify.name_global_constructors(asm)
+        self.assertEqual(out.count(made + b'_gA'), 4)  # .ent, label, call and .globl
+        self.assertIn(b'\t.globl\t_GLOBAL__I_gA\n', out)
+        self.assertEqual(verify.name_global_constructors(out.replace(b'.globl', b'.x')).count(b'_gA_gA'), 0)
+        self.assertEqual(verify.name_global_constructors(b'func:\n\tj\t$31\n'), b'func:\n\tj\t$31\n')
+
     def test_cflags_by_address(self):
         self.assertIn('-fno-omit-frame-pointer', verify.cflags_for_addr(0x00100000))
         self.assertIn('-fno-omit-frame-pointer', verify.cflags_for_addr(0x005F8C50))  # a game listener
@@ -102,6 +113,9 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertNotIn('-fno-exceptions', verify.cflags_for('src/game/online/listeners.cpp'))
         self.assertIn('-fno-omit-frame-pointer', verify.cflags_for('src/game/online/listeners.cpp'))
         self.assertIn('-fno-exceptions', verify.cflags_for('src/game/online/shared_online.c'))
+        for source, small in (('src/game/online/listeners.cpp', '-G0'), ('src/game/blocks/Block_00104000.c', '-G0'),
+                              ('src/fesl/misc.cpp', '-G8')):
+            self.assertIn(small, verify.cflags_for(source))
         self.assertEqual(verify.block_addr('src/game/blocks/Block_00570000.c'), 0x00570000)
         self.assertIsNone(verify.block_addr('src/game/Player.cpp'))
 
@@ -398,9 +412,34 @@ class ToolsUnitTests(unittest.TestCase):
                     'tools/analysis/dump_data.py', 'tools/analysis/scratch_cc.py',
                     'tools/analysis/wrap_nonmatching.py', 'tools/analysis/unwrap_nonmatching.py',
                     'tools/analysis/check_nonmatching_build.py', 'tools/analysis/format_bodies.py',
-                    'tools/analysis/name_evidence.py', 'tools/analysis/migrate_fesl.py'):
+                    'tools/analysis/name_evidence.py', 'tools/analysis/migrate_fesl.py',
+                    'tools/analysis/annotate.py', 'tools/analysis/source_combos.py'):
             p = subprocess.run([sys.executable, rel, '--help'], cwd=ROOT, text=True, capture_output=True)
             self.assertEqual(p.returncode, 0, '%s --help failed: %s' % (rel, p.stderr))
+
+
+class TestSourceCombos(unittest.TestCase):
+    def test_choices(self):
+        fixed, options = source_combos.split_choices('int @@{a@|b}@@ = @@{1@|2@|3}@@;')
+        self.assertEqual(source_combos.fill(fixed, options, (1, 2)), 'int b = 3;')
+        self.assertEqual(len(source_combos.picks(options, 100)), 6)
+        self.assertEqual(len(source_combos.picks(options, 4)), 4)
+
+    def test_distance(self):
+        a, b, c = 0x24020001, 0x24030001, 0x03E00008
+        self.assertEqual(source_combos.distance([a, c], [a, c], []), 0)
+        self.assertEqual(source_combos.distance([a, c], [b, a, c], [0, 1]), 1)  # one word more at the start
+        self.assertEqual(source_combos.distance([a], [a + 1], [0]), 1)  # the same but for an immediate
+
+
+class TestAnnotate(unittest.TestCase):
+    def test_branch_target(self):
+        self.assertEqual(annotate.branch_target(0x10400003, 0x100), 0x110)
+        self.assertEqual(annotate.branch_target(0x1000FFFF, 0x100), 0x100)
+        self.assertIsNone(annotate.branch_target(0x24020001, 0x100))
+
+    def test_names(self):
+        self.assertEqual(annotate.names_by_address({'func_00000010': 16, 'real': 16}), {16: 'real'})
 
 
 class TestElementPointers(unittest.TestCase):

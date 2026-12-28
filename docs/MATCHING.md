@@ -10,7 +10,7 @@ patterns learned on ee-gcc 2.95.3 in `whirl-tour-ps2-decomp` that have to be che
 
 | Code | Flags | Where (`docs/BINARY.md`, "Code regions") |
 | :--- | :--- | :--- |
-| The game's | `-O2 -g -G8 -fno-rtti -fno-exceptions -fno-omit-frame-pointer` | `.text` `0x00100000..0x005701C8`, linkonce `0x005F8050..0x005FAC50` |
+| The game's | `-O2 -g -G0 -fno-rtti -fno-exceptions -fno-omit-frame-pointer` | `.text` `0x00100000..0x005701C8`, linkonce `0x005F8050..0x005FAC50` |
 | The C/C++ runtime's | `-O2 -g -G8 -fno-rtti -fno-exceptions` | the rest of `.text` `0x005701C8..0x005E1388` |
 | Fesl's | the runtime's and `-fno-strict-aliasing` | `.text` `0x0058F2C8..0x005B15E0`, linkonce `0x005FAC50..0x0060CCE0` |
 
@@ -25,7 +25,7 @@ and look again if a construction fails with every flag tried.
 build and flag set and compared with the game by `tools/analysis/cc_table.py`:
 
 ```bash
-G="-O2 -g -G8 -fno-rtti -fno-exceptions -fno-omit-frame-pointer"; L="-O2 -g -G8 -fno-rtti -fno-exceptions"
+G="-O2 -g -G0 -fno-rtti -fno-exceptions -fno-omit-frame-pointer"; L="-O2 -g -G8 -fno-rtti -fno-exceptions"
 tools/py tools/analysis/cc_table.py tools/probes/listeners.cpp --flags "$G" --flags "$L"
 tools/py tools/analysis/cc_table.py tools/probes/fesl_bool.cpp --flags "$G" --flags "$L"
 ```
@@ -52,9 +52,14 @@ tools/py tools/analysis/cc_table.py tools/probes/fesl_bool.cpp --flags "$G" --fl
   but the C++ runtime's, and 356 bytes of `.gcc_except_table`. `-G0` and `-G8` give the same code for these probes;
   see the next section.
 
-### `-G8`: which variables go through `$gp` (2026-12-28)
+### `-G0` and `-G8`: which variables go through `$gp` (2026-12-28)
 
-`-G8` is the compiler's default, and it is what the game and Fesl were built with. This compiler reads through `$gp` only
+The game was built with `-G0`, and Fesl and the C/C++ runtime with `-G8`, the compiler's default. Until 2026-12-28 we had `-G8` for the
+game too: nothing but the strings and the variables a file defines tells them apart. The game's strings of up to 7 characters are in
+`.rodata` (over a thousand uses, against 300 in `.sdata` from Fesl), its global objects are not reached through `$gp`, and
+all that matched with `-G8` matches with `-G0`. The exception is `0x00102000..0x00104000`, which does use `$gp`.
+
+With `-G8` this compiler reads through `$gp` only
 the variables of 8 bytes or less that **the same file defines**; an `extern` one is reached with `lui` and an offset, as
 with `-G0`. Strings of up to 7 characters go to `.sdata`, also reached with `lui`.
 
@@ -125,6 +130,17 @@ flag: without it four functions of `LanTheaterEmulator` stop matching (both cons
 - **`verify.py` does not compare the text of a string** that no symbol names: a wrong letter still "matches".
   `rebuild.py` does, and lists the function as kept because it "uses data from its own object file that the game's copy
   doesn't confirm". That was `"I"` for `"B"` in `MessengerServiceImpl::AddRoster`.
+
+### Global objects: the functions the compiler makes (2026-12-28)
+
+A function that compares its two arguments with `0xFFFF` and 1 or 0 and builds or destroys globals is not anybody's code: the
+compiler makes it from the global objects of a C++ file (`__static_initialization_and_destruction_0(int, int)`), with one or two
+that call it (`_GLOBAL__I_...` to build, `_GLOBAL__D_...` to destroy). Write the **objects**, in the order of the function, with
+constructors and destructors that are inline if their code is there (`src/game/online/globals_*.cpp`).
+
+- The names repeat in every file, so `verify.py` adds that of the first global: `..._0ii_data_006FCD88`. They go in `config/symbols.txt`.
+- The objects have to have their address there too. `rebuild.py` takes the data from the game.
+- The first global is the first one **of the file**, function or object. The tables are in `docs/BINARY.md`, "Where the C++ files end".
 
 ### Exceptions, and what a function's `throw()` changes (2026-12-28)
 

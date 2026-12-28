@@ -59,9 +59,9 @@ CPPFLAGS = ['-nostdinc', '-Iinclude', '-Isrc']
 # runtime, Fesl, Sony's) do not (docs/BINARY.md, "Code regions"). No RTTI anywhere but the C++ runtime.
 # -g changes code: the labels of the line numbers keep `as` from moving an instruction into the delay slot of the
 # next statement's call (docs/MATCHING.md, "The game was built with -g").
-# -G8 (the compiler's default): short strings go to .sdata, as in the game, and only the variables a file defines
-# itself are read through $gp; `extern` ones are not (docs/MATCHING.md, "-G8"). Sony's SDK libraries need -G0.
-CFLAGS = ['-O2', '-g', '-G8', '-fno-rtti', '-fno-exceptions', '-fno-omit-frame-pointer']
+# -G0: the game's short strings are in .rodata and the variables it defines are not read through $gp. Fesl and the C/C++
+# runtime have -G8, the compiler's default: there both are the other way round (docs/MATCHING.md, "`-G0` and `-G8`").
+CFLAGS = ['-O2', '-g', '-G0', '-fno-rtti', '-fno-exceptions', '-fno-omit-frame-pointer']
 # The C++ of the game's online code was built with exceptions: a function with an object to destroy has the code
 # that destroys it when something throws (docs/MATCHING.md, "Exceptions").
 ONLINE_CFLAGS = [f for f in CFLAGS if f != '-fno-exceptions']
@@ -436,6 +436,21 @@ def assemble(asm, obj, compiler=COMPILER, cwd=ROOT, comp_dir=None):
                            windows)
 
 
+STATIC_INIT = b'_Z41__static_initialization_and_destruction_0ii'
+
+
+def name_global_constructors(asm):
+    """The compiler makes a function that builds and destroys the global objects of a C++ file, with the same name in every
+    file, and one or two that call it, named after the first global (`_GLOBAL__I_<it>`, `_GLOBAL__D_<it>`). The first gets
+    that ending too, `<name>_<global>`, and all become global symbols, so that config/symbols.txt can give their addresses."""
+    m = re.search(rb'(?m)^_GLOBAL__[ID]_([\w$.]+):', asm)
+    if m is None:
+        return asm
+    asm = re.sub(STATIC_INIT + rb'(?![\w$])', STATIC_INIT + b'_' + m[1], asm)
+    made = re.findall(rb'(?m)^((?:_GLOBAL__[ID]_|' + STATIC_INIT + rb')[\w$.]*):', asm)
+    return asm + b''.join(b'\t.globl\t' + name + b'\n' for name in made)
+
+
 def compile_source(source, obj, compiler=COMPILER, cflags=None, defines=(), cwd=ROOT, comp_dir=None):
     """Compile `source` to assembly with `compiler` and assemble it into `obj` (paths relative to `cwd`, which
     holds `include` and `src`). Returns the warnings printed, if any. The .s is kept next to the object."""
@@ -444,8 +459,12 @@ def compile_source(source, obj, compiler=COMPILER, cflags=None, defines=(), cwd=
     asm = Path(obj).with_suffix('.s')
     tool = wine_path(comp_root / spec['tool']) + '\\' if windows else str(comp_root / spec['tool']) + '/'
     args = ['-B' + tool] + CPPFLAGS + ['-D' + d for d in defines] + list(cflags) + ['-S', '-o', str(asm), str(source)]
-    notes = [_run_with_retry(wine + [str(comp_root / spec['driver'])] + args, env, cwd, windows),
-             assemble(asm, obj, compiler, cwd, comp_dir)]
+    notes = [_run_with_retry(wine + [str(comp_root / spec['driver'])] + args, env, cwd, windows)]
+    text = (Path(cwd) / asm).read_bytes()
+    named = name_global_constructors(text)
+    if named != text:
+        (Path(cwd) / asm).write_bytes(named)
+    notes.append(assemble(asm, obj, compiler, cwd, comp_dir))
     return '\n'.join(n for n in notes if n)
 
 
