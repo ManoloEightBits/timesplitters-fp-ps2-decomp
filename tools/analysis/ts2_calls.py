@@ -6,6 +6,7 @@
     tools/py tools/analysis/ts2_calls.py sweep [--min 0.5] [--margin 0.15] [--tokens 12]    every TS2 function against all of ours
     tools/py tools/analysis/ts2_calls.py lay [FILE.c]                those pairs in the order of their file, and what fits between
     tools/py tools/analysis/ts2_calls.py fields                      the fields of TS2's structs, and where ours has them
+    tools/py tools/analysis/ts2_calls.py side NAME ...               the variables of those pairs, side by side
     tools/py tools/analysis/ts2_calls.py globals [--min 1]           the variables those pairs read and write at the same place
 
 The accepted pairs are the names in config/symbols.txt that TS2 has too, and the ones given. `votes` lines up the calls of each
@@ -15,9 +16,11 @@ function with every one of ours within a factor of two in size; the compilers di
 much. `sweep` keeps the pairs that are the best of both sides by that margin. `lay` keeps
 those that follow the order of their TS2 file, near one another, then looks between each two for functions alike in code
 (`+` in the list), as `sweep` cannot tell small ones from others far away. `globals` lines up the code of each named pair and votes for the variables
-used at the same point. `fields` does the same for what is
+used at the same point; `side NAME ...` prints the variables of those pairs next to each other, to check a vote. `fields` does the same for what is
 read and written through a parameter, with the struct TS2 gives it: only offsets, so look at the type too. None is enough alone: read both functions, and see docs/STANDARDS.md for the citation a name needs."""
 import argparse
+import bisect
+import itertools
 import multiprocessing
 import re
 import sys
@@ -131,6 +134,20 @@ def shared_globals(mem1, mem2, size1, size2, pairs, data1, data2, gp):
     return found
 
 
+def show_sides(data, objs, real):
+    """Prints the variables of each pair of functions, in order, TS2 on the left and ours on the right."""
+    def text(token, addr, ours):
+        if ours:
+            return f"{token[:-2]:6} {addr:08X} {'' if real.get(addr, 'data_').startswith('data_') else real[addr]}"
+        k = bisect.bisect_right([o[0] for o in objs], addr) - 1
+        return f"{token[:-2]:6} {objs[k][2]}{f'+0x{addr - objs[k][0]:X}' if addr != objs[k][0] else ''}"
+    for one, two in data:
+        print("--")
+        rows = [[text(x, g, side) for x, g in refs if g is not None] for side, refs in enumerate((one, two))]
+        for left, right in itertools.zip_longest(*rows, fillvalue=''):
+            print(f'{left:40} {right}')
+
+
 def parameter_structs(elf, mdebug):
     """({function: [name of the struct each parameter points to, or None]}, {struct: its STABS definition})."""
     out, structs = {}, {}
@@ -231,7 +248,7 @@ def between(chain, member, mine, want):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('cmd', choices=('votes', 'rank', 'sweep', 'lay', 'globals', 'fields'))
+    ap.add_argument('cmd', choices=('votes', 'rank', 'sweep', 'lay', 'globals', 'side', 'fields'))
     ap.add_argument('pairs', nargs='*', metavar='NAME=ADDRESS')
     ap.add_argument('--min', type=float, default=0.5)
     ap.add_argument('--margin', type=float, default=0.15)
@@ -274,13 +291,17 @@ def main():
                 name = f"{field['type']} {field['name']}" + (f"+0x{off - field['bit_off'] // 8:X}" if off > field['bit_off'] // 8 else '') if field else '?'
                 print(f'  {off:4X} {name:34} = ' + '  '.join(f"{o:X} ({len(w)}: {' '.join(sorted(w)[:3])})" for o, w in sorted(ours.items(), key=lambda q: -len(q[1]))[:3]))
         return
-    if args.cmd == 'globals':
-        import bisect
+    if args.cmd in ('globals', 'side'):
         loaded = ts2_symbols.load_ts2_demo(getattr(tsfp_paths, 'TS2_DEMO', None))
         objs = sorted((o['addr'], o['size'], o['name'], o['file']) for o in next(x for x in loaded if isinstance(x, list) and x and x is not loaded[1] and 'size' in x[0]
                                                                               and x[0]['addr'] not in theirs))
         starts = [o[0] for o in objs]
         pairs = {where[n][0]: a for n, a in {**known, **given}.items() if len(where[n]) == 1}
+        if args.cmd == 'side':
+            data = [(references(mem1, t, size1[t], lambda x: x >= objs[0][0], global_pointer(loaded[0])),
+                     references(mem2, a, size2[a], lambda x: 0x0061A000 <= x < 0x00900000)) for t, a in pairs.items() if a in size2 and (names[t][0] in args.pairs or names[t][0] in given)]
+            show_sides(data, objs, {a: n for n, a in verify.load_symbols().items()})
+            return
         votes_for = shared_globals(mem1, mem2, size1, size2, pairs, lambda x: x >= objs[0][0], lambda x: 0x0061A000 <= x < 0x00900000, global_pointer(loaded[0]))
         real, rows = {a: n for n, a in verify.load_symbols().items()}, []
         for g1, count in votes_for.items():
