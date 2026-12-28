@@ -2,7 +2,7 @@
 """Random rewrites of the body of a C function, and the steps that undo the ones a match does not need.
 
 A module of draft_permute.py, from Whirl Tour's cpp_permute.py. mutate(body, rng) changes the order of statements, temporaries,
-do/while(0), comparisons, operands, loops or integer types; simpler(body, old) gives every body one cleaning step away,
+do/while(0), comparisons, operands, loops, conversions, the type a word is stored as, or integer types; simpler(body, old) gives every body one cleaning step away,
 and noise(body, old) says how far one is from what a person would write. Bodies are the lines between the braces, with
 each brace on its own line. Prints nothing by itself.
 """
@@ -446,7 +446,142 @@ def m_nest(lines, rng):
             + ['    ' + x if x else x for x in lines[i + 2:e]] + [ind + '    }'] + lines[e:])
 
 
-MUTATORS = [(m_branches, 3), (m_nest, 2), (m_zero, 3), (m_swap, 5), (m_move, 4), (m_wrap, 5), (m_unwrap, 2), (m_temp, 5), (m_inline, 3), (m_alias, 4), (m_reuse, 2),
+def braces_from(lines, i):
+    """Index of the line that closes the braces opened at line i, or None."""
+    close = indent_of(lines[i]) + '}'
+    return next((k for k in range(i + 1, len(lines)) if lines[k] == close), None) if i < len(lines) and lines[i].strip() == '{' else None
+
+
+ASSIGN = re.compile(r'^(\s*)([^=;()]+|\*\([^()]*\*\)&?[^=;()]+) = ([^=;][^;]*);$')
+
+
+def m_ternary(lines, rng):
+    """`if (c) { x = a; } else { x = b; }` <-> `x = (c) ? a : b;`, and `if (c) { x = a; }` -> `x = (c) ? a : x;`"""
+    found = []
+    for i, line in enumerate(lines):
+        m = re.match(r'(\s*)(.+?) = \((.+?)\) \? ([^?:;]+) : ([^?:;]+);$', line)
+        if m and not DECL.match(line) and m[3].count('(') == m[3].count(')'):
+            pad, x, c, a, b = m.groups()
+            found.append((i, i + 1, [f'{pad}if ({c})', pad + '{', f'{pad}    {x} = {a};', pad + '}']
+                          + ([] if b == x else [pad + 'else', pad + '{', f'{pad}    {x} = {b};', pad + '}'])))
+        m = re.match(r'(\s*)if \((.+)\)$', line)
+        if not m or braces_from(lines, i + 1) != i + 3 or not (a := ASSIGN.match(lines[i + 2])):
+            continue
+        if lines[i + 4:i + 5] == [m[1] + 'else']:
+            b = ASSIGN.match(lines[i + 6]) if braces_from(lines, i + 5) == i + 7 else None
+            if b and a[2] == b[2]:
+                found.append((i, i + 8, [f'{m[1]}{a[2]} = ({m[2]}) ? {a[3]} : {b[3]};']))
+        elif re.fullmatch(IDENT, a[2]):
+            found.append((i, i + 4, [f'{m[1]}{a[2]} = ({m[2]}) ? {a[3]} : {a[2]};']))
+    if not found:
+        return None
+    i, j, now = rng.choice(found)
+    return lines[:i] + now + lines[j:]
+
+
+STORE = re.compile(r'^(\s*)(\*\((?:s32|u32) \*\)&)?((?:%s|\([^=;]*\))(?:(?:->|\.)%s|\[[^\[\]=]*\])+) = ([^=;][^;]*);$' % (IDENT, IDENT))
+
+
+def m_punned_store(lines, rng):
+    """A word stored as another type, or back: the compiler may move it only past what cannot be the same object. The score
+    rejects it when the field is not a word."""
+    found = [(i, m) for i, x in enumerate(lines) if (m := STORE.match(x)) and not DECL.match(x)]
+    if not found:
+        return None
+    i, m = rng.choice(found)
+    value = m[4]
+    if m[2]:
+        now = f'{m[1]}{m[3]} = {value};'
+    else:
+        kind = rng.choice(['s32', 's32', 'u32', 'void *'])
+        now = f"{m[1]}*({kind}{'' if kind.endswith('*') else ' '}*)&{m[3]} = ({kind})({value});"
+    return lines[:i] + [now] + lines[i + 1:]
+
+
+def m_cast(lines, rng):
+    """An integer conversion added to an operand of a comparison, a sum or a call, or taken away."""
+    if rng.random() < 0.4:
+        found = [(i, m) for i, x in enumerate(lines) for m in re.finditer(r'(?<![\w*])\((?:%s)\) ?(?=[\w(])' % '|'.join(INT_TYPES), x)]
+        now = ''
+    else:
+        found = [(i, m) for i, x in enumerate(lines) if not BARE_DECL.match(x)
+                 for m in re.finditer(r'(?<=[(,=<>+&|] )(?=%s\b(?! ?\())|(?<=[(])(?=%s (?:[<>=!]=|[<>+&-]))' % (IDENT, IDENT), x)]
+        now = '(%s) ' % rng.choice(INT_TYPES)
+    if not found:
+        return None
+    i, m = rng.choice(found)
+    return lines[:i] + [lines[i][:m.start()] + now + lines[i][m.end():]] + lines[i + 1:]
+
+
+def m_onto_parameter(lines, rng):
+    """A local kept in a parameter that nothing uses from there on: `x = f(arg0);` as `arg0 = f(arg0);`."""
+    found, text = [], '\n'.join(lines)
+    for i, line in enumerate(lines):
+        m = DECL.match(line) or ASSIGN.match(line)
+        name = m and m[len(m.groups()) - 1].strip()
+        if not m or indent_of(line) != '    ' or not re.fullmatch(IDENT, name) or re.match(r'arg\d', name) or 'data_' in name:
+            continue
+        before = [x for x in lines[:i] if not BARE_DECL.match(x)]
+        if any(re.search(r'\b%s\b' % name, x) for x in before) or not re.search(r'\b%s\b' % name, '\n'.join(lines[i + 1:])):
+            continue
+        rest = '\n'.join(lines[i + 1:])
+        found += [(i, name, m[len(m.groups())], a) for a in sorted(set(re.findall(r'\barg\d+\b', text)))
+                  if not re.search(r'\b%s\b' % a, rest)]
+    if not found:
+        return None
+    i, name, value, arg = rng.choice(found)
+    return ([x for x in lines[:i] if not ((b := BARE_DECL.match(x)) and b[2] == name)] + [f'    {arg} = (__typeof__({arg}))({value});']
+            + [re.sub(r'\b%s\b' % name, arg, x) for x in lines[i + 1:]])
+
+
+def m_count_down(lines, rng):
+    """A loop whose counter only counts, from the number of rounds to zero."""
+    found = []
+    for i, line in enumerate(lines):
+        m = re.match(r'(\s*)for \((\w+) = 0; \2 < ([^;]+); \2(?:\+\+| \+= 1)\)$', line)
+        end = m and block_end(lines, i)
+        if end and not re.search(r'\b%s\b' % m[2], '\n'.join(lines[i + 1:])):
+            found.append((i, m))
+    if not found:
+        return None
+    i, m = rng.choice(found)
+    pad, n, count = m.groups()
+    return lines[:i] + [pad + rng.choice([f'for ({n} = {count}; --{n} >= 0;)', f'for ({n} = {count} - 1; {n} >= 0; {n}--)',
+                                          f'for ({n} = {count}; {n} > 0; {n}--)', f'for ({n} = {count}; {n} != 0; {n}--)'])] + lines[i + 1:]
+
+
+def m_through(lines, rng):
+    """`x = f(); g = x;` <-> `g = x = f();`: the address of g is taken before the value or after it."""
+    found = []
+    for i, line in enumerate(lines):
+        a, b = ASSIGN.match(line), ASSIGN.match(lines[i + 1]) if i + 1 < len(lines) else None
+        if a and b and b[3] == a[2] and not DECL.match(line) and not DECL.match(lines[i + 1]) and re.fullmatch(IDENT, a[2]):
+            found.append((i, i + 2, [f'{a[1]}{b[2]} = {a[2]} = {a[3]};']))
+        m = re.match(r'(\s*)([^=;]+?) = (%s) = ([^=;]+);$' % IDENT, line)
+        if m:
+            found.append((i, i + 1, [f'{m[1]}{m[3]} = {m[4]};', f'{m[1]}{m[2]} = {m[3]};']))
+    if not found:
+        return None
+    i, j, now = rng.choice(found)
+    return lines[:i] + now + lines[j:]
+
+
+def through_pointer(lines, name):
+    """The body with a local pointer to the global `name`, set at the top: its address is loaded at the start."""
+    new, text = fresh(lines), '\n'.join(lines)
+    if re.search(r'\b%s\[' % name, text):
+        return [f'    __typeof__(&{name}[0]) {new} = &{name}[0];'] + [re.sub(r'\b%s\b(?=\[)' % name, new, x) for x in lines]
+    now = [re.sub(r'&%s\b(?![\[.])' % name, new, x) for x in lines]
+    return [f'    __typeof__({name}) *{new} = &{name};'] + [re.sub(r'\b%s\b' % name, f'(*{new})', x) for x in now]
+
+
+def m_global_pointer(lines, rng):
+    names = sorted(set(re.findall(r'\bdata_[0-9A-F]{8}\b', '\n'.join(lines))))
+    return through_pointer(lines, rng.choice(names)) if names else None
+
+
+MUTATORS = [(m_ternary, 3), (m_punned_store, 4), (m_cast, 3), (m_onto_parameter, 3), (m_count_down, 2), (m_through, 2), (m_global_pointer, 2),
+            (m_branches, 3), (m_nest, 2), (m_zero, 3), (m_swap, 5), (m_move, 4), (m_wrap, 5), (m_unwrap, 2), (m_temp, 5), (m_inline, 3), (m_alias, 4), (m_reuse, 2),
             (m_split_decl, 3), (m_type, 2), (m_commute, 4), (m_compare, 3), (m_if_else, 2), (m_loop, 2), (m_compound, 2),
             (m_paren, 2), (m_chain, 1)]
 

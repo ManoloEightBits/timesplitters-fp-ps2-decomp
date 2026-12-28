@@ -223,6 +223,19 @@ C, 60 functions of the second stretch match with 2.96.
 - **2.96 never ends on some of m2c's drafts.** `verify.py` kills the compiler with all it started when the time is over, and
   `m2c_sweep.py` gives each draft 10 seconds.
 
+### Rewrites that brought the permuter back (2026-12-28)
+
+The permuter had stopped giving (3 functions in 5.6 million tries). Seven new rewrites in `mutations.py`, from the forms found by hand,
+compared on the same 143 drafts within 24 words, 8 seconds each: 0 matches before, 7 after; 11 with 30 seconds. Within 25 to 60
+words, 2 of 144. By what the matches used:
+- **A local pointer to a global** (`T *p = &data_X;`), the commonest: its address is loaded at the start and shared. It is also one of the
+  forms each search starts from now.
+- A default written with a ternary (`x = (c) ? 0.0f : x;`) in place of an `if`.
+- A word stored through another type (`*(void **)&p->f = ...`): the field has that type, and the store may move past others.
+- Also tried: integer conversions, a local kept in a parameter that is free, loops that count down, `g = x = f();`.
+
+So when the permuter dries up, add rewrites before giving it more time.
+
 ### The last forms of the runtime's near misses (2026-12-28)
 
 - `for (n = count; --n >= 0;)`: the counter is loaded and decreased in its own register; `n = count - 1` goes through

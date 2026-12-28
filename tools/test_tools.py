@@ -1755,5 +1755,42 @@ class LibraryNames(unittest.TestCase):
         self.assertEqual(apply_names.renamed_code(text, {0x100000: 'lgX'}, {}, 'printed'), '// name: printed\nvoid lgX(s32 a)\n{\n}\n')
 
 
+class NewMutations(unittest.TestCase):
+    def step(self, name, body):
+        import mutations
+        import random
+        got = {'\n'.join(r) for k in range(40) if (r := getattr(mutations, name)(body.split('\n'), random.Random(k)))}
+        return got
+
+    def test_ternary_both_ways(self):
+        whole = '    if (a > 0)\n    {\n        x = 1;\n    }\n    else\n    {\n        x = 2;\n    }'
+        self.assertEqual(self.step('m_ternary', whole), {'    x = (a > 0) ? 1 : 2;'})
+        self.assertEqual(self.step('m_ternary', '    x = (a > 0) ? 1 : 2;'), {whole})
+
+    def test_global_through_a_pointer(self):
+        self.assertEqual(self.step('m_global_pointer', '    data_00100000 = arg0;'),
+                         {'    __typeof__(data_00100000) *tmp1 = &data_00100000;\n    (*tmp1) = arg0;'})
+        self.assertEqual(self.step('m_global_pointer', '    return data_00100000[2];'),
+                         {'    __typeof__(&data_00100000[0]) tmp1 = &data_00100000[0];\n    return tmp1[2];'})
+
+    def test_onto_a_parameter_that_is_free(self):
+        self.assertEqual(self.step('m_onto_parameter', '    s32 x;\n    x = f(arg0);\n    g(x);'),
+                         {'    arg0 = (__typeof__(arg0))(f(arg0));\n    g(arg0);'})
+        self.assertEqual(self.step('m_onto_parameter', '    s32 x;\n    x = f(arg0);\n    g(x, arg0);'), set())
+
+    def test_count_down_only_when_nothing_reads_the_counter(self):
+        self.assertIn('    for (i = 4; --i >= 0;)\n    {\n        f();\n    }',
+                      self.step('m_count_down', '    for (i = 0; i < 4; i++)\n    {\n        f();\n    }'))
+        self.assertEqual(self.step('m_count_down', '    for (i = 0; i < 4; i++)\n    {\n        f(i);\n    }'), set())
+
+
+class PermuteSession(unittest.TestCase):
+    def test_summary_keeps_the_best_of_each_function(self):
+        import permute_session
+        log = 'better 00100000   9 ->   4 of  20 words\nsame   00100000   4 ->   4 of  20 words\nMATCH  00200000   2 ->   0 of  30 words\n'
+        count, found = permute_session.summary(log)
+        self.assertEqual((dict(count), found), ({'better': 1, 'MATCH': 1}, ['00200000']))
+
+
 if __name__ == '__main__':
     unittest.main()

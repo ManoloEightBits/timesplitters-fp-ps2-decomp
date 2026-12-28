@@ -119,7 +119,10 @@ class Bench:
         forms += [ssb.inline_constants(t), ssb.direct_globals(t), ssb.early_values(t), *branch_forms.repeated_defaults(t), *branch_forms.default_else(t)]
         forms += itertools.islice(index_loops.forms(t), 8) if '\ndo\n' in re.sub(r'(?m)^ +', '', t) else []
         good = [f for f in forms if f and '\n{' in f and f[:f.index('\n{')].strip() == self.signature]
-        return list(dict.fromkeys(self.body_of(f) for f in good))
+        bodies = [self.body_of(f) for f in good]
+        for name in sorted(set(re.findall(r'\bdata_[0-9A-F]{8}\b', bodies[0])))[:12] if bodies else ():
+            bodies.append('\n'.join(mutations.through_pointer(bodies[0].split('\n'), name)))
+        return list(dict.fromkeys(bodies))
 
     def batch(self, bodies):
         """[score or None] for each body, in one compilation and leaving out the ones with errors."""

@@ -73,6 +73,10 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      those functions. Tried and open, for reasons other than the vertices: `func_003F1838` (7 words) and `func_003483B0` (46 of 328), under `NON_MATCHING`;
      `func_00427E68` (the packing of the colour), `func_00123430` (vectors on the stack), `func_00428540` (which value goes in
      which saved register).
+   - **Five hours of permuter with new rewrites** (the owner's choice, 2026-12-28; `docs/MATCHING.md`, "Rewrites that brought the permuter
+     back"): `permute_session.py start --hours 5 -w 7 --on-mains`, beside Whirl Tour's night run. The trial before it, 261 drafts for 4
+     seconds each, gave 34 matches, 33 of which fit in their blocks. To do when it ends: `draft_permute.py apply`, read what it adds, and
+     `polish --apply`.
    - **Name sweep** (asked for by the owner, 2026-12-22, twice on 2026-12-23, twice on 2026-12-24, on 2026-12-26 and on 2026-12-28): 43 functions named from TS2, then 172, 46, 48, 34 and 25 more
      (`docs/BINARY.md`, "Functions named from *TimeSplitters 2*"), 11 more globals on 2026-12-26, and 6 kernel calls; on 2026-12-28, 154 in the
      libraries (`docs/BINARY.md`, "Library functions named from *TimeSplitters 2*") and none in the game. Next: eight likely ones listed there, the
