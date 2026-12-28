@@ -937,6 +937,8 @@ class TestCompilerRanges(unittest.TestCase):
         self.assertEqual(verify.cflags_for_addr(0x005B2550), verify.SDK_CFLAGS)
         self.assertEqual(verify.cflags_for_addr(0x005B1480), verify.FESL_CFLAGS)
         self.assertEqual(verify.block_start(0x005B2550), 0x005B1BC0)
+        self.assertEqual(verify.pick_compiler(addr=0x0058D410), verify.SDK_COMPILER)
+        self.assertEqual(verify.pick_compiler(addr=0x0058D508), verify.SDK296_COMPILER)
         self.assertEqual(verify.pick_compiler(addr=0x00594F48), verify.COMPILER)
 
     def test_low_half_adds_its_offset(self):

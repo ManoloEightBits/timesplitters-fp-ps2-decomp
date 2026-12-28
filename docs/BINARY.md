@@ -460,11 +460,16 @@ From the paths in the assertions: `httpfileservice.cpp` (`HTTPAction`, `HTTPActi
 `ConnMade`, `ConnBroken`, `ConnError`, `PacketArrived` (from the thunks of `TransactorImpl`). An Aries packet over UDP is
 three big-endian words (type, code, length with the header) and at most 0x200 bytes in all.
 
-### Libnet and liblgaud (2026-12-28)
+### The network configuration calls, Libnet and liblgaud (2026-12-28)
+
+`0x0058D508..0x0058E9B0` calls two IOP modules, `eznetcnf` (reads the network settings of a memory card) and `eznetctl_inet`
+(brings the connection up and down). Most of the functions print their own name (`ezNetCnfInit`, `ezNetCtlGetStatus`...), and
+have it in `config/symbols.txt`. `func_0058E710` turns the modem's or the server's answer ("ABORT BUSY", "AUTH Failed") into a
+number, and `func_0058E418` turns the number into a message, from three tables (`0x00702280`, `0x00702320`, `0x007023F0`).
 
 `0x005B1BC0..0x005B3130` are the calls of Sony's Libnet (`func_005B1BC0` prints "CallRpc() in Libnet", `func_005B2B28`
 "sceLibnetInitialize()"): each writes its arguments in a buffer, sends a numbered request and reads the answer.
-`0x005B3130..0x005B4FF8` is `liblgaud`; its functions name themselves in their messages (`lgAudRead`, `lgAudWrite`,
+`0x005B3130..0x005B4FF8` is `liblgaud`; its functions name themselves in their messages (`lgAudInit` is `func_005B3130`, `lgAudOpen` `func_005B35E8`; `lgAudRead`, `lgAudWrite`,
 `lgAudEnumerate`...), though some share a message (`0x005B48D8` and `0x005B49A0`), so they keep their addresses as names.
 `0x005AED68`, `0x005AF268` and `0x005B1480` are from Fesl's `gamebrowser/lantheateremulator.cpp`, with the fields `mLanGames` (16) and
 `mGdatBuffer`.

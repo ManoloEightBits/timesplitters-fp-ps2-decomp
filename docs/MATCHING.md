@@ -195,18 +195,30 @@ result, although m2c writes it as `void` (found 2026-12-22; no compiler option w
 
 ### Two stretches with gcc 2.96 (2026-12-28)
 
-`verify.SDK296_RANGES`, inside Sony's stretches: `0x0058D410..0x0058E9B0` and `0x005B1BC0..0x005B4FF8` (Sony's Libnet calls,
+`verify.SDK296_RANGES`, inside Sony's stretches: `0x0058D508..0x0058E9B0` (the network configuration calls) and
+`0x005B1BC0..0x005B4FF8` (Sony's Libnet calls,
 then Logitech's `liblgaud`) are built with `ee-gcc2.96` and `-G0`. Evidence: a sweep of all of Sony's code with both compilers
 (`compiler_map.py sweeps`) gives one run of 53 and another of 17 functions closer with 2.96, and only noise elsewhere; written as
 C, 60 functions of the second stretch match with 2.96.
 
 - **How to tell it from 2.9:** both use `$v1` where 3.2 uses `$t7`, but 2.96 has no hole in the stack frame (`$ra` right after the
   last saved register, 16 bytes for `$s0` and `$ra`) and restores the registers from `$s0` up.
+- `func_0058D410`, just before the first stretch, matches with 2.9 (16 bytes for each saved register), so the limit is
+  `0x0058D508`. Every function of both stretches matches with 2.96.
 - `0x005B15E0..0x005B1BC0` saves registers with `sq`: it is neither of the two as built here. Unknown; nothing matches there yet.
 - `return f(...);` is a tail call (`j`) in 2.96. A function that ends in `jal` keeps the result in a variable
   (`result = f(...); return result;`).
 - The order in which 2.96 loads and stores depends on the types: it reloads a global pointer after a `char` store, and orders
   a store to an integer field differently from one to a pointer field (`func_005B3E08` against `func_005B3C90`).
+- **A structure copied into a buffer has to be a member of a union in the buffer's type**; through a cast of the address of
+  another field, the copy moves ahead of the store before it (`func_005B35E8`). The types of its fields move it too:
+  `func_005B46A0` and `func_005B47C0` needed `u16` fields, and with `s32` the copy came three instructions late.
+- A local pointer to a static buffer (`UnkObj859480 *buffer = &data_00859640;`) loads its address at the start of
+  the function, before the first test (`ezNetCtlGetStatus` and its siblings).
+- `data = id = f();` takes the address of `data` before `id` is copied; two statements take it after (`ezNetCnfInit`).
+- `*(&table[0] + c)` loads with the low half of the address in the `lbu`; `table[c]` keeps the address in a register
+  (`func_0058E640`).
+- A variable argument is `__builtin_stdarg_start` and `__builtin_va_arg`; `__builtin_va_start` becomes a call.
 - An empty delay loop is unrolled: `i = 0x10000; while (i--) {}` counts down by 4, and by 32 from `0xFFFF`.
 - **2.96 never ends on some of m2c's drafts.** `verify.py` kills the compiler with all it started when the time is over, and
   `m2c_sweep.py` gives each draft 10 seconds.

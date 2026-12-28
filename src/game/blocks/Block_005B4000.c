@@ -4,6 +4,20 @@
 // Names are address based.
 // Compiled with ee-gcc2.96 (docs/MATCHING.md, "Two stretches with gcc 2.96").
 
+typedef struct UnkObj5B35E8
+{
+    u8 mField00; // the mode
+    u8 mField01[11];
+    s16 mField0C;
+} UnkObj5B35E8;
+
+typedef struct UnkObj5B46A0
+{
+    u16 mField00[6];
+    u16 mField0C;
+    u16 mField0E;
+} UnkObj5B46A0;
+
 typedef struct UnkObj702F5C
 {
     s32 mField00; // the result
@@ -14,17 +28,14 @@ typedef struct UnkObj702F5C
     s8 mField11;
     s8 mField12;
     char pad13[0xD];
-    s32 mField20;
-    char pad24[0xC];
+    union
+    {
+        s32 mField00;
+        UnkObj5B35E8 mOpen;
+        UnkObj5B46A0 mMixer;
+    } mField20;
     char mField30[4];
 } UnkObj702F5C;
-
-typedef struct UnkObj5B46A0
-{
-    s32 mField00[3];
-    u16 mField0C;
-    u16 mField0E;
-} UnkObj5B46A0;
 
 extern UnkObj702F5C *data_00702F5C;
 extern s32 data_00702F64;
@@ -118,7 +129,7 @@ s32 func_005B4258(s32 arg0, UnkObj5B4258 *arg1)
     if (func_00576270(data_008622C0, 1, 0, data_00702F5C, 0x20, data_00702F5C, 0x180, 0, 0) == 0)
     {
         result = data_00702F5C->mField00;
-        *arg1 = *(UnkObj5B4258 *) &data_00702F5C->mField20;
+        *arg1 = *(UnkObj5B4258 *) &data_00702F5C->mField20.mField00;
         SignalSema(data_00702F64);
         return result;
     }
@@ -161,7 +172,7 @@ s32 func_005B44F0(s32 arg0, s32 *arg1)
     if (func_00576270(data_008622C0, 0x13, 0, data_00702F5C, 0x20, data_00702F5C, 0x30, 0, 0) == 0)
     {
         result = data_00702F5C->mField00;
-        *arg1 = data_00702F5C->mField20;
+        *arg1 = data_00702F5C->mField20.mField00;
         SignalSema(data_00702F64);
         return result;
     }
@@ -183,7 +194,7 @@ s32 func_005B45C8(s32 arg0, s32 *arg1)
     if (func_00576270(data_008622C0, 0x12, 0, data_00702F5C, 0x20, data_00702F5C, 0x30, 0, 0) == 0)
     {
         result = data_00702F5C->mField00;
-        *arg1 = data_00702F5C->mField20;
+        *arg1 = data_00702F5C->mField20.mField00;
         SignalSema(data_00702F64);
         return result;
     }
@@ -192,9 +203,6 @@ s32 func_005B45C8(s32 arg0, s32 *arg1)
     return 0x80000000;
 }
 
-#ifdef NON_MATCHING
-// 11 of the 72 (70) words differ, all in the order: the game copies the 16 bytes of the mixer before it loads the last
-// arguments of the call. Tried: other field types, memcpy, a local pointer, a field instead of the cast.
 s32 func_005B46A0(s32 arg0, UnkObj5B46A0 *arg1)
 {
     s32 result;
@@ -210,11 +218,11 @@ s32 func_005B46A0(s32 arg0, UnkObj5B46A0 *arg1)
     }
     WaitSema(data_00702F64);
     data_00702F5C->mField0C = arg0;
-    *(UnkObj5B46A0 *) &data_00702F5C->mField20 = *arg1;
+    data_00702F5C->mField20.mMixer = *arg1;
     if (func_00576270(data_008622C0, 0xB, 0, data_00702F5C, 0x30, data_00702F5C, 0x30, 0, 0) == 0)
     {
         result = data_00702F5C->mField00;
-        arg1->mField0C = ((UnkObj5B46A0 *) &data_00702F5C->mField20)->mField0C;
+        arg1->mField0C = ((UnkObj5B46A0 *) &data_00702F5C->mField20.mField00)->mField0C;
         SignalSema(data_00702F64);
         return result;
     }
@@ -238,7 +246,7 @@ s32 func_005B47C0(s32 arg0, UnkObj5B46A0 *arg1)
     }
     WaitSema(data_00702F64);
     data_00702F5C->mField0C = arg0;
-    *(UnkObj5B46A0 *) &data_00702F5C->mField20 = *arg1;
+    data_00702F5C->mField20.mMixer = *arg1;
     if (func_00576270(data_008622C0, 0xC, 0, data_00702F5C, 0x30, data_00702F5C, 0x30, 0, 0) == 0)
     {
         result = data_00702F5C->mField00;
@@ -249,7 +257,6 @@ s32 func_005B47C0(s32 arg0, UnkObj5B46A0 *arg1)
     SignalSema(data_00702F64);
     return 0x80000000;
 }
-#endif
 
 s32 func_005B48D8(s32 arg0)
 {
@@ -438,8 +445,8 @@ s32 iSignalSema(s32);
 /* End of an asynchronous read. */
 void func_005B4F50(UnkObj862480 *arg0)
 {
-    func_005D7D54(arg0->mField00, data_00702F5C->mField30, data_00702F5C->mField20);
-    *arg0->mField04 = data_00702F5C->mField20;
+    func_005D7D54(arg0->mField00, data_00702F5C->mField30, data_00702F5C->mField20.mField00);
+    *arg0->mField04 = data_00702F5C->mField20.mField00;
     arg0->mField08 = data_00702F5C->mField00;
     iSignalSema(data_00702F64);
 }
@@ -447,7 +454,7 @@ void func_005B4F50(UnkObj862480 *arg0)
 /* End of an asynchronous write. */
 void func_005B4FB8(UnkObj862480 *arg0)
 {
-    *arg0->mField04 = data_00702F5C->mField20;
+    *arg0->mField04 = data_00702F5C->mField20.mField00;
     arg0->mField08 = data_00702F5C->mField00;
     iSignalSema(data_00702F64);
 }

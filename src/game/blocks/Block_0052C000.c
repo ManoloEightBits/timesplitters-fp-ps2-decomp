@@ -256,7 +256,7 @@ s32 func_0052E5D0(void)
     return var_v0;
 }
 
-void func_0058E120(void *, void *, s32);
+void ezNetCtlGetStatus(void *, void *, s32);
 
 /* Synthesized from m2c (0x0052F960) */
 typedef struct UnkObj52F960_elem
@@ -267,7 +267,7 @@ typedef struct UnkObj52F960_elem
 
 s32 func_0052F960(void)
 {
-    func_0058E120(&data_0083A8C0, &data_00839348, 0x200);
+    ezNetCtlGetStatus(&data_0083A8C0, &data_00839348, 0x200);
     return ((UnkObj52F960_elem *)(u8 *)(&data_0083A8C0))->mField2C;
 }
 
@@ -918,11 +918,11 @@ extern s32 data_00839580;
 extern s32 data_0083A900;
 extern s32 data_0083B100;
 void func_0052E978(s32);
-s32 func_0058D738(const char *, s32, void *);
-s32 func_0058D9D0(const char *, void *, void *);
-void func_0058DB10(void);
-void func_0058DC88(void *);
-s32 func_0058E000();
+s32 ezNetCnfGetCombinationList(const char *, s32, void *);
+s32 ezNetCnfGetProperties(const char *, void *, void *);
+void ezNetCtlInit(void);
+void ezNetCtlSetProperties(void *);
+s32 ezNetCtlUpInterface();
 void func_0058E9B0(s32);
 s32 func_005D7CC0(void *, void *, s32);
 
@@ -935,7 +935,7 @@ void func_0052F068(void)
 
     if (!data_006EECA0)
     {
-        temp_s1 = func_0058D738("mc0:", 7, &data_006EED00);
+        temp_s1 = ezNetCnfGetCombinationList("mc0:", 7, &data_006EED00);
         var_a0 = 9;
         if ((func_005D7CC0(&data_0083A900, &data_006EED00, 0x800)) || (temp_s1 != data_0083B100))
         {
@@ -956,11 +956,11 @@ void func_0052F068(void)
             func_0052E978(var_a0_2);
         }
         var_a0 = 0xA;
-        if (func_0058D9D0("mc0:", (0xC8 * data_00839548) + &data_006EED38, &data_00839580) >= 0)
+        if (ezNetCnfGetProperties("mc0:", (0xC8 * data_00839548) + &data_006EED38, &data_00839580) >= 0)
         {
-            func_0058DB10();
-            func_0058DC88(&data_00839580);
-            if (func_0058E000() < 0)
+            ezNetCtlInit();
+            ezNetCtlSetProperties(&data_00839580);
+            if (ezNetCtlUpInterface() < 0)
             {
                 func_004F54D8(5);
                 return;

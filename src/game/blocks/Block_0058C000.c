@@ -106,3 +106,53 @@ s32 func_0058D378(s32 arg0)
     func_0058ADB8(arg0, 1);
     return func_0058ADB8(arg0, 0x16);
 }
+
+typedef struct UnkObj58D410
+{
+    char pad00[0x14C];
+    s32 mField14C;
+    char pad150[0x34];
+    s32 mField184;
+    s32 mField188;
+    char pad18C[8];
+    s32 mField194;
+    char pad198[4];
+    s32 mField19C[3];
+    s32 mField1A8[3];
+} UnkObj58D410;
+
+void func_0058D410(UnkObj58D410 *arg0)
+{
+    s32 count;
+    s32 i;
+
+    if (arg0->mField14C != 0)
+    {
+        if (arg0->mField194 != 0)
+        {
+            count = (arg0->mField188 != 0) ? 3 : 2;
+        }
+        else
+        {
+            count = 1;
+        }
+    }
+    else
+    {
+        if (arg0->mField184 != 3)
+        {
+            count = 1;
+        }
+        else
+        {
+            count = (arg0->mField194 != 0) ? 3 : 2;
+        }
+    }
+    for (i = 0; i < count; i++)
+    {
+        arg0->mField19C[i] = func_0058ADB8(arg0, 0x10);
+        func_0058ADB8(arg0, 1);
+        arg0->mField1A8[i] = func_0058ADB8(arg0, 0x10);
+        func_0058ADB8(arg0, 1);
+    }
+}
