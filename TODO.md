@@ -281,7 +281,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    - Other classes still have their methods in two or more files (`*_2.cpp`, `*_sweep.cpp`, `misc.cpp`, with `UnkObj` casts): give each one
      its fields in one file, as with those (`drop_class.py` takes out the old ones).
    - Under `NON_MATCHING`, with a note of what was tried: `TransactorImpl::func_00599940` (11 of 161), `ClubMemberListItem::Init` (2 words of 45).
-   - The listeners the game emitted, with a frame pointer: `0x005F8050..0x005FAC50`.
+   - The listeners the game emitted (`0x005F8050..0x005FAC50`) are complete: `src/game/online/listeners.cpp` and `packet_sender.cpp`.
    - **C/C++ runtime (the owner's choice, 2026-12-28):** the 15 near misses are done, and the two stretches of gcc 2.96
      (`docs/MATCHING.md`) are complete. Left: find the compiler of `0x005B15E0..0x005B1BC0`.
    - Result types of callees, tried on every near draft (the owner's choice, 2026-12-28): 3 functions matched, the cause is spent

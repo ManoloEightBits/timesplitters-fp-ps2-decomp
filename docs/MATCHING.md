@@ -14,6 +14,8 @@ patterns learned on ee-gcc 2.95.3 in `whirl-tour-ps2-decomp` that have to be che
 | The C/C++ runtime's | `-O2 -g -G8 -fno-rtti -fno-exceptions` | the rest of `.text` `0x005701C8..0x005E1388` |
 | Fesl's | the runtime's and `-fno-strict-aliasing` | `.text` `0x0058F2C8..0x005B15E0`, linkonce `0x005FAC50..0x0060CCE0` |
 
+The C++ files of `src/game/online/` have the game's flags without `-fno-exceptions` ("Exceptions" below).
+
 Sony's SDK, in four stretches between them, has another compiler and `-G0` ("Sony's libraries in four stretches").
 
 It is provisional: 11 probe functions so far, all small. Confirm it with larger functions as they are matched,
@@ -123,6 +125,31 @@ flag: without it four functions of `LanTheaterEmulator` stop matching (both cons
 - **`verify.py` does not compare the text of a string** that no symbol names: a wrong letter still "matches".
   `rebuild.py` does, and lists the function as kept because it "uses data from its own object file that the game's copy
   doesn't confirm". That was `"I"` for `"B"` in `MessengerServiceImpl::AddRoster`.
+
+### Exceptions, and what a function's `throw()` changes (2026-12-28)
+
+The C++ of the game's online code was built **with** exceptions: the two `OnPlayerEntryUpdate` of the listeners end with the code that
+destroys their `Fesl::InternetAddress` when something throws (it calls `_Unwind_Resume`, `0x005D2D60`). `verify.py`
+takes `-fno-exceptions` out for `src/game/online/*.cpp` (`ONLINE_CFLAGS`). While such an object lives, a call that may throw ends
+its basic block, so the declarations matter:
+
+- The C library's functions are declared `throw()` (`sprintf`, `strncpy`, `memcpy`...), the game's and the network
+  library's are not. Without it the arguments around each `sprintf` come out in another order. This was worth
+  half of the differences in the first listener.
+- A local pointer to a global object (`FeslPacketSenderImpl *sender = &data_006FCD88;`) goes just before its first use, after the
+  calls whose results are used with it: declared earlier, its address is computed earlier.
+
+Other forms the listeners needed:
+
+- Call a method through the class that declares the result, without casts between a class and its base: a cast to the
+  base (`(GameBrowserHostedGame *)...`) swaps two saved registers.
+- `Impl *p = f(); if (!p)` and `if (f() == 0)` may give two saved registers the other way round.
+- A flag that is stored late, after other fields, is a `u8` and not a `bool` (the types decide which stores may cross).
+- The order in which a `switch` writes its cases is not that of the code, which the compiler sorts: the stack offsets of the variables
+  whose address is taken tell it (the first case written gets the first ones). `FeslPacketSenderImpl::Idle` has `case 1` before `case 0`.
+- One variable used again in a later case, for something else, changes how its copies are kept in the earlier ones.
+- An `enum` field is another type for the compiler: two stores that would keep an order with `s32` are scheduled freely.
+- `length = size;` in one branch and `length = size + 2;` in the other, with a variable of its own, instead of `size += 2`.
 
 ## What other projects say about the compiler (research of 2026-12-21)
 

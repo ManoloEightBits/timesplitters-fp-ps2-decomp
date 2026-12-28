@@ -509,6 +509,17 @@ is handed the requests by `LanTransportInterceptor` and exchanges datagrams with
   the game five seconds after that is thrown out (`KICK`).
 - The details (`GDET`) are read with `GetBasicAttribute`, like the basic data (`docs/BUGS.md`).
 
+The game's side (`src/game/online/listeners.cpp` and `packet_sender.cpp`, 2026-12-28): `data_006FEBCC` is the `GameBrowser` for the Internet
+and `data_006FCD84` the one for the local network, each with its listener. `data_006FCD88` is the `FeslPacketSenderImpl`, the
+socket both share. A packet that is not Fesl's starts with two bytes `0xFF`; the one that asks a host to let us in, with
+`0xFF 0x00`, and carries the player's number and the ticket Fesl gave. The attributes of a player (`score`, `rank`, `clan`) have
+the values of up to four people at one console; the lists hold 8 players: names at `0x0084DF40`, scores at `0x0084E090`, ranks at
+`0x0084E3B0`. Several mistakes there are in `docs/BUGS.md`.
+`Idle` reads the packets. After `0xFF 0x00` comes the kind: 0, a player asks to enter (2 is the answer); 1, a player gives their
+number, answered with 3; 2, the host lets us in; 3, it does not. Players are known by their address (`0x006FFF00`, 8 of them).
+Eleven calls to `_Unwind_Resume` (`0x005D2D60`) show the code built with exceptions: these files, `func_005611E8`,
+`func_00565B08` and `func_0056C968` of the game, and three places of the C++ runtime.
+
 The answers of the messenger service (`include/fesl/messenger.h`, 2026-12-28) read their fields when made. Eight of their members were used first
 by a file of the game, so the linker kept that file's copy (`0x005F94A0..0x005F9BA0`, with a frame pointer) and only the C2
 constructors come from the library. Two of them have mistakes (`docs/BUGS.md`).

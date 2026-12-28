@@ -99,6 +99,9 @@ class ToolsUnitTests(unittest.TestCase):
         self.assertIn('-fno-omit-frame-pointer', verify.cflags_for_addr(0x005F8C50))  # a game listener
         self.assertNotIn('-fno-omit-frame-pointer', verify.cflags_for_addr(0x005701C8))
         self.assertNotIn('-fno-omit-frame-pointer', verify.cflags_for_addr(0x005FB018))  # Fesl
+        self.assertNotIn('-fno-exceptions', verify.cflags_for('src/game/online/listeners.cpp'))
+        self.assertIn('-fno-omit-frame-pointer', verify.cflags_for('src/game/online/listeners.cpp'))
+        self.assertIn('-fno-exceptions', verify.cflags_for('src/game/online/shared_online.c'))
         self.assertEqual(verify.block_addr('src/game/blocks/Block_00570000.c'), 0x00570000)
         self.assertIsNone(verify.block_addr('src/game/Player.cpp'))
 

@@ -62,6 +62,9 @@ CPPFLAGS = ['-nostdinc', '-Iinclude', '-Isrc']
 # -G8 (the compiler's default): short strings go to .sdata, as in the game, and only the variables a file defines
 # itself are read through $gp; `extern` ones are not (docs/MATCHING.md, "-G8"). Sony's SDK libraries need -G0.
 CFLAGS = ['-O2', '-g', '-G8', '-fno-rtti', '-fno-exceptions', '-fno-omit-frame-pointer']
+# The C++ of the game's online code was built with exceptions: a function with an object to destroy has the code
+# that destroys it when something throws (docs/MATCHING.md, "Exceptions").
+ONLINE_CFLAGS = [f for f in CFLAGS if f != '-fno-exceptions']
 SDK_CFLAGS = ['-O2', '-g', '-G0', '-fno-rtti', '-fno-exceptions']
 LIBRARY_CFLAGS = ['-O2', '-g', '-G8', '-fno-rtti', '-fno-exceptions']
 # Fesl reads its fields again after every store through a pointer (docs/MATCHING.md, "-fno-strict-aliasing").
@@ -359,14 +362,15 @@ def block_addr(source):
 
 def cflags_for(source):
     """Compiler flags for a source file: those of its address for Block_<address>.c, FESL_CFLAGS for
-    library sources outside blocks (such as src/online/), else the game's."""
+    library sources outside blocks (such as src/online/), ONLINE_CFLAGS for the C++ of src/game/online/, else the
+    game's."""
     addr = block_addr(source)
     if addr is not None:
         return cflags_for_addr(addr)
     parts = Path(source).parts
     if 'fesl' in parts or ('online' in parts and 'game' not in parts):
         return FESL_CFLAGS
-    return CFLAGS
+    return ONLINE_CFLAGS if 'online' in parts and Path(source).suffix == '.cpp' else CFLAGS
 
 
 def wine_path(path):

@@ -113,21 +113,26 @@ private:
 
 class Address {
 public:
+    Address();
     virtual ~Address();
+    void SetAddress(unsigned int address) { mAddress = address; }
+    void SetPort(int port) { mPort = port; }
     AddressType GetType() const;
     int GetAddress() const;
     int GetPort() const;
 
-private:
-    s32 mField04; /* 0x04 */
-    s32 mField08; /* 0x08 */
-    s32 mField0C; /* 0x0C */
+protected:
+    s32 mAddress; /* 0x04 */
+    s32 mPort;    /* 0x08 */
+    s32 mType;    /* 0x0C */
 };
 
 class InternetAddress : public Address {
 public:
     InternetAddress();
+#ifndef FESL_EMITS_ADDRESS /* the one file whose copy of the destructor the linker kept */
     virtual void KeyFunc();
+#endif
 };
 
 /* The address of an Xbox. */
@@ -200,6 +205,17 @@ public:
 private:
     s32 mLobbyId;
 };
+
+/* The library calls these; the files of the game have them inline. */
+#ifdef FESL_INLINE
+inline AddressType Address::GetType() const { return (AddressType)mType; }
+inline int Address::GetAddress() const { return mAddress; }
+inline int Address::GetPort() const { return mPort; }
+inline InternetAddress::InternetAddress() { mType = 0; }
+inline int PlayerRef::GetPlayerId() const { return mPlayerId; }
+inline int GameRef::GetGameId() const { return mGameId; }
+inline void GameRef::SetGameId(int id) { mGameId = id; }
+#endif
 
 class LobbyTemplateRef {
 public:
