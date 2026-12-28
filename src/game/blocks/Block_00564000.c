@@ -661,7 +661,7 @@ void func_00566F18(void)
     func_005D7F08(data_006FEA34, 0, 0x2F58);
 }
 
-void func_00565B08();
+void MessengerCallback();
 extern s32 data_006FEA38;
 extern s32 data_006FEA3C;
 extern s32 data_006FEA8C;
@@ -690,7 +690,7 @@ void func_005671B0(void)
         (*(void (**)(void **, s32 *, s32, s32, s32, s32, s32))((u8 *)*(void **)data_006FEA40 + 0x48))(data_006FEA40, &data_006FF610, 1, 0, 0, 1, 1);
         func_00562F78("GetRoster", &data_006FF610, "Error getting roster (ft1)");
         temp_v0 = ((s32 (*)())((UnkObj5671B0_data_006FEA40 *)(*(void **)data_006FEA40))->mField08)(data_006FEA40);
-        (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, func_00565B08, data_006FEA8C, 0x2710);
+        (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, MessengerCallback, data_006FEA8C, 0x2710);
     }
     return;
 }
@@ -716,7 +716,7 @@ void func_00567508(s32 arg0)
     data_006FEB00 = 0;
     (*(void (**)(void **, s32 *, s32, s32, s32, s32, s32))((u8 *)*(void **)data_006FEA40 + 0x1C))(data_006FEA40, &data_006FF610, arg0, 0, 0, 1, 0x14);
     temp_v0 = ((s32 (*)())((UnkObj567508_data_006FEA40 *)(*(void **)data_006FEA40))->mField08)(data_006FEA40);
-    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, func_00565B08, data_006FEAF4, 0x2710);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, MessengerCallback, data_006FEAF4, 0x2710);
     return;
 }
 
@@ -735,7 +735,7 @@ void func_00567700(s32 arg0, s32 arg1)
 
     (*(void (**)(void **, s32 *, s32, s32, s32, s32))((u8 *)*(void **)data_006FEA40 + 0x30))(data_006FEA40, &data_006FF610, arg1, 0, 0, 1);
     temp_v0 = ((s32 (*)())((UnkObj567700_data_006FEA40 *)(*(void **)data_006FEA40))->mField08)(data_006FEA40);
-    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, func_00565B08, data_006FEAAC, 0x2710);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, MessengerCallback, data_006FEAAC, 0x2710);
     return;
 }
 
@@ -754,7 +754,7 @@ void func_005677A0(s32 arg0, s32 arg1)
 
     (*(void (**)(void **, s32 *, s32, s32, s32))((u8 *)*(void **)data_006FEA40 + 0x44))(data_006FEA40, &data_006FF610, arg1, 0, 0);
     temp_v0 = ((s32 (*)())((UnkObj5677A0_data_006FEA40 *)(*(void **)data_006FEA40))->mField08)(data_006FEA40);
-    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, func_00565B08, data_006FEAB4, 0x2710);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, MessengerCallback, data_006FEAB4, 0x2710);
     return;
 }
 
@@ -789,7 +789,7 @@ void func_00567840(s32 arg0, s32 arg1, s32 arg2)
     }
     (*(void (**)(void **, s32 *, s32, s32, s32))((u8 *)*(void **)data_006FEA40 + 0x34))(data_006FEA40, &data_006FF610, arg1, var_a3, 1);
     temp_v0 = ((s32 (*)())((UnkObj567840_data_006FEA40 *)(*(void **)data_006FEA40))->mField08)(data_006FEA40);
-    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, func_00565B08, data_006FEABC, 0x2710);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, MessengerCallback, data_006FEABC, 0x2710);
     return;
 }
 
@@ -820,7 +820,7 @@ void func_00567910(s32 arg0, s32 arg1)
     func_00565738(func_0056BD78(), &sp0);
     (*(void (**)(void **, s32 *, s32 *, s32 *, s32, void *))((u8 *)*(void **)data_006FEA40 + 0x4C))(data_006FEA40, &data_006FF610, &data_0084C8C0, " ", 0x45410066, &sp0);
     temp_v0 = ((s32 (*)())((UnkObj567910_data_006FEA40 *)(*(void **)data_006FEA40))->mField08)(data_006FEA40);
-    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, func_00565B08, data_006FEAC4, 0x2710);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, MessengerCallback, data_006FEAC4, 0x2710);
     return;
 }
 
@@ -951,7 +951,7 @@ void func_00566C48(void)
         temp_v0 = (*(void **(**)(void **))((u8 *)(*data_006FEA40) + 8))(data_006FEA40);
         temp_a1 = ((UnkObj566C48_var_s0 *)((s32 *)((var_s1 * 8) + (u8 *)&data_006FEA48)))->mField00;
         temp_a3 = ((UnkObj566C48_var_s0 *)((s32 *)((var_s1 * 8) + (u8 *)&data_006FEA48)))->mField04;
-        (*(void (**)(void **, s32, s32 *, s32))((u8 *)(*temp_v0) + 0x14))(temp_v0, temp_a1, func_00565B08, temp_a3);
+        (*(void (**)(void **, s32, s32 *, s32))((u8 *)(*temp_v0) + 0x14))(temp_v0, temp_a1, MessengerCallback, temp_a3);
     }
     func_00597078(data_006FEE04);
 }

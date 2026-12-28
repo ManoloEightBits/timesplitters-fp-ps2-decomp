@@ -670,7 +670,7 @@ void func_0056BBA8(void)
     }
 }
 
-void func_00565B08();
+void MessengerCallback();
 extern s32 data_006FEAEC;
 extern s32 data_006FF610;
 
@@ -689,7 +689,7 @@ void func_00568358(s32 arg0, s32 arg1)
     data_006FEA28 = 0;
     (*(void (**)(void **, s32 *, s32, s32))((u8 *)*(void **)data_006FEA40 + 0x60))(data_006FEA40, &data_006FF610, arg0, arg1 != 0);
     temp_v0 = ((s32 (*)())((UnkObj568358_data_006FEA40 *)(*(void **)data_006FEA40))->mField08)(data_006FEA40);
-    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, func_00565B08, data_006FEAEC, 0x2710);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, MessengerCallback, data_006FEAEC, 0x2710);
     return;
 }
 
@@ -720,7 +720,7 @@ void func_00568B60(void)
         (*(void (**)(void **, s32 *, s32, s32, s32, s32, s32))((u8 *)*(void **)data_006FEA40 + 0x48))(data_006FEA40, &data_006FF610, 2, 0, 0, 0, 0);
         func_00562F78("GetRoster_BLOCK", &data_006FF610, "Error getting ignore roster (ft1)");
         temp_v0 = ((s32 (*)())((UnkObj568B60_data_006FEA40 *)(*(void **)data_006FEA40))->mField08)(data_006FEA40);
-        (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, func_00565B08, data_006FEA94, 0x2710);
+        (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0) + 0xC))(temp_v0, &data_006FF610, MessengerCallback, data_006FEA94, 0x2710);
     }
     return;
 }
@@ -1097,7 +1097,7 @@ extern void * data_006E3D18;
 extern s32 data_0084EB24;
 extern s32 data_006FEC00;
 s32 func_004F0B70();
-void func_00565B08();
+void MessengerCallback();
 extern s32 data_006FEAEC;
 extern s32 data_006FF610;
 extern s32 data_006FEA94;
@@ -1204,7 +1204,7 @@ block_6:
     }
     s32 *tmp4 = arg2;
     tmp4 = ((s32 (*)())((UnkObj568448_data_006FEA40 *)(*(void **)data_006FEA40))->mField08)(data_006FEA40);
-    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*tmp4) + 0xC))(tmp4, &data_006FF680, func_00565B08, data_006FEAFC, 0x2710);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*tmp4) + 0xC))(tmp4, &data_006FF680, MessengerCallback, data_006FEAFC, 0x2710);
     func_00562F78("Broadcast", &data_006FF610, "Broadcast message sending.");
 }
 

@@ -525,3 +525,32 @@ void func_00397270(UnkObj397270 *arg0)
         func_00398920(arg0);
     }
 }
+
+typedef struct UnkObj396148 {
+    s32 mField00;
+    u32 mField04;
+    struct UnkObj396148 *mField08;
+    s32 mField0C;
+} UnkObj396148;
+
+s32 func_00396148(s32 arg0)
+{
+    UnkObj396148 *cur = (UnkObj396148 *)data_0082A350;
+    s32 res = -1;
+    if (cur != NULL)
+    {
+        do
+        {
+            if (cur->mField04 == (u32)arg0)
+            {
+                return cur - (UnkObj396148 *)&data_008293B0;
+            }
+            if ((u32)arg0 < cur->mField04)
+            {
+                return -1;
+            }
+            cur = cur->mField08;
+        } while (cur != NULL);
+    }
+    return res;
+}

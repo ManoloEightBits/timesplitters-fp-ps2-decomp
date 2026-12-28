@@ -236,3 +236,104 @@ void func_001E0070(s32 arg0, s32 arg1, s32 arg2, u32 arg3, f32 fparg0)
     }
     return;
 }
+
+typedef struct UnkObj1E3E40_arg0 {
+    u8 pad00[0x64];
+    f32 mField64;
+    f32 mField68;
+    f32 mField6C;
+} UnkObj1E3E40_arg0;
+
+typedef struct UnkObj1E3E40_item {
+    s32 mField00;
+    u8 pad04[0x1C];
+    f32 mField20;
+    f32 mField24;
+    f32 mField28;
+    u8 pad2C[0x80];
+    u8 *mFieldAC;
+    u8 padB0[0xAC];
+    s32 mField15C;
+    u8 pad160[0x30];
+    u8 *mField190;
+    u8 *mField194;
+    u8 pad198[0x98];
+} UnkObj1E3E40_item;
+
+void func_001E3E40(UnkObj1E3E40_arg0 *arg0, UnkObj1E3BC8 *arg1, f32 radius)
+{
+    s32 first = func_001E3398();
+    s32 end = func_001E33C0() + 1;
+    s32 i;
+    *(s32 *)((u8 *)arg1 + 0x00) = 0;
+    *(s32 *)((u8 *)arg1 + 0x04) = 0;
+    *(s32 *)((u8 *)arg1 + 0x08) = 0;
+    *(s32 *)((u8 *)arg1 + 0x0C) = 0;
+    *(s32 *)((u8 *)arg1 + 0x14) = 0;
+    *(s32 *)((u8 *)arg1 + 0x10) = 0;
+    *(s32 *)((u8 *)arg1 + 0x18) = 0;
+    for (i = first; i < end; i++)
+    {
+        UnkObj1E3E40_item *item = (UnkObj1E3E40_item *)(data_007FD314 + i * 0x230);
+        if (item->mField00 != -1)
+        {
+            f32 dx = arg0->mField64 - item->mField20;
+            f32 dy = arg0->mField68 - item->mField24;
+            f32 dz = arg0->mField6C - item->mField28;
+            if ((dx * dx + dy * dy + dz * dz) < (radius * radius))
+            {
+                func_001E3BC8(arg1, item->mField00);
+            }
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+/* 80/80 insns; count in $v0 vs $s0 */
+void func_001E43D0(s32 arg0)
+{
+    s32 first = func_001E3398();
+    s32 end = func_001E33C0() + 1;
+    if (first < end)
+    {
+        UnkObj1E3E40_item *item = (UnkObj1E3E40_item *)data_007FD314 + first;
+        s32 i;
+        for (i = first; i < end; i++, item++)
+        {
+            if (item->mField00 != -1)
+            {
+                if (arg0 != 0 && item->mField15C == arg0)
+                {
+                    if (item->mFieldAC != NULL)
+                    {
+                        *(s32 *)(item->mFieldAC + 0x2C0) |= 0x40000000;
+                    }
+                    if (item->mField190 != NULL)
+                    {
+                        *(s32 *)(item->mField190 + 0x2C0) |= 0x40000000;
+                    }
+                    if (item->mField194 != NULL)
+                    {
+                        *(s32 *)(item->mField194 + 0x2C0) |= 0x40000000;
+                    }
+                }
+                else
+                {
+                    if (item->mFieldAC != NULL)
+                    {
+                        *(s32 *)(item->mFieldAC + 0x2C0) &= ~0x40000000;
+                    }
+                    if (item->mField190 != NULL)
+                    {
+                        *(s32 *)(item->mField190 + 0x2C0) &= ~0x40000000;
+                    }
+                    if (item->mField194 != NULL)
+                    {
+                        *(s32 *)(item->mField194 + 0x2C0) &= ~0x40000000;
+                    }
+                }
+            }
+        }
+    }
+}
+#endif

@@ -1048,3 +1048,4 @@ void func_002C71D0(void)
     }
     data_00671188 = var_t0;
 }
+

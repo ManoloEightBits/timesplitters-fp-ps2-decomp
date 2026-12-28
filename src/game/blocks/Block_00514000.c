@@ -2472,3 +2472,6 @@ s32 func_00517C40(UnkObj517C40 *arg0, s32 arg1)
     }
     return arg0;
 }
+
+void func_00515BB8(); // 0x00515BB8
+

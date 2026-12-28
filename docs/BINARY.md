@@ -518,7 +518,7 @@ the values of up to four people at one console; the lists hold 8 players: names 
 `Idle` reads the packets. After `0xFF 0x00` comes the kind: 0, a player asks to enter (2 is the answer); 1, a player gives their
 number, answered with 3; 2, the host lets us in; 3, it does not. Players are known by their address (`0x006FFF00`, 8 of them).
 Eleven calls to `_Unwind_Resume` (`0x005D2D60`) show the code built with exceptions: the C++ files of `src/game/online/`
-and `func_00565B08`, and three places of the C++ runtime.
+and `MessengerCallback`, and three places of the C++ runtime.
 
 The answers of the messenger service (`include/fesl/messenger.h`, 2026-12-28) read their fields when made. Eight of their members were used first
 by a file of the game, so the linker kept that file's copy (`0x005F94A0..0x005F9BA0`, with a frame pointer) and only the C2

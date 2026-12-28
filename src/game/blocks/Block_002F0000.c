@@ -803,3 +803,37 @@ void func_002F1F28(UnkObj2F1F28 *arg0, UnkObj2F1F28_arg1 *arg1, s32 arg2)
     }
     return;
 }
+
+typedef struct UnkObj2F23F0_sub2 {
+    u8 pad00[0x40];
+    s32 mField40;
+} UnkObj2F23F0_sub2;
+
+typedef struct UnkObj2F23F0_sub1 {
+    s32 mField00;
+    UnkObj2F23F0_sub2 *mField04;
+} UnkObj2F23F0_sub1;
+
+typedef struct UnkObj2F23F0 {
+    u8 pad00[0x210];
+    s32 mField210;
+    u8 pad214[0xB4];
+    UnkObj2F23F0_sub1 *mField2C8;
+    u8 pad2CC[0x284];
+    f32 mField550;
+} UnkObj2F23F0;
+
+s32 func_002F23F0(UnkObj2F23F0 *arg0)
+{
+    u8 *sub = (u8 *)arg0 + 0x1E0;
+    s32 res = 0;
+    if ((*(s32 *)(sub + 0x30) == 0x11) && ((*(UnkObj2F23F0_sub1 **)(sub + 0xE8))->mField04->mField40 & 2))
+    {
+        res = 1;
+        if (!(arg0->mField550 >= 0.0f))
+        {
+            res = 0;
+        }
+    }
+    return res;
+}

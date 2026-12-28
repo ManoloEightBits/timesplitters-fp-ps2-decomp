@@ -385,7 +385,8 @@ extern char D_0084DED8[];
 
 using namespace Fesl;
 
-extern "C" void func_00565B08(Transaction *t, u32 type)
+// name: string in function
+extern "C" void MessengerCallback(Transaction *t, u32 type)
 {
     func_00562F78("MessengerCallback", t, func_00274D68("Messenger Service Error %d"));
     switch (type) {

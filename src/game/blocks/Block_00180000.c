@@ -608,3 +608,97 @@ s32 func_00180728(UnkObj180728 *arg0)
     *(void **)&((UnkObj180728_temp_t2 *)temp_t2)->mField18 = (void *)((s32) (((UnkObj180728_temp_t2 *)temp_t2)->mField18 | 4));
     return arg0->mField1B4;
 }
+
+typedef struct UnkObj1807B8_entry {
+    u8 pad00[0x54];
+    s8 *mField54[3];
+    u8 pad60[0x50];
+} UnkObj1807B8_entry;
+
+typedef struct UnkObj1807B8_box {
+    s32 mField00;
+    s32 mField04;
+    s32 mField08;
+    s32 mField0C;
+    s32 mField10;
+} UnkObj1807B8_box;
+
+typedef struct UnkObj1807B8 {
+    s32 mField00;
+    s32 *mField04;
+    u8 pad08[0x1AC];
+    UnkObj1807B8_box *mField1B4;
+} UnkObj1807B8;
+
+s32 func_001813C8(s8 *, s32 *, s32);
+
+#ifdef NON_MATCHING
+/* 136/125 insns; arg4/substruct diff */
+s32 func_001807B8(UnkObj1807B8 *arg0, s32 arg1, s32 arg2, u32 arg3, s32 *arg4, s32 *arg5, s32 *arg6)
+{
+    s32 sp0;
+    s32 *p4;
+    s32 *base;
+    s32 off;
+    s8 *ptr;
+    s32 res;
+    if (arg0 == NULL)
+    {
+        return 0;
+    }
+    base = arg0->mField04;
+    off = arg2 * 4;
+    p4 = (arg4 == NULL) ? &sp0 : arg4;
+    *p4 = 0;
+    ptr = *(s8 **)((u8 *)(base - (*base * 0xB0)) + (arg1 * 0xB0) + off + 0x54);
+    if (arg5 != NULL)
+    {
+        *arg5 = 0;
+    }
+    if (arg6 != NULL)
+    {
+        *arg6 = 0;
+    }
+    res = 0;
+    if (ptr != NULL)
+    {
+        if (ptr[3] >= 0)
+        {
+            *p4 += 1;
+            while (ptr[0x1F] >= 0)
+            {
+                ptr += 0x1C;
+                *p4 += 1;
+            }
+        }
+        if (arg5 != NULL)
+        {
+            *arg5 = *p4;
+        }
+        if (arg6 != NULL)
+        {
+            *arg6 = func_001813C8(*(s8 **)((u8 *)(base - (*base * 0xB0)) + (arg1 * 0xB0) + off + 0x54), p4, off);
+        }
+        switch (arg3)
+        {
+        case 1:
+            res = arg0->mField1B4[arg1 * 3 + arg2].mField04;
+            break;
+        case 4:
+            res = arg0->mField1B4[arg1 * 3 + arg2].mField10;
+            break;
+        case 8:
+            res = arg0->mField1B4[arg1 * 3 + arg2].mField00;
+            break;
+        case 16:
+            res = arg0->mField1B4[arg1 * 3 + arg2].mField0C;
+            break;
+        case 2:
+        case 32:
+            res = arg0->mField1B4[arg1 * 3 + arg2].mField08;
+            break;
+        }
+    }
+    return res;
+}
+#endif

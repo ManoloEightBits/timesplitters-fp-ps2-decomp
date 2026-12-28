@@ -715,3 +715,26 @@ s32 func_0012D0B8(s32 arg0)
     func_0012CE48(arg0 + 0xD0, &sp0, &sp4);
     return sp0;
 }
+
+typedef struct UnkObj12CF20_sub {
+    u8 pad00[0x18];
+    f32 mField18;
+} UnkObj12CF20_sub;
+
+typedef struct UnkObj12CF20 {
+    u8 pad00[0xD4];
+    s32 mFieldD4;
+    f32 mFieldD8;
+    u8 padDC[0x44];
+    s32 mField120;
+} UnkObj12CF20;
+
+s32 func_0012CF20(UnkObj12CF20 *arg0)
+{
+    u8 *sub = (u8 *)arg0 + 0xD0;
+    if ((*(s32 *)(sub + 0x50) == 0) || !(((UnkObj12CF20_sub **)data_006227BC)[*(s32 *)(sub + 4)]->mField18 <= *(f32 *)(sub + 8)))
+    {
+        return 0;
+    }
+    return 1;
+}

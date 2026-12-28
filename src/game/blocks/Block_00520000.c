@@ -790,3 +790,4 @@ s32 func_00521E48(UnkObj521E48 *arg0)
     }
     return -1;
 }
+

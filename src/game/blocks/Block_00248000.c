@@ -1191,3 +1191,122 @@ void func_0024B0F8(UnkObj24B0F8 *arg0)
     func_0010AAA8(old);
     return;
 }
+
+extern u8 D_00650038[];
+extern f32 D_0071A6B4;
+extern f32 D_0071A6B8;
+void func_002D0960(s32);
+s32 func_0010E7E8(s32);
+void func_0010E970(s32);
+s32 func_00247470(void);
+void func_0024A610(void *);
+
+#ifdef NON_MATCHING
+/* 180/180 insns; extra saved reg $s5 and switch jump table size */
+void func_0024BC00(s32 arg0)
+{
+    if (currentplayer->localnum >= 0)
+    {
+        f32 f20 = 0.0f;
+        u8 *hud = (u8 *)(currentplayer->localnum * 0x177C + &data_00662908);
+        func_002D0960(1);
+        if (currentplayer->localnum >= 0)
+        {
+            s32 sp[14];
+            s32 i;
+            s32 j;
+            for (j = 0; j < 14; j++)
+            {
+                sp[j] = 0;
+            }
+            for (i = 0; i < 0x10; i++)
+            {
+                s32 idx = (*(s32 *)(hud + 0x30) + i) % 0x10;
+                u8 *slot = hud + idx * 0x16C;
+                u8 *item = slot + 0x38;
+                if (*(s32 *)(slot + 0x38) != 0 && *(f32 *)(item + 0x144) >= 0.0f && func_0024B5C8((UnkObj24B5C8 *)item, sp) == 0)
+                {
+                    u32 kind;
+                    if (arg0 != 0)
+                    {
+                        kind = *(u32 *)(slot + 0x38);
+                        if (kind != 9)
+                        {
+                            continue;
+                        }
+                    }
+                    else
+                    {
+                        kind = *(u32 *)slot;
+                    }
+                    switch (kind)
+                        {
+                        case 1:
+                            func_00249B80((UnkObj249B80 *)item);
+                            func_0024B680((UnkObj24B680 *)item, (s32)sp);
+                            break;
+                        case 2:
+                            {
+                                f32 t = *(f32 *)(item + 0x150) * D_0071A6B4;
+                                f32 cur;
+                                func_00249FC0((UnkObj249FC0 *)item, f20);
+                                func_0024B680((UnkObj24B680 *)item, (s32)sp);
+                                cur = *(f32 *)(item + 0x144);
+                                if (t <= cur)
+                                {
+                                    f20 += (D_0071A6B8 - ((cur - t) / (*(f32 *)(item + 0x150) - t))) * (f32)(*(s32 *)(item + 0x158));
+                                }
+                                else
+                                {
+                                    f20 += (f32)(*(s32 *)(item + 0x158));
+                                }
+                            }
+                            break;
+                        case 3:
+                            func_0024B0F8((UnkObj24B0F8 *)item);
+                            func_0024B680((UnkObj24B680 *)item, (s32)sp);
+                            break;
+                        case 4:
+                        case 5:
+                            func_002493D0((UnkObj2493D0 *)item);
+                            func_0024B680((UnkObj24B680 *)item, (s32)sp);
+                            break;
+                        case 7:
+                            {
+                                u8 *p = *(u8 **)(D_00650038 + 0x3A78);
+                                if (func_0010E7E8(*(s32 *)p) & *(s32 *)(p + 0x20))
+                                {
+                                    func_0010E970(*(s32 *)p);
+                                    *(s32 *)(hud + 0x1710) += 1;
+                                }
+                                func_0024A2B0((UnkObj24A2B0 *)item);
+                                func_0024B680((UnkObj24B680 *)item, (s32)sp);
+                                if (*(s32 *)(hud + 0x1710) == 3)
+                                {
+                                    *(u32 *)(slot + 0x38) = 0;
+                                    *(s32 *)(hud + 0x1710) = 0;
+                                }
+                            }
+                            break;
+                        case 8:
+                            func_00249D18((UnkObj249D18 *)item);
+                            func_0024B680((UnkObj24B680 *)item, (s32)sp);
+                            break;
+                        case 9:
+                            if (func_00247470() != 0)
+                            {
+                                func_00249E40((s32)item);
+                            }
+                            func_0024B680((UnkObj24B680 *)item, (s32)sp);
+                            break;
+                        case 10:
+                            func_0024A610(item);
+                            func_0024B680((UnkObj24B680 *)item, (s32)sp);
+                            break;
+                        }
+                }
+            }
+        }
+    }
+}
+#endif

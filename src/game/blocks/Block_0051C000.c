@@ -1183,3 +1183,55 @@ void func_0051D7C0(void)
         }
     }
 }
+
+typedef struct UnkObj51CFC8_sub {
+    s32 mField00;
+    s32 mField04;
+    s32 mField08;
+    s32 mField0C;
+} UnkObj51CFC8_sub;
+
+typedef struct UnkObj51CFC8 {
+    u8 pad00[0x18];
+    s32 mField18;
+    u8 pad1C[0x60];
+    UnkObj51CFC8_sub *mField7C;
+    u8 pad80[0x14];
+    u16 mField94;
+    u8 pad96[0x136];
+    f32 mField1CC;
+} UnkObj51CFC8;
+
+void func_0051CFC8(void)
+{
+    s32 i;
+    for (i = 0; i < 5; i++)
+    {
+        void *sp[5];
+        s32 n = func_00396398(i + 0x4C415331, sp, 5);
+        s32 j;
+        for (j = 0; j < n; j++)
+        {
+            UnkObj51CFC8 *a = (UnkObj51CFC8 *)sp[j];
+            if ((u32)(a->mField94 - 0x4E2) < 2U && a->mField1CC > 0.0f)
+            {
+                s32 k;
+                for (k = 0; k < n; k++)
+                {
+                    UnkObj51CFC8 *b = (UnkObj51CFC8 *)sp[k];
+                    if (b->mField94 == 0x4E1)
+                    {
+                        UnkObj51CFC8_sub *sub = b->mField7C;
+                        if (sub != NULL)
+                        {
+                            sub->mField0C = 0;
+                            sub->mField04 = 2;
+                            b->mField18 |= 0x40;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    func_00517418(&data_006EDD20, 0, 1);
+}

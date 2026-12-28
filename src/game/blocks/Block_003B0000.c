@@ -401,3 +401,4 @@ s32 func_003B0D70(s32 *arg0, s32 arg1, f32 fparg0)
     }
     return -1;
 }
+

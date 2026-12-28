@@ -396,3 +396,65 @@ s32 func_00489240(void)
     }
     return var_v0;
 }
+
+typedef struct UnkObj489298 {
+    u8 pad00[0x244];
+    s32 mField244;
+} UnkObj489298;
+
+UnkObj489298 *func_004BCCE8(s32, s32);
+
+#ifdef NON_MATCHING
+/* 70/69 insns; default: case placement in switch */
+s32 func_00489298(u32 arg0)
+{
+    s32 res = 0;
+    UnkObj489298 *obj = func_004BCCE8(data_006C3EAC, 0xC77668);
+    switch (arg0)
+    {
+    case 2:
+        res = obj->mField244 & 2;
+        break;
+    case 3:
+        res = obj->mField244 & 4;
+        break;
+    case 4:
+        res = obj->mField244 & 8;
+        break;
+    case 5:
+        res = obj->mField244 & 0x10;
+        break;
+    case 6:
+        res = obj->mField244 & 0x20;
+        break;
+    case 7:
+        res = obj->mField244 & 0x40;
+        break;
+    case 8:
+        res = obj->mField244 & 0x80;
+        break;
+    case 9:
+        res = obj->mField244 & 0x100;
+        break;
+    case 10:
+        res = obj->mField244 & 0x200;
+        break;
+    case 12:
+        res = obj->mField244 & 0x400;
+        break;
+    case 15:
+        res = obj->mField244 & 0x800;
+        break;
+    case 16:
+        res = obj->mField244 & 0x1000;
+        break;
+    case 18:
+        res = obj->mField244 & 0x2000;
+        break;
+    case 19:
+        res = obj->mField244 & 0x4000;
+        break;
+    }
+    return res;
+}
+#endif

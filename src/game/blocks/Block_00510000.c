@@ -711,9 +711,6 @@ typedef struct UnkObj511C38_sp10
     char pad29[0x7];
 } UnkObj511C38_sp10;
 
-
-
-
 typedef struct UnkObj511C38_vec
 {
     f32 x;
@@ -878,3 +875,53 @@ s32 func_005123E0(UnkObj5123E0 *arg0, s32 arg1)
     }
     return 0;
 }
+
+extern s32 data_006EC850;
+extern s32 D_006EC84C;
+extern s32 data_006EC870;
+extern s32 data_006EC868;
+extern s32 data_006EC874;
+extern s32 data_006EC7D0;
+extern s32 D_00836E88[];
+void func_00517BB0(void);
+void func_002CDE70(s32, s32, s32 *);
+
+#ifdef NON_MATCHING
+/* 73/73 insns; 3 instruction scheduling diffs around data_006EC870/D_00836E88 */
+void func_00512640(void)
+{
+    s32 i;
+    s32 *p;
+    data_006EC850 = -0x3E8;
+    func_00517BB0();
+    p = (s32 *)&data_006EC858;
+    p[0] = 0;
+    D_006EC84C = 0;
+    p[1] = 0;
+    data_006EC870 = 0;
+    data_006EC874 = 0;
+    data_006EC868 = 0;
+    data_006EC7D0 = 0;
+    for (i = 0; i < 3; i++)
+    {
+        D_00836E88[i] = -1;
+    }
+    if (data_006EC860 < 0)
+    {
+        data_006EC860 = 0;
+    }
+    for (i = 0; i < data_006EC860; i++)
+    {
+        func_002CDE70(0x100, 0x100, &D_00836E88[i]);
+    }
+    if (data_006EC848 != NULL)
+    {
+        void (*fn)(void) = *(void (**)(void))((u8 *)data_006EC848 + 0x30);
+        if (fn != NULL)
+        {
+            fn();
+        }
+    }
+}
+#endif
+

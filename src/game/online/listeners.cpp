@@ -20,6 +20,7 @@ s32 func_0052F7F0(s32, void *, PlayerRef, const char *, s32);
 void func_0055BE48(s32, s32);
 s32 func_00569300(s32, long *);
 s32 func_00569768(char *, s32, s32);
+const char *func_00563330(s32);
 void func_0056A268();
 void func_0056C3B0();
 }
@@ -35,6 +36,7 @@ extern s32 data_006FDE60;
 extern s32 data_006FDE64;
 extern s32 data_006FE548;
 extern s32 data_006FE9F8;
+extern s32 data_006FEBD4;
 extern s32 data_006FEBD8;
 extern s32 data_006FEBDC;
 extern s32 data_006FEBE4;
@@ -53,6 +55,7 @@ extern s32 data_006FEC1C;
 extern s32 data_006FEC20;
 extern s32 data_006FEC24;
 extern s32 data_006FEC28;
+extern s16 data_006FEC50;
 extern s32 data_006FF6B8;
 extern s32 data_007007C0;
 extern s32 data_0084C6E0;
@@ -372,6 +375,26 @@ void myGameBrowserListener::OnLeaveGame(LobbyRef, GameRef, s32)
     data_006FEC00 = 1;
     data_006FEC08 = 1;
     data_0084DF30.SetGameId(0);
+}
+
+void myGameBrowserListener::OnHostGameCreated(int error)
+{
+    if (error == 0)
+    {
+        GameBrowserHostedGameImpl *hosted = data_006FEBCC->func_005A6038();
+        data_006FEBD4 = 1;
+        hosted->SetBasicAttribute("signon", func_00563330(0));
+        hosted->SetBasicAttribute("levelnum", "42");
+        hosted->SetBasicAttribute("privatematch", "0");
+        hosted->SetBasicAttribute("gametype", "3");
+        hosted->SetBasicAttribute("numplayers", "1");
+        data_006FEBCC->func_005A5250();
+        data_0084DF30 = hosted->GetGameRef();
+        data_006FEC0C = (s32)((GameBrowserLobbyImpl *)data_006FEC10)->func_005A7B68(hosted->GetGameRef());
+        func_00502238(8, 0, -1);
+        return;
+    }
+    data_006FEC50 = data_0066EBA8 * 0x1E;
 }
 
 void myGameBrowserListener::OnHostGameRemoved(s32) { data_006FEBDC = 1; }

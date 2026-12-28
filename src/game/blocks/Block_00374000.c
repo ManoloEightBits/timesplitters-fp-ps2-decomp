@@ -1103,3 +1103,69 @@ block_3:
     }
     return 0;
 }
+
+typedef struct UnkObj374C70_sub {
+    s16 mField00;
+    u8 pad02[2];
+    f32 mField04;
+    f32 mField08;
+    s32 mField0C;
+} UnkObj374C70_sub;
+
+typedef struct UnkObj374C70 {
+    u8 pad00[0x28];
+    s32 mField28;
+    u8 pad2C[0x3C];
+    f32 mField68;
+    f32 mField6C;
+    u8 pad70[0xC];
+    UnkObj374C70_sub *mField7C;
+    u8 pad80[0x14];
+    u16 mField94;
+    u8 pad96[0x22];
+    s32 mFieldB8;
+    u8 padBC[0xE4];
+    s32 mField1A0;
+    s32 mField1A4;
+} UnkObj374C70;
+
+void *func_00199498(void *, s32, s32);
+void func_0018C060(void *, s32, void *);
+extern u8 D_00374000[];
+void func_00373E68(void);
+extern u8 D_00374A30[];
+extern u8 D_00374640[];
+extern u8 D_003747F8[];
+
+void func_00374C70(UnkObj374C70 *arg0, s32 arg1)
+{
+    switch (arg0->mField94)
+    {
+    case 0x11A:
+        arg0->mField7C = (UnkObj374C70_sub *)func_00199498(arg0, arg1, 0x10);
+        func_005D7F08((s32)arg0->mField7C, 0, 0x10);
+        arg0->mField7C->mField00 = 0;
+        arg0->mField7C->mField08 = (f32)arg0->mField6C;
+        arg0->mField7C->mField04 = (f32)arg0->mField68;
+        func_0018C060(arg0, 3, D_00374000);
+        func_0018C060(arg0, 2, func_00373E68);
+        break;
+    case 0x117:
+    case 0x118:
+        func_0018C060(arg0, 3, D_00374A30);
+        break;
+    case 0x119:
+        arg0->mField1A0 = 0;
+        arg0->mFieldB8 = 0;
+        arg0->mField28 |= 0x10;
+        func_0018C060(arg0, 3, func_00374520);
+        func_0018C3A8(arg0, (s32)func_00374460);
+        break;
+    case 0x11B:
+        arg0->mField1A0 = 0;
+        arg0->mField1A4 = 0;
+        func_0018C060(arg0, 3, D_00374640);
+        func_0018C060(arg0, 2, D_003747F8);
+        break;
+    }
+}

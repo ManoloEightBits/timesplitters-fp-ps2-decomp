@@ -764,3 +764,4 @@ void func_002C0940(s32 arg0, s32 arg1)
     data_0066F8F0 = data_0066F8F0 + 1;
     func_001358D0(temp_s3);
 }
+

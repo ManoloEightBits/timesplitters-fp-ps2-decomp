@@ -1220,3 +1220,36 @@ void func_004BBFF8(UnkObj4BBFF8 *arg0)
     func_001582D8(data_00643674, 90.5f - arg0->mField64);
     return;
 }
+
+void func_004BB3D0(void *, s32, s32);
+void func_004CCDF8(s32);
+void func_004BB8B0(void);
+
+#ifdef NON_MATCHING
+/* 86/93 insns; data_006C3E60 cached in $s4 instead of reloaded */
+void func_004BB628(void)
+{
+    u8 *base = (u8 *)data_006C3E60;
+    u8 *cur = *(u8 **)(base + 0x11858);
+    if (cur != NULL)
+    {
+        s16 slot = *(s16 *)(cur + 0xC);
+        u8 *entry = base + (*(s32 *)(base + 0x41E0) * 0x220);
+        if (*(s32 *)(entry + 0x404C) <= 0)
+        {
+            s32 off = *(s32 *)(entry + 0x3FC4) * 0xB4;
+            s32 val = *(s32 *)(base + off + 0x824C);
+            *(s32 *)(cur + 0xA4) = val;
+            func_004BB3D0(cur, *(s32 *)(base + (slot * 0x8C) + 0xDD98), slot);
+            func_004B7DF8((s32)(base + off + 0x81A8), *(s32 *)(base + 0x11858));
+            func_004BB268((UnkObj4BB268 *)(base + (*(s32 *)(base + (val * 0x220) + 0x4270) * 0xB4) + 0x81A8));
+            if (!(*(s32 *)(base + 0x238) & 0x20))
+            {
+                func_004CCDF8(3);
+                *(s32 *)(base + 0x238) |= 0x20;
+            }
+        }
+        func_004BB8B0();
+    }
+}
+#endif

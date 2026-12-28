@@ -11,7 +11,7 @@ State: 10,378 functions, 24.755% of the EE code, SHA-1 identical, nothing half d
 `tools/py tools/test_tools.py`; read `docs/MATCHING.md`, "Global objects" and "Exceptions". Then, in this order:
 
 1. **More game C++** between the limits of `.ctors`: `0x0055C000..0x005701C8` is matched between 21% and 57% by block and still in C blocks
-   (`func_0056C6B0`, `func_0056C7A0` and `func_0056CBE8` are done in `src/game/online/fesl_match.cpp`, and `func_00565B08` in `src/game/online/messenger_callback.cpp`).
+   (`func_0056C6B0`, `func_0056C7A0` and `func_0056CBE8` are done in `src/game/online/fesl_match.cpp`, and `MessengerCallback` in `src/game/online/messenger_callback.cpp`).
 2. ~~The game's three functions of global objects that match but are written by hand (`func_00564088`, `func_005696D0`, `func_0056FB08`).~~ Done (`src/game/online/globals_00564088.cpp`, `src/game/online/globals_005696D0.cpp`, `src/game/online/fesl_lobby.cpp`).
 3. Remaining Fesl classes split across `misc.cpp` and `service_destructors.cpp` (`misc_sweep.cpp` consolidated into `misc.cpp`; item 8, "Fesl", below).
 
@@ -19,7 +19,7 @@ Done earlier on 2026-12-28:
 - All 14 Fesl global-object files (`src/fesl/globals_*.cpp`: `0x0058F5D8`, `0x00590340`, `0x00591AB0`, `0x00593170`, `0x005934F8`,
   `0x00594768`, `0x00597C08`, `0x0059B288`, `0x0059B348`, `0x0059B408`, `0x005A25A8`, `0x005A2B90`, `0x005A2F48`, `0x005ABD50`),
   removing the hand-written `_GLOBAL__I_` / `_GLOBAL__D_` stubs from `src/game/blocks/`.
-- `func_00565B08` (4,416 bytes, game C++ with exceptions) in `src/game/online/messenger_callback.cpp`.
+- `MessengerCallback` (4,416 bytes, game C++ with exceptions) in `src/game/online/messenger_callback.cpp`.
 - `func_0056C610`, `func_0056C6B0`, `func_0056C7A0` (452 bytes) and `func_0056CBE8` in `src/game/online/fesl_match.cpp`.
 - `src/game/online/globals_0056DCB8.cpp` (`0x0056CEE0..0x0056DD68`): `func_0056CF10`, `func_0056D1F8`, `func_0056D7C8`, `func_0056D7F0`, `func_0056DA18`, `func_0056DB40`, `func_0056DBC0`, `func_0056DC08` (with `func_0056D478` under `NON_MATCHING`, 98/108 instructions match, 10 prologue scheduling diffs).
 - `0x0056DD98..0x0056FB48`: matched `func_0056E260`, `func_0056F168`, `func_0056F460`, `func_0056F8C8`, `func_0056FA80` in `src/game/blocks/Block_0056C000.c` (1,356 bytes); `func_0056DDD8` (277/289 words, 12 `ld`/`lw`/`lwc1` scheduling diffs) in `Block_0056C000.c` and `func_0056ECF8` (243/262 insns, switch 100%, loop strength-reduction + `CARS`/`CATS`/`TEAMS` branch diffs) in `src/game/online/fesl_lobby.cpp` under `#ifdef NON_MATCHING`.
@@ -325,7 +325,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      until more callees have a definition (`one_prototype.py --results`, then `result_types.py --save`).
    - The game's stretch that uses `$gp` (`0x00102000..0x00104000`): it needs `-G8`, unlike the rest of the game, and its variables
      defined in the file.
-   - Functions the compiler makes from global objects, and `func_00565B08`: "Start here", above.
+   - Functions the compiler makes from global objects, and `MessengerCallback`: "Start here", above.
 
 ## Snapshot (2026-12-21)
 

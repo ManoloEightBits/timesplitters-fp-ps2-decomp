@@ -794,3 +794,132 @@ s32 *func_00164680(void)
     }
     return (func_00164500() << 6) + &data_00645550;
 }
+
+typedef struct UnkObj166D28_box {
+    f32 mField00;
+    f32 mField04;
+    f32 mField08;
+    f32 mField0C;
+    f32 mField10;
+    f32 mField14;
+} UnkObj166D28_box;
+
+typedef struct UnkObj166D28_tr {
+    s32 mField00;
+    f32 mField04;
+    f32 mField08;
+    f32 mField0C;
+    s32 mField10;
+} UnkObj166D28_tr;
+
+void func_00166D28(UnkObj166D28_box *arg0, UnkObj166D28_tr *arg1)
+{
+    UnkObj166D28_box orig;
+    orig.mField00 = arg0->mField00;
+    orig.mField08 = arg0->mField08;
+    orig.mField0C = arg0->mField0C;
+    orig.mField14 = arg0->mField14;
+    switch (arg1->mField10)
+    {
+    case 0:
+        arg0->mField00 = orig.mField00 + arg1->mField04;
+        arg0->mField04 += arg1->mField08;
+        arg0->mField08 = orig.mField08 + arg1->mField0C;
+        arg0->mField0C = orig.mField0C + arg1->mField04;
+        arg0->mField10 += arg1->mField08;
+        arg0->mField14 = orig.mField14 + arg1->mField0C;
+        break;
+    case 3:
+        arg0->mField00 = orig.mField08 + arg1->mField04;
+        arg0->mField04 += arg1->mField08;
+        arg0->mField08 = arg1->mField0C - orig.mField0C;
+        arg0->mField0C = orig.mField14 + arg1->mField04;
+        arg0->mField10 += arg1->mField08;
+        arg0->mField14 = arg1->mField0C - orig.mField00;
+        break;
+    case 2:
+        arg0->mField00 = arg1->mField04 - orig.mField0C;
+        arg0->mField04 += arg1->mField08;
+        arg0->mField08 = arg1->mField0C - orig.mField14;
+        arg0->mField0C = arg1->mField04 - orig.mField00;
+        arg0->mField10 += arg1->mField08;
+        arg0->mField14 = arg1->mField0C - orig.mField08;
+        break;
+    case 1:
+        arg0->mField00 = arg1->mField04 - orig.mField14;
+        arg0->mField04 += arg1->mField08;
+        arg0->mField08 = orig.mField00 + arg1->mField0C;
+        arg0->mField0C = arg1->mField04 - orig.mField08;
+        arg0->mField10 += arg1->mField08;
+        arg0->mField14 = orig.mField0C + arg1->mField0C;
+        break;
+    }
+}
+
+extern f32 D_00714AF0;
+extern f32 D_00714AF4;
+void matrixScaleSet(void *, f32, f32, f32);
+
+#ifdef NON_MATCHING
+/* 138/140 insns; swap-branch & constant-load scheduling diff */
+void func_00166ED8(UnkObj166D28_box *arg0, UnkObj166D28_tr *arg1)
+{
+    UnkObj166D28_box orig;
+    f32 mat[16];
+    f32 x0, x1, z0, z1;
+    matrixScaleSet(mat, D_00714AF4, D_00714AF0, D_00714AF0);
+    matrixVecMul((s32)mat, (s32)&arg0->mField00);
+    matrixVecMul((s32)mat, (s32)&arg0->mField0C);
+    x0 = arg0->mField00;
+    x1 = arg0->mField0C;
+    if (x0 > x1)
+    {
+        f32 tmp = x0;
+        arg0->mField0C = x0;
+        arg0->mField00 = x1;
+        x0 = x1;
+        x1 = tmp;
+    }
+    z0 = arg0->mField08;
+    z1 = arg0->mField14;
+    orig.mField00 = x0;
+    orig.mField08 = z0;
+    orig.mField0C = x1;
+    orig.mField14 = z1;
+    switch (arg1->mField10)
+    {
+    case 0:
+        arg0->mField00 = orig.mField00 + arg1->mField04;
+        arg0->mField04 += arg1->mField08;
+        arg0->mField08 = orig.mField08 + arg1->mField0C;
+        arg0->mField0C = orig.mField0C + arg1->mField04;
+        arg0->mField10 += arg1->mField08;
+        arg0->mField14 = orig.mField14 + arg1->mField0C;
+        break;
+    case 3:
+        arg0->mField00 = orig.mField08 + arg1->mField04;
+        arg0->mField04 += arg1->mField08;
+        arg0->mField08 = arg1->mField0C - orig.mField0C;
+        arg0->mField0C = orig.mField14 + arg1->mField04;
+        arg0->mField10 += arg1->mField08;
+        arg0->mField14 = arg1->mField0C - orig.mField00;
+        break;
+    case 2:
+        arg0->mField00 = arg1->mField04 - orig.mField0C;
+        arg0->mField04 += arg1->mField08;
+        arg0->mField08 = arg1->mField0C - orig.mField14;
+        arg0->mField0C = arg1->mField04 - orig.mField00;
+        arg0->mField10 += arg1->mField08;
+        arg0->mField14 = arg1->mField0C - orig.mField08;
+        break;
+    case 1:
+        arg0->mField00 = arg1->mField04 - orig.mField14;
+        arg0->mField04 += arg1->mField08;
+        arg0->mField08 = orig.mField00 + arg1->mField0C;
+        arg0->mField0C = arg1->mField04 - orig.mField08;
+        arg0->mField10 += arg1->mField08;
+        arg0->mField14 = orig.mField0C + arg1->mField0C;
+        break;
+    }
+}
+#endif

@@ -759,3 +759,66 @@ block_3:
     }
     return var_t3;
 }
+
+typedef struct UnkObj4F5970_sub {
+    u8 pad00[0x1C];
+    s32 mField1C;
+    u8 pad20[0x2EC];
+} UnkObj4F5970_sub;
+
+typedef struct UnkObj4F5970 {
+    s32 mField00;
+    u8 pad04[4];
+    u8 mField08;
+    u8 mField09;
+    u8 pad0A[2];
+    s32 mField0C[4];
+    s32 mField1C;
+    s32 mField20;
+    s32 mField24;
+    s32 mField28;
+    s32 mField2C;
+    s32 mField30;
+    u8 mField34;
+    u8 pad35;
+    s16 mField36;
+    u8 mField38[0x280];
+    u8 mField2B8[0x40];
+    s16 mField2F8;
+    u8 pad2FA[2];
+    u8 pad2FC[8];
+    s16 mField304;
+    u8 pad306[2];
+    s32 mField308;
+} UnkObj4F5970;
+
+void func_004F3B00(s32);
+void func_005D7F08(void *, s32, s32);
+
+#ifdef NON_MATCHING
+/* 52/52 insns; 1 instruction scheduling swap around data_006E41B0 */
+void func_004F5970(UnkObj4F5970 *arg0)
+{
+    s32 i;
+    func_004F3B00(arg0->mField00);
+    arg0->mField28 = 0;
+    arg0->mField08 = 1;
+    arg0->mField30 = 0;
+    arg0->mField2C = 0;
+    arg0->mField20 = 0;
+    arg0->mField24 = 0;
+    arg0->mField34 = 0;
+    arg0->mField09 = 0;
+    ((UnkObj4F5970_sub *)&data_006E41B0)[arg0->mField00].mField1C = 0;
+    arg0->mField36 = 0;
+    arg0->mField2F8 = 0;
+    func_005D7F08(arg0->mField2B8, 0, 0x40);
+    func_005D7F08(arg0->mField38, 0, 0x280);
+    arg0->mField304 = 0;
+    arg0->mField308 = -1;
+    for (i = 0; i < 4; i++)
+    {
+        arg0->mField0C[i] = 0;
+    }
+}
+#endif

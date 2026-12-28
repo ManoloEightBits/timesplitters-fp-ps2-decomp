@@ -1105,3 +1105,32 @@ void *func_0042F1D0(s32 arg0)
     }
     return var_v0;
 }
+
+extern s32 data_006B3D28;
+u8 *func_00158440(s32, void *);
+void func_0049D188(s32, s32);
+void func_00157BA0(void *, s32, s32);
+
+void func_0042E130(u8 *arg0)
+{
+    if (!(*(s32 *)(*(u8 **)(arg0 + 0x194) + 0x28) & 1))
+    {
+        u8 *obj = func_00158440(*(s32 *)(arg0 + 0x2C), &data_006B3D28);
+        s32 idx = *(s32 *)(obj + 0x180) - 2;
+        if (lvlevelnum == 0x66)
+        {
+            func_0049D188(idx, *(s32 *)(arg0 + 0x188));
+        }
+        else
+        {
+            u32 row = *(s32 *)((u8 *)func_00142138() + 0x6A4) - 0xA;
+            *(s32 *)((u8 *)func_00142138() + ((row * 0x11 + idx) * 4) + 0x13C) = *(s32 *)(arg0 + 0x188);
+        }
+        if (*(s32 *)(obj + 0x188) < 5)
+        {
+            *(s32 *)(obj + 0x188) += 1;
+            func_00157BA0(obj, *(s32 *)(obj + 0x188), 0);
+        }
+        func_00158400(*(s32 *)(arg0 + 0x2C), &data_006B3D28);
+    }
+}
