@@ -1314,3 +1314,93 @@ s32 func_00565590(u32 arg0, s32 arg1)
     return 0;
 }
 #endif
+
+#ifdef NON_MATCHING
+/* 62/62 and 71/73 insns; char-range loop scheduling diffs */
+s32 func_005672E8(s32 unused, u8 *arg1, s32 *arg2, s32 arg3)
+{
+    if (data_006FE9FC != 0)
+    {
+        *arg2 = data_006FEA3C;
+        if (data_006FEA00 != 0)
+        {
+            if (arg1 != NULL)
+            {
+                s32 n = 0x20;
+                u8 *p;
+                func_005D7D54(arg1, (u8 *)data_006FEA34 + (arg3 * 0x78), 0x78);
+                p = arg1 + 0x40;
+                if (*p != 0)
+                {
+                    do
+                    {
+                        u8 c = *p;
+                        if (c >= 0x7B && c <= 0x7E)
+                        {
+                            *p = c + 0x19;
+                        }
+                        else if (c >= 0x7F && c <= 0xA0)
+                        {
+                            *p = ' ';
+                        }
+                        p++;
+                        n--;
+                    } while (*p != 0 && n != 0);
+                }
+            }
+            return 1;
+        }
+        return -1;
+    }
+    return 0;
+}
+
+s32 func_005673E0(s32 unused, u8 *arg1, s32 *arg2)
+{
+    if (data_006FE9FC != 0)
+    {
+        *arg2 = data_006FEA3C;
+        if (data_006FEA00 != 0)
+        {
+            if (arg1 != NULL)
+            {
+                s32 n_elems = data_006FEA00;
+                s32 i;
+                func_005D7D54(arg1, (u8 *)data_006FEA34, n_elems * 0x78);
+                i = n_elems - 1;
+                if (i != -1)
+                {
+                    u8 *elem = arg1 + (i * 0x78);
+                    do
+                    {
+                        u8 *p = elem + 0x40;
+                        s32 n = 0x20;
+                        if (*p != 0)
+                        {
+                            do
+                            {
+                                u8 c = *p;
+                                if (c >= 0x7B && c <= 0x7E)
+                                {
+                                    *p = c + 0x19;
+                                }
+                                else if (c >= 0x7F && c <= 0xA0)
+                                {
+                                    *p = ' ';
+                                }
+                                p++;
+                                n--;
+                            } while (*p != 0 && n != 0);
+                        }
+                        i--;
+                        elem -= 0x78;
+                    } while (i != -1);
+                }
+            }
+            return data_006FEA00;
+        }
+        return -1;
+    }
+    return 0;
+}
+#endif

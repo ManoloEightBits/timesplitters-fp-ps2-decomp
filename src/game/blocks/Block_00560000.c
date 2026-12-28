@@ -629,7 +629,8 @@ s32 func_00563BB8(void)
 }
 
 /* Synthesized from m2c (0x00561498) */
-void func_00561498(s32 arg0)
+// name: string in function
+void DeleteClanCallback(s32 arg0)
 {
     s32 temp_v0;
 
@@ -644,7 +645,8 @@ void func_00561498(s32 arg0)
 }
 
 /* Synthesized from m2c (0x00561510) */
-void func_00561510(s32 arg0)
+// name: string in function
+void RemoveUserCallback(s32 arg0)
 {
     s32 temp_v0;
 
@@ -662,7 +664,8 @@ extern s32 data_006FDEB8;
 extern s32 data_006FDEBC;
 
 /* Synthesized from m2c (0x00561640) */
-void func_00561640(s32 arg0)
+// name: string in function
+void ChangeMemberStateGeneralCallback(s32 arg0)
 {
     s32 temp_v0;
 
@@ -735,7 +738,7 @@ void func_00561CE0(s64 *arg0)
     (*(void (**)(void **, s32 *, s64))((u8 *)(*temp_v0) + 0x28))(temp_v0, &data_006FF610, *arg0);
     temp_v0_2 = func_00595F78(data_006FEE04);
     temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
-    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF610, func_00561498, 0, 0x2710);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF610, DeleteClanCallback, 0, 0x2710);
 }
 
 void func_005616B8();
@@ -780,7 +783,7 @@ void func_005625C0(s64 *arg0)
     (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF610, func_00561870, 0, 0x2710);
 }
 
-void func_00561588();
+void AddMemberGeneralCallback();
 
 /* Synthesized from m2c (0x00562940) */
 void func_00562940(s64 *arg0, s64 *arg1)
@@ -804,7 +807,7 @@ void func_00562940(s64 *arg0, s64 *arg1)
     (*(void (**)(void **, s32 *, s64, s64, s32, s32))((u8 *)(*temp_v0) + 0x14))(temp_v0, &data_006FF610, *arg0, var_s2, 0, 0);
     temp_v0_2 = func_00595F78(data_006FEE04);
     temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
-    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF610, func_00561588, 0, 0x2710);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF610, AddMemberGeneralCallback, 0, 0x2710);
 }
 
 /* Synthesized from m2c (0x00562A60) */
@@ -829,7 +832,7 @@ void func_00562A60(s64 *arg0, s64 *arg1, s32 arg2)
     (*(void (**)(void **, s32 *, s64, s64, s32))((u8 *)(*temp_v0) + 0x18))(temp_v0, &data_006FF610, *arg0, var_s2, arg2);
     temp_v0_2 = func_00595F78(data_006FEE04);
     temp_v0_3 = (*(void **(**)(void **))((u8 *)(*temp_v0_2) + 8))(temp_v0_2);
-    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF610, func_00561640, 0, 0x2710);
+    (*(void (**)(void **, s32 *, s32 *, s32, s32))((u8 *)(*temp_v0_3) + 0xC))(temp_v0_3, &data_006FF610, ChangeMemberStateGeneralCallback, 0, 0x2710);
 }
 
 void func_00563558();
@@ -1473,7 +1476,8 @@ void func_00560CF0(void)
 extern s32 D_00757028;
 extern s32 D_00757000;
 
-void func_00561588(s32 arg0)
+// name: string in function
+void AddMemberGeneralCallback(s32 arg0)
 {
     if (func_00598700(arg0) != 0)
     {
@@ -1497,3 +1501,393 @@ void func_00561588(s32 arg0)
     }
     data_006FDEB0 = 1;
 }
+
+extern s32 D_00756F58;
+extern s32 D_00756F38;
+extern s32 D_00756F68;
+extern s32 D_00756F78;
+s32 func_0058F420(s32 *, char *, s32 *, s32);
+s32 func_005DA074(const char *, const void *);
+s64 func_00598808(s32, void *, s32);
+
+#ifdef NON_MATCHING
+/* 71/78, 56/54, 55/55 (ee-g++ prologue): wrap under NON_MATCHING */
+void func_00561360(s32 arg0)
+{
+    if (func_00598700(arg0) != 0)
+    {
+        s32 err;
+        func_00562F78(&D_00756F58, arg0, &D_00756F38);
+        err = func_00598710(arg0);
+        data_006FDE94 = err;
+        if (err == 0x15)
+        {
+            s32 sp30 = arg0;
+            s32 sp34 = 0;
+            char key[0x10];
+            s32 val;
+            while (func_0058F420(&sp30, key, &val, 0x1E) != 0)
+            {
+                if (func_005DA074(key, &D_00756F68) == 0)
+                {
+                    if (val == 7)
+                    {
+                        data_006FDE94 = 0x37A;
+                    }
+                }
+            }
+        }
+        func_00562D50(data_006FDE94);
+    }
+    else
+    {
+        s32 sp40 = arg0;
+        s64 uid = func_00598808(arg0, &D_00756F78, 0);
+        data_006FDE98 = uid;
+        data_006FDE94 = 0;
+    }
+    data_006FDE90 = 1;
+}
+
+s32 func_00274B38(s32);
+
+void func_00561B90(s32 unused, s32 arg1)
+{
+    s32 name;
+    void **svc;
+    void **trans;
+    data_006FDE90 = 0;
+    data_006FDE94 = 0;
+    data_006FDE98 = 0;
+    name = func_00274B38(arg1);
+    svc = func_00595F78(data_006FEE04);
+    (*(void (**)(void **, s32 *, s32, s32, s32, s32, s32, s32))((u8 *)(*svc) + 0x10))(
+        svc, &data_006FF610, name, name, 2, 1, 0, 0);
+    svc = func_00595F78(data_006FEE04);
+    trans = (*(void **(**)(void **))((u8 *)(*svc) + 8))(svc);
+    (*(void (**)(void **, s32 *, void *, s32, s32))((u8 *)(*trans) + 0xC))(
+        trans, &data_006FF610, func_00561360, 0, 0x2710);
+}
+
+s32 func_005F92C8(void *, s32, s32);
+
+s32 func_005623B8(s32 arg0, s32 arg1)
+{
+    s32 res = 0;
+    if (data_006FE218 != 0)
+    {
+        s32 sp0 = 0;
+        s32 st = func_00562498(&sp0, &data_006FE220);
+        if ((st == 2) && (func_005F92C8(&data_006FE220, arg0, arg1) != 0))
+        {
+            func_005D7D54(&data_006FDEF0, &data_006FE220, 0x328);
+            func_005D7D54(&data_006FDEE8, &data_006FE218, 8);
+            res = 2;
+        }
+        else
+        {
+            res = st;
+        }
+    }
+    return res;
+}
+#endif
+
+s32 func_00562680(void *arg0, s32 arg1, s32 arg2)
+{
+    if (data_006FDECC != 0)
+    {
+        s32 n = (arg2 < 0x11) ? arg2 : 0x10;
+        *(s32 *)arg0 = data_006FDED0;
+        func_005D7D54(arg1, (u8 *)&data_00845EB0 + 0x28, n * 0x30);
+        data_006FDEC8 = 0;
+        if (func_005F92C8(&data_00845EB0, func_00501E90(0), 0) != 0)
+        {
+            data_006FDEE8 = *(s64 *)&data_00845EB0;
+            data_006FE218 = *(s64 *)&data_00845EB0;
+            func_005D7D54((s32)&data_006FDEF0, (s32)&data_00845EB0, 0x328);
+            func_005D7D54((s32)&data_006FE220, (s32)&data_00845EB0, 0x328);
+        }
+        return 2;
+    }
+    return 1;
+}
+
+extern s32 D_007572F0;
+extern s32 D_007572D0;
+extern s32 data_0084C6E8;
+s32 func_0058F350(s32 *, void *);
+void func_00274A40(s32, s32);
+
+void func_00563830(s32 arg0)
+{
+    s32 status = -1;
+    if (func_00562F78(&D_007572F0, arg0, &D_007572D0) == 0)
+    {
+        struct { s32 tr; s32 idx; } iter;
+        s32 count = 0;
+        s32 off = 0;
+        iter.tr = arg0;
+        iter.idx = 0;
+        while (func_0058F350(&iter.tr, (void *)(data_006FE5EC + off)) != 0)
+        {
+            s32 elem = data_006FE5EC + off;
+            count++;
+            off += 0x8C;
+            func_00274A40(elem, elem);
+        }
+        status = 2;
+        data_0084C6E8 = count;
+    }
+    data_0084C6EC = status;
+}
+
+#ifdef NON_MATCHING
+/* 71/78 insns; st == 0..2 switch/branch structure differs */
+s32 func_00561FF8(s32 *arg0)
+{
+    s32 st = data_0084C6D8;
+    if (st == 0)
+    {
+        if (func_00562A20(arg0) == 2)
+        {
+            if (*arg0 == 0)
+            {
+                data_0084C6D8 = 1;
+            }
+            else
+            {
+                func_005D7F08(&data_006FDEF0, 0, 0x328);
+                func_005D7F08(&data_006FE220, 0, 0x328);
+                data_006FDEE8 = 0;
+                data_006FE218 = 0;
+                return -1;
+            }
+        }
+    }
+    else if (st == 1)
+    {
+        func_005622F0(&data_006FE218);
+        data_0084C6D8 = 2;
+    }
+    else if (st == 2)
+    {
+        s32 sp0 = 0;
+        if (func_00562498(&sp0, &data_006FE220) == 2)
+        {
+            if (sp0 != 0)
+            {
+                *arg0 = sp0;
+                return -1;
+            }
+            *arg0 = 0;
+            return 2;
+        }
+    }
+    return 1;
+}
+#endif
+
+s32 func_00562D98(void)
+{
+    s32 sp0;
+    s32 sp4;
+    switch (data_0084C6DC)
+    {
+    case 1:
+        func_00562770(func_00501E90(0));
+        data_0084C6DC = 2;
+        return 0;
+    case 2:
+        if (((s32 (*)(s32 *, s64 *))func_005627A8)(&sp0, &data_006FE218) == 2 && sp0 == 0)
+        {
+            data_0084C6DC = 3;
+        }
+        return 0;
+    case 3:
+        if (data_006FE218 != 0)
+        {
+            func_005622F0(&data_006FE218);
+            data_0084C6DC = 4;
+        }
+        else
+        {
+            data_0084C6DC = 5;
+        }
+        return 0;
+    case 4:
+        if (func_00562498(&sp4, &data_006FE220) == 2 && sp4 == 0)
+        {
+            data_0084C6DC = 5;
+        }
+        return 0;
+    case 5:
+        return 1;
+    }
+    return 0;
+}
+
+extern s32 data_006EFE00[];
+extern u8 data_006FFF00[];
+extern s32 data_006E6358;
+extern void **data_006FEBCC;
+extern s32 D_006FEC30[];
+s32 func_004F5858(void);
+s32 func_004F07C0(void);
+
+#ifdef NON_MATCHING
+/* 60/70 and 69/70 insns; minor scheduling/register diffs */
+void func_005600A8(s32 arg0)
+{
+    void **obj;
+    s32 *arr;
+    data_006EFE00[arg0] = 0;
+    func_005D7F08(&data_006FFF00[arg0 * 0x14], 0, 0x14);
+    if (arg0 == data_006E6358)
+    {
+        data_006FDE78 = 1;
+    }
+    if (func_004F5858() != 0)
+    {
+        if (func_004F07C0() != 0)
+        {
+            obj = data_006FEBCC;
+            if (obj != NULL)
+            {
+                if ((*(s32 (**)(void **))((u8 *)(*obj) + 0x64))(obj) != 0)
+                {
+                    arr = D_006FEC30;
+                    (*(void (**)(void **, s32))((u8 *)(*obj) + 0x7C))(obj, arr[arg0]);
+                    return;
+                }
+                return;
+            }
+        }
+        else
+        {
+            obj = (void **)data_006FCD84;
+            if (obj != NULL)
+            {
+                if ((*(s32 (**)(void **))((u8 *)(*obj) + 0x64))(obj) != 0)
+                {
+                    arr = D_006FEC30;
+                    (*(void (**)(void **, s32))((u8 *)(*obj) + 0x7C))(obj, arr[arg0]);
+                }
+            }
+        }
+    }
+}
+
+extern s32 data_006FDE3C;
+extern s32 data_00669370;
+extern s32 D_00756B68;
+void func_00277E78(s32);
+u32 func_00277E40(void);
+
+void func_00560AD8(void)
+{
+    char buf[10];
+    s32 i;
+    *(void **)((u8 *)&data_006FCD88 + 0x1010) = func_00560AB8;
+    data_006FDE3C = 1;
+    *(s32 *)((u8 *)&data_006FCD88 + 0x1014) = 0;
+    func_00277E78(data_00669370);
+    for (i = 0; i < 9; i++)
+    {
+        buf[i] = (func_00277E40() % 26U) + 'a';
+    }
+    buf[9] = 0;
+    (*(void (**)(void **, s32, s32, char *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32))((u8 *)*(void **)data_006FCD84 + 0x68))(
+        data_006FCD84, 0, (*(s32 (**)(void **))((u8 *)*(void **)data_006FDE58 + 0x14))(data_006FDE58),
+        buf, &D_00756B68, 0, 0, 8, 1, 0, 0, 0, 0, 0);
+}
+#endif
+
+s32 func_005D7CC0(const void *, const void *, s32); /* memcmp */
+
+#ifdef NON_MATCHING
+/* 72/76 and 87/108 insns; else-branch / member struct layout diffs */
+void func_00561E30(s64 *arg0, s64 *arg1)
+{
+    s32 svcId = data_006FEE04;
+    void **svc;
+    void **trans;
+    data_006FDEA8 = 0;
+    data_006FDEAC = 0;
+    if (func_005D7CC0((const void *)func_00501E90(0), arg1, 8) == 0)
+    {
+        func_005D7F08(&data_006FDEF0, 0, 0x328);
+        func_005D7F08(&data_006FE220, 0, 0x328);
+        data_006FDEE8 = 0;
+        data_006FE218 = 0;
+    }
+    svc = func_00595F78(svcId);
+    (*(void (**)(void **, s32 *, s64, s64))((u8 *)(*svc) + 0x1C))(
+        svc, &data_006FF610, *arg0, *arg1);
+    svc = func_00595F78(svcId);
+    trans = (*(void **(**)(void **))((u8 *)(*svc) + 8))(svc);
+    (*(void (**)(void **, s32 *, void *, s32, s32))((u8 *)(*trans) + 0xC))(
+        trans, &data_006FF610, RemoveUserCallback, 0, 0x2710);
+}
+
+extern s32 D_00757140;
+extern s32 D_00757118;
+extern s32 D_00845ED0;
+s32 func_005902F0(s32 *, void *);
+
+void func_00561870(s32 arg0)
+{
+    if (func_00598700(arg0) != 0)
+    {
+        s32 err;
+        func_00562F78(&D_00757140, arg0, &D_00757118);
+        err = func_00598710(arg0);
+        data_006FDED0 = err;
+        func_00562D50(err);
+        if ((data_006FDED0 == 0x7DC) || (data_006FDED0 == 0x7D6))
+        {
+            data_006FDED0 = 0x378;
+        }
+    }
+    else
+    {
+        struct { s32 tr; s32 idx; } iter;
+        struct {
+            s8 pad00[4];
+            char name[0x44];
+            s64 uid;
+            s32 role;
+        } member;
+        s32 i = 0;
+        iter.tr = arg0;
+        iter.idx = 0;
+        while (func_005902F0(&iter.tr, &member) != 0 && i < 0x10)
+        {
+            u8 *elem = (u8 *)&data_00845EB0 + 0x28 + (i * 0x30);
+            *(s64 *)elem = member.uid;
+            func_005DA918((s32)(elem + 0xC), (s32)member.name, 0x1E);
+            switch (member.role)
+            {
+            case 1:
+                *(s32 *)(elem + 8) = 0;
+                break;
+            case 2:
+                *(s32 *)(elem + 8) = 1;
+                break;
+            case 3:
+                *(s32 *)(elem + 8) = 2;
+                break;
+            case 4:
+                *(s32 *)(elem + 8) = 4;
+                break;
+            case 5:
+                *(s32 *)(elem + 8) = 3;
+                break;
+            }
+            i++;
+        }
+        D_00845ED0 = i;
+    }
+    data_006FDECC = 1;
+}
+#endif

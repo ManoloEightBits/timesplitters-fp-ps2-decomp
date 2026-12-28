@@ -1612,3 +1612,31 @@ void func_005697C8(s32 arg0, s32 arg1, s32 arg2)
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+/* 0x005681B8 is 35 insns followed by a merged second function at 0x00568248 */
+s32 func_005681B8(s32 unused, s32 arg1)
+{
+    s32 i = 0;
+    if (data_006FE9FC != 0)
+    {
+        if (data_006FEA00 > 0)
+        {
+            u8 *p = (u8 *)data_006FEA34;
+            do
+            {
+                if ((*(s32 *)(p + 0x3C)) & 8)
+                {
+                    if ((arg1 == 0) || (*(u16 *)(p + 0x74) < (data_0066EBA8 * 0xA)))
+                    {
+                        return 1;
+                    }
+                }
+                i++;
+                p += 0x78;
+            } while (i < data_006FEA00);
+        }
+    }
+    return 0;
+}
+#endif
