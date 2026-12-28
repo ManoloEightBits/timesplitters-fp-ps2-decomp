@@ -1730,5 +1730,30 @@ class RunTool(unittest.TestCase):
                 verify.run_tool(['sh', '-c', 'sleep 30 & wait'], None, '.')
 
 
+class LibraryNames(unittest.TestCase):
+    def test_same_code_but_for_the_addresses(self):
+        import ts2_library
+        def call(target):
+            return 3 << 26 | target >> 2
+        body = [0x3C020012, 0x8C430010, 0x24040005]  # lui $v0; lw $v1, lo($v0); addiu $a0, $zero, 5
+        moved = [0x3C020034, 0x8C430020, 0x24040005]
+        theirs = {0x100: body + [call(0x200)], 0x200: [1, 2, 3, 4], 0x300: [1, 2, 3, 4]}
+        ours = {0x1000: moved + [call(0x2000)], 0x2000: [1, 2, 3, 4], 0x3000: [1, 2, 3, 4], 0x4000: moved[:2] + [0x24040006, call(0x2000)]}
+        cands = ts2_library.candidates(theirs, ours)
+        self.assertEqual(cands[0x100], [0x1000])
+        # 0x300 is left out: nothing calls it, and being the only one left is not evidence.
+        self.assertEqual(ts2_library.settle(cands, theirs, ours), {0x100: 0x1000, 0x200: 0x2000})
+
+    def test_public_names(self):
+        import ts2_library
+        self.assertTrue(all(map(ts2_library.is_public, ('sceGsSyncV', 'isceSifSendCmd', 'strlen', '__divdi3', 'CreateSema'))))
+        self.assertFalse(any(map(ts2_library.is_public, ('topThread', '_sceSdSet', 'IsT10K', 'sceGszbufaddr'))))
+
+    def test_own_evidence_is_the_citation(self):
+        import apply_names
+        text = 'void func_00100000(s32 a)\n{\n}\n'
+        self.assertEqual(apply_names.renamed_code(text, {0x100000: 'lgX'}, {}, 'printed'), '// name: printed\nvoid lgX(s32 a)\n{\n}\n')
+
+
 if __name__ == '__main__':
     unittest.main()

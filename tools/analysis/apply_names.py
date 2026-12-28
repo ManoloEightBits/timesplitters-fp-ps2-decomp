@@ -2,10 +2,12 @@
 """Gives functions the names accepted from *TimeSplitters 2*: in config/symbols.txt, src/, include/, TODO.md and docs/, with the
 citation above each definition.
 
-  apply_names.py [--dry-run] NAME=ADDRESS ...
+  apply_names.py [--dry-run] [--symbols-only] NAME=ADDRESS ...
+  apply_names.py --own "EVIDENCE" NAME=ADDRESS ...   names the game itself gives (a message, a kernel call), cited as EVIDENCE
   apply_names.py --duplicates     drops the func_ names of config/symbols.txt whose address has a real one that nothing uses
 
-It stops if the name is taken, if its file in TS2 is not known or if the address has another real name. It proves nothing: see
+--symbols-only adds the name beside the func_ one and leaves the code alone: for functions the compiler knows (strlen), whose name
+in the code could change what it emits. It stops if the name is taken, if its file in TS2 is not known or if the address has another real name. It proves nothing: see
 ts2_calls.py and ts2_match.py for the evidence, and run tools/check_all.py afterwards. docs/MAP.md is generated, not edited.
 """
 import argparse
@@ -34,14 +36,15 @@ def renamed_symbols(text, names):
     return '\n'.join(lines) + '\n'
 
 
-def renamed_code(text, names, files):
+def renamed_code(text, names, files, own=None):
     """C code with the names, and a citation above each definition that has none."""
     for addr, name in names.items():
         text = re.sub(rf'\bfunc_{addr:08X}\b', name, text)
         define = re.compile(rf'(?m)^(?=[A-Za-z_][^;\n(]*\b{name}\([^;\n]*\)\s*\n\{{)')
         m = define.search(text)
-        if m and 'name: TS2' not in text[text.rfind('\n', 0, max(m.start() - 1, 0)) + 1:m.start()]:
-            text = f'{text[:m.start()]}// name: TS2 OPM53 SCUS-97176 symtab {name} ({files[name]})\n{text[m.start():]}'
+        if m and '// name: ' not in text[text.rfind('\n', 0, max(m.start() - 1, 0)) + 1:m.start()]:
+            source = own or f'TS2 OPM53 SCUS-97176 symtab {name} ({files[name]})'
+            text = f'{text[:m.start()]}// name: {source}\n{text[m.start():]}'
     return text
 
 
@@ -62,6 +65,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('names', nargs='*', metavar='NAME=ADDRESS')
     ap.add_argument('--duplicates', action='store_true')
+    ap.add_argument('--own', metavar='EVIDENCE')
+    ap.add_argument('--symbols-only', action='store_true')
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
     symbols, out = SYMBOLS.read_text(), {}
@@ -70,16 +75,21 @@ def main():
         out[SYMBOLS] = without_duplicates(symbols, used)
     else:
         import ts2_match
-        files = {name: file for name, file in ts2_match.load()[2].values()}
+        files = {} if args.own else {name: file for name, file in ts2_match.load()[2].values()}
         names = {int(a, 16): n for n, a in (p.split('=') for p in args.names)}
         taken = {line.split()[1] for line in symbols.split('\n') if line.startswith('0x')}
         for addr, name in names.items():
-            if name in taken or name not in files:
+            if name in taken or not args.own and name not in files:
                 raise SystemExit(f'{name}: ' + ('already used' if name in taken else 'TS2 has no such function'))
-        out[SYMBOLS] = renamed_symbols(symbols, names)
-        for p in sources():
-            out[p] = renamed_code(p.read_text(), names, files)
-        for p in (ROOT / 'TODO.md', *sorted((ROOT / 'docs').glob('*.md'))):
+        if args.symbols_only:
+            lines = symbols.rstrip('\n').split('\n') + [f'0x{addr:08X} {name}' for addr, name in names.items()]
+            head = [line for line in lines if not line.startswith('0x')]
+            out[SYMBOLS] = '\n'.join(head + sorted((x for x in lines if x.startswith('0x')), key=lambda x: int(x[2:10], 16))) + '\n'
+        else:
+            out[SYMBOLS] = renamed_symbols(symbols, names)
+        for p in sources() if not args.symbols_only else ():
+            out[p] = renamed_code(p.read_text(), names, files, args.own)
+        for p in (ROOT / 'TODO.md', *sorted((ROOT / 'docs').glob('*.md'))) if not args.symbols_only else ():
             if p.name != 'MAP.md':
                 out[p] = re.sub(r'\bfunc_([0-9A-F]{8})\b', lambda m: names.get(int(m[1], 16), m[0]), p.read_text())
     changed = [p for p, text in out.items() if text != p.read_text()]
