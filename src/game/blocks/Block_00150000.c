@@ -386,7 +386,7 @@ void func_0014CB10();
 void func_0014DF50(s32, f32);
 void func_0014E008();
 void *func_0014E360();
-void func_0014E8F0(s32, s32, s32, s32, s32, f32);
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
 void func_0014F430(s32);
 void func_00151C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0);
 void func_00154CB8();

@@ -423,7 +423,7 @@ void func_004A89A0(s32 arg0, s32 arg1, s32 arg2)
 }
 
 extern s32 data_006C5B3C;
-void func_0014F8D0(void *, s32, void *, s32);
+void *func_0014F8D0(void *, s32, void *, s32);
 s32 func_00104B28(s32);
 void func_00154600(f32);
 void func_001593F8(void *, s32);
@@ -983,7 +983,7 @@ void func_004AABD0(UnkObj4AABD0 *arg0, s32 arg1)
     arg0->mField0C = (s32) ((temp_a1 >> 1) & 1);
 }
 
-void func_0014FA80(s32, void *, s32);
+void *func_0014FA80(s32, void *, s32);
 void func_005D9A18(void *, const char *, ...);
 
 /* Synthesized from m2c (0x004AB438) */
@@ -1051,7 +1051,7 @@ extern f32 data_00645108;
 extern f32 data_00645110;
 void func_0014DFD0(s32, f32, f32, f32);
 void func_0014E008();
-void func_0014F290(f32);
+void *func_0014F290(f32);
 void func_00151568(s32, s32, s32, f32);
 void func_00151740(s32);
 void func_00151C98(s32, s32, s32, void *, f32);

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_00643674.h"
 
 // Functions of 0x00530000..0x00533FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -30,10 +31,10 @@ void func_00563A18();                          // 0x00563A18
 void func_005680A0(s32);                       // 0x005680A0
 void func_0056A9A8(s32);                       // 0x0056A9A8
 void func_0056C968();                          // 0x0056C968
-void func_005B4118();                          // 0x005B4118
+s32 func_005B4118();                          // 0x005B4118
 void lgAudClose(s32);                       // 0x005B4428
-void func_005B4CC0(s32, s32, s32);             // 0x005B4CC0
-void func_005B4DB8(s32, s32, s32);             // 0x005B4DB8
+s32 func_005B4CC0(s32, s32, s32);             // 0x005B4CC0
+s32 func_005B4DB8(s32, s32, s32);             // 0x005B4DB8
 extern char data_006EFFF8;
 extern s32 data_00628F80;
 extern s32 data_0066EBA8;
@@ -547,7 +548,7 @@ void func_00532078(s32 arg0, UnkObj532078_arg1 *arg1)
     data_0083C4E8 = arg1->mFieldCC;
 }
 
-void func_00569188();
+s32 func_00569188();
 
 /* Synthesized from m2c (0x00530488) */
 void func_00530488(void)
@@ -725,7 +726,7 @@ void func_005316A8(void)
     func_01CC2420();
 }
 
-void func_0014E8F0(s32, s32, s32, s32, s32, f32);
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
 s32 func_01CC2620();
 
 /* Synthesized from m2c (0x00531788) */
@@ -808,7 +809,7 @@ void func_00533910(UnkObj533910 *arg0)
 }
 
 extern char data_006F0058;
-void func_00104B28(s32);
+s32 func_00104B28(s32);
 
 /* Synthesized from m2c (0x00531298) */
 void func_00531298(s32 arg0)
@@ -817,7 +818,7 @@ void func_00531298(s32 arg0)
 }
 
 extern s32 data_006F6638;
-void func_0010AAA8(s32);
+s32 func_0010AAA8(s32);
 f32 func_0010B208(void *);
 f32 func_00450E38(s32);
 void func_00451B28(void *, s32 *, s32, f32, f32);
@@ -927,8 +928,8 @@ void func_00532EE8(s32 arg0)
 }
 
 s32 func_00158BA8();
-void func_00504060(s32);
-void func_00504090(s32);
+s32 func_00504060(s32);
+void *func_00504090(s32);
 void func_005672E8(s32, void *, void *, s32);
 
 /* Synthesized from m2c (0x00533938) */
@@ -1394,7 +1395,7 @@ void func_00530E40(UnkObj530E40 *arg0, s32 arg1, u32 arg2)
     return;
 }
 
-void func_0055FA00(s32, s32, void *, s32, void *);
+s32 func_0055FA00(s32, s32, void *, s32, void *);
 
 /* Synthesized from m2c (0x00531470) */
 
@@ -1521,4 +1522,28 @@ void func_005333D8(s32 arg0)
         func_00157B60(arg0, 0);
     }
     return;
+}
+
+void func_00152078();
+void func_0014F1C8(f32);
+void func_0014F3F8();
+void func_00151568(s32, s32, s32, f32);
+void func_00151C98(s32, s32, s32, void *, f32);
+void func_00158030(s32);
+void func_00159588(s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00533D00) */
+void func_00533D00(void)
+{
+    func_00151C98(0, func_00104B28(0x1A56), 0, func_00533C38, 6e+01f);
+    func_00151568(1, 1, 1, 2.5f);
+    func_0014E8F0(func_00104B28(0x1A57), -1, 0x32C04, NULL, 0, 0);
+    func_0014F3F8();
+    func_0014E8F0(func_00104B28(0x1A59), -1, 0x32C00, func_00533C90, 0, 0);
+    func_0014E8F0(func_00104B28(0x1A29), -1, 0x32C00, func_00533CC8, 0, 0);
+    func_0014F1C8(1.0f);
+    func_00158030(data_00643674);
+    func_00159588(0, func_00104B28(0x19C7), 0, 0);
+    func_00159588(1, func_00104B28(0x19C8), 0, 0);
+    func_00152078();
 }

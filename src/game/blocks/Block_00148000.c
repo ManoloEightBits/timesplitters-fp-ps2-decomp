@@ -93,7 +93,7 @@ void func_00149408(UnkObj149408 *arg0)
     }
 }
 
-void func_003B0398();
+s32 func_003B0398();
 void func_00149860()
 {
     func_003B0398();

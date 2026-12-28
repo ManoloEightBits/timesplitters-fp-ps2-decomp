@@ -277,7 +277,7 @@ void func_004D3218(void)
 }
 
 extern s32 updateframesi;
-void func_004CE228();
+s32 func_004CE228();
 void func_004D8768(void *);
 
 /* Synthesized from m2c (0x004D3C58) */

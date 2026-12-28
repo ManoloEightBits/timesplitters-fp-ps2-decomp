@@ -412,7 +412,7 @@ s32 func_00479C30(s32 arg0)
     return ((UnkObj479C30_elem *)(u8 *)(func_004799B8(arg0, data_006C3EAC)))->mField04;
 }
 
-void func_0010AAA8(s32);
+s32 func_0010AAA8(s32);
 f32 func_0010B208(s32);
 void func_0010D158(s32, s32, s32, f32, f32);
 s32 netGetNumLocalPlayers();
@@ -487,7 +487,7 @@ s32 func_0047A850(s32 arg0)
     return var_v0;
 }
 
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 
 /* Synthesized from m2c (0x00479CB8) */

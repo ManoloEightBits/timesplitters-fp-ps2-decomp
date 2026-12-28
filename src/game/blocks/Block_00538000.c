@@ -299,7 +299,7 @@ void func_00538F58(UnkObj538F58 *arg0)
 }
 
 extern s32 data_006F05B4;
-void func_0014E8F0(s32, s32, s32, s32, s32, f32);
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
 s32 func_0052FEA0(s32);
 
 /* Synthesized from m2c (0x005395C8) */
@@ -755,7 +755,7 @@ extern char data_006287E0;
 extern s32 data_00669370;
 extern char data_00669400;
 extern s32 data_0066EBA8;
-void func_0010AAA8(s32);
+s32 func_0010AAA8(s32);
 void func_0010CE38(s32 *, s32 *, s32, s32);
 void func_0010D158(s32, s32, s32, f32, f32);
 s32 func_00279C78(s32, f32);

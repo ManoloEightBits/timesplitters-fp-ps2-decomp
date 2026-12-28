@@ -96,7 +96,7 @@ void func_0043C440(UnkObj43C440 *arg0)
 }
 
 extern f32 data_00645108;
-void func_0010AAA8(s32);
+s32 func_0010AAA8(s32);
 void dlSetBlend(s32);
 void func_00383558(s32, s32, void *, void *, s32, s32);
 s32 func_00383E48(s32);
@@ -369,7 +369,7 @@ void func_0043FD68(UnkObj43FD68 *arg0)
 }
 
 extern s32 data_006B3F10;
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 
 /* Synthesized from m2c (0x0043FF68) */

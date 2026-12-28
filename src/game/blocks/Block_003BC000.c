@@ -42,7 +42,7 @@ void func_003BCEA8(UnkObj3BCEA8 *arg0)
     }
 }
 
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 void func_0012D3F0(void *, s32, f32, f32);
 u32 newrnd();

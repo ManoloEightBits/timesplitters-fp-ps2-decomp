@@ -427,7 +427,7 @@ void func_005933A8();
 void func_005968F8(s32);
 void func_00597078(s32);
 void **func_005982E8();
-void func_005B21A0(void *, s32, s32, s32);
+s32 func_005B21A0(void *, s32, s32, s32);
 void func_005F8180(void *);
 
 /* Synthesized from m2c (0x0055FED0) */

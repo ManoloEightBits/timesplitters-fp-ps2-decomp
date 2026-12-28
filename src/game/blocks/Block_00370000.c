@@ -361,7 +361,7 @@ void func_00373630(void)
     return;
 }
 
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 
 /* Synthesized from m2c (0x003716F0) */
@@ -963,7 +963,7 @@ void func_00372880(UnkObj372880 *arg0)
     }
 }
 
-void func_002752F8(f32 *, f32, f32);
+s32 func_002752F8(f32 *, f32, f32);
 f32 func_003738B8(s32);
 
 /* Synthesized from m2c (0x00373B18) */

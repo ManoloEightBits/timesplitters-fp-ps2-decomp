@@ -161,7 +161,7 @@ void func_002C2688()
 s32 func_002C3140();
 void func_002C4040();
 void func_002C4080(s32, s32, s32);
-void func_002C41D8(s32);
+s32 func_002C41D8(s32);
 void func_002C4F78(s32);
 void func_002C5538(s32);
 void func_002C6090();
@@ -196,7 +196,7 @@ void func_001122C8();
 s32 func_002BF1B8(s32);
 s32 func_002BF238();
 void func_002C4128(s32);
-void func_002C41D8(s32);
+s32 func_002C41D8(s32);
 void func_002C4250(s32, s32, s32);
 void func_002C4420(s32, s32);
 void func_002C4510(s32);

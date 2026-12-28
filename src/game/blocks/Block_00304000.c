@@ -404,7 +404,7 @@ void func_00304018(void)
 }
 
 extern s32 data_0066EBAC;
-void func_0010AAA8(s32);
+s32 func_0010AAA8(s32);
 f32 func_0010B208(void *);
 void func_0010D158(void *, s32, s32, f32, f32);
 void dlSetBlend(s32);
@@ -1420,7 +1420,7 @@ s32 func_003067B8(s32 arg0, s32 arg1)
 }
 
 extern s32 data_006872E4;
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 void func_00305C78(s32);
 void func_00306428(s32 arg0);

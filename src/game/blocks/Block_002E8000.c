@@ -781,7 +781,7 @@ extern s32 data_006875D0;
 extern s32 data_006875D4;
 extern s32 lvlevelnum;
 extern s32 data_006B4D8C;
-void func_002E5160(s32, s32, void *, void *, s32);
+s32 func_002E5160(s32, s32, void *, void *, s32);
 s32 func_00306130();
 
 /* Synthesized from m2c (0x002E8488) */

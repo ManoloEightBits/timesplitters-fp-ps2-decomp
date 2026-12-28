@@ -3,7 +3,7 @@
 extern s32 data_00672DBC;
 extern s32 data_00672E38;
 s32 func_002CE640(s32);
-void func_002D0580(s32);
+s32 func_002D0580(s32);
 void func_002D80C8(s32, s32, s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x002D8500) */

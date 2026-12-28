@@ -570,7 +570,7 @@ void func_001AE160(UnkObj1AE160 *arg0, s32 arg1)
 }
 
 extern f32 data_0061E60C;
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 void *func_001D45A0();
 u32 newrnd();

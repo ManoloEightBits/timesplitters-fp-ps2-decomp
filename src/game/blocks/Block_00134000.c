@@ -17,7 +17,7 @@ s32 fileLoad(s32, s32, s32 *);              // 0x00135BE8
 s32 fileLoadTo(s32, s32, s32);                // 0x00136138
 s32 func_002C7610();                             // 0x002C7610
 s32 func_002C7788(s32, s32, s32);                // 0x002C7788
-void func_002C79A0(s32);                         // 0x002C79A0
+s32 func_002C79A0(s32);                         // 0x002C79A0
 void func_002C7F00();                            // 0x002C7F00
 extern char data_007A0648;
 extern s32 data_00627C04;
@@ -145,7 +145,7 @@ void AllocReset()
 extern s32 data_007A063C;
 void *func_00134F58(s32);
 s32 func_002C7610(s32, s32);
-void func_002C79A0(s32);
+s32 func_002C79A0(s32);
 extern s32 * data_007A0990;
 s32 func_002C7A08(s32, s32);
 s32 func_001356C0();
@@ -759,7 +759,7 @@ void func_001367C8(void)
 }
 
 void func_00135710(s32 arg0);
-void func_002C7E20(s32);
+s32 func_002C7E20(s32);
 
 /* Synthesized from m2c (0x00134288) */
 typedef struct UnkObj134288_var_s0

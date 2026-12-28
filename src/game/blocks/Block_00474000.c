@@ -214,7 +214,7 @@ void func_004749A0(void)
 extern f32 data_00615DD8;
 extern char lvinfo;
 extern f32 data_00645108;
-void func_0010AAA8(s32);
+s32 func_0010AAA8(s32);
 f32 func_0010B208(void *);
 void func_0010D158(void *, s32, s32, f32, f32);
 s32 func_0013A188(s32);
@@ -343,7 +343,7 @@ f32 func_004754C0(void)
 
 void func_0010A328(f32, f32, f32);
 void func_0010A8A8(void *, s32, s32, f32);
-void func_0010AB48(s32);
+s32 func_0010AB48(s32);
 void func_0042C9B0(f32 *, s32, s32);
 
 /* Synthesized from m2c (0x00475148) */

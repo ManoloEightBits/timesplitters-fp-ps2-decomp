@@ -10,7 +10,7 @@
 s32 memAlloc(s32, s32);               // 0x001079D8
 void func_001A88E0();                      // 0x001A88E0
 void func_0027C138(void *, s32, s32, s32); // 0x0027C138
-void func_0027C190(void *);                // 0x0027C190
+s32 func_0027C190(void *);                // 0x0027C190
 s32 func_0027C1D0(void *);                 // 0x0027C1D0
 void func_0027C210(void *, s32);           // 0x0027C210
 void func_005D7F08(s32, s32, s32);         // 0x005D7F08
@@ -454,7 +454,7 @@ void func_001A9198(UnkObj1A9198 *arg0, UnkObj1A9198_arg1 *arg1)
     }
 }
 
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 
 /* Synthesized from m2c (0x001A9910) */

@@ -14,7 +14,7 @@ void func_002C0090();             // 0x002C0090
 void func_002C03E8();             // 0x002C03E8
 void func_002C04A8();             // 0x002C04A8
 void func_002C0568();             // 0x002C0568
-void func_002C0628();             // 0x002C0628
+f32 func_002C0628();             // 0x002C0628
 void func_002C06A8();             // 0x002C06A8
 void func_002C0F40();             // 0x002C0F40
 void func_002C2F70();             // 0x002C2F70
@@ -314,7 +314,7 @@ s32 func_00112460(UnkObj112460 *arg0)
 }
 
 extern s32 data_006C3EAC;
-void func_00499720(u16);
+u16 func_00499720(u16);
 void *MM_FileGetChunk(s32, s32);
 
 /* Synthesized from m2c (0x00113088) */
@@ -997,7 +997,7 @@ void func_001136A8(void)
     data_0061E5F8 = 1.0f;
 }
 
-void func_002752F8(void *, f32, f32);
+s32 func_002752F8(void *, f32, f32);
 
 /* Synthesized from m2c (0x00112768) */
 void func_00112768(f32 fparg0)

@@ -453,7 +453,7 @@ s32 func_0056A720(void)
     return var_v0;
 }
 
-void func_00562F78(const char *, s32, const char *);
+s32 func_00562F78(const char *, s32, const char *);
 s32 func_00598700();
 s32 func_00598710(s32);
 
@@ -1092,7 +1092,7 @@ extern s32 data_0084C82C;
 extern s32 data_0084C830;
 extern s32 data_0084DF10;
 extern u16 data_006FEC50;
-void func_00562F78(const char *, s32, const char *);
+s32 func_00562F78(const char *, s32, const char *);
 s32 func_00598700();
 s32 func_00598710(s32);
 extern s32 data_0084E3D0;

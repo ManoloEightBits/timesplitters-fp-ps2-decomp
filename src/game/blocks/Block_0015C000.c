@@ -390,7 +390,7 @@ s32 func_0015CA18(u8 *arg0)
 }
 
 extern s32 lvlevelnum;
-void func_00111A00(s32 *);
+s32 func_00111A00(s32 *);
 void func_00111B00(s32 *);
 u32 newrnd();
 
@@ -553,10 +553,10 @@ extern s32 data_007CB1B8;
 extern s32 data_007CB1BC;
 extern s32 data_007CB1C0;
 extern s32 data_007CB1C4;
-void func_001601D0(s32, s32);
+void *func_001601D0(s32, s32);
 void func_00160290(s32, s32, s32);
 void func_001602F8(s32);
-void func_00160320(s32, s32);
+void *func_00160320(s32, s32);
 void func_00160408(s32, s32);
 void func_00160470(f32, f32);
 void func_001604D0(f32, f32);
@@ -567,9 +567,9 @@ void func_001605E0(s32, s32, f32, f32);
 void func_001606E0(s32);
 void func_00160730(f32);
 void func_00160758(f32);
-void func_00160780(s32, s32);
+void *func_00160780(s32, s32);
 void func_00160840(f32, f32, f32, f32);
-void func_00160878(s32, s32);
+void *func_00160878(s32, s32);
 void func_00160938(s32, s32, s32);
 void func_00160970(s32, s32);
 void func_00160A78(s32, s32, s32);

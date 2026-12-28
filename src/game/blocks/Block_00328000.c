@@ -530,7 +530,7 @@ void func_0032A908(UnkObj32A908 *arg0)
 }
 
 void func_0032BB58();
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 void func_0018C060(void *, s32, void *);
 void func_003A3E48();

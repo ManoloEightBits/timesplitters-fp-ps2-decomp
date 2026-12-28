@@ -8,7 +8,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_00134378(s32);               // 0x00134378
-void func_00134E18(s32, s32);         // 0x00134E18
+s32 func_00134E18(s32, s32);         // 0x00134E18
 s32 func_00141FF8();                  // 0x00141FF8
 s32 lvGetInfoFromNum(s32);              // 0x001437E0
 void func_001858C8();                 // 0x001858C8
@@ -373,7 +373,7 @@ s32 func_00140B40(s32 arg0, s32 arg1)
 }
 
 extern char data_00628D28;
-void func_00104B28(s32);
+s32 *func_00104B28(s32);
 
 /* Synthesized from m2c (0x00141238) */
 void func_00141238(s32 arg0)
@@ -876,7 +876,7 @@ void func_00142568(s32 arg0)
     return;
 }
 
-void func_002743C8(s32, s32, s32);
+s32 func_002743C8(s32, s32, s32);
 
 /* Synthesized from m2c (0x00142DA8) */
 typedef struct UnkObj142DA8

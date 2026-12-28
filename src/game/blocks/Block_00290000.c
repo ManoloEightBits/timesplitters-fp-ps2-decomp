@@ -428,7 +428,7 @@ extern s32 data_00628F80;
 extern s32 data_0066EBA8;
 s32 func_00111928(void *, f32);
 void func_001141B0(s32, void *, f32, f32);
-void func_002752F8(void *, f32, f32);
+s32 func_002752F8(void *, f32, f32);
 s32 func_003AED58(u16, s32, void *, s32 *, f32 *);
 
 /* Synthesized from m2c (0x00291760) */

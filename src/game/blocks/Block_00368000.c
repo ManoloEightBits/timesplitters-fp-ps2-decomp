@@ -522,7 +522,7 @@ void func_00369BF0(UnkObj369BF0 *arg0)
     }
 }
 
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 void func_001FE3E0(s32, s32);
 
@@ -792,7 +792,7 @@ void func_0036B128();
 void func_0036B3D8(void *);
 void func_0036BC30();
 void func_00111B00(void *);
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 
 void func_0036BCC8(void)
 {

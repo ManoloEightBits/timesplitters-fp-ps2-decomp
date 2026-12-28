@@ -814,7 +814,7 @@ void func_0046C340(UnkObj46C340 *arg0)
 extern void * data_00644FC4;
 extern s32 data_00644FC8;
 extern char data_00643678;
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 void func_00159488(void *, s32, s32);
 void func_001594C8(void *, s32, s32);

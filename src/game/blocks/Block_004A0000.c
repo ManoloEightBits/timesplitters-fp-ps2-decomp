@@ -137,10 +137,10 @@ s32 func_004A1F00(void)
 s32 func_001582D8(s32, f32);
 s32 func_00104B28(s32);
 void func_0014E4D0(s32);
-void func_0014E8F0(s32, s32, s32, s32, s32, f32);
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
 void func_0014EEA8();
 void func_0014EF40(s32, s32, s32, s32, s32);
-void func_0014F290(f32);
+void *func_0014F290(f32);
 void func_00151568(s32, s32, s32, f32);
 void func_00151740(s32);
 void func_00151C98(s32, s32, s32, s32, f32);
@@ -769,7 +769,7 @@ extern f32 data_00645110;
 void func_0014DFD0(s32, f32, f32, f32);
 void func_0014E008();
 s32 func_0014E360();
-void func_0014F0B8(s32);
+void *func_0014F0B8(s32);
 void func_0014F508(void *, s32);
 void func_00159C10(s32, f32);
 void func_00159E30(s32, s32, s32, s32, f32);
@@ -1068,7 +1068,7 @@ extern char data_006B6BD0;
 void func_0014E9B0(s32, s32, s32);
 void func_0014EA20();
 void func_0014EAD0(s32, s32, s32, s32, void *, f32, f32);
-void func_0014ED80(s32, s32, s32, s32, s32);
+void *func_0014ED80(s32, s32, s32, s32, s32);
 void func_0014F1C8(f32);
 
 /* Synthesized from m2c (0x004A1810) */

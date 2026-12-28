@@ -998,7 +998,7 @@ extern s32 * data_00644FC4;
 extern s32 data_00644FC8;
 extern s32 data_006B3CD4;
 extern s32 data_006F6B30;
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 void func_00159008(s32, void *);
 
@@ -1134,7 +1134,7 @@ void func_0054FFA8(void)
     func_00159008(data_006B3CD4, &data_006F6B90);
 }
 
-void func_0014E8F0(s32, s32, s32, s32, s32, f32);
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
 void func_0014F3F8();
 s32 func_00159B80(s32, f32);
 s32 func_00506F90(s32);

@@ -237,7 +237,7 @@ void func_0053E240(void)
     func_00503BE8();
 }
 
-void func_0014E8F0(s32, s32, s32, s32, s32, f32);
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
 s32 func_00563BF8();
 
 /* Synthesized from m2c (0x0053E4B0) */
@@ -284,7 +284,7 @@ void func_0053F9D8(UnkObj53F9D8 *arg0)
 }
 
 void func_0053D998(void *, s32, s32, s32, s32);
-void func_0010AAA8(s32);
+s32 func_0010AAA8(s32);
 void dlSetBlend(s32);
 void func_0053D5C0(void *, s32, s32, s32, s32);
 

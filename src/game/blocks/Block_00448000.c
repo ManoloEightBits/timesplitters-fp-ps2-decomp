@@ -14,8 +14,8 @@ void func_001591B8(s32);              // 0x001591B8
 void func_0044AE48(s32);              // 0x0044AE48
 void func_0053ADF0();                 // 0x0053ADF0
 void func_0055BE48();                 // 0x0055BE48
-void func_00563B78();                 // 0x00563B78
-void func_00563BB8();                 // 0x00563BB8
+s32 func_00563B78();                 // 0x00563B78
+s32 func_00563BB8();                 // 0x00563BB8
 void func_00567508(void *);           // 0x00567508
 extern s32 data_006B3CCC;
 extern s32 data_006B3CD4;
@@ -603,7 +603,7 @@ void func_00449098();
 struct UnkObj4492D0;
 void func_004492D0(struct UnkObj4492D0 *arg0);
 extern s32 data_006B5044;
-void func_0014F0B8(s32);
+void *func_0014F0B8(s32);
 void func_00150970(s32, s32);
 void func_00157FB0(s32);
 void func_001582D8(s32, f32);
@@ -644,7 +644,7 @@ void func_00449B38(s32 arg0)
     func_00152078();
 }
 
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 
 /* Synthesized from m2c (0x00448E48) */

@@ -14,7 +14,7 @@
 s32 func_00104B28();                 // 0x00104B28
 void func_0010FA58();                // 0x0010FA58
 void func_00111F70();                // 0x00111F70
-void func_00134E18(s32, s32);        // 0x00134E18
+s32 func_00134E18(s32, s32);        // 0x00134E18
 s32 lvGetLevelSetup(s32);              // 0x001441D8
 s32 func_00159008(s32, void *);      // 0x00159008
 void func_0027E388();                // 0x0027E388
@@ -321,7 +321,7 @@ void func_004CD428(UnkObj4CD428 *arg0)
 s32 func_004CF4B0();
 void func_004D01F0(s32, s32);
 s32 func_003960C0(s32);
-void func_004D02E8(s32);
+s32 func_004D02E8(s32);
 void func_004D3050(s32);
 s32 func_001A6ED8(s32);
 
@@ -1188,8 +1188,8 @@ extern f32 data_00645110;
 void func_001582D8(s32, f32);
 void func_0014DFD0(s32, f32, f32, f32);
 void func_0014E008();
-void func_0014E8F0(s32, s32, s32, s32, s32, f32);
-void func_0014F290(f32);
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
+void *func_0014F290(f32);
 void func_00151568(s32, s32, s32, f32);
 void func_00151C98(s32, s32, s32, s32, f32);
 void func_00152078();

@@ -686,7 +686,7 @@ block_5:
     return var_v0;
 }
 
-void func_002C3F38(s32);
+s32 func_002C3F38(s32);
 s32 func_002C6758(u32 arg0, u32 arg1);
 s32 func_002C6848(void);
 

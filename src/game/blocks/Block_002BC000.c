@@ -667,7 +667,7 @@ void func_002BC9F8(s32 arg0)
 }
 
 void func_0010F3D8(s32, s32);
-void func_0057E848(s32);
+s32 func_0057E848(s32);
 void func_00580000();
 void func_00580120(s32);
 s32 func_005802E0(s32);

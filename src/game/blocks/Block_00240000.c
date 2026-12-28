@@ -128,7 +128,7 @@ void func_00240C98(void)
     data_0080A35C = 0;
 }
 
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 void func_001D9EA8(s32, s32, f32);
 s32 newrnd();

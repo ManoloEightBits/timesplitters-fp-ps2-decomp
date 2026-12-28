@@ -24,8 +24,8 @@ void func_005642C8();                   // 0x005642C8
 void func_00564300();                   // 0x00564300
 void func_00564320();                   // 0x00564320
 s32 func_00564340();                    // 0x00564340
-void func_00564360();                   // 0x00564360
-void func_00564390();                   // 0x00564390
+s32 func_00564360();                   // 0x00564360
+s32 func_00564390();                   // 0x00564390
 s32 func_005643E0();                    // 0x005643E0
 void *func_00564420();                  // 0x00564420
 void func_00597078(s32);                // 0x00597078
@@ -426,7 +426,7 @@ void func_00560458(void)
 
 }
 
-void func_00564220();
+void *func_00564220();
 
 /* Synthesized from m2c (0x005631A0) */
 void func_005631A0(void)
@@ -969,7 +969,7 @@ extern s32 data_0084C6E8;
 void func_00532920();
 void func_00150970(void *, s32);
 void *func_0014E360();
-void func_0014F0B8(s32);
+void *func_0014F0B8(s32);
 void func_00151850(void *, void *);
 s32 func_005639D0(void);
 

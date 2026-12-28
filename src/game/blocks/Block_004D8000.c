@@ -744,7 +744,7 @@ s32 *func_004DA0B8(s32 arg0)
 
 extern s32 data_0068766C;
 s32 func_00111928(void *, f32);
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 void *func_00199580();
 
@@ -1337,7 +1337,7 @@ typedef struct UnkObj4DB020_row
     s32 mField14; /* 0x14 */
     char pad18[0xC];
 } UnkObj4DB020_row;
-void func_004D0BA0();
+s32 func_004D0BA0();
 
 /* Synthesized from m2c (0x004DB020) */
 

@@ -80,7 +80,7 @@ extern s32 * data_00836CD8;
 extern s32 * data_00836CDC;
 void func_00159588(s32, s32, s32, s32);
 s32 func_00104B28(s32);
-void func_0014E8F0(s32, s32, s32, s32, s32, f32);
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
 void func_0014F210();
 void func_0014F3F8();
 void func_00151568(s32, s32, s32, f32);
@@ -378,7 +378,7 @@ void func_005049A0(s32 arg0)
 s32 fptoui(f32);
 void func_0010A328(f32, f32, f32);
 void func_0010A8A8(void *, s32, s32, f32);
-void func_0010AAA8(s32);
+s32 func_0010AAA8(s32);
 f32 func_0010B208(void *);
 f32 func_0010B288(void *);
 void func_0010CE38(s32 *, s32 *, void *, s32);
@@ -544,7 +544,7 @@ s32 func_00507B30(s32 arg0)
 }
 
 extern u32 data_00836ACC;
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 void *func_00150F88(void *);
 void func_00504A48(void *);

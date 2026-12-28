@@ -451,7 +451,7 @@ void func_00433EE0(UnkObj433EE0 *arg0)
 extern s32 * data_00644FC4;
 extern s32 data_00644FC8;
 s32 func_0010E7E8(s32);
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 s32 func_00158BA8();
 
@@ -837,7 +837,7 @@ extern s32 data_0082C520;
 void func_00150970(void *, s32);
 void func_0049D000();
 s32 func_0014E388();
-void func_0014F0B8(s32);
+void *func_0014F0B8(s32);
 void func_00151818(s32, s32);
 void func_00151850(void *, void *);
 void func_00159B80(s32, f32);

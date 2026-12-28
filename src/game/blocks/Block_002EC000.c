@@ -18,7 +18,7 @@ void func_002EFFF8()
 
 void func_002ADEF8(s32);
 void propDelete(s32);
-void func_002E5160(s32, s32, void *, void *, s32);
+s32 func_002E5160(s32, s32, void *, void *, s32);
 
 /* Synthesized from m2c (0x002ED010) */
 typedef struct UnkObj2ED010

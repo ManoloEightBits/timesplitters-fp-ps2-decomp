@@ -982,7 +982,7 @@ void func_0054AAE0(UnkObj54AAE0 *arg0)
 extern s32 * data_00644FC4;
 extern s32 data_00644FC8;
 extern s32 data_006F6B80;
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 
 /* Synthesized from m2c (0x00549028) */

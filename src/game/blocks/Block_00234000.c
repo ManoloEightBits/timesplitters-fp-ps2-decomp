@@ -451,7 +451,7 @@ void func_002379A0(void ***arg0, UnkObj2379A0_arg1 *arg1, f32 fparg0)
 }
 
 void func_00180278(s32, s32, s32, s32, s32);
-void func_001FA708(s32, void *, void *, f32 *, f32, f32, f32);
+void *func_001FA708(s32, void *, void *, f32 *, f32, f32, f32);
 f32 func_00277F18();
 
 /* Synthesized from m2c (0x00236F70) */

@@ -790,7 +790,7 @@ void func_004B1AD0(s32 arg0, s32 arg1, s32 arg2)
     func_0014F468(arg1);
 }
 
-void func_0014FA80(s32, s32, s32);
+void *func_0014FA80(s32, s32, s32);
 
 /* Synthesized from m2c (0x004B3460) */
 typedef struct UnkObj4B3460_data_0082F434

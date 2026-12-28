@@ -494,7 +494,7 @@ void func_003A9CD0(s32 arg0)
     }
 }
 
-void func_00111A00(s32 *);
+s32 func_00111A00(s32 *);
 void func_00111B00(s32 *);
 void func_001E62D0(s32, void *, s32, void *, s32, s32, s32, s32, f32, f32, s32, s32);
 

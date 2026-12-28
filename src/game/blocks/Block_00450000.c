@@ -148,7 +148,7 @@ void func_004539B0(void)
 extern char data_00627F18;
 extern s32 data_006B4DA8;
 extern s32 lvlevelnum;
-void func_00135380(const char *, s32, s32);
+s32 func_00135380(const char *, s32, s32);
 s32 fileLoad(void *, s32, s32);
 s32 miscTextureGetNum(s32);
 s32 func_00160BA0(s32);

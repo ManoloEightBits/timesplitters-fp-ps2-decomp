@@ -456,7 +456,7 @@ void func_00116490(s32 *arg0, s32 arg1, s32 arg2)
 
 void func_00113AC8(f32 *, s32, s32, s32, f32, f32, f32);
 f32 func_00114880(s32 arg0, s32 *arg1, f32 fparg0);
-void func_002752F8(f32 *, f32, f32);
+s32 func_002752F8(f32 *, f32, f32);
 
 /* Synthesized from m2c (0x001148F8) */
 typedef struct UnkObj1148F8_elem

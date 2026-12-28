@@ -205,7 +205,7 @@ void func_0033E1E0(s32 arg0)
     func_0033E180(arg0, 2);
 }
 
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 s32 func_00113AC8(void *, void *, s32, s32, f32, f32, f32);
 void func_001276C8(void *, s32);
@@ -443,7 +443,7 @@ void func_0033C368(UnkObj33C368 *arg0)
     return;
 }
 
-void func_00295610(s32, s32);
+s32 func_00295610(s32, s32);
 void *func_0028ED90(s32);
 s32 func_002955D8();
 void func_0029B400(s32, f32);

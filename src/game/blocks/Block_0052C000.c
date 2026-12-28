@@ -340,7 +340,7 @@ void func_0052C9A8(UnkObj52C9A8 *arg0)
 extern s32 data_006EEBC0;
 extern s8 data_00839260;
 void func_001644B0(s32);
-void func_002C9518(s32);
+s32 func_002C9518(s32);
 
 /* Synthesized from m2c (0x0052CA30) */
 typedef struct UnkObj52CA30
@@ -413,7 +413,7 @@ void func_0052DF98(void)
 extern s32 data_006EEC48;
 void func_00158030(s32);
 s32 func_00104B28(s32);
-void func_0014E8F0(s32, s32, s32, s32, s32, f32);
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
 void func_00151C98(s32, s32, s32, s32, f32);
 void func_00152078();
 void func_002C9B50(s32);
@@ -699,7 +699,7 @@ void func_0052C890(s32 arg0)
     return;
 }
 
-void func_002C91C0(s32);
+s32 func_002C91C0(s32);
 
 /* Synthesized from m2c (0x0052EC40) */
 void func_0052EC40(s32 arg0)

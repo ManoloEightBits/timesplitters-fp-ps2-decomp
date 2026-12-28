@@ -188,7 +188,7 @@ void func_001F7EC8(void)
     } while (var_s1 >= 0);
 }
 
-void func_001FA510(s32, s32, s32, void *, f32, f32, f32);
+void *func_001FA510(s32, s32, s32, void *, f32, f32, f32);
 f32 func_00277F18();
 
 /* Synthesized from m2c (0x001F5190) */

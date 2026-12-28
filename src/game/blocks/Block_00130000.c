@@ -303,7 +303,7 @@ extern s32 data_00627BA8;
 extern s32 data_0063CA10;
 extern s32 lvlevelnum;
 void func_00135710(s32);
-void func_002C7E20(s32);
+s32 func_002C7E20(s32);
 s32 func_00309A48(s32);
 
 /* Synthesized from m2c (0x00132560) */

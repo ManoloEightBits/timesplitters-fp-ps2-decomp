@@ -12,7 +12,7 @@ void func_004C4F08()
 {
 }
 
-void func_0018BFE0(u16);
+s32 func_0018BFE0(u16);
 struct UnkObj4C6190;
 s32 func_004C6190(struct UnkObj4C6190 *);
 s32 func_004C5F78(s32);

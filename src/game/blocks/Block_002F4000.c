@@ -216,7 +216,7 @@ f32 func_002F6AD8(u32 arg0)
 }
 
 void func_00113DD8(void *, s32, f32, f32);
-void func_002E5160(s32, s32, void *, void *, s32);
+s32 func_002E5160(s32, s32, void *, void *, s32);
 
 /* Synthesized from m2c (0x002F68E0) */
 typedef struct UnkObj2F68E0

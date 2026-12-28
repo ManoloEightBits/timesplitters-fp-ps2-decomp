@@ -205,7 +205,7 @@ void func_004565A8(s32 arg0)
     ((UnkObj4565A8_data_006B63B0 *)data_006B63B0)->mField3B810 = 1;
 }
 
-void func_0055F6F0();
+s32 func_0055F6F0();
 
 /* Synthesized from m2c (0x00456A10) */
 typedef struct UnkObj456A10_data_006B63B0
@@ -269,7 +269,7 @@ void func_00454348(UnkObj454348 *arg0, f32 fparg0)
     }
 }
 
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 
 /* Synthesized from m2c (0x00456AB8) */

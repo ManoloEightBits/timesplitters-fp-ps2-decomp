@@ -311,7 +311,7 @@ extern s32 data_00660EF8;
 extern s32 data_00805200;
 void func_002DE668(s32);
 f32 func_00277F18();
-void func_002E0080(s32, s32, f32, f32);
+s32 func_002E0080(s32, s32, f32, f32);
 void func_002E0278(f32, f32, f32, f32, f32, f32);
 void func_002E0F48();
 s32 netGetNumLocalPlayers();

@@ -530,7 +530,7 @@ s32 func_002A6600(UnkObj2A6600 *arg0, UnkObj2A6600_arg1 *arg1)
     return other < 0 ? pad : other;
 }
 
-void func_00111A00(s32 *);
+s32 func_00111A00(s32 *);
 void func_00111B00(s32 *);
 void func_00206910(s32, s32, s32, void *, void *, f32);
 s32 netGetNumLocalPlayers();

@@ -11,7 +11,7 @@ void func_00558608()
 {
 }
 
-void func_00158BA8();
+s32 func_00158BA8();
 
 /* Synthesized from m2c (0x00558108) */
 void func_00558108(void)
@@ -1753,7 +1753,7 @@ void func_00558C70(UnkObj558C70 *arg0)
 
 extern s32 * data_00644FC4;
 extern s32 data_00644FC8;
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 
 /* Synthesized from m2c (0x00558278) */

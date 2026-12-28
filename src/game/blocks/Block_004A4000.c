@@ -10,7 +10,7 @@
 
 s32 func_00104B28(s32);            // 0x00104B28
 void memFree(s32);           // 0x00107C90
-void func_0014FA80(s32, s32, s32); // 0x0014FA80
+void *func_0014FA80(s32, s32, s32); // 0x0014FA80
 s32 func_005D7CC0(s32, s32, s32);  // 0x005D7CC0
 void func_005D7F08(s32, s32, s32); // 0x005D7F08
 extern s32 data_0082F3F8;
@@ -330,7 +330,7 @@ s32 func_004A7698(s32 arg0)
 void func_0014EEA8();
 void func_0014E4D0(s32);
 s32 func_0014EF40(s32, s32, s32, s32, s32);
-void func_0014F0B8(s32);
+void *func_0014F0B8(s32);
 void func_0014F468(s32);
 void func_00159C10(s32, f32);
 
@@ -748,8 +748,8 @@ void func_004A66A0(void)
     }
 }
 
-void func_0014E8F0(s32, s32, s32, s32, s32, f32);
-void func_0014F290(f32);
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
+void *func_0014F290(f32);
 s32 func_00152078();
 
 /* Synthesized from m2c (0x004A74C0) */
@@ -1020,7 +1020,7 @@ s32 func_004A7B58(void)
     return 0;
 }
 
-void func_0014F8D0(void *, s32, void *, s32);
+void *func_0014F8D0(void *, s32, void *, s32);
 
 /* Synthesized from m2c (0x004A5990) */
 typedef struct UnkObj4A5990

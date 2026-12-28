@@ -327,7 +327,7 @@ void func_0034C0E0(void **arg0)
     ((UnkObj34C0E0_elem *)(u8 *)(*arg0))->mField1CC = (f32) -1.0f;
 }
 
-void func_0034BE18();
+s32 func_0034BE18();
 void func_0034BE68(void *);
 
 /* Synthesized from m2c (0x0034C080) */
@@ -336,7 +336,7 @@ void func_0034C080(void)
     func_0034BE68(func_0034BE18);
 }
 
-void func_0034BE40();
+s32 func_0034BE40();
 
 /* Synthesized from m2c (0x0034C0B0) */
 void func_0034C0B0(void)

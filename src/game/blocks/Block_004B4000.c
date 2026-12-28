@@ -260,7 +260,7 @@ void func_004B4AD0(s32 arg0)
 }
 
 void func_004B4B10();
-void func_0014FA80(void *, s32, s32);
+void *func_0014FA80(void *, s32, s32);
 s32 func_00104B28(s32);
 s32 func_004AD058(s32);
 s32 func_004AD0C8(s32);
@@ -794,7 +794,7 @@ extern s32 data_006C6110;
 extern s32 data_006C6154;
 void func_0014EEA8();
 void func_0014E4D0(s32);
-void func_0014F118(s32, s32);
+void *func_0014F118(s32, s32);
 void func_0014F4B8(s32);
 void func_00159BB8(s32, f32);
 s32 func_004AA5D0(s32, s32);

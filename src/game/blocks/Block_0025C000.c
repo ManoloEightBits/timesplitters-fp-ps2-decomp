@@ -368,7 +368,7 @@ void func_0025FCA8(void)
 
 extern s32 data_0066EBB0;
 s32 func_00104B28(s32);
-void func_0010AAA8(s32);
+s32 func_0010AAA8(s32);
 f32 func_0010B288(s32);
 void func_0010CE38(void *, s32 *, s32, s32);
 void func_0010D158(s32, s32, s32, f32, f32);

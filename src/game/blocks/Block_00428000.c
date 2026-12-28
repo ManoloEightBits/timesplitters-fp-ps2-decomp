@@ -120,7 +120,7 @@ s32 func_0042B130(s32 arg0)
 }
 
 extern char data_006D8FD8;
-void func_00104B28(s32);
+s32 *func_00104B28(s32);
 
 /* Synthesized from m2c (0x0042B240) */
 typedef struct UnkObj42B240_elem
@@ -717,7 +717,7 @@ extern s32 data_0082BFB8;
 void *func_00142138();
 extern char data_006B1FC0;
 extern char data_006D8FD8;
-void func_00104B28(s32);
+s32 *func_00104B28(s32);
 extern char data_0082C520;
 extern char data_0082C568;
 s32 *func_0042B000();

@@ -1,7 +1,7 @@
 #include "common/types.h"
 
 extern s32 data_006FFFB4;
-void func_005B21A0(void *, s32, s32, s32);
+s32 func_005B21A0(void *, s32, s32, s32);
 
 s64 func_00598808(s32, const char *, s32);
 s32 func_00598988(s32, const char *, void *, s32);

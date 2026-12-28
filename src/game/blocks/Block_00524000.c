@@ -108,7 +108,7 @@ void func_00527FD0(void)
     ((UnkObj527FD0_elem *)(u8 *)(((func_00164500() * 4) + &data_00839270)))->mField04 = 0;
 }
 
-void func_00518BC8();
+s32 func_00518BC8();
 void func_0010E8E8(s32, s32);
 void *func_00512430(void *, s32);
 void func_00517D10(void *, s32);

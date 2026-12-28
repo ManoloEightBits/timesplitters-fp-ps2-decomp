@@ -3,7 +3,7 @@
 #include "game/view.h"
 #include "game/player.h"
 
-void func_0010AAA8(s32);
+s32 func_0010AAA8(s32);
 
 /* Synthesized from m2c (0x00255F28) */
 typedef struct UnkObj255F28_temp_t3

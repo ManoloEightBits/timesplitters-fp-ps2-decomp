@@ -7,7 +7,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_00375A08(s32); // 0x00375A08
+s32 func_00375A08(s32); // 0x00375A08
 
 void func_00326908()
 {

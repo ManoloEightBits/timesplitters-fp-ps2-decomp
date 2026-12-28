@@ -16,7 +16,7 @@ void func_00295AD8(s32, s32);      // 0x00295AD8
 s32 func_00375628();               // 0x00375628
 void func_003B00E0();              // 0x003B00E0
 void func_004CE718();              // 0x004CE718
-void func_004CE768();              // 0x004CE768
+s32 func_004CE768();              // 0x004CE768
 void func_004DAF18();              // 0x004DAF18
 void func_005D7F08(s32, s32, s32); // 0x005D7F08
 extern s32 * data_0069C3A8;

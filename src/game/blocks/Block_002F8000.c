@@ -73,7 +73,7 @@ s32 func_002F9D80(s32 arg0, UnkObj2F9D80_arg1 *arg1, s32 arg2, s32 *arg3)
 }
 
 extern s32 data_00685DE0;
-void func_00130C58(const char *);
+u32 func_00130C58(const char *);
 void func_003008B0();
 
 /* Synthesized from m2c (0x002FB198) */

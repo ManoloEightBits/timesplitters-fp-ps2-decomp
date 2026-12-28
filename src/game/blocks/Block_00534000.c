@@ -90,7 +90,7 @@ extern s32 data_00672E18;
 extern s32 data_00672E1C;
 extern s8 data_006B4E04;
 s32 func_00104B28(s32);
-void func_0010AAA8(s32);
+s32 func_0010AAA8(s32);
 void func_0010D158(s32, s32, s32, f32, f32);
 s32 func_0013B530(s8);
 s32 func_00279C78(s32, f32);

@@ -424,7 +424,7 @@ s32 func_003834D0(s32 arg0)
     return ((UnkObj3834D0_elem *)(u8 *)(func_00383E48(arg0)))->mField14;
 }
 
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 void hudAddMessage(s32, s32, s32, f32);
 

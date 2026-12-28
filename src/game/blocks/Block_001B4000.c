@@ -207,7 +207,7 @@ void func_001B53C0(void)
 }
 
 void padDeleteDynaPlacePad(s32);
-void func_0041D848(void *);
+s32 func_0041D848(void *);
 
 /* Synthesized from m2c (0x001B5F08) */
 typedef struct UnkObj1B5F08
@@ -449,7 +449,7 @@ void *func_001B54C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5,
 }
 
 extern s32 lvnumplayers;
-void func_00144028(s32);
+s32 func_00144028(s32);
 void func_002E7EB8(void *, s32);
 s32 func_002E8248(void *, s32, s32);
 s32 func_004F5550();

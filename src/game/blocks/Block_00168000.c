@@ -118,7 +118,7 @@ extern s32 bgNumRooms;
 extern s32 roomprops;
 extern s32 data_00646070;
 extern s32 data_0076E880;
-void func_002C7E20(s32);
+s32 func_002C7E20(s32);
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x0016B260) */

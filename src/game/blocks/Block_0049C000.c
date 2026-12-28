@@ -274,7 +274,7 @@ void func_0049E8B0(void)
 void func_0049BCC0();
 extern char data_006C49D0;
 extern u8 data_006C4CE8;
-void func_0014F8D0(s32, s32, void *, s32);
+void *func_0014F8D0(s32, s32, void *, s32);
 void func_00479CB8(s32);
 
 /* Synthesized from m2c (0x0049C790) */
@@ -391,7 +391,7 @@ void func_0049D000(void)
 }
 
 extern char data_006C4D48;
-void func_0014FA80(s32, s32, s32);
+void *func_0014FA80(s32, s32, s32);
 
 /* Synthesized from m2c (0x0049E518) */
 typedef struct UnkObj49E518_elem
@@ -830,7 +830,7 @@ extern s32 data_00750360;
 extern s32 data_00750368;
 void func_0014DF90(s32, f32);
 void func_0014E008();
-void func_0014F0B8(const char *);
+void *func_0014F0B8(const char *);
 void func_00159B80(s32, f32);
 
 /* Synthesized from m2c (0x0049D740) */
@@ -1025,7 +1025,7 @@ void func_0014DFD0(s32, f32, f32, f32);
 void func_0014E4D0(s32);
 void func_0014EEA8();
 void func_0014EF40(s32, s32, s32, s32, s32);
-void func_0014F290(f32);
+void *func_0014F290(f32);
 void func_00152078();
 void func_0049C990(void *);
 

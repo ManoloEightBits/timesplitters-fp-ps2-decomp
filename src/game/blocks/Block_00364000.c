@@ -271,7 +271,7 @@ void *func_0028C638(s32);
 void func_002E7A88(s32, s32);
 void func_002E7C48(s32, s32);
 void func_002E7EB8(s32, s32);
-void func_002E82E8(s32, s32, s32);
+s32 func_002E82E8(s32, s32, s32);
 
 /* Synthesized from m2c (0x00364708) */
 typedef struct UnkObj364708_temp_v0

@@ -1005,7 +1005,7 @@ extern s32 data_00628F9C;
 extern s32 lvinfo;
 extern s32 data_00653B00;
 s32 func_00104B28(s32);
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 s32 func_0013A188(s32);
 s32 func_0013A260(s32);
 s32 vafmt(const char *, s32, s32);

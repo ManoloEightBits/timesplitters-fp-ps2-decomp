@@ -335,7 +335,7 @@ void func_00501968(s32 arg0)
     *(s32 *)((arg0 * 4) + (u8 *)&data_008364A0) = 0;
 }
 
-void func_00104B28(s32);
+s32 *func_00104B28(s32);
 
 /* Synthesized from m2c (0x005028E8) */
 void func_005028E8(s32 arg0)

@@ -382,7 +382,7 @@ s32 func_004406B0(s32 arg0)
 extern s16 data_00687448;
 extern s32 lvlevelnum;
 s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
-void func_0014F0B8(s32);
+void *func_0014F0B8(s32);
 void func_0014F180();
 void func_00151568(s32, s32, s32, f32);
 void func_00151740(s32);

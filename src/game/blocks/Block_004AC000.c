@@ -344,7 +344,7 @@ s32 func_004AF6B8(void)
     return (var_a7 >= 2) ? temp_a6 : 0;
 }
 
-void func_0049EA58();
+s32 func_0049EA58();
 
 /* Synthesized from m2c (0x004ADEF8) */
 
@@ -925,7 +925,7 @@ void func_004AE040(f32 fparg0, f32 fparg1, f32 fparg2)
 extern s32 data_0060CD0C;
 extern char data_006C5B90;
 extern char data_006C6178;
-void func_0014F8D0(void *, void *, void *, s32);
+void *func_0014F8D0(void *, void *, void *, s32);
 s8 *vafmt(const char *, s8 *, s8 *);
 void func_005DA1B8(void *, s8 *);
 

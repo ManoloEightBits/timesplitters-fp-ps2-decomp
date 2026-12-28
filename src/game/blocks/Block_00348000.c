@@ -336,7 +336,7 @@ void func_00111B00(void *);
 void func_00113AC8(void *, s32, s32, s32, f32, f32, f32);
 void func_00113DD8(void *, s32, f32, f32);
 void func_001CEDC0(s32, f32, f32, f32);
-void func_002752F8(void *, f32, f32);
+s32 func_002752F8(void *, f32, f32);
 
 /* Synthesized from m2c (0x003480B8) */
 typedef struct UnkObj3480B8

@@ -347,7 +347,7 @@ extern f32 data_00741C44;
 extern f32 data_00741C48;
 extern f32 data_00669388;
 void func_00113AC8(void *, s32, s32, s32, f32, f32, f32);
-void func_002752F8(void *, s32, f32, f32);
+s32 func_002752F8(void *, s32, f32, f32);
 
 /* Synthesized from m2c (0x00315FC8) */
 typedef struct UnkObj315FC8_data_008275F0

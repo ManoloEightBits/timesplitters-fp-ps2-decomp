@@ -98,7 +98,10 @@ flag: without it four functions of `LanTheaterEmulator` stop matching (both cons
 - **An object made in memory already asked for** is stored twice: `mAddress = Alloc(size); mAddress = new (mAddress) XuidAddress;`, with a
   placement `operator new` declared `throw()`, which is what tests the pointer for null (`GameBrowserGameImpl::func_005A83D8`).
 - **Two argument moves swapped before a call to the C library:** look at the type it returns. `sprintf`
-  declared `void` instead of `int` loads its arguments in another order (`HostedLanGame::HostedLanGame`).
+  declared `void` instead of `int` loads its arguments in another order (`HostedLanGame::HostedLanGame`). The same goes for any
+  callee: `func_0014E8F0` returns `s32`, and three callers matched with that alone. Tried on 2,549 near drafts
+  (`result_types.py`, 2026-12-28), it is a rare cause: 19 came closer, and only one through `sprintf`. The 217 prototypes in `src/` that said `void`
+  against the definition are corrected (`one_prototype.py --results`), and none of their callers changed.
 - **`movn` of 0 right before a branch on the same pointer:** `int code = player != 0 ? 0 : 'ntfn';` and then `if (player != 0)`; set
   inside the `if`, the 0 goes to the delay slot (`LanTheaterEmulator::func_005AFDA8`).
 - **Two saved registers swapped in a function with an object to destroy:** try an early `return` instead of `else`; each way out counts

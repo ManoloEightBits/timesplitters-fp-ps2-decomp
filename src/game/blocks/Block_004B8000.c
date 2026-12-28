@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/unk_00643674.h"
 #include "game/unk_006C3E60.h"
 
 // Functions of 0x004B8000..0x004BBFFF whose class and translation unit are not known yet.
@@ -385,7 +386,7 @@ void *func_004B90D0(UnkObj4B90D0 *arg0)
     return (arg0->mField74 * 0xDC) + &data_006CBC08;
 }
 
-void func_0014FA80(void *, s32, s32);
+void *func_0014FA80(void *, s32, s32);
 
 /* Synthesized from m2c (0x004BBEA0) */
 typedef struct UnkObj4BBEA0
@@ -1127,4 +1128,95 @@ void func_004BB480(void)
         func_004BB268((u8 *)data_006C3E60 + (temp_s0 * 0xB4) + 0x81A8);
         func_004BB268((u8 *)data_006C3E60 + (((UnkObj4BB480_elem *)(u8 *)((((*(s32 *)((u8 *)(((temp_s0 * 0xB4) + (s32)data_006C3E60)) + 0x824C)) * 0x220) + (s32)data_006C3E60)))->mField4238 * 0xB4) + 0x81A8);
     }
+}
+
+void func_004BB330();
+void func_004BBF20();
+void func_0014E4D0(s32);
+s32 func_0014E8F0(s32, s32, s32, void *, s32, f32);
+void *func_0014ED80(s32, s32, s32, s32, s32);
+void func_0014EEA8();
+void *func_0014F290(f32);
+void func_00151568(s32, s32, s32, f32);
+void func_00151740(s32);
+void func_00151C98(s32, s32, s32, void *, f32);
+void func_00152078();
+void func_001582D8(s32, f32);
+s32 func_0048F448(s32);
+
+/* Synthesized from m2c (0x004BBFF8) */
+typedef struct UnkObj4BBFF8
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    char pad68[0x1AC];
+    s32 mField214; /* 0x214 */
+} UnkObj4BBFF8;
+
+void func_004BBFF8(UnkObj4BBFF8 *arg0)
+{
+    void *var_a3_3;
+    f32 temp_f20;
+    s32 temp_s0;
+    s32 temp_s0_2;
+    s32 temp_s2;
+    void *var_a3_2;
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_3;
+    u16 temp_s1;
+    void *var_a3;
+
+    temp_s1 = data_006C3E60->mField3068;
+    temp_s0 = func_0048F448(0x35);
+    temp_s0_2 = temp_s0 + func_0048F448(0x36);
+    temp_s2 = func_0048F448(0x37);
+    func_00151C98(0x8400, 0, 0, func_004BBF20, 5e+01f);
+    arg0->mField214 = 1;
+    func_00151568(1, 1, 1, 0.5f);
+    func_00151740(0x20000);
+    func_0014ED80(func_00104B28(0xAC6), -1, 0, 0, 0);
+    temp_v0 = func_00104B28(0xAB4);
+    if (temp_s1 != 0)
+    {
+        var_a3 = func_004BB330;
+        func_0014E8F0(temp_v0, 0, 0x800, var_a3, 0, 0.0f);
+    }
+    else
+    {
+        var_a3 = func_004BBEA0;
+        func_0014E8F0(temp_v0, 0, 0x800, var_a3, 0, 0.0f);
+    }
+    func_0014E4D0(0x87);
+    temp_v0_2 = func_00104B28(0xAB5);
+    if (temp_s0_2 != 0)
+    {
+        var_a3_2 = func_004BB330;
+        func_0014E8F0(temp_v0_2, 1, 0x800, var_a3_2, 0, 0.0f);
+    }
+    else
+    {
+        var_a3_2 = func_004BBEA0;
+        func_0014E8F0(temp_v0_2, 1, 0x800, var_a3_2, 0, 0.0f);
+    }
+    func_0014E4D0(0x88);
+    temp_v0_3 = func_00104B28(0xAB6);
+    if (temp_s2 != 0)
+    {
+        var_a3_3 = func_004BB330;
+        func_0014E8F0(temp_v0_3, 2, 0x800, var_a3_3, 0, 0.0f);
+    }
+    else
+    {
+        var_a3_3 = func_004BBEA0;
+        func_0014E8F0(temp_v0_3, 2, 0x800, var_a3_3, 0, 0.0f);
+    }
+    temp_f20 = 2.0f;
+    func_0014E4D0(0x89);
+    func_0014EEA8();
+    func_0014F290(temp_f20);
+    func_0014E8F0(func_00104B28(0xB03), -1, 0, func_004BBF20, 0, temp_f20);
+    func_00152078();
+    func_001582D8(data_00643674, 90.5f - arg0->mField64);
+    return;
 }

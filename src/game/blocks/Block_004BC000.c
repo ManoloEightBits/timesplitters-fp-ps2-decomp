@@ -200,7 +200,7 @@ void MM_FileDirReset(void)
     ((UnkObj4BD0F0_mapdir1 *)mapdir1)->mField08 = 0;
 }
 
-void func_002C91C0(s32);
+s32 func_002C91C0(s32);
 
 /* Synthesized from m2c (0x004BD978) */
 typedef struct UnkObj4BD978
@@ -608,7 +608,7 @@ void func_004BCA28(void)
     return;
 }
 
-void func_0014E8F0(s32, s32, s32, s32, s32, f32);
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
 void func_0014F3F8();
 void func_00150908(s32);
 void func_00151568(s32, s32, s32, f32);
@@ -884,7 +884,7 @@ s32 func_002C9738();
 extern char tileset1;
 extern void * mapdir1;
 void func_005D7F08(void *, s32, s32);
-void func_002C91C0(s32);
+s32 func_002C91C0(s32);
 extern s32 data_006D1268;
 extern s32 data_0082F550;
 void func_001644B0(u32);
@@ -915,7 +915,7 @@ void func_002C9810();
 
 s32 func_00104B28(s32);
 void func_005DA918(void *, s32, s32);
-void func_0014E8F0(s32, s32, s32, s32, s32, f32);
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
 void func_0014F3F8();
 void func_00150908(s32);
 void func_00151568(s32, s32, s32, f32);

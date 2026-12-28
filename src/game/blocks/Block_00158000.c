@@ -269,7 +269,7 @@ void func_00159998(UnkObj159998 *arg0)
 
 extern f32 data_00615DD8;
 extern f32 data_00645110;
-void func_0010AAA8(s32);
+s32 func_0010AAA8(s32);
 
 /* Synthesized from m2c (0x0015B4B8) */
 typedef struct UnkObj15B4B8
@@ -441,7 +441,7 @@ void func_00159438(s32 arg0)
     return;
 }
 
-void func_0014F0B8(s32);
+void *func_0014F0B8(s32);
 
 /* Synthesized from m2c (0x00159C48) */
 typedef struct UnkObj159C48_data_00643E20

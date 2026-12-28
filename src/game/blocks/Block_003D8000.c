@@ -60,7 +60,7 @@ s32 func_003DB700()
     return var_v0;
 }
 
-void func_0012F8F0(s32);
+s32 func_0012F8F0(s32);
 
 /* Synthesized from m2c (0x003DA7D0) */
 typedef struct UnkObj3DA7D0
@@ -256,7 +256,7 @@ void func_003DAC20(UnkObj3DAC20 *arg0)
     func_003964D0(((UnkObj3DAC20_elem *)(u8 *)((((*(s32 *)((u8 *)(arg0->mField7C) + 0x9F4)) * 0x48) + data_0066B914->mField3C)))->mField14, ((u8 *)arg0) + 0x64, 1);
 }
 
-void func_003960C0(s32);
+void *func_003960C0(s32);
 
 /* Synthesized from m2c (0x003DABD8) */
 typedef struct UnkObj3DABD8

@@ -363,7 +363,7 @@ void func_003D69A8(void)
 
 extern f32 data_0064A1A0;
 extern f32 lasthallroutecost;
-void func_00189110(s32, s32 **);
+s32 func_00189110(s32, s32 **);
 s32 func_00281768(s32, void *, s32);
 
 /* Synthesized from m2c (0x003D6648) */

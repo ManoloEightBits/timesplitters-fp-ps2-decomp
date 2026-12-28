@@ -194,7 +194,7 @@ void func_0050B158(s32 arg0)
 extern s32 data_0068DE74;
 void fileLoadTo(void *, s32, s32);
 s32 func_00136C08(void *, s32, s32);
-void func_002C7D30(s32, s32, s32, s32, s32);
+s32 func_002C7D30(s32, s32, s32, s32, s32);
 void emLoadTextureMem(s32, void *, void *);
 
 /* Synthesized from m2c (0x0050AEF0) */
@@ -292,7 +292,7 @@ void func_005097A8(void)
     } while (var_s1 >= 0);
 }
 
-void func_002C7E20(s32);
+s32 func_002C7E20(s32);
 
 /* Synthesized from m2c (0x0050B3D8) */
 typedef struct UnkObj50B3D8_var_s0

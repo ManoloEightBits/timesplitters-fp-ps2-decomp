@@ -364,7 +364,7 @@ void func_003C7558(UnkObj3C7558 *arg0)
 
 extern f32 data_0074B098;
 extern f32 data_0074B09C;
-void func_003C20E8(void *, s32, s32, f32);
+s32 func_003C20E8(void *, s32, s32, f32);
 
 /* Synthesized from m2c (0x003C7D00) */
 typedef struct UnkObj3C7D00

@@ -254,7 +254,7 @@ void func_002F0C20(void)
 extern s32 updateframesi;
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
-void func_002E5160(s32, s32, void *, void *, s32);
+s32 func_002E5160(s32, s32, void *, void *, s32);
 s32 func_002F18E0(void);
 
 /* Synthesized from m2c (0x002F22B0) */

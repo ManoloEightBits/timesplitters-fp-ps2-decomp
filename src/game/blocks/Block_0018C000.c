@@ -305,7 +305,7 @@ s32 func_0018EB80(UnkObj18EB80 *arg0, s32 arg1)
 
 struct UnkObj18F3D0;
 void propDeleteCore(struct UnkObj18F3D0 *arg0);
-void func_0018B720();
+s32 func_0018B720();
 
 /* Synthesized from m2c (0x0018F328) */
 // name: TS2 OPM53 SCUS-97176 symtab propDelete (prop/prop.c)

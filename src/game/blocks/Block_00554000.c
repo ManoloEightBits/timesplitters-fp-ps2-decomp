@@ -288,7 +288,7 @@ void func_00557C98(s32 arg0)
     func_00152078();
 }
 
-void func_0014E8F0(s32, s32, s32, s32, s32, f32);
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
 s32 func_00159B80(s32, f32);
 
 /* Synthesized from m2c (0x00557B30) */
@@ -1194,7 +1194,7 @@ extern s32 * data_00644FC4;
 extern s32 data_00644FC8;
 extern s32 data_006F6E70;
 extern s32 data_006B3CD4;
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 void func_00159008(s32, void *);
 

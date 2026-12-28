@@ -778,7 +778,7 @@ f32 func_0010A810(s32 arg0, s32 arg1, f32 fparg0)
     return 1.0f;
 }
 
-void func_002C7E20(s32);
+s32 func_002C7E20(s32);
 
 /* Synthesized from m2c (0x001094C8) */
 typedef struct UnkObj1094C8_temp_s1

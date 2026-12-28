@@ -97,7 +97,7 @@ void func_001DFF18(s32, s32, s32, f32 *, f32 *, s32, f32);
 void func_001E62D0(s32, f32 *, f32 *, void *, s32, s32, s32, s32, f32, f32, s32, s32);
 void matrixVecMul(void *, f32 *);
 void func_00111B00(void *);
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 
 /* Synthesized from m2c (0x003E7B40) */
 typedef struct UnkObj3E7B40

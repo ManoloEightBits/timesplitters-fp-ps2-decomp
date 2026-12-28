@@ -662,7 +662,7 @@ void func_0049A138(UnkObj49A138 *arg0)
     return;
 }
 
-void func_0014F8D0(s32, s32, void *, void *);
+void *func_0014F8D0(s32, s32, void *, void *);
 void func_00479CB8(s32);
 
 /* Synthesized from m2c (0x0049B768) */
@@ -697,7 +697,7 @@ void func_0049B768(s32 arg0)
 extern s32 * data_00644FC4;
 extern s32 data_00644FC8;
 extern s32 data_006C3E58;
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 
 /* Synthesized from m2c (0x00499A90) */

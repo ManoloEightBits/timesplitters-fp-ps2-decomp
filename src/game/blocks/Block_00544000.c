@@ -523,7 +523,7 @@ void func_00544A08(void)
 
 void func_00533708();
 void func_00544210();
-void func_0014E8F0(s32, s32, s32, s32, s32, f32);
+s32 func_0014E8F0(s32, s32, s32, s32, s32, f32);
 
 /* Synthesized from m2c (0x005444E8) */
 void func_005444E8(void)
@@ -1175,7 +1175,7 @@ void func_00547E98(s32 arg0)
 extern s32 * data_00644FC4;
 extern s32 data_00644FC8;
 extern s32 data_006F6640;
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 
 /* Synthesized from m2c (0x00546120) */
@@ -1410,10 +1410,10 @@ void func_005472E0(UnkObj5472E0 *arg0)
     func_00151568(1, 1, 1, 2.5f);
     ((void (*)(void *))func_00534840)(arg0);
     func_005316A8(arg0);
-    ((s32 (*)(s32, s32, s32, s32, s32, f32))func_0014E8F0)(func_00104B28(0x293), 0x2E, 0x33006, 0, ((void *)0), 0.0f);
+    func_0014E8F0(func_00104B28(0x293), 0x2E, 0x33006, 0, ((void *)0), 0.0f);
     func_00159B80(0x20000, 0);
-    ((s32 (*)(s32, s32, s32, s32, s32, f32))func_0014E8F0)(0, 0x2F, 0x1004, 0, func_005317D0, 5e+01f);
-    ((s32 (*)(s32, s32, s32, s32, s32, f32))func_0014E8F0)(func_00104B28(0x29C), 0x30, 0x33C04, 0, ((void *)0), 0.0f);
+    func_0014E8F0(0, 0x2F, 0x1004, 0, func_005317D0, 5e+01f);
+    func_0014E8F0(func_00104B28(0x29C), 0x30, 0x33C04, 0, ((void *)0), 0.0f);
     func_00159B80(0x20400, 0);
     func_00150908(arg0);
     arg0->mField64 = (f32) 75.0f;
@@ -1533,7 +1533,7 @@ void func_005688D0(s32, s32, s32, s32);
 void func_005689D0(s32, s32, s32, s32, s32);
 void func_002D0960(s32);
 s32 func_00468A50(void);
-void func_0010AAA8(s32);
+s32 func_0010AAA8(s32);
 f32 func_0010B208(s32);
 f32 func_0010B288(s32);
 s32 func_0010AD48(s32);

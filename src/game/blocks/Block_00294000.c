@@ -1024,7 +1024,7 @@ void func_00295AD8(UnkObj295AD8 *arg0, s32 arg1)
     }
 }
 
-void func_00111A00(void *);
+s32 func_00111A00(void *);
 void func_00111B00(void *);
 u32 newrnd();
 void func_00296CB8(void *, s32, u8, s32, s32, s32, f32);

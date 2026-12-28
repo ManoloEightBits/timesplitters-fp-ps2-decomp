@@ -11,7 +11,7 @@ s32 memAlloc(s32, s32);               // 0x001079D8
 s32 memAllocAlign64(s32, s32, s32);          // 0x00107B28
 void func_00111CB0(s32);                   // 0x00111CB0
 void func_0027C138(void *, s32, s32, s32); // 0x0027C138
-void func_0027C190(void *);                // 0x0027C190
+s32 func_0027C190(void *);                // 0x0027C190
 s32 func_0039C9C0(s32 arg0);                    // 0x0039C9C0
 void func_0039D418();                      // 0x0039D418
 void func_0039F400(void);                      // 0x0039F400
@@ -372,7 +372,7 @@ void func_0039CEA8(void)
     func_0018B668(0x10000000, 1, func_0039E2C0);
 }
 
-void func_0016C600(s32, s32, s32, s32);
+s32 func_0016C600(s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x0039F4E0) */
 typedef struct UnkObj39F4E0

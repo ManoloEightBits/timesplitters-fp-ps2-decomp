@@ -293,7 +293,7 @@ void func_004F2148(s32 arg0)
 }
 
 void func_004F5410();
-void func_0027C190(void *);
+s32 func_0027C190(void *);
 
 /* Synthesized from m2c (0x004F05B8) */
 typedef struct UnkObj4F05B8_data_006E3D18

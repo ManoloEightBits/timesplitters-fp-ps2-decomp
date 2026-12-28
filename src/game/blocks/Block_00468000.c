@@ -200,7 +200,7 @@ void func_0046BB50(UnkObj46BB50 *arg0)
     return;
 }
 
-void func_0010AAA8(s32);
+s32 func_0010AAA8(s32);
 f32 func_0010B208(s32);
 f32 func_0010B288(s32);
 void guiAmountBarGfx(s32, s32, s32, s32, s32, s32, s32, s32, f32);
@@ -430,7 +430,7 @@ void func_00468618(s32 arg0)
 
 extern char data_006B6640;
 extern char data_0082E9F8;
-void func_0014EFF0();
+s32 *func_0014EFF0();
 void *func_00150FE0(s32, s32);
 
 /* Synthesized from m2c (0x00468BE8) */
@@ -886,7 +886,7 @@ void func_0014DF90(s32, f32);
 void func_0014E008();
 void func_0014E218();
 void func_0014E248();
-void func_0014F0B8(s32);
+void *func_0014F0B8(s32);
 void func_00151740(s32);
 void func_00468D58(s32 arg0, s32 arg1, s32 arg2);
 

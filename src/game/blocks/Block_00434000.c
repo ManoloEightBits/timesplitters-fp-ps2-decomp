@@ -219,7 +219,7 @@ extern s32 data_006B3DA8;
 extern s32 lvlevelnum;
 extern s32 data_006B3CD4;
 extern s32 data_006B6BB4;
-void func_00111A00(s32 *);
+s32 func_00111A00(s32 *);
 void func_00111B00(s32 *);
 void func_00159008(s32, void *);
 void func_001591B8(s32);

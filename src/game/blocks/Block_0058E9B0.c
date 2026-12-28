@@ -31,7 +31,7 @@ void func_0058EB98(UnkObj58EB98 *arg0)
     arg0->mField10 = (s32) (arg0->mField10 & 0xFFFFFFFE);
 }
 
-void func_00575158();
+s32 func_00575158();
 
 /* Synthesized from m2c (0x0058EA98) */
 void func_0058EA98(s32 arg0)

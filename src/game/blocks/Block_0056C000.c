@@ -600,7 +600,7 @@ void func_0058FBC8();
 void func_005933A8();
 void func_005968F8(s32);
 void **func_005982E8();
-void func_005B21A0(void *, s32, s32, s32);
+s32 func_005B21A0(void *, s32, s32, s32);
 
 /* Synthesized from m2c (0x0056CAC0) */
 typedef struct UnkObj56CAC0_var_t3
@@ -724,7 +724,7 @@ void func_0056EB68(s32 arg0, s32 arg1)
 }
 
 s32 func_004F0A28(s32);
-void func_00562F78(const char *, void *, const char *);
+s32 func_00562F78(const char *, void *, const char *);
 void func_00591450(void *);
 void func_00591660(void *, s32);
 void func_00591680(void *, s32);

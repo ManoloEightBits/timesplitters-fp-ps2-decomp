@@ -282,6 +282,8 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    - The listeners the game emitted, with a frame pointer: `0x005F8050..0x005FAC50`.
    - **C/C++ runtime (the owner's choice, 2026-12-28):** the 15 near misses are done, and the two stretches of gcc 2.96
      (`docs/MATCHING.md`) are complete. Left: find the compiler of `0x005B15E0..0x005B1BC0`.
+   - Result types of callees, tried on every near draft (the owner's choice, 2026-12-28): 3 functions matched, the cause is spent
+     until more callees have a definition (`one_prototype.py --results`, then `result_types.py --save`).
    - The game's stretch that uses `$gp` (`0x00102000..0x00104000`): its variables have to be defined in the file.
 
 ## Snapshot (2026-12-21)
