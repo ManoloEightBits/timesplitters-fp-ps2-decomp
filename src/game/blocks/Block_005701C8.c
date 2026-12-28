@@ -188,7 +188,8 @@ void func_00571EB8(UnkObj571EB8 *arg0, s32 arg1, s32 arg2)
 
 s32 GsGetIMR();
 void GsPutIMR(s32);
-s32 func_00570DA0(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab sceGsPutIMR (graphdev.c)
+s32 sceGsPutIMR(s32 arg0)
 {
     s32 temp_s1;
 
@@ -378,7 +379,8 @@ void func_00573E70(s32 arg0)
 extern char data_00700850;
 
 /* Synthesized from m2c (0x00571968) */
-s32 func_00571968(u32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab sceDmaGetChan (libdma.c)
+s32 sceDmaGetChan(u32 arg0)
 {
     if (arg0 < 0xAU)
     {

@@ -751,7 +751,7 @@ s32 func_0018C3C8(s32 arg0)
     return *(s32 *)((*(s16 *)((arg0 * 2) + &data_006A7DE8) * 0x30) + data_00685E90);
 }
 
-void func_00580750(s32);
+void sceVu0UnitMatrix(s32);
 
 /* Synthesized from m2c (0x0018FE08) */
 typedef struct UnkObj18FE08
@@ -806,7 +806,7 @@ void func_0018FE08(UnkObj18FE08 *arg0)
         for (var_s0 = 0; var_s0 < ((UnkObj18FE08_elem *)(u8 *)(((UnkObj18FE08_var_t1 *)arg0->mField04)->mField04))->mField04; var_s0++)
         {
             temp_t3 = var_s0 << 6;
-            func_00580750(((UnkObj18FE08_var_t1 *)arg0->mField04)->mField10 + temp_t3);
+            sceVu0UnitMatrix(((UnkObj18FE08_var_t1 *)arg0->mField04)->mField10 + temp_t3);
         }
     }
     return;

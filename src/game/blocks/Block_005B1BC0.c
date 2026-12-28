@@ -898,7 +898,7 @@ extern s32 data_008622C0[];
 s32 WaitSema(s32);
 s32 SignalSema(s32);
 s32 func_00576270(void *, s32, s32, void *, s32, void *, s32, void *, void *);
-s32 func_00576470(void *);
+s32 sceSifCheckStatRpc(void *);
 s32 func_005D8110(const char *, ...);
 
 typedef struct UnkObj862300
@@ -936,22 +936,23 @@ extern s32 data_00702F58;
 extern void *(*data_00702F68)(s32);
 extern void (*data_00702F6C)(s32);
 extern const char *data_00702F70;
-void func_005758E8(s32);
+void sceSifInitRpc(s32);
 s32 func_00576090(void *, u32, s32);
-s32 func_00572560(UnkObj5B3130 *);
+s32 CreateSema(UnkObj5B3130 *);
 void func_00572F98(void *, void *);
 void *func_005D7260(s32);
 void func_005D7280(s32);
 void *memset(void *, s32, u32);
 
 /* lgAudInit */
-s32 func_005B3130(void *(*arg0)(s32), void (*arg1)(s32))
+// name: printed in its error messages
+s32 lgAudInit(void *(*arg0)(s32), void (*arg1)(s32))
 {
     UnkObj5B3130 sema;
     s32 i;
     s32 size;
 
-    func_005758E8(0);
+    sceSifInitRpc(0);
     data_00702F60 = (s32 *) ((u32) data_008624C0 | 0x20000000);
     *data_00702F60 = 0;
     data_00862480.mField08 = 0;
@@ -1049,7 +1050,7 @@ s32 func_005B3130(void *(*arg0)(s32), void (*arg1)(s32))
         sema.mField08 = 1;
         sema.mField04 = 1;
         sema.mField14 = 0;
-        data_00702F64 = func_00572560(&sema);
+        data_00702F64 = CreateSema(&sema);
         if (data_00702F64 == -1)
         {
             func_005D8110("lgAudInit: unable to create semaphore!\n");
@@ -1068,7 +1069,8 @@ s32 func_005B3130(void *(*arg0)(s32), void (*arg1)(s32))
 
 
 /* lgAudOpen */
-s32 func_005B35E8(s32 arg0, UnkObj5B35E8 *arg1, s32 *arg2)
+// name: printed in its error messages
+s32 lgAudOpen(s32 arg0, UnkObj5B35E8 *arg1, s32 *arg2)
 {
     s32 result;
 
@@ -1106,7 +1108,8 @@ s32 func_005B35E8(s32 arg0, UnkObj5B35E8 *arg1, s32 *arg2)
     return 0x80000000;
 }
 
-s32 func_005B3750(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
+// name: printed in its error messages
+s32 lgAudRead(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
 {
     s32 result;
 
@@ -1142,7 +1145,8 @@ s32 func_005B3750(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
     return 0x80000000;
 }
 
-s32 func_005B38C0(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
+// name: printed in its error messages
+s32 lgAudWrite(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
 {
     s32 result;
 
@@ -1178,7 +1182,8 @@ s32 func_005B38C0(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
     return 0x80000000;
 }
 
-s32 func_005B3A30(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
+// name: printed in its error messages
+s32 lgAudWriteVag(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
 {
     s32 result;
 
@@ -1216,7 +1221,8 @@ s32 func_005B3A30(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
 
 s32 func_005B4EB0(s32, s32 *);
 
-s32 func_005B3BA0(void)
+// name: printed in its error messages
+s32 lgAudPrepareForReboot(void)
 {
     s32 result;
 
@@ -1245,7 +1251,8 @@ s32 func_005B3BA0(void)
 void func_005B4F50(UnkObj862480 *);
 void func_005B4FB8(UnkObj862480 *);
 
-s32 func_005B3C90(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
+// name: printed in its error messages
+s32 lgAudARead(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
 {
     s32 result;
 
@@ -1263,7 +1270,7 @@ s32 func_005B3C90(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
         func_005D8110("lgAudARead: invalid parameter (*size too big)\n");
         return 0x80000004;
     }
-    if (func_00576470(data_008622C0) != 0)
+    if (sceSifCheckStatRpc(data_008622C0) != 0)
     {
         func_005D8110("lgAudARead: error: another async call is in progress...\n");
         return 0x80000008;
@@ -1285,7 +1292,8 @@ s32 func_005B3C90(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
     return result;
 }
 
-s32 func_005B3E08(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
+// name: printed in its error messages
+s32 lgAudAWrite(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
 {
     s32 result;
 
@@ -1303,7 +1311,7 @@ s32 func_005B3E08(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
         func_005D8110("lgAudAWrite: invalid parameter (*size too big)\n");
         return 0x80000004;
     }
-    if (func_00576470(data_008622C0) != 0)
+    if (sceSifCheckStatRpc(data_008622C0) != 0)
     {
         func_005D8110("lgAudAWrite: error: another async call is in progress...\n");
         return 0x80000008;
@@ -1326,7 +1334,8 @@ s32 func_005B3E08(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
     return result;
 }
 
-s32 func_005B3F90(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
+// name: printed in its error messages
+s32 lgAudAWriteVag(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
 {
     s32 result;
 
@@ -1344,7 +1353,7 @@ s32 func_005B3F90(s32 arg0, s32 arg1, void *arg2, s32 *arg3)
         func_005D8110("lgAudAWriteVag: invalid parameter (*size too big)\n");
         return 0x80000004;
     }
-    if (func_00576470(data_008622C0) != 0)
+    if (sceSifCheckStatRpc(data_008622C0) != 0)
     {
         func_005D8110("lgAudAWriteVag: error: another async call is in progress...\n");
         return 0x80000008;

@@ -599,7 +599,7 @@ void func_0032B9D8(void)
 
 void matrixRotZ(s32, f32);
 void matrixSetTrans(s32, f32, f32, f32);
-void func_00580750(s32);
+void sceVu0UnitMatrix(s32);
 
 /* Synthesized from m2c (0x0032B7C8) */
 typedef struct UnkObj32B7C8
@@ -652,7 +652,7 @@ void func_0032B7C8(UnkObj32B7C8 *arg0)
         {
             temp_t3 = var_s1 << 6;
             var_s1 += 1;
-            func_00580750(((UnkObj32B7C8_var_t0 *)var_t0)->mField10 + temp_t3);
+            sceVu0UnitMatrix(((UnkObj32B7C8_var_t0 *)var_t0)->mField10 + temp_t3);
             tmp1 = arg0->mField04;
             var_t0 = tmp1;
         } while (var_s1 < ((UnkObj32B7C8_elem *)(u8 *)(((UnkObj32B7C8_var_t1 *)tmp1)->mField04))->mField04);

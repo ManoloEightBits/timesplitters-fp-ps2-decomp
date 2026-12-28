@@ -255,7 +255,7 @@ extern s32 data_006227BC;
 void func_001278D8(void *);
 f32 func_0012D570(s32, f32);
 void matrixRotY(void *, f32);
-void func_00580458(s32, void *, s32);
+void sceVu0MulMatrix(s32, void *, s32);
 f32 func_005CB300(f32);
 
 /* Synthesized from m2c (0x003C7558) */
@@ -356,7 +356,7 @@ void func_003C7558(UnkObj3C7558 *arg0)
     {
         temp_t2 = var_s0 << 6;
         temp_a0 = ((UnkObj3C7558_elem *)(u8 *)(arg0->mField04))->mField10 + temp_t2;
-        func_00580458(temp_a0, &sp0, temp_a0);
+        sceVu0MulMatrix(temp_a0, &sp0, temp_a0);
     }
     func_003C7BB0(arg0);
     return;

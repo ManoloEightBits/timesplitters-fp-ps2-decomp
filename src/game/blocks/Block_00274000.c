@@ -414,8 +414,8 @@ void func_00276488(UnkObj276488 *arg0, UnkObj276488_arg1 *arg1)
 struct UnkObj2759A8;
 void matrixTrans(struct UnkObj2759A8 *arg0, f32 fparg0, f32 fparg1, f32 fparg2);
 void func_00276BC8(void *, s32, f32);
-void func_00580458(s32, s32, void *);
-void func_00580750();
+void sceVu0MulMatrix(s32, s32, void *);
+void sceVu0UnitMatrix();
 
 /* Synthesized from m2c (0x00276CF8) */
 typedef struct UnkObj276CF8_arg2
@@ -428,13 +428,13 @@ typedef struct UnkObj276CF8_arg2
 void func_00276CF8(s32 arg0, s32 arg1, UnkObj276CF8_arg2 *arg2, f32 fparg0)
 {
     char sp[0x40];
-    func_00580750();
+    sceVu0UnitMatrix();
     matrixTrans(sp, arg2->mField00, arg2->mField04, arg2->mField08);
-    func_00580458(arg0, arg0, sp);
+    sceVu0MulMatrix(arg0, arg0, sp);
     func_00276BC8(sp, arg1, -fparg0);
-    func_00580458(arg0, arg0, sp);
+    sceVu0MulMatrix(arg0, arg0, sp);
     matrixTrans(sp, -arg2->mField00, -arg2->mField04, -arg2->mField08);
-    func_00580458(arg0, arg0, sp);
+    sceVu0MulMatrix(arg0, arg0, sp);
 }
 
 void func_00276FC8(s32, s32, f32, f32);
@@ -462,7 +462,7 @@ typedef struct UnkObj275A38
 // name: TS2 OPM53 SCUS-97176 symtab matrixScale (util/matrix.c)
 void matrixScale(UnkObj275A38 *arg0, f32 fparg0)
 {
-    func_00580750();
+    sceVu0UnitMatrix();
     arg0->mField00 = fparg0;
     arg0->mField14 = fparg0;
     arg0->mField28 = fparg0;
@@ -502,7 +502,7 @@ typedef struct UnkObj275B88
 // name: TS2 OPM53 SCUS-97176 symtab matrixScaleSet (util/matrix.c)
 void matrixScaleSet(UnkObj275B88 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
 {
-    func_00580750();
+    sceVu0UnitMatrix();
     arg0->mField00 = fparg0;
     arg0->mField14 = fparg1;
     arg0->mField28 = fparg2;
@@ -536,7 +536,7 @@ void matrixRotX(UnkObj2754B0 *arg0, f32 fparg0)
     f32 temp_f0;
     f32 temp_f20;
 
-    func_00580750();
+    sceVu0UnitMatrix();
     temp_f20 = func_00278288(fparg0 - 1.5707964f);
     temp_f0 = func_00278288(fparg0);
     arg0->mField14 = temp_f0;
@@ -561,7 +561,7 @@ void matrixRotZ(UnkObj2755B0 *arg0, f32 fparg0)
     f32 temp_f0;
     f32 temp_f20;
 
-    func_00580750();
+    sceVu0UnitMatrix();
     temp_f20 = func_00278288(fparg0 - 1.5707964f);
     temp_f0 = func_00278288(fparg0);
     arg0->mField00 = temp_f0;
@@ -688,7 +688,7 @@ void matrixRotY(UnkObj275530 *arg0, f32 fparg0)
     f32 temp_f0;
     f32 temp_f20;
 
-    func_00580750();
+    sceVu0UnitMatrix();
     temp_f20 = func_00278288(fparg0 - 1.5707964f);
     temp_f0 = func_00278288(fparg0);
     arg0->mField28 = temp_f0;
@@ -709,7 +709,7 @@ typedef struct UnkObj2759A8
 // name: TS2 OPM53 SCUS-97176 symtab matrixTrans (util/matrix.c)
 void matrixTrans(UnkObj2759A8 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
 {
-    func_00580750();
+    sceVu0UnitMatrix();
     arg0->mField30 = fparg0;
     arg0->mField34 = fparg1;
     arg0->mField38 = fparg2;
@@ -1172,7 +1172,7 @@ void matrixTransRotY(UnkObj275780 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32
     f32 temp_f0;
     f32 temp_f20;
 
-    func_00580750();
+    sceVu0UnitMatrix();
     temp_f20 = func_00278288(fparg3 - 1.5707964f);
     temp_f0 = func_00278288(fparg3);
     arg0->mField08 = (f32) -temp_f20;

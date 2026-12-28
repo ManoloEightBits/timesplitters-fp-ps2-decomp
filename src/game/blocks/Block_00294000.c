@@ -7,7 +7,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_005806E8(); // 0x005806E8
+void sceVu0CopyMatrix(); // 0x005806E8
 extern s32 data_00814580;
 
 void func_00294A98()
@@ -46,7 +46,7 @@ s32 func_00294C28(s32 arg0)
 
 void func_00294C58(s32 arg0, s32 arg1)
 {
-    func_005806E8(arg1, data_00814580 + ((arg0 & 0xFFFF) << 9) + 0x80);
+    sceVu0CopyMatrix(arg1, data_00814580 + ((arg0 & 0xFFFF) << 9) + 0x80);
 }
 
 struct UnkObj295AD8;
@@ -186,7 +186,7 @@ void func_00295118(s32 arg0, s32 arg1)
     temp_f20 = ((UnkObj295118_temp_s1 *)temp_s1)->mField10 / ((UnkObj295118_elem *)(u8 *)(func_003AED10(temp_s0)))->mField10;
     sp40 = func_00294B60(arg0);
     ((UnkObj295118_temp_s3 *)temp_s3)->mField1CC = temp_s0;
-    func_005806E8(sp, temp_s3 + 0x80);
+    sceVu0CopyMatrix(sp, temp_s3 + 0x80);
     func_0029BB18(sp, &sp40, temp_f20);
     func_00294D28(arg0, sp);
     if (sp40 > 0.0f)
@@ -402,8 +402,8 @@ f32 func_00294B60(s32 arg0)
     return var_f0;
 }
 
-void func_00580458(void *, void *, void *);
-void func_00580528(void *, void *);
+void sceVu0MulMatrix(void *, void *, void *);
+void sceVu0TransposeMatrix(void *, void *);
 
 /* Synthesized from m2c (0x00294CA0) */
 typedef struct UnkObj294CA0_sp0
@@ -423,9 +423,9 @@ void func_00294CA0(s32 arg0, void *arg1)
     void *temp_s0;
 
     temp_s0 = data_00814580 + ((arg0 & 0xFFFF) << 9);
-    func_00580528(&sp40, temp_s0);
-    func_00580458(&sp0, temp_s0, temp_s0 + 0xC0);
-    func_00580458(arg1, &sp0, &sp40);
+    sceVu0TransposeMatrix(&sp40, temp_s0);
+    sceVu0MulMatrix(&sp0, temp_s0, temp_s0 + 0xC0);
+    sceVu0MulMatrix(arg1, &sp0, &sp40);
 }
 
 void func_002952E8(void *);
@@ -508,11 +508,11 @@ void func_00294D28(s32 arg0, s32 arg1)
 
     temp_s0 = data_00814580 + ((arg0 & 0xFFFF) << 9);
     temp_s1 = (u8 *)temp_s0 + 0x80;
-    func_005806E8(temp_s1);
+    sceVu0CopyMatrix(temp_s1);
     func_00276640((u8 *)temp_s0 + 0xC0, arg1);
-    func_00580528(&sp0, temp_s0);
-    func_00580458(&sp40, temp_s0, temp_s1);
-    func_00580458((u8 *)temp_s0 + 0x40, &sp40, &sp0);
+    sceVu0TransposeMatrix(&sp0, temp_s0);
+    sceVu0MulMatrix(&sp40, temp_s0, temp_s1);
+    sceVu0MulMatrix((u8 *)temp_s0 + 0x40, &sp40, &sp0);
 }
 
 /* Synthesized from m2c (0x00297300) */

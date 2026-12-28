@@ -95,18 +95,19 @@ void func_005754E8(s32 arg0)
     *(s32 *)((arg0 * 0xC) + data_008508AC) = 0;
 }
 
-void func_00575408(void);
+void sceSifExitCmd(void);
 extern s32 data_007008AC;
-void func_00575A88()
+// name: TS2 OPM53 SCUS-97176 symtab sceSifExitRpc (sifrpc.c)
+void sceSifExitRpc()
 {
-    func_00575408();
+    sceSifExitCmd();
     data_007008AC = 0;
 }
 
-s32 func_005756B0(s32, s32, s32, s32, s32, s32);
+s32 isceSifSendCmd(s32, s32, s32, s32, s32, s32);
 s32 func_00575F80(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    return (func_005756B0(0x80000008, arg3, 0x40, 0, 0, 0) != 0) ? 0 : 0x800;
+    return (isceSifSendCmd(0x80000008, arg3, 0x40, 0, 0, 0) != 0) ? 0 : 0x800;
 }
 
 void WaitSema(s32);
@@ -122,7 +123,8 @@ s32 func_00577088()
 void func_005D7F08(void *, s32, s32);
 extern s32 data_00700934;
 extern s32 data_00853A68;
-s32 func_00577448()
+// name: TS2 OPM53 SCUS-97176 symtab sceFsReset (filestub.c)
+s32 sceFsReset()
 {
     data_00700934 = 0;
     func_005D7F08(&data_00853A68, 0, 4);
@@ -143,7 +145,8 @@ typedef struct UnkObj576470_temp_a1
     s32 mField18; /* 0x18 */
 } UnkObj576470_temp_a1;
 
-s32 func_00576470(UnkObj576470 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab sceSifCheckStatRpc (sifrpc.c)
+s32 sceSifCheckStatRpc(UnkObj576470 *arg0)
 {
     void *temp_a1;
 
@@ -166,7 +169,7 @@ typedef struct UnkObj575CB8_arg3
 
 s32 func_00575CB8(s32 arg0, s32 arg1, s32 arg2, UnkObj575CB8_arg3 *arg3)
 {
-    return (func_005756B0(0x80000008, arg3, 0x40, arg3->mField24, arg3->mField28, arg3->mField2C) != 0) ? 0 : 0x800;
+    return (isceSifSendCmd(0x80000008, arg3, 0x40, arg3->mField24, arg3->mField28, arg3->mField2C) != 0) ? 0 : 0x800;
 }
 
 /* Synthesized from m2c (0x00575440) */
@@ -222,14 +225,15 @@ s32 func_00575158(s32 arg0, s32 arg1)
 
 extern s32 data_007008A8;
 extern s32 data_00850894;
-s32 func_00572290(s32, s32);
-s32 func_00573110(s32);
+s32 RemoveDmacHandler(s32, s32);
+s32 DisableDmac(s32);
 
 /* Synthesized from m2c (0x00575408) */
-void func_00575408(void)
+// name: TS2 OPM53 SCUS-97176 symtab sceSifExitCmd (sifcmd.c)
+void sceSifExitCmd(void)
 {
-    func_00573110(5);
-    func_00572290(5, data_00850894);
+    DisableDmac(5);
+    RemoveDmacHandler(5, data_00850894);
     data_007008A8 = 0;
     return;
 }
@@ -254,7 +258,8 @@ typedef struct UnkObj576618_var_s0
     void *mField38; /* 0x38 */
 } UnkObj576618_var_s0;
 
-void *func_00576618(UnkObj576618 *arg0, UnkObj576618_arg1 *arg1)
+// name: TS2 OPM53 SCUS-97176 symtab sceSifRemoveRpc (sifrpc.c)
+void *sceSifRemoveRpc(UnkObj576618 *arg0, UnkObj576618_arg1 *arg1)
 {
     void *temp_v0;
     void *var_s0;
@@ -315,7 +320,8 @@ typedef struct UnkObj576740_temp_s1
     void *mField3C; /* 0x3C */
 } UnkObj576740_temp_s1;
 
-void *func_00576740(UnkObj576740 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab sceSifGetNextRequest (sifrpc.c)
+void *sceSifGetNextRequest(UnkObj576740 *arg0)
 {
     void *temp_s1;
 

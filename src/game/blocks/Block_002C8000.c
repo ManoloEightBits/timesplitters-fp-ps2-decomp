@@ -608,8 +608,8 @@ void func_002C9108(void)
 void func_002CAFF0();
 extern s32 data_00671394;
 extern s32 data_0081DCE8;
-s32 func_00572270(s32, void *, s32);
-s32 func_00572560(void *);
+s32 AddDmacHandler(s32, void *, s32);
+s32 CreateSema(void *);
 
 /* Synthesized from m2c (0x002CB8B8) */
 typedef struct UnkObj2CB8B8_sp0
@@ -626,8 +626,8 @@ void func_002CB8B8(void)
 
     sp0.mField04 = 1;
     sp0.mField08 = 0;
-    data_00671394 = func_00572560(&sp0);
-    data_0081DCE8 = func_00572270(1, func_002CAFF0, 0);
+    data_00671394 = CreateSema(&sp0);
+    data_0081DCE8 = AddDmacHandler(1, func_002CAFF0, 0);
 }
 
 extern char data_006A43D8;
@@ -722,8 +722,8 @@ void func_002C9008(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     return;
 }
 
-void func_00573110(s32);
-s32 func_00572290(s32, s32);
+void DisableDmac(s32);
+s32 RemoveDmacHandler(s32, s32);
 
 /* Synthesized from m2c (0x002CB030) */
 void func_002CB030(void)
@@ -731,8 +731,8 @@ void func_002CB030(void)
     do
     {
 
-    } while (func_00572290(1, data_0081DCE8) < 0);
-    func_00573110(1);
+    } while (RemoveDmacHandler(1, data_0081DCE8) < 0);
+    DisableDmac(1);
 }
 
 extern s32 lvlevelnum;

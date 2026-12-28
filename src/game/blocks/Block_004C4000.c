@@ -215,8 +215,8 @@ void func_004C3D50(f32 *, f32 *);
 void func_004C3FC0(f32 *, f32 *);
 void func_004C4240();
 void func_004C4468();
-void func_00580458(void *, void *, void *);
-void func_00580750(void *);
+void sceVu0MulMatrix(void *, void *, void *);
+void sceVu0UnitMatrix(void *);
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x004C4648) */
@@ -274,13 +274,13 @@ void func_004C4648(void)
     matrixVecMul(mtx, box + 3);
     matrixVecMul(mtx, data_006D12B4 + 0x50);
     ((UnkObj4C4648_data_006D12B4 *)data_006D12B4)->mField54 = height;
-    func_00580750(mtx);
-    func_00580750(yaw);
-    func_00580750(pitch);
+    sceVu0UnitMatrix(mtx);
+    sceVu0UnitMatrix(yaw);
+    sceVu0UnitMatrix(pitch);
     func_00276CF8(pitch, side, box + 3, (((UnkObj4C4648_data_006D12B4 *)data_006D12B4)->mField40 - tilt) * 3.1415927f / 180.0f);
     func_00276CF8(yaw, up, box + 3, (((UnkObj4C4648_data_006D12B4 *)data_006D12B4)->mField3C - angle) * 3.1415927f / 180.0f);
-    func_00580458(mtx, mtx, yaw);
-    func_00580458(mtx, mtx, pitch);
+    sceVu0MulMatrix(mtx, mtx, yaw);
+    sceVu0MulMatrix(mtx, mtx, pitch);
     matrixVecMul(mtx, box);
 }
 

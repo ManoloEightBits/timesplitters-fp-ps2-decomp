@@ -439,7 +439,7 @@ Two more community addresses: the master code `90575698 0C15D54E` (PS2-Widescree
 
 Four entries are not usable: "Behead The Undead-Easy" writes into code at `0x00180758`, "Fat Characters" into the heap
 at `0x00A87E54`, and "Hoarder" (second entry) and "Human Gun Sounds" are encrypted. "AR Below 3.14 Fix" patches
-`func_0057BA58` in the libraries for old cheat devices.
+`sceSifRebootIop` in the libraries for old cheat devices.
 
 ## Fesl's protocol
 
@@ -460,6 +460,14 @@ From the paths in the assertions: `httpfileservice.cpp` (`HTTPAction`, `HTTPActi
 `ConnMade`, `ConnBroken`, `ConnError`, `PacketArrived` (from the thunks of `TransactorImpl`). An Aries packet over UDP is
 three big-endian words (type, code, length with the header) and at most 0x200 bytes in all.
 
+### Library functions named from *TimeSplitters 2* (2026-12-28)
+
+`ts2_library.py` finds 160 library functions that are the same code in the *TimeSplitters 2* demo, word by word but for the addresses,
+with every call between them in agreement. The 127 with a public name have it (Sony's `sceGs`, `sceDma`, `sceSif`, `sceVu0`, `scePad`,
+`sceCd`...); 10 of the C library's have it only in `config/symbols.txt`, because the compiler treats `strlen` and its like as
+its own. The 33 internal names (helpers of Sony's files) are not used (`docs/STANDARDS.md`). The same day: 8 kernel calls by their
+number, 18 functions of `liblgaud` by their messages, and `ezNetCtlSetLanguage`.
+
 ### The network configuration calls, Libnet and liblgaud (2026-12-28)
 
 `0x0058D508..0x0058E9B0` calls two IOP modules, `eznetcnf` (reads the network settings of a memory card) and `eznetctl_inet`
@@ -469,8 +477,9 @@ number, and `func_0058E418` turns the number into a message, from three tables (
 
 `0x005B1BC0..0x005B3130` are the calls of Sony's Libnet (`func_005B1BC0` prints "CallRpc() in Libnet", `func_005B2B28`
 "sceLibnetInitialize()"): each writes its arguments in a buffer, sends a numbered request and reads the answer.
-`0x005B3130..0x005B4FF8` is `liblgaud`; its functions name themselves in their messages (`lgAudInit` is `func_005B3130`, `lgAudOpen` `func_005B35E8`; `lgAudRead`, `lgAudWrite`,
-`lgAudEnumerate`...), though some share a message (`0x005B48D8` and `0x005B49A0`), so they keep their addresses as names.
+`0x005B3130..0x005B4FF8` is `liblgaud`; its functions name themselves in their messages (`lgAudInit`, `lgAudOpen`, `lgAudRead`, `lgAudWrite`,
+`lgAudEnumerate`...) and have those names; the ones that share a message (`0x005B48D8` and `0x005B49A0`, `0x005B4B30`,
+`0x005B4CC0` and `0x005B4DB8`) keep their addresses.
 `0x005AED68`, `0x005AF268` and `0x005B1480` are from Fesl's `gamebrowser/lantheateremulator.cpp`, with the fields `mLanGames` (16) and
 `mGdatBuffer`.
 

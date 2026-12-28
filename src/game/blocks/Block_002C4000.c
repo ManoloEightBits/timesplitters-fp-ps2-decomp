@@ -294,17 +294,17 @@ void func_002C63B8();
 extern s32 data_008193B0;
 extern s32 data_008193C8;
 extern s32 data_00819480;
-void func_00576960(void *);
+void sceSifRpcLoop(void *);
 s32 GetThreadId();
-void func_005764B0(void *, s32);
-void func_00576548(void *, s32, void *, void *, s32, s32, void *);
+void sceSifSetRpcQueue(void *, s32);
+void sceSifRegisterRpc(void *, s32, void *, void *, s32, s32, void *);
 
 /* Synthesized from m2c (0x002C6278) */
 void func_002C6278(void)
 {
-    func_005764B0(&data_008193B0, GetThreadId());
-    func_00576548(&data_008193C8, 0x12344321, func_002C63B8, &data_00819480, 0, 0, &data_008193B0);
-    func_00576960(&data_008193B0);
+    sceSifSetRpcQueue(&data_008193B0, GetThreadId());
+    sceSifRegisterRpc(&data_008193C8, 0x12344321, func_002C63B8, &data_00819480, 0, 0, &data_008193B0);
+    sceSifRpcLoop(&data_008193B0);
 }
 
 extern char data_00670730;

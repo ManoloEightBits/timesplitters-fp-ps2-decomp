@@ -372,14 +372,14 @@ void func_0052E530(void)
 }
 
 void func_004F54D8(s32);
-s32 func_0057B528();
+s32 sceSifLoadModule();
 
 /* Synthesized from m2c (0x0052E8B0) */
 s32 func_0052E8B0(void)
 {
     s32 temp_v0;
 
-    temp_v0 = func_0057B528();
+    temp_v0 = sceSifLoadModule();
     if (temp_v0 < 0)
     {
         func_004F54D8(5);

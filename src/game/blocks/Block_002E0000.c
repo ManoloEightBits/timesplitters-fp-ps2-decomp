@@ -158,7 +158,8 @@ typedef struct UnkObj2E27D0_temp_t3
     s32 mField08; /* 0x08 */
 } UnkObj2E27D0_temp_t3;
 
-void func_002E27D0(u32 arg0)
+// name: printed in its error message
+void ezNetCtlSetLanguage(u32 arg0)
 {
     void *temp_t3;
 
@@ -211,20 +212,20 @@ void func_002E2B90(UnkObj2E2B90 *arg0, u32 arg1)
     arg0->mField40 = (s32) (arg0->mField40 + var_a1);
 }
 
-s32 func_005C8000();
+s32 sceScfGetLanguage();
 
 /* Synthesized from m2c (0x002E2848) */
 void func_002E2848(void)
 {
-    func_002E27D0(func_005C8000());
+    ezNetCtlSetLanguage(sceScfGetLanguage());
 }
 
-void func_0057A660();
+void sceSifAllocIopHeap();
 
 /* Synthesized from m2c (0x002E31F0) */
 void func_002E31F0(void)
 {
-    func_0057A660();
+    sceSifAllocIopHeap();
     return;
 }
 
@@ -627,9 +628,9 @@ void RGBGetRow(UnkObj2E1E30 *arg0, u8 *arg1, s32 arg2, s32 arg3)
     return;
 }
 
-void func_005727E0(s32);
-s32 func_00572900(s32);
-s32 func_00572920(void *, s32);
+void FlushCache(s32);
+s32 sceSifDmaStat(s32);
+s32 sceSifSetDma(void *, s32);
 
 /* Synthesized from m2c (0x002E3038) */
 typedef struct UnkObj2E3038_sp0
@@ -653,12 +654,12 @@ s32 func_002E3038(s32 arg0, s32 arg1, s32 arg2)
         sp0.mField04 = arg0;
         sp0.mField08 = arg2;
         sp0.mField0C = 0;
-        func_005727E0(0);
-        temp_s0 = func_00572920(&sp0, 1);
+        FlushCache(0);
+        temp_s0 = sceSifSetDma(&sp0, 1);
         do
         {
             var_v0 = arg2;
-        } while (func_00572900(temp_s0) >= 0);
+        } while (sceSifDmaStat(temp_s0) >= 0);
         var_v0 = arg2;
     }
     return var_v0;

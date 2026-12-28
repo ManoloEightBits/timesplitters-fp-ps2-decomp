@@ -356,7 +356,7 @@ void func_0012D3F0(void *, s32, f32, f32);
 f32 func_00130E10(void *);
 void func_00191DF8(void *, void *, s32, s32);
 void matrixRotY(void *, f32);
-void func_00580458(f32 *, s32, void *);
+void sceVu0MulMatrix(f32 *, s32, void *);
 f32 func_005CB300(f32);
 
 /* Synthesized from m2c (0x002FBD28) */
@@ -449,7 +449,7 @@ s32 func_002FBD28(UnkObj2FBD28 *arg0, UnkObj2FBD28_arg1 *arg1)
     func_00191DF8(base, arg1->mField08, 0, 0);
     if (((UnkObj2FBD28_elem *)arg0->mField04)->mField10 != 0)
     {
-        func_00580458((f32 *)body, ((UnkObj2FBD28_elem *)*(void **)((u8 *)arg1->mField08 + 4))->mField10, base);
+        sceVu0MulMatrix((f32 *)body, ((UnkObj2FBD28_elem *)*(void **)((u8 *)arg1->mField08 + 4))->mField10, base);
     }
     from[0] = arg0->mField64 + arg0->mField1A8;
     from[1] = arg0->mField68 + arg0->mField1AC;

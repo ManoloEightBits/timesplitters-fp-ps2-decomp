@@ -655,8 +655,8 @@ void func_002CE040(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 }
 
 extern s32 data_0081DD94;
-void func_00573110(s32);
-s32 func_00572290(s32, s32);
+void DisableDmac(s32);
+s32 RemoveDmacHandler(s32, s32);
 
 /* Synthesized from m2c (0x002CF490) */
 void func_002CF490(void)
@@ -664,8 +664,8 @@ void func_002CF490(void)
     do
     {
 
-    } while (func_00572290(3, data_0081DD94) < 0);
-    func_00573110(3);
+    } while (RemoveDmacHandler(3, data_0081DD94) < 0);
+    DisableDmac(3);
 }
 
 extern s32 data_0081DCF0;

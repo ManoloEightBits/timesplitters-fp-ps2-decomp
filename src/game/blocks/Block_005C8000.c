@@ -62,7 +62,8 @@ void GetOsdConfigParam(u32 *);
 s32 func_005C7FC0();
 
 /* Synthesized from m2c (0x005C8080) */
-u8 func_005C8080(void)
+// name: TS2 OPM53 SCUS-97176 symtab sceScfGetAspect (libscf.c)
+u8 sceScfGetAspect(void)
 {
     u32 sp0;
 

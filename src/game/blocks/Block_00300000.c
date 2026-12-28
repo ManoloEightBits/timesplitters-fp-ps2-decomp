@@ -804,7 +804,7 @@ void func_00302E00(s32 arg0)
 }
 
 void matrixRotZ(void *, f32);
-void func_00580458(s32, s32, void *);
+void sceVu0MulMatrix(s32, s32, void *);
 
 /* Synthesized from m2c (0x00302910) */
 typedef struct UnkObj302910
@@ -862,7 +862,7 @@ void func_00302910(UnkObj302910 *arg0)
         matrixRotZ(sp, ((temp_f3 * ((f32) ((UnkObj302910_temp_t3 *)temp_t3)->mField1C / 255.0f)) + ((1.0f - temp_f3) * ((f32) ((UnkObj302910_temp_t3 *)temp_t3)->mField14 / 255.0f))) * 0.5f);
         temp_t2 = (*(void **)((u8 *)(arg0->mField00) + 4));
         temp_a0 = ((UnkObj302910_temp_t2 *)temp_t2)->mField10 + (((UnkObj302910_elem *)(u8 *)(((UnkObj302910_temp_t2 *)temp_t2)->mField88))->mField58 << 6);
-        func_00580458(temp_a0, temp_a0, sp);
+        sceVu0MulMatrix(temp_a0, temp_a0, sp);
     }
 }
 

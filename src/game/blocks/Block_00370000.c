@@ -211,7 +211,7 @@ void func_003735C0(void)
 }
 
 void matrixRotY(s32, f32);
-void func_00580750(s32);
+void sceVu0UnitMatrix(s32);
 
 /* Synthesized from m2c (0x00371C90) */
 typedef struct UnkObj371C90
@@ -240,12 +240,12 @@ void func_00371C90(UnkObj371C90 *arg0)
 
     temp_f20 = 3.1415927f;
     temp_f21 = 1.8e+02f;
-    func_00580750(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10);
+    sceVu0UnitMatrix(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10);
     matrixRotY(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, (arg0->mFieldE0 * temp_f20) / temp_f21);
     matrixRotY(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80, (arg0->mFieldE4 * temp_f20) / temp_f21);
     matrixRotY(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0xC0, (arg0->mFieldE8 * temp_f20) / temp_f21);
     matrixRotY(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0x100, (arg0->mFieldD0 * temp_f20) / temp_f21);
-    func_00580750(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0x140);
+    sceVu0UnitMatrix(((UnkObj371C90_elem *)(u8 *)(arg0->mField04))->mField10 + 0x140);
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
 }
 
@@ -735,7 +735,7 @@ void func_00373E68(UnkObj373E68 *arg0)
     f32 temp_f20;
 
     temp_f20 = ((UnkObj373E68_elem *)(u8 *)(arg0->mField7C))->mField04;
-    func_00580750(((UnkObj373E68_elem *)(u8 *)(arg0->mField04))->mField10);
+    sceVu0UnitMatrix(((UnkObj373E68_elem *)(u8 *)(arg0->mField04))->mField10);
     matrixScaleSet(((UnkObj373E68_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, 1.0f, fabsf(temp_f20 / 0.484f) + 1.0f, 1.0f);
     matrixTrans(((UnkObj373E68_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80, 0.0f, temp_f20, 0.0f);
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);

@@ -140,7 +140,7 @@ void func_002BE458(void)
 }
 
 extern s32 data_0066EE40;
-s32 func_0057FCE8(s32);
+s32 scePadGetSlotMax(s32);
 
 /* Synthesized from m2c (0x002BF030) */
 typedef struct UnkObj2BF030_elem
@@ -151,8 +151,8 @@ typedef struct UnkObj2BF030_elem
 
 void func_002BF030(void)
 {
-    ((UnkObj2BF030_elem *)(u8 *)(&data_0066EE40))->mField00 = func_0057FCE8(0);
-    ((UnkObj2BF030_elem *)(u8 *)(&data_0066EE40))->mField04 = func_0057FCE8(1);
+    ((UnkObj2BF030_elem *)(u8 *)(&data_0066EE40))->mField00 = scePadGetSlotMax(0);
+    ((UnkObj2BF030_elem *)(u8 *)(&data_0066EE40))->mField04 = scePadGetSlotMax(1);
 }
 
 extern s32 data_00617678;
@@ -185,10 +185,10 @@ s32 func_002BEFB8(s32 arg0)
 
 extern s32 data_0066EB88;
 void func_002BCA58(s32);
-void func_005758E8(s32);
-void func_00577448();
+void sceSifInitRpc(s32);
+void sceFsReset();
 s32 func_0057BA08();
-s32 func_0057BA58(const char *);
+s32 sceSifRebootIop(const char *);
 void func_005C6C88(s32);
 void func_005C7188(s32);
 void func_005C77C8(s32);
@@ -199,15 +199,15 @@ void func_002BCCA8(void)
     do
     {
 
-    } while (func_0057BA58("cdrom0:\\MODULES\\DNAS300.IMG;1") == 0);
+    } while (sceSifRebootIop("cdrom0:\\MODULES\\DNAS300.IMG;1") == 0);
     do
     {
 
     } while (func_0057BA08() == 0);
-    func_005758E8(0);
+    sceSifInitRpc(0);
     func_005C6C88(0);
     func_005C77C8((data_0066EB88 != 0) ? 2 : 1);
-    func_00577448();
+    sceFsReset();
     func_005C7188(0);
     func_002BCA58(1);
 }
@@ -348,9 +348,9 @@ extern s32 data_0066EC00;
 void func_002BDDB8(s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
 void func_002BE0A0(s32, s32, s32, s32, s32);
 void func_002BE260();
-void func_00570668(void *, s32);
-s32 func_005706C8(s32);
-void func_005727E0(s32);
+void sceGsSwapDBuff(void *, s32);
+s32 sceGsSyncV(s32);
+void FlushCache(s32);
 
 /* Synthesized from m2c (0x002BE498) */
 typedef struct UnkObj2BE498_elem
@@ -365,7 +365,7 @@ void func_002BE498(void)
 
     do
     {
-    } while (func_005706C8(0) == 1);
+    } while (sceGsSyncV(0) == 1);
     var_s2 = 0;
     do
     {
@@ -375,10 +375,10 @@ void func_002BE498(void)
         func_002BE0A0(0x96, 0x96, 0xFA, 0xFA, 0x3F72434F);
         do
         {
-        } while (func_005706C8(0) == data_0066EBF0);
+        } while (sceGsSyncV(0) == data_0066EBF0);
         var_s2 += 1;
-        func_005727E0(0);
-        func_00570668(&data_0066EC00, data_0066EBF0);
+        FlushCache(0);
+        sceGsSwapDBuff(&data_0066EC00, data_0066EBF0);
         data_0066EBF0 = 1 - data_0066EBF0;
     } while (var_s2 < 2);
 }
@@ -458,10 +458,10 @@ extern s32 data_0066EBA4;
 extern s32 data_0066EBA8;
 void func_002BD6E0(s32, s32, s32, s32, s32, s32, s32);
 void clearvram(s32, s32, s32, s32);
-void func_005701C8(s32, s32, s32, s32);
-void func_00570368();
-s32 func_00571968(s32);
-void func_00571990(s32);
+void sceGsResetGraph(s32, s32, s32, s32);
+void sceGsResetPath();
+s32 sceDmaGetChan(s32);
+void sceDmaReset(s32);
 s32 func_005C7650();
 void func_005D81E8(const char *);
 extern s32 data_0071D658;
@@ -489,7 +489,7 @@ void func_002BCD38(void)
         data_0066EBB0 = 0x1C0;
     }
     data_0066EBAC = 0x200;
-    func_005758E8(0);
+    sceSifInitRpc(0);
     func_005C6C88(0);
     temp_v0 = func_005C7650();
     switch (temp_v0)                                /* irregular */
@@ -508,11 +508,11 @@ void func_002BCD38(void)
     }
     func_005C77C8((data_0066EB88 != 0) ? 2 : 1);
     func_002BCCA8();
-    func_00570368();
-    func_00571990(1);
-    data_0066EBC4 = func_00571968(1);
-    data_0066EBC8 = func_00571968(8);
-    func_005701C8(0, 1, (!(((UnkObj2BCD38_elem *)(u8 *)(&data_0066EBA4))->mField00 == 0)) ? 3 : 2, 0);
+    sceGsResetPath();
+    sceDmaReset(1);
+    data_0066EBC4 = sceDmaGetChan(1);
+    data_0066EBC8 = sceDmaGetChan(8);
+    sceGsResetGraph(0, 1, (!(((UnkObj2BCD38_elem *)(u8 *)(&data_0066EBA4))->mField00 == 0)) ? 3 : 2, 0);
     clearvram(0, 0, 0, 0);
     func_002BD6E0(0, data_0066EBAC, data_0066EBB0, 2, 0x30, 0, 0);
 }
@@ -555,12 +555,12 @@ void func_002BECB0(void)
     var_s6 = 0;
     if (data_0066F880 == 0)
     {
-        ((UnkObj2BECB0_elem *)(u8 *)(&data_0066EE40))->mField00 = func_0057FCE8(0);
+        ((UnkObj2BECB0_elem *)(u8 *)(&data_0066EE40))->mField00 = scePadGetSlotMax(0);
         goto block_2;
     }
     if (data_0066F880 == 0x3C)
     {
-        ((UnkObj2BECB0_elem *)(u8 *)(&data_0066EE40))->mField04 = func_0057FCE8(1);
+        ((UnkObj2BECB0_elem *)(u8 *)(&data_0066EE40))->mField04 = scePadGetSlotMax(1);
 block_2:
     }
     var_s0 = 0;
@@ -713,7 +713,7 @@ void func_002BE650(s32 arg0)
     {
         if (func_005802E0(0) != 0)
         {
-            ((UnkObj2BE650_elem *)(u8 *)(&data_0066EE40))->mField00 = func_0057FCE8(0);
+            ((UnkObj2BE650_elem *)(u8 *)(&data_0066EE40))->mField00 = scePadGetSlotMax(0);
         }
         else
         {
@@ -721,7 +721,7 @@ void func_002BE650(s32 arg0)
         }
         if (func_005802E0(1) != 0)
         {
-            ((UnkObj2BE650_elem *)(u8 *)(&data_0066EE40))->mField04 = func_0057FCE8(1);
+            ((UnkObj2BE650_elem *)(u8 *)(&data_0066EE40))->mField04 = scePadGetSlotMax(1);
         }
         else
         {

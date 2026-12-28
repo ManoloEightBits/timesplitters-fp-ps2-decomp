@@ -371,8 +371,8 @@ void animRestart(void)
     return;
 }
 
-void func_00580458(s32, s32, s32);
-void func_005806E8(s32, s32);
+void sceVu0MulMatrix(s32, s32, s32);
+void sceVu0CopyMatrix(s32, s32);
 
 /* Synthesized from m2c (0x00133248) */
 typedef struct UnkObj133248
@@ -415,14 +415,14 @@ void cs_fillgfxmtxslots(UnkObj133248 *arg0)
         {
             if (*var_s1 == temp_f20)
             {
-                func_005806E8(arg0->mField08 + (var_s3 << 6), arg0->mField04 + (*var_s0 << 6));
+                sceVu0CopyMatrix(arg0->mField08 + (var_s3 << 6), arg0->mField04 + (*var_s0 << 6));
                 goto block_4;
             }
             temp_t2 = ((UnkObj133248_elem *)(u8 *)(((*var_s0 * 0x14) + ((UnkObj133248_var_t0 *)arg0->mField00)->mField14)))->mField04;
             if (temp_t2 != -1)
             {
                 temp_a0 = arg0->mField08 + (var_s3 << 6);
-                func_00580458(temp_a0, arg0->mField04 + (temp_t2 << 6), temp_a0);
+                sceVu0MulMatrix(temp_a0, arg0->mField04 + (temp_t2 << 6), temp_a0);
 block_4:
             }
             var_s3 += 1;

@@ -591,7 +591,7 @@ s32 func_004ED6A8(s32 arg0, UnkObj4ED6A8_arg1 *arg1, f32 fparg0, f32 fparg1)
 
 void func_00191DF8(void *, void *, s32, s32);
 s32 func_0029A930(s32, s32, void *);
-void func_00580458(void *, void *, s32);
+void sceVu0MulMatrix(void *, void *, s32);
 
 /* Synthesized from m2c (0x004EFD88) */
 typedef struct UnkObj4EFD88
@@ -633,7 +633,7 @@ s32 func_004EFD88(UnkObj4EFD88 *arg0, s32 arg1, s32 arg2, s32 arg3)
     {
         temp_s0 = (*(void **)((u8 *)(((arg2 * 4) + arg1)) + 8));
         func_00191DF8(&sp0, arg0, 1, 0);
-        func_00580458(&sp40, &sp0, ((UnkObj4EFD88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg3 << 6));
+        sceVu0MulMatrix(&sp40, &sp0, ((UnkObj4EFD88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg3 << 6));
         var_v0 = func_0029A930(((UnkObj4EFD88_temp_s0 *)temp_s0)->mField80, 0, &sp70);
     }
     else
@@ -887,7 +887,7 @@ void func_004EF710(s32 arg0)
 extern s32 data_006227BC;
 extern char data_00624520;
 void matrixToQuaternion(f32 *, void *);
-void func_00580570(void *, s32);
+void sceVu0InversMatrix(void *, s32);
 
 /* Synthesized from m2c (0x004EF0B0) */
 typedef struct UnkObj4EF0B0
@@ -976,8 +976,8 @@ void func_004EF0B0(UnkObj4EF0B0 *arg0, s32 arg1, UnkObj4EF0B0_arg2 *arg2, s32 ar
             temp_s1 = temp_s4 + 0xC;
             if (temp_t3_2 != -1)
             {
-                func_00580570(&sp0, arg3 + (temp_t3_2 << 6));
-                func_00580458(&sp0, &sp0, var_s0);
+                sceVu0InversMatrix(&sp0, arg3 + (temp_t3_2 << 6));
+                sceVu0MulMatrix(&sp0, &sp0, var_s0);
                 var_s0 = &sp0;
             }
             if (*(s32 *)(temp_s2 + ((UnkObj4EF0B0_temp_s5 *)temp_s5)->mField14) != -1)

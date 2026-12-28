@@ -277,7 +277,7 @@ s32 func_001753A0(s32 arg0)
 }
 
 void matrixTrans(f32, f32, f32);
-void func_00580750();
+void sceVu0UnitMatrix();
 
 /* Synthesized from m2c (0x00175950) */
 typedef struct UnkObj175950_arg1
@@ -301,7 +301,7 @@ s32 func_00175950(s32 arg0, UnkObj175950_arg1 *arg1)
     }
     else
     {
-        func_00580750();
+        sceVu0UnitMatrix();
         var_v0 = 0;
     }
     return var_v0;

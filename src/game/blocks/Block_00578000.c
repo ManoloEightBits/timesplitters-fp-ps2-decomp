@@ -3,7 +3,8 @@
 void func_005D7F08(void *, s32, s32);
 extern s32 data_00700950;
 extern s32 data_00853F28;
-s32 func_0057ACB8()
+// name: TS2 OPM53 SCUS-97176 symtab sceSifLoadFileReset (eeloadfile.c)
+s32 sceSifLoadFileReset()
 {
     data_00700950 = -1;
     func_005D7F08(&data_00853F28, 0, 4);
@@ -54,7 +55,8 @@ extern s32 data_00853BC0;
 s32 func_00576270(void *, s32, s32, s32 *, s32, s32 *, s32, s32, s32);
 
 /* Synthesized from m2c (0x0057A750) */
-s32 func_0057A750(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab sceSifFreeSysMemory (iopheap.c)
+s32 sceSifFreeSysMemory(s32 arg0)
 {
     if (data_0070094C < 0)
     {
@@ -128,7 +130,8 @@ s32 func_0057B2E0(void)
 s32 func_0057B300();
 
 /* Synthesized from m2c (0x0057B548) */
-s32 func_0057B548(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+// name: TS2 OPM53 SCUS-97176 symtab sceSifLoadStartModule (eeloadfile.c)
+s32 sceSifLoadStartModule(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     return func_0057B300(arg0, arg1, arg2, arg3, 0);
 }
@@ -136,28 +139,30 @@ s32 func_0057B548(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 s32 func_0057B568();
 
 /* Synthesized from m2c (0x0057B670) */
-s32 func_0057B670(s32 arg0, s32 arg1, s32 arg2)
+// name: TS2 OPM53 SCUS-97176 symtab sceSifLoadElfPart (eeloadfile.c)
+s32 sceSifLoadElfPart(s32 arg0, s32 arg1, s32 arg2)
 {
     return func_0057B568(arg0, arg1, arg2, 1);
 }
 
 /* Synthesized from m2c (0x0057B690) */
-s32 func_0057B690(s32 arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab sceSifLoadElf (eeloadfile.c)
+s32 sceSifLoadElf(s32 arg0, s32 arg1)
 {
     return func_0057B568(arg0, "all", arg1, 1);
 }
 
 void func_0057C080();
 extern s32 data_00700C88;
-void func_00572210(s32, void *);
+void SetVTLBRefillHandler(s32, void *);
 
 /* Synthesized from m2c (0x0057BB68) */
 s32 func_0057BB68(s32 arg0)
 {
     data_00700C88 = arg0;
-    func_00572210(1, func_0057C080);
-    func_00572210(2, func_0057C080);
-    func_00572210(3, func_0057C080);
+    SetVTLBRefillHandler(1, func_0057C080);
+    SetVTLBRefillHandler(2, func_0057C080);
+    SetVTLBRefillHandler(3, func_0057C080);
     return arg0;
 }
 
@@ -171,7 +176,8 @@ void func_0057B2C0(s32 arg0, s32 arg1, s32 arg2)
 }
 
 /* Synthesized from m2c (0x0057B528) */
-void func_0057B528(s32 arg0, s32 arg1, s32 arg2)
+// name: TS2 OPM53 SCUS-97176 symtab sceSifLoadModule (eeloadfile.c)
+void sceSifLoadModule(s32 arg0, s32 arg1, s32 arg2)
 {
     s32 sp0;
 

@@ -483,8 +483,8 @@ void func_00180278(void *, s32, s32, s32, s32);
 void func_001802B0(void *, s32, s32, s32, f32);
 void func_002385E8(void *, void *, s32);
 void matrixScaleSet(void *, f32, f32, f32);
-void func_00580458(void *, void *, void *);
-void func_005806E8(s32, void *);
+void sceVu0MulMatrix(void *, void *, void *);
+void sceVu0CopyMatrix(s32, void *);
 
 /* Synthesized from m2c (0x002387E8) */
 typedef struct UnkObj2387E8
@@ -564,11 +564,11 @@ void func_002387E8(UnkObj2387E8 *arg0, UnkObj2387E8_arg1 *arg1)
     {
         for (i = 0; i < ((UnkObj2387E8_elem *)*(void **)((u8 *)arg1->mField04 + 4))->mField04; i++)
         {
-            func_00580458(((UnkObj2387E8_elem *)arg1->mField04)->mField10 + (i << 6), ((UnkObj2387E8_elem *)prop->mField04)->mField10 + (i << 6), scale);
+            sceVu0MulMatrix(((UnkObj2387E8_elem *)arg1->mField04)->mField10 + (i << 6), ((UnkObj2387E8_elem *)prop->mField04)->mField10 + (i << 6), scale);
             if (length != 1.0f)
             {
-                func_00580458(result, stretch, ((UnkObj2387E8_elem *)arg1->mField04)->mField10 + (i << 6));
-                func_005806E8(((UnkObj2387E8_elem *)arg1->mField04)->mField10 + (i << 6), result);
+                sceVu0MulMatrix(result, stretch, ((UnkObj2387E8_elem *)arg1->mField04)->mField10 + (i << 6));
+                sceVu0CopyMatrix(((UnkObj2387E8_elem *)arg1->mField04)->mField10 + (i << 6), result);
             }
         }
     }

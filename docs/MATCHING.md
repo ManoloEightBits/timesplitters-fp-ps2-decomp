@@ -209,10 +209,10 @@ C, 60 functions of the second stretch match with 2.96.
 - `return f(...);` is a tail call (`j`) in 2.96. A function that ends in `jal` keeps the result in a variable
   (`result = f(...); return result;`).
 - The order in which 2.96 loads and stores depends on the types: it reloads a global pointer after a `char` store, and orders
-  a store to an integer field differently from one to a pointer field (`func_005B3E08` against `func_005B3C90`).
+  a store to an integer field differently from one to a pointer field (`lgAudAWrite` against `lgAudARead`).
 - **A structure copied into a buffer has to be a member of a union in the buffer's type**; through a cast of the address of
-  another field, the copy moves ahead of the store before it (`func_005B35E8`). The types of its fields move it too:
-  `func_005B46A0` and `func_005B47C0` needed `u16` fields, and with `s32` the copy came three instructions late.
+  another field, the copy moves ahead of the store before it (`lgAudOpen`). The types of its fields move it too:
+  `lgAudGetMixer` and `lgAudSetMixer` needed `u16` fields, and with `s32` the copy came three instructions late.
 - A local pointer to a static buffer (`UnkObj859480 *buffer = &data_00859640;`) loads its address at the start of
   the function, before the first test (`ezNetCtlGetStatus` and its siblings).
 - `data = id = f();` takes the address of `data` before `id` is copied; two statements take it after (`ezNetCnfInit`).

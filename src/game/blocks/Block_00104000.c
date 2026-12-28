@@ -10,7 +10,7 @@ void func_00104418(s32);   // 0x00104418
 void func_00104668(s32);   // 0x00104668
 void func_001047C0(s32);   // 0x001047C0
 void func_00107D98();      // 0x00107D98
-s32 func_00571968(s32);    // 0x00571968
+s32 sceDmaGetChan(s32);    // 0x00571968
 extern char data_0077F000;
 extern s32 data_0060D788;
 extern s32 data_0060D78C;
@@ -62,8 +62,8 @@ void func_00104418(s32 arg0)
 
 void func_00104510()
 {
-    data_0077F008 = func_00571968(8);
-    data_0077F040 = func_00571968(9);
+    data_0077F008 = sceDmaGetChan(8);
+    data_0077F040 = sceDmaGetChan(9);
 }
 
 void func_00104758()

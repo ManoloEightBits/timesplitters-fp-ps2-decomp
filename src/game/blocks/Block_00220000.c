@@ -454,7 +454,7 @@ void matrixRotX(void *, f32);
 void matrixRotY(void *, f32);
 void matrixRotZ(void *, f32);
 void matrixVecMul(void *, s32);
-void func_00580458(void *, void *, void *);
+void sceVu0MulMatrix(void *, void *, void *);
 
 /* Synthesized from m2c (0x00221748) */
 typedef struct UnkObj221748_sp0
@@ -474,9 +474,9 @@ void func_00221748(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2)
 
     matrixRotZ(&sp0, fparg2);
     matrixRotY(&sp40, fparg1);
-    func_00580458(&sp0, &sp0, &sp40);
+    sceVu0MulMatrix(&sp0, &sp0, &sp40);
     matrixRotX(&sp40, fparg0);
-    func_00580458(&sp0, &sp0, &sp40);
+    sceVu0MulMatrix(&sp0, &sp0, &sp40);
     matrixVecMul(&sp0, arg0);
 }
 

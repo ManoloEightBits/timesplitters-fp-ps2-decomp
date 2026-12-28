@@ -31,7 +31,7 @@ void func_005680A0(s32);                       // 0x005680A0
 void func_0056A9A8(s32);                       // 0x0056A9A8
 void func_0056C968();                          // 0x0056C968
 void func_005B4118();                          // 0x005B4118
-void func_005B4428(s32);                       // 0x005B4428
+void lgAudClose(s32);                       // 0x005B4428
 void func_005B4CC0(s32, s32, s32);             // 0x005B4CC0
 void func_005B4DB8(s32, s32, s32);             // 0x005B4DB8
 extern char data_006EFFF8;
@@ -218,7 +218,7 @@ void func_00530CD0()
 {
     if (data_006EFFE8 != 0)
     {
-        func_005B4428(data_006EFFD8);
+        lgAudClose(data_006EFFD8);
         data_006EFFD8 = -1;
     }
 }
@@ -1066,7 +1066,7 @@ void func_005313E0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3)
 void func_0055FC48();
 void func_0055FC70();
 void func_00530BF0();
-void func_005B3130(void *, void *);
+void lgAudInit(void *, void *);
 
 /* Synthesized from m2c (0x005306F8) */
 void func_005306F8(void)
@@ -1074,7 +1074,7 @@ void func_005306F8(void)
     if ((data_006EFFE8 != 0) && (data_006EFFDC == 0))
     {
         data_006EFFD8 = -1;
-        func_005B3130(func_0055FC48, func_0055FC70);
+        lgAudInit(func_0055FC48, func_0055FC70);
         func_00530BF0();
         func_00530900(9);
         func_005309A8(7);
@@ -1205,7 +1205,7 @@ void func_00533C38(void)
     }
 }
 
-s32 func_005B38C0(s32, s32, s32, void *);
+s32 lgAudWrite(s32, s32, s32, void *);
 
 /* Synthesized from m2c (0x00530A50) */
 s32 func_00530A50(s32 arg0, u32 arg1)
@@ -1219,7 +1219,7 @@ s32 func_00530A50(s32 arg0, u32 arg1)
     {
         if ((func_00530BB0() != 0) && ((s32) sp0 > 0))
         {
-            if (func_005B38C0(data_006EFFD8, 1, arg0, &sp0) != 0)
+            if (lgAudWrite(data_006EFFD8, 1, arg0, &sp0) != 0)
             {
                 func_00530CD0();
             }
@@ -1233,7 +1233,7 @@ s32 func_00530A50(s32 arg0, u32 arg1)
     return var_v0;
 }
 
-s32 func_005B3750(s32, s32, s32, void *);
+s32 lgAudRead(s32, s32, s32, void *);
 
 /* Synthesized from m2c (0x00530B08) */
 u32 func_00530B08(s32 arg0, u32 arg1)
@@ -1247,7 +1247,7 @@ u32 func_00530B08(s32 arg0, u32 arg1)
     {
         if ((func_00530BB0() != 0) && ((s32) sp0 > 0))
         {
-            if (func_005B3750(data_006EFFD8, 1, arg0, &sp0) == 0)
+            if (lgAudRead(data_006EFFD8, 1, arg0, &sp0) == 0)
             {
                 var_v0 = sp0;
             }

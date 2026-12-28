@@ -271,7 +271,7 @@ void func_003062F0();            // 0x003062F0
 void func_0039CEA8();            // 0x0039CEA8
 void func_0044BCE0();            // 0x0044BCE0
 void func_004F00E8();            // 0x004F00E8
-void func_00580750(void *);      // 0x00580750
+void sceVu0UnitMatrix(void *);      // 0x00580750
 extern s32 data_00669330;
 extern s32 data_00873A80;
 
@@ -281,7 +281,7 @@ void bossMakeAll()
     func_00100508();
     func_00104510();
     trigMake();
-    func_00580750(&data_00669330);
+    sceVu0UnitMatrix(&data_00669330);
     func_00107650(&data_00873A80, 0x01787C00);
     func_002CF920();
     func_00136368();
@@ -376,13 +376,13 @@ void func_002C2688();
 void func_002C28C0();
 void func_002C4FA0(s32);
 void func_002C6968();
-void func_00575408();
-void func_005758E8(s32);
-void func_00577448();
+void sceSifExitCmd();
+void sceSifInitRpc(s32);
+void sceFsReset();
 void func_0057AEF8(s32, s32, s32, void *);
-void func_0057B100(s32);
+void sceSifUnloadModule(s32);
 s32 func_0057BA08();
-s32 func_0057BA58(const char *);
+s32 sceSifRebootIop(const char *);
 void func_0058EAC0();
 void func_005C6C88(s32);
 void func_005C7188(s32);
@@ -403,23 +403,23 @@ void func_00100720(s32 arg0)
         func_002C6968();
         func_002C4FA0(0);
         func_0057AEF8(data_0066EB8C, 0, 0, sp);
-        func_0057B100(data_0066EB8C);
+        sceSifUnloadModule(data_0066EB8C);
         func_0057EAD8();
         func_0058EAC0();
-        func_00575408();
+        sceSifExitCmd();
     }
     do
     {
 
-    } while (func_0057BA58("cdrom0:\\MODULES\\DNAS300.IMG;1") == 0);
+    } while (sceSifRebootIop("cdrom0:\\MODULES\\DNAS300.IMG;1") == 0);
     do
     {
 
     } while (func_0057BA08() == 0);
-    func_005758E8(0);
+    sceSifInitRpc(0);
     func_005C6C88(0);
     func_005C77C8((data_0066EB88 != 0) ? 2 : 1);
-    func_00577448();
+    sceFsReset();
     func_005C7188(0);
     func_002BCA58(arg0);
     if (arg0 == 0)

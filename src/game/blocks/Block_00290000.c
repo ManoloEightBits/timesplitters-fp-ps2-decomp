@@ -554,10 +554,10 @@ void func_00291240(void **arg0, UnkObj291240_arg1 *arg1)
 }
 
 void matrixToQuaternion(void *, void *);
-void func_00580458(void *, void *, void *);
-void func_00580528(void *, void *);
-void func_005806E8(void *, void *);
-void func_00580750(void *);
+void sceVu0MulMatrix(void *, void *, void *);
+void sceVu0TransposeMatrix(void *, void *);
+void sceVu0CopyMatrix(void *, void *);
+void sceVu0UnitMatrix(void *);
 
 /* Synthesized from m2c (0x00290440) */
 
@@ -573,7 +573,7 @@ void func_00290440(s32 arg0, s32 *arg1, s32 arg2)
         {
             f32 length;
 
-            func_005806E8(local, (void *)arg2);
+            sceVu0CopyMatrix(local, (void *)arg2);
             length = local[0][0] * local[0][0] + local[0][1] * local[0][1] + local[0][2] * local[0][2];
             if (length > 1e-07f)
             {
@@ -604,21 +604,21 @@ void func_00290440(s32 arg0, s32 *arg1, s32 arg2)
             local[3][0] = 0.0f;
             local[3][1] = 0.0f;
             local[3][2] = 0.0f;
-            func_00580458((void *)bone, arg1, local);
+            sceVu0MulMatrix((void *)bone, arg1, local);
         }
         else
         {
-            func_005806E8((void *)bone, arg1);
+            sceVu0CopyMatrix((void *)bone, arg1);
         }
     }
     else
     {
-        func_00580750((void *)bone);
+        sceVu0UnitMatrix((void *)bone);
     }
     matrixToQuaternion((void *)(bone + 0x100), (void *)bone);
-    func_00580528(inverse, (void *)bone);
-    func_00580458(local, (void *)bone, (void *)(bone + 0x80));
-    func_00580458((void *)(bone + 0x40), local, inverse);
+    sceVu0TransposeMatrix(inverse, (void *)bone);
+    sceVu0MulMatrix(local, (void *)bone, (void *)(bone + 0x80));
+    sceVu0MulMatrix((void *)(bone + 0x40), local, inverse);
     return;
 }
 

@@ -18,26 +18,27 @@ void func_005C5D60();
 extern s32 data_008635C0;
 extern s32 data_00863600;
 extern s32 data_00863618;
-void func_00576960(void *);
+void sceSifRpcLoop(void *);
 s32 GetThreadId();
-void func_005758E8(s32);
-void func_005764B0(void *, s32);
-void func_00576548(void *, s32, void *, void *, s32, s32, void *);
+void sceSifInitRpc(s32);
+void sceSifSetRpcQueue(void *, s32);
+void sceSifRegisterRpc(void *, s32, void *, void *, s32, s32, void *);
 
 /* Synthesized from m2c (0x005C5CF0) */
 void func_005C5CF0(void)
 {
-    func_005758E8(0);
-    func_005764B0(&data_00863600, GetThreadId());
-    func_00576548(&data_00863618, 0x80000704, func_005C5D60, &data_008635C0, 0, 0, &data_00863600);
-    func_00576960(&data_00863600);
+    sceSifInitRpc(0);
+    sceSifSetRpcQueue(&data_00863600, GetThreadId());
+    sceSifRegisterRpc(&data_00863618, 0x80000704, func_005C5D60, &data_008635C0, 0, 0, &data_00863600);
+    sceSifRpcLoop(&data_00863600);
 }
 
 extern s32 data_007031A0;
 extern s32 data_00704300;
 
 /* Synthesized from m2c (0x005C73A8) */
-s32 func_005C73A8(void)
+// name: TS2 OPM53 SCUS-97176 symtab sceCdGetReadPos (../eecdvd.c)
+s32 sceCdGetReadPos(void)
 {
     if (data_007031A0 == 1)
     {
@@ -190,7 +191,7 @@ s32 func_005C63E8(void)
 
 extern s32 data_00704CC0;
 void func_005735D8(s32);
-s32 func_00576470(void *);
+s32 sceSifCheckStatRpc(void *);
 
 /* Synthesized from m2c (0x005C6A10) */
 s32 func_005C6A10(s32 arg0)
@@ -203,7 +204,7 @@ s32 func_005C6A10(s32 arg0)
         }
         while (1)
         {
-            if (!(func_00576470(&data_00704CC0) != 0))
+            if (!(sceSifCheckStatRpc(&data_00704CC0) != 0))
             {
                 break;
 
@@ -212,5 +213,5 @@ s32 func_005C6A10(s32 arg0)
         }
         return 0;
     }
-    return func_00576470(&data_00704CC0);
+    return sceSifCheckStatRpc(&data_00704CC0);
 }

@@ -510,7 +510,7 @@ void func_00359088(UnkObj359088 *arg0)
 }
 
 void matrixTrans(s32, f32, f32, f32);
-void func_00580750(s32);
+void sceVu0UnitMatrix(s32);
 
 /* Synthesized from m2c (0x0035B8E0) */
 typedef struct UnkObj35B8E0
@@ -535,19 +535,19 @@ void func_0035B8E0(UnkObj35B8E0 *arg0, f32 fparg0)
 
     if (arg0->mField94 == 0x238)
     {
-        func_00580750(((UnkObj35B8E0_elem *)(u8 *)(arg0->mField04))->mField10);
+        sceVu0UnitMatrix(((UnkObj35B8E0_elem *)(u8 *)(arg0->mField04))->mField10);
         matrixTrans(((UnkObj35B8E0_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, 0.0f, fparg0 * 0.85f, 0.0f);
         matrixTrans(((UnkObj35B8E0_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80, 0.0f, fparg0, 0.0f);
     }
     if (arg0->mField94 == 0x239)
     {
-        func_00580750(((UnkObj35B8E0_elem *)(u8 *)(arg0->mField04))->mField10);
+        sceVu0UnitMatrix(((UnkObj35B8E0_elem *)(u8 *)(arg0->mField04))->mField10);
         matrixTrans(((UnkObj35B8E0_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, 0.0f, fparg0 * 0.85f, 0.0f);
         matrixTrans(((UnkObj35B8E0_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80, 0.0f, fparg0, 0.0f);
     }
     if (arg0->mField94 == 0x23A)
     {
-        func_00580750(((UnkObj35B8E0_elem *)(u8 *)(arg0->mField04))->mField10);
+        sceVu0UnitMatrix(((UnkObj35B8E0_elem *)(u8 *)(arg0->mField04))->mField10);
         matrixTrans(((UnkObj35B8E0_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, 0.0f, fparg0 * 0.85f, 0.0f);
         matrixTrans(((UnkObj35B8E0_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80, 0.0f, fparg0, 0.0f);
     }

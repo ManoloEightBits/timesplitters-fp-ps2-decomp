@@ -766,7 +766,7 @@ void matrixSetTrans(void *, f32, f32, f32);
 void func_00276028(s32, void *, s32);
 void matrixVecRotAligned(void *, f32 *);
 void func_00276CF8(void *, s32 *, s32, f32);
-void func_00580458(s32, s32, void *);
+void sceVu0MulMatrix(s32, s32, void *);
 
 /* Synthesized from m2c (0x0033AC30) */
 typedef struct UnkObj33AC30
@@ -854,7 +854,7 @@ void func_0033AC30(UnkObj33AC30 *arg0)
     {
         func_00276CF8(&sp0, &sp50, temp_s0 + 0x18, ((UnkObj33AC30_temp_s2 *)temp_s2)->mField70 * 3.1415927f);
         temp_a0 = ((UnkObj33AC30_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40;
-        func_00580458(temp_a0, temp_a0, &sp0);
+        sceVu0MulMatrix(temp_a0, temp_a0, &sp0);
     }
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
     return;

@@ -295,9 +295,9 @@ s32 func_0027C478(s32 arg0)
 }
 
 extern s32 data_0066EC00;
-void func_00570668(void *, s32);
-void func_005727E0(s32);
-void func_00572810(s32);
+void sceGsSwapDBuff(void *, s32);
+void FlushCache(s32);
+void iFlushCache(s32);
 
 /* Synthesized from m2c (0x0027C770) */
 void func_0027C770(s32 arg0, s32 arg1)
@@ -305,13 +305,13 @@ void func_0027C770(s32 arg0, s32 arg1)
 
     if (arg1 != 0)
     {
-        func_00572810(0);
+        iFlushCache(0);
     }
     else
     {
-        func_005727E0(0);
+        FlushCache(0);
     }
-    func_00570668(&data_0066EC00, arg0);
+    sceGsSwapDBuff(&data_0066EC00, arg0);
     return;
 }
 

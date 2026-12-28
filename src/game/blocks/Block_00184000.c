@@ -663,7 +663,7 @@ void func_00184010(void)
 extern char data_00624520;
 extern s32 data_006227BC;
 s32 memdbAlloc(s32);
-void func_005806E8(s32, s32);
+void sceVu0CopyMatrix(s32, s32);
 
 /* Synthesized from m2c (0x00184400) */
 typedef struct UnkObj184400
@@ -723,7 +723,7 @@ void func_00184400(UnkObj184400 *arg0)
                 temp_t2 = var_s2 * 4;
                 temp_t1 = var_s2 << 6;
                 var_s2 += 1;
-                func_005806E8(((UnkObj184400_temp_s0 *)temp_s0)->mField14 + temp_t1, ((UnkObj184400_temp_s0 *)temp_s0)->mField10 + (*(s32 *)(temp_t2 + *(s32 *)((UnkObj184400_temp_s0 *)temp_s0)->mField88) << 6));
+                sceVu0CopyMatrix(((UnkObj184400_temp_s0 *)temp_s0)->mField14 + temp_t1, ((UnkObj184400_temp_s0 *)temp_s0)->mField10 + (*(s32 *)(temp_t2 + *(s32 *)((UnkObj184400_temp_s0 *)temp_s0)->mField88) << 6));
             } while (var_s2 < var_s1);
         }
     }

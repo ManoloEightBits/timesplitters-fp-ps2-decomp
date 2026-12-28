@@ -28,7 +28,7 @@ s32 func_002F1628(UnkObj2F1628 *arg0)
     return var_s1;
 }
 
-void func_00580750(s32);
+void sceVu0UnitMatrix(s32);
 
 /* Synthesized from m2c (0x002F2368) */
 typedef struct UnkObj2F2368
@@ -66,7 +66,7 @@ void func_002F2368(UnkObj2F2368 *arg0)
         {
             temp_t3 = var_s0 << 6;
             var_s0 += 1;
-            func_00580750(((UnkObj2F2368_var_t1 *)var_t1)->mField10 + temp_t3);
+            sceVu0UnitMatrix(((UnkObj2F2368_var_t1 *)var_t1)->mField10 + temp_t3);
             var_t1 = arg0->mField04;
         } while (var_s0 < ((UnkObj2F2368_elem *)(u8 *)(((UnkObj2F2368_var_t1 *)var_t1)->mField04))->mField04);
     }

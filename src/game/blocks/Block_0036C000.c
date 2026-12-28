@@ -1204,7 +1204,7 @@ void func_0036E358(s32 arg0)
 void matrixRotZXY(void *, f32, f32, f32);
 void matrixTrans(void *, f32, f32, f32);
 f32 func_00278288(f32);
-void func_00580458(s32, s32, void *);
+void sceVu0MulMatrix(s32, s32, void *);
 
 /* Synthesized from m2c (0x0036DA30) */
 typedef struct UnkObj36DA30
@@ -1252,13 +1252,13 @@ void func_0036DA30(UnkObj36DA30 *arg0, s32 arg1, s32 arg2, UnkObj36DA30_arg3 *ar
     temp_s0 = ((UnkObj36DA30_elem *)(u8 *)((((arg2 >> 0x10) * 0xB0) + ((u8 *)temp_t1 - (*temp_t1 * 0xB0)))))->mField6C + ((arg2 & 0xFFFF) * 0x18);
     matrixTrans(sp, ((UnkObj36DA30_temp_s0 *)temp_s0)->mField00, ((UnkObj36DA30_temp_s0 *)temp_s0)->mField04, ((UnkObj36DA30_temp_s0 *)temp_s0)->mField08);
     temp_a0 = ((UnkObj36DA30_elem *)(u8 *)(arg0->mField04))->mField10 + temp_s2;
-    func_00580458(temp_a0, temp_a0, sp);
+    sceVu0MulMatrix(temp_a0, temp_a0, sp);
     matrixRotZXY(sp, temp_f21, 0.0f, temp_f20_2);
     temp_a0_2 = ((UnkObj36DA30_elem *)(u8 *)(arg0->mField04))->mField10 + temp_s2;
-    func_00580458(temp_a0_2, temp_a0_2, sp);
+    sceVu0MulMatrix(temp_a0_2, temp_a0_2, sp);
     matrixTrans(sp, -((UnkObj36DA30_temp_s0 *)temp_s0)->mField00, -((UnkObj36DA30_temp_s0 *)temp_s0)->mField04, -((UnkObj36DA30_temp_s0 *)temp_s0)->mField08);
     temp_a0_3 = ((UnkObj36DA30_elem *)(u8 *)(arg0->mField04))->mField10 + temp_s2;
-    func_00580458(temp_a0_3, temp_a0_3, sp);
+    sceVu0MulMatrix(temp_a0_3, temp_a0_3, sp);
 }
 
 extern f32 data_006989A0;

@@ -5,12 +5,12 @@
 // Compiled with ee-gcc2.96 (docs/MATCHING.md, "Two stretches with gcc 2.96").
 
 void func_00575010(const char *, ...);
-s32 func_0057B190(const char *);
+s32 sceSifSearchModuleByName(const char *);
 s32 func_00576090(void *, u32, s32);
 s32 func_00576270(void *, s32, s32, void *, s32, void *, s32, void *, void *);
 void func_005735D8(s32);
 s32 func_0057AEF8(s32, s32, const char *, s32 *);
-s32 func_0057B100(s32);
+s32 sceSifUnloadModule(s32);
 void func_00572F98(s32, s32);
 void func_00572E58(s32, s32);
 char *func_005DA918(char *, const char *, s32);
@@ -71,7 +71,7 @@ s32 ezNetCnfInit(void)
 {
     s32 id;
 
-    data_00859628 = id = func_0057B190("eznetcnf");
+    data_00859628 = id = sceSifSearchModuleByName("eznetcnf");
     if (id < 0)
     {
         func_00575010("%s> ", "ezNetCnfInit");
@@ -106,7 +106,7 @@ s32 func_0058D5F8(void)
     {
         if (func_0057AEF8(data_00859628, 0, 0, &result) >= 0)
         {
-            result = func_0057B100(data_00859628);
+            result = sceSifUnloadModule(data_00859628);
             if (result >= 0)
             {
                 data_0085962C = 0;
@@ -245,7 +245,7 @@ s32 ezNetCtlInit(void)
 {
     s32 id;
 
-    data_008597E8 = id = func_0057B190("eznetctl_inet");
+    data_008597E8 = id = sceSifSearchModuleByName("eznetctl_inet");
     if (id < 0)
     {
         func_00575010("%s> ", "ezNetCtlInit");
@@ -280,7 +280,7 @@ s32 func_0058DC00(s32 arg0)
     {
         if (func_0057AEF8(data_008597E8, 0, 0, &result) >= 0)
         {
-            result = func_0057B100(data_008597E8);
+            result = sceSifUnloadModule(data_008597E8);
             if (result >= 0)
             {
                 data_008597EC = 0;

@@ -409,8 +409,8 @@ void func_0012F5C8(s32 arg0)
 }
 
 extern char data_0079EF60;
-void func_00580458(void *, void *, s32);
-void func_005806E8(void *, s32, s32);
+void sceVu0MulMatrix(void *, void *, s32);
+void sceVu0CopyMatrix(void *, s32, s32);
 
 /* Synthesized from m2c (0x0012F630) */
 void func_0012F630(s32 arg0, s32 arg1)
@@ -423,23 +423,23 @@ void func_0012F630(s32 arg0, s32 arg1)
         if ((arg1 & 1) != 0)
         {
             temp_a0 = data_00622148 << 6;
-            func_00580458(temp_a0 + &data_0079EF60, temp_a0 + (&data_0079EF60 - 0x40), arg0);
+            sceVu0MulMatrix(temp_a0 + &data_0079EF60, temp_a0 + (&data_0079EF60 - 0x40), arg0);
             goto block_3;
         }
         temp_a0_2 = data_00622148 << 6;
-        func_00580458(temp_a0_2 + &data_0079EF60, temp_a0_2 + (&data_0079EF60 - 0x40), arg0);
+        sceVu0MulMatrix(temp_a0_2 + &data_0079EF60, temp_a0_2 + (&data_0079EF60 - 0x40), arg0);
         data_0062214C = 1;
     }
     else if ((arg1 & 1) != 0)
     {
-        func_005806E8((data_00622148 << 6) + &data_0079EF60, arg0, arg0);
+        sceVu0CopyMatrix((data_00622148 << 6) + &data_0079EF60, arg0, arg0);
 block_3:
         data_0062214C = 0;
         data_00622148 += 1;
     }
     else
     {
-        func_005806E8((data_00622148 << 6) + &data_0079EF20, arg0, arg0);
+        sceVu0CopyMatrix((data_00622148 << 6) + &data_0079EF20, arg0, arg0);
     }
     return;
 }

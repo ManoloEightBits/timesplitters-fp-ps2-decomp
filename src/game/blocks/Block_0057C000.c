@@ -30,7 +30,8 @@ void func_0057C698()
     func_0057E3B0();
 }
 
-void func_0057E658(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab sceDeci2Close (deci2.c)
+void sceDeci2Close(s32 arg0)
 {
     s32 sp0;
 
@@ -38,7 +39,8 @@ void func_0057E658(s32 arg0)
     Deci2Call(2, &sp0);
 }
 
-void func_0057E6B0(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab sceDeci2Poll (deci2.c)
+void sceDeci2Poll(s32 arg0)
 {
     s32 sp0;
 
@@ -54,7 +56,8 @@ void func_0057E708(s32 arg0)
     Deci2Call(0x21, &sp0);
 }
 
-void func_0057E7D0(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab sceDeci2ExLock (deci2.c)
+void sceDeci2ExLock(s32 arg0)
 {
     s32 sp0;
 
@@ -62,7 +65,8 @@ void func_0057E7D0(s32 arg0)
     Deci2Call(-8, &sp0);
 }
 
-void func_0057E7F8(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab sceDeci2ExUnLock (deci2.c)
+void sceDeci2ExUnLock(s32 arg0)
 {
     s32 sp0;
 
@@ -463,7 +467,8 @@ typedef struct UnkObj57E680_sp0
     char pad08[0x8];
 } UnkObj57E680_sp0;
 
-void func_0057E680(s32 arg0, s8 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab sceDeci2ReqSend (deci2.c)
+void sceDeci2ReqSend(s32 arg0, s8 arg1)
 {
     UnkObj57E680_sp0 sp0;
 
@@ -482,7 +487,8 @@ typedef struct UnkObj57E730_sp0
     char pad0C[0x4];
 } UnkObj57E730_sp0;
 
-void func_0057E730(s32 arg0, s32 arg1, s32 arg2)
+// name: TS2 OPM53 SCUS-97176 symtab sceDeci2ExRecv (deci2.c)
+void sceDeci2ExRecv(s32 arg0, s32 arg1, s32 arg2)
 {
     UnkObj57E730_sp0 sp0;
     s32 temp_a2;
@@ -504,7 +510,8 @@ typedef struct UnkObj57E768_sp0
     char pad0C[0x4];
 } UnkObj57E768_sp0;
 
-void func_0057E768(s32 arg0, s32 arg1, s32 arg2)
+// name: TS2 OPM53 SCUS-97176 symtab sceDeci2ExSend (deci2.c)
+void sceDeci2ExSend(s32 arg0, s32 arg1, s32 arg2)
 {
     UnkObj57E768_sp0 sp0;
     s32 temp_a2;
@@ -525,7 +532,8 @@ typedef struct UnkObj57E7A0_sp0
     char pad08[0x8];
 } UnkObj57E7A0_sp0;
 
-void func_0057E7A0(s32 arg0, s8 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab sceDeci2ExReqSend (deci2.c)
+void sceDeci2ExReqSend(s32 arg0, s8 arg1)
 {
     UnkObj57E7A0_sp0 sp0;
 
@@ -540,7 +548,7 @@ extern s32 data_00701F74;
 extern char data_00857840;
 void func_00575010();
 s32 func_0057E9E0(s32);
-s32 func_0057FD50();
+s32 scePadGetModVersion();
 s32 func_00576090(void *, s32, s32);
 
 /* Synthesized from m2c (0x0057E848) */
@@ -588,7 +596,7 @@ s32 func_0057E848(s32 arg0)
                 var_v0_2 -= 1;
             } while (var_v0_2 != -1);
         }
-        temp_v0_2 = func_0057FD50();
+        temp_v0_2 = scePadGetModVersion();
         temp_s0 = temp_v0_2 >> 8;
         if (temp_s0 != 4)
         {

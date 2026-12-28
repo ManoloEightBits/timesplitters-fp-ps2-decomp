@@ -410,7 +410,7 @@ void func_00396910(u32 arg0)
     return;
 }
 
-void func_00580458(s32, s32, s32);
+void sceVu0MulMatrix(s32, s32, s32);
 void matrixTransRotY(s32, f32, f32, f32, f32);
 void matrixTrans(s32, f32, f32, f32);
 
@@ -462,7 +462,7 @@ void func_003973E8(UnkObj3973E8 *arg0, s32 arg1, s32 arg2, s32 arg3)
     matrixTransRotY(((UnkObj3973E8_temp_a6 *)temp_a6)->mField10 + temp_s1, ((UnkObj3973E8_temp_s0 *)temp_s0)->mField00, ((UnkObj3973E8_temp_s0 *)temp_s0)->mField04, ((UnkObj3973E8_temp_s0 *)temp_s0)->mField08, (((UnkObj3973E8_elem *)(u8 *)(arg0->mField7C))->mField24 * 3.1415927f) / 1.8e+02f);
     matrixTrans(arg3, -((UnkObj3973E8_temp_s0 *)temp_s0)->mField00, -((UnkObj3973E8_temp_s0 *)temp_s0)->mField04, -((UnkObj3973E8_temp_s0 *)temp_s0)->mField08);
     temp_a0 = ((UnkObj3973E8_elem *)(u8 *)(arg0->mField04))->mField10 + temp_s1;
-    func_00580458(temp_a0, temp_a0, arg3);
+    sceVu0MulMatrix(temp_a0, temp_a0, arg3);
 }
 
 extern s32 updateframesi;

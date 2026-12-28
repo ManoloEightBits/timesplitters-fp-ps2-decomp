@@ -205,7 +205,7 @@ s32 func_004DBBD8(s32 arg0)
 }
 
 void func_00276028(s32, void *, s32);
-void func_00580750(void *);
+void sceVu0UnitMatrix(void *);
 
 /* Synthesized from m2c (0x004D8838) */
 typedef struct UnkObj4D8838
@@ -233,7 +233,7 @@ void func_004D8838(UnkObj4D8838 *arg0)
     char sp[0x40];
     void *temp_t3;
 
-    func_00580750(sp);
+    sceVu0UnitMatrix(sp);
     temp_t3 = arg0->mField04;
     func_00276028(((UnkObj4D8838_temp_t3 *)temp_t3)->mField10, sp, ((UnkObj4D8838_elem *)(u8 *)(((UnkObj4D8838_temp_t3 *)temp_t3)->mField04))->mField04);
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
@@ -841,7 +841,7 @@ void func_004D8168(void)
     }
 }
 
-void func_005806E8(s32, s32);
+void sceVu0CopyMatrix(s32, s32);
 void matrixTrans(s32, f32, f32, f32);
 
 /* Synthesized from m2c (0x004D8C88) */
@@ -899,7 +899,7 @@ void func_004D8C88(UnkObj4D8C88 *arg0, UnkObj4D8C88_arg1 *arg1, UnkObj4D8C88_arg
 
     temp_t2 = arg0->mField04;
     func_00276028(((UnkObj4D8C88_temp_t2 *)temp_t2)->mField10, arg3, ((UnkObj4D8C88_elem *)(u8 *)(((UnkObj4D8C88_temp_t2 *)temp_t2)->mField04))->mField04);
-    func_00580750(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10);
+    sceVu0UnitMatrix(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10);
     matrixTrans(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField10 << 6), arg2->mField2C * arg2->mField24, 0.0f, 0.0f);
     matrixTrans(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField18 << 6), -arg2->mField2C * arg2->mField24, 0.0f, 0.0f);
     matrixTrans(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField14 << 6), 2.0f * arg2->mField2C * arg2->mField24, 0.0f, 0.0f);
@@ -909,14 +909,14 @@ void func_004D8C88(UnkObj4D8C88 *arg0, UnkObj4D8C88_arg1 *arg1, UnkObj4D8C88_arg
         temp_s1 = ((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10;
         temp_s0 = temp_s1 + (arg1->mField14 << 6);
         temp_s1_2 = temp_s1 + (arg1->mField1C << 6);
-        func_005806E8(temp_s1 + (arg1->mField28 << 6), temp_s0);
-        func_005806E8(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField2C << 6), temp_s0);
-        func_005806E8(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField30 << 6), temp_s0);
-        func_005806E8(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField24 << 6), temp_s0);
-        func_005806E8(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField38 << 6), temp_s1_2);
-        func_005806E8(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField3C << 6), temp_s1_2);
-        func_005806E8(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField40 << 6), temp_s1_2);
-        func_005806E8(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField34 << 6), temp_s1_2);
+        sceVu0CopyMatrix(temp_s1 + (arg1->mField28 << 6), temp_s0);
+        sceVu0CopyMatrix(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField2C << 6), temp_s0);
+        sceVu0CopyMatrix(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField30 << 6), temp_s0);
+        sceVu0CopyMatrix(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField24 << 6), temp_s0);
+        sceVu0CopyMatrix(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField38 << 6), temp_s1_2);
+        sceVu0CopyMatrix(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField3C << 6), temp_s1_2);
+        sceVu0CopyMatrix(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField40 << 6), temp_s1_2);
+        sceVu0CopyMatrix(((UnkObj4D8C88_elem *)(u8 *)(arg0->mField04))->mField10 + (arg1->mField34 << 6), temp_s1_2);
     }
 }
 
@@ -1133,7 +1133,7 @@ void func_004D8EF8(UnkObj4D8EF8 *arg0)
 
     temp_s2 = arg0->mField7C;
     temp_s3 = func_004D8AD8(arg0->mField94);
-    func_00580750(&sp0);
+    sceVu0UnitMatrix(&sp0);
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
     func_004D8C88(arg0, temp_s3, temp_s2, &sp0);
     temp_t0 = ((UnkObj4D8EF8_temp_s2 *)temp_s2)->mField88;

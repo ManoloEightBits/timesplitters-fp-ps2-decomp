@@ -44,7 +44,7 @@ extern s32 data_008622C0[];
 s32 WaitSema(s32);
 s32 SignalSema(s32);
 s32 func_00576270(void *, s32, s32, void *, s32, void *, s32, void *, void *);
-s32 func_00576470(void *);
+s32 sceSifCheckStatRpc(void *);
 s32 func_005D8110(const char *, ...);
 void *func_005D7D54(void *, const void *, s32);
 
@@ -90,7 +90,8 @@ s32 func_005B4118(void)
 
 extern s32 *data_00702F60;
 
-s32 func_005B41E8(s32 *arg0)
+// name: printed in its error messages
+s32 lgAudEnumHint(s32 *arg0)
 {
     if (data_00702F64 == -1)
     {
@@ -111,7 +112,8 @@ typedef struct UnkObj5B4258
     s32 mField00[0x55];
 } UnkObj5B4258;
 
-s32 func_005B4258(s32 arg0, UnkObj5B4258 *arg1)
+// name: printed in its error messages
+s32 lgAudEnumerate(s32 arg0, UnkObj5B4258 *arg1)
 {
     s32 result;
 
@@ -138,7 +140,8 @@ s32 func_005B4258(s32 arg0, UnkObj5B4258 *arg1)
     return 0x80000000;
 }
 
-s32 func_005B4428(s32 arg0)
+// name: printed in its error messages
+s32 lgAudClose(s32 arg0)
 {
     s32 result;
 
@@ -159,7 +162,8 @@ s32 func_005B4428(s32 arg0)
     return 0x80000000;
 }
 
-s32 func_005B44F0(s32 arg0, s32 *arg1)
+// name: printed in its error messages
+s32 lgAudGetRemainingPlaybackBytes(s32 arg0, s32 *arg1)
 {
     s32 result;
 
@@ -181,7 +185,8 @@ s32 func_005B44F0(s32 arg0, s32 *arg1)
     return 0x80000000;
 }
 
-s32 func_005B45C8(s32 arg0, s32 *arg1)
+// name: printed in its error messages
+s32 lgAudGetAvailableRecordingBytes(s32 arg0, s32 *arg1)
 {
     s32 result;
 
@@ -203,7 +208,8 @@ s32 func_005B45C8(s32 arg0, s32 *arg1)
     return 0x80000000;
 }
 
-s32 func_005B46A0(s32 arg0, UnkObj5B46A0 *arg1)
+// name: printed in its error messages
+s32 lgAudGetMixer(s32 arg0, UnkObj5B46A0 *arg1)
 {
     s32 result;
 
@@ -231,7 +237,8 @@ s32 func_005B46A0(s32 arg0, UnkObj5B46A0 *arg1)
     return 0x80000000;
 }
 
-s32 func_005B47C0(s32 arg0, UnkObj5B46A0 *arg1)
+// name: printed in its error messages
+s32 lgAudSetMixer(s32 arg0, UnkObj5B46A0 *arg1)
 {
     s32 result;
 
@@ -300,7 +307,8 @@ s32 func_005B49A0(s32 arg0)
     return 0x80000000;
 }
 
-s32 func_005B4A68(s32 arg0)
+// name: printed in its error messages
+s32 lgAudStartPlayback(s32 arg0)
 {
     s32 result;
 
@@ -342,7 +350,8 @@ s32 func_005B4B30(s32 arg0)
     return 0x80000000;
 }
 
-s32 func_005B4BF8(s32 arg0)
+// name: printed in its error messages
+s32 lgAudResumePlayback(s32 arg0)
 {
     s32 result;
 
@@ -420,7 +429,7 @@ s32 func_005B4EB0(s32 arg0, s32 *arg1)
     }
     if (arg0 == 0)
     {
-        while ((result = func_00576470(data_008622C0)) != 0)
+        while ((result = sceSifCheckStatRpc(data_008622C0)) != 0)
         {
         }
         if (arg1 != 0)
@@ -429,7 +438,7 @@ s32 func_005B4EB0(s32 arg0, s32 *arg1)
         }
         return result;
     }
-    result = func_00576470(data_008622C0);
+    result = sceSifCheckStatRpc(data_008622C0);
     if (result == 0)
     {
         if (arg1 != 0)

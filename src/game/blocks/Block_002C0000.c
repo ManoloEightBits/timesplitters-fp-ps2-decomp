@@ -16,8 +16,8 @@ void func_002C3590(s16);    // 0x002C3590
 void func_002C4570();       // 0x002C4570
 void func_002C6A08();       // 0x002C6A08
 void func_002C6A98();       // 0x002C6A98
-void func_0057A5D8();       // 0x0057A5D8
-s32 func_0057A660(s32);     // 0x0057A660
+void sceSifInitIopHeap();       // 0x0057A5D8
+s32 sceSifAllocIopHeap(s32);     // 0x0057A660
 void func_0057A7C8(s32);    // 0x0057A7C8
 void func_005C55D8();       // 0x005C55D8
 extern s32 data_0066F8C4;
@@ -75,8 +75,8 @@ void func_002C2700()
 void func_002C2730()
 {
     func_002C25D0(1);
-    func_0057A5D8();
-    data_0066F8F8 = func_0057A660(0x8040);
+    sceSifInitIopHeap();
+    data_0066F8F8 = sceSifAllocIopHeap(0x8040);
     func_005C55D8();
     data_0066F8F4 = 0;
 }
@@ -201,7 +201,7 @@ void func_002C4250(s32, s32, s32);
 void func_002C4420(s32, s32);
 void func_002C4510(s32);
 void func_002C4F78(s32);
-void func_005758E8(s32);
+void sceSifInitRpc(s32);
 extern s32 lvlevelnum;
 void func_002C28C0()
 {
@@ -210,7 +210,7 @@ void func_002C28C0()
     if (lvlevelnum != 0x67)
     {
         var_s0 = 0;
-        func_005758E8(0);
+        sceSifInitRpc(0);
         func_002C4F78(0);
         do
         {

@@ -32,9 +32,9 @@ void func_00580F70(UnkObj580F70 *arg0, UnkObj580F70_arg1 *arg1)
     arg0->mField08 = (f32) arg1->mField08;
 }
 
-void func_00580898(s32, s32, f32);
-void func_005807F0(f32);
-void func_00580940(s32, s32, f32);
+void sceVu0RotMatrixX(s32, s32, f32);
+void sceVu0RotMatrixZ(f32);
+void sceVu0RotMatrixY(s32, s32, f32);
 
 /* Synthesized from m2c (0x005809E8) */
 typedef struct UnkObj5809E8_arg2
@@ -44,11 +44,12 @@ typedef struct UnkObj5809E8_arg2
     f32 mField08; /* 0x08 */
 } UnkObj5809E8_arg2;
 
-void func_005809E8(s32 arg0, s32 arg1, UnkObj5809E8_arg2 *arg2)
+// name: TS2 OPM53 SCUS-97176 symtab sceVu0RotMatrix (libvu0.c)
+void sceVu0RotMatrix(s32 arg0, s32 arg1, UnkObj5809E8_arg2 *arg2)
 {
-    func_005807F0(arg2->mField08);
-    func_00580940(arg0, arg0, arg2->mField04);
-    func_00580898(arg0, arg0, arg2->mField00);
+    sceVu0RotMatrixZ(arg2->mField08);
+    sceVu0RotMatrixY(arg0, arg0, arg2->mField04);
+    sceVu0RotMatrixX(arg0, arg0, arg2->mField00);
 }
 
 void func_00582FE8(void *);
@@ -239,7 +240,8 @@ s32 func_00581400(s32 arg0)
 s32 func_00581580(s32 arg0, s32 arg1, s8 *arg2, s32 arg3);
 
 /* Synthesized from m2c (0x005816A8) */
-s32 func_005816A8(s32 arg0, s32 arg1, s32 arg2)
+// name: TS2 OPM53 SCUS-97176 symtab sceMcMkdir (../libmc.c)
+s32 sceMcMkdir(s32 arg0, s32 arg1, s32 arg2)
 {
     s32 temp_v0;
 
@@ -488,7 +490,8 @@ s32 func_005803C0(void)
 void func_005806D8();
 
 /* Synthesized from m2c (0x00580BD0) */
-void func_00580BD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+// name: TS2 OPM53 SCUS-97176 symtab sceVu0LightColorMatrix (libvu0.c)
+void sceVu0LightColorMatrix(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
     func_005806D8(arg0, arg1);
     func_005806D8(arg0 + 0x10, arg2);

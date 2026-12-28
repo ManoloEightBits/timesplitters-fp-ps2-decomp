@@ -209,9 +209,9 @@ void func_003E7B40(UnkObj3E7B40 *arg0, s32 arg1, s32 arg2, UnkObj3E7B40_arg3 *ar
 
 void func_001278D8();
 void func_003E7600(void *, void *);
-void func_00580458(s32, void *, s32);
-void func_00580570(void *, void *);
-void func_005806E8(void *, s32);
+void sceVu0MulMatrix(s32, void *, s32);
+void sceVu0InversMatrix(void *, void *);
+void sceVu0CopyMatrix(void *, s32);
 void matrixRotX(void *, f32);
 void matrixRotZ(void *, f32);
 
@@ -266,25 +266,25 @@ void func_003E7878(UnkObj3E7878 *arg0)
         func_003E75A0(a, arg0);
         for (i = 1; i < 5; i++)
         {
-            func_00580458((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], a, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
+            sceVu0MulMatrix((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], a, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
         }
         break;
     case 4:
-        func_005806E8(root, (s32)((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10));
-        func_00580570(inverse, root);
+        sceVu0CopyMatrix(root, (s32)((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10));
+        sceVu0InversMatrix(inverse, root);
         matrixRotX(a, (data->mField9EC - arg0->mField70) * 3.1415927f / 180.0f);
         for (i = 1; i < 5; i++)
         {
-            func_00580458((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], inverse, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
-            func_00580458((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], a, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
-            func_00580458((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], root, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
+            sceVu0MulMatrix((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], inverse, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
+            sceVu0MulMatrix((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], a, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
+            sceVu0MulMatrix((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], root, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
         }
         /* fallthrough */
     case 3:
         matrixRotZ(turn, -(data->mField9E8 * 3.1415927f / 180.0f));
         for (i = 0; i < ((UnkObj3E7878_elem *)*(void **)((u8 *)arg0->mField04 + 4))->mField04; i++)
         {
-            func_00580458((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], turn, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
+            sceVu0MulMatrix((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], turn, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
         }
         /* Not the original source: it gives no instruction, but without it the loop above loads the model in another order.
            The game had something here that the compiler removed. */
@@ -296,11 +296,11 @@ void func_003E7878(UnkObj3E7878 *arg0)
     case 8:
         func_003E75A0(a, arg0);
         func_003E7600(b, arg0);
-        func_00580458((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[1], a, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[1]);
+        sceVu0MulMatrix((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[1], a, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[1]);
         for (i = 2; i < 5; i++)
         {
-            func_00580458((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], b, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
-            func_00580458((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], a, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
+            sceVu0MulMatrix((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], b, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
+            sceVu0MulMatrix((s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i], a, (s32)&((Mtx *)((UnkObj3E7878_elem *)arg0->mField04)->mField10)[i]);
         }
         break;
     }

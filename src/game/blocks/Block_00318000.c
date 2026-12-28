@@ -409,8 +409,8 @@ void func_00319170(UnkObj319170 *arg0)
 
 void matrixRotX(void *, f32);
 void matrixTrans(void *, f32, f32, f32);
-void func_00580458(s32, void *, s32);
-void func_00580750(s32);
+void sceVu0MulMatrix(s32, void *, s32);
+void sceVu0UnitMatrix(s32);
 
 /* Synthesized from m2c (0x00319A80) */
 typedef struct UnkObj319A80
@@ -465,7 +465,7 @@ void func_00319A80(UnkObj319A80 *arg0)
     temp_s2 = arg0->mField7C;
     temp_s0 = temp_s2 + 0xA4;
     temp_f20 = 1.8e+02f;
-    func_00580750(((UnkObj319A80_elem *)(u8 *)(arg0->mField04))->mField10);
+    sceVu0UnitMatrix(((UnkObj319A80_elem *)(u8 *)(arg0->mField04))->mField10);
     func_00276BC8(((UnkObj319A80_elem *)(u8 *)(arg0->mField04))->mField10 + 0x40, temp_s0, (((UnkObj319A80_temp_s2 *)temp_s2)->mField10 * temp_f21) / temp_f20);
     func_00276BC8(((UnkObj319A80_elem *)(u8 *)(arg0->mField04))->mField10 + 0xC0, temp_s0, -1.1170107f);
     temp_t3 = arg0->mField04;
@@ -474,13 +474,13 @@ void func_00319A80(UnkObj319A80 *arg0)
     matrixTrans(((UnkObj319A80_temp_t3 *)temp_t3)->mField10 + 0x80, -((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField00, -((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField04, -((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField08);
     matrixRotX(sp, (((UnkObj319A80_temp_s2 *)temp_s2)->mField14 * -1e+01f * temp_f21) / temp_f20);
     temp_a0 = ((UnkObj319A80_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80;
-    func_00580458(temp_a0, sp, temp_a0);
+    sceVu0MulMatrix(temp_a0, sp, temp_a0);
     matrixTrans(sp, ((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField00, ((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField04, ((UnkObj319A80_temp_s0_2 *)temp_s0_2)->mField08);
     temp_a0_2 = ((UnkObj319A80_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80;
-    func_00580458(temp_a0_2, sp, temp_a0_2);
+    sceVu0MulMatrix(temp_a0_2, sp, temp_a0_2);
     matrixRotX(sp, (((UnkObj319A80_temp_s2 *)temp_s2)->mField10 * temp_f21) / temp_f20);
     temp_a0_3 = ((UnkObj319A80_elem *)(u8 *)(arg0->mField04))->mField10 + 0x80;
-    func_00580458(temp_a0_3, sp, temp_a0_3);
+    sceVu0MulMatrix(temp_a0_3, sp, temp_a0_3);
     arg0->mField28 = (s32) (arg0->mField28 | 0x200000);
 }
 

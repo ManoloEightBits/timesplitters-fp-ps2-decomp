@@ -142,7 +142,7 @@ void matrixScaleSet(void *, f32, f32, f32);
 void func_00302910(void *);
 s32 func_00306130();
 s32 func_003061C0();
-void func_00580458(s32, s32, void *);
+void sceVu0MulMatrix(s32, s32, void *);
 
 /* Synthesized from m2c (0x00129F90) */
 typedef struct UnkObj129F90
@@ -216,7 +216,7 @@ void func_00129F90(UnkObj129F90 *arg0, UnkObj129F90_arg1 *arg1, UnkObj129F90_arg
             temp_f12 = 1.0f;
             matrixScaleSet(&sp0, temp_f12, 0.05f, temp_f12);
             temp_a0 = arg0->mField10;
-            func_00580458(temp_a0, temp_a0, &sp0);
+            sceVu0MulMatrix(temp_a0, temp_a0, &sp0);
         }
         if ((data_006875D0 & (data_006875D4 & func_00306130()) & 1) && ((lvlevelnum != 0x65) || (data_006B4D8C == 5)))
         {
@@ -230,7 +230,7 @@ void func_00129F90(UnkObj129F90 *arg0, UnkObj129F90_arg1 *arg1, UnkObj129F90_arg
             {
                 matrixScaleSet(&sp0, 2.0f, 2.0f, 2.0f);
                 temp_a0_2 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField18 << 6);
-                func_00580458(temp_a0_2, temp_a0_2, &sp0);
+                sceVu0MulMatrix(temp_a0_2, temp_a0_2, &sp0);
             }
         }
         if ((data_006875D0 & (data_006875D4 & func_00306130()) & 2) && ((lvlevelnum != 0x65) || (data_006B4D8C == 5)))
@@ -245,7 +245,7 @@ void func_00129F90(UnkObj129F90 *arg0, UnkObj129F90_arg1 *arg1, UnkObj129F90_arg
             {
                 matrixScaleSet(&sp0, 0.5f, 0.5f, 0.5f);
                 temp_a0_3 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField18 << 6);
-                func_00580458(temp_a0_3, temp_a0_3, &sp0);
+                sceVu0MulMatrix(temp_a0_3, temp_a0_3, &sp0);
             }
         }
         if ((data_006875D0 & (data_006875D4 & func_00306130()) & 8) && ((lvlevelnum != 0x65) || (data_006B4D8C == 5)))
@@ -260,9 +260,9 @@ void func_00129F90(UnkObj129F90 *arg0, UnkObj129F90_arg1 *arg1, UnkObj129F90_arg
             {
                 matrixScaleSet(&sp0, 2.0f, 2.0f, 2.0f);
                 temp_a0_4 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField2C << 6);
-                func_00580458(temp_a0_4, temp_a0_4, &sp0);
+                sceVu0MulMatrix(temp_a0_4, temp_a0_4, &sp0);
                 temp_a0_5 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField30 << 6);
-                func_00580458(temp_a0_5, temp_a0_5, &sp0);
+                sceVu0MulMatrix(temp_a0_5, temp_a0_5, &sp0);
             }
         }
     }
@@ -280,31 +280,31 @@ void func_00129F90(UnkObj129F90 *arg0, UnkObj129F90_arg1 *arg1, UnkObj129F90_arg
         {
             matrixScaleSet(&sp0, 0.01f, 0.01f, 0.01f);
             temp_a0_6 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField54 << 6);
-            func_00580458(temp_a0_6, temp_a0_6, &sp0);
+            sceVu0MulMatrix(temp_a0_6, temp_a0_6, &sp0);
         }
         if (var_s0 & 0x80)
         {
             matrixScaleSet(&sp0, 0.01f, 0.01f, 0.01f);
             temp_a0_7 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField34 << 6);
-            func_00580458(temp_a0_7, temp_a0_7, &sp0);
+            sceVu0MulMatrix(temp_a0_7, temp_a0_7, &sp0);
         }
         if (var_s0 & 0x100)
         {
             matrixScaleSet(&sp0, 0.01f, 0.01f, 0.01f);
             temp_a0_8 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField38 << 6);
-            func_00580458(temp_a0_8, temp_a0_8, &sp0);
+            sceVu0MulMatrix(temp_a0_8, temp_a0_8, &sp0);
         }
         if (var_s0 & 0x200)
         {
             matrixScaleSet(&sp0, 0.01f, 0.01f, 0.01f);
             temp_a0_9 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField44 << 6);
-            func_00580458(temp_a0_9, temp_a0_9, &sp0);
+            sceVu0MulMatrix(temp_a0_9, temp_a0_9, &sp0);
         }
         if (var_s0 & 0x400)
         {
             matrixScaleSet(&sp0, 0.01f, 0.01f, 0.01f);
             temp_a0_10 = arg0->mField10 + (((UnkObj129F90_elem *)(u8 *)(arg0->mField88))->mField48 << 6);
-            func_00580458(temp_a0_10, temp_a0_10, &sp0);
+            sceVu0MulMatrix(temp_a0_10, temp_a0_10, &sp0);
         }
     }
     if (arg1 != ((void *)0))
@@ -395,7 +395,7 @@ void func_0012A478(UnkObj12A478 *arg0, UnkObj12A478_arg1 *arg1, UnkObj12A478_arg
                 }
                 matrixRotX(&sp0, (data_00622160 * 3.1415927f) / 1.8e+02f);
                 temp_a0 = arg0->mField10 + (((UnkObj12A478_elem *)(u8 *)(arg0->mField88))->mField54 << 6);
-                func_00580458(temp_a0, temp_a0, &sp0);
+                sceVu0MulMatrix(temp_a0, temp_a0, &sp0);
             }
         }
         if ((data_006875D0 & (data_006875D4 & func_00306130()) & 0x40) && ((lvlevelnum != 0x65) || (data_006B4D8C == 5)) && ((arg1 != ((void *)0)) || (arg2 != ((void *)0))))
@@ -409,7 +409,7 @@ void func_0012A478(UnkObj12A478 *arg0, UnkObj12A478_arg1 *arg1, UnkObj12A478_arg
                     temp_t3 = var_s0 << 6;
                     var_s0 += 1;
                     temp_a0_2 = arg0->mField10 + temp_t3;
-                    func_00580458(temp_a0_2, temp_a0_2, &sp0);
+                    sceVu0MulMatrix(temp_a0_2, temp_a0_2, &sp0);
                 } while (var_s0 < ((UnkObj12A478_elem *)(u8 *)(arg0->mField04))->mField04);
             }
         }
@@ -426,7 +426,7 @@ void func_0012A478(UnkObj12A478 *arg0, UnkObj12A478_arg1 *arg1, UnkObj12A478_arg
                 temp_t3_2 = var_s0_2 << 6;
                 var_s0_2 += 1;
                 temp_a0_3 = arg0->mField10 + temp_t3_2;
-                func_00580458(temp_a0_3, temp_a0_3, &sp0);
+                sceVu0MulMatrix(temp_a0_3, temp_a0_3, &sp0);
             } while (var_s0_2 < ((UnkObj12A478_elem *)(u8 *)(arg0->mField04))->mField04);
         }
     }
