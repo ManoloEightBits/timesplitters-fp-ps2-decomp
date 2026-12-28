@@ -230,14 +230,6 @@ int FeslPacketSenderImpl::Idle()
     return 0;
 }
 
-FeslPacketSenderImpl::~FeslPacketSenderImpl()
-{
-    if (mField1060 != 0) {
-        func_005B21A0(mField1020, data_006FFFB4, mField105C, -1);
-    }
-    mField1060 = 0;
-}
-
 void FeslPacketSenderImpl::SetReceiver(Fesl::PacketReceiver *receiver)
 {
     mReceiver = receiver;

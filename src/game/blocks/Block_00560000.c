@@ -120,11 +120,6 @@ s32 func_00560E48(s32 arg0)
     return (data_00845EA0 + temp_t2) - arg0;
 }
 
-void func_00561330()
-{
-    func_005611E8(0, 0xFFFF);
-}
-
 void func_00562168(s32 arg0)
 {
     func_00562B48(arg0);

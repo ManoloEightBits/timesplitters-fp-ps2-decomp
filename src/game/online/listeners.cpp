@@ -1,5 +1,6 @@
 #define FESL_INLINE
 #include "fesl/gamebrowser.h"
+#include "game/online/game_browser_listeners.h"
 #include "game/online/packet_sender.h"
 
 /* The two classes Fesl tells what happens in the lists of games, one for the local network and one for the Internet,
@@ -73,30 +74,6 @@ extern s32 data_0084E3B0[];             /* the rank of each player */
 extern char data_0084DF40[][0x2A];      /* and the name */
 extern char data_0084E090[][100];       /* and the score, as text */
 
-class myLANGameBrowserListener : public GameBrowserListener {
-public:
-    virtual void OnConnect(int error);
-    virtual void OnDisconnect(int error);
-    virtual void OnLogin(int error);
-    virtual void OnLobbyTemplateList(int error);
-    virtual void OnLobbyList(int error);
-    virtual void OnGameList(LobbyRef lobby, int error);
-    virtual void OnPlayerList(LobbyRef lobby, GameRef game);
-    virtual void OnGameData(LobbyRef lobby, GameRef game, int error);
-    virtual void OnGamePing(LobbyRef lobby, GameRef game);
-    virtual void OnGameDetails(LobbyRef lobby, GameRef game);
-    virtual void OnPlayerData(LobbyRef lobby, GameRef game, PlayerRef player);
-    virtual void OnPlayerEntryUpdate(const PlayerEntryRequest *request, int error);
-    virtual void OnLeaveGame(LobbyRef lobby, GameRef game, int error);
-    virtual void OnHostGameCreated(int error);
-    virtual void OnHostGameRemoved(int error);
-    virtual void OnHostPlayerRequestedEntry(PlayerRef player);
-    virtual void OnHostPlayerActivated(PlayerRef player, int error);
-    virtual void OnHostPlayerRemoved(PlayerRef player);
-    virtual void OnHostPlayersReserved(int error);
-    virtual void OnHostGameKeepAlive(int error);
-};
-
 void myLANGameBrowserListener::OnConnect(s32) { data_006FDE38 = 1; }
 void myLANGameBrowserListener::OnDisconnect(s32) {}
 void myLANGameBrowserListener::OnLogin(s32) { data_006FDE44 = 1; }
@@ -162,30 +139,6 @@ void myLANGameBrowserListener::OnHostPlayerActivated(PlayerRef, s32) {}
 void myLANGameBrowserListener::OnHostPlayerRemoved(PlayerRef) {}
 void myLANGameBrowserListener::OnHostPlayersReserved(s32) {}
 void myLANGameBrowserListener::OnHostGameKeepAlive(s32) {}
-
-class myGameBrowserListener : public GameBrowserListener {
-public:
-    virtual void OnConnect(int error);
-    virtual void OnDisconnect(int error);
-    virtual void OnLogin(int error);
-    virtual void OnLobbyTemplateList(int error);
-    virtual void OnLobbyList(int error);
-    virtual void OnGameList(LobbyRef lobby, int error);
-    virtual void OnPlayerList(LobbyRef lobby, GameRef game);
-    virtual void OnGameData(LobbyRef lobby, GameRef game, int error);
-    virtual void OnGamePing(LobbyRef lobby, GameRef game);
-    virtual void OnGameDetails(LobbyRef lobby, GameRef game);
-    virtual void OnPlayerData(LobbyRef lobby, GameRef game, PlayerRef player);
-    virtual void OnPlayerEntryUpdate(const PlayerEntryRequest *request, int error);
-    virtual void OnLeaveGame(LobbyRef lobby, GameRef game, int error);
-    virtual void OnHostGameCreated(int error);
-    virtual void OnHostGameRemoved(int error);
-    virtual void OnHostPlayerRequestedEntry(PlayerRef player);
-    virtual void OnHostPlayerActivated(PlayerRef player, int error);
-    virtual void OnHostPlayerRemoved(PlayerRef player);
-    virtual void OnHostPlayersReserved(int error);
-    virtual void OnHostGameKeepAlive(int error);
-};
 
 void myGameBrowserListener::OnConnect(s32)
 {

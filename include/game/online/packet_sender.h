@@ -51,7 +51,13 @@ struct UnkObj6FFF00 {
 
 class FeslPacketSenderImpl : public Fesl::PacketSender {
 public:
-    virtual ~FeslPacketSenderImpl();
+    virtual ~FeslPacketSenderImpl()
+    {
+        if (mField1060 != 0) {
+            func_005B21A0(mField1020, data_006FFFB4, mField105C, -1);
+        }
+        mField1060 = 0;
+    }
     virtual int GetBroadcastAddress();
     virtual void Send(const Fesl::InternetAddress *address, const void *data, int size, bool own);
     virtual void SetReceiver(Fesl::PacketReceiver *receiver);

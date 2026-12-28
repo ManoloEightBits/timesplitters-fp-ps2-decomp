@@ -5,7 +5,37 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 `../whirl-tour-ps2-decomp` (also on GitHub): its `AGENTS.md`, `docs/TOOLS.md`, `docs/MATCHING.md`, `TODO.md` and
 `rebuild/README.md` explain every tool this project is porting.
 
-## Resume here (left off 2026-12-21)
+## Start here (2026-12-28, for the next agent)
+
+State: 10,355 functions, 24.499% of the EE code, SHA-1 identical, nothing half done. First run `python3 tools/check_all.py` and
+`tools/py tools/test_tools.py`; read `docs/MATCHING.md`, "Global objects" and "Exceptions". Then, in this order:
+
+1. **Fesl's functions made from global objects**, by size in bytes: `0x00593170` (72), `0x0059B288` (112),
+   `0x0059B348` (112), `0x0059B408` (112), `0x005A25A8` (144), `0x005A2F48` (144), `0x005ABD50` (240), `0x005A2B90`
+   (288), `0x00591AB0` (528), `0x00590340` (576), `0x00594768` (576), `0x0058F5D8` (1008), `0x005934F8` (1440),
+   `0x00597C08` (1728). Nobody wrote them: write the objects of each file and the compiler makes them, as in
+   `src/game/online/globals_*.cpp`. `docs/BINARY.md`, "Where the C++ files end", has the limits of each file.
+   - See one with `tools/py tools/analysis/annotate.py 59B288:0x90`. Those of `0x0059B288..0x0059B498` are three alike: start there.
+     Each builds and destroys one object, a `TransactorPacketizeFeslConn`, a `TransactorPacketizeMessengerConn` and a
+     `TransactorPacketizeTheaterConn` (the first is declared in `src/fesl/misc_sweep.cpp`).
+   - Fesl has `-G8`, so a global of 8 bytes or less is reached through `$gp`; its files are in `src/fesl/`.
+   - The function that calls it (`func_0059B2F8`...) is written by hand in `src/game/blocks/`: take it out when the object's file
+     makes it, and add the names to `config/symbols.txt` (`verify.py` prints the ones without an address).
+2. **`func_00565B08`** (4,416 bytes), not started: game C++ with exceptions, that reads the answers of the messenger service
+   (`include/fesl/messenger.h`). It goes in a file of `src/game/online/`, which gives it the right flags. Its draft is in
+   `$TSFP_SWEEP/drafts/00565B08.c`; the C library's functions have to be declared `throw()`.
+3. **More game C++** between the limits of `.ctors`: `0x0055C000..0x005701C8` is matched between 21% and 57% by block and still in C blocks.
+   `func_0056C7A0` (the end of the log-in, 452 bytes), `func_0056C6B0` and `func_0056CBE8` are next to what is done in `fesl_match.cpp`.
+4. The game's three functions of point 1 that match but are written by hand (`func_00564088`, `func_005696D0`, `func_0056FB08`).
+5. Fesl's classes still split in several files, and the two under `NON_MATCHING` (item 8, "Fesl", below).
+
+How the last hard ones came out (`FeslPacketSenderImpl::Idle`, 1,848 bytes): get the length right first, then mark alternatives in a
+copy of the file and let `source_combos.py` try them, a few groups at a time; what decided was the order of the cases, which variables the cases
+share, and an `enum` field.
+
+The owner approves each commit and each push, and gets the reports in Spanish.
+
+## Earlier start (left off 2026-12-21)
 
 The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; snapshot below), and
 `tools/check_all.py` passes with the compiled code linked into the rebuild. To pick up:
@@ -286,12 +316,14 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      (`docs/MATCHING.md`) are complete. Left: find the compiler of `0x005B15E0..0x005B1BC0`.
    - Result types of callees, tried on every near draft (the owner's choice, 2026-12-28): 3 functions matched, the cause is spent
      until more callees have a definition (`one_prototype.py --results`, then `result_types.py --save`).
-   - The game's stretch that uses `$gp` (`0x00102000..0x00104000`): its variables have to be defined in the file.
+   - The game's stretch that uses `$gp` (`0x00102000..0x00104000`): it needs `-G8`, unlike the rest of the game, and its variables
+     defined in the file.
+   - Functions the compiler makes from global objects, and `func_00565B08`: "Start here", above.
 
 ## Snapshot (2026-12-21)
 
 - Repository skeleton, rules and docs in place; `check_repo.py` and the pre-commit hook.
-- **Compiler chosen, provisionally:** `ee-gcc3.2-030926`, `-O2 -g -G8 -fno-rtti -fno-exceptions` plus
+- **Compiler chosen, provisionally:** `ee-gcc3.2-030926`, `-O2 -g -G0 -fno-rtti -fno-exceptions` (`-G8` in Fesl and the runtime) plus
   `-fno-omit-frame-pointer` in the game's code. It is the only build that matches all 11 probes in `tools/probes/`
   (040921 matches the 6 of the game but not the 5 of Fesl, and the game shows none of its 8-bit habits;
   `docs/MATCHING.md`).

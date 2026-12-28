@@ -517,8 +517,8 @@ the values of up to four people at one console; the lists hold 8 players: names 
 `0x0084E3B0`. Several mistakes there are in `docs/BUGS.md`.
 `Idle` reads the packets. After `0xFF 0x00` comes the kind: 0, a player asks to enter (2 is the answer); 1, a player gives their
 number, answered with 3; 2, the host lets us in; 3, it does not. Players are known by their address (`0x006FFF00`, 8 of them).
-Eleven calls to `_Unwind_Resume` (`0x005D2D60`) show the code built with exceptions: these files, `func_005611E8`,
-`func_00565B08` and `func_0056C968` of the game, and three places of the C++ runtime.
+Eleven calls to `_Unwind_Resume` (`0x005D2D60`) show the code built with exceptions: the C++ files of `src/game/online/`
+and `func_00565B08`, and three places of the C++ runtime.
 
 The answers of the messenger service (`include/fesl/messenger.h`, 2026-12-28) read their fields when made. Eight of their members were used first
 by a file of the game, so the linker kept that file's copy (`0x005F94A0..0x005F9BA0`, with a frame pointer) and only the C2
@@ -580,12 +580,25 @@ There are no `GCC`, `SN Systems` or `ProDG` strings and no `.comment` section. W
   Nine more were cut in 25 pieces after a branch that ends in a tail call (`j`): the rest closes a stack frame it never opened.
 - **Size:** 13,461 `jr $ra` in `.text`: on the order of 11 to 13 thousand functions (Whirl Tour: ~7,100).
 - **`$gp`:** only 344 loads/stores and 18 `addiu` relative to `$gp`, in Fesl and in `0x00102000..0x00104000` of the
-  game. All was built with `-G8` but Sony's SDK (`-G0`); there are few because this compiler uses `$gp` only for the
-  variables the same file defines (`docs/MATCHING.md`, "`-G8`").
+  game. The game and Sony's SDK were built with `-G0`, Fesl and the C/C++ runtime with `-G8`, with which this compiler uses `$gp`
+  only for the variables the same file defines (`docs/MATCHING.md`, "`-G0` and `-G8`").
 - **Exceptions:** `.eh_frame` and a 356-byte `.gcc_except_table`. Most code is built without exceptions; which region has
   them is to be found (in Whirl it was the runtime's C++ support).
 - **Libraries recognizable by their strings:** `Fesl` (EA's network library: `Fesl::InternetAddress`,
   `myLANGameBrowserListener`), `liblgaud version 1.10.001, built on Mar 23 2004` (USB audio), `sceMtap*` (multitap).
+
+## Where the C++ files end (2026-12-28)
+
+`.ctors` (`0x007078D4`) has one function for each file with global objects to build, and `.dtors` (`0x00707934`) one for those with
+objects to destroy. The compiler puts them last, so each marks the end of its file:
+
+| | Last functions of a file |
+|---|---|
+| Game | `0x00561300` and `0x00561330`, `0x005640C8`, `0x00569710`, `0x0056C4C0`, `0x0056CEB0` and `0x0056CEE0` (`online/fesl_match.cpp`, from `0x0056C4F0`), `0x0056DD68`, `0x0056FB48` |
+| Fesl | `0x0058F9C8`, `0x00590580`, `0x00591CC0`, `0x005931B8`, `0x00593A98`, `0x005949A8`, `0x005982C8`, `0x00598540` and `0x00598560`, `0x0059B2F8` and `0x0059B318`, `0x0059B3B8` and `0x0059B3D8`, `0x0059B478` and `0x0059B498`, `0x005A2638`, `0x005A2CB0`, `0x005A2FD8`, `0x005ABE40` |
+
+The global objects of the first game file are the packet sender (`0x006FCD88`), the time between two requests for the list of games
+(`0x006FDE60`) and the listener of the local network (`0x00845E90`); that of the Internet is `0x0084E3D8`.
 
 ## How it was done
 

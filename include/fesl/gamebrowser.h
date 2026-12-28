@@ -213,6 +213,8 @@ inline int Address::GetAddress() const { return mAddress; }
 inline int Address::GetPort() const { return mPort; }
 inline InternetAddress::InternetAddress() { mType = 0; }
 inline int PlayerRef::GetPlayerId() const { return mPlayerId; }
+inline GameRef::GameRef() { mGameId = 0; }
+inline LobbyRef::LobbyRef() { mLobbyId = 0; }
 inline int GameRef::GetGameId() const { return mGameId; }
 inline void GameRef::SetGameId(int id) { mGameId = id; }
 #endif
