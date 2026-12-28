@@ -272,3 +272,61 @@ void func_005D9840(s32 *arg0, s32 arg1, s32 arg2)
     }
     return;
 }
+
+typedef struct UnkObj5D92D8_list
+{
+    struct UnkObj5D92D8_list *mNext;
+    s32 mCount;
+    void (*mFunctions[32])(void);
+} UnkObj5D92D8_list;
+
+typedef struct UnkObj5D92D8
+{
+    char pad000[0x3C];
+    void (*mField3C)(struct UnkObj5D92D8 *);
+    char pad040[0x108];
+    UnkObj5D92D8_list *mField148;
+} UnkObj5D92D8;
+
+/* Calls the registered functions, last one first, and then the clean-up one. */
+void func_005D92D8(UnkObj5D92D8 *arg0)
+{
+    UnkObj5D92D8_list *list;
+    s32 n;
+
+    if (arg0 == 0)
+    {
+        arg0 = (UnkObj5D92D8 *) data_00707460;
+    }
+    for (list = arg0->mField148; list != 0; list = list->mNext)
+    {
+        for (n = list->mCount; --n >= 0;)
+        {
+            list->mFunctions[n]();
+        }
+    }
+    if (arg0->mField3C != 0)
+    {
+        arg0->mField3C(arg0);
+    }
+}
+
+extern char data_0076DBB0;
+
+/* Turns the upper case letters of a string into lower case. */
+u8 *func_005DA478(u8 *arg0)
+{
+    u8 *p;
+
+    for (p = arg0; *p != 0; p++)
+    {
+        s8 c = *p;
+        s8 upper = (&data_0076DBB0)[c] & 1;
+
+        if (upper)
+        {
+            *p = c + 0x20;
+        }
+    }
+    return arg0;
+}

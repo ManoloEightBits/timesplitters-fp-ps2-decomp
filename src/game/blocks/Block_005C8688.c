@@ -488,3 +488,39 @@ loop_1:
     }
     return var_v0;
 }
+
+typedef struct UnkObj5C97F0
+{
+    void **vtable;
+    s32 mField04;
+} UnkObj5C97F0;
+
+s32 func_005C97F0(UnkObj5C97F0 *arg0, UnkObj5C97F0 *arg1, s32 arg2, u32 arg3)
+{
+    if (arg0->mField04 == arg1->mField04)
+    {
+        return 1;
+    }
+    if (arg3 >= 4)
+    {
+        return 0;
+    }
+    return ((s32 (*)(UnkObj5C97F0 *, UnkObj5C97F0 *, s32)) arg1->vtable[5])(arg1, arg0, arg2);
+}
+
+typedef struct UnkObj5C98B8
+{
+    void **vtable;
+    s32 mField04;
+    struct UnkObj5C98B8 *mField08;
+} UnkObj5C98B8;
+
+s32 func_005C98B8(UnkObj5C98B8 *arg0, s32 arg1, s32 arg2, UnkObj5C98B8 *arg3, s32 arg4)
+{
+    if (arg4 == arg2 && arg0->mField04 == arg3->mField04)
+    {
+        return 6;
+    }
+    return ((s32 (*)(UnkObj5C98B8 *, s32, s32, UnkObj5C98B8 *, s32)) arg0->mField08->vtable[8])(arg0->mField08, arg1,
+        arg2, arg3, arg4);
+}

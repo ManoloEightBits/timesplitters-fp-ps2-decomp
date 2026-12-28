@@ -176,3 +176,40 @@ void func_005DFF68(s32 *arg0, s32 arg1, s32 arg2, s32 arg3)
     }
     return;
 }
+
+/* Reads the mode of an opened file ("r", "w", "a", with "+" or not). */
+s32 func_005DFDF0(s32 *arg0, char *arg1, s32 *arg2)
+{
+    s32 result;
+    s32 mode;
+    s32 options;
+
+    switch (*arg1)
+    {
+    case 'r':
+        result = 4;
+        mode = 0;
+        options = 0;
+        break;
+    case 'w':
+        result = 8;
+        mode = 1;
+        options = 0x600;
+        break;
+    case 'a':
+        result = 0x108;
+        mode = 1;
+        options = 0x208;
+        break;
+    default:
+        *arg0 = 0x16;
+        return 0;
+    }
+    if (arg1[1] != 0 && (arg1[1] == '+' || arg1[2] == '+'))
+    {
+        result = 0x10;
+        mode = 2;
+    }
+    *arg2 = mode | options;
+    return result;
+}

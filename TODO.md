@@ -265,6 +265,10 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    - The thunks of `TransactorImpl`, `LanTransportInterceptor`, `GameBrowserImpl` and `GameBrowserDemangler`: they come out when the
      method they lead to is written in its class (the vtables give its address); four of those methods are now C in the blocks.
    - The listeners the game emitted, with a frame pointer: `0x005F8050..0x005FAC50`.
+   - **C/C++ runtime (the owner's choice, 2026-12-28):** the 15 near misses are done, and 3 more of the scan. Left with gcc 2.96
+     (`docs/MATCHING.md`): `func_005B46A0` and `func_005B47C0` are under `NON_MATCHING` (11 words, only
+     the order), and `func_005B1E68`, `func_005B1FF8`, `func_005B3130`, `func_005B35E8` and `0x0058D410..0x0058E9B0` are not written. Find
+     the compiler of `0x005B15E0..0x005B1BC0`.
    - The game's stretch that uses `$gp` (`0x00102000..0x00104000`): its variables have to be defined in the file.
 
 ## Snapshot (2026-12-21)

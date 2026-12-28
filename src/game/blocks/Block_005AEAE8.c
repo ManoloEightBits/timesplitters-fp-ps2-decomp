@@ -374,7 +374,7 @@ void func_005AEF50(s32 arg0, s32 arg1, s32 arg2)
     func_005FB020(arg1, func_005FB040(arg2));
 }
 
-void func_00597090(s32);
+s32 func_00597090(s32);
 
 /* Synthesized from m2c (0x005AF070) */
 typedef struct UnkObj5AF070
@@ -383,9 +383,9 @@ typedef struct UnkObj5AF070
     s32 mField08; /* 0x08 */
 } UnkObj5AF070;
 
-void func_005AF070(UnkObj5AF070 *arg0)
+s32 func_005AF070(UnkObj5AF070 *arg0)
 {
-    func_00597090(func_005FF100(arg0->mField08));
+    return func_00597090(func_005FF100(arg0->mField08));
 }
 
 s32 func_005FAFD0(s32);
@@ -402,4 +402,110 @@ void func_005AEFE0(s32 arg0, s32 arg1, s32 arg2)
     temp_s2 = func_005FAFC0(arg1);
     temp_s1 = func_005FAFC0(arg2);
     func_005DA918(temp_s2, temp_s1, func_005FAFD0(arg1));
+}
+
+extern s32 data_0070C838;
+
+typedef struct UnkObj5AED68
+{
+    s32 *vtable;
+    char pad04[0x8];
+    s32 mField0C;
+    void ***mField10;
+    s32 mField14;
+    s32 mLanGames[16]; // name: assertion "!mLanGames[0]"
+    s32 mField58;
+    char pad5C[0x11C];
+    s32 mField178;
+    char pad17C[0x24];
+} UnkObj5AED68;
+
+/* Deleting destructor: frees the sixteen games found and the hosted one. */
+void func_005AED68(UnkObj5AED68 *arg0)
+{
+    s32 i;
+    s32 game;
+
+    arg0->vtable = &data_0070C838;
+    for (i = 0; i < 16; i++)
+    {
+        game = arg0->mLanGames[i];
+        if (game != 0)
+        {
+            func_0060C648(game);
+            func_00592EC0(game, 0x28);
+        }
+    }
+    game = arg0->mField58;
+    if (game != 0)
+    {
+        func_0060CB90(game);
+        func_00592EC0(game, 0xB4);
+    }
+    ((void (*)(void ***, s32)) (*arg0->mField10)[2])(arg0->mField10, 0);
+    func_005B1648(arg0->mField0C);
+    func_005AEE30((UnkObj5AEE30 *) arg0);
+    func_00592EC0((s32) arg0, sizeof(UnkObj5AED68));
+}
+
+void ***func_00592198(void);
+s32 func_00592E40(s32);
+void func_0060C5A8(s32, s32);
+void func_0060C950(s32, s32);
+void func_0060CC80(s32, const char *);
+void func_0060CCB0(s32, const char *);
+s32 func_005DA340(const char *);
+s32 func_005D9A18(char *, const char *, ...);
+void func_005B1970(s32, s32, const char *, char *);
+
+/* Creates the LAN game and the hosted game, and announces the latter. */
+void func_005AF268(UnkObj5AED68 *arg0, s32 arg1, const char *arg2, s32 arg3, s32 arg4, const char *arg5)
+{
+    char text[0x100];
+    s32 game;
+    void ***log;
+
+    if (arg0->mLanGames[0] != 0)
+    {
+        log = func_00592198();
+        ((s32 (*)(void ***, const char *, const char *, s32)) (*log)[3])(log, "!mLanGames[0]",
+            "/home/dev/ssinha/jabba/fesl/source/gamebrowser/lantheateremulator.cpp", 0x1D1);
+    }
+    game = func_00592E40(0x28);
+    func_0060C5A8(game, ++arg0->mField14);
+    arg0->mLanGames[0] = game;
+    game = func_00592E40(0xB4);
+    func_0060C950(game, arg4);
+    arg0->mField58 = game;
+    func_0060CC80(game, arg2);
+    if (arg5 != 0 && func_005DA340(arg5) != 0)
+    {
+        func_0060CCB0(arg0->mField58, arg5);
+    }
+    func_005D9A18(text, "%d", arg3);
+    func_005B1970(arg0->mField0C, func_005AF070((UnkObj5AF070 *) arg0), arg2, text);
+    arg0->mField178 = arg1;
+}
+
+s32 func_0060C6B0(s32);
+
+/* Synthesized from m2c (0x005AFAD0) */
+typedef struct UnkObj5AFAD0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj5AFAD0;
+
+void func_005AFAD0(UnkObj5AFAD0 *arg0, s32 arg1)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_005AF0B8(arg0, arg1);
+    if (temp_v0 == 0)
+    {
+        func_005AB130(arg0->mField04, 0x45434E4C, func_00598768(arg1, &data_007749D8, 0), 0x6E67616D);
+    }
+    func_005AEF30(arg0, arg1);
+    func_005FB020(arg1, func_0060C6B0(temp_v0));
+    func_005AF090(arg0, arg1);
 }

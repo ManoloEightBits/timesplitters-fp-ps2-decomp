@@ -18,7 +18,7 @@ void func_005B0DF8()
 {
 }
 
-void func_005B1480(s32, s32);
+void func_005B1480();
 s32 func_005AF0B8();
 
 /* Synthesized from m2c (0x005B0BF8) */
@@ -31,28 +31,6 @@ void func_005B0BF8(s32 arg0, s32 arg1)
     {
         func_005B1480(temp_v0, arg1);
     }
-}
-
-void func_005B2D48();
-
-/* Synthesized from m2c (0x005B2DD0) */
-void func_005B2DD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
-{
-    func_005B2D48(arg0, arg1, arg2, arg3, 0x21);
-}
-
-/* Synthesized from m2c (0x005B2DE8) */
-void func_005B2DE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
-{
-    func_005B2D48(arg0, arg1, arg2, arg3, 0x22);
-}
-
-void func_005B26D8();
-
-/* Synthesized from m2c (0x005B2EE0) */
-void func_005B2EE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
-{
-    func_005B26D8(arg0, arg1, arg2, 9, arg3, 0x10);
 }
 
 extern s32 data_00774960;
@@ -218,4 +196,101 @@ block_8:
         var_v0 = 0;
     }
     return var_v0;
+}
+
+extern s32 data_00774970;
+s32 func_005FE7C0(s32 *);
+s32 func_005FF0D8(s32);
+
+typedef struct UnkObj5B06F8
+{
+    char pad00[0x8];
+    s32 mField08;
+} UnkObj5B06F8;
+
+/* Writes the attributes of a player into a message. */
+void func_005B06F8(UnkObj5B06F8 *arg0, s32 arg1, s32 arg2, void ***arg3)
+{
+    char text[0x40];
+    s32 player;
+    s32 names;
+    s32 count;
+    s32 i;
+    s32 name;
+
+    player = ((s32 (*)(void ***)) (*arg3)[3])(arg3);
+    func_00598720(arg1, "LID", -2);
+    func_00598720(arg1, "GID", arg2);
+    func_00598720(arg1, "PID", func_005FE7C0(&player));
+    func_005988A0(arg1, "NAME", ((s32 (*)(void ***)) (*arg3)[2])(arg3));
+    func_00598720(arg1, "UID", 0);
+    names = func_005FF0D8(arg0->mField08);
+    count = func_0060A338(names);
+    for (i = 0; i < count; i++)
+    {
+        name = func_005FEB08(func_00609F78(names, i));
+        func_005D9A18(text, "P-%.60s", name);
+        func_005988A0(arg1, text, ((s32 (*)(void ***, s32)) (*arg3)[6])(arg3, name));
+    }
+}
+
+void ***func_0058FD98(void);
+void ***func_00592198(void);
+void ***func_005982E8(void);
+s32 func_005FAFD0(s32);
+s32 func_005FAFC0(s32);
+s32 func_005DA1B8(s32, s32);
+
+typedef struct UnkObj5B1480
+{
+    char pad00[0x14];
+    s32 mGdatBuffer; // name: assertion "mGdatBuffer"
+    s32 mField18;
+    s32 pad1C;
+    s64 mField20;
+} UnkObj5B1480;
+
+/* Keeps a copy of a transaction's buffer, with the time it was taken. */
+void func_005B1480(UnkObj5B1480 *arg0, s32 arg1)
+{
+    void ***object;
+
+    if (arg0->mGdatBuffer != 0)
+    {
+        object = func_0058FD98();
+        ((void (*)(void ***, s32, s32)) (*object)[3])(object, arg0->mGdatBuffer, 0);
+    }
+    arg0->mField18 = func_005FAFD0(arg1);
+    object = func_0058FD98();
+    arg0->mGdatBuffer = ((s32 (*)(void ***, s32, s32)) (*object)[2])(object, arg0->mField18, 0);
+    if (arg0->mGdatBuffer == 0)
+    {
+        object = func_00592198();
+        ((s32 (*)(void ***, const char *, const char *, s32)) (*object)[3])(object, "mGdatBuffer",
+            "/home/dev/ssinha/jabba/fesl/source/gamebrowser/lantheateremulator.cpp", 0x562);
+    }
+    func_005DA1B8(arg0->mGdatBuffer, func_005FAFC0(arg1));
+    object = func_005982E8();
+    arg0->mField20 = ((s64 (*)(void ***)) (*object)[3])(object);
+}
+
+extern s32 data_007749A8;
+void func_0058FB28(s32, void *, s32);
+void func_005FB020(s32, s32);
+
+/* Synthesized from m2c (0x005B1588) */
+typedef struct UnkObj5B1588_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x1C];
+} UnkObj5B1588_sp0;
+
+void func_005B1588(s32 arg0, s32 arg1)
+{
+    UnkObj5B1588_sp0 sp0;
+
+    func_0058FB28(arg0, &sp0, 0x20);
+    func_005FB020(arg1, arg0);
+    func_005988A0(arg1, &data_007749A8, &sp0);
+    return;
 }

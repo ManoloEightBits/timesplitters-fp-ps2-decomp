@@ -21,3 +21,62 @@ void func_005C3F28(s32 arg0, s32 arg1, s32 arg2, UnkObj5C3F28_arg3 *arg3)
     arg3->mField04 = (f32) ((UnkObj5C3F28_temp_a1 *)temp_a1)->mField04;
 }
 
+/* Multiplies each value by the next power of arg3. */
+void func_005C06C0(f32 *arg0, f32 *arg1, s32 arg2, f32 arg3)
+{
+    s32 i;
+    f32 factor = 1.0f;
+
+    for (i = 0; i <= arg2; i++)
+    {
+        arg1[i] = arg0[i] * factor;
+        factor *= arg3;
+    }
+}
+
+typedef struct UnkObj5C38B8
+{
+    u8 *mField00;
+    u16 mField04;
+    u16 *mField08;
+    u8 *mField0C;
+} UnkObj5C38B8;
+
+/* Takes arg2 bits (at most 8) from a circular buffer. */
+void func_005C38B8(UnkObj5C38B8 *arg0, u8 *arg1, s32 arg2)
+{
+    u16 *pos = arg0->mField08;
+    u8 *bit = arg0->mField0C;
+    u16 size = arg0->mField04;
+    u8 *data = arg0->mField00 + *pos;
+    s32 mask = (1 << arg2) - 1;
+    u8 start = *bit;
+    s32 end = start + arg2;
+    s32 taken;
+
+    if (end >> 3)
+    {
+        taken = 8 - start;
+        *arg1 = *data++ >> start;
+        if (++*pos >= size)
+        {
+            *pos = 0;
+            data = arg0->mField00;
+        }
+        end -= 8;
+        *arg1 |= (*data & (mask >> taken)) << taken;
+    }
+    else
+    {
+        *arg1 = (*data >> start) & mask;
+        if (end == 8)
+        {
+            end = 0;
+            if (++*pos >= size)
+            {
+                *pos = 0;
+            }
+        }
+    }
+    *bit = end;
+}

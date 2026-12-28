@@ -342,3 +342,45 @@ void func_005D0918(s64 arg0, s64 arg1)
     func_005D5088(&sp0, &sp20);
     return;
 }
+
+extern u8 data_00873968;
+
+/* The compiler writes the table: the size of each register, for unwinding. */
+void func_005D2F98(void)
+{
+    __builtin_init_dwarf_reg_size_table(&data_00873968);
+}
+
+s32 func_005D3AF0(u8 *);
+s32 func_005D3A70(s32, s32);
+s32 func_005D3620(s32, s32, u8 *, u32 *);
+
+typedef struct UnkObj5D3CB0
+{
+    s32 mField00;
+    s32 mField04;
+    u8 mField08[1];
+} UnkObj5D3CB0;
+
+/* Compares the start addresses of two entries, each read with its own encoding. */
+s32 func_005D3CB0(s32 arg0, UnkObj5D3CB0 *arg1, UnkObj5D3CB0 *arg2)
+{
+    u32 start1;
+    u32 start2;
+    s32 encoding1;
+    s32 encoding2;
+
+    encoding1 = func_005D3AF0((u8 *) &arg1->mField04 - arg1->mField04) & 0xFF;
+    func_005D3620(encoding1, func_005D3A70(encoding1, arg0), arg1->mField08, &start1);
+    encoding2 = func_005D3AF0((u8 *) &arg2->mField04 - arg2->mField04) & 0xFF;
+    func_005D3620(encoding2, func_005D3A70(encoding2, arg0), arg2->mField08, &start2);
+    if (start1 > start2)
+    {
+        return 1;
+    }
+    if (start1 < start2)
+    {
+        return -1;
+    }
+    return 0;
+}

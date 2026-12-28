@@ -130,7 +130,7 @@ void func_005D5B20(UnkObj5D5B20 *arg0)
 }
 
 void func_005D5700();
-void func_005D6C20();
+s32 func_005D6C20();
 
 /* Synthesized from m2c (0x005D5AE0) */
 void func_005D5AE0(s32 arg0)
@@ -287,4 +287,90 @@ void func_005D6EB8(s32 arg0, s32 arg1)
 
     func_005D6D88(arg0, arg1, &sp0);
     return;
+}
+
+s32 func_005D7D54(u8 *, u8 *, u32);
+
+typedef struct UnkObj5D5D38
+{
+    u8 *mField00;
+    s32 mField04;
+} UnkObj5D5D38;
+
+s32 func_005D93A8(UnkObj5D5D38 *);
+
+/* Reads arg2 items of arg1 bytes; returns how many were read. */
+u32 func_005D5D38(u8 *arg0, u32 arg1, u32 arg2, UnkObj5D5D38 *arg3)
+{
+    u32 left;
+    u32 total;
+    s32 ready;
+    u8 *out;
+
+    if ((left = arg2 * arg1) == 0)
+    {
+        return 0;
+    }
+    if (arg3->mField04 < 0)
+    {
+        arg3->mField04 = 0;
+    }
+    total = left;
+    out = arg0;
+    while (left > (ready = arg3->mField04))
+    {
+        func_005D7D54(out, arg3->mField00, ready);
+        arg3->mField00 += ready;
+        out += ready;
+        left -= ready;
+        if (func_005D93A8(arg3))
+        {
+            return (total - left) / arg1;
+        }
+    }
+    func_005D7D54(out, arg3->mField00, left);
+    arg3->mField04 -= left;
+    arg3->mField00 += left;
+    return arg2;
+}
+
+typedef struct UnkObj5D6C20_item
+{
+    char pad00[0xC];
+    s16 mField0C;
+    char pad0E[0x4A];
+} UnkObj5D6C20_item;
+
+typedef struct UnkObj5D6C20_list
+{
+    struct UnkObj5D6C20_list *mNext;
+    s32 mCount;
+    UnkObj5D6C20_item *mItems;
+} UnkObj5D6C20_list;
+
+typedef struct UnkObj5D6C20
+{
+    char pad000[0x1D8];
+    UnkObj5D6C20_list mField1D8;
+} UnkObj5D6C20;
+
+/* Calls arg1 for each item in use and joins the results. */
+s32 func_005D6C20(UnkObj5D6C20 *arg0, s32 (*arg1)(UnkObj5D6C20_item *))
+{
+    UnkObj5D6C20_list *list;
+    UnkObj5D6C20_item *item;
+    s32 n;
+    s32 result = 0;
+
+    for (list = &arg0->mField1D8; list != 0; list = list->mNext)
+    {
+        for (n = list->mCount, item = list->mItems; --n >= 0; item++)
+        {
+            if (item->mField0C != 0)
+            {
+                result |= arg1(item);
+            }
+        }
+    }
+    return result;
 }

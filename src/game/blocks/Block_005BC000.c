@@ -241,3 +241,36 @@ void func_005BE7B8(void *arg0, s32 arg1, f32 *arg2)
         } while (var_a1 > 0);
     }
 }
+
+extern s32 data_0076A820;
+
+/* Gives the address of a table and its 74 entries. */
+void func_005BFBD0(s32 *arg0, s32 *arg1)
+{
+    *arg0 = (s32) &data_0076A820;
+    *arg1 = 0x4A;
+}
+
+/* Index of the closest of the 64 values of a table. */
+s32 func_005BE9C0(f32 arg0)
+{
+    s32 i;
+    s32 best;
+    f32 min;
+    f32 diff;
+
+    min = arg0 - ((f32 *) &data_0076A6D0)[0];
+    min *= min;
+    best = 0;
+    for (i = 1; i < 0x40; i++)
+    {
+        diff = arg0 - ((f32 *) &data_0076A6D0)[i];
+        diff *= diff;
+        if (diff < min)
+        {
+            min = diff;
+            best = i;
+        }
+    }
+    return best;
+}

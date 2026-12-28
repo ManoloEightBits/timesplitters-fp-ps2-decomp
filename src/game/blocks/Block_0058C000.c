@@ -1,38 +1,14 @@
 #include "common/types.h"
 
+// Functions of 0x0058C000..0x0058F2C7 whose class and translation unit are not known yet.
+// Names are address based; move each function to its file once its TU is identified.
+
 void func_0058AF30();
 
 /* Synthesized from m2c (0x0058D130) */
 void func_0058D130(void)
 {
     func_0058AF30();
-}
-
-extern s32 data_00702490;
-void func_0057E510(s32);
-void func_005754E8(s32);
-
-/* Synthesized from m2c (0x0058EAC0) */
-void func_0058EAC0(void)
-{
-    data_00702490 = 0;
-    func_005754E8(0x80000018);
-    func_0057E510(0x80000014);
-}
-
-/* Synthesized from m2c (0x0058EB98) */
-typedef struct UnkObj58EB98
-{
-    char pad00[0x10];
-    s32 mField10; /* 0x10 */
-    char pad14[0x4];
-    s32 mField18; /* 0x18 */
-} UnkObj58EB98;
-
-void func_0058EB98(UnkObj58EB98 *arg0)
-{
-    arg0->mField18 = 0;
-    arg0->mField10 = (s32) (arg0->mField10 & 0xFFFFFFFE);
 }
 
 void func_005886A0();
@@ -61,22 +37,10 @@ void func_0058CF18(s32 arg0)
     func_005886A0(arg0, "_pictureTemporalScalableExtension is not supported");
 }
 
-void func_00575158();
-
-/* Synthesized from m2c (0x0058EA98) */
-void func_0058EA98(s32 arg0)
-{
-    if (arg0 == 1)
-    {
-        data_00702490 = 0;
-        func_00575158(1, 0);
-    }
-}
-
 void func_0058CF28(void *);
+
 s32 func_0058ADB8();
 
-/* Synthesized from m2c (0x0058C8F0) */
 typedef struct UnkObj58C8F0
 {
     char pad00[0xFC];
@@ -106,7 +70,6 @@ void func_0058C8F0(UnkObj58C8F0 *arg0)
     func_0058CF28(arg0);
 }
 
-/* Synthesized from m2c (0x0058D2E8) */
 typedef struct UnkObj58D2E8
 {
     char pad00[0x154];
@@ -142,12 +105,4 @@ s32 func_0058D378(s32 arg0)
     func_0058ADB8(arg0, 0x16);
     func_0058ADB8(arg0, 1);
     return func_0058ADB8(arg0, 0x16);
-}
-
-s32 func_0058ED00();
-
-/* Synthesized from m2c (0x0058ECD8) */
-s32 func_0058ECD8(s32 arg0, s32 arg1, s32 arg2)
-{
-    return func_0058ED00(arg0, arg1, arg2, 0x800, 0x2000, 0x20);
 }
