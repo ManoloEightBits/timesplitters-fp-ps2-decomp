@@ -180,6 +180,7 @@ class Bench:
 
 
 def search(k, per_func, stop_at, seed, near=0, known=None, again=False, size=40):
+    import result_types  # it uses this module
     cand = W['cands'][k]
     if time.time() > stop_at:
         return None
@@ -197,7 +198,9 @@ def search(k, per_func, stop_at, seed, near=0, known=None, again=False, size=40)
             return None  # searched before, and its score still holds
         first = pool[0]
         if holds:  # go on from the best form of the runs before, not from the draft again
-            pool = sorted([*pool, (*known['best'], known['body'])], key=lambda p: p[0])
+            others = [b for _, b in result_types.forms(known['body'], bench.head)]
+            pool = sorted([*pool, (*known['best'], known['body']), *(sc + (b,) for b, sc in zip(others, bench.batch(others)) if sc)],
+                          key=lambda p: p[0])
         best, seen, tries, errors = pool[0], set(seeds), 0, 0
         start = best[:2]
         end = min(stop_at, time.time() + per_func)

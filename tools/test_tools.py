@@ -52,6 +52,7 @@ import game_idioms  # noqa: E402
 import normalize_forms  # noqa: E402
 import loop_forms  # noqa: E402
 import one_prototype  # noqa: E402
+import result_types  # noqa: E402
 import synth_struct_batch  # noqa: E402
 import argument_forms  # noqa: E402
 import exit_forms  # noqa: E402
@@ -854,6 +855,27 @@ class TestOnePrototype(unittest.TestCase):
         self.assertEqual(one_prototype.reorder(other, 'f', want), (other, '(s32, f32)'))
         defined = 'void f(s32 a, s32 b, f32 c)\n{\n}\nvoid f(s32, s32, f32);\n'
         self.assertEqual(one_prototype.reorder(defined, 'f', want)[1], 'defined here')
+
+    def test_result_of_the_definition(self):
+        found = one_prototype.definitions(['s32 func_00100010(s32 a)\n{\n}\nvoid func_00100020(void)\n{\n}\nvoid *func_00100030(void)\n{\n}\n'])
+        self.assertEqual(found, {'func_00100010': 's32 ', 'func_00100030': 'void *'})
+        text = 'void func_00100010(s32);\n\nvoid g(void)\n{\n    ((s32 (*)(s32))func_00100010)(1);\n}\n'
+        self.assertEqual(one_prototype.with_result(text, 'func_00100010', 's32 '),
+                         's32 func_00100010(s32);\n\nvoid g(void)\n{\n    func_00100010(1);\n}\n')
+
+
+class TestResultTypes(unittest.TestCase):
+    HEAD = 'void func_00100010(s32);\ns32 func_00100020(void);\nf32 func_00100030(void);\n'
+
+    def test_only_results_nobody_takes(self):
+        body = '    func_00100010(func_00100020());\n    func_00100030();'
+        self.assertEqual(result_types.dropped(body), ['func_00100010', 'func_00100030'])
+        self.assertEqual(list(result_types.forms(body, self.HEAD)),
+                         [(('func_00100010',), '    ((s32 (*)(s32))func_00100010)(func_00100020());\n    func_00100030();')])
+
+    def test_a_used_result_of_another_type(self):
+        forms = dict(result_types.used_results('    x = func_00100020();', self.HEAD))
+        self.assertEqual(forms[('func_00100020:u8',)], '    x = ((u8 (*)(void))func_00100020)();')
 
 
 class TestKnownFloatZeros(unittest.TestCase):
