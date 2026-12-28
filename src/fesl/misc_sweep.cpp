@@ -2,15 +2,12 @@
 
 extern "C" {
     void func_005DA918(char *, const char *, s32);
-    void func_005FEA10(s32, s32, s32);
     u32 func_005DA340(s32);
     u32 func_005A0120();
     void func_005A0B00(s32);
     s32 GetThreadId();
     s32 WaitSema(s32);
     s32 SignalSema(s32);
-    void func_0058FF40(void *);
-    void func_0058FFC8(void *);
     void func_00592EC0(void *, u32);
     void func_00598720(void *, const char *, s32);
     s32 func_00598768(void *, const char *, s32);
@@ -204,54 +201,6 @@ public:
 s32 HeapString::Get() const
 {
     return *((s32 *)this);
-}
-
-class HostedLanGame {
-public:
-    s32 GetGameName();
-    void SetPersistentId(char const* arg1);
-    s32 GetPersistentId();
-};
-
-s32 HostedLanGame::GetGameName()
-{
-    return ((s32)this) + 0xC;
-}
-
-void HostedLanGame::SetPersistentId(char const* arg1)
-{
-    func_005FEA10(((s32)this) + 0x8C, 0x25, ((s32)arg1));
-}
-
-s32 HostedLanGame::GetPersistentId()
-{
-    return ((s32)this) + 0x8C;
-}
-
-class HostedLanPlayer {
-public:
-    s32 GetAddress();
-    s32 GetRemoteIp();
-};
-
-s32 HostedLanPlayer::GetAddress()
-{
-    return ((s32)this);
-}
-
-s32 HostedLanPlayer::GetRemoteIp()
-{
-    return ((s32)this) + 0x18;
-}
-
-class LanGame {
-public:
-    s32 GetAddress();
-};
-
-s32 LanGame::GetAddress()
-{
-    return ((s32)this);
 }
 
 class LobbyRef {

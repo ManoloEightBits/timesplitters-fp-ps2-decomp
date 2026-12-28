@@ -271,11 +271,13 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    `gamebrowser.cpp`, the last one complete: 106 functions with its thunks, `0x005A3348..0x005A7440`). Open:
    - The classes `GameBrowserImpl` uses are done too, all complete (`gamebrowserlobby.cpp`, `gamebrowserhostedgame.cpp`,
      `gamebrowserplayer.cpp`, `gamebrowserpinger.cpp`, `gamebrowserdemangler.cpp`), with `include/fesl/gamebrowser.h` for all of them. `LanTheaterEmulator`
-     (`0x005AEAE8..0x005B15E0`) is complete too (`lantheateremulator.cpp`, `include/fesl/lan.h`). Still loose C or unwritten: the
-     `Theater...Result` constructors. `misc.cpp` and `misc_sweep.cpp` declare `LanGame`, `HostedLanGame` and `HostedLanPlayer` on
-     their own: move those accessors to a file that uses `lan.h`.
+     (`0x005AEAE8..0x005B15E0`) is complete too (`lantheateremulator.cpp`, `include/fesl/lan.h`). The answers of the
+     theater service are all in `theaterresults.cpp` (complete), its requests in `theaterservice.cpp`, and `LanGame`, `HostedLanPlayer`
+     and `HostedLanGame` in `langame.cpp` (complete).
+   - Other classes still have their methods in two or more files (`*_2.cpp`, `*_sweep.cpp`, `misc.cpp`, with `UnkObj` casts): give each one
+     its fields in one file, as with those (`drop_class.py` takes out the old ones).
    - Under `NON_MATCHING`, with a note of what was tried: `TransactorImpl::func_00599940` (11 of 161), `ClubMemberListItem::Init` (2 words of 45),
-     `HostedLanGame::HostedLanGame` (2 of 93), `MessengerReceiveResult::GetType` (4 of 8) and
+     `MessengerReceiveResult::GetType` (4 of 8) and
      `MessengerPresenceResult::MessengerPresenceResult` (its two copies have different flags, like `MessengerRosterResult`'s).
    - The listeners the game emitted, with a frame pointer: `0x005F8050..0x005FAC50`.
    - **C/C++ runtime (the owner's choice, 2026-12-28):** the 15 near misses are done, and the two stretches of gcc 2.96

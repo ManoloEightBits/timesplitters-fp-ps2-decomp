@@ -509,6 +509,9 @@ is handed the requests by `LanTransportInterceptor` and exchanges datagrams with
   the game five seconds after that is thrown out (`KICK`).
 - The details (`GDET`) are read with `GetBasicAttribute`, like the basic data: it looks like a mistake of the original.
 
+The answers of the theater service (`theaterresults.cpp`) read their fields when they are made. A game whose platform (`PL`) is
+an Xbox has the console's identifier in the place of its address. The join mode comes as a letter: `O`, `W` or `C`.
+
 ### Library functions named from *TimeSplitters 2* (2026-12-28)
 
 `ts2_library.py` finds 160 library functions that are the same code in the *TimeSplitters 2* demo, word by word but for the addresses,

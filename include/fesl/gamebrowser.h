@@ -66,7 +66,11 @@ extern "C" Fesl::Logger *func_00592198();
 namespace Fesl {
 
 enum AddressType {};
-enum TheaterJoinMode {};
+enum TheaterJoinMode {
+    TheaterJoinModeOpen,  /* "O" */
+    TheaterJoinModeUnk1,  /* "W" */
+    TheaterJoinModeClosed /* "C" */
+};
 enum TheaterAbuseType {};
 enum TheaterReserveAction {};
 
@@ -276,15 +280,54 @@ class GameBrowserLobbyImpl;
 class GameBrowserLobbyTemplateImpl;
 class GameBrowserPlayerImpl;
 
-/* The answers of the theater service. */
+/* The answers of the theater service: each one reads its fields from a transaction when it is made (theaterresults.cpp). The fields are
+   named after their getters, which have their names in the linkonce sections. */
+
+/* A player for whom a place is kept in a game. */
+class TheaterReserveTuple {
+public:
+    TheaterReserveTuple();
+    long GetUserId();
+    void SetUserId(long id);
+    int GetPlayerId();
+    void SetPlayerId(int id);
+
+private:
+    s64 mUserId;   /* 0x00 */
+    s32 mPlayerId; /* 0x08 */
+};
+
 class TheaterGameResult {
 public:
+    TheaterGameResult(Transaction *t);
     int GetLobbyId();
     int GetGameId();
 
-protected:
-    s32 mField00;
-    s32 mField04;
+private:
+    s32 mLobbyId; /* 0x00 */
+    s32 mGameId;  /* 0x04 */
+};
+
+class TheaterConnectResult {
+public:
+    TheaterConnectResult(Transaction *t);
+    const char *GetProtocolVersion();
+    int GetTime();
+
+private:
+    Transaction *mTransaction;   /* 0x00 */
+    char mProtocolVersion[0x40]; /* 0x04 */
+    s32 mTime;                   /* 0x44 */
+};
+
+class TheaterLoginResult {
+public:
+    TheaterLoginResult(Transaction *t);
+    const char *GetName();
+
+private:
+    Transaction *mTransaction; /* 0x00 */
+    char mName[0x80];          /* 0x04 */
 };
 
 class TheaterGetRegionListResult {
@@ -293,18 +336,25 @@ public:
     int GetRegionCount();
 
 private:
-    u8 pad00[0x10];
+    Transaction *mTransaction; /* 0x00 */
+    s32 mRegionCount;          /* 0x04 */
 };
 
 class TheaterRegionDataResult {
 public:
     TheaterRegionDataResult(Transaction *t);
+    int GetRegionId();
     const char *GetName();
     const char *GetLocale();
-    int GetRegionId();
+    int GetGameCount();
+    int GetPlayerCount();
 
 private:
-    u8 pad00[0xA0];
+    s32 mRegionId;    /* 0x00 */
+    s32 mGameCount;   /* 0x04 */
+    s32 mPlayerCount; /* 0x08 */
+    char mName[0x80]; /* 0x0C */
+    char mLocale[8];  /* 0x8C */
 };
 
 class TheaterGetLobbyListResult {
@@ -313,7 +363,7 @@ public:
     int GetLobbyCount();
 
 private:
-    u8 pad00[0x10];
+    s32 mLobbyCount; /* 0x00 */
 };
 
 class TheaterLobbyDataResult {
@@ -329,104 +379,14 @@ public:
     int GetGameCount();
 
 private:
-    u8 pad00[0xA0];
-};
-
-class TheaterEnterGameResult {
-public:
-    TheaterEnterGameResult(Transaction *t);
-    const char *GetReason();
-    int GetQueuePosition();
-    int GetQueueLength();
-
-private:
-    u8 pad00[0x110];
-};
-
-class TheaterLeaveGameResult : public TheaterGameResult {
-public:
-    TheaterLeaveGameResult(Transaction *t);
-};
-
-class TheaterGameRemovedResult : public TheaterGameResult {
-public:
-    TheaterGameRemovedResult(Transaction *t);
-
-private:
-    u8 pad08[0x108];
-};
-
-class TheaterCreateGameResult {
-public:
-    TheaterCreateGameResult(Transaction *t);
-    int GetMaxPlayers();
-    int GetLobbyId();
-    int GetGameId();
-    const char *GetSecret();
-    const char *GetPersistentId();
-
-private:
-    u8 pad00[0xC0];
-};
-
-class TheaterPlayerEnteredResult {
-public:
-    TheaterPlayerEnteredResult(Transaction *t);
-    int GetPlayerId();
-
-private:
-    s32 mField00;
-};
-
-class TheaterEnterGameHostRequestResult {
-public:
-    TheaterEnterGameHostRequestResult(Transaction *t);
-    const char *GetName();
-    long GetUserId();
-    int GetPlayerId();
-    const char *GetTicket();
-    const char *GetIP();
-    int GetPort();
-
-private:
-    u8 pad00[0x140];
-};
-
-class TheaterEnterGameNoticeResult : public TheaterGameResult {
-public:
-    TheaterEnterGameNoticeResult(Transaction *t); /* 0x00597AA0 */
-    int GetPlayerId();
-    const char *GetTicket();
-    const char *GetReason();
-    const char *GetIP();
-    int GetPort();
-    const char *GetInternalIP();
-    int GetInternalPort();
-    const char *GetXuid();
-    const char *GetPersistentId();
-
-private:
-    u8 pad08[0x228];
-};
-
-class TheaterQueueInfoNotice : public TheaterGameResult {
-public:
-    TheaterQueueInfoNotice(Transaction *t);
-    int GetQueuePosition();
-    int GetQueueLength();
-
-private:
-    s32 mField08;
-    s32 mField0C;
-};
-
-class TheaterRemovePlayerResult {
-public:
-    TheaterRemovePlayerResult(Transaction *t);
-    int GetPlayerId();
-
-private:
-    s32 mField00;
+    s32 mLobbyId;         /* 0x00 */
+    s32 mGamesPassed;     /* 0x04 */
+    s32 mFavoriteGames;   /* 0x08 */
+    s32 mFavoritePlayers; /* 0x0C */
+    s32 mMaxGames;        /* 0x10 */
+    s32 mGameCount;       /* 0x14 */
+    char mName[0x80];     /* 0x18 */
+    char mLocale[8];      /* 0x98 */
 };
 
 class TheaterGetGameListResult {
@@ -434,14 +394,19 @@ public:
     TheaterGetGameListResult(Transaction *t);
     int GetGameDataCount();
     int GetLobbyId();
+    int GetMaxGames();
+    int GetGameCount();
 
 private:
-    u8 pad00[0x10];
+    s32 mGameDataCount; /* 0x00 */
+    s32 mLobbyId;       /* 0x04 */
+    s32 mMaxGames;      /* 0x08 */
+    s32 mGameCount;     /* 0x0C */
 };
 
 class TheaterGetGameDataResult : public TheaterGameResult {
 public:
-    TheaterGetGameDataResult(Transaction *t); /* 0x00597510 */
+    TheaterGetGameDataResult(Transaction *t);
     TheaterJoinMode GetJoinMode();
     const char *GetName();
     const char *GetVersion();
@@ -458,16 +423,32 @@ public:
     int GetFavoritePlayerCount();
 
 private:
-    u8 pad08[0x1B8];
+    Transaction *mTransaction;  /* 0x08 */
+    s32 mActivePlayers;         /* 0x0C */
+    s32 mJoiningPlayers;        /* 0x10 */
+    s32 mQueuedPlayers;         /* 0x14 */
+    s32 mMaxPlayers;            /* 0x18 */
+    s32 mPort;                  /* 0x1C */
+    s32 mFavoritePlayerCount;   /* 0x20 */
+    bool mFavorite;             /* 0x24 */
+    bool mPasswordRequired;     /* 0x25 */
+    char mName[0x80];           /* 0x26 */
+    char mHostPlayerName[0x80]; /* 0xA6 */
+    s64 mHostPlayerUserId;      /* 0x128 */
+    char mVersion[0x40];        /* 0x130 */
+    char mIP[0x20];             /* 0x170 */
+    char mXuid[0x20];           /* 0x190 */
+    TheaterJoinMode mJoinMode;  /* 0x1B0 */
 };
 
 class TheaterGameDetailsResult : public TheaterGameResult {
 public:
-    TheaterGameDetailsResult(Transaction *t); /* 0x00597808 */
+    TheaterGameDetailsResult(Transaction *t);
     const char *GetPersistentId();
 
 private:
-    u8 pad08[0x38];
+    Transaction *mTransaction; /* 0x08 */
+    char mPersistentId[0x25];  /* 0x0C */
 };
 
 class TheaterPlayerDataResult : public TheaterGameResult {
@@ -478,10 +459,142 @@ public:
     long GetUserId();
 
 private:
-    u8 pad08[0x98];
+    Transaction *mTransaction; /* 0x08 */
+    s32 mPlayerId;             /* 0x0C */
+    char mName[0x80];          /* 0x10 */
+    s64 mUserId;               /* 0x90 */
 };
 
-class TheaterReserveTuple;
+class TheaterCreateGameResult : public TheaterGameResult {
+public:
+    TheaterCreateGameResult(Transaction *t);
+    int GetMaxPlayers();
+    const char *GetSecret();
+    const char *GetPersistentId();
+    int GetLobbyId();
+    int GetGameId();
+
+private:
+    s32 mMaxPlayers;          /* 0x08 */
+    char mPersistentId[0x25]; /* 0x0C */
+    char mSecret[0x80];       /* 0x31 */
+    s32 mCreatedLobbyId;      /* 0xB4 */
+    s32 mCreatedGameId;       /* 0xB8 */
+};
+
+class TheaterEnterGameResult : public TheaterGameResult {
+public:
+    TheaterEnterGameResult(Transaction *t);
+    const char *GetReason();
+    int GetQueuePosition();
+    int GetQueueLength();
+
+private:
+    char mReason[0x100]; /* 0x08 */
+    s32 mQueuePosition;  /* 0x108 */
+    s32 mQueueLength;    /* 0x10C */
+};
+
+class TheaterLeaveGameResult : public TheaterGameResult {
+public:
+    TheaterLeaveGameResult(Transaction *t);
+};
+
+class TheaterEnterGameHostRequestResult {
+public:
+    TheaterEnterGameHostRequestResult(Transaction *t);
+    const char *GetName();
+    long GetUserId();
+    const char *GetIP();
+    int GetPort();
+    int GetPlayerId();
+    const char *GetTicket();
+
+private:
+    s32 mPlayerId;      /* 0x00 */
+    s64 mUserId;        /* 0x08 */
+    s32 mPort;          /* 0x10 */
+    char mName[0x80];   /* 0x14 */
+    char mIP[0x20];     /* 0x94 */
+    char mTicket[0x80]; /* 0xB4 */
+};
+
+class TheaterEnterGameNoticeResult : public TheaterGameResult {
+public:
+    TheaterEnterGameNoticeResult(Transaction *t);
+    int GetPlayerId();
+    const char *GetTicket();
+    const char *GetReason();
+    const char *GetIP();
+    int GetPort();
+    const char *GetInternalIP();
+    int GetInternalPort();
+    const char *GetXuid();
+    const char *GetPersistentId();
+
+private:
+    s32 mPlayerId;            /* 0x08 */
+    s32 mPort;                /* 0x0C */
+    s32 mInternalPort;        /* 0x10 */
+    char mTicket[0x80];       /* 0x14 */
+    char mReason[0x100];      /* 0x94 */
+    char mIP[0x20];           /* 0x194 */
+    char mInternalIP[0x20];   /* 0x1B4 */
+    char mXuid[0x20];         /* 0x1D4 */
+    char mPlatform[0x10];     /* 0x1F4 */
+    char mPersistentId[0x25]; /* 0x204 */
+};
+
+class TheaterQueueInfoNotice : public TheaterGameResult {
+public:
+    TheaterQueueInfoNotice(Transaction *t);
+    int GetQueuePosition();
+    int GetQueueLength();
+
+private:
+    s32 mQueuePosition; /* 0x08 */
+    s32 mQueueLength;   /* 0x0C */
+};
+
+class TheaterGameRemovedResult : public TheaterGameResult {
+public:
+    TheaterGameRemovedResult(Transaction *t);
+    int GetType();
+    const char *GetReason();
+
+private:
+    s32 mType;           /* 0x08 */
+    char mReason[0x100]; /* 0x0C */
+};
+
+class TheaterRemovePlayerResult {
+public:
+    TheaterRemovePlayerResult(Transaction *t);
+    int GetPlayerId();
+
+private:
+    s32 mPlayerId; /* 0x00 */
+};
+
+class TheaterPlayerEnteredResult {
+public:
+    TheaterPlayerEnteredResult(Transaction *t);
+    int GetPlayerId();
+
+private:
+    s32 mPlayerId; /* 0x00 */
+};
+
+class TheaterDisconnectNoticeResult {
+public:
+    TheaterDisconnectNoticeResult(Transaction *t);
+    bool GetType();
+    const char *GetReason();
+
+private:
+    s32 mType;           /* 0x00 */
+    char mReason[0x100]; /* 0x04 */
+};
 
 class Utilities {
 public:

@@ -97,6 +97,8 @@ flag: without it four functions of `LanTheaterEmulator` stop matching (both cons
 - **`text[i] = Copy(value);`** works out the address of `text[i]` before the call; where the game does it after, the result goes to a local first.
 - **An object made in memory already asked for** is stored twice: `mAddress = Alloc(size); mAddress = new (mAddress) XuidAddress;`, with a
   placement `operator new` declared `throw()`, which is what tests the pointer for null (`GameBrowserGameImpl::func_005A83D8`).
+- **Two argument moves swapped before a call to the C library:** look at the type it returns. `sprintf`
+  declared `void` instead of `int` loads its arguments in another order (`HostedLanGame::HostedLanGame`).
 - **`movn` of 0 right before a branch on the same pointer:** `int code = player != 0 ? 0 : 'ntfn';` and then `if (player != 0)`; set
   inside the `if`, the 0 goes to the delay slot (`LanTheaterEmulator::func_005AFDA8`).
 - **Two saved registers swapped in a function with an object to destroy:** try an early `return` instead of `else`; each way out counts
