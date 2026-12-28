@@ -119,19 +119,6 @@ void func_005691D8()
 {
 }
 
-void func_005696D0(s32 arg0, s32 arg1)
-{
-    if ((arg1 == 0xFFFF) && (arg0 == 1))
-    {
-        data_0084DF18 = &data_0070B778;
-    }
-}
-
-void func_00569710()
-{
-    func_005696D0(1, 0xFFFF);
-}
-
 void func_00569740()
 {
     func_0052F748();

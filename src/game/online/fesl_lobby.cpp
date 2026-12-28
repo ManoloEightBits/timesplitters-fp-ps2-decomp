@@ -23,13 +23,18 @@ extern s32 data_0084FAE0;
 extern s32 data_0084FAE8;
 extern s32 data_0084FAEC;
 extern s32 data_0084FAF0;
-extern struct UnkObj84FAF8 {
+extern u32 data_0084FB08;
+}
+
+class UnkObj84FAF8 {
+public:
+    UnkObj84FAF8() { mField00 = 0; mField08 = 0; }
     s64 mField00;
     s32 mField08;
     s32 pad0C;
-} data_0084FAF8;
-extern u32 data_0084FB08;
-}
+};
+
+UnkObj84FAF8 data_0084FAF8;
 
 class FeslTransactor56ECF8 {
 public:

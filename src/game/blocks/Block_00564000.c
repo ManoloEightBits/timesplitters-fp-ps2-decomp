@@ -43,19 +43,6 @@ s32 func_00564058(s32 *arg0)
     return data_0084C6F4;
 }
 
-void func_00564088(s32 arg0, s32 arg1)
-{
-    if ((arg1 == 0xFFFF) && (arg0 == 1))
-    {
-        data_006FE558 = &data_0070B768;
-    }
-}
-
-void func_005640C8()
-{
-    func_00564088(1, 0xFFFF);
-}
-
 void func_005640F8()
 {
     func_00596CF0(data_006FEE04, "http://largedownloads.ea.com/pub/misc/TSFP/");

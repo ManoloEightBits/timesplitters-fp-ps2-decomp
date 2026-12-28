@@ -12,7 +12,7 @@ State: 10,378 functions, 24.755% of the EE code, SHA-1 identical, nothing half d
 
 1. **More game C++** between the limits of `.ctors`: `0x0055C000..0x005701C8` is matched between 21% and 57% by block and still in C blocks
    (`func_0056C6B0`, `func_0056C7A0` and `func_0056CBE8` are done in `src/game/online/fesl_match.cpp`, and `func_00565B08` in `src/game/online/messenger_callback.cpp`).
-2. The game's three functions of global objects that match but are written by hand (`func_00564088`, `func_005696D0`, `func_0056FB08`).
+2. ~~The game's three functions of global objects that match but are written by hand (`func_00564088`, `func_005696D0`, `func_0056FB08`).~~ Done (`src/game/online/globals_00564088.cpp`, `src/game/online/globals_005696D0.cpp`, `src/game/online/fesl_lobby.cpp`).
 3. Remaining Fesl classes split across `misc.cpp`, `misc_sweep.cpp` and `service_destructors.cpp` (item 8, "Fesl", below).
 
 Done earlier on 2026-12-28:
@@ -24,6 +24,7 @@ Done earlier on 2026-12-28:
 - `src/game/online/globals_0056DCB8.cpp` (`0x0056CEE0..0x0056DD68`): `func_0056CF10`, `func_0056D1F8`, `func_0056D7C8`, `func_0056D7F0`, `func_0056DA18`, `func_0056DB40`, `func_0056DBC0`, `func_0056DC08` (with `func_0056D478` under `NON_MATCHING`, 98/108 instructions match, 10 prologue scheduling diffs).
 - `0x0056DD98..0x0056FB48`: matched `func_0056E260`, `func_0056F168`, `func_0056F460`, `func_0056F8C8`, `func_0056FA80` in `src/game/blocks/Block_0056C000.c` (1,356 bytes); `func_0056DDD8` (277/289 words, 12 `ld`/`lw`/`lwc1` scheduling diffs) in `Block_0056C000.c` and `func_0056ECF8` (243/262 insns, switch 100%, loop strength-reduction + `CARS`/`CATS`/`TEAMS` branch diffs) in `src/game/online/fesl_lobby.cpp` under `#ifdef NON_MATCHING`.
 - `src/game/online/fesl_patch.cpp` (`0x0056FB48..0x005701C8`): matched `func_0056FC68` (288 B), `func_0056FD88` (128 B), `func_0056FE08` (172 B), `func_0056FFF8` (108 B); `func_0056FB78` (57/59 insns, 1 swapped pair) and `func_0056FEB8` (77/79 insns, 1 swapped `lui` pair) under `#ifdef NON_MATCHING`.
+- Replaced the three hand-written global-object stubs (`func_00564088`, `func_005696D0`, `func_0056FB08` and their `_GLOBAL__I_` callers) with real C++ globals in `src/game/online/globals_00564088.cpp`, `src/game/online/globals_005696D0.cpp`, and `src/game/online/fesl_lobby.cpp`.
 - `TransactorImpl` getters/setter and `NameValuePair` moved to `transactor.cpp` and `misc.cpp` (eliminating all `UnkObj` in `misc.cpp`
   and dropping `NameValuePair` from `misc_sweep.cpp`), and `game_browser.cpp` / `game_browser_extra.cpp` consolidated into
   `gamebrowser*.cpp`.

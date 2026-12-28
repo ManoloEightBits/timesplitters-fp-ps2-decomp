@@ -134,11 +134,6 @@ s32 func_0056F5E8(s32 *arg0, s32 *arg1)
     return data_0084FAD8;
 }
 
-void func_0056FB48()
-{
-    func_0056FB08(1, 0xFFFF);
-}
-
 void func_005D7D54(s32, s32, s32);
 extern s32 data_0084FAD0;
 void func_0056F640(s32 arg0)
@@ -319,23 +314,6 @@ void func_0056CF10(void)
 }
 
 extern s32 data_0084FAF8;
-
-/* Synthesized from m2c (0x0056FB08) */
-typedef struct UnkObj56FB08_elem
-{
-    char pad00[0x8];
-    s32 mField08; /* 0x08 */
-} UnkObj56FB08_elem;
-
-void func_0056FB08(s32 arg0, s32 arg1)
-{
-    if ((arg1 == 0xFFFF) && (arg0 == 1))
-    {
-        (*(s64 *)((u8 *)&data_0084FAF8)) = 0;
-        ((UnkObj56FB08_elem *)(u8 *)(&data_0084FAF8))->mField08 = 0;
-    }
-}
-
 extern s32 data_0084FAAC;
 extern s32 data_0084FAB0;
 extern s64 data_0084FAB8;
