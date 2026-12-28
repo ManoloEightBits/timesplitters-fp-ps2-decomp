@@ -507,7 +507,11 @@ is handed the requests by `LanTransportInterceptor` and exchanges datagrams with
   later with the games whose data (`GDAT`) is less than three seconds old. It keeps up to 16; the first is the one hosted here.
 - To enter (`EGAM`): the host passes the request on to its game (`EGRQ`) and sends back the answer (`EGEG`); a player who is not in
   the game five seconds after that is thrown out (`KICK`).
-- The details (`GDET`) are read with `GetBasicAttribute`, like the basic data: it looks like a mistake of the original.
+- The details (`GDET`) are read with `GetBasicAttribute`, like the basic data (`docs/BUGS.md`).
+
+The answers of the messenger service (`include/fesl/messenger.h`, 2026-12-28) read their fields when made. Eight of their members were used first
+by a file of the game, so the linker kept that file's copy (`0x005F94A0..0x005F9BA0`, with a frame pointer) and only the C2
+constructors come from the library. Two of them have mistakes (`docs/BUGS.md`).
 
 The answers of the theater service (`theaterresults.cpp`) read their fields when they are made. A game whose platform (`PL`) is
 an Xbox has the console's identifier in the place of its address. The join mode comes as a letter: `O`, `W` or `C`.

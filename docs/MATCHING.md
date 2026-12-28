@@ -102,6 +102,9 @@ flag: without it four functions of `LanTheaterEmulator` stop matching (both cons
   callee: `func_0014E8F0` returns `s32`, and three callers matched with that alone. Tried on 2,549 near drafts
   (`result_types.py`, 2026-12-28), it is a rare cause: 19 came closer, and only one through `sprintf`. The 217 prototypes in `src/` that said `void`
   against the definition are corrected (`one_prototype.py --results`), and none of their callers changed.
+- **A comparison computed in `$t7` and then moved to `$v0`** (`xori`, `sltiu`, `move`), after a `beq` for another value: a `switch` with
+  a `return` in each `case`, the one that returns 1 first, and `return 0` after it (`MessengerReceiveResult::GetType`). `if`
+  chains, ternaries and other result types leave it in `$v0`.
 - **`movn` of 0 right before a branch on the same pointer:** `int code = player != 0 ? 0 : 'ntfn';` and then `if (player != 0)`; set
   inside the `if`, the 0 goes to the delay slot (`LanTheaterEmulator::func_005AFDA8`).
 - **Two saved registers swapped in a function with an object to destroy:** try an early `return` instead of `else`; each way out counts

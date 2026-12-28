@@ -44,7 +44,7 @@ def group_file(cls_name):
         ('Theater', 'theaterresults.cpp'),
         ('Ranking', 'ranking.cpp'),
         ('Club', 'club.cpp'),
-        ('Messenger', 'messenger.cpp'),
+        ('Messenger', 'messengerresults.cpp'),
         ('HTTPFile', 'http_file.cpp'),
         ('Service', 'service.cpp'),
         ('GameBrowser', 'game_browser.cpp'),

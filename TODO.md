@@ -234,9 +234,9 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      every one with a cause of its own.
    - By hand, with types: `func_002EF3E8` (11 of 34 words differ), `func_00148FA8` (27 of 44), `func_002EA060`,
      `func_002E7A88`, `func_002E7640`.
-   - `MessengerRosterResult`'s constructor is still `func_005F9890` (C1) and `func_005FC348` (C2) in C, with its real name
-     known. C1 was compiled with the game's flags and C2 with the library's, so no single file gives both, and the rule
-     for spare copies does not apply (both have an address). It needs the inline constructor and the code that uses it.
+   - The constructors of `MessengerPresenceResult` and `MessengerRosterResult` (C1 with the game's flags, C2 with the library's) are
+     written once, in `include/fesl/messengerconstructors.h`. The owner decided (2026-12-28) to widen the rule for spare copies to these two
+     (`docs/STANDARDS.md`, "Copies the linker threw away").
    - `chrdata_s` (`docs/BINARY.md`): not named yet are the timers at +0xB38/+0xB3C, the pointer at +0xBF8 (its fields do not
      fit TS2's `setupNPC_s`) and whether the weapon at +0x1E0 is TS2's `gunright` or a single one.
    - Function starts: 37 old ones (from the split or an early `jr $ra`) have a branch that crosses them, such as
@@ -274,11 +274,13 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      (`0x005AEAE8..0x005B15E0`) is complete too (`lantheateremulator.cpp`, `include/fesl/lan.h`). The answers of the
      theater service are all in `theaterresults.cpp` (complete), its requests in `theaterservice.cpp`, and `LanGame`, `HostedLanPlayer`
      and `HostedLanGame` in `langame.cpp` (complete).
+   - Mistakes of the original game (the owner's choice, 2026-12-28): one process to find, mark and list them, as in a bug tracker
+     (`docs/STANDARDS.md`, "Original bugs"; `docs/BUGS.md`; `original_bugs.py`).
+   - The messenger service is complete: its answers in `messengerresults.cpp` and, for the copies a file of the game emitted,
+     `src/game/online/messenger_results.cpp` (`include/fesl/messenger.h`); its requests in `messengerservice.cpp`.
    - Other classes still have their methods in two or more files (`*_2.cpp`, `*_sweep.cpp`, `misc.cpp`, with `UnkObj` casts): give each one
      its fields in one file, as with those (`drop_class.py` takes out the old ones).
-   - Under `NON_MATCHING`, with a note of what was tried: `TransactorImpl::func_00599940` (11 of 161), `ClubMemberListItem::Init` (2 words of 45),
-     `MessengerReceiveResult::GetType` (4 of 8) and
-     `MessengerPresenceResult::MessengerPresenceResult` (its two copies have different flags, like `MessengerRosterResult`'s).
+   - Under `NON_MATCHING`, with a note of what was tried: `TransactorImpl::func_00599940` (11 of 161), `ClubMemberListItem::Init` (2 words of 45).
    - The listeners the game emitted, with a frame pointer: `0x005F8050..0x005FAC50`.
    - **C/C++ runtime (the owner's choice, 2026-12-28):** the 15 near misses are done, and the two stretches of gcc 2.96
      (`docs/MATCHING.md`) are complete. Left: find the compiler of `0x005B15E0..0x005B1BC0`.

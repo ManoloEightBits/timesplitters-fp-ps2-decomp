@@ -537,9 +537,29 @@ def copy_group(name):
 SPARE_COPIES = []  # (object, name, matching twin) of the copies compare_object() ignored in this run
 
 
-def compare_object(obj_path, game, addresses, verbose=False, found=None):
-    """Compare each function of an object with the game. Returns (bytes matched, functions matched, problems)."""
+# Copies the original linker threw away: a constructor in a header, compiled by a file of the game and by the library with
+# other flags, of which the game keeps C1 from one and C2 from the other. {(source, copy that is not the game's): the source
+# whose copy is}. Only with the owner's agreement, one by one (docs/STANDARDS.md, "Copies the linker threw away").
+_LIBRARY, _GAME = 'src/fesl/messengerresults.cpp', 'src/game/online/messenger_results.cpp'
+DISCARDED_COPIES = {
+    (_LIBRARY, '_ZN4Fesl23MessengerPresenceResultC1EPNS_11TransactionE'): _GAME,
+    (_LIBRARY, '_ZN4Fesl21MessengerRosterResultC1EPNS_11TransactionE'): _GAME,
+    (_GAME, '_ZN4Fesl23MessengerPresenceResultC2EPNS_11TransactionE'): _LIBRARY,
+    (_GAME, '_ZN4Fesl21MessengerRosterResultC2EPNS_11TransactionE'): _LIBRARY,
+}
+
+
+def discarded_in(source):
+    """{copy: source with the one the game keeps} of the copies the linker threw away in this source."""
+    rel = Path(source).resolve().relative_to(ROOT).as_posix()
+    return {name: owner for (path, name), owner in DISCARDED_COPIES.items() if path == rel}
+
+
+def compare_object(obj_path, game, addresses, verbose=False, found=None, discarded=None):
+    """Compare each function of an object with the game. Returns (bytes matched, functions matched, problems). A copy
+    named in `discarded` that differs is not a problem if another copy of it matches here: build_and_compare() checks the rest."""
     matched, count, problems = 0, 0, []
+    unlike = []
     spare, twins = [], {}
     for name, _, words, notes in object_functions(obj_path):
         address = addresses.get(name)
@@ -550,6 +570,9 @@ def compare_object(obj_path, game, addresses, verbose=False, found=None):
             problems.append('%s: no address (not in %s nor a linkonce section of the game)' % (name, SYMBOLS.name))
             continue
         diffs, unchecked, theirs = compare_function(game, address, words, notes, addresses)
+        if diffs and name in (discarded or ()):
+            unlike.append(name)
+            continue
         if diffs:
             lines = ['    +0x%03x  ours %08X  game %08X' % (4 * i, words[i], theirs[i]) for i in diffs[:12]]
             problems.append('%s: %d of %d words differ at 0x%08X\n%s' % (name, len(diffs), len(words), address,
@@ -573,6 +596,11 @@ def compare_object(obj_path, game, addresses, verbose=False, found=None):
         SPARE_COPIES.append((str(obj_path), name, twin))
         if verbose:
             print('  ignored: the game has no %s (its copy %s matches)' % (name, twin))
+    for name in unlike:
+        if twins.get(copy_group(name)) is None:
+            problems.append('%s: differs from the game, and no other copy of it matches in this file' % name)
+        elif verbose:
+            print('  ignored: the linker threw away this %s (its copy %s matches)' % (name, twins[copy_group(name)]))
     return matched, count, problems
 
 
@@ -703,7 +731,13 @@ def build_and_compare(game, addresses, sources=None, defines=(), verbose=False, 
         objects = list(pool.map(lambda s: build(s, list(defines)), sources))
     found, failed = [], 0
     for source, obj in zip(sources, objects):
-        _, _, problems = compare_object(obj, game, addresses, verbose, found)
+        discarded = discarded_in(source)
+        _, _, problems = compare_object(obj, game, addresses, verbose, found, discarded)
+        for name, owner in discarded.items():  # the copy the game keeps has to match in its own file
+            kept = []
+            compare_object(build(ROOT / owner, list(defines)), game, addresses, False, kept, discarded_in(ROOT / owner))
+            if name not in {n for _, _, n in kept}:
+                problems.append('%s: thrown away here, but the copy of %s does not match' % (name, owner))
         failed += len(problems)
         if report:
             report(source, problems)

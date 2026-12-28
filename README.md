@@ -15,11 +15,11 @@ SHA-1 checksum of the target binary.
 <!-- progress:begin -->
 | Metric | Matched | Total | Share | Progress |
 | :--- | ---: | ---: | ---: | :--- |
-| **EE code bytes** (`.text`, `.obInstGfx`, linkonce functions) | **1,266,372 B** | 5,208,592 B | **24.313%** | `█████░░░░░░░░░░░░░░░` |
-| **Game code** | **1,080,744 B** | 4,671,360 B | **23.136%** | `█████░░░░░░░░░░░░░░░` |
-| **Libraries (C/C++ runtime, Sony SDK, Fesl, ...)** | **185,628 B** | 537,232 B | **34.553%** | `███████░░░░░░░░░░░░░` |
-| **Matched functions (`verify.py`)** | **10326** | ~15,576 | **66.294%** | `██████████████░░░░░░` |
-| **Rebuild (`rebuild.py`)** | **10,326 C/C++ functions linked** | `08282131...4303` | **SHA-1 MATCH** | `████████████████████` |
+| **EE code bytes** (`.text`, `.obInstGfx`, linkonce functions) | **1,268,424 B** | 5,208,592 B | **24.353%** | `█████░░░░░░░░░░░░░░░` |
+| **Game code** | **1,082,260 B** | 4,671,360 B | **23.168%** | `█████░░░░░░░░░░░░░░░` |
+| **Libraries (C/C++ runtime, Sony SDK, Fesl, ...)** | **186,164 B** | 537,232 B | **34.652%** | `███████░░░░░░░░░░░░░` |
+| **Matched functions (`verify.py`)** | **10335** | ~15,576 | **66.352%** | `██████████████░░░░░░` |
+| **Rebuild (`rebuild.py`)** | **10,335 C/C++ functions linked** | `08282131...4303` | **SHA-1 MATCH** | `████████████████████` |
 <!-- progress:end -->
 
 ---
@@ -62,6 +62,7 @@ Details in [docs/BINARY.md](docs/BINARY.md).
 - `docs/BINARY.md`: what the target binary contains and how it was examined.
 - `docs/MATCHING.md`: the compiler candidates, how to choose one, and source patterns the compiler needs.
 - `docs/TOOLS.md`: machine setup, the work folder, compilers, the network sandbox, and every tool.
+- `docs/BUGS.md`: the mistakes of the original game, kept byte for byte and marked in the source.
 - `include/common/`: fixed-width R5900 types (`types.h`).
 - `config/splat/tsfp.yaml`: how splat splits `SLUS_211.48` (in a work folder outside the repo).
 - `rebuild/`: `rebuild.py` rebuilds `SLUS_211.48` from the split and checks the SHA-1 (`rebuild/README.md`).

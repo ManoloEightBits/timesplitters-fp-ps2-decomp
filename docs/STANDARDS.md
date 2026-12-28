@@ -12,7 +12,19 @@ day-one decomp guide), adapted to this game.
   game's code. The game's code is C (decided 2026-12-21), in GCC 3.2's default dialect (C89 with GNU extensions:
   `//` comments, no C99 `for` declarations); Fesl's code and the game's online glue (`online/fesl_match.cpp`) are
   C++98: no `nullptr`, `auto`, range-for, `static_assert` or anything later than what GCC 3.2 accepts.
-- Original bugs are kept byte for byte and marked with `// BUG:`.
+- Original bugs are kept byte for byte and marked ("Original bugs", below).
+
+## Original bugs
+The mark in the source is the only record; `docs/BUGS.md` is written from the marks and never by hand (2026-12-28).
+1. **Find.** `original_bugs.py scan` after each batch, and whatever looks wrong while writing a function. First rule out our
+   own mistake: a wrong type, structure size or variable that m2c left. Matching bytes do not prove that our reading is right.
+2. **Mark**, inside the function and right before the line:
+   - `/* BUG(kind): text */` when the code alone shows it; `/* BUG?(kind): text */` when it depends on what was meant;
+   - `/* NOT A BUG: text */` for what `scan` reports and is not one, with the reason. `scan` then skips that function.
+
+   The kinds are in the tool (`overflow`, `uninitialized`, `wrong-field`, `logic`, `leak`, `null`). The text says what happens and
+   when, not how to fix it. The same bug in two functions has the same text in both, and is one entry.
+3. **List.** `original_bugs.py write`. `check_all.py` fails if a mark is badly written or `docs/BUGS.md` is out of date.
 
 ## Readability at draft time
 - **Canonical types & no raw address casts:** one definition per structure across `include/` and `src/`, with field
@@ -71,6 +83,13 @@ day-one decomp guide), adapted to this game.
   **If it causes trouble:** `verify.py -v | grep "ignored:"` lists every copy that relies on the rule. To go back,
   remove `copy_group`/`SPARE_COPIES` from `verify.py` and `spare` from `rebuild.py`; the files that then fail are the ones
   to return to `func_<addr>` in their blocks.
+- **Copies the linker threw away (owner's decision, 2026-12-28).** A constructor the game compiled in two places with different
+  flags, keeping C1 from one file and C2 from the other, is written once, and each file gives one copy right and the other one
+  wrong. `verify.py` and `rebuild.py` ignore the wrong one, although it has an address, only if all of this holds:
+  1. the pair (file, copy) is in `DISCARDED_COPIES` of `verify.py`. It has the constructors of `MessengerPresenceResult` and
+     `MessengerRosterResult`, the only two in the game; adding another needs the owner's agreement;
+  2. another copy of the same one, in the same file, matches byte for byte;
+  3. the other file of the entry gives the ignored copy, byte for byte, and that is the one linked.
 - **Where code goes:** code whose original TU is not known yet goes in `src/game/blocks/Block_<address>.c`, one file
   per 16 KB block of the binary (`Block_00104000.c` holds `0x00104000..0x00107FFF`), as in Whirl Tour; a block that
   a region boundary cuts is split at it (`Block_005701C8.c` holds the libraries' part of block `0x00570000`): the

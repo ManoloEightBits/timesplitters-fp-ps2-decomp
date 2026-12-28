@@ -224,7 +224,10 @@ def resolve_local_data(source, dest, addresses, game):
     return resolved
 
 
-def classify(obj, addresses):
+THROWN_AWAY = 'the game keeps the copy of another file'
+
+
+def classify(obj, addresses, discarded=()):
     """({function: size} that can be linked, {function: why not}) for one object of -ffunction-sections."""
     symbols = obj.symbols()
     linked, kept, calls = {}, {}, {}
@@ -247,6 +250,8 @@ def classify(obj, addresses):
                     reason = "uses data from its own object file that the game's copy doesn't confirm"
             elif not 0 < target_section < len(obj.sections) and target not in addresses:
                 reason = 'refers to %s, which has no address in config/symbols.txt' % target
+        if name in discarded:
+            reason = THROWN_AWAY
         if reason:
             kept[name] = reason
         else:
@@ -280,7 +285,7 @@ def compile_functions(source, addresses, game):
         verify.compile_source(rel_src, raw.relative_to(ROOT), compiler, cflags)
         stamp.write_text(key)
     resolve_local_data(raw, settled, addresses, game)
-    linked, kept = classify(verify.Elf32(settled), addresses)
+    linked, kept = classify(verify.Elf32(settled), addresses, verify.discarded_in(source))
     if kept:
         # One suffix per source file, so equal names from different objects do not clash.
         unlinked = UNLINKED + '_' + re.sub(r'\W', '_', str(under.with_suffix('')))
@@ -424,6 +429,9 @@ def main():
                     functions[name] = (obj, section)
                     sizes[name] = size
                 kept_all.update(kept)
+            # docs/STANDARDS.md, "Copies the linker threw away": not a problem when the other file's copy is linked
+            for n in [n for n, why in kept_all.items() if why == THROWN_AWAY and n in functions]:
+                del kept_all[n]
             if not args.quiet:
                 print('linking %d C/C++ functions (%d bytes); %d kept as assembly'
                       % (len(functions), sum(sizes.values()), len(kept_all)))
