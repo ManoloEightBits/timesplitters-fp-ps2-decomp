@@ -494,7 +494,7 @@ void func_002AB928(UnkObj2AB928 *arg0)
 
 void func_002AADB8(void *);
 void func_00111CB0(s32);
-void func_0018F328(void *);
+void propDelete(void *);
 void func_0029FD00(void *, void *, s32, s32, s32);
 
 /* Synthesized from m2c (0x002AB148) */
@@ -547,7 +547,7 @@ void func_002AB148(UnkObj2AB148 *arg0)
             temp_a0_3 = *temp_a0_2;
             if ((temp_a0_3 != ((void *)0)) && !(((UnkObj2AB148_temp_a0_3 *)temp_a0_3)->mField28 & 0x80000000))
             {
-                func_0018F328(temp_a0_3);
+                propDelete(temp_a0_3);
             }
         }
         item->mField14C = ((void *)0);

@@ -841,7 +841,7 @@ void func_00196E80();
 void func_00111CB0(s32);
 void func_0018C060(void *, s32, void *);
 void func_0018C3A8(void *, s32);
-void func_0018F328(void *);
+void propDelete(void *);
 void func_001B3F60(void *);
 s32 func_001D8628(s32);
 void func_001E39E0(void *);
@@ -1019,14 +1019,14 @@ void func_00295AD8(UnkObj295AD8 *arg0, s32 arg1)
             {
                 (*(s32 (**)(void *, s32))((u8 *)who + 0x158))(who, 0);
             }
-            func_0018F328(who);
+            propDelete(who);
         }
     }
 }
 
 void func_00111A00(void *);
 void func_00111B00(void *);
-u32 func_00277E40();
+u32 newrnd();
 void func_00296CB8(void *, s32, u8, s32, s32, s32, f32);
 s32 func_003AF7F8(u16, s32 *, s32 *, void *);
 
@@ -1083,7 +1083,7 @@ void func_00296CF0(s32 arg0, s32 arg1, s32 arg2, f32 fparg0)
     if (func_003AF7F8(((UnkObj296CF0_temp_s2 *)temp_s2)->mField94, &sp30, &sp34, &sp38) != 0)
     {
         int tmp2 = ((sp34 - sp30) + 1);
-        temp_s0 = sp34 + (func_00277E40() % tmp2);
+        temp_s0 = sp34 + (newrnd() % tmp2);
         temp_s5 = temp_s2 + 0x64;
         temp_f20 = (fparg0 * 2e+01f) + 1e+01f;
         func_00111B00(&sp0);

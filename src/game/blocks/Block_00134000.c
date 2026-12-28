@@ -12,8 +12,8 @@ s32 memAllocAlign64(s32, s32, s32);                // 0x00107B28
 s32 func_00134F90(s32, s32);                     // 0x00134F90
 s32 func_001350E0(s32, s32, s32, s32, s32, s32); // 0x001350E0
 s32 func_001352C8(s32 arg0);                             // 0x001352C8
-s32 func_00135B70();                             // 0x00135B70
-s32 func_00135BE8(s32, s32, s32 *);              // 0x00135BE8
+s32 fileSize();                             // 0x00135B70
+s32 fileLoad(s32, s32, s32 *);              // 0x00135BE8
 s32 fileLoadTo(s32, s32, s32);                // 0x00136138
 s32 func_002C7610();                             // 0x002C7610
 s32 func_002C7788(s32, s32, s32);                // 0x002C7788
@@ -89,7 +89,8 @@ s32 func_001358F8()
     return temp_v0;
 }
 
-s32 func_00135BE8(s32 arg0, s32 arg1, s32 *arg2)
+// name: TS2 OPM53 SCUS-97176 symtab fileLoad (file/file.c)
+s32 fileLoad(s32 arg0, s32 arg1, s32 *arg2)
 {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -97,7 +98,7 @@ s32 func_00135BE8(s32 arg0, s32 arg1, s32 *arg2)
     s32 var_s2;
 
     var_s2 = 0;
-    temp_v0 = func_00135B70();
+    temp_v0 = fileSize();
     var_s1 = temp_v0;
     if (temp_v0 > 0)
     {
@@ -135,7 +136,8 @@ void func_00136D88()
     func_00104418(data_007A09C0);
 }
 
-void func_00136DF8()
+// name: TS2 OPM53 SCUS-97176 symtab AllocReset (file/inflate.c)
+void AllocReset()
 {
     data_007A0998 = data_007A09C0;
 }
@@ -216,7 +218,7 @@ void func_00135C88(s32 arg0, s32 arg1, s32 arg2)
 {
     if (func_001359C8(arg0, arg2) == 0)
     {
-        func_00135BE8(arg0, arg1, arg2);
+        fileLoad(arg0, arg1, arg2);
     }
 }
 
@@ -321,7 +323,8 @@ s32 func_00134F90(s32 arg0, s32 arg1)
 }
 
 /* Synthesized from m2c (0x00135B00) */
-s32 func_00135B00(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab fileSizeSingleFile (file/file.c)
+s32 fileSizeSingleFile(s32 arg0)
 {
     s32 temp_s0;
     s32 temp_v0;
@@ -673,7 +676,7 @@ s32 func_00135D08(s32 arg0)
     }
     else
     {
-        var_s0 = func_00135BE8(arg0, 2, 0);
+        var_s0 = fileLoad(arg0, 2, 0);
     }
     func_00136118(arg0, 0);
     return var_s0;
@@ -860,7 +863,7 @@ void func_00134038(s32 arg0, void *arg1, s32 arg2)
     {
         if (((UnkObj134038_var_s0 *)((void *)((u8 *)arg1 + (var_s1 * 0x18))))->mField00 != 0x454D5059)
         {
-            ((UnkObj134038_var_s0 *)((void *)((u8 *)arg1 + (var_s1 * 0x18))))->mField14 = func_00135B00(((UnkObj134038_var_s0 *)((void *)((u8 *)arg1 + (var_s1 * 0x18))))->mField04);
+            ((UnkObj134038_var_s0 *)((void *)((u8 *)arg1 + (var_s1 * 0x18))))->mField14 = fileSizeSingleFile(((UnkObj134038_var_s0 *)((void *)((u8 *)arg1 + (var_s1 * 0x18))))->mField04);
         }
     }
     temp_t2 = (arg0 * 4) + (u8 *)&data_007A0598;

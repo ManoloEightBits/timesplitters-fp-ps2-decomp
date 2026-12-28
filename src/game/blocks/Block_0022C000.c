@@ -55,7 +55,7 @@ void func_0022F950(void)
 
 }
 
-extern char data_00660F38;
+extern char weather;
 void ipContrast(s32);
 
 /* Synthesized from m2c (0x0022E7A0) */
@@ -71,7 +71,7 @@ void func_0022E7A0(void)
 
     if ((currentview != ((void *)0)) && (0.15f < data_00805228))
     {
-        temp_f1 = (s32) (2.0f * (1.0f - data_00805228) * ((UnkObj22E7A0_elem *)(u8 *)(((currentview->num * 4) + &data_00660F38)))->mField44 * 4e+01f);
+        temp_f1 = (s32) (2.0f * (1.0f - data_00805228) * ((UnkObj22E7A0_elem *)(u8 *)(((currentview->num * 4) + &weather)))->mField44 * 4e+01f);
         if (temp_f1 > 0)
         {
             ipContrast(temp_f1);
@@ -223,7 +223,7 @@ void func_005D7F08(void *, s32, s32);
 void weatherReset(void)
 {
 
-    func_005D7F08(&data_00660F38, 0, 0x74);
+    func_005D7F08(&weather, 0, 0x74);
     if (data_00805210 != 0)
     {
         weatherRainReset();
@@ -294,7 +294,7 @@ typedef struct UnkObj22C320_elem
 void func_0022C320(void)
 {
     int tmp1 = (!(!data_00805214) ? 0x20 : 0x64);
-    ((UnkObj22C320_elem *)(u8 *)(&data_00660F38))->mField28 = memAlloc(tmp1 * 0xF0, 1);
+    ((UnkObj22C320_elem *)(u8 *)(&weather))->mField28 = memAlloc(tmp1 * 0xF0, 1);
 }
 
 extern f32 data_0080522C;
@@ -372,7 +372,7 @@ void weatherRestart(void)
     UnkObj22EA88_elem *tmp2 = ((UnkObj22EA88_elem *)(u8 *)(&data_00805200));
     *(f32 *)&tmp2->mField04 = 0.0f;
     ((UnkObj22EA88_elem *)(u8 *)(&data_00805200))->mField08 = 0;
-    var_t3 = &data_00660F38;
+    var_t3 = &weather;
     var_t2 = 5;
     do
     {
@@ -490,7 +490,7 @@ void func_0022D388(s32 arg0, UnkObj22D388_arg1 *arg1)
     }
 }
 
-extern s32 data_00660F00;
+extern s32 defaultweather;
 
 /* Synthesized from m2c (0x0022EC20) */
 
@@ -500,21 +500,21 @@ void weatherSet(s32 arg0, s32 *arg1)
 
     if (arg0 == 0)
     {
-        ((Weather *)&data_00660F38)->data = &data_00660F00;
-        ((Weather *)&data_00660F38)->id = 1;
+        ((Weather *)&weather)->data = &defaultweather;
+        ((Weather *)&weather)->id = 1;
     }
     else
     {
-        ((Weather *)&data_00660F38)->id = arg0;
-        ((Weather *)&data_00660F38)->data = arg1;
+        ((Weather *)&weather)->id = arg0;
+        ((Weather *)&weather)->data = arg1;
     }
-    ((Weather *)&data_00660F38)->mField14 = 9.0f;
-    ((Weather *)&data_00660F38)->mField18 = 9.0f;
-    ((Weather *)&data_00660F38)->mField1C = 9.0f;
-    ((Weather *)&data_00660F38)->time = 0;
-    ((Weather *)&data_00660F38)->mField08 = 0;
-    ((Weather *)&data_00660F38)->mField0C = 0;
-    ((Weather *)&data_00660F38)->mField10 = 0;
+    ((Weather *)&weather)->mField14 = 9.0f;
+    ((Weather *)&weather)->mField18 = 9.0f;
+    ((Weather *)&weather)->mField1C = 9.0f;
+    ((Weather *)&weather)->time = 0;
+    ((Weather *)&weather)->mField08 = 0;
+    ((Weather *)&weather)->mField0C = 0;
+    ((Weather *)&weather)->mField10 = 0;
 }
 
 extern s32 data_00646008;
@@ -572,7 +572,7 @@ void func_0022C378(UnkObj22C378 *arg0, UnkObj22C378_arg1 *arg1, f32 fparg0)
     arg0->mField08 = 0;
     arg0->mField0C = func_00277F18() * 0.5f + 0.5f;
     arg0->mField24 = 0;
-    if (((Weather *)&data_00660F38)->mField44[arg1->mField214] == 1.0f && func_00277F18() - 0.9f < arg1->mField338 && (func_00277F18() > 0.5f || fparg0 < 0.0f))
+    if (((Weather *)&weather)->mField44[arg1->mField214] == 1.0f && func_00277F18() - 0.9f < arg1->mField338 && (func_00277F18() > 0.5f || fparg0 < 0.0f))
     {
         size = (*now == 1 || *now == 2) ? 0.01f : 0.035f;
         arg0->mField24 = 1;
@@ -627,7 +627,7 @@ void weatherFireFlyRestart(void)
     func_0022AFD0();
     for (i = 0; i < 6; i++)
     {
-        ((Weather *)&data_00660F38)->mField2C[i] = 0;
+        ((Weather *)&weather)->mField2C[i] = 0;
     }
     for (k = 0; k < 200; k++)
     {
@@ -638,7 +638,7 @@ void weatherFireFlyRestart(void)
 
 extern s32 bgNumRooms;
 extern s32 lvlevelnum;
-void **func_0016CDD0(s32);
+void **bgGetWeather(s32);
 
 /* Synthesized from m2c (0x0022F2C0) */
 typedef struct UnkObj22F2C0
@@ -663,7 +663,7 @@ s32 weatherIsInsideWeatherBounds(UnkObj22F2C0 *arg0, s32 arg1, s32 *arg2, s32 ar
     {
         if (arg2[i] > 0 && arg2[i] <= bgNumRooms)
         {
-            Box **list = (Box **)func_0016CDD0(arg2[i]);
+            Box **list = (Box **)bgGetWeather(arg2[i]);
 
             for (n = 0; list[n] != ((void *)0); n++)
             {
@@ -765,7 +765,7 @@ void func_0022C580(s32 arg0, s32 arg1)
     dlSetBlend(0xA);
     for (i = 0; i < 100; i++)
     {
-        Drop *drop = &((Drop *)((Weather *)&data_00660F38)->mField28)[((struct { char pad00[0x214]; s32 num; } *)currentview)->num * 100 + i];
+        Drop *drop = &((Drop *)((Weather *)&weather)->mField28)[((struct { char pad00[0x214]; s32 num; } *)currentview)->num * 100 + i];
 
         if (drop->on != 0)
         {
@@ -780,7 +780,7 @@ void func_0022C580(s32 arg0, s32 arg1)
     dlSetBlend(0xB);
     for (i = 0; i < 100; i++)
     {
-        Drop *drop = &((Drop *)((Weather *)&data_00660F38)->mField28)[((struct { char pad00[0x214]; s32 num; } *)currentview)->num * 100 + i];
+        Drop *drop = &((Drop *)((Weather *)&weather)->mField28)[((struct { char pad00[0x214]; s32 num; } *)currentview)->num * 100 + i];
 
         if (drop->on != 0)
         {
@@ -796,7 +796,7 @@ void func_0022C580(s32 arg0, s32 arg1)
 }
 
 extern char data_00806118;
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x0022F6A0) */
 
@@ -814,7 +814,7 @@ void func_0022F6A0(s32 arg0)
     {
         for (j = 1; j < 17; j++)
         {
-            a[i][j] = func_00277E40() * 2.3283064e-10f * 127.0f;
+            a[i][j] = newrnd() * 2.3283064e-10f * 127.0f;
         }
     }
     for (k = 0; k < 4; k++)

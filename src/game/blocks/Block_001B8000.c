@@ -69,14 +69,14 @@ void func_001BAF10(void)
     } while (var_t3 >= 0);
 }
 
-void func_0018F3D0();
+void propDeleteCore();
 
 /* Synthesized from m2c (0x001BB688) */
 void func_001BB688(s32 arg0)
 {
     if (arg0 != 0)
     {
-        func_0018F3D0();
+        propDeleteCore();
     }
 }
 
@@ -349,7 +349,7 @@ void func_001BA9F0(s32 arg0, s32 arg1, s32 arg2)
 }
 
 extern s32 lvlevelnum;
-void func_0018F328(void *);
+void propDelete(void *);
 void *func_001A6E78(s32);
 s32 func_001B6CF8(void *, void *, void *);
 s32 func_001B6E40(void *, void *, void *);
@@ -441,7 +441,7 @@ s32 func_001B83D8(UnkObj1B83D8 *arg0, UnkObj1B83D8_arg1 *arg1)
         if (arg0->mField80 != 0) func_0028F0E0(arg0);
     }
     if (sp0 != 0) func_004FB328(arg0, arg1);
-    if (ret != 0 && sp4 != 0 && arg0 != ((void *)0)) func_0018F328(arg0);
+    if (ret != 0 && sp4 != 0 && arg0 != ((void *)0)) propDelete(arg0);
     return ret;
 }
 

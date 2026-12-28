@@ -37,7 +37,7 @@ void func_00414B78(void *arg0)
     } while ((s32) var_a0 < temp_t2);
 }
 
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x00414AC8) */
 typedef struct UnkObj414AC8_var_s0
@@ -60,7 +60,7 @@ void func_00414AC8(void *arg0)
     do
     {
         ((UnkObj414AC8_var_s0 *)var_s0)->mField00 = 0;
-        temp_v0 = func_00277E40();
+        temp_v0 = newrnd();
         var_f0 = (f32) (u32) temp_v0;
         ((UnkObj414AC8_var_s0 *)var_s0)->mField04 = (f32) (var_f0 * temp_f21 * temp_f20);
         var_s0 += 0xC;

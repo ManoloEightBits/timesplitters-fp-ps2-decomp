@@ -7,7 +7,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 extern s32 data_00660360;
-extern s32 data_00660F38;
+extern s32 weather;
 extern s32 data_0076E880;
 
 void func_002273D0()
@@ -29,7 +29,7 @@ s32 func_00227F90(s32 arg0)
 
 void *func_00227FF8()
 {
-    return &data_00660F38;
+    return &weather;
 }
 
 /* Synthesized from m2c (0x00224EF0) */
@@ -149,7 +149,7 @@ typedef struct UnkObj227FC0_elem
 // name: TS2 OPM53 SCUS-97176 symtab weatherGetCurrentWeatherData (fx/weather.c)
 s32 weatherGetCurrentWeatherData(void)
 {
-    return ((UnkObj227FC0_elem *)(u8 *)(&data_00660F38))->mField04 + (((UnkObj227FC0_elem *)(u8 *)(&data_00660F38))->mField08 * 0x28);
+    return ((UnkObj227FC0_elem *)(u8 *)(&weather))->mField04 + (((UnkObj227FC0_elem *)(u8 *)(&weather))->mField08 * 0x28);
 }
 
 extern s32 data_006875D0;

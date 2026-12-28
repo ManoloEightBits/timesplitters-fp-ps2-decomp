@@ -15,7 +15,7 @@ extern char data_006E41B0;
 extern s32 lvlevelnum;
 extern s32 data_006B4D8C;
 extern s32 data_006E3CB8;
-extern s32 data_006E3D14;
+extern s32 UseNetPads;
 extern s32 data_006E3D24;
 extern s32 data_006E3D28;
 extern s32 data_006E3D30;
@@ -69,7 +69,7 @@ void func_004F04B0()
     {
         data_006E3D28 = 0;
         data_006E3D24 = 0;
-        data_006E3D14 = 0;
+        UseNetPads = 0;
     }
 }
 
@@ -468,9 +468,9 @@ void func_004F06C0(s32 arg0)
     {
         do
         {
-            data_006E3D14 = 0;
+            UseNetPads = 0;
             func_0010F098(var_s0, &sp0, 8);
-            data_006E3D14 = 1;
+            UseNetPads = 1;
             temp_a0 = var_s0;
             var_s0 += 1;
             func_0010F2A8(func_004F6AA0(temp_a0), &sp0, 8);
@@ -658,7 +658,7 @@ s32 func_004F0638(void)
     {
         data_006E3D28 = 0;
         data_006E3D24 = 0;
-        data_006E3D14 = 0;
+        UseNetPads = 0;
         data_006E3D34 = 0;
         return 1;
     }

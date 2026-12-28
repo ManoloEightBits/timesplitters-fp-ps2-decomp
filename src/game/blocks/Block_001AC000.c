@@ -573,7 +573,7 @@ extern f32 data_0061E60C;
 void func_00111A00(void *);
 void func_00111B00(void *);
 void *func_001D45A0();
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x001AF7C8) */
 typedef struct UnkObj1AF7C8_arg2
@@ -615,7 +615,7 @@ void func_001AF7C8(s32 arg0, s32 arg1, UnkObj1AF7C8_arg2 *arg2, f32 fparg0)
     temp_s0 = ((UnkObj1AF7C8_temp_v0 *)temp_v0)->mField38;
     if (temp_s0 > 0)
     {
-        temp_s0_2 = *(s32 *)(((func_00277E40() % (u32) temp_s0) * 2) + temp_v0);
+        temp_s0_2 = *(s32 *)(((newrnd() % (u32) temp_s0) * 2) + temp_v0);
         temp_s1 = (s32) ((f32) data_0066EBA8 * 0.33f);
         temp_f20 = data_0061E60C;
         func_00111B00(&sp0);

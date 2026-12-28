@@ -39,7 +39,7 @@ s32 func_003A6A00(UnkObj3A6A00 *arg0)
 }
 
 extern s32 data_0082B778;
-void func_0018F328(s32);
+void propDelete(s32);
 s32 func_0021D038(s32);
 void func_0021D180(s32);
 
@@ -55,7 +55,7 @@ void func_003A6990(void)
         {
             func_0021D180(data_0082B778);
         }
-        func_0018F328(temp_v0);
+        propDelete(temp_v0);
     }
     return;
 }
@@ -118,7 +118,7 @@ void func_003A6230(UnkObj3A6230 *arg0, UnkObj3A6230_arg1 *arg1)
 void func_003A8450();
 void func_0018C060(void *, s32, void *);
 void *func_0018E768(s32, s32, void *, void *, s32, s32);
-s32 func_00277E40();
+s32 newrnd();
 
 /* Synthesized from m2c (0x003A7F60) */
 typedef struct UnkObj3A7F60_arg1
@@ -150,9 +150,9 @@ void func_003A7F60(s32 arg0, UnkObj3A7F60_arg1 *arg1, u32 arg2, f32 fparg0, f32 
     f32 spin[4];
     UnkObj3A7F60_temp_v0_4 *prop;
 
-    spin[0] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
-    spin[1] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
-    spin[2] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+    spin[0] = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
+    spin[1] = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
+    spin[2] = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
     spin[0] *= 6.2831855f;
     spin[1] *= 6.2831855f;
     spin[2] *= 6.2831855f;
@@ -165,15 +165,15 @@ void func_003A7F60(s32 arg0, UnkObj3A7F60_arg1 *arg1, u32 arg2, f32 fparg0, f32 
         prop->mFieldE0 *= fparg1;
         prop->mFieldE4 *= fparg1;
         prop->mFieldE8 *= fparg1;
-        prop->mFieldD0 = (f32)(u32)((u32)func_00277E40() % arg2);
-        prop->mFieldB4 = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
-        prop->mFieldB8 = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
-        prop->mFieldBC = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
-        if ((u32)func_00277E40() % 5U < 3 && arg2 != 1)
+        prop->mFieldD0 = (f32)(u32)((u32)newrnd() % arg2);
+        prop->mFieldB4 = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
+        prop->mFieldB8 = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
+        prop->mFieldBC = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
+        if ((u32)newrnd() % 5U < 3 && arg2 != 1)
         {
             prop->mField64 = -265.0f;
-            prop->mField68 = (2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f) - 1.0f) * 4.0f + -2.0f;
-            prop->mField6C = (2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f) - 1.0f) * 3.0f;
+            prop->mField68 = (2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f) - 1.0f) * 4.0f + -2.0f;
+            prop->mField6C = (2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f) - 1.0f) * 3.0f;
             prop->mFieldB4 = prop->mField64 - arg1->mField00;
             prop->mFieldB8 = prop->mField68 - arg1->mField04;
             prop->mFieldBC = prop->mField6C - arg1->mField08;

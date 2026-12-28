@@ -118,7 +118,7 @@ s32 func_00175BB8(UnkObj175BB8 *arg0)
 
 void func_001756D0(s32, void *, s32);
 s32 func_001359C8(s32, s32);
-s32 func_00135BE8(s32, s32, s32);
+s32 fileLoad(s32, s32, s32);
 void *preloadGetOb();
 
 /* Synthesized from m2c (0x00175888) */
@@ -143,7 +143,7 @@ void func_00175888(s32 arg0, s32 arg1)
         var_v0 = func_001359C8(arg0, 0);
         if (var_v0 == 0)
         {
-            var_v0 = func_00135BE8(arg0, 1, 0);
+            var_v0 = fileLoad(arg0, 1, 0);
         }
     }
     func_001756D0(var_v0, temp_v0, arg1);

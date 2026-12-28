@@ -19,7 +19,7 @@ void func_004D8530();      // 0x004D8530
 void func_004D8628();      // 0x004D8628
 s32 func_004DBC18(s32 arg0);      // 0x004DBC18
 extern char data_006D1A30;
-extern s32 data_006D6AB4;
+extern s32 creditsTextIndex;
 extern s32 creditspagetime;
 
 void func_004D8110()
@@ -60,7 +60,7 @@ void creditsEnd()
 void creditsTextReset()
 {
     creditspagetime = 0;
-    data_006D6AB4 = 0;
+    creditsTextIndex = 0;
 }
 
 /* Synthesized from m2c (0x004D9D30) */
@@ -357,14 +357,14 @@ u32 func_004DB318(UnkObj4DB318 *arg0)
 
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
-extern f32 data_006D6AD8;
+extern f32 creditstime;
 void creditsTextTick();
 
 /* Synthesized from m2c (0x004DBE68) */
 // name: TS2 OPM53 SCUS-97176 symtab creditsTick (fx/credits.c)
 void creditsTick(void)
 {
-    data_006D6AD8 += data_00669388 * (1.0f / (f32) data_0066EBA8);
+    creditstime += data_00669388 * (1.0f / (f32) data_0066EBA8);
     creditsTextTick();
 }
 
@@ -473,7 +473,7 @@ void func_004D87B8(void)
 void creditsReset(void)
 {
     creditsTextReset();
-    data_006D6AD8 = 0;
+    creditstime = 0;
 }
 
 void func_001AD710();

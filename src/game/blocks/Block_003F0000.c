@@ -16,7 +16,7 @@ void func_003F2240(UnkObj3F2240 *arg0)
 }
 
 extern void * data_006B0A30;
-void func_0018F328(s32);
+void propDelete(s32);
 
 /* Synthesized from m2c (0x003F3FB0) */
 typedef struct UnkObj3F3FB0
@@ -60,22 +60,22 @@ block_5:
         temp_a0 = ((UnkObj3F3FB0_temp_t3 *)data_006B0A30)->mField4BDC;
         if (temp_a0 != 0)
         {
-            func_0018F328(temp_a0);
+            propDelete(temp_a0);
         }
         temp_a0_2 = ((UnkObj3F3FB0_temp_t3 *)data_006B0A30)->mField4BD8;
         if (temp_a0_2 != 0)
         {
-            func_0018F328(temp_a0_2);
+            propDelete(temp_a0_2);
         }
         temp_a0_3 = ((UnkObj3F3FB0_temp_t3 *)data_006B0A30)->mField4BCC;
         if (temp_a0_3 != 0)
         {
-            func_0018F328(temp_a0_3);
+            propDelete(temp_a0_3);
         }
         temp_a0_4 = ((UnkObj3F3FB0_temp_t3 *)data_006B0A30)->mField4270;
         if (temp_a0_4 != 0)
         {
-            func_0018F328(temp_a0_4);
+            propDelete(temp_a0_4);
         }
         ((UnkObj3F3FB0_temp_t3 *)data_006B0A30)->mField4BDC = 0;
         ((UnkObj3F3FB0_temp_t3 *)data_006B0A30)->mField4BD8 = 0;
@@ -108,22 +108,22 @@ void func_003F2198(void)
     temp_t3 = ((UnkObj3F2198_temp_t2 *)data_006B0A30)->mField4BDC;
     if (temp_t3 != 0)
     {
-        func_0018F328(temp_t3);
+        propDelete(temp_t3);
     }
     temp_t3_2 = ((UnkObj3F2198_temp_t2 *)data_006B0A30)->mField4BD8;
     if (temp_t3_2 != 0)
     {
-        func_0018F328(temp_t3_2);
+        propDelete(temp_t3_2);
     }
     temp_t3_3 = ((UnkObj3F2198_temp_t2 *)data_006B0A30)->mField4BCC;
     if (temp_t3_3 != 0)
     {
-        func_0018F328(temp_t3_3);
+        propDelete(temp_t3_3);
     }
     temp_t3_4 = ((UnkObj3F2198_temp_t2 *)data_006B0A30)->mField4270;
     if (temp_t3_4 != 0)
     {
-        func_0018F328(temp_t3_4);
+        propDelete(temp_t3_4);
     }
     ((UnkObj3F2198_temp_t2 *)data_006B0A30)->mField4BDC = 0;
     ((UnkObj3F2198_temp_t2 *)data_006B0A30)->mField4BD8 = 0;

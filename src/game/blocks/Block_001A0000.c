@@ -146,7 +146,7 @@ s32 func_001A2A98(UnkObj1A2A98 *arg0)
 }
 
 extern s32 updateframesi;
-void func_0018F328(void *);
+void propDelete(void *);
 void func_00180278(s32, s32, s32, s32, u8);
 void func_00224E10(void *);
 void func_0028F0E0(void *);
@@ -230,7 +230,7 @@ block_8:
         }
         if (!(arg0->mField1A0 & 1) || (arg0->mField1A4 <= 0))
         {
-            func_0018F328(arg0);
+            propDelete(arg0);
         }
     }
 }
@@ -731,7 +731,7 @@ struct UnkObj1A12D8;
 void func_001A12D8(struct UnkObj1A12D8 *arg0, s32 arg1, f32 fparg0);
 void func_0021DC60(s32, void *);
 void func_0021DC90(s32, void *);
-s32 func_00277E40();
+s32 newrnd();
 void func_00290A50(s32, void *, f32 *);
 void *func_00294BB8(s32);
 void *func_00294C28(s32);
@@ -822,13 +822,13 @@ void func_001A17B8(UnkObj1A17B8 *arg0)
     } while (var_s2 >= 0);
     if (temp_f20 > 0.0f)
     {
-        temp_v0_3 = func_00277E40();
+        temp_v0_3 = newrnd();
         var_f1 = (f32) (u32) temp_v0_3;
         sp10.mField00 = 2.0f * ((var_f1 * 2.3283064e-10f) - 0.5f);
-        temp_v0_4 = func_00277E40();
+        temp_v0_4 = newrnd();
         var_f1_2 = (f32) (u32) temp_v0_4;
         sp10.mField04 = 2.0f * ((var_f1_2 * 2.3283064e-10f) - 0.5f);
-        temp_v0_5 = func_00277E40();
+        temp_v0_5 = newrnd();
         var_f0 = (f32) (u32) temp_v0_5;
         temp_f1 = sp10.mField00 * 8e+02f;
         temp_f3 = sp10.mField04 * 8e+02f;

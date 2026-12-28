@@ -556,7 +556,7 @@ extern s32 data_00628EA0;
 extern s32 data_00685E90;
 extern char data_006A7DE8;
 void func_001750B0(s32);
-void func_0018F328(void *);
+void propDelete(void *);
 
 /* Synthesized from m2c (0x00184118) */
 typedef struct UnkObj184118_temp_s0
@@ -593,7 +593,7 @@ void func_00184118(void)
                 temp_s0 = data_00685E90 + (*(s16 *)((((UnkObj184118_temp_s1 *)temp_s1)->mField94 * 2) + (u8 *)&data_006A7DE8) * 0x30);
                 func_001750B0(((UnkObj184118_temp_s0 *)temp_s0)->mField04);
                 ((UnkObj184118_temp_s0 *)temp_s0)->mField04 = 0;
-                func_0018F328(temp_s1);
+                propDelete(temp_s1);
                 *(f32 *)&((UnkObj184118_elem *)(u8 *)((((var_s3 * 0x2C)) + data_0064A160)))->mField48 = 0.0f;
             }
         }
@@ -971,7 +971,7 @@ s32 padExtrefFromNum(s32 arg0)
     return ((UnkObj186000_name *)levelpads)[arg0].mField00;
 }
 
-extern s32 data_0064A198;
+extern s32 levelpadsextra;
 extern s32 data_0064A340;
 extern s32 data_0064A348;
 extern s32 data_0064A34C;
@@ -990,8 +990,8 @@ void padPreload(void)
     func_005D7F08(levellinks, 0, 0x157C0);
     if (data_00628E9D != 10)
     {
-        data_0064A198 = memAlloc(0x19C80, 1);
-        func_005D7F08(data_0064A198, 0, 0x19C80);
+        levelpadsextra = memAlloc(0x19C80, 1);
+        func_005D7F08(levelpadsextra, 0, 0x19C80);
     }
     if (lvlevelnum == 100)
     {

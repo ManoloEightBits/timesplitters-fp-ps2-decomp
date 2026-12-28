@@ -144,7 +144,7 @@ void func_002B0820(void)
 
 extern char data_0066DD38;
 extern s32 data_0066EBA8;
-s32 func_00277E40();
+s32 newrnd();
 f32 func_002AD778(s32, s32, void *);
 s32 func_002B1008(s32);
 
@@ -234,20 +234,20 @@ s32 func_002B0C10(UnkObj2B0C10 *arg0, s32 arg1)
             ((UnkObj2B0C10_temp_s0 *)temp_s0)->mField10 = (f32) 1.0f;
             *(f32 *)&((UnkObj2B0C10_temp_s0 *)temp_s0)->mField0C = 0.0f;
             *(f32 *)&((UnkObj2B0C10_temp_s0 *)temp_s0)->mField14 = 0.0f;
-            temp_v0_2 = func_00277E40();
+            temp_v0_2 = newrnd();
             var_f1 = (f32) (u32) temp_v0_2;
             ((UnkObj2B0C10_temp_s0 *)temp_s0)->mField28 = (f32) (((var_f1 * 2.3283064e-10f * 1.5f) - 0.75f) + 0.75f);
-            temp_v0_3 = func_00277E40();
+            temp_v0_3 = newrnd();
             var_f1_2 = (f32) (u32) temp_v0_3;
             ((UnkObj2B0C10_temp_s0 *)temp_s0)->mField2C = (f32) ((var_f1_2 * 2.3283064e-10f * 6.2831855f) - 3.1415927f);
-            temp_v0_4 = func_00277E40();
+            temp_v0_4 = newrnd();
             var_f0 = (f32) (u32) temp_v0_4;
             temp_t1 = (((UnkObj2B0C10_elem *)(u8 *)(((0x68 * arg1) + &data_0066E040)))->mField08 * 0x58) + &data_0066DD38;
             ((UnkObj2B0C10_temp_s0 *)temp_s0)->mField30 = (f32) ((((var_f0 * 2.3283064e-10f) - 0.5f) * 3.0f) / 3.1415927f);
             ((UnkObj2B0C10_temp_s0 *)temp_s0)->mField34 = (f32) ((UnkObj2B0C10_temp_t1 *)temp_t1)->mField38;
             do {
                 temp_f20_2 = ((UnkObj2B0C10_temp_t1 *)temp_t1)->mField2C * (f32) data_0066EBA8;
-                temp_v0_5 = func_00277E40();
+                temp_v0_5 = newrnd();
             } while (0);
             var_f2 = (f32) (u32) temp_v0_5;
             temp_t1_2 = (arg1 * 0x68) + &data_0066E040;

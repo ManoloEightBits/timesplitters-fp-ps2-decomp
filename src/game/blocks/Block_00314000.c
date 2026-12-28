@@ -215,7 +215,7 @@ void func_00191DF8(void *, void *, s32, s32);
 s32 func_001B5190(s32);
 void *func_001B5638(s32, s32, s32, s32, f32 *, s32, s32, s32, s32, s32);
 void matrixVecRot(void *, f32 *);
-s32 func_00277E40();
+s32 newrnd();
 
 /* Synthesized from m2c (0x00317C18) */
 typedef struct UnkObj317C18
@@ -288,7 +288,7 @@ void func_00317C18(UnkObj317C18 *arg0)
                 }
                 else
                 {
-                    sp50.mField08 += (f32) (((func_00277E40() & 1) * 2) - 1) * 0.7f;
+                    sp50.mField08 += (f32) (((newrnd() & 1) * 2) - 1) * 0.7f;
                     sp50.mField04 += 0.16f;
                     sp50.mField00 += 0.15f;
                 }
@@ -398,7 +398,7 @@ void func_00315FC8(void)
 }
 
 void *func_0018E768(s32, u16, void *, void *, s32, s32);
-void func_0018F328(void *);
+void propDelete(void *);
 void func_001A12D8(void *, s32, f32);
 s32 func_0028EE00(void *, s32);
 void func_0028F7C8(s32, void *, s32, s32, s32);
@@ -465,7 +465,7 @@ void func_00316FE8(void)
             }
             func_001A12D8(item, 8, 8.0f);
         }
-        func_0018F328(place);
+        propDelete(place);
     }
 }
 
@@ -538,6 +538,6 @@ void func_00317120(void)
             }
             func_001A12D8(item, 8, 8.0f);
         }
-        func_0018F328(place);
+        propDelete(place);
     }
 }

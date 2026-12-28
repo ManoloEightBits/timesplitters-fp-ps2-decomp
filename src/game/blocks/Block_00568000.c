@@ -1292,7 +1292,7 @@ void func_00569940(UnkObj569940 *arg0, s32 arg1)
     func_00569898("numplayers", arg0->mField54);
 }
 
-u32 func_00277E40();
+u32 newrnd();
 void **func_00592198();
 
 /* Synthesized from m2c (0x0056A460) */
@@ -1321,7 +1321,7 @@ void func_0056A460(void)
         if (temp_v0 > 0)
         {
             var_s4 = 0;
-            temp_s5 = func_00277E40() % (u32) temp_v0;
+            temp_s5 = newrnd() % (u32) temp_v0;
             do
             {
                 temp_v0_2 = (*(void **(**)(void **, s32))((u8 *)*(void **)data_006FEBCC + 0x54))(data_006FEBCC, var_s4);

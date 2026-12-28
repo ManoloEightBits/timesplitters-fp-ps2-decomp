@@ -617,8 +617,8 @@ block_2:
 }
 
 void func_001FA640(s32, void *, void *, void *, f32, f32, f32);
-s32 func_00277E40();
-void func_0018F328(void *);
+s32 newrnd();
+void propDelete(void *);
 
 /* Synthesized from m2c (0x003A8450) */
 typedef struct UnkObj3A8450
@@ -651,9 +651,9 @@ void func_003A8450(UnkObj3A8450 *arg0)
 
     if (arg0->mFieldD0 == 0.0f)
     {
-        move.x = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
-        move.y = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
-        move.z = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+        move.x = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
+        move.y = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
+        move.z = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
         move.x *= 0.3f;
         move.y *= 0.3f;
         move.z *= 0.3f;
@@ -673,7 +673,7 @@ void func_003A8450(UnkObj3A8450 *arg0)
     arg0->mFieldC8 += arg0->mFieldE8 * (f32)updateframesi * (1.0f / (f32)data_0066EBA8);
     if (arg0->mField68 < -6.0f)
     {
-        func_0018F328(arg0);
+        propDelete(arg0);
     }
     return;
 }

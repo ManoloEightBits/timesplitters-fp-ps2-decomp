@@ -7,8 +7,8 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_001C0840(s32, s32, s32); // 0x001C0840
-extern s32 data_006538D4;
+void camSetCamDefPtr(s32, s32, s32); // 0x001C0840
+extern s32 miniView;
 
 s32 func_001C07A8()
 {
@@ -25,7 +25,7 @@ void func_001C07E8()
 
 void func_001C0808(s32 arg0, s32 arg1)
 {
-    func_001C0840(data_006538D4, arg0, arg1);
+    camSetCamDefPtr(miniView, arg0, arg1);
 }
 
 /* Synthesized from m2c (0x001C34D8) */
@@ -119,12 +119,13 @@ void func_001C06A8(UnkObj1C06A8 *arg0, s32 arg1, s32 arg2)
     func_001BFB50(arg0->mField26C, sp, arg1, arg2);
 }
 
-extern char data_00653080;
+extern char CameraDefs;
 
 /* Synthesized from m2c (0x001C0EF8) */
-void func_001C0EF8(void *arg0, s32 arg1, s32 arg2)
+// name: TS2 OPM53 SCUS-97176 symtab camSetCamDef (cam/cam.c)
+void camSetCamDef(void *arg0, s32 arg1, s32 arg2)
 {
-    func_001C0840(arg0, (arg1 * 0xC0) + &data_00653080, arg2);
+    camSetCamDefPtr(arg0, (arg1 * 0xC0) + &CameraDefs, arg2);
     return;
 }
 

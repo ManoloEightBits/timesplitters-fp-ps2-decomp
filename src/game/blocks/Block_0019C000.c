@@ -83,7 +83,7 @@ f32 func_0019FB08(UnkObj19FB08 *arg0, f32 fparg0)
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
 void func_00180278(s32, s32, s32, s32, s32);
-void func_0018F3D0(void *);
+void propDeleteCore(void *);
 void func_00199B68(void *);
 void func_00224E10();
 
@@ -130,7 +130,7 @@ s32 func_0019F020(UnkObj19F020 *arg0)
         }
         func_00199B68(temp_s0);
         arg0->mField7C = ((void *)0);
-        func_0018F3D0(arg0);
+        propDeleteCore(arg0);
         var_v0 = 0;
     }
     else
@@ -149,12 +149,12 @@ void func_0019E470(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     func_0019E498(arg0, arg1, arg2, arg3, 0);
 }
 
-void func_0018F328(s32);  // 0x0018F328
+void propDelete(s32);  // 0x0018F328
 extern s32 data_007F71A8;
 
 void func_0019EA60()
 {
-    func_0018F328(data_007F71A8);
+    propDelete(data_007F71A8);
 }
 
 extern s32 data_00685E90;

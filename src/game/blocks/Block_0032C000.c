@@ -513,10 +513,10 @@ void func_0032EEE8(s32 arg0, UnkObj32EEE8_arg1 *arg1, s32 arg2, s32 arg3, s32 ar
 
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
-void func_0018F328(void *);
+void propDelete(void *);
 void func_0019E470(s32, void *, f32 *, s32, f32);
 void func_001E2720(s32, s32, s32, void *, s32, s32, s32, f32);
-s32 func_00277E40();
+s32 newrnd();
 void *func_00294C28(s32);
 
 /* Synthesized from m2c (0x0032F1C0) */
@@ -577,8 +577,8 @@ void func_0032F1C0(UnkObj32F1C0 *arg0)
         sp0.mField04 = arg0->mField68 + arg0->mField1AC;
         sp0.mField08 = arg0->mField6C + arg0->mField1B0;
         func_001E2720(0xA, 0x17, &sp0, &sp10, arg0->mField210, arg0, 1, 0.0f);
-        func_0019E470(0xD, &sp0, &sp10, (func_00277E40() & 3) + 4, arg0->mField218);
-        func_0018F328(arg0);
+        func_0019E470(0xD, &sp0, &sp10, (newrnd() & 3) + 4, arg0->mField218);
+        propDelete(arg0);
     }
     return;
 }
@@ -815,7 +815,7 @@ void func_0032D1F0(UnkObj32D1F0 *arg0)
         {
             ((UnkObj32D1F0_temp_t1 *)*(s32 *)((u8 *)prop + 4))->mField40 &= ~4;
             ((UnkObj32D1F0_temp_t1 *)*(s32 *)((u8 *)prop + 4))->mField40 |= 8;
-            prop->mField1A4 = (f32)(u32)func_00277E40() * 2.3283064e-10f + 4.0f;
+            prop->mField1A4 = (f32)(u32)newrnd() * 2.3283064e-10f + 4.0f;
             prop->mField1A0 = 0;
             func_0018C060(prop, 3, func_0032CBC0);
             func_00295490(prop);

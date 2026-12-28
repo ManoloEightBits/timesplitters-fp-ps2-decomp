@@ -16,7 +16,7 @@ s32 func_005DABB8();          // 0x005DABB8
 extern s32 data_00669370;
 extern s32 data_00669378;
 extern s32 data_0066938C;
-extern s32 data_006693F0;
+extern s32 rndcount;
 extern s32 data_006693F4;
 extern s32 data_006693F8;
 extern s32 data_0066EBA8;
@@ -159,9 +159,10 @@ void func_00277DC0()
 {
 }
 
-void func_00277E40()
+// name: TS2 OPM53 SCUS-97176 symtab newrnd (util/rnd.c)
+void newrnd()
 {
-    data_006693F0 += 1;
+    rndcount += 1;
     newrnd2();
 }
 
@@ -513,7 +514,7 @@ extern s64 newrndseedval;
 /* Synthesized from m2c (0x00277E78) */
 void func_00277E78(s64 arg0)
 {
-    data_006693F0 = 0;
+    rndcount = 0;
     newrndseedval = ((u64) (arg0 << 0x20) >> 0x20) + 1;
     data_006693F4 = 0;
     data_006693F8 = 0;
@@ -716,7 +717,7 @@ void matrixTrans(UnkObj2759A8 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
 }
 
 s32 clock2u32(void *);
-s32 func_005C78C0(void *);
+s32 sceCdReadClock(void *);
 void func_005C85F8(void *);
 
 /* Synthesized from m2c (0x00274200) */
@@ -726,7 +727,7 @@ s32 rtcGetTime(void)
     char sp[0x10];
     s32 var_v0;
 
-    if (func_005C78C0(sp) != 0)
+    if (sceCdReadClock(sp) != 0)
     {
         func_005C85F8(sp);
         var_v0 = clock2u32(sp);

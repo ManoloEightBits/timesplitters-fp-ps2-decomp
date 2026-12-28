@@ -282,7 +282,7 @@ void func_003483B0(void)
 
 extern s32 lvlevelnum;
 void func_00375BF8(s32, f32);
-void func_0018F328(void *);
+void propDelete(void *);
 void func_001E2720(s32, s32, s32, void *, s32, s32, s32, f32);
 
 /* Synthesized from m2c (0x0034AE48) */
@@ -320,7 +320,7 @@ void func_0034AE48(UnkObj34AE48 *arg0)
     }
     if ((((UnkObj34AE48_temp_t1 *)temp_t1)->mField1CC <= 0.0f) || (arg0->mField18 == 0x24))
     {
-        func_0018F328(temp_t1);
+        propDelete(temp_t1);
         func_001E2720(0x28, arg0->mField18, arg0->mField00 + 0x64, arg0->mField30, arg0->mField04, 0, 1, 0.0f);
         if (lvlevelnum == 2)
         {

@@ -128,7 +128,7 @@ void func_00312FC8(void)
     ((UnkObj312FC8_elem *)(u8 *)(&data_0068A0A0))->mField18 = 3.8397243f;
 }
 
-s32 func_00277E40();
+s32 newrnd();
 s32 func_00522930(s32);
 
 /* Synthesized from m2c (0x00313E48) */
@@ -160,16 +160,16 @@ void func_00313E48(s32 arg0, UnkObj313E48_arg1 *arg1, UnkObj313E48_arg2 *arg2)
     s32 temp_v0_3;
     s32 temp_v0_4;
 
-    temp_v0 = func_00277E40();
+    temp_v0 = newrnd();
     var_f1 = (f32) (u32) temp_v0;
     temp_f20 = (var_f1 * 2.3283064e-10f) - 0.5f;
-    temp_v0_2 = func_00277E40();
+    temp_v0_2 = newrnd();
     var_f1_2 = (f32) (u32) temp_v0_2;
     arg1->mField00 = (f32) (temp_f20 * ((var_f1_2 * 2.3283064e-10f) - 0.5f) * 8.0f);
-    temp_v0_3 = func_00277E40();
+    temp_v0_3 = newrnd();
     var_f1_3 = (f32) (u32) temp_v0_3;
     temp_f20_2 = (var_f1_3 * 2.3283064e-10f) - 0.5f;
-    temp_v0_4 = func_00277E40();
+    temp_v0_4 = newrnd();
     var_f1_4 = (f32) (u32) temp_v0_4;
     temp_f21 = 6.0f;
     arg1->mField08 = (f32) ((temp_f20_2 * ((var_f1_4 * 2.3283064e-10f) - 0.5f) * 8.0f) + temp_f21);
@@ -234,13 +234,13 @@ void func_00313A08(s32 arg0, UnkObj313A08_arg1 *arg1, UnkObj313A08_arg2 *arg2)
 
     if (((UnkObj313A08_data_008275F0 *)data_008275F0)->mField20 == 1)
     {
-        temp_v0 = func_00277E40();
+        temp_v0 = newrnd();
         var_f1 = (f32) (u32) temp_v0;
         var_f20 = var_f1 * 2.3283064e-10f * ((UnkObj313A08_data_008275F0 *)data_008275F0)->mField24;
     }
     else
     {
-        temp_v0_2 = func_00277E40();
+        temp_v0_2 = newrnd();
         var_f12 = (f32) (u32) temp_v0_2;
         var_f20 = var_f12 * 2.3283064e-10f;
     }

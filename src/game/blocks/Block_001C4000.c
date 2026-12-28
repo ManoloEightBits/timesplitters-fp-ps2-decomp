@@ -10,7 +10,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 extern s32 data_00653058;
-extern s32 data_006538D4;
+extern s32 miniView;
 extern s32 data_007FAB70;
 
 void func_001C4C60()
@@ -30,14 +30,15 @@ s32 func_001C5C78()
     return data_007FAB70;
 }
 
-s32 func_001C5E28()
+// name: TS2 OPM53 SCUS-97176 symtab camMiniViewDoesExist (cam/cam.c)
+s32 camMiniViewDoesExist()
 {
-    return data_006538D4 != 0;
+    return miniView != 0;
 }
 
 s32 func_001C64A0()
 {
-    return data_006538D4;
+    return miniView;
 }
 
 s32 func_001C7C18()
@@ -56,7 +57,7 @@ void func_001C7F30()
 
 extern f32 data_007FAB68;
 extern f32 data_007FAB6C;
-void func_001C0840(void *, s32, s32);
+void camSetCamDefPtr(void *, s32, s32);
 
 /* Synthesized from m2c (0x001C5F00) */
 typedef struct UnkObj1C5F00_data_006538D4
@@ -67,13 +68,14 @@ typedef struct UnkObj1C5F00_data_006538D4
     s32 mFieldFF8; /* 0xFF8 */
 } UnkObj1C5F00_data_006538D4;
 
-void func_001C5F00(s32 arg0, s32 arg1, f32 fparg0)
+// name: TS2 OPM53 SCUS-97176 symtab camMiniViewActivate (cam/cam.c)
+void camMiniViewActivate(s32 arg0, s32 arg1, f32 fparg0)
 {
-    func_001C0840(data_006538D4, arg0, arg1);
+    camSetCamDefPtr(miniView, arg0, arg1);
     data_007FAB68 = fparg0;
-    ((UnkObj1C5F00_data_006538D4 *)data_006538D4)->mFieldFF8 = 0;
+    ((UnkObj1C5F00_data_006538D4 *)miniView)->mFieldFF8 = 0;
     data_007FAB6C = fparg0;
-    ((UnkObj1C5F00_data_006538D4 *)data_006538D4)->mField21C = (s32) (((UnkObj1C5F00_data_006538D4 *)data_006538D4)->mField21C | 1);
+    ((UnkObj1C5F00_data_006538D4 *)miniView)->mField21C = (s32) (((UnkObj1C5F00_data_006538D4 *)miniView)->mField21C | 1);
 }
 
 /* Synthesized from m2c (0x001C5F78) */
@@ -85,7 +87,7 @@ typedef struct UnkObj1C5F78_data_006538D4
 
 void func_001C5F78(s32 arg0, s32 arg1)
 {
-    ((UnkObj1C5F78_data_006538D4 *)data_006538D4)->mField21C = (s32) ((((UnkObj1C5F78_data_006538D4 *)data_006538D4)->mField21C & ~arg0) | arg1);
+    ((UnkObj1C5F78_data_006538D4 *)miniView)->mField21C = (s32) ((((UnkObj1C5F78_data_006538D4 *)miniView)->mField21C & ~arg0) | arg1);
 }
 
 /* Synthesized from m2c (0x001C5FB0) */
@@ -97,7 +99,7 @@ typedef struct UnkObj1C5FB0_data_006538D4
 
 void func_001C5FB0(s32 arg0)
 {
-    ((UnkObj1C5FB0_data_006538D4 *)data_006538D4)->mFieldFF8 = arg0;
+    ((UnkObj1C5FB0_data_006538D4 *)miniView)->mFieldFF8 = arg0;
 }
 
 /* Synthesized from m2c (0x001C60D8) */
@@ -109,7 +111,7 @@ typedef struct UnkObj1C60D8_data_006538D4
 
 void func_001C60D8(f32 fparg0)
 {
-    ((UnkObj1C60D8_data_006538D4 *)data_006538D4)->mField384 = fparg0;
+    ((UnkObj1C60D8_data_006538D4 *)miniView)->mField384 = fparg0;
 }
 
 extern s32 data_00653A88;
@@ -152,7 +154,7 @@ void camMiniViewTick(void)
     f32 temp_f1;
 
     data_007FAB74 = 0;
-    if (func_001C5E28() != 0)
+    if (camMiniViewDoesExist() != 0)
     {
         temp_f1 = data_007FAB6C - (data_00669388 * (1.0f / (f32) data_0066EBA8));
         data_007FAB6C = temp_f1;
@@ -161,7 +163,7 @@ void camMiniViewTick(void)
             data_007FAB6C = 0.0f;
             if (data_007FAB68 > 0.0f)
             {
-                ((UnkObj1C5FD8_data_006538D4 *)data_006538D4)->mField21C = (s32) (((UnkObj1C5FD8_data_006538D4 *)data_006538D4)->mField21C & ~1);
+                ((UnkObj1C5FD8_data_006538D4 *)miniView)->mField21C = (s32) (((UnkObj1C5FD8_data_006538D4 *)miniView)->mField21C & ~1);
             }
         }
     }
@@ -299,7 +301,7 @@ void func_001C6100(void)
     u32 temp_s2;
     u32 temp_s4;
 
-    if ((func_001C5E28() != 0) && !(((UnkObj1C6100_data_006538D4 *)data_006538D4)->mField21C & 1) && (data_007FAB74 == 1))
+    if ((camMiniViewDoesExist() != 0) && !(((UnkObj1C6100_data_006538D4 *)miniView)->mField21C & 1) && (data_007FAB74 == 1))
     {
         temp_s5 = func_002D0488(2);
         temp_v0 = miscTextureGetNum(0x331);
@@ -365,13 +367,14 @@ void func_001C7E70(void)
     }
 }
 
-s32 func_001C5E28(); // 0x001C5E28
+s32 camMiniViewDoesExist(); // 0x001C5E28
 
-s32 func_001C5E50()
+// name: TS2 OPM53 SCUS-97176 symtab camMiniViewIsAvailable (cam/cam.c)
+s32 camMiniViewIsAvailable()
 {
     s32 var_v0;
 
-    if ((func_001C5E28() == 0) || (var_v0 = 1, !(data_007FAB6C <= 0.0f)))
+    if ((camMiniViewDoesExist() == 0) || (var_v0 = 1, !(data_007FAB6C <= 0.0f)))
     {
         var_v0 = 0;
     }
@@ -379,11 +382,12 @@ s32 func_001C5E50()
 }
 
 /* Synthesized from m2c (0x001C5EA8) */
-void func_001C5EA8(s32 arg0, f32 fparg0)
+// name: TS2 OPM53 SCUS-97176 symtab camMiniViewActivateIfAvailable (cam/cam.c)
+void camMiniViewActivateIfAvailable(s32 arg0, f32 fparg0)
 {
-    if (func_001C5E50() != 0)
+    if (camMiniViewIsAvailable() != 0)
     {
-        func_001C5F00(arg0, 0, fparg0);
+        camMiniViewActivate(arg0, 0, fparg0);
     }
     return;
 }
@@ -399,8 +403,8 @@ typedef struct UnkObj1C6088_data_006538D4
 
 void func_001C6088(void)
 {
-    ((UnkObj1C6088_data_006538D4 *)data_006538D4)->mFieldFF8 = 0;
-    ((UnkObj1C6088_data_006538D4 *)data_006538D4)->mField21C = (s32) (((UnkObj1C6088_data_006538D4 *)data_006538D4)->mField21C & ~1);
+    ((UnkObj1C6088_data_006538D4 *)miniView)->mFieldFF8 = 0;
+    ((UnkObj1C6088_data_006538D4 *)miniView)->mField21C = (s32) (((UnkObj1C6088_data_006538D4 *)miniView)->mField21C & ~1);
     data_007FAB6C = -1.0f;
 }
 
@@ -420,27 +424,28 @@ typedef struct UnkObj1C5D20_data_006538D4
     s32 mField21C; /* 0x21C */
 } UnkObj1C5D20_data_006538D4;
 
-void func_001C5D20(void)
+// name: TS2 OPM53 SCUS-97176 symtab camMiniViewCreate (cam/cam.c)
+void camMiniViewCreate(void)
 {
     f32 temp_f12;
     void *temp_v0;
 
-    if (data_006538D4 == ((void *)0))
+    if (miniView == ((void *)0))
     {
         if (!(data_00628EA0 & 0x20000000))
         {
             if (lvlevelnum != 0x64)
             {
                 temp_v0 = camCreateView(0);
-                data_006538D4 = temp_v0;
+                miniView = temp_v0;
                 if (temp_v0 != ((void *)0))
                 {
                     camSetType(temp_v0, 3);
-                    func_001C0840(data_006538D4, &data_006538E8, 0);
+                    camSetCamDefPtr(miniView, &data_006538E8, 0);
                     temp_f12 = data_0061ECD8 + 8355841.0f;
-                    ((UnkObj1C5D20_data_006538D4 *)data_006538D4)->mField21C = (s32) (((UnkObj1C5D20_data_006538D4 *)data_006538D4)->mField21C & ~1);
-                    func_00122828(data_006538D4 + 0x224, temp_f12, -temp_f12, 256.0f);
-                    func_002CDF10(0x100, 0x100, data_006538D4, &data_007FAB70);
+                    ((UnkObj1C5D20_data_006538D4 *)miniView)->mField21C = (s32) (((UnkObj1C5D20_data_006538D4 *)miniView)->mField21C & ~1);
+                    func_00122828(miniView + 0x224, temp_f12, -temp_f12, 256.0f);
+                    func_002CDF10(0x100, 0x100, miniView, &data_007FAB70);
                 }
             }
         }
@@ -839,11 +844,11 @@ void func_001C5CA0(s32 arg0)
     void *temp_a7;
     void *temp_t2;
 
-    if (((void *)0) != data_006538D4)
+    if (((void *)0) != miniView)
     {
         temp_t2 = (arg0 * 0x68) + *(s32 *)(*(&thistexbuf));
-        temp_a7 = data_006538D4 + 0x224;
-        ((UnkObj1C5CA0_data_006538D4 *)data_006538D4)->mField220 = arg0;
+        temp_a7 = miniView + 0x224;
+        ((UnkObj1C5CA0_data_006538D4 *)miniView)->mField220 = arg0;
         func_00122738(temp_a7, 0, 0, ((UnkObj1C5CA0_temp_t2 *)temp_t2)->mField4C - 1, ((UnkObj1C5CA0_temp_t2 *)temp_t2)->mField52 - 1);
     }
 }

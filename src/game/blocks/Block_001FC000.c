@@ -479,7 +479,7 @@ void func_001FEDA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 extern f32 data_00803078;
 extern char data_00803090;
 extern char data_00803108;
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x001FD8B0) */
 void func_001FD8B0(void)
@@ -500,7 +500,7 @@ void func_001FD8B0(void)
     var_s1 = &data_00803078;
     do
     {
-        temp_v0 = func_00277E40();
+        temp_v0 = newrnd();
         var_f0 = (f32) (u32) temp_v0;
         var_s0 -= 1;
         *var_s1 = var_f0 * temp_f20;

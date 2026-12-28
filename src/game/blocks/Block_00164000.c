@@ -695,7 +695,7 @@ void func_00165200(void)
     return;
 }
 
-u32 func_00135B70(void *);
+u32 fileSize(void *);
 
 /* Synthesized from m2c (0x00165038) */
 typedef struct UnkObj165038_sp0
@@ -713,7 +713,7 @@ s32 func_00165038(void)
     for (i = 0; i < data_0064604C; i++)
     {
         func_00165000(&sp0, level, i);
-        n = func_00135B70(&sp0);
+        n = fileSize(&sp0);
         if (most < n)
         {
             most = n;

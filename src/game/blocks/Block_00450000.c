@@ -149,7 +149,7 @@ extern char data_00627F18;
 extern s32 data_006B4DA8;
 extern s32 lvlevelnum;
 void func_00135380(const char *, s32, s32);
-s32 func_00135BE8(void *, s32, s32);
+s32 fileLoad(void *, s32, s32);
 s32 miscTextureGetNum(s32);
 s32 func_00160BA0(s32);
 void emLoadTextureMem(s32, s32, s32 *);
@@ -175,7 +175,7 @@ void func_004524A0(void)
         var_a0 = ((UnkObj4524A0_elem *)(u8 *)(((data_006B4DA8 * 0x44) + &data_00627F18)))->mField18;
     }
     func_005D9A18(sp, "assets/ts/textures/ps2/%s.raw", func_00160BA0(var_a0));
-    temp_v0 = func_00135BE8(sp, 0, 0);
+    temp_v0 = fileLoad(sp, 0, 0);
     if (temp_v0 != 0)
     {
         emLoadTextureMem(temp_v0, 0, &data_006B6228);

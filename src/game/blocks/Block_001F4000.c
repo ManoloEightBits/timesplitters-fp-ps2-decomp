@@ -217,7 +217,7 @@ void func_001F5190(s32 arg0)
 extern s32 data_007FD35C;
 extern s32 data_00628F80;
 extern char data_00655200;
-s32 func_00277E40();
+s32 newrnd();
 void func_004E1020(s32, s32, s32, s32, s32);
 s32 func_004E1160(s32, void *, s32, s32, f32);
 
@@ -274,17 +274,17 @@ block_2:
         if (func_004E1160(arg1, &sp0, arg5, 0, 1.0f) == 0)
         {
             temp_f21 = 0.7f;
-            temp_v0 = func_00277E40();
+            temp_v0 = newrnd();
             var_f1 = (f32) (u32) temp_v0;
             temp_f20 = ((var_f1 * 2.3283064e-10f) - 0.5f) * 0.3f;
-            temp_v0_2 = func_00277E40();
+            temp_v0_2 = newrnd();
             var_f1_2 = (f32) (u32) temp_v0_2;
             sp0.mField04 = -1.0f;
             sp0.mField00 = 2.0f * (temp_f20 + (((var_f1_2 * 2.3283064e-10f) - 0.5f) * arg3->mField00 * temp_f21));
-            temp_v0_3 = func_00277E40();
+            temp_v0_3 = newrnd();
             var_f1_3 = (f32) (u32) temp_v0_3;
             temp_f20_2 = ((var_f1_3 * 2.3283064e-10f) - 0.5f) * 0.3f;
-            temp_v0_4 = func_00277E40();
+            temp_v0_4 = newrnd();
             var_f1_4 = (f32) (u32) temp_v0_4;
             sp0.mField00 *= 3.0f;
             sp0.mField04 *= 3.0f;
@@ -299,7 +299,7 @@ void func_001F5708(struct UnkObj1F5708 *arg0);
 extern s32 data_0066EBA8;
 void func_0018C060(void *, s32, void *);
 void *func_0018E768(s32, s32, s32, void *, s32, s32);
-void func_0018F328(void *);
+void propDelete(void *);
 s32 func_0028EE00(void *, s32);
 void func_0028F7C8(s32, void *, s32, s32, s32);
 void func_00290960(s32, f32 *, f32 *);
@@ -369,29 +369,29 @@ void func_001F5368(s32 arg0, UnkObj1F5368_arg1 *arg1, s32 arg2, s32 arg3)
     ((UnkObj1F5368_temp_v0 *)temp_v0)->mField80 = temp_v0_2;
     if (temp_v0_2 == 0)
     {
-        func_0018F328(temp_v0);
+        propDelete(temp_v0);
     }
     else
     {
         func_0028F7C8(temp_v0_2, temp_v0, 9, arg3, 0);
-        temp_v0_3 = func_00277E40();
+        temp_v0_3 = newrnd();
         var_f1 = (f32) (u32) temp_v0_3;
         sp10.mField00 = ((var_f1 * 2.3283064e-10f) - 0.5f) * 2.0f;
-        temp_v0_4 = func_00277E40();
+        temp_v0_4 = newrnd();
         var_f1_2 = (f32) (u32) temp_v0_4;
         sp10.mField04 = ((var_f1_2 * 2.3283064e-10f) - 0.5f) * 2.0f;
-        temp_v0_5 = func_00277E40();
+        temp_v0_5 = newrnd();
         var_f1_3 = (f32) (u32) temp_v0_5;
         sp10.mField00 *= 0.03f;
         sp10.mField04 *= 0.03f;
         sp10.mField08 = ((var_f1_3 * 2.3283064e-10f) - 0.5f) * 2.0f * 0.09f;
-        temp_v0_6 = func_00277E40();
+        temp_v0_6 = newrnd();
         var_f1_4 = (f32) (u32) temp_v0_6;
         sp20.mField00 = ((var_f1_4 * 2.3283064e-10f) - 0.5f) * 2.0f;
-        temp_v0_7 = func_00277E40();
+        temp_v0_7 = newrnd();
         var_f1_5 = (f32) (u32) temp_v0_7;
         sp20.mField04 = ((var_f1_5 * 2.3283064e-10f) - 0.5f) * 2.0f;
-        temp_v0_8 = func_00277E40();
+        temp_v0_8 = newrnd();
         var_f0 = (f32) (u32) temp_v0_8;
         sp20.mField00 = (sp20.mField00 * 3e+03f) + arg1->mField00;
         sp20.mField04 = (sp20.mField04 * 3e+03f) + arg1->mField04;
@@ -431,7 +431,7 @@ loop_2:
         temp_t3 = ((UnkObj1F7F88_var_s0 *)var_s0)->mField40;
         if (temp_t3 != 0)
         {
-            func_0018F328(temp_t3);
+            propDelete(temp_t3);
             ((UnkObj1F7F88_var_s0 *)var_s0)->mField40 = 0;
         }
         var_s1 -= 1;
@@ -500,7 +500,7 @@ void func_001F5B30(s32 arg0, UnkObj1F5B30_arg1 *arg1, s32 arg2, s32 arg3)
         }
         if (!(var_s0 <= 0))
         {
-            temp_t3 = (void *)(((func_00277E40() % (u32) var_s0) * 0xC) + (s32)temp_s1);
+            temp_t3 = (void *)(((newrnd() % (u32) var_s0) * 0xC) + (s32)temp_s1);
             arg1->mField00 = (f32) ((UnkObj1F5B30_temp_t3 *)temp_t3)->mField00;
             arg1->mField04 = (f32) ((UnkObj1F5B30_temp_t3 *)temp_t3)->mField04;
             var_f0 = ((UnkObj1F5B30_temp_t3 *)temp_t3)->mField08;
@@ -543,12 +543,12 @@ void func_001F5708(UnkObj1F5708 *arg0)
     arg0->mField1A4 -= updateframesi;
     if ((f32)arg0->mField1A4 < 0.0f)
     {
-        func_0018F328(arg0);
+        propDelete(arg0);
         return;
     }
-    dir[0] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
-    dir[1] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
-    dir[2] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+    dir[0] = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
+    dir[1] = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
+    dir[2] = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
     dir[0] *= 0.3f;
     dir[1] *= 0.3f;
     dir[2] *= 0.3f;
@@ -635,7 +635,7 @@ void func_001F6A70(UnkObj1F6A70 *arg0)
     bits = (UnkObj1F6A70_var_s0 *)arg0->mField20C;
     for (i = 0; i < 0x21; i++)
     {
-        bits->mField0C = (f32)(u32)func_00277E40() * 2.3283064e-10f * 6.2831855f;
+        bits->mField0C = (f32)(u32)newrnd() * 2.3283064e-10f * 6.2831855f;
         bits->mField00 = arg0->mField20;
         bits->mField04 = arg0->mField24;
         bits->mField08 = arg0->mField28;

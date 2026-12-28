@@ -14,7 +14,7 @@ void func_001EC508(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     func_0021D570(0, &data_008004A8, 0, arg2, arg3);
 }
 
-u32 func_00277E40(void);
+u32 newrnd(void);
 
 /* Synthesized from m2c (0x001EE388) */
 s32 func_001EE388(f32 fparg0)
@@ -30,7 +30,7 @@ s32 func_001EE388(f32 fparg0)
     var_v0 = 0;
     if (temp_s0 != 0)
     {
-        var_v0 = func_00277E40() % temp_s0;
+        var_v0 = newrnd() % temp_s0;
     }
     return temp_f0 + var_v0;
 }
@@ -77,11 +77,11 @@ void func_001ED6D0(UnkObj1ED6D0 *arg0)
     ((UnkObj1ED6D0_temp_v0 *)temp_v0)->mField32 = 2;
     temp_t1 = arg0->mFieldAC;
     ((UnkObj1ED6D0_temp_t1 *)temp_t1)->mField28 = (s32) (((UnkObj1ED6D0_temp_t1 *)temp_t1)->mField28 | 0x40020000);
-    temp_v0_2 = func_00277E40();
+    temp_v0_2 = newrnd();
     var_f1 = (f32) (u32) temp_v0_2;
     arg0->mField94 = 0;
     arg0->mField90 = (f32) (((var_f1 * 2.3283064e-10f) - 0.5f) * 1e+01f);
-    temp_v0_3 = func_00277E40();
+    temp_v0_3 = newrnd();
     var_f1_2 = (f32) (u32) temp_v0_3;
     arg0->mFieldA0 = 0;
     arg0->mField98 = (f32) (((var_f1_2 * 2.3283064e-10f) - 0.5f) * 1e+01f);

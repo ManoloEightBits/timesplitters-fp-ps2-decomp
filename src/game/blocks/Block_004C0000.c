@@ -231,7 +231,7 @@ f32 func_004C0888(s32 arg0)
 
 void func_0014D000();
 void func_00154CB8();
-void func_0018F328(s32);
+void propDelete(s32);
 void func_004C4CE0();
 void func_004C9E28(s32);
 void func_004CA018(s32);
@@ -261,7 +261,7 @@ void func_004C02E0(void)
             temp_t2_2 = ((UnkObj4C02E0_elem *)(u8 *)((((var_s1 * 0x14)) + data_006D12B4)))->mFieldA4;
             if (temp_t2_2 != 0)
             {
-                func_0018F328(temp_t2_2);
+                propDelete(temp_t2_2);
             }
         }
     }

@@ -507,7 +507,7 @@ void func_00136398();
 void func_00149838();
 void func_001708B8();
 void func_001744A0();
-void func_0018BC78();
+void propRestart();
 void camRestart();
 void func_001D70B8();
 void func_00231EB0();
@@ -539,7 +539,7 @@ void lvRestartBefore(void)
     func_0028E9C8();
     func_0027C5C0();
     func_001744A0();
-    func_0018BC78();
+    propRestart();
     func_001136A8();
     func_00113D48();
     func_003AFC38();
@@ -573,7 +573,7 @@ void func_00161388();
 void func_00163270();
 void func_001708F8();
 void func_00174520();
-void func_0018BDD8();
+void propReset();
 void camReset();
 void func_001D0B30();
 void skyReset();
@@ -620,7 +620,7 @@ void lvResetBefore(void)
     func_00163270();
     func_0028E9F0();
     func_00174520();
-    func_0018BDD8();
+    propReset();
     camReset();
     windowReset();
     func_00112258();
@@ -652,7 +652,7 @@ void func_001848E8();
 void func_00199770();
 void func_001ACAA8();
 void func_001B53C0();
-void func_001C5D20();
+void camMiniViewCreate();
 void func_001C8970();
 void func_001D0AC8();
 void func_001D8720();
@@ -723,7 +723,7 @@ void lvRestartAfter(void)
     }
     func_00376850();
     func_00389648();
-    func_001C5D20();
+    camMiniViewCreate();
     func_002B4AE0();
     return;
 }
@@ -1297,7 +1297,7 @@ block_8:
         }
         func_00376788();
         func_00388F58();
-        func_001C5D20();
+        camMiniViewCreate();
         func_002B4B50();
         creditsReset();
         func_0027E148();

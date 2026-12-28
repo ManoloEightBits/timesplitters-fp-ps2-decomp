@@ -312,7 +312,7 @@ s32 func_00111928(void *);
 s32 func_00111A00(void *);
 void func_00111B00(void *);
 void *func_001140A8();
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x001141B0) */
 typedef struct UnkObj1141B0_arg1
@@ -353,7 +353,7 @@ void func_001141B0(s32 arg0, UnkObj1141B0_arg1 *arg1, f32 fparg0, f32 fparg1)
     if (func_00111928(arg1) != 0)
     {
         temp_s1 = func_001140A8();
-        temp_v0 = func_00277E40();
+        temp_v0 = newrnd();
         var_f0 = (f32) (u32) temp_v0;
         temp_f20 = (var_f0 * 2.3283064e-10f * 0.2f) + 0.9f;
         func_00111B00(&sp0);

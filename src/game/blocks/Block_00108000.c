@@ -261,7 +261,7 @@ void func_00108698(void)
 
 s32 func_00108E98();
 void func_00109978(s32, s32);
-s32 func_00135B70(void *);
+s32 fileSize(void *);
 s32 func_00136B78(void *, s32, const char *, s32);
 s32 func_00138890(s32);
 s32 func_0018BFE0(s32);
@@ -297,7 +297,7 @@ void func_00109AD0(s32 arg0, s32 arg1, s32 arg2)
         temp_v0_2 = func_0018BFE0(arg2);
         func_005D9A18(sp, "assets/ts/models/%s/ps2/output/%s.raw", temp_v0_2, func_00138890(temp_v0_2));
         ((UnkObj109AD0_temp_v0 *)temp_v0)->mField1C = 0;
-        ((UnkObj109AD0_temp_v0 *)temp_v0)->mField20 = (s32) ((func_00135B70(sp) + 0x7FF) & ~0x7FF);
+        ((UnkObj109AD0_temp_v0 *)temp_v0)->mField20 = (s32) ((fileSize(sp) + 0x7FF) & ~0x7FF);
         ((UnkObj109AD0_temp_v0 *)temp_v0)->mField18 = func_00136B78(sp, 0, "mem/memstreamblock.c", 0x20F);
         ((UnkObj109AD0_temp_v0 *)temp_v0)->mField24 = -1;
         ((UnkObj109AD0_temp_v0 *)temp_v0)->mField2C = 4;

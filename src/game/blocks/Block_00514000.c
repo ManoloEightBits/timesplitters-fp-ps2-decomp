@@ -1570,7 +1570,7 @@ void func_00514EE8(UnkObj514EE8 *arg0, s32 arg1)
     }
 }
 
-void func_001C0840(s32, void *, void *, s32, s32);
+void camSetCamDefPtr(s32, void *, void *, s32, s32);
 
 /* Synthesized from m2c (0x005171E0) */
 typedef struct UnkObj5171E0
@@ -1670,7 +1670,7 @@ void func_005171E0(UnkObj5171E0 *arg0, UnkObj5171E0_arg1 *arg1)
         if (r->mField00 == arg0->mField60)
         {
             UnkObj5171E0_v *v = &r->mField04;
-            ((void (*)(s32, void *, void *))func_001C0840)(((UnkObj5171E0_elem *)arg1->mField150)->mField08, v, arg1);
+            ((void (*)(s32, void *, void *))camSetCamDefPtr)(((UnkObj5171E0_elem *)arg1->mField150)->mField08, v, arg1);
             v->mField20 = v->mField08;
             v->mField24 = v->mField0C;
             v->mField28 = v->mField10;
@@ -2394,7 +2394,7 @@ extern s32 data_00836E94;
 extern s32 data_006EC7D4;
 void func_00512790();
 void func_0018C060(void *, s32, void *);
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x00516AB8) */
 typedef struct UnkObj516AB8
@@ -2436,8 +2436,8 @@ void func_00516AB8(UnkObj516AB8 *arg0, s32 arg1)
     arg0->mField28 |= 4;
     func_0018C060(arg0, 0, func_00512790);
     data->mField00 = arg0;
-    data->mField38 = (f32)(u32)func_00277E40() * 2.3283064e-10f * 200.0f + 25.0f;
-    data->mField3C = (f32)(u32)func_00277E40() * 2.3283064e-10f * 200.0f + 25.0f;
+    data->mField38 = (f32)(u32)newrnd() * 2.3283064e-10f * 200.0f + 25.0f;
+    data->mField3C = (f32)(u32)newrnd() * 2.3283064e-10f * 200.0f + 25.0f;
     data->mField20 = 0x7D1;
     (*(void (**)(void *, void *))((u8 *)data_006EC848 + 0x1C))(arg0->mField7C, (u8 *)arg0 + 0x64);
     data->mField68 = 0;

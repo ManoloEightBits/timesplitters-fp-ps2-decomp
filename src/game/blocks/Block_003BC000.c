@@ -45,7 +45,7 @@ void func_003BCEA8(UnkObj3BCEA8 *arg0)
 void func_00111A00(void *);
 void func_00111B00(void *);
 void func_0012D3F0(void *, s32, f32, f32);
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x003BEBB0) */
 typedef struct UnkObj3BEBB0_temp_s1
@@ -81,7 +81,7 @@ void func_003BEBB0(void **arg0)
     void *temp_s1;
     void *temp_s2;
 
-    temp_v0 = func_00277E40();
+    temp_v0 = newrnd();
     var_f1 = (f32) (u32) temp_v0;
     if (!(!(0.5f < (var_f1 * 2.3283064e-10f))))
     {
@@ -91,7 +91,7 @@ void func_003BEBB0(void **arg0)
     {
         func_0012D3F0(*arg0, 0x584, 0, 1.3f);
     }
-    temp_v0_2 = func_00277E40();
+    temp_v0_2 = newrnd();
     var_f1_2 = (f32) (u32) temp_v0_2;
     temp_s1 = *arg0;
     temp_s2 = temp_s1 + 0x64;

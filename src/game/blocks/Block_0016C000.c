@@ -348,7 +348,8 @@ typedef struct UnkObj16CDD0_elem
     s32 mField0C; /* 0x0C */
 } UnkObj16CDD0_elem;
 
-s32 func_0016CDD0(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab bgGetWeather (bg/bg.c)
+s32 bgGetWeather(s32 arg0)
 {
     return ((UnkObj16CDD0_elem *)(u8 *)(((arg0 * 0xB4) + data_00646008)))->mField0C;
 }

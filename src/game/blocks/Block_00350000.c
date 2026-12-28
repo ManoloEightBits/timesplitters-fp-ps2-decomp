@@ -334,7 +334,7 @@ void func_00351C38(UnkObj351C38 *arg0)
 void func_0032CBC0();
 void func_0032CF40();
 void func_0032D108();
-s32 func_00277E40();
+s32 newrnd();
 s32 func_0028EE00(void *, s32);
 void func_0028F7C8(s32, void *, s32, s32, s32);
 void func_00290408(s32, void *, void *);
@@ -395,7 +395,7 @@ void func_00351128(UnkObj351128 *arg0)
         if (prop->mField1CC < 0.0f && prop->mField1A4 == 3.4028235e+38f)
         {
             ((UnkObj351128_elem *)prop->mField04)->mField40 = 4;
-            prop->mField1A4 = (f32)(u32)func_00277E40() * 2.3283064e-10f + 10.0f;
+            prop->mField1A4 = (f32)(u32)newrnd() * 2.3283064e-10f + 10.0f;
             prop->mField1A0 = 0;
             func_0018C060(prop, 3, func_0032CBC0);
             func_00295490(prop);

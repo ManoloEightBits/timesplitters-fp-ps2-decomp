@@ -158,7 +158,7 @@ s32 netIsAIChrLocal(UnkObj4FC0A0 *arg0)
 }
 
 extern void * levelprops;
-extern s32 data_0064AEB4;
+extern s32 num_props;
 
 /* Synthesized from m2c (0x004FF858) */
 typedef struct UnkObj4FF858_var_t2
@@ -174,7 +174,7 @@ void *func_004FF858(s32 arg0)
     void *var_v0;
 
     var_t1 = 0;
-    if (data_0064AEB4 > 0)
+    if (num_props > 0)
     {
         var_t2 = levelprops;
         while (1)
@@ -187,7 +187,7 @@ void *func_004FF858(s32 arg0)
                 break;
             }
             var_t1 += 1;
-            if (var_t1 >= data_0064AEB4)
+            if (var_t1 >= num_props)
             {
                 goto block_4;
             }

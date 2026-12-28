@@ -735,7 +735,7 @@ void func_00326930(void)
     return;
 }
 
-void func_0018F328(s32);
+void propDelete(s32);
 s32 func_00185548(s32, s32);
 void linkEnable(s32);
 void linkDisable(s32);
@@ -802,7 +802,7 @@ block_6:
     }
     if (data_00827B98 & 0x80)
     {
-        func_0018F328(((UnkObj327A28_temp_s2 *)temp_s2)->mField08);
+        propDelete(((UnkObj327A28_temp_s2 *)temp_s2)->mField08);
     }
 }
 
@@ -930,7 +930,7 @@ void func_00327C08(s32 arg0)
         }
         if ((arg0 & 0x100) && (temp_a0 != ((void *)0)))
         {
-            func_0018F328(temp_a0);
+            propDelete(temp_a0);
         }
     }
 }

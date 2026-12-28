@@ -677,7 +677,7 @@ extern u32 data_006EA394;
 extern u32 data_006EA398;
 extern s32 data_006EA39C;
 extern s32 data_008368B0;
-u32 func_00277E40();
+u32 newrnd();
 void func_005030E0(s32);
 void func_0056DA18(s32, s32, s32, s32);
 
@@ -693,7 +693,7 @@ void func_00503BE8(void)
     u32 temp_s0;
     void *temp_t2;
 
-    temp_s0 = func_00277E40() % (u32) data_006EA398;
+    temp_s0 = newrnd() % (u32) data_006EA398;
     data_006EA390 = 1;
     func_005D7F08(&data_008368B0, 0, 0x78);
     temp_t2 = (temp_s0 * 0x10) + &data_006EA170;

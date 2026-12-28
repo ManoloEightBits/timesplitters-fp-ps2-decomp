@@ -199,7 +199,7 @@ void func_0032A2C0(UnkObj32A2C0 *arg0)
 
 void func_001146C8(s32, s32, s32, f32, f32, f32);
 s32 func_001BF4C8(s32);
-void func_001C5EA8(s32, f32);
+void camMiniViewActivateIfAvailable(s32, f32);
 
 /* Synthesized from m2c (0x0032A4F8) */
 typedef struct UnkObj32A4F8
@@ -216,7 +216,7 @@ typedef struct UnkObj32A4F8_elem
 void func_0032A4F8(UnkObj32A4F8 *arg0)
 {
     ((UnkObj32A4F8_elem *)(u8 *)(arg0->mField7C))->mFieldA0 = 4;
-    func_001C5EA8(func_001BF4C8(0x4E4D5657), 1e+01f);
+    camMiniViewActivateIfAvailable(func_001BF4C8(0x4E4D5657), 1e+01f);
     func_001146C8(0x3B6, 0, 1, 0.0f, 1.0f, 1.0f);
 }
 
@@ -272,7 +272,7 @@ void func_003282D0(void)
 
 extern char data_00828530;
 extern f32 data_008285E8;
-s32 func_00277E40();
+s32 newrnd();
 
 /* Synthesized from m2c (0x003284E0) */
 typedef struct UnkObj3284E0_temp_s0
@@ -310,19 +310,19 @@ void func_003284E0(s32 arg0)
     temp_s0 = temp_a0 + &data_00828530;
     temp_f20 = ((UnkObj3284E0_temp_s0 *)temp_s0)->mField04 - ((UnkObj3284E0_temp_s0 *)temp_s0)->mField00;
     temp_f21 = temp_f20 * ((UnkObj3284E0_temp_s0 *)temp_s0)->mField08;
-    temp_v0 = func_00277E40(temp_a0);
+    temp_v0 = newrnd(temp_a0);
     var_f3 = (f32) (u32) temp_v0;
     ((UnkObj3284E0_temp_s0 *)temp_s0)->mField18 = (f32) ((UnkObj3284E0_temp_s0 *)temp_s0)->mField24;
     ((UnkObj3284E0_temp_s0 *)temp_s0)->mField1C = (f32) ((UnkObj3284E0_temp_s0 *)temp_s0)->mField28;
     ((UnkObj3284E0_temp_s0 *)temp_s0)->mField20 = (f32) ((UnkObj3284E0_temp_s0 *)temp_s0)->mField2C;
     ((UnkObj3284E0_temp_s0 *)temp_s0)->mField10 = (f32) (((UnkObj3284E0_temp_s0 *)temp_s0)->mField00 + (var_f3 * 2.3283064e-10f * ((temp_f20 - temp_f21) + ((1.0f - data_008285E8) * temp_f21))));
-    temp_v0_2 = func_00277E40();
+    temp_v0_2 = newrnd();
     var_f1 = (f32) (u32) temp_v0_2;
     ((UnkObj3284E0_temp_s0 *)temp_s0)->mField24 = (f32) (((var_f1 * 2.3283064e-10f) - 0.5f) * ((UnkObj3284E0_temp_s0 *)temp_s0)->mField14);
-    temp_v0_3 = func_00277E40();
+    temp_v0_3 = newrnd();
     var_f1_2 = (f32) (u32) temp_v0_3;
     ((UnkObj3284E0_temp_s0 *)temp_s0)->mField28 = (f32) (((var_f1_2 * 2.3283064e-10f) - 0.5f) * ((UnkObj3284E0_temp_s0 *)temp_s0)->mField14);
-    temp_v0_4 = func_00277E40();
+    temp_v0_4 = newrnd();
     var_f1_3 = (f32) (u32) temp_v0_4;
     ((UnkObj3284E0_temp_s0 *)temp_s0)->mField2C = (f32) (((var_f1_3 * 2.3283064e-10f) - 0.5f) * ((UnkObj3284E0_temp_s0 *)temp_s0)->mField14);
 }
@@ -497,16 +497,16 @@ void func_0032A908(UnkObj32A908 *arg0)
                     var_s0 = 9;
                     do
                     {
-                        temp_v0_2 = func_00277E40();
+                        temp_v0_2 = newrnd();
                         var_f1 = (f32) (u32) temp_v0_2;
                         temp_f20 = (var_f1 * 2.3283064e-10f) + 1.0f;
-                        temp_v0_3 = func_00277E40();
+                        temp_v0_3 = newrnd();
                         var_f1_2 = (f32) (u32) temp_v0_3;
                         sp0.mField00 = 2.0f * ((var_f1_2 * 2.3283064e-10f) - 0.5f);
-                        temp_v0_4 = func_00277E40();
+                        temp_v0_4 = newrnd();
                         var_f1_3 = (f32) (u32) temp_v0_4;
                         sp0.mField04 = 2.0f * ((var_f1_3 * 2.3283064e-10f) - 0.5f);
-                        temp_v0_5 = func_00277E40();
+                        temp_v0_5 = newrnd();
                         var_f0 = (f32) (u32) temp_v0_5;
                         var_s0 -= 1;
                         temp_t3_2 = arg0->mField28;

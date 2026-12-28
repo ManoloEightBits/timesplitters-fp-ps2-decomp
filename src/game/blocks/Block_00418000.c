@@ -117,7 +117,7 @@ block_2:
     }
 }
 
-u32 func_00277E40();
+u32 newrnd();
 s32 func_003DED88(void *);
 
 /* Synthesized from m2c (0x0041AD40) */
@@ -150,7 +150,7 @@ s32 func_0041AD40(UnkObj41AD40 *arg0)
             var_t3 = 0;
             if (func_003DED88(arg0) != 0)
             {
-                temp_v0 = func_00277E40();
+                temp_v0 = newrnd();
                 var_f1 = (f32) (u32) temp_v0;
                 var_t3 = (s32) ((var_f1 * 2.3283064e-10f * 3.0f) + 0.5f) == 0;
             }

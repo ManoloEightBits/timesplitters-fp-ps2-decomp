@@ -259,7 +259,7 @@ void func_001E4B20(UnkObj1E4B20 *arg0)
     arg0->mField8C = (f32) (arg0->mField8C * ((arg0->mField200 * 0.75f) + 1.0f));
 }
 
-s32 func_00277E40();
+s32 newrnd();
 
 /* Synthesized from m2c (0x001E6780) */
 typedef struct UnkObj1E6780
@@ -289,22 +289,22 @@ void func_001E6780(UnkObj1E6780 *arg0)
     s32 temp_v0_6;
 
     arg0->mField18 = 0;
-    temp_v0 = func_00277E40();
+    temp_v0 = newrnd();
     var_f1 = (f32) (u32) temp_v0;
     arg0->mField00 = (f32) ((2.0f * (var_f1 * 2.3283064e-10f)) - 1.0f);
-    temp_v0_2 = func_00277E40();
+    temp_v0_2 = newrnd();
     var_f1_2 = (f32) (u32) temp_v0_2;
     arg0->mField04 = (f32) ((2.0f * (var_f1_2 * 2.3283064e-10f)) - 1.0f);
-    temp_v0_3 = func_00277E40();
+    temp_v0_3 = newrnd();
     var_f1_3 = (f32) (u32) temp_v0_3;
     arg0->mField08 = (f32) ((2.0f * (var_f1_3 * 2.3283064e-10f)) - 1.0f);
-    temp_v0_4 = func_00277E40();
+    temp_v0_4 = newrnd();
     var_f1_4 = (f32) (u32) temp_v0_4;
     arg0->mField0C = (f32) ((2.0f * (var_f1_4 * 2.3283064e-10f)) - 1.0f);
-    temp_v0_5 = func_00277E40();
+    temp_v0_5 = newrnd();
     var_f1_5 = (f32) (u32) temp_v0_5;
     arg0->mField10 = (f32) ((2.0f * (var_f1_5 * 2.3283064e-10f)) - 1.0f);
-    temp_v0_6 = func_00277E40();
+    temp_v0_6 = newrnd();
     var_f1_6 = (f32) (u32) temp_v0_6;
     arg0->mField14 = (f32) ((2.0f * (var_f1_6 * 2.3283064e-10f)) - 1.0f);
 }
@@ -341,13 +341,13 @@ void func_001E69B0(UnkObj1E69B0 *arg0, f32 fparg0)
         arg0->mField00 = (f32) arg0->mField0C;
         arg0->mField04 = (f32) arg0->mField10;
         arg0->mField08 = (f32) arg0->mField14;
-        temp_v0 = func_00277E40();
+        temp_v0 = newrnd();
         var_f1 = (f32) (u32) temp_v0;
         arg0->mField0C = (f32) ((2.0f * (var_f1 * 2.3283064e-10f)) - 1.0f);
-        temp_v0_2 = func_00277E40();
+        temp_v0_2 = newrnd();
         var_f1_2 = (f32) (u32) temp_v0_2;
         arg0->mField10 = (f32) ((2.0f * (var_f1_2 * 2.3283064e-10f)) - 1.0f);
-        temp_v0_3 = func_00277E40();
+        temp_v0_3 = newrnd();
         var_f1_3 = (f32) (u32) temp_v0_3;
         arg0->mField18 = 0.0f;
         arg0->mField14 = (f32) ((2.0f * (var_f1_3 * 2.3283064e-10f)) - 1.0f);

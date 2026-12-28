@@ -120,7 +120,7 @@ void *func_001A6E78(s32);
 s32 func_001A7040(void *);
 void *func_001ACB50(s32);
 void func_001ACE08(void *, s32);
-void func_001C5EA8(s32, f32);
+void camMiniViewActivateIfAvailable(s32, f32);
 
 /* Synthesized from m2c (0x00336F40) */
 typedef struct UnkObj336F40_temp_s1
@@ -173,7 +173,7 @@ void func_00336F40(void)
     temp_s2 = players->prop;
     if (data_0068BC88 == 0)
     {
-        func_001C5EA8(func_001BF4C8(0x474F4443), 3.0f);
+        camMiniViewActivateIfAvailable(func_001BF4C8(0x474F4443), 3.0f);
         if (data_008285EC != 0)
         {
             temp_v0 = func_001A6E78(0x47534431);
@@ -574,7 +574,7 @@ void func_00335818(void)
 }
 
 extern s32 data_0068CD70;
-void func_0018F328(s32);
+void propDelete(s32);
 void *func_00396310(s32);
 s32 func_00396398(s32, void *, s32);
 extern s32 data_00690000;
@@ -601,7 +601,7 @@ void func_00337D50(s32 arg0)
     {
         s32 i = func_00396398(0x4642524C, list, 0x10);
         while (i-- != 0)
-            func_0018F328(list[i]);
+            propDelete(list[i]);
     }
 }
 

@@ -17,7 +17,7 @@ void func_002EFFF8()
 }
 
 void func_002ADEF8(s32);
-void func_0018F328(s32);
+void propDelete(s32);
 void func_002E5160(s32, s32, void *, void *, s32);
 
 /* Synthesized from m2c (0x002ED010) */
@@ -72,13 +72,13 @@ void func_002EEF20(UnkObj2EEF20 *arg0, UnkObj2EEF20_arg1 *arg1)
     temp_t3 = arg0->mField54;
     if (temp_t3 != 0)
     {
-        func_0018F328(temp_t3);
+        propDelete(temp_t3);
         arg0->mField54 = 0;
     }
     temp_t3_2 = arg0->mField58;
     if (temp_t3_2 != 0)
     {
-        func_0018F328(temp_t3_2);
+        propDelete(temp_t3_2);
         arg0->mField58 = 0;
     }
 }
@@ -169,13 +169,13 @@ block_4:
 block_5:
         if (var_a0 != 0)
         {
-            func_0018F328(var_a0);
+            propDelete(var_a0);
         }
     }
     temp_t3_2 = arg1->mField58;
     if (temp_t3_2 != 0)
     {
-        func_0018F328(temp_t3_2);
+        propDelete(temp_t3_2);
     }
     func_002EED08(arg1, arg1->mField354, arg1->mField3C);
     return;

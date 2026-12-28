@@ -192,7 +192,7 @@ void func_003A2608(f32 fparg0, f32 fparg1, f32 fparg2)
 
 void func_001AF010(void *);
 void func_001B18D0(void *);
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x003A3CC0) */
 typedef struct UnkObj3A3CC0
@@ -238,7 +238,7 @@ void func_003A3CC0(UnkObj3A3CC0 *arg0, UnkObj3A3CC0_arg1 *arg1, f32 fparg0)
     f32 length;
 
     pos[0] = arg1->mField64 + arg1->mField1A8;
-    pos[1] = arg1->mField68 + ((f32)(u32)func_00277E40() * 2.3283064e-10f * 1.8f + 0.1f) * arg1->mField1AC;
+    pos[1] = arg1->mField68 + ((f32)(u32)newrnd() * 2.3283064e-10f * 1.8f + 0.1f) * arg1->mField1AC;
     pos[2] = arg1->mField6C + arg1->mField1B0;
     dir[0] = arg0->mField64 - pos[0];
     dir[1] = arg0->mField68 - pos[1];
@@ -303,16 +303,16 @@ void func_003A20B8(UnkObj3A20B8 *arg0)
         slot = ((UnkObj3A20B8_elem *)&data_006AAAC8)->mField5C;
         ((UnkObj3A20B8_elem *)&data_006AAAC8)->mField5C++;
     }
-    ((Bolt *)data_006AAB40)[slot].pos[0] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
-    ((Bolt *)data_006AAB40)[slot].pos[1] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
-    ((Bolt *)data_006AAB40)[slot].pos[2] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+    ((Bolt *)data_006AAB40)[slot].pos[0] = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
+    ((Bolt *)data_006AAB40)[slot].pos[1] = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
+    ((Bolt *)data_006AAB40)[slot].pos[2] = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
     ((Bolt *)data_006AAB40)[slot].pos[1] = 0.0f;
     ((Bolt *)data_006AAB40)[slot].pos[0] = arg0->mField00;
     ((Bolt *)data_006AAB40)[slot].pos[1] = *(f32 *)&arg0->mField04;
     ((Bolt *)data_006AAB40)[slot].pos[2] = arg0->mField08;
-    ((Bolt *)data_006AAB40)[slot].dir[0] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
-    ((Bolt *)data_006AAB40)[slot].dir[1] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
-    ((Bolt *)data_006AAB40)[slot].dir[2] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+    ((Bolt *)data_006AAB40)[slot].dir[0] = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
+    ((Bolt *)data_006AAB40)[slot].dir[1] = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
+    ((Bolt *)data_006AAB40)[slot].dir[2] = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
     ((Bolt *)data_006AAB40)[slot].dir[0] *= 0.5f;
     ((Bolt *)data_006AAB40)[slot].dir[1] *= 0.5f;
     ((Bolt *)data_006AAB40)[slot].dir[2] = fabsf(((Bolt *)data_006AAB40)[slot].dir[1]) + -0.7f;
@@ -330,8 +330,8 @@ void func_003A20B8(UnkObj3A20B8 *arg0)
     ((Bolt *)data_006AAB40)[slot].dir[0] *= 3.0f;
     ((Bolt *)data_006AAB40)[slot].dir[1] *= 3.0f;
     ((Bolt *)data_006AAB40)[slot].dir[2] *= 3.0f;
-    ((Bolt *)data_006AAB40)[slot].angle = (f32)(u32)func_00277E40() * 2.3283064e-10f * 6.2831855f;
-    ((Bolt *)data_006AAB40)[slot].life = (f32)(u32)func_00277E40() * 2.3283064e-10f * 4.0f + 0.25f;
+    ((Bolt *)data_006AAB40)[slot].angle = (f32)(u32)newrnd() * 2.3283064e-10f * 6.2831855f;
+    ((Bolt *)data_006AAB40)[slot].life = (f32)(u32)newrnd() * 2.3283064e-10f * 4.0f + 0.25f;
     ((Bolt *)data_006AAB40)[slot].state = 0;
     ((Bolt *)data_006AAB40)[slot].unk60 = 0;
     ((Bolt *)data_006AAB40)[slot].unk64 = 1.0f;

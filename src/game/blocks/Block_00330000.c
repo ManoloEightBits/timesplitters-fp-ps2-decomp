@@ -253,7 +253,7 @@ void func_00333A28(void)
 
 extern s32 levelprops;
 void func_00392858(s32);
-void func_0018F328(s32);
+void propDelete(s32);
 void func_001A6D88(void *);
 void *func_001A6E78(s32);
 void func_0032A8A8();
@@ -342,12 +342,12 @@ void func_00333A58(void)
     temp_v0_3 = func_003960C0(0x4B484452);
     if (temp_v0_3 != 0)
     {
-        func_0018F328(temp_v0_3);
+        propDelete(temp_v0_3);
     }
     func_00392858(4);
 }
 
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x00333BB8) */
 f32 func_00333BB8(void)
@@ -355,7 +355,7 @@ f32 func_00333BB8(void)
     f32 var_f2;
     u32 temp_v0;
 
-    temp_v0 = func_00277E40();
+    temp_v0 = newrnd();
     var_f2 = (f32) (u32) temp_v0;
     return (var_f2 * 2.3283064e-10f * 0.2f) + 0.2f;
 }
@@ -502,15 +502,15 @@ void func_00333C30(UnkObj333C30 *arg0)
     {
         void *smoke;
 
-        dir[0] = (f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f;
+        dir[0] = (f32)(u32)newrnd() * 2.3283064e-10f - 0.5f;
         dir[1] = 1.0f;
         if (lvlevelnum == 4)
         {
-            dir[2] = (f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f + 0.5f;
+            dir[2] = (f32)(u32)newrnd() * 2.3283064e-10f - 0.5f + 0.5f;
         }
         else
         {
-            dir[2] = (f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f;
+            dir[2] = (f32)(u32)newrnd() * 2.3283064e-10f - 0.5f;
         }
         {
             f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
@@ -536,7 +536,7 @@ void func_00333C30(UnkObj333C30 *arg0)
             smoke = func_001E62D0(0x26, at, dir, arg0, 0, 6, 0, arg0->mField34, 0.200000003f, 0, 0.0f, -1);
         }
         ((UnkObj333C30_temp_v0_4 *)smoke)->mField04 = 1;
-        func_001E6758(smoke, (f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f + 2.0f);
+        func_001E6758(smoke, (f32)(u32)newrnd() * 2.3283064e-10f - 0.5f + 2.0f);
     }
     if (arg0->mField1DC <= 0.0f)
     {

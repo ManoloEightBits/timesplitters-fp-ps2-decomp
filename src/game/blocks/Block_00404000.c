@@ -255,7 +255,7 @@ block_16:
     return var_s4;
 }
 
-s32 func_00277E40();
+s32 newrnd();
 
 /* Synthesized from m2c (0x004075B8) */
 typedef struct UnkObj4075B8
@@ -298,7 +298,7 @@ s32 func_004075B8(UnkObj4075B8 *arg0, s32 arg1, f32 fparg0)
         var_s0 = (temp_t2 & var_t1) != 0;
         if (var_s0 != 0)
         {
-            temp_v0 = func_00277E40();
+            temp_v0 = newrnd();
             var_f1 = (f32) (u32) temp_v0;
             var_v0 = var_s0;
             if ((s32) ((var_f1 * 2.3283064e-10f) + 0.5f) == 1)

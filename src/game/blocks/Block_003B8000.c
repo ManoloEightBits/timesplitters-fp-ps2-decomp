@@ -492,7 +492,7 @@ s32 func_003B9778(void)
 
 extern s32 lvinfo;
 f32 func_001BF6C0(s32);
-void func_001C0EF8(void *, s32, void *);
+void camSetCamDef(void *, s32, void *);
 void func_001D07A0(void *, s32);
 void func_001D3218(void *, s32, s32, f32);
 void func_0029FD00(void *, void *, s32, s32, s32);
@@ -575,7 +575,7 @@ void func_003B8498(s32 arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4)
         {
             ((UnkObj3B8498_temp_t1 *)player->mField08)->mField21C &= 0xFFFEFFFF;
         }
-        func_001C0EF8(player->mField08, 0, player->mField14);
+        camSetCamDef(player->mField08, 0, player->mField14);
     }
     {
         UnkObj3B8498_temp_s0_2 *view = (UnkObj3B8498_temp_s0_2 *)player->mField08;

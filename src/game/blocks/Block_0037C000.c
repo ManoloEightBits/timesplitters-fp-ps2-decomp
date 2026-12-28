@@ -405,7 +405,7 @@ s32 func_0037EC30(void)
 
 void func_001B3C58(void **);
 void func_0012D3F0(void *, s32, f32, f32);
-u32 func_00277E40();
+u32 newrnd();
 void func_0037CBF8(void *, void *);
 
 /* Synthesized from m2c (0x0037CD28) */
@@ -457,7 +457,7 @@ void func_0037CD28(void **arg0)
         ((UnkObj37CD28_data_0069DDA0 *)data_0069DDA0)->mField1C = (s32) (((UnkObj37CD28_data_0069DDA0 *)data_0069DDA0)->mField1C + 1);
         ((UnkObj37CD28_data_0069DDA0 *)data_0069DDA0)->mField34 = (f32) ((UnkObj37CD28_temp_s1 *)temp_s1)->mFieldBC4;
     }
-    temp_v0 = func_00277E40();
+    temp_v0 = newrnd();
     var_f0 = (f32) (u32) temp_v0;
     func_0012D3F0(temp_s0, 0x26, 0.333f, (var_f0 * 2.3283064e-10f * 0.2f) + 1.5f);
     func_001B3C58(arg0);

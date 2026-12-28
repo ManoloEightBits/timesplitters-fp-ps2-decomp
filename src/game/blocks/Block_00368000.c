@@ -485,7 +485,7 @@ void func_0036BE98(void)
 
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
-void func_0018F328(void *);
+void propDelete(void *);
 void func_001E2720(s32, s32, s32, void *, s32, s32, s32, f32);
 
 /* Synthesized from m2c (0x00369BF0) */
@@ -518,7 +518,7 @@ void func_00369BF0(UnkObj369BF0 *arg0)
     {
         f32 sp0[3] = {1.0f, 1.0f, 100000.0f};
         func_001E2720(0x13, 0x17, ((u8 *)arg0) + 0x64, sp0, 0, 0, 1, 0.0f);
-        func_0018F328(arg0);
+        propDelete(arg0);
     }
 }
 
@@ -770,7 +770,7 @@ void func_00369CB8(UnkObj369CB8 *arg0)
         }
         temp_t3_4 = ((UnkObj369CB8_temp_s0 *)temp_s0)->mField04;
         func_00296178(temp_s0, ~(((UnkObj369CB8_temp_t3_4 *)temp_t3_4)->mField40 | 0x1E) & ((1 << *(s32 *)((UnkObj369CB8_temp_t3_4 *)temp_t3_4)->mField04) - 1), 1, 0, &sp10, &sp20, 1, 8, arg0->mField20 * 1e+05f, 0);
-        func_0018F328(temp_s0);
+        propDelete(temp_s0);
     }
     return;
 }

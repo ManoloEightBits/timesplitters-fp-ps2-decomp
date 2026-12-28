@@ -488,11 +488,11 @@ extern s32 data_0064B3E0;
 extern s32 data_0064B740;
 extern s32 data_0064BA98;
 extern s32 data_007DDBE8;
-extern s32 data_0064A4D0;
-extern s32 data_0064AEB4;
 extern s32 max_props;
+extern s32 num_props;
+extern s32 num_deleted_props;
 void func_001278D8();
-void func_0018D880();
+void propRestartExtraMem();
 void func_00193848();
 void func_001A20D0();
 void func_001A2428();
@@ -506,20 +506,21 @@ void func_0039D418();
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x0018BC78) */
-void func_0018BC78(void)
+// name: TS2 OPM53 SCUS-97176 symtab propRestart (prop/prop.c)
+void propRestart(void)
 {
     data_007DDBE8 = 1;
-    data_0064AEB4 = 0;
+    num_props = 0;
     data_0064B078 = 0;
     data_0064B07C = 0;
     data_0064AEBC = 0;
-    max_props = 0;
+    num_deleted_props = 0;
     func_005D7F08(&data_0064B3E0, 0, 0x358);
     func_005D7F08(&data_0064B740, 0, 0x358);
-    func_005D7F08(levelprops, 0, data_0064A4D0 * 0x300);
+    func_005D7F08(levelprops, 0, max_props * 0x300);
     func_005D7F08(&data_0064AEC0, 0, 0x1C0);
     func_005D7F08(propspawninfos, 0, 0x190);
-    func_0018D880();
+    propRestartExtraMem();
     func_001A4430();
     func_001A2428();
     func_001A88E0();
@@ -822,7 +823,7 @@ s32 func_00189F30(UnkObj189F30 *arg0, s32 arg1, s32 arg2)
 extern s32 p_numroomprops;
 extern void * data_007DDBE0;
 s32 memAlloc(s32, s32);
-void func_0018D8D0();
+void propResetExtraMem();
 void func_00199470();
 void func_001A2400();
 void func_001A4470();
@@ -834,12 +835,13 @@ void func_002AAAB0();
 void func_0039CF08();
 
 /* Synthesized from m2c (0x0018BDD8) */
-void func_0018BDD8(void)
+// name: TS2 OPM53 SCUS-97176 symtab propReset (prop/prop.c)
+void propReset(void)
 {
     s32 temp_t1;
 
     temp_t1 = (lvlevelnum == 0x65) ? 0x14 : 0x226;
-    data_0064A4D0 = temp_t1;
+    max_props = temp_t1;
     levelprops = memAlloc(((temp_t1 * 0x300) + 0xF) & ~0xF, 1);
     propspawninfos = memAlloc(0x190, 1);
     data_007DDBE0 = memAlloc(0x5340, 1);
@@ -854,10 +856,10 @@ void func_0018BDD8(void)
     func_001A7430();
     func_00240C78();
     func_001A2400();
-    func_0018D8D0();
+    propResetExtraMem();
     func_00199470();
     func_0018B5E0(1, 0);
-    func_0018BC78();
+    propRestart();
     return;
 }
 

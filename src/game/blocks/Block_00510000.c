@@ -250,7 +250,7 @@ void func_00512A98(UnkObj512A98 *arg0)
 }
 
 void func_002E7840(s32);
-void func_001C0EF8(s32, s32, void *);
+void camSetCamDef(s32, s32, void *);
 void func_001D07A0(void *, s32);
 
 /* Synthesized from m2c (0x00512A08) */
@@ -295,7 +295,7 @@ void func_00512A08(UnkObj512A08 *arg0)
         *(s32 *)((((UnkObj512A08_temp_a0 *)temp_a0)->mField04 * 4) + (u8 *)&data_006EC858) = 0;
         func_001D07A0(temp_a0, 2);
         temp_t3 = ((UnkObj512A08_temp_s0 *)temp_s0)->mField14;
-        func_001C0EF8(((UnkObj512A08_temp_t3 *)temp_t3)->mField08, 0, ((UnkObj512A08_temp_t3 *)temp_t3)->mField14);
+        camSetCamDef(((UnkObj512A08_temp_t3 *)temp_t3)->mField08, 0, ((UnkObj512A08_temp_t3 *)temp_t3)->mField14);
         func_002E7840(((UnkObj512A08_elem *)(u8 *)((*(void **)((u8 *)(((UnkObj512A08_temp_s0 *)temp_s0)->mField14) + 0x14))))->mField7C);
     }
 }
@@ -455,7 +455,7 @@ void func_005139E8(UnkObj5139E8 *arg0)
 
 void func_00111A00(void *);
 void func_00111B00(void *);
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x00513F10) */
 typedef struct UnkObj513F10_sp0
@@ -469,7 +469,7 @@ void func_00513F10(void)
     UnkObj513F10_sp0 sp0;
     u32 temp_s0;
 
-    temp_s0 = func_00277E40() % 3U;
+    temp_s0 = newrnd() % 3U;
     func_00111B00(&sp0);
     sp0.mField00 = temp_s0 + 0x156B;
     func_00111A00(&sp0);
@@ -749,7 +749,7 @@ void func_00511C38(UnkObj511C38 *arg0, UnkObj511C38_arg1 *arg1)
                 s32 r;
                 func_0021D570(0, (u8 *)data_006EC6C8 + 0x34EC, 1, it, (u8 *)it + 0x18);
                 it->mField2C = 3;
-                r = func_00277E40() & 3;
+                r = newrnd() & 3;
                 func_00111B00(&snd);
                 snd.mField00 = r + 0x156;
                 snd.mField28 = 1;
@@ -844,8 +844,8 @@ s32 func_00513F70(UnkObj513F70 *v, s32 arg1)
         }
         else if (max == 0) v->mField40 = arg1;
         else if ((f32) (len + 10) < v->mField48) done = 1;
-        if (v->mField40 == arg1) v->mField48 += (f32) func_00277E40() * 2.3283064e-10f * 0.2f * data_00669388;
-        else v->mField48 -= (f32) func_00277E40() * 2.3283064e-10f * 0.2f * data_00669388;
+        if (v->mField40 == arg1) v->mField48 += (f32) newrnd() * 2.3283064e-10f * 0.2f * data_00669388;
+        else v->mField48 -= (f32) newrnd() * 2.3283064e-10f * 0.2f * data_00669388;
     }
     }
     else

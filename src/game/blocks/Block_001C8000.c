@@ -549,7 +549,7 @@ void func_001C9E40(void *, s32);
 void func_001C9FA8(void *);
 void func_001CA158(void *, void *);
 void func_0023A368(void *);
-s32 func_00277E40();
+s32 newrnd();
 void func_0038BD30(s32, void *);
 void func_003B66F8(void *);
 void func_00466AF0(s32);
@@ -635,7 +635,7 @@ void func_001C9BD0(UnkObj1C9BD0 *arg0)
     }
     if (arg0->mField04 != ((void *)0) && ((UnkObj1C9BD0_elem *)arg0->mField04)->mField20 == 8 && (((UnkObj1C9BD0_elem *)arg0->mField04)->mField94 == 0x5E8 || ((UnkObj1C9BD0_elem *)arg0->mField04)->mField94 == 0x637))
     {
-        if ((f32)(u32)func_00277E40() * 2.3283064e-10f < 0.5f)
+        if ((f32)(u32)newrnd() * 2.3283064e-10f < 0.5f)
         {
             UnkObj1C9BD0_sp0 sound;
 

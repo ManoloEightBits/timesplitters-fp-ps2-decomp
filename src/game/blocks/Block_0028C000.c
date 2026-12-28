@@ -428,7 +428,7 @@ extern s32 data_00628F80;
 extern s32 data_00628F8C;
 extern s32 data_0066EBA8;
 s32 func_00111EE8(s32);
-s32 func_00277E40();
+s32 newrnd();
 
 /* Synthesized from m2c (0x0028E070) */
 typedef struct UnkObj28E070_temp_s1
@@ -465,7 +465,7 @@ void func_0028E070(s32 arg0)
             {
                 if ((temp_t1 < 0x32) && (temp_t2 == temp_t1))
                 {
-                    temp_v0 = func_00277E40();
+                    temp_v0 = newrnd();
                     var_f1 = (f32) (u32) temp_v0;
                     if ((s32) ((var_f1 * 2.3283064e-10f) + 0.5f) != 0)
                     {

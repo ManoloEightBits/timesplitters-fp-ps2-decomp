@@ -443,7 +443,7 @@ void func_00499680(s32 arg0)
     func_00104B28(*(s32 *)((arg0 * 0x58) + (u8 *)&data_006C4740));
 }
 
-void func_0018F328(s32);
+void propDelete(s32);
 
 /* Synthesized from m2c (0x0049A518) */
 typedef struct UnkObj49A518_elem
@@ -466,7 +466,7 @@ void func_0049A518(void)
         temp_t2 = ((UnkObj49A518_elem *)(u8 *)((temp_s0 + (s32)data_006C3E60)))->mField4068;
         if (temp_t2 != 0)
         {
-            func_0018F328(temp_t2);
+            propDelete(temp_t2);
             ((UnkObj49A518_elem *)(u8 *)((temp_s0 + (s32)data_006C3E60)))->mField4068 = 0;
         }
     } while (var_s1 < 0x1D);
@@ -912,7 +912,7 @@ void func_0049A9A0(s32 arg0)
     temp_a0 = ((UnkObj49A9A0_elem *)(u8 *)((temp_s1 + (s32)data_006C3E60)))->mField4068;
     if (temp_a0 != 0)
     {
-        func_0018F328(temp_a0);
+        propDelete(temp_a0);
         ((UnkObj49A9A0_elem *)(u8 *)((temp_s1 + (s32)data_006C3E60)))->mField4068 = 0;
     }
     temp_t3 = data_006C3E68;

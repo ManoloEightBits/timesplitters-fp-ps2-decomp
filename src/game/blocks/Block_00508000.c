@@ -135,7 +135,7 @@ void func_0050BE58(void)
 }
 
 extern u32 data_00836D30;
-s32 func_00135B70(void *);
+s32 fileSize(void *);
 void func_00161018(void *, s32);
 
 /* Synthesized from m2c (0x0050B158) */
@@ -171,7 +171,7 @@ void func_0050B158(s32 arg0)
             func_0050AED0(*var_s1);
             func_00161018(sp, *var_s1);
             var_s1 += 1;
-            temp_v0 = (func_00135B70(sp) + 0x7FF) & ~0x7FF;
+            temp_v0 = (fileSize(sp) + 0x7FF) & ~0x7FF;
             data_00836D30 = ((u32) data_00836D30 < temp_v0) ? temp_v0 : data_00836D30;
         } while (var_s0 != 0);
     }
@@ -232,7 +232,7 @@ void func_0050AEF0(s32 arg0, s32 arg1, s32 arg2)
     void *temp_s2_2;
 
     func_00161018(sp, *(s32 *)((arg0 * 4) + (u8 *)&data_00836D38));
-    temp_s2 = (func_00135B70(sp) + 0x7FF) & ~0x7FF;
+    temp_s2 = (fileSize(sp) + 0x7FF) & ~0x7FF;
     if (temp_s2 != 0)
     {
         if (arg2 != 0)

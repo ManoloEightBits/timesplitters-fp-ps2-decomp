@@ -205,7 +205,7 @@ void func_003DDD50(UnkObj3DDD50 *arg0)
 }
 
 f32 func_00130E10(void *);
-s32 func_00277E40();
+s32 newrnd();
 s32 func_003CF5E8(void *);
 s32 func_003CF750(void *);
 f32 func_005CB300(f32);
@@ -258,7 +258,7 @@ s32 func_003DE478(UnkObj3DE478 *arg0, s32 arg1)
     case 7:                                         /* switch 1 */
         temp_s0 = arg0->mField7C;
         ((UnkObj3DE478_temp_s0 *)temp_s0)->mFieldB38 = 0;
-        var_f1 = (f32) (u32) func_00277E40();
+        var_f1 = (f32) (u32) newrnd();
         temp_t1 = ((UnkObj3DE478_temp_s0 *)temp_s0)->mField20;
         ((UnkObj3DE478_temp_s0 *)temp_s0)->mFieldB3C = (f32) ((var_f1 * 2.3283064e-10f) + 0.0f);
         switch (temp_t1)                            /* switch 2; irregular */

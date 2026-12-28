@@ -324,18 +324,36 @@ it otherwise, `camSetMode` and `camGetMode` write and read `0x00653A7C`, `padDel
 
 **Variables and structs (2026-12-23)**, with `ts2_calls.py globals` and `fields`: 58 variables that functions of both games use at the
 same point. Several functions agree, or the neighbours in memory are the same ones in the same order, or the content of the table is
-identical (those of `inflate`). They are in `config/symbols.txt` under their TS2 name: `checkcards_free`, `checkcards_format`, `mkdir_overwriteok`, `mkdir_copyprotect`, `read_buffer`, `read_fd`, `write_buffer`, `write_len`, `write_overwriteok`, `write_fd`, `border`, `cplens`, `cplext`, `cpdist`, `cpdext`, `mask_bits`, `numpreload`, `flashalpha`, `bgNumRooms`, `levelpads`, `levellinks`, `levelplacementpads`, `leveldynaplacepads`, `lasthallroutecost`, `numpads`, `numlinks`, `numplacementpads`, `numLinksDisabled`, `linksDisabled`, `levelprops`, `particleTypeInfos`, `freeParticleGroups`, `s_Decals`, `s_MaxNumDecals`, `s_FootDecals`, `cloudSpeedU`, `cloudSpeedV`, `cloudScrollU`, `cloudScrollV`, `cloudsRot`, `updateframesi`, `newrndseedval`, `thistexbuf`, `s_CurrentDecodeMovie`, `TotalTextureMem`, `zbmode`, `dlBlendMode`, `dlFixedRGBA`, `bigbuffer`, `downloadbuffer`, `lvlevelnum`, `lvnumplayers`, `skies`, `mapdir1`, `ucodevtxs`, `ucodetris`, `fxtris`, `gfxtag`. Added on 2026-12-26 (11 more): `zbval`, `roomprops`, `propspawninfos`, `max_props`, `particleGroups`, `skytexnum`, `camNumViews`, `cloudsEnabled`, `p_numroomprops`, `myargv`, `creditspagetime`. Added on 2026-12-27 (8 more): `lvinfo`, `leveltextures`, `ricochetsoundarrays`, `memdbbuffer`, `playercontrollers`, `CurrentAddIndex`, `tileset1`, `roomVisibilityAllViews`.
+identical (those of `inflate`). They are in `config/symbols.txt` under their TS2 name: `checkcards_free`, `checkcards_format`, `mkdir_overwriteok`, `mkdir_copyprotect`, `read_buffer`, `read_fd`, `write_buffer`, `write_len`, `write_overwriteok`, `write_fd`, `border`, `cplens`, `cplext`, `cpdist`, `cpdext`, `mask_bits`, `numpreload`, `flashalpha`, `bgNumRooms`, `levelpads`, `levellinks`, `levelplacementpads`, `leveldynaplacepads`, `lasthallroutecost`, `numpads`, `numlinks`, `numplacementpads`, `numLinksDisabled`, `linksDisabled`, `levelprops`, `particleTypeInfos`, `freeParticleGroups`, `s_Decals`, `s_MaxNumDecals`, `s_FootDecals`, `cloudSpeedU`, `cloudSpeedV`, `cloudScrollU`, `cloudScrollV`, `cloudsRot`, `updateframesi`, `newrndseedval`, `thistexbuf`, `s_CurrentDecodeMovie`, `TotalTextureMem`, `zbmode`, `dlBlendMode`, `dlFixedRGBA`, `bigbuffer`, `downloadbuffer`, `lvlevelnum`, `lvnumplayers`, `skies`, `mapdir1`, `ucodevtxs`, `ucodetris`, `fxtris`, `gfxtag`. Added on 2026-12-26 (11 more): `zbval`, `roomprops`, `propspawninfos`, `num_deleted_props` (called `max_props` until 2026-12-28), `particleGroups`, `skytexnum`, `camNumViews`, `cloudsEnabled`, `p_numroomprops`, `myargv`, `creditspagetime`. Added on 2026-12-27 (8 more): `lvinfo`, `leveltextures`, `ricochetsoundarrays`, `memdbbuffer`, `playercontrollers`, `CurrentAddIndex`, `tileset1`, `roomVisibilityAllViews`.
 
 Structs whose offsets have not moved: `particlegroup_s` (`include/game/particle.h`), `pad_s` and `link_s` (`include/game/pad.h`), and
 probably `inventory_s` (`0x23C` bytes). Those of `prop_s`, `emTexture_s`, `skymesh_s` and `chrdata_s` have: take no offset from TS2.
 Not named, because the votes disagree: `mcardstate`/`mcardresult` (`0x0061E614`), `weather`/`defaultweather` (`0x00660F38`), `num_props`
 (`0x0064AEB4`), `updateframesf`/`particleNumScale` (`0x0066EBA8`), and the `screen_*` of `window.c`, seen in one function.
 
+**Sweep of 2026-12-28 after the permuter run, 31 functions and 22 variables.** Each has its place in the order of the TS2 file and the same
+calls, or the same code:
+
+| TS2 file | Names |
+| --- | --- |
+| `file/file.c` | `fileSizeSingleFile` (`0x00135B00`), `fileSize` (`0x00135B70`), `fileLoad` (`0x00135BE8`: `fileSize`, `memAllocAlign64`, `fileLoadTo`, in that order) |
+| `file/inflate.c` | `AllocMem` (`0x00136DB8`), `AllocReset` (`0x00136DF8`) |
+| `prop/prop.c` | `propGetPropPtr`, `propRestart`, `propReset`, `propGetNewID`, `propGetNewProp`, `propRestartExtraMem`, `propResetExtraMem`, `propAllocExtraMem` (`0x0018B868` to `0x0018D900`), `propDelete` (`0x0018F328`), `propDeleteCore` (`0x0018F3D0`); variables `num_props`, `num_deleted_props`, `max_props` |
+| `cam/cam.c` | `camSetCamDefPtr` (`0x001C0840`), `camSetCamDef` (`0x001C0EF8`), `camMiniViewCreate`, `camMiniViewDoesExist`, `camMiniViewIsAvailable`, `camMiniViewActivateIfAvailable`, `camMiniViewActivate` (`0x001C5D20` to `0x001C5F00`); `miniView`, `CameraDefs` |
+| `bg/bg.c`, `fx/weather.c`, `util/rnd.c` | `bgGetWeather` (`0x0016CDD0`), `weatherPrecipitationEnd` (`0x00229F80`), `newrnd` (`0x00277E40`); `weather`, `defaultweather`, `rndcount` |
+| `joy/joy.c`, `pad/pad.c`, `net/net.c`, `enemy/enemy.c` | `controllers`, `NetControllers`, `UseNetPads`, `levelpadsextra`, `teamflag` |
+| `fx/credits.c`, `fx/zbtest.c`, glows | `creditsText`, `creditsTextIndex`, `creditsPageSize`, `creditsStartPos`, `creditswaittime`, `creditstexttime`, `creditstime`, `zbuffer`, `numglowsdrawn`, `glowpixels` |
+| C library, CD | `sceCdReadClock` (`0x005C78C0`: the same command, 0x0F); only in `config/symbols.txt`: `memcpy`, `strcpy`, `strcasecmp`, `sprintf`, `vsprintf` |
+
+`max_props` had been given to `0x0064AEB8`, which `propDeleteCore` increments: it is `num_deleted_props`. The real one is `0x0064A4D0`, the
+number of props of 0x300 bytes that `propRestart` clears. One vote of `ts2_calls.py globals` is not a proof: it gave `languages` to a
+list of times and crossed `weather` with `defaultweather`; `ts2_calls.py side NAME` shows both functions' variables to check it.
+
 Likely but not named, for want of a second proof: `HitTestLineCylinder` (`0x00117FA0`), `emAllocTexture` (`0x002CE578` or `0x002CE408`), `moveTestDoSlide` (`0x001BE3F0`), `ricochetsfx` (`0x001D84C8`), `zbtestAddPoint` (`0x002CB540`), `GetXOffset` (`0x0010ABC0`), `pickupCheckDisappearance` (`0x001B6220`), `hittestLinePoly` (`0x00119510`). `0x002CF230` is `handler` of `em/em.c`,
 too common a word for a global name. `func_00277F18` stands where TS2 calls `newrnd`, but its code is another.
 
 Looked at and not named: `dlTextureRectangle` and `func_002DB640` (both stand where TS2 calls `dlTextureRectangle`),
-`func_00135C88` (`fileLoad` returns a buffer, ours takes one), `func_00136DB8` (`AllocMem` has a check ours lacks), and the C
+`func_00135C88` (`fileLoad` returns a buffer, ours takes one), `AllocMem` (`AllocMem` has a check ours lacks), and the C
 library (`func_005D7F08`, `func_005DA1B8`): with their real names GCC would replace calls by its own code.
 
 ### `ViewDef_s`

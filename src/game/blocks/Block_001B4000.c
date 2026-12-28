@@ -83,7 +83,7 @@ extern s32 levelpads;
 extern s32 updateframesi;
 extern s32 data_0066EBA8;
 void func_00180278(s32, s32, s32, s32, s32);
-void func_0018F328(void *);
+void propDelete(void *);
 void func_0041FA98(void *);
 
 /* Synthesized from m2c (0x001B6220) */
@@ -143,7 +143,7 @@ s32 pickupCheckDisappearance(UnkObj1B6220 *arg0)
             {
                 func_0041FA98(arg0);
             }
-            func_0018F328(arg0);
+            propDelete(arg0);
             var_v0 = 1;
         }
     }

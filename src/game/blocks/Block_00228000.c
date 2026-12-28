@@ -10,7 +10,8 @@
 extern s32 data_00660EFC;
 extern s32 data_0076E880;
 
-void func_00229F80()
+// name: TS2 OPM53 SCUS-97176 symtab weatherPrecipitationEnd (fx/weather.c)
+void weatherPrecipitationEnd()
 {
     if (data_0076E880 == 0)
     {
@@ -18,7 +19,7 @@ void func_00229F80()
     }
 }
 
-extern s32 data_00660F38;
+extern s32 weather;
 
 /* Synthesized from m2c (0x00228020) */
 typedef struct UnkObj228020
@@ -38,7 +39,7 @@ typedef struct UnkObj228020_elem
 // name: TS2 OPM53 SCUS-97176 symtab weatherCalcPositionalTime (fx/weather.c)
 f32 weatherCalcPositionalTime(UnkObj228020 *arg0)
 {
-    return (arg0->mField00 / ((UnkObj228020_elem *)(u8 *)(&data_00660F38))->mField14) + (arg0->mField04 / ((UnkObj228020_elem *)(u8 *)(&data_00660F38))->mField18) + (arg0->mField08 / ((UnkObj228020_elem *)(u8 *)(&data_00660F38))->mField1C);
+    return (arg0->mField00 / ((UnkObj228020_elem *)(u8 *)(&weather))->mField14) + (arg0->mField04 / ((UnkObj228020_elem *)(u8 *)(&weather))->mField18) + (arg0->mField08 / ((UnkObj228020_elem *)(u8 *)(&weather))->mField1C);
 }
 
 extern s32 data_00660DE8;
@@ -127,7 +128,7 @@ typedef struct UnkObj22B008_elem
 
 void func_0022B008(void)
 {
-    ((UnkObj22B008_elem *)(u8 *)(&data_00660F38))->mField24 = memAlloc(0x900, 1);
+    ((UnkObj22B008_elem *)(u8 *)(&weather))->mField24 = memAlloc(0x900, 1);
     func_0022AFD0();
     return;
 }
@@ -136,7 +137,7 @@ void func_0022B008(void)
 // name: TS2 OPM53 SCUS-97176 symtab weatherSnowEnd (fx/weather.c)
 void weatherSnowEnd(void)
 {
-    func_00229F80();
+    weatherPrecipitationEnd();
     return;
 }
 
@@ -144,7 +145,7 @@ void weatherSnowEnd(void)
 // name: TS2 OPM53 SCUS-97176 symtab weatherRainEnd (fx/weather.c)
 void weatherRainEnd(void)
 {
-    func_00229F80();
+    weatherPrecipitationEnd();
     return;
 }
 
@@ -210,7 +211,7 @@ typedef struct UnkObj228298_elem
 // name: TS2 OPM53 SCUS-97176 symtab weatherGetWindAtPosition (fx/weather.c)
 void weatherGetWindAtPosition(s32 arg0, s32 arg1, s32 arg2)
 {
-    weatherCalcWindAtTime(arg2, ((UnkObj228298_elem *)(u8 *)(&data_00660F38))->mField20 + weatherCalcPositionalTime(arg0));
+    weatherCalcWindAtTime(arg2, ((UnkObj228298_elem *)(u8 *)(&weather))->mField20 + weatherCalcPositionalTime(arg0));
     return;
 }
 
@@ -263,7 +264,7 @@ void func_0022AE80(void)
     void *temp_t2;
     void *temp_v0;
 
-    if (((UnkObj22AE80_elem *)(u8 *)(((currentview->num * 4) + (u8 *)&data_00660F38)))->mField2C != 0)
+    if (((UnkObj22AE80_elem *)(u8 *)(((currentview->num * 4) + (u8 *)&weather)))->mField2C != 0)
     {
         if (!(((UnkObj22AE80_elem *)(u8 *)(&lvinfo))->mField50 & 0x20000000))
         {
@@ -276,7 +277,7 @@ void func_0022AE80(void)
     dlSetBlend(1);
     ((UnkObj22AE80_elem *)(u8 *)(func_001FAB90()))->mField48 = 1;
     temp_f5 = ((UnkObj22AE80_currentview *)currentview)->mField3B4;
-    temp_t2 = (currentview->num * 4) + (u8 *)&data_00660F38;
+    temp_t2 = (currentview->num * 4) + (u8 *)&weather;
     temp_f3 = ((UnkObj22AE80_temp_t2 *)temp_t2)->mField5C;
     temp_f4 = ((UnkObj22AE80_temp_t2 *)temp_t2)->mField44;
     var_f20 = (((temp_f3 * 4e+01f) + (temp_f4 * 3e+01f)) - (temp_f3 * 15.0f * temp_f5)) - (temp_f5 * 25.0f * temp_f4);
@@ -299,7 +300,7 @@ typedef struct UnkObj22A498_elem
 
 void func_0022A498(void)
 {
-    if (((UnkObj22A498_elem *)(u8 *)(((currentview->num * 4) + (u8 *)&data_00660F38)))->mField2C != 0)
+    if (((UnkObj22A498_elem *)(u8 *)(((currentview->num * 4) + (u8 *)&weather)))->mField2C != 0)
     {
         func_0022C8E8(0x1A);
     }
@@ -476,7 +477,7 @@ void func_00228B48(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2)
 
 extern s32 bgNumRooms;
 s32 func_00108E20(s32, s32, s32, s32);
-s32 *func_0016CDD0(s32);
+s32 *bgGetWeather(s32);
 
 /* Synthesized from m2c (0x00229E10) */
 
@@ -491,7 +492,7 @@ void func_00229E10(void)
     for (i = 1; i < bgNumRooms + 1; i++)
     {
         Room *room = &((*(Room **)&data_00660EFC))[i - 1];
-        s32 *list = func_0016CDD0(i);
+        s32 *list = bgGetWeather(i);
         s32 n;
 
         room->count = 0;
@@ -510,6 +511,6 @@ void func_00229E10(void)
     }
     for (k = 0; k < 6; k++)
     {
-        ((Weather *)&data_00660F38)->mField2C[k] = 0;
+        ((Weather *)&weather)->mField2C[k] = 0;
     }
 }

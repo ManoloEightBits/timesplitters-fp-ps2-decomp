@@ -460,7 +460,7 @@ void func_0014CFB8(f32, f32, f32, f32);
 void func_00154E70(s32);
 void *func_00158AE0();
 void func_00277A60(s32);
-u32 func_00277E40();
+u32 newrnd();
 void func_004652E0();
 void func_00466AF0(s32);
 
@@ -617,8 +617,8 @@ void func_00462128(void)
             ((struct { char pad00[0x18]; f32 pos[10]; f32 speed[10]; } *)temp_s4)->pos[var_s2] += temp_f22 * ((struct { char pad00[0x18]; f32 pos[10]; f32 speed[10]; } *)temp_s4)->speed[var_s2];
             if (((struct { char pad00[0x18]; f32 pos[10]; f32 speed[10]; } *)temp_s4)->pos[var_s2] >= 1.15f)
             {
-                ((struct { char pad00[0x18]; f32 pos[10]; f32 speed[10]; } *)temp_s4)->pos[var_s2] = -((f32) (u32) func_00277E40() * 2.3283064e-10f);
-                ((struct { char pad00[0x18]; f32 pos[10]; f32 speed[10]; } *)temp_s4)->speed[var_s2] = (f32) (u32) func_00277E40() * 2.3283064e-10f * 0.5f + 0.5f;
+                ((struct { char pad00[0x18]; f32 pos[10]; f32 speed[10]; } *)temp_s4)->pos[var_s2] = -((f32) (u32) newrnd() * 2.3283064e-10f);
+                ((struct { char pad00[0x18]; f32 pos[10]; f32 speed[10]; } *)temp_s4)->speed[var_s2] = (f32) (u32) newrnd() * 2.3283064e-10f * 0.5f + 0.5f;
             }
         }
         func_004652E0();

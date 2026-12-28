@@ -417,7 +417,7 @@ void func_002C9D90(void)
     return;
 }
 
-extern s32 data_00671350;
+extern s32 zbuffer;
 extern s32 data_0076E880;
 
 /* Synthesized from m2c (0x002CAF90) */
@@ -429,7 +429,7 @@ void zbtestEnd(void)
 
     if (data_0076E880 == 0)
     {
-        data_00671350 = 0;
+        zbuffer = 0;
         var_t2 = &zbval;
         var_t3 = 3;
         do
@@ -529,7 +529,7 @@ void func_002CABB0(void)
     s32 temp_s0;
 
     temp_s0 = func_002D0D60(-2);
-    gsExecStoreImage(temp_s0, func_002D0E60(-2) >> 6, 0x30, 0, 0, (s32) data_0066EBAC >> 2, ((s32) data_0066EBB0 >> 2) - 1, data_00671350);
+    gsExecStoreImage(temp_s0, func_002D0E60(-2) >> 6, 0x30, 0, 0, (s32) data_0066EBAC >> 2, ((s32) data_0066EBB0 >> 2) - 1, zbuffer);
     return;
 }
 
@@ -747,8 +747,8 @@ void zbtestReset(void)
     s32 size = (data_0066EBAC >> 2) * (data_0066EBB0 >> 2) * 4;
     s32 i;
 
-    data_00671350 = (memAlloc(size + 0x40, 1) + 0x3F) & ~0x3F;
-    func_005D7F08(data_00671350, 0xFF, size);
+    zbuffer = (memAlloc(size + 0x40, 1) + 0x3F) & ~0x3F;
+    func_005D7F08(zbuffer, 0xFF, size);
     if (lvlevelnum != 0x67)
     {
         for (i = 0; i < 4; i++)

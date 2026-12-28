@@ -1496,7 +1496,7 @@ typedef struct UnkObj2E5AE8_sp0
 } UnkObj2E5AE8_sp0;
 void func_0018C410(void);
 s32 func_0018E768(s32, s32, void *, void *, s32, s32);
-void func_0018F3D0(s32);
+void propDeleteCore(s32);
 void func_002E5AE8(s32 arg0, s32 arg1)
 {
     UnkObj2E5AE8_sp0 sp0;
@@ -1508,7 +1508,7 @@ void func_002E5AE8(s32 arg0, s32 arg1)
         {
             func_005D7F08(&sp0, 0, 0xC);
             func_005D7F08(&sp10, 0, 0xC);
-            func_0018F3D0(func_0018E768(1, arg0, &sp0, &sp10, 0, 0));
+            propDeleteCore(func_0018E768(1, arg0, &sp0, &sp10, 0, 0));
         }
         else
         {

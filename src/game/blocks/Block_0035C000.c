@@ -307,7 +307,7 @@ extern s32 updateframesi;
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
 void func_001E2720(s32, s32, s32, void *, s32, s32, s32, f32);
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x0035C538) */
 
@@ -319,7 +319,7 @@ void func_0035C538(void)
     if (data_00828720 != 0 && updateframesi != 0)
     {
         data_0082871C += 1.0f / (f32)data_0066EBA8 * data_00669388;
-        if ((u32)func_00277E40() % 5 == 0)
+        if ((u32)newrnd() % 5 == 0)
         {
             f32 up[3] = { 0.0f, 1.0f, 0.0f };
             f32 rate = data_0082871C / 6.5f;
@@ -328,9 +328,9 @@ void func_0035C538(void)
             at[0] = currentplayer->feetpos[0];
             at[1] = currentplayer->feetpos[1];
             at[2] = currentplayer->feetpos[2];
-            dir[0] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
-            dir[1] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
-            dir[2] = 2.0f * ((f32)(u32)func_00277E40() * 2.3283064e-10f - 0.5f);
+            dir[0] = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
+            dir[1] = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
+            dir[2] = 2.0f * ((f32)(u32)newrnd() * 2.3283064e-10f - 0.5f);
             {
                 f32 length = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
                 if (length > 1e-07f)

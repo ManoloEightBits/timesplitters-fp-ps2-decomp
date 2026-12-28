@@ -661,7 +661,7 @@ void func_00236830(UnkObj236830 *arg0)
 }
 
 extern char data_00669400;
-void func_0018F328(void *);
+void propDelete(void *);
 void particleFree(void *);
 void matrixRotY(void *, f32);
 
@@ -749,7 +749,7 @@ void func_00237CE8(UnkObj237CE8 *arg0)
             }
             if (temp_f21 < arg0->mField5C)
             {
-                func_0018F328(((UnkObj237CE8_var_s0 *)((void *)((u8 *)arg0 + (var_s1 * 4))))->mField64);
+                propDelete(((UnkObj237CE8_var_s0 *)((void *)((u8 *)arg0 + (var_s1 * 4))))->mField64);
                 ((UnkObj237CE8_var_s0 *)((void *)((u8 *)arg0 + (var_s1 * 4))))->mField64 = ((void *)0);
             }
         }
@@ -923,7 +923,7 @@ void func_002376E0(UnkObj2376E0 *arg0)
         arg0->mField04 &= 0xFFFF7FFE;
         if (prop->mField208 != ((void *)0))
         {
-            func_0018F328(prop->mField208);
+            propDelete(prop->mField208);
         }
         return;
     }

@@ -110,7 +110,7 @@ void func_004272C0(s32 arg0, s32 arg1)
 }
 
 s32 func_001D85F0(s32);
-s32 func_00277E40();
+s32 newrnd();
 
 /* Synthesized from m2c (0x00424968) */
 typedef struct UnkObj424968
@@ -136,7 +136,7 @@ s32 func_00424968(UnkObj424968 *arg0, s32 arg1)
     temp_s0 = arg0->mField7C;
     if (func_001D85F0(arg1) != 0)
     {
-        temp_v0 = func_00277E40();
+        temp_v0 = newrnd();
         var_f1 = (f32) (u32) temp_v0;
         var_v0 = 0;
         if ((s32) ((var_f1 * 2.3283064e-10f) + 0.5f) != 0)
@@ -147,7 +147,7 @@ s32 func_00424968(UnkObj424968 *arg0, s32 arg1)
     else
     {
 block_4:
-        temp_v0_2 = func_00277E40();
+        temp_v0_2 = newrnd();
         var_f1_2 = (f32) (u32) temp_v0_2;
         var_v0 = 1;
         if (!(((var_f1_2 * 2.3283064e-10f * fabsf(((UnkObj424968_temp_s0 *)temp_s0)->mFieldA04)) + 0.0f) < 0.02f))
@@ -188,7 +188,7 @@ s32 func_00424A78(UnkObj424A78 *arg0, UnkObj424A78_arg1 *arg1)
         var_v0 = 1;
         if (arg1->mField18 != 0)
         {
-            temp_v0 = func_00277E40();
+            temp_v0 = newrnd();
             var_f1 = (f32) (u32) temp_v0;
             var_v0 = 0;
             if ((var_f1 * 2.3283064e-10f) < 0.35f)

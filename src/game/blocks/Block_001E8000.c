@@ -3,7 +3,7 @@
 extern s32 updateframesi;
 extern s32 data_0066EBA8;
 void func_00180278(s32, s32, s32, s32, s32);
-void func_0018F328(void *);
+void propDelete(void *);
 
 /* Synthesized from m2c (0x001EA4A0) */
 typedef struct UnkObj1EA4A0
@@ -44,7 +44,7 @@ s32 func_001EA4A0(UnkObj1EA4A0 *arg0, UnkObj1EA4A0_arg1 *arg1)
         {
             arg0->mField15C = 0;
             arg0->mField160 = -1;
-            func_0018F328(arg1);
+            propDelete(arg1);
             var_v0 = 1;
         }
     }

@@ -615,7 +615,7 @@ void func_00142FD8(s32 arg0)
 extern s32 data_00628D88;
 s32 func_0010E7E8(s32);
 void func_0010E970(s32);
-void func_001C0840(void *, void *, s32);
+void camSetCamDefPtr(void *, void *, s32);
 
 /* Synthesized from m2c (0x00141638) */
 typedef struct UnkObj141638_temp_s1
@@ -635,7 +635,7 @@ void func_00141638(void)
 
     temp_s1 = *data_00653B00;
     camSetMode(1);
-    func_001C0840(players->view, &data_00628D88, 0);
+    camSetCamDefPtr(players->view, &data_00628D88, 0);
     ((UnkObj141638_elem *)(u8 *)(players->view))->mField2A0 = 1;
     ((UnkObj141638_temp_s1 *)temp_s1)->mField28 = (s32) (((UnkObj141638_temp_s1 *)temp_s1)->mField28 & ~1);
     data_0062202C = 0;

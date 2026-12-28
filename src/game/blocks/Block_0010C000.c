@@ -163,9 +163,9 @@ void func_0010DEE0(void)
     }
 }
 
-extern s32 data_006E3D14;
-extern char data_007818C8;
-extern char data_00781B68;
+extern s32 UseNetPads;
+extern char controllers;
+extern char NetControllers;
 extern char playercontrollers;
 
 /* Synthesized from m2c (0x0010E868) */
@@ -182,13 +182,13 @@ s32 func_0010E868(s32 arg0)
     var_v0 = 0;
     if (data_00617670 == 0)
     {
-        if (data_006E3D14 != 0)
+        if (UseNetPads != 0)
         {
-            var_v0 = ((UnkObj10E868_elem *)(u8 *)(((arg0 * 0x54) + &data_00781B68)))->mField14;
+            var_v0 = ((UnkObj10E868_elem *)(u8 *)(((arg0 * 0x54) + &NetControllers)))->mField14;
         }
         else
         {
-            var_v0 = ((UnkObj10E868_elem *)(u8 *)(((*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8)))->mField14;
+            var_v0 = ((UnkObj10E868_elem *)(u8 *)(((*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &controllers)))->mField14;
         }
     }
     return var_v0;
@@ -205,13 +205,13 @@ void func_0010EAA0(s32 arg0, s32 arg1)
 {
     void *var_a0;
 
-    if (data_006E3D14 != 0)
+    if (UseNetPads != 0)
     {
-        var_a0 = (arg0 * 0x54) + &data_00781B68;
+        var_a0 = (arg0 * 0x54) + &NetControllers;
     }
     else
     {
-        var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8;
+        var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &controllers;
     }
     ((UnkObj10EAA0_elem *)(u8 *)(((arg1 * 4) + var_a0)))->mField18 = 0x80;
 }
@@ -223,13 +223,13 @@ void func_0010EB18(s32 arg0, f32 fparg0)
 
     if (data_00617670 == 0)
     {
-        if (data_006E3D14 != 0)
+        if (UseNetPads != 0)
         {
-            var_a0 = (arg0 * 0x54) + &data_00781B68;
+            var_a0 = (arg0 * 0x54) + &NetControllers;
         }
         else
         {
-            var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8;
+            var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &controllers;
         }
         *var_a0 = fparg0;
     }
@@ -247,13 +247,13 @@ u8 func_0010EC38(s32 arg0, s32 arg1)
     u8 var_v0;
     void *var_a0;
 
-    if (data_006E3D14 != 0)
+    if (UseNetPads != 0)
     {
-        var_a0 = (arg0 * 0x54) + &data_00781B68;
+        var_a0 = (arg0 * 0x54) + &NetControllers;
     }
     else
     {
-        var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8;
+        var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &controllers;
     }
     var_v0 = 0x80;
     if (data_00617670 == 0)
@@ -278,13 +278,13 @@ s32 func_0010EEF8(s32 arg0)
     var_v0 = 0;
     if (data_00617670 == 0)
     {
-        if (data_006E3D14 != 0)
+        if (UseNetPads != 0)
         {
-            var_v0_2 = (arg0 * 0x54) + &data_00781B68;
+            var_v0_2 = (arg0 * 0x54) + &NetControllers;
         }
         else
         {
-            var_v0_2 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8;
+            var_v0_2 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &controllers;
         }
         var_v0 = ((UnkObj10EEF8_var_v0_2 *)var_v0_2)->mField4C;
     }
@@ -306,13 +306,13 @@ void func_0010E970(s32 arg0)
     s32 var_t3;
     void *var_s0;
 
-    if (data_006E3D14 != 0)
+    if (UseNetPads != 0)
     {
-        var_s0 = (arg0 * 0x54) + &data_00781B68;
+        var_s0 = (arg0 * 0x54) + &NetControllers;
     }
     else
     {
-        var_s0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8;
+        var_s0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &controllers;
     }
     func_0010E8E8(arg0, 0xFFFF);
     var_t0 = var_s0 + 0x18;
@@ -332,18 +332,18 @@ void func_0010EFF8(void)
     f32 *var_t2_2;
 
     func_002BE7C0();
-    var_t2 = &data_007818C8;
+    var_t2 = &controllers;
     do
     {
         *var_t2 = 0.25f;
         var_t2 = (f32 *)((u8 *)var_t2 + 0x54);
-    } while ((s32) var_t2 < (s32) (&data_007818C8 + 0x2A0));
-    var_t2_2 = &data_00781B68;
+    } while ((s32) var_t2 < (s32) (&controllers + 0x2A0));
+    var_t2_2 = &NetControllers;
     do
     {
         *var_t2_2 = 0.25f;
         var_t2_2 = (f32 *)((u8 *)var_t2_2 + 0x54);
-    } while ((s32) var_t2_2 < (s32) (&data_00781B68 + 0x2A0));
+    } while ((s32) var_t2_2 < (s32) (&NetControllers + 0x2A0));
 }
 
 /* Synthesized from m2c (0x0010E0B0) */
@@ -355,7 +355,7 @@ typedef struct UnkObj10E0B0_elem
 
 s32 func_0010E0B0(s32 arg0)
 {
-    return ((UnkObj10E0B0_elem *)(u8 *)(((arg0 * 0x54) + &data_007818C8)))->mField04;
+    return ((UnkObj10E0B0_elem *)(u8 *)(((arg0 * 0x54) + &controllers)))->mField04;
 }
 
 /* Synthesized from m2c (0x0010DFC8) */
@@ -378,13 +378,13 @@ s32 func_0010E7E8(s32 arg0)
     var_v0 = 0;
     if (data_00617670 == 0)
     {
-        if (data_006E3D14 != 0)
+        if (UseNetPads != 0)
         {
-            var_v0 = ((UnkObj10E7E8_elem *)(u8 *)(((arg0 * 0x54) + &data_00781B68)))->mField10;
+            var_v0 = ((UnkObj10E7E8_elem *)(u8 *)(((arg0 * 0x54) + &NetControllers)))->mField10;
         }
         else
         {
-            var_v0 = ((UnkObj10E7E8_elem *)(u8 *)(((*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8)))->mField10;
+            var_v0 = ((UnkObj10E7E8_elem *)(u8 *)(((*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &controllers)))->mField10;
         }
     }
     return var_v0;
@@ -403,13 +403,13 @@ void func_0010E8E8(s32 arg0, s32 arg1)
 {
     void *var_a0;
 
-    if (data_006E3D14 != 0)
+    if (UseNetPads != 0)
     {
-        var_a0 = (arg0 * 0x54) + &data_00781B68;
+        var_a0 = (arg0 * 0x54) + &NetControllers;
     }
     else
     {
-        var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8;
+        var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &controllers;
     }
     ((UnkObj10E8E8_var_a0 *)var_a0)->mField50 = (s32) (((UnkObj10E8E8_var_a0 *)var_a0)->mField50 | arg1);
     ((UnkObj10E8E8_var_a0 *)var_a0)->mField10 = (s32) (((UnkObj10E8E8_var_a0 *)var_a0)->mField10 & ~arg1);
@@ -430,7 +430,7 @@ void func_0010EA20(void)
     s32 *var_t1;
     s32 var_t0;
 
-    var_a7 = &data_007818C8;
+    var_a7 = &controllers;
     do
     {
         var_t1 = (u8 *)var_a7 + 0x18;
@@ -446,7 +446,7 @@ loop_2:
             goto loop_2;
         }
         var_a7 = (s32 *)((u8 *)var_a7 + 0x54);
-    } while ((s32) var_a7 < (s32) (&data_007818C8 + 0x2A0));
+    } while ((s32) var_a7 < (s32) (&controllers + 0x2A0));
 }
 
 /* Synthesized from m2c (0x0010F390) */
@@ -463,14 +463,14 @@ void func_0010F390(void)
 {
     s32 *var_t2;
 
-    var_t2 = &data_00781B68;
+    var_t2 = &NetControllers;
     do
     {
         ((UnkObj10F390_var_t2 *)var_t2)->mField10 = 0;
         ((UnkObj10F390_var_t2 *)var_t2)->mField14 = 0;
         ((UnkObj10F390_var_t2 *)var_t2)->mField50 = 0;
         var_t2 = (s32 *)((u8 *)var_t2 + 0x54);
-    } while ((s32) var_t2 < (s32) (&data_00781B68 + 0x2A0));
+    } while ((s32) var_t2 < (s32) (&NetControllers + 0x2A0));
 }
 
 f32 func_0010EB90(s32 arg0, s32 arg1);
@@ -638,13 +638,13 @@ f32 func_0010EB90(s32 arg0, s32 arg1)
 
     if (data_00617670 == 0)
     {
-        if (data_006E3D14 != 0)
+        if (UseNetPads != 0)
         {
-            var_a0 = (arg0 * 0x54) + &data_00781B68;
+            var_a0 = (arg0 * 0x54) + &NetControllers;
         }
         else
         {
-            var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &data_007818C8;
+            var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &controllers;
         }
         return func_0010E170(((UnkObj10EB90_elem *)(u8 *)(((arg1 * 4) + (u8 *)var_a0)))->mField18, *var_a0);
     }
@@ -758,13 +758,13 @@ void func_0010F168(s32 arg0, s32 arg1, f32 fparg0)
     typedef struct { char pad00[0x18]; s32 values[15]; } Slot;
     Slot *slot;
 
-    if (data_006E3D14 != 0)
+    if (UseNetPads != 0)
     {
-        slot = &((Slot *)&data_00781B68)[arg0];
+        slot = &((Slot *)&NetControllers)[arg0];
     }
     else
     {
-        slot = &((Slot *)&data_007818C8)[((s32 *)&playercontrollers)[arg0]];
+        slot = &((Slot *)&controllers)[((s32 *)&playercontrollers)[arg0]];
     }
     if (data_00617670 == 0)
     {
@@ -800,7 +800,7 @@ s32 func_0010E050(void)
     {
         for (var_t0 = 0; var_t0 < 8; var_t0++)
         {
-            if (((struct { char a[0x4]; s32 v; char b[0x4C]; } *)&data_007818C8)[var_t0].v != 0)
+            if (((struct { char a[0x4]; s32 v; char b[0x4C]; } *)&controllers)[var_t0].v != 0)
             {
                 var_a7 = (var_a7 + 1);
             }
@@ -815,7 +815,7 @@ extern s32 data_00617680;
 /* Synthesized from m2c (0x0010E0E8) */
 s32 func_0010E0E8(void)
 {
-    void *tmp1 = &data_007818C8;
+    void *tmp1 = &controllers;
     s32 *var_t2;
     s32 var_a7;
     s32 var_t1;
@@ -860,7 +860,7 @@ void func_0010F220(s32 arg0, s32 arg1, s32 arg2)
     void *var_a0;
 
     void *tmp4 = (u8) arg2;
-    arg0 = data_006E3D14 ? (arg0 * 0x54) + (&data_00781B68) : (*(s32 *)((arg0 * 4) + &playercontrollers) * 0x54) + &data_007818C8;
+    arg0 = UseNetPads ? (arg0 * 0x54) + (&NetControllers) : (*(s32 *)((arg0 * 4) + &playercontrollers) * 0x54) + &controllers;
     if (!data_00617670)
     {
         ((UnkObj10F220_elem *)(u8 *)(((arg1 * 4) + arg0)))->mField18 = ((u16) tmp4) & 0xFF;

@@ -267,7 +267,7 @@ void func_00238AD8(s32 **arg0)
     return;
 }
 
-void func_0018F328(s32);
+void propDelete(s32);
 
 /* Synthesized from m2c (0x00238510) */
 typedef struct UnkObj238510
@@ -313,7 +313,7 @@ void func_00238510(UnkObj238510 *arg0)
         temp_t3 = ((UnkObj238510_temp_s0 *)temp_s0)->mField208;
         if (temp_t3 != 0)
         {
-            func_0018F328(temp_t3);
+            propDelete(temp_t3);
             *(f32 *)&((UnkObj238510_temp_s0 *)temp_s0)->mField208 = 0.0f;
         }
         temp_t3_2 = ((UnkObj238510_temp_s0 *)temp_s0)->mField150;
@@ -325,7 +325,7 @@ void func_00238510(UnkObj238510 *arg0)
                 temp_t3_3 = ((UnkObj238510_temp_s0_2 *)temp_s0_2)->mField208;
                 if (temp_t3_3 != 0)
                 {
-                    func_0018F328(temp_t3_3);
+                    propDelete(temp_t3_3);
                     *(f32 *)&((UnkObj238510_temp_s0_2 *)temp_s0_2)->mField208 = 0.0f;
                 }
             }
@@ -378,7 +378,7 @@ void func_00239D40(UnkObj239D40 *arg0)
         temp_t3 = ((UnkObj239D40_var_s0 *)var_s0)->mField64;
         if (temp_t3 != 0)
         {
-            func_0018F328(temp_t3);
+            propDelete(temp_t3);
             ((UnkObj239D40_var_s0 *)var_s0)->mField64 = 0;
         }
         var_s1 += 1;

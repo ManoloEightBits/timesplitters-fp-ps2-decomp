@@ -605,7 +605,7 @@ s32 func_00111A00(void *);
 void func_00111B00(void *);
 void func_0018C060(void *, s32, void *);
 void *func_00199580(void *);
-s32 func_00277E40();
+s32 newrnd();
 
 /* Synthesized from m2c (0x00365D60) */
 typedef struct UnkObj365D60
@@ -655,10 +655,10 @@ void func_00365D60(UnkObj365D60 *arg0)
 
     if ((arg0 != ((void *)0)) && (arg0->mField1A0 == 0))
     {
-        temp_v0 = func_00277E40();
+        temp_v0 = newrnd();
         var_f1 = (f32) (u32) temp_v0;
         arg0->mFieldBC = (f32) ((var_f1 * 2.3283064e-10f * 0.1f) + 0.95f);
-        temp_v0_2 = func_00277E40();
+        temp_v0_2 = newrnd();
         var_f1_2 = (f32) (u32) temp_v0_2;
         temp_f20 = arg0->mFieldBC;
         temp_s0 = (s32) ((var_f1_2 * 2.3283064e-10f) + 0.5f);
@@ -675,7 +675,7 @@ void func_00365D60(UnkObj365D60 *arg0)
         sp0.mField24 = ((UnkObj365D60_temp_s1 *)temp_s1)->mField08;
         arg0->mField22C = func_00111A00(&sp0);
         func_0018C060(arg0, 3, func_003659E0);
-        temp_v0_3 = func_00277E40();
+        temp_v0_3 = newrnd();
         var_f1_3 = (f32) (u32) temp_v0_3;
         if (0.5f < (var_f1_3 * 2.3283064e-10f))
         {
@@ -692,7 +692,7 @@ void func_00365D60(UnkObj365D60 *arg0)
 }
 
 void func_001E2720(s32, s32, s32, void *, s32, s32, s32, f32);
-void func_0018F328(void *);
+void propDelete(void *);
 
 /* Synthesized from m2c (0x00364310) */
 typedef struct UnkObj364310
@@ -731,7 +731,7 @@ void func_00364310(UnkObj364310 *arg0)
     }
     if ((((UnkObj364310_temp_s0 *)temp_s0)->mField1CC <= 0.0f) || (arg0->mField18 == 0x24))
     {
-        func_0018F328(temp_s0);
+        propDelete(temp_s0);
         if ((u32) (*(s32 *)((UnkObj364310_temp_s0 *)temp_s0)->mField2E4 + 0xBCBAB3CF) < 6U)
         {
             func_001E2720(0x28, arg0->mField18, arg0->mField00 + 0x64, arg0->mField30, arg0->mField04, 0, 1, 0.0f);
@@ -794,7 +794,7 @@ void func_00366F90(UnkObj366F90 *arg0)
                 }
                 func_0021D180(((UnkObj366F90_temp_s0 *)temp_s0)->mField2CC);
                 particleFree(((UnkObj366F90_temp_s0 *)temp_s0)->mField14);
-                func_0018F328(var_s2);
+                propDelete(var_s2);
             }
         }
         var_s3 -= 1;

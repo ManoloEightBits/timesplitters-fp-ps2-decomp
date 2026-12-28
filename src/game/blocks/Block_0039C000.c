@@ -139,7 +139,7 @@ void func_0039E2C0(UnkObj39E2C0 *arg0)
     func_0027C210(&data_006AAA78, temp_a1);
 }
 
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x0039C770) */
 typedef struct UnkObj39C770
@@ -155,7 +155,7 @@ void func_0039C770(UnkObj39C770 *arg0)
     s32 temp_t3;
     u32 temp_hi;
 
-    temp_hi = func_00277E40() % 10U;
+    temp_hi = newrnd() % 10U;
     arg0->mField04 = 0;
     temp_t3 = temp_hi * 0x24;
     arg0->mField00 = temp_hi;
@@ -238,7 +238,7 @@ void func_0039CBA0(UnkObj39CBA0 *arg0)
     }
 }
 
-void func_001C0EF8(void *, s32, void *);
+void camSetCamDef(void *, s32, void *);
 void func_001D07A0(void *, s32);
 void func_002E7840(s32);
 
@@ -300,7 +300,7 @@ void func_0039E5A0(UnkObj39E5A0 *arg0)
             {
                 if (((UnkObj39E5A0_temp_s1 *)temp_s1)->mField118 != 0x10)
                 {
-                    func_001C0EF8(temp_a0, 0, (((UnkObj39E5A0_temp_s0 *)temp_s0)->mField10));
+                    camSetCamDef(temp_a0, 0, (((UnkObj39E5A0_temp_s0 *)temp_s0)->mField10));
                     func_001D07A0(temp_s1, 2);
                     func_002E7840(((UnkObj39E5A0_elem *)(u8 *)(((UnkObj39E5A0_temp_s1 *)temp_s1)->mField14))->mField7C);
                 }
@@ -508,7 +508,7 @@ void func_0039C7D0(UnkObj39C7D0 *arg0, u32 arg1)
     {
         if (!(-1U != arg1))
         {
-            arg0->mField00 = (u32) (func_00277E40() % 10U);
+            arg0->mField00 = (u32) (newrnd() % 10U);
         }
         else
         {
@@ -1036,7 +1036,7 @@ void func_0039CDC0(void)
 
 extern char data_006AA970;
 void func_002E77A8(s32);
-void func_001C0840(s32, void *, void *);
+void camSetCamDefPtr(s32, void *, void *);
 void func_0039D6B8(void *);
 void func_0039E308(void *, void *);
 
@@ -1087,7 +1087,7 @@ void func_0039E4B0(UnkObj39E4B0 *arg0, UnkObj39E4B0_arg1 *arg1)
         temp_t3 = ((UnkObj39E4B0_elem *)(u8 *)(arg1->mField150))->mField08;
         if (temp_t3 != 0)
         {
-            func_001C0840(temp_t3, (((UnkObj39E4B0_temp_s0 *)temp_s0)->mField28 * 0xC0) + &data_006AA970, arg0);
+            camSetCamDefPtr(temp_t3, (((UnkObj39E4B0_temp_s0 *)temp_s0)->mField28 * 0xC0) + &data_006AA970, arg0);
         }
         func_0039E308(arg0, arg1->mField150);
         ((UnkObj39E4B0_elem *)(u8 *)(arg1->mField150))->mField1418 = 0x1E;

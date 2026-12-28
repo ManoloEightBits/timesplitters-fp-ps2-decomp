@@ -17,8 +17,8 @@ void func_00199950()
 {
 }
 
-s32 func_001C5E28();
-s32 func_001C5E50();
+s32 camMiniViewDoesExist();
+s32 camMiniViewIsAvailable();
 void *func_001C64A0();
 
 /* Synthesized from m2c (0x001995D8) */
@@ -40,7 +40,7 @@ s32 func_001995D8(UnkObj1995D8 *arg0)
     s32 var_v0;
 
     var_s1 = 0;
-    if ((func_001C5E28() != 0) && (func_001C5E50() == 0))
+    if ((camMiniViewDoesExist() != 0) && (camMiniViewIsAvailable() == 0))
     {
         var_s1 = ((UnkObj1995D8_elem *)(u8 *)(func_001C64A0()))->mField214;
     }
@@ -89,7 +89,7 @@ s32 func_00198160(UnkObj198160 *arg0)
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
 void func_0018C060(void *, s32, s32);
-void func_0018F328(void *);
+void propDelete(void *);
 void func_001B3F60();
 
 /* Synthesized from m2c (0x00198380) */
@@ -134,7 +134,7 @@ void func_00198380(UnkObj198380 *arg0)
         arg0->mField68 = (f32) (temp_f1 + temp_f2 + 0.1f);
         func_001B3F60();
         func_0018C060(arg0, 3, 0);
-        func_0018F328(arg0);
+        propDelete(arg0);
     }
     return;
 }

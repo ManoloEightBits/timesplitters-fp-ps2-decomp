@@ -79,9 +79,10 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      then `vector_inits.py drafts` 4, `polish --near 8` 11 and `closest.py --saved 8 --climb` 3: 149 functions in all. Not solved:
      `func_005623B8` (does not match by itself) and `func_00375AC8` (clashes with its block). The tidied bodies still have `tmp` names,
      most of them a pointer to a global. Next: the 1,894 drafts farther than 60 words or never searched, and new causes for the near ones.
-   - **Name sweep** (asked for by the owner, 2026-12-22, twice on 2026-12-23, twice on 2026-12-24, on 2026-12-26 and on 2026-12-28): 43 functions named from TS2, then 172, 46, 48, 34 and 25 more
+   - **Name sweep** (asked for by the owner, 2026-12-22, twice on 2026-12-23, twice on 2026-12-24, on 2026-12-26 and twice on 2026-12-28): 43 functions named from TS2, then 172, 46, 48, 34 and 25 more
      (`docs/BINARY.md`, "Functions named from *TimeSplitters 2*"), 11 more globals on 2026-12-26, and 6 kernel calls; on 2026-12-28, 154 in the
-     libraries (`docs/BINARY.md`, "Library functions named from *TimeSplitters 2*") and none in the game. Next: eight likely ones listed there, the
+     libraries (`docs/BINARY.md`, "Library functions named from *TimeSplitters 2*") and none in the game. The second sweep of that day, after the permuter run: 31 functions
+     and 22 variables, and `max_props` corrected. Also likely: the `screen_*` variables of `windowRestart` (`0x0061ECDC` to `0x0061ED00`), whose order is not proved. Next: eight likely ones listed there, the
      gaps with the same number of functions on both sides (`ts2_match.py gaps`), and TS2's names for the fields and globals that the
      functions now named use, each checked in our code.
    - **Medium functions by hand** (the owner's choice, 2026-12-22): `draft_lab.py rank` lists them. Closest and still open:
@@ -189,7 +190,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `func_0021A338` (1,248, 20.5: a particle emitter), `func_0016FD60` (760, 23.5: a 1.0 kept through the loop), `func_002A6998` (1,184, 35.5: it
      copies two positions nobody reads), `func_002F0368` (896, 47.5), `func_0031DAE8` (1,280, 56.5). Read, not written: `func_001D95A0` (848),
      `func_003EC540` (1,416), `func_001A2590` (1,192), `func_00366088` (1,208), `func_001CB638` (912), `func_00195EC8`.
-     Weather (`fx/weather.c`, `0x00228000` to `0x0022F500`): its state is one structure at `data_00660F38` (0x74 bytes) and four of 0x44 bytes
+     Weather (`fx/weather.c`, `0x00228000` to `0x0022F500`): its state is one structure at `weather` (0x74 bytes) and four of 0x44 bytes
      at `data_00660DE8` for the fireflies; drops of 0x28 bytes, 100 or 32 for each player; textures of 0x68 bytes behind `data_00671420` (width at
      0x4C, height at 0x52, both u16). Next there: `func_0022C8E8` (0.5: the registers of `x` and the half height), `weatherRainRestart` (13.5: when
      `*now` is read), `weatherWindTick` (14.5), `func_00228D98` (20.5: the order it saves its arguments in), `func_0022C068` (23.5), `func_0022CCA0` (30.5: a random point in a polygon),
@@ -224,7 +225,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      is still `void` where it is defined.
    - Larger drafts a few words away (2026-12-22): `func_00569940`, `func_001C3318`, `func_004100D0`, `func_00323858` (4). In several,
      an offset is multiplied by the size of what the pointer points to. (`func_005139E8`, `func_0051FCF0`, `func_0051B228`,
-     `func_0051B588`, `func_0022AE80`, `func_0018F3D0` now match.)
+     `func_0051B588`, `func_0022AE80`, `propDeleteCore` now match.)
    - More causes from `near --status regs` and `near --status diff --max-diffs 6`.
    - Doubtful spots of the compiler map: `func_0059AA70` matches only with the older compiler, alone among Fesl's
      functions; the C library's string functions (`0x005D7BE0`, `0x005D9DB8`) look like the older one too.

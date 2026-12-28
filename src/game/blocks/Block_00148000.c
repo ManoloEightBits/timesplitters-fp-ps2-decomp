@@ -667,7 +667,7 @@ s32 func_0014B030(s32 arg0)
     return data_0063BF3C;
 }
 
-s32 func_0018F328(void *);
+s32 propDelete(void *);
 void func_0018C3A8(void *, s32);
 
 /* Synthesized from m2c (0x001492D0) */
@@ -724,7 +724,7 @@ s32 func_001492D0(UnkObj1492D0 *arg0, s32 arg1)
                         *(f32 *)&((UnkObj1492D0_temp_t3_2 *)((UnkObj1492D0_var_t1 *)var_t1)->mField7C)->mField00 = 0.0f;
                     }
                 }
-                return func_0018F328(var_t1);
+                return propDelete(var_t1);
             }
             else
             {

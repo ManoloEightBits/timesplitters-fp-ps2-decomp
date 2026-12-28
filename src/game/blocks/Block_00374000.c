@@ -141,7 +141,7 @@ void func_00377BA0(void)
     ((UnkObj377BA0_data_0069C3A8 *)data_0069C3A8)->mField1C = (s32) (((UnkObj377BA0_data_0069C3A8 *)data_0069C3A8)->mField1C + 1);
 }
 
-void func_0018F328(void *);
+void propDelete(void *);
 void func_0018C3A8(void *, s32);
 void func_00296CB8(void *, s32, s32, s32, s32, s32, f32);
 s32 func_00104B28(s32);
@@ -179,7 +179,7 @@ void func_00374DC0(UnkObj374DC0 *arg0)
     {
         func_00296CB8(temp_t3, 0x5C, 6, 0, arg0->mField28, arg0->mField2C, arg0->mField34);
         func_0018C3A8(arg0->mField00, 0);
-        func_0018F328(arg0->mField00);
+        propDelete(arg0->mField00);
     }
 }
 
@@ -213,7 +213,7 @@ void func_00374E58(UnkObj374E58 *arg0)
     {
         func_00296CB8(temp_t3, 0xC, 6, 0, arg0->mField28, arg0->mField2C, arg0->mField34);
         func_0018C3A8(arg0->mField00, 0);
-        func_0018F328(arg0->mField00);
+        propDelete(arg0->mField00);
     }
 }
 
@@ -693,7 +693,7 @@ void func_00374520(UnkObj374520 *arg0)
         arg0->mField68 = temp_f6;
         if (temp_f6 < -2e+02f)
         {
-            func_0018F328(arg0);
+            propDelete(arg0);
         }
     }
     arg0->mField18 = (s32) (arg0->mField18 | 2);

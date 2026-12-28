@@ -315,7 +315,7 @@ void func_00357F08(void **arg0)
     }
 }
 
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x00357350) */
 typedef struct UnkObj357350
@@ -331,7 +331,7 @@ void func_00357350(UnkObj357350 *arg0)
     f32 var_f2;
     u32 temp_v0;
 
-    temp_v0 = func_00277E40();
+    temp_v0 = newrnd();
     var_f2 = (f32) (u32) temp_v0;
     arg0->mFieldC8 = (f32) ((var_f2 * 2.3283064e-10f * 1e+01f) + arg0->mFieldD0);
 }
@@ -393,9 +393,9 @@ void func_00180308(s32, s32);
 s32 func_001995D8();
 void *func_001BF4C8(s32);
 s32 func_001C5C78();
-s32 func_001C5E28();
-void func_001C5EA8(void *, f32);
-void func_001C5F00(void *, void *, f32);
+s32 camMiniViewDoesExist();
+void camMiniViewActivateIfAvailable(void *, f32);
+void camMiniViewActivate(void *, void *, f32);
 void func_001C5F78(s32, s32);
 void func_001C5FB0(void *);
 void *func_00286218(s32);
@@ -457,7 +457,7 @@ void func_00354A38(UnkObj354A38 *arg0)
             if (temp_v0_2 != ((void *)0))
             {
                 ((UnkObj354A38_temp_v0_2 *)temp_v0_2)->mField04 = (s32) (((UnkObj354A38_temp_v0_2 *)temp_v0_2)->mField04 | 0xA00);
-                func_001C5EA8(temp_v0_2, (1.0f / (f32) data_0066EBA8) * 5.0f);
+                camMiniViewActivateIfAvailable(temp_v0_2, (1.0f / (f32) data_0066EBA8) * 5.0f);
                 func_001C5F78(0, 0x440000);
                 func_001C5FB0(func_00354808);
             }
@@ -469,12 +469,12 @@ void func_00354A38(UnkObj354A38 *arg0)
         else
         {
             ((UnkObj354A38_elem *)(u8 *)(&data_00653740))->mField04 = (s32) (((UnkObj354A38_elem *)(u8 *)(&data_00653740))->mField04 | 0xA00);
-            func_001C5F00(&data_00653740, temp_v0, (1.0f / (f32) data_0066EBA8) * 5.0f);
+            camMiniViewActivate(&data_00653740, temp_v0, (1.0f / (f32) data_0066EBA8) * 5.0f);
             func_001C5F78(0, 0x440000);
             func_00525610(0);
             func_001C5FB0(func_003547D8);
         }
-        if (func_001C5E28() != 0)
+        if (camMiniViewDoesExist() != 0)
         {
             temp_v0_3 = func_00180418(arg0->mField04);
             if (arg0->mField94 == 0x3BD)

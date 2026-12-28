@@ -131,7 +131,7 @@ void func_00240C98(void)
 void func_00111A00(void *);
 void func_00111B00(void *);
 void func_001D9EA8(s32, s32, f32);
-s32 func_00277E40();
+s32 newrnd();
 
 /* Synthesized from m2c (0x002427E8) */
 typedef struct UnkObj2427E8
@@ -158,7 +158,7 @@ void func_002427E8(UnkObj2427E8 *arg0)
 
     func_001D9EA8(arg0, 0, 36.0f);
     UnkObj2427E8_sp0 sp0;
-    temp_s0 = func_00277E40() & 3;
+    temp_s0 = newrnd() & 3;
     func_00111B00(&sp0);
     sp0.mField28 = 1;
     sp0.mField2C = 5e+01f;

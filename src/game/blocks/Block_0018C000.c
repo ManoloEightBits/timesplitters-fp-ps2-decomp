@@ -8,14 +8,15 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_0018C3C8(s32 arg0);                              // 0x0018C3C8
-void func_0018D880(void);                             // 0x0018D880
+void propRestartExtraMem(void);                             // 0x0018D880
 void *func_0018E768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5); // 0x0018E768
 extern s32 data_007DDF08;
 
-void func_0018D8D0()
+// name: TS2 OPM53 SCUS-97176 symtab propResetExtraMem (prop/prop.c)
+void propResetExtraMem()
 {
     data_007DDF08 = 0;
-    func_0018D880();
+    propRestartExtraMem();
 }
 
 void func_0018E8D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
@@ -303,14 +304,15 @@ s32 func_0018EB80(UnkObj18EB80 *arg0, s32 arg1)
 }
 
 struct UnkObj18F3D0;
-void func_0018F3D0(struct UnkObj18F3D0 *arg0);
+void propDeleteCore(struct UnkObj18F3D0 *arg0);
 void func_0018B720();
 
 /* Synthesized from m2c (0x0018F328) */
-void func_0018F328(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab propDelete (prop/prop.c)
+void propDelete(s32 arg0)
 {
     func_0018B720(arg0, 1, 0);
-    func_0018F3D0(arg0);
+    propDeleteCore(arg0);
 }
 
 void func_001278D8();
@@ -371,7 +373,8 @@ typedef struct UnkObj18D880_var_t3
     s32 mField04; /* 0x04 */
 } UnkObj18D880_var_t3;
 
-void func_0018D880(void)
+// name: TS2 OPM53 SCUS-97176 symtab propRestartExtraMem (prop/prop.c)
+void propRestartExtraMem(void)
 {
     s32 *var_t3;
 
@@ -401,7 +404,8 @@ typedef struct UnkObj18D900_var_s1
     s32 mField04; /* 0x04 */
 } UnkObj18D900_var_s1;
 
-void *func_0018D900(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab propAllocExtraMem (prop/prop.c)
+void *propAllocExtraMem(s32 arg0)
 {
     s32 *temp_t3;
     u8 *temp_v0;
@@ -500,7 +504,7 @@ s32 propIsOverPortal(UnkObj18C620 *arg0)
 }
 
 extern s32 levelprops;
-extern s32 data_0064AEB4;
+extern s32 num_props;
 s32 hittestLineBox(void *, s32, void *, f32 *);
 
 /* Synthesized from m2c (0x0018C6A0) */
@@ -543,7 +547,7 @@ s32 propGetAimProp(void)
 
     temp_f20 = 0.5f;
     var_s6 = 0;
-    for (var_s1 = 0; var_s1 < data_0064AEB4; var_s1++)
+    for (var_s1 = 0; var_s1 < num_props; var_s1++)
     {
         temp_t3 = (void *)((var_s1 * 0x300) + levelprops);
         sp0.mField00 = ((UnkObj18C6A0_temp_t3 *)temp_t3)->mField64 - temp_f20;
@@ -560,7 +564,7 @@ s32 propGetAimProp(void)
     return var_s6;
 }
 
-extern s32 max_props;
+extern s32 num_deleted_props;
 void func_00111CB0(s32);
 void func_0018F368(void *);
 struct UnkObj18FE08;
@@ -606,7 +610,8 @@ typedef struct UnkObj18F3D0
     s32 mField22C; /* 0x22C */
 } UnkObj18F3D0;
 
-void func_0018F3D0(UnkObj18F3D0 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab propDeleteCore (prop/prop.c)
+void propDeleteCore(UnkObj18F3D0 *arg0)
 {
     s32 (*temp_t3)(void *, s32);
     s32 temp_a0;
@@ -626,7 +631,7 @@ void func_0018F3D0(UnkObj18F3D0 *arg0)
     temp_a0 = arg0->mField208;
     if ((temp_a0 != 0) && (arg0->mField20 != 0x100000))
     {
-        func_0018F328(temp_a0);
+        propDelete(temp_a0);
         arg0->mField208 = 0;
     }
     temp_a0_2 = arg0->mField2C;
@@ -695,7 +700,7 @@ void func_0018F3D0(UnkObj18F3D0 *arg0)
     }
     arg0->mField2C = 0;
     arg0->mField28 = (s32) (arg0->mField28 | 0x80000000);
-    max_props += 1;
+    num_deleted_props += 1;
     return;
 }
 
@@ -866,17 +871,18 @@ s32 func_0018C348(s32 arg0)
     return 0;
 }
 
-extern s32 data_0064A4D0;
-s32 func_0018B868(s32);
+extern s32 max_props;
+s32 propGetPropPtr(s32);
 
 /* Synthesized from m2c (0x0018D6E0) */
-s32 func_0018D6E0(void)
+// name: TS2 OPM53 SCUS-97176 symtab propGetNewID (prop/prop.c)
+s32 propGetNewID(void)
 {
     s32 i;
 
-    for (i = data_0064A4D0 - 1; i >= 0; i--)
+    for (i = max_props - 1; i >= 0; i--)
     {
-        if (func_0018B868(i) == 0)
+        if (propGetPropPtr(i) == 0)
         {
             return i;
         }

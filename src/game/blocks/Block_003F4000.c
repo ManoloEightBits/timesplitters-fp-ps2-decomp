@@ -155,7 +155,7 @@ void func_003F60A0(UnkObj3F60A0 *arg0, UnkObj3F60A0_arg1 *arg1, UnkObj3F60A0_arg
 
 extern s32 updateframesi;
 extern s32 data_0066EBA8;
-void func_0018F328();
+void propDelete();
 void func_00180278(s32, s32, s32, s32, u8);
 void func_0028F0E0(void *);
 
@@ -180,7 +180,7 @@ void func_003F6388(UnkObj3F6388 *arg0)
     {
         if (!(!((f32) temp_t2 < (((f32) data_0066EBA8 * 0.2f)))))
         {
-            func_0018F328();
+            propDelete();
         }
         else
         {

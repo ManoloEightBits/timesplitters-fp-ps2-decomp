@@ -34,7 +34,7 @@ void func_003E6860(s32 arg0, s32 arg1, s32 arg2)
     func_0012D3F0(arg0, *temp_a2, temp_a2);
 }
 
-s32 func_00277E40();
+s32 newrnd();
 
 /* Synthesized from m2c (0x003E74C0) */
 typedef struct UnkObj3E74C0
@@ -76,7 +76,7 @@ s32 func_003E74C0(UnkObj3E74C0 *arg0, s32 arg1, UnkObj3E74C0_arg2 *arg2)
             if (((UnkObj3E74C0_temp_s0 *)temp_s0)->mField20 != 5)
             {
                 temp_f20 = ((UnkObj3E74C0_temp_s0 *)temp_s0)->mFieldB38 + 1.0f;
-                temp_v0 = func_00277E40();
+                temp_v0 = newrnd();
                 var_f1 = (f32) (u32) temp_v0;
                 ((UnkObj3E74C0_temp_s0 *)temp_s0)->mField9EC = (f32) (temp_f20 + (var_f1 * 2.3283064e-10f));
                 if (((UnkObj3E74C0_temp_s0 *)temp_s0)->mField20 != 5)

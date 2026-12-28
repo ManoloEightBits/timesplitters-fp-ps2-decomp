@@ -155,7 +155,7 @@ void func_003B7718(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     ((UnkObj3B7718_elem *)(u8 *)(&data_006AFF28))->mField10 = arg1;
 }
 
-void func_001C0EF8(s32, s32, void *);
+void camSetCamDef(s32, s32, void *);
 void func_001D07A0();
 void func_002E7840(s32);
 
@@ -193,7 +193,7 @@ void func_003B4388(UnkObj3B4388 *arg0)
             temp_t3_2 = arg0->mField08;
             if (temp_t3_2 != 0)
             {
-                func_001C0EF8(temp_t3_2, 0, arg0->mField14);
+                camSetCamDef(temp_t3_2, 0, arg0->mField14);
             }
         }
     }
@@ -382,7 +382,7 @@ s32 func_003B4428(UnkObj3B4428 *arg0, s32 arg1, UnkObj3B4428_arg2 *arg2, UnkObj3
                 if (arg0->mField08 != 0)
                 {
                     func_001C7B38(arg0->mField08, 1.5f, 0.5f, 20.0f, 24.0f, 0.0f, 14.0f, 0.0f, 0.0f, 0.0f, 0.0f, 3.33f, 50.0f);
-                    func_001C0EF8(arg0->mField08, 5, arg0->mField14);
+                    camSetCamDef(arg0->mField08, 5, arg0->mField14);
                 }
             }
         }

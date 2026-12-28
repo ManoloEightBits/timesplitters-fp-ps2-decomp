@@ -95,10 +95,10 @@ void func_003ADE88(s32 arg0, s32 arg1)
 
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
-void func_0018F328(void *);
+void propDelete(void *);
 void func_0019E470(s32, void *, s32 *, s32, f32);
 void func_001E2720(s32, s32, void *, s32 *, s32, s32, s32, f32);
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x003AE700) */
 typedef struct UnkObj3AE700
@@ -151,11 +151,11 @@ void func_003AE700(UnkObj3AE700 *arg0)
         sp0.mField00 = arg0->mField64 + arg0->mField1A8;
         sp0.mField04 = arg0->mField68 + arg0->mField1AC;
         sp0.mField08 = arg0->mField6C + arg0->mField1B0;
-        func_0019E470(0, &sp0, sp10, (func_00277E40() % 6U) + 8, arg0->mField218);
+        func_0019E470(0, &sp0, sp10, (newrnd() % 6U) + 8, arg0->mField218);
         func_001E2720(0x12, 0x17, &sp0, sp10, 0, 0, 1, 0.0f);
         sp0.mField04 -= temp_f21;
         func_001E2720(0x16, 0x17, &sp0, sp10, 0, 0, 1, 0.4f);
-        func_0018F328(arg0);
+        propDelete(arg0);
     }
 }
 

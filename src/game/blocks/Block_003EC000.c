@@ -243,7 +243,7 @@ void func_003EF838(void)
     }
 }
 
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x003ED328) */
 typedef struct UnkObj3ED328_arg1
@@ -267,7 +267,7 @@ void func_003ED328(s32 arg0, UnkObj3ED328_arg1 *arg1, s32 arg2, s32 arg3)
     u32 temp_v0;
     void *temp_a3;
 
-    temp_v0 = func_00277E40();
+    temp_v0 = newrnd();
     var_f0 = (f32) (u32) temp_v0;
     temp_a3 = (*(void **)((u8 *)(((arg3 * 0x44) + data_006B0A30)) + 0x4A30));
     temp_f2 = (var_f0 * 2.3283064e-10f * 0.2f) - 0.1f;

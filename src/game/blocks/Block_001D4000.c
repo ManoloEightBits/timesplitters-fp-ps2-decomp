@@ -183,7 +183,7 @@ void func_001D6338(void)
 
 extern u8 data_00628E9D;
 extern s32 lvnumplayers;
-void func_0018F328(s32);
+void propDelete(s32);
 void func_001B9B18(s32, void *, void *);
 struct UnkObj1D4B68;
 void func_001D4B68(struct UnkObj1D4B68 *arg0);
@@ -235,7 +235,7 @@ void func_001D4D20(UnkObj1D4D20 *arg0)
         {
             func_001B9B18(temp_a0, arg0, temp_s1);
         }
-        func_0018F328(arg0->mField2C8);
+        propDelete(arg0->mField2C8);
         arg0->mField2C8 = 0;
     }
     temp_a0_2 = arg0->mField198;
@@ -245,7 +245,7 @@ void func_001D4D20(UnkObj1D4D20 *arg0)
         {
             func_001B9B18(temp_a0_2, arg0, (((u8 *)arg0) + 0xB0));
         }
-        func_0018F328(arg0->mField198);
+        propDelete(arg0->mField198);
         arg0->mField198 = 0;
     }
     func_001D4B68(arg0);

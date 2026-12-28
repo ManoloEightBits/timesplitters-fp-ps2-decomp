@@ -382,7 +382,7 @@ s32 func_003461A0(UnkObj3461A0 *arg0, s32 arg1, s32 arg2, f32 fparg0)
 
 void func_00113C40(s32, f32, f32, f32);
 void func_0018C3A8(void *, s32);
-void func_0018F328();
+void propDelete();
 void func_001E2720(s32, s32, s32, void *, s32, s32, s32, f32);
 void func_00295688(s32, s32);
 void func_00375BF8(s32, f32);
@@ -417,7 +417,7 @@ void func_00345858(UnkObj345858 *arg0)
     func_0018C3A8(arg0, 0);
     func_00375BF8(1, 1.0f);
     func_00113C40(0x4F0, 0.1f, 1.0f, 0.95f);
-    func_0018F328(arg0);
+    propDelete(arg0);
     return;
 }
 
@@ -458,7 +458,7 @@ void func_00347DE8(UnkObj347DE8 *arg0)
         arg0->mField1A4 = temp_f0;
         if (temp_f0 <= 0.0f)
         {
-            func_0018F328();
+            propDelete();
             temp_s0 = ((u8 *)arg0) + 0xE0;
             func_0038B7A8(0x50574352);
             func_001E2720(0x25, 0x17, temp_s0, sp0, 0, 0, 1, 0);

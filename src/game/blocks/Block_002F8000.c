@@ -39,7 +39,7 @@ void func_002F9190(UnkObj2F9190 *arg0, UnkObj2F9190_arg1 *arg1)
 }
 
 void func_00111F70(s32);
-s32 func_00277E40();
+s32 newrnd();
 void func_002F0F50(s32, s32, s32);
 
 /* Synthesized from m2c (0x002F9D80) */
@@ -62,7 +62,7 @@ s32 func_002F9D80(s32 arg0, UnkObj2F9D80_arg1 *arg1, s32 arg2, s32 *arg3)
     case 17:
         if (arg1->mFieldE8 == 0x15)
         {
-            func_002F0F50((func_00277E40() & 1) + 0xCA4, arg2, 1);
+            func_002F0F50((newrnd() & 1) + 0xCA4, arg2, 1);
         }
         break;
     case 4:

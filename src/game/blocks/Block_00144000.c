@@ -524,7 +524,7 @@ void func_001457B8(UnkObj1457B8 *arg0, UnkObj1457B8_arg1 *arg1)
 
 extern s32 levelpads;
 extern s32 numpads;
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x00144F48) */
 s32 func_00144F48(s32 arg0)
@@ -554,7 +554,7 @@ s32 func_00144F48(s32 arg0)
     var_v0 = -1;
     if (tmp1)
     {
-        var_v0 = sp0[(func_00277E40() % (u32) tmp1)];
+        var_v0 = sp0[(newrnd() % (u32) tmp1)];
     }
     return var_v0;
 }

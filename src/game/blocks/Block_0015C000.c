@@ -392,7 +392,7 @@ s32 func_0015CA18(u8 *arg0)
 extern s32 lvlevelnum;
 void func_00111A00(s32 *);
 void func_00111B00(s32 *);
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x0015CC70) */
 typedef struct UnkObj15CC70_sp0
@@ -426,8 +426,8 @@ void func_0015CC70(void)
 
     if (lvlevelnum == 0x66)
     {
-        temp_s0 = (func_00277E40() % 3U) + 0x1641;
-        temp_v0 = func_00277E40();
+        temp_s0 = (newrnd() % 3U) + 0x1641;
+        temp_v0 = newrnd();
         var_f0 = (f32) (u32) temp_v0;
         temp_f20 = (var_f0 * 2.3283064e-10f * 0.2f) + 0.9f;
         func_00111B00(&sp0);
@@ -437,8 +437,8 @@ void func_0015CC70(void)
     }
     else
     {
-        temp_s1 = (func_00277E40() % 3U) + 0x163E;
-        temp_v0_2 = func_00277E40();
+        temp_s1 = (newrnd() % 3U) + 0x163E;
+        temp_v0_2 = newrnd();
         var_f0_2 = (f32) (u32) temp_v0_2;
         temp_f20_2 = (var_f0_2 * 2.3283064e-10f * 0.2f) + 0.9f;
         func_00111B00(&sp30);

@@ -632,7 +632,7 @@ void *func_001D8C90(s32 arg0)
 extern char ricochetsoundarrays;
 extern f32 data_0061E60C;
 void func_001141B0(s32, s32, f32, f32);
-u32 func_00277E40();
+u32 newrnd();
 
 /* Synthesized from m2c (0x001D84C8) */
 // name: TS2 OPM53 SCUS-97176 symtab ricochetsfx (gun/bullet.c)
@@ -658,10 +658,10 @@ void ricochetsfx(s32 arg0, s32 arg1, s32 arg2)
                     tmp1 += 1;
                 } while (*tmp1);
             }
-            func_001141B0(*(s32 *)(((func_00277E40() % var_s0) * 4) + (u8 *)temp_s1), arg1, 25.0f, data_0061E60C);
+            func_001141B0(*(s32 *)(((newrnd() % var_s0) * 4) + (u8 *)temp_s1), arg1, 25.0f, data_0061E60C);
             return;
         }
-        func_001141B0((func_00277E40() & 3) + 0xCD6, arg1, 25.0f, data_0061E60C);
+        func_001141B0((newrnd() & 3) + 0xCD6, arg1, 25.0f, data_0061E60C);
     }
     return;
 }
@@ -730,7 +730,7 @@ void func_001D8FD0(UnkObj1D8FD0 *arg0, f32 fparg0)
     arg0->mField70 = v.z * scale;
 }
 
-void func_0018F328(void *);
+void propDelete(void *);
 
 /* Synthesized from m2c (0x001D8AC8) */
 typedef struct UnkObj1D8AC8_temp_s0
@@ -803,19 +803,19 @@ void func_001D8AC8(s32 arg0, s32 arg1)
         {
             ((UnkObj1D8AC8_elem *)(u8 *)(((UnkObj1D8AC8_temp_t1 *)temp_t1)->mField7C))->mFieldBC = 0;
         }
-        func_0018F328(((UnkObj1D8AC8_temp_s0 *)temp_s0)->mFieldAC);
+        propDelete(((UnkObj1D8AC8_temp_s0 *)temp_s0)->mFieldAC);
         ((UnkObj1D8AC8_temp_s0 *)temp_s0)->mFieldAC = ((void *)0);
     }
     temp_a0 = ((UnkObj1D8AC8_temp_s0 *)temp_s0)->mField194;
     if (temp_a0 != ((void *)0))
     {
-        func_0018F328(temp_a0);
+        propDelete(temp_a0);
         ((UnkObj1D8AC8_temp_s0 *)temp_s0)->mField194 = ((void *)0);
     }
     temp_a0_2 = ((UnkObj1D8AC8_temp_s0 *)temp_s0)->mField190;
     if (temp_a0_2 != ((void *)0))
     {
-        func_0018F328(temp_a0_2);
+        propDelete(temp_a0_2);
         ((UnkObj1D8AC8_temp_s0 *)temp_s0)->mField190 = ((void *)0);
     }
     for (var_s0 = 0; var_s0 < 0xF; var_s0++)

@@ -130,7 +130,7 @@ void func_0019E470(s32, s32, void *, s32, f32);
 f32 func_001BC4C8(s32, s32, s32, s32, s32, f32);
 void func_002041B0(s32, f32);
 s32 func_00205E78(s32, s32, s32, s32, void *, f32);
-s32 func_00277E40();
+s32 newrnd();
 s32 netGetNumLocalPlayers();
 
 /* Synthesized from m2c (0x001E31D8) */
@@ -184,7 +184,7 @@ void func_001E31D8(UnkObj1E31D8 *arg0, UnkObj1E31D8_arg1 *arg1, s32 arg2)
         var_t3 = arg2 & 2;
         sp0.mField04 = arg1->mField04 * 0.15f;
         sp0.mField08 = arg1->mField08 * 0.15f;
-        func_0019E470(0xD, (((u8 *)arg0) + 0x20), &sp0, (func_00277E40() & 7) + 4, temp_f20);
+        func_0019E470(0xD, (((u8 *)arg0) + 0x20), &sp0, (newrnd() & 7) + 4, temp_f20);
     }
     return;
 }
@@ -226,7 +226,7 @@ void func_001E0070(s32 arg0, s32 arg1, s32 arg2, u32 arg3, f32 fparg0)
         temp_f22 = fparg0 * temp_f20;
         func_0021DF00(temp_f20);
         func_0021E170(2.0f);
-        temp_v0 = func_00277E40();
+        temp_v0 = newrnd();
         var_f0 = (f32) (u32) temp_v0;
         func_0021E108(temp_f22 + (var_f0 * 2.3283064e-10f * fparg0 * 0.5f), 1.0f);
         if (var_s0 != ((void *)0))

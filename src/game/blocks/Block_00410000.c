@@ -33,7 +33,7 @@ void func_00410928(UnkObj410928 *arg0, f32 fparg0, f32 fparg1)
     arg0->mField10 = (f32) ((fparg0 + temp_f3) * 0.5f);
 }
 
-void func_0018F328(s32);
+void propDelete(s32);
 
 /* Synthesized from m2c (0x004118A0) */
 typedef struct UnkObj4118A0_var_s0
@@ -64,7 +64,7 @@ void func_004118A0(s32 arg0)
             temp_t3 = ((UnkObj4118A0_var_s0 *)var_s0)->mField150;
             if (temp_t3 != 0)
             {
-                func_0018F328(temp_t3);
+                propDelete(temp_t3);
                 ((UnkObj4118A0_var_s0 *)var_s0)->mField150 = 0;
             }
             var_s1 -= 1;

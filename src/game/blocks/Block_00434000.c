@@ -138,7 +138,7 @@ void func_004346D0(void)
     return;
 }
 
-void func_0018F328(void *);
+void propDelete(void *);
 void func_002325E0(void *);
 void func_00286888(void *);
 
@@ -196,10 +196,10 @@ void func_00434C98(s32 arg0)
             func_00286888(temp_s0);
             if (temp_s3 != ((void *)0))
             {
-                func_0018F328(temp_s3);
+                propDelete(temp_s3);
                 (*(void **)((u8 *)(((UnkObj434C98_temp_s0 *)temp_s0)->mField7C) + 0xBCC)) = ((void *)0);
             }
-            func_0018F328(temp_s0);
+            propDelete(temp_s0);
             ((UnkObj434C98_temp_s2 *)temp_s2)->mField154 = ((void *)0);
         }
     }
@@ -208,7 +208,7 @@ void func_00434C98(s32 arg0)
     temp_a0_2 = ((UnkObj434C98_temp_s0_2 *)temp_s0_2)->mField140;
     if (temp_a0_2 != ((void *)0))
     {
-        func_0018F328(temp_a0_2);
+        propDelete(temp_a0_2);
         ((UnkObj434C98_temp_s0_2 *)temp_s0_2)->mField140 = ((void *)0);
     }
 }

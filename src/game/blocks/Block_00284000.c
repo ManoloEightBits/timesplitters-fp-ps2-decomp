@@ -390,7 +390,7 @@ block_4:
 extern s32 data_0066B920;
 extern s32 levelpads;
 s32 padNumFromExtref(s16);
-void func_0018F328(void *);
+void propDelete(void *);
 void func_001D3A68(void *);
 void func_001D4D20(void *);
 void func_001D71C8(void *);
@@ -517,7 +517,7 @@ void func_00285DE0(UnkObj285DE0 *arg0)
     ((UnkObj285DE0_temp_s0 *)temp_s0)->mField04 = 0;
     func_003027A0(temp_s0 + 0xE9C);
     func_001D71C8(((UnkObj285DE0_temp_s0 *)temp_s0)->mField00);
-    func_0018F328(((UnkObj285DE0_temp_s0 *)temp_s0)->mField00);
+    propDelete(((UnkObj285DE0_temp_s0 *)temp_s0)->mField00);
     ((UnkObj285DE0_temp_s0 *)temp_s0)->mField00 = ((void *)0);
     return;
 }

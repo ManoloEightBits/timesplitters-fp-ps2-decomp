@@ -172,7 +172,7 @@ extern s32 data_006B0F50;
 extern char data_0082BB00;
 extern char data_0082BB78;
 void func_0013A6F0(s32, s32);
-void func_0018F328(void *);
+void propDelete(void *);
 void func_001B6A80(void *);
 void func_0041FA98(void *);
 
@@ -207,7 +207,7 @@ void func_0041F988(s32 arg0, s32 arg1)
                     func_001B6A80(temp_s0);
                     func_0013A6F0(temp_s7, 1);
                     func_0041FA98(temp_s0);
-                    func_0018F328(temp_s0);
+                    propDelete(temp_s0);
                 }
             }
             var_s1 += 1;
@@ -219,7 +219,7 @@ void func_0041F988(s32 arg0, s32 arg1)
 extern s32 levelpads;
 s32 func_00188F50(void *, s32, f32);
 s32 func_001B5638(s32, s32, s32, s32, f32 *, s32, s32, s32, s32, s32);
-s32 func_00277E40();
+s32 newrnd();
 s32 func_004F91B0();
 
 /* Synthesized from m2c (0x0041F480) */
@@ -251,9 +251,9 @@ void func_0041F480(UnkObj41F480 *arg0, s32 arg1)
             return;
         }
     }
-    pos.x = (*(Pad **)&levelpads)[arg1].x + ((f32)(u32)func_00277E40() * 2.3283064e-10f * 0.5f - 0.25f);
+    pos.x = (*(Pad **)&levelpads)[arg1].x + ((f32)(u32)newrnd() * 2.3283064e-10f * 0.5f - 0.25f);
     pos.y = (*(Pad **)&levelpads)[arg1].y;
-    pos.z = (*(Pad **)&levelpads)[arg1].z + ((f32)(u32)func_00277E40() * 2.3283064e-10f * 0.5f - 0.25f);
+    pos.z = (*(Pad **)&levelpads)[arg1].z + ((f32)(u32)newrnd() * 2.3283064e-10f * 0.5f - 0.25f);
     {
     void **slot = &((void **)&data_0082BB00)[data_006B0F50];
 
