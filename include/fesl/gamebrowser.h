@@ -141,9 +141,13 @@ public:
     Transaction();
     Transaction(char *buffer, unsigned int size);
     void SetKind(int kind);
+    int GetKind() const;
     void SetCode(int code);
+    int GetCode() const;
     void SetBuffer(char *buffer);
+    char *GetBuffer() const;
     void SetSize(unsigned int size);
+    u32 GetSize() const;
     void SetMode(bool mode);
     void SetAddress(const InternetAddress *address);
     InternetAddress *GetAddress();
@@ -507,11 +511,48 @@ public:
     virtual void Cancel(int id) = 0;
 };
 
-class AriesPacket;
-class AriesTransport;
-
-class TransactorImpl : public Transactor {
+class AriesPacket {
 public:
+    AriesPacket();
+
+    s32 mKind;                /* 0x00 */
+    s32 mCode;                /* 0x04 */
+    char *mData;              /* 0x08 */
+    u32 mSize;                /* 0x0C */
+    bool mMode;               /* 0x10 */
+    InternetAddress mAddress; /* 0x14 */
+};
+
+class AriesTransportListener {
+public:
+    virtual void ConnMade() = 0;
+    virtual void ConnBroken() = 0;
+    virtual void ConnError(int error) = 0;
+    virtual void PacketArrived(AriesPacket &packet) = 0;
+};
+
+class AriesTransport {
+public:
+    virtual ~AriesTransport();
+    virtual void SetListener(AriesTransportListener *listener) = 0;
+    virtual s32 Idle(unsigned long now) = 0;
+    virtual s32 SendPacket(AriesPacket *packet) = 0;
+    static void operator delete(void *p, unsigned int size) { func_00592EC0(p, size); }
+};
+
+class TransactorImpl : public Transactor, public AriesTransportListener {
+public:
+    virtual ~TransactorImpl();
+    virtual void Block(Transaction *request, Transaction *result, unsigned long timeout);
+    virtual void Nonblock(Transaction *request, TransactionCallback callback, void *arg, unsigned long timeout);
+    virtual int Respond(Transaction *t);
+    virtual void SetCallback(const TransactionKind &kind, TransactionCallback callback, void *arg);
+    virtual void Cancel(int id);
+    virtual void ConnMade();
+    virtual void ConnBroken();
+    virtual void ConnError(int error);
+    virtual void PacketArrived(AriesPacket &packet);
+    AriesTransport *GetTransport();
     StateMachine *GetStateMachine();
     static void func_00599940(AriesPacket &packet, const char *tag);
     static void func_0059A798(Transaction *t, const char *tag, AriesTransport *transport);
@@ -990,32 +1031,6 @@ public:
     virtual void OnEchoResult(int error, InternetAddress *address, void *arg) = 0;
 };
 
-class AriesPacket {
-public:
-    s32 mKind;                /* 0x00 */
-    s32 mCode;                /* 0x04 */
-    char *mData;              /* 0x08 */
-    u32 mSize;                /* 0x0C */
-    bool mMode;               /* 0x10 */
-    InternetAddress mAddress; /* 0x14 */
-};
-
-class AriesTransportListener {
-public:
-    virtual void ConnMade() = 0;
-    virtual void ConnBroken() = 0;
-    virtual void ConnError(int error) = 0;
-    virtual void PacketArrived(AriesPacket &packet) = 0;
-};
-
-class AriesTransport {
-public:
-    virtual ~AriesTransport();
-    virtual void SetListener(AriesTransportListener *listener) = 0;
-    virtual s32 Idle(unsigned long now) = 0;
-    virtual s32 SendPacket(AriesPacket *packet) = 0;
-};
-
 class DemanglerProbe {
 public:
     DemanglerProbe();
@@ -1070,15 +1085,53 @@ private:
     s32 mNumProbes;                          /* 0x220 */
 };
 
-class LanTransportInterceptor {
+class LanTheaterEmulator;
+
+/* Sits between the transactor of a theater connection and its transport (lantransport.cpp). */
+class LanTransportInterceptor : public AriesTransport, public AriesTransportListener {
 public:
     LanTransportInterceptor(bool connected, GameBrowserImpl *browser);
     virtual ~LanTransportInterceptor();
+    virtual void SetListener(AriesTransportListener *listener);
+    virtual s32 Idle(unsigned long now);
+    virtual s32 SendPacket(AriesPacket *packet);
+    virtual void ConnMade();
+    virtual void ConnBroken();
+    virtual void ConnError(int error);
+    virtual void PacketArrived(AriesPacket &packet);
+
+    void func_005AAC20();
     void func_005AAC30(TransactorImpl *transactor);
+    void func_005AACA8();
+    void func_005AB130(int kind, int id, int code);
+    void func_005AB1E0(int id, int game, int maxPlayers, const char *ugid);
+    void func_005AB2F8(Transaction *t);
+    void func_005AB3F0(int id);
     static void *operator new(unsigned int size) { return func_00592E40(size); }
 
 private:
-    u8 pad04[0x18];
+    static void func_005AB388(Transaction *reply, Transaction *t);
+    void func_005AB4A8(Transaction *t);
+    void func_005AB558(Transaction *t);
+    void func_005AB628(Transaction *t);
+    void func_005AB6C0(Transaction *t);
+    void func_005AB778(Transaction *t);
+    void func_005AB860(Transaction *t);
+    void func_005AB8A0(Transaction *t);
+    void func_005AB8B8(Transaction *t);
+    void func_005AB8D0(Transaction *t);
+    void func_005AB8E8(Transaction *t);
+    void func_005AB900(Transaction *t);
+    void func_005AB9B8(Transaction *t);
+    void func_005ABA28(Transaction *t);
+    void func_005ABA98(int kind, Transaction *t);
+
+    bool mConnected;             /* 0x08: there is a real connection */
+    bool mInstalled;             /* 0x09 */
+    GameBrowserImpl *mBrowser;   /* 0x0C */
+    TransactorImpl *mTransactor; /* 0x10 */
+    AriesTransport *mTransport;  /* 0x14 */
+    LanTheaterEmulator *mLan;         /* 0x18 */
 };
 
 class GameBrowserListener {
@@ -1199,6 +1252,7 @@ public:
     void SetState(GameBrowserState state);
     int GetPort();
     ServiceHubImpl *GetServiceHubImpl();
+    GameBrowserHostedGameImpl *GetHostedGameImpl();
     GameBrowserListener *GetGameBrowserListener();
     GameBrowserPinger *GetGameBrowserPinger();
     HeapArray<HeapString> *GetBasicAttributeNames();

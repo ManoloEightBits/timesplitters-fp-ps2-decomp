@@ -1,211 +1,19 @@
-#include "common/types.h"
+#include "fesl/lan.h"
 
 /* LanTransportInterceptor (0x005AA9E0..0x005ABB37): sits between the transactor of a theater connection and its
    transport, and answers the requests about the lobby of the local network itself. The names of the class and of its
    virtual methods come from its vtable and thunks; the other methods keep their address. */
 
 extern "C" {
-void *func_00592E40(u32 size);
-void func_00592EC0(void *p, u32 size); /* frees an object */
 void func_00598720(void *, const char *, s32);
 s32 func_00598768(const void *, const char *, s32);
-s32 func_00598878(const void *, const char *, s32);
+bool func_00598878(const void *, const char *, s32);
 void func_005988A0(void *, const char *, const char *);
 bool func_00598988(const void *, const char *, char *, s32);
 void func_0059AC98(void *, void *);
-void func_005AEF10(void *, const char *);
-void func_005AF268(void *, s32, const char *, s32, s32, const char *);
-void func_005AF3A0(void *, s32);
-void func_005AF648(void *);
-void func_005AF948(void *);
-void func_005AF9E8(void *);
-void func_005AFAD0(void *);
-void func_005AFB70(void *, s32, s32, s32, s32);
-void func_005AFDA8(void *, s32, s32);
-void func_005AFE98(void *, s32, s32);
-s32 func_005B0F80(void *);
 }
 
 namespace Fesl {
-
-class Address {
-public:
-    virtual ~Address();
-
-private:
-    u8 pad04[0x0C];
-};
-
-class InternetAddress : public Address {
-public:
-    InternetAddress();
-    virtual void KeyFunc();
-};
-
-class AriesPacket {
-public:
-    AriesPacket();
-
-    s32 mKind;                /* 0x00 */
-    s32 mCode;                /* 0x04 */
-    char *mData;              /* 0x08 */
-    u32 mSize;                /* 0x0C */
-    bool mMode;               /* 0x10 */
-    InternetAddress mAddress; /* 0x14 */
-};
-
-class Transaction {
-public:
-    Transaction();
-    Transaction(char *buffer, unsigned int size);
-    void SetKind(int kind);
-    int GetKind() const;
-    void SetCode(int code);
-    int GetCode() const;
-    void SetBuffer(char *buffer);
-    char *GetBuffer() const;
-    void SetSize(unsigned int size);
-    u32 GetSize() const;
-
-private:
-    InternetAddress mAddress; /* 0x00 */
-    u8 pad10[0x24];
-};
-
-class LobbyRef {
-public:
-    int GetLobbyId() const;
-
-private:
-    s32 mField00;
-};
-
-class HostedGame {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual LobbyRef GetLobbyRef();
-};
-
-class GameBrowserImpl {
-public:
-    HostedGame *GetHostedGameImpl();
-};
-
-class AriesTransportListener {
-public:
-    virtual void ConnMade() = 0;
-    virtual void ConnBroken() = 0;
-    virtual void ConnError(int error) = 0;
-    virtual void PacketArrived(AriesPacket &packet) = 0;
-};
-
-class AriesTransport {
-public:
-    virtual ~AriesTransport();
-    virtual void SetListener(AriesTransportListener *listener) = 0;
-    virtual s32 Idle(unsigned long now) = 0;
-    virtual s32 SendPacket(AriesPacket *packet) = 0;
-    static void operator delete(void *p, unsigned int size) { func_00592EC0(p, size); }
-};
-
-typedef void (*TransactionCallback)(Transaction *, void *);
-class TransactionKind;
-
-class Transactor {
-public:
-    virtual ~Transactor();
-    virtual void Block(Transaction *request, Transaction *result, unsigned long timeout) = 0;
-    virtual void Nonblock(Transaction *request, TransactionCallback callback, void *arg, unsigned long timeout) = 0;
-    virtual int Respond(Transaction *t) = 0;
-    virtual void SetCallback(const TransactionKind &kind, TransactionCallback callback, void *arg) = 0;
-    virtual void Cancel(int id) = 0;
-};
-
-class TransactorImpl : public Transactor, public AriesTransportListener {
-public:
-    virtual ~TransactorImpl();
-    virtual void Block(Transaction *request, Transaction *result, unsigned long timeout);
-    virtual void Nonblock(Transaction *request, TransactionCallback callback, void *arg, unsigned long timeout);
-    virtual int Respond(Transaction *t);
-    virtual void SetCallback(const TransactionKind &kind, TransactionCallback callback, void *arg);
-    virtual void Cancel(int id);
-    virtual void ConnMade();
-    virtual void ConnBroken();
-    virtual void ConnError(int error);
-    virtual void PacketArrived(AriesPacket &packet);
-    AriesTransport *GetTransport();
-};
-
-class LanTransportInterceptor;
-
-/* The games of the local network, at 0x005AEAE8 and after. */
-class UnkObj5AEAE8 {
-public:
-    UnkObj5AEAE8(LanTransportInterceptor *interceptor, GameBrowserImpl *browser);
-    static void *operator new(unsigned int size) { return func_00592E40(size); }
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual ~UnkObj5AEAE8();
-
-private:
-    u8 pad04[0x19C];
-};
-
-class LanTransportInterceptor : public AriesTransport, public AriesTransportListener {
-public:
-    LanTransportInterceptor(bool connected, GameBrowserImpl *browser);
-    virtual ~LanTransportInterceptor();
-    virtual void SetListener(AriesTransportListener *listener);
-    virtual s32 Idle(unsigned long now);
-    virtual s32 SendPacket(AriesPacket *packet);
-    virtual void ConnMade();
-    virtual void ConnBroken();
-    virtual void ConnError(int error);
-    virtual void PacketArrived(AriesPacket &packet);
-
-    void func_005AAC20();
-    void func_005AAC30(TransactorImpl *transactor);
-    void func_005AACA8();
-    void func_005AB130(int kind, int id, int code);
-    void func_005AB1E0(int id, int game, int maxPlayers, const char *ugid);
-    void func_005AB2F8(Transaction *t);
-    void func_005AB3F0(int id);
-
-private:
-    static void func_005AB388(Transaction *reply, Transaction *t);
-    void func_005AB4A8(Transaction *t);
-    void func_005AB558(Transaction *t);
-    void func_005AB628(Transaction *t);
-    void func_005AB6C0(Transaction *t);
-    void func_005AB778(Transaction *t);
-    void func_005AB860(Transaction *t);
-    void func_005AB8A0(Transaction *t);
-    void func_005AB8B8(Transaction *t);
-    void func_005AB8D0(Transaction *t);
-    void func_005AB8E8(Transaction *t);
-    void func_005AB900(Transaction *t);
-    void func_005AB9B8(Transaction *t);
-    void func_005ABA28(Transaction *t);
-    void func_005ABA98(int kind, Transaction *t);
-
-    bool mConnected;             /* 0x08: there is a real connection */
-    bool mInstalled;             /* 0x09 */
-    GameBrowserImpl *mBrowser;   /* 0x0C */
-    TransactorImpl *mTransactor; /* 0x10 */
-    AriesTransport *mTransport;  /* 0x14 */
-    UnkObj5AEAE8 *mLan;          /* 0x18 */
-};
 
 LanTransportInterceptor::LanTransportInterceptor(bool connected, GameBrowserImpl *browser)
 {
@@ -213,7 +21,7 @@ LanTransportInterceptor::LanTransportInterceptor(bool connected, GameBrowserImpl
     mConnected = connected;
     mBrowser = browser;
     mInstalled = false;
-    mLan = new UnkObj5AEAE8(this, browser);
+    mLan = new LanTheaterEmulator(this, browser);
 }
 
 LanTransportInterceptor::~LanTransportInterceptor()
@@ -258,7 +66,7 @@ void LanTransportInterceptor::SetListener(AriesTransportListener *listener)
 
 s32 LanTransportInterceptor::Idle(unsigned long now)
 {
-    return func_005B0F80(mLan);
+    return mLan->func_005B0F80(now);
 }
 
 s32 LanTransportInterceptor::SendPacket(AriesPacket *packet)
@@ -309,7 +117,7 @@ s32 LanTransportInterceptor::SendPacket(AriesPacket *packet)
         }
         return 0;
     }
-    HostedGame *game = mBrowser->GetHostedGameImpl();
+    GameBrowserHostedGame *game = mBrowser->GetHostedGameImpl();
     if (game != 0 && game->GetLobbyRef().GetLobbyId() == -2) {
         switch (t.GetKind()) {
         case 0x5247414D: /* RGAM */
@@ -428,7 +236,7 @@ void LanTransportInterceptor::func_005AB558(Transaction *t)
     func_00598988(t, "NAME", name, sizeof(name));
     func_005988A0(&reply, "NAME", name);
     func_005AB388(&reply, t);
-    func_005AEF10(mLan, name);
+    mLan->func_005AEF10(name);
     func_005AB2F8(&reply);
 }
 
@@ -462,52 +270,52 @@ void LanTransportInterceptor::func_005AB778(Transaction *t)
     int maxPlayers = func_00598768(t, "MAX-PLAYERS", 0);
     int id = func_00598768(t, "TID", 0);
     func_00598988(t, "UGID", ugid, sizeof(ugid));
-    func_005AF268(mLan, id, name, port, maxPlayers, ugid);
+    mLan->func_005AF268(id, name, port, maxPlayers, ugid);
 }
 
 void LanTransportInterceptor::func_005AB860(Transaction *t)
 {
-    func_005AF3A0(mLan, func_00598768(t, "TID", 0));
+    mLan->func_005AF3A0(func_00598768(t, "TID", 0));
 }
 
 void LanTransportInterceptor::func_005AB8A0(Transaction *t)
 {
-    func_005AF648(mLan);
+    mLan->func_005AF648(t);
 }
 
 void LanTransportInterceptor::func_005AB8B8(Transaction *t)
 {
-    func_005AF948(mLan);
+    mLan->func_005AF948(t);
 }
 
 void LanTransportInterceptor::func_005AB8D0(Transaction *t)
 {
-    func_005AF9E8(mLan);
+    mLan->func_005AF9E8(t);
 }
 
 void LanTransportInterceptor::func_005AB8E8(Transaction *t)
 {
-    func_005AFAD0(mLan);
+    mLan->func_005AFAD0(t);
 }
 
 void LanTransportInterceptor::func_005AB900(Transaction *t)
 {
     int id = func_00598768(t, "TID", 0);
-    int allowed = func_00598878(t, "ALLOWED", 0);
+    bool allowed = func_00598878(t, "ALLOWED", 0);
     int player = func_00598768(t, "PID", 0);
-    func_005AFB70(mLan, id, allowed, player, func_00598768(t, "REASON", 0));
+    mLan->func_005AFB70(id, allowed, player, func_00598768(t, "REASON", 0));
 }
 
 void LanTransportInterceptor::func_005AB9B8(Transaction *t)
 {
     int id = func_00598768(t, "TID", 0);
-    func_005AFDA8(mLan, id, func_00598768(t, "PID", 0));
+    mLan->func_005AFDA8(id, func_00598768(t, "PID", 0));
 }
 
 void LanTransportInterceptor::func_005ABA28(Transaction *t)
 {
     int id = func_00598768(t, "TID", 0);
-    func_005AFE98(mLan, id, func_00598768(t, "PID", 0));
+    mLan->func_005AFE98(id, func_00598768(t, "PID", 0));
 }
 
 /* Refuses a request that a local network game does not have. */

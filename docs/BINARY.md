@@ -500,6 +500,15 @@ The classes it uses (2026-12-28), declared in `include/fesl/gamebrowser.h`:
 The sort type 0 is the name, 1 favourites first, 2 the most players allowed, 3 the active ones, 4 the ping, 5 a basic attribute and
 6 a detailed one. `IsInternetConnected` has its name in an assertion of the demangler.
 
+`LanTheaterEmulator` (0x1A0 bytes, `include/fesl/lan.h`, 2026-12-28) does the work of the theater server in the local network. It
+is handed the requests by `LanTransportInterceptor` and exchanges datagrams with the same class of the other machines:
+
+- List of games (`GLST`): asks each machine that announces a game, again every 100 ms until one is asked, and answers 1.5 seconds
+  later with the games whose data (`GDAT`) is less than three seconds old. It keeps up to 16; the first is the one hosted here.
+- To enter (`EGAM`): the host passes the request on to its game (`EGRQ`) and sends back the answer (`EGEG`); a player who is not in
+  the game five seconds after that is thrown out (`KICK`).
+- The details (`GDET`) are read with `GetBasicAttribute`, like the basic data: it looks like a mistake of the original.
+
 ### Library functions named from *TimeSplitters 2* (2026-12-28)
 
 `ts2_library.py` finds 160 library functions that are the same code in the *TimeSplitters 2* demo, word by word but for the addresses,

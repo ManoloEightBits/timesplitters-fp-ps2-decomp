@@ -69,7 +69,7 @@ Fesl reads a field again after any store through a pointer of another type, and 
 Without the flag its functions differ in registers and in loads moved or missing, which no source form cures. The
 game does not have it (601 functions stop matching), nor does the C library (`func_005DC100`, `func_005DD940`).
 `0x005AEAE8..0x005B15E0` is Fesl too (its assertions name `fesl/source/gamebrowser/lantheateremulator.cpp`) and has the
-flag since 2026-12-28; everything matched there comes out the same without it.
+flag: without it four functions of `LanTheaterEmulator` stop matching (both constructors, `func_005B0C38`, `func_005B0F80`).
 
 ### Writing Fesl's classes (2026-12-28)
 
@@ -97,6 +97,10 @@ flag since 2026-12-28; everything matched there comes out the same without it.
 - **`text[i] = Copy(value);`** works out the address of `text[i]` before the call; where the game does it after, the result goes to a local first.
 - **An object made in memory already asked for** is stored twice: `mAddress = Alloc(size); mAddress = new (mAddress) XuidAddress;`, with a
   placement `operator new` declared `throw()`, which is what tests the pointer for null (`GameBrowserGameImpl::func_005A83D8`).
+- **`movn` of 0 right before a branch on the same pointer:** `int code = player != 0 ? 0 : 'ntfn';` and then `if (player != 0)`; set
+  inside the `if`, the 0 goes to the delay slot (`LanTheaterEmulator::func_005AFDA8`).
+- **Two saved registers swapped in a function with an object to destroy:** try an early `return` instead of `else`; each way out counts
+  as one more use of the object (`LanTheaterEmulator::func_005AF9E8`).
 - **A constant read through `$gp` before a loop** is a `const` variable declared `extern` first (`extern const s32 X; const s32 X = 4;`):
   without `const` it is read again after every store (`GameBrowserDemangler::Idle`).
 - **One index for two loops** (`unsigned int i;` before both) where the second starts by copying the first one's zero.

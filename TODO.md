@@ -270,8 +270,10 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    `LanTransportInterceptor` and `GameBrowserImpl`: the three are done (`transactor.cpp`, `lantransport.cpp`,
    `gamebrowser.cpp`, the last one complete: 106 functions with its thunks, `0x005A3348..0x005A7440`). Open:
    - The classes `GameBrowserImpl` uses are done too, all complete (`gamebrowserlobby.cpp`, `gamebrowserhostedgame.cpp`,
-     `gamebrowserplayer.cpp`, `gamebrowserpinger.cpp`, `gamebrowserdemangler.cpp`), with `include/fesl/gamebrowser.h` for all of them. Next to them,
-     still loose C or unwritten: `LanTheaterEmulator` (`0x005AEAE8..0x005B15E0`) and the `Theater...Result` constructors.
+     `gamebrowserplayer.cpp`, `gamebrowserpinger.cpp`, `gamebrowserdemangler.cpp`), with `include/fesl/gamebrowser.h` for all of them. `LanTheaterEmulator`
+     (`0x005AEAE8..0x005B15E0`) is complete too (`lantheateremulator.cpp`, `include/fesl/lan.h`). Still loose C or unwritten: the
+     `Theater...Result` constructors. `misc.cpp` and `misc_sweep.cpp` declare `LanGame`, `HostedLanGame` and `HostedLanPlayer` on
+     their own: move those accessors to a file that uses `lan.h`.
    - Under `NON_MATCHING`, with a note of what was tried: `TransactorImpl::func_00599940` (11 of 161), `ClubMemberListItem::Init` (2 words of 45),
      `HostedLanGame::HostedLanGame` (2 of 93), `MessengerReceiveResult::GetType` (4 of 8) and
      `MessengerPresenceResult::MessengerPresenceResult` (its two copies have different flags, like `MessengerRosterResult`'s).
