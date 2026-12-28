@@ -12,7 +12,7 @@ patterns learned on ee-gcc 2.95.3 in `whirl-tour-ps2-decomp` that have to be che
 | :--- | :--- | :--- |
 | The game's | `-O2 -g -G8 -fno-rtti -fno-exceptions -fno-omit-frame-pointer` | `.text` `0x00100000..0x005701C8`, linkonce `0x005F8050..0x005FAC50` |
 | The C/C++ runtime's | `-O2 -g -G8 -fno-rtti -fno-exceptions` | the rest of `.text` `0x005701C8..0x005E1388` |
-| Fesl's | the runtime's and `-fno-strict-aliasing` | `.text` `0x0058F2C8..0x005ABF58`, linkonce `0x005FAC50..0x0060CCE0` |
+| Fesl's | the runtime's and `-fno-strict-aliasing` | `.text` `0x0058F2C8..0x005B15E0`, linkonce `0x005FAC50..0x0060CCE0` |
 
 Sony's SDK, in four stretches between them, has another compiler and `-G0` ("Sony's libraries in four stretches").
 
@@ -68,7 +68,8 @@ with `-G0`. Strings of up to 7 characters go to `.sdata`, also reached with `lui
 Fesl reads a field again after any store through a pointer of another type, and keeps the order of such loads and stores.
 Without the flag its functions differ in registers and in loads moved or missing, which no source form cures. The
 game does not have it (601 functions stop matching), nor does the C library (`func_005DC100`, `func_005DD940`).
-Whether `0x005AEAE8..0x005B4FF8` does is not known: it has the runtime's flags for now.
+`0x005AEAE8..0x005B15E0` is Fesl too (its assertions name `fesl/source/gamebrowser/lantheateremulator.cpp`) and has the
+flag since 2026-12-28; everything matched there comes out the same without it.
 
 ### Writing Fesl's classes (2026-12-28)
 
@@ -178,7 +179,8 @@ Consequences for the source:
 ### Sony's libraries in four stretches (2026-12-22)
 
 `verify.SDK_RANGES` are built with `ee-gcc2.9-991111-01` and `-G0`; Fesl and the rest, between them, with 3.2:
-`0x005701C8..0x0058F2C8`, `0x0059C2C0..0x005A2410`, `0x005ABF58..0x005AEAE8` and `0x005B4FF8..0x005C8688`.
+`0x005701C8..0x0058F2C8`, `0x0059C2C0..0x005A2410`, `0x005ABF58..0x005AEAE8` and `0x005B15E0..0x005C8688`
+(the last one from `0x005B4FF8` until 2026-12-28), but for the two stretches of the next section.
 Two independent tests agree on them:
 - Every draft and every matching function there, compiled with both: 30 match only with 2.9 and some 300 only with 3.2,
   in alternating runs without a contradiction except `func_0059AA70` (left with its neighbours).
@@ -190,6 +192,34 @@ the wrong side. In the game's own region no draft matches only with 2.9.
 In this compiler (2.9) the last call of a function is a jump (`j`) when nothing is returned, with or without
 `return;`, and a normal call in `return func_X(...);`. A Sony function that ends in a normal call returns its
 result, although m2c writes it as `void` (found 2026-12-22; no compiler option was needed).
+
+### Two stretches with gcc 2.96 (2026-12-28)
+
+`verify.SDK296_RANGES`, inside Sony's stretches: `0x0058D410..0x0058E9B0` and `0x005B1BC0..0x005B4FF8` (Sony's Libnet calls,
+then Logitech's `liblgaud`) are built with `ee-gcc2.96` and `-G0`. Evidence: a sweep of all of Sony's code with both compilers
+(`compiler_map.py sweeps`) gives one run of 53 and another of 17 functions closer with 2.96, and only noise elsewhere; written as
+C, 60 functions of the second stretch match with 2.96.
+
+- **How to tell it from 2.9:** both use `$v1` where 3.2 uses `$t7`, but 2.96 has no hole in the stack frame (`$ra` right after the
+  last saved register, 16 bytes for `$s0` and `$ra`) and restores the registers from `$s0` up.
+- `0x005B15E0..0x005B1BC0` saves registers with `sq`: it is neither of the two as built here. Unknown; nothing matches there yet.
+- `return f(...);` is a tail call (`j`) in 2.96. A function that ends in `jal` keeps the result in a variable
+  (`result = f(...); return result;`).
+- The order in which 2.96 loads and stores depends on the types: it reloads a global pointer after a `char` store, and orders
+  a store to an integer field differently from one to a pointer field (`func_005B3E08` against `func_005B3C90`).
+- An empty delay loop is unrolled: `i = 0x10000; while (i--) {}` counts down by 4, and by 32 from `0xFFFF`.
+- **2.96 never ends on some of m2c's drafts.** `verify.py` kills the compiler with all it started when the time is over, and
+  `m2c_sweep.py` gives each draft 10 seconds.
+
+### The last forms of the runtime's near misses (2026-12-28)
+
+- `for (n = count; --n >= 0;)`: the counter is loaded and decreased in its own register; `n = count - 1` goes through
+  a temporary (`func_005D92D8`, `func_005D6C20`).
+- The order of the factors shows: `mult $s2, $a2, $a1` is `arg2 * arg1` (`func_005D5D38`).
+- A `(char)` test of a table entry (`sll`/`sra` by 24) needs a signed table; with `u8` it is `andi 0xFF` (`func_005DA478`).
+- Two stores in the order of the source, where the compiler would swap them, need both pointers of the same type
+  (`func_005BFBD0`).
+- `__builtin_init_dwarf_reg_size_table(&table)` writes the 356 instructions of `func_005D2F98`.
 
 ## Candidate builds
 

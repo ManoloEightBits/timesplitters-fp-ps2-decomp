@@ -20,6 +20,7 @@ import os
 import queue
 import re
 import shutil
+import signal
 import socket
 import struct
 import subprocess
@@ -68,7 +69,7 @@ FESL_CFLAGS = LIBRARY_CFLAGS + ['-fno-strict-aliasing']
 # Where each kind of code lives: the game's in .text up to 0x005701C8 and in the first 63 linkonce functions;
 # the libraries' after them. Other addresses (the overlay, .obInstGfx) are not decided yet: game flags.
 LIBRARY_RANGES = ((0x005701C8, 0x005E13C8), (0x005FAC50, 0x0060CCE0))  # .init and .fini (crt) with them, as in progress.py
-FESL_RANGES = ((0x0058F2C8, 0x005ABF58), (0x005FAC50, 0x0060CCE0))  # but for the SDK_RANGES inside
+FESL_RANGES = ((0x0058F2C8, 0x005B15E0), (0x005FAC50, 0x0060CCE0))  # but for the SDK_RANGES inside
 LINKONCE_START = 0x005F8050  # the .gnu.linkonce.t functions (their own split segment)
 ASFLAGS = ['-G0', '-O2']  # what the driver passes to `as` (besides -mdebug, which only adds debug sections)
 
@@ -311,16 +312,21 @@ def compiler_name(spec):
 
 # The stretches built with the SDK's older compiler; Fesl and the rest of the libraries lie between them. How each limit
 # was found: docs/MATCHING.md, "Sony's libraries in four stretches".
-SDK_RANGES = ((0x005701C8, 0x0058F2C8), (0x0059C2C0, 0x005A2410), (0x005ABF58, 0x005AEAE8), (0x005B4FF8, 0x005C8688))
+SDK_RANGES = ((0x005701C8, 0x0058F2C8), (0x0059C2C0, 0x005A2410), (0x005ABF58, 0x005AEAE8), (0x005B15E0, 0x005C8688))
 SDK_COMPILER = 'ee-gcc2.9-991111-01'
+# Inside them, two stretches built with 2.96 (docs/MATCHING.md, "Two stretches with gcc 2.96").
+SDK296_RANGES = ((0x0058D410, 0x0058E9B0), (0x005B1BC0, 0x005B4FF8))
+SDK296_COMPILER = 'ee-gcc2.96'
 
 
 def pick_compiler(override=None, addr=None, source=None):
-    """The compiler a tool should use: an explicit override first, else ee-gcc2.9-991111-01 for the Sony
-    SDK (SDK_RANGES), else the game's ee-gcc3.2-030926 (docs/MATCHING.md)."""
+    """The compiler a tool should use: an explicit override first, else ee-gcc2.9-991111-01 or 2.96 for the
+    Sony SDK (SDK_RANGES, SDK296_RANGES), else the game's ee-gcc3.2-030926 (docs/MATCHING.md)."""
     if override:
         return compiler_name(override)
     a = addr if addr is not None else (block_addr(source) if source is not None else None)
+    if a is not None and any(lo <= a < hi for lo, hi in SDK296_RANGES):
+        return SDK296_COMPILER
     if a is not None and any(lo <= a < hi for lo, hi in SDK_RANGES):
         return SDK_COMPILER
     return COMPILER
@@ -341,7 +347,7 @@ def block_start(addr):
     LIBRARY_RANGES; and the start of the linkonce functions, another segment), so that one file never mixes game and library code or two
     compilers."""
     start = addr & ~0x3FFF
-    bounds = {b for r in LIBRARY_RANGES + SDK_RANGES for b in r} | {LINKONCE_START}
+    bounds = {b for r in LIBRARY_RANGES + SDK_RANGES + SDK296_RANGES for b in r} | {LINKONCE_START}
     return max([start] + [b for b in bounds if start < b <= addr])
 
 
@@ -377,15 +383,24 @@ def tool_env(spec, comp_root):
 
 
 def run_tool(cmd, env, cwd):
+    # A session of its own: the driver starts cc1, which must die with it (gcc 2.96 loops for ever on some sources).
+    p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                         errors='replace', start_new_session=True)
     try:
-        p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, errors='replace',
-                           timeout=TOOL_TIMEOUT)
-    except subprocess.TimeoutExpired:
+        _, stderr = p.communicate(timeout=TOOL_TIMEOUT)
+    except BaseException as e:
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        p.communicate()
+        if not isinstance(e, subprocess.TimeoutExpired):
+            raise
         raise VerifyError('%s timed out after %d s' % (Path(cmd[1] if cmd[0] == 'wine' else cmd[0]).name, TOOL_TIMEOUT))
-    if p.returncode != 0 or re.search(r'\berror\b', p.stderr, re.I):
+    if p.returncode != 0 or re.search(r'\berror\b', stderr, re.I):
         raise VerifyError('%s failed (exit %d):\n%s' % (Path(cmd[1] if cmd[0] == 'wine' else cmd[0]).name,
-                                                         p.returncode, p.stderr.strip()))
-    return p.stderr.strip()
+                                                         p.returncode, stderr.strip()))
+    return stderr.strip()
 
 
 def _tool_setup(compiler, comp_dir):

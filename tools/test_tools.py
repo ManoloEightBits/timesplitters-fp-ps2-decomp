@@ -932,6 +932,11 @@ class TestUseTypes(unittest.TestCase):
 class TestCompilerRanges(unittest.TestCase):
     def test_sdk_and_fesl(self):
         self.assertEqual(verify.pick_compiler(addr=0x005B8D80), verify.SDK_COMPILER)
+        self.assertEqual(verify.pick_compiler(addr=0x005B2550), verify.SDK296_COMPILER)
+        self.assertEqual(verify.pick_compiler(addr=0x005B4FF8), verify.SDK_COMPILER)
+        self.assertEqual(verify.cflags_for_addr(0x005B2550), verify.SDK_CFLAGS)
+        self.assertEqual(verify.cflags_for_addr(0x005B1480), verify.FESL_CFLAGS)
+        self.assertEqual(verify.block_start(0x005B2550), 0x005B1BC0)
         self.assertEqual(verify.pick_compiler(addr=0x00594F48), verify.COMPILER)
 
     def test_low_half_adds_its_offset(self):
@@ -1705,6 +1710,22 @@ class FeslTools(unittest.TestCase):
         bad = 'A::A(int x, void (*f)(int, int))\n    : y(x)\n{\n}\n'
         out = unwrap_passing.unwrap('#ifdef NON_MATCHING\n%s\n%s#endif\n' % (good, bad), {('A::A', 2)})
         self.assertEqual(out, '%s\n#ifdef NON_MATCHING\n%s#endif\n' % (good, bad))
+
+
+class CompilerMap(unittest.TestCase):
+    def test_runs_skip_noise(self):
+        import compiler_map
+        old = {a: (8, 'diff', 0.5) for a in range(0, 40, 8)}
+        new = {0: (8, 'diff', 0.9), 8: (8, 'diff', 0.51), 16: (8, 'match', 1.0), 24: (8, 'diff', 0.2), 32: (8, 'diff', 0.1)}
+        self.assertEqual(compiler_map.runs(old, new, 0, 40), [('new', 0, 16, 2), ('old', 24, 32, 2)])
+        self.assertEqual(compiler_map.temporaries(['addu $t7, $v1, $t2']), ['t7', 'v1'])
+
+
+class RunTool(unittest.TestCase):
+    def test_a_timeout_kills_the_children(self):
+        with mock.patch.object(verify, 'TOOL_TIMEOUT', 0.3):
+            with self.assertRaisesRegex(verify.VerifyError, 'timed out'):
+                verify.run_tool(['sh', '-c', 'sleep 30 & wait'], None, '.')
 
 
 if __name__ == '__main__':

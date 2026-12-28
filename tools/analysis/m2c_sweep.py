@@ -64,6 +64,7 @@ REGIONS['all'] = REGIONS['game'] + REGIONS['libraries']
 COLUMNS = ['addr', 'size', 'status', 'score', 'ndiff', 'ours', 'game', 'name', 'note']
 STATUS_ORDER = ['match', 'regs', 'diff', 'cc-error', 'm2c-error', 'asm']
 M2C_TIMEOUT = 120
+verify.TOOL_TIMEOUT = 10  # a draft compiles in well under a second, but gcc 2.96 never ends on a few
 
 # Our own minimal versions of the macros m2c's --valid-syntax output uses. s64/u64 are `long` (8 bytes with the
 # game's compiler, like `long long`).

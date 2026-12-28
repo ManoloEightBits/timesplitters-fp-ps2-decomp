@@ -116,20 +116,25 @@ def main():
         homes = {}
         for item in everything:
             if item[0] == 'function':
-                homes.setdefault(verify.block_start(symbols[item[1]]), []).append(item)
+                home = verify.block_start(symbols[item[1]]) if item[1] in symbols else here
+                homes.setdefault(home, []).append(item)
         if set(homes) <= {here}:
             continue
         guarded = [b for k, _, _, b in everything if k == 'preprocessor' and not b.startswith('#include')]
         if guarded:
             print('%s: has preprocessor blocks, move it by hand' % path.name)
             continue
+        # Before anything is written: a file left half moved loses the functions of the target that exists.
+        taken = [h for h in homes if h != here and (BLOCKS / ('Block_%08X.c' % h)).exists()]
+        if taken:
+            print('%s: %s already exists, move by hand: %s' % (
+                path.name, ', '.join('Block_%08X.c' % h for h in taken), ', '.join(f[1] for h in taken for f in homes[h])))
+            continue
         for home, funcs in sorted(homes.items()):
             target = BLOCKS / ('Block_%08X.c' % home)
             if home != here:
                 moved += len(funcs)
                 print('%s -> %s: %d functions' % (path.name, target.name, len(funcs)))
-                if target.exists():
-                    raise verify.VerifyError('%s already exists: merge it by hand' % target.name)
             if args.apply:
                 target.write_text(render(funcs, everything, NOTE % (home, block_end(home))))
         if args.apply and here not in homes:
