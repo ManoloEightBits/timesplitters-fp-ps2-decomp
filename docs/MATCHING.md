@@ -91,6 +91,14 @@ flag since 2026-12-28; everything matched there comes out the same without it.
   needs the array and the count declared once for its three blocks, and `func_005A6770` a local of its own for each address.
 - **A flag read with `srl`, `andi 1`, `andi 0xFF`** is a one-bit field copied to a `u8` local before the test
   (`GameBrowserImpl::OnProbeResult`); as a `bool` it comes out with `sra` and without the second `andi`.
+- **`return` early, or a flag returned at the end:** a `bool` moved to `$v0` from `$t6`, zeroed again on every path, comes from
+  one `return false;` for each test (`GameBrowserLobbyImpl::func_005A7778`).
+- **Several fields set to 0 in a row:** the store the game does first is the last one in the source.
+- **`text[i] = Copy(value);`** works out the address of `text[i]` before the call; where the game does it after, the result goes to a local first.
+- **An object made in memory already asked for** is stored twice: `mAddress = Alloc(size); mAddress = new (mAddress) XuidAddress;`, with a
+  placement `operator new` declared `throw()`, which is what tests the pointer for null (`GameBrowserGameImpl::func_005A83D8`).
+- **A constant read through `$gp` before a loop** is a `const` variable declared `extern` first (`extern const s32 X; const s32 X = 4;`):
+  without `const` it is read again after every store (`GameBrowserDemangler::Idle`).
 - **One index for two loops** (`unsigned int i;` before both) where the second starts by copying the first one's zero.
 - **The order of the cases** of a `switch` shows in the jump table: the first block after the jump is the first in the
   source (`MessengerServiceImpl::SetPresence` begins with case 2).

@@ -485,6 +485,21 @@ game and the game hosted here. The state of a hosted player is 1 `RequestingAppr
 enter a game it asks the theater, waits in the queue if there is one (error `queu`), and probes the host's public address and
 then its internal one.
 
+The classes it uses (2026-12-28), declared in `include/fesl/gamebrowser.h`:
+
+| Class | Size | What it is |
+|---|---|---|
+| `GameBrowserLobbyImpl` | 0x44 | a lobby and its list of games, which can be sorted by several `GameSortField` in order |
+| `GameBrowserLobbyTemplateImpl` | 0x1C | a region where lobbies can be made |
+| `GameBrowserGameImpl` | 0x88 | a game of a list; its strings share one block of memory, measured first and copied after |
+| `GameBrowserPlayerImpl` | 0x2C | a player of such a game |
+| `GameBrowserHostedGameImpl`, `GameBrowserHostedPlayerImpl` | 0xDC, 0x38 | the game hosted here and the slots of its players |
+| `GameBrowserPinger` | 0x14 | up to 0x80 pings at once; ping -2 while it waits, -3 after five seconds without an answer |
+| `GameBrowserDemangler` | 0x228 | up to 8 probes (`PROB`) of hosts, sent every 200 ms, and the echo (`ECHO`) that tells our outside port |
+
+The sort type 0 is the name, 1 favourites first, 2 the most players allowed, 3 the active ones, 4 the ping, 5 a basic attribute and
+6 a detailed one. `IsInternetConnected` has its name in an assertion of the demangler.
+
 ### Library functions named from *TimeSplitters 2* (2026-12-28)
 
 `ts2_library.py` finds 160 library functions that are the same code in the *TimeSplitters 2* demo, word by word but for the addresses,

@@ -269,15 +269,12 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    `naming.cpp` and `address.cpp` are written as real classes. The owner chose (2026-12-28) to go on with `TransactorImpl`,
    `LanTransportInterceptor` and `GameBrowserImpl`: the three are done (`transactor.cpp`, `lantransport.cpp`,
    `gamebrowser.cpp`, the last one complete: 106 functions with its thunks, `0x005A3348..0x005A7440`). Open:
-   - The classes `GameBrowserImpl` uses, still loose C or unwritten: `PlayerEntryRequestImpl` (`0x005A3060`), the lobbies and games
-     (`0x005A7440..0x005A9050`), `GameBrowserHostedGameImpl` (`0x005A9050`), `GameBrowserPinger` (`0x005A97C8`),
-     `GameBrowserHostedPlayerImpl` (`0x005AA768`) and `GameBrowserDemangler` (`0x005922A0`). Their layouts and the order of their virtual
-     methods are in the declarations of `gamebrowser.cpp`.
+   - The classes `GameBrowserImpl` uses are done too, all complete (`gamebrowserlobby.cpp`, `gamebrowserhostedgame.cpp`,
+     `gamebrowserplayer.cpp`, `gamebrowserpinger.cpp`, `gamebrowserdemangler.cpp`), with `include/fesl/gamebrowser.h` for all of them. Next to them,
+     still loose C or unwritten: `LanTheaterEmulator` (`0x005AEAE8..0x005B15E0`) and the `Theater...Result` constructors.
    - Under `NON_MATCHING`, with a note of what was tried: `TransactorImpl::func_00599940` (11 of 161), `ClubMemberListItem::Init` (2 words of 45),
      `HostedLanGame::HostedLanGame` (2 of 93), `MessengerReceiveResult::GetType` (4 of 8) and
      `MessengerPresenceResult::MessengerPresenceResult` (its two copies have different flags, like `MessengerRosterResult`'s).
-   - The thunk of `GameBrowserDemangler`: it comes out when the method it leads to is written in its class (the vtable gives
-     its address), as those of the three classes above did.
    - The listeners the game emitted, with a frame pointer: `0x005F8050..0x005FAC50`.
    - **C/C++ runtime (the owner's choice, 2026-12-28):** the 15 near misses are done, and the two stretches of gcc 2.96
      (`docs/MATCHING.md`) are complete. Left: find the compiler of `0x005B15E0..0x005B1BC0`.

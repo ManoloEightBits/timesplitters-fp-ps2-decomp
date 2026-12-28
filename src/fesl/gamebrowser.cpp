@@ -1,4 +1,4 @@
-#include "common/types.h"
+#include "fesl/gamebrowser.h"
 
 /* GameBrowserImpl (0x005A3348..0x005A7440): the lobbies and games of the theater service, the entry into a game and the
    game hosted here. The file name comes from the path in its assertions, .../fesl/source/gamebrowser/gamebrowser.cpp, the
@@ -6,813 +6,12 @@
    listeners, and the names of the states and of some fields from the text of the assertions. Methods without a name in
    the game keep their address. */
 
-extern "C" {
-void *func_00592E40(u32 size);
-void func_00592EC0(void *p, u32 size); /* frees an object */
-void func_00592518(void *, void *, bool, void *);
-void func_00592648(void *, const char *, const char *, s32);
-void *func_00596190(void *);
-void func_00596910(void *, s32);
-void func_00596B70(void *);
-void func_00596D88(void *, void *);
-const char *func_00597090(void *);
-const char *func_005970F0(void *);
-const char *func_00597100(void *);
-const char *func_00597110(void *);
-bool func_00598700(const void *);
-s32 func_00598710(const void *);
-void func_0058FA68(void *, const char *, s32);
-void func_0058FAE8(void *, const char *, s32);
-void func_0059B5A0(const char *const *, u32, char *, u32, s32);
-void func_0059B6D0(const s32 *, u32, char *, u32, s32);
-void func_0059B890(void *, const char *);
-void func_005A3108(void *, const char *);
-void func_005A7440(void *);
-void func_005A7688(void *, void *, void *);
-s32 func_005A7778(void *, void *, bool, s32);
-void func_005A7730(void *, void *, s32);
-void func_005A7868(void *, void *);
-s32 func_005A78D0(void *, void *, s32);
-void func_005A80C0(void *, void *, void *);
-void *func_005A9640(void *);
-void func_005A96C8(void *, void *);
-void func_005A9A60(void *);
-void func_005A9B00(void *);
-void func_005AA768(void *);
-void func_005AA790(void *, void *, void *);
-void func_005AA830(void *, s32);
-u32 strlen(const char *);
-s32 func_005DA074(const char *, const char *);
-}
-
 #define GAMEBROWSER_FILE "/home/dev/ssinha/jabba/fesl/source/gamebrowser/gamebrowser.cpp"
 
 namespace Fesl {
 
-class Logger {
-public:
-    virtual void Slot0();
-    virtual void Log(const char *format, ...);
-    virtual void Log2(int level, const char *format, ...);
-    virtual s32 Assert(const char *expr, const char *file, int line);
-};
-
-} // namespace Fesl
-
-extern "C" Fesl::Logger *func_00592198();
-
-namespace Fesl {
-
-enum AddressType {};
-enum TheaterJoinMode {};
-enum TheaterAbuseType {};
-enum TheaterReserveAction {};
-
-enum GameBrowserState {
-    GameBrowserStateDisconnected, /* the name of this one is not in the game */
-    GameBrowserStateConnectingNetwork,
-    GameBrowserStateConnectingProtocol,
-    GameBrowserStateUnk3, /* connected */
-    GameBrowserStateLoggingIn,
-    GameBrowserStateUnk5 /* logged in */
-};
-
-enum HostedPlayerState {
-    HostedPlayerStateUnk0,
-    HostedPlayerStateRequestingApproval,
-    HostedPlayerStateUnk2,
-    HostedPlayerStatePendingActive,
-    HostedPlayerStateUnk4
-};
-
-class ServiceHubImpl {
-public:
-    const char *GetMachineId();
-    const char *GetMacAddr();
-};
-
-class ErrorEvent {
-public:
-    int GetCode();
-
-private:
-    s32 mField00;
-};
-
-class Address {
-public:
-    virtual ~Address();
-    AddressType GetType() const;
-    int GetAddress() const;
-    int GetPort() const;
-
-private:
-    u8 pad04[0x0C];
-};
-
-class InternetAddress : public Address {
-public:
-    InternetAddress();
-    virtual void KeyFunc();
-};
-
-class Transaction {
-public:
-    Transaction(char *buffer, unsigned int size);
-    int GetId() const;
-
-private:
-    InternetAddress mAddress; /* 0x00 */
-    u8 pad10[0x24];
-};
-
-typedef void (*TransactionCallback)(Transaction *, void *);
-
-class TransactionKind {
-private:
-    const char *mField00;
-    const char *mField04;
-    s32 mField08;
-};
-
-class PlayerRef {
-public:
-    PlayerRef();
-    int GetPlayerId() const;
-    void SetPlayerId(int id);
-
-private:
-    s32 mPlayerId;
-};
-
-class GameRef {
-public:
-    GameRef();
-    int GetGameId() const;
-    void SetGameId(int id);
-
-private:
-    s32 mGameId;
-};
-
-class LobbyRef {
-public:
-    LobbyRef();
-    int GetLobbyId() const;
-    void SetLobbyId(int id);
-
-private:
-    s32 mLobbyId;
-};
-
-class LobbyTemplateRef {
-public:
-    LobbyTemplateRef();
-    int GetLobbyTemplateId() const;
-
-private:
-    s32 mLobbyTemplateId;
-};
-
-class NameValuePair {
-public:
-    const char *GetName() const;
-    void SetName(const char *name);
-    void SetValue(const char *value);
-
-private:
-    const char *mName;
-    const char *mValue;
-};
-
-class HeapString {
-public:
-    const char *Get() const;
-
-private:
-    char *mField00;
-    s32 mField04;
-};
-
-template <class T>
-class HeapArray {
-public:
-    HeapArray();
-    ~HeapArray();
-    void Allocate(int count);
-    s32 NumElements() const;
-    T *Array() const;
-    T *ElementAt(int index) const;
-
-protected:
-    T *mField00;
-    s32 mField04; /* number of elements */
-};
-
-template <class T>
-class SortedArray : public HeapArray<T> {
-public:
-    SortedArray();
-    ~SortedArray();
-    void Clear();
-    void Allocate(int count);
-    T *Find(int ordering) const;
-    s32 NumElements() const;
-    T *ElementAt(int index) const;
-
-private:
-    T **mField08;
-};
-
-class GameBrowserLobbyTemplateImpl;
-class GameBrowserLobbyImpl;
-
-/* The answers of the theater service. */
-class TheaterGameResult {
-public:
-    int GetLobbyId();
-    int GetGameId();
-
-protected:
-    s32 mField00;
-    s32 mField04;
-};
-
-class TheaterGetRegionListResult {
-public:
-    TheaterGetRegionListResult(Transaction *t);
-    int GetRegionCount();
-
-private:
-    u8 pad00[0x10];
-};
-
-class TheaterRegionDataResult {
-public:
-    TheaterRegionDataResult(Transaction *t);
-
-private:
-    u8 pad00[0xA0];
-};
-
-class TheaterGetLobbyListResult {
-public:
-    TheaterGetLobbyListResult(Transaction *t);
-    int GetLobbyCount();
-
-private:
-    u8 pad00[0x10];
-};
-
-class TheaterLobbyDataResult {
-public:
-    TheaterLobbyDataResult(Transaction *t);
-
-private:
-    u8 pad00[0xA0];
-};
-
-class TheaterEnterGameResult {
-public:
-    TheaterEnterGameResult(Transaction *t);
-    const char *GetReason();
-    int GetQueuePosition();
-    int GetQueueLength();
-
-private:
-    u8 pad00[0x110];
-};
-
-class TheaterLeaveGameResult : public TheaterGameResult {
-public:
-    TheaterLeaveGameResult(Transaction *t);
-};
-
-class TheaterGameRemovedResult : public TheaterGameResult {
-public:
-    TheaterGameRemovedResult(Transaction *t);
-
-private:
-    u8 pad08[0x108];
-};
-
-class TheaterCreateGameResult {
-public:
-    TheaterCreateGameResult(Transaction *t);
-    const char *GetSecret();
-    const char *GetPersistentId();
-
-private:
-    u8 pad00[0xC0];
-};
-
-class TheaterPlayerEnteredResult {
-public:
-    TheaterPlayerEnteredResult(Transaction *t);
-    int GetPlayerId();
-
-private:
-    s32 mField00;
-};
-
-class TheaterEnterGameHostRequestResult {
-public:
-    TheaterEnterGameHostRequestResult(Transaction *t);
-    const char *GetIP();
-    int GetPort();
-
-private:
-    u8 pad00[0x140];
-};
-
-class TheaterEnterGameNoticeResult : public TheaterGameResult {
-public:
-    TheaterEnterGameNoticeResult(Transaction *t); /* 0x00597AA0 */
-    int GetPlayerId();
-    const char *GetTicket();
-    const char *GetReason();
-    const char *GetIP();
-    int GetPort();
-    const char *GetInternalIP();
-    int GetInternalPort();
-    const char *GetXuid();
-    const char *GetPersistentId();
-
-private:
-    u8 pad08[0x228];
-};
-
-class TheaterQueueInfoNotice : public TheaterGameResult {
-public:
-    TheaterQueueInfoNotice(Transaction *t);
-    int GetQueuePosition();
-    int GetQueueLength();
-
-private:
-    s32 mField08;
-    s32 mField0C;
-};
-
-class TheaterRemovePlayerResult {
-public:
-    TheaterRemovePlayerResult(Transaction *t);
-    int GetPlayerId();
-
-private:
-    s32 mField00;
-};
-
-class TheaterGetGameListResult {
-public:
-    TheaterGetGameListResult(Transaction *t);
-    int GetGameDataCount();
-    int GetLobbyId();
-
-private:
-    u8 pad00[0x10];
-};
-
-class TheaterGetGameDataResult : public TheaterGameResult {
-public:
-    TheaterGetGameDataResult(Transaction *t); /* 0x00597510 */
-
-private:
-    u8 pad08[0x1B8];
-};
-
-class TheaterGameDetailsResult : public TheaterGameResult {
-public:
-    TheaterGameDetailsResult(Transaction *t); /* 0x00597808 */
-
-private:
-    u8 pad08[0x38];
-};
-
-class TheaterPlayerDataResult : public TheaterGameResult {
-public:
-    TheaterPlayerDataResult(Transaction *t);
-    int GetPlayerId();
-
-private:
-    u8 pad08[0x98];
-};
-
-class TheaterReserveTuple;
-
-class Utilities {
-public:
-    static void StringCopy(char *to, unsigned int size, const char *from);
-};
-
-class StateMachineListener {
-public:
-    virtual void OnStateChange(int state, void *arg, void *event) = 0;
-};
-
-class StateMachine {
-public:
-    virtual ~StateMachine();
-    virtual int GetState();
-    virtual void SetState(int state, void *event);
-    virtual void AddListener(StateMachineListener *listener, void *arg);
-};
-
-class Transactor {
-public:
-    virtual ~Transactor();
-    virtual void Block(Transaction *request, Transaction *result, unsigned long timeout) = 0;
-    virtual void Nonblock(Transaction *request, TransactionCallback callback, void *arg, unsigned long timeout) = 0;
-    virtual int Respond(Transaction *t) = 0;
-    virtual void SetCallback(const TransactionKind &kind, TransactionCallback callback, void *arg) = 0;
-    virtual void Cancel(int id) = 0;
-};
-
-class TransactorImpl : public Transactor {
-public:
-    StateMachine *GetStateMachine();
-};
-
-class TheaterService {
-public:
-    virtual ~TheaterService();
-    virtual TransactorImpl *GetTransactor() = 0;
-    virtual const TransactionKind *GetTransactionKind(const Transaction *t) = 0;
-    virtual void Connect(Transaction *t, const char *a, const char *b, const char *c, const char *d) = 0;
-    virtual void Login(Transaction *t, const char *a, const char *b, const char *c, const char *d, const char *e) = 0;
-    virtual void GetRegionList(Transaction *t) = 0;
-    virtual void GetLobbyList(Transaction *t, bool a, bool b, bool c, unsigned int d, const NameValuePair *e, unsigned int f,
-                              char *g, char *h, const char *i, const char *j) = 0;
-    virtual void GetGameList(Transaction *t, int lobby, bool a, bool b, bool c, unsigned int d, const NameValuePair *e,
-                             unsigned int f, const char *g, const char *h, int i, int j, const char *k, const char *l) = 0;
-    virtual void GetGameData(Transaction *t, int lobby, int game) = 0;
-    virtual void CreateGame(Transaction *t, int lobbyTemplate, int lobby, bool selfJoin, const char *name, int port,
-                            int internalPort, unsigned int maxPlayers, const char *a, const NameValuePair *b, unsigned int c,
-                            TheaterReserveTuple *d, unsigned int e, int f, const char *g, const char *h) = 0;
-    virtual void UpdateGameData(Transaction *t, const char *name, const NameValuePair *values, unsigned int count,
-                                TheaterJoinMode mode) = 0;
-    virtual void UpdateGameDetails(Transaction *t, const NameValuePair *values, unsigned int count) = 0;
-    virtual void UpdatePlayerData(Transaction *t, int player, const NameValuePair *values, unsigned int count) = 0;
-    virtual void UpdateBracket(Transaction *t, bool begin) = 0;
-    virtual void EnterGameRequest(Transaction *t, int lobby, int game, int port) = 0;
-    virtual void LeaveGame(Transaction *t, int lobby, int game) = 0;
-    virtual void EnterGameHostResponse(Transaction *t, bool allowed, int player, int reason) = 0;
-    virtual void PlayerEntered(Transaction *t, int player, const NameValuePair *values, unsigned int count) = 0;
-    virtual void PlayerExited(Transaction *t, int player) = 0;
-    virtual void RemoveGame(Transaction *t) = 0;
-    virtual void Ping(Transaction *t) = 0;
-    virtual void ReportAbuse(Transaction *t, int lobby, int game, int player, TheaterAbuseType type, const char *text) = 0;
-    virtual void ReservePlayers(Transaction *t, long *users, unsigned int count, TheaterReserveAction action, int a) = 0;
-    virtual void GameKeepAlive(Transaction *t, int a) = 0;
-    virtual void ResumeKeptGame(Transaction *t, const char *persistentId, const char *secret, int port, int internalPort) = 0;
-};
-
-class PlayerEntryRequest {
-public:
-    virtual ~PlayerEntryRequest();
-    virtual GameRef GetGameRef() const = 0;
-    virtual LobbyRef GetLobbyRef() const = 0;
-    virtual int GetState() const = 0;
-    virtual int GetQueueLength() const = 0;
-    virtual int GetQueuePosition() const = 0;
-    virtual PlayerRef GetPlayerRef() const = 0;
-    virtual const char *GetTicket() const = 0;
-    virtual const InternetAddress *GetHostAddress() const = 0;
-    virtual int GetRejectionCode() const = 0;
-    virtual const char *GetPersistentId() const = 0;
-};
-
-class GameBrowserImpl;
-
-class PlayerEntryRequestImpl : public PlayerEntryRequest {
-public:
-    PlayerEntryRequestImpl();
-    virtual ~PlayerEntryRequestImpl();
-    virtual GameRef GetGameRef() const;
-    virtual LobbyRef GetLobbyRef() const;
-    virtual int GetState() const;
-    virtual int GetQueueLength() const;
-    virtual int GetQueuePosition() const;
-    virtual PlayerRef GetPlayerRef() const;
-    virtual const char *GetTicket() const;
-    virtual const InternetAddress *GetHostAddress() const;
-    virtual int GetRejectionCode() const;
-    virtual const char *GetPersistentId() const;
-    GameBrowserImpl *GetGameBrowser();
-    bool IsSelfJoin();
-
-    GameBrowserImpl *mGameBrowser;    /* 0x04 */
-    s32 mState;                       /* 0x08: 0 free, 1 asked, 3 queued, 4 probing the host, 5 done */
-    s32 mQueueLength;                 /* 0x0C */
-    s32 mQueuePosition;               /* 0x10 */
-    PlayerRef mPlayerRef;             /* 0x14 */
-    HeapString mTicket;               /* 0x18 */
-    GameRef mGameRef;                 /* 0x20 */
-    LobbyRef mLobbyRef;               /* 0x24 */
-    InternetAddress mExternalAddress; /* 0x28 */
-    InternetAddress mInternalAddress; /* 0x38 */
-    InternetAddress mXuidAddress;     /* 0x48: a XuidAddress */
-    u8 pad58[0x1C];
-    InternetAddress *mHostAddress;    /* 0x74 */
-    s32 mField78;                     /* 0x78 */
-    char mPersistentId[0x25];         /* 0x7C */
-    u32 mSelfJoin : 1;                /* 0xA1, bit 0 */
-    u32 mProbedInternal : 1;          /* 0xA1, bit 1 */
-};
-
-class GameBrowserHostedPlayerImpl {
-public:
-    virtual ~GameBrowserHostedPlayerImpl();
-    virtual void func_005AA888();
-    virtual PlayerRef GetPlayerRef();
-    virtual void func_005AA8A8();
-    virtual void func_005AA8B0();
-    virtual const char *GetAttribute(const char *name);
-    virtual void func_005AA938();
-    virtual int GetState();
-    virtual const char *GetTicket();
-};
-
-class GameBrowserHostedGameImpl {
-public:
-    GameBrowserHostedGameImpl(TheaterCreateGameResult *result, GameBrowserImpl *browser); /* 0x005A9050 */
-    virtual ~GameBrowserHostedGameImpl();
-    virtual const char *GetBasicAttribute(const char *name);
-    virtual const char *GetDetailedAttribute(const char *name);
-    virtual void func_005A9448();
-    virtual void func_005A94D0();
-    virtual void func_005A92C8();
-    virtual TheaterJoinMode GetJoinMode();
-    virtual void func_005A92F8();
-    virtual void func_005A9328();
-    virtual LobbyRef GetLobbyRef();
-    virtual GameRef GetGameRef();
-    virtual int GetPlayerCount();
-    virtual GameBrowserHostedPlayerImpl *GetPlayer(int index);
-    virtual GameBrowserHostedPlayerImpl *FindPlayer(PlayerRef player);
-    virtual void SetPersistentId(const char *id);
-    virtual void SetSecret(const char *secret);
-    static void *operator new(unsigned int size) { return func_00592E40(size); }
-
-private:
-    u8 pad04[0xD8];
-};
-
-class GameBrowserPinger {
-public:
-    GameBrowserPinger(GameBrowserImpl *browser); /* 0x005A97C8 */
-    virtual void func_005A9D40();
-    virtual ~GameBrowserPinger();
-    static void *operator new(unsigned int size) { return func_00592E40(size); }
-
-private:
-    u8 pad04[0x10];
-};
-
-class GameBrowserDemanglerListener {
-public:
-    virtual void OnProbeResult(int error, void *arg) = 0;
-    virtual void OnEchoResult(int error, InternetAddress *address, void *arg) = 0;
-};
-
-class GameBrowserDemangler {
-public:
-    GameBrowserDemangler(GameBrowserImpl *browser); /* 0x005922A0 */
-    virtual void func_00592C60();
-    virtual void func_00592C68();
-    virtual void func_00592C70();
-    virtual void func_00592C78();
-    virtual ~GameBrowserDemangler();
-    void SetListener(GameBrowserDemanglerListener *listener);
-    static void *operator new(unsigned int size) { return func_00592E40(size); }
-
-private:
-    u8 pad04[0x224];
-};
-
-class LanTransportInterceptor {
-public:
-    LanTransportInterceptor(bool connected, GameBrowserImpl *browser);
-    virtual ~LanTransportInterceptor();
-    void func_005AAC30(TransactorImpl *transactor);
-    static void *operator new(unsigned int size) { return func_00592E40(size); }
-
-private:
-    u8 pad04[0x18];
-};
-
-class GameBrowserListener {
-public:
-    virtual void OnConnect(int error);
-    virtual void OnDisconnect(int error);
-    virtual void OnLogin(int error);
-    virtual void OnLobbyTemplateList(int error);
-    virtual void OnLobbyList(int error);
-    virtual void OnGameList(LobbyRef lobby, int error);
-    virtual void OnPlayerList(LobbyRef lobby, GameRef game);
-    virtual void OnGameData(LobbyRef lobby, GameRef game, int error);
-    virtual void OnGamePing(LobbyRef lobby, GameRef game);
-    virtual void OnGameDetails(LobbyRef lobby, GameRef game);
-    virtual void OnPlayerData(LobbyRef lobby, GameRef game, PlayerRef player);
-    virtual void OnPlayerEntryUpdate(const PlayerEntryRequest *request, int error);
-    virtual void OnLeaveGame(LobbyRef lobby, GameRef game, int error);
-    virtual void OnHostGameCreated(int error);
-    virtual void OnHostGameRemoved(int error);
-    virtual void OnHostPlayerRequestedEntry(PlayerRef player);
-    virtual void OnHostPlayerActivated(PlayerRef player, int error);
-    virtual void OnHostPlayerRemoved(PlayerRef player);
-    virtual void OnHostPlayersReserved(int error);
-    virtual void OnHostGameKeepAlive(int error);
-};
-
-class GameBrowser {
-public:
-    virtual ~GameBrowser();
-    virtual void func_005A39E0(GameBrowserListener *listener) = 0;
-    virtual void func_005A39E8(int port) = 0;
-    virtual void func_005A39F8(const char **names, int count) = 0;
-    virtual void func_005A3A98(const char **names, int count) = 0;
-    virtual void func_005A3B38(const char **names, int count) = 0;
-    virtual void func_005A3EC0(bool online, bool lan, void *arg) = 0;
-    virtual void func_005A42B0(const char *a, const char *b) = 0;
-    virtual bool func_005A43C0() = 0;
-    virtual bool func_005A43E0() = 0;
-    virtual bool func_005A4400() = 0;
-    virtual bool func_005A4420() = 0;
-    virtual void func_005A4440() = 0;
-    virtual void func_005A4548() = 0;
-    virtual int func_005A45D0() = 0;
-    virtual GameBrowserLobbyTemplateImpl *func_005A45D8(int index) = 0;
-    virtual GameBrowserLobbyTemplateImpl *func_005A45F0(LobbyTemplateRef ref) = 0;
-    virtual void func_005A4630() = 0;
-    virtual void func_005A4738(bool a, bool b, bool c, unsigned int d, const NameValuePair *e, unsigned int f, const char *g,
-                               const char *h, const char *const *names, unsigned int numNames, const s32 *ids,
-                               unsigned int numIds) = 0;
-    virtual int func_005A4890() = 0;
-    virtual GameBrowserLobbyImpl *func_005A4898(int index) = 0;
-    virtual GameBrowserLobbyImpl *func_005A48B0(LobbyRef ref) = 0;
-    virtual void func_005A4A30(LobbyRef lobby, GameRef game) = 0;
-    virtual void func_005A4CE8(LobbyRef lobby, GameRef game) = 0;
-    virtual GameBrowserHostedGameImpl *func_005A6038() = 0;
-    virtual void func_005A5100(LobbyTemplateRef lobbyTemplate, LobbyRef lobby, const char *name, const char *a,
-                               const NameValuePair *b, unsigned int c, unsigned int maxPlayers, bool selfJoin,
-                               TheaterReserveTuple *d, unsigned int e, int f, const char *g, const char *h) = 0;
-    virtual void func_005A5250() = 0;
-    virtual void func_005A5710() = 0;
-    virtual void func_005A5790(PlayerRef player, bool allowed, int reason) = 0;
-    virtual void func_005A5A88(PlayerRef player, const char *ticket) = 0;
-    virtual void func_005A5BC8(PlayerRef player) = 0;
-    virtual void func_005A5D58(LobbyRef lobby, GameRef game, PlayerRef player, TheaterAbuseType type, const char *text) = 0;
-    virtual void func_005A5CD0(LobbyRef lobby, GameRef game, TheaterAbuseType type, const char *text) = 0;
-    virtual void func_005A5E38(long *users, unsigned int count, TheaterReserveAction action, int a) = 0;
-    virtual void func_005A5EF8(int a) = 0;
-    virtual void func_005A5F88(const char *persistentId, const char *secret) = 0;
-};
-
-class GameBrowserImpl : public GameBrowser, public StateMachineListener, public GameBrowserDemanglerListener {
-public:
-    GameBrowserImpl(ServiceHubImpl *hub);
-    virtual ~GameBrowserImpl();
-    virtual void func_005A39E0(GameBrowserListener *listener);
-    virtual void func_005A39E8(int port);
-    virtual void func_005A39F8(const char **names, int count);
-    virtual void func_005A3A98(const char **names, int count);
-    virtual void func_005A3B38(const char **names, int count);
-    virtual void func_005A3EC0(bool online, bool lan, void *arg);
-    virtual void func_005A42B0(const char *a, const char *b);
-    virtual bool func_005A43C0();
-    virtual bool func_005A43E0();
-    virtual bool func_005A4400();
-    virtual bool func_005A4420();
-    virtual void func_005A4440();
-    virtual void func_005A4548();
-    virtual int func_005A45D0();
-    virtual GameBrowserLobbyTemplateImpl *func_005A45D8(int index);
-    virtual GameBrowserLobbyTemplateImpl *func_005A45F0(LobbyTemplateRef ref);
-    virtual void func_005A4630();
-    virtual void func_005A4738(bool a, bool b, bool c, unsigned int d, const NameValuePair *e, unsigned int f, const char *g,
-                               const char *h, const char *const *names, unsigned int numNames, const s32 *ids,
-                               unsigned int numIds);
-    virtual int func_005A4890();
-    virtual GameBrowserLobbyImpl *func_005A4898(int index);
-    virtual GameBrowserLobbyImpl *func_005A48B0(LobbyRef ref);
-    virtual void func_005A4A30(LobbyRef lobby, GameRef game);
-    virtual void func_005A4CE8(LobbyRef lobby, GameRef game);
-    virtual GameBrowserHostedGameImpl *func_005A6038();
-    virtual void func_005A5100(LobbyTemplateRef lobbyTemplate, LobbyRef lobby, const char *name, const char *a,
-                               const NameValuePair *b, unsigned int c, unsigned int maxPlayers, bool selfJoin,
-                               TheaterReserveTuple *d, unsigned int e, int f, const char *g, const char *h);
-    virtual void func_005A5250();
-    virtual void func_005A5710();
-    virtual void func_005A5790(PlayerRef player, bool allowed, int reason);
-    virtual void func_005A5A88(PlayerRef player, const char *ticket);
-    virtual void func_005A5BC8(PlayerRef player);
-    virtual void func_005A5D58(LobbyRef lobby, GameRef game, PlayerRef player, TheaterAbuseType type, const char *text);
-    virtual void func_005A5CD0(LobbyRef lobby, GameRef game, TheaterAbuseType type, const char *text);
-    virtual void func_005A5E38(long *users, unsigned int count, TheaterReserveAction action, int a);
-    virtual void func_005A5EF8(int a);
-    virtual void func_005A5F88(const char *persistentId, const char *secret);
-    virtual void OnStateChange(int state, void *arg, void *event);
-    virtual void OnProbeResult(int error, void *arg);
-    virtual void OnEchoResult(int error, InternetAddress *address, void *arg);
-
-    void SetState(GameBrowserState state);
-    int GetPort();
-    ServiceHubImpl *GetServiceHubImpl();
-    const char *func_005A6C38(HeapArray<HeapString> *names, int index);
-    int func_005A6C60(HeapArray<HeapString> *names, const char *name);
-    void func_005A6F48(int lobby, bool a, bool b, bool c, unsigned int d, const NameValuePair *e, unsigned int f,
-                       const char *g, const char *h, const char *const *names, unsigned int numNames, const s32 *ids,
-                       unsigned int numIds, int i, int j);
-    void func_005A72B8(int lobby, int game);
-    static void operator delete(void *p, unsigned int size) { func_00592EC0(p, size); }
-
-private:
-    void func_005A3BD8(Transaction *t);
-    void func_005A3C88(Transaction *t);
-    static void func_005A3D38(Transaction *t, void *arg);
-    static void func_005A3D58(Transaction *t, void *arg);
-    static void func_005A3D78(Transaction *t, void *arg);
-    static void func_005A3DA0(Transaction *t, void *arg);
-    static void func_005A3DC0(Transaction *t, void *arg);
-    static void func_005A3DE0(Transaction *t, void *arg);
-    static void func_005A3E00(Transaction *t, void *arg);
-    static void func_005A3E20(Transaction *t, void *arg);
-    static void func_005A3E40(Transaction *t, void *arg);
-    static void func_005A3E60(Transaction *t, void *arg);
-    static void func_005A3E80(Transaction *t, void *arg);
-    static void func_005A3EA0(Transaction *t, void *arg);
-    void func_005A41D0(Transaction *t);
-    static void func_005A4290(Transaction *t, void *arg);
-    void func_005A4470(Transaction *t);
-    static void func_005A4528(Transaction *t, void *arg);
-    void func_005A4660(Transaction *t);
-    static void func_005A4718(Transaction *t, void *arg);
-    void func_005A48F0(Transaction *t, PlayerEntryRequestImpl *request);
-    static void func_005A49F0(Transaction *t, void *arg);
-    void func_005A4C38(Transaction *t);
-    static void func_005A4CC8(Transaction *t, void *arg);
-    void func_005A4E00(Transaction *t);
-    static void func_005A4FB0(Transaction *t, void *arg);
-    void func_005A4FD0(Transaction *t);
-    static void func_005A5048(Transaction *t, void *arg);
-    void func_005A5068(Transaction *t);
-    static void func_005A50E0(Transaction *t, void *arg);
-    void func_005A5658(Transaction *t);
-    static void func_005A56F0(Transaction *t, void *arg);
-    void func_005A58F8(Transaction *t);
-    static void func_005A5A68(Transaction *t, void *arg);
-    void func_005A6040(LobbyRef lobby, GameRef game);
-    void func_005A6118(Transaction *t);
-    void func_005A6188(Transaction *t);
-    void func_005A6258(Transaction *t);
-    static void func_005A6280(Transaction *t, void *arg);
-    void func_005A6620(Transaction *t);
-    void func_005A6770(Transaction *t);
-    void func_005A6A00(Transaction *t);
-    void func_005A6B00(Transaction *t);
-    void func_005A6BC0(Transaction *t);
-    void func_005A6CF8(Transaction *t, bool a);
-    void func_005A6E38(Transaction *t);
-    static void func_005A6F28(Transaction *t, void *arg);
-    static void func_005A70A8(Transaction *t, void *arg);
-    void func_005A70D0(Transaction *t);
-    void func_005A7190(Transaction *t);
-    PlayerEntryRequestImpl *func_005A7358();
-    PlayerEntryRequestImpl *func_005A7398(int lobby, int game);
-    void func_005A7428(PlayerEntryRequestImpl *request);
-
-    ServiceHubImpl *mHub;                                         /* 0x0C */
-    TheaterService *mTheater;                                     /* 0x10 */
-    TransactorImpl *mTransactor;                                  /* 0x14 */
-    LanTransportInterceptor *mInterceptor;                        /* 0x18 */
-    GameBrowserListener *mListener;                               /* 0x1C */
-    GameBrowserPinger *mPinger;                                   /* 0x20 */
-    GameBrowserDemangler *mDemangler;                             /* 0x24 */
-    s32 mPort;                                                    /* 0x28 */
-    s32 mMappedPort;                                              /* 0x2C */
-    s32 mState;                                                   /* 0x30 */
-    bool mOnline;                                                 /* 0x34 */
-    bool mLan;                                                    /* 0x35 */
-    bool mSelfJoin;                                               /* 0x36 */
-    SortedArray<GameBrowserLobbyTemplateImpl> mLobbyTemplates;    /* 0x38 */
-    s32 mNumLobbyTemplates;                                       /* 0x44: those that have arrived */
-    s32 mLobbyTemplatesId;                                        /* 0x48: the request they answer */
-    SortedArray<GameBrowserLobbyImpl> mLobbies;                   /* 0x4C */
-    s32 mNumLobbies;                                              /* 0x58 */
-    s32 mLobbiesId;                                               /* 0x5C */
-    PlayerEntryRequestImpl mRequests[4];                          /* 0x60 */
-    HeapArray<HeapString> mBasicNames;                            /* 0x2F0 */
-    HeapArray<HeapString> mDetailedNames;                         /* 0x2F8 */
-    HeapArray<HeapString> mPlayerNames;                           /* 0x300 */
-    HeapArray<NameValuePair> mBasicValues;                        /* 0x308 */
-    HeapArray<NameValuePair> mDetailedValues;                     /* 0x310 */
-    HeapArray<NameValuePair> mPlayerValues;                       /* 0x318 */
-    GameBrowserHostedGameImpl *mHostedGame;                       /* 0x320 */
-    char mBuffer[0x400];                                          /* 0x324 */
-    s32 mTimeout;                                                 /* 0x724 */
-};
-
 extern "C" {
+s32 func_005D9A90(const char *, const char *, ...);
 extern const TransactionKind data_00702B48;
 extern const TransactionKind data_00702B68;
 extern const TransactionKind data_00702B88;
@@ -825,6 +24,47 @@ extern const TransactionKind data_00702C98;
 extern const TransactionKind data_00702CC8;
 extern const TransactionKind data_00702CD8;
 extern const TransactionKind data_00702D08;
+}
+
+PlayerEntryRequestImpl::PlayerEntryRequestImpl()
+{
+    func_005A7440();
+}
+
+PlayerEntryRequest::~PlayerEntryRequest()
+{
+}
+
+/* The code of a refusal, from its letter or from a number. */
+void PlayerEntryRequestImpl::func_005A3108(const char *reason)
+{
+    switch (reason[0]) {
+    case 'f':
+        mField78 = -0xC8;
+        break;
+    case 'c':
+        mField78 = -0xCA;
+        break;
+    case 'r':
+        mField78 = -0xC9;
+        break;
+    case 't':
+        mField78 = -0xCB;
+        break;
+    default:
+        func_005D9A90(reason, "%d", &mField78);
+        break;
+    }
+}
+
+PlayerEntryRequestImpl::~PlayerEntryRequestImpl()
+{
+    func_005A7440();
+}
+
+extern "C" GameBrowser *func_005A3300(ServiceHubImpl *hub)
+{
+    return new GameBrowserImpl(hub);
 }
 
 GameBrowserImpl::GameBrowserImpl(ServiceHubImpl *hub)
@@ -850,7 +90,7 @@ GameBrowserImpl::GameBrowserImpl(ServiceHubImpl *hub)
 GameBrowserImpl::~GameBrowserImpl()
 {
     if (mPinger != 0) {
-        func_005A9B00(mPinger);
+        mPinger->func_005A9B00();
         delete mPinger;
         mPinger = 0;
     }
@@ -912,7 +152,7 @@ void GameBrowserImpl::func_005A3BD8(Transaction *t)
 {
     if (!func_00598700(t) && t->GetId() == mLobbyTemplatesId) {
         TheaterRegionDataResult result(t);
-        func_005A80C0(mLobbyTemplates.ElementAt(mNumLobbyTemplates++), &result, this);
+        mLobbyTemplates.ElementAt(mNumLobbyTemplates++)->func_005A80C0(&result, this);
         if (mNumLobbyTemplates >= mLobbyTemplates.NumElements()) {
             mListener->OnLobbyTemplateList(0);
         }
@@ -923,7 +163,7 @@ void GameBrowserImpl::func_005A3C88(Transaction *t)
 {
     if (!func_00598700(t) && t->GetId() == mLobbiesId) {
         TheaterLobbyDataResult result(t);
-        func_005A7688(mLobbies.ElementAt(mNumLobbies++), &result, this);
+        mLobbies.ElementAt(mNumLobbies++)->func_005A7688(&result, this);
         if (mNumLobbies >= mLobbies.NumElements()) {
             mListener->OnLobbyList(0);
         }
@@ -1023,7 +263,7 @@ void GameBrowserImpl::func_005A3EC0(bool online, bool lan, void *arg)
         func_00596B70(mHub);
     }
     mPinger = new GameBrowserPinger(this);
-    func_005A9A60(mPinger);
+    mPinger->func_005A9A60();
     mDemangler = new GameBrowserDemangler(this);
     mDemangler->SetListener(this);
 }
@@ -1062,7 +302,7 @@ void GameBrowserImpl::func_005A42B0(const char *a, const char *b)
     mTransactor->Nonblock(&t, func_005A4290, this, mTimeout);
 }
 
-bool GameBrowserImpl::func_005A43C0()
+bool GameBrowserImpl::IsInternetConnected()
 {
     return mOnline && mState >= GameBrowserStateUnk3;
 }
@@ -1208,7 +448,7 @@ void GameBrowserImpl::func_005A48F0(Transaction *t, PlayerEntryRequestImpl *requ
             request->mState = 3;
         } else {
             request->mState = 0;
-            func_005A3108(request, result.GetReason());
+            request->func_005A3108(result.GetReason());
         }
     } else if (request->IsSelfJoin()) {
         mSelfJoin = false;
@@ -1238,7 +478,7 @@ void GameBrowserImpl::func_005A4A30(LobbyRef lobby, GameRef game)
         && mHostedGame->GetGameRef().GetGameId() == game.GetGameId()) {
         selfJoin = true;
     }
-    func_005A7440(request);
+    request->func_005A7440();
     if (func_005A7398(lobby.GetLobbyId(), game.GetGameId()) != 0) {
         mListener->OnPlayerEntryUpdate(0, -0x130);
         return;
@@ -1305,7 +545,7 @@ void GameBrowserImpl::func_005A4E00(Transaction *t)
     }
     if (mHostedGame->GetLobbyRef().GetLobbyId() != -2) {
         const char *id = result.GetPersistentId();
-        func_00592648(mDemangler, id, result.GetSecret(), 0);
+        mDemangler->func_00592648(id, result.GetSecret(), 0);
     }
 }
 
@@ -1435,9 +675,9 @@ void GameBrowserImpl::func_005A5790(PlayerRef player, bool allowed, int reason)
         func_00592198()->Assert("hp->GetState() == HostedPlayerStateRequestingApproval", GAMEBROWSER_FILE, 0x40B);
     }
     if (allowed) {
-        func_005AA830(hp, HostedPlayerStateUnk2);
+        hp->func_005AA830(HostedPlayerStateUnk2);
     } else {
-        func_005AA768(hp);
+        hp->func_005AA768();
     }
     Transaction t(mBuffer, sizeof(mBuffer));
     mTheater->EnterGameHostResponse(&t, allowed, player.GetPlayerId(), reason);
@@ -1461,12 +701,12 @@ void GameBrowserImpl::func_005A58F8(Transaction *t)
         func_00592198()->Assert("hp->GetState() == HostedPlayerStatePendingActive", GAMEBROWSER_FILE, 0x42F);
     }
     if (!func_00598700(t)) {
-        func_005AA830(hp, HostedPlayerStateUnk4);
+        hp->func_005AA830(HostedPlayerStateUnk4);
     }
     mListener->OnHostPlayerActivated(player, func_00598710(t));
     if (func_00598700(t)) {
         mListener->OnHostPlayerRemoved(player);
-        func_005A96C8(mHostedGame, hp);
+        mHostedGame->func_005A96C8(hp);
     }
 }
 
@@ -1491,7 +731,7 @@ void GameBrowserImpl::func_005A5A88(PlayerRef player, const char *ticket)
         mListener->OnHostPlayerActivated(player, -0x12E);
         return;
     }
-    func_005AA830(hp, HostedPlayerStatePendingActive);
+    hp->func_005AA830(HostedPlayerStatePendingActive);
     Transaction t(mBuffer, sizeof(mBuffer));
     mTheater->PlayerEntered(&t, player.GetPlayerId(), 0, 0);
     mTransactor->Nonblock(&t, func_005A5A68, this, mTimeout);
@@ -1507,7 +747,7 @@ void GameBrowserImpl::func_005A5BC8(PlayerRef player)
     Transaction t(mBuffer, sizeof(mBuffer));
     mTheater->PlayerExited(&t, player.GetPlayerId());
     mTransactor->Nonblock(&t, 0, this, mTimeout);
-    func_005A96C8(mHostedGame, hp);
+    mHostedGame->func_005A96C8(hp);
     mListener->OnHostPlayerRemoved(player);
 }
 
@@ -1588,7 +828,7 @@ void GameBrowserImpl::func_005A6188(Transaction *t)
     } else {
         SetState(GameBrowserStateUnk3);
         if (mOnline) {
-            func_00592648(mDemangler, 0, 0, 0);
+            mDemangler->func_00592648(0, 0, 0);
         }
     }
     mListener->OnConnect(error);
@@ -1644,7 +884,7 @@ void GameBrowserImpl::OnProbeResult(int error, void *arg)
             u8 probed = request->mProbedInternal;
             if (!probed && request->mInternalAddress.GetAddress() != 0) {
                 request->mProbedInternal = true;
-                func_00592518(mDemangler, &request->mInternalAddress, true, request);
+                mDemangler->func_00592518(&request->mInternalAddress, true, request);
                 return;
             }
         }
@@ -1678,19 +918,19 @@ void GameBrowserImpl::func_005A6620(Transaction *t)
     }
     TheaterEnterGameHostRequestResult result(t);
     PlayerRef player;
-    GameBrowserHostedPlayerImpl *mPlayer = (GameBrowserHostedPlayerImpl *)func_005A9640(mHostedGame);
+    GameBrowserHostedPlayerImpl *mPlayer = mHostedGame->func_005A9640();
     if (mPlayer == 0) {
         func_00592198()->Assert("mPlayer", GAMEBROWSER_FILE, 0x59E);
         return;
     }
-    func_005AA790(mPlayer, &result, this);
+    mPlayer->func_005AA790(&result, this);
     player = mPlayer->GetPlayerRef();
     mListener->OnHostPlayerRequestedEntry(player);
     if (mHostedGame->GetLobbyRef().GetLobbyId() != -2) {
         InternetAddress address;
         const char *ip = result.GetIP();
         func_0058FA68(&address, ip, result.GetPort());
-        func_00592518(mDemangler, &address, false, 0);
+        mDemangler->func_00592518(&address, false, 0);
     }
 }
 
@@ -1710,7 +950,7 @@ void GameBrowserImpl::func_005A6770(Transaction *t)
     }
     if (strlen(result.GetTicket()) == 0) {
         peri->mState = 0;
-        func_005A3108(peri, result.GetReason());
+        peri->func_005A3108(result.GetReason());
         mListener->OnPlayerEntryUpdate(peri, 0x6A64656E); /* jden */
         func_005A7428(peri);
         return;
@@ -1740,7 +980,7 @@ void GameBrowserImpl::func_005A6770(Transaction *t)
         mListener->OnPlayerEntryUpdate(peri, 0);
     } else {
         mListener->OnPlayerEntryUpdate(peri, 0);
-        func_00592518(mDemangler, peri->mHostAddress, true, peri);
+        mDemangler->func_00592518(peri->mHostAddress, true, peri);
     }
 }
 
@@ -1775,7 +1015,7 @@ void GameBrowserImpl::func_005A6B00(Transaction *t)
         func_00592198()->Assert("hp", GAMEBROWSER_FILE, 0x623);
         return;
     }
-    func_005A96C8(mHostedGame, hp);
+    mHostedGame->func_005A96C8(hp);
     mListener->OnHostPlayerRemoved(player);
 }
 
@@ -1815,7 +1055,7 @@ void GameBrowserImpl::func_005A6CF8(Transaction *t, bool a)
     }
     GameBrowserLobbyImpl *impl = func_005A48B0(lobby);
     if (impl != 0) {
-        last = func_005A7778(impl, &result, a, t->GetId());
+        last = impl->func_005A7778(&result, a, t->GetId());
     }
     mListener->OnGameData(lobby, game, 0);
     if (last) {
@@ -1834,7 +1074,7 @@ void GameBrowserImpl::func_005A6E38(Transaction *t)
     }
     GameBrowserLobbyImpl *impl = func_005A48B0(lobby);
     if (impl != 0) {
-        func_005A7730(impl, &result, t->GetId());
+        impl->func_005A7730(&result, t->GetId());
     }
     if (result.GetGameDataCount() == 0) {
         mListener->OnGameList(lobby, 0);
@@ -1876,7 +1116,7 @@ void GameBrowserImpl::func_005A70D0(Transaction *t)
     if (!func_00598700(t)) {
         GameBrowserLobbyImpl *impl = func_005A48B0(lobby);
         if (impl != 0) {
-            func_005A7868(impl, &result);
+            impl->func_005A7868(&result);
         }
         mListener->OnGameDetails(lobby, game);
     }
@@ -1895,7 +1135,7 @@ void GameBrowserImpl::func_005A7190(Transaction *t)
     if (!func_00598700(t)) {
         GameBrowserLobbyImpl *impl = func_005A48B0(lobby);
         if (impl != 0) {
-            last = func_005A78D0(impl, &result, t->GetId());
+            last = impl->func_005A78D0(&result, t->GetId());
         }
         mListener->OnPlayerData(lobby, game, player);
         if (last) {
@@ -1935,7 +1175,21 @@ PlayerEntryRequestImpl *GameBrowserImpl::func_005A7398(int lobby, int game)
 
 void GameBrowserImpl::func_005A7428(PlayerEntryRequestImpl *request)
 {
-    func_005A7440(request);
+    request->func_005A7440();
+}
+
+void PlayerEntryRequestImpl::func_005A7440()
+{
+    mState = 0;
+    mSelfJoin = false;
+    mProbedInternal = false;
+    mQueueLength = 0;
+    mQueuePosition = 0;
+    mPlayerRef.SetPlayerId(0);
+    func_0059B890(&mTicket, "");
+    mGameRef.SetGameId(0);
+    mLobbyRef.SetLobbyId(0);
+    mPersistentId[0] = 0;
 }
 
 } // namespace Fesl
