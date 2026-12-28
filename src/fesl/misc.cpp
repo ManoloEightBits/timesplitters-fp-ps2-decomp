@@ -3,11 +3,29 @@
 extern "C" {
 void func_0058FA28(void *);
 void func_00592EC0(void *, u32);
+void func_00596F18(s32);
 void func_00598718(void *, s32);
 void func_005A0EA0(s32);
 void func_005ABE98();
+void *memset(void *, int, u32);
+s32 func_005D8B60();
+void func_005D9A18(char *, const char *, ...);
+void func_005D9DB8(void *, const char *);
+void func_005DA5B0(void *, const char *, s32);
 void func_005DA918(void *, const char *, s32);
 }
+
+namespace Fesl {
+class TimeSource {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Sleep(int ms);
+    virtual u64 GetCurMillis();
+};
+} // namespace Fesl
+
+extern "C" Fesl::TimeSource *func_005982E8();
 
 namespace Fesl {
 class AssertLogger {
@@ -15,7 +33,7 @@ public:
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
-    virtual void Assert(const char *file, const char *expr, int line);
+    virtual s32 Assert(const char *expr, const char *file, int line);
 };
 } // namespace Fesl
 
@@ -228,18 +246,7 @@ typedef struct UnkObj60CC78
 } UnkObj60CC78;
 
 namespace Fesl {
-class PacketSender;
 class TransactorPacketize;
-
-class AriesUdpImpl {
-public:
-    void SetSender(Fesl::PacketSender* arg1);
-};
-
-void AriesUdpImpl::SetSender(Fesl::PacketSender* arg1)
-{
-    ((UnkObj600318 *)this)->mField10 = ((s32)arg1);
-}
 
 class ConfigObjectImpl {
 public:
@@ -298,12 +305,21 @@ s32 FeslNamingImpl::GetDefaultMessengerPort() const
 
 class GameSortField {
 public:
+    enum Type {};
+    GameSortField(Type type, bool ascending, const char *name);
     GameSortField();
     void SetAscendingSort(bool arg1);
     u8 IsAscendingSort() const;
     void SetAttributeNamePtr(char const* arg1);
     s32 GetAttributeNamePtr() const;
 };
+
+GameSortField::GameSortField(Type type, bool ascending, const char *name)
+{
+    ((UnkObj5FE8F8 *)this)->mField00 = type;
+    ((UnkObj5FE8F8 *)this)->mField04 = ascending;
+    ((UnkObj5FE8F8 *)this)->mField08 = (s32)name;
+}
 
 GameSortField::GameSortField()
 {
@@ -333,84 +349,45 @@ s32 GameSortField::GetAttributeNamePtr() const
 }
 
 class ServiceHubImpl;
-enum HTTPActionStatus {};
 
-class HTTPAction {
+class Address {
 public:
-    HTTPAction(ServiceHubImpl *hub, HTTPActionStatus status);
-    virtual void Dummy();
-    virtual ~HTTPAction();
-    s32 GetStatus() const;
+    virtual ~Address();
+
+protected:
+    u32 mAddress; /* 0x04 */
+    s32 mPort;    /* 0x08 */
+    s32 mType;    /* 0x0C */
 };
 
-HTTPAction::~HTTPAction()
-{
-}
-
-s32 HTTPAction::GetStatus() const
-{
-    return ((UnkObj6027F8 *)this)->mField20;
-}
-
-class Transaction;
-
-class HTTPActionGet : public HTTPAction {
+class InternetAddress : public Address {
 public:
-    HTTPActionGet(ServiceHubImpl *hub, HTTPActionStatus status);
-    virtual void Dummy();
-    virtual ~HTTPActionGet();
-    void CancelNonBlock();
-    void ExitIdle(Transaction *t, int code, bool done, bool &out);
+    InternetAddress();
+    InternetAddress &operator=(const InternetAddress &other)
+    {
+        mAddress = other.mAddress;
+        mPort = other.mPort;
+        mType = other.mType;
+        return *this;
+    }
+    virtual void KeyFunc();
+};
+
+class Transaction {
+public:
+    Transaction(char *buf, unsigned int size);
 
 private:
-    u8 pad04[0x10];
-    s32 mField14;
-    u8 pad18[0x08];
-    s32 mField20;
-    s32 mField24;
-    s32 mField28;
-    s32 mField2C;
-    s32 mField30;
-    s32 mField34;
-    s32 mField38;
+    InternetAddress mAddress; /* 0x00 */
+    u8 pad10[0x30];
 };
 
-HTTPActionGet::HTTPActionGet(ServiceHubImpl *hub, HTTPActionStatus status)
-    : HTTPAction(hub, status)
-{
-    mField14 = 0;
-    mField2C = 0;
-    mField30 = 0;
-    mField24 = 0;
-    mField38 = 0;
-}
-
-HTTPActionGet::~HTTPActionGet()
-{
-    if (mField14 != 0) {
-        func_005A0EA0(mField14);
-    }
-}
-
-void HTTPActionGet::CancelNonBlock()
-{
-    ((UnkObj602970 *)this)->mField20 = 0;
-}
-
-void HTTPActionGet::ExitIdle(Transaction *t, int code, bool done, bool &out)
-{
-    func_00598718(t, code);
-    if (mField24 != 0) {
-        ((void (*)(Transaction *, s32))mField24)(t, mField28);
-    }
-    if (done) {
-        mField20 = 0;
-    }
-    out = 1;
-}
+class HostedLanPlayer;
 
 class HostedLanGame {
 public:
+    HostedLanGame(int maxPlayers);
+    ~HostedLanGame();
     s32 GetNextPid();
     s32 GetPlayers();
     s32 GetMaxPlayers();
@@ -418,8 +395,11 @@ public:
 
 private:
     s32 mField00;
-    u8 pad04[0x08];
+    s32 mMaxPlayers;
+    HostedLanPlayer **mPlayers;
     char mField0C[0x80];
+    char mPersistentId[0x24];
+    u8 mFieldB0;
 };
 
 s32 HostedLanGame::GetNextPid()
@@ -442,20 +422,15 @@ s32 HostedLanGame::GetMaxPlayers()
     return ((UnkObj60CC78 *)this)->mField04;
 }
 
-class InternetAddress {
-public:
-    InternetAddress();
-private:
-    u8 pad00[0x10];
-};
-
 class HostedLanPlayer {
 public:
     HostedLanPlayer();
+    void operator delete(void *p, unsigned int sz) { func_00592EC0(p, sz); }
     s32 GetPid();
     void SetPid(int arg1);
     s32 GetRemoteGid();
     void SetRemoteGid(int arg1);
+    void SetAddress(const InternetAddress *addr);
     void SetRemoteIp(const char *s);
     s32 GetActivationTimeout();
     void SetActivationTimeout(int arg1);
@@ -468,10 +443,52 @@ private:
     s32 mField38;
 };
 
+#ifdef NON_MATCHING
+/* 2 of 93 words: the order of the moves to $a0 and $a2 for the "%032x" call; tried the product in a local of each
+   64-bit type. */
+HostedLanGame::HostedLanGame(int maxPlayers)
+{
+    char buf[0x24];
+    mMaxPlayers = maxPlayers;
+    mField00 = 1;
+    mPlayers = (HostedLanPlayer **)func_0058FD98()->Alloc(mMaxPlayers * 4, 0);
+    for (int i = 0; i < mMaxPlayers; i++) {
+        mPlayers[i] = 0;
+    }
+    func_005D9A18(buf, "%032x", func_005D8B60() * mMaxPlayers * func_005982E8()->GetCurMillis());
+    memset(mPersistentId, 0, 0x25);
+    func_005DA918(mPersistentId, buf, 8);
+    func_005D9DB8(mPersistentId, "-");
+    func_005DA5B0(mPersistentId, buf + 8, 4);
+    func_005D9DB8(mPersistentId, "-");
+    func_005DA5B0(mPersistentId, buf + 12, 4);
+    func_005D9DB8(mPersistentId, "-");
+    func_005DA5B0(mPersistentId, buf + 16, 4);
+    func_005D9DB8(mPersistentId, "-");
+    func_005DA5B0(mPersistentId, buf + 20, 0xC);
+    mFieldB0 = 0;
+}
+#endif
+
+HostedLanGame::~HostedLanGame()
+{
+    for (int i = 0; i < mMaxPlayers; i++) {
+        delete mPlayers[i];
+        mPlayers[i] = 0;
+    }
+    func_0058FD98()->Free(mPlayers, 0);
+    mPlayers = 0;
+}
+
 HostedLanPlayer::HostedLanPlayer()
 {
     mField10 = 0;
     mField38 = -1;
+}
+
+void HostedLanPlayer::SetAddress(const InternetAddress *addr)
+{
+    mAddr = *addr;
 }
 
 void HostedLanPlayer::SetRemoteIp(const char *s)
@@ -513,6 +530,7 @@ class LanGame {
 public:
     LanGame(int arg1);
     ~LanGame();
+    void SetAddress(const InternetAddress *addr);
     s32 GetGid();
     s32 GetGdatBuffer();
     s32 GetGdatBufferSize();
@@ -529,7 +547,6 @@ LanGame::LanGame(int arg1)
     mField14 = 0;
 }
 
-#ifdef NON_MATCHING
 LanGame::~LanGame()
 {
     if (mField14 != 0) {
@@ -537,9 +554,12 @@ LanGame::~LanGame()
     }
     mField14 = 0;
     mField10 = 0;
-    func_0058FA28(&mAddr);
 }
-#endif
+
+void LanGame::SetAddress(const InternetAddress *addr)
+{
+    mAddr = *addr;
+}
 
 s32 LanGame::GetGid()
 {
@@ -599,6 +619,7 @@ public:
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
     s32 GetState();
     void AddListener(StateMachineListener *listener, void *data);
+    void RemoveListener(StateMachineListener *listener);
     void ChangeState(int state, void *data);
 
 private:
@@ -621,7 +642,6 @@ s32 StateMachineImpl::GetState()
     return ((UnkObj60C410 *)this)->mField04;
 }
 
-#ifdef NON_MATCHING
 void StateMachineImpl::AddListener(StateMachineListener *listener, void *data)
 {
     ListenerData *p = mField08;
@@ -634,9 +654,22 @@ void StateMachineImpl::AddListener(StateMachineListener *listener, void *data)
         }
         p++;
     }
-    func_00592198()->Assert("/home/dev/ssinha/jabba/fesl/source/statemachine.cpp", "false", 0x6B);
+    func_00592198()->Assert("false", "/home/dev/ssinha/jabba/fesl/source/statemachine.cpp", 0x6B);
 }
-#endif
+
+void StateMachineImpl::RemoveListener(StateMachineListener *listener)
+{
+    ListenerData *p = mField08;
+    ListenerData *end = &mField08[8];
+    while (p < end) {
+        if (p->mField00 == (StateListener *)listener) {
+            p->mField00 = 0;
+            p->mField04 = 0;
+            return;
+        }
+        p++;
+    }
+}
 
 void StateMachineImpl::ChangeState(int state, void *data)
 {

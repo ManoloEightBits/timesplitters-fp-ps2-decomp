@@ -256,10 +256,21 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    `func_00534120` to `func_005348D0`, 412 B, all matching; the block file is gone). `gameConvertRankToString`
    and `func_003889E8` match since 2026-12-22.
 
+8. **Fesl (2026-12-28).** `-G8` and `-fno-strict-aliasing` (`docs/MATCHING.md`) opened most of what was stuck; the sweep and
+   the converters ran again over `0x0058F2C8..0x005ABF58`, and `httpfileservice.cpp`, `ariesudp.cpp`, `feslariesconn.cpp`,
+   `naming.cpp` and `address.cpp` are written as real classes. Open:
+   - Under `NON_MATCHING`, with a note of what was tried: `ClubMemberListItem::Init` (2 words of 45),
+     `HostedLanGame::HostedLanGame` (2 of 93), `MessengerReceiveResult::GetType` (4 of 8) and
+     `MessengerPresenceResult::MessengerPresenceResult` (its two copies have different flags, like `MessengerRosterResult`'s).
+   - The thunks of `TransactorImpl`, `LanTransportInterceptor`, `GameBrowserImpl` and `GameBrowserDemangler`: they come out when the
+     method they lead to is written in its class (the vtables give its address); four of those methods are now C in the blocks.
+   - The listeners the game emitted, with a frame pointer: `0x005F8050..0x005FAC50`.
+   - The game's stretch that uses `$gp` (`0x00102000..0x00104000`): its variables have to be defined in the file.
+
 ## Snapshot (2026-12-21)
 
 - Repository skeleton, rules and docs in place; `check_repo.py` and the pre-commit hook.
-- **Compiler chosen, provisionally:** `ee-gcc3.2-030926`, `-O2 -g -G0 -fno-rtti -fno-exceptions` plus
+- **Compiler chosen, provisionally:** `ee-gcc3.2-030926`, `-O2 -g -G8 -fno-rtti -fno-exceptions` plus
   `-fno-omit-frame-pointer` in the game's code. It is the only build that matches all 11 probes in `tools/probes/`
   (040921 matches the 6 of the game but not the 5 of Fesl, and the game shows none of its 8-bit habits;
   `docs/MATCHING.md`).
@@ -361,7 +372,6 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
   fetch tcrf.net; GameHacking.org's cheat list for SLUS-21148 is mapped in `docs/BINARY.md`.
 - **The four stretches of `.text` without a frame-pointer setup** (12.6 to 16.7 KB each, `docs/BINARY.md`): large
   functions, hand-written code or another library.
-- **The 344 `$gp`-relative accesses:** which region was built with `-G8` (or uses `$gp` by hand).
 
 - **Licence of the tools that use m2c (2026-12-22):** m2c is GPL-3.0, and `tools/analysis/m2c_ee.py` imports and patches it
   at run time. Whether that file, and those that import it, should be marked GPL-3.0 instead of MIT is open.

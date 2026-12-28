@@ -1,6 +1,7 @@
 #include "common/types.h"
 
 extern "C" {
+    void func_005DA918(char *, const char *, s32);
     void func_005FEA10(s32, s32, s32);
     u32 func_005DA340(s32);
     u32 func_005A0120();
@@ -8,9 +9,20 @@ extern "C" {
     s32 GetThreadId();
     s32 WaitSema(s32);
     s32 SignalSema(s32);
+    void func_0058FF40(void *);
+    void func_0058FFC8(void *);
     void func_00592EC0(void *, u32);
+    void func_00598720(void *, const char *, s32);
+    s32 func_00598768(void *, const char *, s32);
+    bool func_00598988(const void *, const char *, char *, u32);
     void func_00599020(void *);
 }
+
+const char *D_00771F5C = "errorCode";
+const char *D_00771F60 = "localizedMessage";
+const char *D_00771F64 = "decodedSize";
+const char *D_0077218C = "ID";
+const char *D_007723B4 = "TID";
 
 namespace Fesl {
 class AssertLogger {
@@ -18,7 +30,7 @@ public:
     virtual void Slot0();
     virtual void Log(const char *msg);
     virtual void Log2(int level, const char *msg);
-    virtual void Assert(const char *file, const char *expr, int line);
+    virtual s32 Assert(const char *expr, const char *file, int line);
 };
 } // namespace Fesl
 
@@ -64,71 +76,6 @@ public:
 
 class InternetAddress : public Address {
 };
-
-class AriesTransportListener;
-
-class AriesUdpImpl {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5(AriesTransportListener *listener, int index);
-#ifdef NON_MATCHING
-    void SetListener(AriesTransportListener *listener, int index);
-#endif
-    void SetListener(AriesTransportListener *listener);
-    void Clear();
-    s32 Idle(unsigned long arg1);
-    s32 GetReceiver();
-    s32 IsIncomingRaw(const InternetAddress *addr, const void *buf, int len);
-
-private:
-    u8 pad04[0x04];
-    AriesTransportListener *mListeners[2];
-    s32 mField10;
-    s32 mField14;
-};
-
-#ifdef NON_MATCHING
-void AriesUdpImpl::SetListener(AriesTransportListener *listener, int index)
-{
-    if ((u32)index < 2) {
-        mListeners[index] = listener;
-    } else {
-        func_00592198()->Assert("/home/dev/ssinha/jabba/fesl/source/ariesudp.cpp", "false", 0x4C);
-    }
-}
-#endif
-
-void AriesUdpImpl::SetListener(AriesTransportListener *listener)
-{
-    Slot5(listener, 0);
-}
-
-void AriesUdpImpl::Clear()
-{
-    mListeners[0] = 0;
-    mListeners[1] = 0;
-    mField10 = 0;
-    mField14 = 0;
-}
-
-s32 AriesUdpImpl::Idle(unsigned long arg1)
-{
-    return 0;
-}
-
-s32 AriesUdpImpl::GetReceiver()
-{
-    return ((s32)this) + 4;
-}
-
-s32 AriesUdpImpl::IsIncomingRaw(const InternetAddress *addr, const void *, int)
-{
-    return addr->GetAddress() == ((s32 *)this)[5];
-}
 
 class ConfigObjectImpl {
 public:
@@ -389,13 +336,13 @@ void NameValuePair::Set(char const* arg1, char const* arg2)
 
 class TransactorPacketize {
 public:
-    s32 GetErrorString(Fesl::Transaction const* arg1, char* arg2, unsigned int arg3);
+    bool GetErrorString(Fesl::Transaction const* arg1, char* arg2, unsigned int arg3);
     s32 IsFragment(Fesl::Transaction* arg1);
     s32 GetFragmentSize(Fesl::Transaction* arg1);
     s32 ShouldFragment(Fesl::Transaction* arg1);
 };
 
-s32 TransactorPacketize::GetErrorString(Fesl::Transaction const* arg1, char* arg2, unsigned int arg3)
+bool TransactorPacketize::GetErrorString(Fesl::Transaction const* arg1, char* arg2, unsigned int arg3)
 {
     return 0;
 }
@@ -423,6 +370,9 @@ public:
     void SetTransactionId(Fesl::Transaction* arg1, int arg2);
     s32 IsIncomingRequest(Fesl::Transaction* arg1);
     s32 GetTransactionId(Fesl::Transaction* arg1);
+    s32 GetErrorCode(Fesl::Transaction* arg1);
+    bool GetErrorString(const Fesl::Transaction* arg1, char* buf, u32 size);
+    s32 GetFragmentSize(Fesl::Transaction* arg1);
     s32 GetOutgoingCode(Fesl::Transaction* t, bool a, bool b);
     s32 IsFragment(Fesl::Transaction* arg1);
     s32 ShouldFragment(Fesl::Transaction* arg1);
@@ -450,6 +400,21 @@ s32 TransactorPacketizeFeslConn::IsIncomingRequest(Fesl::Transaction* arg1)
 s32 TransactorPacketizeFeslConn::GetTransactionId(Fesl::Transaction* arg1)
 {
     return arg1->GetCode() & 0xFFFFFF;
+}
+
+s32 TransactorPacketizeFeslConn::GetErrorCode(Fesl::Transaction* arg1)
+{
+    return func_00598768(arg1, D_00771F5C, 0);
+}
+
+bool TransactorPacketizeFeslConn::GetErrorString(const Fesl::Transaction* arg1, char* buf, u32 size)
+{
+    return func_00598988(arg1, D_00771F60, buf, size);
+}
+
+s32 TransactorPacketizeFeslConn::GetFragmentSize(Fesl::Transaction* arg1)
+{
+    return func_00598768(arg1, D_00771F64, 0);
 }
 
 s32 TransactorPacketizeFeslConn::GetOutgoingCode(Fesl::Transaction* t, bool a, bool b)
@@ -496,6 +461,8 @@ public:
     TransactorPacketizeMessengerConn();
     virtual void Dummy();
     virtual ~TransactorPacketizeMessengerConn();
+    void SetTransactionId(Fesl::Transaction* arg1, int arg2);
+    s32 GetTransactionId(Fesl::Transaction* arg1);
     s32 GetOutgoingCode(Fesl::Transaction* arg1, bool arg2, bool arg3);
     s32 IsIncomingRequest(Fesl::Transaction* arg1);
     s32 GetErrorCode(Fesl::Transaction* arg1);
@@ -508,6 +475,16 @@ TransactorPacketizeMessengerConn::TransactorPacketizeMessengerConn()
 
 TransactorPacketizeMessengerConn::~TransactorPacketizeMessengerConn()
 {
+}
+
+void TransactorPacketizeMessengerConn::SetTransactionId(Fesl::Transaction* arg1, int arg2)
+{
+    func_00598720(arg1, D_0077218C, arg2);
+}
+
+s32 TransactorPacketizeMessengerConn::GetTransactionId(Fesl::Transaction* arg1)
+{
+    return func_00598768(arg1, D_0077218C, 0);
 }
 
 s32 TransactorPacketizeMessengerConn::GetOutgoingCode(Fesl::Transaction* arg1, bool arg2, bool arg3)
@@ -535,6 +512,8 @@ public:
     TransactorPacketizeTheaterConn();
     virtual void Dummy();
     virtual ~TransactorPacketizeTheaterConn();
+    void SetTransactionId(Fesl::Transaction* arg1, int arg2);
+    s32 GetTransactionId(Fesl::Transaction* arg1);
     s32 GetOutgoingCode(Fesl::Transaction* arg1, bool arg2, bool arg3);
     s32 IsIncomingRequest(Fesl::Transaction* arg1);
     s32 GetErrorCode(Fesl::Transaction* arg1);
@@ -547,6 +526,16 @@ TransactorPacketizeTheaterConn::TransactorPacketizeTheaterConn()
 
 TransactorPacketizeTheaterConn::~TransactorPacketizeTheaterConn()
 {
+}
+
+void TransactorPacketizeTheaterConn::SetTransactionId(Fesl::Transaction* arg1, int arg2)
+{
+    func_00598720(arg1, D_007723B4, arg2);
+}
+
+s32 TransactorPacketizeTheaterConn::GetTransactionId(Fesl::Transaction* arg1)
+{
+    return func_00598768(arg1, D_007723B4, 0);
 }
 
 s32 TransactorPacketizeTheaterConn::GetOutgoingCode(Fesl::Transaction* arg1, bool arg2, bool arg3)
@@ -571,10 +560,22 @@ s32 TransactorPacketizeTheaterConn::GetService(Fesl::ServiceHubImpl* arg1, Fesl:
 
 class Utilities {
 public:
+    static void StringCopy(char *dst, unsigned int dstSize, const char *src);
     void SetFlags(int* arg1, int arg2);
     s32 CheckFlags(int arg1, int arg2);
     void ClearFlags(int* arg1, int arg2);
 };
+
+void Utilities::StringCopy(char *dst, unsigned int dstSize, const char *src)
+{
+    if (src == 0) {
+        func_00592198()->Assert("src", "/home/dev/ssinha/jabba/fesl/source/include/fesl/internal/util.h", 0x21);
+    }
+    if (func_005DA340((s32)src) >= dstSize) {
+        func_00592198()->Assert("strlen(src) < dstSize", "/home/dev/ssinha/jabba/fesl/source/include/fesl/internal/util.h", 0x22);
+    }
+    func_005DA918(dst, src, dstSize);
+}
 
 void Utilities::SetFlags(int* arg1, int arg2)
 {

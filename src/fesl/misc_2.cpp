@@ -27,8 +27,6 @@ extern "C" {
 }
 
 namespace Fesl {
-class AriesPacket;
-
 class FeedbackReputationResult {
 public:
     FeedbackReputationResult();
@@ -44,20 +42,6 @@ void FeedbackReputationResult::Clear()
 {
     ((UnkObj5FE748 *)this)->mField00 = 0;
     ((UnkObj5FE748 *)this)->mField08 = 0;
-}
-
-class FeslAriesConnImpl {
-public:
-    s32 SendPacket(Fesl::AriesPacket* arg1);
-};
-
-s32 FeslAriesConnImpl::SendPacket(Fesl::AriesPacket* arg1)
-{
-    if (((UnkObj607DA0 *)this)->mField20 != 0)
-    {
-        return func_005AD9D8(((UnkObj607DA0 *)this)->mField08, ((UnkObj607DA0_arg1 *)arg1)->mField00, ((UnkObj607DA0_arg1 *)arg1)->mField04, ((UnkObj607DA0_arg1 *)arg1)->mField08, ((UnkObj607DA0_arg1 *)arg1)->mField0C);
-    }
-    return -0xCD;
 }
 
 } // namespace Fesl

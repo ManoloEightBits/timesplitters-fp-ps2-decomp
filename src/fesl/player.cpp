@@ -147,12 +147,21 @@ s32 PlayerEntryRequestImpl::GetRejectionCode() const
 
 class PlayerSortField {
 public:
+    enum Type {};
+    PlayerSortField(Type type, bool ascending, const char *name);
     PlayerSortField();
     void SetAscendingSort(bool arg1);
     u8 IsAscendingSort() const;
     void SetAttributeNamePtr(char const* arg1);
     s32 GetAttributeNamePtr() const;
 };
+
+PlayerSortField::PlayerSortField(Type type, bool ascending, const char *name)
+{
+    ((UnkObj5FE830 *)this)->mField00 = type;
+    ((UnkObj5FE830 *)this)->mField04 = ascending;
+    ((UnkObj5FE830 *)this)->mField08 = (s32)name;
+}
 
 PlayerSortField::PlayerSortField()
 {

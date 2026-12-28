@@ -27,7 +27,7 @@ s32 ClubGetClubResult::GetDescription()
 
 class ClubListItem {
 public:
-    s32 Init(Transaction *t, int index);
+    bool Init(Transaction *t, int index);
     s32 GetName();
     s32 GetDescription();
 
@@ -42,7 +42,7 @@ private:
     s32 mField158;
 };
 
-s32 ClubListItem::Init(Transaction *t, int index)
+bool ClubListItem::Init(Transaction *t, int index)
 {
     char buf[0x40];
     func_005D9A18(buf, "Clubs.%d.ClubId", index);
@@ -75,7 +75,7 @@ s32 ClubListItem::GetDescription()
 
 class ClubMemberListItem {
 public:
-    s32 Init(Transaction *t, int index);
+    bool Init(Transaction *t, int index);
     void Reset();
     s32 GetName();
 
@@ -89,22 +89,23 @@ private:
 };
 
 #ifdef NON_MATCHING
-s32 ClubMemberListItem::Init(Transaction *t, int index)
+/* 2 of 45 words: at +0x068 the game reads mField54 before the high half of the string that follows; tried the value
+   in a local, through a reference and with other casts. */
+bool ClubMemberListItem::Init(Transaction *t, int index)
 {
-    char buf[0x20];
-    s32 res = 0;
+    char buf[0x40];
     mField00 = t;
     mField54 = index;
     func_005D9A18(buf, "Members.%d.Name", index);
-    if (func_00598988(mField00, buf, mField04, 0x40) != 0) {
-        func_005D9A18(buf, "Members.%d.UserId", mField54);
-        mField48 = func_00598808(mField00, buf, 0);
-        func_005D9A18(buf, "Members.%d.State", mField54);
-        mField50 = func_00598768(mField00, buf, 0);
-        Reset();
-        res = 1;
+    if (!func_00598988(mField00, buf, mField04, 0x40)) {
+        return false;
     }
-    return res;
+    func_005D9A18(buf, "Members.%d.UserId", mField54);
+    mField48 = func_00598808(mField00, buf, 0);
+    func_005D9A18(buf, "Members.%d.State", mField54);
+    mField50 = func_00598768(mField00, buf, 0);
+    Reset();
+    return true;
 }
 #endif
 

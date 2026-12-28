@@ -17,7 +17,6 @@ void func_005A0490(s32);           // 0x005A0490
 void func_005A0668(s32, s32, s32); // 0x005A0668
 void func_005A09F8();              // 0x005A09F8
 void func_005A0A58(s32);           // 0x005A0A58
-void func_005C8640();              // 0x005C8640
 void func_005D8110(void *);        // 0x005D8110
 void func_005FEA10(s32, s32, s32); // 0x005FEA10
 extern s32 data_0070B990;
@@ -845,8 +844,6 @@ void func_00592E28(UnkObj592E28 *arg0)
     arg0->mField08 = 0;
 }
 
-void func_00592880();
-
 /* Synthesized from m2c (0x00592958) */
 void func_00592958(s32 arg0, s32 *arg1)
 {
@@ -1130,7 +1127,7 @@ void func_00592EC0(s32 arg0, s32 arg1)
 extern s32 data_0076FFA0;
 extern s32 data_0076FFA8;
 extern s32 data_0076FFD0;
-void func_00598988(s32, const char *, void *, s32);
+s32 func_00598988(s32, const char *, void *, s32);
 void func_005D9A90(void *, void *, void *);
 
 /* Synthesized from m2c (0x00593020) */
@@ -1180,5 +1177,407 @@ void func_005930C8(UnkObj5930C8 *arg0, s32 arg1)
     arg0->mField08 = func_00598768(arg1, &data_0076FFD0, 0);
     func_00598988(arg1, "bufferPtr", &sp0, 0x20);
     func_005D9A90(&sp0, &data_0076FFA8, ((u8 *)arg0) + 0xC);
+    return;
+}
+
+void func_00592880();         // 0x00592880
+s32 func_00592E40(s32);       // 0x00592E40
+void func_005C8640();         // 0x005C8640
+s32 func_005C93C8(s32);       // 0x005C93C8
+s32 func_005FB040(s32);       // 0x005FB040
+void func_00600598(s32, s32); // 0x00600598
+void func_00601278(s32, s32); // 0x00601278
+void func_00603968(s32, s32); // 0x00603968
+void func_00603C70(s32, s32); // 0x00603C70
+void func_00605138(s32);      // 0x00605138
+void func_00605148(s32);      // 0x00605148
+
+s32 func_00590048(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00592E40(0xC);
+    func_00600598(temp_v0, arg0);
+    return temp_v0;
+}
+
+s32 func_005905A0(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00592E40(0xC);
+    func_00601278(temp_v0, arg0);
+    return temp_v0;
+}
+
+void func_00592978(s32 arg0, s32 arg1)
+{
+    s32 temp_s1;
+
+    temp_s1 = func_005FB040(arg1);
+    func_00592880(arg0, 0, temp_s1, func_00598768(arg1, &data_0076FB38, 0));
+}
+
+s32 func_00592F40(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00592E40(0xC0);
+    func_00603968(temp_v0, arg0);
+    return temp_v0;
+}
+
+s32 func_00593428(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00592E40(0xC);
+    func_00603C70(temp_v0, arg0);
+    return temp_v0;
+}
+
+void func_00593AB8(s32 *arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_005C93C8(0x100);
+    func_00605138(temp_v0);
+    *arg0 = temp_v0;
+}
+
+void func_00593AF8(s32 *arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_005C93C8(0x100);
+    func_00605138(temp_v0);
+    *arg0 = temp_v0;
+}
+
+void func_00593B38(s32 *arg0)
+{
+    s32 temp_s0;
+
+    temp_s0 = *arg0;
+    if (temp_s0 != 0)
+    {
+        func_00605148(temp_s0);
+        func_005C8640(temp_s0);
+    }
+}
+
+void func_00593B80(s32 *arg0)
+{
+    s32 temp_s0;
+
+    temp_s0 = *arg0;
+    if (temp_s0 != 0)
+    {
+        func_00605148(temp_s0);
+        func_005C8640(temp_s0);
+    }
+}
+
+extern s32 data_0076F440;
+extern s32 data_0076F670;
+extern s32 data_0076F678;
+extern s32 data_0076F680;
+extern s32 data_0076F688;
+extern s32 data_0076F690;
+extern s32 data_0076F698;
+extern s32 data_0076F6A0;
+extern s32 data_0076F6A8;
+extern s32 data_0076F6E8;
+void func_005FB190(void *);
+void func_005FAE00(s32, s64);
+void func_005FAE10(s32, s32);
+void func_005FAD60(s32);
+s64 func_00598808(s32, void *, s32);
+void func_0059AF78(s32);
+void func_0059B0F8(s32, s8 *);
+
+/* Synthesized from m2c (0x005907E0) */
+typedef struct UnkObj5907E0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s64 mField08; /* 0x08 */
+    char pad10[0x10];
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    s64 mField28; /* 0x28 */
+    char pad30[0x58];
+    s32 mField88; /* 0x88 */
+    char pad8C[0x4];
+    s32 mField90; /* 0x90 */
+    char pad94[0x194];
+    s32 mField228; /* 0x228 */
+} UnkObj5907E0;
+typedef struct UnkObj5907E0_sp10
+{
+    s8 mField00; /* 0x00 */
+    char pad01[0x3F];
+} UnkObj5907E0_sp10;
+
+void func_005907E0(UnkObj5907E0 *arg0, s32 arg1)
+{
+    s8 sp0;
+    UnkObj5907E0_sp10 sp10;
+    s32 temp_s2;
+    s32 temp_s3;
+    s32 temp_s4;
+
+    temp_s2 = ((u8 *)arg0) + 0x10;
+    temp_s3 = ((u8 *)arg0) + 0x30;
+    temp_s4 = ((u8 *)arg0) + 0x3C;
+    func_005FAD60(temp_s2);
+    func_0059AF78(temp_s3);
+    func_0059AF78(temp_s4);
+    arg0->mField00 = arg1;
+    arg0->mField08 = func_00598808(arg1, &data_0076F440, -1);
+    func_005FAE00(temp_s2, func_00598808(arg0->mField00, &data_0076F670, -1));
+    func_005FAE10(temp_s2, func_00598768(arg0->mField00, "ownerType", -1));
+    arg0->mField20 = func_00598768(arg0->mField00, &data_0076F678, -1);
+    arg0->mField24 = func_00598768(arg0->mField00, "formatType", -1);
+    arg0->mField28 = func_00598808(arg0->mField00, &data_0076F680, -1);
+    sp0 = 0;
+    func_00598988(arg0->mField00, "createDate", &sp0, 0x20);
+    func_0059B0F8(temp_s3, &sp0);
+    func_00598988(arg0->mField00, "updateDate", &sp0, 0x20);
+    func_0059B0F8(temp_s4, &sp0);
+    func_00598988(arg0->mField00, &data_0076F688, ((u8 *)arg0) + 0x48, 0x20);
+    func_00598988(arg0->mField00, &data_0076F690, ((u8 *)arg0) + 0x68, 0x20);
+    arg0->mField88 = func_00598768(arg0->mField00, "downloadCount", -1);
+    func_00598988(arg0->mField00, &data_0076F6A8, &sp10, 0x40);
+    func_005D9A90(&sp10, &data_0076F6E8, ((u8 *)arg0) + 0x8C);
+    arg0->mField90 = func_00598768(arg0->mField00, "reviewCount", -1);
+    func_00598988(arg0->mField00, &data_0076F698, ((u8 *)arg0) + 0x94, 0x20);
+    func_00598988(arg0->mField00, "shortDescription", ((u8 *)arg0) + 0xB4, 0x50);
+    func_00598988(arg0->mField00, "longDescription", ((u8 *)arg0) + 0x104, 0xFF);
+    func_00598988(arg0->mField00, &data_0076F6A0, ((u8 *)arg0) + 0x203, 0x20);
+    arg0->mField228 = -1;
+    func_005FB190(arg0);
+    return;
+}
+
+/* Synthesized from m2c (0x00590A40) */
+typedef struct UnkObj590A40
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s64 mField08; /* 0x08 */
+    char pad10[0x10];
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    s64 mField28; /* 0x28 */
+    char pad30[0x58];
+    s32 mField88; /* 0x88 */
+    char pad8C[0x4];
+    s32 mField90; /* 0x90 */
+    char pad94[0x194];
+    s32 mField228; /* 0x228 */
+} UnkObj590A40;
+typedef struct UnkObj590A40_sp10
+{
+    s8 mField00; /* 0x00 */
+    char pad01[0x3F];
+} UnkObj590A40_sp10;
+
+void func_00590A40(UnkObj590A40 *arg0, s32 arg1)
+{
+    s8 sp0;
+    UnkObj590A40_sp10 sp10;
+    s32 temp_s2;
+    s32 temp_s3;
+    s32 temp_s4;
+
+    temp_s2 = ((u8 *)arg0) + 0x10;
+    temp_s3 = ((u8 *)arg0) + 0x30;
+    temp_s4 = ((u8 *)arg0) + 0x3C;
+    func_005FAD60(temp_s2);
+    func_0059AF78(temp_s3);
+    func_0059AF78(temp_s4);
+    arg0->mField00 = arg1;
+    arg0->mField08 = func_00598808(arg1, &data_0076F440, -1);
+    func_005FAE00(temp_s2, func_00598808(arg0->mField00, &data_0076F670, -1));
+    func_005FAE10(temp_s2, func_00598768(arg0->mField00, "ownerType", -1));
+    arg0->mField20 = func_00598768(arg0->mField00, &data_0076F678, -1);
+    arg0->mField24 = func_00598768(arg0->mField00, "formatType", -1);
+    arg0->mField28 = func_00598808(arg0->mField00, &data_0076F680, -1);
+    sp0 = 0;
+    func_00598988(arg0->mField00, "createDate", &sp0, 0x20);
+    func_0059B0F8(temp_s3, &sp0);
+    func_00598988(arg0->mField00, "updateDate", &sp0, 0x20);
+    func_0059B0F8(temp_s4, &sp0);
+    func_00598988(arg0->mField00, &data_0076F688, ((u8 *)arg0) + 0x48, 0x20);
+    func_00598988(arg0->mField00, &data_0076F690, ((u8 *)arg0) + 0x68, 0x20);
+    arg0->mField88 = func_00598768(arg0->mField00, "downloadCount", -1);
+    func_00598988(arg0->mField00, &data_0076F6A8, &sp10, 0x40);
+    func_005D9A90(&sp10, &data_0076F6E8, ((u8 *)arg0) + 0x8C);
+    arg0->mField90 = func_00598768(arg0->mField00, "reviewCount", -1);
+    func_00598988(arg0->mField00, &data_0076F698, ((u8 *)arg0) + 0x94, 0x20);
+    func_00598988(arg0->mField00, "shortDescription", ((u8 *)arg0) + 0xB4, 0x50);
+    func_00598988(arg0->mField00, "longDescription", ((u8 *)arg0) + 0x104, 0xFF);
+    func_00598988(arg0->mField00, &data_0076F6A0, ((u8 *)arg0) + 0x203, 0x20);
+    arg0->mField228 = -1;
+    func_005FB190(arg0);
+    return;
+}
+
+void func_005D9A18(void *, const char *, ...);
+
+/* Synthesized from m2c (0x005910A0) */
+typedef struct UnkObj5910A0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj5910A0;
+typedef struct UnkObj5910A0_arg1
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s64 mField08; /* 0x08 */
+    char pad10[0x10];
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    s64 mField28; /* 0x28 */
+    char pad30[0x58];
+    s32 mField88; /* 0x88 */
+    f32 mField8C; /* 0x8C */
+    s32 mField90; /* 0x90 */
+    char pad94[0x190];
+    s32 mField224; /* 0x224 */
+    s32 mField228; /* 0x228 */
+} UnkObj5910A0_arg1;
+typedef struct UnkObj5910A0_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj5910A0_sp0;
+typedef struct UnkObj5910A0_sp50
+{
+    s8 mField00; /* 0x00 */
+    char pad01[0x3F];
+} UnkObj5910A0_sp50;
+
+s32 func_005910A0(UnkObj5910A0 *arg0, UnkObj5910A0_arg1 *arg1)
+{
+    UnkObj5910A0_sp0 sp0;
+    s8 sp40;
+    UnkObj5910A0_sp50 sp50;
+    f32 sp90;
+    s32 var_t1;
+    s64 temp_v0;
+    void *temp_s0;
+
+    func_005D9A18(&sp0, "blobs.%d.blobId", arg0->mField04);
+    temp_v0 = func_00598808(arg0->mField00, &sp0, -1);
+    arg1->mField08 = temp_v0;
+    var_t1 = 0;
+    if (temp_v0 != -1)
+    {
+        func_005D9A18(&sp0, "blobs.%d.ownerId", arg0->mField04);
+        temp_s0 = ((u8 *)arg1) + 0x10;
+        func_005FAE00(temp_s0, func_00598808(arg0->mField00, &sp0, -1));
+        func_005D9A18(&sp0, "blobs.%d.ownerType", arg0->mField04);
+        func_005FAE10(temp_s0, func_00598768(arg0->mField00, "ownerType", -1));
+        func_005D9A18(&sp0, "blobs.%d.type", arg0->mField04);
+        arg1->mField20 = func_00598768(arg0->mField00, &sp0, -1);
+        func_005D9A18(&sp0, "blobs.%d.formatType", arg0->mField04);
+        arg1->mField24 = func_00598768(arg0->mField00, &sp0, -1);
+        func_005D9A18(&sp0, "blobs.%d.iconId", arg0->mField04);
+        arg1->mField28 = func_00598808(arg0->mField00, &sp0, -1);
+        sp40 = 0;
+        func_005D9A18(&sp0, "blobs.%d.createDate", arg0->mField04);
+        func_00598988(arg0->mField00, &sp0, &sp40, 0x20);
+        func_0059B0F8(((u8 *)arg1) + 0x30, &sp40);
+        func_005D9A18(&sp0, "blobs.%d.updateDate", arg0->mField04);
+        func_00598988(arg0->mField00, "updateDate", &sp40, 0x20);
+        func_0059B0F8(((u8 *)arg1) + 0x3C, &sp40);
+        func_005D9A18(&sp0, "blobs.%d.creator", arg0->mField04);
+        func_00598988(arg0->mField00, &sp0, ((u8 *)arg1) + 0x48, 0x20);
+        func_005D9A18(&sp0, "blobs.%d.name", arg0->mField04);
+        func_00598988(arg0->mField00, &sp0, ((u8 *)arg1) + 0x68, 0x20);
+        func_005D9A18(&sp0, "blobs.%d.downloadCount", arg0->mField04);
+        arg1->mField88 = func_00598768(arg0->mField00, &sp0, -1);
+        func_005D9A18(&sp0, "blobs.%d.rating", arg0->mField04);
+        func_00598988(arg0->mField00, &sp0, &sp50, 0x40);
+        func_005D9A90(&sp50, &data_0076F6E8, &sp90);
+        arg1->mField8C = sp90;
+        func_005D9A18(&sp0, "blobs.%d.reviewCount", arg0->mField04);
+        arg1->mField90 = func_00598768(arg0->mField00, &sp0, -1);
+        func_005D9A18(&sp0, "blobs.%d.version", arg0->mField04);
+        func_00598988(arg0->mField00, &sp0, ((u8 *)arg1) + 0x94, 0x20);
+        func_005D9A18(&sp0, "blobs.%d.shortDescription", arg0->mField04);
+        func_00598988(arg0->mField00, &sp0, ((u8 *)arg1) + 0xB4, 0x50);
+        func_005D9A18(&sp0, "blobs.%d.longDescription", arg0->mField04);
+        func_00598988(arg0->mField00, &sp0, ((u8 *)arg1) + 0x104, 0xFF);
+        func_005D9A18(&sp0, "blobs.%d.locale", arg0->mField04);
+        func_00598988(arg0->mField00, &sp0, ((u8 *)arg1) + 0x203, 0x20);
+        arg1->mField224 = 0;
+        var_t1 = 1;
+        arg1->mField00 = (s32) arg0->mField00;
+        arg1->mField228 = (s32) arg0->mField04;
+        arg0->mField04 = (s32) (arg0->mField04 + 1);
+    }
+    return var_t1;
+}
+
+extern s32 data_0076FA08;
+extern s32 data_0076FAE8;
+extern s32 data_0076FAF0;
+extern s32 data_0070B758;
+void func_005FB020(s32 **, s32);
+void func_005FAFA0(s32 **, s32);
+void func_005FB018(s32 **, s32);
+s32 func_005FEE60(s32);
+s32 func_005FF100(s32);
+void func_0058FA28(s32 **);
+void func_00598690(s32 **, void *, s32);
+void func_00598720(s32 **, void *, s32);
+void func_005988A0(s32 **, void *, void *);
+void func_005FAFB0(s32 **, s32);
+
+/* Synthesized from m2c (0x00592A68) */
+typedef struct UnkObj592A68
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x10];
+    s8 mField1C; /* 0x1C */
+    char pad1D[0xB3];
+    s32 mFieldD0; /* 0xD0 */
+} UnkObj592A68;
+typedef struct UnkObj592A68_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0xFC];
+} UnkObj592A68_sp0;
+typedef struct UnkObj592A68_sp100
+{
+    s32 *mField00; /* 0x00 */
+    char pad04[0x3C];
+} UnkObj592A68_sp100;
+
+void func_00592A68(UnkObj592A68 *arg0)
+{
+    UnkObj592A68_sp0 sp0;
+    UnkObj592A68_sp100 sp100;
+
+    func_00598690(&sp100, &sp0, 0x100);
+    func_005FB020(&sp100, func_005FEE60(func_005FF100(arg0->mField08)));
+    func_005FAFA0(&sp100, 0x4543484F);
+    func_005FAFB0(&sp100, 0);
+    func_005FB018(&sp100, 1);
+    func_00598720(&sp100, &data_0076FB38, arg0->mFieldD0);
+    func_00598720(&sp100, &data_0076FA08, 1);
+    if (arg0->mField1C != 0)
+    {
+        func_005988A0(&sp100, &data_0076FAF0, ((u8 *)arg0) + 0x1C);
+        func_005988A0(&sp100, &data_0076FAE8, ((u8 *)arg0) + 0x41);
+    }
+    func_00592C38(arg0, &sp100);
+    sp100.mField00 = &data_0070B758;
+    func_0058FA28(&sp100);
     return;
 }

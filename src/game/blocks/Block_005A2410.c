@@ -300,8 +300,6 @@ void func_0058FA28(void *);
 
 void func_0059B848(void *);
 
-void func_005A7440();
-
 typedef struct UnkObj5A3280
 {
     void *mField00; /* 0x00 */
@@ -564,5 +562,144 @@ void func_005A2DC8(s32 **arg0)
 {
     *arg0 = &data_0070C1A8;
     func_005949C8();
+    return;
+}
+
+/* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
+   are literals, variables are data_<addr> in config/symbols.txt. */
+
+void func_005A7440();         // 0x005A7440
+void func_00607E30(s32, s32); // 0x00607E30
+void func_006080F0(s32, s32); // 0x006080F0
+void func_00609048(s32, s32); // 0x00609048
+void func_00609570(s32, s32); // 0x00609570
+
+s32 func_005A24D8(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00592E40(0xC);
+    func_00607E30(temp_v0, arg0);
+    return temp_v0;
+}
+
+s32 func_005A2658(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00592E40(0x78);
+    func_006080F0(temp_v0, arg0);
+    return temp_v0;
+}
+
+s32 func_005A2CD0(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00592E40(0x38);
+    func_00609048(temp_v0, arg0);
+    return temp_v0;
+}
+
+s32 func_005A2D58(s32 arg0)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00592E40(0xC);
+    func_00609570(temp_v0, arg0);
+    return temp_v0;
+}
+
+void func_005FAF08(void *);
+void func_005FAE88(void *);
+void func_005FE880(void *);
+void func_005FE948(void *);
+void func_005FE7B8(void *);
+void func_0059B7F0(void *);
+
+/* Synthesized from m2c (0x005A2FF8) */
+void func_005A2FF8(s32 **arg0)
+{
+    *arg0 = &data_0070C298;
+    func_005FE7B8((u8 *)arg0 + 0x14);
+    func_0059B7F0((u8 *)arg0 + 0x18);
+    func_005FE880((u8 *)arg0 + 0x20);
+    func_005FE948((u8 *)arg0 + 0x24);
+    func_005FAE88((u8 *)arg0 + 0x28);
+    func_005FAE88((u8 *)arg0 + 0x38);
+    func_005FAF08((u8 *)arg0 + 0x48);
+    func_005A7440(arg0);
+}
+
+/* Synthesized from m2c (0x005A3060) */
+void func_005A3060(s32 **arg0)
+{
+    *arg0 = &data_0070C298;
+    func_005FE7B8((u8 *)arg0 + 0x14);
+    func_0059B7F0((u8 *)arg0 + 0x18);
+    func_005FE880((u8 *)arg0 + 0x20);
+    func_005FE948((u8 *)arg0 + 0x24);
+    func_005FAE88((u8 *)arg0 + 0x28);
+    func_005FAE88((u8 *)arg0 + 0x38);
+    func_005FAF08((u8 *)arg0 + 0x48);
+    func_005A7440(arg0);
+}
+
+void func_00609E68(s32, s32);
+void func_00609EF8(s32, s32);
+s32 func_00609F78(s32, s32);
+void func_0059B890(s32, s32);
+
+/* Synthesized from m2c (0x005A39F8) */
+void func_005A39F8(s32 arg0, s32 *arg1, s32 arg2)
+{
+    s32 temp_s3;
+    s32 temp_v0;
+    s32 var_s2;
+
+    temp_s3 = arg0 + 0x2F0;
+    func_00609E68(temp_s3, arg2);
+    func_00609EF8(arg0 + 0x308, arg2);
+    for (var_s2 = 0; var_s2 < arg2; var_s2++)
+    {
+        temp_v0 = func_00609F78(temp_s3, var_s2);
+        func_0059B890(temp_v0, *((s32 *)((var_s2 * 4) + (u8 *)arg1)));
+    }
+    return;
+}
+
+/* Synthesized from m2c (0x005A3A98) */
+void func_005A3A98(s32 arg0, s32 *arg1, s32 arg2)
+{
+    s32 temp_s3;
+    s32 temp_v0;
+    s32 var_s2;
+
+    temp_s3 = arg0 + 0x2F8;
+    func_00609E68(temp_s3, arg2);
+    func_00609EF8(arg0 + 0x310, arg2);
+    for (var_s2 = 0; var_s2 < arg2; var_s2++)
+    {
+        temp_v0 = func_00609F78(temp_s3, var_s2);
+        func_0059B890(temp_v0, *((s32 *)((var_s2 * 4) + (u8 *)arg1)));
+    }
+    return;
+}
+
+/* Synthesized from m2c (0x005A3B38) */
+void func_005A3B38(s32 arg0, s32 *arg1, s32 arg2)
+{
+    s32 temp_s3;
+    s32 temp_v0;
+    s32 var_s2;
+
+    temp_s3 = arg0 + 0x300;
+    func_00609E68(temp_s3, arg2);
+    func_00609EF8(arg0 + 0x318, arg2);
+    for (var_s2 = 0; var_s2 < arg2; var_s2++)
+    {
+        temp_v0 = func_00609F78(temp_s3, var_s2);
+        func_0059B890(temp_v0, *((s32 *)((var_s2 * 4) + (u8 *)arg1)));
+    }
     return;
 }

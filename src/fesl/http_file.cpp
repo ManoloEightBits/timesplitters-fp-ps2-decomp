@@ -21,10 +21,16 @@ typedef struct UnkObj5FB2F8
 namespace Fesl {
 class HTTPFileGetFileResult {
 public:
+    s32 GetFileSize() const;
     s32 GetResultCode() const;
     s32 GetHeaderSize() const;
     s32 GetFileContent();
 };
+
+s32 HTTPFileGetFileResult::GetFileSize() const
+{
+    return *(s32 *)this;
+}
 
 s32 HTTPFileGetFileResult::GetResultCode() const
 {

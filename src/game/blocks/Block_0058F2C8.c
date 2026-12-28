@@ -378,3 +378,18 @@ void func_0058FF68(s32 **arg0)
     func_005A2498();
     return;
 }
+
+/* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
+   are literals, variables are data_<addr> in config/symbols.txt. */
+
+s32 func_00592E40(s32);  // 0x00592E40
+void func_005FFF80(s32); // 0x005FFF80
+
+s32 func_0058FF08()
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00592E40(0x18);
+    func_005FFF80(temp_v0);
+    return temp_v0;
+}

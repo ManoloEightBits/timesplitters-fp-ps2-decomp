@@ -8,9 +8,35 @@ extern "C" {
     void func_005988A0(void *, const char *, const char *);
     s32 func_00598988(void *, const char *, void *, s32);
     void func_005989F0(void *);
+    void func_0059B5A0(const long *, u32, char *, s32, char);
     s32 func_005A0668(s32, s32, s32);
+    void func_005D9DB8(char *, const char *);
     void func_005D9A18(char *, const char *, ...);
     u32 func_005DA340(const char *);
+}
+
+const char *D_00771024 = "2";
+s32 D_00771028 = 0; /* if not 0, the internal address CreateGame sends */
+
+namespace Fesl {
+class AssertLogger {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Log2(int level, const char *format, ...);
+};
+class Allocator {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void *Alloc(s32 size, s32 align);
+    virtual void Free(void *p, s32 align);
+};
+} // namespace Fesl
+
+extern "C" {
+Fesl::AssertLogger *func_00592198();
+Fesl::Allocator *func_0058FD98();
 }
 
 namespace Fesl {
@@ -172,8 +198,30 @@ s32 TheaterGameDetailsResult::GetPersistentId()
 
 class TheaterGameRemovedResult {
 public:
+    s32 GetType();
     s32 GetReason();
+
+private:
+    u8 pad00[8];
+    s32 mField08; /* 0x08 */
 };
+
+s32 TheaterGameRemovedResult::GetType()
+{
+    s32 type;
+    switch (mField08) {
+    case 1:
+        type = 1;
+        break;
+    case 2:
+        type = 2;
+        break;
+    default:
+        type = 0;
+        break;
+    }
+    return type;
+}
 
 s32 TheaterGameRemovedResult::GetReason()
 {
@@ -365,6 +413,11 @@ class TheaterReserveTuple {
 public:
     s64 GetUserId();
     void SetUserId(long arg1);
+    s32 GetPlayerId();
+
+private:
+    s64 mUserId;   /* 0x00 */
+    s32 mPlayerId; /* 0x08 */
 };
 
 s64 TheaterReserveTuple::GetUserId()
@@ -379,9 +432,13 @@ void TheaterReserveTuple::SetUserId(long arg1)
 
 enum TheaterAbuseType {};
 
+enum TheaterJoinMode {};
+enum TheaterReserveAction {};
+
 class TheaterServiceImpl {
 public:
     void InitTxn(Fesl::Transaction *t, int kind);
+    void Connect(Fesl::Transaction *t, const char *prod, const char *vers, const char *plat, const char *locale);
     void Login(Fesl::Transaction *t, const char *cid, const char *mac, const char *sku, const char *lkey, const char *name);
     void GetLobbyList(Fesl::Transaction *t, bool favOnly, bool notFull, bool notPriv, unsigned int minSize, const Fesl::NameValuePair *pairs, unsigned int count, char *favPlayer, char *favGame, const char *favPlayerUid, const char *favGameUid);
     void GetGameList(Fesl::Transaction *t, int lid, bool favOnly, bool notFull, bool notPriv, unsigned int minSize, const Fesl::NameValuePair *pairs, unsigned int count, const char *favPlayer, const char *favGame, int gid, int countParam, const char *favPlayerUid, const char *favGameUid);
@@ -399,6 +456,9 @@ public:
     void Ping(Fesl::Transaction *t);
     void GameKeepAlive(Fesl::Transaction *t, int timo);
     void ReportAbuse(Fesl::Transaction *t, int lid, int gid, int pid, TheaterAbuseType type, const char *reason);
+    void CreateGame(Fesl::Transaction *t, int rid, int lid, bool reserveHost, const char *name, int port, int intPort, unsigned int maxPlayers, const char *password, const Fesl::NameValuePair *pairs, unsigned int count, TheaterReserveTuple *reserve, unsigned int reserveCount, int reserveTimeout, const char *ugid, const char *secret);
+    void UpdateGameData(Fesl::Transaction *t, const char *name, const Fesl::NameValuePair *pairs, unsigned int count, TheaterJoinMode join);
+    void ReservePlayers(Fesl::Transaction *t, long *uids, unsigned int count, TheaterReserveAction action, int timo);
     void ResumeKeptGame(Fesl::Transaction *t, const char *ugid, const char *secret, int port, int intPort);
 };
 
@@ -417,6 +477,18 @@ void TheaterServiceImpl::GetRegionList(Fesl::Transaction *t)
 void TheaterServiceImpl::RemoveGame(Fesl::Transaction *t)
 {
     InitTxn(t, 0x5247414D);
+}
+
+void TheaterServiceImpl::Connect(Fesl::Transaction *t, const char *prod, const char *vers, const char *plat, const char *locale)
+{
+    InitTxn(t, 0x434F4E4E);
+    func_005988A0(t, "PROT", D_00771024);
+    func_005988A0(t, "PROD", prod);
+    func_005988A0(t, "VERS", vers);
+    if (plat != 0 && func_005DA340(plat) != 0) {
+        func_005988A0(t, "PLAT", plat);
+    }
+    func_005988A0(t, "LOCALE", locale);
 }
 
 void TheaterServiceImpl::Ping(Fesl::Transaction *t)
@@ -501,20 +573,110 @@ void TheaterServiceImpl::UpdateGameDetails(Fesl::Transaction *t, const Fesl::Nam
     }
 }
 
-#ifdef NON_MATCHING
+void TheaterServiceImpl::CreateGame(Fesl::Transaction *t, int rid, int lid, bool reserveHost, const char *name, int port, int intPort, unsigned int maxPlayers, const char *password, const Fesl::NameValuePair *pairs, unsigned int count, TheaterReserveTuple *reserve, unsigned int reserveCount, int reserveTimeout, const char *ugid, const char *secret)
+{
+    InitTxn(t, 0x4347414D);
+    func_00598720(t, "RID", rid);
+    func_00598720(t, "LID", lid);
+    func_00598858(t, "RESERVE-HOST", reserveHost);
+    func_005988A0(t, "NAME", name);
+    func_00598720(t, "PORT", port);
+    u32 address = D_00771028;
+    if (address == 0) {
+        address = func_005A0668(0x61646472, 0, 0);
+    }
+    func_00592198()->Log2(0, "TheaterService::CreateGame addr=%x\n", address);
+    if (address != 0) {
+        char buf[0x40];
+        func_005D9A18(buf, "%u.%u.%u.%u", address >> 24, (address >> 16) & 0xFF, (address >> 8) & 0xFF, address & 0xFF);
+        func_00598720(t, "INT-PORT", intPort);
+        func_005988A0(t, "INT-IP", buf);
+    }
+    func_00598720(t, "MAX-PLAYERS", maxPlayers);
+    if (password != 0 && func_005DA340(password) != 0) {
+        func_005988A0(t, "PASSWORD", password);
+    }
+    if (ugid != 0) {
+        func_005988A0(t, "UGID", ugid);
+        func_005988A0(t, "SECRET", secret);
+    }
+    for (unsigned int i = 0; i < count; i++) {
+        char buf[0x40] = "";
+        func_005D9A18(buf, "B-%s", pairs[i].GetName());
+        func_005988A0(t, buf, pairs[i].GetValue());
+    }
+    if (reserve != 0 && reserveCount != 0) {
+        char buf[0x20];
+        u32 size = reserveCount * 0x23;
+        char *ids = (char *)func_0058FD98()->Alloc(size, 0);
+        ids[0] = 0;
+        for (unsigned int i = 0; i < reserveCount; i++) {
+            func_005D9A18(buf, "%ld", reserve[i].GetUserId());
+            func_005D9DB8(ids, buf);
+            func_005D9DB8(ids, "-");
+            func_005D9A18(buf, "%d", reserve[i].GetPlayerId());
+            func_005D9DB8(ids, buf);
+            if (i < reserveCount - 1) {
+                func_005D9DB8(ids, ";");
+            }
+        }
+        func_005988A0(t, "RESERVE-IDS", ids);
+        func_00598720(t, "RESERVE-TIMEOUT", reserveTimeout);
+        func_0058FD98()->Free(ids, 0);
+    }
+}
+
+void TheaterServiceImpl::UpdateGameData(Fesl::Transaction *t, const char *name, const Fesl::NameValuePair *pairs, unsigned int count, TheaterJoinMode join)
+{
+    InitTxn(t, 0x5547414D);
+    func_005988A0(t, "NAME", name);
+    for (int i = 0; i < (int)count; i++) {
+        char buf[0x40] = "";
+        func_005D9A18(buf, "B-%s", pairs[i].GetName());
+        func_005988A0(t, buf, pairs[i].GetValue());
+    }
+    switch (join) {
+    case 0:
+        func_005988A0(t, "JOIN", "O");
+        break;
+    case 2:
+        func_005988A0(t, "JOIN", "C");
+        break;
+    case 1:
+        func_005988A0(t, "JOIN", "W");
+        break;
+    }
+}
+
+void TheaterServiceImpl::ReservePlayers(Fesl::Transaction *t, long *uids, unsigned int count, TheaterReserveAction action, int timo)
+{
+    char buf[0x100];
+    InitTxn(t, 0x52455356);
+    buf[0] = 0;
+    func_0059B5A0(uids, count, buf, 0x100, ';');
+    func_005988A0(t, "UIDS", buf);
+    func_00598720(t, "TIMO", timo);
+    switch (action) {
+    case 1:
+        func_005988A0(t, "ACTION", "REL");
+        break;
+    case 0:
+        func_005988A0(t, "ACTION", "HLD");
+        break;
+    case 2:
+        func_005988A0(t, "ACTION", "RAL");
+        break;
+    }
+}
+
 void TheaterServiceImpl::UpdatePlayerData(Fesl::Transaction *t, int pid, const Fesl::NameValuePair *pairs, unsigned int count)
 {
     InitTxn(t, 0x55504C41);
     func_00598720(t, "PID", pid);
-    s32 n = count;
-    if (n > 0) {
-        do {
-            char buf[0x40] = "";
-            n--;
-            func_005D9A18(buf, "P-%s", pairs->GetName());
-            func_005988A0(t, buf, pairs->GetValue());
-            pairs++;
-        } while (n != 0);
+    for (int i = 0; i < (int)count; i++) {
+        char buf[0x40] = "";
+        func_005D9A18(buf, "P-%s", pairs[i].GetName());
+        func_005988A0(t, buf, pairs[i].GetValue());
     }
 }
 
@@ -522,18 +684,12 @@ void TheaterServiceImpl::PlayerEntered(Fesl::Transaction *t, int pid, const Fesl
 {
     InitTxn(t, 0x50454E54);
     func_00598720(t, "PID", pid);
-    s32 n = count;
-    if (n > 0) {
-        do {
-            char buf[0x40] = "";
-            n--;
-            func_005D9A18(buf, "P-%s", pairs->GetName());
-            func_005988A0(t, buf, pairs->GetValue());
-            pairs++;
-        } while (n != 0);
+    for (int i = 0; i < (int)count; i++) {
+        char buf[0x40] = "";
+        func_005D9A18(buf, "P-%s", pairs[i].GetName());
+        func_005988A0(t, buf, pairs[i].GetValue());
     }
 }
-#endif
 
 void TheaterServiceImpl::ResumeKeptGame(Fesl::Transaction *t, const char *ugid, const char *secret, int port, int intPort)
 {

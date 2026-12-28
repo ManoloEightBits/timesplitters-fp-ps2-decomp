@@ -187,6 +187,8 @@ private:
 };
 
 #ifdef NON_MATCHING
+/* The base copy (0x005FBEB0) matches the drafts' logic; the complete one (0x005F94A0) was emitted by a file of the
+   game, with its frame pointer, so one source file cannot give both. */
 MessengerPresenceResult::MessengerPresenceResult(Fesl::Transaction *t)
 {
     char buf[0x10];
@@ -286,6 +288,8 @@ private:
 };
 
 #ifdef NON_MATCHING
+/* 4 of 8 words: the game computes mField04 == 'C' in $t7 and moves it to $v0, as if a bool were converted; tried
+   switch, if chains, ternaries and return types of every width. */
 s32 MessengerReceiveResult::GetType()
 {
     s32 type = 0;
@@ -496,7 +500,6 @@ void MessengerServiceImpl::GameInviteResponse(Fesl::Transaction *t, const char *
     }
 }
 
-#ifdef NON_MATCHING
 void MessengerServiceImpl::Authenticate(Fesl::Transaction *t, const char *lkey, const char *prod, const char *vers, const char *pres, const char *rsrc)
 {
     InitTxn(t, 0x41555448);
@@ -504,10 +507,11 @@ void MessengerServiceImpl::Authenticate(Fesl::Transaction *t, const char *lkey, 
     func_005988A0(t, "PROD", prod);
     func_005988A0(t, "VERS", vers);
     func_005988A0(t, "PRES", pres);
-    if (rsrc == 0 || *rsrc == 0) {
-        rsrc = "CSO";
+    if (rsrc != 0 && *rsrc != 0) {
+        func_005988A0(t, "RSRC", rsrc);
+    } else {
+        func_005988A0(t, "RSRC", "CSO");
     }
-    func_005988A0(t, "RSRC", rsrc);
 }
 
 void MessengerServiceImpl::Authenticate(Fesl::Transaction *t, const char *user, const char *pass, const char *prod, const char *vers, const char *pres, const char *rsrc)
@@ -518,12 +522,12 @@ void MessengerServiceImpl::Authenticate(Fesl::Transaction *t, const char *user, 
     func_005988A0(t, "PROD", prod);
     func_005988A0(t, "VERS", vers);
     func_005988A0(t, "PRES", pres);
-    if (rsrc == 0 || *rsrc == 0) {
-        rsrc = "CSO";
+    if (rsrc != 0 && *rsrc != 0) {
+        func_005988A0(t, "RSRC", rsrc);
+    } else {
+        func_005988A0(t, "RSRC", "CSO");
     }
-    func_005988A0(t, "RSRC", rsrc);
 }
-#endif
 
 void MessengerServiceImpl::FindUsers(Fesl::Transaction *t, const char *user, const char *domn, const char *rsrc, bool dist, int maxr)
 {
@@ -592,7 +596,6 @@ void MessengerServiceImpl::Broadcast(Fesl::Transaction *t, MessengerMessageType 
     func_00598720(t, "SECS", secs);
 }
 
-#ifdef NON_MATCHING
 void MessengerServiceImpl::SetPresence(Fesl::Transaction *t, const char *rsrc, MessengerPresenceStatus status, const char *stat, const char *prod, int attrFlags, const char *sess, const char *titl, int tiid, const char *extr)
 {
     InitTxn(t, 0x50534554);
@@ -600,11 +603,11 @@ void MessengerServiceImpl::SetPresence(Fesl::Transaction *t, const char *rsrc, M
         func_005988A0(t, "RSRC", rsrc);
     }
     switch (status) {
-    case 1:
-        func_005988A0(t, "SHOW", "DISC");
-        break;
     case 2:
         func_005988A0(t, "SHOW", "CHAT");
+        break;
+    case 1:
+        func_005988A0(t, "SHOW", "DISC");
         break;
     case 3:
         func_005988A0(t, "SHOW", "AWAY");
@@ -649,18 +652,16 @@ void MessengerServiceImpl::SetPresence(Fesl::Transaction *t, const char *rsrc, M
         func_005988A0(t, "EXTR", extr);
     }
 }
-#endif
 
-#ifdef NON_MATCHING
 void MessengerServiceImpl::AddRoster(Fesl::Transaction *t, MessengerRosterType type, const char *user, const char *group, const char *lsrc, bool pres, MessengerAttributeType attr)
 {
     InitTxn(t, 0x52414444);
     switch (type) {
     case 1:
-        func_005988A0(t, "LIST", "I");
+        func_005988A0(t, "LIST", "B");
         break;
     case 2:
-        func_005988A0(t, "LIST", "B");
+        func_005988A0(t, "LIST", "I");
         break;
     }
     func_005988A0(t, "USER", user);
@@ -673,23 +674,17 @@ void MessengerServiceImpl::AddRoster(Fesl::Transaction *t, MessengerRosterType t
     func_005988A0(t, "PRES", pres ? "Y" : "N");
     if (attr != 0) {
         char buf[4] = "";
-        switch (attr) {
-        case 1:
+        if (attr == 1) {
             func_005D9DB8(buf, "A");
-            break;
-        case 2:
+        } else if (attr == 2) {
             func_005D9DB8(buf, "M");
-            break;
-        case 3:
-            func_005D9DB8(buf, "B");
-            break;
+        } else if (attr == 3) {
+            func_005D9DB8(buf, "I");
         }
         func_005988A0(t, "ATTR", buf);
     }
 }
-#endif
 
-#ifdef NON_MATCHING
 void MessengerServiceImpl::AddRosterResponse(Fesl::Transaction *t, const char *user, MessengerRosterResponse resp, bool pres)
 {
     InitTxn(t, 0x52525350);
@@ -704,14 +699,11 @@ void MessengerServiceImpl::AddRosterResponse(Fesl::Transaction *t, const char *u
     case 2:
         func_005988A0(t, "ANSW", "B");
         break;
-    default:
-        return;
     }
     if (resp == 0) {
         func_005988A0(t, "PRES", pres ? "Y" : "N");
     }
 }
-#endif
 
 void MessengerServiceImpl::DelRoster(Fesl::Transaction *t, MessengerRosterType type, const char *user, const char *group, const char *lsrc, bool pres)
 {
