@@ -3,8 +3,10 @@
 extern "C" {
     void func_00592EC0(void *, u32);
     void func_00592F88(void *);
+    void func_00598720(void *, const char *, s32);
     void func_005989F0(void *);
     void func_005988A0(void *, const char *, const char *);
+    void func_005D9A18(char *, const char *, void *);
 }
 
 namespace Fesl {
@@ -13,7 +15,26 @@ class Transaction {
 public:
     void SetKind(int);
 };
-class TransactionKind;
+class TransactionKind {
+public:
+    const char *GetTransactionName() const;
+};
+} // namespace Fesl
+
+extern "C" {
+extern Fesl::TransactionKind D_007027E0;
+}
+
+namespace Fesl {
+enum HTTPFileGetType {};
+class HTTPAction {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Cancel(void *slot);
+};
+
 class HTTPFileServiceTransactor {
 public:
     HTTPFileServiceTransactor(ServiceHubImpl *hub);
@@ -27,6 +48,7 @@ public:
     virtual void Slot6();
     virtual void Slot7();
     void Respond(Transaction *t);
+    void Cancel(int slot);
     void SetCallback(const TransactionKind& kind, void (*cb)(Transaction*, void*), void* ctx);
 
 private:
@@ -66,6 +88,7 @@ public:
     virtual void SlotA0();
     s32 GetTransactor();
     void InitTxn(Transaction *t, const char *name) const;
+    void GetFile(Transaction *t, const char *file, HTTPFileGetType header, void *bufferPtr, unsigned int size);
 
 private:
     HTTPFileServiceTransactor mTransactor;
@@ -83,6 +106,17 @@ void HTTPFileServiceImpl::InitTxn(Transaction *t, const char *name) const
     func_005988A0(t, "TXN", name);
 }
 
+void HTTPFileServiceImpl::GetFile(Transaction *t, const char *file, HTTPFileGetType header, void *bufferPtr, unsigned int size)
+{
+    char buf[0x20];
+    InitTxn(t, D_007027E0.GetTransactionName());
+    func_005988A0(t, "file", file);
+    func_00598720(t, "size", size);
+    func_00598720(t, "header", header);
+    func_005D9A18(buf, "%p", bufferPtr);
+    func_005988A0(t, "bufferPtr", buf);
+}
+
 s32 HTTPFileServiceImpl::GetTransactor()
 {
     return ((s32)this) + 0xC;
@@ -94,6 +128,16 @@ class Transaction;
 void HTTPFileServiceTransactor::SetCallback(const TransactionKind&, void (*)(Transaction*, void*), void*)
 {
 }
+
+#ifdef NON_MATCHING
+void HTTPFileServiceTransactor::Cancel(int slot)
+{
+    HTTPAction **slots = (HTTPAction **)((u8 *)this + 8);
+    if (slots[slot] != 0) {
+        slots[slot]->Cancel(&slots[slot]);
+    }
+}
+#endif
 
 #ifdef NON_MATCHING
 void HTTPFileServiceTransactor::Respond(Transaction *)

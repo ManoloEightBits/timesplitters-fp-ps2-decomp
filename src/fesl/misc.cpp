@@ -1,11 +1,37 @@
 #include "common/types.h"
 
 extern "C" {
+void func_0058FA28(void *);
 void func_00592EC0(void *, u32);
+void func_00598718(void *, s32);
 void func_005A0EA0(s32);
 void func_005ABE98();
 void func_005DA918(void *, const char *, s32);
 }
+
+namespace Fesl {
+class AssertLogger {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Assert(const char *file, const char *expr, int line);
+};
+} // namespace Fesl
+
+extern "C" Fesl::AssertLogger *func_00592198();
+
+namespace Fesl {
+class Allocator {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void *Alloc(s32 size, s32 align);
+    virtual void Free(void *p, s32 align);
+};
+} // namespace Fesl
+
+extern "C" Fesl::Allocator *func_0058FD98();
 
 typedef struct UnkObj5FE768
 {
@@ -326,17 +352,21 @@ s32 HTTPAction::GetStatus() const
     return ((UnkObj6027F8 *)this)->mField20;
 }
 
+class Transaction;
+
 class HTTPActionGet : public HTTPAction {
 public:
     HTTPActionGet(ServiceHubImpl *hub, HTTPActionStatus status);
     virtual void Dummy();
     virtual ~HTTPActionGet();
     void CancelNonBlock();
+    void ExitIdle(Transaction *t, int code, bool done, bool &out);
 
 private:
     u8 pad04[0x10];
     s32 mField14;
-    u8 pad18[0x0C];
+    u8 pad18[0x08];
+    s32 mField20;
     s32 mField24;
     s32 mField28;
     s32 mField2C;
@@ -367,16 +397,35 @@ void HTTPActionGet::CancelNonBlock()
     ((UnkObj602970 *)this)->mField20 = 0;
 }
 
+void HTTPActionGet::ExitIdle(Transaction *t, int code, bool done, bool &out)
+{
+    func_00598718(t, code);
+    if (mField24 != 0) {
+        ((void (*)(Transaction *, s32))mField24)(t, mField28);
+    }
+    if (done) {
+        mField20 = 0;
+    }
+    out = 1;
+}
+
 class HostedLanGame {
 public:
+    s32 GetNextPid();
     s32 GetPlayers();
     s32 GetMaxPlayers();
     void SetGameName(const char *s);
 
 private:
-    u8 pad00[0x0C];
+    s32 mField00;
+    u8 pad04[0x08];
     char mField0C[0x80];
 };
+
+s32 HostedLanGame::GetNextPid()
+{
+    return mField00++;
+}
 
 void HostedLanGame::SetGameName(const char *s)
 {
@@ -463,6 +512,7 @@ void HostedLanPlayer::SetActivationTimeout(int arg1)
 class LanGame {
 public:
     LanGame(int arg1);
+    ~LanGame();
     s32 GetGid();
     s32 GetGdatBuffer();
     s32 GetGdatBufferSize();
@@ -470,7 +520,7 @@ public:
 private:
     InternetAddress mAddr;
     s32 mField10;
-    s32 mField14;
+    void *mField14;
 };
 
 LanGame::LanGame(int arg1)
@@ -478,6 +528,18 @@ LanGame::LanGame(int arg1)
     mField10 = arg1;
     mField14 = 0;
 }
+
+#ifdef NON_MATCHING
+LanGame::~LanGame()
+{
+    if (mField14 != 0) {
+        func_0058FD98()->Free(mField14, 0);
+    }
+    mField14 = 0;
+    mField10 = 0;
+    func_0058FA28(&mAddr);
+}
+#endif
 
 s32 LanGame::GetGid()
 {
@@ -494,12 +556,16 @@ s32 LanGame::GetGdatBufferSize()
     return ((UnkObj60C6E8 *)this)->mField18;
 }
 
+class StateListener {
+public:
+    virtual void OnStateChange(int state, void *cbData, void *userData);
+};
+
 class ListenerData {
 public:
     ListenerData();
-private:
-    s32 mField00;
-    s32 mField04;
+    StateListener *mField00;
+    void *mField04;
 };
 
 ListenerData::ListenerData()
@@ -524,6 +590,7 @@ void NameValuePair::SetValue(char const* arg1)
     ((UnkObj5FE9C0 *)this)->mField04 = ((s32)arg1);
 }
 
+class StateMachineListener;
 class StateMachineImpl {
 public:
     StateMachineImpl();
@@ -531,6 +598,8 @@ public:
     virtual ~StateMachineImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
     s32 GetState();
+    void AddListener(StateMachineListener *listener, void *data);
+    void ChangeState(int state, void *data);
 
 private:
     s32 mField04;
@@ -550,6 +619,38 @@ StateMachineImpl::~StateMachineImpl()
 s32 StateMachineImpl::GetState()
 {
     return ((UnkObj60C410 *)this)->mField04;
+}
+
+#ifdef NON_MATCHING
+void StateMachineImpl::AddListener(StateMachineListener *listener, void *data)
+{
+    ListenerData *p = mField08;
+    ListenerData *end = &mField08[8];
+    while (p < end) {
+        if (p->mField00 == 0) {
+            p->mField00 = (StateListener *)listener;
+            p->mField04 = data;
+            return;
+        }
+        p++;
+    }
+    func_00592198()->Assert("/home/dev/ssinha/jabba/fesl/source/statemachine.cpp", "false", 0x6B);
+}
+#endif
+
+void StateMachineImpl::ChangeState(int state, void *data)
+{
+    if (state != mField04) {
+        mField04 = state;
+        ListenerData *p = mField08;
+        ListenerData *end = &mField08[8];
+        while (p < end) {
+            if (p->mField00 != 0) {
+                p->mField00->OnStateChange(state, p->mField04, data);
+            }
+            p++;
+        }
+    }
 }
 
 class TransactorImpl {

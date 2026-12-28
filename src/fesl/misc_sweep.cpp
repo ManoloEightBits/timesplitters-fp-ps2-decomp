@@ -4,9 +4,25 @@ extern "C" {
     void func_005FEA10(s32, s32, s32);
     u32 func_005DA340(s32);
     u32 func_005A0120();
+    void func_005A0B00(s32);
+    s32 GetThreadId();
+    s32 WaitSema(s32);
+    s32 SignalSema(s32);
     void func_00592EC0(void *, u32);
     void func_00599020(void *);
 }
+
+namespace Fesl {
+class AssertLogger {
+public:
+    virtual void Slot0();
+    virtual void Log(const char *msg);
+    virtual void Log2(int level, const char *msg);
+    virtual void Assert(const char *file, const char *expr, int line);
+};
+} // namespace Fesl
+
+extern "C" Fesl::AssertLogger *func_00592198();
 
 namespace Fesl {
 class Allocator {
@@ -26,6 +42,7 @@ public:
     s32 GetCode() const;
     s32 GetBuffer() const;
     s32 GetKind() const;
+    s32 GetId() const;
 };
 
 class ServiceHubImpl {
@@ -48,25 +65,52 @@ public:
 class InternetAddress : public Address {
 };
 
+class AriesTransportListener;
+
 class AriesUdpImpl {
 public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5(AriesTransportListener *listener, int index);
+#ifdef NON_MATCHING
+    void SetListener(AriesTransportListener *listener, int index);
+#endif
+    void SetListener(AriesTransportListener *listener);
     void Clear();
     s32 Idle(unsigned long arg1);
     s32 GetReceiver();
     s32 IsIncomingRaw(const InternetAddress *addr, const void *buf, int len);
 
 private:
-    u8 pad00[0x08];
-    s32 mField08;
-    s32 mField0C;
+    u8 pad04[0x04];
+    AriesTransportListener *mListeners[2];
     s32 mField10;
     s32 mField14;
 };
 
+#ifdef NON_MATCHING
+void AriesUdpImpl::SetListener(AriesTransportListener *listener, int index)
+{
+    if ((u32)index < 2) {
+        mListeners[index] = listener;
+    } else {
+        func_00592198()->Assert("/home/dev/ssinha/jabba/fesl/source/ariesudp.cpp", "false", 0x4C);
+    }
+}
+#endif
+
+void AriesUdpImpl::SetListener(AriesTransportListener *listener)
+{
+    Slot5(listener, 0);
+}
+
 void AriesUdpImpl::Clear()
 {
-    mField08 = 0;
-    mField0C = 0;
+    mListeners[0] = 0;
+    mListeners[1] = 0;
     mField10 = 0;
     mField14 = 0;
 }
@@ -379,6 +423,7 @@ public:
     void SetTransactionId(Fesl::Transaction* arg1, int arg2);
     s32 IsIncomingRequest(Fesl::Transaction* arg1);
     s32 GetTransactionId(Fesl::Transaction* arg1);
+    s32 GetOutgoingCode(Fesl::Transaction* t, bool a, bool b);
     s32 IsFragment(Fesl::Transaction* arg1);
     s32 ShouldFragment(Fesl::Transaction* arg1);
     s32 GetService(Fesl::ServiceHubImpl* hub, Fesl::Transaction* t);
@@ -405,6 +450,15 @@ s32 TransactorPacketizeFeslConn::IsIncomingRequest(Fesl::Transaction* arg1)
 s32 TransactorPacketizeFeslConn::GetTransactionId(Fesl::Transaction* arg1)
 {
     return arg1->GetCode() & 0xFFFFFF;
+}
+
+s32 TransactorPacketizeFeslConn::GetOutgoingCode(Fesl::Transaction* t, bool a, bool b)
+{
+    s32 code = (t->GetId() & 0xFFFFFF) | 0x80000000;
+    if (b) {
+        code |= 0x30000000;
+    }
+    return code;
 }
 
 s32 TransactorPacketizeFeslConn::IsFragment(Fesl::Transaction* arg1)
@@ -586,7 +640,13 @@ public:
     void Clear();
 
 private:
-    u8 pad00[0x20];
+    s32 mField00;
+    s32 mField04;
+    s32 mField08;
+    s32 mField0C;
+    s32 mField10;
+    u8 pad14[0x04];
+    u64 mField18;
     IncomingFragmentData *mField20;
 };
 
@@ -601,14 +661,56 @@ TransactionState::~TransactionState()
     Clear();
 }
 
+void TransactionState::Clear()
+{
+    mField04 = 0;
+    mField00 = 0;
+    mField08 = 0;
+    mField0C = 0;
+    mField10 = 0;
+    mField18 = 0;
+    mField20 = 0;
+}
+
 class FeslThreadsPs2 {
 public:
     static u64 GetCurMillis();
+    void Sleep(long ms);
+    void Enter();
+    void Leave();
+
+private:
+    u8 pad00[0x04];
+    s32 mField04;
+    s32 mField08;
 };
 
 u64 FeslThreadsPs2::GetCurMillis()
 {
     return func_005A0120();
+}
+
+void FeslThreadsPs2::Sleep(long ms)
+{
+    func_005A0B00(ms);
+}
+
+void FeslThreadsPs2::Enter()
+{
+    if (mField08 != GetThreadId()) {
+        if (WaitSema(mField04) != mField04) {
+            func_00592198()->Log("Error entering critical section\n");
+        }
+        mField08 = GetThreadId();
+    }
+}
+
+void FeslThreadsPs2::Leave()
+{
+    mField08 = -1;
+    if (SignalSema(mField04) != mField04) {
+        func_00592198()->Log("Error leaving critical section\n");
+    }
 }
 
 class LookUpCallbackData {

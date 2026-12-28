@@ -1,9 +1,17 @@
 #include "common/types.h"
 
 extern "C" {
+    s32 func_00596288(void *);
     void func_00598720(void *, const char *, s32);
+    s32 func_00598768(void *, const char *, s32);
+    s32 func_00598988(void *, const char *, void *, s32);
     void func_005989F0(void *);
     void func_005988A0(void *, const char *, const char *);
+    void func_005A2978(void *, s32, void *, s32);
+    void func_005D7F08(void *, s32, s32);
+    void func_005D9A18(char *, const char *, ...);
+    void func_005D9A90(const char *, const char *, void *);
+    void func_005DA918(void *, const void *, s32);
 }
 
 namespace Fesl {
@@ -47,23 +55,86 @@ s32 ConnectHelloResult::GetAddressRemapping()
     return ((s32)this) + 0x84;
 }
 
+struct MemCheckRange {
+    u32 addr;
+    s32 len;
+};
+
 class ConnectMemCheckResult {
 public:
+    ConnectMemCheckResult(Transaction *t);
     s32 GetCMCKKey();
+
+private:
+    Transaction *mField00;
+    char mField04[0x200];
+    s32 mField204;
 };
+
+#ifdef NON_MATCHING
+ConnectMemCheckResult::ConnectMemCheckResult(Transaction *t)
+{
+    MemCheckRange ranges[0x20];
+    char addrKey[0x20];
+    char lenKey[0x20];
+    char buf[0x20];
+    s32 keyVal;
+    s32 type;
+    s32 count;
+
+    mField00 = t;
+    mField04[0] = 0;
+    mField204 = func_00598768(t, "salt", 0);
+    type = func_00598768(mField00, "type", 0);
+    count = func_00598768(mField00, "memcheck.[]", 0);
+    if (count > 0) {
+        for (int i = 0; i < count; i++) {
+            func_005D9A18(addrKey, "memcheck.%d.addr", i);
+            func_005D9A18(lenKey, "memcheck.%d.len", i);
+            if (func_00598988(mField00, addrKey, buf, 0x20) != 0) {
+                func_005D9A90(buf, "0x%x", &ranges[i].addr);
+            } else {
+                ranges[i].addr = 0;
+            }
+            ranges[i].len = func_00598768(mField00, lenKey, 0);
+        }
+        if (type == 0) {
+            func_005A2978(ranges, count, mField04, 0x21);
+        }
+        keyVal = 0;
+        func_005D7F08(buf, 0, 0x10);
+        func_005DA918(buf, mField04, 8);
+        func_005D9A90(buf, "%x", &keyVal);
+        keyVal ^= mField204;
+        func_005D9A18(buf, "%08x", keyVal);
+        func_005DA918(mField04, buf, 8);
+    }
+}
+#endif
 
 s32 ConnectMemCheckResult::GetCMCKKey()
 {
     return ((s32)this) + 4;
 }
 
-class ConnectServiceImpl {
+class ConnectService {
+public:
+    virtual void SlotA0();
+};
+
+class ServiceImpl {
+public:
+    virtual void *Slot0();
+};
+
+class ConnectServiceImpl : public ConnectService, public ServiceImpl {
 public:
     void Idle(unsigned long arg1);
     void InitTxn(Transaction *t, const char *name);
     void Hello(Transaction *t, const char *clientString, const char *sku, const char *locale, const char *clientVersion, const char *sdkVersion, const char *clientPlatform, const char *clientType);
     void Ping(Transaction *t);
     void Suicide(Transaction *t);
+    s32 GetTransactor();
 };
 
 void ConnectServiceImpl::Idle(unsigned long arg1)
@@ -103,6 +174,11 @@ void ConnectServiceImpl::Ping(Transaction *t)
 void ConnectServiceImpl::Suicide(Transaction *t)
 {
     InitTxn(t, D_00862170.GetTransactionName());
+}
+
+s32 ConnectServiceImpl::GetTransactor()
+{
+    return func_00596288(Slot0());
 }
 
 } // namespace Fesl

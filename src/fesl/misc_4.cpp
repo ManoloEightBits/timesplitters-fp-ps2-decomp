@@ -5,6 +5,18 @@ void func_005AE090(s32);
 }
 
 namespace Fesl {
+class TimeSource {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual u64 GetCurMillis();
+};
+} // namespace Fesl
+
+extern "C" Fesl::TimeSource *func_005982E8();
+
+namespace Fesl {
 
 class Address {
 public:
@@ -43,6 +55,7 @@ AriesPacket::AriesPacket()
 class DemanglerImpl {
 public:
     void Reset();
+    s64 GetLatency();
     void SetCallback(void (*callback)(InternetAddress *, void *), void *arg);
 
 private:
@@ -66,6 +79,13 @@ void DemanglerImpl::Reset()
     mAddr.SetPort(0);
     mField20 = 0;
 }
+
+#ifdef NON_MATCHING
+s64 DemanglerImpl::GetLatency()
+{
+    return func_005982E8()->GetCurMillis() - mField20;
+}
+#endif
 
 void DemanglerImpl::SetCallback(void (*callback)(InternetAddress *, void *), void *arg)
 {
@@ -91,6 +111,7 @@ void GameBrowserImpl::SetState(GameBrowserState state) { mState = state; }
 
 class PlayerEntryRequestImpl {
 public:
+    u8 IsSelfJoin();
     void SetSelfJoin(bool selfJoin);
 
 private:
@@ -99,6 +120,7 @@ private:
     u32 mSelfJoin : 1;  /* 0xA0, bit 8 */
 };
 
+u8 PlayerEntryRequestImpl::IsSelfJoin() { return mSelfJoin; }
 void PlayerEntryRequestImpl::SetSelfJoin(bool selfJoin) { mSelfJoin = selfJoin; }
 
 } // namespace Fesl

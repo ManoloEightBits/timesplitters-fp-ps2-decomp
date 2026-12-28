@@ -7,6 +7,9 @@
    vtable where the first virtual method of the class is defined, and these come from other files. */
 
 extern "C" {
+void func_0058F9E8(void *);
+void func_0058FA28(void *);
+void func_00592E28(void *);
 void func_00592EC0(void *p, u32 size); /* frees an object */
 void func_0058F2C8(void *self);
 void func_00590090(void *self);
@@ -22,11 +25,67 @@ void func_005AD450(s32);
 void func_005A2410(void *self);
 void func_005989F0(void *);
 void func_005988A0(void *, const char *, const char *);
+void func_00598718(void *, s32);
 void func_00598720(void *, const char *, s32);
 void func_005987B8(void *, const char *, s64);
 void func_00598858(void *, const char *, u8);
+void func_00598938(void *, const char *, void *, s32);
+s32 func_00598988(const void *, const char *, char *, s32);
+void func_00593E28(u32, const void *, void *);
 void func_005AD618(s32);
+s32 func_005AD2F0(s32);
+s32 func_005AD4D0(s32, const char *, s32, s32);
+void func_005ADE68(s32, s32);
+void func_005D9A18(char *, const char *, s32);
+void func_005DA918(void *, const char *, s32);
+s32 func_005DA074(const char *, const char *);
+void func_005D7F08(void *, s32, s32);
+u32 func_005DA340(const char *);
+s64 func_005A2F10(void *);
+const char *func_005A2F38(void *);
+s32 func_005AE5B0(const char *, s32);
+void func_00596E38(s32, void *);
+void func_00596EA8(s32, void *);
+void func_005A26A0(void *);
+void func_005A2748(void *, void *);
+void func_005A2768(void *, void *);
+void func_005A2A50(void *, void *);
+s32 func_00596288(void *);
+s32 func_00596298(void *);
 }
+
+namespace Fesl {
+class AssertLogger {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Log2(int level, const char *msg);
+    virtual void Assert(const char *file, const char *expr, int line);
+};
+
+class Allocator {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void *Alloc(s32 size, s32 align);
+    virtual void Free(void *p, s32 align);
+};
+} // namespace Fesl
+
+extern "C" Fesl::AssertLogger *func_00592198();
+extern "C" Fesl::Allocator *func_0058FD98();
+
+namespace Fesl {
+class TimeSource {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual u64 GetCurMillis();
+};
+} // namespace Fesl
+
+extern "C" Fesl::TimeSource *func_005982E8();
 
 namespace Fesl {
 
@@ -45,32 +104,73 @@ extern Fesl::TransactionKind D_007024D8;
 extern Fesl::TransactionKind D_007024E8;
 extern Fesl::TransactionKind D_007024F8;
 extern Fesl::TransactionKind D_00702508;
+extern Fesl::TransactionKind D_00702518;
+extern Fesl::TransactionKind D_00702528;
 extern Fesl::TransactionKind D_00702538;
 extern Fesl::TransactionKind D_00702548;
+extern Fesl::TransactionKind D_00702558;
 extern Fesl::TransactionKind D_00702568;
 extern Fesl::TransactionKind D_00702578;
+extern Fesl::TransactionKind D_00702588;
 extern Fesl::TransactionKind D_00702598;
 extern Fesl::TransactionKind D_007025A8;
+extern Fesl::TransactionKind D_007025B8;
+extern Fesl::TransactionKind *D_007025D8[];
+extern Fesl::TransactionKind D_00702630;
+extern Fesl::TransactionKind D_00702640;
+extern Fesl::TransactionKind D_00702650;
+extern Fesl::TransactionKind D_00702660;
+extern Fesl::TransactionKind D_00702670;
 extern Fesl::TransactionKind D_00702690;
+extern Fesl::TransactionKind D_007026A0;
 extern Fesl::TransactionKind D_007026B0;
 extern Fesl::TransactionKind D_007026C0;
+extern Fesl::TransactionKind *D_007026E0[];
 extern Fesl::TransactionKind D_00702720;
+extern Fesl::TransactionKind D_00702740;
+extern Fesl::TransactionKind D_00702750;
 extern Fesl::TransactionKind D_00702760;
 extern Fesl::TransactionKind D_00702770;
 extern Fesl::TransactionKind D_00702780;
 extern Fesl::TransactionKind D_00702790;
 extern Fesl::TransactionKind D_007027A0;
+extern Fesl::TransactionKind *D_007027B0[];
 extern Fesl::TransactionKind D_00702A38;
 extern Fesl::TransactionKind D_00702A48;
 extern Fesl::TransactionKind D_00702A58;
+extern Fesl::TransactionKind D_00702A68;
+extern Fesl::TransactionKind D_00702A88;
+extern Fesl::TransactionKind D_00702A98;
+extern Fesl::TransactionKind D_00702AA8;
+extern Fesl::TransactionKind D_00702AB8;
+extern Fesl::TransactionKind D_00702AC8;
 extern Fesl::TransactionKind D_00702E80;
 extern Fesl::TransactionKind D_00702E90;
+extern Fesl::TransactionKind D_00702EC8;
+extern Fesl::TransactionKind D_00702ED8;
+extern Fesl::TransactionKind D_00702EF8;
+extern Fesl::TransactionKind D_00702F08;
+extern Fesl::TransactionKind D_00862150;
+extern Fesl::TransactionKind D_00862160;
+extern Fesl::TransactionKind D_00862180;
 }
 
 namespace Fesl {
 
 class ServiceHubImpl;
 enum ClubMemberState {};
+enum ClubAccess {};
+enum ClubState {};
+class NameValuePair {
+public:
+    const char *GetName() const;
+    const char *GetValue() const;
+};
+struct ChatLog {
+    u8 pad00[0x208];
+};
+enum TargetType {};
+enum FeedbackType {};
 enum RankingPeriod {};
 enum BlobPeriod {};
 class BlobQueryObject;
@@ -88,7 +188,8 @@ class ServiceImpl {
 public:
     ServiceImpl();
     ServiceImpl(ServiceHubImpl *hub);
-    virtual void Slot0();
+    s32 GetServiceHubImpl();
+    virtual void *Slot0();
 
 private:
     ServiceHubImpl *mField04;
@@ -118,12 +219,18 @@ public:
     void SendPassword(Transaction *t, const char *name);
     void GetCountryList(Transaction *t);
     void GetTermsOfService(Transaction *t);
+    void SuggestScreenNames(Transaction *t, const char *name, const char **keywords, int numKeywords, int maxSuggestions);
+    void SuggestSubScreenNames(Transaction *t, const char *name, const char **keywords, int numKeywords, int maxSuggestions);
     void RegisterGame(Transaction *t, const char *code, const char *game, const char *platform, const char *name, const char *password, const char *encryptedInfo);
     void LoginSubAccount(Transaction *t, const char *name);
+    void UpdatePassword(Transaction *t, const char *password, const char *newPassword);
     void GetAccount(Transaction *t);
     void GetSubAccounts(Transaction *t);
+    void UpdateAccount(Transaction *t, const char *email, const char *parentalEmail, const char *countryCode, bool eaMailFlag, bool thirdPartyMailFlag);
     void GameSpyPreAuth(Transaction *t);
     void XBLLogin(Transaction *t);
+    void XBLAddAccount(Transaction *t, bool eaMailFlag, bool thirdPartyMailFlag);
+    TransactionKind *GetTransactionKind(const Transaction *t);
     virtual void SlotA0();
     virtual ~AccountServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
@@ -168,6 +275,13 @@ void AccountServiceImpl::LoginSubAccount(Transaction *t, const char *name)
     func_005988A0(t, "name", name);
 }
 
+void AccountServiceImpl::UpdatePassword(Transaction *t, const char *password, const char *newPassword)
+{
+    InitTxn(t, D_00702558.GetTransactionName());
+    func_005988A0(t, "password", password);
+    func_005988A0(t, "newPassword", newPassword);
+}
+
 void AccountServiceImpl::GetCountryList(Transaction *t)
 {
     InitTxn(t, D_007024F8.GetTransactionName());
@@ -176,6 +290,32 @@ void AccountServiceImpl::GetCountryList(Transaction *t)
 void AccountServiceImpl::GetTermsOfService(Transaction *t)
 {
     InitTxn(t, D_00702508.GetTransactionName());
+}
+
+void AccountServiceImpl::SuggestScreenNames(Transaction *t, const char *name, const char **keywords, int numKeywords, int maxSuggestions)
+{
+    char buf[0x20];
+    InitTxn(t, D_00702518.GetTransactionName());
+    func_005988A0(t, "name", name);
+    func_00598720(t, "maxSuggestions", maxSuggestions);
+    for (int i = 0; i < numKeywords; i++) {
+        func_005D9A18(buf, "keywords.%d", i);
+        func_005988A0(t, buf, keywords[i]);
+    }
+    func_00598720(t, "keywords.[]", numKeywords);
+}
+
+void AccountServiceImpl::SuggestSubScreenNames(Transaction *t, const char *name, const char **keywords, int numKeywords, int maxSuggestions)
+{
+    char buf[0x20];
+    InitTxn(t, D_00702528.GetTransactionName());
+    func_005988A0(t, "name", name);
+    func_00598720(t, "maxSuggestions", maxSuggestions);
+    for (int i = 0; i < numKeywords; i++) {
+        func_005D9A18(buf, "keywords.%d", i);
+        func_005988A0(t, buf, keywords[i]);
+    }
+    func_00598720(t, "keywords.[]", numKeywords);
 }
 
 void AccountServiceImpl::AddAccount(Transaction *t, const char *name, const char *password, const char *email, int dobDay, int dobMonth, int dobYear, const char *countryCode, const char *parentalEmail, bool eaMailFlag, bool thirdPartyMailFlag)
@@ -222,6 +362,16 @@ void AccountServiceImpl::GetSubAccounts(Transaction *t)
     InitTxn(t, D_00702578.GetTransactionName());
 }
 
+void AccountServiceImpl::UpdateAccount(Transaction *t, const char *email, const char *parentalEmail, const char *countryCode, bool eaMailFlag, bool thirdPartyMailFlag)
+{
+    InitTxn(t, D_00702588.GetTransactionName());
+    func_005988A0(t, "email", email);
+    func_005988A0(t, "parentalEmail", parentalEmail);
+    func_005988A0(t, "countryCode", countryCode);
+    func_00598858(t, "eaMailFlag", eaMailFlag);
+    func_00598858(t, "thirdPartyMailFlag", thirdPartyMailFlag);
+}
+
 void AccountServiceImpl::GameSpyPreAuth(Transaction *t)
 {
     InitTxn(t, D_00702598.GetTransactionName());
@@ -231,6 +381,30 @@ void AccountServiceImpl::XBLLogin(Transaction *t)
 {
     InitTxn(t, D_007025A8.GetTransactionName());
 }
+
+void AccountServiceImpl::XBLAddAccount(Transaction *t, bool eaMailFlag, bool thirdPartyMailFlag)
+{
+    InitTxn(t, D_007025B8.GetTransactionName());
+    func_00598858(t, "eaMailFlag", eaMailFlag);
+    func_00598858(t, "thirdPartyMailFlag", thirdPartyMailFlag);
+}
+
+#ifdef NON_MATCHING
+TransactionKind *AccountServiceImpl::GetTransactionKind(const Transaction *t)
+{
+    TransactionKind *kind = 0;
+    char buf[0x20];
+    if (func_00598988(t, "TXN", buf, 0x20) != 0) {
+        for (TransactionKind **p = D_007025D8; *p != 0; p++) {
+            if (func_005DA074((*p)->GetTransactionName(), buf) == 0) {
+                kind = *p;
+                break;
+            }
+        }
+    }
+    return kind;
+}
+#endif
 
 class ClubService {
 public:
@@ -243,9 +417,16 @@ class ClubServiceImpl : public ClubService, public ServiceImpl {
 public:
     ClubServiceImpl(ServiceHubImpl *hub);
     void InitTxn(Transaction *t, const char *name);
+    void AddClub(Transaction *t, const char *name, const char *desc, ClubAccess access, ClubState state, NameValuePair *attrs, unsigned int numAttrs);
+    void AddMember(Transaction *t, long clubId, long userId, NameValuePair *attrs, unsigned int numAttrs);
+    void UpdateMember(Transaction *t, long clubId, long userId, NameValuePair *attrs, unsigned int numAttrs);
+    void ChangeMemberState(Transaction *t, long clubId, long userId, ClubMemberState state);
+    void RemoveMember(Transaction *t, long clubId, long userId);
     void RemoveClub(Transaction *t, long clubId);
+    void ListClubs(Transaction *t, bool memberOnly, const char *lookupString, long userId, ClubMemberState state, int chunkSize);
     void GetClub(Transaction *t, long clubId);
     void GetMembers(Transaction *t, long clubId, ClubMemberState state);
+    TransactionKind *GetTransactionKind(const Transaction *t);
     virtual void SlotA0();
     virtual ~ClubServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
@@ -260,10 +441,98 @@ void ClubServiceImpl::InitTxn(Transaction *t, const char *name)
     func_005988A0(t, "TXN", name);
 }
 
+#ifdef NON_MATCHING
+void ClubServiceImpl::AddClub(Transaction *t, const char *name, const char *desc, ClubAccess access, ClubState state, NameValuePair *attrs, unsigned int numAttrs)
+{
+    InitTxn(t, D_00702630.GetTransactionName());
+    func_005988A0(t, "name", name);
+    func_005988A0(t, "description", desc);
+    func_00598720(t, "access", access);
+    func_00598720(t, "state", state);
+    func_00598720(t, "attributes.[]", numAttrs);
+    NameValuePair *attr = attrs;
+    for (unsigned int i = 0; i < numAttrs; i++) {
+        char buf[0x40] = "";
+        func_005D9A18(buf, "attributes.%d.key", i);
+        func_005988A0(t, buf, attr->GetName());
+        func_005D9A18(buf, "attributes.%d.value", i);
+        func_005988A0(t, buf, attr->GetValue());
+        attr++;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+void ClubServiceImpl::AddMember(Transaction *t, long clubId, long userId, NameValuePair *attrs, unsigned int numAttrs)
+{
+    InitTxn(t, D_00702640.GetTransactionName());
+    func_005987B8(t, "clubId", clubId);
+    func_005987B8(t, "userId", userId);
+    func_00598720(t, "attributes.[]", numAttrs);
+    NameValuePair *attr = attrs;
+    for (unsigned int i = 0; i < numAttrs; i++) {
+        char buf[0x40] = "";
+        func_005D9A18(buf, "attributes.%d.key", i);
+        func_005988A0(t, buf, attr->GetName());
+        func_005D9A18(buf, "attributes.%d.value", i);
+        func_005988A0(t, buf, attr->GetValue());
+        attr++;
+    }
+}
+
+void ClubServiceImpl::UpdateMember(Transaction *t, long clubId, long userId, NameValuePair *attrs, unsigned int numAttrs)
+{
+    InitTxn(t, D_00702670.GetTransactionName());
+    func_005987B8(t, "clubId", clubId);
+    func_005987B8(t, "userId", userId);
+    func_00598720(t, "attributes.[]", numAttrs);
+    NameValuePair *attr = attrs;
+    for (unsigned int i = 0; i < numAttrs; i++) {
+        char buf[0x40] = "";
+        func_005D9A18(buf, "attributes.%d.key", i);
+        func_005988A0(t, buf, attr->GetName());
+        func_005D9A18(buf, "attributes.%d.value", i);
+        func_005988A0(t, buf, attr->GetValue());
+        attr++;
+    }
+}
+#endif
+
+void ClubServiceImpl::ChangeMemberState(Transaction *t, long clubId, long userId, ClubMemberState state)
+{
+    InitTxn(t, D_00702650.GetTransactionName());
+    func_005987B8(t, "clubId", clubId);
+    func_005987B8(t, "userId", userId);
+    func_00598720(t, "state", state);
+}
+
+void ClubServiceImpl::RemoveMember(Transaction *t, long clubId, long userId)
+{
+    InitTxn(t, D_00702660.GetTransactionName());
+    func_005987B8(t, "clubId", clubId);
+    func_005987B8(t, "userId", userId);
+}
+
 void ClubServiceImpl::RemoveClub(Transaction *t, long clubId)
 {
     InitTxn(t, D_00702690.GetTransactionName());
     func_005987B8(t, "clubId", clubId);
+}
+
+void ClubServiceImpl::ListClubs(Transaction *t, bool memberOnly, const char *lookupString, long userId, ClubMemberState state, int chunkSize)
+{
+    InitTxn(t, D_007026A0.GetTransactionName());
+    func_00598858(t, "memberOnly", memberOnly);
+    if (lookupString != 0 && func_005DA340(lookupString) != 0) {
+        func_005988A0(t, "lookupString", lookupString);
+    }
+    func_00598720(t, "chunkSize", chunkSize);
+    if (userId != 0) {
+        func_005987B8(t, "userId", userId);
+    }
+    if (state != 0) {
+        func_00598720(t, "state", state);
+    }
 }
 
 void ClubServiceImpl::GetClub(Transaction *t, long clubId)
@@ -281,6 +550,23 @@ void ClubServiceImpl::GetMembers(Transaction *t, long clubId, ClubMemberState st
     }
 }
 
+#ifdef NON_MATCHING
+TransactionKind *ClubServiceImpl::GetTransactionKind(const Transaction *t)
+{
+    TransactionKind *kind = 0;
+    char buf[0x20];
+    if (func_00598988(t, "TXN", buf, 0x20) != 0) {
+        for (TransactionKind **p = D_007026E0; *p != 0; p++) {
+            if (func_005DA074((*p)->GetTransactionName(), buf) == 0) {
+                kind = *p;
+                break;
+            }
+        }
+    }
+    return kind;
+}
+#endif
+
 class BlobService {
 public:
     SLOTS_4(SlotA)
@@ -293,12 +579,16 @@ public:
     BlobServiceImpl(ServiceHubImpl *hub);
     void InitTxn(Transaction *t, const char *name) const;
     void SetUpListAndTopNTransactions(Transaction *t, int a, int b, const BlobQueryObject *query) const;
+    void Base64EncodeAndUploadBlob(Transaction *t, const void *data, unsigned int size) const;
     void RemoveBlob(Transaction *t, long blobId);
+    void UpdateBlobContent(Transaction *t, long blobId, void *data, unsigned int size, const char *version);
+    void UpdateBlobRating(Transaction *t, long blobId, int rating);
     void GetBlobInfo(Transaction *t, long blobId);
     void GetBlobContent(Transaction *t, long blobId);
     void ListBlobInfo(Transaction *t, int ratingMin, int ratingMax, int downloadMin, int downloadMax, int a, int b, BlobQueryObject *query);
     void TopNBlobDownloads(Transaction *t, int ratingMin, int ratingMax, int topN, BlobPeriod periodType, int periodsPast, int b, BlobQueryObject *query);
     void TopNBlobRatings(Transaction *t, int downloadMin, int downloadMax, int topN, BlobPeriod periodType, int periodsPast, int b, BlobQueryObject *query);
+    TransactionKind *GetTransactionKind(const Transaction *t);
     virtual void SlotA0();
     virtual ~BlobServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
@@ -313,10 +603,43 @@ void BlobServiceImpl::InitTxn(Transaction *t, const char *name) const
     func_005988A0(t, "TXN", name);
 }
 
+#ifdef NON_MATCHING
+void BlobServiceImpl::Base64EncodeAndUploadBlob(Transaction *t, const void *data, unsigned int size) const
+{
+    Allocator *alloc = func_0058FD98();
+    u32 encSize = ((size + 2) / 3) * 4 + 1;
+    void *buf = alloc->Alloc(encSize, 2);
+    if (buf == 0) {
+        func_00592198()->Log2(0, "--- out of memory\n");
+        func_00592198()->Assert("/home/dev/ssinha/jabba/fesl/source/blobservice.cpp", "false", 0x17F);
+        return;
+    }
+    func_00593E28(size, data, buf);
+    func_00598938(t, "content", buf, encSize);
+    func_0058FD98()->Free(buf, 0);
+    func_00598720(t, "size", size);
+}
+#endif
+
 void BlobServiceImpl::RemoveBlob(Transaction *t, long blobId)
 {
     InitTxn(t, D_00702720.GetTransactionName());
     func_005987B8(t, "blobId", blobId);
+}
+
+void BlobServiceImpl::UpdateBlobContent(Transaction *t, long blobId, void *data, unsigned int size, const char *version)
+{
+    InitTxn(t, D_00702740.GetTransactionName());
+    func_005987B8(t, "blobId", blobId);
+    Base64EncodeAndUploadBlob(t, data, size);
+    func_005988A0(t, "version", version);
+}
+
+void BlobServiceImpl::UpdateBlobRating(Transaction *t, long blobId, int rating)
+{
+    InitTxn(t, D_00702750.GetTransactionName());
+    func_005987B8(t, "blobId", blobId);
+    func_00598720(t, "rating", rating);
 }
 
 void BlobServiceImpl::GetBlobInfo(Transaction *t, long blobId)
@@ -391,6 +714,23 @@ void BlobServiceImpl::TopNBlobRatings(Transaction *t, int downloadMin, int downl
     }
 }
 
+#ifdef NON_MATCHING
+TransactionKind *BlobServiceImpl::GetTransactionKind(const Transaction *t)
+{
+    TransactionKind *kind = 0;
+    char buf[0x20];
+    if (func_00598988(t, "TXN", buf, 0x20) != 0) {
+        for (TransactionKind **p = D_007027B0; *p != 0; p++) {
+            if (func_005DA074((*p)->GetTransactionName(), buf) == 0) {
+                kind = *p;
+                break;
+            }
+        }
+    }
+    return kind;
+}
+#endif
+
 class MessengerService {
 public:
     SLOTS_4(SlotA)
@@ -428,9 +768,15 @@ public:
     void GetSessionId(Transaction *t, int numberOfReporters);
     void StartReport(Transaction *t, const char *sessionId);
     void EndReport(Transaction *t, const char *sessionId);
+    void AddGameInfo(Transaction *t, const char *sessionId, const char *key, const char *value);
     void KeysRequest(Transaction *t, char **keys, int numKeys);
     void GetStatRequest(Transaction *t, Owner *owner, char **keys, int numKeys, RankingPeriod period, int periodPast);
+    void GetStats(Transaction *t, Owner *owner, char **keys, int numKeys, RankingPeriod period, int periodPast);
+    void GetRankedStats(Transaction *t, Owner *owner, char **keys, int numKeys, RankingPeriod period, int periodPast);
     void GetTopNRequest(Transaction *t, const char *key, int ownerType, int minRank, int maxRank, RankingPeriod period, int periodPast);
+    void GetTopN(Transaction *t, const char *key, int ownerType, int minRank, int maxRank, RankingPeriod period, int periodPast);
+    void GetTopNAndStats(Transaction *t, const char *key, int ownerType, int minRank, int maxRank, RankingPeriod period, int periodPast, char **keys, int numKeys);
+    void GetDateRange(Transaction *t, const char *key, RankingPeriod period);
     virtual void SlotA0();
     virtual ~RankingServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
@@ -463,6 +809,36 @@ void RankingServiceImpl::EndReport(Transaction *t, const char *sessionId)
     func_005988A0(t, "sessionId", sessionId);
 }
 
+void RankingServiceImpl::AddGameInfo(Transaction *t, const char *sessionId, const char *key, const char *value)
+{
+    InitTxn(t, D_00702A68.GetTransactionName());
+    func_005988A0(t, "sessionId", sessionId);
+    func_005988A0(t, "key", key);
+    func_005988A0(t, "value", value);
+}
+
+void RankingServiceImpl::KeysRequest(Transaction *t, char **keys, int numKeys)
+{
+    char buf[0x20];
+    for (int i = 0; i < numKeys; i++) {
+        func_005D9A18(buf, "keys.%d", i);
+        func_005988A0(t, buf, keys[i]);
+    }
+    func_00598720(t, "keys.[]", numKeys);
+}
+
+void RankingServiceImpl::GetStats(Transaction *t, Owner *owner, char **keys, int numKeys, RankingPeriod period, int periodPast)
+{
+    InitTxn(t, D_00702A88.GetTransactionName());
+    GetStatRequest(t, owner, keys, numKeys, period, periodPast);
+}
+
+void RankingServiceImpl::GetRankedStats(Transaction *t, Owner *owner, char **keys, int numKeys, RankingPeriod period, int periodPast)
+{
+    InitTxn(t, D_00702A98.GetTransactionName());
+    GetStatRequest(t, owner, keys, numKeys, period, periodPast);
+}
+
 void RankingServiceImpl::GetStatRequest(Transaction *t, Owner *owner, char **keys, int numKeys, RankingPeriod period, int periodPast)
 {
     if (owner != 0) {
@@ -484,6 +860,26 @@ void RankingServiceImpl::GetTopNRequest(Transaction *t, const char *key, int own
     func_00598720(t, "periodPast", periodPast);
 }
 
+void RankingServiceImpl::GetTopN(Transaction *t, const char *key, int ownerType, int minRank, int maxRank, RankingPeriod period, int periodPast)
+{
+    InitTxn(t, D_00702AA8.GetTransactionName());
+    GetTopNRequest(t, key, ownerType, minRank, maxRank, period, periodPast);
+}
+
+void RankingServiceImpl::GetTopNAndStats(Transaction *t, const char *key, int ownerType, int minRank, int maxRank, RankingPeriod period, int periodPast, char **keys, int numKeys)
+{
+    InitTxn(t, D_00702AB8.GetTransactionName());
+    GetTopNRequest(t, key, ownerType, minRank, maxRank, period, periodPast);
+    KeysRequest(t, keys, numKeys);
+}
+
+void RankingServiceImpl::GetDateRange(Transaction *t, const char *key, RankingPeriod period)
+{
+    InitTxn(t, D_00702AC8.GetTransactionName());
+    func_005988A0(t, "key", key);
+    func_00598720(t, "periodId", period);
+}
+
 class TheaterService {
 public:
     SLOTS_4(SlotA)
@@ -497,6 +893,7 @@ public:
 class TheaterServiceImpl : public TheaterService, public ServiceImpl {
 public:
     TheaterServiceImpl(ServiceHubImpl *hub);
+    s32 GetTransactor();
     virtual void SlotA0();
     virtual ~TheaterServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
@@ -504,6 +901,7 @@ public:
 
 TheaterServiceImpl::TheaterServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
 TheaterServiceImpl::~TheaterServiceImpl() { func_005971A8(this); }
+s32 TheaterServiceImpl::GetTransactor() { return func_00596298(Slot0()); }
 
 class ChunkService {
 public:
@@ -516,6 +914,7 @@ public:
     void InitTxn(Transaction *t, const char *name);
     void GetNextChunk(Transaction *t);
     void ExpireAllChunks(Transaction *t);
+    s32 GetTransactor();
     virtual void SlotA0();
     virtual ~ChunkServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
@@ -540,6 +939,11 @@ void ChunkServiceImpl::ExpireAllChunks(Transaction *t)
     InitTxn(t, D_00702E90.GetTransactionName());
 }
 
+s32 ChunkServiceImpl::GetTransactor()
+{
+    return func_00596288(Slot0());
+}
+
 class FeedbackService {
 public:
     SLOTS_4(SlotA)
@@ -550,6 +954,14 @@ class FeedbackServiceImpl : public FeedbackService, public ServiceImpl {
 public:
     FeedbackServiceImpl(ServiceHubImpl *hub);
     void InitTxn(Transaction *t, const char *name);
+    void UsersRequest(Transaction *t, long *users, int numUsers);
+    void GetReputationScore(Transaction *t, long *users, int numUsers);
+    void TargetRequest(Transaction *t, long *targets, int numTargets);
+    void TargetRequest(Transaction *t, char **targets, int numTargets);
+    void ChatLogRequest(Transaction *t, ChatLog *logs, int numLogs);
+    void FeedbackRequestCommon(Transaction *t, TargetType targetType, long originatorUserId, const char *message, FeedbackType feedbackType, ChatLog *logs, int numLogs, const char *extraDetail);
+    void SendFeedback(Transaction *t, TargetType targetType, long *targets, int numTargets, long originatorUserId, const char *message, FeedbackType feedbackType, ChatLog *logs, int numLogs, const char *extraDetail);
+    void SendFeedback(Transaction *t, TargetType targetType, char **targets, int numTargets, long originatorUserId, const char *message, FeedbackType feedbackType, ChatLog *logs, int numLogs, const char *extraDetail);
     virtual void SlotA0();
     virtual ~FeedbackServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
@@ -564,6 +976,78 @@ void FeedbackServiceImpl::InitTxn(Transaction *t, const char *name)
     func_005988A0(t, "TXN", name);
 }
 
+void FeedbackServiceImpl::UsersRequest(Transaction *t, long *users, int numUsers)
+{
+    char buf[0x10];
+    for (int i = 0; i < numUsers; i++) {
+        func_005D9A18(buf, "users.%d", i);
+        func_005987B8(t, buf, users[i]);
+    }
+    func_00598720(t, "users.[]", numUsers);
+}
+
+void FeedbackServiceImpl::GetReputationScore(Transaction *t, long *users, int numUsers)
+{
+    InitTxn(t, D_00702ED8.GetTransactionName());
+    UsersRequest(t, users, numUsers);
+}
+
+void FeedbackServiceImpl::TargetRequest(Transaction *t, long *targets, int numTargets)
+{
+    char buf[0x20];
+    for (int i = 0; i < numTargets; i++) {
+        func_005D9A18(buf, "targetIds.%d", i);
+        func_00598720(t, buf, targets[i]);
+    }
+    func_00598720(t, "targetIds.[]", numTargets);
+}
+
+void FeedbackServiceImpl::TargetRequest(Transaction *t, char **targets, int numTargets)
+{
+    char buf[0x40];
+    for (int i = 0; i < numTargets; i++) {
+        func_005D9A18(buf, "targetNames.%d", i);
+        func_005988A0(t, buf, targets[i]);
+    }
+    func_00598720(t, "targetNames.[]", numTargets);
+}
+
+void FeedbackServiceImpl::ChatLogRequest(Transaction *t, ChatLog *logs, int numLogs)
+{
+    char buf[0x20];
+    for (int i = 0; i < numLogs; i++) {
+        func_005D9A18(buf, "chatLog.%d.userId", i);
+        func_005987B8(t, buf, func_005A2F10(&logs[i]));
+        func_005D9A18(buf, "chatLog.%d.chat", i);
+        func_005988A0(t, buf, func_005A2F38(&logs[i]));
+    }
+    func_00598720(t, "chatLog.[]", numLogs);
+}
+
+void FeedbackServiceImpl::FeedbackRequestCommon(Transaction *t, TargetType targetType, long originatorUserId, const char *message, FeedbackType feedbackType, ChatLog *logs, int numLogs, const char *extraDetail)
+{
+    func_00598720(t, "targetType", targetType);
+    func_005987B8(t, "originatorUserId", originatorUserId);
+    func_005988A0(t, "message", message);
+    func_00598720(t, "feedbackType", feedbackType);
+    ChatLogRequest(t, logs, numLogs);
+    func_005988A0(t, "extraFeedbackDetail", extraDetail);
+}
+
+void FeedbackServiceImpl::SendFeedback(Transaction *t, TargetType targetType, long *targets, int numTargets, long originatorUserId, const char *message, FeedbackType feedbackType, ChatLog *logs, int numLogs, const char *extraDetail)
+{
+    InitTxn(t, D_00702EC8.GetTransactionName());
+    TargetRequest(t, targets, numTargets);
+    FeedbackRequestCommon(t, targetType, originatorUserId, message, feedbackType, logs, numLogs, extraDetail);
+}
+
+void FeedbackServiceImpl::SendFeedback(Transaction *t, TargetType targetType, char **targets, int numTargets, long originatorUserId, const char *message, FeedbackType feedbackType, ChatLog *logs, int numLogs, const char *extraDetail)
+{
+    InitTxn(t, D_00702EC8.GetTransactionName());
+    TargetRequest(t, targets, numTargets);
+    FeedbackRequestCommon(t, targetType, originatorUserId, message, feedbackType, logs, numLogs, extraDetail);
+}
+
 class RecordService {
 public:
     SLOTS_4(SlotA)
@@ -574,10 +1058,96 @@ class RecordServiceImpl : public RecordService, public ServiceImpl {
 public:
     RecordServiceImpl(ServiceHubImpl *hub);
     void InitTxn(Transaction *t, const char *name);
+    void AddRecord(Transaction *t, Owner *owner, const char *recordName, NameValuePair *values, unsigned int numValues, unsigned long ttl);
+    void GetRecord(Transaction *t, Owner *owner, const char *recordName);
+    s32 GetTransactor();
     virtual void SlotA0();
     virtual ~RecordServiceImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
 };
+
+class ConnectTransactor;
+
+class ConnectService {
+public:
+    virtual void SlotA0();
+    virtual void SlotA1();
+    virtual void *SlotA2();
+    virtual void SlotA3();
+    SLOTS_4(SlotB)
+};
+
+class ConnectStateMachineListener {
+public:
+    virtual void OnStateChange(int, void *, void *);
+};
+
+class ConnectStateMachine {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void AddListener(ConnectStateMachineListener *, void *);
+};
+
+class ConnectTransactor {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void SetCallback(const TransactionKind *, void (*)(void *, void *), void *);
+};
+
+class TransactorImpl {
+public:
+    ConnectStateMachine *GetStateMachine();
+};
+
+class ConnectNamingListener {
+public:
+    virtual void OnAddress(void *, int, int);
+};
+
+class ConnectServiceImpl : public ConnectService, public ServiceImpl, public ConnectStateMachineListener, public ConnectNamingListener {
+public:
+    ConnectServiceImpl(ServiceHubImpl *hub);
+    void Preconnect();
+    virtual void SlotA0();
+    virtual ~ConnectServiceImpl();
+    static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
+
+private:
+    u8 pad14[0x60];
+    u8 mField74;
+    u8 mField75;
+    u8 pad76[2];
+};
+
+ConnectServiceImpl::ConnectServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub)
+{
+    func_00596E38((s32)hub, (ConnectNamingListener *)this);
+    mField75 = 0;
+    mField74 = 0;
+}
+
+void ConnectServiceImpl::Preconnect()
+{
+    ConnectTransactor *trans = (ConnectTransactor *)SlotA2();
+    ConnectStateMachine *sm = ((TransactorImpl *)trans)->GetStateMachine();
+    sm->AddListener((ConnectStateMachineListener *)this, 0);
+    trans->SetCallback(&D_00862150, func_005A2748, this);
+    trans->SetCallback(&D_00862160, func_005A2768, this);
+    trans->SetCallback(&D_00862180, func_005A2A50, this);
+}
+
+ConnectServiceImpl::~ConnectServiceImpl()
+{
+    func_00596EA8(GetServiceHubImpl(), (ConnectNamingListener *)this);
+    func_005A26A0(this);
+}
 
 RecordServiceImpl::RecordServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
 RecordServiceImpl::~RecordServiceImpl() { func_005ABC08(this); }
@@ -586,6 +1156,51 @@ void RecordServiceImpl::InitTxn(Transaction *t, const char *name)
     func_005989F0(t);
     t->SetKind(0x72656370);
     func_005988A0(t, "TXN", name);
+}
+
+#ifdef NON_MATCHING
+void RecordServiceImpl::AddRecord(Transaction *t, Owner *owner, const char *recordName, NameValuePair *values, unsigned int numValues, unsigned long ttl)
+{
+    InitTxn(t, D_00702EF8.GetTransactionName());
+    if (owner != 0) {
+        if (owner->GetType() != 1) {
+            func_00598718(t, -0x13E5);
+            return;
+        }
+        func_005987B8(t, "owner", owner->GetId());
+        func_00598720(t, "ownerType", owner->GetType());
+    }
+    func_005988A0(t, "recordName", recordName);
+    func_00598720(t, "values.[]", numValues);
+    for (unsigned int i = 0; i < numValues; i++) {
+        char buf[0x40] = "";
+        func_005D9A18(buf, "values.%d.key", i);
+        func_005988A0(t, buf, values[i].GetName());
+        func_005D9A18(buf, "values.%d.value", i);
+        func_005988A0(t, buf, values[i].GetValue());
+    }
+    func_00598720(t, "TTL", ttl);
+}
+#endif
+
+void RecordServiceImpl::GetRecord(Transaction *t, Owner *owner, const char *recordName)
+{
+    InitTxn(t, D_00702F08.GetTransactionName());
+    if (owner != 0) {
+        if (owner->GetType() == 1) {
+            func_005987B8(t, "owner", owner->GetId());
+            func_00598720(t, "ownerType", owner->GetType());
+        } else {
+            func_00598718(t, -0x13E5);
+            return;
+        }
+    }
+    func_005988A0(t, "recordName", recordName);
+}
+
+s32 RecordServiceImpl::GetTransactor()
+{
+    return func_00596288(Slot0());
 }
 
 class FeslNamingImplSlots {
@@ -597,6 +1212,10 @@ public:
 
 class FeslNamingImpl : public FeslNamingImplSlots, public ServiceImpl {
 public:
+    s32 FindFreeCallbackStruct();
+    s32 GetAddress(const char *host, int port, void (*cb)(void *, int, int), void *ctx);
+    void SetDefaultTheater(const char *host, int port);
+    void SetDefaultMessenger(const char *host, int port);
     virtual void SlotA0();
     virtual ~FeslNamingImpl();
     static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
@@ -607,6 +1226,128 @@ private:
 
 FeslNamingImpl::~FeslNamingImpl() { func_005ABB80(this); }
 
+struct FeslNamingLookup {
+    void (*cb)(void *, int, int);
+    void *ctx;
+    int port;
+    s32 handle;
+};
+
+s32 FeslNamingImpl::FindFreeCallbackStruct()
+{
+    FeslNamingLookup *lookups = (FeslNamingLookup *)((u8 *)this + 8);
+    for (int i = 0; i < 4; i++) {
+        if (lookups[i].cb == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void FeslNamingImpl::SetDefaultTheater(const char *host, int port)
+{
+    func_005DA918((u8 *)this + 0x50, host, 0x40);
+    *(s32 *)((u8 *)this + 0xD0) = port;
+}
+
+void FeslNamingImpl::SetDefaultMessenger(const char *host, int port)
+{
+    func_005DA918((u8 *)this + 0x90, host, 0x40);
+    *(s32 *)((u8 *)this + 0xD4) = port;
+}
+
+#ifdef NON_MATCHING
+s32 FeslNamingImpl::GetAddress(const char *host, int port, void (*cb)(void *, int, int), void *ctx)
+{
+    s32 &numLookups = *(s32 *)((u8 *)this + 0x48);
+    if (numLookups < 4) {
+        s32 idx = FindFreeCallbackStruct();
+        if (idx == -1) {
+            AssertLogger *logger = func_00592198();
+            logger->Assert("/home/dev/ssinha/jabba/fesl/source/naming.cpp", "lookupIndex != NAMING_TOO_MANY_LOOKUPS", 0x60);
+        }
+        FeslNamingLookup *entry = (FeslNamingLookup *)((u8 *)this + idx * 0x10);
+        /* offsets +8..+14 relative to FeslNamingImpl */
+        FeslNamingLookup *lookups = (FeslNamingLookup *)((u8 *)entry + 8);
+        lookups->cb = cb;
+        lookups->ctx = ctx;
+        lookups->port = port;
+        lookups->handle = func_005AE5B0(host, 0x2710);
+        numLookups++;
+        func_00596E38(*(s32 *)((u8 *)this + 0x4C), (ServiceImpl *)this);
+        return 0;
+    }
+    return -1;
+}
+
+void FeslNamingImpl::SetDefaultTheater(const char *host, int port)
+{
+    func_005DA918((u8 *)this + 0x50, host, 0x40);
+    *(s32 *)((u8 *)this + 0xD0) = port;
+}
+
+void FeslNamingImpl::SetDefaultMessenger(const char *host, int port)
+{
+    func_005DA918((u8 *)this + 0x90, host, 0x40);
+    *(s32 *)((u8 *)this + 0xD4) = port;
+}
+#endif
+
+enum AddressType {};
+
+class Address {
+public:
+    s32 GetAddress() const;
+    s32 GetPort() const;
+    void SetType(AddressType t);
+};
+
+class InternetAddress : public Address {
+public:
+    InternetAddress();
+private:
+    u8 pad00[0x10];
+};
+
+class DemanglerProbe {
+public:
+    DemanglerProbe();
+private:
+    u8 pad00[0x10];
+    InternetAddress mAddr;
+};
+
+DemanglerProbe::DemanglerProbe()
+{
+    func_00592E28(this);
+}
+
+class XuidAddress {
+public:
+    XuidAddress();
+    virtual void Dummy();
+    virtual ~XuidAddress();
+private:
+    u8 pad04[0x04];
+    s64 mField08;
+    s64 mField10;
+};
+
+#ifdef NON_MATCHING
+XuidAddress::XuidAddress()
+{
+    func_0058F9E8(this);
+    ((Address *)this)->SetType((AddressType)1);
+    mField08 = 0;
+    mField10 = 0;
+}
+#endif
+
+XuidAddress::~XuidAddress()
+{
+    func_0058FA28(this);
+}
+
 class FeslAriesConnSlot {
 public:
     virtual void Slot0();
@@ -615,6 +1356,8 @@ public:
 
 class FeslAriesConnImpl {
 public:
+    FeslAriesConnImpl();
+    s32 ConnectSocket(InternetAddress *addr, bool nonBlocking);
     void DisconnectSocket();
     virtual void Slot0();
     virtual ~FeslAriesConnImpl();
@@ -627,8 +1370,32 @@ private:
     u64 mField10;
     u64 mField18;
     u8 mField20;
-    u8 pad21[0x07];
+    u8 mField21;
+    u8 pad22[0x06];
 };
+
+FeslAriesConnImpl::FeslAriesConnImpl()
+{
+    mField08 = func_005AD2F0(0x1000);
+    mField04 = 0;
+    mField10 = 0;
+    mField18 = 0;
+    mField20 = 0;
+    mField21 = 0;
+}
+
+s32 FeslAriesConnImpl::ConnectSocket(InternetAddress *addr, bool nonBlocking)
+{
+    if (mField08 == 0) {
+        return -0xCA;
+    }
+    mField10 = func_005982E8()->GetCurMillis();
+    s32 res = func_005AD4D0(mField08, "fesl.ea.com", addr->GetAddress(), addr->GetPort());
+    if (nonBlocking) {
+        func_005ADE68(mField08, 1);
+    }
+    return res;
+}
 
 void FeslAriesConnImpl::DisconnectSocket()
 {

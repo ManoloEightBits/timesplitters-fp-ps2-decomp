@@ -6,6 +6,7 @@ extern "C" {
     s64 func_00598808(s32, const char *, s64);
     u8 func_00598878(s32, const char *, u8);
     s32 func_00598988(s32, const char *, char *, unsigned int);
+    void func_005D9A18(char *, const char *, s32);
 }
 
 namespace Fesl {
@@ -16,9 +17,34 @@ public:
 
 class AccountCountryListItem {
 public:
+    s32 Init(Fesl::Transaction *t, int index);
     s32 GetDescription() const;
     s32 GetISOCode() const;
+
+private:
+    char mField00[0x80];
+    char mField80[0x04];
+    s32 mField84;
+    s32 mField88;
 };
+
+#ifdef NON_MATCHING
+s32 AccountCountryListItem::Init(Fesl::Transaction *t, int index)
+{
+    char buf[0x40] = "";
+    func_005D9A18(buf, "countryList.%d.description", index);
+    if (func_00598988((s32)t, buf, mField00, 0x80) != 0) {
+        func_005D9A18(buf, "countryList.%d.ISOCode", index);
+        func_00598988((s32)t, buf, mField80, 4);
+        func_005D9A18(buf, "countryList.%d.parentalControlAgeLimit", index);
+        mField84 = func_00598768((s32)t, buf, 0x12);
+        func_005D9A18(buf, "countryList.%d.registrationAgeLimit", index);
+        mField88 = func_00598768((s32)t, buf, 0xD);
+        return 1;
+    }
+    return 0;
+}
+#endif
 
 s32 AccountCountryListItem::GetDescription() const
 {

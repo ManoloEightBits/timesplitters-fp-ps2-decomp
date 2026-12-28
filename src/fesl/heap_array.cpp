@@ -2,6 +2,7 @@
 
 extern "C" {
 void func_0059B7F0(void *);
+void func_0059B848(void *);
 void func_005A7528(void *);
 void func_005A7F98(void *);
 void func_005A8208(void *);
@@ -60,8 +61,10 @@ template <class T>
 class SortedArray : public HeapArray<T> {
 public:
     SortedArray();
+    ~SortedArray();
     void Clear();
     void Allocate(int count);
+    T *Find(int ordering) const;
     s32 NumElements() const;
 
 private:
@@ -71,6 +74,23 @@ private:
 template <class T>
 SortedArray<T>::SortedArray() : HeapArray<T>(), mField08(0)
 {
+}
+
+template <class T>
+SortedArray<T>::~SortedArray()
+{
+    Clear();
+}
+
+template <class T>
+T *SortedArray<T>::Find(int ordering) const
+{
+    for (int i = 0; i < this->mField04; i++) {
+        if (mField08[i]->GetOrdering() == ordering) {
+            return mField08[i];
+        }
+    }
+    return 0;
 }
 
 template <class T>
@@ -141,6 +161,7 @@ void SortedArray<T>::Allocate(int count)
 class HeapString {
 public:
     HeapString() { func_0059B7F0(this); }
+    ~HeapString() { func_0059B848(this); }
 private:
     s32 mField00;
     s32 mField04;
@@ -149,6 +170,7 @@ private:
 class NameValuePair {
 public:
     NameValuePair() {}
+    ~NameValuePair() {}
 private:
     s32 mField00;
     s32 mField04;
@@ -157,6 +179,7 @@ private:
 class GameBrowserLobbyTemplateImpl {
 public:
     GameBrowserLobbyTemplateImpl() { func_005A7F98(this); }
+    s32 GetOrdering();
 private:
     u8 pad00[0x1C];
 };
@@ -164,6 +187,7 @@ private:
 class GameBrowserLobbyImpl {
 public:
     GameBrowserLobbyImpl() { func_005A7528(this); }
+    s32 GetOrdering();
 private:
     u8 pad00[0x44];
 };
@@ -171,6 +195,7 @@ private:
 class GameBrowserGameImpl {
 public:
     GameBrowserGameImpl() { func_005A8208(this); }
+    s32 GetOrdering();
 private:
     u8 pad00[0x88];
 };
@@ -178,6 +203,7 @@ private:
 class GameBrowserPlayerImpl {
 public:
     GameBrowserPlayerImpl() { func_005AA190(this); }
+    s32 GetOrdering();
 private:
     u8 pad00[0x30];
 };
@@ -188,6 +214,32 @@ public:
 private:
     u8 pad00[0x38];
 };
+
+template <>
+void HeapArray<HeapString>::Clear()
+{
+    if (mField00 != 0) {
+        for (int i = 0; i < mField04; i++) {
+            mField00[i].~HeapString();
+        }
+        func_0058FD98()->Free(mField00, 0);
+        mField00 = 0;
+    }
+    mField04 = 0;
+}
+
+template <>
+void HeapArray<NameValuePair>::Clear()
+{
+    if (mField00 != 0) {
+        for (int i = 0; i < mField04; i++) {
+            mField00[i].~NameValuePair();
+        }
+        func_0058FD98()->Free(mField00, 0);
+        mField00 = 0;
+    }
+    mField04 = 0;
+}
 
 /* The game has one copy of each constructor (C1 or C2); verify.py ignores the other (docs/STANDARDS.md). */
 template HeapArray<HeapString>::HeapArray();
@@ -234,6 +286,49 @@ template void SortedArray<GameBrowserLobbyImpl>::Clear();
 template void SortedArray<GameBrowserGameImpl>::Clear();
 template void SortedArray<GameBrowserPlayerImpl>::Clear();
 template void SortedArray<GameBrowserHostedPlayerImpl>::Clear();
+template SortedArray<GameBrowserLobbyTemplateImpl>::~SortedArray();
+template SortedArray<GameBrowserLobbyImpl>::~SortedArray();
+template SortedArray<GameBrowserGameImpl>::~SortedArray();
+template SortedArray<GameBrowserPlayerImpl>::~SortedArray();
+template SortedArray<GameBrowserHostedPlayerImpl>::~SortedArray();
+template GameBrowserLobbyTemplateImpl *SortedArray<GameBrowserLobbyTemplateImpl>::Find(int) const;
+template GameBrowserLobbyImpl *SortedArray<GameBrowserLobbyImpl>::Find(int) const;
+template GameBrowserGameImpl *SortedArray<GameBrowserGameImpl>::Find(int) const;
+template GameBrowserPlayerImpl *SortedArray<GameBrowserPlayerImpl>::Find(int) const;
+#ifdef NON_MATCHING
+template <class T>
+void QuickSort(T **arr, int left, int right, int (*cmp)(T *, T *))
+{
+    int i = left;
+    int j = right;
+    T *pivot = arr[(left + right) / 2];
+    while (i <= j) {
+        while (cmp(arr[i], pivot) < 0) {
+            i++;
+        }
+        while (cmp(pivot, arr[j]) < 0) {
+            j--;
+        }
+        if (i <= j) {
+            T *tmp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = tmp;
+            i++;
+            j--;
+        }
+    }
+    if (left < j) {
+        QuickSort(arr, left, j, cmp);
+    }
+    if (i < right) {
+        QuickSort(arr, i, right, cmp);
+    }
+}
+
+template void QuickSort<GameBrowserGameImpl>(GameBrowserGameImpl **, int, int, int (*)(GameBrowserGameImpl *, GameBrowserGameImpl *));
+template void QuickSort<GameBrowserPlayerImpl>(GameBrowserPlayerImpl **, int, int, int (*)(GameBrowserPlayerImpl *, GameBrowserPlayerImpl *));
+#endif
+
 #ifdef NON_MATCHING
 template void SortedArray<GameBrowserLobbyTemplateImpl>::Allocate(int);
 template void SortedArray<GameBrowserLobbyImpl>::Allocate(int);

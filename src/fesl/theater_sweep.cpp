@@ -2,12 +2,27 @@
 
 extern "C" {
     void func_00597230();
+    void func_00598720(void *, const char *, s32);
     s32 func_00598768(void *, const char *, s32);
-    void func_00598988(void *, const char *, void *, s32);
+    void func_00598858(void *, const char *, u8);
+    void func_005988A0(void *, const char *, const char *);
+    s32 func_00598988(void *, const char *, void *, s32);
     void func_005989F0(void *);
+    s32 func_005A0668(s32, s32, s32);
+    void func_005D9A18(char *, const char *, ...);
+    u32 func_005DA340(const char *);
 }
 
 namespace Fesl {
+class NameValuePair {
+public:
+    const char *GetName() const;
+    const char *GetValue() const;
+
+private:
+    s32 mField00;
+    s32 mField04;
+};
 class Transaction {
 public:
     void SetKind(int);
@@ -362,12 +377,29 @@ void TheaterReserveTuple::SetUserId(long arg1)
     *((s64 *)this) = arg1;
 }
 
+enum TheaterAbuseType {};
+
 class TheaterServiceImpl {
 public:
     void InitTxn(Fesl::Transaction *t, int kind);
+    void Login(Fesl::Transaction *t, const char *cid, const char *mac, const char *sku, const char *lkey, const char *name);
+    void GetLobbyList(Fesl::Transaction *t, bool favOnly, bool notFull, bool notPriv, unsigned int minSize, const Fesl::NameValuePair *pairs, unsigned int count, char *favPlayer, char *favGame, const char *favPlayerUid, const char *favGameUid);
+    void GetGameList(Fesl::Transaction *t, int lid, bool favOnly, bool notFull, bool notPriv, unsigned int minSize, const Fesl::NameValuePair *pairs, unsigned int count, const char *favPlayer, const char *favGame, int gid, int countParam, const char *favPlayerUid, const char *favGameUid);
     void GetRegionList(Fesl::Transaction *t);
+    void GetGameData(Fesl::Transaction *t, int lid, int gid);
+    void UpdateGameDetails(Fesl::Transaction *t, const Fesl::NameValuePair *pairs, unsigned int count);
+    void UpdatePlayerData(Fesl::Transaction *t, int pid, const Fesl::NameValuePair *pairs, unsigned int count);
+    void UpdateBracket(Fesl::Transaction *t, bool start);
+    void EnterGameRequest(Fesl::Transaction *t, int lid, int gid, int port);
+    void LeaveGame(Fesl::Transaction *t, int lid, int gid);
+    void EnterGameHostResponse(Fesl::Transaction *t, bool allowed, int pid, int reason);
+    void PlayerEntered(Fesl::Transaction *t, int pid, const Fesl::NameValuePair *pairs, unsigned int count);
+    void PlayerExited(Fesl::Transaction *t, int pid);
     void RemoveGame(Fesl::Transaction *t);
     void Ping(Fesl::Transaction *t);
+    void GameKeepAlive(Fesl::Transaction *t, int timo);
+    void ReportAbuse(Fesl::Transaction *t, int lid, int gid, int pid, TheaterAbuseType type, const char *reason);
+    void ResumeKeptGame(Fesl::Transaction *t, const char *ugid, const char *secret, int port, int intPort);
 };
 
 void TheaterServiceImpl::InitTxn(Fesl::Transaction *t, int kind)
@@ -390,6 +422,208 @@ void TheaterServiceImpl::RemoveGame(Fesl::Transaction *t)
 void TheaterServiceImpl::Ping(Fesl::Transaction *t)
 {
     InitTxn(t, 0x50494E47);
+}
+
+void TheaterServiceImpl::GetGameData(Fesl::Transaction *t, int lid, int gid)
+{
+    InitTxn(t, 0x47444154);
+    func_00598720(t, "LID", lid);
+    func_00598720(t, "GID", gid);
+}
+
+void TheaterServiceImpl::UpdateBracket(Fesl::Transaction *t, bool start)
+{
+    InitTxn(t, 0x55425241);
+    func_00598858(t, "START", start);
+}
+
+void TheaterServiceImpl::EnterGameRequest(Fesl::Transaction *t, int lid, int gid, int port)
+{
+    InitTxn(t, 0x4547414D);
+    func_00598720(t, "LID", lid);
+    func_00598720(t, "GID", gid);
+    func_00598720(t, "PORT", port);
+}
+
+void TheaterServiceImpl::LeaveGame(Fesl::Transaction *t, int lid, int gid)
+{
+    InitTxn(t, 0x45434E4C);
+    func_00598720(t, "LID", lid);
+    func_00598720(t, "GID", gid);
+}
+
+void TheaterServiceImpl::EnterGameHostResponse(Fesl::Transaction *t, bool allowed, int pid, int reason)
+{
+    char buf[0x20];
+    InitTxn(t, 0x45475253);
+    func_00598858(t, "ALLOWED", allowed);
+    func_00598720(t, "PID", pid);
+    func_005D9A18(buf, "%d", reason);
+    if (!allowed) {
+        func_005988A0(t, "REASON", buf);
+    }
+}
+
+void TheaterServiceImpl::PlayerExited(Fesl::Transaction *t, int pid)
+{
+    InitTxn(t, 0x504C5654);
+    func_00598720(t, "PID", pid);
+}
+
+void TheaterServiceImpl::GameKeepAlive(Fesl::Transaction *t, int timo)
+{
+    InitTxn(t, 0x4B454550);
+    func_00598720(t, "TIMO", timo);
+}
+
+void TheaterServiceImpl::Login(Fesl::Transaction *t, const char *cid, const char *mac, const char *sku, const char *lkey, const char *name)
+{
+    InitTxn(t, 0x55534552);
+    func_005988A0(t, "CID", cid);
+    func_005988A0(t, "MAC", mac);
+    func_005988A0(t, "SKU", sku);
+    func_005988A0(t, "LKEY", lkey);
+    func_005988A0(t, "NAME", name);
+}
+
+void TheaterServiceImpl::UpdateGameDetails(Fesl::Transaction *t, const Fesl::NameValuePair *pairs, unsigned int count)
+{
+    InitTxn(t, 0x55474445);
+    s32 n = count;
+    if (n > 0) {
+        do {
+            char buf[0x40] = "";
+            n--;
+            func_005D9A18(buf, "D-%s", pairs->GetName());
+            func_005988A0(t, buf, pairs->GetValue());
+            pairs++;
+        } while (n != 0);
+    }
+}
+
+#ifdef NON_MATCHING
+void TheaterServiceImpl::UpdatePlayerData(Fesl::Transaction *t, int pid, const Fesl::NameValuePair *pairs, unsigned int count)
+{
+    InitTxn(t, 0x55504C41);
+    func_00598720(t, "PID", pid);
+    s32 n = count;
+    if (n > 0) {
+        do {
+            char buf[0x40] = "";
+            n--;
+            func_005D9A18(buf, "P-%s", pairs->GetName());
+            func_005988A0(t, buf, pairs->GetValue());
+            pairs++;
+        } while (n != 0);
+    }
+}
+
+void TheaterServiceImpl::PlayerEntered(Fesl::Transaction *t, int pid, const Fesl::NameValuePair *pairs, unsigned int count)
+{
+    InitTxn(t, 0x50454E54);
+    func_00598720(t, "PID", pid);
+    s32 n = count;
+    if (n > 0) {
+        do {
+            char buf[0x40] = "";
+            n--;
+            func_005D9A18(buf, "P-%s", pairs->GetName());
+            func_005988A0(t, buf, pairs->GetValue());
+            pairs++;
+        } while (n != 0);
+    }
+}
+#endif
+
+void TheaterServiceImpl::ResumeKeptGame(Fesl::Transaction *t, const char *ugid, const char *secret, int port, int intPort)
+{
+    InitTxn(t, 0x4847414D);
+    func_005988A0(t, "SECRET", secret);
+    func_005988A0(t, "UGID", ugid);
+    func_00598720(t, "PORT", port);
+    s32 addr = func_005A0668(0x61646472, 0, 0);
+    if (addr > 0) {
+        func_00598720(t, "INT-PORT", intPort);
+        func_00598720(t, "INT-IP", addr);
+    }
+}
+
+void TheaterServiceImpl::ReportAbuse(Fesl::Transaction *t, int lid, int gid, int pid, TheaterAbuseType type, const char *reason)
+{
+    InitTxn(t, 0x41425553);
+    func_00598720(t, "LID", lid);
+    func_00598720(t, "GID", gid);
+    if (pid != 0) {
+        func_00598720(t, "PID", pid);
+    }
+    const char *typeStr = 0;
+    switch (type) {
+    case 1:
+        typeStr = "Language";
+        break;
+    case 2:
+        typeStr = "Harassment";
+        break;
+    case 3:
+        typeStr = "Cheating";
+        break;
+    case 4:
+        typeStr = "Illegal";
+        break;
+    case 5:
+        typeStr = "General";
+        break;
+    case 6:
+        typeStr = "Other";
+        break;
+    }
+    if (typeStr != 0) {
+        func_005988A0(t, "TYPE", typeStr);
+    }
+    if (reason != 0 && func_005DA340(reason) != 0) {
+        func_005988A0(t, "REASON", reason);
+    }
+}
+
+void TheaterServiceImpl::GetLobbyList(Fesl::Transaction *t, bool favOnly, bool notFull, bool notPriv, unsigned int minSize, const Fesl::NameValuePair *pairs, unsigned int count, char *favPlayer, char *favGame, const char *favPlayerUid, const char *favGameUid)
+{
+    InitTxn(t, 0x4C4C5354);
+    func_00598858(t, "FILTER-FAV-ONLY", favOnly);
+    func_00598858(t, "FILTER-NOT-FULL", notFull);
+    func_00598858(t, "FILTER-NOT-PRIVATE", notPriv);
+    func_00598720(t, "FILTER-MIN-SIZE", minSize);
+    for (unsigned int i = 0; i < count; i++) {
+        char buf[0x40] = "";
+        func_005D9A18(buf, "FILTER-ATTR-%s", pairs[i].GetName());
+        func_005988A0(t, buf, pairs[i].GetValue());
+    }
+    func_005988A0(t, "FAV-PLAYER", favPlayer);
+    func_005988A0(t, "FAV-GAME", favGame);
+    func_005988A0(t, "FAV-PLAYER-UID", favPlayerUid);
+    func_005988A0(t, "FAV-GAME-UID", favGameUid);
+}
+
+void TheaterServiceImpl::GetGameList(Fesl::Transaction *t, int lid, bool favOnly, bool notFull, bool notPriv, unsigned int minSize, const Fesl::NameValuePair *pairs, unsigned int count, const char *favPlayer, const char *favGame, int gid, int countParam, const char *favPlayerUid, const char *favGameUid)
+{
+    InitTxn(t, 0x474C5354);
+    func_00598720(t, "LID", lid);
+    func_00598858(t, "FILTER-FAV-ONLY", favOnly);
+    func_00598858(t, "FILTER-NOT-FULL", notFull);
+    func_00598858(t, "FILTER-NOT-PRIVATE", notPriv);
+    func_00598720(t, "FILTER-MIN-SIZE", minSize);
+    for (unsigned int i = 0; i < count; i++) {
+        char buf[0x40] = "";
+        func_005D9A18(buf, "FILTER-ATTR-%s", pairs[i].GetName());
+        func_005988A0(t, buf, pairs[i].GetValue());
+    }
+    func_005988A0(t, "FAV-PLAYER", favPlayer);
+    func_005988A0(t, "FAV-GAME", favGame);
+    if (gid != 0) {
+        func_00598720(t, "GID", gid);
+    }
+    func_00598720(t, "COUNT", countParam);
+    func_005988A0(t, "FAV-PLAYER-UID", favPlayerUid);
+    func_005988A0(t, "FAV-GAME-UID", favGameUid);
 }
 
 } // namespace Fesl
