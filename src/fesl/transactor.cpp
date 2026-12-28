@@ -219,11 +219,11 @@ public:
     void *mArg;                    /* 0x14 */
 };
 
-class UnkObj59BC48 {
+class HeapList {
 public:
-    UnkObj59BC48() { func_0059BC48(this); }
-    ~UnkObj59BC48() { func_0059BC70(this); }
-    s32 func_005FEB10();
+    HeapList() { func_0059BC48(this); }
+    ~HeapList() { func_0059BC70(this); }
+    s32 NumElements();
 
 private:
     u8 pad00[0x0C];
@@ -305,7 +305,7 @@ private:
     TransactionState mStates[32];  /* 0x30 */
     AsyncCallback mCallbacks[32];  /* 0x530 */
     StateMachine *mStateMachine;   /* 0x830 */
-    UnkObj59BC48 mQueue;           /* 0x834 */
+    HeapList mQueue;           /* 0x834 */
 };
 
 TransactorImpl::TransactorImpl(ServiceHubImpl *hub)
@@ -605,7 +605,7 @@ int TransactorImpl::func_0059A3A0(Transaction *t, const char *tag)
     if (mPacketize->ShouldFragment(t)) {
         return func_0059A448(t);
     }
-    if (mQueue.func_005FEB10() != 0) {
+    if (mQueue.NumElements() != 0) {
         return func_0059A6B0(t);
     }
     return func_0059A798(t, tag, mTransport);
@@ -773,7 +773,7 @@ void TransactorImpl::Idle(unsigned long now)
     if (mNextTimeout != 0 && now >= mNextTimeout) {
         func_0059AE18(now);
     }
-    if (mQueue.func_005FEB10() != 0) {
+    if (mQueue.NumElements() != 0) {
         int err = func_0059A798((Transaction *)func_0059BD70(&mQueue), "->Q", mTransport);
         func_00592198()->AssertNoError(err, "err", TRANSACTOR_FILE, 0x2D8);
         if (err == 0) {

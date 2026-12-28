@@ -13,30 +13,6 @@ void func_005A2F48(s32, s32);      // 0x005A2F48
 
 void func_005A3460(s32, s32);      // 0x005A3460
 
-void func_005A3BD8(s32, s32);      // 0x005A3BD8
-
-void func_005A3C88(s32, s32);      // 0x005A3C88
-
-void func_005A6118(s32, s32);      // 0x005A6118
-
-void func_005A6258(s32, s32);      // 0x005A6258
-
-void func_005A6620(s32, s32);      // 0x005A6620
-
-void func_005A6770(s32, s32);      // 0x005A6770
-
-void func_005A6A00(s32, s32);      // 0x005A6A00
-
-void func_005A6B00(s32, s32);      // 0x005A6B00
-
-void func_005A6BC0(s32, s32);      // 0x005A6BC0
-
-void func_005A6CF8(s32, s32, s32); // 0x005A6CF8
-
-void func_005A70D0(s32, s32);      // 0x005A70D0
-
-void func_005A7190(s32, s32);      // 0x005A7190
-
 void func_005C8640();              // 0x005C8640
 
 void func_005FEA10(s32, s32, s32); // 0x005FEA10
@@ -50,8 +26,6 @@ void func_00608888(s32, s32);      // 0x00608888
 extern s32 data_0070C048;
 
 extern s32 data_0070C160;
-
-extern s32 data_0070C2D0;
 
 extern s32 data_0070C370;
 
@@ -162,94 +136,12 @@ s32 func_005A3300(s32 arg0)
     return temp_v0;
 }
 
-void func_005A39A0(s32 **arg0)
-{
-    *arg0 = &data_0070C2D0;
-}
-
-void func_005A39B0(s32 **arg0)
-{
-    *arg0 = &data_0070C2D0;
-}
-
-void func_005A39C0(s32 **arg0)
-{
-    *arg0 = &data_0070C2D0;
-    func_005C8640();
-}
-
-void func_005A3D38(s32 arg0, s32 arg1)
-{
-    func_005A3BD8(arg1, arg0);
-}
-
-void func_005A3D58(s32 arg0, s32 arg1)
-{
-    func_005A3C88(arg1, arg0);
-}
-
-void func_005A3D78(s32 arg0, s32 arg1)
-{
-    func_005A6CF8(arg1, arg0, 1);
-}
-
-void func_005A3DA0(s32 arg0, s32 arg1)
-{
-    func_005A70D0(arg1, arg0);
-}
-
-void func_005A3DC0(s32 arg0, s32 arg1)
-{
-    func_005A7190(arg1, arg0);
-}
-
-void func_005A3DE0(s32 arg0, s32 arg1)
-{
-    func_005A6620(arg1, arg0);
-}
-
-void func_005A3E00(s32 arg0, s32 arg1)
-{
-    func_005A6770(arg1, arg0);
-}
-
-void func_005A3E20(s32 arg0, s32 arg1)
-{
-    func_005A6A00(arg1, arg0);
-}
-
-void func_005A3E40(s32 arg0, s32 arg1)
-{
-    func_005A6B00(arg1, arg0);
-}
-
-void func_005A3E60(s32 arg0, s32 arg1)
-{
-    func_005A6BC0(arg1, arg0);
-}
-
-void func_005A3E80(s32 arg0, s32 arg1)
-{
-    func_005A6118(arg1, arg0);
-}
-
-void func_005A3EA0(s32 arg0, s32 arg1)
-{
-    func_005A6258(arg1, arg0);
-}
-
 typedef struct UnkObj5A39E8
 {
     char pad00[0x28];
     s32 mField28; /* 0x28 */
     s32 mField2C; /* 0x2C */
 } UnkObj5A39E8;
-
-void func_005A39E8(UnkObj5A39E8 *arg0, s32 arg1)
-{
-    arg0->mField28 = arg1;
-    arg0->mField2C = 0;
-}
 
 extern s32 data_00772D40;
 
@@ -284,11 +176,6 @@ typedef struct UnkObj5A39E0
     char pad00[0x1C];
     s32 mField1C; /* 0x1C */
 } UnkObj5A39E0;
-
-void func_005A39E0(UnkObj5A39E0 *arg0, s32 arg1)
-{
-    arg0->mField1C = arg1;
-}
 
 extern s32 data_0070B758;
 
@@ -645,61 +532,3 @@ void func_005A3060(s32 **arg0)
     func_005A7440(arg0);
 }
 
-void func_00609E68(s32, s32);
-void func_00609EF8(s32, s32);
-s32 func_00609F78(s32, s32);
-void func_0059B890(s32, s32);
-
-/* Synthesized from m2c (0x005A39F8) */
-void func_005A39F8(s32 arg0, s32 *arg1, s32 arg2)
-{
-    s32 temp_s3;
-    s32 temp_v0;
-    s32 var_s2;
-
-    temp_s3 = arg0 + 0x2F0;
-    func_00609E68(temp_s3, arg2);
-    func_00609EF8(arg0 + 0x308, arg2);
-    for (var_s2 = 0; var_s2 < arg2; var_s2++)
-    {
-        temp_v0 = func_00609F78(temp_s3, var_s2);
-        func_0059B890(temp_v0, *((s32 *)((var_s2 * 4) + (u8 *)arg1)));
-    }
-    return;
-}
-
-/* Synthesized from m2c (0x005A3A98) */
-void func_005A3A98(s32 arg0, s32 *arg1, s32 arg2)
-{
-    s32 temp_s3;
-    s32 temp_v0;
-    s32 var_s2;
-
-    temp_s3 = arg0 + 0x2F8;
-    func_00609E68(temp_s3, arg2);
-    func_00609EF8(arg0 + 0x310, arg2);
-    for (var_s2 = 0; var_s2 < arg2; var_s2++)
-    {
-        temp_v0 = func_00609F78(temp_s3, var_s2);
-        func_0059B890(temp_v0, *((s32 *)((var_s2 * 4) + (u8 *)arg1)));
-    }
-    return;
-}
-
-/* Synthesized from m2c (0x005A3B38) */
-void func_005A3B38(s32 arg0, s32 *arg1, s32 arg2)
-{
-    s32 temp_s3;
-    s32 temp_v0;
-    s32 var_s2;
-
-    temp_s3 = arg0 + 0x300;
-    func_00609E68(temp_s3, arg2);
-    func_00609EF8(arg0 + 0x318, arg2);
-    for (var_s2 = 0; var_s2 < arg2; var_s2++)
-    {
-        temp_v0 = func_00609F78(temp_s3, var_s2);
-        func_0059B890(temp_v0, *((s32 *)((var_s2 * 4) + (u8 *)arg1)));
-    }
-    return;
-}

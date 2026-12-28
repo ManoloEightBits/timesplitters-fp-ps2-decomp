@@ -87,6 +87,10 @@ flag since 2026-12-28; everything matched there comes out the same without it.
   `func_0058FD98()->Alloc(size, 0)`; inside the call it is worked out after the object is fetched.
 - **`switch` that sets a variable**, with `break` and `default`, and one `return` at the end, where the constants 1, 2 and 0
   are loaded in the delay slots (`TheaterGameRemovedResult::GetType`).
+- **One local for several uses, or one for each**, decides which saved register each value gets: `GameBrowserImpl::func_005A5250`
+  needs the array and the count declared once for its three blocks, and `func_005A6770` a local of its own for each address.
+- **A flag read with `srl`, `andi 1`, `andi 0xFF`** is a one-bit field copied to a `u8` local before the test
+  (`GameBrowserImpl::OnProbeResult`); as a `bool` it comes out with `sra` and without the second `andi`.
 - **One index for two loops** (`unsigned int i;` before both) where the second starts by copying the first one's zero.
 - **The order of the cases** of a `switch` shows in the jump table: the first block after the jump is the first in the
   source (`MessengerServiceImpl::SetPresence` begins with case 2).

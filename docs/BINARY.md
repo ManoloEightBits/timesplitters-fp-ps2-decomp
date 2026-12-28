@@ -478,6 +478,13 @@ From the paths in the assertions: `httpfileservice.cpp` (`HTTPAction`, `HTTPActi
 `ConnMade`, `ConnBroken`, `ConnError`, `PacketArrived` (from the thunks of `TransactorImpl`). An Aries packet over UDP is
 three big-endian words (type, code, length with the header) and at most 0x200 bytes in all.
 
+`gamebrowser.cpp` (`GameBrowserImpl`, `0x005A3348..0x005A7440`, vtable `0x0070C1C8`, 0x728 bytes) is what the game talks to for its
+online and LAN games. Its state goes 0 disconnected, 1 `ConnectingNetwork`, 2 `ConnectingProtocol`, 3 connected, 4 `LoggingIn`,
+5 logged in (the names are in its assertions). It keeps the lobby templates, the lobbies, up to four requests to enter a
+game and the game hosted here. The state of a hosted player is 1 `RequestingApproval`, 2 let in, 3 `PendingActive`, 4 active. To
+enter a game it asks the theater, waits in the queue if there is one (error `queu`), and probes the host's public address and
+then its internal one.
+
 ### Library functions named from *TimeSplitters 2* (2026-12-28)
 
 `ts2_library.py` finds 160 library functions that are the same code in the *TimeSplitters 2* demo, word by word but for the addresses,
