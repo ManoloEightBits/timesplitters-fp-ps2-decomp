@@ -1,8 +1,10 @@
 #include "common/types.h"
+#include "fesl/service_impl.h"
 
 /* TheaterServiceImpl: writes the requests of the theater service (0x00605E28..0x006071F0). */
 
 extern "C" {
+    void func_005971A8(void *self);
     void func_00598720(void *, const char *, s32);
     void func_00598858(void *, const char *, u8);
     void func_005988A0(void *, const char *, const char *);
@@ -12,6 +14,7 @@ extern "C" {
     void func_005D9DB8(char *, const char *);
     void func_005D9A18(char *, const char *, ...);
     u32 func_005DA340(const char *);
+    extern Fesl::TransactionKind *D_00702D48[];
 }
 
 const char *D_00771024 = "2";
@@ -51,6 +54,7 @@ private:
 class Transaction {
 public:
     void SetKind(int);
+    int GetKind() const;
     void SetAllowedServiceState(int);
 };
 
@@ -70,8 +74,24 @@ enum TheaterAbuseType {};
 enum TheaterJoinMode {};
 enum TheaterReserveAction {};
 
-class TheaterServiceImpl {
+class TheaterService {
 public:
+    FESL_SLOTS_4(SlotA)
+    FESL_SLOTS_4(SlotB)
+    FESL_SLOTS_4(SlotC)
+    FESL_SLOTS_4(SlotD)
+    FESL_SLOTS_4(SlotE)
+    FESL_SLOTS_4(SlotF)
+};
+
+class TheaterServiceImpl : public TheaterService, public ServiceImpl {
+public:
+    TheaterServiceImpl(ServiceHubImpl *hub);
+    s32 GetTransactor();
+    TransactionKind *GetTransactionKind(const Transaction *t);
+    virtual void SlotA0();
+    virtual ~TheaterServiceImpl();
+    static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
     void InitTxn(Fesl::Transaction *t, int kind);
     void Connect(Fesl::Transaction *t, const char *prod, const char *vers, const char *plat, const char *locale);
     void Login(Fesl::Transaction *t, const char *cid, const char *mac, const char *sku, const char *lkey, const char *name);
@@ -96,6 +116,25 @@ public:
     void ReservePlayers(Fesl::Transaction *t, long *uids, unsigned int count, TheaterReserveAction action, int timo);
     void ResumeKeptGame(Fesl::Transaction *t, const char *ugid, const char *secret, int port, int intPort);
 };
+
+TheaterServiceImpl::TheaterServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
+TheaterServiceImpl::~TheaterServiceImpl() { func_005971A8(this); }
+
+TransactionKind *TheaterServiceImpl::GetTransactionKind(const Transaction *t)
+{
+    int kind = t->GetKind();
+    if (kind == -1) {
+        return 0;
+    }
+    for (TransactionKind **p = D_00702D48; *p != 0; p++) {
+        if ((*p)->GetTransactionKind() == kind) {
+            return *p;
+        }
+    }
+    return 0;
+}
+
+s32 TheaterServiceImpl::GetTransactor() { return func_00596298(Slot0()); }
 
 void TheaterServiceImpl::InitTxn(Fesl::Transaction *t, int kind)
 {

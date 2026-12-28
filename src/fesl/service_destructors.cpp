@@ -1020,50 +1020,6 @@ void BlobServiceImpl::TopNBlobRatings(Transaction *t, int downloadMin, int downl
     }
 }
 
-class MessengerService {
-public:
-    SLOTS_4(SlotA)
-    SLOTS_4(SlotB)
-    SLOTS_4(SlotC)
-    SLOTS_4(SlotD)
-    SLOTS_4(SlotE)
-    SLOTS_4(SlotF)
-    virtual void Last0();
-    virtual void Last1();
-};
-
-class MessengerServiceImpl : public MessengerService, public ServiceImpl {
-public:
-    MessengerServiceImpl(ServiceHubImpl *hub);
-    s32 GetTransactor();
-    TransactionKind *GetTransactionKind(const Transaction *t);
-    virtual void SlotA0();
-    virtual ~MessengerServiceImpl();
-    static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
-};
-
-MessengerServiceImpl::MessengerServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
-MessengerServiceImpl::~MessengerServiceImpl() { func_00593470(this); }
-
-s32 MessengerServiceImpl::GetTransactor()
-{
-    return func_00596290(Slot0());
-}
-
-TransactionKind *MessengerServiceImpl::GetTransactionKind(const Transaction *t)
-{
-    int kind = t->GetKind();
-    if (kind == -1) {
-        return 0;
-    }
-    for (TransactionKind **p = D_007029C0; *p != 0; p++) {
-        if ((*p)->GetTransactionKind() == kind) {
-            return *p;
-        }
-    }
-    return 0;
-}
-
 class RankingService {
 public:
     SLOTS_4(SlotA)
@@ -1244,45 +1200,6 @@ void RankingServiceImpl::GetDateRange(Transaction *t, const char *key, RankingPe
     func_005988A0(t, "key", key);
     func_00598720(t, "periodId", period);
 }
-
-class TheaterService {
-public:
-    SLOTS_4(SlotA)
-    SLOTS_4(SlotB)
-    SLOTS_4(SlotC)
-    SLOTS_4(SlotD)
-    SLOTS_4(SlotE)
-    SLOTS_4(SlotF)
-};
-
-class TheaterServiceImpl : public TheaterService, public ServiceImpl {
-public:
-    TheaterServiceImpl(ServiceHubImpl *hub);
-    s32 GetTransactor();
-    TransactionKind *GetTransactionKind(const Transaction *t);
-    virtual void SlotA0();
-    virtual ~TheaterServiceImpl();
-    static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
-};
-
-TheaterServiceImpl::TheaterServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
-TheaterServiceImpl::~TheaterServiceImpl() { func_005971A8(this); }
-
-TransactionKind *TheaterServiceImpl::GetTransactionKind(const Transaction *t)
-{
-    int kind = t->GetKind();
-    if (kind == -1) {
-        return 0;
-    }
-    for (TransactionKind **p = D_00702D48; *p != 0; p++) {
-        if ((*p)->GetTransactionKind() == kind) {
-            return *p;
-        }
-    }
-    return 0;
-}
-
-s32 TheaterServiceImpl::GetTransactor() { return func_00596298(Slot0()); }
 
 class ChunkService {
 public:
@@ -1616,33 +1533,5 @@ public:
 private:
     u8 pad00[0x10];
 };
-
-class DemanglerProbe {
-public:
-    DemanglerProbe();
-private:
-    u8 pad00[0x10];
-    InternetAddress mAddr;
-};
-
-DemanglerProbe::DemanglerProbe()
-{
-    func_00592E28(this);
-}
-
-class XuidAddress {
-public:
-    virtual void Dummy();
-    virtual ~XuidAddress();
-private:
-    u8 pad04[0x04];
-    s64 mField08;
-    s64 mField10;
-};
-
-XuidAddress::~XuidAddress()
-{
-    func_0058FA28(this);
-}
 
 } // namespace Fesl

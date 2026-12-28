@@ -22,6 +22,7 @@ class Transaction {
 public:
     char *GetBuffer() const;
     int GetSize() const;
+    int GetKind() const;
     void SetKind(int kind);
     void SetBuffer(char *buffer);
     void SetSize(unsigned int size);

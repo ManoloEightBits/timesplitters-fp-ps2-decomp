@@ -1,13 +1,15 @@
 #include "fesl/messenger.h"
+#include "fesl/service_impl.h"
 
-/* The requests of the messenger service: 0x00603CB8..0x00605028. Its constructor, destructor and getters are in
-   service_destructors.cpp, with those of the other services. */
+/* The requests of the messenger service: 0x00603CB8..0x00605028. */
 
 extern "C" {
+void func_00593470(void *self);
 void func_00598720(void *, const char *, s32);
 void func_005988A0(void *, const char *, const char *);
 void func_005989F0(void *);
 u32 func_005DA340(const char *); /* strlen */
+extern Fesl::TransactionKind *D_007029C0[];
 }
 
 namespace Fesl {
@@ -22,8 +24,26 @@ enum MessengerRosterType {};
 enum MessengerAttributeType {};
 enum MessengerRosterResponse {};
 
-class MessengerServiceImpl {
+class MessengerService {
 public:
+    FESL_SLOTS_4(SlotA)
+    FESL_SLOTS_4(SlotB)
+    FESL_SLOTS_4(SlotC)
+    FESL_SLOTS_4(SlotD)
+    FESL_SLOTS_4(SlotE)
+    FESL_SLOTS_4(SlotF)
+    virtual void Last0();
+    virtual void Last1();
+};
+
+class MessengerServiceImpl : public MessengerService, public ServiceImpl {
+public:
+    MessengerServiceImpl(ServiceHubImpl *hub);
+    s32 GetTransactor();
+    TransactionKind *GetTransactionKind(const Transaction *t);
+    virtual void SlotA0();
+    virtual ~MessengerServiceImpl();
+    static void operator delete(void *p, u32 size) { func_00592EC0(p, size); }
     void XBLSetupCrossTitleJoin(char const* arg1);
     void InitTxn(Fesl::Transaction *t, int kind);
     void Authenticate(Fesl::Transaction *t, const char *lkey, const char *prod, const char *vers, const char *pres, const char *rsrc);
@@ -50,6 +70,28 @@ public:
     void GetEmailForwarding(Fesl::Transaction *t);
     void Ping(Fesl::Transaction *t, char *buf, unsigned int size);
 };
+
+MessengerServiceImpl::MessengerServiceImpl(ServiceHubImpl *hub) : ServiceImpl(hub) {}
+MessengerServiceImpl::~MessengerServiceImpl() { func_00593470(this); }
+
+s32 MessengerServiceImpl::GetTransactor()
+{
+    return func_00596290(Slot0());
+}
+
+TransactionKind *MessengerServiceImpl::GetTransactionKind(const Transaction *t)
+{
+    int kind = t->GetKind();
+    if (kind == -1) {
+        return 0;
+    }
+    for (TransactionKind **p = D_007029C0; *p != 0; p++) {
+        if ((*p)->GetTransactionKind() == kind) {
+            return *p;
+        }
+    }
+    return 0;
+}
 
 void MessengerServiceImpl::XBLSetupCrossTitleJoin(char const* arg1)
 {

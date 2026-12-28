@@ -2,6 +2,7 @@
 
 extern "C" {
 void func_0058FA28(void *);
+void func_00592E28(void *);
 void func_00592EC0(void *, u32);
 void func_00596E38(void *, void *);
 void func_005A2D18(void *);
@@ -51,6 +52,19 @@ public:
     InternetAddress();
     virtual void KeyFunc();
 };
+
+class DemanglerProbe {
+public:
+    DemanglerProbe();
+private:
+    u8 pad00[0x10];
+    InternetAddress mAddr;
+};
+
+DemanglerProbe::DemanglerProbe()
+{
+    func_00592E28(this);
+}
 
 class AriesPacket {
 public:

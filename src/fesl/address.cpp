@@ -1,5 +1,9 @@
 #include "common/types.h"
 
+extern "C" {
+void func_0058FA28(void *);
+}
+
 /* Fesl's addresses. The destructor of InternetAddress is implicit: the game's own files made the copy in the binary
    (0x005F8900, with the game's frame pointer), so it is not matched here. */
 
@@ -29,6 +33,7 @@ public:
 class XuidAddress : public Address {
 public:
     XuidAddress();
+    virtual ~XuidAddress();
     virtual void KeyFunc();
 
 private:
@@ -45,6 +50,10 @@ XuidAddress::XuidAddress()
     SetType((AddressType)1);
     mXuid[0] = 0;
     mPort = 0;
+}
+
+XuidAddress::~XuidAddress()
+{
 }
 
 } // namespace Fesl
