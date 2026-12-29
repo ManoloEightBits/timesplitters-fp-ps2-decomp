@@ -522,7 +522,8 @@ void func_004E8980(s32, s32);
 void func_004EA760(s32);
 
 /* Synthesized from m2c (0x002E6558) */
-void func_002E6558(void)
+// name: TS2 OPM53 SCUS-97176 symtab gunRestart (gun/gun.c)
+void gunRestart(void)
 {
     s32 *var_t3;
     s32 var_t2;
@@ -737,7 +738,8 @@ typedef struct UnkObj2E63E8_elem
     s32 mField50; /* 0x50 */
 } UnkObj2E63E8_elem;
 
-void func_002E63E8(void)
+// name: TS2 OPM53 SCUS-97176 symtab gunPreload (gun/gun.c)
+void gunPreload(void)
 {
     if (!(((UnkObj2E63E8_elem *)(u8 *)(&lvinfo))->mField50 & 0x100000) || ((lvlevelnum != 0x64) && (lvlevelnum != 0x66) && !(((UnkObj2E63E8_elem *)(u8 *)(&lvinfo))->mField50 & 0x40) && (((UnkObj2E63E8_elem *)(u8 *)(&lvinfo))->mField4D == 0xA)))
     {
@@ -748,10 +750,11 @@ void func_002E63E8(void)
 }
 
 /* Synthesized from m2c (0x002E65E0) */
-void func_002E65E0(void)
+// name: TS2 OPM53 SCUS-97176 symtab gunReset (gun/gun.c)
+void gunReset(void)
 {
     func_002E62B8(1);
-    func_002E6558();
+    gunRestart();
     return;
 }
 
@@ -1494,7 +1497,7 @@ typedef struct UnkObj2E5AE8_sp0
 {
     char pad00[0x10];
 } UnkObj2E5AE8_sp0;
-void func_0018C410(void);
+void propAddPreLoad(void);
 s32 func_0018E768(s32, s32, void *, void *, s32, s32);
 void propDeleteCore(s32);
 void func_002E5AE8(s32 arg0, s32 arg1)
@@ -1512,7 +1515,7 @@ void func_002E5AE8(s32 arg0, s32 arg1)
         }
         else
         {
-            func_0018C410();
+            propAddPreLoad();
         }
     }
     return;

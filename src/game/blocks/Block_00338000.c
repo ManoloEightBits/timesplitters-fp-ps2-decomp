@@ -134,14 +134,14 @@ void func_0033B930(UnkObj33B930 *arg0)
 
 void func_001D63B8();
 void func_00111F70(s32);
-void func_0018C410(s32);
+void propAddPreLoad(s32);
 
 /* Synthesized from m2c (0x00338BD8) */
 void func_00338BD8(void)
 {
-    func_0018C410(0x454);
-    func_0018C410(0x47F);
-    func_0018C410(0x480);
+    propAddPreLoad(0x454);
+    propAddPreLoad(0x47F);
+    propAddPreLoad(0x480);
     func_00111F70(7);
     func_00111F70(8);
     func_001D63B8();

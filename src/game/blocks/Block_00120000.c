@@ -8,7 +8,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 struct UnkObj122828;
-void func_00122828(struct UnkObj122828 *arg0, f32 fparg0, f32 fparg1, f32 fparg2);  // 0x00122828
+void windowSetZBEx(struct UnkObj122828 *arg0, f32 fparg0, f32 fparg1, f32 fparg2);  // 0x00122828
 void windowGfxEx(s32);  // 0x00122A20
 
 // name: TS2 OPM53 SCUS-97176 symtab windowEnd (window/window.c)
@@ -22,9 +22,10 @@ void windowSetCurrent(s32 arg0)
     currentwindow = arg0;
 }
 
-void func_00122868(f32 fparg0, f32 fparg1, f32 fparg2)
+// name: TS2 OPM53 SCUS-97176 symtab windowSetZB (window/window.c)
+void windowSetZB(f32 fparg0, f32 fparg1, f32 fparg2)
 {
-    func_00122828(currentwindow, fparg0, fparg1, fparg2);
+    windowSetZBEx(currentwindow, fparg0, fparg1, fparg2);
 }
 
 // name: TS2 OPM53 SCUS-97176 symtab windowGfx (window/window.c)
@@ -64,12 +65,13 @@ void windowReset(void)
     return;
 }
 
-void func_00122738(s32, s32, s32, s32, s32);
+void windowSetEx(s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x001226E8) */
-void func_001226E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+// name: TS2 OPM53 SCUS-97176 symtab windowSet (window/window.c)
+void windowSet(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    func_00122738(currentwindow, arg0, arg1, arg2, arg3);
+    windowSetEx(currentwindow, arg0, arg1, arg2, arg3);
     return;
 }
 
@@ -82,7 +84,8 @@ typedef struct UnkObj122828
     f32 mField40; /* 0x40 */
 } UnkObj122828;
 
-void func_00122828(UnkObj122828 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
+// name: TS2 OPM53 SCUS-97176 symtab windowSetZBEx (window/window.c)
+void windowSetZBEx(UnkObj122828 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
 {
     f32 temp_f13;
 

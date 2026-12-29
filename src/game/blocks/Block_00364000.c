@@ -10,35 +10,35 @@
 
 s32 memAlloc(s32, s32); // 0x001079D8
 void func_00111F70(s32);     // 0x00111F70
-void func_0018C410(s32);     // 0x0018C410
+void propAddPreLoad(s32);     // 0x0018C410
 extern s32 data_00828730;
 extern s32 data_0082873C;
 
 void func_00364938()
 {
-    func_0018C410(0x51A);
-    func_0018C410(0x51D);
-    func_0018C410(0x51E);
-    func_0018C410(0x51F);
-    func_0018C410(0x526);
-    func_0018C410(0x52B);
-    func_0018C410(0x52D);
-    func_0018C410(0x52E);
-    func_0018C410(0x52F);
-    func_0018C410(0x530);
-    func_0018C410(0x531);
-    func_0018C410(0x532);
-    func_0018C410(0x533);
-    func_0018C410(0x534);
-    func_0018C410(0x535);
-    func_0018C410(0x538);
-    func_0018C410(0x53E);
-    func_0018C410(0x51B);
-    func_0018C410(0x745);
-    func_0018C410(0x539);
-    func_0018C410(0x537);
-    func_0018C410(0x541);
-    func_0018C410(0x53A);
+    propAddPreLoad(0x51A);
+    propAddPreLoad(0x51D);
+    propAddPreLoad(0x51E);
+    propAddPreLoad(0x51F);
+    propAddPreLoad(0x526);
+    propAddPreLoad(0x52B);
+    propAddPreLoad(0x52D);
+    propAddPreLoad(0x52E);
+    propAddPreLoad(0x52F);
+    propAddPreLoad(0x530);
+    propAddPreLoad(0x531);
+    propAddPreLoad(0x532);
+    propAddPreLoad(0x533);
+    propAddPreLoad(0x534);
+    propAddPreLoad(0x535);
+    propAddPreLoad(0x538);
+    propAddPreLoad(0x53E);
+    propAddPreLoad(0x51B);
+    propAddPreLoad(0x745);
+    propAddPreLoad(0x539);
+    propAddPreLoad(0x537);
+    propAddPreLoad(0x541);
+    propAddPreLoad(0x53A);
     func_00111F70(0x13F9);
     func_00111F70(0xD30);
     func_00111F70(0x13F7);

@@ -987,7 +987,7 @@ void func_004CCA48(s32 arg0)
     func_005D9A18(arg0, func_00104B28(0xCF1), (u8 *)data_006C3E60 + (tmp1 * 0xB4) + 0x81C8);
 }
 
-void func_0018C410(s32);
+void propAddPreLoad(s32);
 s32 func_004996D0(s32);
 
 /* Synthesized from m2c (0x004CDF98) */
@@ -1010,7 +1010,7 @@ void func_004CDF98(void)
             {
                 var_a0 = temp_s1 + var_s0;
                 var_s0 += 1;
-                func_0018C410(var_a0);
+                propAddPreLoad(var_a0);
             } while (var_s0 < 0x1D);
         }
         var_s2 += 1;

@@ -7,7 +7,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_0018C410(s32);  // 0x0018C410
+void propAddPreLoad(s32);  // 0x0018C410
 void func_00235688();     // 0x00235688
 extern s32 data_0066100C;
 
@@ -19,7 +19,7 @@ void skyEnd()
 
 void func_00231E40()
 {
-    func_0018C410(0x35);
+    propAddPreLoad(0x35);
 }
 
 void func_00231EB0()
@@ -281,7 +281,7 @@ void skyPreload(void)
     temp_v0 = lvGetSkyPropNum();
     if (temp_v0 >= 0)
     {
-        func_0018C410(temp_v0);
+        propAddPreLoad(temp_v0);
     }
     if ((cloudsEnabled != 0) && (data_00805BD8 == 0))
     {

@@ -288,16 +288,16 @@ void func_0034DDC0(void)
 
 extern s32 data_008286F0;
 s32 memAlloc(s32, s32);
-void func_0018C410(s32);
+void propAddPreLoad(s32);
 
 /* Synthesized from m2c (0x0034DD10) */
 void func_0034DD10(void)
 {
-    func_0018C410(0x4FC);
-    func_0018C410(0x4F7);
-    func_0018C410(0x503);
-    func_0018C410(0x4D6);
-    func_0018C410(0x4D7);
+    propAddPreLoad(0x4FC);
+    propAddPreLoad(0x4F7);
+    propAddPreLoad(0x503);
+    propAddPreLoad(0x4D6);
+    propAddPreLoad(0x4D7);
     func_00111F70(0x51);
     func_00111F70(0x11);
     func_00111F70(0x3B4);

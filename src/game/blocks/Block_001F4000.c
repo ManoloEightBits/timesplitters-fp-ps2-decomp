@@ -170,7 +170,7 @@ void func_001F59A0(void)
 }
 
 extern s32 data_007189A8;
-void func_0018C410(s32);
+void propAddPreLoad(s32);
 
 /* Synthesized from m2c (0x001F7EC8) */
 void func_001F7EC8(void)
@@ -183,7 +183,7 @@ void func_001F7EC8(void)
     do
     {
         var_s1 -= 1;
-        func_0018C410(*var_s0);
+        propAddPreLoad(*var_s0);
         var_s0 = (s32 *)((u8 *)var_s0 + 4);
     } while (var_s1 >= 0);
 }

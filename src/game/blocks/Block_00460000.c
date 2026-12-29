@@ -453,8 +453,8 @@ extern s32 data_006B6808;
 s32 func_0010E7E8(s32);
 void func_0010E970(s32);
 void windowSetCurrent(void *);
-void func_00122738(void *, s32, s32, s32, s32);
-void func_00122828(void *, f32, f32, f32);
+void windowSetEx(void *, s32, s32, s32, s32);
+void windowSetZBEx(void *, f32, f32, f32);
 void func_0014CF70(f32, f32, f32, f32);
 void func_0014CFB8(f32, f32, f32, f32);
 void func_00154E70(s32);
@@ -569,17 +569,17 @@ void func_00462128(void)
     }
     if ((((UnkObj462128_elem *)(u8 *)(&lvinfo))->mField50 & 0x40) && ((UnkObj462128_elem *)(u8 *)(&lvinfo))->mField68 == 0x13)
     {
-        func_00122738((temp_s4 + 0x384), 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
+        windowSetEx((temp_s4 + 0x384), 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
     }
     else
     {
-        func_00122738((temp_s4 + 0x384), ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField00, ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField14, ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField04, ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField18);
+        windowSetEx((temp_s4 + 0x384), ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField00, ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField14, ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField04, ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField18);
     }
     if (currentplayer->localnum != 0 && data_006B657C != 0)
     {
         func_0010E970(currentplayer->localnum);
     }
-    func_00122828((temp_s4 + 0x384), 8388608.0f, -32767.0f, 0.0f);
+    windowSetZBEx((temp_s4 + 0x384), 8388608.0f, -32767.0f, 0.0f);
     temp_f1_2 = (f32) ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField0C;
     temp_f20 = temp_f1_2 * data_0060CDB0;
     data_00643670 = currentplayer->localnum;
@@ -605,7 +605,7 @@ void func_00462128(void)
             {
                 var_f2 = ((UnkObj462128_temp_s4 *)temp_s4)->mField08 / 0.3f;
                 var_f2 = var_f2 > 1.0f ? 1.0f : var_f2;
-                func_00122738((temp_s4 + 0x384), ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField00, 0, ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField04, (s32) ((f32) ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField18 - (sqrtf(var_f2) * 0.1f * (f32) ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField20)));
+                windowSetEx((temp_s4 + 0x384), ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField00, 0, ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField04, (s32) ((f32) ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField18 - (sqrtf(var_f2) * 0.1f * (f32) ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField20)));
             }
             windowSetCurrent(temp_s4 + 0x384);
             func_00461C10();

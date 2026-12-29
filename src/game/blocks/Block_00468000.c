@@ -938,7 +938,7 @@ void func_00469E90(s32 arg0)
 
 extern s32 data_006B4D80;
 extern s32 data_006B4D94;
-void func_001C8868(void *);
+void playerSetDefaultControls(void *);
 s32 func_00141CD8(s32);
 
 /* Synthesized from m2c (0x00468180) */
@@ -962,7 +962,7 @@ void func_00468180(s32 arg0)
     if (arg0 != 0)
     {
         *(Config *)currentplayer->mField13A4 = *(Config *)((data_00643670 * 0x1E8) + (u8 *)&data_0064377C);
-        func_001C8868(currentplayer);
+        playerSetDefaultControls(currentplayer);
     }
     else
     {

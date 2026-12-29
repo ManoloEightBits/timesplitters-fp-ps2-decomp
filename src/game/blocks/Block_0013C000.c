@@ -124,7 +124,7 @@ void func_0013CAF0(void)
 }
 
 extern s32 data_00628EA4;
-void *func_00142F40();
+void *demoGetHeader();
 
 /* Synthesized from m2c (0x0013C760) */
 typedef struct UnkObj13C760_elem
@@ -137,9 +137,9 @@ void func_0013C760(void)
 {
     data_00628BDC = func_004F5550() != 0;
     data_0076E880 = 0;
-    if ((func_00142F40() != ((void *)0)) && (data_00628EA4 & 0x10000))
+    if ((demoGetHeader() != ((void *)0)) && (data_00628EA4 & 0x10000))
     {
-        ((UnkObj13C760_elem *)(u8 *)(func_00142F40()))->mField0C = 0;
+        ((UnkObj13C760_elem *)(u8 *)(demoGetHeader()))->mField0C = 0;
     }
     func_00130BF0();
     func_0013C640();

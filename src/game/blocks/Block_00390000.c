@@ -348,7 +348,7 @@ void func_00391680(s32 arg0, s32 arg1, s32 arg2, f32 fparg0)
     return;
 }
 
-void func_001D4770(s16, s16);
+void chrPreload(s16, s16);
 
 /* Synthesized from m2c (0x00392A48) */
 void func_00392A48(u8 *arg0)
@@ -364,7 +364,7 @@ void func_00392A48(u8 *arg0)
         temp_t3 = *((s16 *)((var_s1 * 4) + (u8 *)(arg0 + 2)));
         if (temp_t3 != -1)
         {
-            func_001D4770(temp_t3, temp_t3);
+            chrPreload(temp_t3, temp_t3);
             var_t2 = *arg0;
         }
         var_s1++;
@@ -529,7 +529,7 @@ void func_00392AD8(s32 arg0)
         temp_t3 = *((s16 *)((var_s1 * 8) + (u8 *)((u8 *)temp_s2 + 4)));
         if (temp_t3 != -1)
         {
-            func_001D4770(temp_t3, temp_t3);
+            chrPreload(temp_t3, temp_t3);
         }
         var_s1++;
     }

@@ -45,7 +45,7 @@ s32 func_0037B060(UnkObj37B060 *arg0)
     return var_v0;
 }
 
-void func_0018C410(s32);
+void propAddPreLoad(s32);
 
 /* Synthesized from m2c (0x00378810) */
 typedef struct UnkObj378810
@@ -56,7 +56,7 @@ typedef struct UnkObj378810
 
 void func_00378810(UnkObj378810 *arg0)
 {
-    func_0018C410(arg0->mField04);
+    propAddPreLoad(arg0->mField04);
 }
 
 extern s32 data_00628EB8;
@@ -78,8 +78,8 @@ extern s32 data_0069CE80;
 /* Synthesized from m2c (0x00379D40) */
 void func_00379D40(void)
 {
-    func_0018C410(0xE5);
-    func_0018C410(0x385);
+    propAddPreLoad(0xE5);
+    propAddPreLoad(0x385);
     func_00111F70(0xD71);
     func_00111F70(0xD72);
     func_00111F70(0xD74);
@@ -98,7 +98,7 @@ extern s32 data_0069DDA0;
 void func_0037BD38(void)
 {
     data_0069DDA0 = memAlloc(0x1E0, 1);
-    func_0018C410(0x115);
+    propAddPreLoad(0x115);
 }
 
 extern s32 data_0066EBA8;

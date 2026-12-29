@@ -499,7 +499,7 @@ s32 func_002FBD28(UnkObj2FBD28 *arg0, UnkObj2FBD28_arg1 *arg1)
     return 0;
 }
 
-void func_0018C410(s32);
+void propAddPreLoad(s32);
 void func_002E5520(void *, s32, s32);
 
 /* Synthesized from m2c (0x002FAFA8) */
@@ -526,7 +526,7 @@ s32 func_002FAFA8(u32 arg0, UnkObj2FAFA8_arg1 *arg1, s32 arg2)
     case 0:
         func_00111F70(0xC8F);
         func_00111F70(0xC83);
-        func_0018C410(0x743);
+        propAddPreLoad(0x743);
         func_00160E20(0xCA);
         /* fallthrough */
     default:

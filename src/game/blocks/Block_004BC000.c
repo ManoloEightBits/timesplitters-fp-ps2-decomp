@@ -1000,7 +1000,7 @@ void func_004BD468(s32 arg0)
 }
 
 extern char data_006737E4;
-void func_0018C410(s32);
+void propAddPreLoad(s32);
 s32 func_001D6DB0(void *);
 
 /* Synthesized from m2c (0x004BFE48) */
@@ -1020,7 +1020,7 @@ void func_004BFE48(void)
     {
         if (((UnkObj4BFE48_var_s0 *)var_s0)->mField04 != -1)
         {
-            func_0018C410(func_001D6DB0(var_s0));
+            propAddPreLoad(func_001D6DB0(var_s0));
         }
         var_s0 += 0xE0;
     } while ((s32) var_s0 < (s32) (tmp1 + 0x2680));

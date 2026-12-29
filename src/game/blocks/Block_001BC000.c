@@ -178,7 +178,7 @@ void func_001BE120(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 }
 
 struct UnkObj1BF1D8;
-void func_001BF1D8(struct UnkObj1BF1D8 *arg0, s32 arg1);
+void camInitViewData(struct UnkObj1BF1D8 *arg0, s32 arg1);
 void func_00231468();
 
 /* Synthesized from m2c (0x001BF318) */
@@ -204,7 +204,8 @@ typedef struct UnkObj1BF318
     s16 mFieldE0A; /* 0xE0A */
 } UnkObj1BF318;
 
-void func_001BF318(UnkObj1BF318 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab camRestartView (cam/cam.c)
+void camRestartView(UnkObj1BF318 *arg0)
 {
     s32 temp_s1;
     s32 var_t0;
@@ -247,7 +248,7 @@ void func_001BF318(UnkObj1BF318 *arg0)
     } while (var_t0_2 < 6);
     arg0->mFieldDFA = 0;
     arg0->mFieldE01 = 1;
-    func_001BF1D8(arg0, 0);
+    camInitViewData(arg0, 0);
     return;
 }
 
@@ -640,7 +641,8 @@ typedef struct UnkObj1BF1D8
     s32 mFieldFF8; /* 0xFF8 */
 } UnkObj1BF1D8;
 
-void func_001BF1D8(UnkObj1BF1D8 *arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab camInitViewData (cam/cam.c)
+void camInitViewData(UnkObj1BF1D8 *arg0, s32 arg1)
 {
     arg0->mField364 = 0;
     arg0->mField36C = 0;

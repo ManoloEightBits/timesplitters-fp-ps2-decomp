@@ -947,7 +947,7 @@ extern s32 data_00628EA0;
 s32 func_00134EB8();
 void func_0013B580();
 void guiPreload();
-void func_0018C410(s32);
+void propAddPreLoad(s32);
 void func_004BCAC8();
 
 /* Synthesized from m2c (0x0044BEB8) */
@@ -970,10 +970,10 @@ void func_0044BEB8(void)
     guiPreload();
     for (var_s1 = 0; var_s1 < 25; var_s1++)
     {
-        func_0018C410(((UnkObj44BEB8_row16 *)&data_006B1E30)[var_s1].mField0C);
+        propAddPreLoad(((UnkObj44BEB8_row16 *)&data_006B1E30)[var_s1].mField0C);
     }
-    func_0018C410(0x43);
-    func_0018C410(0x385);
+    propAddPreLoad(0x43);
+    propAddPreLoad(0x385);
     func_004BCAC8();
     return;
 }

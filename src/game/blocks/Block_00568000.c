@@ -1430,7 +1430,7 @@ s32 func_00568708(void)
 extern s32 *thistexbuf;
 extern f32 D_00757F44;
 s32 miscTextureGetNum(s32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 void dlSelectTextureKick(s32);
 
 typedef struct UnkObj5687D8_tex {
@@ -1447,7 +1447,7 @@ void func_005687D8(s32 arg0, s32 arg1, s32 arg2)
     s32 y = arg1 - 2;
     s32 color = (arg2 & 0xFF) | 0x7F7F7F00;
     UnkObj5687D8_tex *info;
-    func_002D0960(1);
+    dlSetBlend(1);
     dlSelectTextureKick(tex);
     info = (UnkObj5687D8_tex *)((tex * 0x68) + *thistexbuf);
     dlTextureRectangle(arg0, y, arg0 + (s32)(data_0060CDB0 * D_00757F44), arg1 + 0x12, 0, 0, info->mField4C * 8, info->mField52 * 4, color);

@@ -113,12 +113,12 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      back"): `permute_session.py start --hours 5 -w 7 --on-mains`, beside Whirl Tour's night run. The trial before it, 261 drafts for 4
      seconds each, gave 34 matches, 33 of which fit in their blocks. **Result:** 2,711 drafts, 26.2 million tries, 132 matches, 131 added;
      then `vector_inits.py drafts` 4, `polish --near 8` 11 and `closest.py --saved 8 --climb` 3: 149 functions in all. Not solved:
-     `func_005623B8` (does not match by itself) and `func_00375AC8` (clashes with its block). The tidied bodies still have `tmp` names,
+     `func_005623B8` (matched by hand on 2026-12-29, in `src/game/online/fesl_clan.cpp`) and `func_00375AC8` (clashes with its block). The tidied bodies still have `tmp` names,
      most of them a pointer to a global. Next: the 1,894 drafts farther than 60 words or never searched, and new causes for the near ones.
-   - **Name sweep** (asked for by the owner, 2026-12-22, twice on 2026-12-23, twice on 2026-12-24, on 2026-12-26 and twice on 2026-12-28): 43 functions named from TS2, then 172, 46, 48, 34 and 25 more
+   - **Name sweep** (asked for by the owner, 2026-12-22, twice on 2026-12-23, twice on 2026-12-24, on 2026-12-26, twice on 2026-12-28 and on 2026-12-29): 43 functions named from TS2, then 172, 46, 48, 34 and 25 more
      (`docs/BINARY.md`, "Functions named from *TimeSplitters 2*"), 11 more globals on 2026-12-26, and 6 kernel calls; on 2026-12-28, 154 in the
      libraries (`docs/BINARY.md`, "Library functions named from *TimeSplitters 2*") and none in the game. The second sweep of that day, after the permuter run: 31 functions
-     and 22 variables, and `max_props` corrected. Also likely: the `screen_*` variables of `windowRestart` (`0x0061ECDC` to `0x0061ED00`), whose order is not proved. Next: eight likely ones listed there, the
+     and 22 variables, and `max_props` corrected. On 2026-12-29, 41 more functions (level life cycle, `window.c`). Also likely: the `screen_*` variables of `windowRestart` (`0x0061ECDC` to `0x0061ED00`), whose order is not proved. Next: eight likely ones listed there, the
      gaps with the same number of functions on both sides (`ts2_match.py gaps`), and TS2's names for the fields and globals that the
      functions now named use, each checked in our code.
    - **Medium functions by hand** (the owner's choice, 2026-12-22): `draft_lab.py rank` lists them. Closest and still open:
@@ -171,7 +171,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      2026-12-25 at 04:46 (`--near 120 --max-size 800 --seed 3`, 3,544 drafts, 4 workers).
      It ended with 35 matches (9,288 bytes) in 2,988 functions: 33 in the round of 15 s, 2 in the round of 45 s, which got through 962 of
      its 2,572; the third never began. Next time: several short passes with other seeds instead of longer ones. 34 are in and most were
-     cleaned by hand; `func_005623B8` still clashes with its block. Match, but not yet as the original must have been: `func_00448188`
+     cleaned by hand. Match, but not yet as the original must have been: `func_00448188`
      (`list` starts from a variable with no value) and `func_004A1810` (`shown` starts from the wrong argument).
      Fourth run (2026-12-25, 8 s per draft and round, 6 h, 4 threads): 2,545 drafts, 16.6 million tries, 7 matches, 6 of them new (1,376
      bytes). Short passes over everything give no more than long ones: the pool within reach is spent until the drafts improve (new

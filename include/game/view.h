@@ -3,7 +3,7 @@
 
 #include "common/types.h"
 
-/* A rectangle of the screen, both edges included. func_00122738(window, left, top, right, bottom) fills it.
+/* A rectangle of the screen, both edges included. windowSetEx(window, left, top, right, bottom) fills it.
    name: TS2 OPM53 SCUS-97176 STABS window_s (window/window.c): the same fields at the same offsets. */
 typedef struct window_s
 {
@@ -57,7 +57,7 @@ typedef struct ViewDef_s
     f32 lookat[3];                /* 0x0334 */
     u8 pad340[0x18];
     f32 lookdir[3];               /* 0x0358 */
-    f32 up[3];                    /* 0x0364: (0, 1, 0) at first (func_001BF1D8) */
+    f32 up[3];                    /* 0x0364: (0, 1, 0) at first (camInitViewData) */
     f32 right[3];                 /* 0x0370: (1, 0, 0) at first */
     f32 cam1mfrustrumhalfheight;  /* 0x037C: from the tangent of the angle (func_001C3318) */
     f32 cam1mfrustrumhalfwidth;   /* 0x0380: that by the aspect */

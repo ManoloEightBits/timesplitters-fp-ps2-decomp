@@ -11,7 +11,7 @@
 s32 func_00104B28();               // 0x00104B28
 s32 memAlloc(s32, s32);       // 0x001079D8
 void func_00111F70(s32);           // 0x00111F70
-void func_0018C410(s32);           // 0x0018C410
+void propAddPreLoad(s32);           // 0x0018C410
 void func_00295AD8(s32, s32);      // 0x00295AD8
 s32 func_00375628();               // 0x00375628
 void func_003B00E0();              // 0x003B00E0
@@ -34,9 +34,9 @@ void func_003749D0()
 {
     func_00111F70(0x51);
     func_00111F70(0x631);
-    func_0018C410(0x14);
-    func_0018C410(0x15);
-    func_0018C410(0x16);
+    propAddPreLoad(0x14);
+    propAddPreLoad(0x15);
+    propAddPreLoad(0x16);
     data_00828768 = memAlloc(0x10, 1);
 }
 
@@ -109,7 +109,7 @@ void func_00377A28()
 {
     data_0069C3A8 = memAlloc(0x50, 1);
     func_00111F70(0xD4A);
-    func_0018C410(0x1DA);
+    propAddPreLoad(0x1DA);
     if (data_00628EB8 == 1)
     {
         func_00111F70(0x631);
@@ -346,7 +346,7 @@ void func_001D63B8();
 /* Synthesized from m2c (0x00375100) */
 void func_00375100(void)
 {
-    func_0018C410(0x13);
+    propAddPreLoad(0x13);
     func_001D63B8();
 }
 

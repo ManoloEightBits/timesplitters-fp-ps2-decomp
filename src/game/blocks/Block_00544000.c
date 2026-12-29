@@ -1531,7 +1531,7 @@ s32 func_00569600(s32, s32);
 s32 func_005681B8(s32, s32);
 void func_005688D0(s32, s32, s32, s32);
 void func_005689D0(s32, s32, s32, s32, s32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 s32 func_00468A50(void);
 s32 func_0010AAA8(s32);
 f32 func_0010B208(s32);
@@ -1619,7 +1619,7 @@ void func_00544210(UnkObj544210_arg0 *arg0, s32 arg1, UnkObj544210_arg2 *arg2)
             func_005688D0(icon, (s32)(arg2->mField00 + 10.0f), (s32)(arg2->mField04 + 5.0f), colour);
         }
     }
-    func_002D0960(1);
+    dlSetBlend(1);
     func_0010AAA8(arg0->mField1C->mField44);
     x = (s32)(cx - (func_0010B208(text) * 0.5f));
     y = (s32)(cy - (func_0010B288(text) * 0.5f));
@@ -1682,7 +1682,7 @@ void func_00544590(UnkObj544210_arg0 *arg0, s32 arg1, UnkObj544210_arg2 *arg2)
             func_005689D0(icon, (s32)(arg2->mField00 + 10.0f), (s32)arg2->mField04, (s32)arg2->mField0C, colour);
         }
     }
-    func_002D0960(1);
+    dlSetBlend(1);
     {
         UnkObj544210_unk1C *unk1C = arg0->mField1C;
 

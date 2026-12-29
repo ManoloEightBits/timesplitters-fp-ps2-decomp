@@ -172,15 +172,15 @@ void func_003B1738(UnkObj3B1738 *arg0)
 }
 
 extern s32 lvlevelnum;
-void func_0018C410(s32);
+void propAddPreLoad(s32);
 
 /* Synthesized from m2c (0x003B0540) */
 void func_003B0540(void)
 {
     if (lvlevelnum == 0x1E)
     {
-        func_0018C410(0x24D);
-        func_0018C410(0x24E);
+        propAddPreLoad(0x24D);
+        propAddPreLoad(0x24E);
     }
     return;
 }

@@ -54,7 +54,7 @@ void func_001471B0()
 }
 
 void func_00111F70(s32);
-void func_0018C410(s32);
+void propAddPreLoad(s32);
 
 /* Synthesized from m2c (0x00145EC8) */
 typedef struct UnkObj145EC8
@@ -70,7 +70,7 @@ typedef struct UnkObj145EC8
 
 void func_00145EC8(UnkObj145EC8 *arg0)
 {
-    func_0018C410(arg0->mField08);
+    propAddPreLoad(arg0->mField08);
     func_00111F70(arg0->mField2C);
     func_00111F70(arg0->mField30);
     func_00111F70(arg0->mField34);
@@ -86,7 +86,7 @@ typedef struct UnkObj145F20
 
 void func_00145F20(UnkObj145F20 *arg0)
 {
-    func_0018C410(arg0->mField08);
+    propAddPreLoad(arg0->mField08);
 }
 
 s32 func_001D6DB0(s32);
@@ -227,7 +227,7 @@ void func_001456B8(UnkObj1456B8 *arg0, UnkObj1456B8_arg1 *arg1)
 /* Synthesized from m2c (0x00145DC8) */
 void func_00145DC8(s32 arg0)
 {
-    func_0018C410(func_001D6DB0(arg0));
+    propAddPreLoad(func_001D6DB0(arg0));
     return;
 }
 

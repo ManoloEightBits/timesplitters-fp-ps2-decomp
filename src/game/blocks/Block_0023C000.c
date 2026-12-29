@@ -13,11 +13,13 @@ void func_0023C898()
 {
 }
 
-void func_0023E788()
+// name: TS2 OPM53 SCUS-97176 symtab sprayPreload (fx/spray.c)
+void sprayPreload()
 {
 }
 
-void func_0023E830()
+// name: TS2 OPM53 SCUS-97176 symtab sprayEnd (fx/spray.c)
+void sprayEnd()
 {
 }
 
@@ -207,12 +209,13 @@ void func_0023C3D0(s32 **arg0, s32 arg1)
     return;
 }
 
-void func_0023E7A8(void);
+void sprayRestart(void);
 
 /* Synthesized from m2c (0x0023E800) */
-void func_0023E800(void)
+// name: TS2 OPM53 SCUS-97176 symtab sprayReset (fx/spray.c)
+void sprayReset(void)
 {
-    func_0023E7A8();
+    sprayRestart();
     return;
 }
 
@@ -526,7 +529,8 @@ typedef struct UnkObj23E7A8_row
     char pad08[0x38];
 } UnkObj23E7A8_row;
 
-void func_0023E7A8(void)
+// name: TS2 OPM53 SCUS-97176 symtab sprayRestart (fx/spray.c)
+void sprayRestart(void)
 {
     s32 var_t2;
 

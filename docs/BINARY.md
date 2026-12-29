@@ -113,8 +113,8 @@ Declared once, in `include/game/`; a block includes the header and never declare
 | `data_00682F2C` | `gunInfo_s *`, the weapon types (`gun.h`) | Elements of 0x29C bytes, indexed by `+0x30` of a weapon (`chrgun_s.gunType` in *TimeSplitters 2*), with fire modes of 0x7C bytes from `+0x68` (`func_002E50F0`). |
 | `data_006834A8` | `UnkObj6834A8[0x46]` (`gun.h`) | Elements of 0x3C bytes; `+0x10` is a weapon type below 0x42 (`func_002F6B28`). A character holds indexes into it. |
 | `data_00643674` | `UnkObj643674 *` (`unk_00643674.h`) | Top of a stack of up to five (`func_0014C9F8` pushes, `func_0014CB10` pops); 342 drafts use it. Its purpose is not known. |
-| `currentview` (`0x00653A50`), `camAllViews` (`0x00653A48`) | `ViewDef_s *` (`view.h`) | `camReset` allocates six of 0x1000 bytes and numbers them; `func_001C8970` sets the current one from `+0x08` of a player. *TimeSplitters 2*: `camAllViews`, `camNumViews` and `currentview` are three consecutive words of `cam/cam.c`, in this order. |
-| `currentwindow` (`0x0061ED4C`) | `window_s *` (`view.h`) | `func_00249620` points it at a window that `func_00122738` has just filled, and puts the old one back. *TimeSplitters 2*: `currentwindow` (`window/window.c`). |
+| `currentview` (`0x00653A50`), `camAllViews` (`0x00653A48`) | `ViewDef_s *` (`view.h`) | `camReset` allocates six of 0x1000 bytes and numbers them; `playerRestart` sets the current one from `+0x08` of a player. *TimeSplitters 2*: `camAllViews`, `camNumViews` and `currentview` are three consecutive words of `cam/cam.c`, in this order. |
+| `currentwindow` (`0x0061ED4C`) | `window_s *` (`view.h`) | `func_00249620` points it at a window that `windowSetEx` has just filled, and puts the old one back. *TimeSplitters 2*: `currentwindow` (`window/window.c`). |
 | `data_006C3E60` | `UnkObj6C3E60 *` (`unk_006C3E60.h`) | `func_0048C728` allocates and clears 0x11948 bytes. Counts followed by their arrays: 30 elements of 0x220 bytes fit exactly between `+0x41E4` and the next count, and the count is compared with 0x1E; 130 of 0xB4 fit between `+0x81A8` and the next. TS2 has loose globals for its map editor, so no names come from there. |
 | `data_006B0A20` | `UnkObj6B0A20 *` (`unk_006B0A20.h`) | Allocated with 0x24A4 bytes; its purpose is not known. |
 | `data_006EC848` | `UnkObj6EC848 *` (`unk_006EC848.h`) | Eight matching functions; its purpose is not known. |
@@ -286,7 +286,7 @@ it otherwise, `camSetMode` and `camGetMode` write and read `0x00653A7C`, `padDel
   `musicEnd`, `playerReset`, `playerEnd`, `memdbRestart`, `memdbReset`, `animRestart`, `animReset` and `particlePreload`.
 - Drawing and others: `dlSetClip` (`0x002D0BF8`, the same size) and `dlTextureRectangle` (`0x002D3698`), by callers and place; `matrixVecMul`,
   `matrixVecRot` and `matrixVecRotAligned`; `propGfxRoom`, `moveFindFloorRoom`, `moveFindFloor`, `padFileOutName`, `fileLoadTo` and `hudAddMessage`.
-- Looked at and left without a name: `0x0023E7A8` and `0x00199770` (Restart or Reset of `spray` and `starfield`), `0x0022D138`, `0x0016C870`,
+- Looked at and left without a name: `0x00199770` (Restart or Reset of `starfield`), `0x0022D138`, `0x0016C870`,
   `0x002DB640` (one of several `dlTextureRectangle…Float`), `0x003084A0`, and `0x00278288`, which `votes` gives for both `sinf` and `cosf`.
 - `hittest/hittest.c`: `hittestMoveCircleToPoint` (`0x00116688`), called by the two after it, `hittestMoveCircleToLine` (`0x001167D0`) and
   `hittestMoveCircleToCircle` (`0x001169F8`).
@@ -349,7 +349,27 @@ calls, or the same code:
 number of props of 0x300 bytes that `propRestart` clears. One vote of `ts2_calls.py globals` is not a proof: it gave `languages` to a
 list of times and crossed `weather` with `defaultweather`; `ts2_calls.py side NAME` shows both functions' variables to check it.
 
-Likely but not named, for want of a second proof: `HitTestLineCylinder` (`0x00117FA0`), `emAllocTexture` (`0x002CE578` or `0x002CE408`), `moveTestDoSlide` (`0x001BE3F0`), `ricochetsfx` (`0x001D84C8`), `zbtestAddPoint` (`0x002CB540`), `GetXOffset` (`0x0010ABC0`), `pickupCheckDisappearance` (`0x001B6220`), `hittestLinePoly` (`0x00119510`). `0x002CF230` is `handler` of `em/em.c`,
+**Sweep of 2026-12-29, 41 functions**, from `ts2_calls.py votes` and `name_proof.py`. Each has the same caller as in TS2 and its place in the
+order of its TS2 file; most have a third proof, given here:
+
+| TS2 file | Names |
+| --- | --- |
+| `window/window.c` | `windowSet` (`0x001226E8`), `windowSetEx` (`0x00122738`), `windowSetZBEx` (`0x00122828`), `windowSetZB` (`0x00122868`), `windowSave` (`0x00122898`), `windowSwitch` (`0x00122900`): the whole run between `windowSetCurrent` and `windowGfx`, less `windowRecalcEx`, which we lack |
+| `cam/cam.c` | `camInitViewData` (`0x001BF1D8`), `camRestartView` (`0x001BF318`): `camCreateView` calls the second and that one the first |
+| `em/em.c` | `emAllocTexture` (`0x002CE408`: `emCreateTexture`, `ImageMakePalette`; of the two alike, the one that `emLoadTextureMovie` calls), `emCreateRenderTexture` (`0x002CDF10`: called by `camMiniViewCreate`, calls `windowSetEx`) |
+| `bg/bg.c`, `game/demo.c` | `bgPreload` (`0x0016A5A0`: the same calls to `vafmt`, `strcpy`, `preloadAddOb`, `fileSize` and `preloadAddFile` in order), `demoGetHeader` (`0x00142F40`: called by `playerPreload` and `playerRestart`) |
+| `player/player.c`, `chr/chr.c` | `playerPreload` (`0x001C8730`), `playerSetDefaultControls` (`0x001C8868`), `playerSetControls` (`0x001C8908`), `playerRestart` (`0x001C8970`), four in a row before `playerReset`; `chrPreload` (`0x001D4770`) |
+| `prop/prop.c`, `pad/pad.c` | `propAddPreLoad` (`0x0018C410`: `preloadAddOb` twice), `padRestart` (`0x001848E8`), `padReset` (`0x00184C18`: `padFileInName`, `memAlloc`, `padRestart`) |
+| `fx/decal.c`, `fx/spray.c` | `decalPreload` (`0x00222080`), `decalRestart` (`0x002220A0`), `decalEnd` (`0x00222378`); `sprayPreload` (`0x0023E788`), `sprayRestart` (`0x0023E7A8`), `sprayReset` (`0x0023E800`), `sprayEnd` (`0x0023E830`) |
+| `gun/bullet.c`, `gun/gunfx.c`, `gun/gun.c` | `bulletClearData` (`0x001D86A8`), `bulletRestart` (`0x001D8720`), `bulletReset` (`0x001D8898`), `bulletEnd` (`0x001D88D8`); `gunfxPreload` (`0x001F8C08`), `gunfxReset` (`0x001F8C28`), `gunfxRestart` (`0x001F8C70`), `gunfxEnd` (`0x001F8E58`); `gunPreload` (`0x002E63E8`), `gunRestart` (`0x002E6558`), `gunReset` (`0x002E65E0`) |
+| `hud/hud.c` | `hudPreload` (`0x00246BF0`), `hudRestart` (`0x00246D40`), `hudReset` (`0x00246FF0`) |
+
+The `…Preload`, `…Restart` and `…End` are called from `lvPreload`, `lvRestartAfter` and `lvEnd`, in the order of TS2 where it could be compared
+(weather, spray, roomfx, pad, hud, gun, gunfx, bullet, cartridge), and each `…Reset` calls its `…Restart`. Not named: `0x002270C8` and
+`0x00227368` (Restart and Reset of `roomfx`, in the opposite order to TS2's file), `soundAddPreLoad` (`0x00111F70`, only its callers agree).
+`votes` gives `roomlightRestart` for `0x001848E8`, but it stands inside `pad.c` and `padReset` calls it.
+
+Likely but not named, for want of a second proof: `HitTestLineCylinder` (`0x00117FA0`), `moveTestDoSlide` (`0x001BE3F0`), `ricochetsfx` (`0x001D84C8`), `zbtestAddPoint` (`0x002CB540`), `GetXOffset` (`0x0010ABC0`), `pickupCheckDisappearance` (`0x001B6220`), `hittestLinePoly` (`0x00119510`). `0x002CF230` is `handler` of `em/em.c`,
 too common a word for a global name. `func_00277F18` stands where TS2 calls `newrnd`, but its code is another.
 
 Looked at and not named: `dlTextureRectangle` and `func_002DB640` (both stand where TS2 calls `dlTextureRectangle`),
@@ -360,8 +380,8 @@ library (`func_005D7F08`, `func_005DA1B8`): with their real names GCC would repl
 
 The fields of TS2's `ViewDef_s` and `window_s` in the same order. Up to `particleScale` (`+0x268`) the offsets are the same;
 `pos` comes 0xC bytes later here and the vectors after it 0xA8 or more. What fixes each one: `camTick` points the four
-matrix pointers at `+0x000`, `+0x080`, `+0x100` and `+0x180`; `func_00122738` computes every field of the window from its four
-edges; `func_001BEC10` stores `pos` and the room it finds for it twice (`room`, `lastroom`); `func_001BF1D8` starts `up` at
+matrix pointers at `+0x000`, `+0x080`, `+0x100` and `+0x180`; `windowSetEx` computes every field of the window from its four
+edges; `func_001BEC10` stores `pos` and the room it finds for it twice (`room`, `lastroom`); `camInitViewData` starts `up` at
 (0, 1, 0) and `right` at (1, 0, 0); `func_001C3318` stores a tangent and then that by the aspect (the half height and half
 width). `lookat`, `lookdir`, `fovy` and `destfovy` follow from the order and from how they are used. Unnamed: `+0x288`,
 `+0x2A8` and what lies after `+0x38C`.

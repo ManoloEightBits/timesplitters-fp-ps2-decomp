@@ -724,7 +724,7 @@ void func_0025DCC0(void)
             if (func_0013B3A0() == 0)
             {
                 func_0010AAA8(data_00662678);
-                func_002D0960(1);
+                dlSetBlend(1);
                 y = (f32)top;
                 x = (f32)right - func_0010B208(message);
                 colour = func_00279C78(0x6060607F, fade);

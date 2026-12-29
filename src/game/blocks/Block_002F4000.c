@@ -405,9 +405,9 @@ void func_002F7040(void)
 
 extern f32 data_0061ECD8;
 extern f32 data_00826608;
-void func_00122868(f32, f32, f32);
-void func_00122898();
-void func_00122900();
+void windowSetZB(f32, f32, f32);
+void windowSave();
+void windowSwitch();
 void windowGfx();
 s32 func_001813A8(s32);
 void func_00220CB0(s32);
@@ -455,8 +455,8 @@ void func_002F5FD8(void)
                 UnkInline2F5FD8(0xD, (u8 *)currentplayer + 0x4F0);
                 UnkInline2F5FD8(0xD, (u8 *)currentplayer + 0x190);
             }
-            func_00122898();
-            func_00122868(8355841.0f, data_0061ECD8, 0.0f);
+            windowSave();
+            windowSetZB(8355841.0f, data_0061ECD8, 0.0f);
             windowGfx();
             dlSetBlend(0);
             dlSetZB(4);
@@ -476,7 +476,7 @@ void func_002F5FD8(void)
             func_00220CB0(currentplayer->localnum + 0xCA);
             func_002F5A78((u8 *)currentplayer + 0x190, temp_s2 + 0xB0);
             func_002F5A78((u8 *)currentplayer + 0x4F0, temp_s2 + 0x1E0);
-            func_00122900();
+            windowSwitch();
             windowGfx();
             dlSetPerspectiveMatrix(currentview->perspmtx);
         }

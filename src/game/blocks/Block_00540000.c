@@ -333,12 +333,12 @@ void func_00541668(void)
 
 extern s32 data_006F0180;
 void func_0056F510(void *, s32);
-s32 func_00142F40();
+s32 demoGetHeader();
 
 /* Synthesized from m2c (0x00543318) */
 void func_00543318(void)
 {
-    func_0056F510(&data_006F0180, func_00142F40());
+    func_0056F510(&data_006F0180, demoGetHeader());
 }
 
 void func_00151798(s32, s32);
@@ -893,17 +893,17 @@ void func_00543350(s32 arg0)
     temp_v0 = func_0056F5E8(&sp0, &sp4);
     if (temp_v0 == 2)
     {
-        temp_s0 = ((UnkObj543350_elem *)(u8 *)(func_00142F40()))->mField0C;
-        temp_s1 = func_00274328(func_00142F40() + 0xC, temp_s0 + 0x124);
-        temp_s3 = func_00274328(func_00142F40() + 0xC, 0x124);
-        temp_s0_2 = func_00142F40() + 0x130;
-        temp_s0_3 = func_00274328(temp_s0_2, ((UnkObj543350_elem *)(u8 *)(func_00142F40()))->mField0C);
-        if ((temp_s1 == *(s32 *)func_00142F40()) && (temp_s3 == ((UnkObj543350_elem *)(u8 *)(func_00142F40()))->mField04) && (temp_s0_3 == ((UnkObj543350_elem *)(u8 *)(func_00142F40()))->mField08) && (((UnkObj543350_elem *)(u8 *)(func_00142F40()))->mField12B == (data_0066EBA0 + 7)))
+        temp_s0 = ((UnkObj543350_elem *)(u8 *)(demoGetHeader()))->mField0C;
+        temp_s1 = func_00274328(demoGetHeader() + 0xC, temp_s0 + 0x124);
+        temp_s3 = func_00274328(demoGetHeader() + 0xC, 0x124);
+        temp_s0_2 = demoGetHeader() + 0x130;
+        temp_s0_3 = func_00274328(temp_s0_2, ((UnkObj543350_elem *)(u8 *)(demoGetHeader()))->mField0C);
+        if ((temp_s1 == *(s32 *)demoGetHeader()) && (temp_s3 == ((UnkObj543350_elem *)(u8 *)(demoGetHeader()))->mField04) && (temp_s0_3 == ((UnkObj543350_elem *)(u8 *)(demoGetHeader()))->mField08) && (((UnkObj543350_elem *)(u8 *)(demoGetHeader()))->mField12B == (data_0066EBA0 + 7)))
         {
             data_006F6630 = data_0060CDA8;
             data_006F6634 = data_0060CDAC;
-            data_0060CDA8 = (s32) ((UnkObj543350_elem *)(u8 *)(func_00142F40()))->mField128;
-            data_0060CDAC = (s32) ((UnkObj543350_elem *)(u8 *)(func_00142F40()))->mField129;
+            data_0060CDA8 = (s32) ((UnkObj543350_elem *)(u8 *)(demoGetHeader()))->mField128;
+            data_0060CDAC = (s32) ((UnkObj543350_elem *)(u8 *)(demoGetHeader()))->mField129;
             func_00143010();
         }
         else

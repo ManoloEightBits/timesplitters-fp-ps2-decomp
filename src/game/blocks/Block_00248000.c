@@ -703,7 +703,7 @@ void func_002493D0(UnkObj2493D0 *arg0)
 
 extern s32 data_0064A5FC;
 extern s32 data_0066EBB0;
-void func_00122738(void *, s32, s32, s32, s32);
+void windowSetEx(void *, s32, s32, s32, s32);
 s32 func_0037FF38();
 typedef struct UnkObj249620_box
 {
@@ -739,7 +739,7 @@ void func_00249620(UnkObj249620 *arg0)
         window_s *savedWindow = currentwindow;
 
         currentview = view;
-        func_00122738(&whole, 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
+        windowSetEx(&whole, 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
         currentwindow = &whole;
         func_00248500(&data_00662680, (s32)arg0 + 4);
         dlSetBlend(2);
@@ -1195,7 +1195,7 @@ void func_0024B0F8(UnkObj24B0F8 *arg0)
 extern u8 D_00650038[];
 extern f32 D_0071A6B4;
 extern f32 D_0071A6B8;
-void func_002D0960(s32);
+void dlSetBlend(s32);
 s32 func_0010E7E8(s32);
 void func_0010E970(s32);
 s32 func_00247470(void);
@@ -1209,7 +1209,7 @@ void func_0024BC00(s32 arg0)
     {
         f32 f20 = 0.0f;
         u8 *hud = (u8 *)(currentplayer->localnum * 0x177C + &data_00662908);
-        func_002D0960(1);
+        dlSetBlend(1);
         if (currentplayer->localnum >= 0)
         {
             s32 sp[14];

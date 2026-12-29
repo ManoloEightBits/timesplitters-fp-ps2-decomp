@@ -233,18 +233,19 @@ void func_00246218(void)
     return;
 }
 
-void func_00246D40(void);
+void hudRestart(void);
 void func_00261EE0();
 void func_00271078();
 void func_004DFE68();
 
 /* Synthesized from m2c (0x00246FF0) */
-void func_00246FF0(void)
+// name: TS2 OPM53 SCUS-97176 symtab hudReset (hud/hud.c)
+void hudReset(void)
 {
     func_004DFE68();
     func_00261EE0();
     func_00271078();
-    func_00246D40();
+    hudRestart();
     return;
 }
 
@@ -619,7 +620,8 @@ extern f32 data_0071A370;
 
 /* Synthesized from m2c (0x00246D40) */
 
-void func_00246D40(void)
+// name: TS2 OPM53 SCUS-97176 symtab hudRestart (hud/hud.c)
+void hudRestart(void)
 {
     s32 count = netGetNumLocalPlayers();
     s32 i;

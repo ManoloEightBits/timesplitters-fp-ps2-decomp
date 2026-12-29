@@ -9,7 +9,7 @@
 
 s32 memAlloc(s32, s32);       // 0x001079D8
 void func_00111F70(s32);           // 0x00111F70
-void func_0018C410(s32);           // 0x0018C410
+void propAddPreLoad(s32);           // 0x0018C410
 void func_005D7F08(s32, s32, s32); // 0x005D7F08
 extern s32 data_0069E374;
 extern s32 data_0069E698;
@@ -18,10 +18,10 @@ extern s32 data_0069E878;
 void func_0037D590()
 {
     data_0069E374 = memAlloc(0x140, 1);
-    func_0018C410(0x111);
-    func_0018C410(0x112);
-    func_0018C410(0x113);
-    func_0018C410(0x114);
+    propAddPreLoad(0x111);
+    propAddPreLoad(0x112);
+    propAddPreLoad(0x113);
+    propAddPreLoad(0x114);
     func_00111F70(0xD7D);
     func_00111F70(0xD7C);
     func_00111F70(0xD7E);
@@ -503,11 +503,11 @@ void func_0037F668(void)
     do
     {
         var_s1 -= 1;
-        func_0018C410(*var_s0);
+        propAddPreLoad(*var_s0);
         int tmp1 = ((u8 *)var_s0 + 4);
         var_s0 = (s32 *)tmp1;
     } while (var_s1 >= 0);
-    func_0018C410(0xFB);
+    propAddPreLoad(0xFB);
 }
 
 void func_00119A28(void *, void *, void *);

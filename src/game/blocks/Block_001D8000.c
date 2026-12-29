@@ -9,7 +9,8 @@
 void func_001D98F0(s32, s32, s32); // 0x001D98F0
 extern s32 data_0065620C;
 
-void func_001D88D8()
+// name: TS2 OPM53 SCUS-97176 symtab bulletEnd (gun/bullet.c)
+void bulletEnd()
 {
 }
 
@@ -281,13 +282,14 @@ u8 func_001DB0A0(void)
 
 extern s32 data_007FD314;
 s32 memAlloc(s32, s32);
-void func_001D8720();
+void bulletRestart();
 
 /* Synthesized from m2c (0x001D8898) */
-void func_001D8898(void)
+// name: TS2 OPM53 SCUS-97176 symtab bulletReset (gun/bullet.c)
+void bulletReset(void)
 {
     data_007FD314 = memAlloc(0xB9F0, 1);
-    func_001D8720();
+    bulletRestart();
     return;
 }
 
@@ -309,7 +311,8 @@ typedef struct UnkObj1D86A8
     s32 mField140; /* 0x140 */
 } UnkObj1D86A8;
 
-void func_001D86A8(UnkObj1D86A8 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab bulletClearData (gun/bullet.c)
+void bulletClearData(UnkObj1D86A8 *arg0)
 {
     s32 temp_s1;
     s32 temp_s2;
@@ -623,7 +626,7 @@ void *func_001D8C90(s32 arg0)
     ((UnkObj1D8C90_temp_s0 *)temp_s0)->mField10 = (s32) *temp_s1_2;
     ((UnkObj1D8C90_temp_s0 *)temp_s0)->mField14 = -1;
     *temp_s1_2 = temp_s2;
-    func_001D86A8(temp_s0);
+    bulletClearData(temp_s0);
     ((UnkObj1D8C90_temp_s0 *)temp_s0)->mField00 = arg0;
     data_00656208 = 1;
     return temp_s0;

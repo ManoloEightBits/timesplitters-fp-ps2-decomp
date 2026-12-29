@@ -13,11 +13,13 @@ extern s32 data_006601C4;
 extern s32 s_Decals;
 extern s32 data_0076E880;
 
-void func_00222080()
+// name: TS2 OPM53 SCUS-97176 symtab decalPreload (fx/decal.c)
+void decalPreload()
 {
 }
 
-void func_00222378()
+// name: TS2 OPM53 SCUS-97176 symtab decalEnd (fx/decal.c)
+void decalEnd()
 {
     if (data_0076E880 == 0)
     {

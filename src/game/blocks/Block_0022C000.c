@@ -446,7 +446,7 @@ block_4:
 }
 
 extern char data_00660DE8;
-void func_0018C410(s32);
+void propAddPreLoad(s32);
 
 /* Synthesized from m2c (0x0022CEF0) */
 void weatherFireFlyPreload(void)
@@ -458,7 +458,7 @@ void weatherFireFlyPreload(void)
     {
         if (((Fly *)&data_00660DE8)[i].prop != -1)
         {
-            func_0018C410(((Fly *)&data_00660DE8)[i].prop);
+            propAddPreLoad(((Fly *)&data_00660DE8)[i].prop);
         }
     }
 }

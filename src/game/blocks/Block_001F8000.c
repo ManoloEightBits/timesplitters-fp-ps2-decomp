@@ -8,7 +8,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 memAlloc(s32, s32);                                               // 0x001079D8
-void func_001F8C70();                                                      // 0x001F8C70
+void gunfxRestart();                                                      // 0x001F8C70
 void func_002D9A38(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); // 0x002D9A38
 extern char data_00802560;
 extern s32 data_00658AE0;
@@ -17,18 +17,21 @@ extern s32 data_0066EBA4;
 extern s32 data_008016B0;
 extern s32 data_008016B4;
 
-void func_001F8C08()
+// name: TS2 OPM53 SCUS-97176 symtab gunfxPreload (gun/gunfx.c)
+void gunfxPreload()
 {
 }
 
-void func_001F8C28()
+// name: TS2 OPM53 SCUS-97176 symtab gunfxReset (gun/gunfx.c)
+void gunfxReset()
 {
     data_008016B4 = 0xC8;
     data_008016B0 = memAlloc(0x5780, 1);
-    func_001F8C70();
+    gunfxRestart();
 }
 
-void func_001F8E58()
+// name: TS2 OPM53 SCUS-97176 symtab gunfxEnd (gun/gunfx.c)
+void gunfxEnd()
 {
 }
 
@@ -176,7 +179,8 @@ void func_001FAC70(void)
 void func_001F8CA0(s32);
 
 /* Synthesized from m2c (0x001F8C70) */
-void func_001F8C70(void)
+// name: TS2 OPM53 SCUS-97176 symtab gunfxRestart (gun/gunfx.c)
+void gunfxRestart(void)
 {
     func_001F8CA0(-1);
     return;

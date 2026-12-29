@@ -743,7 +743,6 @@ extern s32 data_006B4E24;
 extern char data_006B5B58;
 s32 func_001D2820();
 extern s32 data_006C3EAC;
-void *func_004BCCE8(s32, s32);
 extern s32 data_0074DED0;
 extern char data_006A7110;
 extern s32 data_006A7440;

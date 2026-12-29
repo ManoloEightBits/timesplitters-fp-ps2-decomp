@@ -99,8 +99,8 @@ extern s32 data_0066EBB0;
 extern s32 lvlevelnum;
 extern s32 data_006B59F0;
 void windowSetCurrent(void *);
-void func_001226E8(s32, s32, s32, s32);
-void func_00122868(f32, f32, f32);
+void windowSet(s32, s32, s32, s32);
+void windowSetZB(f32, f32, f32);
 void windowGfx();
 void func_00158500(s32, s32);
 void dlSetBlend(s32);
@@ -116,9 +116,9 @@ void func_0044C7C0(void)
 
     dlSetBlend(1);
     windowSetCurrent(&data_006B59F0);
-    func_001226E8(0, 0, data_0066EBAC, data_0066EBB0);
+    windowSet(0, 0, data_0066EBAC, data_0066EBB0);
     temp_f12 = data_0061ECD8 + 8355841.0f;
-    func_00122868(temp_f12, -temp_f12, 256.0f);
+    windowSetZB(temp_f12, -temp_f12, 256.0f);
     windowGfx();
     dlSetClip(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
     if ((lvlevelnum == 0x65) || (lvlevelnum == 0x6A) || (lvlevelnum == 0x6B))

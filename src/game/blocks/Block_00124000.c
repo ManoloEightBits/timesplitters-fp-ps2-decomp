@@ -11,7 +11,7 @@
 s32 func_0010E7E8(s32);   // 0x0010E7E8
 void func_001240E0(s32);  // 0x001240E0
 void func_00124198(void);     // 0x00124198
-void func_001C8868(s32);  // 0x001C8868
+void playerSetDefaultControls(s32);  // 0x001C8868
 void func_00277A60(s32);  // 0x00277A60
 s32 func_004F5550();      // 0x004F5550
 s32 func_004F6AA0(s32);   // 0x004F6AA0
@@ -66,7 +66,7 @@ s32 func_00127260()
 
 void func_00127368()
 {
-    func_001C8868((s32)players);
+    playerSetDefaultControls((s32)players);
 }
 
 void func_00127398()

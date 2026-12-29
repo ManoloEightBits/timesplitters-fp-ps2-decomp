@@ -167,7 +167,7 @@ void dlSetClipTag(s32 arg0)
     gfxtag = temp_t2 + 0x10;
 }
 
-void func_00122738(void *, s32, s32, s32, s32);
+void windowSetEx(void *, s32, s32, s32, s32);
 void func_002CDE70(s32 arg0, s32 arg1, s32 *arg2);
 
 /* Synthesized from m2c (0x002CDF10) */
@@ -178,12 +178,13 @@ typedef struct UnkObj2CDF10_arg2
     s32 mField220; /* 0x220 */
 } UnkObj2CDF10_arg2;
 
-void func_002CDF10(s32 arg0, s32 arg1, UnkObj2CDF10_arg2 *arg2, s32 *arg3)
+// name: TS2 OPM53 SCUS-97176 symtab emCreateRenderTexture (em/em.c)
+void emCreateRenderTexture(s32 arg0, s32 arg1, UnkObj2CDF10_arg2 *arg2, s32 *arg3)
 {
     func_002CDE70(arg0, arg1, arg3);
     arg2->mField21C = (s32) ((arg2->mField21C | 8) & ~0x10);
     arg2->mField220 = (s32) *arg3;
-    func_00122738(((u8 *)arg2) + 0x224, 0, 0, arg0 - 1, arg1 - 1);
+    windowSetEx(((u8 *)arg2) + 0x224, 0, 0, arg0 - 1, arg1 - 1);
     return;
 }
 
@@ -525,7 +526,8 @@ typedef struct UnkObj2CE408_temp_t3
     u8 mField62; /* 0x62 */
 } UnkObj2CE408_temp_t3;
 
-void func_002CE408(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 *arg7)
+// name: TS2 OPM53 SCUS-97176 symtab emAllocTexture (em/em.c)
+void emAllocTexture(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 *arg7)
 {
     void *temp_t3;
 
@@ -551,7 +553,7 @@ void func_002CE4B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4)
     s32 *temp_t2;
     s32 temp_a4;
 
-    func_002CE408(arg0, arg1, 0, 1, 0, 0, 0, arg4);
+    emAllocTexture(arg0, arg1, 0, 1, 0, 0, 0, arg4);
     temp_a4 = *(s32 *)thistexbuf;
     ((UnkObj2CE4B8_elem *)(u8 *)((temp_a4 + (*arg4 * 0x68))))->mField0C = arg2;
     temp_t2 = (*arg4 * 0x68) + temp_a4;

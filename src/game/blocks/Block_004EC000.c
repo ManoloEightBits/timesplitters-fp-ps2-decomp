@@ -343,7 +343,7 @@ s32 func_004EFA18(UnkObj4EFA18 *arg0)
 }
 
 extern s32 data_00628EA0;
-void func_0018C410(s32);
+void propAddPreLoad(s32);
 
 /* Synthesized from m2c (0x004EE4A0) */
 typedef struct UnkObj4EE4A0_var_s2
@@ -379,7 +379,7 @@ void func_004EE4A0(void)
                     var_s1 += 1;
                     temp_a0 = ((UnkObj4EE4A0_elem *)(u8 *)((((UnkObj4EE4A0_var_s2 *)var_s2)->mField0C + var_s0)))->mField04;
                     var_s0 += 0x1C;
-                    func_0018C410(temp_a0);
+                    propAddPreLoad(temp_a0);
                 } while (var_s1 < ((UnkObj4EE4A0_var_s2 *)var_s2)->mField00);
             }
             var_s2 = (s32 *)((u8 *)var_s2 + 0x4E0);

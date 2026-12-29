@@ -43,26 +43,26 @@ void func_0033D540(void)
 
 extern s32 data_00690CE8;
 s32 memAlloc(s32, s32);
-void func_0018C410(s32);
+void propAddPreLoad(s32);
 void func_002BBFA8();
 
 /* Synthesized from m2c (0x0033EC20) */
 void func_0033EC20(void)
 {
-    func_0018C410(0x743);
-    func_0018C410(0x4A1);
-    func_0018C410(0x4A8);
-    func_0018C410(0x4A7);
-    func_0018C410(0x4AC);
-    func_0018C410(0x4A9);
-    func_0018C410(0x4BD);
-    func_0018C410(0x4C0);
-    func_0018C410(0x4BF);
-    func_0018C410(0x4BE);
-    func_0018C410(0x4C1);
-    func_0018C410(0x4C3);
-    func_0018C410(0x4C4);
-    func_0018C410(0x4A6);
+    propAddPreLoad(0x743);
+    propAddPreLoad(0x4A1);
+    propAddPreLoad(0x4A8);
+    propAddPreLoad(0x4A7);
+    propAddPreLoad(0x4AC);
+    propAddPreLoad(0x4A9);
+    propAddPreLoad(0x4BD);
+    propAddPreLoad(0x4C0);
+    propAddPreLoad(0x4BF);
+    propAddPreLoad(0x4BE);
+    propAddPreLoad(0x4C1);
+    propAddPreLoad(0x4C3);
+    propAddPreLoad(0x4C4);
+    propAddPreLoad(0x4A6);
     func_00111F70(0x4CA);
     func_00111F70(0x4E8);
     func_00111F70(0x4E9);

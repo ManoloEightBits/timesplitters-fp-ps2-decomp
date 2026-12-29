@@ -412,10 +412,10 @@ extern s32 data_006538E8;
 extern f32 data_0061ECD8;
 extern s32 data_00628EA0;
 extern s32 lvlevelnum;
-void func_00122828(void *, f32, f32, f32);
+void windowSetZBEx(void *, f32, f32, f32);
 void *camCreateView(s32);
 void camSetType(void *, s32);
-void func_002CDF10(s32, s32, void *, void *);
+void emCreateRenderTexture(s32, s32, void *, void *);
 
 /* Synthesized from m2c (0x001C5D20) */
 typedef struct UnkObj1C5D20_data_006538D4
@@ -444,8 +444,8 @@ void camMiniViewCreate(void)
                     camSetCamDefPtr(miniView, &data_006538E8, 0);
                     temp_f12 = data_0061ECD8 + 8355841.0f;
                     ((UnkObj1C5D20_data_006538D4 *)miniView)->mField21C = (s32) (((UnkObj1C5D20_data_006538D4 *)miniView)->mField21C & ~1);
-                    func_00122828(miniView + 0x224, temp_f12, -temp_f12, 256.0f);
-                    func_002CDF10(0x100, 0x100, miniView, &data_007FAB70);
+                    windowSetZBEx(miniView + 0x224, temp_f12, -temp_f12, 256.0f);
+                    emCreateRenderTexture(0x100, 0x100, miniView, &data_007FAB70);
                 }
             }
         }
@@ -544,7 +544,7 @@ void func_001C7B98(UnkObj1C7B98 *arg0, s32 arg1, f32 fparg0, f32 fparg1, f32 fpa
 
 extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
-void func_00122738(s32, s32, s32, s32, s32);
+void windowSetEx(s32, s32, s32, s32, s32);
 void func_0029FD00(void *, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x001C7C68) */
@@ -608,7 +608,7 @@ void func_001C7C68(UnkObj1C7C68 *arg0)
     {
         if (arg0->mField00 == 0)
         {
-            func_00122738(arg0->mField08 + 0x224, 0, 0, ((UnkObj1C7C68_elem *)(u8 *)(&data_0066EBAC))->mField00 - 1, data_0066EBB0 - 1);
+            windowSetEx(arg0->mField08 + 0x224, 0, 0, ((UnkObj1C7C68_elem *)(u8 *)(&data_0066EBAC))->mField00 - 1, data_0066EBB0 - 1);
             temp_t1_2 = ((UnkObj1C7C68_players *)players)->mField1438;
             if (temp_t1_2 != ((void *)0))
             {
@@ -618,7 +618,7 @@ void func_001C7C68(UnkObj1C7C68 *arg0)
         }
         else
         {
-            func_00122738(arg0->mField08 + 0x224, 0, 0, (*(s32 *)((u8 *)&data_0066EBAC)) - 1, data_0066EBB0 - 1);
+            windowSetEx(arg0->mField08 + 0x224, 0, 0, (*(s32 *)((u8 *)&data_0066EBAC)) - 1, data_0066EBB0 - 1);
             temp_t1_3 = players->view;
             if (temp_t1_3 != ((void *)0))
             {
@@ -849,6 +849,6 @@ void func_001C5CA0(s32 arg0)
         temp_t2 = (arg0 * 0x68) + *(s32 *)(*(&thistexbuf));
         temp_a7 = miniView + 0x224;
         ((UnkObj1C5CA0_data_006538D4 *)miniView)->mField220 = arg0;
-        func_00122738(temp_a7, 0, 0, ((UnkObj1C5CA0_temp_t2 *)temp_t2)->mField4C - 1, ((UnkObj1C5CA0_temp_t2 *)temp_t2)->mField52 - 1);
+        windowSetEx(temp_a7, 0, 0, ((UnkObj1C5CA0_temp_t2 *)temp_t2)->mField4C - 1, ((UnkObj1C5CA0_temp_t2 *)temp_t2)->mField52 - 1);
     }
 }

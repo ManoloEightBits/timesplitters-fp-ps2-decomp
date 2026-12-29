@@ -276,7 +276,7 @@ extern s32 data_00672E14;
 extern s32 data_00672E18;
 extern s32 data_00672E1C;
 
-void func_002D0960(s32);
+void dlSetBlend(s32);
 void func_002D0488(s32);
 void func_0044F2C8(s32, s32, s32, s32, s32, u32);
 void func_002DDCF8(s32, s32, s32, s32, s32);
@@ -288,14 +288,14 @@ void func_00450758(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0)
     u32 a1 = (u32)(fparg0 * 127.0f);
     u32 a2 = (u32)(fparg0 * 64.0f);
 
-    func_002D0960(1);
+    dlSetBlend(1);
     func_002D0488(3);
     func_0044F2C8(arg0, arg1, arg2, arg3, arg4, a1 << 0x18);
-    func_002D0960(1);
+    dlSetBlend(1);
     func_002D0488(1);
     func_002DDCF8(-6, -1, 1, 0, 0);
     func_002E1598(arg0, arg1, arg2, arg3, arg0 * 0x10, arg1 * 0x10, arg2 * 0x10, arg3 * 0x10, 0.0f, 1, 3, 0x80808020);
     func_002D1048(8, data_00672E14, data_00672E18, data_00672E1C, arg0, arg1, arg2, arg3, 0);
     func_0044F2C8(arg0, arg1, arg2, arg3, arg4, a2 << 0x18);
-    func_002D0960(1);
+    dlSetBlend(1);
 }

@@ -402,14 +402,12 @@ typedef struct UnkObj489298 {
     s32 mField244;
 } UnkObj489298;
 
-UnkObj489298 *func_004BCCE8(s32, s32);
-
 #ifdef NON_MATCHING
 /* 70/69 insns; default: case placement in switch */
 s32 func_00489298(u32 arg0)
 {
     s32 res = 0;
-    UnkObj489298 *obj = func_004BCCE8(data_006C3EAC, 0xC77668);
+    UnkObj489298 *obj = MM_FileGetChunk(data_006C3EAC, 0xC77668);
     switch (arg0)
     {
     case 2:

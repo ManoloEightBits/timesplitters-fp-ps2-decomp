@@ -136,7 +136,7 @@ extern char data_0082E9D0;
 void func_0010E970(s32);
 s32 func_00111A00(s32 *);
 void func_00111B00(s32 *);
-void func_001226E8(s32, s32, s32, s32);
+void windowSet(s32, s32, s32, s32);
 void func_00159008(s32, void *);
 s32 func_001C7C18();
 void func_001C7C68(s32);
@@ -183,7 +183,7 @@ void func_00466AF0(u32 arg0)
             if (((UnkObj466AF0_elem *)(u8 *)(&lvinfo))->mField68 == 0x13)
             {
                 temp_a2 = data_0066EBAC - 1;
-                func_001226E8(0, 0, (s32) (temp_a2 + (temp_a2 >> 0x1F)) >> 1, data_0066EBB0 - 1);
+                windowSet(0, 0, (s32) (temp_a2 + (temp_a2 >> 0x1F)) >> 1, data_0066EBB0 - 1);
                 goto block_5;
             }
         }
@@ -636,7 +636,7 @@ void func_00466290(u32 arg0)
         item = ((void **)&data_0082D8A8)[arg0];
         if ((((UnkObj466290_elem *)&lvinfo)->mField50 & 0x40) && ((UnkObj466290_elem *)&lvinfo)->mField68 == 0x13)
         {
-            func_001226E8(0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
+            windowSet(0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
         }
         func_004661C0(arg0);
         item->mField08 = 2.0f;
@@ -817,7 +817,7 @@ typedef struct UnkObj4667A8_temp_t1
 extern s32 data_00687674;
 extern s32 data_006B6868;
 extern s32 data_006B6BB8;
-void func_00122738(s32, s32, s32, s32, s32);
+void windowSetEx(s32, s32, s32, s32, s32);
 s32 func_0013BBB8(void);
 void func_004794C8(void);
 
@@ -838,7 +838,7 @@ void func_004667A8(u32 arg0)
         func_00111A00(sp0);
         if ((((UnkObj4667A8_elem *)(u8 *)(&lvinfo))->mField50 & 0x40) && (((UnkObj4667A8_elem *)(u8 *)(&lvinfo))->mField68 == 0x13))
         {
-            func_00122738((s32)currentview + 0x224, 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
+            windowSetEx((s32)currentview + 0x224, 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
         }
         if (func_0013BBB8())
         {
@@ -852,7 +852,7 @@ void func_004667A8(u32 arg0)
             else
             {
                 func_004661C0(arg0);
-                func_00122738((s32)players[func_004F6AA0(arg0)].view + 0x224, 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
+                windowSetEx((s32)players[func_004F6AA0(arg0)].view + 0x224, 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
                 func_004794C8();
             }
         }
@@ -875,7 +875,7 @@ void func_004667A8(u32 arg0)
                 else
                 {
                     func_004661C0(arg0);
-                    func_00122738((s32)players[arg0].view + 0x224, 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
+                    windowSetEx((s32)players[arg0].view + 0x224, 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
                     func_00159008(*(s32 *)(temp_s2 + &data_0082E9D0), &data_006B6868);
                 }
             }

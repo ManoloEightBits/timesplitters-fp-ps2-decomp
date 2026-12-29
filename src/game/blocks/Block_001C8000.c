@@ -39,7 +39,8 @@ typedef struct UnkObj1C8908
     s32 mFieldECC; /* 0xECC */
 } UnkObj1C8908;
 
-void func_001C8908(UnkObj1C8908 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab playerSetControls (player/player.c)
+void playerSetControls(UnkObj1C8908 *arg0)
 {
     s32 *var_t3;
     s32 *var_t3_2;
@@ -91,7 +92,7 @@ void func_001CB9E8(void)
 extern s32 data_00653AC0;
 extern s32 data_006B0000;
 s32 memAlloc(s32, s32);
-void func_001C8970();
+void playerRestart();
 void func_003B91F8();
 void func_005D7F08(s32, s32, s32);
 
@@ -107,7 +108,7 @@ void playerReset(void)
     func_005D7F08(temp_v0, 0, ((lvnumplayers * 0x238) + 0xF) & ~0xF);
     data_00653AC0 = memAlloc(((lvnumplayers * 0x3E0) + 0xF) & ~0xF, 1);
     func_003B91F8();
-    func_001C8970();
+    playerRestart();
     return;
 }
 
@@ -257,8 +258,8 @@ s32 func_001CB148(UnkObj1CB148 *arg0, UnkObj1CB148_arg1 *arg1)
 }
 
 extern s32 lvlevelnum;
-s32 func_00142F40();
-void func_001D4770(u8, u8);
+s32 demoGetHeader();
+void chrPreload(u8, u8);
 
 /* Synthesized from m2c (0x001C8730) */
 typedef struct UnkObj1C8730_elem
@@ -269,7 +270,8 @@ typedef struct UnkObj1C8730_elem
     s32 mField50; /* 0x50 */
 } UnkObj1C8730_elem;
 
-void func_001C8730(void)
+// name: TS2 OPM53 SCUS-97176 symtab playerPreload (player/player.c)
+void playerPreload(void)
 {
     s32 var_s1;
     u8 var_a0;
@@ -280,8 +282,8 @@ void func_001C8730(void)
         {
             if (!(!(((UnkObj1C8730_elem *)(u8 *)(&lvinfo))->mField50 & 0x800000)))
             {
-                ((UnkObj1C8730_elem *)(u8 *)((var_s1 + func_00142F40())))->mField24 = (u8) *((u8 *)&lvinfo + 0x14 + var_s1);
-                var_a0 = ((UnkObj1C8730_elem *)(u8 *)((var_s1 + func_00142F40())))->mField24;
+                ((UnkObj1C8730_elem *)(u8 *)((var_s1 + demoGetHeader())))->mField24 = (u8) *((u8 *)&lvinfo + 0x14 + var_s1);
+                var_a0 = ((UnkObj1C8730_elem *)(u8 *)((var_s1 + demoGetHeader())))->mField24;
             }
             else
             {
@@ -289,7 +291,7 @@ void func_001C8730(void)
             }
             if (!(((UnkObj1C8730_elem *)(u8 *)(&lvinfo))->mField50 & 0x100000))
             {
-                func_001D4770(var_a0, var_a0);
+                chrPreload(var_a0, var_a0);
             }
         }
     }

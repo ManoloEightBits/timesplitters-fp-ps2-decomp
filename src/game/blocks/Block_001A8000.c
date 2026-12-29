@@ -79,7 +79,7 @@ void func_001A98A0()
 }
 
 void func_00111F70(s32);
-void func_0018C410(s32);
+void propAddPreLoad(s32);
 s32 func_001A98C0(s32 arg0, s32 arg1);
 void func_002E6258(s32);
 
@@ -96,7 +96,7 @@ void func_001A8A58(UnkObj1A8A58 *arg0)
 {
     s32 temp_t2;
 
-    func_0018C410(arg0->mField0C);
+    propAddPreLoad(arg0->mField0C);
     temp_t2 = arg0->mField14;
     if (temp_t2 != -1)
     {

@@ -38,7 +38,7 @@ s32 func_002A83B0(UnkObj2A83B0 *arg0)
 
 extern char data_0066D678;
 void func_001A8A58(void *);
-void func_0018C410(s32);
+void propAddPreLoad(s32);
 void func_002AAE48(s32);
 
 /* Synthesized from m2c (0x002AAF00) */
@@ -58,7 +58,7 @@ void func_002AAF00(UnkObj2AAF00 *arg0)
     s32 temp_t3;
     s32 temp_t3_2;
 
-    func_0018C410(arg0->mField08);
+    propAddPreLoad(arg0->mField08);
     func_002AAE48(arg0->mField24);
     temp_t3 = arg0->mField30;
     if (temp_t3 >= 0)
@@ -135,9 +135,9 @@ void func_002AAE48(s32 arg0)
     func_00111F70(((UnkObj2AAE48_temp_v0 *)temp_v0)->mFieldCC);
     if (arg0 == 2)
     {
-        func_0018C410(0x54D);
-        func_0018C410(0x54E);
-        func_0018C410(0x54F);
+        propAddPreLoad(0x54D);
+        propAddPreLoad(0x54E);
+        propAddPreLoad(0x54F);
     }
 }
 

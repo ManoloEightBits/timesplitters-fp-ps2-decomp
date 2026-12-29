@@ -158,7 +158,8 @@ void *func_00142790(u32 arg0)
     return var_v0;
 }
 
-s32 func_00142F40()
+// name: TS2 OPM53 SCUS-97176 symtab demoGetHeader (game/demo.c)
+s32 demoGetHeader()
 {
     return data_0063B778;
 }
@@ -310,7 +311,7 @@ void func_00142E78(s32 arg0)
     if ((data_0063B77C != 0) && (data_0063B778 != data_0063B77C))
     {
         data_0063B778 = data_0063B77C;
-        ((UnkObj142E78_elem *)(u8 *)(func_00142F40()))->mField0C = 0;
+        ((UnkObj142E78_elem *)(u8 *)(demoGetHeader()))->mField0C = 0;
     }
 }
 
@@ -513,8 +514,8 @@ void func_00142F90(void)
 {
     s32 temp_s0;
 
-    temp_s0 = ((UnkObj142F90_elem *)(u8 *)(func_00142F40()))->mField0C;
-    func_0010D6B8(1, ((UnkObj142F90_elem *)(u8 *)(func_00142F40()))->mField10, temp_s0);
+    temp_s0 = ((UnkObj142F90_elem *)(u8 *)(demoGetHeader()))->mField0C;
+    func_0010D6B8(1, ((UnkObj142F90_elem *)(u8 *)(demoGetHeader()))->mField10, temp_s0);
 }
 
 extern s32 data_006B4D8C;
@@ -529,7 +530,7 @@ typedef struct UnkObj143010_elem
 
 void func_00143010(void)
 {
-    if (((UnkObj143010_elem *)(u8 *)(func_00142F40()))->mField0C > 0)
+    if (((UnkObj143010_elem *)(u8 *)(demoGetHeader()))->mField0C > 0)
     {
         data_006B4D8C = 0x10;
         func_0042BEE8();
@@ -609,7 +610,7 @@ typedef struct UnkObj142FD8_elem
 
 void func_00142FD8(s32 arg0)
 {
-    ((UnkObj142FD8_elem *)(u8 *)(func_00142F40()))->mField0C = arg0;
+    ((UnkObj142FD8_elem *)(u8 *)(demoGetHeader()))->mField0C = arg0;
 }
 
 extern s32 data_00628D88;
@@ -1030,7 +1031,7 @@ s32 func_00140A80(void)
     return 0;
 }
 
-void func_0018C410(s32);
+void propAddPreLoad(s32);
 
 /* Synthesized from m2c (0x00141178) */
 void func_00141178(void)
@@ -1041,7 +1042,7 @@ void func_00141178(void)
     for (var_s1 = 0; var_s1 < 4; var_s1++)
     {
         __typeof__(((struct { s32 v; } *)&data_00628D10)) tmp1 = ((struct { s32 v; } *)&data_00628D10);
-        func_0018C410(tmp1[var_s1 + 1].v);
+        propAddPreLoad(tmp1[var_s1 + 1].v);
     }
     func_00141118();
     return;
