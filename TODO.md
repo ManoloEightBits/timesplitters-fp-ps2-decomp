@@ -5,7 +5,31 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 `../whirl-tour-ps2-decomp` (also on GitHub): its `AGENTS.md`, `docs/TOOLS.md`, `docs/MATCHING.md`, `TODO.md` and
 `rebuild/README.md` explain every tool this project is porting.
 
-## Start here (2026-12-28, for the next agent)
+## Start here (left off 2026-12-29, 17:00)
+
+State: 10,720 functions, 25.849% of the EE code (libraries 42.067%), rebuild byte-identical, everything up to `16ea4dc` pushed, no permuter
+running. First run `python3 tools/check_all.py` and `tools/py tools/test_tools.py`. Then, in this order:
+
+1. **Near functions of the libraries, by hand** (search "Still near" below). Write the forms in a file and run
+   `tools/py tools/analysis/hand_batch.py try FILE.py`, then `add` (`docs/TOOLS.md`). It gave 53 functions in one afternoon, more than the
+   permuter: read `docs/MATCHING.md`, "What the permuter left within 6 words", before drafting. Not looked at yet, all within 6 words:
+   `func_005E0380`, `func_005C8150`, `func_005C81B8`, `func_005C8220`, `func_005C8060`, `func_005C8538`, `func_005A2A70`, `func_00594D00`,
+   `func_005CA5C8`, `func_005E0FB8`, `func_005E1310`, `func_005D9C10`, `func_00575FC0`.
+2. **Does an assembler rule put a `nop` after `mtc1` before `c.lt.s`?** It is all that `func_005BDCA8`, `func_005BDCE8` and `func_005B5EE0`
+   lack. Whirl Tour's notes on `mtc1` are the first place to look.
+3. **Fesl and network by hand:** `func_00593280`, `func_005933A8`, `func_00590670`, `func_00590728`, `func_0059BB50`; open and close:
+   `func_00561360` (4 of 78), `func_005653A0` (6 of 66), `func_0059C640` (5 of 32), `func_0059D470`.
+4. **The game's drafts the permuter improved:** about 1,950 closer forms are saved and `closest.py --saved` has not been run on them.
+   Another run over the libraries gives little: the third found no match in 25 minutes (52 drafts closer, saved).
+5. **Names with one proof only** (`docs/BINARY.md`, "Second sweep of 2026-12-29", last paragraph): `obEnd`, `musicStopClose`,
+   `controllerTick`, `loadingReset`, `packfileRestart`, `bumpmapEnd`. The new names give more context to `ts2_calls.py votes` and `lay`.
+6. **Readability:** `func_00124050`, `func_001B5230`, `func_001C9560`, `func_00250CA8`, `func_0033ED18`, `func_0047D9B0`, `func_004BE300` and
+   `func_004DFE68` keep `tmp` or other marks of the search. `func_00375AC8` matches alone but not in its block.
+
+Waiting for the owner's OK: deleting the types and `extern` of drafts that never went in (`Block_0010C000`, `00130000`, `00220000`, `00260000`,
+`00284000`, `002A8000`, `002B4000`, `002C0000`) and five symbols without code. Scratch files left in `build/hand/` (ignored by git) can be deleted.
+
+## Earlier start (2026-12-28)
 
 State: 10,378 functions, 24.755% of the EE code, SHA-1 identical, nothing half done. First run `python3 tools/check_all.py` and
 `tools/py tools/test_tools.py`; read `docs/MATCHING.md`, "Global objects" and "Exceptions". Then, in this order:
