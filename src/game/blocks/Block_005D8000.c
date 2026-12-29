@@ -9,7 +9,7 @@
 s32 func_00572D30();                    // 0x00572D30
 s32 func_00573030();                    // 0x00573030
 void func_0057C430();                   // 0x0057C430
-void func_005D8160(s32, s32);           // 0x005D8160
+s32 func_005D8160();           // 0x005D8160
 void func_005D8BE0(s32, s32, s32);      // 0x005D8BE0
 struct UnkObj5D9568;
 s32 func_005D9568(struct UnkObj5D9568 *arg0);                // 0x005D9568
@@ -329,4 +329,95 @@ u8 *func_005DA478(u8 *arg0)
         }
     }
     return arg0;
+}
+
+typedef struct UnkObj5D8160
+{
+    /* 0x00 */ const char *mField00;
+    /* 0x04 */ u32 mField04;
+} UnkObj5D8160;
+
+typedef struct UnkObj5D8160_2
+{
+    /* 0x00 */ UnkObj5D8160 *mField00;
+    /* 0x04 */ s32 mField04;
+    /* 0x08 */ u32 mField08;
+} UnkObj5D8160_2;
+
+typedef struct UnkObj5D8160_3
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ s32 mField04;
+    /* 0x08 */ void *mField08;
+} UnkObj5D8160_3;
+
+extern u32 strlen(const char *);
+extern s32 func_005D6858(void *, UnkObj5D8160_2 *);
+
+s32 func_005D8160(UnkObj5D8160_3 *arg0, const char *arg1)
+{
+    UnkObj5D8160_2 all;
+    UnkObj5D8160 parts[2];
+    u32 size = strlen(arg1);
+
+    parts[0].mField00 = arg1;
+    parts[0].mField04 = size;
+    parts[1].mField00 = "\n";
+    parts[1].mField04 = 1;
+    all.mField08 = size + 1;
+    all.mField00 = parts;
+    all.mField04 = 2;
+    return func_005D6858(arg0->mField08, &all) != 0 ? -1 : 0xA;
+}
+
+typedef struct UnkObj5D9BB0
+{
+    /* 0x00 */ s32 mField00[3];
+    /* 0x0C */ u16 mField0C;
+    /* 0x0E */ s16 mField0E;
+    /* 0x10 */ s32 mField10[16];
+    /* 0x50 */ s32 mField50;
+    /* 0x54 */ s32 mField54;
+} UnkObj5D9BB0;
+
+extern s64 func_005E0FB8(s32, s32, s32, s32);
+
+s32 func_005D9BB0(UnkObj5D9BB0 *arg0, s32 arg1, s32 arg2)
+{
+    s32 n = func_005E0FB8(arg0->mField54, arg0->mField0E, arg1, arg2);
+
+    if (n >= 0)
+    {
+        arg0->mField50 += n;
+    }
+    else
+    {
+        arg0->mField0C &= ~0x1000;
+    }
+    return n;
+}
+
+
+
+u32 func_005DA2D0(const char *arg0, const char *arg1)
+{
+    const char *s = arg0;
+    const char *p;
+
+    while (*arg0 != 0)
+    {
+        for (p = arg1; *p != 0; p++)
+        {
+            if (*arg0 == *p)
+            {
+                break;
+            }
+        }
+        if (*p != 0)
+        {
+            break;
+        }
+        arg0++;
+    }
+    return arg0 - s;
 }

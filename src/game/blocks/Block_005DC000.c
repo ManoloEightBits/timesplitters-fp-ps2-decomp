@@ -39,7 +39,7 @@ void func_005DFF48()
     func_005DFF10(data_00707460);
 }
 
-void func_005DC178(void *, void *, s32, s32);
+s32 func_005DC178(void *, void *, s32, s32);
 void func_005D5B20(void *);
 
 /* Synthesized from m2c (0x005DC100) */
@@ -212,4 +212,45 @@ s32 func_005DFDF0(s32 *arg0, char *arg1, s32 *arg2)
     }
     *arg2 = mode | options;
     return result;
+}
+
+s32 write(); s64 g6(); s64 func_005DE828(s32 *arg0, s32 arg1, const void *arg2, s32 arg3)
+{
+    s64 result;
+
+    data_00774B80 = 0;
+    if ((result = write(arg1, arg2, arg3)) == -1 && data_00774B80 != 0)
+    {
+        *arg0 = data_00774B80;
+    }
+    return result;
+}
+
+typedef struct UnkObj5DE7D8
+{
+    /* 0x00 */ u8 *mField00;
+    /* 0x04 */ s32 mField04;
+    /* 0x08 */ s32 mField08;
+    /* 0x0C */ s16 mField0C;
+    /* 0x0E */ s16 mField0E;
+    /* 0x10 */ u8 *mField10;
+    /* 0x14 */ s32 mField14;
+    /* 0x18 */ s32 mField18[15];
+    /* 0x54 */ s32 mField54;
+    /* 0x58 */ s32 mField58[2];
+} UnkObj5DE7D8;
+
+
+s32 func_005DE7D8(s32 arg0, u8 *arg1, const char *arg2, s32 arg3)
+{
+    s32 n;
+    UnkObj5DE7D8 file;
+
+    file.mField0C = 0x208;
+    file.mField10 = file.mField00 = arg1;
+    file.mField14 = file.mField08 = 0x7FFFFFFF;
+    file.mField54 = arg0;
+    n = func_005DC178(arg0, &file, arg2, arg3);
+    *file.mField00 = 0;
+    return n;
 }

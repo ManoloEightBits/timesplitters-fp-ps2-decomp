@@ -131,8 +131,11 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      Then its assembler (loops filled up to 6 instructions, `docs/MATCHING.md`), which opened 25 functions, and 8 more by hand.
      Next: the permuter again over these stretches (the runs of 2026-12-29 used the other assembler), and by hand (`docs/MATCHING.md` lists the close ones), from `0x0059C1B0..0x005A23D8` and `0x005ABF58..0x005AEAE8`.
    - **First permuter run over the libraries** (2026-12-29): `draft_permute.py` only ever loaded the game's drafts; with `--region libraries`,
-     585 drafts for 25 minutes gave 31 functions (+2,892 B), all written again as plain C where the search had left marks. The second round
-     (30 s each) did not finish: the improved forms are saved, so go on with `draft_permute.py run --region libraries --min-score 0.6`.
+     585 drafts for 25 minutes gave 31 functions (+2,892 B), all written again as plain C where the search had left marks. The second
+     run, 40 minutes, gave 4 more and `polish` 3; then 53 of the nearest by hand with `hand_batch.py` (`docs/MATCHING.md`, "What the
+     permuter left within 6 words"). Third run on the same day, with the network library's assembler corrected.
+     Still near: `func_0057E9E0`, `func_00582FE8`, `func_00574F20`, `func_00576A10`, `func_0057CE48`, `func_005C6188`, `func_005761E0`,
+     `func_00583D58`, `func_005CB2E8`, `func_005BDCA8` and its copy (a `nop` after `mtc1` that our assembler leaves out), `func_005B5EE0` (the same).
    - **Permuter session of 2026-12-29** (2 hours, 8 workers, 2,349 drafts, 16 million tries): 9 functions, and 1 more from `polish`
      (`func_001AF710`), all but `func_004DFE68` written again without the marks of the search. `func_00375AC8` matches alone but not with
      the rest of its block. 1,950 drafts have a closer form saved, not yet tried with `closest.py --saved`.
@@ -507,6 +510,9 @@ Decided (every decision of the owner goes here, or in the doc it concerns with a
   it. Commits and pushes only when the owner says so (`AGENTS.md`).
 - **Type of `data_006EC848` (2026-12-22, the owner left it to the agent):** a pointer to a struct, `UnkObj6EC848 *`,
   declared once in `include/game/unk_006EC848.h`; no block declares it by hand. Eight functions match with it.
+- **Inline assembly (2026-12-29):** admitted for an instruction that C cannot express, such as `sync` (`func_005731E0`). Never to force
+  registers, the order of instructions or a whole function. The owner wants a detailed register of every use: `docs/INLINE_ASM.md`,
+  written from the `ASM` marks and enforced by `check_all.py`.
 - **Order of the fronts (2026-12-22):** the permuter, then families of twin functions, then Fesl; drawing by hand and typing of globals
   paused. Later the same day the owner chose to try `player_s` and `chrdata_s` with TS2's STABS and the cheat codes first. Tried: with the
   commonest type for each character field, 16 of 144 drafts change, 1 gets closer (77 to 76 words) and none matches. The drafts of

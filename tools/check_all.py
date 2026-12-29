@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run all verification checks (verify, rebuild, original_bugs, check_repo) in quiet mode.
+"""Run all verification checks (verify, rebuild, original_bugs, inline_asm, check_repo) in quiet mode.
 
 Usage:
   check_all.py [--no-rebuild]
@@ -29,6 +29,7 @@ def main():
     if not args.no_rebuild:
         steps.append([sys.executable, 'rebuild/rebuild.py', '-q'])
     steps.append([sys.executable, 'tools/analysis/original_bugs.py', 'check'])
+    steps.append([sys.executable, 'tools/analysis/inline_asm.py', 'check'])
     steps.append([sys.executable, 'tools/check_repo.py'])
 
     for cmd in steps:

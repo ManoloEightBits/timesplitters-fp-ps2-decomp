@@ -77,7 +77,7 @@ s32 func_0059E750(char *arg0, s32 arg1, const char *arg2, const char *arg3)
 
 char *func_0059CCC0(char *, char *, const char *);
 s64 func_0059CAA8(s32 *);
-void func_0059E4A8(s32, s32, s32, s32);
+s32 func_0059E4A8(char *, s32, const char *, u32);
 void *memset(void *, s32, u32);
 s32 sprintf(char *, const char *, ...);
 extern const char data_007623D0[];
@@ -124,7 +124,7 @@ void func_0059DC58(char *arg0, s32 arg1, const char *arg2, s32 arg3)
     func_0059CD08(arg0, arg1, text);
 }
 
-void func_0059E668(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+void func_0059E668(char *arg0, s32 arg1, const char *arg2, s32 arg3, s32 arg4, s32 arg5)
 {
     s32 tm[9];
     s32 time;
@@ -429,4 +429,76 @@ const char *func_0059D418(const char *arg0)
         }
     }
     return (const char *)text;
+}
+
+/* Writes "<arg2>=<arg3>" in decimal. */
+void func_0059D998(char *arg0, s32 arg1, const char *arg2, s32 arg3)
+{
+    char text[0x120];
+    u32 value;
+    u8 *digit;
+    char *end = func_0059CCC0(arg0, text, arg2);
+
+    if (arg3 < 0)
+    {
+        value = -arg3;
+        *end++ = '-';
+    }
+    else
+    {
+        value = arg3;
+    }
+    digit = (u8 *)end + 31;
+    *digit = 0;
+    for (; value != 0; value /= 10)
+    {
+        *--digit = value % 10 + '0';
+    }
+    if (*digit == 0)
+    {
+        *--digit = '0';
+    }
+    do
+    {
+        *end++ = *digit++;
+    } while (*digit != 0);
+    *end = 0;
+    func_0059CD08(arg0, arg1, text);
+}
+
+typedef struct UnkObj59C8D0
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ s32 mField04;
+    /* 0x08 */ s32 mField08;
+    /* 0x0C */ s32 mField0C;
+    /* 0x10 */ s32 mField10;
+    /* 0x14 */ s32 mField14;
+    /* 0x18 */ s32 mField18[6];
+} UnkObj59C8D0;
+
+extern u32 func_005AD140(void);
+extern UnkObj59C8D0 *func_0059C8D0(UnkObj59C8D0 *, u64);
+extern const char data_00762550[];
+
+/* Writes "<arg2>=" and the date and time arg3, or the present one when it is 0. */
+s32 func_0059E4A8(char *arg0, s32 arg1, const char *arg2, u32 arg3)
+{
+    UnkObj59C8D0 date;
+    char text[0x120];
+    UnkObj59C8D0 *now;
+    u64 time = arg3;
+
+    if (time == 0)
+    {
+        time = func_005AD140();
+    }
+    now = func_0059C8D0(&date, time);
+    if (now == NULL)
+    {
+        return -1;
+    }
+    sprintf(func_0059CCC0(arg0, text, arg2), data_00762550, now->mField14 + 1900, now->mField10 + 1, now->mField0C,
+            now->mField08, now->mField04, now->mField00);
+    return func_0059CD08(arg0, arg1, text);
 }

@@ -437,3 +437,60 @@ void func_005BA3F0(u32 arg0, s32 arg1, u32 arg2, UnkObj5BA3F0_arg3 *arg3)
     arg3->mField00 = entry->mField00;
     arg3->mField04 = entry->mField04;
 }
+
+/* Synthesized from m2c (0x005B97D8) */
+s32 func_005B97D8(void)
+{
+    return func_005B8D80();
+}
+
+/* Synthesized from m2c (0x005BA368) */
+f32 func_005BA368(s32 arg0, s32 arg1, s32 arg2)
+{
+    if (arg2 >= arg1)
+    {
+        arg2 = 0;
+    }
+    return ((f32 *)arg0)[arg2];
+}
+
+s32 func_005BA308(f32 *arg0, s32 arg1, f32 arg2)
+{
+    s32 i;
+    s32 best = 0;
+    f32 value;
+    f32 least;
+
+    least = arg2 - arg0[0];
+    least = least * least;
+
+    for (i = 1; i < arg1; i++)
+    {
+        value = arg2 - arg0[i];
+        value = value * value;
+        if (value < least)
+        {
+            least = value;
+            best = i;
+        }
+    }
+    return best;
+}
+
+
+
+s32 func_005BA940(s32 *arg0, s32 arg1, s32 arg2)
+{
+    s32 i;
+    s32 found = 0;
+
+    for (i = 0; i < arg1; i++)
+    {
+        if (arg0[i] == arg2)
+        {
+            found = 1;
+            break;
+        }
+    }
+    return found;
+}

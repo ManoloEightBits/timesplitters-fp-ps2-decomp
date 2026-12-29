@@ -6,6 +6,10 @@ day-one decomp guide), adapted to this game.
 ## Byte gate & matching
 - Only byte-identical matching code goes in `src/`; unfinished drafts sit under `#ifdef NON_MATCHING` with a note of
   what matches and what was tried, and are listed in `TODO.md`.
+- Inline assembly only for an instruction that C cannot express (`sync`), never to force registers or the order of the code
+  (decided 2026-12-29). Before the first use of an instruction, test that no C and no compiler flag gives it, and write in the mark what
+  was tested. Every use has a mark right before it, `/* ASM(sync): why */`, and is listed in `docs/INLINE_ASM.md`, which
+  `inline_asm.py write` makes from the marks; `check_all.py` fails if one is missing.
 - Every matched function must also link cleanly in `rebuild/rebuild.py` (0 unlinked/kept functions) so the rebuilt ELF
   reproduces `pkg/target.sha1`.
 - Compiler: `ee-gcc3.2-030926` (chosen provisionally, `docs/MATCHING.md`), `-fno-omit-frame-pointer` in the

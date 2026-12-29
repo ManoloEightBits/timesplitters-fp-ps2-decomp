@@ -362,8 +362,18 @@ So when the permuter dries up, add rewrites before giving it more time.
 - The bytes of an address are written with `x >>= 8` between them, on a copy of the argument (`func_0059C5A0`) or on the argument itself,
   into 8-bit bit-fields when the structure is returned in a register (`func_0059C540`).
 - `s32 left = n;` before the first use of `n`, even in the check above the loop (`func_0059CBB8`).
-- Still open there, close: `func_0059C640` (5 of 32 words, only registers of the port), `func_0059E4A8` (4 of 54), `func_0059D998` (7 of 60),
+- Still open there, close: `func_0059C640` (5 of 32 words, only registers of the port),
   `func_0059D470`, `func_005A0DD8`, `func_005AD2A8`, `func_005A05F8` (order of the prologue), `func_005ADF98`, `func_005A0D38`.
+- **What the permuter left within 6 words in the libraries** (2026-12-29: 53 functions written again by hand, most at the first or second try).
+  The draft was nearly always wrong in one of these, which no small rewrite reaches:
+  - a constant or an argument m2c dropped or cut (`0xB0001010` read as `0xB0000000`; a call without the argument left in `$a1`);
+  - gcc 2.9 ends a `void` function in `j f`, and one that returns a value keeps `jal` even for `return f(x);`;
+  - `0xFFFFFFFF` in a function that returns `u32` is `lui`/`ori`, `-1` in one that returns `s32` is `addiu`;
+  - `nop` in delay slots after loads of the same structure: it is `volatile` (`func_0057D7B0`);
+  - in the C++ runtime (3.2) `jal f; nop` where a tail call would fit: the end of an inline function that returns a value nobody uses
+    (`func_005D3850`, the lock of the exception tables). Its bytes written as a word and read as 64 bits need a `union`;
+  - `if (x < 0) busy = 1;` over a `busy = 0;` gives `slti`, `busy = x < 0;` gives `srl` by 31 (`func_00581BC0`);
+  - which branch comes first (`if (n >= 0) ... else ...`), in five of them.
 - Fesl begins again at `func_005A23D8`, which makes a `FeslAriesConnImpl` and uses `sd`.
 
 ## Candidate builds
@@ -422,8 +432,10 @@ Facts checked with all three: `-mabi=eabi` is the default (`.mdebug.eabi64`), `i
   (`a[0]*b[0] + a[1]*b[1] + a[2]*b[2]`), with or without `-ffast-math`; the game has them in about 800 functions.
   They are not a sign of inline assembly.
 - **`rsqrt.s`** occurs 332 times, `sqrt.s` 153 (51 of them with a `div.s` after it), `max.s` once. With the game's flags `1.0f / sqrtf(x)`
-  compiles to `sqrt.s` and `div.s`, and the flag that would give `rsqrt.s` (`-ffast-math`) would give it everywhere: the game's come from
-  inline assembly, `rsqrtf()` in `include/game/rsqrt.h` (our name). Nearly all are a vector made of length 1, written on the vector itself:
+  compiles to `sqrt.s` and `div.s`. With `-ffast-math` (its part `-funsafe-math-optimizations`) the compiler makes `rsqrt.s` by itself, but
+  always with two `nop` before it (68 of 68), which none of the 332 of the game has. Tested on 2026-12-29 with the 55 matched functions:
+  as C, none matches with either set of flags, and with `-ffast-math` 66 other functions of the same files stop matching. So the game's come from
+  inline assembly, `rsqrtf()` in `include/game/rsqrt.h` (our name). `sync` (143 in the game) is not among the texts of any `cc1` we have. Nearly all are a vector made of length 1, written on the vector itself:
   `length = v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; if (length > 1e-07f) { scale = rsqrtf(1.0f, length); v[0] *= scale; ... }`. m2c keeps the
   coordinates in temporaries, which take other registers (`normalize_forms.py`). With several in one function each has its own `length`
   (`func_001F6A70`). m2c drafts it as `a / sqrtf(b)`, and the converter puts the inline where the game has the instruction.

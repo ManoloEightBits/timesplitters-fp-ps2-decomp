@@ -345,3 +345,87 @@ s32 func_005841C0(UnkObj5841C0 *arg0, s64 arg1)
     ((UnkObj5841C0_temp_a2 *)temp_a2)->mField108 = 1;
     return 1;
 }
+
+typedef struct UnkObj5842E0
+{
+    /* 0x00 */ u32 mField00;
+    /* 0x04 */ u32 mField04;
+    /* 0x08 */ u32 mField08;
+} UnkObj5842E0;
+
+extern void func_005886A0();
+
+u32 func_005842E0(s32 arg0, UnkObj5842E0 *arg1, u32 arg2, u32 arg3)
+{
+    u32 start = (arg1->mField08 + arg3 - 1) / arg3 * arg3;
+    u32 end = start + arg2;
+
+    if (end <= arg1->mField00 + arg1->mField04)
+    {
+        arg1->mField08 = end;
+        return start;
+    }
+    func_005886A0(arg0, "work area size is too small");
+    return 0;
+}
+
+typedef struct UnkObj584D28
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ s32 mField04;
+    /* 0x08 */ s32 mField08;
+    /* 0x0C */ s32 mField0C[45];
+    /* 0xC0 */ s32 mFieldC0;
+    /* 0xC4 */ s32 mFieldC4[25];
+    /* 0x128 */ s32 mField128;
+    /* 0x12C */ s32 mField12C;
+    /* 0x130 */ s32 mField130;
+    /* 0x134 */ s32 mField134[20];
+    /* 0x184 */ s32 mField184;
+    /* 0x188 */ s32 mField188[17];
+    /* 0x1CC */ s32 mField1CC;
+    /* 0x1D0 */ s32 mField1D0[3];
+    /* 0x1DC */ s32 mField1DC;
+    /* 0x1E0 */ s32 mField1E0[3];
+    /* 0x1EC */ s32 mField1EC;
+} UnkObj584D28;
+
+typedef struct UnkObj584D28_2
+{
+    /* 0x00 */ s32 mField00[2];
+    /* 0x08 */ s32 mField08;
+    /* 0x0C */ s32 mField0C[13];
+    /* 0x40 */ UnkObj584D28 *mField40;
+} UnkObj584D28_2;
+
+extern void func_00584648();
+extern void func_00584908();
+
+s32 func_00584D28(UnkObj584D28_2 *arg0)
+{
+    UnkObj584D28 *t = arg0->mField40;
+    s32 done = 0;
+
+    if (t->mField04 != 0 && t->mField08 != 0)
+    {
+        s32 size = t->mField128;
+
+        if (t->mField130 != 0)
+        {
+            func_005886A0(t, "the second field is missing");
+        }
+        else if (t->mField184 == 3)
+        {
+            func_00584648(t, t->mField1CC, size - 1);
+        }
+        else
+        {
+            func_00584908(t, t->mField1DC, t->mField1EC, size - 1);
+        }
+        t->mField130 = 0;
+        done = 1;
+        arg0->mField08 = t->mField128 - t->mFieldC0;
+        t->mField04 = 0;
+    }
+    return done;
+}

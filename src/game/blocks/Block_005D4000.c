@@ -420,3 +420,45 @@ void func_005D5CE8(s32 arg0, s32 arg1)
     sp0.mField04 = 1;
     func_005D6858(arg1, &sp0);
 }
+
+extern void func_005D97B8(s32);
+extern void func_00100260(s32) __attribute__((noreturn));
+
+void func_005D52B0(void)
+{
+    func_005D97B8(6);
+    func_00100260(1);
+}
+
+
+
+void *func_005D53C0(const void *arg0, const void *arg1, u32 arg2, u32 arg3, s32 (*arg4)(const void *, const void *))
+{
+    u32 low = 0;
+    u32 high = arg2;
+
+    if (arg2 == 0 || arg3 == 0)
+    {
+        return NULL;
+    }
+    while (low < high)
+    {
+        u32 middle = (low + high) / 2;
+        const char *entry = (const char *)arg1 + middle * arg3;
+        s32 order = arg4(arg0, entry);
+
+        if (order < 0)
+        {
+            high = middle;
+        }
+        else if (order > 0)
+        {
+            low = middle + 1;
+        }
+        else
+        {
+            return (void *)entry;
+        }
+    }
+    return NULL;
+}

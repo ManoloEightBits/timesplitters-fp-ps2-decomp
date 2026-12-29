@@ -469,3 +469,73 @@ UnkObj571C48 *sceDmaGetEnv(UnkObj571C48 *arg0)
     *arg0 = D_0084FB50;
     return arg0;
 }
+
+/* Synthesized from m2c (0x00570E68) */
+s32 func_00570E68(void)
+{
+    return GsGetIMR();
+}
+
+u32 func_00571908(u32 arg0)
+{
+    if (arg0 >> 28 == 7)
+    {
+        arg0 &= 0x0FFFFFFF;
+        arg0 |= 0x80000000;
+    }
+    return arg0;
+}
+
+extern void func_00572DB0(u32, u32);
+
+void func_00572ED8(u32 arg0, u32 arg1)
+{
+    func_00572DB0(arg0 & 0xFFFFFFC0, arg1 & 0xFFFFFFC0);
+}
+
+extern void func_00572EF0(u32, u32);
+
+void func_00573018(u32 arg0, u32 arg1)
+{
+    func_00572EF0(arg0 & 0xFFFFFFC0, arg1 & 0xFFFFFFC0);
+}
+
+extern void func_00572300();
+
+void func_005731E0(void)
+{
+    func_00572300();
+    /* ASM(sync): waits until the memory accesses before it have ended. None of the compilers we have knows the instruction (it is not
+       among the texts of any cc1), so no C and no flag makes it. The rest of the function is plain C. */
+    __asm__ volatile("sync");
+}
+
+extern void func_00572310();
+
+void func_00573200(void)
+{
+    func_00572310();
+    /* ASM(sync): waits until the memory accesses before it have ended. None of the compilers we have knows the instruction (it is not
+       among the texts of any cc1), so no C and no flag makes it. The rest of the function is plain C. */
+    __asm__ volatile("sync");
+}
+
+extern void func_00572320();
+
+void func_00573220(void)
+{
+    func_00572320();
+    /* ASM(sync): waits until the memory accesses before it have ended. None of the compilers we have knows the instruction (it is not
+       among the texts of any cc1), so no C and no flag makes it. The rest of the function is plain C. */
+    __asm__ volatile("sync");
+}
+
+extern void func_00572330();
+
+void func_00573240(void)
+{
+    func_00572330();
+    /* ASM(sync): waits until the memory accesses before it have ended. None of the compilers we have knows the instruction (it is not
+       among the texts of any cc1), so no C and no flag makes it. The rest of the function is plain C. */
+    __asm__ volatile("sync");
+}

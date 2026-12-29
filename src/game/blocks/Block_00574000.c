@@ -238,7 +238,7 @@ void sceSifExitCmd(void)
     return;
 }
 
-void func_0057C3E0();
+s32 func_0057C3E0();
 void func_0057C430();
 
 /* Synthesized from m2c (0x00576618) */
@@ -462,5 +462,26 @@ void func_00577030(void)
         sp0.mField08 = 1;
         sp0.mField04 = 1;
         data_0070093C = func_00572560(&sp0);
+    }
+}
+
+extern void SignalSema(s32);
+
+void func_005770B8(void)
+{
+    SignalSema(data_0070093C);
+}
+
+extern void func_00574110(void (*)(), void *, u32, s32, s32);
+
+s32 func_00574FA0(s32 arg0, s32 arg1)
+{
+    s32 value = 0;
+    s32 locked = func_0057C3E0();
+
+    func_00574110(func_00574E80, &value, 0xFFFFFFFF, arg0, arg1);
+    if (locked)
+    {
+        func_0057C430();
     }
 }

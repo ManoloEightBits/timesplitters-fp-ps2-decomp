@@ -6,7 +6,7 @@
 void func_0058AF30();
 
 /* Synthesized from m2c (0x0058D130) */
-void func_0058D130(void)
+void func_0058D130(s32 arg0, s32 arg1)
 {
     func_0058AF30();
 }
@@ -155,4 +155,69 @@ void func_0058D410(UnkObj58D410 *arg0)
         arg0->mField1A8[i] = func_0058ADB8(arg0, 0x10);
         func_0058ADB8(arg0, 1);
     }
+}
+
+/* Synthesized from m2c (0x0058C990) */
+typedef struct UnkObj58C990
+{
+    char pad00[0x160];
+    s32 mField160; /* 0x160 */
+    s32 mField164; /* 0x164 */
+    s32 mField168; /* 0x168 */
+    s32 mField16C; /* 0x16C */
+    s32 mField170; /* 0x170 */
+    char pad174[0x48];
+    s32 mField1BC; /* 0x1BC */
+    char pad1C0[0x69C];
+    s32 mField85C; /* 0x85C */
+    s32 mField860; /* 0x860 */
+    s32 mField864; /* 0x864 */
+} UnkObj58C990;
+
+void func_0058C990(UnkObj58C990 *arg0)
+{
+    s32 step;
+    s32 limit;
+    s32 wrap;
+
+    step = func_0058ADB8(arg0, (void *)0xA);
+    arg0->mField160 = func_0058ADB8(arg0, 3);
+    func_0058ADB8(arg0, 0x10);
+    if (arg0->mField160 == 2 || arg0->mField160 == 3)
+    {
+        arg0->mField164 = func_0058ADB8(arg0, 1);
+        arg0->mField168 = func_0058ADB8(arg0, 3);
+    }
+    if (arg0->mField160 == 3)
+    {
+        arg0->mField16C = func_0058ADB8(arg0, 1);
+        arg0->mField170 = func_0058ADB8(arg0, 3);
+    }
+    while (func_0058ADB8(arg0, 1) != 0)
+    {
+        func_0058D130(arg0, 8);
+    }
+    func_0058CF28(arg0);
+    wrap = 0;
+    limit = 0;
+    if (arg0->mField160 != 3 && step != 0)
+    {
+        if (step < 0)
+        {
+            wrap = arg0->mField864 == 0;
+        }
+        arg0->mField864 = 0;
+        limit = step;
+    }
+    arg0->mField1BC = arg0->mField85C + step;
+    if (wrap != 0 && limit >= step)
+    {
+        arg0->mField1BC += 0x400;
+    }
+    arg0->mField860 = arg0->mField860 < arg0->mField1BC ? arg0->mField1BC : arg0->mField860;
+}
+
+void func_0058D290(s32 arg0)
+{
+    func_0058D130(arg0, 0x20);
 }

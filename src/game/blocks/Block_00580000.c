@@ -508,7 +508,7 @@ s32 func_00580100(void)
 }
 
 extern s32 data_00702018;
-void func_00581BC0(s32, s32, s32);
+s32 func_00581BC0(s32, s32 *, s32 *);
 s32 func_00572570(s32);
 
 /* Synthesized from m2c (0x00581398) */
@@ -593,9 +593,9 @@ s32 func_00581580(s32 arg0, s32 arg1, s8 *arg2, s32 arg3)
 }
 
 void func_00581C88();
-extern s32 data_00857CA8;
-extern s32 data_00857CAC;
-extern s32 data_00857CB0;
+extern s32 *data_00857CA8;
+extern s32 *data_00857CAC;
+extern s32 *data_00857CB0;
 extern s32 data_00858180;
 void func_00575838(void *, s32);
 
@@ -649,9 +649,9 @@ s32 func_00581CE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     {
         ((UnkObj581CE0_elem *)(u8 *)(&data_00857D00))->mField0C = 0;
     }
-    data_00857CA8 = arg2;
-    data_00857CAC = arg3;
-    data_00857CB0 = arg4;
+    data_00857CA8 = (s32 *)arg2;
+    data_00857CAC = (s32 *)arg3;
+    data_00857CB0 = (s32 *)arg4;
     func_00575838(&data_00858180, 0xC0);
     if (func_00576270(&data_00857C80, 1, 1, &data_00857D00, 0x30, &data_00859240, 4, func_00581C88, &data_00858180) != 0)
     {
@@ -785,4 +785,92 @@ s32 func_00580350(s32 arg0, s32 arg1)
         return 0;
     }
     return ((UnkObj580350_elem *)(u8 *)(&data_00857B80))->mField08;
+}
+
+extern void iSignalSema(s32);
+
+void func_005813F0(void)
+{
+    iSignalSema(data_00702018);
+}
+
+extern void WaitSema(s32);
+
+s32 func_00581BC0(s32 arg0, s32 *arg1, s32 *arg2)
+{
+    s32 busy;
+
+    if (data_00702010 == 0)
+    {
+        return -1;
+    }
+    busy = 0;
+    if (PollSema(data_00702018) < 0)
+    {
+        busy = 1;
+    }
+    if (arg0 == 0 && busy)
+    {
+        WaitSema(data_00702018);
+        busy = 0;
+    }
+    busy = !busy;
+    if (arg1 != NULL)
+    {
+        *arg1 = data_00702010;
+    }
+    if (busy)
+    {
+        data_00702010 = 0;
+        if (arg2 != NULL)
+        {
+            *arg2 = data_00859240;
+        }
+        SignalSema(data_00702014);
+    }
+    return busy;
+}
+
+typedef struct UnkObj581C88
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ s32 mField04;
+    /* 0x08 */ s32 mField08[34];
+    /* 0x90 */ s32 mField90;
+} UnkObj581C88;
+
+
+void func_00581C88(u32 arg0)
+{
+    UnkObj581C88 *reply = (UnkObj581C88 *)(arg0 | 0x20000000);
+
+    if (data_00857CA8 != NULL)
+    {
+        *data_00857CA8 = reply->mField00;
+    }
+    if (data_00857CAC != NULL)
+    {
+        *data_00857CAC = reply->mField04;
+    }
+    if (data_00857CB0 != NULL)
+    {
+        *data_00857CB0 = reply->mField90;
+    }
+    iSignalSema(data_00702018);
+}
+
+extern char data_00858240[];
+extern u32 strlen(const char *);
+extern void *memcpy(void *, const void *, u32);
+
+void func_00582020(char *arg0)
+{
+    if (arg0 != NULL)
+    {
+        u32 length = strlen((char *)((u32)data_00858240 | 0x20000000)) < 0x400 ? strlen((char *)((u32)data_00858240 | 0x20000000)) : 0x3FF;
+
+        memcpy(arg0, (char *)((u32)data_00858240 | 0x20000000), length);
+        arg0[length] = 0;
+    }
+    iSignalSema(data_00702018);
 }

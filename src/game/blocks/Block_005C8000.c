@@ -82,3 +82,29 @@ s32 func_005C8668(void)
 {
     return func_005C8640();
 }
+
+typedef struct UnkObj5C8508
+{
+    /* 0x00 */ u8 mField00;
+    /* 0x01 */ u8 mField01;
+    /* 0x02 */ u8 mField02;
+    /* 0x03 */ u8 mField03;
+} UnkObj5C8508;
+
+extern void func_005C83A8(UnkObj5C8508 *);
+
+void func_005C8508(UnkObj5C8508 *arg0)
+{
+    if (++arg0->mField03 == 0x18)
+    {
+        arg0->mField03 = 0;
+        func_005C83A8(arg0);
+    }
+}
+
+extern void func_005C8560(s32, s32);
+
+void func_005C85F0(s32 arg0)
+{
+    func_005C8560(arg0, -0x21C);
+}

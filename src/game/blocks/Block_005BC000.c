@@ -283,3 +283,26 @@ void func_005BE7F0(f32 *arg0, s32 arg1, f32 *arg2, f32 fparg0)
         *arg2++ = *arg0++ * fparg0;
     }
 }
+
+void func_005BE720(f32 *arg0, s32 arg1, s32 *arg2, f32 *arg3)
+{
+    s32 i;
+    s32 best;
+    f32 value;
+    f32 max;
+
+    max = *arg0++;
+    best = 0;
+    i = 1;
+    for (; i < arg1; i++)
+    {
+        value = *arg0++;
+        if (max < value)
+        {
+            max = value;
+            best = i;
+        }
+    }
+    *arg2 = best;
+    *arg3 = max;
+}

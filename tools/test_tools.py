@@ -1022,6 +1022,42 @@ class TestUseTypes(unittest.TestCase):
         self.assertIn('x = (s32)cur + 4;', self.convert('extern s32 cur;\nx = cur + 4;\n'))
 
 
+class TestHandBatch(unittest.TestCase):
+    def test_names_and_declarations(self):
+        import hand_batch
+        decls, body = hand_batch.rename_types('typedef struct { u8 a, b; s16 c; s32 d[3]; u64 e; void *f; } T;\nextern s32 data_00700000, data_00700004; void g(T *);',
+                                              'void F(T *p)\n{\n    p->c = p->d[1] + p->b;\n    p->f = NULL;\n}\n', '0057E510')
+        self.assertIn('p->mField02 = p->mField04[1] + p->mField01;', body)
+        self.assertIn('/* 0x10 */ u64 mField10;', decls)
+        self.assertIn('p->mField18 = NULL;', body)
+        added = hand_batch.fit(decls, body, 'extern s32 data_00700000;\n')
+        self.assertNotIn('data_00700000', added)
+        self.assertIn('extern s32 data_00700004;', added)
+        self.assertIn('extern void g(UnkObj57E510 *);', added)
+
+
+class TestInlineAsm(unittest.TestCase):
+    def collect(self, body):
+        import inline_asm
+        return inline_asm.collect([('a.c', 's32 func_00100000(void)\n{\n' + body + '\n    return 0;\n}\n')])
+
+    def test_a_marked_use_is_listed(self):
+        uses, problems = self.collect('    /* ASM(sync): no C for it */\n    __asm__ volatile("sync");')
+        self.assertEqual((uses, problems), ([('sync', 'no C for it', 'a.c', None, [('func_00100000', 'a.c')])], []))
+
+    def test_what_the_rule_forbids(self):
+        for body in ('    __asm__("sync");', '    /* ASM(sync): x */\n    __asm__("sync\\nnop");', '    register s32 a __asm__("$4");',
+                     '    /* ASM(ei): x */\n    __asm__("sync");'):
+            uses, problems = self.collect(body)
+            self.assertEqual((uses, len(problems)), ([], 1), body)
+
+    def test_an_inline_function_lists_its_callers(self):
+        import inline_asm
+        head = 'static inline f32 root(f32 a)\n{\n    /* ASM(x.s): y */\n    __asm__("x.s %0" : "=f"(a));\n    return a;\n}\n'
+        uses, problems = inline_asm.collect([('r.h', head), ('a.c', 'f32 func_00100000(f32 a)\n{\n    return root(a);\n}\n')])
+        self.assertEqual((uses[0][3:], problems), (('root', [('func_00100000', 'a.c')]), []))
+
+
 class TestShortLoops(unittest.TestCase):
     TEXT = '\t.ent\tf\n$L4:\n\tlb\t$2,0($6)\n\t.set\tnoreorder\n\tbne\t$2,$0,$L4\n\taddu\t$5,$5,1\n\tb\t$L9\n\tnop\n$L9:'
 

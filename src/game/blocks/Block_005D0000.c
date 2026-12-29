@@ -406,3 +406,119 @@ void func_005D0AB8(s32 arg0, s32 arg1, s32 arg2, s64 arg3)
     sp0.mField10 = arg3;
     func_005D4F30(&sp0);
 }
+
+const u8 * func_005D0D18(const u8 *arg0, u64 *arg1)
+{
+    s32 shift = 0;
+    u64 result = 0;
+    u8 value;
+
+    do
+    {
+        value = *arg0++;
+        result |= (value & 0x7F) << shift;
+        shift += 7;
+    } while (value & 0x80);
+    *arg1 = result;
+    return arg0;
+}
+
+
+
+s64 func_005D2F58(s64 **arg0, s32 arg1)
+{
+    return *arg0[arg1];
+}
+
+
+
+void func_005D2F70(s64 **arg0, s32 arg1, s64 arg2)
+{
+    *arg0[arg1] = arg2;
+}
+
+
+
+const u8 * func_005D3590(const u8 *arg0, u64 *arg1)
+{
+    s32 shift = 0;
+    u64 result = 0;
+    u8 value;
+
+    do
+    {
+        value = *arg0++;
+        result |= (value & 0x7F) << shift;
+        shift += 7;
+    } while (value & 0x80);
+    *arg1 = result;
+    return arg0;
+}
+
+typedef struct UnkObj5D3768
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ s32 mField04;
+    /* 0x08 */ s32 mField08;
+    /* 0x0C */ s32 mField0C;
+    /* 0x10 */ union
+    {
+        u32 low;
+        u64 all;
+    } mField10;
+    /* 0x18 */ struct UnkObj5D3768 *mField18;
+} UnkObj5D3768;
+
+extern s32 data_00873A1C;
+extern UnkObj5D3768 *data_00873A20;
+extern s32 func_0057C3E0(void);
+extern void func_0057C430(void);
+static inline s32 Lock873A1C(void)
+{
+    data_00873A1C = func_0057C3E0();
+    return 0;
+}
+
+static inline s32 Unlock873A1C(void)
+{
+    if (data_00873A1C != 0)
+    {
+        func_0057C430();
+    }
+    return 0;
+}
+
+
+void func_005D3768(s32 *arg0, UnkObj5D3768 *arg1, s32 arg2, s32 arg3)
+{
+    if (*arg0 == 0)
+    {
+        return;
+    }
+    arg1->mField10.low = 0;
+    arg1->mField00 = -1;
+    arg1->mField04 = arg2;
+    arg1->mField08 = arg3;
+    arg1->mField0C = (s32)arg0;
+    arg1->mField10.all |= 0x7F8;
+    Lock873A1C();
+    arg1->mField18 = data_00873A20;
+    data_00873A20 = arg1;
+    Unlock873A1C();
+}
+
+
+
+void func_005D3850(s32 arg0, UnkObj5D3768 *arg1, s32 arg2, s32 arg3)
+{
+    arg1->mField10.low = 0;
+    arg1->mField00 = -1;
+    arg1->mField04 = arg2;
+    arg1->mField08 = arg3;
+    arg1->mField0C = arg0;
+    arg1->mField10.all |= 0x7FA;
+    Lock873A1C();
+    arg1->mField18 = data_00873A20;
+    data_00873A20 = arg1;
+    Unlock873A1C();
+}

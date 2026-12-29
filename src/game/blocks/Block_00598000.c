@@ -1112,3 +1112,46 @@ void func_0059BF80(s32 arg0)
         }
     }
 }
+
+s32 func_00598878(s32 arg0, const char *arg1, u8 arg2)
+{
+    return func_00598768(arg0, arg1, arg2 != 0) != 0;
+}
+
+
+
+char *func_00598A10(char *arg0, char *arg1, const char *arg2)
+{
+    if (arg2 == NULL)
+    {
+        *arg0 = 0;
+    }
+    else
+    {
+        while (*arg2 != 0)
+        {
+            *arg1++ = *arg2++;
+        }
+        *arg1++ = 0x3D;
+    }
+    return arg1;
+}
+
+typedef struct UnkObj599058
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ s32 mField04;
+    /* 0x08 */ s32 mField08;
+} UnkObj599058;
+
+
+void func_00599058(UnkObj599058 *arg0, const UnkObj599058 *arg1)
+{
+    s32 a = arg1->mField00;
+    s32 b = arg1->mField04;
+    s32 c = arg1->mField08;
+
+    arg0->mField00 = a;
+    arg0->mField04 = b;
+    arg0->mField08 = c;
+}
