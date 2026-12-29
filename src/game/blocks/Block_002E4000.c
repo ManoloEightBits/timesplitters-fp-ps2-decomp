@@ -1517,3 +1517,21 @@ void func_002E5AE8(s32 arg0, s32 arg1)
     }
     return;
 }
+
+typedef struct UnkObj2E66D0_sub
+{
+    u8 pad00[0x34];
+    s32 mField34; /* 0x34 */
+} UnkObj2E66D0_sub;
+
+typedef struct UnkObj2E66D0
+{
+    u8 pad00[0x850];
+    UnkObj2E66D0_sub mField850; /* 0x850 */
+} UnkObj2E66D0;
+
+void func_002E66D0(UnkObj2E66D0 *arg0)
+{
+    UnkObj2E66D0_sub *sub = &arg0->mField850;
+    sub->mField34 |= 0x10;
+}

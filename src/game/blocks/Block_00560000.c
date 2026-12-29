@@ -1272,7 +1272,7 @@ s32 func_00562498(s32 *arg0, s64 *arg1)
     if (((UnkObj562498_elem *)(u8 *)(&data_006FDEC8))->mField00 != 0)
     {
         temp_v0 = func_00562680(arg0, (u8 *)arg1 + 0x28, ((UnkObj562498_elem *)(u8 *)(&data_00845EB0))->mField20);
-        if ((temp_v0 == 2) && (func_005F92C8(&data_00845EB0, func_00501E90(0), 0) != 0))
+        if ((temp_v0 == 2) && (ClanAmIAnApprovedMember(&data_00845EB0, func_00501E90(0), 0) != 0))
         {
             temp_t1 = *arg1;
             data_006FDEE8 = temp_t1;
@@ -1334,7 +1334,7 @@ void func_005627A8(s32 *arg0, s64 *arg1)
 }
 
 s32 ClanAmIAnApprovedMember(void *, s32, s32);
-s32 func_005F92C8(void *, s32, s32);
+s32 ClanAmIAnApprovedMember(void *, s32, s32);
 
 /* Synthesized from m2c (0x00562828) */
 
@@ -1362,7 +1362,7 @@ s32 func_00562828(s32 *arg0, s64 *arg1)
             }
             else
             {
-                if (!(func_005F92C8(&sp0, func_00501E90(0), 0) == 0))
+                if (!(ClanAmIAnApprovedMember(&sp0, func_00501E90(0), 0) == 0))
                 {
                     *arg1 = sp0.mField00;
                 }
@@ -1569,7 +1569,7 @@ void func_00561B90(s32 unused, s32 arg1)
         trans, &data_006FF610, func_00561360, 0, 0x2710);
 }
 
-s32 func_005F92C8(void *, s32, s32);
+s32 ClanAmIAnApprovedMember(void *, s32, s32);
 
 s32 func_005623B8(s32 arg0, s32 arg1)
 {
@@ -1578,7 +1578,7 @@ s32 func_005623B8(s32 arg0, s32 arg1)
     {
         s32 sp0 = 0;
         s32 st = func_00562498(&sp0, &data_006FE220);
-        if ((st == 2) && (func_005F92C8(&data_006FE220, arg0, arg1) != 0))
+        if ((st == 2) && (ClanAmIAnApprovedMember(&data_006FE220, arg0, arg1) != 0))
         {
             func_005D7D54(&data_006FDEF0, &data_006FE220, 0x328);
             func_005D7D54(&data_006FDEE8, &data_006FE218, 8);
@@ -1601,7 +1601,7 @@ s32 func_00562680(void *arg0, s32 arg1, s32 arg2)
         *(s32 *)arg0 = data_006FDED0;
         func_005D7D54(arg1, (u8 *)&data_00845EB0 + 0x28, n * 0x30);
         data_006FDEC8 = 0;
-        if (func_005F92C8(&data_00845EB0, func_00501E90(0), 0) != 0)
+        if (ClanAmIAnApprovedMember(&data_00845EB0, func_00501E90(0), 0) != 0)
         {
             data_006FDEE8 = *(s64 *)&data_00845EB0;
             data_006FE218 = *(s64 *)&data_00845EB0;

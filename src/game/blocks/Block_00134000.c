@@ -1075,3 +1075,16 @@ s32 func_00134338(void)
     void *tmp1 = &data_007A0598;
     return ((UnkObj134338_elem *)(u8 *)((((*(s32 *)((u8 *)tmp1 + 0x2C)) * 0x18) + (*(s32 *)((u8 *)tmp1 + 8)))))->mField0C;
 }
+
+#ifdef NON_MATCHING
+/* 15/15 insns; register swaps ($t4/$t5) on alignment expression */
+s32 AllocMem(s32 arg0)
+{
+    s32 ret = data_007A0998;
+    s32 aligned = arg0 + 3;
+
+    aligned &= ~3;
+    data_007A0998 = ret + aligned;
+    return ret;
+}
+#endif
