@@ -32,11 +32,11 @@ import verify  # noqa: E402
 W = {}  # what the worker processes inherit
 
 
-def load(min_size=0, max_size=2000, only=None):
-    """The open drafts, converted; `only` those addresses, which is much quicker."""
+def load(min_size=0, max_size=2000, only=None, region='game'):
+    """The open drafts of a region of m2c_sweep.REGIONS, converted; `only` those addresses, which is much quicker."""
     conv, out = dtc.Converter(), []
     for status in ('match', 'regs', 'diff'):
-        args = argparse.Namespace(region='game', range=None, status=status, named=False, min_size=min_size,
+        args = argparse.Namespace(region=region, range=None, status=status, named=False, min_size=min_size,
                                   max_size=max_size, max_near=24, only=only)
         out += [c for c in ssb.load_candidates(args, conv=conv) if c[2] is not None]
     # build/matched.txt is from the last full check; what was added since is in the blocks.

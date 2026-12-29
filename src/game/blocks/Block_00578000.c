@@ -184,3 +184,20 @@ void sceSifLoadModule(s32 arg0, s32 arg1, s32 arg2)
     func_0057B300(arg0, arg1, arg2, &sp0, 0);
     return;
 }
+
+extern s32 data_00700894;
+extern s32 * data_00700954;
+s32 func_005D7CC0(void *, void *, s32);
+
+/* Synthesized from m2c (0x0057AC28) */
+s32 func_0057AC28(void)
+{
+    s32 differ = 0;
+    char *version = &data_00700894;
+
+    if (func_005D7CC0(&data_00853F28, version, 4) != 0 && func_005D7CC0(&data_00853F28, data_00700954, 4) != 0)
+    {
+        differ = func_005D7CC0(version, data_00700954, 4) != 0;
+    }
+    return differ;
+}

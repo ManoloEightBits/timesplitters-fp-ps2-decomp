@@ -215,3 +215,83 @@ s32 func_005C6A10(s32 arg0)
     }
     return sceSifCheckStatRpc(&data_00704CC0);
 }
+
+extern s32 data_00703154;
+extern s32 data_00703160;
+extern s32 data_00703168;
+extern s32 data_0070316C;
+extern s32 data_00703170;
+void func_00572570(s32);
+void func_00572580(s32);
+void func_005754E8(s32);
+
+/* Synthesized from m2c (0x005C6270) */
+void func_005C6270(void)
+{
+    s32 temp_s0;
+
+    if (data_00703154 != 0)
+    {
+        data_007031A0 = -1;
+        do {
+            func_00572580(data_00703160);
+        } while (0);
+    }
+    else
+    {
+    }
+    ((s32 (*)(s32))func_00572570)(data_00703168);
+    ((s32 (*)(s32))func_00572570)(data_0070316C);
+    func_00572570(data_00703170);
+    func_00572570(data_00703160);
+    temp_s0 = func_0057C3E0();
+    func_005754E8(0x80000012);
+    if (temp_s0 != 0)
+    {
+        func_0057C430();
+    }
+}
+
+extern s32 data_00704340;
+extern s32 data_00704780;
+extern s32 data_00704CE8;
+extern s32 data_00704CEC;
+extern s32 data_00704CF0;
+void func_00575838(s32 *, s32);
+s32 func_00576270(void *, s32, s32, s32 *, s32, void *, s32, s32, s32);
+s32 func_005C6A80(s32);
+
+/* Synthesized from m2c (0x005C77C8) */
+s32 func_005C77C8(s32 arg0)
+{
+    s32 *message = &data_00704780;
+    s32 result;
+
+    if (func_005C6A80(0x22) == 0)
+    {
+        return 0;
+    }
+    *message = arg0;
+    func_00575838(message, 4);
+    if (func_00576270(&data_00704CC0, data_00704CE8, 0, message, data_00704CEC, &data_00704340, data_00704CF0, 0, 0) < 0)
+    {
+        func_00572580(data_0070316C);
+        return 0;
+    }
+    result = *(s32 *)((s32)&data_00704340 | 0x20000000);
+    func_00572580(data_0070316C);
+    return result;
+}
+
+/* Synthesized from m2c (0x005C7D48) */
+void func_005C7D48(void)
+{
+    data_00704CF4 = 1;
+    if (data_00703150 > 0)
+    {
+        func_00575010("sceCdStResume call\n");
+    }
+    do {
+        func_005C7DE8(0, 0, 0, 8, &data_00863918);
+    } while (0);
+}

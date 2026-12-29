@@ -274,3 +274,12 @@ s32 func_005BE9C0(f32 arg0)
     }
     return best;
 }
+
+/* Synthesized from m2c (0x005BE7F0) */
+void func_005BE7F0(f32 *arg0, s32 arg1, f32 *arg2, f32 fparg0)
+{
+    while (arg1-- > 0)
+    {
+        *arg2++ = *arg0++ * fparg0;
+    }
+}

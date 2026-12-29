@@ -493,6 +493,7 @@ def main():
     s.add_argument('--near', type=int, default=6, metavar='WORDS')
     s.add_argument('--per-func', type=float, default=15)
     for x in (p, q, a, o, s):
+        x.add_argument('--region', choices=('game', 'libraries', 'all'), default='game')
         x.add_argument('--fresh', action='store_true', help='from the converted drafts, not from the forms closest.py kept')
         x.add_argument('-w', '--workers', type=int, default=max(1, min(12, (os.cpu_count() or 4) - 4)))
     args = ap.parse_args()
@@ -501,7 +502,7 @@ def main():
         while not on_mains():
             time.sleep(20)
     verify.enter_sandbox()
-    cands = draft_lab.load(0, getattr(args, 'max_size', 1 << 20))
+    cands = draft_lab.load(0, getattr(args, 'max_size', 1 << 20), region=args.region)
     if not args.fresh:
         cands = [kept_start(c) for c in cands]
     W.update(game=verify.GameImage(ssb.SLUS), addresses=ssb.load_addresses(), cands=cands)

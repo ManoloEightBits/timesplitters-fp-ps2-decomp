@@ -80,3 +80,41 @@ void func_005C38B8(UnkObj5C38B8 *arg0, u8 *arg1, s32 arg2)
     }
     *bit = end;
 }
+
+/* Synthesized from m2c (0x005C0878) */
+typedef struct UnkObj5C0878_var_a0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj5C0878_var_a0;
+
+void func_005C0878(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5)
+{
+    f32 temp_f1;
+    s32 *var_a4;
+    s32 temp_a2;
+    s32 var_a1;
+    s32 var_v1;
+    void *var_a0;
+
+    arg1 = arg1 + 1;
+    var_a1 = arg1 + 1;
+    arg2 = arg2 - 1;
+    var_v1 = 0;
+    if (arg1 < arg2)
+    {
+        var_a0 = (arg1 * 4) + arg0;
+        do
+        {
+            temp_f1 = ((UnkObj5C0878_var_a0 *)var_a0)->mField00;
+            if (!(!((*(f32 *)((u8 *)var_a0 - 0x4)) <= temp_f1) || !(((UnkObj5C0878_var_a0 *)var_a0)->mField04 < temp_f1) || (*arg4 = arg1, var_a0 += 4, (s32) arg4 += 4, var_v1 += 1, arg1 += 1, (var_v1 != arg3))))
+            {
+                break;
+            }
+            var_a1 += 1;
+            var_a0 += 4;
+            arg1 += 1;
+        } while (arg1 < arg2);
+    }
+    *arg5 = var_v1;
+}

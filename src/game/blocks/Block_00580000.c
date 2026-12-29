@@ -712,3 +712,77 @@ s32 func_005822C0(s32 arg0, s32 arg1, s8 *arg2)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x00580120) */
+typedef struct UnkObj580120_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj580120_elem;
+
+s32 func_00580120(s32 arg0)
+{
+    ((UnkObj580120_elem *)(u8 *)(&data_00857B80))->mField00 = arg0;
+    if (!(func_00576270(&data_00857B40, 1, 0, &data_00857B80, 0x80, &data_00857B80, 0x80, 0, 0) >= 0))
+    {
+        func_0057FF78("sceMtapPortOpen: rpc error\n");
+        return 0;
+    }
+    return ((UnkObj580120_elem *)(u8 *)(&data_00857B80))->mField04;
+}
+
+/* Synthesized from m2c (0x00580190) */
+typedef struct UnkObj580190_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj580190_elem;
+
+s32 func_00580190(s32 arg0)
+{
+    ((UnkObj580190_elem *)(u8 *)(&data_00857B80))->mField00 = arg0;
+    if (!(func_00576270(&data_00857B40, 2, 0, &data_00857B80, 0x80, &data_00857B80, 0x80, 0, 0) >= 0))
+    {
+        func_0057FF78("sceMtapPortClose: rpc error\n");
+        return 0;
+    }
+    return ((UnkObj580190_elem *)(u8 *)(&data_00857B80))->mField04;
+}
+
+/* Synthesized from m2c (0x005802E0) */
+typedef struct UnkObj5802E0_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj5802E0_elem;
+
+s32 func_005802E0(s32 arg0)
+{
+    ((UnkObj5802E0_elem *)(u8 *)(&data_00857B80))->mField00 = arg0;
+    if (!(func_00576270((&data_00857B40), 3, 0, &data_00857B80, 0x80, &data_00857B80, 0x80, 0, 0) >= 0))
+    {
+        func_0057FF78("sceMtapGetConnection: rpc error\n");
+        return 0;
+    }
+    return ((UnkObj5802E0_elem *)(u8 *)(&data_00857B80))->mField04;
+}
+
+/* Synthesized from m2c (0x00580350) */
+typedef struct UnkObj580350_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj580350_elem;
+
+s32 func_00580350(s32 arg0, s32 arg1)
+{
+    ((UnkObj580350_elem *)(u8 *)(&data_00857B80))->mField00 = arg0;
+    ((UnkObj580350_elem *)(u8 *)(&data_00857B80))->mField04 = arg1;
+    if (!(func_00576270(&data_00857B40, 4, 0, &data_00857B80, 0x80, &data_00857B80, 0x80, 0, 0) >= 0))
+    {
+        func_0057FF78("sceMtapChangeThreadPriority: rpc error\n");
+        return 0;
+    }
+    return ((UnkObj580350_elem *)(u8 *)(&data_00857B80))->mField08;
+}

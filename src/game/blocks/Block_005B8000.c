@@ -75,12 +75,12 @@ s32 func_005B8D90(void)
     return data_00702FB0 > 0;
 }
 
-s32 func_005B8D50();
+s32 func_005B8D50(s32 arg0);
 
 /* Synthesized from m2c (0x005B97B0) */
-s32 func_005B97B0(void)
+s32 func_005B97B0(s32 arg0)
 {
-    return (func_005B8D50() == 0) ? 0 : 0x1815;
+    return (func_005B8D50(arg0) == 0) ? 0 : 0x1815;
 }
 
 extern s32 data_00703020;
@@ -331,4 +331,109 @@ s32 func_005B8928(s32 *arg0)
 void func_005B9958(s32 arg0)
 {
     data_00703020 = arg0;
+}
+
+extern s32 * data_00702F90;
+extern u16 data_00702FAC;
+void func_005D5488();
+
+/* Synthesized from m2c (0x005B8838) */
+s32 func_005B8838(s32 *arg0)
+{
+    s32 *var_a0;
+
+    var_a0 = arg0;
+    if (!((*(&data_00702FAC)) == 0))
+    {
+        return 0x184C;
+    }
+    else
+    {
+        if (var_a0 == NULL)
+        {
+            var_a0 = func_005D5488;
+        }
+        data_00702F90 = var_a0;
+        return 0;
+    }
+    return 0x184C;
+}
+
+extern s32 * data_00702F94;
+void func_005D7280();
+
+/* Synthesized from m2c (0x005B8870) */
+s32 func_005B8870(s32 *arg0)
+{
+    s32 *var_a0;
+
+    var_a0 = arg0;
+    if (!(data_00702FAC == 0))
+    {
+        return 0x184C;
+    }
+    else
+    {
+        if (arg0 == NULL)
+        {
+            var_a0 = func_005D7280;
+        }
+        data_00702F94 = var_a0;
+        return 0;
+    }
+    return 0x184C;
+}
+
+/* Synthesized from m2c (0x005B8D50) */
+s32 func_005B8D50(s32 arg0)
+{
+    s32 mode = arg0;
+    s32 result = 0;
+
+    data_00702FB0 = arg0;
+    if (mode > 3 || arg0 < 0)
+    {
+        data_00702FB0 = 0;
+        result = -1;
+    }
+    return result;
+}
+
+/* Synthesized from m2c (0x005B9D70) */
+s32 func_005B9D70(s32 arg0)
+{
+    s32 mode = arg0;
+
+    data_00703024 = arg0;
+    if (mode > 3 || arg0 < 0)
+    {
+        data_00703024 = 2;
+        return 1;
+    }
+    return 0;
+}
+
+/* Synthesized from m2c (0x005BA3F0) */
+typedef struct UnkObj5BA3F0_arg3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj5BA3F0_arg3;
+typedef struct UnkObj5BA3F0_temp_a1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj5BA3F0_temp_a1;
+
+void func_005BA3F0(u32 arg0, s32 arg1, u32 arg2, UnkObj5BA3F0_arg3 *arg3)
+{
+    UnkObj5BA3F0_temp_a1 *entry;
+
+    if (arg0 >= arg2)
+    {
+        arg0 = 0;
+    }
+    entry = (UnkObj5BA3F0_temp_a1 *)(arg1 + arg0 * 8);
+    arg3->mField00 = entry->mField00;
+    arg3->mField04 = entry->mField04;
 }

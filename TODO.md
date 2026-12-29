@@ -129,6 +129,9 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    - **The network library is 2.95.3-136, not 2.9** (found 2026-12-29, `docs/MATCHING.md`, "Three stretches with SN Systems 2.95.3-136"):
      its drafts were swept again and the converter ran on them. 25 more by hand the same day, ten of them with variables through `$gp`.
      Next: the rest by hand (`docs/MATCHING.md` lists the close ones), from `0x0059C1B0..0x005A23D8` and `0x005ABF58..0x005AEAE8`.
+   - **First permuter run over the libraries** (2026-12-29): `draft_permute.py` only ever loaded the game's drafts; with `--region libraries`,
+     585 drafts for 25 minutes gave 31 functions (+2,892 B), all written again as plain C where the search had left marks. The second round
+     (30 s each) did not finish: the improved forms are saved, so go on with `draft_permute.py run --region libraries --min-score 0.6`.
    - **Permuter session of 2026-12-29** (2 hours, 8 workers, 2,349 drafts, 16 million tries): 9 functions, and 1 more from `polish`
      (`func_001AF710`), all but `func_004DFE68` written again without the marks of the search. `func_00375AC8` matches alone but not with
      the rest of its block. 1,950 drafts have a closer form saved, not yet tried with `closest.py --saved`.

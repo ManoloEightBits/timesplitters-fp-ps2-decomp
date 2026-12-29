@@ -364,3 +364,15 @@ s32 func_005A2D58(s32 arg0)
     func_00609570(temp_v0, arg0);
     return temp_v0;
 }
+
+void func_00607950(s32);
+
+/* Synthesized from m2c (0x005A23D8) */
+s32 func_005A23D8(void)
+{
+    s32 temp_v0;
+
+    temp_v0 = func_00592E40(0x28);
+    func_00607950(temp_v0);
+    return temp_v0;
+}

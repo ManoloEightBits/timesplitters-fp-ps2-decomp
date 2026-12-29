@@ -258,3 +258,22 @@ u8 *func_0059FFC8(void)
     }
     return (u8 *)data_00702DE8;
 }
+
+/* Synthesized from m2c (0x0059C4D8) */
+s32 func_0059C4D8(u32 arg0)
+{
+    do {
+        return ((arg0 >> 8) & 0xFF) | ((arg0 & 0xFF) << 8);
+    } while (0);
+}
+
+/* Synthesized from m2c (0x0059C528) */
+s32 func_0059C528(s32 arg0)
+{
+    u32 temp_a0;
+
+    temp_a0 = arg0 & 0xFFFF;
+    do {
+        return ((temp_a0 << 8) | (temp_a0 >> 8)) & 0xFFFF;
+    } while (0);
+}

@@ -111,7 +111,7 @@ s32 func_00575F80(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 }
 
 void WaitSema(s32);
-void func_00577030();
+void func_00577030(void);
 extern s32 data_0070093C;
 s32 func_00577088()
 {
@@ -372,4 +372,95 @@ u32 func_00576B18(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
         var_s2 += 1;
     } while (var_s2 < 0x65);
     return temp_s0;
+}
+
+extern s32 data_00700894;
+extern s32 * data_00700948;
+s32 func_005D7CC0(void *, void *, s32);
+
+/* Synthesized from m2c (0x005773B8) */
+s32 func_005773B8(void)
+{
+    s32 differ = 0;
+    char *version = &data_00700894;
+
+    if (func_005D7CC0(&data_00853A68, version, 4) != 0 && func_005D7CC0(&data_00853A68, data_00700948, 4) != 0)
+    {
+        differ = func_005D7CC0(version, data_00700948, 4) != 0;
+    }
+    return differ;
+}
+
+/* Synthesized from m2c (0x00575B78) */
+typedef struct UnkObj575B78
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    char pad1C[0x8];
+    s32 mField24; /* 0x24 */
+} UnkObj575B78;
+
+s32 func_00575B78(UnkObj575B78 *arg0)
+{
+    s32 index = arg0->mField24 % arg0->mField18;
+    s32 entry = (s32)arg0->mField14 + index * 0x40;
+
+    arg0->mField24 = index + 1;
+    return entry;
+}
+
+extern s32 data_00700940;
+extern s32 data_00700944;
+s32 func_00572560(void *);
+
+/* Synthesized from m2c (0x005769A0) */
+typedef struct UnkObj5769A0_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x8];
+    s32 *mField14; /* 0x14 */
+    char pad18[0x8];
+} UnkObj5769A0_sp0;
+
+void func_005769A0(void)
+{
+    UnkObj5769A0_sp0 sp0;
+
+    if (data_00700940 == -1)
+    {
+        sp0.mField14 = "SceStdioIobSema";
+        sp0.mField08 = 1;
+        sp0.mField04 = 1;
+        data_00700940 = func_00572560(&sp0);
+        sp0.mField14 = "SceStdioQueSema";
+        data_00700944 = func_00572560(&sp0);
+    }
+}
+
+/* Synthesized from m2c (0x00577030) */
+typedef struct UnkObj577030_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x8];
+    s32 *mField14; /* 0x14 */
+    char pad18[0x8];
+} UnkObj577030_sp0;
+
+void func_00577030(void)
+{
+    UnkObj577030_sp0 sp0;
+
+    if (data_0070093C == -1)
+    {
+        sp0.mField04 = 1;
+        sp0.mField14 = "SceStdioFioSema";
+        sp0.mField08 = 1;
+        sp0.mField04 = 1;
+        data_0070093C = func_00572560(&sp0);
+    }
 }

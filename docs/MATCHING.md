@@ -348,8 +348,10 @@ So when the permuter dries up, add rewrites before giving it more time.
 - `if (a >= 2) return -1;` and `if (p == NULL || ...) return 0;` first, and the result of an inner call in its own variable, matched where
   one `if` around everything did not (`func_005AE2D8`, `func_0059C220`).
 - A frame larger than the calls need is a local array nothing uses (`func_005A1B28`).
+- Sony's libraries (2.9): a setter that stores its argument and then checks it (`mode > 3 || arg0 < 0`) needs a copy of the argument in a
+  local, used in the first comparison only (`func_005B8D50`, `func_005B9D70`).
 - Still open there, close: short loops where the game and our assembler disagree on one or two `nop` (`func_0059CCC0`, `func_0059D998`,
-  `func_005AE5D0`), and `func_0059C528`, `func_0059C4D8`, `func_005A0DD8`, `func_005AD2A8`, `func_0059CBB8`, `func_0059C2C0`,
+  `func_005AE5D0`), and `func_005A0DD8`, `func_005AD2A8`, `func_0059CBB8`, `func_0059C2C0`,
   `func_005A05F8` (order of the prologue), `func_005ADF98`, `func_0059C640`, `func_005A0D38`.
 - Fesl begins again at `func_005A23D8`, which makes a `FeslAriesConnImpl` and uses `sd`.
 
