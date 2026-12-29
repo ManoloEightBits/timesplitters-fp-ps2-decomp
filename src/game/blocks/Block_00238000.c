@@ -692,3 +692,133 @@ s32 func_0023A570(s32 arg0, UnkObj23A570_arg1 *arg1, s32 arg2, s32 arg3, s32 arg
     }
     return var_v0;
 }
+
+extern s32 lvlevelnum;
+s32 func_001A83D8(void *);
+
+typedef struct UnkObj238160_hud
+{
+    u8 pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+} UnkObj238160_hud;
+
+UnkObj238160_hud *func_001FAB90(void);
+
+typedef struct UnkObj238160_chr
+{
+    u8 pad00[0x04];
+    s32 mField04; /* 0x04 */
+    u8 pad08[0xD20];
+    void *mFieldD28; /* 0xD28 */
+} UnkObj238160_chr;
+
+typedef struct UnkObj238160_prop
+{
+    u8 pad00[0x04];
+    s32 mField04; /* 0x04 */
+    u8 pad08[0x148];
+    UnkObj238160_chr *mField150; /* 0x150 */
+    u8 pad154[0xB4];
+    s32 mField208; /* 0x208 */
+} UnkObj238160_prop;
+
+typedef struct UnkObj238160
+{
+    UnkObj238160_prop **mField00; /* 0x00 */
+    s32 mField04;                 /* 0x04 */
+    u8 pad08[0xC4];
+    f32 mFieldCC;                 /* 0xCC */
+} UnkObj238160;
+
+void func_00238160(UnkObj238160 *arg0)
+{
+    UnkObj238160_prop *extra = NULL;
+    UnkObj238160_prop *prop = *arg0->mField00;
+    UnkObj238160_chr *chr;
+
+    arg0->mFieldCC += data_00669388 * (1.0f / (f32)data_0066EBA8);
+    if (prop->mField208 == 0)
+    {
+        prop->mField208 = func_001A83D8(prop);
+    }
+    chr = prop->mField150;
+    if (chr != NULL)
+    {
+        extra = (UnkObj238160_prop *)chr->mFieldD28;
+        if (extra != NULL && extra->mField04 != 0 && extra->mField208 == 0)
+        {
+            extra->mField208 = func_001A83D8(extra);
+        }
+        if (prop->mField150 != NULL && prop->mField150->mField04 >= 0)
+        {
+            s32 c24 = 0;
+            s32 c2C = 0x6A;
+            s32 c28 = 0;
+            s32 c30 = 0x50;
+            s32 c1C = 0;
+            s32 c20 = 0;
+            s32 a28 = 0;
+
+            if (lvlevelnum == 0x35)
+            {
+                c2C = 0x14;
+                c24 = 0x1E;
+                c30 = 0x14;
+                c1C = 0x64;
+                c20 = 0x3C;
+                a28 = 0x1E;
+                c28 = 0x40;
+            }
+            if (arg0->mField04 & 0x4000)
+            {
+                f32 t = 1.0f - (2.0f * arg0->mFieldCC);
+                f32 inv = 1.0f - t;
+                func_001FAB90()->mField2C = (s32)(((f32)func_001FAB90()->mField2C * inv) + ((f32)c2C * t));
+                func_001FAB90()->mField30 = (s32)(((f32)func_001FAB90()->mField30 * inv) + ((f32)c30 * t));
+                func_001FAB90()->mField34 = (s32)(((f32)func_001FAB90()->mField34 * inv) + (t * 0.0f));
+                func_001FAB90()->mField1C = c1C;
+                func_001FAB90()->mField20 = c20;
+                func_001FAB90()->mField24 = c24;
+                func_001FAB90()->mField28 = (s32)(((f32)func_001FAB90()->mField28 * inv) + ((f32)c28 * t));
+            }
+            else
+            {
+                f32 t = arg0->mFieldCC;
+                f32 rem;
+                if (1.0f < t)
+                {
+                    t = 1.0f;
+                }
+                rem = 1.0f - t;
+                func_001FAB90()->mField2C = (s32)((f32)c2C + (rem * 80.0f));
+                func_001FAB90()->mField30 = (s32)((f32)c30 + (rem * 40.0f));
+                func_001FAB90()->mField34 = (s32)((rem * 0.0f) + 0.0f);
+                func_001FAB90()->mField1C = c1C;
+                func_001FAB90()->mField20 = c20;
+                func_001FAB90()->mField24 = c24;
+                func_001FAB90()->mField28 = (s32)((f32)c28 + ((f32)a28 * rem));
+            }
+        }
+    }
+    if ((arg0->mField04 & 0x4000) && (0.5f <= arg0->mFieldCC))
+    {
+        s32 id = prop->mField208;
+        arg0->mField04 &= ~0x6000;
+        if (id != 0)
+        {
+            propDelete(id);
+            prop->mField208 = 0;
+        }
+        if (extra != NULL && extra->mField208 != 0)
+        {
+            propDelete(extra->mField208);
+            extra->mField208 = 0;
+        }
+    }
+}

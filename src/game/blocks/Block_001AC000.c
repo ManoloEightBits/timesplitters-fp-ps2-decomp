@@ -684,3 +684,42 @@ void func_001AD670(UnkObj1AD670 *arg0)
         ((UnkObj1AD670_elem *)(u8 *)(((UnkObj1AD670_temp_t0 *)temp_t0)->mField04))->mField40 = var_t3;
     }
 }
+
+s32 func_00396AC8(s32);
+
+typedef struct UnkObj1ACFD0
+{
+    u8 pad00[0x34];
+    s32 mField34; /* 0x34 */
+} UnkObj1ACFD0;
+
+#ifdef NON_MATCHING
+/* 43 vs 44 insns; missing redundant lw $t7, 0x34($s1) after store */
+s32 func_001ACFD0(UnkObj1ACFD0 *arg0, s32 *arg1)
+{
+    s8 found = 0;
+    s32 cur = arg0->mField34;
+    s32 val;
+
+    while (1)
+    {
+        arg0->mField34 = cur + 1;
+        val = arg1[arg0->mField34];
+        if (val == -1)
+        {
+            arg0->mField34 = -1;
+            return -1;
+        }
+        if (func_00396AC8(val))
+        {
+            found = 1;
+        }
+        if (found)
+        {
+            break;
+        }
+        cur = arg0->mField34;
+    }
+    return val;
+}
+#endif

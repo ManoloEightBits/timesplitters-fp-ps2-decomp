@@ -527,3 +527,58 @@ void func_0027C210(UnkObj27C210 *arg0, s32 *arg1)
     arg0->mField04 = arg1;
     arg0->mField08 = (s32) (arg0->mField08 + 1);
 }
+
+f32 func_0027C688(s32);
+f32 func_00278288(f32);
+f32 func_005CB490(f32);
+f32 func_002B4308(s32, f32, f32);
+f32 func_005CB168(f32);
+f32 func_005CB300(f32);
+f32 func_00277F18(f32);
+
+f32 func_0027C2B0(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    switch (arg0)
+    {
+    case 4:
+        return fparg1 + fparg0;
+    case 3:
+        return func_0027C688(arg0 - 3);
+    case 5:
+        return fparg1 - fparg0;
+    case 6:
+        return fparg1 * fparg0;
+    case 7:
+        return fparg1 / fparg0;
+    case 8:
+        return (f32)((s32)fparg1 % (s32)fparg0);
+    case 9:
+        return -fparg0;
+    case 10:
+        return func_00278288(fparg0 - 1.57079637f);
+    case 11:
+        return func_00278288(fparg0);
+    case 12:
+        return func_005CB490(fparg0);
+    case 13:
+        return func_002B4308(1, fparg0, 0.5f);
+    case 14:
+        return func_005CB168(fparg0);
+    case 15:
+        return func_005CB300(fparg0);
+    case 16:
+        return (fparg0 < fparg1) ? fparg0 : fparg1;
+    case 17:
+        return (fparg0 < fparg1) ? fparg1 : fparg0;
+    case 18:
+        if (!(fparg0 < fparg2))
+        {
+            return (fparg1 < fparg0) ? fparg1 : fparg0;
+        }
+        return fparg2;
+    case 19:
+        return func_00277F18(fparg0) * fparg0;
+    default:
+        return 0.0f;
+    }
+}

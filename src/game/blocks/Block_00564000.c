@@ -675,7 +675,7 @@ typedef struct UnkObj5671B0_data_006FEA40
     s32 mField08; /* 0x08 */
 } UnkObj5671B0_data_006FEA40;
 
-void func_005671B0(void)
+void func_005671B0(s32 unused)
 {
     void **temp_v0;
 
@@ -1404,3 +1404,78 @@ s32 func_005673E0(s32 unused, u8 *arg1, s32 *arg2)
     return 0;
 }
 #endif
+
+extern u8 D_006FE560;
+extern s32 data_006FEA4C;
+void sprintf(char *, const char *, ...);
+char *strcat(char *, const char *);
+void func_00567E60(s32, s32, s32);
+void func_00568B60(s32);
+s32 func_00568C58(s32, s32, s32 *);
+
+s32 func_00566D28(void)
+{
+    char sp0[0x40];
+    s32 sp40;
+    s32 sp44;
+    void **temp_v0;
+
+    switch (data_006FE9F8)
+    {
+    case 2:
+        sprintf(sp0, "/");
+        strcat(sp0, "CSO/TSFP-PS2-2005");
+        data_0084C8B8 = 0;
+        ((void (*)(void **, s32 *, u8 *, const char *, const char *, const char *, char *))(*(void ***)data_006FEA40)[4])(
+            data_006FEA40, &data_006FF610, &D_006FE560, "Messenger", "2.0", "tsfp", sp0);
+        func_00562F78("Authenticate", (s32)&data_006FF610, "Error Authenticate (input transaction)");
+        temp_v0 = ((void **(*)(void **))(*(void ***)data_006FEA40)[2])(data_006FEA40);
+        ((void (*)(void **, s32 *, void *, s32, s32))((void **)*temp_v0)[3])(
+            temp_v0, &data_006FF610, MessengerCallback, data_006FEA4C, 0x2710);
+        data_006FE9F8 = 3;
+        break;
+    case 4:
+        func_00567E60(0, 1, 0);
+        data_006FE9F8 = 5;
+        break;
+    case 5:
+        data_006FE9F8 = 6;
+        func_005671B0(0);
+        break;
+    case 6:
+        if (func_005673E0(0, NULL, &sp40) != 0)
+        {
+            if (sp40 != 0)
+            {
+                data_006FE9F8 = 5;
+                data_006FE9FC = 0;
+                data_006FEA3C = 0;
+            }
+            else
+            {
+                data_006FE9F8 = 7;
+            }
+        }
+        break;
+    case 7:
+        func_00568B60(0);
+        data_006FE9F8 = 8;
+        break;
+    case 8:
+        if (func_00568C58(0, data_0084DF10, &sp44) != 0)
+        {
+            if (sp44 != 0)
+            {
+                data_006FE9F8 = 7;
+            }
+            else
+            {
+                data_006FE9F8 = 9;
+            }
+        }
+        break;
+    case 9:
+        return 2;
+    }
+    return 1;
+}

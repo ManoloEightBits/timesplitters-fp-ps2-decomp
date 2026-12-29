@@ -950,3 +950,76 @@ s32 func_00383A70(void)
         return padNumFromExtref(((UnkObj383A70_elem *)(u8 *)(((((UnkObj383A70_elem *)(u8 *)(((currentplayer->mField00 * 0x34) + data_0069CE80)))->mField04 << 5) + (u8 *)var_t3)))->mField1C);
     }
 }
+
+extern s32 data_00653B00;
+s32 func_0013A090(s32);
+s32 func_0013A9F8(s32);
+s32 func_0013A188(s32);
+s32 func_0013A260(u32);
+f32 func_003912D8(u32, u32);
+s32 func_0013AA90(s32);
+
+typedef struct UnkObj382748_chr0
+{
+    u8 pad00[0x1CC];
+    f32 mField1CC; /* 0x1CC */
+} UnkObj382748_chr0;
+
+typedef struct UnkObj382748_chr
+{
+    UnkObj382748_chr0 *mField00; /* 0x00 */
+    u8 pad04[0x80];
+    s32 mField84;                /* 0x84 */
+    u8 pad88[0x9E4];
+    s32 mFieldA6C;               /* 0xA6C */
+    s32 mFieldA70;               /* 0xA70 */
+    u8 padA74[0x204];
+    s32 mFieldC78;               /* 0xC78 */
+} UnkObj382748_chr;
+
+#ifdef NON_MATCHING
+/* 132 vs 130 insns; $a1 copy in case 9 */
+s32 func_00382748(u32 arg0, s32 arg1)
+{
+    UnkObj382748_chr *chr;
+
+    switch (arg0)
+    {
+    case 0:
+        return func_003826D0(((s32 *)&data_008292A8)[currentplayer->localnum]);
+    case 1:
+        chr = (UnkObj382748_chr *)(arg1 * 0xEB0 + data_00653B00);
+        return func_003826D0(chr->mFieldA6C);
+    case 2:
+    case 3:
+        chr = (UnkObj382748_chr *)(arg1 * 0xEB0 + data_00653B00);
+        return chr->mFieldA70;
+    case 4:
+        chr = (UnkObj382748_chr *)(arg1 * 0xEB0 + data_00653B00);
+        return (s32)(chr->mField00->mField1CC * 65536.0f);
+    case 5:
+        return func_0013A090(data_00653B00 + arg1 * 0xEB0);
+    case 6:
+        return func_0013A9F8(data_00653B00 + arg1 * 0xEB0);
+    case 7:
+        chr = (UnkObj382748_chr *)(arg1 * 0xEB0 + data_00653B00);
+        return func_0013A188(chr->mField84);
+    case 8:
+        return func_0013A260(arg1);
+    case 9:
+        return (s32)(func_003912D8(arg1 & 0xFFFF, (u32)arg1 >> 0x10) * 65536.0f);
+    case 10:
+        return ((s32 (*)(void))arg1)();
+    case 11:
+        return func_0013AA90(data_00653B00 + arg1 * 0xEB0);
+    case 12:
+        return data_00628F8C == 8;
+    case 13:
+        chr = (UnkObj382748_chr *)(arg1 * 0xEB0 + data_00653B00);
+        return (chr->mFieldC78 >> 2) & 1;
+    case 14:
+    default:
+        return 0;
+    }
+}
+#endif

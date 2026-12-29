@@ -730,7 +730,7 @@ void func_00184400(UnkObj184400 *arg0)
     return;
 }
 
-void func_001855C8(s32, s32, s32, s32, s32, s32);
+s32 func_001855C8(s32, s32, s32, s32, s32, s32);
 
 /* Synthesized from m2c (0x00185890) */
 void func_00185890(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
@@ -1018,3 +1018,53 @@ void padPreload(void)
     }
     return;
 }
+
+#ifdef NON_MATCHING
+/* 129 vs 130 insns; -0x120 vs -0x110 frame */
+void func_00185B70(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 arg5, s32 arg6)
+{
+    s32 sp0[20];
+    s32 sp50[20];
+    s32 count;
+    s32 n1;
+    s32 n2;
+    s32 i;
+
+    count = func_001855C8(arg0, (s32)arg1, (s32)arg3, arg5, arg6, 0);
+    n1 = count;
+    n2 = count;
+    if (count > 0 && count < arg5)
+    {
+        i = 0;
+        do
+        {
+            s32 n = func_001855C8(arg1[i], (s32)sp0, (s32)sp50, 0x14, arg6, 0);
+            if (n > 0 && (n1 < arg5 || n2 < arg5))
+            {
+                s32 j = 0;
+                do
+                {
+                    if (arg1 != NULL && n1 < arg5 && func_00185B28(sp0[j], arg1, n1) == -1)
+                    {
+                        arg1[n1++] = sp0[j];
+                    }
+                    if (arg3 != NULL && n2 < arg5 && func_00185B28(sp50[j], arg3, n2) == -1)
+                    {
+                        arg3[n2++] = sp50[j];
+                    }
+                    j++;
+                } while (j < n && (n1 < arg5 || n2 < arg5));
+            }
+            i++;
+        } while (i < count && (n1 < arg5 || n2 < arg5));
+    }
+    if (arg4 != NULL)
+    {
+        *arg4 = n2;
+    }
+    if (arg2 != NULL)
+    {
+        *arg2 = n1;
+    }
+}
+#endif

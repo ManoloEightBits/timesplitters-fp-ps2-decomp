@@ -1310,3 +1310,27 @@ void func_0024BC00(s32 arg0)
     }
 }
 #endif
+
+typedef struct UnkObj249010
+{
+    u8 pad00[0x30];
+    s32 mField30; /* 0x30 */
+} UnkObj249010;
+
+void *func_00249010(u32 arg0)
+{
+    if (arg0 < 4U)
+    {
+        UnkObj249010 *obj = (UnkObj249010 *)(&data_00662908 + arg0 * 0x177C);
+        s32 idx = obj->mField30;
+        void *ret = (u8 *)obj + idx * 0x16C + 0x38;
+
+        obj->mField30 = idx + 1;
+        if (idx + 1 >= 0x10)
+        {
+            obj->mField30 = 0;
+        }
+        return ret;
+    }
+    return NULL;
+}

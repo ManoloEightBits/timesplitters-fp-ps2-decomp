@@ -1860,3 +1860,94 @@ void func_00276028(s32 arg0, s32 arg1, s32 arg2)
         } while (arg2 != -1);
     }
 }
+
+typedef struct UnkObj277B18_win
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    u8 pad08[0x0C];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj277B18_win;
+
+typedef struct UnkObj277B18_d88
+{
+    u8 pad00[0x194];
+    s32 mField194; /* 0x194 */
+    u8 pad198[0x40];
+} UnkObj277B18_d88;
+
+extern UnkObj277B18_win *currentwindow;
+extern u8 data_0061ED08[];
+extern f32 data_0061ECD8;
+extern s32 data_0066EBAC;
+extern s32 data_0066EBB0;
+extern s32 data_006693E0;
+extern s32 data_0066EBC4;
+extern s32 data_0076E8AC;
+extern UnkObj277B18_d88 data_0060D388[];
+
+void func_001034A8(void);
+void func_00103528(void);
+void windowSetCurrent(void *);
+void func_001226E8(s32, s32, s32, s32);
+void func_00122868(f32, f32, f32);
+void windowGfx(void);
+void dlSetClip(s32, s32, s32, s32);
+void dlSetZB(s32);
+void func_002D0960(s32);
+void func_002D0488(s32);
+void dlFillRectangle(s32, s32, s32, s32, s32);
+void func_0010AAA8(s32);
+void func_0010D158(s32, s32, s32, f32, f32);
+s32 func_0010AE18(s32, f32);
+void func_00103688(s32, s32, s32, s32, s32, s32);
+void iFlushCache(s32);
+void func_00571C98(s32, s32);
+void func_0027C770(s32, s32);
+void func_00102CF0(void);
+void func_00102794(void);
+
+#ifdef NON_MATCHING
+/* 168 vs 169 insns; 1 nop in jal func_00571C98 delay slot */
+void func_00277B18(s32 arg0, s32 arg1, s32 arg2)
+{
+    f32 f12;
+    s32 i;
+
+    func_001034A8();
+    func_00103528();
+    windowSetCurrent(data_0061ED08);
+    func_001226E8(0, 0, data_0066EBAC, data_0066EBB0);
+    f12 = data_0061ECD8 + 8355841.0f;
+    func_00122868(f12, -f12, 256.0f);
+    windowGfx();
+    dlSetClip(currentwindow->mField00, currentwindow->mField14, currentwindow->mField04, currentwindow->mField18);
+    dlSetZB(0);
+    func_002D0960(1);
+    func_002D0488(1);
+    dlSetZB(0);
+    dlFillRectangle(0, 0, data_0066EBAC, data_0066EBB0, 0x3C);
+    dlFillRectangle(0x14, 0x28, 0x34, 0x48, arg2);
+    func_0010AAA8(0x15);
+    func_0010D158(arg0, 0x7F7F7F7F, 0x141414BB, 20.0f, 90.0f);
+    if (arg1 != 0)
+    {
+        dlFillRectangle(0, 0x78, data_0066EBAC, 0x14A, 0x41414141);
+        func_0010D158(func_0010AE18(arg1, (f32)(data_0066EBAC - 0x64)), 0x7F7F7F7F, 0x141414BB, 20.0f, 130.0f);
+    }
+    func_00103688(-1, -1, -1, -1, -1, -1);
+    if (data_006693E0 != 0)
+    {
+        iFlushCache(0);
+        func_00571C98(data_0066EBC4, data_0060D388[data_0076E8AC].mField194);
+        for (i = 0; i < 10000000; i++)
+        {
+        }
+        func_0027C770(1 - data_0076E8AC, 1);
+        return;
+    }
+    func_00102CF0();
+    func_00102794();
+}
+#endif

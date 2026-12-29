@@ -347,3 +347,80 @@ void particleUpdateRate(UnkObj204240 *arg0, f32 fparg0)
         }
     }
 }
+
+typedef struct UnkObj204010_typeInfo
+{
+    u8 pad00[0x08];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj204010_typeInfo;
+
+extern UnkObj204010_typeInfo particleTypeInfos[];
+extern s32 data_008033D0[];
+extern particlegroup_s *freeParticleGroups;
+extern particlegroup_s *data_00803330[];
+extern s32 data_00660100;
+
+s32 particleGetLastInUsedList(s32);
+void particleFree(s32);
+void *func_00108E20(s32, s32, void *, void *);
+
+#ifdef NON_MATCHING
+/* 103/103 insns; 0x14 vs 0x60 store scheduling */
+void *particleGetGroup(s32 arg0, s32 arg1)
+{
+    particlegroup_s *group;
+    s32 maxCount = particleTypeInfos[arg0].mField08;
+    s32 last;
+
+    if (maxCount != -1)
+    {
+        if (data_008033D0[arg0] >= maxCount)
+        {
+            last = particleGetLastInUsedList(arg0);
+            goto free_group;
+        }
+    }
+    group = freeParticleGroups;
+    if (group == NULL)
+    {
+        s32 i = 0;
+        do
+        {
+            last = particleGetLastInUsedList(i);
+            i++;
+        } while (last == 0);
+free_group:
+        particleFree(last);
+        group = freeParticleGroups;
+    }
+    freeParticleGroups = group->next;
+    if (freeParticleGroups != NULL)
+    {
+        freeParticleGroups->previous = NULL;
+    }
+    group->next = data_00803330[arg0];
+    if (group->next != NULL)
+    {
+        group->next->previous = group;
+    }
+    group->previous = NULL;
+    group->ref = 0;
+    data_00803330[arg0] = group;
+    group->delay = 0.0f;
+    data_008033D0[arg0]++;
+    group->ratePerSecond = 0.0f;
+    group->type = arg0;
+    group->viewMask = 0xFFFF;
+    group->mField2C = 0.0f;
+    *(s32 *)((u8 *)group + 0xCC) = 0;
+    *(s32 *)((u8 *)group + 0x98) = 0;
+    group->data = NULL;
+    if (arg1 != 0)
+    {
+        group->data = func_00108E20(particleTypeInfos[arg0].mField0C, 1, group, particleFree);
+    }
+    data_00660100 = 1;
+    return group;
+}
+#endif

@@ -548,3 +548,135 @@ s32 func_001E5EF8(UnkObj1E5EF8 *arg0)
     }
     return 0;
 }
+
+s32 func_001E5BF0(s32, void *, void *, void *, void *, s32 *, s32, s32, f32);
+void *func_001D8C90(s32);
+s32 func_001E60A8(void *);
+
+typedef struct UnkObj1E64D8_vec3
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj1E64D8_vec3;
+
+typedef struct UnkObj1E64D8_arg7
+{
+    u8 pad00[0x18];
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    u8 pad20[0x40];
+    s32 mField60; /* 0x60 */
+} UnkObj1E64D8_arg7;
+
+typedef struct UnkObj1E64D8_type
+{
+    u8 pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    u8 pad30[0x10];
+} UnkObj1E64D8_type;
+
+typedef struct UnkObj1E64D8_obj
+{
+    u8 pad00[0x08];
+    s32 mField08;  /* 0x08 */
+    s32 mField0C;  /* 0x0C */
+    u8 pad10[0x10];
+    f32 mField20;  /* 0x20 */
+    f32 mField24;  /* 0x24 */
+    f32 mField28;  /* 0x28 */
+    f32 mField2C;  /* 0x2C */
+    f32 mField30;  /* 0x30 */
+    f32 mField34;  /* 0x34 */
+    f32 mField38;  /* 0x38 */
+    f32 mField3C;  /* 0x3C */
+    f32 mField40;  /* 0x40 */
+    u8 pad44[0x24];
+    f32 mField68;  /* 0x68 */
+    f32 mField6C;  /* 0x6C */
+    f32 mField70;  /* 0x70 */
+    f32 mField74;  /* 0x74 */
+    f32 mField78;  /* 0x78 */
+    f32 mField7C;  /* 0x7C */
+    f32 mField80;  /* 0x80 */
+    f32 mField84;  /* 0x84 */
+    f32 mField88;  /* 0x88 */
+    f32 mField8C;  /* 0x8C */
+    u8 pad90[0x64];
+    s32 mFieldF4;  /* 0xF4 */
+    u8 padF8[0x04];
+    f32 mFieldFC;  /* 0xFC */
+    u8 pad100[0x04];
+    s32 mField104; /* 0x104 */
+    s32 *mField108;/* 0x108 */
+    s32 mField10C; /* 0x10C */
+    s32 mField110; /* 0x110 */
+    u8 pad114[0xEC];
+    f32 mField200; /* 0x200 */
+} UnkObj1E64D8_obj;
+
+#ifdef NON_MATCHING
+/* 158 vs 160 insns; $s1/$s2 swapped (arg0 vs sp8), tail 90 insns match */
+s32 func_001E64D8(s32 arg0, UnkObj1E64D8_vec3 *arg1, UnkObj1E64D8_vec3 *arg2, UnkObj1E64D8_vec3 *arg3,
+                  UnkObj1E64D8_vec3 *arg4, UnkObj1E64D8_vec3 *arg5, UnkObj1E64D8_vec3 *arg6,
+                  UnkObj1E64D8_arg7 *arg7, f32 fparg0, s32 sp0, s32 *sp8, s32 sp10, s32 sp18, s32 sp20, s32 sp28)
+{
+    f32 f12 = 1.0f;
+
+    if (arg7 != NULL)
+    {
+        f12 = arg7->mField1C;
+    }
+    if (func_001E5BF0(arg0, arg2, arg3, arg5, arg6, sp8, sp10, sp18, f12) == 0)
+    {
+        UnkObj1E64D8_obj *obj = (UnkObj1E64D8_obj *)func_001D8C90(arg0);
+        f32 scale;
+
+        obj->mField0C = sp28 | ((UnkObj1E64D8_type *)&data_00655200)[arg0].mField2C;
+        obj->mField08 = (arg7 != NULL) ? arg7->mField60 : -1;
+        obj->mField104 = sp10;
+        obj->mField108 = sp8;
+        obj->mField10C = sp0;
+        obj->mField110 = (sp8 != NULL) ? *sp8 : sp0;
+        obj->mFieldFC = (arg7 != NULL) ? arg7->mField18 : 0.0f;
+        obj->mFieldF4 = sp20;
+        {
+            f32 temp_f1 = (f32)data_0066EBA8;
+            if (arg7 != NULL)
+            {
+                scale = arg7->mField1C * temp_f1;
+            }
+            else
+            {
+                scale = temp_f1;
+            }
+            obj->mField8C = scale;
+            if (obj->mField0C & 0x02000000)
+            {
+                obj->mField8C = scale * fparg0;
+            }
+        }
+        obj->mField200 = fparg0;
+        obj->mField20 = arg1->x;
+        obj->mField24 = arg1->y;
+        obj->mField28 = arg1->z;
+        obj->mField2C = arg2->x;
+        obj->mField30 = arg2->y;
+        obj->mField34 = arg2->z;
+        obj->mField38 = arg3->x;
+        obj->mField3C = arg3->y;
+        obj->mField40 = arg3->z;
+        obj->mField68 = arg4->x;
+        obj->mField6C = arg4->y;
+        obj->mField70 = arg4->z;
+        obj->mField74 = arg5->x;
+        obj->mField78 = arg5->y;
+        obj->mField7C = arg5->z;
+        obj->mField80 = arg6->x;
+        obj->mField84 = arg6->y;
+        obj->mField88 = arg6->z;
+        return func_001E60A8(obj);
+    }
+    return 0;
+}
+#endif

@@ -630,7 +630,7 @@ typedef struct UnkObj1807B8 {
     UnkObj1807B8_box *mField1B4;
 } UnkObj1807B8;
 
-s32 func_001813C8(s8 *, s32 *, s32);
+s32 func_001813C8();
 
 #ifdef NON_MATCHING
 /* 136/125 insns; arg4/substruct diff */
@@ -700,5 +700,94 @@ s32 func_001807B8(UnkObj1807B8 *arg0, s32 arg1, s32 arg2, u32 arg3, s32 *arg4, s
         }
     }
     return res;
+}
+#endif
+
+typedef struct UnkObj1809B0_hdr
+{
+    u8 pad00[0x03];
+    s8 mField03;   /* 0x03 */
+    u8 pad04[0x1B];
+    s8 mField1F;   /* 0x1F */
+} UnkObj1809B0_hdr;
+
+typedef struct UnkObj1809B0_slot
+{
+    void *mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+    void *mField08; /* 0x08 */
+    void *mField0C; /* 0x0C */
+    void *mField10; /* 0x10 */
+} UnkObj1809B0_slot;
+
+typedef struct UnkObj1809B0_item
+{
+    u8 pad00[0x54];
+    UnkObj1809B0_hdr *mField54[3]; /* 0x54 */
+    u8 pad60[0x50];
+} UnkObj1809B0_item;
+
+typedef struct UnkObj1809B0
+{
+    u8 pad00[0x04];
+    s32 *mField04;              /* 0x04 */
+    u8 pad08[0x1AC];
+    UnkObj1809B0_slot *mField1B4; /* 0x1B4 */
+} UnkObj1809B0;
+
+#ifdef NON_MATCHING
+/* 155/155 insns; 1 instruction scheduling diff (sw $v0, 0x8($s1)) in arg3 & 0x20 */
+void func_001809B0(UnkObj1809B0 *arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    if (arg0 != NULL)
+    {
+        s32 *base = arg0->mField04;
+        UnkObj1809B0_item *item = (UnkObj1809B0_item *)((u8 *)base - (*base * 0xB0) + (arg1 * 0xB0));
+        UnkObj1809B0_hdr *hdr = item->mField54[arg2];
+        s32 cnt = 0;
+
+        if ((arg0->mField1B4 != NULL || func_00180728((UnkObj180728 *)arg0) != 0) && hdr != NULL)
+        {
+            s32 n;
+            if (hdr->mField03 >= 0)
+            {
+                cnt = 1;
+                while (hdr->mField1F >= 0)
+                {
+                    hdr = (UnkObj1809B0_hdr *)((u8 *)hdr + 0x1C);
+                    cnt++;
+                }
+            }
+            n = func_001813C8((s8 *)item->mField54[arg2]);
+            if (n != 0)
+            {
+                if (arg3 & 1)
+                {
+                    arg0->mField1B4[arg1 * 3 + arg2].mField04 = memdbAlloc(n * 0x10);
+                }
+                if (arg3 & 4)
+                {
+                    arg0->mField1B4[arg1 * 3 + arg2].mField10 = memdbAlloc(((n * 4) + 0x1F) & ~0x1F);
+                }
+                if (arg3 & 2)
+                {
+                    arg0->mField1B4[arg1 * 3 + arg2].mField08 = memdbAlloc(((n * 0xC) + 0xF) & ~0xF);
+                }
+                if (arg3 & 8)
+                {
+                    arg0->mField1B4[arg1 * 3 + arg2].mField00 = memdbAlloc(cnt * 0x10);
+                }
+                if (arg3 & 0x10)
+                {
+                    arg0->mField1B4[arg1 * 3 + arg2].mField0C = memdbAlloc(n * 0x10);
+                }
+                if (arg3 & 0x20)
+                {
+                    arg0->mField1B4[arg1 * 3 + arg2].mField08 = memdbAlloc(((n * 6) + 0x15) & ~0xF);
+                    arg0->mField1B4[arg1 * 3 + arg2].mField08 = (u8 *)arg0->mField1B4[arg1 * 3 + arg2].mField08 + 2;
+                }
+            }
+        }
+    }
 }
 #endif
