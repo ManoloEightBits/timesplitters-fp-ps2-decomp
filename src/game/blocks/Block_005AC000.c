@@ -343,3 +343,19 @@ s32 func_005AE910(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s3
     arg8[1] = 0;
     return 0;
 }
+
+s32 func_005AE5D0(s32 arg0, s32 arg1)
+{
+    UnkObj5AE4E0 *request = func_005AE4E0(arg0, arg1);
+    s32 result = 0;
+
+    if (request != NULL)
+    {
+        while (request->mField08(request) == 0)
+        {
+        }
+        result = request->mField04;
+        request->mField0C(request);
+    }
+    return result;
+}

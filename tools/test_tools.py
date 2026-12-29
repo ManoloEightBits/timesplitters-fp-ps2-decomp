@@ -1022,6 +1022,19 @@ class TestUseTypes(unittest.TestCase):
         self.assertIn('x = (s32)cur + 4;', self.convert('extern s32 cur;\nx = cur + 4;\n'))
 
 
+class TestShortLoops(unittest.TestCase):
+    TEXT = '\t.ent\tf\n$L4:\n\tlb\t$2,0($6)\n\t.set\tnoreorder\n\tbne\t$2,$0,$L4\n\taddu\t$5,$5,1\n\tb\t$L9\n\tnop\n$L9:'
+
+    def test_lengths_count_from_the_target_to_the_delay_slot(self):
+        self.assertEqual(verify.loop_lengths([0x80C20000, 0x1440FFFE, 0x24A50001, 0x10000001, 0]), [3])
+
+    def test_only_a_short_loop_is_filled(self):
+        padded = verify.pad_short_loops(self.TEXT, {'f': [3]}, 6).split('\n')
+        self.assertEqual(padded.index('\tbne\t$2,$0,$L4') - padded.index('\t.set\tnoreorder'), 4)
+        self.assertEqual(padded.count('\tnop'), 4)
+        self.assertEqual(verify.pad_short_loops(self.TEXT, {'f': [6]}, 6), self.TEXT)
+
+
 class TestGpVariable(unittest.TestCase):
     def test_section_relocation_names_the_variable(self):
         elf = verify.Elf32.__new__(verify.Elf32)

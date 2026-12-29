@@ -45,7 +45,8 @@ GP = 0x00776870  # $gp of SLUS_211.48: the last word of .reginfo (docs/BINARY.md
 COMPILERS = {
     'ee-gcc2.9-991111-01': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/2.9-ee-991111-01', 'as': 'ee/bin/as'},
     'ee-gcc2.95.3-136': {'driver': 'bin/ee-gcc.exe', 'tool': 'lib/gcc-lib/ee/2.95.3',
-                          'as': 'lib/gcc-lib/ee/2.95.3/as.exe', 'windows': True},
+                          'as': 'lib/gcc-lib/ee/2.95.2/ps2eeas.exe', 'as_from': 'ee-gcc2.95.2-273a',
+                          'asflags': ['-G8', '-O2'], 'pad_loops': 6, 'windows': True},
     'ee-gcc2.96': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/2.96-ee-001003-1', 'as': 'ee/bin/as'},
     'ee-gcc3.2-040921': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/3.2-ee-040921', 'as': 'ee/bin/as'},
     'ee-gcc3.2-030926': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/3.2-ee-030926', 'as': 'ee/bin/as'},
@@ -458,8 +459,56 @@ def _run_with_retry(cmd, env, cwd, windows):
 def assemble(asm, obj, compiler=COMPILER, cwd=ROOT, comp_dir=None):
     """Assemble `asm` into `obj` with the assembler of `compiler` (paths relative to `cwd`). Returns its warnings."""
     spec, comp_root, windows, env, wine = _tool_setup(compiler, comp_dir)
-    return _run_with_retry(wine + [str(comp_root / spec['as'])] + ASFLAGS + ['-o', str(obj), str(asm)], env, cwd,
-                           windows)
+    program = comp_root.parent / spec.get('as_from', comp_root.name) / spec['as']
+    if not program.is_file():
+        raise VerifyError('no assembler %s (docs/TOOLS.md, "Compilers")' % program)
+
+    def run(text):
+        return _run_with_retry(wine + [str(program)] + spec.get('asflags', ASFLAGS) + ['-o', str(obj), str(text)], env, cwd, windows)
+
+    notes = run(asm)
+    if 'pad_loops' in spec:
+        lengths = {f[0]: loop_lengths(f[2]) for f in object_functions(Path(cwd) / obj)}
+        if any(n < spec['pad_loops'] for loops in lengths.values() for n in loops):
+            padded = Path(asm).with_suffix('.pad.s')
+            text = (Path(cwd) / asm).read_bytes().decode('latin-1')
+            (Path(cwd) / padded).write_bytes(pad_short_loops(text, lengths, spec['pad_loops']).encode('latin-1'))
+            notes = run(padded)
+    return notes
+
+
+BACKWARD_BRANCH = re.compile(r'^\s+(?:b\w*|j)\s+(?:.*,)?(\$L\w+)\s*(?:#.*)?$')
+
+
+def loop_lengths(words):
+    """The length of each loop of a function, one per backward branch in order: from the target to the delay slot."""
+    out = []
+    for word in words:
+        op = word >> 26
+        if op in (4, 5, 6, 7, 20, 21, 22, 23) or op == 1 and word >> 16 & 31 < 4 or op == 17 and word >> 21 & 31 == 8:
+            if word & 0x8000:
+                out.append(1 + 0x10000 - (word & 0xFFFF))
+    return out
+
+
+def pad_short_loops(text, lengths, shortest):
+    """The assembly `text` with a `nop` before the branch of each loop shorter than `shortest` instructions, as many as it lacks.
+    The network library's assembler, an SN build that is not public, does so even with a call inside; the public ones fill up to
+    7 or not at all (docs/MATCHING.md). `lengths`: {function: loop_lengths()} of the object made without this."""
+    out, function, labels, count = [], None, set(), 0
+    for line in text.split('\n'):
+        entry, label, branch = re.match(r'\s+\.ent\s+([\w$.]+)', line), re.match(r'(\$L\w+):', line), BACKWARD_BRANCH.match(line.rstrip('\r'))
+        if entry:
+            function, labels, count = entry[1], set(), 0
+        elif label:
+            labels.add(label[1])
+        elif branch and branch[1] in labels:
+            loops = lengths.get(function, [])
+            if count < len(loops):
+                out += ['\tnop'] * (shortest - loops[count])
+            count += 1
+        out.append(line)
+    return '\n'.join(out)
 
 
 STATIC_INIT = b'_Z41__static_initialization_and_destruction_0ii'

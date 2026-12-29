@@ -62,6 +62,8 @@ How each one runs (always inside the sandbox, compiling to `.s` and assembling w
   `<dir>/bin/ee-gcc -B<dir>/lib/gcc-lib/ee/3.2-ee-<date>/ -O2 -G0 -S -o f.s f.cpp`, then `<dir>/ee/bin/as`.
 - `ee-gcc3.2-030210-beta2` (Windows): `WINEPATH=$(winepath -w <dir>/dll) wine <dir>/bin/ee-gcc.exe -B'<windows path of
   lib/gcc-lib/ee/3.2-beta2-ee-030210>\' ...`, then `wine <dir>/ee/bin/as.exe`.
+- `ee-gcc2.95.3-136` (the network library) is assembled with `ps2eeas.exe` of `ee-gcc2.95.2-273a`, so both packages are needed
+  (`docs/MATCHING.md`, "Three stretches with SN Systems 2.95.3-136").
 
 The game needs `ee-gcc3.2-030926` (provisional; `docs/MATCHING.md`); the other two stay installed for `cc_table.py`.
 `~/.wine-ps2` is the Wine prefix (as in Whirl Tour), or `WINEPREFIX` if set.

@@ -58,9 +58,9 @@ s32 func_0059D6B8(char *arg0, s32 arg1, const char *arg2)
     return arg1 - left;
 }
 
-s32 func_0059CD08(s32, s32, const char *);
+s32 func_0059CD08(char *, s32, const char *);
 
-s32 func_0059E750(s32 arg0, s32 arg1, const char *arg2, const char *arg3)
+s32 func_0059E750(char *arg0, s32 arg1, const char *arg2, const char *arg3)
 {
     const char *text = func_0059D1D8(arg3, arg2);
 
@@ -75,7 +75,7 @@ s32 func_0059E750(s32 arg0, s32 arg1, const char *arg2, const char *arg3)
     return func_0059CD08(arg0, arg1, text);
 }
 
-char *func_0059CCC0(s32, char *, s32);
+char *func_0059CCC0(char *, char *, const char *);
 s64 func_0059CAA8(s32 *);
 void func_0059E4A8(s32, s32, s32, s32);
 void *memset(void *, s32, u32);
@@ -91,7 +91,7 @@ char *func_0059D3D0(const char *arg0, s32 arg1, s32 arg2)
     return func_0059D1D8(arg0, name);
 }
 
-void func_0059DA88(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+void func_0059DA88(char *arg0, s32 arg1, const char *arg2, s32 arg3)
 {
     char text[0x120];
     const char *letter;
@@ -108,7 +108,7 @@ void func_0059DA88(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     func_0059CD08(arg0, arg1, text);
 }
 
-void func_0059DC58(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+void func_0059DC58(char *arg0, s32 arg1, const char *arg2, s32 arg3)
 {
     char text[0x120];
     char *end = func_0059CCC0(arg0, text, arg2);
@@ -276,4 +276,157 @@ s32 func_0059C528(s32 arg0)
     do {
         return ((temp_a0 << 8) | (temp_a0 >> 8)) & 0xFFFF;
     } while (0);
+}
+
+s32 func_0059C2C0(u16 *arg0, u16 *arg1)
+{
+    s32 size = 14;
+
+    if (*arg0 != *arg1)
+    {
+        return *arg0 - *arg1;
+    }
+    if (*arg0 == 2)
+    {
+        size = 6;
+    }
+    return func_005AD0C0((u8 *)arg0 + 2, (u8 *)arg1 + 2, size);
+}
+
+typedef struct UnkObj59C540
+{
+    u32 mField00 : 8;
+    u32 mField01 : 8;
+    u32 mField02 : 8;
+    u32 mField03 : 8;
+} UnkObj59C540;
+
+UnkObj59C540 func_0059C540(u32 arg0)
+{
+    UnkObj59C540 address;
+
+    address.mField03 = arg0;
+    arg0 >>= 8;
+    address.mField02 = arg0;
+    arg0 >>= 8;
+    address.mField01 = arg0;
+    arg0 >>= 8;
+    address.mField00 = arg0;
+    return address;
+}
+
+typedef struct UnkObj59C5A0
+{
+    /* 0x00 */ u16 mField00;
+    /* 0x02 */ u8 mField02[2];
+    /* 0x04 */ u8 mField04[4];
+    /* 0x08 */ s32 mField08[2];
+} UnkObj59C5A0;
+
+extern char data_0085A218[];
+extern char *func_0059C3C0(UnkObj59C5A0 *, char *, s32);
+
+char *func_0059C5A0(u32 arg0)
+{
+    UnkObj59C5A0 address;
+    u32 rest = arg0;
+
+    address.mField04[3] = rest;
+    rest >>= 8;
+    address.mField04[2] = rest;
+    rest >>= 8;
+    address.mField04[1] = rest;
+    rest >>= 8;
+    address.mField04[0] = rest;
+    func_0059C3C0(&address, data_0085A218, 0x14);
+    return data_0085A218;
+}
+
+/* Writes arg2 (arg3 bytes) in groups of 7 bits, each with bit 0x80 set, or returns -1 when arg1 bytes are not enough. */
+s32 func_0059CBB8(s8 *arg0, s32 arg1, u8 *arg2, s32 arg3)
+{
+    s8 *out = arg0;
+    s32 left = arg3;
+    u32 value = 0;
+    s32 bits = 0;
+
+    if (arg1 < (left * 8 + 6) / 7)
+    {
+        return -1;
+    }
+    while (left-- > 0)
+    {
+        value |= *arg2++ << bits;
+        bits += 8;
+        while (bits >= 7)
+        {
+            *out++ = value | 0x80;
+            value >>= 7;
+            bits -= 7;
+        }
+    }
+    if (bits > 0)
+    {
+        *out++ = value | 0x80;
+    }
+    return out - arg0;
+}
+
+/* The opposite of func_0059CBB8: up to arg1 bytes, until a character without bit 0x80. */
+s32 func_0059CC60(u8 *arg0, s32 arg1, s8 *arg2)
+{
+    u8 *out = arg0;
+    u32 value = 0;
+    s32 bits = 0;
+
+    while (*arg2 < 0 && arg1 > 0)
+    {
+        value |= (*arg2++ & 0x7F) << bits;
+        bits += 7;
+        if (bits >= 8)
+        {
+            *out++ = value;
+            value >>= 8;
+            bits -= 8;
+            arg1--;
+        }
+    }
+    return out - arg0;
+}
+
+char *func_0059CCC0(char *arg0, char *arg1, const char *arg2)
+{
+    if (arg2 == NULL)
+    {
+        *arg0 = 0;
+    }
+    else
+    {
+        while (*arg2 != 0)
+        {
+            *arg1++ = *arg2++;
+        }
+        *arg1++ = '=';
+    }
+    return arg1;
+}
+
+extern const char data_00772610[];
+
+const char *func_0059D418(const char *arg0)
+{
+    const u8 *text = (const u8 *)func_0059D1D8(arg0, data_00772610);
+
+    if (text != NULL)
+    {
+        while (*text != 0 && *text <= ' ')
+        {
+            text++;
+        }
+        if (*text == 0)
+        {
+            text = NULL;
+        }
+    }
+    return (const char *)text;
 }

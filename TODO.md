@@ -128,7 +128,8 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `rebuild.py` cannot place yet), `func_00594D00`, `func_00590670` and its copy, `func_0059BB50`, `func_005A2A70`.
    - **The network library is 2.95.3-136, not 2.9** (found 2026-12-29, `docs/MATCHING.md`, "Three stretches with SN Systems 2.95.3-136"):
      its drafts were swept again and the converter ran on them. 25 more by hand the same day, ten of them with variables through `$gp`.
-     Next: the rest by hand (`docs/MATCHING.md` lists the close ones), from `0x0059C1B0..0x005A23D8` and `0x005ABF58..0x005AEAE8`.
+     Then its assembler (loops filled up to 6 instructions, `docs/MATCHING.md`), which opened 25 functions, and 8 more by hand.
+     Next: the permuter again over these stretches (the runs of 2026-12-29 used the other assembler), and by hand (`docs/MATCHING.md` lists the close ones), from `0x0059C1B0..0x005A23D8` and `0x005ABF58..0x005AEAE8`.
    - **First permuter run over the libraries** (2026-12-29): `draft_permute.py` only ever loaded the game's drafts; with `--region libraries`,
      585 drafts for 25 minutes gave 31 functions (+2,892 B), all written again as plain C where the search had left marks. The second round
      (30 s each) did not finish: the improved forms are saved, so go on with `draft_permute.py run --region libraries --min-score 0.6`.
