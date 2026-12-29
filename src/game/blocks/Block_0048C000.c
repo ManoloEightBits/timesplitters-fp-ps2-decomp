@@ -25,7 +25,8 @@ extern s32 data_006C43A0;
 extern s32 data_006C44E0;
 extern s32 data_006C44E4;
 
-void func_0048D218()
+// name: TS2 OPM53 SCUS-97176 symtab mapmakerEnd (mapmaker/mm_main.c)
+void mapmakerEnd()
 {
     data_006C42C8 = 0;
     data_006C42CC = 0;
@@ -523,7 +524,8 @@ void func_004BCAC8();
 void func_004BFEC8();
 
 /* Synthesized from m2c (0x0048C500) */
-void func_0048C500(void)
+// name: TS2 OPM53 SCUS-97176 symtab mapmakerPreload (mapmaker/mm_main.c)
+void mapmakerPreload(void)
 {
     if (data_006C3EAC == 0)
     {

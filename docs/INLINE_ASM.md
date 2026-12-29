@@ -76,7 +76,7 @@ waits until the memory accesses before it have ended. None of the compilers we h
 
 | Address | Function | File |
 |---|---|---|
-| `0x005731E0` | `func_005731E0` | `src/game/blocks/Block_005701C8.c` |
-| `0x00573200` | `func_00573200` | `src/game/blocks/Block_005701C8.c` |
-| `0x00573220` | `func_00573220` | `src/game/blocks/Block_005701C8.c` |
-| `0x00573240` | `func_00573240` | `src/game/blocks/Block_005701C8.c` |
+| `0x005731E0` | `iEnableIntc` | `src/game/blocks/Block_005701C8.c` |
+| `0x00573200` | `iDisableIntc` | `src/game/blocks/Block_005701C8.c` |
+| `0x00573220` | `iEnableDmac` | `src/game/blocks/Block_005701C8.c` |
+| `0x00573240` | `iDisableDmac` | `src/game/blocks/Block_005701C8.c` |

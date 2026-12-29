@@ -133,16 +133,16 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    - **First permuter run over the libraries** (2026-12-29): `draft_permute.py` only ever loaded the game's drafts; with `--region libraries`,
      585 drafts for 25 minutes gave 31 functions (+2,892 B), all written again as plain C where the search had left marks. The second
      run, 40 minutes, gave 4 more and `polish` 3; then 53 of the nearest by hand with `hand_batch.py` (`docs/MATCHING.md`, "What the
-     permuter left within 6 words"). Third run on the same day, with the network library's assembler corrected.
+     permuter left within 6 words"). Third run on the same day, with the network library's assembler corrected, stopped in its second round: no match, 52 drafts closer (saved).
      Still near: `func_0057E9E0`, `func_00582FE8`, `func_00574F20`, `func_00576A10`, `func_0057CE48`, `func_005C6188`, `func_005761E0`,
      `func_00583D58`, `func_005CB2E8`, `func_005BDCA8` and its copy (a `nop` after `mtc1` that our assembler leaves out), `func_005B5EE0` (the same).
    - **Permuter session of 2026-12-29** (2 hours, 8 workers, 2,349 drafts, 16 million tries): 9 functions, and 1 more from `polish`
      (`func_001AF710`), all but `func_004DFE68` written again without the marks of the search. `func_00375AC8` matches alone but not with
      the rest of its block. 1,950 drafts have a closer form saved, not yet tried with `closest.py --saved`.
-   - **Name sweep** (asked for by the owner, 2026-12-22, twice on 2026-12-23, twice on 2026-12-24, on 2026-12-26, twice on 2026-12-28 and on 2026-12-29): 43 functions named from TS2, then 172, 46, 48, 34 and 25 more
+   - **Name sweep** (asked for by the owner, 2026-12-22, twice on 2026-12-23, twice on 2026-12-24, on 2026-12-26, twice on 2026-12-28 and twice on 2026-12-29): 43 functions named from TS2, then 172, 46, 48, 34 and 25 more
      (`docs/BINARY.md`, "Functions named from *TimeSplitters 2*"), 11 more globals on 2026-12-26, and 6 kernel calls; on 2026-12-28, 154 in the
      libraries (`docs/BINARY.md`, "Library functions named from *TimeSplitters 2*") and none in the game. The second sweep of that day, after the permuter run: 31 functions
-     and 22 variables, and `max_props` corrected. On 2026-12-29, 41 more functions (level life cycle, `window.c`). Also likely: the `screen_*` variables of `windowRestart` (`0x0061ECDC` to `0x0061ED00`), whose order is not proved. Next: eight likely ones listed there, the
+     and 22 variables, and `max_props` corrected. On 2026-12-29, 41 more functions (level life cycle, `window.c`), and in a second sweep 59 of the game and 6 of the kernel library. Also likely: the `screen_*` variables of `windowRestart` (`0x0061ECDC` to `0x0061ED00`), whose order is not proved. Next: eight likely ones listed there, the
      gaps with the same number of functions on both sides (`ts2_match.py gaps`), and TS2's names for the fields and globals that the
      functions now named use, each checked in our code.
    - **Medium functions by hand** (the owner's choice, 2026-12-22): `draft_lab.py rank` lists them. Closest and still open:
@@ -181,7 +181,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      29 functions written again as plain C with `draft_edits.py`, from `func_00462128` (1,592 bytes) and `func_0046BD88` (1,464) down.
      One step away there: `func_00463BE0` (`$f23` and `$f24` swapped between the two factors that start at 1.0), `func_004667A8` (the
      store of `data_006B6BB8` comes one instruction earlier), `func_004628E8` and `func_00462AB0` (the two colours in `$s1` and `$s2`
-     swapped). Not finished: `func_00462C70`, `func_004676D0`, `func_00464BA0`, `func_00465C38`, `func_0046C7D0`, `func_0046D8C8`,
+     swapped). Not finished: `func_00462C70`, `func_004676D0`, `func_00464BA0`, `ingamemenuRestart`, `func_0046C7D0`, `func_0046D8C8`,
      `func_0046A880`, `func_004664A0`, `func_00464668`, `func_00460A38`, and outside it `func_002515D0`. Close elsewhere: `func_0026D830` (944 bytes, 4.5), `func_00142930` (2.5), `func_002047C8` (two registers swapped), `func_0029A930` (the
      order of two stores), `func_00306518`, `func_0032E360`, `func_004B1F90`, `func_0015BC68`, `inventoryFreeItem`, `func_003D69A8`,
      `func_0049FF68`, `func_002BE650`, `func_001805D8`, `func_00397270`, `func_002E87A0`,
@@ -215,7 +215,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `func_0046D8C8` (4.5: the 0.0 of the call with 0x1743), `func_002ADFC8` (order of one sum), `func_0016C238` (the count in `$v0`),
      `func_0016C920` and `func_0016C758` (the parameters copied before the loop, as an inline function would; one tried, the compiler
      did not inline it), `func_002BE650`, `func_00165798`, `func_002C9B50`, `func_002C65F0`, `func_001A6ED8`, `func_0016CD30`.
-     Of the module 0x00460000, `func_00465C38` (23.5) and `func_00464BA0` are still far.
+     Of the module 0x00460000, `ingamemenuRestart` (23.5) and `func_00464BA0` are still far.
    - **Drafts nobody could use, and the weather module** (the owner's choice, 2026-12-24, both at once). The unmatched code of the game without a
      draft that loads went from 872 KB to 396 KB: labels outside their switch, two prototypes for one function, calls through an address
      (`m2c_sweep.py`), and structures read through the fifth parameter on, through stack variables, or that overlap (`synth_struct_batch.py`: 322
@@ -510,7 +510,7 @@ Decided (every decision of the owner goes here, or in the doc it concerns with a
   it. Commits and pushes only when the owner says so (`AGENTS.md`).
 - **Type of `data_006EC848` (2026-12-22, the owner left it to the agent):** a pointer to a struct, `UnkObj6EC848 *`,
   declared once in `include/game/unk_006EC848.h`; no block declares it by hand. Eight functions match with it.
-- **Inline assembly (2026-12-29):** admitted for an instruction that C cannot express, such as `sync` (`func_005731E0`). Never to force
+- **Inline assembly (2026-12-29):** admitted for an instruction that C cannot express, such as `sync` (`iEnableIntc`). Never to force
   registers, the order of instructions or a whole function. The owner wants a detailed register of every use: `docs/INLINE_ASM.md`,
   written from the `ASM` marks and enforced by `check_all.py`.
 - **Order of the fronts (2026-12-22):** the permuter, then families of twin functions, then Fesl; drawing by hand and typing of globals

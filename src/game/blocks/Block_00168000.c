@@ -122,7 +122,8 @@ s32 func_002C7E20(s32);
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x0016B260) */
-void func_0016B260(void)
+// name: TS2 OPM53 SCUS-97176 symtab bgEnd (bg/bg.c)
+void bgEnd(void)
 {
     if (data_0076E880 == 0)
     {
@@ -322,7 +323,8 @@ typedef struct UnkObj16AE98_elem
     s8 mFieldCF; /* 0xCF */
 } UnkObj16AE98_elem;
 
-void func_0016AE98(void)
+// name: TS2 OPM53 SCUS-97176 symtab bgRestart (bg/bg.c)
+void bgRestart(void)
 {
     s32 i;
 

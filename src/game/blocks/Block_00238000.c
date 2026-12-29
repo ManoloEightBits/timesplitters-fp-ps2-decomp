@@ -708,7 +708,7 @@ typedef struct UnkObj238160_hud
     s32 mField34; /* 0x34 */
 } UnkObj238160_hud;
 
-UnkObj238160_hud *func_001FAB90(void);
+UnkObj238160_hud *ipCurrent(void);
 
 typedef struct UnkObj238160_chr
 {
@@ -779,13 +779,13 @@ void func_00238160(UnkObj238160 *arg0)
             {
                 f32 t = 1.0f - (2.0f * arg0->mFieldCC);
                 f32 inv = 1.0f - t;
-                func_001FAB90()->mField2C = (s32)(((f32)func_001FAB90()->mField2C * inv) + ((f32)c2C * t));
-                func_001FAB90()->mField30 = (s32)(((f32)func_001FAB90()->mField30 * inv) + ((f32)c30 * t));
-                func_001FAB90()->mField34 = (s32)(((f32)func_001FAB90()->mField34 * inv) + (t * 0.0f));
-                func_001FAB90()->mField1C = c1C;
-                func_001FAB90()->mField20 = c20;
-                func_001FAB90()->mField24 = c24;
-                func_001FAB90()->mField28 = (s32)(((f32)func_001FAB90()->mField28 * inv) + ((f32)c28 * t));
+                ipCurrent()->mField2C = (s32)(((f32)ipCurrent()->mField2C * inv) + ((f32)c2C * t));
+                ipCurrent()->mField30 = (s32)(((f32)ipCurrent()->mField30 * inv) + ((f32)c30 * t));
+                ipCurrent()->mField34 = (s32)(((f32)ipCurrent()->mField34 * inv) + (t * 0.0f));
+                ipCurrent()->mField1C = c1C;
+                ipCurrent()->mField20 = c20;
+                ipCurrent()->mField24 = c24;
+                ipCurrent()->mField28 = (s32)(((f32)ipCurrent()->mField28 * inv) + ((f32)c28 * t));
             }
             else
             {
@@ -796,13 +796,13 @@ void func_00238160(UnkObj238160 *arg0)
                     t = 1.0f;
                 }
                 rem = 1.0f - t;
-                func_001FAB90()->mField2C = (s32)((f32)c2C + (rem * 80.0f));
-                func_001FAB90()->mField30 = (s32)((f32)c30 + (rem * 40.0f));
-                func_001FAB90()->mField34 = (s32)((rem * 0.0f) + 0.0f);
-                func_001FAB90()->mField1C = c1C;
-                func_001FAB90()->mField20 = c20;
-                func_001FAB90()->mField24 = c24;
-                func_001FAB90()->mField28 = (s32)((f32)c28 + ((f32)a28 * rem));
+                ipCurrent()->mField2C = (s32)((f32)c2C + (rem * 80.0f));
+                ipCurrent()->mField30 = (s32)((f32)c30 + (rem * 40.0f));
+                ipCurrent()->mField34 = (s32)((rem * 0.0f) + 0.0f);
+                ipCurrent()->mField1C = c1C;
+                ipCurrent()->mField20 = c20;
+                ipCurrent()->mField24 = c24;
+                ipCurrent()->mField28 = (s32)((f32)c28 + ((f32)a28 * rem));
             }
         }
     }

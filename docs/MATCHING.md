@@ -664,7 +664,7 @@ five by itself, the rest is for `draft_lab.py try`.
   other drafts worse, so the converter tries it as one more form and does not impose it.
   Also as `for`: loops that count down (`n -= 1; } while (n != 0);`) when nothing else reads the counter, because the compiler turns
   them round itself (9 of 393 drafts at once, one of 1,144 bytes); loops that start at another constant (`func_001FD1F0`); and
-  several loops in a row, which share one index (`func_0016AE98`).
+  several loops in a row, which share one index (`bgRestart`).
 - **A zero stored in a field may be `0.0f` (2026-12-23).** The store is the same (`sw $zero`), but the compiler may only change the
   order of a store and a load whose types cannot name the same memory, so the type shows in the order around it
   (`func_00389428`; 141 of 750 drafts came closer, 5 matched). Look here first when only the order differs (`float_stores`).

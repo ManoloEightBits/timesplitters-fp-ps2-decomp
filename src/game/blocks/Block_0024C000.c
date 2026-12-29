@@ -22,7 +22,7 @@ void func_0024DBB0(s32 *arg0, f32 fparg0)
     *arg0 += func_0024CBE0(temp_s1, vafmt("%d", func_0037F1E8()), 0, 0x7F7F7F60, (f32) (data_00668718 + currentwindow->left), (f32) *arg0, fparg0);
 }
 
-void *func_001FAB90();
+void *ipCurrent();
 
 /* Synthesized from m2c (0x0024C2D8) */
 typedef struct UnkObj24C2D8
@@ -38,7 +38,7 @@ typedef struct UnkObj24C2D8_elem
 
 void func_0024C2D8(UnkObj24C2D8 *arg0)
 {
-    ((UnkObj24C2D8_elem *)(u8 *)(func_001FAB90()))->mField0C = (f32) (arg0->mField04 * 0.5f);
+    ((UnkObj24C2D8_elem *)(u8 *)(ipCurrent()))->mField0C = (f32) (arg0->mField04 * 0.5f);
 }
 
 f32 func_001BF6C0(s32);
@@ -99,15 +99,15 @@ void func_0024C328(void)
     temp_f20 = ((UnkObj24C328_temp_s0 *)temp_s0)->mField384 - func_001BF6C0(currentview);
     temp_s0_2 = currentplayer->view;
     temp_f20_2 = temp_f20 / (((UnkObj24C328_temp_s0_2 *)temp_s0_2)->mField394 - func_001BF6C0(currentview));
-    temp_v0 = func_001FAB90();
+    temp_v0 = ipCurrent();
     ((UnkObj24C328_temp_v0 *)temp_v0)->mField24 = (s32) ((f32) ((UnkObj24C328_temp_v0 *)temp_v0)->mField24 + (temp_f20_2 * 127.0f));
-    temp_v0_2 = func_001FAB90();
+    temp_v0_2 = ipCurrent();
     ((UnkObj24C328_temp_v0_2 *)temp_v0_2)->mField20 = (s32) ((f32) ((UnkObj24C328_temp_v0_2 *)temp_v0_2)->mField20 + (temp_f20_2 * 3e+01f));
-    temp_v0_3 = func_001FAB90();
+    temp_v0_3 = ipCurrent();
     ((UnkObj24C328_temp_v0_3 *)temp_v0_3)->mField28 = (s32) ((f32) ((UnkObj24C328_temp_v0_3 *)temp_v0_3)->mField28 + (temp_f20_2 * 6e+01f));
-    temp_v0_4 = func_001FAB90();
+    temp_v0_4 = ipCurrent();
     ((UnkObj24C328_temp_v0_4 *)temp_v0_4)->mField18 = (s32) ((f32) ((UnkObj24C328_temp_v0_4 *)temp_v0_4)->mField18 + (temp_f20_2 * 4e+01f));
-    temp_v0_5 = func_001FAB90();
+    temp_v0_5 = ipCurrent();
     ((UnkObj24C328_temp_v0_5 *)temp_v0_5)->mField5C = (s32) ((f32) ((UnkObj24C328_temp_v0_5 *)temp_v0_5)->mField5C + (temp_f20_2 * 2e+01f));
 }
 
@@ -197,11 +197,11 @@ void func_0024C280(void)
     void *temp_v0_2;
     void *temp_v0_3;
 
-    temp_v0 = func_001FAB90();
+    temp_v0 = ipCurrent();
     ((UnkObj24C280_temp_v0 *)temp_v0)->mField2C = (s32) (((UnkObj24C280_temp_v0 *)temp_v0)->mField2C + 5);
-    temp_v0_2 = func_001FAB90();
+    temp_v0_2 = ipCurrent();
     ((UnkObj24C280_temp_v0_2 *)temp_v0_2)->mField30 = (s32) (((UnkObj24C280_temp_v0_2 *)temp_v0_2)->mField30 + 0x19);
-    temp_v0_3 = func_001FAB90();
+    temp_v0_3 = ipCurrent();
     ((UnkObj24C280_temp_v0_3 *)temp_v0_3)->mField34 = (s32) (((UnkObj24C280_temp_v0_3 *)temp_v0_3)->mField34 + 0xA);
 }
 
@@ -294,25 +294,25 @@ void func_0024C078(void)
         temp_f20 = ((UnkObj24C078_temp_t3 *)temp_t3)->mFieldDC;
         if (((UnkObj24C078_temp_t3 *)temp_t3)->mField10 == 1)
         {
-            var_v0 = func_001FAB90();
+            var_v0 = ipCurrent();
             var_t3 = 0x7F;
             goto block_3;
         }
         if (func_0039A8E0(temp_s0) != 0)
         {
-            var_v0 = func_001FAB90();
+            var_v0 = ipCurrent();
             var_t3 = ((UnkObj24C078_var_v0 *)var_v0)->mField5C + 0x50;
 block_3:
             ((UnkObj24C078_var_v0 *)var_v0)->mField5C = var_t3;
         }
         else
         {
-            temp_v0 = func_001FAB90();
+            temp_v0 = ipCurrent();
             temp_f21 = 1.0f;
             ((UnkObj24C078_temp_v0 *)temp_v0)->mField5C = (s32) (((UnkObj24C078_temp_v0 *)temp_v0)->mField5C + 0x14);
             if (temp_f20 < temp_f21)
             {
-                temp_v0_2 = func_001FAB90();
+                temp_v0_2 = ipCurrent();
                 ((UnkObj24C078_temp_v0_2 *)temp_v0_2)->mField5C = (s32) (((UnkObj24C078_temp_v0_2 *)temp_v0_2)->mField5C + (s32) ((temp_f21 - temp_f20) * 1e+02f));
             }
         }
@@ -322,13 +322,13 @@ block_3:
             temp_f20_2 = ((UnkObj24C078_temp_s0_2 *)temp_s0_2)->mField384 - func_001BF6C0(currentview);
             temp_s0_3 = currentplayer->view;
             temp_f20_3 = temp_f20_2 / (((UnkObj24C078_temp_s0_3 *)temp_s0_3)->mField394 - func_001BF6C0(currentview));
-            temp_v0_3 = func_001FAB90();
+            temp_v0_3 = ipCurrent();
             ((UnkObj24C078_temp_v0_3 *)temp_v0_3)->mField34 = (s32) ((f32) ((UnkObj24C078_temp_v0_3 *)temp_v0_3)->mField34 + (temp_f20_3 * 127.0f));
-            temp_v0_4 = func_001FAB90();
+            temp_v0_4 = ipCurrent();
             ((UnkObj24C078_temp_v0_4 *)temp_v0_4)->mField18 = (s32) ((f32) ((UnkObj24C078_temp_v0_4 *)temp_v0_4)->mField18 + (temp_f20_3 * 3e+01f));
-            temp_v0_5 = func_001FAB90();
+            temp_v0_5 = ipCurrent();
             ((UnkObj24C078_temp_v0_5 *)temp_v0_5)->mField14 = (s32) ((f32) ((UnkObj24C078_temp_v0_5 *)temp_v0_5)->mField14 + (temp_f20_3 * 37.0f));
-            temp_v0_6 = func_001FAB90();
+            temp_v0_6 = ipCurrent();
             ((UnkObj24C078_temp_v0_6 *)temp_v0_6)->mField5C = (s32) ((f32) ((UnkObj24C078_temp_v0_6 *)temp_v0_6)->mField5C + (temp_f20_3 * 1e+01f));
         }
     }

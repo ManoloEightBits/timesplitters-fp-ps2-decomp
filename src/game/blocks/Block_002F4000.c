@@ -15,7 +15,8 @@ void func_002F59C8()
 {
 }
 
-void func_002F6228()
+// name: TS2 OPM53 SCUS-97176 symtab gunEnd (gun/gun.c)
+void gunEnd()
 {
 }
 

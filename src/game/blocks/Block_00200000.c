@@ -187,7 +187,7 @@ void *particleGetLastInUsedList(s32 arg0)
     return var_v0;
 }
 
-void *func_001FAB58();
+void *ipGet();
 
 /* Synthesized from m2c (0x00200F38) */
 typedef struct UnkObj200F38_temp_v0
@@ -201,7 +201,7 @@ void func_00200F38(void)
 {
     void *temp_v0;
 
-    temp_v0 = func_001FAB58();
+    temp_v0 = ipGet();
     if ((((UnkObj200F38_temp_v0 *)temp_v0)->mField1A8 == 0) || (0.9f < ((UnkObj200F38_temp_v0 *)temp_v0)->mField1AC))
     {
         ((UnkObj200F38_temp_v0 *)temp_v0)->mField1AC = 0.0f;
@@ -245,7 +245,8 @@ extern s32 data_0076E880;
 void particleFree(s32);
 
 /* Synthesized from m2c (0x00203E20) */
-void func_00203E20(void)
+// name: TS2 OPM53 SCUS-97176 symtab particleEnd (fx/particle.c)
+void particleEnd(void)
 {
     s32 temp_a0_2;
     s32 var_s0;

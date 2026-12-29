@@ -339,7 +339,7 @@ void func_0022DCE0(void)
 }
 
 extern s32 data_00805200;
-void func_0022A6B8();
+void weatherSnowRestart();
 void weatherRainRestart();
 void weatherFireFlyRestart(void);
 void weatherSet(s32 arg0, s32 *arg1);
@@ -388,7 +388,7 @@ void weatherRestart(void)
     }
     if (data_00805214 != 0)
     {
-        func_0022A6B8();
+        weatherSnowRestart();
     }
     if (data_00805220 != 0)
     {

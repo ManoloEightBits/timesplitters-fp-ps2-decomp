@@ -502,7 +502,8 @@ void func_00573018(u32 arg0, u32 arg1)
 
 extern void func_00572300();
 
-void func_005731E0(void)
+// name: TS2 OPM53 SCUS-97176 symtab iEnableIntc (intr.c)
+void iEnableIntc(void)
 {
     func_00572300();
     /* ASM(sync): waits until the memory accesses before it have ended. None of the compilers we have knows the instruction (it is not
@@ -512,7 +513,8 @@ void func_005731E0(void)
 
 extern void func_00572310();
 
-void func_00573200(void)
+// name: TS2 OPM53 SCUS-97176 symtab iDisableIntc (intr.c)
+void iDisableIntc(void)
 {
     func_00572310();
     /* ASM(sync): waits until the memory accesses before it have ended. None of the compilers we have knows the instruction (it is not
@@ -522,7 +524,8 @@ void func_00573200(void)
 
 extern void func_00572320();
 
-void func_00573220(void)
+// name: TS2 OPM53 SCUS-97176 symtab iEnableDmac (intr.c)
+void iEnableDmac(void)
 {
     func_00572320();
     /* ASM(sync): waits until the memory accesses before it have ended. None of the compilers we have knows the instruction (it is not
@@ -532,7 +535,8 @@ void func_00573220(void)
 
 extern void func_00572330();
 
-void func_00573240(void)
+// name: TS2 OPM53 SCUS-97176 symtab iDisableDmac (intr.c)
+void iDisableDmac(void)
 {
     func_00572330();
     /* ASM(sync): waits until the memory accesses before it have ended. None of the compilers we have knows the instruction (it is not

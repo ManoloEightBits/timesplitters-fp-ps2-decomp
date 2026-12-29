@@ -360,7 +360,8 @@ typedef struct UnkObj3BA1E8_elem
     s32 mField1C; /* 0x1C */
 } UnkObj3BA1E8_elem;
 
-void func_003BA1E8(void)
+// name: TS2 OPM53 SCUS-97176 symtab enemySingleReset (enemy/enemySingle.c)
+void enemySingleReset(void)
 {
     ((UnkObj3BA1E8_elem *)(u8 *)(&data_006B001C))->mField00 = -1;
     func_003D68E8();

@@ -296,7 +296,8 @@ void func_00237F48(UnkObj237F48 *arg0)
 }
 
 /* Synthesized from m2c (0x00236B60) */
-void func_00236B60(s32 arg0, f32 fparg0)
+// name: TS2 OPM53 SCUS-97176 symtab chrfxFadeOut (fx/chrfx.c)
+void chrfxFadeOut(s32 arg0, f32 fparg0)
 {
     func_00236BC0((void *)arg0, 0x3F, fparg0);
     return;
@@ -857,7 +858,7 @@ void func_00235688(void)
 }
 
 void *func_001A83D8(void *);
-void *func_001FAB90();
+void *ipCurrent();
 
 /* Synthesized from m2c (0x002376E0) */
 typedef struct UnkObj2376E0
@@ -939,10 +940,10 @@ void func_002376E0(UnkObj2376E0 *arg0)
         {
             level = 0x40 - (u32)((f32)(level - 0x20) * 0.66f);
         }
-        ((UnkObj2376E0_temp_v0_3 *)func_001FAB90())->mField34 += level;
-        ((UnkObj2376E0_temp_v0_4 *)func_001FAB90())->mField14 += level >> 1;
-        ((UnkObj2376E0_temp_v0_5 *)func_001FAB90())->mField28 += level;
-        ((UnkObj2376E0_temp_v0_6 *)func_001FAB90())->mField10 += level;
+        ((UnkObj2376E0_temp_v0_3 *)ipCurrent())->mField34 += level;
+        ((UnkObj2376E0_temp_v0_4 *)ipCurrent())->mField14 += level >> 1;
+        ((UnkObj2376E0_temp_v0_5 *)ipCurrent())->mField28 += level;
+        ((UnkObj2376E0_temp_v0_6 *)ipCurrent())->mField10 += level;
         return;
     }
     {

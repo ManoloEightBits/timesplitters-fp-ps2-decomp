@@ -13,7 +13,8 @@ extern s32 data_006627E8;
 extern s32 data_006627EC;
 extern s8 data_006627D4;
 
-void func_00261408()
+// name: TS2 OPM53 SCUS-97176 symtab hudEnd (hud/hud.c)
+void hudEnd()
 {
 }
 

@@ -620,7 +620,8 @@ typedef struct UnkObj1366F8_var_s0
     s32 mField18; /* 0x18 */
 } UnkObj1366F8_var_s0;
 
-void func_001366F8(void)
+// name: TS2 OPM53 SCUS-97176 symtab packfileEnd (file/file.c)
+void packfileEnd(void)
 {
     s32 var_s1;
     s32 temp_t3;

@@ -393,7 +393,8 @@ void func_001A2110();
 void func_001A2468();
 
 /* Synthesized from m2c (0x0018BF08) */
-void func_0018BF08(void)
+// name: TS2 OPM53 SCUS-97176 symtab propEnd (prop/prop.c)
+void propEnd(void)
 {
     if (data_0076E880 == 0)
     {

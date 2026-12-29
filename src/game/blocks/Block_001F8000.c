@@ -48,7 +48,8 @@ void func_001FAB10()
     }
 }
 
-void *func_001FAB58(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab ipGet (fx/imageproc.c)
+void *ipGet(s32 arg0)
 {
     return (arg0 * 0x1D8) + &data_00802560;
 }
@@ -69,7 +70,8 @@ void func_001FB698(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 
 /* Synthesized from m2c (0x001FAB90) */
 
-void *func_001FAB90(void)
+// name: TS2 OPM53 SCUS-97176 symtab ipCurrent (fx/imageproc.c)
+void *ipCurrent(void)
 {
     return (currentview->num * 0x1D8) + &data_00802560;
 }
@@ -167,12 +169,12 @@ void func_001FB858(s32 arg0)
     return;
 }
 
-void func_001FACA0();
+void ipRestart();
 
 /* Synthesized from m2c (0x001FAC70) */
 void func_001FAC70(void)
 {
-    func_001FACA0();
+    ipRestart();
     return;
 }
 
@@ -359,7 +361,8 @@ extern u32 data_0066EBAC;
 extern u32 data_0066EBB0;
 
 /* Synthesized from m2c (0x001FABD0) */
-void *func_001FABD0(s32 arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab ipGetSector (fx/imageproc.c)
+void *ipGetSector(s32 arg0, s32 arg1)
 {
     if (arg0 >= 0)
     {

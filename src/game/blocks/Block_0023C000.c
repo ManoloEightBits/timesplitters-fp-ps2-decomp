@@ -33,7 +33,8 @@ s32 func_0023F178(s32 arg0)
     return data_006612CC + (arg0 * 0x98);
 }
 
-void func_0023F5E8()
+// name: TS2 OPM53 SCUS-97176 symtab specialfxEnd (fx/specialfx.c)
+void specialfxEnd()
 {
     if (data_0076E880 == 0)
     {
@@ -224,7 +225,8 @@ s32 func_0023F1A8();
 void func_002C9D90();
 
 /* Synthesized from m2c (0x0023F220) */
-void func_0023F220(void)
+// name: TS2 OPM53 SCUS-97176 symtab specialfxPreload (fx/specialfx.c)
+void specialfxPreload(void)
 {
     if (func_0023F1A8() != 0)
     {
@@ -238,11 +240,12 @@ extern s32 data_0080A1A4;
 extern s32 data_0080A1AC;
 extern s32 data_0080A350;
 s32 memAlloc(s32, s32);
-void func_0023F338(void);
+void specialfxRestart(void);
 void func_002C9DE8(s32, s32);
 
 /* Synthesized from m2c (0x0023F268) */
-void func_0023F268(void)
+// name: TS2 OPM53 SCUS-97176 symtab specialfxReset (fx/specialfx.c)
+void specialfxReset(void)
 {
     s32 temp_a0;
     s32 temp_v0;
@@ -268,7 +271,7 @@ void func_0023F268(void)
         } while (var_s0 < 5);
         data_0080A1AC = memAlloc(0x1A94, 1);
     }
-    func_0023F338();
+    specialfxRestart();
     return;
 }
 
@@ -474,7 +477,8 @@ void func_00221ED8(f32, f32, f32, f32);
 void func_005D7F08(s32 *, s32, s32);
 
 /* Synthesized from m2c (0x0023F338) */
-void func_0023F338(void)
+// name: TS2 OPM53 SCUS-97176 symtab specialfxRestart (fx/specialfx.c)
+void specialfxRestart(void)
 {
     f32 temp_f21;
     f32 temp_f22;

@@ -158,7 +158,7 @@ void weatherTick();
 void func_0023E920();
 void func_0023FC60();
 void func_002866E0();
-void func_0028EAE0();
+void timerTick();
 void func_002F59C8();
 void func_002F59E8();
 void func_0038BD10();
@@ -249,7 +249,7 @@ void lvTickAfter(void)
             func_00112138();
             func_001F9608();
             func_001128F0();
-            func_0028EAE0();
+            timerTick();
             func_0027C5E8();
             return;
         }
@@ -267,7 +267,7 @@ void lvTickAfter(void)
         func_004E0960();
         func_00112138();
         func_001128F0();
-        func_0028EAE0();
+        timerTick();
         func_0027C5E8();
         func_0038BD10();
         func_001858C8();

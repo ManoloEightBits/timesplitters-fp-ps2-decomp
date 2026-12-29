@@ -8,7 +8,7 @@
 
 s32 memAllocAlign64(s32, s32, s32);     // 0x00107B28
 s32 memdbAlloc(s32 arg0);              // 0x001086F0
-void func_001087A8();                 // 0x001087A8
+void memDynamicRestart();                 // 0x001087A8
 void memDynamicNextFreeNodeMinLength(s32);              // 0x00108A88
 void func_0010A1D0();                 // 0x0010A1D0
 void func_0010A328(f32, f32, f32);    // 0x0010A328
@@ -87,17 +87,19 @@ void func_00108780()
     data_00614DE4 = 1;
 }
 
-void func_00108848()
+// name: TS2 OPM53 SCUS-97176 symtab memDynamicReset (mem/memdynamic.c)
+void memDynamicReset()
 {
     if (lvnumplayers >= 0xB)
     {
         data_00614DF8 = 0x5A800;
     }
     data_00614E04 = memAllocAlign64(0x40, data_00614DF8, 1);
-    func_001087A8();
+    memDynamicRestart();
 }
 
-void func_001088A8()
+// name: TS2 OPM53 SCUS-97176 symtab memDynamicEnd (mem/memdynamic.c)
+void memDynamicEnd()
 {
     if (data_0076E880 == 0)
     {
@@ -148,11 +150,13 @@ s32 func_00109DD0(s32 arg0, s32 arg1)
     return temp_a0 == ((arg1 < temp_a0) ? temp_a0 : arg1);
 }
 
-void func_0010A098()
+// name: TS2 OPM53 SCUS-97176 symtab textPreload (text/text.c)
+void textPreload()
 {
 }
 
-void func_0010A1B0()
+// name: TS2 OPM53 SCUS-97176 symtab textEnd (text/text.c)
+void textEnd()
 {
 }
 
@@ -369,12 +373,13 @@ void memdbReset(void)
     return;
 }
 
-void func_0010A0B8(void);
+void textRestart(void);
 
 /* Synthesized from m2c (0x0010A180) */
-void func_0010A180(void)
+// name: TS2 OPM53 SCUS-97176 symtab textReset (text/text.c)
+void textReset(void)
 {
-    func_0010A0B8();
+    textRestart();
     return;
 }
 
@@ -827,7 +832,8 @@ typedef struct UnkObj10A0B8_var_s0
     s32 mField34; /* 0x34 */
 } UnkObj10A0B8_var_s0;
 
-void func_0010A0B8(void)
+// name: TS2 OPM53 SCUS-97176 symtab textRestart (text/text.c)
+void textRestart(void)
 {
     s32 *var_s0;
 

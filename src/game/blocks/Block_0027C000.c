@@ -12,11 +12,11 @@ void memFree();                                       // 0x00107C90
 s32 hittestBoxBox(s32, s32, s32, s32);                      // 0x00116B20
 void func_0027C840(s32, s32, s32, s32, s32, s32, s32, s32); // 0x0027C840
 void func_0027D618(s32);                                    // 0x0027D618
-void func_0027DDC0();                                       // 0x0027DDC0
+void enemyRestart();                                       // 0x0027DDC0
 s32 func_00286928();                                        // 0x00286928
-void func_00289FB8();                                       // 0x00289FB8
-void func_003BA1E8();                                       // 0x003BA1E8
-void func_0041A938();                                       // 0x0041A938
+void enemyLevelReset();                                       // 0x00289FB8
+void enemySingleReset();                                       // 0x003BA1E8
+void enemyArcadeReset();                                       // 0x0041A938
 void func_005D7F08(void *, s32, s32);                       // 0x005D7F08
 extern s32 data_00628E48;
 extern s32 data_0066B568;
@@ -82,7 +82,8 @@ void func_0027D9D8()
     } while (var_s0 >= 0);
 }
 
-void func_0027E1A0()
+// name: TS2 OPM53 SCUS-97176 symtab enemyReset (enemy/enemy.c)
+void enemyReset()
 {
     s32 temp_v0;
     u32 temp_a0;
@@ -92,20 +93,21 @@ void func_0027E1A0()
         temp_v0 = func_00286928();
         temp_a0 = temp_v0 * (temp_v0 - 1);
         data_0066B910 = memAlloc(((((s32) (temp_a0 + (temp_a0 >> 0x1F)) >> 1) * 0xC) + 0xF) & ~0xF, 1);
-        func_00289FB8();
+        enemyLevelReset();
         if (data_00628E9D == 0xA)
         {
-            func_003BA1E8();
+            enemySingleReset();
         }
         else
         {
-            func_0041A938();
+            enemyArcadeReset();
         }
-        func_0027DDC0();
+        enemyRestart();
     }
 }
 
-void func_0027F520()
+// name: TS2 OPM53 SCUS-97176 symtab enemyEnd (enemy/enemy.c)
+void enemyEnd()
 {
     data_0066B924 = 0;
     func_005D7F08(&data_0066BF80, 0, 0x80);

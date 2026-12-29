@@ -658,7 +658,7 @@ extern f32 data_007163CC;
 extern f32 data_007163D0;
 extern u8 data_00628E9D;
 extern s32 lvlevelnum;
-void func_0028EA20(s32, void *, void *, f32);
+void timerNew(s32, void *, void *, f32);
 void func_0038A4B8(void *);
 extern f32 data_007163D4;
 
@@ -799,7 +799,7 @@ block_21:
             }
             if (var_f20 > 0.0f)
             {
-                func_0028EA20(0, arg0, func_001B6000, var_f20);
+                timerNew(0, arg0, func_001B6000, var_f20);
             }
         }
         else

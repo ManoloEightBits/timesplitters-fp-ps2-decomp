@@ -135,7 +135,7 @@ s32 func_002C3F38(u32 arg0)
 }
 
 void func_00112010();
-void func_00112318();
+void soundEnd();
 void musicEnd();
 void func_002C4F78(s32);
 void func_002C65F0();
@@ -150,7 +150,7 @@ void func_002C2688()
     func_00112010();
     data_0076E880 = 1;
     musicEnd();
-    func_00112318();
+    soundEnd();
     data_0076E880 = temp_s1;
     func_002C4F78(0);
     func_002C72D8(0);
@@ -191,7 +191,7 @@ void func_002C25D0(s32 arg0)
     }
 }
 
-void func_00112898();
+void musicRestart();
 void func_001122C8();
 s32 func_002BF1B8(s32);
 s32 func_002BF238();
@@ -223,7 +223,7 @@ void func_002C28C0()
         func_002C4510(func_002BF1B8(8));
         func_002C4F78(0);
         func_001122C8();
-        func_00112898();
+        musicRestart();
     }
 }
 

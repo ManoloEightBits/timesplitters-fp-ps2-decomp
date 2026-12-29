@@ -12,7 +12,8 @@ void func_003D4450();    // 0x003D4450
 s32 func_003D65E8();     // 0x003D65E8
 extern u8 data_00628E9D;
 
-void func_0041A938()
+// name: TS2 OPM53 SCUS-97176 symtab enemyArcadeReset (enemy/enemyArcade.c)
+void enemyArcadeReset()
 {
     if (data_00628E9D == 3)
     {
@@ -43,7 +44,8 @@ typedef struct UnkObj41A880_elem
     u8 mField4D; /* 0x4D */
 } UnkObj41A880_elem;
 
-void func_0041A880(void)
+// name: TS2 OPM53 SCUS-97176 symtab enemyArcadeRestart (enemy/enemyArcade.c)
+void enemyArcadeRestart(void)
 {
 
     if (((UnkObj41A880_elem *)(u8 *)(&lvinfo))->mField4D == 3)

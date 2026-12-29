@@ -192,7 +192,7 @@ void func_001FC380(void)
     } while (var_t2 >= 0);
 }
 
-void *func_001FAB90();
+void *ipCurrent();
 s32 func_00279D20(s32, f32);
 void func_002D9D58(s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -210,9 +210,9 @@ void func_001FD138(void)
     s32 temp_s0;
     s32 temp_s1;
 
-    temp_s1 = (u32) (((UnkObj1FD138_elem *)(u8 *)(func_001FAB90()))->mField88 * 255.0f);
-    temp_s0 = func_00279D20(((UnkObj1FD138_elem *)(u8 *)(func_001FAB90()))->mField8C, 2.0f) & ~0xFF;
-    func_002D9D58(1, -6, currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, temp_s0 | temp_s1, ((UnkObj1FD138_elem *)(u8 *)(func_001FAB90()))->mField84);
+    temp_s1 = (u32) (((UnkObj1FD138_elem *)(u8 *)(ipCurrent()))->mField88 * 255.0f);
+    temp_s0 = func_00279D20(((UnkObj1FD138_elem *)(u8 *)(ipCurrent()))->mField8C, 2.0f) & ~0xFF;
+    func_002D9D58(1, -6, currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, temp_s0 | temp_s1, ((UnkObj1FD138_elem *)(u8 *)(ipCurrent()))->mField84);
     return;
 }
 

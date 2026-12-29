@@ -24,7 +24,8 @@ void func_00289F38()
     func_005D7F08(&data_0066C110, 0, 0x780);
 }
 
-void func_00289FB8()
+// name: TS2 OPM53 SCUS-97176 symtab enemyLevelReset (enemy/enemyLevel.c)
+void enemyLevelReset()
 {
     data_0066C8B0 = 0;
 }
@@ -154,7 +155,8 @@ s32 func_00288E68(UnkObj288E68 *arg0, s32 arg1)
 extern s32 data_0066C890;
 
 /* Synthesized from m2c (0x00289F70) */
-void func_00289F70(void)
+// name: TS2 OPM53 SCUS-97176 symtab enemyLevelRestart (enemy/enemyLevel.c)
+void enemyLevelRestart(void)
 {
     s32 *var_t3;
     s32 var_t2;

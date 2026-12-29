@@ -365,9 +365,30 @@ order of its TS2 file; most have a third proof, given here:
 | `hud/hud.c` | `hudPreload` (`0x00246BF0`), `hudRestart` (`0x00246D40`), `hudReset` (`0x00246FF0`) |
 
 The `…Preload`, `…Restart` and `…End` are called from `lvPreload`, `lvRestartAfter` and `lvEnd`, in the order of TS2 where it could be compared
-(weather, spray, roomfx, pad, hud, gun, gunfx, bullet, cartridge), and each `…Reset` calls its `…Restart`. Not named: `0x002270C8` and
-`0x00227368` (Restart and Reset of `roomfx`, in the opposite order to TS2's file), `soundAddPreLoad` (`0x00111F70`, only its callers agree).
+(weather, spray, roomfx, pad, hud, gun, gunfx, bullet, cartridge), and each `…Reset` calls its `…Restart`. Not named: `soundAddPreLoad` (`0x00111F70`, only its callers agree).
 `votes` gives `roomlightRestart` for `0x001848E8`, but it stands inside `pad.c` and `padReset` calls it.
+
+**Second sweep of 2026-12-29, 59 functions of the game**, from the lists of calls of `lvPreload`, `lvRestartAfter`, `lvResetAfter`,
+`lvResetBefore` and `lvEnd`, laid beside those of TS2, and `name_proof.py`. Each has the caller it has in TS2 and its place in that list
+or in its file, and in each family the `…Reset` calls the `…Restart`, as in TS2:
+
+| TS2 file | Names |
+| --- | --- |
+| `fx/imageproc.c` | `ipRestart` (`0x001FACA0`: `ipGet` four times, `netGetNumLocalPlayers`, `ipGetSector` four times, `zbtestGetOffset`, in TS2's order), `ipGet` (`0x001FAB58`), `ipCurrent` (`0x001FAB90`: the same with the view's number), `ipGetSector` (`0x001FABD0`: elements of 0x34 in rows of 0x1A0, as in TS2) |
+| `timer/timers.c` | the whole file: `timerRestart` (`0x0028E9C8`), `timerReset`, `timerNew`, `timerTick`, `timerEnd`, `timerRelease` (`0x0028EC80`), in TS2's order |
+| `mem/memdynamic.c`, `text/text.c` | `memDynamicRestart` (`0x001087A8`), `memDynamicReset`, `memDynamicEnd`; `textPreload` (`0x0010A098`), `textRestart`, `textReset`, `textEnd` |
+| `chr/chr.c`, `bg/bg.c` | `chrRestart` (`0x001D0AC8`), `chrReset` (allocates the table of characters), `chrEnd`; `bgRestart` (`0x0016AE98`), `bgReset`, `bgEnd` |
+| `enemy/*.c` | `enemyRestart` (`0x0027DDC0`), `enemyReset`, `enemyPreload`, `enemyEnd`; the `…Restart` and `…Reset` of `enemyLevel` (`0x00289F70`), `enemySingle` (`0x003BA100`) and `enemyArcade` (`0x0041A880`), which the first two call in that order |
+| `fx/specialfx.c`, `fx/roomfx.c`, `fx/roomlight.c` | `specialfxPreload` (`0x0023F220`), `specialfxReset`, `specialfxRestart`, `specialfxEnd`; `roomfxRestart` (`0x002270C8`), `roomfxReset`, `roomfxEnd`; `roomlightReset` (`0x001115D8`), `roomlightEnd` |
+| `menu/ingame.c`, `mapmaker/mm_main.c` | `ingamemenuPreload` (`0x00465B90`), `ingamemenuRestart`, `ingamemenuReset`, `ingamemenuEnd`; `mapmakerPreload` (`0x0048C500`), `mapmakerReset`, `mapmakerEnd` |
+| others | `packfileReset` (`0x001364B8`), `packfileEnd` (`0x001366F8`), `musicRestart` (`0x00112898`), `soundEnd` (`0x00112318`), `particleEnd` (`0x00203E20`), `propEnd` (`0x0018BF08`), `gunEnd` (`0x002F6228`), `hudEnd` (`0x00261408`), `weatherSnowRestart` (`0x0022A6B8`), `chrfxFadeOut` (`0x00236B60`: between `camSetMode` and `camSetType` in `gameEndIntro`) |
+
+And six of the kernel library: `DeleteThread`, `TerminateThread` (by their number), and `iEnableIntc`, `iDisableIntc`, `iEnableDmac`,
+`iDisableDmac` (the same code as in TS2, each around the call of its number, -26 to -29).
+
+Looked at and not named: `0x00199658` to `0x00199950` stand where TS2 has `starfield`, but the first loads 14 props and TS2's two textures;
+`0x00174590` (`bumpmapEnd`, empty), `0x001B5490` (`obEnd`), `0x002C2B98` (`musicStopClose`), `0x0010E238` (`controllerTick`), `0x0044C1C8`
+(`loadingReset`) and `0x001363F0` (`packfileRestart`, called from another place) have one proof only.
 
 Likely but not named, for want of a second proof: `HitTestLineCylinder` (`0x00117FA0`), `moveTestDoSlide` (`0x001BE3F0`), `ricochetsfx` (`0x001D84C8`), `zbtestAddPoint` (`0x002CB540`), `GetXOffset` (`0x0010ABC0`), `pickupCheckDisappearance` (`0x001B6220`), `hittestLinePoly` (`0x00119510`). `0x002CF230` is `handler` of `em/em.c`,
 too common a word for a global name. `func_00277F18` stands where TS2 calls `newrnd`, but its code is another.
@@ -428,7 +449,7 @@ shrinks; with more memory (a port, or an emulator with 128 MB) the section and t
 
 | Limit | Value | Where | Evidence |
 | :--- | ---: | :--- | :--- |
-| Characters (`data_00653B00`, 0xEB0 bytes each), the players first and the bots after them | 32; 4 in level 0x65 | `func_001D0B30` | the count is a constant of the allocation; `+0x08` is the id of `chrdata_s`, compared with `lvnumplayers` to tell the players apart |
+| Characters (`data_00653B00`, 0xEB0 bytes each), the players first and the bots after them | 32; 4 in level 0x65 | `chrReset` | the count is a constant of the allocation; `+0x08` is the id of `chrdata_s`, compared with `lvnumplayers` to tell the players apart |
 | Bots of an arcade match | 10 | `func_0044C9E8` | the loop goes over ten records of 0x1C bytes at `data_0082BFC8`, and the number of those in use goes to `+0x02` of the match setup |
 | Characters of a challenge, the player included | 11 | `func_0044C9E8` | the loop over the challenge's list stops at 11; the count less one goes to the same field |
 | Participants of a match (players and bots) | 14 | match setup, below | four arrays of 14 bytes, one after the other |
@@ -441,7 +462,7 @@ shrinks; with more memory (a port, or an emulator with 128 MB) the section and t
 
 **The match setup** is a struct of 0x98 bytes: `data_00628E50` (current), `data_00628EE8` (the next one, copied by `func_0013E830`),
 `data_006B4D80 + 0x38` (the menu's) and `data_0060CD10` (filled by the boot options `numplayers`, `numbots`, `botchrs`, ...). `+0x00`
-is the number of players and `+0x02` the number of bots, both `s8`; `func_0027DDC0` copies the second to `data_0066BA00`, the bots in play.
+is the number of players and `+0x02` the number of bots, both `s8`; `enemyRestart` copies the second to `data_0066BA00`, the bots in play.
 At `+0x14` (characters), `+0x22` (teams), `+0x30` and `+0x3E` there are arrays with one byte per participant. They end at `+0x4C`, so each has
 14 (the last one is filled with a `memset` of 14): 4 players and 10 bots. More bots need longer arrays here, hence a new layout of the
 struct in every function that copies it or uses its offsets, and a longer list in the menu. The 32 characters are not the limit.

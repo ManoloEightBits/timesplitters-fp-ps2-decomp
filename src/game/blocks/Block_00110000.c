@@ -43,7 +43,8 @@ extern s32 lvlevelnum;
 extern s32 data_006B3CA8;
 extern s32 data_006B3CB8;
 
-void func_001115D8()
+// name: TS2 OPM53 SCUS-97176 symtab roomlightReset (fx/roomlight.c)
+void roomlightReset()
 {
     data_00617724 = 0;
     data_00617720 = 0;
@@ -121,7 +122,8 @@ void musicReset()
     func_001131A8();
 }
 
-void func_00112898()
+// name: TS2 OPM53 SCUS-97176 symtab musicRestart (sound/music.c)
+void musicRestart()
 {
     func_002C2FC8();
 }
@@ -397,7 +399,8 @@ extern s32 data_00781E7C;
 void func_00111548(void);
 
 /* Synthesized from m2c (0x00111670) */
-void func_00111670(void)
+// name: TS2 OPM53 SCUS-97176 symtab roomlightEnd (fx/roomlight.c)
+void roomlightEnd(void)
 {
     func_00111548();
     if (data_0076E880 == 0)
@@ -576,7 +579,8 @@ void func_00112038(void);
 void func_002C2990();
 
 /* Synthesized from m2c (0x00112318) */
-void func_00112318(void)
+// name: TS2 OPM53 SCUS-97176 symtab soundEnd (sound/sound.c)
+void soundEnd(void)
 {
     func_00112038();
     func_002C2990();

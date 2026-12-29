@@ -92,7 +92,8 @@ void func_00229E10(void);
 void func_0022AFD0();
 
 /* Synthesized from m2c (0x0022A6B8) */
-void func_0022A6B8(void)
+// name: TS2 OPM53 SCUS-97176 symtab weatherSnowRestart (fx/weather.c)
+void weatherSnowRestart(void)
 {
     func_0022AFD0();
     func_00229E10();
@@ -216,7 +217,7 @@ void weatherGetWindAtPosition(s32 arg0, s32 arg1, s32 arg2)
 }
 
 extern s32 lvinfo;
-void *func_001FAB90();
+void *ipCurrent();
 void func_0022C580(s32, s32);
 void dlSetBlend(s32);
 
@@ -275,7 +276,7 @@ void func_0022AE80(void)
     {
     }
     dlSetBlend(1);
-    ((UnkObj22AE80_elem *)(u8 *)(func_001FAB90()))->mField48 = 1;
+    ((UnkObj22AE80_elem *)(u8 *)(ipCurrent()))->mField48 = 1;
     temp_f5 = ((UnkObj22AE80_currentview *)currentview)->mField3B4;
     temp_t2 = (currentview->num * 4) + (u8 *)&weather;
     temp_f3 = ((UnkObj22AE80_temp_t2 *)temp_t2)->mField5C;
@@ -285,7 +286,7 @@ void func_0022AE80(void)
     {
         var_f20 *= 0.3f;
     }
-    temp_v0 = func_001FAB90();
+    temp_v0 = ipCurrent();
     ((UnkObj22AE80_temp_v0 *)temp_v0)->mField10 = (s32) ((f32) ((UnkObj22AE80_temp_v0 *)temp_v0)->mField10 + var_f20);
 }
 

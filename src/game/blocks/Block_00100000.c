@@ -365,7 +365,7 @@ extern s32 data_0066EB88;
 void func_00111E40();
 void func_00112258();
 void func_001122C8();
-void func_00112898();
+void musicRestart();
 void func_001129A8(s32, s32);
 s32 func_00112CC8();
 void func_001131A8();
@@ -431,7 +431,7 @@ void func_00100720(s32 arg0)
         func_00135928();
         func_00111E40();
         func_001122C8();
-        func_00112898();
+        musicRestart();
         func_001131A8();
         func_001129A8(var_s2, 1);
     }

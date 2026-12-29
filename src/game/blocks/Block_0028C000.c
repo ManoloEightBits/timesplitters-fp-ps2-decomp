@@ -67,12 +67,14 @@ s32 func_0028E4A0()
     return var_v0;
 }
 
-void func_0028E9C8()
+// name: TS2 OPM53 SCUS-97176 symtab timerRestart (timer/timers.c)
+void timerRestart()
 {
     data_0066CEB0 = 0;
 }
 
-void func_0028EC60()
+// name: TS2 OPM53 SCUS-97176 symtab timerEnd (timer/timers.c)
+void timerEnd()
 {
 }
 
@@ -141,7 +143,8 @@ typedef struct UnkObj28EC80_temp_t3
     s32 mField14; /* 0x14 */
 } UnkObj28EC80_temp_t3;
 
-void func_0028EC80(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab timerRelease (timer/timers.c)
+void timerRelease(s32 arg0)
 {
     s32 temp_a6;
     void *temp_t0;
@@ -413,9 +416,10 @@ s32 func_0028C7E0(void)
 }
 
 /* Synthesized from m2c (0x0028E9F0) */
-void func_0028E9F0(void)
+// name: TS2 OPM53 SCUS-97176 symtab timerReset (timer/timers.c)
+void timerReset(void)
 {
-    func_0028E9C8();
+    timerRestart();
     return;
 }
 

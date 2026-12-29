@@ -145,8 +145,8 @@ void func_005A1958(void);
 s32 func_005A13E0();
 void func_005A22F8(void);
 void func_005A0D38(void);
-void func_005723B0(s32);
-void func_00572370(s32);
+void TerminateThread(s32);
+void DeleteThread(s32);
 void func_005C6310(s32, s32);
 void func_005C7980(s32, s32);
 s32 func_00579F58(const char *, s32, s32, s32, s32, s32);
@@ -285,8 +285,8 @@ void func_005A0CC0(void)
         data_00774B00 = 0;
         if (data_00772650 != -1)
         {
-            func_005723B0(data_00772650);
-            func_00572370(data_00772650);
+            TerminateThread(data_00772650);
+            DeleteThread(data_00772650);
             data_00772650 = -1;
         }
         func_005C7980(1, 0);

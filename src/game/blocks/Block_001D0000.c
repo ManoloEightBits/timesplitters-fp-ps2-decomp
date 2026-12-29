@@ -18,7 +18,8 @@ void func_001D0120()
 {
 }
 
-void func_001D0C60()
+// name: TS2 OPM53 SCUS-97176 symtab chrEnd (chr/chr.c)
+void chrEnd()
 {
     if (data_0076E880 == 0)
     {
@@ -449,12 +450,13 @@ extern s32 data_006875D4;
 extern s32 lvlevelnum;
 extern s32 data_006B4D8C;
 s32 memAlloc(s32, s32);
-void func_001D0AC8();
+void chrRestart();
 s32 func_00306130();
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x001D0B30) */
-void func_001D0B30(void)
+// name: TS2 OPM53 SCUS-97176 symtab chrReset (chr/chr.c)
+void chrReset(void)
 {
     s32 *var_t2;
     s32 *var_t3_2;
@@ -478,7 +480,7 @@ void func_001D0B30(void)
         } while (var_t3 >= 0);
         data_00653AF8 = (data_006875D0 & (data_006875D4 & func_00306130()) & 0x1000) && (lvlevelnum != 0x65 || data_006B4D8C == 5);
         data_00653AFC = 0;
-        func_001D0AC8();
+        chrRestart();
     }
     return;
 }

@@ -10,7 +10,8 @@ extern s32 data_00660360;
 extern s32 weather;
 extern s32 data_0076E880;
 
-void func_002273D0()
+// name: TS2 OPM53 SCUS-97176 symtab roomfxEnd (fx/roomfx.c)
+void roomfxEnd()
 {
     if (data_0076E880 == 0)
     {
@@ -211,14 +212,15 @@ extern s32 data_00660364;
 extern s32 data_00628E48;
 extern s32 bgNumRooms;
 s32 memAlloc(s32, s32);
-void func_002270C8();
+void roomfxRestart();
 
 /* Synthesized from m2c (0x00227368) */
-void func_00227368(void)
+// name: TS2 OPM53 SCUS-97176 symtab roomfxReset (fx/roomfx.c)
+void roomfxReset(void)
 {
     data_00660360 = memAlloc(((bgNumRooms * 0x28) + 0x37) & ~0xF, data_00628E48 != 0);
     data_00660364 = 0;
-    func_002270C8();
+    roomfxRestart();
     return;
 }
 
