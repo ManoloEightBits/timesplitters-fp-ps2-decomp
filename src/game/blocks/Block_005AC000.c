@@ -20,10 +20,10 @@ void func_005AE370()
 {
 }
 
-s32 func_005A1CA8();
+u32 func_005A1CA8();
 
 /* Synthesized from m2c (0x005AD0A0) */
-s32 func_005AD0A0(void)
+u32 func_005AD0A0(void)
 {
     return func_005A1CA8();
 }
@@ -256,4 +256,90 @@ s32 func_005AE878(UnkObj5AE638 *arg0, s32 arg1, s32 arg2, s32 arg3)
     func_005A1B58(message, 0x70696E67, 0x72657173);
     func_005A1B28(message, 1, arg0->mField0C, arg1, arg2, arg3, 0, 0, 1, &result);
     return result;
+}
+
+s32 sprintf(char *, const char *, ...);
+u32 func_005A1CA8();
+s32 data_007747A8 = 0;
+extern u8 data_00862270[];
+
+s32 func_005ADB30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, volatile s32 *arg8)
+{
+    arg8[5] = arg7;
+    arg8[4] = 0;
+    arg8[3] = 0;
+    return 0;
+}
+
+void func_005ADEE8(UnkObj5AD618 *arg0, s32 arg1, s32 arg2)
+{
+    func_005A1B58(data_00862270, 0x73657373, 0x6B657973);
+    func_005A1B28(data_00862270, 0, arg0->mField04, 0, arg1, arg2, 0, 0, 0, 0);
+}
+
+void func_005AE090(s32 arg0)
+{
+    s32 message[4];
+
+    func_005A1B58(message, 0x6D6E676C, 0x64657374);
+    func_005A1B28(message, 0, arg0, 0, 0, 0, 0, 0, 0, 0);
+}
+
+void func_005AE0F8(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 message[4];
+
+    func_005A1B58(message, 0x6D6E676C, 0x636F6E6E);
+    func_005A1B28(message, 0, arg0, arg1, arg2, -1, 0, 0, 0, 0);
+}
+
+void func_005AE178(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 message[4];
+
+    func_005A1B58(message, 0x6D6E676C, 0x636F6E73);
+    func_005A1B28(message, 0, arg0, arg1, arg2, -1, 0, 0, 0, 0);
+}
+
+s32 func_005AE200(s32 arg0, s32 *arg1, s32 *arg2)
+{
+    s32 message[4];
+    s32 value[4];
+    s32 result;
+
+    if (func_005A1CA8() - data_007747A8 < 100)
+    {
+        return 0;
+    }
+    data_007747A8 = func_005A1CA8();
+    func_005A1B58(message, 0x6D6E676C, 0x636D706C);
+    func_005A1B28(message, 5, arg0, 0, 0, 0, (s32)value, sizeof(value), 1, &result);
+    if (result == 1 && arg1 != NULL && arg2 != NULL)
+    {
+        *arg1 = value[0];
+        *arg2 = value[1];
+    }
+    return result;
+}
+
+s32 func_005AE2D8(s32 arg0, u32 arg1, s32 arg2)
+{
+    s32 message[4];
+    s32 value;
+
+    if (arg1 >= 2)
+    {
+        return -1;
+    }
+    value = (arg1 << 24) | (arg2 & 0xFFFFFF);
+    func_005A1B58(message, 0x6D6E676C, 0x72657074);
+    func_005A1B28(message, 0, arg0, value, 0, 0, 0, 0, 0, 0);
+    return 0;
+}
+
+s32 func_005AE910(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, volatile s32 *arg8)
+{
+    arg8[0] = arg7;
+    arg8[1] = 0;
+    return 0;
 }

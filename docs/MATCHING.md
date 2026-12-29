@@ -340,8 +340,17 @@ So when the permuter dries up, add rewrites before giving it more time.
 - It also reads its variables through `$gp` and places short strings such as `D_00774A90` in `.sdata`.
 - With it, every function that already matched in the two larger stretches still does, and functions such as `func_005AD450`,
   `func_005AD618` and `func_005AE458`, whose C was already right, went from failing to matching.
+- **A variable read through `$gp` is defined in the file with its value** (`s32 data_00772650 = -1;`; `extern` gives `lui`), as with 3.2.
+  Its assembler points the access at `.sdata` instead of the variable: until 2026-12-29 `verify.py` took any of them as good and
+  `rebuild.py` left the function out. Both now find the variable (`Elf32.gp_variable()`).
+- **Stores before `jr $ra` with a `nop` after it** go through a `volatile` pointer: the compiler never puts them in the delay slot.
+  The functions that answer a message do this (`func_005ADB30`, `func_005AE910`, `func_005A0DB0`).
+- `if (a >= 2) return -1;` and `if (p == NULL || ...) return 0;` first, and the result of an inner call in its own variable, matched where
+  one `if` around everything did not (`func_005AE2D8`, `func_0059C220`).
+- A frame larger than the calls need is a local array nothing uses (`func_005A1B28`).
 - Still open there, close: short loops where the game and our assembler disagree on one or two `nop` (`func_0059CCC0`, `func_0059D998`,
-  `func_005AE5D0`), and `func_0059C528`, `func_0059C4D8`, `func_005A0DD8`, `func_005AD2A8`, `func_0059CBB8`.
+  `func_005AE5D0`), and `func_0059C528`, `func_0059C4D8`, `func_005A0DD8`, `func_005AD2A8`, `func_0059CBB8`, `func_0059C2C0`,
+  `func_005A05F8` (order of the prologue), `func_005ADF98`, `func_0059C640`, `func_005A0D38`.
 - Fesl begins again at `func_005A23D8`, which makes a `FeslAriesConnImpl` and uses `sd`.
 
 ## Candidate builds

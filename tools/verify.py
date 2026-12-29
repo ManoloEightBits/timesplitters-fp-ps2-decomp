@@ -86,7 +86,7 @@ SANDBOX_MARK = 'TSFP_SANDBOXED'
 
 SHT_PROGBITS, SHT_SYMTAB, SHT_RELA, SHT_REL = 1, 2, 4, 9
 SHF_EXECINSTR = 4
-STT_FUNC = 2
+STT_OBJECT, STT_FUNC, STT_SECTION = 1, 2, 3
 R_MIPS_32, R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16, R_MIPS_GPREL16 = 2, 4, 5, 6, 7
 RELOC_MASK = {R_MIPS_32: 0xFFFFFFFF, R_MIPS_26: 0x03FFFFFF}
 RELOC_MASK_DEFAULT = 0x0000FFFF
@@ -155,6 +155,21 @@ class Elf32:
                 r_offset, r_info = struct.unpack_from('<II', self.data, off)
                 out[r_offset] = (r_info & 0xFF, r_info >> 8)
         return out
+
+    def gp_variable(self, word, symbol, symbols):
+        """An old assembler (2.95.3) points a $gp-relative access at the section (.sdata) instead of the variable, with
+        the offset from the object's own $gp value. Returns (index of the variable, the word with the offset from it), or
+        None when the relocation already names a variable or no variable is there."""
+        _, _, _, kind, shndx = symbols[symbol]
+        if kind != STT_SECTION:
+            return None
+        info = next((s for s in self.sections if s['name'] == '.reginfo'), None)
+        gp = struct.unpack_from('<i', self.data, info['offset'] + 20)[0] if info else 0
+        at = (word & 0xFFFF) - ((word & 0x8000) << 1) + gp
+        for i, (_, value, size, kind, section) in enumerate(symbols):
+            if kind == STT_OBJECT and section == shndx and value <= at < value + max(size, 1):
+                return i, (word & ~0xFFFF) | (at - value)
+        return None
 
 
 class GameImage:
@@ -497,6 +512,9 @@ def object_functions(obj_path):
             for p in range(start, end, 4):
                 if p in relocs:
                     kind, sym = relocs[p]
+                    found = obj.gp_variable(words[(p - start) // 4], sym, symbols) if kind == R_MIPS_GPREL16 else None
+                    if found:
+                        sym, words[(p - start) // 4] = found
                     notes[(p - start) // 4] = (kind, symbols[sym][0], sym)
             out.append((name, sec['name'], words, notes))
     return out

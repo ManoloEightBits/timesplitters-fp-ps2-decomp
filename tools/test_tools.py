@@ -1022,6 +1022,18 @@ class TestUseTypes(unittest.TestCase):
         self.assertIn('x = (s32)cur + 4;', self.convert('extern s32 cur;\nx = cur + 4;\n'))
 
 
+class TestGpVariable(unittest.TestCase):
+    def test_section_relocation_names_the_variable(self):
+        elf = verify.Elf32.__new__(verify.Elf32)
+        elf.sections = [{'name': ''}, {'name': '.reginfo', 'offset': 0}, {'name': '.sdata'}]
+        elf.data = struct.pack('<5Ii', 0, 0, 0, 0, 0, 0x4000)
+        symbols = [('', 0, 0, verify.STT_SECTION, 2), ('a', 0, 4, verify.STT_OBJECT, 2), ('b', 4, 8, verify.STT_OBJECT, 2)]
+        self.assertEqual(elf.gp_variable(0x8F82C000, 0, symbols), (1, 0x8F820000))
+        self.assertEqual(elf.gp_variable(0x8F82C008, 0, symbols), (2, 0x8F820004))
+        self.assertIsNone(elf.gp_variable(0x8F82C00C, 0, symbols))
+        self.assertIsNone(elf.gp_variable(0x8F820000, 1, symbols))
+
+
 class TestCompilerRanges(unittest.TestCase):
     def test_sdk_and_fesl(self):
         self.assertEqual(verify.pick_compiler(addr=0x005B8D80), verify.SDK_COMPILER)

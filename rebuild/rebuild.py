@@ -179,6 +179,12 @@ def resolve_local_data(source, dest, addresses, game):
         for pos in range(rel_sec['offset'], rel_sec['offset'] + rel_sec['size'], 8):
             r_offset, r_info = struct.unpack_from('<II', data, pos)
             sym = symbols[r_info >> 8]
+            if r_info & 0xFF == verify.R_MIPS_GPREL16:
+                at = target['offset'] + r_offset
+                found = obj.gp_variable(struct.unpack_from('<I', data, at)[0], r_info >> 8, symbols)
+                if found and symbols[found[0]][0] in addresses:
+                    sym = symbols[found[0]]
+                    struct.pack_into('<I', data, at, found[1])
             if sym[3] == STT_OBJECT and sym[0] in addresses and 0 < sym[4] < len(obj.sections):
                 at = target['offset'] + r_offset
                 word = verify.resolve(struct.unpack_from('<I', data, at)[0], r_info & 0xFF, addresses[sym[0]])
@@ -300,7 +306,7 @@ def compile_functions(source, addresses, game):
         text = re.sub(r'(?m)^(\t\.(?:globl|ent|end)\t)(%s)(\r?)$' % names, r'\1\2%s\3' % unlinked, text)
         text = re.sub(r'(?m)^(%s)(:\r?)$' % names, r'\1%s\2' % unlinked, text)
         # the debug lines of -g name the function they are in
-        text = re.sub(r'(?m)^\t\.stab.*$', lambda m: re.sub(r'(?<![\w$.])(%s)(?![\w$.])' % names, r'\1' + unlinked, m[0]), text)
+        text = re.sub(r'(?m)^\t?\.stab.*$', lambda m: re.sub(r'(?<![\w$.])(%s)(?![\w$.])' % names, r'\1' + unlinked, m[0]), text)
         renamed.write_bytes(text.encode('latin-1'))
         verify.assemble(renamed.relative_to(ROOT), relinked.relative_to(ROOT), compiler)
         resolve_local_data(relinked, settled, addresses, game)

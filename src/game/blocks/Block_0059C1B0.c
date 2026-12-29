@@ -6,16 +6,16 @@ s32 func_0059C4F0(u32 arg0)
     return ((((((arg0 & 0xFF) << 8) | ((arg0 >> 8) & 0xFF)) << 8) | ((arg0 >> 0x10) & 0xFF)) << 8) | (arg0 >> 0x18);
 }
 
-s32 func_005A0668(s32, s32, s32);
-s32 func_0059C220(s32, s32 *);
+s32 func_005A0668(s32, void *, s32);
+s32 func_0059C220(char *, u32 *);
 
 /* Synthesized from m2c (0x0059C278) */
-s32 func_0059C278(s32 arg0)
+/* Writes this machine's address as text. */
+s32 func_0059C278(char *arg0)
 {
-    s32 sp0;
+    u32 address = func_005A0668(0x61646472, 0, 0);
 
-    sp0 = func_005A0668(0x61646472, 0, 0);
-    func_0059C220(arg0, &sp0);
+    func_0059C220(arg0, &address);
     return 1;
 }
 
@@ -181,4 +181,80 @@ s32 func_0059ECF0(const char *arg0, s32 arg1)
         mask |= 1 << bit;
     }
     return mask;
+}
+
+s32 func_005AD0C0(const u8 *, const u8 *, s32);
+void func_0059C308(u8 *, s32);
+extern u8 data_0085A230[];
+extern char data_00702DE8[];
+extern const char data_00762568[];
+s8 data_00772600 = 10;
+typedef struct
+{
+    u16 mField00;
+    u8 mField02[14];
+} UnkObj59C2C0;
+
+s32 func_0059C220(char *arg0, u32 *arg1)
+{
+    u32 value;
+
+    if (arg1 == NULL || ((u32)arg1 % 4) != 0)
+    {
+        return 0;
+    }
+    value = func_0059C4F0(*arg1);
+    sprintf(arg0, "$%08x", value);
+    return 1;
+}
+
+s32 func_0059C5F8(s32 arg0)
+{
+    u8 parts[8];
+
+    func_0059C308(parts, arg0);
+    return (((((parts[4] << 8) | parts[5]) << 8) | parts[6]) << 8) | parts[7];
+}
+
+const char *func_0059C868(const char *arg0, s32 *arg1, s32 arg2)
+{
+    if (arg2 <= 0)
+    {
+        arg2 = 0x100;
+    }
+    for (*arg1 = 0; *arg0 >= '0' && *arg0 <= '9' && arg2 > 0; arg2--)
+    {
+        *arg1 = *arg1 * 10 + (*arg0++ & 0xF);
+    }
+    return arg0;
+}
+
+s8 func_0059D078(s8 arg0)
+{
+    s8 old = data_00772600;
+
+    data_00772600 = arg0;
+    return old;
+}
+
+u8 *func_0059FFC8(void)
+{
+    if (data_00702DE8[0] == 0 && func_005A0668(0x6D616378, data_0085A230, 0x10) > 0)
+    {
+        data_00702DE8[0] = '$';
+        data_00702DE8[1] = data_00762568[data_0085A230[0] >> 4];
+        data_00702DE8[2] = data_00762568[data_0085A230[0] & 0xF];
+        data_00702DE8[3] = data_00762568[data_0085A230[1] >> 4];
+        data_00702DE8[4] = data_00762568[data_0085A230[1] & 0xF];
+        data_00702DE8[5] = data_00762568[data_0085A230[2] >> 4];
+        data_00702DE8[6] = data_00762568[data_0085A230[2] & 0xF];
+        data_00702DE8[7] = data_00762568[data_0085A230[3] >> 4];
+        data_00702DE8[8] = data_00762568[data_0085A230[3] & 0xF];
+        data_00702DE8[9] = data_00762568[data_0085A230[4] >> 4];
+        data_00702DE8[10] = data_00762568[data_0085A230[4] & 0xF];
+        data_00702DE8[11] = data_00762568[data_0085A230[5] >> 4];
+        data_00702DE8[12] = data_00762568[data_0085A230[5] & 0xF];
+        data_00702DE8[13] = 0;
+    }
+    return (u8 *)data_00702DE8;
 }
