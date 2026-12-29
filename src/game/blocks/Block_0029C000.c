@@ -440,3 +440,51 @@ s32 func_0029E360(UnkObj29E360 *arg0)
     func_0012D3F0(arg0, temp_t3_2, 0.0f, 1.0f);
     return 0;
 }
+
+void func_00107C90(s32);
+
+#ifdef NON_MATCHING
+/* 69 vs 66 insns; data_00814578 hoisted to $s2 */
+void func_0029C588(void)
+{
+    s32 (*temp_t3)(void *, s32 *);
+    s32 *temp_a1;
+    void *temp_a0;
+
+    if ((data_00814574) && (data_00814570))
+    {
+        if (data_00814578 != 0)
+        {
+            data_00814578 -= 1;
+            if (data_00814578 != -1)
+            {
+                do
+                {
+                    temp_a0 = (void *)*(s32 *)(data_00814574 + (data_00814578 * 4));
+                    if (NULL != temp_a0)
+                    {
+                        temp_a1 = (s32 *)((data_00814578 * 0x10) + data_00814570);
+                        if (*temp_a1)
+                        {
+                            temp_t3 = *(s32 (**)(void *, s32 *))((u8 *)temp_a0 + 0x170);
+                            if (NULL != temp_t3)
+                            {
+                                temp_t3(temp_a0, temp_a1);
+                            }
+                        }
+                    }
+                    if (data_00814578 == 0)
+                    {
+                        break;
+                    }
+                    data_00814578 -= 1;
+                } while (data_00814578 != -1);
+            }
+        }
+        func_00107C90(data_00814574);
+        func_00107C90(data_00814570);
+        data_00814570 = data_00814574 = 0;
+        data_00814578 = data_0081457C = 0;
+    }
+}
+#endif

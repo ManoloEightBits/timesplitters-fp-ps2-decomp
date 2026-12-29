@@ -450,3 +450,26 @@ void func_004853F8(void)
         data_006C3E60->mField238 = (s32) (data_006C3E60->mField238 | 0x12);
     }
 }
+
+void func_004840C8(void *, s32);
+
+typedef struct UnkObj484188_elem
+{
+    u8 pad00[0x80];
+    s32 mField80;   /* 0x80 */
+    u8 pad84[0x08];
+} UnkObj484188_elem;
+
+void func_00484188(s32 arg0)
+{
+    s32 i;
+
+    for (i = 0; i < *(s32 *)((u8 *)data_006C3E60 + 0xDD10); i++)
+    {
+        UnkObj484188_elem *elem = (UnkObj484188_elem *)((u8 *)data_006C3E60 + 0xDD14 + i * 0x8C);
+        if (elem->mField80 == 0xA)
+        {
+            func_004840C8(elem, arg0);
+        }
+    }
+}

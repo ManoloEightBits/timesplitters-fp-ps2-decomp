@@ -313,3 +313,78 @@ void func_0039BCF8(UnkObj39BCF8 *arg0)
     ((UnkObj39BCF8_elem *)(u8 *)(&data_0082AFE8))->mField4C = (s32) ((newrnd() % 10U) + 5);
     return;
 }
+
+void func_00191DF8(void *, void *, s32, s32);
+void matrixVecMulAligned(void *, void *);
+
+typedef struct UnkObj399EC8_sp0
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj399EC8_sp0;
+
+typedef struct UnkObj399EC8_arg0
+{
+    u8 pad00[0x04];
+    void *mField04; /* 0x04 */
+    u8 pad08[0x74];
+    void *mField7C; /* 0x7C */
+} UnkObj399EC8_arg0;
+
+typedef struct UnkObj399EC8_7C
+{
+    u8 pad00[0x0C];
+    s32 mField0C;   /* 0x0C */
+} UnkObj399EC8_7C;
+
+typedef struct UnkObj399EC8_04
+{
+    u8 pad00[0x10];
+    s32 mField10;   /* 0x10 */
+} UnkObj399EC8_04;
+
+typedef struct UnkObj399EC8_info
+{
+    u8 pad00[0x20];
+    s32 mField20;   /* 0x20 */
+    s32 mField24;   /* 0x24 */
+} UnkObj399EC8_info;
+
+typedef struct UnkObj399EC8_mtx
+{
+    u8 pad00[0x20];
+    f32 mField20;   /* 0x20 */
+    f32 mField24;   /* 0x24 */
+    f32 mField28;   /* 0x28 */
+} UnkObj399EC8_mtx;
+
+typedef struct UnkObj399EC8_out
+{
+    f32 mField00;   /* 0x00 */
+    f32 mField04;   /* 0x04 */
+    f32 mField08;   /* 0x08 */
+} UnkObj399EC8_out;
+
+void func_00399EC8(UnkObj399EC8_arg0 *arg0, UnkObj399EC8_out *arg1)
+{
+    f32 sp0[16];
+    UnkObj399EC8_sp0 sp40;
+    UnkObj399EC8_info *info = (UnkObj399EC8_info *)func_00397230(((UnkObj399EC8_7C *)arg0->mField7C)->mField0C);
+    s32 idx = info->mField24;
+    UnkObj399EC8_mtx *mtx;
+
+    if (idx < 1)
+    {
+        idx = info->mField20;
+    }
+    func_00191DF8(sp0, arg0, 0, 0);
+    mtx = (UnkObj399EC8_mtx *)((idx << 6) + ((UnkObj399EC8_04 *)arg0->mField04)->mField10);
+    sp40.x = mtx->mField20;
+    sp40.y = mtx->mField24;
+    sp40.z = mtx->mField28;
+    matrixVecMulAligned(sp0, &sp40);
+    arg1->mField00 = sp40.x;
+    arg1->mField04 = sp40.y;
+    arg1->mField08 = sp40.z;
+}

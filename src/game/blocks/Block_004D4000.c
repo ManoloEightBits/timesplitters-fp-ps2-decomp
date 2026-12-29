@@ -1542,3 +1542,98 @@ s32 func_004D7A58(s32 arg0, s32 arg1)
     }
     return 0;
 }
+
+typedef struct UnkObj4D7AD8_elem
+{
+    u8 pad00[0x10];
+    s32 mField10;  /* 0x10 */
+    u8 pad14[0x9C];
+    u8 mFieldB0;   /* 0xB0 */
+    u8 padB1[0x7B];
+    s32 mField12C; /* 0x12C */
+    s32 mField130; /* 0x130 */
+    u8 pad134[0x10];
+    s32 mField144; /* 0x144 */
+} UnkObj4D7AD8_elem;
+
+typedef struct UnkObj4D7AD8_temp_v0
+{
+    u8 pad00[0x10];
+    s32 (*mField10)(void *); /* 0x10 */
+} UnkObj4D7AD8_temp_v0;
+
+typedef struct UnkObj4D7AD8_arr
+{
+    u8 pad00[0x10];
+    s32 mField10;  /* 0x10 */
+    u8 pad14[0x04];
+} UnkObj4D7AD8_arr;
+
+#ifdef NON_MATCHING
+/* 64/64 insns; commutative addu $s0,$s0,$t7 vs $t7,$t7,$s0 */
+s32 func_004D7AD8(s32 arg0, s32 arg1)
+{
+    __typeof__(data_006A7C78) *tmp1 = &data_006A7C78;
+    s32 idx;
+    s32 temp_s4;
+    s32 (*temp_t3)(void *);
+    s32 var_s0;
+    s32 var_s1;
+    s8 var_t2;
+    void *temp_v0;
+    u16 var_v0;
+
+    var_s1 = 0;
+    idx = func_004CE250();
+    temp_s4 = ((UnkObj4D7AD8_elem *)(u8 *)((arg1 * 0x18) + *(s32 *)((idx * 4) + (*(s32 *)((u8 *)tmp1 + 0x144)))))->mField10;
+    if (((UnkObj4D7AD8_elem *)(u8 *)(tmp1))->mField12C > 0)
+    {
+        var_s0 = 0;
+loop_2:
+        if (((UnkObj4D7AD8_elem *)(u8 *)(((*(s32 *)((u8 *)tmp1 + 0x130)) + var_s0)))->mFieldB0 & arg0)
+        {
+            temp_v0 = func_004CE5E8(var_s1);
+            var_t2 = 0;
+            temp_t3 = ((UnkObj4D7AD8_temp_v0 *)temp_v0)->mField10;
+            if (temp_t3 != NULL)
+            {
+                var_t2 = temp_t3(temp_v0) != 0;
+            }
+            if (temp_s4)
+            {
+                if (!(!var_t2))
+                {
+                    goto block_7;
+                }
+                var_v0 = 0;
+            }
+            else
+            {
+                if (var_t2 == 0)
+                {
+block_7:
+                    goto block_8;
+                }
+                var_v0 = 1;
+            }
+        }
+        else
+        {
+block_8:
+            var_s0 += 0xB4;
+            var_s1 += 1;
+            if (var_s1 >= ((UnkObj4D7AD8_elem *)(u8 *)(tmp1))->mField12C)
+            {
+                goto block_9;
+            }
+            goto loop_2;
+        }
+    }
+    else
+    {
+block_9:
+        var_v0 = temp_s4 != 0;
+    }
+    return var_v0;
+}
+#endif

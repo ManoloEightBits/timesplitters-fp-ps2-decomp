@@ -362,3 +362,140 @@ void func_0041DD10(UnkObj41DD10 *arg0)
         }
     }
 }
+
+extern u8 data_00675DD8[];
+extern u8 data_006834A8[];
+s32 func_0041DE60(void);
+void *func_00143DC8(void);
+s32 func_002E88D8(void *, s32, s32);
+
+typedef struct UnkObj41C538_arg0
+{
+    u8 pad00[0x04];
+    void *mField04; /* 0x04 */
+    u8 pad08[0x74];
+    void *mField7C; /* 0x7C */
+} UnkObj41C538_arg0;
+
+typedef struct UnkObj41C538_s1
+{
+    u8 pad00[0x04];
+    s32 mField04;   /* 0x04 */
+    u8 pad08[0x8C];
+    s32 mField94;   /* 0x94 */
+    u8 pad98[0x178];
+    s32 mField210;  /* 0x210 */
+    u8 pad214[0x344];
+    u8 mField558;   /* 0x558 */
+    u8 pad559[0x5A3];
+    f32 mFieldAFC;  /* 0xAFC */
+} UnkObj41C538_s1;
+
+typedef struct UnkObj41C538_v0
+{
+    u8 pad00[0x04];
+    s32 mField04;   /* 0x04 */
+    s32 mField08;   /* 0x08 */
+} UnkObj41C538_v0;
+
+typedef struct UnkObj41C538_t1
+{
+    u8 pad00[0x08];
+    s32 mField08;   /* 0x08 */
+    u8 pad0C[0x04];
+    s32 mField10;   /* 0x10 */
+} UnkObj41C538_t1;
+
+#ifdef NON_MATCHING
+/* 168/168 insns; $s4/$s5 swapped and 0x3C scheduling */
+void func_0041C538(UnkObj41C538_arg0 *arg0)
+{
+    s32 var_s4 = -1;
+    s32 var_s6 = 0x64;
+    UnkObj41C538_s1 *temp_s1 = (UnkObj41C538_s1 *)arg0->mField7C;
+    s32 temp_s0 = func_0041DE60();
+    UnkObj41C538_v0 *temp_v0 = (UnkObj41C538_v0 *)func_00143DC8();
+    UnkObj41C538_v0 *temp_s3 = temp_v0;
+
+    if (temp_s1->mField04 != 0 && temp_s0 > 1 && temp_s1->mField94 != 0)
+    {
+        f32 temp_f1 = temp_s1->mFieldAFC;
+        if (625.0f < temp_f1)
+        {
+            if (*(s32 *)(temp_s1->mField210 * 0x24 + data_00675DD8) == 0)
+            {
+                s32 var_t0 = temp_v0->mField04;
+                s32 var_s5 = 0;
+                if (var_t0 > 0)
+                {
+                    UnkObj41C538_v0 *var_s0 = temp_v0;
+                    do
+                    {
+                        s32 temp_a1 = var_s0->mField08;
+                        UnkObj41C538_t1 *temp_t1 = (UnkObj41C538_t1 *)(0x3C * temp_a1 + data_006834A8);
+                        if (((UnkObj41C538_s1 *)(temp_a1 + (u32)temp_s1))->mField558 &&
+                            temp_t1->mField08 < var_s6 &&
+                            (u32)(*(s32 *)(temp_t1->mField10 * 0x24 + data_00675DD8) - 1) < 2U)
+                        {
+                            if (func_002E88D8(temp_s1, temp_a1, 0))
+                            {
+                                var_s4 = var_s0->mField08;
+                                var_s6 = ((UnkObj41C538_t1 *)(var_s4 * 0x3C + data_006834A8))->mField08;
+                                var_t0 = temp_s3->mField04;
+                            }
+                            else
+                            {
+                                var_t0 = temp_s3->mField04;
+                            }
+                        }
+                        var_s0 = (UnkObj41C538_v0 *)((u8 *)var_s0 + 4);
+                        var_s5 += 1;
+                    } while (var_s5 < var_t0);
+                }
+                if (0 < var_s4)
+                {
+                    func_0012DEC8(arg0->mField04, 2, 0.1f);
+                    temp_s1->mField94 = var_s4;
+                }
+            }
+        }
+        else if (temp_f1 < 64.0f && *(s32 *)(temp_s1->mField210 * 0x24 + data_00675DD8) == 1)
+        {
+            s32 var_s5_2 = 0;
+            s32 var_t0_2 = temp_v0->mField04;
+            if (var_t0_2 > 0)
+            {
+                UnkObj41C538_v0 *var_s0_2 = temp_v0;
+                do
+                {
+                    s32 temp_a1_2 = var_s0_2->mField08;
+                    UnkObj41C538_t1 *temp_t1_2 = (UnkObj41C538_t1 *)(temp_a1_2 * 0x3C + data_006834A8);
+                    s32 temp_t1_3;
+                    if (((UnkObj41C538_s1 *)(temp_a1_2 + (u32)temp_s1))->mField558 &&
+                        temp_t1_2->mField08 < var_s6 &&
+                        ((temp_t1_3 = *(s32 *)(temp_t1_2->mField10 * 0x24 + data_00675DD8)) == 0 || temp_t1_3 == 2))
+                    {
+                        if (func_002E88D8(temp_s1, temp_a1_2, 0))
+                        {
+                            var_s4 = var_s0_2->mField08;
+                            var_s6 = ((UnkObj41C538_t1 *)(0x3C * var_s4 + data_006834A8))->mField08;
+                            var_t0_2 = temp_s3->mField04;
+                        }
+                        else
+                        {
+                            var_t0_2 = temp_s3->mField04;
+                        }
+                    }
+                    var_s5_2 += 1;
+                    var_s0_2 = (UnkObj41C538_v0 *)((u8 *)var_s0_2 + 4);
+                } while (var_s5_2 < var_t0_2);
+            }
+            if (var_s4 > 0)
+            {
+                func_0012DEC8(arg0->mField04, 2, 0.1f);
+                temp_s1->mField94 = var_s4;
+            }
+        }
+    }
+}
+#endif
