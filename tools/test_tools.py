@@ -1028,6 +1028,10 @@ class TestCompilerRanges(unittest.TestCase):
         self.assertEqual(verify.pick_compiler(addr=0x005B15E0), verify.SDK295_COMPILER)
         self.assertEqual(verify.cflags_for_addr(0x005B15E0), verify.LIBRARY_CFLAGS)
         self.assertEqual(verify.block_start(0x005B1648), 0x005B15E0)
+        for start, end in ((0x0059C1B0, 0x005A23D8), (0x005ABF58, 0x005AEAE8)):
+            self.assertEqual(verify.pick_compiler(addr=start), verify.SDK295_COMPILER)
+            self.assertEqual(verify.cflags_for_addr(start), verify.LIBRARY_CFLAGS)
+            self.assertEqual(verify.pick_compiler(addr=end), verify.COMPILER)
         self.assertEqual(verify.pick_compiler(addr=0x005B2550), verify.SDK296_COMPILER)
         self.assertEqual(verify.pick_compiler(addr=0x005B4FF8), verify.SDK_COMPILER)
         self.assertEqual(verify.cflags_for_addr(0x005B2550), verify.SDK_CFLAGS)

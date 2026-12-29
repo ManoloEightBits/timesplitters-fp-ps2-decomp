@@ -318,13 +318,13 @@ def compiler_name(spec):
 
 # The stretches built with the SDK's older compiler; Fesl and the rest of the libraries lie between them. How each limit
 # was found: docs/MATCHING.md, "Sony's libraries in four stretches".
-SDK_RANGES = ((0x005701C8, 0x0058F2C8), (0x0059C2C0, 0x005A2410), (0x005ABF58, 0x005AEAE8), (0x005B1BC0, 0x005C8688))
+SDK_RANGES = ((0x005701C8, 0x0058F2C8), (0x005B1BC0, 0x005C8688))
 SDK_COMPILER = 'ee-gcc2.9-991111-01'
 # Inside them, two stretches built with 2.96 (docs/MATCHING.md, "Two stretches with gcc 2.96").
 SDK296_RANGES = ((0x0058D508, 0x0058E9B0), (0x005B1BC0, 0x005B4FF8))
 SDK296_COMPILER = 'ee-gcc2.96'
 # Between Fesl and Libnet, one stretch built with SN Systems 2.95.3-136 and -G8 (docs/MATCHING.md).
-SDK295_RANGES = ((0x005B15E0, 0x005B1BC0),)
+SDK295_RANGES = ((0x0059C1B0, 0x005A23D8), (0x005ABF58, 0x005AEAE8), (0x005B15E0, 0x005B1BC0))
 SDK295_COMPILER = 'ee-gcc2.95.3-136'
 
 
@@ -347,6 +347,8 @@ def cflags_for_addr(addr):
     """Compiler flags for code at this address of the game."""
     if any(lo <= addr < hi for lo, hi in SDK_RANGES):
         return SDK_CFLAGS
+    if any(lo <= addr < hi for lo, hi in SDK295_RANGES):
+        return LIBRARY_CFLAGS
     if any(lo <= addr < hi for lo, hi in FESL_RANGES):
         return FESL_CFLAGS
     return LIBRARY_CFLAGS if any(lo <= addr < hi for lo, hi in LIBRARY_RANGES) else CFLAGS

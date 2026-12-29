@@ -423,3 +423,18 @@ s64 AccountXBLLoginResult::GetUserId() const
 }
 
 } // namespace Fesl
+
+struct CountryReader58F350 {
+    Fesl::Transaction *mTransaction;
+    s32 mIndex;
+};
+
+extern "C" bool func_0058F350(CountryReader58F350 *arg0, Fesl::AccountCountryListItem *arg1)
+{
+    if (!arg1->Init(arg0->mTransaction, arg0->mIndex))
+    {
+        return false;
+    }
+    arg0->mIndex++;
+    return true;
+}

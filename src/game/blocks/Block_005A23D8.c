@@ -1,6 +1,6 @@
 #include "common/types.h"
 
-// Functions of 0x005A2410..0x005A3FFF whose class and translation unit are not known yet.
+// Functions of 0x005A23D8..0x005A3FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
 
 s32 func_00592E40(s32);            // 0x00592E40
@@ -223,7 +223,6 @@ void func_005A2788(UnkObj5A2788 *arg0, s32 arg1)
     func_00598988(arg0->mField00, "messengerIp", ((u8 *)arg0) + 0x44, 0x40);
     func_00598988(arg0->mField00, "addressRemapping", ((u8 *)arg0) + 0x84, 0x400);
     arg0->mField490 = func_00598768(arg0->mField00, "activityTimeoutSecs", 0xC8);
-    return;
 }
 
 /* Synthesized from m2c (0x005A2840) */
@@ -246,7 +245,6 @@ void func_005A2840(UnkObj5A2840 *arg0, s32 arg1)
     func_00598988(arg0->mField00, "messengerIp", ((u8 *)arg0) + 0x44, 0x40);
     func_00598988(arg0->mField00, "addressRemapping", ((u8 *)arg0) + 0x84, 0x400);
     arg0->mField490 = func_00598768(arg0->mField00, "activityTimeoutSecs", 0xC8);
-    return;
 }
 
 extern s32 data_0070C1A8;
@@ -366,4 +364,3 @@ s32 func_005A2D58(s32 arg0)
     func_00609570(temp_v0, arg0);
     return temp_v0;
 }
-

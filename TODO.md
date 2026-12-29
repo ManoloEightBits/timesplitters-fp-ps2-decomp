@@ -121,10 +121,14 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      which clashes with its block. `closest.py --climb` over every draft of 64 to 700 bytes, 5 minutes for each
      size, gave 1 more (`func_0035B498`) and brought 467 closer: this way is used up until there are new rules. Next (approved the same day): the
      permuter for two hours from the forms it kept, 8 workers. Nearest: `func_00183EE0`, `func_001D4C98`, `func_00435650`, `func_0029E620`, `func_002C7BF8`, `func_0053C108`, `func_002577E8`.
-   - **Online and Fesl by hand** (the owner's choice, 2026-12-29, while the permuter runs): 30 functions, in `src/game/online/fesl_callbacks.cpp`,
-     `src/fesl/util.cpp`, `hubsingle.cpp`, `semaphore.cpp`, `feedback_reputation.cpp` and the blocks (`docs/MATCHING.md`, "Fesl and its callbacks"). Open:
-     `func_00561360` (4 of 78 words, the place of one store), `func_005653A0` (6 of 66, prologue). Next: `func_00593280` and `func_005933A8`
-     (flags through `$gp`, which `rebuild.py` cannot place yet), `func_00594D00`, `func_00591F88`, `func_00590E98`, `func_00590CA0`, `func_005943B8`.
+   - **Online and Fesl by hand** (the owner's choice, 2026-12-29, while the permuter runs): in `src/game/online/fesl_callbacks.cpp`,
+     `src/fesl/util.cpp`, `servicehub.cpp`, `blobservice.cpp`, `ranking_readers.cpp`, `attribute_readers.cpp`, `semaphore.cpp`,
+     `feedback_reputation.cpp` and the blocks (`docs/MATCHING.md`, "Fesl and its callbacks"). Open: `func_00561360` (4 of 78 words, the
+     place of one store), `func_005653A0` (6 of 66, prologue). Next: `func_00593280` and `func_005933A8` (flags through `$gp`, which
+     `rebuild.py` cannot place yet), `func_00594D00`, `func_00590670` and its copy, `func_0059BB50`, `func_005A2A70`.
+   - **The network library is 2.95.3-136, not 2.9** (found 2026-12-29, `docs/MATCHING.md`, "Three stretches with SN Systems 2.95.3-136"):
+     its drafts were swept again and the converter ran on them. Next: the rest by hand, and a permuter session over
+     `0x0059C1B0..0x005A23D8` and `0x005ABF58..0x005AEAE8`, since the one of 2026-12-29 searched them with the wrong compiler.
    - **Name sweep** (asked for by the owner, 2026-12-22, twice on 2026-12-23, twice on 2026-12-24, on 2026-12-26, twice on 2026-12-28 and on 2026-12-29): 43 functions named from TS2, then 172, 46, 48, 34 and 25 more
      (`docs/BINARY.md`, "Functions named from *TimeSplitters 2*"), 11 more globals on 2026-12-26, and 6 kernel calls; on 2026-12-28, 154 in the
      libraries (`docs/BINARY.md`, "Library functions named from *TimeSplitters 2*") and none in the game. The second sweep of that day, after the permuter run: 31 functions

@@ -296,3 +296,33 @@ void ClubMemberListItem::Reset()
 }
 
 } // namespace Fesl
+
+struct ClubReader590118 {
+    Fesl::Transaction *mTransaction;
+    s32 mIndex;
+};
+
+extern "C" bool func_00590118(ClubReader590118 *arg0, Fesl::ClubListItem *arg1)
+{
+    if (!arg1->Init(arg0->mTransaction, arg0->mIndex))
+    {
+        return false;
+    }
+    arg0->mIndex++;
+    return true;
+}
+
+struct ClubMemberReader5902F0 {
+    Fesl::Transaction *mTransaction;
+    s32 mIndex;
+};
+
+extern "C" bool func_005902F0(ClubMemberReader5902F0 *arg0, Fesl::ClubMemberListItem *arg1)
+{
+    if (!arg1->Init(arg0->mTransaction, arg0->mIndex))
+    {
+        return false;
+    }
+    arg0->mIndex++;
+    return true;
+}

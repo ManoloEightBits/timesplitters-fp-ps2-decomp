@@ -249,10 +249,11 @@ Consequences for the source:
 - Adding an element to a table: write the fields in order and the counter last (`t[n].a = x; t[n].b = y; n++;`). m2c shows
   the counter first, because the scheduler moved it up (`func_002888E8`).
 
-### Sony's libraries in four stretches (2026-12-22)
+### Sony's libraries in two stretches (2026-12-22, corrected 2026-12-29)
 
 `verify.SDK_RANGES` are built with `ee-gcc2.9-991111-01` and `-G0`; Fesl and the rest, between them, with 3.2:
-`0x005701C8..0x0058F2C8`, `0x0059C2C0..0x005A2410`, `0x005ABF58..0x005AEAE8` and `0x005B1BC0..0x005C8688`
+`0x005701C8..0x0058F2C8` and `0x005B1BC0..0x005C8688`. Two more stretches were taken for 2.9 until 2026-12-29 and are 2.95.3-136
+(below, "Three stretches with SN Systems 2.95.3-136").
 (the last one from `0x005B4FF8` until 2026-12-28), but for the two stretches of the next section.
 Two independent tests agree on them:
 - Every draft and every matching function there, compiled with both: 30 match only with 2.9 and some 300 only with 3.2,
@@ -278,10 +279,6 @@ C, 60 functions of the second stretch match with 2.96.
   last saved register, 16 bytes for `$s0` and `$ra`) and restores the registers from `$s0` up.
 - `func_0058D410`, just before the first stretch, matches with 2.9 (16 bytes for each saved register), so the limit is
   `0x0058D508`. Every function of both stretches matches with 2.96.
-- `0x005B15E0..0x005B1BC0` (`verify.SDK295_RANGES`, 12 functions, 1,492 bytes) is built with SN Systems `ee-gcc2.95.3-136`
-  (`GNU C version 2.95.3 SN BUILD 1.36`) and `-G8` (`LIBRARY_CFLAGS`): it saves `$s0..$sN` with `sq`/`lq` and `$ra`
-  with `sd`/`ld`, and places short strings such as `D_00774A90` in `.sdata`. All 12 functions match in
-  `src/game/blocks/Block_005B15E0.c` (found 2026-12-29).
 - `return f(...);` is a tail call (`j`) in 2.96. A function that ends in `jal` keeps the result in a variable
   (`result = f(...); return result;`).
 - The order in which 2.96 loads and stores depends on the types: it reloads a global pointer after a `char` store, and orders
@@ -331,6 +328,21 @@ So when the permuter dries up, add rewrites before giving it more time.
 - Two stores in the order of the source, where the compiler would swap them, need both pointers of the same type
   (`func_005BFBD0`).
 - `__builtin_init_dwarf_reg_size_table(&table)` writes the 356 instructions of `func_005D2F98`.
+
+### Three stretches with SN Systems 2.95.3-136 (2026-12-29)
+
+`verify.SDK295_RANGES`, the network code under Fesl (sockets, HTTP, sessions, ping, mutexes), is built with `ee-gcc2.95.3-136`
+(`GNU C version 2.95.3 SN BUILD 1.36`) and `-G8` (`LIBRARY_CFLAGS`): `0x0059C1B0..0x005A23D8`, `0x005ABF58..0x005AEAE8` and
+`0x005B15E0..0x005B1BC0`.
+
+- **How to tell it:** it saves `$s0..$sN` with `sq`/`lq` and `$ra` with `sd`/`ld`. 2.9 and 3.2 save `$s0` with `sd`. In the whole
+  library region `0x0058F2C8..0x005B1BC0` the `sq` functions form exactly these three runs, with no exception.
+- It also reads its variables through `$gp` and places short strings such as `D_00774A90` in `.sdata`.
+- With it, every function that already matched in the two larger stretches still does, and functions such as `func_005AD450`,
+  `func_005AD618` and `func_005AE458`, whose C was already right, went from failing to matching.
+- Still open there, close: short loops where the game and our assembler disagree on one or two `nop` (`func_0059CCC0`, `func_0059D998`,
+  `func_005AE5D0`), and `func_0059C528`, `func_0059C4D8`, `func_005A0DD8`, `func_005AD2A8`, `func_0059CBB8`.
+- Fesl begins again at `func_005A23D8`, which makes a `FeslAriesConnImpl` and uses `sd`.
 
 ## Candidate builds
 
@@ -972,4 +984,7 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
   constructor (`func_00564A30`). As C structs they never match; as classes `func_00564DF8` matched at once.
 - **Array of structs, not a moving pointer**: `dst->mSubAccounts[i].mName` for `dst += 0xE` (`func_00564870`).
 - **A parameter used again for the result** (`arg1 = f(arg1);`) keeps one register where a new variable takes two (`func_00561B90`).
+- **A division whose trap test (`li 3`, `beql`, `break`) stands alone** is the same sum written again in the source: the compiler reuses
+  the quotient but keeps the test. Writing it in both calls, without a variable, matched `func_00590E98`.
+- **Two temporaries of a class in two branches** at `sp + 0` and `sp + 4` give its size: `ErrorEvent` is 4 bytes (`func_00596308`).
 - `x ^ 1 & 1 & 0xFF` before a branch is `!(flags & 1)` with a 64-bit `flags` (`func_005965D0`).

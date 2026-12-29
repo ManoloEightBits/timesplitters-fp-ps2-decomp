@@ -116,3 +116,37 @@ extern "C" s32 func_005920F0(Fesl::AssertLogger *arg0, s32 err, const char *expr
     }
     return 0;
 }
+
+/* The names of the two fields are in the text of the assert. */
+class VarArgLogger591F88 {
+public:
+    virtual void Slot0();
+    virtual void Log(const char *text);
+
+    s32 mField04;
+    s32 mField08;
+    char *mVarArgBuffer;
+    u32 mVarArgBufferSize;
+};
+
+extern "C" {
+void func_00591EF0(VarArgLogger591F88 *, u32);
+s32 func_005DE780(char *, const char *, __builtin_va_list) throw();
+
+void func_00591F88(VarArgLogger591F88 *arg0, u32 arg1, const char *arg2, ...)
+{
+    __builtin_va_list args;
+
+    if (arg0->mVarArgBufferSize < arg1 || arg0->mVarArgBuffer == NULL)
+    {
+        func_00591EF0(arg0, arg1);
+    }
+    __builtin_stdarg_start(args, arg2);
+    func_005DE780(arg0->mVarArgBuffer, arg2, args);
+    arg0->Log(arg0->mVarArgBuffer);
+    if (arg0->mVarArgBuffer[arg0->mVarArgBufferSize - 1] != 0)
+    {
+        func_00592198()->Assert("!mVarArgBuffer[mVarArgBufferSize - 1]", "/home/dev/ssinha/jabba/fesl/source/debug.cpp", 0x7B);
+    }
+}
+}
