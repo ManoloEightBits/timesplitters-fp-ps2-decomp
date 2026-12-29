@@ -855,3 +855,12 @@ block_16:
     arg0->mField88 = arg0->mField8C = ((void *)0);
     arg0->mField99 = 0U;
 }
+
+typedef struct UnkObj222F80 {
+    u8 pad00[0x30];
+    s32 mField30;
+    s32 mField34;
+} UnkObj222F80;
+
+extern s32 data_00660350;
+

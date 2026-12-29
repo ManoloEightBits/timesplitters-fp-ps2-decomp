@@ -650,3 +650,23 @@ void func_00133BD0(s32 arg0, s32 arg1)
     u16 tmp1 = (u16) arg1;
     func_00133B48(*(s32 *)func_0012F7A8(), (s16) tmp1 & 0xFFFF);
 }
+
+typedef struct UnkObj132338 {
+    u8 pad00[0x0C];
+    s32 mField0C;
+    u8 pad10[0x18];
+    s32 mField28;
+} UnkObj132338;
+
+typedef struct UnkObj132338_p {
+    u8 pad00[0x18];
+    s32 mField18;
+} UnkObj132338_p;
+
+extern UnkObj132338_p *data_00622170;
+extern s32 data_00627B8C;
+extern s32 data_00627BAC;
+extern s32 data_00627BC0[];
+extern s32 data_00627BD0[];
+extern UnkObj132338 data_0063BF90;
+

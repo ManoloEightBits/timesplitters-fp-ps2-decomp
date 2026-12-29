@@ -765,3 +765,11 @@ void func_002C0940(s32 arg0, s32 arg1)
     func_001358D0(temp_s3);
 }
 
+extern s16 data_00670600;
+extern s16 data_008177C0[];
+extern s32 data_006708C0;
+
+extern s16 data_00670600;
+extern s16 data_008177C0[];
+extern s32 data_006708C0;
+

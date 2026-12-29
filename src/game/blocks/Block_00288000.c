@@ -1166,3 +1166,27 @@ void func_0028AA10(s32 arg0)
         } while (var_t0 != 0);
     }
 }
+
+typedef struct UnkObj288850_sub {
+    u8 pad00[0x1C];
+    s32 mField1C;
+} UnkObj288850_sub;
+
+typedef struct UnkObj288850 {
+    u8 pad00[0x7C];
+    UnkObj288850_sub *mField7C;
+} UnkObj288850;
+
+typedef struct UnkObj66BBC0 {
+    s32 mField00;
+    void *mField04;
+} UnkObj66BBC0;
+
+extern UnkObj66BBC0 data_0066BBC0[];
+
+void func_00288850(UnkObj288850 *arg0, s32 arg1)
+{
+    UnkObj288850_sub *temp_t0 = arg0->mField7C;
+    data_0066BBC0[temp_t0->mField1C].mField00 = arg1;
+    data_0066BBC0[temp_t0->mField1C].mField04 = arg0;
+}

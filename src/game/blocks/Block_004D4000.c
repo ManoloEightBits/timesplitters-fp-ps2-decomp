@@ -1637,3 +1637,44 @@ block_9:
     return var_v0;
 }
 #endif
+
+/* Synthesized from m2c (0x004D4438) */
+typedef struct UnkObj4D4438_elem
+{
+    char pad00[0x12C];
+    s32 mField12C; /* 0x12C */
+    s32 mField130; /* 0x130 */
+} UnkObj4D4438_elem;
+
+s32 func_004D4438(s32 arg0)
+{
+    void *tmp1 = &data_006A7C78;
+    s32 var_t1;
+    s32 var_t2;
+    s32 var_v0;
+    var_t1 = 0;
+    if (((UnkObj4D4438_elem *)(u8 *)(tmp1))->mField12C > 0)
+    {
+        var_t2 = ((UnkObj4D4438_elem *)(u8 *)(tmp1))->mField130;
+        while (1)
+        {
+            var_v0 = var_t1;
+            if (var_t2 == arg0)
+            {
+                break;
+            }
+            var_t1 = var_t1 + 1;
+            var_t2 += 0xB4;
+            if (var_t1 >= ((UnkObj4D4438_elem *)(u8 *)(tmp1))->mField12C)
+            {
+                goto block_4;
+            }
+        }
+    }
+    else
+    {
+block_4:
+        var_v0 = -1;
+    }
+    return var_v0;
+}

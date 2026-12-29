@@ -866,3 +866,21 @@ void func_0010F220(s32 arg0, s32 arg1, s32 arg2)
         ((UnkObj10F220_elem *)(u8 *)(((arg1 * 4) + arg0)))->mField18 = ((u16) tmp4) & 0xFF;
     }
 }
+
+typedef struct UnkObj10CD90 {
+    s32 mField00;
+    u8 pad04[0x14];
+    f32 mField18;
+    f32 mField1C;
+    f32 mField20;
+    f32 mField24;
+    s32 mField28;
+    s32 mField2C;
+    s32 mField30;
+    s32 mField34;
+} UnkObj10CD90;
+
+extern s32 data_0066EBAC;
+extern s32 data_0066EBB0;
+void func_002DB640(s32, s32, s32, s32, s32, f32, f32, f32, f32);
+

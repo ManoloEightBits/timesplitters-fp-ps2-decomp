@@ -609,3 +609,8 @@ s32 func_00287EA0(UnkObj287EA0 *arg0, UnkObj287EA0_arg1 *arg1, f32 fparg0)
     }
     return 0;
 }
+
+extern s32 data_0066B910;
+
+extern s32 data_0066B910;
+

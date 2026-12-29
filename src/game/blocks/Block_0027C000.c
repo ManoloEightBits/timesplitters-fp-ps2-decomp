@@ -582,3 +582,17 @@ f32 func_0027C2B0(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2)
         return 0.0f;
     }
 }
+
+void func_003D6648();
+
+/* Synthesized from m2c (0x0027E148) */
+void func_0027E148(void)
+{
+    if ((data_00628E9D != 0xA))
+    {
+        if (((!(2U <= (u8) (((s8) data_00628E9D - 2))))))
+        {
+            func_003D6648();
+        }
+    }
+}

@@ -1362,30 +1362,6 @@ s32 func_0056A838(void)
     return 0;
 }
 
-#ifdef NON_MATCHING
-/* 32/42 match in C; ee-g++ prologue ordering (sd $fp before sd $s0) + arg0 saved inside if (n > 0) */
-s32 func_0056AA88(s32 arg0)
-{
-    if (data_006FEBE4 != 0)
-    {
-        s32 n = data_006FEC14;
-        if (n > 0)
-        {
-            s32 i = 0;
-            do
-            {
-                void **lobby = (void **)data_006FEC10;
-                func_0056AF68((*(void **(**)(void **, s32))((u8 *)(*lobby) + 0x38))(lobby, i), (void *)arg0);
-                arg0 += 0xCC;
-                i++;
-            } while (i < n);
-        }
-        return n;
-    }
-    return 0;
-}
-#endif
-
 typedef struct UnkObj5685D8 {
     u8 pad00[0x17F];
     u8 mField17F;
@@ -1495,26 +1471,6 @@ s32 func_00569300(s32 unused, const void *arg1)
                 return 0;
             }
             if (func_005D7CC0(p + 0x60, arg1, 8) == 0)
-            {
-                return 1;
-            }
-            i++;
-        } while (i < data_006FEA00);
-    }
-    return 0;
-}
-
-s32 func_00569488(s32 unused, const char *arg1)
-{
-    s32 i = 0;
-    if ((data_006FE9FC != 0) && (data_006FEA00 > 0))
-    {
-        s32 off = 0;
-        do
-        {
-            u8 *p = (u8 *)data_006FEA34 + off;
-            off += 0x78;
-            if (func_005DA074((s32)(p + 4), (s32)arg1) == 0)
             {
                 return 1;
             }

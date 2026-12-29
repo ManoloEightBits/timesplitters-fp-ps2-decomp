@@ -1264,55 +1264,6 @@ void func_005653A0(s32 arg0, s32 arg1, s32 arg2)
     }
 }
 
-s32 func_00104B28(s32);
-
-s32 func_00565590(u32 arg0, s32 arg1)
-{
-    if (arg1 == 0)
-    {
-        switch (arg0)
-        {
-        case 0:
-            return func_00104B28(0x1BC4);
-        case 1:
-            return func_00104B28(0x1BC5);
-        case 2:
-            return func_00104B28(0x1BC7);
-        case 3:
-            return func_00104B28(0x1BC6);
-        case 4:
-            return func_00104B28(0x1BC8);
-        case 5:
-            return func_00104B28(0x1BC9);
-        case 6:
-            return func_00104B28(0x1BCA);
-        case 7:
-            return func_00104B28(0x1BCB);
-        case 8:
-            return func_00104B28(0x1BCC);
-        case 9:
-            return func_00104B28(0x1BCD);
-        default:
-            return 0;
-        }
-    }
-    else if (arg1 == 1)
-    {
-        if (arg0 == 0xA)
-        {
-            return func_00104B28(0x1BCE);
-        }
-        return 0;
-    }
-    else if (arg1 == 2)
-    {
-        if (arg0 == 0xB)
-        {
-            return func_00104B28(0x1C27);
-        }
-    }
-    return 0;
-}
 #endif
 
 #ifdef NON_MATCHING

@@ -697,3 +697,17 @@ void func_002A8838(UnkObj2A8838 *arg0, UnkObj2A8838_arg1 *arg1, s32 arg2, f32 fp
     }
     return;
 }
+
+typedef struct UnkObj2AB2A0_sub {
+    u8 pad00[0x230];
+    s32 mField230;
+} UnkObj2AB2A0_sub;
+
+typedef struct UnkObj2AB2A0 {
+    struct UnkObj2AB2A0 *mField00;
+    u8 pad04[0x50];
+    UnkObj2AB2A0_sub *mField54;
+} UnkObj2AB2A0;
+
+extern UnkObj2AB2A0 *data_0066DD30;
+

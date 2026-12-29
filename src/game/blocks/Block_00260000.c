@@ -274,3 +274,7 @@ void func_00261EE0(s32 arg0)
         }
     }
 }
+
+extern u8 data_00628E9D;
+extern u8 data_00628E9E;
+

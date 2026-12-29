@@ -13,6 +13,7 @@ class RankingService56DCB8 *func_00595ED8(s32);
 void *func_005D7D54(void *, const void *, u32) throw();
 void *func_005D7F08(void *, s32, u32) throw();
 s32 func_005D9A18(char *, const char *, ...) throw();
+s32 func_005DA074(const char *, const char *) throw();
 char *func_005DA1B8(char *, const char *) throw();
 char *func_005DA918(char *, const char *, u32) throw();
 
@@ -30,6 +31,7 @@ extern const char *data_006FF6C0[];
 extern u8 data_006FF610[];
 extern s32 D_0084F2E0;
 extern s32 D_0084F2E4;
+extern struct RankEntry56DCB8 D_0084EB60[16];
 extern struct RankEntry56DCB8 data_0084F2E8[16];
 extern char data_0084FA68[];
 }
@@ -108,6 +110,43 @@ void func_0056CF10(void)
 s32 func_0056D1F8(void)
 {
     return data_006FFC38;
+}
+
+s32 func_0056D628(s32 *arg0, RankEntry56DCB8 *arg1)
+{
+    if (D_006FFDD0 == 0)
+    {
+        for (s32 i = 0; i < D_006FFED8; i++)
+        {
+            s32 found = 0;
+            s32 j;
+            for (j = 0; j < D_0084F2E0; j++)
+            {
+                if (func_005DA074(data_006FF6C0[D_0084EB60[j].mField64], D_006FFDD8[i]) == 0)
+                {
+                    found = 1;
+                    break;
+                }
+            }
+            if (found != 0)
+            {
+                func_005D7D54(&arg1[i], &D_0084EB60[j], sizeof(RankEntry56DCB8));
+            }
+            else
+            {
+                func_005D7F08(&arg1[i], 0, sizeof(RankEntry56DCB8));
+            }
+        }
+        if (arg0 != NULL)
+        {
+            *arg0 = D_006FFED8;
+        }
+        else
+        {
+            *arg0 = 0;
+        }
+    }
+    return D_006FFDD0;
 }
 
 /* NON_MATCHING: 98/108 instructions match (+0x038..+0x1AC identical); only prologue scheduling of D_0084F2E0/D_006FFDD0/D_006FFDD8/D_006FFED8 (+0x004..+0x034) differs. Tried Owner() ctor, statement orderings, static/struct globals. */

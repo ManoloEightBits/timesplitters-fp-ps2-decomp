@@ -426,3 +426,24 @@ void func_002B4420(void)
         var_s1 -= 1;
     } while (var_s0 >= 0);
 }
+
+typedef struct UnkObj2B4998_item {
+    u8 pad00[4];
+    s32 mField04;
+    u8 pad08[8];
+    s32 mField10;
+    struct UnkObj2B4998_item *mField14;
+} UnkObj2B4998_item;
+
+typedef struct UnkObj2B4998_tbl {
+    u8 pad00[4];
+    u32 mField04;
+    UnkObj2B4998_item **mField08;
+} UnkObj2B4998_tbl;
+
+typedef struct UnkObj2B4998 {
+    u32 mField00;
+    UnkObj2B4998_item *mField04;
+    UnkObj2B4998_tbl *mField08;
+} UnkObj2B4998;
+

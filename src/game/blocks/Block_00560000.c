@@ -1471,6 +1471,62 @@ void func_00560CF0(void)
     obj->mField08 = 0x96000;
     data_006FDE80 = (s32)obj;
 }
+
+s32 func_00108200(u32, s32);
+void func_001048F8(s32);
+void func_00560ED8(void);
+extern s32 data_00628EA0;
+
+/* 99/105 insns match; 3 swapped pairs in split block */
+s32 func_00560F28(u32 arg0, s32 arg1)
+{
+    u32 align = (arg0 < 0x400U) ? ((arg0 + 0xF) & -0x10) : ((arg0 + 0x3F) & -0x40);
+    UnkObj560CF0 *cur;
+    if ((data_00628EA0 & 0x40) && (((u32)(arg1 - 1) < 2U) || (arg0 > 0x16800U)))
+    {
+        return func_00108200(arg0, arg1);
+    }
+    if (arg0 == 0)
+    {
+        func_001048F8(-1);
+        return 0;
+    }
+    cur = (UnkObj560CF0 *)data_006FDE80;
+    while (cur != NULL)
+    {
+        if ((cur->mField00 & 2) && (cur->mField08 == (s32)align))
+        {
+            cur->mField00 &= ~2;
+            func_00560ED8();
+            return cur->mField04;
+        }
+        cur = (UnkObj560CF0 *)cur->mField10;
+    }
+    cur = (UnkObj560CF0 *)data_006FDE80;
+    while (cur != NULL)
+    {
+        if ((cur->mField00 & 2) && ((s32)align < cur->mField08))
+        {
+            s32 rem = cur->mField08 - align;
+            cur->mField00 &= ~2;
+            if (rem >= 0x401)
+            {
+                UnkObj560CF0 *next = (UnkObj560CF0 *)func_00560C68();
+                next->mField10 = cur->mField10;
+                cur->mField08 = align;
+                next->mField04 = cur->mField04 + align;
+                next->mField00 |= 3;
+                next->mField08 = rem;
+                next->mField0C = (s32)cur;
+                cur->mField10 = (s32)next;
+            }
+            func_00560ED8();
+            return cur->mField04;
+        }
+        cur = (UnkObj560CF0 *)cur->mField10;
+    }
+    return 0;
+}
 #endif
 
 extern s32 D_00757028;
@@ -1568,29 +1624,6 @@ void func_00561B90(s32 unused, s32 arg1)
     (*(void (**)(void **, s32 *, void *, s32, s32))((u8 *)(*trans) + 0xC))(
         trans, &data_006FF610, func_00561360, 0, 0x2710);
 }
-
-s32 ClanAmIAnApprovedMember(void *, s32, s32);
-
-s32 func_005623B8(s32 arg0, s32 arg1)
-{
-    s32 res = 0;
-    if (data_006FE218 != 0)
-    {
-        s32 sp0 = 0;
-        s32 st = func_00562498(&sp0, &data_006FE220);
-        if ((st == 2) && (ClanAmIAnApprovedMember(&data_006FE220, arg0, arg1) != 0))
-        {
-            func_005D7D54(&data_006FDEF0, &data_006FE220, 0x328);
-            func_005D7D54(&data_006FDEE8, &data_006FE218, 8);
-            res = 2;
-        }
-        else
-        {
-            res = st;
-        }
-    }
-    return res;
-}
 #endif
 
 s32 func_00562680(void *arg0, s32 arg1, s32 arg2)
@@ -1642,52 +1675,6 @@ void func_00563830(s32 arg0)
     data_0084C6EC = status;
 }
 
-#ifdef NON_MATCHING
-/* 71/78 insns; st == 0..2 switch/branch structure differs */
-s32 func_00561FF8(s32 *arg0)
-{
-    s32 st = data_0084C6D8;
-    if (st == 0)
-    {
-        if (func_00562A20(arg0) == 2)
-        {
-            if (*arg0 == 0)
-            {
-                data_0084C6D8 = 1;
-            }
-            else
-            {
-                func_005D7F08(&data_006FDEF0, 0, 0x328);
-                func_005D7F08(&data_006FE220, 0, 0x328);
-                data_006FDEE8 = 0;
-                data_006FE218 = 0;
-                return -1;
-            }
-        }
-    }
-    else if (st == 1)
-    {
-        func_005622F0(&data_006FE218);
-        data_0084C6D8 = 2;
-    }
-    else if (st == 2)
-    {
-        s32 sp0 = 0;
-        if (func_00562498(&sp0, &data_006FE220) == 2)
-        {
-            if (sp0 != 0)
-            {
-                *arg0 = sp0;
-                return -1;
-            }
-            *arg0 = 0;
-            return 2;
-        }
-    }
-    return 1;
-}
-#endif
-
 s32 func_00562D98(void)
 {
     s32 sp0;
@@ -1736,48 +1723,6 @@ s32 func_004F5858(void);
 s32 func_004F07C0(void);
 
 #ifdef NON_MATCHING
-/* 60/70 and 69/70 insns; minor scheduling/register diffs */
-void func_005600A8(s32 arg0)
-{
-    void **obj;
-    s32 *arr;
-    data_006EFE00[arg0] = 0;
-    func_005D7F08(&data_006FFF00[arg0 * 0x14], 0, 0x14);
-    if (arg0 == data_006E6358)
-    {
-        data_006FDE78 = 1;
-    }
-    if (func_004F5858() != 0)
-    {
-        if (func_004F07C0() != 0)
-        {
-            obj = data_006FEBCC;
-            if (obj != NULL)
-            {
-                if ((*(s32 (**)(void **))((u8 *)(*obj) + 0x64))(obj) != 0)
-                {
-                    arr = D_006FEC30;
-                    (*(void (**)(void **, s32))((u8 *)(*obj) + 0x7C))(obj, arr[arg0]);
-                    return;
-                }
-                return;
-            }
-        }
-        else
-        {
-            obj = (void **)data_006FCD84;
-            if (obj != NULL)
-            {
-                if ((*(s32 (**)(void **))((u8 *)(*obj) + 0x64))(obj) != 0)
-                {
-                    arr = D_006FEC30;
-                    (*(void (**)(void **, s32))((u8 *)(*obj) + 0x7C))(obj, arr[arg0]);
-                }
-            }
-        }
-    }
-}
-
 extern s32 data_006FDE3C;
 extern s32 data_00669370;
 extern s32 D_00756B68;
@@ -1806,30 +1751,7 @@ void func_00560AD8(void)
 s32 func_005D7CC0(const void *, const void *, s32); /* memcmp */
 
 #ifdef NON_MATCHING
-/* 72/76 and 87/108 insns; else-branch / member struct layout diffs */
-void func_00561E30(s64 *arg0, s64 *arg1)
-{
-    s32 svcId = data_006FEE04;
-    void **svc;
-    void **trans;
-    data_006FDEA8 = 0;
-    data_006FDEAC = 0;
-    if (func_005D7CC0((const void *)func_00501E90(0), arg1, 8) == 0)
-    {
-        func_005D7F08(&data_006FDEF0, 0, 0x328);
-        func_005D7F08(&data_006FE220, 0, 0x328);
-        data_006FDEE8 = 0;
-        data_006FE218 = 0;
-    }
-    svc = func_00595F78(svcId);
-    (*(void (**)(void **, s32 *, s64, s64))((u8 *)(*svc) + 0x1C))(
-        svc, &data_006FF610, *arg0, *arg1);
-    svc = func_00595F78(svcId);
-    trans = (*(void **(**)(void **))((u8 *)(*svc) + 8))(svc);
-    (*(void (**)(void **, s32 *, void *, s32, s32))((u8 *)(*trans) + 0xC))(
-        trans, &data_006FF610, RemoveUserCallback, 0, 0x2710);
-}
-
+/* 87/108 insns; member struct layout diffs */
 extern s32 D_00757140;
 extern s32 D_00757118;
 extern s32 D_00845ED0;
