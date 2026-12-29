@@ -556,7 +556,8 @@ void func_0035B8E0(UnkObj35B8E0 *arg0, f32 fparg0)
     return;
 }
 
-void func_0035B498();
+struct UnkObj35B498;
+void func_0035B498(struct UnkObj35B498 *arg0);
 void func_0035B588();
 void func_0018C3A8(void *, void *);
 void func_00191DF8(void *, void *, s32, s32);
@@ -683,4 +684,35 @@ f32 func_0035B1F8(s32 arg0, UnkObj35B1F8_arg1 *arg1, s32 arg2)
         var_f0 = 0.0f;
     }
     return var_f0;
+}
+
+extern u32 updateframesi;
+extern s32 data_0066EBA8;
+void func_0029A8E0(s32);
+s32 func_0029B438(s32);
+
+/* Synthesized from m2c (0x0035B498) */
+typedef struct UnkObj35B498
+{
+    char pad00[0x60];
+    s32 mField60; /* 0x60 */
+    char pad64[0x13C];
+    s32 mField1A0; /* 0x1A0 */
+    f32 mField1A4; /* 0x1A4 */
+} UnkObj35B498;
+
+void func_0035B498(UnkObj35B498 *arg0)
+{
+    f32 temp_f1;
+
+    if (arg0->mField1A0 == 1)
+    {
+        temp_f1 = arg0->mField1A4 - ((1.0f / (f32) data_0066EBA8) * (f32) *(s32 *)&updateframesi);
+        arg0->mField1A4 = temp_f1;
+        if ((temp_f1 > 0.0f) && ((u32) (newrnd() % (u32) (s32) (f32) (data_0066EBA8 * 2)) < (u32) *(s32 *)&updateframesi))
+        {
+            func_0029A8E0(func_0029B438(arg0->mField60));
+            arg0->mField1A0 = 2;
+        }
+    }
 }

@@ -614,3 +614,12 @@ block_14:
     data_00701F70 = 1;
     return temp_v0;
 }
+
+u32 func_0057C500(s32 *arg0, u32 arg1, s32 arg2)
+{
+    while (*arg0 != arg2 && (u32)arg0 < arg1)
+    {
+        arg0++;
+    }
+    return (u32)arg0 < arg1 ? (u32)arg0 : 0;
+}

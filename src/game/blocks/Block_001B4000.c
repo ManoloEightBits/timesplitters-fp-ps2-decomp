@@ -827,3 +827,33 @@ block_37:
     func_0038A4B8(arg0);
     return;
 }
+
+/* Synthesized from m2c (0x001B5230) */
+s32 func_001B5230(s32 arg0)
+{
+    char *tmp1 = &data_00650910;
+    s32 *var_t0;
+    s32 temp_t3;
+    s32 var_t1;
+    s32 var_v0;
+
+    var_t1 = 0;
+    var_t0 = (s32 *)((u8 *)tmp1 + 4);
+    while (1)
+    {
+        temp_t3 = *var_t0;
+        if (arg0 == temp_t3)
+        {
+            var_v0 = var_t1;
+            break;
+        }
+        var_t1 += 1;
+        var_t0 += 21;
+        if (var_t1 >= 0xC)
+        {
+            var_v0 = -1;
+            break;
+        }
+    }
+    return var_v0;
+}

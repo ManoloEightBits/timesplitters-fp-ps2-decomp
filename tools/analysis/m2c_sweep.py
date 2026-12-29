@@ -517,7 +517,7 @@ def cmd_report(args):
     sweep = Sweep(args)
     wanted = set(sweep.selected())
     rows = [r for a, r in load_results().items() if a in wanted]
-    skipped = 0
+    skipped, unswept = 0, len(wanted) - len(rows)
     if not args.include_skipped:
         skip = load_skip_list()
         if skip:
@@ -538,7 +538,7 @@ def cmd_report(args):
     for r in rows:
         bytes_[r['status']] += int(r['size'])
     print('%d unmatched functions with results (%d not swept yet%s)' % (
-        len(rows), len(wanted) - len(rows) - skipped, ', %d skipped' % skipped if skipped else ''))
+        len(rows), unswept, ', %d skipped' % skipped if skipped else ''))
     print('  ' + '  '.join('%s %d (%d B)' % (s, counts[s], bytes_[s]) for s in STATUS_ORDER if counts[s]))
     for lo, hi in ((0.9, 1.01), (0.75, 0.9), (0.5, 0.75)):
         n = sum(1 for r in rows if r['status'] == 'diff' and lo <= float(r['score']) < hi)

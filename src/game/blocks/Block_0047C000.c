@@ -546,3 +546,41 @@ void func_0047DBD0(s32 arg0)
     func_0014BF90(&data_006C3EB0);
     data_006C3EA4 = 0;
 }
+
+extern char data_00685C08;
+s32 func_003065B8();
+
+/* Synthesized from m2c (0x0047D9B0) */
+s32 func_0047D9B0(s32 arg0)
+{
+    char *tmp6 = &data_00685C08;
+    s32 var_s3;
+    s32 *var_s2;
+
+    s32 tmp8 = arg0;
+    var_s2 = 4 + tmp6;
+    s32 tmp4 = arg0;
+    var_s3 = 1;
+    s32 tmp7 = arg0;
+    tmp7 = 0;
+loop_1:
+    arg0 = *var_s2;
+    s32 tmp2 = arg0;
+    var_s2 += 1;
+    __typeof__((func_003065B8(tmp2))) tmp1 = (func_003065B8(tmp2));
+    tmp7 = tmp1 ? (1 + (u32) tmp7) : tmp7;
+    if (!(tmp7 == tmp4))
+    {
+        var_s3 += ((1));
+        s32 tmp3 = var_s3;
+        if (tmp3 < 0x46)
+        {
+            goto loop_1;
+        }
+        else
+        {
+            tmp2 = tmp3;
+        }
+    }
+    return tmp2;
+}

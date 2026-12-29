@@ -564,3 +564,24 @@ loop_12:
         }
     }
 }
+
+/* Synthesized from m2c (0x00124050) */
+void func_00124050(void)
+{
+    char *tmp1 = &data_0061EDF0;
+    s32 var_t2;
+    s32 *var_t3;
+
+    var_t3 = tmp1 + 0x31DC;
+    var_t2 = 0xC7;
+    do
+    {
+        var_t2 -= 1;
+        *var_t3 = 0;
+        var_t3 -= 16;
+    } while (0 <= var_t2);
+    data_0061ED54 = data_0061ED58 = 0;
+    data_0061ED74 = data_0061ED5C = 0;
+    data_0061ED6C = data_0061ED68 = 0;
+    data_0061ED70 = 1.0f;
+}

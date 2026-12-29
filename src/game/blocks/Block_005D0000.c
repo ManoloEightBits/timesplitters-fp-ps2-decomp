@@ -384,3 +384,25 @@ s32 func_005D3CB0(s32 arg0, UnkObj5D3CB0 *arg1, UnkObj5D3CB0 *arg2)
     }
     return 0;
 }
+
+/* Synthesized from m2c (0x005D0AB8) */
+typedef struct UnkObj5D0AB8_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    s64 mField10; /* 0x10 */
+    char pad18[0x8];
+} UnkObj5D0AB8_sp0;
+
+void func_005D0AB8(s32 arg0, s32 arg1, s32 arg2, s64 arg3)
+{
+    UnkObj5D0AB8_sp0 sp0;
+
+    sp0.mField00 = arg0;
+    sp0.mField04 = arg1;
+    sp0.mField08 = arg2;
+    sp0.mField10 = arg3;
+    func_005D4F30(&sp0);
+}

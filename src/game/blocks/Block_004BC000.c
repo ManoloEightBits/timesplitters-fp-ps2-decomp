@@ -1025,3 +1025,51 @@ void func_004BFE48(void)
         var_s0 += 0xE0;
     } while ((s32) var_s0 < (s32) (tmp1 + 0x2680));
 }
+
+extern char data_00830308;
+extern f32 data_00645104;
+void func_0010AAA8(s32);
+void func_0010AB48(s32);
+f32 func_0010B208(void *);
+f32 func_0010B288(void *);
+void func_0010D158(void *, s32, s32, f32, f32);
+s32 rtcFormatTime(s32);
+void func_00153938(void *, void *, void *, void *);
+
+/* Synthesized from m2c (0x004BE300) */
+typedef struct UnkObj4BE300_arg1
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj4BE300_arg1;
+typedef struct UnkObj4BE300_arg2
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj4BE300_arg2;
+typedef struct UnkObj4BE300_elem
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj4BE300_elem;
+
+void func_004BE300(s32 arg0, UnkObj4BE300_arg1 *arg1, UnkObj4BE300_arg2 *arg2)
+{
+    s32 sp0;
+    s32 sp4;
+    f32 temp_f20;
+    f32 var_f21;
+
+    var_f21 = 1.0f;
+    var_f21 = (lvlevelnum == 0x65) ? 4.5f : var_f21;
+    func_00153938(arg0, arg1, &sp0, &sp4);
+    func_0010AB48(1);
+    func_005DA1B8((arg1->mField14 * 0x22) + &data_00830308, rtcFormatTime(((UnkObj4BE300_elem *)(u8 *)(((arg1->mField14 * 0x2C) + mapdir1)))->mField2C));
+    func_0010AAA8(0xF);
+    temp_f20 = func_0010B208((arg1->mField14 * 0x22) + &data_00830308);
+    __typeof__(func_0010B288((arg1->mField14 * 0x22) + &data_00830308)) tmp1 = func_0010B288((arg1->mField14 * 0x22) + &data_00830308);
+    func_0010D158((arg1->mField14 * 0x22) + &data_00830308, sp0, sp4, (arg2->mField08 - (var_f21 * data_00645104)) - temp_f20, (0.5f * (arg2->mField04 + arg2->mField0C)) - (tmp1 * 0.5f));
+    func_0010AB48(0);
+}

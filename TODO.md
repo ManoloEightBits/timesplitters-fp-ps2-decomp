@@ -115,6 +115,12 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      then `vector_inits.py drafts` 4, `polish --near 8` 11 and `closest.py --saved 8 --climb` 3: 149 functions in all. Not solved:
      `func_005623B8` (matched by hand on 2026-12-29, in `src/game/online/fesl_clan.cpp`) and `func_00375AC8` (clashes with its block). The tidied bodies still have `tmp` names,
      most of them a pointer to a global. Next: the 1,894 drafts farther than 60 words or never searched, and new causes for the near ones.
+   - **Sweep again with the new names** (the owner's choice, 2026-12-29): the 342 open drafts that used the old names were redone and none
+     came closer: names alone bring no match. The converter gave 3 library functions and nothing in the 3,960 game drafts up to 1,300 bytes;
+     `closest.py --saved 8 --climb 120` gave 8 game functions (5,080 B): run it after each search. `polish` gives only `func_00375AC8`,
+     which clashes with its block. `closest.py --climb` over every draft of 64 to 700 bytes, 5 minutes for each
+     size, gave 1 more (`func_0035B498`) and brought 467 closer: this way is used up until there are new rules. Next (approved the same day): the
+     permuter for two hours from the forms it kept, 8 workers. Nearest: `func_00183EE0`, `func_001D4C98`, `func_00435650`, `func_0029E620`, `func_002C7BF8`, `func_0053C108`, `func_002577E8`.
    - **Name sweep** (asked for by the owner, 2026-12-22, twice on 2026-12-23, twice on 2026-12-24, on 2026-12-26, twice on 2026-12-28 and on 2026-12-29): 43 functions named from TS2, then 172, 46, 48, 34 and 25 more
      (`docs/BINARY.md`, "Functions named from *TimeSplitters 2*"), 11 more globals on 2026-12-26, and 6 kernel calls; on 2026-12-28, 154 in the
      libraries (`docs/BINARY.md`, "Library functions named from *TimeSplitters 2*") and none in the game. The second sweep of that day, after the permuter run: 31 functions

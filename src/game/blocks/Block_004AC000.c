@@ -1118,3 +1118,77 @@ void *func_004AFA08(s32 arg0, s32 arg1)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x004ACCF8) */
+typedef struct UnkObj4ACCF8_temp_t2
+{
+    char pad00[0x4234];
+    s32 mField4234; /* 0x4234 */
+} UnkObj4ACCF8_temp_t2;
+typedef struct UnkObj4ACCF8_temp_t2_2
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    s16 mField0C; /* 0x0C */
+} UnkObj4ACCF8_temp_t2_2;
+typedef struct UnkObj4ACCF8_elem
+{
+    char pad00[0xA4];
+    s32 mFieldA4; /* 0xA4 */
+} UnkObj4ACCF8_elem;
+
+s32 func_004ACCF8(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 temp_a6;
+    s32 *var_t1;
+    s32 temp_s1;
+    s32 var_a0;
+    void *temp_t2_2;
+    s32 var_t0;
+    s8 var_v0;
+    void *temp_t2;
+
+    arg2 = arg2 - 1;
+    var_a0 = 0;
+    if (arg2 > 0)
+    {
+        while (1)
+        {
+            temp_s1 = 1 + var_a0;
+            temp_t2 = (s32)data_006C3E60 + (((UnkObj4ACCF8_elem *)(u8 *)(func_004AEFC0(temp_s1)))->mFieldA4 * 0x220);
+            var_t0 = 0;
+            temp_a6 = ((UnkObj4ACCF8_temp_t2 *)temp_t2)->mField4234;
+            if (temp_a6 > 0)
+            {
+                var_t1 = (s32 *)((u8 *)temp_t2 + 0x4238);
+                while (1)
+                {
+                    temp_t2_2 = (s32)data_006C3E60 + 0x81A8 + (*var_t1 * 0xB4);
+                    var_t1 += 1;
+                    if (!((arg0 != ((s32)data_006C3E60 + (((UnkObj4ACCF8_temp_t2_2 *)temp_t2_2)->mField0C * 0x8C) + 0xDD14)) || (var_v0 = 1, (((UnkObj4ACCF8_temp_t2_2 *)temp_t2_2)->mField08 != arg1))))
+                    {
+                        break;
+                    }
+                    var_t0 += 1;
+                    if (var_t0 >= temp_a6)
+                    {
+                        goto block_7;
+                    }
+                }
+                break;
+            }
+block_7:
+            var_a0 = temp_s1;
+            if (temp_s1 >= arg2)
+            {
+                goto block_8;
+            }
+        }
+    }
+    else
+    {
+block_8:
+        var_v0 = 0;
+    }
+    return var_v0;
+}

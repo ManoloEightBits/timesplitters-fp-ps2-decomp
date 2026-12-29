@@ -456,3 +456,16 @@ block_4:
 block_5:
     return -1;
 }
+
+typedef struct UnkObj571C48
+{
+    s32 words[5];
+} UnkObj571C48;
+
+extern UnkObj571C48 D_0084FB50;
+
+UnkObj571C48 *sceDmaGetEnv(UnkObj571C48 *arg0)
+{
+    *arg0 = D_0084FB50;
+    return arg0;
+}

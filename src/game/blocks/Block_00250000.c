@@ -446,3 +446,85 @@ s32 func_00251538(s32 arg0)
     int tmp2 = ((!(((arg0 / 10)))) ? (temp_s0 + 1) : tmp6);
     return (func_0010B208("0") * (f32) tmp2);
 }
+
+void func_002DB8F0(f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00250CA8) */
+typedef struct UnkObj250CA8_temp_t2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj250CA8_temp_t2;
+
+void func_00250CA8(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4)
+{
+    f32 temp_f20_2;
+    f32 temp_f21;
+    f32 temp_f21_2;
+    f32 temp_f23;
+    f32 temp_f21_3;
+    f32 temp_f20;
+    f32 temp_f0;
+    f32 temp_f25;
+    f32 temp_f28;
+    s32 temp_s0;
+    f32 temp_f4;
+    s32 temp_s1;
+    s32 temp_s4;
+    s32 temp_s2_2;
+    f32 temp_f24;
+    temp_f21 = data_00661CF8 * 0.65f;
+    u32 temp_s3_2;
+    u16 temp_s2;
+    s32 temp_v0;
+    s32 temp_s3;
+    void *temp_t2;
+
+    temp_f20 = data_00661CFC * 0.65f;
+    temp_s4 = temp_v0 = miscTextureGetNum(0xDB);
+    temp_f4 = temp_f20 * 6.0f;
+    temp_t2 = (0x68 * temp_v0) + *(s32 *)thistexbuf;
+    temp_s3 = ((UnkObj250CA8_temp_t2 *)temp_t2)->mField52;
+    temp_s2 = ((UnkObj250CA8_temp_t2 *)temp_t2)->mField4C;
+    temp_s3_2 = temp_s3 * 0x10;
+    temp_s2_2 = temp_s2 * 0x10;
+    temp_f0 = (f32) temp_s3;
+    temp_f21_2 = temp_f21 * (f32) temp_s2;
+    temp_f21_3 = fparg0 + temp_f21_2;
+    temp_f25 = fparg1 - temp_f4;
+    temp_f28 = fparg3 + temp_f4;
+    temp_f24 = fparg2 - temp_f21_2;
+    u32 tmp2 = temp_s3_2;
+    temp_f20_2 = fparg1 + (temp_f20 * (temp_f0 - 6.0f));
+    f32 tmp4 = temp_f21_3;
+    temp_f23 = fparg3 + (temp_f20 * (6.0f - temp_f0));
+    f32 tmp7 = temp_f24;
+    temp_s1 = 0x7F7F7F | ((u32) (fparg4 * 32.0f) << 0x18);
+    s32 tmp6 = temp_s2_2;
+    temp_s0 = (u32) (96.0f * fparg4) << 0x18;
+    s32 tmp8 = temp_s0;
+    dlSelectTextureKick(miscTextureGetNum(0xF8));
+    func_002DB8F0(fparg0, temp_f25, tmp4, temp_f20_2, 0, 0, tmp6, tmp2, tmp8, tmp8, tmp8, tmp8);
+    func_002DB8F0(fparg2, temp_f25, tmp7, temp_f20_2, 0, 0, tmp6, tmp2, tmp8, tmp8, tmp8, tmp8);
+    f32 tmp3 = temp_f20_2;
+    func_002DB8F0(fparg0, temp_f28, tmp4, temp_f23, 0, 0, tmp6, tmp2, tmp8, tmp8, tmp8, tmp8);
+    s32 tmp5 = tmp8;
+    func_002DB8F0(fparg2, temp_f28, tmp7, temp_f23, 0, 0, tmp6, tmp2, tmp5, tmp5, tmp5, tmp5);
+    func_002DB8F0(tmp4, temp_f25, tmp7, tmp3, tmp6, 0, tmp6, tmp2, tmp5, tmp5, tmp5, tmp5);
+    func_002DB8F0(tmp4, temp_f28, tmp7, temp_f23, tmp6, 0, tmp6, tmp2, tmp5, tmp5, tmp5, tmp5);
+    func_002DB8F0(fparg0, tmp3, tmp4, temp_f23, 0, tmp2, tmp6, tmp2, tmp5, tmp5, tmp5, tmp5);
+    func_002DB8F0(fparg2, tmp3, tmp7, temp_f23, 0, tmp2, tmp6, tmp2, tmp5, tmp5, tmp5, tmp5);
+    func_002DB8F0(tmp4, tmp3, tmp7, temp_f23, tmp6, tmp2, tmp6, tmp2, tmp5, tmp5, tmp5, tmp5);
+    dlSelectTextureKick(temp_s4);
+    func_002DB8F0(fparg0, temp_f25, tmp4, tmp3, 0, 0, tmp6, tmp2, temp_s1, temp_s1, temp_s1, temp_s1);
+    s32 tmp1 = temp_s1;
+    func_002DB8F0(fparg2, temp_f25, tmp7, tmp3, 0, 0, tmp6, tmp2, tmp1, tmp1, tmp1, tmp1);
+    func_002DB8F0(fparg0, temp_f28, tmp4, temp_f23, 0, 0, tmp6, tmp2, tmp1, tmp1, tmp1, tmp1);
+    func_002DB8F0(fparg2, temp_f28, tmp7, temp_f23, 0, 0, tmp6, tmp2, tmp1, tmp1, tmp1, tmp1);
+    func_002DB8F0(tmp4, temp_f25, tmp7, tmp3, tmp6, 0, tmp6, tmp2, tmp1, tmp1, tmp1, tmp1);
+    func_002DB8F0(tmp4, temp_f28, tmp7, temp_f23, tmp6, 0, tmp6, tmp2, tmp1, tmp1, tmp1, tmp1);
+    func_002DB8F0(fparg0, tmp3, tmp4, temp_f23, 0, tmp2, tmp6, tmp2, tmp1, tmp1, tmp1, tmp1);
+    func_002DB8F0(fparg2, tmp3, tmp7, temp_f23, 0, tmp2, tmp6, tmp2, tmp1, tmp1, tmp1, tmp1);
+}
