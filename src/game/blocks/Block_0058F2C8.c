@@ -386,3 +386,92 @@ s32 func_0058FF08()
     func_005FFF80(temp_v0);
     return temp_v0;
 }
+
+s32 func_0058F3A0(UnkObj58F420 *arg0, s32 arg1, s32 arg2)
+{
+    char key[0x40];
+
+    func_005D9A18(key, "names.%d", arg0->mField04);
+    if (!func_00598988(arg0->mField00, key, arg1, arg2))
+    {
+        return 0;
+    }
+    arg0->mField04++;
+    return 1;
+}
+
+s32 func_0058F4D8(UnkObj58F420 *arg0, s32 arg1, s32 arg2)
+{
+    char key[0x40];
+
+    func_005D9A18(key, "names.%d", arg0->mField04);
+    if (!func_00598988(arg0->mField00, key, arg1, arg2))
+    {
+        return 0;
+    }
+    arg0->mField04++;
+    return 1;
+}
+
+s32 func_0058F558(UnkObj58F420 *arg0, s32 arg1, s32 arg2)
+{
+    char key[0x40];
+
+    func_005D9A18(key, "subAccounts.%d", arg0->mField04);
+    if (!func_00598988(arg0->mField00, key, arg1, arg2))
+    {
+        return 0;
+    }
+    arg0->mField04++;
+    return 1;
+}
+
+s32 func_0058FE08(u32 arg0)
+{
+    void **alloc = (void **)func_0058FD98();
+
+    return (*(s32 (**)(void **, u32, s32))((u8 *)(*alloc) + 8))(alloc, arg0, 0);
+}
+
+s32 func_0058FE88(u32 arg0)
+{
+    void **alloc = (void **)func_0058FD98();
+
+    return (*(s32 (**)(void **, u32, s32))((u8 *)(*alloc) + 8))(alloc, arg0, 0);
+}
+
+typedef struct UnkObj58FC78
+{
+    u8 pad00[8];
+    void (*mField08)();
+} UnkObj58FC78;
+
+void func_0058FC78(void)
+{
+    if (data_0076EFB4 != 0)
+    {
+        ((UnkObj58FC78 *)data_0076EFB4)->mField08((UnkObj58FC78 *)data_0076EFB4, 0);
+        data_0076EFB4 = 0;
+    }
+}
+
+void func_005D9A90(const char *, const char *, ...);
+
+typedef struct UnkObj58FA68
+{
+    s32 mField00;
+    u32 mField04;
+    s32 mField08;
+} UnkObj58FA68;
+
+void func_0058FA68(UnkObj58FA68 *arg0, const char *arg1, s32 arg2)
+{
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
+
+    func_005D9A90(arg1, "%d.%d.%d.%d", &a, &b, &c, &d);
+    arg0->mField08 = arg2;
+    arg0->mField04 = (a << 24) + (b << 16) + (c << 8) + d;
+}

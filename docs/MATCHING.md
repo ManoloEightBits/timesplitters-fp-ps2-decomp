@@ -961,3 +961,15 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
 - **The same call written in both branches** (`func_0024D2A0`): when the arguments of the only `jal` are set in different places.
 - **Several `or` of a colour in an order no expression gives**: an inline function with the level and the alpha as parameters
   (`func_0024F350`).
+
+## Fesl and its callbacks: what the registers say (2026-12-29)
+
+- **Does a virtual call return something?** When it does, the compiler loads the method into `$v0` (`lw $v0, 8($t7)`; `jalr $v0`); when it is
+  `void`, into a temporary (`jalr $t7`). This holds even if the result is not used. Notes such as "same instructions, order of the arguments of the virtual call"
+  were this: `func_0058FE08`, `func_00594A08`. `Allocator` slot 2 returns, slot 3 (free) does not; `AssertLogger` slot 3 returns.
+- **Objects on the stack of a callback**: `{transaction, 0}` written one field at a time is a small class with an inline constructor
+  (`ListReader58F3A0 list(t);`), and a transaction followed by its strings and numbers is a result class that reads them in its
+  constructor (`func_00564A30`). As C structs they never match; as classes `func_00564DF8` matched at once.
+- **Array of structs, not a moving pointer**: `dst->mSubAccounts[i].mName` for `dst += 0xE` (`func_00564870`).
+- **A parameter used again for the result** (`arg1 = f(arg1);`) keeps one register where a new variable takes two (`func_00561B90`).
+- `x ^ 1 & 1 & 0xFF` before a branch is `!(flags & 1)` with a 64-bit `flags` (`func_005965D0`).

@@ -36,30 +36,3 @@ Fesl::TransactionKind D_00702598(D_0076EB40, "GameSpyPreAuth");
 Fesl::TransactionKind D_007025A8(D_0076EB40, "XBLLogin");
 Fesl::TransactionKind D_007025B8(D_0076EB40, "XBLAddAccount");
 Fesl::TransactionKind D_007025C8(D_0076EB40, "TransactionException");
-
-namespace Fesl {
-class Allocator {
-public:
-    virtual void Dummy();
-    virtual void Alloc(u32, s32);
-    virtual void Free(void *, s32);
-};
-}
-
-extern "C" Fesl::Allocator *func_0058FD98(void);
-
-#ifdef NON_MATCHING
-/* 15/15 insns; virtual call arg order $a0/$a1 */
-extern "C" void func_0058FE08(void *arg0)
-{
-    Fesl::Allocator *alloc = func_0058FD98();
-    alloc->Free(arg0, 0);
-}
-
-/* 15/15 insns; virtual call arg order $a0/$a1 */
-extern "C" void func_0058FE88(void *arg0)
-{
-    Fesl::Allocator *alloc = func_0058FD98();
-    alloc->Free(arg0, 0);
-}
-#endif

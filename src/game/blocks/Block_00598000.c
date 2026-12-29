@@ -1028,3 +1028,22 @@ void func_0059BDA0(UnkObj59BDA0 *arg0)
     return;
 }
 
+typedef struct UnkObj5989F0
+{
+    u8 pad00[0x10];
+    s8 *mField10;
+    u8 pad14[4];
+    s32 mField18;
+    u8 pad1C[8];
+    s32 mField24;
+    u8 pad28[4];
+    s32 mField2C;
+} UnkObj5989F0;
+
+void func_005989F0(UnkObj5989F0 *arg0)
+{
+    *arg0->mField10 = 0;
+    arg0->mField24 = 0;
+    arg0->mField2C = 4;
+    arg0->mField18 = 0;
+}

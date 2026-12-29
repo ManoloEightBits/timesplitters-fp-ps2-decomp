@@ -38,15 +38,6 @@ public:
 
 extern "C" Fesl::Allocator *func_0058FD98(void);
 
-#ifdef NON_MATCHING
-/* 15/15 insns; virtual call arg order $a0/$a1 */
-extern "C" void func_00592E80(void *arg0)
-{
-    Fesl::Allocator *alloc = func_0058FD98();
-    alloc->Free(arg0, 0);
-}
-#endif
-
 extern "C" {
 s32 func_005D9A18(char *, const char *, ...);
 u32 func_005DA340(const char *);

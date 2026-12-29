@@ -53,7 +53,7 @@ public:
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
-    virtual void Slot3(s32, s32, s32);
+    virtual s32 Slot3(s32, s32, s32);
 };
 class TransactorImpl {
 public:
@@ -69,25 +69,21 @@ class PacketSender594A70 {
 public:
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Slot2();
+    virtual s32 Slot2();
 };
 }
 
 extern "C" Fesl::PacketSender594A70 *func_005FEDF8(Fesl::TransactorImpl *);
 
-#ifdef NON_MATCHING
-/* 26/26 insns; virtual call arg order $a0..$a3 */
-extern "C" void func_00594A08(Fesl::ServiceBase594A08 *arg0, s32 arg1, s32 arg2, s32 arg3)
+extern "C" s32 func_00594A08(Fesl::ServiceBase594A08 *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    arg0->GetTransactor()->GetPacketize()->Slot3(arg1, arg2, arg3);
+    return arg0->GetTransactor()->GetPacketize()->Slot3(arg1, arg2, arg3);
 }
 
-/* 15 vs 16 insns; virtual call $a0 / jalr $v0 scheduling */
-extern "C" void func_00594A70(Fesl::ServiceBase594A08 *arg0)
+extern "C" s32 func_00594A70(Fesl::ServiceBase594A08 *arg0)
 {
-    func_005FEDF8(arg0->GetTransactor())->Slot2();
+    return func_005FEDF8(arg0->GetTransactor())->Slot2();
 }
-#endif
 
 namespace Fesl {
 class AssertLogger596E38 {

@@ -1566,65 +1566,6 @@ s32 func_0058F420(s32 *, char *, s32 *, s32);
 s32 func_005DA074(const char *, const void *);
 s64 func_00598808(s32, void *, s32);
 
-#ifdef NON_MATCHING
-/* 71/78, 56/54, 55/55 (ee-g++ prologue): wrap under NON_MATCHING */
-void func_00561360(s32 arg0)
-{
-    if (func_00598700(arg0) != 0)
-    {
-        s32 err;
-        func_00562F78(&D_00756F58, arg0, &D_00756F38);
-        err = func_00598710(arg0);
-        data_006FDE94 = err;
-        if (err == 0x15)
-        {
-            s32 sp30 = arg0;
-            s32 sp34 = 0;
-            char key[0x10];
-            s32 val;
-            while (func_0058F420(&sp30, key, &val, 0x1E) != 0)
-            {
-                if (func_005DA074(key, &D_00756F68) == 0)
-                {
-                    if (val == 7)
-                    {
-                        data_006FDE94 = 0x37A;
-                    }
-                }
-            }
-        }
-        func_00562D50(data_006FDE94);
-    }
-    else
-    {
-        s32 sp40 = arg0;
-        s64 uid = func_00598808(arg0, &D_00756F78, 0);
-        data_006FDE98 = uid;
-        data_006FDE94 = 0;
-    }
-    data_006FDE90 = 1;
-}
-
-s32 func_00274B38(s32);
-
-void func_00561B90(s32 unused, s32 arg1)
-{
-    s32 name;
-    void **svc;
-    void **trans;
-    data_006FDE90 = 0;
-    data_006FDE94 = 0;
-    data_006FDE98 = 0;
-    name = func_00274B38(arg1);
-    svc = func_00595F78(data_006FEE04);
-    (*(void (**)(void **, s32 *, s32, s32, s32, s32, s32, s32))((u8 *)(*svc) + 0x10))(
-        svc, &data_006FF610, name, name, 2, 1, 0, 0);
-    svc = func_00595F78(data_006FEE04);
-    trans = (*(void **(**)(void **))((u8 *)(*svc) + 8))(svc);
-    (*(void (**)(void **, s32 *, void *, s32, s32))((u8 *)(*trans) + 0xC))(
-        trans, &data_006FF610, func_00561360, 0, 0x2710);
-}
-#endif
 
 s32 func_00562680(void *arg0, s32 arg1, s32 arg2)
 {

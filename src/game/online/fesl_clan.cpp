@@ -14,7 +14,7 @@ public:
     virtual void Slot04();
     virtual FeslTransactor561E30 *GetTransactor();
     virtual void Slot0C();
-    virtual void Slot10();
+    virtual void Slot10(void *t, const char *, const char *, s32, s32, s32, s32);
     virtual void Slot14();
     virtual void Slot18();
     virtual void Slot1C(void *t, s64, s64);
@@ -118,5 +118,82 @@ s32 func_005623B8(s32 arg0, s32 arg1)
         }
     }
     return res;
+}
+
+bool func_00598700(void *);
+s32 func_00598710(void *);
+s32 func_00562F78(const char *, void *, const char *);
+void func_00562D50(s32);
+s32 func_0058F420(void *, char *, s32 *, s32);
+s32 func_005DA074(const char *, const char *);
+s64 func_00598808(void *, const char *, s64);
+const char *func_00274B38(const char *);
+extern s32 data_006FDE90, data_006FDE94;
+extern s64 data_006FDE98;
+}
+
+class ErrorReader561360 {
+public:
+    ErrorReader561360(void *t) : mTransaction(t), mIndex(0) {}
+
+    void *mTransaction;
+    s32 mIndex;
+};
+
+class AddClubResult561360 {
+public:
+    AddClubResult561360(void *t) : mTransaction(t) { mClubId = func_00598808(t, "ClubId", 0); }
+
+    void *mTransaction;
+    s64 mClubId;
+};
+
+extern "C" {
+void func_00561360(void *arg0);
+
+#ifdef NON_MATCHING
+/* 74/78 insns: the store of result.mClubId comes before the two globals in the game, last in ours. Tried: the constructor
+   with an initializer list, a getter, a reference, both orders of the globals. */
+void func_00561360(void *arg0)
+{
+    if (func_00598700(arg0))
+    {
+        func_00562F78("AddClanCallback", arg0, "Problem with CLUB_TXN_ADD_CLUB");
+        data_006FDE94 = func_00598710(arg0);
+        if (data_006FDE94 == 0x15)
+        {
+            char key[0x30];
+            ErrorReader561360 errors(arg0);
+            s32 value;
+            s32 more;
+            do
+            {
+                more = func_0058F420(&errors, key, &value, 0x1E);
+                if (func_005DA074(key, "Club.ClubName") == 0 && value == 7)
+                {
+                    data_006FDE94 = 0x37A;
+                }
+            } while (more);
+        }
+        func_00562D50(data_006FDE94);
+    }
+    else
+    {
+        AddClubResult561360 result(arg0);
+        data_006FDE94 = 0;
+        data_006FDE98 = result.mClubId;
+    }
+    data_006FDE90 = 1;
+}
+#endif
+
+void func_00561B90(s32 unused, const char *arg1)
+{
+    data_006FDE90 = 0;
+    data_006FDE94 = 0;
+    data_006FDE98 = 0;
+    arg1 = func_00274B38(arg1);
+    func_00595F78(data_006FEE04)->Slot10(data_006FF610, arg1, arg1, 2, 1, 0, 0);
+    func_00595F78(data_006FEE04)->GetTransactor()->SetCallback(data_006FF610, (void *)func_00561360, 0, 0x2710);
 }
 }

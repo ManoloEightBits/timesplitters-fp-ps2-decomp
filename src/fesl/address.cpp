@@ -57,3 +57,32 @@ XuidAddress::~XuidAddress()
 }
 
 } // namespace Fesl
+
+namespace Fesl {
+class AssertLogger {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual s32 Assert(const char *expr, const char *file, s32 line);
+};
+} // namespace Fesl
+
+struct UnkObj58FB28 {
+    s32 mField00;
+    u32 mAddress;
+};
+
+extern "C" {
+Fesl::AssertLogger *func_00592198(void);
+s32 func_005D9A18(char *, const char *, ...) throw();
+
+void func_0058FB28(UnkObj58FB28 *arg0, char *arg1, u32 arg2)
+{
+    if (arg2 <= 0x10)
+    {
+        func_00592198()->Assert("false", "/home/dev/ssinha/jabba/fesl/source/address.cpp", 0x32);
+    }
+    func_005D9A18(arg1, "%u.%u.%u.%u", arg0->mAddress >> 24, (arg0->mAddress >> 16) & 0xFF, (arg0->mAddress >> 8) & 0xFF, arg0->mAddress & 0xFF);
+}
+}
