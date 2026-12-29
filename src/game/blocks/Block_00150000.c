@@ -505,7 +505,7 @@ void func_00151448(UnkObj151448 *arg0)
 struct UnkObj150F88;
 s32 func_00150F88(struct UnkObj150F88 *arg0);
 struct UnkObj151020;
-void *func_00151020(struct UnkObj151020 *arg0, s32 arg1);
+void *func_00151020();
 
 /* Synthesized from m2c (0x00150F20) */
 typedef struct UnkObj150F20_elem
@@ -1496,4 +1496,26 @@ void func_00151698(s32 arg0, f32 fparg0)
     {
         data_00643674->mField120 = (f32) ((UnkObj151698_elem *)(u8 *)(data_00643674->mField1C))->mField20;
     }
+}
+
+/* Synthesized from m2c (0x00150B40) */
+typedef struct UnkObj150B40_temp_v0
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x94];
+    s32 mFieldC4; /* 0xC4 */
+    char padC8[0x8];
+    s32 mFieldD0; /* 0xD0 */
+} UnkObj150B40_temp_v0;
+
+s32 func_00150B40(s32 arg0, s32 arg1)
+{
+    UnkObj150B40_temp_v0 *obj = func_00151020(arg0, arg1);
+
+    if (obj != NULL && ((obj->mField2C & 8) || (obj->mFieldC4 > 0 && func_00150948(obj) != obj->mFieldD0)))
+    {
+        return 1;
+    }
+    return 0;
 }

@@ -534,3 +534,24 @@ void func_00392AD8(s32 arg0)
         var_s1++;
     }
 }
+
+/* Synthesized from m2c (0x003928E0) */
+typedef struct UnkObj3928E0_elem
+{
+    char pad00[0x58];
+    s32 mField58; /* 0x58 */
+} UnkObj3928E0_elem;
+
+s32 func_003928E0(s32 arg0)
+{
+    s32 i;
+
+    for (i = 0; i < 24; i++)
+    {
+        if (arg0 == ((UnkObj3928E0_elem *)&data_006A2368)[i].mField58)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}

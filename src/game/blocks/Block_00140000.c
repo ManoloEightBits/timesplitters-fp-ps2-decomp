@@ -1264,3 +1264,37 @@ s32 func_00140DF8(s32 arg0, s32 arg1)
     } while (arg1 < 0xD);
     return var_s2;
 }
+
+void *func_00380AB0();
+
+/* Synthesized from m2c (0x00143C00) */
+typedef struct UnkObj143C00_temp_v0
+{
+    char pad00[0x6C];
+    s32 mField6C; /* 0x6C */
+} UnkObj143C00_temp_v0;
+
+void func_00143C00(s32 arg0, s32 *arg1, s32 *arg2)
+{
+    UnkObj143C00_temp_v0 *level;
+
+    arg0 = arg0 >= 20 ? 0 : arg0;
+    level = func_00380AB0();
+    *arg1 = -1;
+    if (data_00628EA0 & 0x40)
+    {
+        *arg1 = *(s32 *)(arg0 * 0x10 + level->mField6C);
+    }
+    else
+    {
+        *arg1 = (s16)*(s32 *)(arg0 * 8 + func_00143AE8(lvlevelnum));
+    }
+    if (data_00628EA0 & 0x40)
+    {
+        *arg2 = *(s32 *)(arg0 * 0x10 + level->mField6C);
+    }
+    else
+    {
+        *arg2 = (s16)*(s32 *)(arg0 * 8 + func_00143AE8(lvlevelnum));
+    }
+}

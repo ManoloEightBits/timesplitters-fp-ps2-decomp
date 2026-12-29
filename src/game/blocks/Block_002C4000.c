@@ -1064,3 +1064,61 @@ void func_002C69A8(s32 arg0)
     data_006708E8(arg0);
 }
 
+void func_002C4250(s32, s32, s32);
+void func_002C6518(s32);
+s32 func_002C6B88(s32);
+s32 func_002C6EC0();
+s32 func_002C7058(void *, s32);
+void func_005DA1B8(void *, s32);
+
+/* Synthesized from m2c (0x002C7BF8) */
+typedef struct UnkObj2C7BF8_temp_s1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    char pad10[0x4];
+    s32 mField14; /* 0x14 */
+    char pad18[0x8];
+    s32 mField20; /* 0x20 */
+} UnkObj2C7BF8_temp_s1;
+typedef struct UnkObj2C7BF8_sp0
+{
+    char pad00[0x80];
+} UnkObj2C7BF8_sp0;
+
+s32 func_002C7BF8(s32 arg0, s32 arg1)
+{
+    UnkObj2C7BF8_sp0 sp0;
+    UnkObj2C7BF8_temp_s1 *entry;
+    s32 name;
+    s32 start;
+    s32 id = func_002C6EC0();
+
+    if (id != -1)
+    {
+        entry = func_002C6F58(id);
+        name = func_002C7058(&sp0, arg0);
+        start = func_002C6B88(name);
+        if (start == -1)
+        {
+            entry->mField08 = 0;
+            entry->mField0C = arg1 / 0x800;
+        }
+        else
+        {
+            entry->mField08 = 1;
+            entry->mField0C = start + arg1 / 0x800;
+            entry->mField04 = func_002C5278(func_002C7A70(entry->mField00), name + 7, arg1);
+            func_002C4250(8, 1, func_002C6B20());
+            func_002C6518(1);
+        }
+        entry->mField20 = 0;
+        entry->mField14 = -1;
+        func_005DA1B8((void *)((u8 *)entry + 0x2C), name);
+        func_002C7290(entry);
+        return id;
+    }
+    return -1;
+}

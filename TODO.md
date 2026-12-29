@@ -129,6 +129,9 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
    - **The network library is 2.95.3-136, not 2.9** (found 2026-12-29, `docs/MATCHING.md`, "Three stretches with SN Systems 2.95.3-136"):
      its drafts were swept again and the converter ran on them. Next: the rest by hand, and a permuter session over
      `0x0059C1B0..0x005A23D8` and `0x005ABF58..0x005AEAE8`, since the one of 2026-12-29 searched them with the wrong compiler.
+   - **Permuter session of 2026-12-29** (2 hours, 8 workers, 2,349 drafts, 16 million tries): 9 functions, and 1 more from `polish`
+     (`func_001AF710`), all but `func_004DFE68` written again without the marks of the search. `func_00375AC8` matches alone but not with
+     the rest of its block. 1,950 drafts have a closer form saved, not yet tried with `closest.py --saved`.
    - **Name sweep** (asked for by the owner, 2026-12-22, twice on 2026-12-23, twice on 2026-12-24, on 2026-12-26, twice on 2026-12-28 and on 2026-12-29): 43 functions named from TS2, then 172, 46, 48, 34 and 25 more
      (`docs/BINARY.md`, "Functions named from *TimeSplitters 2*"), 11 more globals on 2026-12-26, and 6 kernel calls; on 2026-12-28, 154 in the
      libraries (`docs/BINARY.md`, "Library functions named from *TimeSplitters 2*") and none in the game. The second sweep of that day, after the permuter run: 31 functions

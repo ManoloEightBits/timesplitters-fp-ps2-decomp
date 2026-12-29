@@ -990,3 +990,80 @@ s32 func_0016CD30(s32 arg0, s32 arg1)
     var_v0 = (arg1) ? ((UnkObj16CD30_elem *)(u8 *)(*(s32 *)((arg0 * 4) + *(s32 *)&roomprops)))->mField1E0 : ((UnkObj16CD30_elem *)(u8 *)(func_0016CCE8(arg0)))->mField44;
     return var_v0;
 }
+
+/* Synthesized from m2c (0x0016CA38) */
+typedef struct UnkObj16CA38_temp_t3
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj16CA38_temp_t3;
+
+s32 func_0016CA38(s32 arg0, s32 *arg1, s32 arg2)
+{
+    s32 *sp0;
+    s32 *temp_a0;
+    s32 *var_s2;
+    s32 *var_s4;
+    s32 temp_t2;
+    s32 temp_t2_3;
+    s32 temp_t3_2;
+    s32 var_s0;
+    s32 var_s1;
+    s32 var_s3;
+    s32 var_s5;
+    s32 var_t2;
+    s32 var_v0;
+    void *temp_t3;
+
+    var_s5 = 0;
+    sp0 = arg1;
+    temp_a0 = (*(s32 **)((u8 *)(((arg0 * 0xB4) + data_00646008)) + 4));
+    var_v0 = 0;
+    if (temp_a0 != ((void *)0))
+    {
+        temp_t2 = *temp_a0;
+        temp_t2 = (arg2 < temp_t2) ? arg2 : temp_t2;
+        var_s4 = sp0;
+        if (temp_t2 > 0)
+        {
+            var_s2 = (u8 *)temp_a0 + 4;
+            var_s3 = temp_t2;
+            do
+            {
+                temp_t3 = *(s32 *)((*var_s2 * 4) + data_0064600C);
+                temp_t2_3 = ((UnkObj16CA38_temp_t3 *)temp_t3)->mField00;
+                if (temp_t2_3 == arg0)
+                {
+                    var_s1 = ((UnkObj16CA38_temp_t3 *)temp_t3)->mField04;
+                }
+                else
+                {
+                    var_s1 = temp_t2_3;
+                }
+                var_s0 = 0;
+                if (func_0016D010(*var_s2) != 0)
+                {
+                    for (var_t2 = 0; var_t2 < var_s5; var_t2++)
+                    {
+                        temp_t3_2 = *((s32 *)((var_t2 * 4) + (u8 *)sp0)) ^ var_s1;
+                        var_s0 = (temp_t3_2 == 0) ? 1 : var_s0;
+                    }
+                    var_s3 -= 1;
+                    if (var_s0 == 0)
+                    {
+                        *var_s4 = var_s1;
+                        var_s5 += 1;
+                        var_s4 += 1;
+                    }
+                }
+                else
+                {
+                    var_s3 -= 1;
+                }
+                var_s2 += 1;
+            } while (var_s3 != 0);
+        }
+        var_v0 = var_s5;
+    }
+    return var_v0;
+}

@@ -500,7 +500,7 @@ extern s32 lvlevelnum;
 void func_00112A78();
 void func_00112AC0();
 void func_00136D28();
-void func_00165798(void *, s32);
+void func_00165798(s32 arg0, s32 arg1);
 void func_001659B0();
 
 /* Synthesized from m2c (0x00165C10) */
@@ -695,7 +695,7 @@ void func_00165200(void)
     return;
 }
 
-u32 fileSize(void *);
+u32 fileSize();
 
 /* Synthesized from m2c (0x00165038) */
 typedef struct UnkObj165038_sp0
@@ -923,3 +923,35 @@ void func_00166ED8(UnkObj166D28_box *arg0, UnkObj166D28_tr *arg1)
     }
 }
 #endif
+
+extern s32 data_00646038;
+extern s32 data_0064603C;
+void func_00164980(s32, s32, s32);
+s32 func_00109418();
+
+/* Synthesized from m2c (0x00165798) */
+typedef struct UnkObj165798_temp_t2
+{
+    void *mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj165798_temp_t2;
+
+void func_00165798(s32 arg0, s32 arg1)
+{
+    s32 size = fileSize();
+    s32 buffer;
+
+    if (size > 0 && func_00109418() >= size)
+    {
+        buffer = func_00165468(arg1);
+        data_0064603C = buffer;
+        if (buffer != 0)
+        {
+            s32 time = data_0066937C + updateframesi * 2;
+            data_00646038 = size;
+            ((UnkObj165798_temp_t2 *)(arg1 * 8 + data_00646044))->mField00 = buffer;
+            ((UnkObj165798_temp_t2 *)(arg1 * 8 + data_00646044))->mField04 = time;
+            func_00164980(arg0, buffer, size);
+        }
+    }
+}

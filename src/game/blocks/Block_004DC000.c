@@ -528,3 +528,76 @@ void func_004DEA10(u8 *arg0)
     } while ((s32)var_t2 < (s32)(arg0 + 0x78));
     *(s32 *)(arg0 + 0x1DC) = 0;
 }
+
+extern s32 data_00831F48;
+extern s32 * thistexbuf;
+s32 func_002CE578(s32);
+void func_002CE600(s32);
+
+/* Synthesized from m2c (0x004DFE68) */
+typedef struct UnkObj4DFE68_elem
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj4DFE68_elem;
+
+void func_004DFE68(void)
+{
+    f32 temp_f0;
+    f32 temp_f0_2;
+    f32 temp_f1;
+    f32 var_f12;
+    f32 var_f20;
+    f32 var_f23;
+    f32 var_f21;
+    s32 *temp_s5;
+    s32 temp_s2;
+    s32 temp_s0;
+    u32 temp_t1;
+    s32 var_s3;
+    var_s3 = 0;
+    u32 temp_v0;
+    u32 temp_v0_2;
+    u32 temp_s1;
+    u32 temp_v0_3;
+    u32 temp_v0_4;
+
+    var_s3 = 0;
+    data_00831F48 = func_002CE578(0);
+    s32 temp_t2;
+    temp_s5 = thistexbuf;
+    do
+    {
+        var_f21 = 0.5f;
+        var_f23 = 0.0f;
+        if (var_s3 < 0x78)
+        {
+            temp_f0 = 1.0f - ((f32) var_s3 / 1.2e+02f);
+            temp_f1 = 1.0f - temp_f0;
+            var_f20 = (temp_f1 * 0.6f) + 0.1f;
+            var_f23 = (1.0f - (temp_f0 * 0.8f)) + 0.1f;
+            var_f12 = var_f20;
+            var_f21 += temp_f1 * temp_f1 * var_f21;
+        }
+        else
+        {
+            temp_f0_2 = 1.0f - ((f32) (var_s3 - 0x78) / 136.0f);
+            var_f20 = temp_f0_2 * 0.8f;
+            var_f12 = 1.0f - (temp_f0_2 * temp_f0_2 * var_f21);
+        }
+        temp_v0 = (u32) (var_f12 * 255.0f);
+        temp_s1 = (temp_v0 >= 0x100U) ? 0xFFU : temp_v0;
+        temp_v0_2 = (u32) (var_f20 * 255.0f);
+        temp_s2 = ((temp_v0_2 >= 0x100U) ? 0xFFU : temp_v0_2) << 8;
+        temp_v0_3 = (var_f23 * 255.0f);
+        temp_s0 = ((0x100U <= temp_v0_3) ? 0xFFU : temp_v0_3) << 0x10;
+        u32 temp_v0_4 = (var_f21 * 255.0f);
+        int tmp1 = ((temp_v0_4 >= 0x100U) ? 0xFFU : temp_v0_4);
+        temp_t2 = (var_s3 & 0xE7) | (((var_s3 & 8) * 2));
+        temp_t1 = (var_s3 & 0x10) >> 1;
+        *(s32 *)(((temp_t2 | temp_t1) * 4) + ((UnkObj4DFE68_elem *)(u8 *)(((data_00831F48 * 0x68) + *temp_s5)))->mField18) = temp_s1 | (tmp1 << 0x18) | (temp_s0 | temp_s2);
+        var_s3 += 1;
+    } while (var_s3 < 0x100);
+    func_002CE600(data_00831F48);
+    return;
+}
