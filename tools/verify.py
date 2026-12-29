@@ -44,13 +44,16 @@ GP = 0x00776870  # $gp of SLUS_211.48: the last word of .reginfo (docs/BINARY.md
 # the driver with -B; the driver runs cc1plus (whose preprocessor is built in) and `as` assembles its output.
 COMPILERS = {
     'ee-gcc2.9-991111-01': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/2.9-ee-991111-01', 'as': 'ee/bin/as'},
+    'ee-gcc2.95.3-136': {'driver': 'bin/ee-gcc.exe', 'tool': 'lib/gcc-lib/ee/2.95.3',
+                          'as': 'lib/gcc-lib/ee/2.95.3/as.exe', 'windows': True},
     'ee-gcc2.96': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/2.96-ee-001003-1', 'as': 'ee/bin/as'},
     'ee-gcc3.2-040921': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/3.2-ee-040921', 'as': 'ee/bin/as'},
     'ee-gcc3.2-030926': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/3.2-ee-030926', 'as': 'ee/bin/as'},
     'ee-gcc3.2-030210-beta2': {'driver': 'bin/ee-gcc.exe', 'tool': 'lib/gcc-lib/ee/3.2-beta2-ee-030210',
                                'as': 'ee/bin/as.exe', 'dll': 'dll'},
 }
-COMPILER_ALIASES = {'2.9': 'ee-gcc2.9-991111-01', '2.96': 'ee-gcc2.96',
+COMPILER_ALIASES = {'2.9': 'ee-gcc2.9-991111-01', '2.95.3-136': 'ee-gcc2.95.3-136', '136': 'ee-gcc2.95.3-136',
+                    '2.96': 'ee-gcc2.96',
                     '040921': 'ee-gcc3.2-040921', '030926': 'ee-gcc3.2-030926', 'beta2': 'ee-gcc3.2-030210-beta2',
                     '030210': 'ee-gcc3.2-030210-beta2'}
 COMPILER = 'ee-gcc3.2-030926'  # provisional: docs/MATCHING.md
@@ -315,21 +318,26 @@ def compiler_name(spec):
 
 # The stretches built with the SDK's older compiler; Fesl and the rest of the libraries lie between them. How each limit
 # was found: docs/MATCHING.md, "Sony's libraries in four stretches".
-SDK_RANGES = ((0x005701C8, 0x0058F2C8), (0x0059C2C0, 0x005A2410), (0x005ABF58, 0x005AEAE8), (0x005B15E0, 0x005C8688))
+SDK_RANGES = ((0x005701C8, 0x0058F2C8), (0x0059C2C0, 0x005A2410), (0x005ABF58, 0x005AEAE8), (0x005B1BC0, 0x005C8688))
 SDK_COMPILER = 'ee-gcc2.9-991111-01'
 # Inside them, two stretches built with 2.96 (docs/MATCHING.md, "Two stretches with gcc 2.96").
 SDK296_RANGES = ((0x0058D508, 0x0058E9B0), (0x005B1BC0, 0x005B4FF8))
 SDK296_COMPILER = 'ee-gcc2.96'
+# Between Fesl and Libnet, one stretch built with SN Systems 2.95.3-136 and -G8 (docs/MATCHING.md).
+SDK295_RANGES = ((0x005B15E0, 0x005B1BC0),)
+SDK295_COMPILER = 'ee-gcc2.95.3-136'
 
 
 def pick_compiler(override=None, addr=None, source=None):
-    """The compiler a tool should use: an explicit override first, else ee-gcc2.9-991111-01 or 2.96 for the
-    Sony SDK (SDK_RANGES, SDK296_RANGES), else the game's ee-gcc3.2-030926 (docs/MATCHING.md)."""
+    """The compiler a tool should use: an explicit override first, else ee-gcc2.9-991111-01, 2.95.3-136, or 2.96 for the
+    SDK stretches (SDK_RANGES, SDK295_RANGES, SDK296_RANGES), else the game's ee-gcc3.2-030926 (docs/MATCHING.md)."""
     if override:
         return compiler_name(override)
     a = addr if addr is not None else (block_addr(source) if source is not None else None)
     if a is not None and any(lo <= a < hi for lo, hi in SDK296_RANGES):
         return SDK296_COMPILER
+    if a is not None and any(lo <= a < hi for lo, hi in SDK295_RANGES):
+        return SDK295_COMPILER
     if a is not None and any(lo <= a < hi for lo, hi in SDK_RANGES):
         return SDK_COMPILER
     return COMPILER
@@ -350,7 +358,7 @@ def block_start(addr):
     LIBRARY_RANGES; and the start of the linkonce functions, another segment), so that one file never mixes game and library code or two
     compilers."""
     start = addr & ~0x3FFF
-    bounds = {b for r in LIBRARY_RANGES + SDK_RANGES + SDK296_RANGES for b in r} | {LINKONCE_START}
+    bounds = {b for r in LIBRARY_RANGES + SDK_RANGES + SDK296_RANGES + SDK295_RANGES for b in r} | {LINKONCE_START}
     return max([start] + [b for b in bounds if start < b <= addr])
 
 
@@ -380,9 +388,10 @@ def wine_path(path):
 
 def tool_env(spec, comp_root):
     env = dict(os.environ, LC_ALL='C')
-    if 'dll' in spec:
-        env.update(WINEPREFIX=os.environ.get('WINEPREFIX') or str(Path.home() / '.wine-ps2'), WINEDEBUG='-all',
-                   WINEPATH=wine_path(comp_root / spec['dll']))
+    if spec.get('windows') or 'dll' in spec:
+        env.update(WINEPREFIX=os.environ.get('WINEPREFIX') or str(Path.home() / '.wine-ps2'), WINEDEBUG='-all')
+        if 'dll' in spec:
+            env['WINEPATH'] = wine_path(comp_root / spec['dll'])
     return env
 
 
@@ -413,7 +422,7 @@ def _tool_setup(compiler, comp_dir):
     comp_root = Path(comp_dir or compilers_dir()).resolve() / name
     if not (comp_root / spec['driver']).is_file():
         raise VerifyError('no %s in %s (docs/TOOLS.md, "Compilers")' % (spec['driver'], comp_root))
-    windows = 'dll' in spec
+    windows = spec.get('windows') or 'dll' in spec
     return spec, comp_root, windows, tool_env(spec, comp_root), ['wine'] if windows else []
 
 

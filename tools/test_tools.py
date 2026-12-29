@@ -1025,6 +1025,9 @@ class TestUseTypes(unittest.TestCase):
 class TestCompilerRanges(unittest.TestCase):
     def test_sdk_and_fesl(self):
         self.assertEqual(verify.pick_compiler(addr=0x005B8D80), verify.SDK_COMPILER)
+        self.assertEqual(verify.pick_compiler(addr=0x005B15E0), verify.SDK295_COMPILER)
+        self.assertEqual(verify.cflags_for_addr(0x005B15E0), verify.LIBRARY_CFLAGS)
+        self.assertEqual(verify.block_start(0x005B1648), 0x005B15E0)
         self.assertEqual(verify.pick_compiler(addr=0x005B2550), verify.SDK296_COMPILER)
         self.assertEqual(verify.pick_compiler(addr=0x005B4FF8), verify.SDK_COMPILER)
         self.assertEqual(verify.cflags_for_addr(0x005B2550), verify.SDK_CFLAGS)

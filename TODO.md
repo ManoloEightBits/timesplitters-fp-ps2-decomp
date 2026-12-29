@@ -320,7 +320,8 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `demangler.cpp`, `naming.cpp`, `misc.cpp` (`misc_sweep.cpp` consolidated into `misc.cpp`, no `UnkObj` left). Remaining split file: `service_destructors.cpp`.
    - The listeners the game emitted (`0x005F8050..0x005FAC50`) are complete: `src/game/online/listeners.cpp` and `packet_sender.cpp`.
    - **C/C++ runtime (the owner's choice, 2026-12-28):** the 15 near misses are done, and the two stretches of gcc 2.96
-     (`docs/MATCHING.md`) are complete. Left: find the compiler of `0x005B15E0..0x005B1BC0`.
+     (`docs/MATCHING.md`) are complete. The remaining stretch `0x005B15E0..0x005B1BC0` (12 functions, 1,492 bytes) is
+     SN Systems `ee-gcc2.95.3-136` with `-G8`: all 12 functions now match in `src/game/blocks/Block_005B15E0.c` (2026-12-29).
    - Result types of callees, tried on every near draft (the owner's choice, 2026-12-28): 3 functions matched, the cause is spent
      until more callees have a definition (`one_prototype.py --results`, then `result_types.py --save`).
    - The game's stretch that uses `$gp` (`0x00102000..0x00104000`): it needs `-G8`, unlike the rest of the game, and its variables

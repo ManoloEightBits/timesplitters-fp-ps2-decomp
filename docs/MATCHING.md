@@ -252,7 +252,7 @@ Consequences for the source:
 ### Sony's libraries in four stretches (2026-12-22)
 
 `verify.SDK_RANGES` are built with `ee-gcc2.9-991111-01` and `-G0`; Fesl and the rest, between them, with 3.2:
-`0x005701C8..0x0058F2C8`, `0x0059C2C0..0x005A2410`, `0x005ABF58..0x005AEAE8` and `0x005B15E0..0x005C8688`
+`0x005701C8..0x0058F2C8`, `0x0059C2C0..0x005A2410`, `0x005ABF58..0x005AEAE8` and `0x005B1BC0..0x005C8688`
 (the last one from `0x005B4FF8` until 2026-12-28), but for the two stretches of the next section.
 Two independent tests agree on them:
 - Every draft and every matching function there, compiled with both: 30 match only with 2.9 and some 300 only with 3.2,
@@ -278,7 +278,10 @@ C, 60 functions of the second stretch match with 2.96.
   last saved register, 16 bytes for `$s0` and `$ra`) and restores the registers from `$s0` up.
 - `func_0058D410`, just before the first stretch, matches with 2.9 (16 bytes for each saved register), so the limit is
   `0x0058D508`. Every function of both stretches matches with 2.96.
-- `0x005B15E0..0x005B1BC0` saves registers with `sq`: it is neither of the two as built here. Unknown; nothing matches there yet.
+- `0x005B15E0..0x005B1BC0` (`verify.SDK295_RANGES`, 12 functions, 1,492 bytes) is built with SN Systems `ee-gcc2.95.3-136`
+  (`GNU C version 2.95.3 SN BUILD 1.36`) and `-G8` (`LIBRARY_CFLAGS`): it saves `$s0..$sN` with `sq`/`lq` and `$ra`
+  with `sd`/`ld`, and places short strings such as `D_00774A90` in `.sdata`. All 12 functions match in
+  `src/game/blocks/Block_005B15E0.c` (found 2026-12-29).
 - `return f(...);` is a tail call (`j`) in 2.96. A function that ends in `jal` keeps the result in a variable
   (`result = f(...); return result;`).
 - The order in which 2.96 loads and stores depends on the types: it reloads a global pointer after a `char` store, and orders
