@@ -455,7 +455,7 @@ void func_0056F510(s64 *arg0, s32 arg1)
 void func_0056F8C8();
 extern s32 data_0084FB20;
 extern s32 data_0084FB24;
-void func_00591740(void *);
+void _ZN4Fesl15BlobQueryObjectC1Ev(void *);
 void func_005919E0(void *, void *);
 void func_005919F0(void *, s32);
 void func_00591A40(void *, s32);
@@ -479,7 +479,7 @@ void func_0056F960(s32 arg0)
     void **temp_v0_2;
     void **temp_v0_3;
 
-    func_00591740(&sp10);
+    _ZN4Fesl15BlobQueryObjectC1Ev(&sp10);
     data_0084FB20 = 1;
     data_0084FB24 = 0;
     func_005919F0(&sp10, 3);
@@ -659,7 +659,7 @@ void func_0056EB68(s32 arg0, s32 arg1)
 
 s32 func_004F0A28(s32);
 s32 func_00562F78(const char *, void *, const char *);
-void func_00591450(void *);
+void _ZN4Fesl14BlobInfoObjectC1Ev(void *);
 void func_00591660(void *, s32);
 void func_00591680(void *, s32);
 void func_00591690(void *, s32);
@@ -702,7 +702,7 @@ void func_0056F740(UnkObj56F740 *arg0)
     data_0084FB10 = 0;
     (*(s32 *)((u8 *)&data_0084FB10 + 0xC)) = 0;
     sp0.mField08 = 1;
-    func_00591450(&sp10);
+    _ZN4Fesl14BlobInfoObjectC1Ev(&sp10);
     func_00591660(&sp10, 7);
     func_00591680(&sp10, temp_s1);
     func_00591690(&sp10, ((u8 *)arg0) + 0x20);
@@ -814,7 +814,7 @@ void func_0056E5F0(UnkObj56E5F0 *arg0)
     (*(s32 *)((u8 *)&data_0084FAAC + 0x4)) = 0;
     sp0.mField08 = 1;
     data_0084FAB8 = 0;
-    func_00591450(&sp290);
+    _ZN4Fesl14BlobInfoObjectC1Ev(&sp290);
     func_00591660(&sp290, 6);
     func_005DA1B8(&sp10, func_00274B38(temp_s2));
     func_00591680(&sp290, &sp10);

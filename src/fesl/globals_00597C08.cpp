@@ -51,3 +51,50 @@ Fesl::TransactionKind D_00702D08(D_00771018, 0x44495343);
 Fesl::TransactionKind D_00702D18(D_00771018, 0x52455356);
 Fesl::TransactionKind D_00702D28(D_00771018, 0x4B454550);
 Fesl::TransactionKind D_00702D38(D_00771018, 0x4847414D);
+
+extern "C" void func_00598720(void *, const char *, s32);
+
+namespace Fesl {
+
+class InternetAddress {
+public:
+    InternetAddress();
+private:
+    u8 mData[0x10];
+};
+
+class Transaction {
+public:
+    Transaction();
+private:
+    InternetAddress mAddr;
+    s32 mField10;
+    s32 mField14;
+    s32 mField18;
+    s32 mField1C;
+    s32 mField20;
+    s32 mField24;
+    s32 mField28;
+    s32 mField2C;
+    u8 mField30;
+};
+
+Transaction::Transaction()
+{
+    mField2C = 4;
+    mField10 = 0;
+    mField18 = 0;
+    mField14 = 0;
+    mField28 = 0;
+    mField24 = 0;
+    mField20 = 0;
+    mField1C = 0;
+    mField30 = 0;
+}
+
+} // namespace Fesl
+
+extern "C" void func_00598858(void *arg0, const char *arg1, u8 arg2)
+{
+    func_00598720(arg0, arg1, arg2 != 0);
+}

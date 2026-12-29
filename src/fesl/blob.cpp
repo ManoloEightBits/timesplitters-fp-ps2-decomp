@@ -232,3 +232,130 @@ BlobTopNBlobRatingsResult::BlobTopNBlobRatingsResult(Transaction *t)
 }
 
 } // namespace Fesl
+
+extern "C" {
+void func_00591660(void *);
+void func_00591670(void *, s32);
+void func_00591680(void *, s32);
+void func_00591690(void *, s32);
+void func_005916A0(void *, s32);
+void func_005916B0(void *, s32);
+void func_005916C0(void *, s32);
+void func_005916D0(void *, s32);
+void func_005916E0(void *, s32, s32);
+
+void func_005919E0(void *);
+void func_005919F0(void *, s32);
+void func_00591A00(void *, s32);
+void func_00591A10(void *, s32);
+void func_00591A20(void *, s32);
+void func_00591A30(void *, s32);
+void func_00591A40(void *, s32);
+void func_00591A50(void *, bool);
+void func_00591A60(void *, bool);
+void func_00591A70(void *, s32);
+void func_00591A80(void *, s32);
+void func_00591A90(void *, s32, s32);
+}
+
+namespace Fesl {
+
+class BlobInfoObject {
+public:
+    s32 mField00;
+    s32 mField04;
+    s64 mField08;
+    s32 mField10;
+    s32 mField14;
+    s32 mField18;
+    s32 mField1C;
+    s32 mField20;
+    s32 mField24;
+    s32 mField28;
+    s32 mField2C;
+
+    BlobInfoObject();
+    BlobInfoObject(s32 unused, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9);
+};
+
+BlobInfoObject::BlobInfoObject()
+{
+    mField08 = -1;
+    mField00 = 0;
+    mField10 = 0;
+    mField14 = 0;
+    mField18 = 0;
+    mField1C = 0;
+    mField20 = 0;
+    mField24 = 0;
+    mField28 = 0;
+    mField2C = 0;
+}
+
+BlobInfoObject::BlobInfoObject(s32 unused, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9)
+{
+    func_00591660(this);
+    func_00591670(this, a1);
+    func_00591680(this, a2);
+    func_00591690(this, a3);
+    func_005916A0(this, a9);
+    func_005916B0(this, a4);
+    func_005916C0(this, a5);
+    func_005916D0(this, a6);
+    func_005916E0(this, a7, a8);
+}
+
+class BlobQueryObject {
+public:
+    s32 mField00;
+    s32 mField04;
+    s32 mField08;
+    s32 mField0C;
+    s32 mField10;
+    s32 mField14;
+    s32 mField18;
+    u8 mField1C;
+    u8 mField1D;
+    s32 mField20;
+    s32 mField24;
+    s32 mField28;
+    s32 mField2C;
+
+    BlobQueryObject();
+    BlobQueryObject(s32 unused, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, bool a7, bool a8, s32 a9, s32 a10, s32 a11, s32 a12);
+};
+
+BlobQueryObject::BlobQueryObject()
+{
+    mField00 = 0;
+    mField04 = -1;
+    mField08 = 0;
+    mField0C = 0;
+    mField10 = 0;
+    mField14 = 0;
+    mField18 = 0;
+    mField1C = 1;
+    mField1D = 0;
+    mField20 = -1;
+    mField24 = -1;
+    mField28 = 0;
+    mField2C = 0;
+}
+
+BlobQueryObject::BlobQueryObject(s32 unused, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, bool a7, bool a8, s32 a9, s32 a10, s32 a11, s32 a12)
+{
+    func_005919E0(this);
+    func_005919F0(this, a1);
+    func_00591A00(this, a2);
+    func_00591A10(this, a3);
+    func_00591A20(this, a4);
+    func_00591A30(this, a5);
+    func_00591A40(this, a6);
+    func_00591A50(this, a7);
+    func_00591A60(this, a8);
+    func_00591A70(this, a9);
+    func_00591A80(this, a10);
+    func_00591A90(this, a11, a12);
+}
+
+} // namespace Fesl

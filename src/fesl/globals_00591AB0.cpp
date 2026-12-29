@@ -46,3 +46,82 @@ extern "C" void func_00592E80(void *arg0)
     alloc->Free(arg0, 0);
 }
 #endif
+
+extern "C" {
+s32 func_005D9A18(char *, const char *, ...);
+u32 func_005DA340(const char *);
+}
+
+namespace Fesl {
+class AssertLogger {
+public:
+    virtual void Slot0();
+    virtual void Log(const char *text);
+    virtual void Slot2();
+    virtual s32 Assert(const char *expr, const char *file, int line);
+    virtual s32 Error(int err, const char *expr, const char *file, int line);
+};
+}
+
+extern "C" Fesl::AssertLogger *func_00592198(void);
+
+#ifdef NON_MATCHING
+/* Matches 100% in verify.py/diff_func.py (-G8), but rebuild.py expands data_0076F90C gp_rel to lui+lw */
+extern "C" {
+s32 func_00592E40(s32);
+void func_00591DB0(Fesl::AssertLogger *);
+Fesl::AssertLogger *data_0076F90C;
+}
+
+extern "C" Fesl::AssertLogger *func_00592198(void)
+{
+    return data_0076F90C;
+}
+
+extern "C" void func_00591D10(void)
+{
+    if (data_0076F90C == 0)
+    {
+        Fesl::AssertLogger *obj = (Fesl::AssertLogger *)func_00592E40(0x14);
+        func_00591DB0(obj);
+        data_0076F90C = obj;
+    }
+}
+
+extern "C" void func_00591D50(void)
+{
+    void **temp_t3 = (void **)data_0076F90C;
+    if (temp_t3 != 0)
+    {
+        (*(void (**)(void **))((u8 *)(*temp_t3) + 0x18))(temp_t3);
+    }
+    data_0076F90C = 0;
+}
+#endif
+
+extern "C" s32 func_00592050(Fesl::AssertLogger *arg0, const char *expr, const char *file, s32 line)
+{
+    char buf[0x180];
+    func_005D9A18(buf, "assert '%.128s' at %.128s:%ld failed\n", expr, file, line);
+    if (func_005DA340(buf) >= 0x180U)
+    {
+        func_00592198()->Assert("strlen(buf) < sizeof(buf)", "/home/dev/ssinha/jabba/fesl/source/debug.cpp", 0x89);
+    }
+    arg0->Log(buf);
+    return 0;
+}
+
+extern "C" s32 func_005920F0(Fesl::AssertLogger *arg0, s32 err, const char *expr, const char *file, s32 line)
+{
+    if (err != 0)
+    {
+        char buf[0x180];
+        func_005D9A18(buf, "error %d from '%.128s' at %.128s:%ld\n", err, expr, file, line);
+        if (func_005DA340(buf) >= 0x180U)
+        {
+            func_00592198()->Assert("strlen(buf) < sizeof(buf)", "/home/dev/ssinha/jabba/fesl/source/debug.cpp", 0xA1);
+        }
+        arg0->Log(buf);
+    }
+    return 0;
+}

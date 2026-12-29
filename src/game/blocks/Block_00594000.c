@@ -1099,3 +1099,21 @@ s32 func_00597160(s32 arg0)
     func_00605DE0(temp_v0, arg0);
     return temp_v0;
 }
+
+s32 func_005A2658(void);
+
+/* Synthesized from m2c (0x00595FC8) */
+typedef struct UnkObj595FC8
+{
+    u8 pad00[0x35C];
+    s32 mField35C; /* 0x35C */
+} UnkObj595FC8;
+
+s32 func_00595FC8(UnkObj595FC8 *arg0)
+{
+    if (arg0->mField35C == 0)
+    {
+        arg0->mField35C = func_005A2658();
+    }
+    return arg0->mField35C;
+}

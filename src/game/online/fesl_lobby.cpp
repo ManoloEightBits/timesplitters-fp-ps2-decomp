@@ -5,7 +5,7 @@ s32 func_0056EAF0(u32 arg0);
 void func_0056E4A0(void *arg0, s32 arg1);
 void func_0056DDD8(s32 arg0, u32 arg1);
 s32 func_005DA074(const char *, const char *) throw();
-void func_00591740(void *);
+void _ZN4Fesl15BlobQueryObjectC1Ev(void *);
 void func_005919F0(void *, s32);
 void func_00591A90(void *, void *, s32);
 void func_00591A40(void *, void *);
@@ -106,7 +106,7 @@ void func_0056ECF8(void *arg0, s32 arg1, s32 arg2)
     data_0084FAE0 = 1;
     data_0084FAE8 = 0;
     data_0084FAA8 = 0;
-    func_00591740(sp10);
+    _ZN4Fesl15BlobQueryObjectC1Ev(sp10);
     func_005919F0(sp10, 2);
     data_0084FAEC = arg1;
     data_0084FAF0 = arg2;
