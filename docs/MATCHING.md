@@ -374,7 +374,20 @@ So when the permuter dries up, add rewrites before giving it more time.
   - `if (a == NULL || a->x != K) return E;` followed by `if (a->kind != N) return F;` gives its `beql` and the shared return;
   - `*arg0 = make(); if (*arg0 == NULL) return 1;` with the failure first, against `result = 1` in an `else` (`func_005C4AC8`);
   - a sum of `row[j] * v[j]` needs `row` as a local pointer (`func_005BA6E8`);
-  - an unused argument still counts: `func_005C15D0` takes a float it never reads, and without it two saved registers are swapped.
+  - an unused argument still counts: `func_005C15D0` takes a float it never reads, and without it two saved registers are swapped;
+  - the place of the `f32` arguments among the others decides the order in which a call loads them: try each place, in the callee's
+    prototype and in the function's own arguments (`func_005C23E0`, `func_005C3F48`);
+  - m2c may miss an argument a function only passes on (`fparg0` of `func_005BEF50`, the second one of `func_005C3028`): look for a register
+    set before a call that the draft does not explain;
+  - the order of the independent statements of a loop decides the float registers (`func_005BE4B8`, `func_005BE5F8`), and one variable for two
+    uses or two variables for one changes the saved ones (`func_005B7BC0`, `func_005BD390`): `*p++ = x` against `*p = x; ... p++;` too (`func_005C20F8`);
+  - a constant loaded before the check above the loop was a local variable (`func_005C5518`), and the limit of a search too (`func_005C2010`, `func_005C1E58`);
+  - `from = to` through another register is a copy the source makes and the `for` uses (`func_005C0958`);
+  - `limit = x; if (limit >= 255) limit = 255;` against `x < 255 ? x : 255` changes `movn`/`movz` (`func_005B5E20`), as `x == 1 ? b : a` does (`func_005BA600`);
+  - `if (cond) r = 1; else r = 0; return r;` is not `return cond;` (`func_005BEB50`);
+  - an index of an array plus a constant is kept as an addition only when it is a variable (`func_005C3028`);
+  - two arrays of one structure (`out->b[i]`, `out->c[i]`) against one array with an offset (`func_005B6B48`);
+  - a wait for the hardware is `do { } while (*(volatile s32 *)0x10008000 & 0x100);`; with `while` a check appears before it.
 - The bytes of an address are written with `x >>= 8` between them, on a copy of the argument (`func_0059C5A0`) or on the argument itself,
   into 8-bit bit-fields when the structure is returned in a register (`func_0059C540`).
 - `s32 left = n;` before the first use of `n`, even in the check above the loop (`func_0059CBB8`).

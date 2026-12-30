@@ -116,12 +116,17 @@ def rename_types(decls, body, key):
     for new in types.values():  # a structure that points to itself
         decls = re.sub(rf'(typedef struct {new}\n\{{)(.*?)(\n\}} {new};)',
                        lambda m: m[1] + re.sub(rf'\b{new}\b', f'struct {new}', m[2]) + m[3], decls, flags=re.S)
-    body = re.sub(r'(?<=\.|>)([A-Za-z]\w*)\b', lambda m: fields.get(m[1], m[1]), body)
+    def access(text):
+        return re.sub(r'(?<=\.|>)([A-Za-z]\w*)\b', lambda m: fields.get(m[1], m[1]), text)
+    body = access(body)
+    decls = re.sub(r'static inline .*?\n\}', lambda m: access(m[0]), decls, flags=re.S)
     return decls.replace('\0', '\n'), body
 
 
 def pieces(decls):
     """The declarations of a text, one by one: structures and inline functions whole."""
+    if '#' in decls:
+        raise ValueError('a preprocessor line in the declarations: write the expression in the function')
     out, depth, start = [], 0, 0
     for i, c in enumerate(decls):
         depth += {'{': 1, '}': -1}.get(c, 0)

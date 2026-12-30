@@ -276,7 +276,7 @@ s32 func_005B88C8(s32 *arg0)
     return 0;
 }
 
-extern s32 * data_00702FA0;
+extern void *(*data_00702FA0)(s32, s32);
 void func_005D7070();
 
 /* Synthesized from m2c (0x005B88E8) */
@@ -289,7 +289,7 @@ s32 func_005B88E8(s32 *arg0)
     {
         var_a0 = func_005D7070;
     }
-    data_00702FA0 = var_a0;
+    data_00702FA0 = (void *)var_a0;
     return 0;
 }
 
@@ -535,8 +535,8 @@ void func_005BB428(UnkObj5BB428 *arg0, f32 fparg0)
 }
 
 extern s32 data_00769070;
-void func_005B8E68(void *, s32, s32, void *, void *);
-void func_005BDEB0(void *, s32, s32, void *, void *);
+void func_005B8E68(f32 *, s32, s32, f32 *, f32 *);
+void func_005BDEB0(f32 *, s32, s32, f32 *, f32 *);
 f32 func_005BE970(void *, void *, s32);
 void func_005BF560(void *, void *, s32);
 void func_005C01A8(void *, void *, void *, s32);
@@ -789,7 +789,7 @@ typedef struct UnkObj5B5160
 
 extern void func_005BDD30(void *, u16 *);
 extern void func_005BDD40(void *, s16);
-extern void func_005BDD48(void *, s32, s32 *);
+extern void func_005BDD48();
 
 s32 func_005B8728(UnkObj5B5160 *arg0, u16 *arg1)
 {
@@ -1031,4 +1031,355 @@ s32 func_005B8480(UnkObj5B8480 *arg0, UnkObj5B8480 *arg1, UnkObj5B8480 *arg2, Un
     func_005BDD28(arg2->mField1C, arg6);
     func_005BDD28(arg3->mField1C, arg7);
     return 0;
+}
+
+void func_005B94B8(s32 arg0)
+{
+    /* ASM(sync): no compiler of ours knows the instruction, and C has nothing for it */
+    __asm__ volatile("sync");
+    /* ASM(sync.p): no compiler of ours knows the instruction, and C has nothing for it */
+    __asm__ volatile("sync.p");
+    do
+    {
+    } while (*(volatile s32 *)0x10008000 & 0x100);
+    *(volatile s32 *)0x10008020 = 0;
+    *(volatile s32 *)0x10008030 = arg0 & 0x0FFFFFFF;
+    *(volatile s32 *)0x10008000 = 0x145;
+}
+
+
+
+void func_005B9520(void)
+{
+    /* ASM(sync): no compiler of ours knows the instruction, and C has nothing for it */
+    __asm__ volatile("sync");
+    /* ASM(sync.p): no compiler of ours knows the instruction, and C has nothing for it */
+    __asm__ volatile("sync.p");
+    do
+    {
+    } while (*(volatile s32 *)0x10008000 & 0x100);
+}
+
+
+
+void func_005B9DA0(u32 arg0, u32 arg1, s32 arg2)
+{
+    if (func_005B9968() == 1)
+    {
+        *(volatile s32 *)0x1000D420 = arg2 / 16;
+        *(volatile s32 *)0x1000D410 = arg1 & 0x0FFFFFFF;
+        *(volatile s32 *)0x1000D480 = arg0;
+        /* ASM(sync): no compiler of ours knows the instruction, and C has nothing for it */
+        __asm__ volatile("sync");
+        *(volatile s32 *)0x1000D400 = 0x101;
+        /* ASM(sync): no compiler of ours knows the instruction, and C has nothing for it */
+        __asm__ volatile("sync");
+        /* ASM(sync.p): no compiler of ours knows the instruction, and C has nothing for it */
+        __asm__ volatile("sync.p");
+        do
+        {
+        } while (*(volatile s32 *)0x1000D400 & 0x100);
+    }
+    else
+    {
+        data_00702F9C((void *)(arg0 | 0x20000000), (void *)arg1, arg2);
+    }
+}
+
+
+
+void func_005B9E88(u32 arg0, u32 arg1, s32 arg2)
+{
+    if (func_005B9968() == 1)
+    {
+        *(volatile s32 *)0x1000D020 = arg2 / 16;
+        *(volatile s32 *)0x1000D010 = arg0 & 0x0FFFFFFF;
+        *(volatile s32 *)0x1000D080 = arg1;
+        /* ASM(sync): no compiler of ours knows the instruction, and C has nothing for it */
+        __asm__ volatile("sync");
+        *(volatile s32 *)0x1000D000 = 0x100;
+        /* ASM(sync): no compiler of ours knows the instruction, and C has nothing for it */
+        __asm__ volatile("sync");
+        /* ASM(sync.p): no compiler of ours knows the instruction, and C has nothing for it */
+        __asm__ volatile("sync.p");
+        do
+        {
+        } while (*(volatile s32 *)0x1000D000 & 0x100);
+    }
+    else
+    {
+        data_00702F9C((void *)(arg0 | 0x20000000), (void *)arg1, arg2);
+    }
+}
+
+typedef struct UnkObj5BA988
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ s16 mField04;
+    /* 0x08 */ s32 mField08[2];
+    /* 0x10 */ s32 mField10;
+    /* 0x14 */ s32 mField14;
+} UnkObj5BA988;
+
+extern void func_005BE890(UnkObj5BA988 *, u8, s16);
+extern s16 data_00769048[];
+
+void func_005BA988(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u16 arg5)
+{
+    UnkObj5BA988 bits;
+    s32 i;
+
+    bits.mField04 = arg4;
+    bits.mField10 = arg2;
+    bits.mField14 = arg3;
+    bits.mField00 = arg1;
+    arg0[16] = arg5;
+    arg0[15] = 0;
+    for (i = 0; i < 17; i++)
+    {
+        func_005BE890(&bits, arg0[i], data_00769048[i]);
+    }
+}
+
+extern void func_005B8948(f32 *, f32 *, s32);
+
+void func_005B8E68(f32 *arg0, s32 arg1, s32 arg2, f32 *arg3, f32 *arg4)
+{
+    s32 size = 1 << arg2;
+    s32 quarter = arg1 >> 2;
+    s32 pairs = arg1 >> 1;
+    f32 *re = arg3 + (256 - quarter);
+    f32 *im = arg4 + (256 - quarter);
+    s32 half;
+    s32 i;
+
+    for (i = 0; i < quarter; i++)
+    {
+        *re++ = *arg0++;
+        *im++ = *arg0++;
+    }
+    re = arg3;
+    im = arg4;
+    half = (arg1 - quarter * 2) >> 1;
+    for (i = 0; i < half; i++)
+    {
+        *re++ = *arg0++;
+        *im++ = *arg0++;
+    }
+    if (arg1 != pairs * 2)
+    {
+        *re++ = *arg0;
+        *im++ = 0.0f;
+        i++;
+    }
+    for (; i < 256 - quarter; i++)
+    {
+        *re++ = 0.0f;
+        *im++ = 0.0f;
+    }
+    func_005B8948(arg3, arg4, size / 2);
+}
+
+typedef struct UnkObj5B98C0
+{
+    /* 0x00 */ s32 mField00[12];
+    /* 0x30 */ void *mField30;
+    /* 0x34 */ void *mField34;
+} UnkObj5B98C0;
+
+static inline u16 check(UnkObj5B98C0 *handle)
+{
+    if (handle == NULL)
+    {
+        return 0x181A;
+    }
+    if (handle->mField30 == NULL)
+    {
+        return 0x181A;
+    }
+    if (handle->mField34 == NULL)
+    {
+        return 0x181A;
+    }
+    return 0;
+}
+
+
+s32 func_005B98C0(UnkObj5B98C0 *arg0)
+{
+    s32 result = check(arg0);
+
+    if (result == 0)
+    {
+        data_00702F9C((void *)0x31000000, arg0->mField30, 0x1000);
+        data_00702F9C((void *)0x31004000, arg0->mField34, 0x1000);
+    }
+    return result;
+}
+
+typedef struct UnkObj5B8030
+{
+    /* 0x00 */ s64 mField00;
+    /* 0x08 */ s32 mField08[4];
+    /* 0x18 */ u8 mField18;
+    /* 0x1C */ s32 mField1C;
+    /* 0x20 */ s32 mField20[4];
+    /* 0x30 */ void *mField30;
+    /* 0x34 */ void *mField34;
+} UnkObj5B8030;
+
+extern s32 data_00702F8C;
+extern void *data_00702F80;
+extern void *data_00702F84;
+extern s32 func_005BD530();
+
+s32 func_005B8030(UnkObj5B8030 **arg0, UnkObj5B8030 **arg1, UnkObj5B8030 **arg2, UnkObj5B8030 **arg3)
+{
+    UnkObj5B8030 *a;
+    UnkObj5B8030 *b;
+    UnkObj5B8030 *c;
+    UnkObj5B8030 *d;
+
+    if (arg0 == NULL || arg1 == NULL || arg2 == NULL || arg3 == NULL)
+    {
+        return 0x181A;
+    }
+    if (data_00702F8C == 0)
+    {
+        return 0x17E6;
+    }
+    if (*arg0 == NULL || (*arg0)->mField00 != 0xFACE)
+    {
+        return 0x17D4;
+    }
+    if ((*arg0)->mField18 != 11)
+    {
+        return 0x17E3;
+    }
+    if (*arg1 == NULL || (*arg1)->mField00 != 0xFACE)
+    {
+        return 0x17D4;
+    }
+    if ((*arg1)->mField18 != 11)
+    {
+        return 0x17E3;
+    }
+    if (*arg2 == NULL || (*arg2)->mField00 != 0xFACE)
+    {
+        return 0x17D4;
+    }
+    if ((*arg2)->mField18 != 11)
+    {
+        return 0x17E3;
+    }
+    if (*arg3 == NULL || (*arg3)->mField00 != 0xFACE)
+    {
+        return 0x17D4;
+    }
+    if ((*arg3)->mField18 != 11)
+    {
+        return 0x17E3;
+    }
+    data_00702FAC--;
+    a = *arg0;
+    b = *arg1;
+    c = *arg2;
+    d = *arg3;
+    a->mField00 = 0;
+    b->mField00 = 0;
+    c->mField00 = 0;
+    d->mField00 = 0;
+    func_005BD530(&a->mField1C, &b->mField1C, &c->mField1C, &d->mField1C);
+    if (a->mField30 != NULL)
+    {
+        data_00702F94(a->mField30);
+        a->mField30 = NULL;
+    }
+    if (a->mField34 != NULL)
+    {
+        data_00702F94(a->mField34);
+        a->mField34 = NULL;
+    }
+    if (data_00702F80 != NULL)
+    {
+        data_00702F94(data_00702F80);
+        data_00702F80 = NULL;
+    }
+    if (data_00702F84 != NULL)
+    {
+        data_00702F94(data_00702F84);
+        data_00702F84 = NULL;
+    }
+    if (a != NULL)
+    {
+        data_00702F94(a);
+    }
+    if (b != NULL)
+    {
+        data_00702F94(b);
+    }
+    if (c != NULL)
+    {
+        data_00702F94(c);
+    }
+    if (d != NULL)
+    {
+        data_00702F94(d);
+    }
+    return 0;
+}
+
+extern s32 data_00702FB4;
+extern s32 data_00702FB8;
+extern void func_005B8B50();
+extern void func_005B8C50();
+
+s32 func_005B8DA0(s32 arg0)
+{
+    s32 result = 0;
+
+    switch (data_00702FB0)
+    {
+    case 0:
+        break;
+    case 1:
+        if (arg0 != 0)
+        {
+            data_00702FB4 = 0;
+            func_005B8B50();
+        }
+        else
+        {
+            data_00702FB8 = 0;
+            func_005B8C50();
+        }
+        break;
+    case 2:
+        if (arg0 != 0)
+        {
+            func_005B8B50();
+        }
+        else
+        {
+            func_005B8C50();
+        }
+        break;
+    case 3:
+        if (arg0 != 0)
+        {
+            data_00702FB4 = 0;
+            func_005B8B50();
+        }
+        else
+        {
+            data_00702FB8 = 0;
+            func_005B8C50();
+        }
+        break;
+    default:
+        data_00702FB0 = 0;
+        result = -1;
+        break;
+    }
+    return result;
 }

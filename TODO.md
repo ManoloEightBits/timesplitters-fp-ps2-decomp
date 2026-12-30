@@ -7,14 +7,19 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-29, night)
 
-State: 10,827 functions, 26.090% of the EE code (libraries 44.405%), rebuild byte-identical, no permuter running. First run
+State: 10,866 functions, 26.324% of the EE code (libraries 46.678%), rebuild byte-identical, no permuter running. First run
 `python3 tools/check_all.py` and `tools/py tools/test_tools.py`. Then, in this order:
 
-1. **The speech codec, `0x005B4FF8..0x005C55D8`, by hand.** It was assigned to the wrong compiler until 2026-12-29 (`docs/MATCHING.md`, "Four
-   stretches with SN Systems 2.95.3-136"); 119 of its 274 functions are left (53 KB), and the drafts read well. Write the forms in a file and run
-   `tools/py tools/analysis/hand_batch.py show FILE.py`, then `add` (`docs/TOOLS.md`). Close: `func_005C14C8` (2 of 66), `func_005BED28` (5 of 72),
-   `func_005B5328` (7 of 22), `func_005C4B80` (9 of 22), `func_005C1418` (14 of 44), `func_005C1978`, `func_005BA8D0`, `func_005BAA08`.
-   `func_005BE828`, `func_005BE848`, `func_005BE868` and `func_005BE970` look written in assembly (`adda.s`, `madd.s`).
+1. **The speech codec, `0x005B4FF8..0x005C55D8`, by hand.** 194 of its 274 functions match; 80 are left (41 KB), and the drafts read well. Write the
+   forms in a file and run `tools/py tools/analysis/hand_batch.py show FILE.py`, then `add` (`docs/TOOLS.md`); patterns in `docs/MATCHING.md`. Close:
+   `func_005B5730` (2 of 101: `slt`/`movn` of `arg1 > 0 ? arg1 : 176`), `func_005C1230` (2 of 80), `func_005C14C8` (2 of 66), `func_005B9818` (2),
+   `func_005BCBF0` (5 of 102: order of the stores of `1.0f`), `func_005BED28` (5 of 72), `func_005BFDF0` (5 of 100), `func_005C0B00` (6 of 105),
+   `func_005B5328` (7 of 22), `func_005C4B80` (9 of 22), `func_005BAD10` (12 of 82), `func_005C1418` (14 of 44), `func_005C06F8` (22 of 96, only registers),
+   `func_005C30B0` (27 of 62), `func_005C0CA8` (28 of 130), `func_005C22A0` (42 of 79), `func_005C5340` (45 of 94), `func_005BC3F0` (51 of 150), and
+   `func_005C1978`, `func_005BA8D0`, `func_005BAA08`, `func_005BF418`, `func_005C1750`, `func_005C10B8`, `func_005BF0B0` farther.
+   Not tried: `func_005BAE58`, `func_005BB080`, `func_005BA028`, `func_005BA418`, `func_005BFF80`, `func_005C1BB8`, `func_005C4EF0` and the big ones.
+   Written in assembly by the look (`adda.s`, `madd.s`, VU registers): `func_005BE828`, `func_005BE848`, `func_005BE868`, `func_005BE970`, `func_005BA758`,
+   `0x005B8948`, `0x005B9238..0x005B9BF0` in part, `func_005B9C60`.
 2. **Network again:** the rule for `div.s` (2026-12-29) also holds there and its drafts have not been swept with it. Of the near ones of Sony's libraries,
    still open: `func_005C8150`, `func_005C81B8`, `func_005C8220` (2 or 3 words: the second byte goes to another register; about 100 forms
    tried), `func_005C8060` (2: `sdr` in the delay slot), `func_005A2A70`, `func_00594D00`.

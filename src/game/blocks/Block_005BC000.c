@@ -378,7 +378,7 @@ void func_005BDCE8(UnkObj5BDCE8 *arg0, f32 fparg0)
 }
 
 void func_005BE0D0();
-void func_005BE5F8(s32, s32, s32);
+void func_005BE5F8();
 
 /* Synthesized from m2c (0x005BDFC8) */
 void func_005BDFC8(s32 arg0, s32 arg1, u32 arg2)
@@ -654,4 +654,536 @@ s32 func_005BFBE8(UnkObj5BFBE8 **arg0)
     (*arg0)->mField00 = 100.0f;
     (*arg0)->mField04 = 0;
     return 0;
+}
+
+void func_005BDEB0(f32 *arg0, s32 arg1, s32 arg2, f32 *arg3, f32 *arg4)
+{
+    s32 size = 1 << arg2;
+    s32 quarter = arg1 >> 2;
+    s32 pairs = arg1 >> 1;
+    f32 *re = arg3 + (256 - quarter);
+    f32 *im = arg4 + (256 - quarter);
+    s32 half;
+    s32 i;
+
+    for (i = 0; i < quarter; i++)
+    {
+        *re++ = *arg0++;
+        *im++ = *arg0++;
+    }
+    re = arg3;
+    im = arg4;
+    half = (arg1 - quarter * 2) >> 1;
+    for (i = 0; i < half; i++)
+    {
+        *re++ = *arg0++;
+        *im++ = *arg0++;
+    }
+    if (arg1 != pairs * 2)
+    {
+        *re++ = *arg0;
+        *im++ = 0.0f;
+        i++;
+    }
+    for (; i < 256 - quarter; i++)
+    {
+        *re++ = 0.0f;
+        *im++ = 0.0f;
+    }
+    func_005BE078(arg3, arg4, size);
+}
+
+extern f32 data_00769C00[];
+extern f32 data_0076A000[];
+
+void func_005BE4B8(f32 *arg0, f32 *arg1, s32 arg2)
+{
+    f32 *re = arg0;
+    f32 *im = arg1;
+    f32 *re2 = arg0 + arg2;
+    f32 *im2 = arg1 + arg2;
+    f32 *table;
+    f32 a, b, c, d, co, si, p, q, r, s, t, u;
+    s32 i, half;
+
+    a = *re;
+    b = *im;
+    c = *re2;
+    d = *im2;
+    *re = (a + c) - (b + d);
+    *im = (a - c) + (b - d);
+    re++;
+    im++;
+    re2--;
+    im2--;
+    if (arg2 == 256)
+    {
+        table = data_00769C00;
+    }
+    else
+    {
+        table = data_0076A000;
+    }
+    half = arg2 >> 1;
+    arg0[half] *= 2.0f;
+    arg1[half] *= 2.0f;
+    for (i = 1; i < half; i++)
+    {
+        a = *re;
+        b = *im;
+        c = *re2;
+        d = *im2;
+        co = *table++;
+        si = *table++;
+        p = a - c;
+        q = b + d;
+        s = b - d;
+        u = q * co - p * si;
+        t = p * co + q * si;
+        r = a + c;
+        *re++ = r - u;
+        *im++ = s + t;
+        *re2-- = r + u;
+        *im2-- = -(s - t);
+    }
+}
+
+typedef struct UnkObj5BF348
+{
+    /* 0x00 */ f32 mField00[4];
+    /* 0x10 */ f32 mField10[4];
+    /* 0x20 */ s32 mField20;
+    /* 0x24 */ s32 mField24;
+    /* 0x28 */ s32 mField28;
+    /* 0x2C */ s32 mField2C;
+} UnkObj5BF348;
+
+
+s32 func_005BF348(UnkObj5BF348 **arg0)
+{
+    UnkObj5BF348 *object = data_00702F90(1, 48);
+
+    *arg0 = object;
+    if (object == NULL)
+    {
+        return 1;
+    }
+    object->mField2C = 0;
+    object->mField20 = 0;
+    object->mField24 = 0;
+    object->mField28 = 0;
+    data_00702F98(object->mField00, 0, 16);
+    data_00702F98(object->mField10, 0, 16);
+    return 0;
+}
+
+void func_005BE5F8(f32 *arg0, f32 *arg1, s32 arg2)
+{
+    f32 *re = arg0;
+    f32 *im = arg1;
+    f32 *re2 = arg0 + arg2;
+    f32 *im2 = arg1 + arg2;
+    f32 *table;
+    f32 a, b, c, d, co, si, p, q, r, s, t, u;
+    s32 i, half;
+
+    a = *re;
+    b = *im;
+    *re++ = a + b;
+    *re2-- = a - b;
+    *im++ = 0.0f;
+    *im2-- = 0.0f;
+    if (arg2 == 256)
+    {
+        table = data_00769C00;
+    }
+    else
+    {
+        table = data_0076A000;
+    }
+    half = arg2 >> 1;
+    for (i = 1; i < half; i++)
+    {
+        a = *re;
+        b = *im;
+        c = *re2;
+        d = *im2;
+        co = *table++;
+        si = *table++;
+        q = (b + d) * 0.5f;
+        r = (a + c) * 0.5f;
+        p = (a - c) * 0.5f;
+        s = (b - d) * 0.5f;
+        u = q * co + p * si;
+        t = p * co - q * si;
+        *re++ = r + u;
+        *re2-- = r - u;
+        *im++ = s - t;
+        *im2-- = -(s + t);
+    }
+    arg1[i] = -arg1[i];
+}
+
+typedef struct UnkObj5BD390
+{
+    /* 0x00 */ void *mField00;
+    /* 0x04 */ void *mField04;
+    /* 0x08 */ void *mField08;
+    /* 0x0C */ void *mField0C;
+    /* 0x10 */ void *mField10;
+    /* 0x14 */ void *mField14;
+    /* 0x18 */ void *mField18;
+} UnkObj5BD390;
+
+
+s32 func_005BD390(UnkObj5BD390 **arg0, UnkObj5BD390 **arg1, UnkObj5BD390 **arg2)
+{
+    s32 i;
+    UnkObj5BD390 *object;
+    UnkObj5BD390 *a = *arg0;
+    UnkObj5BD390 *b = *arg1;
+    UnkObj5BD390 *c = *arg2;
+
+    for (i = 0; i < 3; i++)
+    {
+        switch (i)
+        {
+        case 0:
+            object = a;
+            break;
+        case 1:
+            object = b;
+            break;
+        case 2:
+            object = c;
+            break;
+        default:
+            object = NULL;
+            break;
+        }
+        if (object != NULL)
+        {
+        if (((s32)object->mField04 & 0x70000000) != 0x70000000)
+        {
+            if (object->mField04 != NULL)
+            {
+                data_00702F94(object->mField04);
+                object->mField04 = NULL;
+            }
+            if (object->mField08 != NULL)
+            {
+                data_00702F94(object->mField08);
+                object->mField08 = NULL;
+            }
+            if (object->mField0C != NULL)
+            {
+                data_00702F94(object->mField0C);
+                object->mField0C = NULL;
+            }
+            if (object->mField10 != NULL)
+            {
+                data_00702F94(object->mField10);
+                object->mField10 = NULL;
+            }
+            if (object->mField14 != NULL)
+            {
+                data_00702F94(object->mField14);
+                object->mField14 = NULL;
+            }
+            if (object->mField18 != NULL)
+            {
+                data_00702F94(object->mField18);
+                object->mField18 = NULL;
+            }
+        }
+        else
+        {
+            data_00703060 = 0;
+            object->mField04 = NULL;
+            object->mField08 = NULL;
+            object->mField0C = NULL;
+            object->mField10 = NULL;
+            object->mField14 = NULL;
+            object->mField18 = NULL;
+        }
+        func_005C4B40(&object->mField00);
+        if (object != NULL)
+        {
+            data_00702F94(object);
+        }
+        }
+    }
+    return 0;
+}
+
+typedef struct UnkObj5BD530
+{
+    /* 0x00 */ void *mField00;
+    /* 0x04 */ void *mField04;
+    /* 0x08 */ void *mField08;
+    /* 0x0C */ void *mField0C;
+    /* 0x10 */ void *mField10;
+    /* 0x14 */ void *mField14;
+    /* 0x18 */ void *mField18;
+} UnkObj5BD530;
+
+
+s32 func_005BD530(UnkObj5BD530 **arg0, UnkObj5BD530 **arg1, UnkObj5BD530 **arg2, UnkObj5BD530 **arg3)
+{
+    s32 i;
+    UnkObj5BD530 *object;
+    UnkObj5BD530 *a = *arg0;
+    UnkObj5BD530 *b = *arg1;
+    UnkObj5BD530 *c = *arg2;
+    UnkObj5BD530 *d = *arg3;
+
+    for (i = 0; i < 4; i++)
+    {
+        switch (i)
+        {
+        case 0:
+            object = a;
+            break;
+        case 1:
+            object = b;
+            break;
+        case 2:
+            object = c;
+            break;
+        case 3:
+            object = d;
+            break;
+        default:
+            object = NULL;
+            break;
+        }
+        if (object != NULL)
+        {
+        if (((s32)object->mField04 & 0x70000000) != 0x70000000)
+        {
+            if (object->mField04 != NULL)
+            {
+                data_00702F94(object->mField04);
+                object->mField04 = NULL;
+            }
+            if (object->mField08 != NULL)
+            {
+                data_00702F94(object->mField08);
+                object->mField08 = NULL;
+            }
+            if (object->mField0C != NULL)
+            {
+                data_00702F94(object->mField0C);
+                object->mField0C = NULL;
+            }
+            if (object->mField10 != NULL)
+            {
+                data_00702F94(object->mField10);
+                object->mField10 = NULL;
+            }
+            if (object->mField14 != NULL)
+            {
+                data_00702F94(object->mField14);
+                object->mField14 = NULL;
+            }
+            if (object->mField18 != NULL)
+            {
+                data_00702F94(object->mField18);
+                object->mField18 = NULL;
+            }
+        }
+        else
+        {
+            data_00703064 = 0;
+            object->mField04 = NULL;
+            object->mField08 = NULL;
+            object->mField0C = NULL;
+            object->mField10 = NULL;
+            object->mField14 = NULL;
+            object->mField18 = NULL;
+        }
+        func_005C4B40(&object->mField00);
+        if (object != NULL)
+        {
+            data_00702F94(object);
+        }
+        }
+    }
+    return 0;
+}
+
+typedef struct UnkObj5BDD48
+{
+    /* 0x00 */ s32 mField00[21];
+    /* 0x54 */ s16 mField54;
+    /* 0x56 */ s16 mField56;
+    /* 0x58 */ s16 mField58;
+    /* 0x5C */ s32 mField5C;
+} UnkObj5BDD48;
+
+extern s32 func_005C4B80(s32 *);
+
+void func_005BDD48(UnkObj5BDD48 *arg0, s16 *arg1, s16 *arg2)
+{
+    s32 seed;
+    s32 i;
+    f32 scale;
+    f32 gain;
+    s16 *out;
+
+    if (arg0->mField58 == 0)
+    {
+        data_00702F98(arg1, 0, 160);
+    }
+    else
+    {
+        gain = arg0->mField58 * 4.656613e-10f;
+        seed = arg0->mField5C;
+        out = arg1;
+        for (i = 0; i < 80; i++)
+        {
+            if (arg0->mField54 == 1 && arg0->mField56 == 0)
+            {
+                scale = i / 79.0f;
+            }
+            else
+            {
+                scale = 1.0f;
+            }
+            *out++ = scale * gain * func_005C4B80(&seed);
+            arg0->mField5C = seed;
+        }
+    }
+    *arg2 = 80;
+    if (arg0->mField54 == 0)
+    {
+        arg0->mField54 = 1;
+    }
+    else
+    {
+        arg0->mField54 = 0;
+        arg0->mField56 = 1;
+    }
+}
+
+typedef struct UnkObj5BEB50
+{
+    /* 0x00 */ f32 mField00;
+    /* 0x04 */ f32 mField04;
+} UnkObj5BEB50;
+
+typedef struct UnkObj5BEB50_2
+{
+    /* 0x00 */ s32 mField00[2];
+    /* 0x08 */ UnkObj5BEB50 mField08;
+    /* 0x10 */ f32 mField10;
+} UnkObj5BEB50_2;
+
+typedef struct UnkObj5BEB50_3
+{
+    /* 0x00 */ f32 mField00;
+    /* 0x04 */ f32 mField04;
+    /* 0x08 */ f32 *mField08;
+} UnkObj5BEB50_3;
+
+extern void func_005BEF50(void *, f32 *, f32 *, f32 *, void *, f32);
+
+s32 func_005BEB50(UnkObj5BEB50_2 *arg0, UnkObj5BEB50_3 *arg1, void *arg2, void *arg3)
+{
+    f32 first;
+    f32 second;
+    s32 same = 0;
+    f32 lag = arg1->mField00;
+    f32 gain = arg1->mField04;
+    UnkObj5BEB50 *last = &arg0->mField08;
+    f32 half;
+
+    func_005BEF50(arg2, arg1->mField08, &first, &second, arg3, arg0->mField10);
+    if (lag < last->mField00 && last->mField04 >= 0.2f)
+    {
+        half = last->mField00 * 0.5f;
+        if (lag > half * 0.87f && lag < half * 1.15f)
+        {
+            same = 1;
+        }
+    }
+    if (same == 1 && first <= 2.0f && ((second <= 0.5f && gain >= 3.5f) || (second <= 0.4f && gain >= 2.5f) || (second <= 0.1f && gain >= 1.5f)))
+    {
+        same = 1;
+    }
+    else
+    {
+        same = 0;
+    }
+    return same;
+}
+
+extern f32 data_0076A7F0[];
+extern void func_005C1230(void *, void *, f32 *, s32, f32);
+
+void func_005BEF50(void *arg0, f32 *arg1, f32 *arg2, f32 *arg3, void *arg4, f32 fparg0)
+{
+    f32 values[13];
+    f32 change;
+    f32 *scale;
+    f32 *old;
+    f32 *from;
+    s32 i;
+
+    func_005C1230(arg0, arg4, values, 13, fparg0);
+    *arg2 = __builtin_fabsf(-values[0] + arg1[0]);
+    *arg3 = 0.0f;
+    scale = data_0076A7F0;
+    old = &arg1[1];
+    from = &values[1];
+    for (i = 0; i < 12; i++)
+    {
+        *from *= *scale++;
+        change = *from++ - *old++;
+        *arg3 += change * change;
+    }
+    *arg3 *= 0.083333336f;
+    if (*arg3 < 0.05f)
+    {
+        for (i = 0; i < 13; i++)
+        {
+            arg1[i] = values[i] * 0.9f + arg1[i] * 0.1f;
+        }
+    }
+    else
+    {
+        for (i = 0; i < 13; i++)
+        {
+            arg1[i] = values[i];
+        }
+    }
+}
+
+extern f32 data_0076AA10[];
+extern f32 data_0076AA18;
+
+s32 func_005BFD38(f32 *arg0, s32 arg1, s32 arg2)
+{
+    s32 last = arg1 - 1;
+    s32 best = 0;
+
+    if (arg2 < last)
+    {
+        if (arg2 == 0 || arg0[arg2] >= data_0076AA10[0] * arg0[0])
+        {
+            if (arg0[last] >= data_0076AA10[1] * arg0[arg2])
+            {
+                best = last;
+            }
+            else
+            {
+                best = arg2;
+            }
+        }
+    }
+    else if (arg0[last] >= data_0076AA10[2] * arg0[0])
+    {
+        best = last;
+    }
+    return best;
 }

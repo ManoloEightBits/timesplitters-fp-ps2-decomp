@@ -469,3 +469,427 @@ s32 func_005C1B10(UnkObj5C1B10 **arg0, f32 arg1)
     (*arg0)->mField08 = arg1;
     return 0;
 }
+
+typedef struct UnkObj5C1A50
+{
+    /* 0x00 */ f32 mField00;
+    /* 0x04 */ f32 mField04;
+    /* 0x08 */ f32 mField08;
+} UnkObj5C1A50;
+
+
+void func_005C1A50(s16 *arg0, f32 *arg1, s32 arg2, UnkObj5C1A50 *arg3)
+{
+    f32 out = arg3->mField04;
+    f32 c = arg3->mField08;
+    f32 last = arg3->mField00;
+    f32 now;
+
+    if ((out > 0.0f ? out : -out) < 0.00001f)
+    {
+        out = 0.0f;
+    }
+    while (arg2-- > 0)
+    {
+        now = *arg0++;
+        out = now - last + c * out;
+        last = now;
+        *arg1++ = out;
+    }
+    arg3->mField00 = last;
+    arg3->mField04 = out;
+}
+
+extern f32 data_0076A820[];
+
+s32 func_005C2010(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3)
+{
+    s32 i = 0;
+    s32 best;
+    f32 most;
+    f32 low = arg2 * 0.75f;
+    f32 high = arg2 * 1.333f;
+
+    while (data_0076A820[i] < low)
+    {
+        i++;
+    }
+    most = arg0[i];
+    best = i;
+    do
+    {
+        if (arg0[i] > most)
+        {
+            most = arg0[i];
+            best = i;
+        }
+        i++;
+    } while (i < 74 && data_0076A820[i] <= high);
+    if (most < arg3)
+    {
+        *arg1 = (arg3 + most) * 0.5f;
+    }
+    else
+    {
+        *arg1 = most;
+    }
+    return best;
+}
+
+extern void func_005BE720(f32 *, s32, s32 *, f32 *);
+
+void func_005C1E58(f32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3)
+{
+    s32 place;
+    f32 most;
+    s32 count = *arg2;
+    s32 best = *arg3;
+    s32 i = arg1[count - 1];
+    s32 found;
+    f32 period = data_0076A820[i];
+    f32 least;
+    f32 limit;
+
+    if (period <= 30.0f)
+    {
+        limit = 2.0f * period;
+        least = arg0[i] * 0.2f;
+        found = 0;
+        do
+        {
+            i++;
+        } while (data_0076A820[i] < limit);
+        if (arg0[i - 1] < least && arg0[i] < least)
+        {
+            found = 1;
+        }
+        limit = 3.0f * period;
+        do
+        {
+            i++;
+        } while (data_0076A820[i] < limit);
+        if (arg0[i - 1] < least && arg0[i] < least)
+        {
+            found = 1;
+        }
+        if (found == 1)
+        {
+            if (count == 1)
+            {
+                func_005BE720(&arg0[i], 74 - i, &place, &most);
+                arg1[0] = place + i;
+            }
+            else
+            {
+                count--;
+                if (best == count)
+                {
+                    best = 0;
+                }
+            }
+        }
+    }
+    *arg3 = best;
+    *arg2 = count;
+}
+
+
+
+s32 func_005C20F8(f32 *arg0, s32 *arg1, s32 *arg2)
+{
+    s32 place;
+    f32 value;
+    s32 last = 73;
+    s32 count = 0;
+    s32 best = 0;
+    f32 most = -1.0f;
+    f32 first = data_0076A820[0];
+    f32 limit;
+
+    do
+    {
+        if (count >= 5)
+        {
+            break;
+        }
+        func_005BE720(arg0, last + 1, &place, &value);
+        if (value < most * 0.78f)
+        {
+            break;
+        }
+        *arg1 = place;
+        if (value >= most * 0.84f)
+        {
+            best = count;
+        }
+        arg1++;
+        count++;
+        last = place;
+        most = value;
+        limit = data_0076A820[last] * 0.8333333f;
+        if (limit < first)
+        {
+            break;
+        }
+        while (data_0076A820[last] > limit)
+        {
+            last--;
+        }
+        while (last >= 0 && arg0[last] < arg0[last + 1])
+        {
+            last--;
+        }
+    } while (last >= 0);
+    *arg2 = best;
+    return count;
+}
+
+extern s32 func_005C0CA8(f32 *, f32 *, f32 *, s32, f32 *, f32 *, s32, f32);
+extern f32 func_005BE828(f32);
+extern f32 func_005BE848(f32);
+
+void func_005C0958(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, f32 *arg4, s32 arg5, f32 fparg0)
+{
+    f32 values[100];
+    f32 places[256];
+    s32 count = func_005C0CA8(arg0, arg1, arg2, arg3, values, places, arg5, fparg0);
+    s32 from = 0;
+    s32 to = 0;
+    s32 i;
+    s32 start;
+    f32 value = func_005BE848(func_005BE828(values[0]) + -0.05f);
+    f32 before = 0.0f;
+    f32 place;
+
+    for (i = 0; i < count; i++)
+    {
+        start = to;
+        place = places[i];
+        to = (s32) ((before + place) * 0.5f + 0.5f);
+        for (from = start; from < to; from++)
+        {
+            arg4[from] = value;
+        }
+        value = values[i];
+        before = place;
+    }
+    to += (s32) fparg0;
+    if (to > 256)
+    {
+        to = 256;
+    }
+    for (i = from; i < to; i++)
+    {
+        arg4[i] = value;
+    }
+    for (i = to; i < 256; i++)
+    {
+        arg4[i] = arg4[i - 1] * 0.999f;
+    }
+}
+
+void func_005C0528(f32 *arg0, f32 *arg1, s32 arg2, f32 *arg3, f32 *arg4, s32 *arg5, s32 arg6)
+{
+    s32 i, j, n;
+
+    j = 0;
+    n = arg6 < arg2 ? arg6 : arg2;
+    for (i = 0; i < n; i++)
+    {
+        arg3[j] = arg0[i];
+        arg4[j] = arg1[i];
+        j++;
+    }
+    n = arg6 - j < arg2 - 1 ? arg6 - j : arg2 - 1;
+    for (i = 0; i < n; i++)
+    {
+        arg3[j] = arg0[i + 1] * arg0[i];
+        arg4[j] = arg1[i + 1] - arg1[i];
+        j++;
+    }
+    n = arg6 - j < arg2 - 2 ? arg6 - j : arg2 - 2;
+    for (i = 0; i < n; i++)
+    {
+        arg3[j] = arg0[i + 2] * arg0[i];
+        arg4[j] = arg1[i + 2] - arg1[i];
+        j++;
+    }
+    *arg5 = j;
+    if (j >= 10)
+    {
+        s32 k = 0;
+
+        for (i = 0; i < j; i++)
+        {
+            if (arg3[i] > 0.05f)
+            {
+                arg3[k] = arg3[i];
+                arg4[k] = arg4[i];
+                k++;
+            }
+        }
+        *arg5 = k;
+    }
+}
+
+extern s32 func_005B8D90();
+extern void func_005B9238();
+extern void func_005BE020();
+extern void func_005C06F8(f32 *, s32, f32 *, f32 *, f32 *);
+extern void func_005C3028();
+
+void func_005C0EB0(f32 *arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4)
+{
+    f32 sums[16];
+    f32 re[68];
+    f32 im[68];
+    f32 error;
+    f32 *from;
+    f32 *out;
+    f32 *to;
+    f32 *other;
+    s32 i;
+    s32 half;
+
+    func_005C3028(arg0, arg0);
+    from = arg0;
+    out = re;
+    for (i = 0; i < 256; i += 4)
+    {
+        *out++ = func_005BE848(*from);
+        from += 4;
+    }
+    *out = func_005BE848(arg0[255]);
+    data_00702F98(im, 0, 260);
+    if (func_005B8D90() != 0)
+    {
+        func_005B9238(re, im, 128);
+    }
+    else
+    {
+        func_005BE020(re, im, 128);
+    }
+    sums[0] = re[0] * 0.0078125f;
+    sums[1] = im[0] * 0.0078125f * 0.999999f;
+    out = &re[1];
+    other = &im[1];
+    to = &sums[2];
+    half = arg1 >> 1;
+    for (i = 0; i < half; i++)
+    {
+        *to++ = *out++ * 0.0078125f * 0.999999f;
+        *to++ = *other++ * 0.0078125f * 0.999999f;
+    }
+    if (half * 2 != arg1)
+    {
+        *to = *out * 0.0078125f * 0.999999f;
+    }
+    func_005C06F8(sums, arg1, arg3, arg4, &error);
+    *arg2 = func_005BE828(error) * 0.5f;
+}
+
+
+
+f32 func_005C23E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0, f32 *arg5)
+{
+    f32 between[2];
+    s32 i;
+    f32 best = data_0076A820[arg0];
+    s32 count = 0;
+    extern f32 func_005C4EF0(f32, s32, s32, s32, s32, f32);
+    f32 value;
+    f32 period;
+
+    if (arg0 > 0)
+    {
+        between[count++] = (best + data_0076A820[arg0 - 1]) * 0.5f;
+    }
+    arg0++;
+    if (arg0 < 74)
+    {
+        between[count++] = (best + data_0076A820[arg0]) * 0.5f;
+    }
+    for (i = 0; i < count; i++)
+    {
+        period = between[i];
+        value = func_005C4EF0(period, arg1, arg2, arg3, arg4, fparg0);
+        if (value > *arg5)
+        {
+            *arg5 = value;
+            best = period;
+        }
+    }
+    return best;
+}
+
+void func_005C3028(f32 *arg0, f32 *arg1)
+{
+    u32 place;
+    u32 i;
+    u32 n;
+
+    arg1 += 255;
+    place = 0xA280;
+    for (i = 255; i >= 87; i--)
+    {
+        place -= 162;
+        n = ((((place >> 8) + 65) * i + 209) >> 8) + 29;
+        *arg1-- = arg0[n];
+    }
+    place = 0x457D;
+    for (i = 87; i != 0; i--)
+    {
+        place -= 203;
+        *arg1-- = arg0[place >> 8];
+    }
+}
+
+typedef struct UnkObj5C3F48
+{
+    /* 0x00 */ void *mField00;
+    /* 0x04 */ void *mField04;
+    /* 0x08 */ void *mField08;
+    /* 0x0C */ void *mField0C;
+    /* 0x10 */ void *mField10;
+    /* 0x14 */ void *mField14;
+    /* 0x18 */ void *mField18;
+    /* 0x1C */ s32 mField1C[9];
+    /* 0x40 */ f32 mField40;
+    /* 0x44 */ f32 mField44;
+    /* 0x48 */ s32 mField48[3];
+    /* 0x54 */ s16 mField54;
+    /* 0x56 */ s16 mField56[5];
+    /* 0x60 */ s32 mField60;
+} UnkObj5C3F48;
+
+typedef struct UnkObj5C3F48_2
+{
+    /* 0x00 */ f32 mField00;
+    /* 0x04 */ f32 mField04;
+} UnkObj5C3F48_2;
+
+
+void func_005C3F48(UnkObj5C3F48 *arg0, UnkObj5C3F48_2 *arg1, s16 *arg2, s32 *arg3)
+{
+    f32 length = arg0->mField40 * 160.0f;
+    f32 place;
+    UnkObj5C3F48_2 *from;
+    extern void func_005C4148(void *, s16 *, void *, void *, f32, f32, f32, void *, void *, void *, void *, s32 *);
+
+    if (arg0->mField44 <= length)
+    {
+        place = arg0->mField44 / length;
+        from = &arg1[1];
+        if (place < 0.75f)
+        {
+            from = arg1;
+        }
+        func_005C4148(arg0->mField00, arg2, arg0->mField04, arg0->mField08, from->mField00, from->mField04, place, arg0->mField0C, arg0->mField10, arg0->mField14, arg0->mField18, &arg0->mField60);
+        *arg3 += 80;
+        arg0->mField44 += 80.0f;
+    }
+    if (arg0->mField54 == 0 && arg0->mField44 > length)
+    {
+        arg0->mField44 -= length;
+    }
+}

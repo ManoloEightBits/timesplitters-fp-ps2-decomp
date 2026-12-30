@@ -1043,6 +1043,13 @@ class TestHandBatch(unittest.TestCase):
         decls, _ = hand_batch.rename_types('typedef struct T { struct T *next; s32 a; } T;'.replace('struct T {', 'struct {'), 'void F(T *p)\n{\n}\n', '0057E510')
         self.assertIn('struct UnkObj57E510 *mField00;', decls)
 
+    def test_inline_functions_and_macros(self):
+        import hand_batch
+        decls, _ = hand_batch.rename_types('typedef struct { s32 a, b; } T; static inline s32 get(T *p)\n{\n    return p->b;\n}', 's32 F(T *p)\n{\n    return get(p) + p->b;\n}\n', '0057E510')
+        self.assertIn('return p->mField04;', decls)
+        with self.assertRaises(ValueError):
+            hand_batch.fit('#define MIN(a, b) ((a) < (b) ? (a) : (b))\nextern s32 data_00700000;', 'void F(void)\n{\n}\n', '')
+
 
 class TestInlineAsm(unittest.TestCase):
     def collect(self, body):

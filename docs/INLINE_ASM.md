@@ -4,7 +4,7 @@ Written by `tools/analysis/inline_asm.py write` from the `ASM` marks in the sour
 2026-12-29 (`docs/STANDARDS.md`): only for an instruction that C cannot express, never to force registers or the order of the code.
 `check_all.py` fails when a use has no mark or is not listed here.
 
-5 uses in the source, in 59 functions of the game.
+15 uses in the source, in 63 functions of the game.
 
 ## `rsqrt.s`
 
@@ -72,6 +72,19 @@ Written once, in `rsqrtf()` (`include/game/rsqrt.h`); the functions that use it:
 
 ## `sync`
 
+no compiler of ours knows the instruction, and C has nothing for it
+
+| Address | Function | File |
+|---|---|---|
+| `0x005B94B8` | `func_005B94B8` | `src/game/blocks/Block_005B8000.c` |
+| `0x005B9520` | `func_005B9520` | `src/game/blocks/Block_005B8000.c` |
+| `0x005B9DA0` | `func_005B9DA0` | `src/game/blocks/Block_005B8000.c` |
+| `0x005B9DA0` | `func_005B9DA0` | `src/game/blocks/Block_005B8000.c` |
+| `0x005B9E88` | `func_005B9E88` | `src/game/blocks/Block_005B8000.c` |
+| `0x005B9E88` | `func_005B9E88` | `src/game/blocks/Block_005B8000.c` |
+
+## `sync`
+
 waits until the memory accesses before it have ended. None of the compilers we have knows the instruction (it is not among the texts of any cc1), so no C and no flag makes it. The rest of the function is plain C.
 
 | Address | Function | File |
@@ -80,3 +93,14 @@ waits until the memory accesses before it have ended. None of the compilers we h
 | `0x00573200` | `iDisableIntc` | `src/game/blocks/Block_005701C8.c` |
 | `0x00573220` | `iEnableDmac` | `src/game/blocks/Block_005701C8.c` |
 | `0x00573240` | `iDisableDmac` | `src/game/blocks/Block_005701C8.c` |
+
+## `sync.p`
+
+no compiler of ours knows the instruction, and C has nothing for it
+
+| Address | Function | File |
+|---|---|---|
+| `0x005B94B8` | `func_005B94B8` | `src/game/blocks/Block_005B8000.c` |
+| `0x005B9520` | `func_005B9520` | `src/game/blocks/Block_005B8000.c` |
+| `0x005B9DA0` | `func_005B9DA0` | `src/game/blocks/Block_005B8000.c` |
+| `0x005B9E88` | `func_005B9E88` | `src/game/blocks/Block_005B8000.c` |
