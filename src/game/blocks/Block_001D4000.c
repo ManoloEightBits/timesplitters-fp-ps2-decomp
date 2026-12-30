@@ -187,7 +187,8 @@ void propDelete(s32);
 void func_001B9B18(s32, void *, void *);
 struct UnkObj1D4B68;
 void func_001D4B68(struct UnkObj1D4B68 *arg0);
-void func_001D4C98(void *);
+struct UnkObj1D4C98;
+void func_001D4C98(struct UnkObj1D4C98 *arg0);
 void updateTeamFlags(s32, s32, s32);
 void func_001E3458(void *);
 void func_002F6840(void *, void *);
@@ -624,4 +625,41 @@ void inventoryFreeItem(UnkObj1D6ED8 *arg0, UnkObj1D6ED8_arg1 *arg1)
     list->count--;
     list->last->prev = last;
     last->next = list->last;
+}
+
+/* Synthesized from m2c (0x001D4C98) */
+typedef struct UnkObj1D4C98
+{
+    char pad00[0x540];
+    void *mField540; /* 0x540 */
+} UnkObj1D4C98;
+typedef struct UnkObj1D4C98_var_s1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+    char pad14[0x4];
+    void *mField18; /* 0x18 */
+} UnkObj1D4C98_var_s1;
+
+void func_001D4C98(UnkObj1D4C98 *arg0)
+{
+    UnkObj1D4C98_var_s1 *p = (UnkObj1D4C98_var_s1 *)arg0->mField540;
+    UnkObj1D4C98_var_s1 *cur;
+
+    while (p != ((void *)0))
+    {
+        if (p->mField10)
+        {
+            cur = p;
+            func_001B9B18(p->mField10, arg0, 0);
+            p = (UnkObj1D4C98_var_s1 *)p->mField18;
+            func_001D7000((u8 *)arg0 + 0x310, cur->mField00, cur->mField04);
+        }
+        else
+        {
+            p = (UnkObj1D4C98_var_s1 *)p->mField18;
+        }
+    }
 }

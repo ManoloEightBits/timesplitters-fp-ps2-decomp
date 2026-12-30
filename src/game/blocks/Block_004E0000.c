@@ -871,3 +871,9 @@ s32 func_004E35E0(s32 arg0, UnkObj4E35E0_arg1 *arg1)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x004E3FF8) */
+void func_004E3FF8(s32 arg0, s32 arg1, f32 fparg0)
+{
+    func_004E3F18(arg0, 0, arg1, 0, fparg0);
+}

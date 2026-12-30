@@ -581,3 +581,16 @@ void func_001FA4A0(UnkObj1FA4A0 *arg0, s32 arg1, f32 fparg0)
     arg0->mField40 = (f32) (((UnkObj1FA4A0_temp_t2_2 *)temp_t2_2)->mField08 * fparg0);
     arg0->mField44 = (f32) (((UnkObj1FA4A0_temp_t2_2 *)temp_t2_2)->mField0C * fparg0);
 }
+
+extern f32 data_008016BC;
+extern f32 data_00669388;
+
+/* Synthesized from m2c (0x001F9040) */
+void gunfxTickPlayer(void)
+{
+    data_008016BC += (func_00277F18() + 0.3f) * data_00669388;
+    while (data_008016BC >= 360.0f)
+    {
+        data_008016BC -= 360.0f;
+    }
+}

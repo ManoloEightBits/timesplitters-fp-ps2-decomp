@@ -1235,3 +1235,27 @@ void func_0051CFC8(void)
     }
     func_00517418(&data_006EDD20, 0, 1);
 }
+
+/* Synthesized from m2c (0x0051CE48) */
+typedef struct UnkObj51CE48_temp_t2
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj51CE48_temp_t2;
+typedef struct UnkObj51CE48_sp0
+{
+    char pad00[0x10];
+} UnkObj51CE48_sp0;
+
+void func_0051CE48(void)
+{
+    UnkObj51CE48_sp0 sp0;
+    s32 n = func_00396398(0x47313031, &sp0, 4);
+    s32 i;
+
+    for (i = 0; i < n; i++)
+    {
+        *(s32 *)(*(s32 *)(((s32 *)&sp0)[i] + 0x7C) + 0x10) = 8;
+    }
+    func_00517418(&data_006EDCC0, 0, 1);
+}

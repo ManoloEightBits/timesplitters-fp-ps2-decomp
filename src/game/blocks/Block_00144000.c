@@ -9,8 +9,8 @@
 
 s32 memAlloc(s32, s32);          // 0x001079D8
 s32 lvGetPseudoRandomPadExtref();                  // 0x00144FF0
-void func_00145A58();                 // 0x00145A58
-void func_00145C30();                 // 0x00145C30
+s32 func_00145A58();                  // 0x00145A58
+s32 func_00145C30(s32 arg0);                  // 0x00145C30
 void func_005D7F08(void *, s32, s32); // 0x005D7F08
 extern s32 data_007BB7E0;
 extern s32 data_007BB7E4;
@@ -26,9 +26,9 @@ s32 lvGetPadExtrefFromData(s32 arg0)
     return arg0;
 }
 
-void func_00145D78()
+void func_00145D78(s32 arg0)
 {
-    func_00145C30();
+    func_00145C30(arg0);
 }
 
 void func_00145DA0()
@@ -733,3 +733,15 @@ void *func_00145888(UnkObj145888_arg0 *arg0, s32 arg1, s32 arg2)
     return ret;
 }
 #endif
+
+/* Synthesized from m2c (0x00145C30) */
+s32 func_00145C30(s32 arg0)
+{
+    if (data_00628EA0 & 0x20000000)
+    {
+        s32 flag = arg0 & 0x40000;
+
+        return flag != 0;
+    }
+    return func_00145A58(arg0);
+}

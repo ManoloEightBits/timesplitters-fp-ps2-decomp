@@ -822,3 +822,25 @@ void func_004F5970(UnkObj4F5970 *arg0)
     }
 }
 #endif
+
+extern s32 data_006B3CD0;
+
+/* Synthesized from m2c (0x004F6A08) */
+typedef struct UnkObj4F6A08_data_006E6350
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj4F6A08_data_006E6350;
+
+s32 func_004F6A08(void)
+{
+    if (func_004F5550() && data_006E6350 && ((UnkObj4F6A08_data_006E6350 *)data_006E6350)->mField20 < lvnumplayers)
+    {
+        return ((UnkObj4F6A08_data_006E6350 *)data_006E6350)->mField20;
+    }
+    if (lvnumplayers > 4)
+    {
+        return data_006B3CD0;
+    }
+    return lvnumplayers;
+}

@@ -1401,3 +1401,47 @@ void func_001133F8(s32 arg0, UnkObj1133F8 *arg1, s32 arg2)
 }
 #endif
 
+extern u8 data_00628E9D;
+extern s32 data_006B4D74;
+void *func_00142138();
+
+/* Synthesized from m2c (0x001130C8) */
+typedef struct UnkObj1130C8_temp_s0
+{
+    char pad00[0xE];
+    s16 mField0E; /* 0x0E */
+} UnkObj1130C8_temp_s0;
+typedef struct UnkObj1130C8_elem
+{
+    char pad00[0x114];
+    s32 mField114; /* 0x114 */
+} UnkObj1130C8_elem;
+
+s32 func_001130C8(void)
+{
+    UnkObj1130C8_temp_s0 *obj = (UnkObj1130C8_temp_s0 *)MM_FileGetChunk(mmtempbuffer, 0xC77668);
+    s32 k;
+
+    if (data_006B4D74 && data_00628E9D != 0xA)
+    {
+        k = ((UnkObj1130C8_elem *)func_00142138())->mField114;
+        if (*(s32 *)(k * 8 + &data_006D8FD8) != -1)
+        {
+            return k;
+        }
+    }
+    return obj->mField0E;
+}
+
+extern s32 data_006B3CB4;
+s32 func_00309A48(s32);
+
+/* Synthesized from m2c (0x00112D70) */
+s32 func_00112D70()
+{
+    if (func_00309A48(lvlevelnum))
+    {
+        return data_006B3CB8 == 0;
+    }
+    return data_006B3CB4 == 0;
+}

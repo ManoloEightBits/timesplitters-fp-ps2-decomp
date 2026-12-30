@@ -186,7 +186,7 @@ void func_0053FFA0(UnkObj53FFA0 *arg0)
 }
 
 extern s32 data_006150D0;
-extern s32 data_006F6638;
+extern s32 D_006F6638;
 s32 func_0010E7E8(s32);
 s32 func_00158BA8();
 void func_005315B8(s32, s32);
@@ -203,7 +203,7 @@ void func_0053D190(UnkObj53D190 *arg0)
 {
     s32 temp_s0;
 
-    if ((func_00158BA8() != 0) && (data_006F6638 == 0) && (func_0010E7E8(arg0->mField38) & data_006150D0))
+    if ((func_00158BA8() != 0) && (D_006F6638 == 0) && (func_0010E7E8(arg0->mField38) & data_006150D0))
     {
         temp_s0 = func_00501E90(0);
         func_005315B8(temp_s0, func_00563330(0));
@@ -446,7 +446,8 @@ void func_0053E4F8(s32 arg0)
 
 void func_00159488(void *, s32, s32);
 s32 func_00150F88(s32);
-void func_0053FE68();
+struct UnkObj53FE68;
+void func_0053FE68(struct UnkObj53FE68 *arg0);
 
 /* Synthesized from m2c (0x0053F670) */
 typedef struct UnkObj53F670
@@ -458,7 +459,7 @@ typedef struct UnkObj53F670
 void func_0053F670(UnkObj53F670 *arg0)
 {
 
-    func_0053FE68();
+    func_0053FE68(arg0);
     if (func_00150F88(arg0->mField194) != 0)
     {
         func_00159488(arg0, 0, 0);
@@ -928,4 +929,54 @@ void func_0053FC70(s32 arg0)
         }
     }
     return;
+}
+
+extern s32 data_0083C46C;
+extern f32 data_0083C470;
+extern s32 data_0083C468;
+void func_00157B20(void *, s32);
+s32 func_00541778();
+
+/* Synthesized from m2c (0x0053FE68) */
+typedef struct UnkObj53FE68
+{
+    char pad00[0x84];
+    f32 mField84; /* 0x84 */
+    char pad88[0xF4];
+    s32 mField17C; /* 0x17C */
+    char pad180[0x8];
+    s32 mField188; /* 0x188 */
+} UnkObj53FE68;
+
+void func_0053FE68(UnkObj53FE68 *arg0)
+{
+    s32 n;
+
+    if (data_0083C470 < 0.95f)
+    {
+        data_0083C470 += (1.0f - data_0083C470) / 7.0f;
+    }
+    if (data_0083C470 > 0.95f)
+    {
+        data_0083C470 = 0.95f;
+    }
+    if (arg0->mField188 == -1)
+    {
+        n = func_00541778();
+        if (n == -1)
+        {
+            n = arg0->mField17C - 2;
+        }
+        func_00157B20(arg0, n + 1);
+    }
+    if (data_0083C468 != arg0->mField188)
+    {
+        data_0083C46C = data_0083C468;
+        data_0083C470 = 0.0f;
+        data_0083C468 = arg0->mField188;
+    }
+    if (arg0->mField84 < 0.0f)
+    {
+        arg0->mField84 = 0.0f;
+    }
 }

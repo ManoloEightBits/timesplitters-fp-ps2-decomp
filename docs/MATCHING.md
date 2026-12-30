@@ -1107,3 +1107,22 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
   the quotient but keeps the test. Writing it in both calls, without a variable, matched `func_00590E98`.
 - **Two temporaries of a class in two branches** at `sp + 0` and `sp + 4` give its size: `ErrorEvent` is 4 bytes (`func_00596308`).
 - `x ^ 1 & 1 & 0xFF` before a branch is `!(flags & 1)` with a 64-bit `flags` (`func_005965D0`).
+
+## Drafts the random search left one or two instructions away (2026-12-30)
+
+`closest.py --saved 6 --show 456` lists them. What is left is seldom a detail of the form saved: the search imitates the size of the code with casts
+that were never there. Written again as plain C from what the draft does, about half match at the first try.
+
+- **`andi 0xFF` for the game's `daddu`** (20 drafts): a `(u8)` put there to keep an instruction. The copy the game has comes from the structure:
+  - `v = c ? a : v` is an early return: `if (c) return a; return v;` (`func_00222F80`, `func_004F6A08`);
+  - the value comes from an inline function with several returns (`func_001AD3B0`; `propFromHandle64A4D4()` in `func_004D30D8` and `func_0029E578`);
+  - a list walked with a `for` whose step is the last statement (`func_001D4C98`).
+- **`(x & BIT) != 0` in a `return`** becomes a shift and `andi 1`; `s32 flag = x & BIT; return flag != 0;` gives the `sltu $v0, $zero` of the game
+  (`func_00145C30`, `func_001EE980`).
+- **`sb` for `sw $zero`, or `sd` for `sw`:** the field is a byte or 64 bits (`((s64 *)&table)[i] & mask`, `func_0012F928`).
+- **`slti` for `sltiu`** on a `u8` global: copy it to an `s32` local first (`func_00263C48`).
+- **A `nop` where the game has `addiu $v0, $v0, 1`:** the function returns a count the draft lost (`func_00489AD8`, `func_00381880`).
+- **Two instructions swapped, one of them a store:** the store is to a field of a structure and the load is of a loose global, or the reverse.
+  `((struct { s32 at; } *)p)->at = x` lets a load of a global go first (`func_0049F470`).
+- **`mtc1 $zero, $f12` or a register more before a call:** the prototype is wrong; the game's registers give the parameters (`func_004E3FF8`).
+- **A handler that adds before its test:** `arg0 += 0x8000;` as the first statement (`func_00109048`).

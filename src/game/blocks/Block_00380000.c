@@ -1023,3 +1023,44 @@ s32 func_00382748(u32 arg0, s32 arg1)
     }
 }
 #endif
+
+extern u8 data_00628E9D;
+extern s32 * data_0066B95C;
+s32 func_00375A08(s32);
+
+/* Synthesized from m2c (0x00383EE8) */
+typedef struct UnkObj383EE8_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj383EE8_elem;
+
+s32 func_00383EE8(void)
+{
+    s32 i;
+
+    if (data_00628E9D != 3)
+    {
+        return 0;
+    }
+    for (i = 0; i < *(s32 *)data_0066B95C; i++)
+    {
+        if (func_00375A08(((UnkObj383EE8_elem *)(i * 0xA8 + (u8 *)data_0066B95C))->mField04) == 0)
+        {
+            return i;
+        }
+    }
+    return *(s32 *)data_0066B95C - 1;
+}
+
+/* Synthesized from m2c (0x00381880) */
+s32 func_00381880(void)
+{
+    s32 *p = *(s32 **)((u8 *)func_00380AB0() + 0x6C);
+    s32 n;
+
+    for (n = 0; p[n * 4] != -1; n++)
+    {
+    }
+    return n;
+}

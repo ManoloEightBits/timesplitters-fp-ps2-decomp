@@ -2556,7 +2556,8 @@ typedef struct UnkObj4D3148_item
 } UnkObj4D3148_item;
 void func_004D2F38();
 void func_004D2FD0();
-void func_004D30D8();
+struct UnkObj4D30D8;
+s32 func_004D30D8(struct UnkObj4D30D8 *arg0);
 
 /* Synthesized from m2c (0x004D3148) */
 typedef struct UnkObj4D3148
@@ -2713,4 +2714,22 @@ void func_004D3878(UnkObj4D3878 *arg0, s32 arg1)
             item->mField10 = func_004D3730;
             break;
     }
+}
+
+/* Synthesized from m2c (0x004D30D8) */
+typedef struct UnkObj4D30D8
+{
+    char pad00[0x14];
+    u32 mField14; /* 0x14 */
+} UnkObj4D30D8;
+typedef struct UnkObj4D30D8_temp_t1
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj4D30D8_temp_t1;
+
+s32 func_004D30D8(UnkObj4D30D8 *arg0)
+{
+    func_004D3050(propFromHandle64A4D4((u32 *)&arg0->mField14));
+    return 0;
 }

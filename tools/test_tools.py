@@ -39,6 +39,7 @@ import lang_diff  # noqa: E402
 import pnach  # noqa: E402
 import struct_fields  # noqa: E402
 import closest  # noqa: E402
+import cast_forms  # noqa: E402
 import draft_edits  # noqa: E402
 import draft_permute  # noqa: E402
 import mutations  # noqa: E402
@@ -1776,6 +1777,25 @@ class DraftEdits(unittest.TestCase):
                                          [('void func_', 's32 func_'), ('BODY', ' return h(); }'), ('DECL', 's32 g(void *);')])
         self.assertEqual(body, 's32 func_00100000(s32 a)\n{ return h(); }')
         self.assertEqual(decls, ['s32 h();', 's32 g(void *);'])
+
+    def test_text_before_the_function(self):
+        body, _ = draft_edits.edited(0x100000, 'void func_00100000(void)\n{\n}', [], [('BEFORE', 'static inline s32 one(void) { return 1; }')])
+        self.assertEqual(body, 'static inline s32 one(void) { return 1; }\n\nvoid func_00100000(void)\n{\n}')
+
+
+class CastForms(unittest.TestCase):
+    BODY = ('s16 func_00100000(s32 arg0)\n{\n    u8 var_v0;\n    __typeof__(arg0) tmp1 = arg0;\n    var_v0 = (u8) tmp1;\n'
+            '    *(f32 *)&((A *)p)->mField3F = 0.0f;\n    return var_v0;\n}')
+
+    def test_each_kind_of_change(self):
+        forms = cast_forms.forms(self.BODY)
+        for text in ('var_v0 = tmp1;', '*(s8 *)&((A *)p)->mField3F = 0;', '    s32 var_v0;', 's32 func_00100000(s32 arg0)', '(u8) (arg0);'):
+            self.assertTrue(any(text in form for form in forms), text)
+
+    def test_no_repeats_and_never_the_same(self):
+        forms = cast_forms.forms(self.BODY)
+        self.assertEqual(len(forms), len(set(forms)))
+        self.assertNotIn(self.BODY, forms)
 
 
 class KeptStart(unittest.TestCase):

@@ -12,7 +12,7 @@ void func_002C28C0();       // 0x002C28C0
 void func_002C2BE0();       // 0x002C2BE0
 void func_002C33F0(s16);    // 0x002C33F0
 void func_002C3430();       // 0x002C3430
-void func_002C3590(s16);    // 0x002C3590
+void func_002C3590(s16 arg0);    // 0x002C3590
 void func_002C4570();       // 0x002C4570
 void func_002C6A08();       // 0x002C6A08
 void func_002C6A98();       // 0x002C6A98
@@ -773,3 +773,13 @@ extern s16 data_00670600;
 extern s16 data_008177C0[];
 extern s32 data_006708C0;
 
+extern s16 data_008177C0[];
+
+/* Synthesized from m2c (0x002C3590) */
+void func_002C3590(s16 arg0)
+{
+    if (data_00670600 != 1)
+    {
+        data_008177C0[data_006708C0++] = arg0;
+    }
+}

@@ -328,3 +328,28 @@ void func_004C48F8(s32 arg0)
         func_004C4648();
     }
 }
+
+void func_0048E498(s32, void *);
+
+/* Synthesized from m2c (0x004C7F60) */
+typedef struct UnkObj4C7F60
+{
+    u16 mField00; /* 0x00 */
+    char pad02[0x2];
+    u16 mField04; /* 0x04 */
+    char pad06[0x2];
+    u16 mField08; /* 0x08 */
+} UnkObj4C7F60;
+
+void func_004C7F60(UnkObj4C7F60 *arg0, s32 arg1)
+{
+    s16 v[3];
+
+    v[0] = *(s32 *)&arg0->mField00;
+    v[1] = *(s32 *)&arg0->mField04;
+    v[2] = *(s32 *)&arg0->mField08;
+    func_0048E498(arg1, v);
+    *(s32 *)&arg0->mField00 = v[0];
+    *(s32 *)&arg0->mField04 = v[1];
+    *(s32 *)&arg0->mField08 = v[2];
+}

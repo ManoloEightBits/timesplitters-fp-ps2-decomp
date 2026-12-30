@@ -116,7 +116,7 @@ s32 func_00263BD8(void)
 }
 
 extern u8 data_00628E9D;
-s32 func_00263C48();
+s32 func_00263C48(void);
 
 /* Synthesized from m2c (0x00263CC8) */
 s32 func_00263CC8(void)
@@ -279,3 +279,30 @@ void func_00261EE0(s32 arg0)
 extern u8 data_00628E9D;
 extern u8 data_00628E9E;
 
+/* Synthesized from m2c (0x00263C48) */
+s32 func_00263C48(void)
+{
+    s32 var_v0;
+    s32 mode = data_00628E9D;
+
+    if ((!mode) || ((var_v0 = 1, (!(4 > mode))) && (mode != 6)))
+    {
+        switch (data_00628E9E)
+        {
+        case 5:
+        case 6:
+        case 7:
+        case 9:
+        case 11:
+        case 12:
+        case 15:
+        case 18:
+            var_v0 = 1;
+            break;
+        default:
+            var_v0 = 0;
+            break;
+        }
+    }
+    return var_v0;
+}

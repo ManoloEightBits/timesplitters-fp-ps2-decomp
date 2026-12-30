@@ -441,7 +441,7 @@ s32 func_0029E360(UnkObj29E360 *arg0)
     return 0;
 }
 
-void func_00107C90(s32);
+void memFree(s32);
 
 #ifdef NON_MATCHING
 /* 69 vs 66 insns; data_00814578 hoisted to $s2 */
@@ -481,10 +481,62 @@ void func_0029C588(void)
                 } while (data_00814578 != -1);
             }
         }
-        func_00107C90(data_00814574);
-        func_00107C90(data_00814570);
+        memFree(data_00814574);
+        memFree(data_00814570);
         data_00814570 = data_00814574 = 0;
         data_00814578 = data_0081457C = 0;
     }
 }
 #endif
+
+/* Synthesized from m2c (0x0029E578) */
+typedef struct UnkObj29E578
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj29E578;
+typedef struct UnkObj29E578_temp_a5
+{
+    char pad00[0x148];
+    s32 mField148; /* 0x148 */
+} UnkObj29E578_temp_a5;
+typedef struct UnkObj29E578_var_a7
+{
+    char pad00[0x78];
+    u32 mField78; /* 0x78 */
+    char pad7C[0x2C];
+    s32 mFieldA8; /* 0xA8 */
+} UnkObj29E578_var_a7;
+typedef struct UnkObj29E578_var_t2
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj29E578_var_t2;
+
+s32 func_0029E578(UnkObj29E578 *arg0, void **arg1)
+{
+    UnkObj29E578_temp_a5 *obj = (UnkObj29E578_temp_a5 *)arg0->mField7C;
+    void *p;
+    s32 i;
+
+    for (i = 0; i < obj->mField148; i++)
+    {
+        if (((UnkObj29E578_var_a7 *)((u8 *)obj + i * 0x34))->mField78 && ((UnkObj29E578_var_a7 *)((u8 *)obj + i * 0x34))->mFieldA8 == 0)
+        {
+            p = propFromHandle64A4D4((u32 *)&((UnkObj29E578_var_a7 *)((u8 *)obj + i * 0x34))->mField78);
+            if (p != ((void *)0))
+            {
+                if (arg1 != ((void *)0))
+                {
+                    *arg1 = (void *)p;
+                }
+                return 1;
+            }
+        }
+    }
+    if (arg1 != ((void *)0))
+    {
+        *arg1 = ((void *)0);
+    }
+    return 0;
+}

@@ -92,10 +92,10 @@ def keep(cand, best, body, decls):
     (KEPT / f'{cand[0]:08X}.json').write_text(json.dumps({'from': key_of(cand), 'best': best, 'body': body, 'decls': decls}, indent=1))
 
 
-def from_saved(words):
+def from_saved(words, only=None):
     """The drafts that draft_permute.py left within so many words, with the best form it saved in place of the converted one."""
     out = []
-    for cand in draft_lab.load(0, 100000):
+    for cand in draft_lab.load(0, 100000, only):
         path = tsfp_paths.WORK / 'draft_permute' / f'{cand[0]:08X}.json'
         saved = json.loads(path.read_text()) if path.exists() else {}
         if 0 < saved.get('best', [0, 0])[1] <= words:

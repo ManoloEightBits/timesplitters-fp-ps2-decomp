@@ -178,6 +178,7 @@ void func_001BE120(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 }
 
 struct UnkObj1BF1D8;
+struct UnkObj1BF1D8;
 void camInitViewData(struct UnkObj1BF1D8 *arg0, s32 arg1);
 void func_00231468();
 
@@ -587,7 +588,8 @@ block_6:
     }
 }
 
-f32 func_001BF6C0();
+struct UnkObj1BF6C0;
+f32 func_001BF6C0(struct UnkObj1BF6C0 *arg0);
 
 /* Synthesized from m2c (0x001BF1D8) */
 typedef struct UnkObj1BF1D8
@@ -663,7 +665,7 @@ void camInitViewData(UnkObj1BF1D8 *arg0, s32 arg1)
     }
     else
     {
-        arg0->mField384 = func_001BF6C0();
+        arg0->mField384 = func_001BF6C0(arg0);
         arg0->mField388 = func_001BF6C0(arg0);
         arg0->mField38C = func_001BF6C0(arg0);
         arg0->mField390 = func_001BF6C0(arg0);
@@ -744,4 +746,23 @@ block_4:
         var_v0 = ((void *)0);
     }
     return var_v0;
+}
+
+/* Synthesized from m2c (0x001BF6C0) */
+typedef struct UnkObj1BF6C0
+{
+    char pad00[0x254];
+    s32 mField254; /* 0x254 */
+    s32 mField258; /* 0x258 */
+} UnkObj1BF6C0;
+
+f32 func_001BF6C0(UnkObj1BF6C0 *arg0)
+{
+    u8 *cam = (u8 *)arg0 + 0x224;
+
+    if (*(s32 *)(cam + 0x30) == 0 && *(s32 *)(cam + 0x34) == 1)
+    {
+        return 45.0f;
+    }
+    return 55.0f;
 }

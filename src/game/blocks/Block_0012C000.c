@@ -738,3 +738,25 @@ s32 func_0012CF20(UnkObj12CF20 *arg0)
     }
     return 1;
 }
+
+/* Synthesized from m2c (0x0012F928) */
+typedef struct UnkObj12F928
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj12F928;
+typedef struct UnkObj12F928_temp_t0
+{
+    char pad00[0xD4];
+    s32 mFieldD4; /* 0xD4 */
+    char padD8[0x54];
+    s32 mField12C; /* 0x12C */
+} UnkObj12F928_temp_t0;
+
+s32 func_0012F928(UnkObj12F928 *arg0, s64 arg1)
+{
+    UnkObj12F928_temp_t0 *obj = (UnkObj12F928_temp_t0 *)arg0->mField04;
+
+    return (((s32 *)data_006227BC)[obj->mFieldD4] && (((s64 *)&data_006227C0)[obj->mFieldD4] & arg1))
+        || (((s32 *)data_006227BC)[obj->mField12C] && (((s64 *)&data_006227C0)[obj->mField12C] & arg1));
+}

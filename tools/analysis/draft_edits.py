@@ -10,8 +10,10 @@
 FILE.py defines EDITS = {address: [form, ...]}; a form is a list of (what, text):
   ('BODY', text)   the text after the function's opening brace
   ('DECL', text)   a prototype or an extern, in place of the draft's for the same name
+  ('BEFORE', text) an inline function or a macro, above the function (a DECL is dropped if it names a global the block has)
   (old, new)       a replacement in the draft, signature included, for a function that returns something after all
 
+`try --saved` starts from the best form that draft_permute.py saved (what `closest.py --saved` prints), for the replacements.
 Compared with `draft_lab.py try`, the file only holds what changes: signature, types and prototypes come from the draft.
 Reads the game at run time and stores none of it.
 """
@@ -58,6 +60,8 @@ def edited(address, body, decls, form):
         elif what == 'DECL':
             name = declared(text)
             decls = [d for d in decls if declared(d) != name] + [text]
+        elif what == 'BEFORE':
+            body = f'{text}\n\n{body}'
         elif what not in body:
             raise SystemExit(f'{address:08X}: the draft does not have {what!r}')
         else:
@@ -151,6 +155,8 @@ def keep(paths):
 
 
 def main(argv):
+    saved = '--saved' in argv
+    argv = [a for a in argv if a != '--saved']
     if len(argv) < 2 or argv[0] not in ('read', 'try', 'side', 'diff', 'keep') or (argv[0] == 'side' and (len(argv) < 6 or len(argv) % 4 != 2)) or (argv[0] == 'diff' and len(argv) != 4):
         raise SystemExit(__doc__)
     closest.start()
@@ -164,7 +170,8 @@ def main(argv):
         side(argv[1], [(int(a, 16), int(n), int(s, 16), int(e, 16)) for a, n, s, e in zip(*(argv[k::4] for k in range(2, 6)))])
         return
     wanted = {int(a, 16) for a in argv[1:]} if argv[0] == 'read' else runpy.run_path(argv[1])['EDITS']
-    cands = {c[0]: c for c in map(closest.with_kept, draft_lab.load(0, 100000, set(wanted)))}
+    loaded = closest.from_saved(999, set(wanted)) if saved else map(closest.with_kept, draft_lab.load(0, 100000, set(wanted)))
+    cands = {c[0]: c for c in loaded}
     for address in sorted(set(wanted) - set(cands)):
         print(f'{address:08X}: no open draft')
     if argv[0] == 'read':
@@ -173,7 +180,12 @@ def main(argv):
             print(f'=== {address:08X} {cand[1]} B, {count:g} instructions\n{compact(address, cand[3])}')
             print([d for d in cand[4] if '(' in d], *lines[:16], sep='\n')
         return
-    jobs = [(cands[a], n, *edited(a, *cands[a][3:5], form)) for a, forms in wanted.items() if a in cands for n, form in enumerate(forms)]
+    jobs = []
+    for address, number, form in ((a, n, form) for a, forms in wanted.items() if a in cands for n, form in enumerate(forms)):
+        try:
+            jobs.append((cands[address], number, *edited(address, *cands[address][3:5], form)))
+        except SystemExit as e:  # one bad replacement does not stop the rest
+            print(f'form {number}, {e}')
     with ProcessPoolExecutor(8, multiprocessing.get_context('fork')) as pool:
         results = list(pool.map(measure, jobs))
     out = 'FORMS = {}\n'

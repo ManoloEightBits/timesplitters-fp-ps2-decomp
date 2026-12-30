@@ -840,3 +840,13 @@ void func_002BF6B8(void)
         var_s0 += 1;
     } while (var_s0 < 0x30);
 }
+
+s32 func_0057FCE8();
+
+/* Synthesized from m2c (0x002BEFE8) */
+void func_002BEFE8(s32 arg0)
+{
+    s32 *slot = &((s32 *)&data_0066EE40)[arg0];
+
+    *slot = func_0057FCE8();
+}

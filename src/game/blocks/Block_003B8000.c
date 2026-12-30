@@ -623,3 +623,50 @@ s32 func_003B8BB8(s32 arg0)
 
     return entry->mField04 ? pad : -1;
 }
+
+void func_0028ABF0();
+
+/* Synthesized from m2c (0x003B9628) */
+typedef struct UnkObj3B9628
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj3B9628;
+typedef struct UnkObj3B9628_temp_s0
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0xBF0];
+    void *mFieldBF8; /* 0xBF8 */
+} UnkObj3B9628_temp_s0;
+typedef struct UnkObj3B9628_temp_t1
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+    char pad3C[0x30];
+    s32 mField6C; /* 0x6C */
+} UnkObj3B9628_temp_t1;
+typedef struct UnkObj3B9628_temp_t1_2
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj3B9628_temp_t1_2;
+
+void func_003B9628(UnkObj3B9628 *arg0)
+{
+    UnkObj3B9628_temp_t1_2 *q;
+    UnkObj3B9628_temp_s0 *obj = (UnkObj3B9628_temp_s0 *)arg0->mField7C;
+
+    if (((UnkObj3B9628_temp_t1 *)obj->mFieldBF8)->mField6C && func_0028ABF0 == ((UnkObj3B9628_temp_t1 *)obj->mFieldBF8)->mField6C)
+    {
+        q = ((struct { s32 pad[4]; UnkObj3B9628_temp_t1_2 *q; s32 end[3]; } *)&data_006B00B0)[func_003BA568(((UnkObj3B9628_temp_t1 *)obj->mFieldBF8)->mField38)].q;
+        if (q && q->mField20 == 8)
+        {
+            obj->mField04 = q;
+        }
+        else
+        {
+            obj->mField04 = ((void *)0);
+        }
+    }
+}

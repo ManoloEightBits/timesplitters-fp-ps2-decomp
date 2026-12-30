@@ -1678,3 +1678,20 @@ block_4:
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x004D6320) */
+typedef struct UnkObj4D6320
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s16 mField08; /* 0x08 */
+    s16 mField0A; /* 0x0A */
+} UnkObj4D6320;
+
+void func_004D6320(UnkObj4D6320 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    arg0->mField00 = arg1;
+    arg0->mField08 = func_004D62A0(arg2);
+    arg0->mField0A = arg4;
+    arg0->mField04 = func_004D6220(arg2, arg3);
+}

@@ -1544,3 +1544,41 @@ void func_004CFFB8(UnkObj4CFFB8 *arg0, s32 arg1)
         }
     }
 }
+
+void func_00226E50(s32, s32);
+s32 func_004B9108(void *, s32);
+
+/* Synthesized from m2c (0x004CFB30) */
+typedef struct UnkObj4CFB30_temp_s1
+{
+    char pad00[0x70];
+    s32 mField70; /* 0x70 */
+    char pad74[0xC];
+    s32 mField80; /* 0x80 */
+} UnkObj4CFB30_temp_s1;
+typedef struct UnkObj4CFB30_elem
+{
+    char pad00[0x124];
+    s32 mField124; /* 0x124 */
+    s32 mField128; /* 0x128 */
+} UnkObj4CFB30_elem;
+
+void func_004CFB30(void)
+{
+    UnkObj4CFB30_elem *all = (UnkObj4CFB30_elem *)&data_006A7C78;
+    UnkObj4CFB30_temp_s1 *item;
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < all->mField124; i++)
+    {
+        item = (UnkObj4CFB30_temp_s1 *)(all->mField128 + i * 0x8C);
+        if (item->mField80 == 0xA)
+        {
+            for (j = 0; j < item->mField70; j++)
+            {
+                func_00226E50(func_004B9108(item, j), *(s32 *)((u8 *)item + 0x24 + j * 8));
+            }
+        }
+    }
+}

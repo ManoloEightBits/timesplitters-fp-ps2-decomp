@@ -6,7 +6,8 @@ void func_003456A0(void)
 
 }
 
-void func_00346B90();
+struct UnkObj346B90;
+void func_00346B90(struct UnkObj346B90 *arg0);
 void func_0018C060();
 
 /* Synthesized from m2c (0x00346C18) */
@@ -465,4 +466,44 @@ void func_00347DE8(UnkObj347DE8 *arg0)
             func_001E2720(0x26, 0x17, temp_s0, sp0, 0, 0, 1, 0);
         }
     }
+}
+
+s32 func_00396398(s32, void **, s32);
+
+/* Synthesized from m2c (0x00346B90) */
+typedef struct UnkObj346B90
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x58];
+    s32 mField60; /* 0x60 */
+} UnkObj346B90;
+typedef struct UnkObj346B90_temp_t2
+{
+    char pad00[0x18];
+    void *mField18; /* 0x18 */
+} UnkObj346B90_temp_t2;
+typedef struct UnkObj346B90_elem
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj346B90_elem;
+typedef struct UnkObj346B90_sp0
+{
+    char pad00[0x10];
+} UnkObj346B90_sp0;
+
+void func_00346B90(UnkObj346B90 *arg0)
+{
+    UnkObj346B90_sp0 sp0;
+    s32 n;
+    s32 i;
+
+    ((UnkObj346B90_elem *)arg0->mField04)->mField40 = 0;
+    n = func_00396398(arg0->mField60, (void **)&sp0, 3);
+    for (i = 0; i < n; i++)
+    {
+        **(s32 **)(*(s32 *)(((s32 *)&sp0)[i] + 0x7C) + 0x18) &= ~0x90;
+    }
+    func_0018C060(arg0, 3, 0);
 }

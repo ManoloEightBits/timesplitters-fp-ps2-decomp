@@ -891,3 +891,15 @@ s32 func_002CB390(s32 arg0, s32 arg1, s32 arg2, f32 fparg0, f32 fparg1, f32 fpar
     }
     return var_a6;
 }
+
+extern s32 data_0066937C;
+
+/* Synthesized from m2c (0x002CB838) */
+void zbtestAdvanceAddPtr(void)
+{
+    data_0081DC60 = 0;
+    data_0081D3C4 = (data_0081D3C4 + 1) % 4;
+    data_00661CDC = 0;
+    ((f32 *)&data_0081D3D0)[data_0081D3C4] = 0.0f;
+    ((s32 *)&data_0081D3E0)[data_0081D3C4] = data_0066937C;
+}

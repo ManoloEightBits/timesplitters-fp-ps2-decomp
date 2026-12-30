@@ -1094,3 +1094,15 @@ void func_0039E4B0(UnkObj39E4B0 *arg0, UnkObj39E4B0_arg1 *arg1)
         func_002E77A8(*(void **)&arg1->mField7C);
     }
 }
+
+/* Synthesized from m2c (0x0039F4A0) */
+typedef struct UnkObj39F4A0_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj39F4A0_elem;
+
+void func_0039F4A0(s32 arg0)
+{
+    ((s32 *)&data_006AAAC8)[((UnkObj39F4A0_elem *)&data_006AAAC8)->mField14++] = arg0;
+}

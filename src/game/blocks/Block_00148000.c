@@ -161,7 +161,7 @@ s32 func_0014A160(u32 arg0)
 
 extern s32 data_007BC858;
 extern char data_007BC860;
-s32 func_0014A628(void *, s32, s32);
+s32 func_0014A628(void *arg0, s32 arg1, s32 arg2);
 
 /* Synthesized from m2c (0x0014A6D0) */
 typedef struct UnkObj14A6D0_elem
@@ -559,7 +559,7 @@ void func_0014BF30(UnkObj14BF30 *arg0, s32 arg1, s32 arg2, s32 arg3)
     return;
 }
 
-void func_005DA340(s32);
+s32 func_005DA340(s32);
 
 /* Synthesized from m2c (0x0014A238) */
 typedef struct UnkObj14A238_temp_s0
@@ -1064,4 +1064,19 @@ block_7:
         }
     }
     data_007C0910 = 0;
+}
+
+/* Synthesized from m2c (0x0014A628) */
+s32 func_0014A628(void *arg0, s32 arg1, s32 arg2)
+{
+    s32 i;
+
+    for (i = 0; i < arg1; i++)
+    {
+        if (func_005DA074(arg2, (s32)((u8 *)arg0 + 4 + i * 0x114)) == 0 && func_005DA340(arg2) == func_005DA340((s32)((u8 *)arg0 + 4 + i * 0x114)))
+        {
+            return i;
+        }
+    }
+    return -1;
 }

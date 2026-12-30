@@ -1271,3 +1271,27 @@ void func_00189A08(s32 arg0, s32 (*arg1)(s32, s32, s32), s32 arg2, s32 arg3, s32
     }
     return;
 }
+
+extern char data_007D9BF0;
+
+/* Synthesized from m2c (0x00188378) */
+typedef struct UnkObj188378_temp_v0
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x4];
+    s16 mField06; /* 0x06 */
+} UnkObj188378_temp_v0;
+
+s32 r_findroute(s32 *arg0, s32 arg1)
+{
+    s32 i;
+
+    for (i = *arg0; i >= 0; i = ((UnkObj188378_temp_v0 *)(&data_007D9BF0 + i * 0x10))->mField00)
+    {
+        if (((UnkObj188378_temp_v0 *)(&data_007D9BF0 + i * 0x10))->mField06 == arg1)
+        {
+            return i;
+        }
+    }
+    return -1;
+}

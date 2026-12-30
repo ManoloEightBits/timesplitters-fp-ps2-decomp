@@ -337,3 +337,29 @@ void func_001E43D0(s32 arg0)
     }
 }
 #endif
+
+/* Synthesized from m2c (0x001E35C0) */
+typedef struct UnkObj1E35C0_var_t2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x104];
+    s32 mField108; /* 0x108 */
+} UnkObj1E35C0_var_t2;
+
+s32 func_001E35C0(s32 arg0)
+{
+    s32 n = 0;
+    s32 i = func_001E3398();
+    s32 end = func_001E33C0() + 1;
+
+    for (; i < end; i++)
+    {
+        u8 *obj = (u8 *)(i * 0x230 + data_007FD314);
+
+        if (*(s32 *)obj == 0x10 && *(s32 *)(obj + 0x108) && *(s32 *)(obj + 0x108) == arg0)
+        {
+            n++;
+        }
+    }
+    return n;
+}

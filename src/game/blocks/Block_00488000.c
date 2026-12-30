@@ -456,3 +456,34 @@ s32 func_00489298(u32 arg0)
     return res;
 }
 #endif
+
+/* Synthesized from m2c (0x00489DB0) */
+typedef struct UnkObj489DB0_elem
+{
+    char pad00[0x9];
+    s8 mField09; /* 0x09 */
+} UnkObj489DB0_elem;
+
+void func_00489DB0(s32 arg0, s32 arg1)
+{
+    ((UnkObj489DB0_elem *)MM_FileGetChunk(arg1, 0xC77668))->mField09 = arg0;
+}
+
+/* Synthesized from m2c (0x00489AD8) */
+typedef struct UnkObj489AD8_var_t3
+{
+    char pad00[0x40];
+    void *mField40; /* 0x40 */
+} UnkObj489AD8_var_t3;
+
+s32 func_00489AD8(s32 arg0)
+{
+    s32 n = 0;
+    void *p;
+
+    for (p = data_006C42C4; p != ((void *)0) && p != (void *)arg0; p = *(void **)((u8 *)p + 0x40))
+    {
+        n++;
+    }
+    return n;
+}

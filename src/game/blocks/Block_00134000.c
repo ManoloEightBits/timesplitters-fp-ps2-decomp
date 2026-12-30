@@ -1089,3 +1089,27 @@ s32 AllocMem(s32 arg0)
     return ret;
 }
 #endif
+
+/* Synthesized from m2c (0x00135820) */
+typedef struct UnkObj135820_temp_t3
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    void *mField10; /* 0x10 */
+} UnkObj135820_temp_t3;
+
+s32 func_00135820(s32 arg0, s32 arg1)
+{
+    s32 key = func_00274388(arg1);
+    s32 i;
+
+    for (i = 0; i < ((UnkObj135820_temp_t3 *)(0x1C * arg0 + &data_007A0648))->mField08; i++)
+    {
+        if (((s32 *)((UnkObj135820_temp_t3 *)(0x1C * arg0 + &data_007A0648))->mField10)[i * 4] == key)
+        {
+            return i;
+        }
+    }
+    return -1;
+}

@@ -623,3 +623,17 @@ void func_00524118(UnkObj524118 *arg0, UnkObj524118_arg1 *arg1)
         }
     }
 }
+
+/* Synthesized from m2c (0x00527C20) */
+f32 func_00527C20(s32 arg0)
+{
+    if (data_006EEC44 < 0 && data_006B3CD0 != 1 && data_006EEC3C == 0)
+    {
+        if (arg0 == 0 || arg0 == 2)
+        {
+            return 2.0f;
+        }
+        return 50.0f;
+    }
+    return 0.0f;
+}

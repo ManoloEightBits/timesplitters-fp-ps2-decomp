@@ -833,3 +833,22 @@ loop_1:
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x00500AA8) */
+typedef struct UnkObj500AA8_elem
+{
+    char pad00[0x2FC];
+    s32 mField2FC; /* 0x2FC */
+} UnkObj500AA8_elem;
+
+void func_00500AA8(s32 arg0)
+{
+    struct { char pad[0x2FA]; s8 a[2]; s32 b[4]; } *p = (void *)&data_006E41B0;
+    s32 i;
+
+    for (i = 0; i < 8; i++)
+    {
+        p[i].b[arg0] = 0;
+        p[i].a[arg0] = 0;
+    }
+}

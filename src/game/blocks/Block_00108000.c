@@ -866,3 +866,20 @@ f32 func_0010B248(s32 arg0)
     func_0010B6C8(&sp0, &sp4, arg0, 1);
     return sp0;
 }
+
+/* Synthesized from m2c (0x00109048) */
+typedef struct UnkObj109048_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj109048_elem;
+
+void func_00109048(s32 arg0)
+{
+    arg0 += 0x8000;
+    if (((UnkObj109048_elem *)&data_00780900)->mField08 == 0 && ((UnkObj109048_elem *)&data_00780900)->mField0C == 0)
+    {
+        func_001091E8(1, arg0);
+    }
+}

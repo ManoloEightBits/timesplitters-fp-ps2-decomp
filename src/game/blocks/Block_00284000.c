@@ -614,3 +614,21 @@ extern s32 data_0066B910;
 
 extern s32 data_0066B910;
 
+/* Synthesized from m2c (0x00286A38) */
+s32 func_00286A38(s32 arg0, s32 arg1)
+{
+    s32 hi;
+    s32 lo;
+
+    if (arg0 > arg1)
+    {
+        hi = arg0;
+        lo = arg1;
+    }
+    else
+    {
+        hi = arg1;
+        lo = arg0;
+    }
+    return data_0066B910 + ((((hi * (hi - 1)) >> 1) + lo) * 0xC);
+}

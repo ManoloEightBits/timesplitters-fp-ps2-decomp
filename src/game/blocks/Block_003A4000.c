@@ -201,3 +201,33 @@ void func_003A7F60(s32 arg0, UnkObj3A7F60_arg1 *arg1, u32 arg2, f32 fparg0, f32 
     }
     return;
 }
+
+extern f32 data_00669388;
+
+/* Synthesized from m2c (0x003A63D0) */
+void func_003A63D0(f32 *arg0, f32 fparg0, f32 fparg1)
+{
+    f32 d = fparg0 - *arg0;
+
+    while (d <= -180.0f)
+    {
+        d += 360.0f;
+    }
+    while (d > 180.0f)
+    {
+        d -= 360.0f;
+    }
+    fparg1 *= data_00669388;
+    if (fabsf(d) < fparg1)
+    {
+        *arg0 = fparg0;
+    }
+    else if (d > 0.0f)
+    {
+        *arg0 += fparg1;
+    }
+    else
+    {
+        *arg0 -= fparg1;
+    }
+}

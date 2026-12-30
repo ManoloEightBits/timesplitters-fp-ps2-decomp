@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x001EC000..0x001EFFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -150,4 +151,52 @@ void func_001EC338(UnkObj1EC338 *arg0)
     func_0021D570(0, &data_007FE978, 0, pos, &up);
     func_001E2720(0xD, 0, pos, 0, arg0->mField110, 0, 1, 1.0f);
     return;
+}
+
+extern void * data_00650008;
+
+/* Synthesized from m2c (0x001EE980) */
+typedef struct UnkObj1EE980
+{
+    char pad00[0x10C];
+    void *mField10C; /* 0x10C */
+} UnkObj1EE980;
+typedef struct UnkObj1EE980_temp_t3
+{
+    char pad00[0x150];
+    void *mField150; /* 0x150 */
+} UnkObj1EE980_temp_t3;
+typedef struct UnkObj1EE980_temp_t3_3
+{
+    char pad00[0x214];
+    s32 mField214; /* 0x214 */
+} UnkObj1EE980_temp_t3_3;
+typedef struct UnkObj1EE980_temp_t3_4
+{
+    char pad00[0x214];
+    s32 mField214; /* 0x214 */
+    char pad218[0x4];
+    s32 mField21C; /* 0x21C */
+} UnkObj1EE980_temp_t3_4;
+
+s32 func_001EE980(UnkObj1EE980 *arg0)
+{
+    s32 kind = -1;
+    s32 flag;
+
+    if (arg0->mField10C && *(s32 *)((s32)arg0->mField10C + 0x150))
+    {
+        s32 *obj = (*(s32 ***)((s32)arg0->mField10C + 0x150))[2];
+
+        if (obj)
+        {
+            kind = obj[0x85];
+        }
+    }
+    if (*(s32 *)((u8 *)currentview + 0x214) == kind)
+    {
+        flag = *(s32 *)((u8 *)currentview + 0x21C) & 4;
+        return flag != 0;
+    }
+    return 0;
 }

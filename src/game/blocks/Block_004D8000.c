@@ -1646,3 +1646,28 @@ void func_004D9F00(UnkObj4D9F00 *arg0)
     }
 }
 #endif
+
+s32 func_004D9490(void *, s32);
+s32 func_004F5550();
+
+/* Synthesized from m2c (0x004D9568) */
+typedef struct UnkObj4D9568
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+} UnkObj4D9568;
+
+void func_004D9568(UnkObj4D9568 *arg0, s32 arg1)
+{
+    if (arg0->mField20 != 0x400000 && arg0->mField20 != 0x10000000)
+    {
+        if (func_004F5550())
+        {
+            func_004D9448(arg0);
+        }
+        else if (data_00628E9D == 3 && func_004D9490(arg0, arg1))
+        {
+            func_004D9448(arg0);
+        }
+    }
+}

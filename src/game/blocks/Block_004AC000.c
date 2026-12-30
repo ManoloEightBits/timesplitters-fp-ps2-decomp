@@ -1228,3 +1228,24 @@ void func_004AE2D0(UnkObj4AE2D0 *arg0, s32 arg1)
         func_0014F8D0(arg0, data_006C3E60, func_004AAE88, func_004AAE60);
     }
 }
+
+/* Synthesized from m2c (0x004AF8E0) */
+typedef struct UnkObj4AF8E0_var_a1
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj4AF8E0_var_a1;
+
+void *func_004AF8E0(s32 arg0, void *arg1)
+{
+    s32 i;
+
+    for (i = 0; i < data_006C3E60->mField41DC; i++)
+    {
+        if (*(s32 *)((u8 *)arg1 + i * 0x20 + 0x18) == arg0)
+        {
+            return (u8 *)arg1 + i * 0x20;
+        }
+    }
+    return ((void *)0);
+}

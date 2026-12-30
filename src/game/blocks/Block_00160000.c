@@ -1612,3 +1612,29 @@ void guiDrawButton(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     dlSelectTextureKick(arg2);
     dlTextureRectangle(arg0, arg1, arg0 + 0x18, arg1 + 0x16, 0, 0, temp_s0 * 0x10, temp_s1, (!(!arg3)) ? 0x7F7F7F7F : 0x5F5F5F3F);
 }
+
+void mcardReset();
+void func_00116048();
+void func_002C8218();
+
+/* Synthesized from m2c (0x00163270) */
+void func_00163270(void)
+{
+    s32 i;
+
+    data_00645760 = 1;
+    func_00164368(1);
+    if (lvlevelnum == 0x65 || lvlevelnum == 0x66 || lvlevelnum == 0x6A || lvlevelnum == 0x6B || lvlevelnum == 0x67)
+    {
+        if (lvlevelnum != 0x67)
+        {
+            mcardReset();
+        }
+        func_00116048();
+        func_002C8218();
+        for (i = 0; i < 4; i++)
+        {
+            *(s32 *)((u8 *)&data_00645768 + i * 0x224) = 0;
+        }
+    }
+}

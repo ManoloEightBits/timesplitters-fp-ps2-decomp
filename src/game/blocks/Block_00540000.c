@@ -1191,3 +1191,34 @@ void func_00540958(s32 arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x00540EA0) */
+typedef struct UnkObj540EA0
+{
+    char pad00[0x194];
+    void *mField194; /* 0x194 */
+} UnkObj540EA0;
+typedef struct UnkObj540EA0_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    char pad18[0x26];
+    s8 mField3E; /* 0x3E */
+} UnkObj540EA0_elem;
+
+void func_00540EA0(UnkObj540EA0 *arg0)
+{
+    s32 obj = (s32)func_0052FEF0();
+    s32 n = ((UnkObj540EA0_elem *)arg0->mField194)->mField14;
+
+    func_00540E78();
+    if (((UnkObj540EA0_elem *)(obj + n * 0xE))->mField3E)
+    {
+        data_00842C24 = n;
+        func_0055BE48(arg0, 0xF);
+    }
+    else
+    {
+        func_0055BE48(arg0, 0xE);
+    }
+}

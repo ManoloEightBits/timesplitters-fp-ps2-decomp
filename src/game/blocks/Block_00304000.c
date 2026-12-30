@@ -1660,3 +1660,16 @@ void func_00306428(s32 arg0)
     ((Save *)func_00141FF8(0))->b = value;
     return;
 }
+
+extern char data_006872B8;
+extern s32 data_006872E0;
+
+/* Synthesized from m2c (0x00305BE8) */
+void func_00305BE8(s32 arg0, s32 arg1)
+{
+    if (arg0 & 0xF6F0)
+    {
+        ((s16 *)&data_006872B8)[data_006872E0] = arg1 & 0xF6FF;
+        data_006872E0 = (data_006872E0 + 1) % 20;
+    }
+}

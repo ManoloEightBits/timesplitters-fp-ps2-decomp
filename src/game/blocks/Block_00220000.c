@@ -858,11 +858,18 @@ block_16:
     arg0->mField99 = 0U;
 }
 
-typedef struct UnkObj222F80 {
-    u8 pad00[0x30];
-    s32 mField30;
-    s32 mField34;
-} UnkObj222F80;
-
 extern s32 data_00660350;
 
+/* Synthesized from m2c (0x00222F80) */
+typedef struct UnkObj222F80
+{
+    char pad00[0x30];
+    s8 mField30; /* 0x30 */
+    char pad31[0x3];
+    s32 mField34; /* 0x34 */
+} UnkObj222F80;
+
+s32 func_00222F80(UnkObj222F80 *arg0)
+{
+    return (arg0->mField34 == 0xD5 || arg0->mField30 > 1) ? data_00660350 : arg0->mField34;
+}

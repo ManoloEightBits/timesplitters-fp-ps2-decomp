@@ -750,3 +750,37 @@ s32 func_0029A838(void)
     } while (var_t1 < 0x5D);
     return var_v0;
 }
+
+/* Synthesized from m2c (0x0029B5B8) */
+typedef struct UnkObj29B5B8
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x10];
+    f32 mField14; /* 0x14 */
+    char pad18[0x10];
+    f32 mField28; /* 0x28 */
+    char pad2C[0x14];
+    f32 mField40; /* 0x40 */
+    f32 mField44; /* 0x44 */
+} UnkObj29B5B8;
+
+static inline f32 atLeast(f32 a, f32 b)
+{
+    return a > b ? a : b;
+}
+
+void func_0029B5B8(UnkObj29B5B8 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+{
+    f32 k;
+
+    func_0029B568(arg0);
+    fparg0 = atLeast(fparg0, 0.15f);
+    fparg1 = atLeast(fparg1, 0.15f);
+    fparg2 = atLeast(fparg2, 0.15f);
+    arg0->mField44 = atLeast(fparg0 * fparg1 * fparg2 * fparg3, 0.5f);
+    arg0->mField40 = atLeast(arg0->mField44, 1.0f);
+    k = arg0->mField40 * 0.08333333f;
+    arg0->mField00 = k * (fparg1 * fparg1 + fparg2 * fparg2);
+    arg0->mField14 = k * (fparg0 * fparg0 + fparg2 * fparg2);
+    arg0->mField28 = k * (fparg0 * fparg0 + fparg1 * fparg1);
+}

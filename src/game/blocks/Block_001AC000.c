@@ -761,3 +761,38 @@ void func_001AF710(UnkObj1AF710 *arg0, s32 arg1, f32 fparg0)
         arg0->mFieldE64 = weapon->mField14;
     }
 }
+
+/* Synthesized from m2c (0x001AD3B0) */
+typedef struct UnkObj1AD3B0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj1AD3B0;
+typedef struct UnkObj1AD3B0_temp_a0
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+    char pad28[0x8];
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+} UnkObj1AD3B0_temp_a0;
+
+static inline s32 value1AD3B0(void *obj)
+{
+    s32 *p = obj;
+
+    if (p[9] > 0)
+    {
+        return p[9];
+    }
+    if (p[13] == -1)
+    {
+        return func_001ACFD0(p, p[12]);
+    }
+    return ((s32 *)p[12])[p[13]];
+}
+
+s32 func_001AD3B0(UnkObj1AD3B0 *arg0)
+{
+    return value1AD3B0((void *)arg0->mField7C);
+}

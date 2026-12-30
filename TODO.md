@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-30)
 
-State: 10,913 functions, 26.781% of the EE code (libraries 50.853%), rebuild byte-identical, no permuter running. First run
+State: 10,967 functions, 26.914% of the EE code (game 24.131%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
 `python3 tools/check_all.py` and `tools/py tools/test_tools.py`. Then, in this order:
 
 1. **The speech codec, `0x005B4FF8..0x005C55D8`, by hand.** 241 of its 274 functions match; 33 are left, and the drafts read well. Write the
@@ -29,8 +29,17 @@ State: 10,913 functions, 26.781% of the EE code (libraries 50.853%), rebuild byt
    tried), `func_005C8060` (2: `sdr` in the delay slot), `func_005A2A70`, `func_00594D00`.
 3. **Fesl and network by hand:** `func_00593280`, `func_005933A8`, `func_00590670`, `func_00590728`, `func_0059BB50`; open and close:
    `func_00561360` (4 of 78), `func_005653A0` (6 of 66), `func_0059C640` (5 of 32), `func_0059D470`.
-4. **The game's drafts the permuter improved:** about 1,950 closer forms are saved and `closest.py --saved` has not been run on them.
-   Another run over the libraries gives little: the third found no match in 25 minutes (52 drafts closer, saved).
+4. **The game's drafts the permuter improved:** `closest.py --saved 6 --show 456` listed 456 drafts within 6 words (2026-12-30); 54 of them are in now
+   (+6,896 B), nearly all written again as plain C (`docs/MATCHING.md`, "Drafts the random search left one or two instructions away"). Go on with the list:
+   the ones at 1.5 and 2.5 instructions first, 40 at a time in a file of `draft_edits.py try --saved`. `cast_forms.py` has been run on all of them.
+   About 130 drafts were looked at. Close, by hand (instructions/words that differ):
+   - `func_00134378` (0.5/4), `func_001D6F48` (0.5/3), `func_001D88F8` (0.5/2), `func_0038AEF8` (0.5/3), `func_00295210` (0.5/9), `func_004B5690` (0.5/2): only registers,
+     order or how an address is split;
+   - `func_0013B340`: `cast_forms.py` matches it with an `s8` result, no readable form does yet. `func_002C5538` is the same with a `__typeof__` copy of its parameter,
+     and `func_004B13E8`;
+   - `func_002D0EF8` (1.5/1: `movn` for `movz`), `func_00198550` (a method pointer loaded and tested twice), `func_00240EE8`, `func_0039CE58`,
+     `func_0039D5B0`, `func_00504000`, `func_00134BD0`, `func_001040C0`, `func_004D0370` (1.5 each);
+   - `func_003B86B0` matches alone but not with the rest of its block.
 5. **Names with one proof only** (`docs/BINARY.md`, last paragraphs of "Second sweep of 2026-12-29" and "Sweep of 2026-12-30"): `obEnd`, `musicStopClose`,
    `controllerTick`, `loadingReset`, `packfileRestart`, `bumpmapEnd`. The new names give more context to `ts2_calls.py votes` and `lay`.
 6. **Readability:** `func_00124050`, `func_001B5230`, `func_001C9560`, `func_00250CA8`, `func_0033ED18`, `func_0047D9B0`, `func_004BE300` and
