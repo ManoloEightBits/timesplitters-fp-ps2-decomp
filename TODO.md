@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-30)
 
-State: 11,057 functions, 27.187% of the EE code (game 24.436%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
+State: 11,073 functions, 27.250% of the EE code (game 24.507%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
 `python3 tools/check_all.py` and `tools/py tools/test_tools.py`. Then, in this order:
 
 1. **The speech codec, `0x005B4FF8..0x005C55D8`, by hand.** 241 of its 274 functions match; 33 are left, and the drafts read well. Write the
@@ -41,14 +41,16 @@ State: 11,057 functions, 27.187% of the EE code (game 24.436%, libraries 51.106%
      `func_00504000`, `func_00134BD0`, `func_001040C0`, `func_004D0370`, `func_001907C8`, `func_0033B230`, `func_00543C88`;
    - of the twelve that stored too early, seven are in now (2026-12-30). Left: `func_001ADFA8` (0.5/4: `$f0` and `$f1` swapped), `func_002DDBC0` (0.5/4 with
      `func_002CE698(arg0, 0)`: registers), `func_0033E350` (2.5/2), `func_002CD6F8` (2.5/4) and `func_0035EB78` (3.5/4);
-   - the packet's union and the inline sound of `docs/MATCHING.md` have not been tried on the other open functions that use them;
+   - `inline_forms.py` has tried the inline packet and sound on the 337 drafts that use them: 16 functions are in (2026-12-30). Nearest now: `func_002DE798` (0.5/3),
+     `func_0032EE00` (0.5/6: floating registers), `func_002DDBC0` (0.5), `func_001AF8D8` (2.5/3), `func_003F73D8` (3.5), `func_00425F08`, `func_00359B58`, `func_003DE068` (5.5),
+     `func_002DF340` (6.5). The two tags after a call are open (`func_00123FA8`): many functions repeat them;
    - `func_00358048`: the code matches with constants in the source, but not which constant each case returns (`docs/MATCHING.md`, "Constants do not count").
    **One hour of permuter** (the owner's choice, 2026-12-30): `permute_session.py start --hours 1 --within 24 --per-func 10 45 -w 12`, 1,353 drafts,
    5.8 million tries: 23 functions, all written again as plain C and in `src/`, and 35 drafts nearer (saved). It started from 215 forms written by hand
    that day (`draft_edits.py keep --saved`).
    **Thirty minutes more of permuter** (the owner's choice, 2026-12-30): `permute_session.py start --hours 0.5 --within 12 --per-func 20 60 -w 12 --seed 3012`,
    718 drafts, 3.4 million tries: 3 functions (`func_00107718`, `func_001BF550`, `func_0020DEC0`), in `src/` as plain C, and 14 drafts nearer (saved). It gives little now:
-   add rewrites before the next run. Next, by hand: the packet's union and the inline sound on the other open functions that use them.
+   add rewrites before the next run.
 5. **Names with one proof only** (`docs/BINARY.md`, last paragraphs of "Second sweep of 2026-12-29" and "Sweep of 2026-12-30"): `obEnd`, `musicStopClose`,
    `controllerTick`, `loadingReset`, `bumpmapEnd`, `ambientlightPreload`, `csPreLoad`, `soundRestart`. The new names give more context to `ts2_calls.py votes` and `lay`.
 6. **Readability:** `func_00124050`, `func_001B5230`, `func_001C9560`, `func_00250CA8`, `func_0033ED18`, `func_0047D9B0`, `func_004BE300` and

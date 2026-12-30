@@ -1988,6 +1988,27 @@ class LibraryNames(unittest.TestCase):
         self.assertEqual(apply_names.renamed_code(text, {0x100000: 'lgX'}, {}, 'printed'), '// name: printed\nvoid lgX(s32 a)\n{\n}\n')
 
 
+class InlineForms(unittest.TestCase):
+    def test_sound_with_its_position(self):
+        import inline_forms
+        text = ('void func_00100000(T *arg0)\n{\n    Block sp0;\n\n    func_00111B00(&sp0);\n    sp0.mField28 = 1;\n    sp0.mField00 = 5;\n'
+                '    sp0.mField1C = arg0->mField64;\n    sp0.mField20 = arg0->mField68;\n    sp0.mField24 = arg0->mField6C;\n    func_00111A00(&sp0);\n}')
+        new, inline = next(inline_forms.sound_forms(0x100000, text, False))
+        self.assertIn('    UnkObj100000_play(5, (f32 *)&arg0->mField64);\n', new)
+        self.assertNotIn('sp0', new)
+        self.assertIn('static inline void UnkObj100000_play(s32 id, f32 *pos)', inline)
+
+    def test_packet(self):
+        import inline_forms
+        g = '((T *)data_0076E90C)->mField'
+        text = (f'void f(void)\n{{\n    {g}03 = 0x30;\n    {g}00 = 2;\n    g();\n    {g}08 = 7;\n    {g}04 = p;\n    {g}0C = 8;\n'
+                '    data_0076E90C += 0x10;\n}')
+        new, inline = next(inline_forms.packet_forms(0x100000, text))
+        self.assertEqual(new, 'void f(void)\n{\n    g();\n    UnkObj100000_ref(2, (void *)(p), 7, 8);\n}')
+        self.assertIn('count = first;', inline)
+        self.assertEqual(list(inline_forms.packet_forms(0x100000, text.replace('    data_0076E90C += 0x10;\n', ''))), [])
+
+
 class NewMutations(unittest.TestCase):
     def step(self, name, body):
         import mutations

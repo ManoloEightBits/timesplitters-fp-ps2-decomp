@@ -376,3 +376,140 @@ f32 func_002D0FD0(f32 fparg0, s32 arg0)
     }
     return fparg0 / (f32)i;
 }
+
+/* Synthesized from m2c (0x002D03C8) */
+typedef struct UnkObj2D03C8_data_0076E90C
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    void *mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj2D03C8_data_0076E90C;
+typedef struct UnkObj2D03C8_temp_v0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj2D03C8_temp_v0;
+typedef struct UnkObj2D03C8_temp_v0_2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj2D03C8_temp_v0_2;
+typedef struct UnkObj2D03C8_temp_v0_3
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj2D03C8_temp_v0_3;
+typedef struct UnkObj2D03C8_temp_v0_4
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj2D03C8_temp_v0_4;
+typedef struct UnkObj2D03C8_temp_v0_5
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj2D03C8_temp_v0_5;
+typedef struct UnkObj2D03C8_temp_v0_6
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj2D03C8_temp_v0_6;
+typedef struct UnkObj2D03C8_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj2D03C8_elem;
+
+typedef struct UnkObj2D03C8_tag
+{
+    union { struct { u16 count; u8 pad02; u8 op; }; u32 word; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj2D03C8_tag;
+
+void func_002D03C8(s32 arg0)
+{
+    s32 *p = (s32 *)func_002CF978(0x20);
+
+    ((UnkObj2D03C8_tag *)gfxtag)->op = 0x30;
+    ((UnkObj2D03C8_tag *)gfxtag)->count = 2;
+    ((UnkObj2D03C8_tag *)gfxtag)->at = p;
+    ((UnkObj2D03C8_tag *)gfxtag)->s08 = 0x6C028008;
+    ((UnkObj2D03C8_tag *)gfxtag)->s0C = 0x8001;
+    gfxtag += 0x10;
+    *p++ = 0x10000000;
+    *p++ = 0xE;
+    *p++ = 0;
+    *p++ = arg0;
+    *p++ = 0;
+    *p++ = 0x4A;
+    *p++ = 0;
+    *p++ = 0x14000000;
+}
+
+/* Synthesized from m2c (0x002D18F0) */
+typedef struct UnkObj2D18F0_data_0076E90C
+{
+    char pad00[0x3];
+    s8 mField03; /* 0x03 */
+} UnkObj2D18F0_data_0076E90C;
+typedef struct UnkObj2D18F0_temp_t2
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x2];
+    void *mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj2D18F0_temp_t2;
+typedef struct UnkObj2D18F0_temp_v0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    u32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+} UnkObj2D18F0_temp_v0;
+
+typedef struct UnkObj2D18F0_tag
+{
+    union { struct { u16 count; u8 pad02; u8 op; }; u32 word; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj2D18F0_tag;
+
+void func_002D18F0(u32 arg0)
+{
+    s32 *p = (s32 *)func_002CF978(0x30);
+    s32 *q = p;
+
+    p[0] = arg0 & 0xFF;
+    p[1] = (arg0 >> 8) & 0xFF;
+    p[2] = (arg0 >> 16) & 0xFF;
+    p[3] = arg0 >> 24;
+    p[4] = 0x20000000;
+    p[5] = 0x55555555;
+    p[6] = 0x7E488098;
+    p[7] = 0x1400006D;
+    p[8] = 0x7E488098;
+    p[9] = 0x01000101;
+    p[10] = 0;
+    p[11] = 0;
+    ((UnkObj2D18F0_tag *)gfxtag)->op = 0x30;
+    ((UnkObj2D18F0_tag *)gfxtag)->count = 3;
+    ((UnkObj2D18F0_tag *)gfxtag)->at = p;
+    ((UnkObj2D18F0_tag *)gfxtag)->s08 = 0x01000100;
+    ((UnkObj2D18F0_tag *)gfxtag)->s0C = 0x30000000;
+    gfxtag += 0x10;
+}

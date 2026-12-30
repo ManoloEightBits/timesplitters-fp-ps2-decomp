@@ -707,6 +707,11 @@ in the rest, and `func_00111A00` takes it: 311 drafts do this and none matched b
 
 ## Packets of the DMA chain (2026-12-22)
 
+**A packet is an inline function of four arguments (2026-12-30):** `ref(count, at, vif0, vif1)` writes the tag through `gfxtag` and advances it, and
+`cnt(0x10000000, 0, 0x14000012, 0x11000000)` follows it when a matrix is sent. The address and the codes are loaded before the first store because they are arguments. Matches
+`func_002CFD50`, `func_005E2D00` and `func_00463340` (both tags); written out in the same order it also gives `func_002CFA00`, `func_002CFEF8`, `func_002D03C8` and
+`func_002D18F0`. `inline_forms.py` tries both. Still open with it: `func_00123FA8`, `func_00123EB0`, `func_00246490` (two tags after a call), `func_002DE798`, `func_002DDBC0`.
+
 **First form that matches (2026-12-30), `func_002CF618` and `func_002CFDD8`:** the count of the tag shares a union with a pointer, the rest is a plain structure, and the
 pointer advances after the last field: `struct { union { u16 count; void *next; }; void *at; s32 s08; s32 s0C; }`, with `gfxtag += 0x10;`. The order of the four fields
 hardly matters. Try it first; `func_002DDBC0` comes to 0.5 with it. What follows was written before.
@@ -1149,7 +1154,8 @@ that were never there. Written again as plain C from what the draft does, about 
   `void *` (`func_001BF7C0`, `func_00237640`, `func_00354C58`), or `char *` when it is added to (`func_004F53C0`). When the game keeps the order and ours does not, the field
   is a union (`func_0038AEF8`: `((union { void *p; s32 n; f32 f; } *)arg0)[1].p = p;`).
 - **A sound played at a position is an inline function:** `play(id, pos)` with the parameters block (`func_00111B00`, the fields, `func_00111A00`) inside it. Written out in
-  the caller, the stores of `+0x00` and `+0x28` come later than in the game (`func_001A2D48`, `func_0033C1B0`).
+  the caller, the stores of `+0x00` and `+0x28` come later than in the game (`func_001A2D48`, `func_0033C1B0`). `pos` is `&prop->mField64` or what `func_00199580` returns. The flag
+  `+0x28` is set before the number in some and after it in others: try both (`func_00425DE0`, `func_001B7768`). `inline_forms.py` tries it.
 - **A `nop` after a call whose slot could take the store before it:** the variable is `volatile` (`data_006B3CC4`, `func_00432798`, `func_00433190`).
 - **The old value stored, then the counter:** `*p = n++;` (`func_003970D8`); the drafts read it as the new one.
 - **A base address in a register of its own, with offsets from it:** a local pointer to a global structure (`func_00465B90`), or a structure with the

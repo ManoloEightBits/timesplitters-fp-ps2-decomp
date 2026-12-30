@@ -885,3 +885,72 @@ loop_1:
     void *tmp1 = var_t3;
     return tmp1 ? var_t1 : -1;
 }
+
+extern void * gfxtag;
+void dlSetClipTag(s32);
+void dlSetClip(s32, s32, s32, s32);
+void dlSetPerspectiveMatrix(s32);
+
+/* Synthesized from m2c (0x00463340) */
+typedef struct UnkObj463340_data_0076E90C
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj463340_data_0076E90C;
+typedef struct UnkObj463340_temp_s0
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+} UnkObj463340_temp_s0;
+typedef struct UnkObj463340_temp_t0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj463340_temp_t0;
+
+typedef struct UnkObj463340_tag
+{
+    union { struct { u16 count; u8 pad02; u8 op; }; u32 word; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj463340_tag;
+
+static inline void UnkObj463340_ref(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj463340_tag *)gfxtag)->op = 0x30;
+    ((UnkObj463340_tag *)gfxtag)->count = count;
+    ((UnkObj463340_tag *)gfxtag)->at = at;
+    ((UnkObj463340_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj463340_tag *)gfxtag)->s0C = vif1;
+    gfxtag += 0x10;
+}
+
+static inline void UnkObj463340_cnt(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj463340_tag *)gfxtag)->word = count;
+    ((UnkObj463340_tag *)gfxtag)->at = at;
+    ((UnkObj463340_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj463340_tag *)gfxtag)->s0C = vif1;
+    gfxtag += 0x10;
+}
+
+void func_00463340(void)
+{
+    UnkObj463340_temp_s0 *e = ((UnkObj463340_temp_s0 **)&data_0082D8A8)[data_00643670];
+
+    dlSetPerspectiveMatrix(e->mField14);
+    UnkObj463340_ref(4, (void *)e->mField10, 0x01000404, 0x6C048008);
+    UnkObj463340_cnt(0x10000000, 0, 0x14000012, 0x11000000);
+    dlSetClip(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
+    dlSetClipTag(1);
+    return;
+}
