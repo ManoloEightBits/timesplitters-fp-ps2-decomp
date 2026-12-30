@@ -14,7 +14,7 @@ FILE.py defines EDITS = {address: [form, ...]}; a form is a list of (what, text)
   ('BEFORE', text) an inline function or a macro, above the function (a DECL is dropped if it names a global the block has)
   (old, new)       a replacement in the draft, signature included, for a function that returns something after all
 
-`try --draft`, `side --draft` and `error --draft` start from the converted draft and leave out the kept form, whose inline functions and types clash with the same ones in a form.
+`try --draft`, `side --draft`, `error --draft` and `keep --draft` start from the converted draft and leave out the kept form, whose inline functions and types clash with the same ones in a form.
 `try --saved` and `keep --saved` start from the best form that draft_permute.py saved (what `closest.py --saved` prints), for the replacements.
 Compared with `draft_lab.py try`, the file only holds what changes: signature, types and prototypes come from the draft.
 Reads the game at run time and stores none of it.
@@ -147,7 +147,7 @@ def error(path, address, number, base=closest.with_kept):
         verify.compile_source = real
 
 
-def keep(paths, saved_base=False):
+def keep(paths, saved_base=False, plain=False):
     """Save the forms that come nearer to the game than the ones kept; the ones that match are for `draft_lab.py`."""
     edits = [runpy.run_path(path)['EDITS'] for path in paths]
     cands = {c[0]: c for c in draft_lab.load(0, 100000, {a for e in edits for a in e})}
@@ -162,7 +162,7 @@ def keep(paths, saved_base=False):
             best = [999, 999]
             if kept is not cand:
                 best = json.loads((closest.KEPT / f'{address:08X}.json').read_text())['best']
-            base = bases.get(address, kept)
+            base = cand if plain else bases.get(address, kept)
             for form in forms:
                 try:
                     body, decls = edited(address, base[3], base[4], form)
@@ -186,7 +186,7 @@ def main(argv):
         raise SystemExit(__doc__)
     closest.start()
     if argv[0] == 'keep':
-        keep(argv[1:], saved)
+        keep(argv[1:], saved, plain_draft)
         return
     if argv[0] == 'diff':
         diff(argv[1], int(argv[2], 16), int(argv[3]))

@@ -735,6 +735,15 @@ in the rest, and `func_00111A00` takes it: 311 drafts do this and none matched b
   which the compiler merges (`func_004DED38`: 88.5 to 6.5, and the last registers).
 - The byte swap of a colour is `ends = (c >> 24) | (c << 24)`, `middle = ...`, `return ends | middle` (`func_004DED38`); in one expression the terms are grouped otherwise.
 - Four vertices at once (`data_00672E20 += 4`; 15 open functions): `p`, `t` and `cp` are read in that order, then the four positions (`w` 0x8000, 0x8000, 0, 0), the four texture pairs and the four colours are written, and the three pointers go back at the end. As one inline function it is too long and stays a call, so it is written in the body. The offsets of the corners are a `f32 [4]`, not two variables (`func_004288B8`, `func_00428D80`, both still open).
+- **The same sum in both branches.** When a block after the epilogue loads three values and jumps back into the middle of a sum, the source wrote the whole sum in each branch
+  and the compiler joined their ends: `if (far < limit) { at[0] = from + far * way; ... } else { at[0] = from + limit * way; ... }`. A minimum (`?:`, `if` or an inline) puts a
+  `mov.s` there instead. `func_00415460` and `func_004159D0` went from 45 instructions apart to 0.5, also in the constants hoisted out of the loop.
+- **`addu` with the index first**: `(T *)(i * sizeof(T) + arg0)`, when `&((T *)arg0)[i]` gives the operands the other way round (same two functions).
+- **Plain locals declared before arrays with initialisers.** `kind` and `k` before `f32 up[3] = {...}` moved four instructions of the prologue of `func_0021F110`.
+- **A direction read field by field** in a cross product (`arg0->mField2C`), not through a pointer to it: the pointer takes a saved register (`func_0021F110`).
+- **Vertices in window coordinates**: `s16`, `(0x800 - width / 2) * 16 + (s32)(x * 16.0f)`, with the `0x48` test in the same inline (`func_00498D90`).
+- **`lw` and `addiu -1` in the same register before a loop** is `for (n = p->count; --n >= 0;)`; with `n = p->count - 1` the load goes to another register (`func_00228F40`).
+- **A constant that is not the nearest float** (0.39999998 for 0.4) is a division the compiler did, `1.0f / 2.5f`.
 
 **The count is written last when two tags follow each other (2026-12-30).** `ref` stores the address, the two codes and then the count; with the count first, `func_00123FA8` and
 `func_00123EB0` stay 24 and 20 words apart. All 576 orders of the two tags were tried: 12 match, all with the count last in `ref`; the order in `cnt` hardly matters. The same pair

@@ -1109,3 +1109,192 @@ void func_0021DD80(UnkObj21DD80 *arg0, s32 arg1)
         }
     }
 }
+
+#include "game/vertex.h"
+
+typedef struct UnkObj21F110
+{
+    char pad00[0xC];
+    void *mField0C; /* 0x0C */
+    char pad10[0x1C];
+    f32 mField2C; /* 0x2C: the direction the squares face */
+    f32 mField30;
+    f32 mField34;
+    char pad38[0x8];
+    s32 mField40; /* 0x40: ring of UnkObj21F110_spark */
+    s32 mField44; /* 0x44: its size */
+    s32 mField48; /* 0x48: the first one in use */
+    s32 mField4C; /* 0x4C: how many are in use */
+    char pad50[0x18];
+    f32 mField68; /* 0x68: scale */
+} UnkObj21F110;
+
+typedef struct UnkObj21F110_spark
+{
+    f32 mField00[3]; /* 0x00: position */
+    char pad0C[0x10];
+    f32 mField1C; /* 0x1C: angle */
+    f32 mField20; /* 0x20: turn per unit of age */
+    f32 mField24; /* 0x24: life */
+    f32 mField28; /* 0x28: age */
+    char pad2C[0x4];
+    f32 mField30; /* 0x30: random share of the sizes */
+} UnkObj21F110_spark;
+
+typedef struct UnkObj21F110_kind
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+    char pad38[0x28];
+    f32 mField60; /* 0x60: size at birth, and its random part */
+    f32 mField64;
+    f32 mField68; /* 0x68: size at the end, and its random part */
+    f32 mField6C;
+    f32 mField70; /* 0x70: height for a width of one */
+} UnkObj21F110_kind;
+
+s32 fptoui(f32);
+u32 func_0021C808(void *, void *);
+void func_002760A0(void *, f32 *);
+void func_002770C0(void *, void *, f32);
+void func_002E0B18(s32, s32, s32, s32);
+void func_002E0F48();
+
+/* 0x0021F110: draws the live sparks of a ring with the texture arg1, each a square across the ring's direction,
+   turned and sized by its age. */
+void func_0021F110(UnkObj21F110 *arg0, s32 arg1)
+{
+    f32 m[4][4];
+    UnkObj21F110_kind *kind = *(UnkObj21F110_kind **)((u8 *)arg0->mField0C + 0x4C);
+    s32 k = arg0->mField48;
+    f32 up[3] = {0.0f, 1.0f, 0.0f};
+    f32 across[3] = {1.0f, 0.0f, 0.0f};
+    f32 v[4][4];
+    f32 side[3];
+    f32 top[3];
+    f32 w[3];
+    f32 h[3];
+    s32 i;
+    s32 zero = 0;
+
+    if (fabsf(arg0->mField30) > 0.70710677f)
+    {
+        side[0] = arg0->mField30 * across[2] - arg0->mField34 * across[1];
+        side[1] = arg0->mField34 * across[0] - arg0->mField2C * across[2];
+        side[2] = arg0->mField2C * across[1] - arg0->mField30 * across[0];
+    }
+    else
+    {
+        side[0] = arg0->mField30 * up[2] - arg0->mField34 * up[1];
+        side[1] = arg0->mField34 * up[0] - arg0->mField2C * up[2];
+        side[2] = arg0->mField2C * up[1] - arg0->mField30 * up[0];
+    }
+    top[0] = side[1] * arg0->mField34 - side[2] * arg0->mField30;
+    top[1] = side[2] * arg0->mField2C - side[0] * arg0->mField34;
+    top[2] = side[0] * arg0->mField30 - side[1] * arg0->mField2C;
+    for (i = 0; i < arg0->mField4C; i++)
+    {
+        UnkObj21F110_spark *p = &((UnkObj21F110_spark *)arg0->mField40)[k];
+
+        if (p->mField28 < p->mField24)
+        {
+            f32 t = p->mField28 * (1.0f / p->mField24);
+            f32 turn = -(p->mField1C + p->mField20 * p->mField28);
+            f32 from = kind->mField60 + p->mField30 * kind->mField64;
+            f32 to = kind->mField68 + p->mField30 * kind->mField6C;
+            f32 size = (from + (to - from) * t) * arg0->mField68;
+            f32 high = size * kind->mField70;
+            u32 c = func_0021C808(arg0, p);
+            u32 r = c >> 24;
+            u32 g = (c >> 16) & 0xFF;
+            u32 b = (c >> 8) & 0xFF;
+            u32 colour = r | ((u32)(func_0021C400((UnkObj21C400_elem *)((u8 *)kind + 0x38), kind->mField34, t) * 127.0f) << 24) | ((b << 16) | (g << 8));
+
+            w[0] = size * side[0];
+            w[1] = size * side[1];
+            w[2] = size * side[2];
+            h[0] = high * top[0];
+            h[1] = high * top[1];
+            h[2] = high * top[2];
+            v[0][0] = h[0] - w[0];
+            v[0][1] = h[1] - w[1];
+            v[0][2] = h[2] - w[2];
+            v[1][0] = w[0] + h[0];
+            v[1][1] = w[1] + h[1];
+            v[1][2] = w[2] + h[2];
+            v[2][0] = -w[0] - h[0];
+            v[2][1] = -w[1] - h[1];
+            v[2][2] = -w[2] - h[2];
+            v[3][0] = w[0] - h[0];
+            v[3][1] = w[1] - h[1];
+            v[3][2] = w[2] - h[2];
+            func_002770C0(m, &arg0->mField2C, turn);
+            func_002760A0(m, v[0]);
+            func_002760A0(m, v[1]);
+            func_002760A0(m, v[2]);
+            func_002760A0(m, v[3]);
+            v[0][0] += p->mField00[0];
+            v[0][1] += p->mField00[1];
+            v[0][2] += p->mField00[2];
+            v[1][0] += p->mField00[0];
+            v[1][1] += p->mField00[1];
+            v[1][2] += p->mField00[2];
+            v[2][0] += p->mField00[0];
+            v[2][1] += p->mField00[1];
+            v[2][2] += p->mField00[2];
+            v[3][0] += p->mField00[0];
+            v[3][1] += p->mField00[1];
+            v[3][2] += p->mField00[2];
+            func_002E0B18(0x91, 0, 4, arg1);
+            {
+                f32 *q = (f32 *)data_00672E24;
+                u32 *cp;
+                f32 *uv;
+
+                *q++ = v[0][0];
+                *q++ = v[0][1];
+                *q++ = v[0][2];
+                *(s32 *)q++ = 0x8000;
+                *q++ = v[1][0];
+                *q++ = v[1][1];
+                *q++ = v[1][2];
+                *(s32 *)q++ = 0x8000;
+                *q++ = v[2][0];
+                *q++ = v[2][1];
+                *q++ = v[2][2];
+                *(s32 *)q++ = 0;
+                *q++ = v[3][0];
+                *q++ = v[3][1];
+                *q++ = v[3][2];
+                *(s32 *)q++ = 0;
+                data_00672E24 = (Vertex *)q;
+                cp = data_00672E28;
+                *cp++ = colour;
+                *cp++ = colour;
+                *cp++ = colour;
+                *cp++ = colour;
+                data_00672E28 = cp;
+                uv = data_00672E2C;
+                *uv++ = zero;
+                *uv++ = zero;
+                *uv++ = 1.0f;
+                *uv++ = 1.0f;
+                *uv++ = zero;
+                *uv++ = 1.0f;
+                *uv++ = zero;
+                *uv++ = 1.0f;
+                *uv++ = 1.0f;
+                *uv++ = 1.0f;
+                *uv++ = 1.0f;
+                *uv++ = 1.0f;
+                data_00672E2C = uv;
+            }
+            func_002E0F48();
+        }
+        k++;
+        if (k >= arg0->mField44)
+        {
+            k -= arg0->mField44;
+        }
+    }
+}

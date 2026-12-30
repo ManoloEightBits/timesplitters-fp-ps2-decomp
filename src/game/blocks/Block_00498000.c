@@ -951,3 +951,85 @@ void func_0049A9A0(s32 arg0)
     }
     return;
 }
+
+#include "game/vertex.h"
+
+typedef struct UnkObj498D90
+{
+    f32 mField00; /* 0x00: x of the top end */
+    f32 mField04; /* 0x04: y of the top end */
+    f32 mField08; /* 0x08: x of the bottom end */
+    f32 mField0C; /* 0x0C: y of the bottom end */
+} UnkObj498D90;
+
+extern s32 data_0066EBAC;
+extern s32 data_0066EBB0;
+s32 miscTextureGetNum(s32);
+void func_002E0B58(s32, s32, s32, s32, s32);
+void func_002E0F48();
+
+static inline u32 UnkObj498D90_swap(u32 c)
+{
+    u32 ends = (c >> 24) | (c << 24);
+    u32 middle = (((c >> 8) & 0xFF) << 16) | (((c >> 16) & 0xFF) << 8);
+
+    return ends | middle;
+}
+
+static inline void UnkObj498D90_colour(u32 c)
+{
+    *data_00672E28++ = c;
+}
+
+/* Puts a vertex in window coordinates, which have four bits of fraction and their origin at the centre. */
+static inline void UnkObj498D90_put(f32 x, f32 y, s32 z)
+{
+    s16 *p;
+
+    if (data_00672E20 == 0x48)
+    {
+        func_002E10E0();
+    }
+    data_00672E20++;
+    p = (s16 *)data_00672E24;
+    *p++ = (0x800 - data_0066EBAC / 2) * 16 + (s32)(x * 16.0f);
+    *p++ = (0x800 - data_0066EBB0 / 2) * 16 + (s32)(y * 16.0f);
+    *p++ = z;
+    *p++ = data_00672E30->value;
+    data_00672E30 = data_00672E30->next;
+    data_00672E24 = (Vertex *)p;
+}
+
+static inline void UnkObj498D90_texture(f32 u, f32 v)
+{
+    f32 *t;
+
+    t = data_00672E2C;
+    *t++ = u;
+    *t++ = v;
+    *t++ = 1.0f;
+    data_00672E2C = t;
+}
+
+/* 0x00498D90: draws a line of width 2 * fparg0 on the screen, with the colour arg1 at one end and arg2 at the other,
+   if both ends are inside. */
+void func_00498D90(UnkObj498D90 *arg0, u32 arg1, u32 arg2, f32 fparg0)
+{
+    if (arg0->mField04 >= 0.0f && arg0->mField04 <= data_0066EBB0 && arg0->mField0C >= 0.0f && arg0->mField0C <= data_0066EBB0)
+    {
+        func_002E0B58(2, 0x92, 3, 4, miscTextureGetNum(0));
+        UnkObj498D90_put(arg0->mField00 + fparg0, arg0->mField04, 0);
+        UnkObj498D90_colour(UnkObj498D90_swap(arg1));
+        UnkObj498D90_texture(0.0f, 0.0f);
+        UnkObj498D90_put(arg0->mField08 + fparg0, arg0->mField04, 0);
+        UnkObj498D90_colour(UnkObj498D90_swap(arg1));
+        UnkObj498D90_texture(0.0f, 0.0f);
+        UnkObj498D90_put(arg0->mField00 - fparg0, arg0->mField0C, 0);
+        UnkObj498D90_colour(UnkObj498D90_swap(arg2));
+        UnkObj498D90_texture(0.0f, 0.0f);
+        UnkObj498D90_put(arg0->mField08 - fparg0, arg0->mField0C, 0);
+        UnkObj498D90_colour(UnkObj498D90_swap(arg2));
+        UnkObj498D90_texture(0.0f, 0.0f);
+        func_002E0F48();
+    }
+}

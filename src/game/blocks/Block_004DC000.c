@@ -833,3 +833,134 @@ void func_004DED38(UnkObj4DED38 *arg0)
         func_00123FA8();
     }
 }
+
+#include "game/view.h"
+
+typedef struct UnkObj4DF2E0
+{
+    s32 mField00; /* 0x00: 0 turns to the view, 3 turns to it about the vertical axis only */
+    char pad04[0x40];
+    f32 mField44; /* 0x44: angle about the vertical axis, in degrees */
+    f32 mField48[3]; /* 0x48: up */
+    f32 mField54[3]; /* 0x54: right */
+    f32 mField60[3]; /* 0x60: forward */
+} UnkObj4DF2E0;
+
+extern void *gfxtag;
+void func_001FE130(s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
+void func_002CFD50(s32);
+s32 func_002D0130(void);
+void func_002D03C8(s32);
+void func_002D0488(s32);
+s32 func_002D0558(void);
+void func_002D0580(s32);
+void func_002D0960(s32);
+f32 atan2f(f32, f32);
+void matrixRotY(void *, f32);
+void matrixVecRot(void *, void *);
+
+typedef struct UnkObj4DF2E0_tag
+{
+    union { struct { u16 count; u8 pad02; u8 op; }; u32 word; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj4DF2E0_tag;
+
+static inline void UnkObj4DF2E0_ref(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj4DF2E0_tag *)gfxtag)->op = 0x30;
+    ((UnkObj4DF2E0_tag *)gfxtag)->at = at;
+    ((UnkObj4DF2E0_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj4DF2E0_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj4DF2E0_tag *)gfxtag)->count = count;
+    gfxtag += 0x10;
+}
+
+static inline void UnkObj4DF2E0_cnt(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj4DF2E0_tag *)gfxtag)->word = count;
+    ((UnkObj4DF2E0_tag *)gfxtag)->at = at;
+    ((UnkObj4DF2E0_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj4DF2E0_tag *)gfxtag)->s0C = vif1;
+    gfxtag += 0x10;
+}
+
+/* 0x004DF2E0: turns an object to the view and draws its layers: with arg1 0 all of them, then the lines from its
+   centre and the edges of the window; with 1 or 2 only the first, and with 1 in another mode. */
+void func_004DF2E0(void *object, s32 arg1)
+{
+    UnkObj4DF2E0 *arg0 = object;
+    f32 m[4][4];
+    s32 zmode = func_002D0558();
+    s32 blend = func_002D0130();
+
+    if (arg0->mField00 == 0)
+    {
+        arg0->mField48[0] = currentview->up[0];
+        arg0->mField48[1] = currentview->up[1];
+        arg0->mField48[2] = currentview->up[2];
+        arg0->mField54[0] = currentview->right[0];
+        arg0->mField54[1] = currentview->right[1];
+        arg0->mField54[2] = currentview->right[2];
+        arg0->mField60[0] = -currentview->lookat[0];
+        arg0->mField60[1] = -currentview->lookat[1];
+        arg0->mField60[2] = -currentview->lookat[2];
+    }
+    else
+    {
+        arg0->mField48[0] = 0.0f;
+        arg0->mField48[1] = 1.0f;
+        arg0->mField48[2] = 0.0f;
+        arg0->mField54[0] = 1.0f;
+        arg0->mField54[1] = 0.0f;
+        arg0->mField54[2] = 0.0f;
+        arg0->mField60[0] = 0.0f;
+        arg0->mField60[1] = 0.0f;
+        arg0->mField60[2] = 1.0f;
+        if (arg0->mField00 == 3)
+        {
+            arg0->mField44 = atan2f(currentview->lookat[0], currentview->lookat[2]) * 180.0f / 3.1415927f;
+        }
+        matrixRotY(m, arg0->mField44 * 3.1415927f / 180.0f);
+        matrixVecRot(m, arg0->mField54);
+        matrixVecRot(m, arg0->mField60);
+    }
+    func_002D0960(2);
+    func_002CFD50(2);
+    UnkObj4DF2E0_ref(4, (void *)currentview->modelviewmtx, 0x01000404, 0x6C048008);
+    UnkObj4DF2E0_cnt(0x10000000, 0, 0x14000012, 0x11000000);
+    if (arg1 == 0)
+    {
+        func_004DDB10(arg0, 0);
+        func_004DDB10(arg0, 1);
+        func_004DDB10(arg0, 3);
+    }
+    if (arg1 == 1 || arg1 == 2)
+    {
+        if (arg1 == 1)
+        {
+            func_002D03C8(1);
+        }
+        func_002D0488(3);
+        func_002D0960(0);
+        func_004DE1D0(arg0, 0);
+        func_002D03C8(0);
+        func_002D0488(1);
+    }
+    if (arg1 == 0)
+    {
+        UnkObj4DF2E0_ref(4, (void *)currentview->modelviewmtx, 0x01000404, 0x6C048008);
+        UnkObj4DF2E0_cnt(0x10000000, 0, 0x14000012, 0x11000000);
+        func_004DE1D0(arg0, 1);
+        func_002D0488(3);
+        func_004DE1D0(arg0, 2);
+        func_004DED38((UnkObj4DED38 *)arg0);
+        func_002D0488(1);
+        func_001FE130(4, 2, 1, 0x7F7F7F00, currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom, -4.0f, -4.0f, 4.0f, 4.0f);
+        func_002D0960(0xE);
+        Action002D1048(currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1);
+    }
+    func_002D0580(zmode);
+    func_002CFD50(blend);
+}

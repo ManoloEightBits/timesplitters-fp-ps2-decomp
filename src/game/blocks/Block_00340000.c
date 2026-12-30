@@ -111,3 +111,92 @@ void func_00340280(void **arg0)
     } while (var_s1 < 6);
     return;
 }
+
+#include "game/view.h"
+#include "game/vertex.h"
+
+s32 func_00277E40();
+s32 miscTextureGetNum(s32);
+void func_002E0B58(s32, s32, s32, s32, s32);
+void func_002E0F48();
+
+static inline u32 UnkObj341490_swap(u32 c)
+{
+    u32 ends = (c >> 24) | (c << 24);
+    u32 middle = (((c >> 8) & 0xFF) << 16) | (((c >> 16) & 0xFF) << 8);
+
+    return ends | middle;
+}
+
+static inline void UnkObj341490_colour(u32 c)
+{
+    *data_00672E28++ = c;
+}
+
+static inline void UnkObj341490_texture(s32 u, s32 v)
+{
+    f32 *t = data_00672E2C;
+
+    *t++ = u;
+    *t++ = v;
+    *t++ = 1.0f;
+    data_00672E2C = t;
+}
+
+/* 0x00341490: draws a beam from the point (fparg0, fparg1, fparg2) to (fparg3, fparg4, fparg5), across the view, with a
+   colour and a width at each end; its texture starts at a random place. */
+void func_00341490(u32 arg0, u32 arg1, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, f32 fparg5, f32 fparg6, f32 fparg7)
+{
+    f32 a[3];
+    f32 b[3];
+    f32 at[3];
+    f32 way[3];
+    f32 side[3];
+    f32 length;
+    f32 k;
+    f32 start = (u32)func_00277E40() * 2.3283064e-10f;
+    f32 dx = fparg3 - fparg0;
+    f32 dy = fparg4 - fparg1;
+    f32 dz = fparg5 - fparg2;
+
+    a[0] = fparg0;
+    a[1] = fparg1;
+    a[2] = fparg2;
+    b[0] = fparg3;
+    b[1] = fparg4;
+    b[2] = fparg5;
+    length = sqrtf(dx * dx + dy * dy + dz * dz);
+    k = 1.0f / length;
+    way[0] = dx * k;
+    way[1] = dy * k;
+    way[2] = dz * k;
+    side[0] = way[1] * currentview->lookat[2] - way[2] * currentview->lookat[1];
+    side[1] = way[2] * currentview->lookat[0] - way[0] * currentview->lookat[2];
+    side[2] = way[0] * currentview->lookat[1] - way[1] * currentview->lookat[0];
+    func_002E0B58(2, 0x92, 0, 4, miscTextureGetNum(0x338));
+    at[0] = a[0] + side[0] * (fparg6 * 0.1f * 0.5f);
+    at[1] = a[1] + side[1] * (fparg6 * 0.1f * 0.5f);
+    at[2] = a[2] + side[2] * (fparg6 * 0.1f * 0.5f);
+    vertexPutBatch(at[0], at[1], at[2]);
+    UnkObj341490_colour(UnkObj341490_swap(arg0));
+    UnkObj341490_texture(0, 0);
+    at[0] = at[0] + side[0] * (-fparg6 * 0.1f);
+    at[1] = at[1] + side[1] * (-fparg6 * 0.1f);
+    at[2] = at[2] + side[2] * (-fparg6 * 0.1f);
+    vertexPutBatch(at[0], at[1], at[2]);
+    UnkObj341490_colour(UnkObj341490_swap(arg0));
+    UnkObj341490_texture(0, 1);
+    at[0] = b[0] + side[0] * (fparg7 * 0.1f * 0.5f);
+    at[1] = b[1] + side[1] * (fparg7 * 0.1f * 0.5f);
+    at[2] = b[2] + side[2] * (fparg7 * 0.1f * 0.5f);
+    vertexPutBatch(at[0], at[1], at[2]);
+    UnkObj341490_colour(UnkObj341490_swap(arg1));
+    vertexTexture(start + length / fparg7 * 0.1f, 0.0f);
+    at[0] = at[0] + side[0] * (-fparg7 * 0.1f);
+    at[1] = at[1] + side[1] * (-fparg7 * 0.1f);
+    at[2] = at[2] + side[2] * (-fparg7 * 0.1f);
+    vertexPutBatch(at[0], at[1], at[2]);
+    UnkObj341490_colour(UnkObj341490_swap(arg1));
+    vertexTexture(start + length / fparg7 * 0.1f, 1.0f);
+    func_002E0F48();
+}

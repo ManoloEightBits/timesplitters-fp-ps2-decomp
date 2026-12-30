@@ -203,3 +203,293 @@ void func_00416530(UnkObj416530 *arg0, UnkObj416530_arg1 *arg1, UnkObj416530_arg
     }
     return;
 }
+
+#include "game/vertex.h"
+
+typedef struct UnkObj415460_drop
+{
+    f32 mField00; /* 0x00: distance along the line */
+    f32 mField04; /* 0x04: age, up to 0.1 */
+    f32 mField08; /* 0x08: angle */
+} UnkObj415460_drop;
+
+typedef struct UnkObj415460_plane
+{
+    f32 mField00; /* 0x00: the first two columns of a matrix */
+    f32 mField04;
+    char pad08[0x8];
+    f32 mField10; /* 0x10 */
+    f32 mField14;
+    char pad18[0x8];
+    f32 mField20; /* 0x20 */
+    f32 mField24;
+} UnkObj415460_plane;
+
+typedef struct UnkObj415460_vec
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj415460_vec;
+
+extern char data_00669400;
+s32 miscTextureGetNum(s32);
+f32 func_00278288(f32);
+void func_002CFD50(s32);
+void func_002E0B18(s32, s32, s32, s32);
+void func_002E0F48();
+
+/* 0x00415460: draws a hundred turning squares in the plane arg1, along the line from arg2 in the direction arg3 and
+   no farther than fparg0; each shrinks and darkens with its age. */
+void func_00415460(s32 arg0, UnkObj415460_plane *arg1, UnkObj415460_vec *arg2, UnkObj415460_vec *arg3, f32 fparg0)
+{
+    f32 c[4][3];
+    f32 corner[4][2];
+    f32 axis[2][3];
+    f32 at[3];
+    s32 i;
+
+    axis[0][0] = arg1->mField00;
+    axis[0][1] = arg1->mField10;
+    axis[0][2] = arg1->mField20;
+    axis[1][0] = arg1->mField04;
+    axis[1][1] = arg1->mField14;
+    axis[1][2] = arg1->mField24;
+    func_002CFD50(2);
+    func_002E0B18(0x92, 0, 400, miscTextureGetNum(0x28D));
+    for (i = 0; i < 100; i++)
+    {
+        UnkObj415460_drop *drop = (UnkObj415460_drop *)(i * sizeof(UnkObj415460_drop) + arg0);
+        f32 left = 0.1f - drop->mField04;
+        f32 scale = left * 0.8f;
+        s32 turn = (s32)(drop->mField08 * 325.9493f + 0.5f);
+        f32 s = ((f32 *)&data_00669400)[turn & 0x7FF] * scale;
+        f32 k = ((f32 *)&data_00669400)[(turn + 0x200) & 0x7FF] * scale;
+        f32 glow = left + 0.1f;
+        f32 far;
+        u32 colour;
+
+        corner[0][0] = k - s;
+        corner[0][1] = s + k;
+        corner[1][0] = s + k;
+        corner[1][1] = s - k;
+        corner[2][0] = s - k;
+        corner[2][1] = -s - k;
+        corner[3][0] = -k - s;
+        corner[3][1] = k - s;
+        c[0][0] = corner[0][0] * axis[0][0] + corner[0][1] * axis[1][0];
+        c[0][1] = corner[0][0] * axis[0][1] + corner[0][1] * axis[1][1];
+        c[0][2] = corner[0][0] * axis[0][2] + corner[0][1] * axis[1][2];
+        c[1][0] = corner[1][0] * axis[0][0] + corner[1][1] * axis[1][0];
+        c[1][1] = corner[1][0] * axis[0][1] + corner[1][1] * axis[1][1];
+        c[1][2] = corner[1][0] * axis[0][2] + corner[1][1] * axis[1][2];
+        c[2][0] = corner[2][0] * axis[0][0] + corner[2][1] * axis[1][0];
+        c[2][1] = corner[2][0] * axis[0][1] + corner[2][1] * axis[1][1];
+        c[2][2] = corner[2][0] * axis[0][2] + corner[2][1] * axis[1][2];
+        c[3][0] = corner[3][0] * axis[0][0] + corner[3][1] * axis[1][0];
+        c[3][1] = corner[3][0] * axis[0][1] + corner[3][1] * axis[1][1];
+        c[3][2] = corner[3][0] * axis[0][2] + corner[3][1] * axis[1][2];
+        colour = ((u32)(glow * 640.0f) & 0xFF) | ((((u32)(glow * 64.0f) & 0xFF) << 16) | (((u32)(glow * 120.0f) & 0xFF) << 8)) | 0x7F000000;
+        far = drop->mField00;
+        if (far < fparg0)
+        {
+            at[0] = arg2->mField00 + far * arg3->mField00;
+            at[1] = arg2->mField04 + far * arg3->mField04;
+            at[2] = arg2->mField08 + far * arg3->mField08;
+        }
+        else
+        {
+            at[0] = arg2->mField00 + fparg0 * arg3->mField00;
+            at[1] = arg2->mField04 + fparg0 * arg3->mField04;
+            at[2] = arg2->mField08 + fparg0 * arg3->mField08;
+        }
+        {
+            f32 x0 = at[0] + c[0][0];
+            f32 y0 = at[1] + c[0][1];
+            f32 z0 = at[2] + c[0][2];
+            f32 x1 = at[0] + c[1][0];
+            f32 y1 = at[1] + c[1][1];
+            f32 z1 = at[2] + c[1][2];
+            f32 x2 = at[0] + c[2][0];
+            f32 y2 = at[1] + c[2][1];
+            f32 z2 = at[2] + c[2][2];
+            f32 x3 = at[0] + c[3][0];
+            f32 y3 = at[1] + c[3][1];
+            f32 z3 = at[2] + c[3][2];
+            f32 *p;
+            f32 *t;
+            u32 *cp;
+
+            if (data_00672E20 == 0x48)
+            {
+                func_002E10E0();
+            }
+            data_00672E20 += 4;
+            p = (f32 *)data_00672E24;
+            t = data_00672E2C;
+            cp = data_00672E28;
+            *p++ = x0;
+            *p++ = y0;
+            *p++ = z0;
+            *(s32 *)p++ = 0x8000;
+            *p++ = x1;
+            *p++ = y1;
+            *p++ = z1;
+            *(s32 *)p++ = 0x8000;
+            *p++ = x3;
+            *p++ = y3;
+            *p++ = z3;
+            *(s32 *)p++ = 0;
+            *p++ = x2;
+            *p++ = y2;
+            *p++ = z2;
+            *(s32 *)p++ = 0;
+            data_00672E24 = (Vertex *)p;
+            *cp++ = colour;
+            *cp++ = colour;
+            *cp++ = colour;
+            *cp++ = colour;
+            data_00672E28 = cp;
+            *t++ = 0.9f;
+            *t++ = 0.9f;
+            *t++ = 1.0f;
+            *t++ = 0.9f;
+            *t++ = 0.1f;
+            *t++ = 1.0f;
+            *t++ = 0.1f;
+            *t++ = 0.9f;
+            *t++ = 1.0f;
+            *t++ = 0.1f;
+            *t++ = 0.1f;
+            *t++ = 1.0f;
+            data_00672E2C = t;
+        }
+    }
+    func_002E0F48();
+}
+
+/* 0x004159D0: the same with the squares moved fparg1 along the line. */
+void func_004159D0(s32 arg0, UnkObj415460_plane *arg1, UnkObj415460_vec *arg2, UnkObj415460_vec *arg3, f32 fparg0, f32 fparg1)
+{
+    f32 c[4][3];
+    f32 corner[4][2];
+    f32 axis[2][3];
+    f32 at[3];
+    s32 i;
+
+    axis[0][0] = arg1->mField00;
+    axis[0][1] = arg1->mField10;
+    axis[0][2] = arg1->mField20;
+    axis[1][0] = arg1->mField04;
+    axis[1][1] = arg1->mField14;
+    axis[1][2] = arg1->mField24;
+    func_002CFD50(2);
+    func_002E0B18(0x92, 0, 400, miscTextureGetNum(0x28D));
+    for (i = 0; i < 100; i++)
+    {
+        UnkObj415460_drop *drop = (UnkObj415460_drop *)(i * sizeof(UnkObj415460_drop) + arg0);
+        f32 scale = (0.1f - drop->mField04) * 0.8f;
+        f32 s = func_00278288(drop->mField08 - 1.5707964f) * scale;
+        f32 k = func_00278288(drop->mField08) * scale;
+        f32 glow = (0.1f - drop->mField04) + 0.1f;
+        f32 far;
+        u32 colour;
+
+        corner[0][0] = k - s;
+        corner[0][1] = s + k;
+        corner[1][0] = s + k;
+        corner[1][1] = s - k;
+        corner[2][0] = s - k;
+        corner[2][1] = -s - k;
+        corner[3][0] = -k - s;
+        corner[3][1] = k - s;
+        c[0][0] = corner[0][0] * axis[0][0] + corner[0][1] * axis[1][0];
+        c[0][1] = corner[0][0] * axis[0][1] + corner[0][1] * axis[1][1];
+        c[0][2] = corner[0][0] * axis[0][2] + corner[0][1] * axis[1][2];
+        c[1][0] = corner[1][0] * axis[0][0] + corner[1][1] * axis[1][0];
+        c[1][1] = corner[1][0] * axis[0][1] + corner[1][1] * axis[1][1];
+        c[1][2] = corner[1][0] * axis[0][2] + corner[1][1] * axis[1][2];
+        c[2][0] = corner[2][0] * axis[0][0] + corner[2][1] * axis[1][0];
+        c[2][1] = corner[2][0] * axis[0][1] + corner[2][1] * axis[1][1];
+        c[2][2] = corner[2][0] * axis[0][2] + corner[2][1] * axis[1][2];
+        c[3][0] = corner[3][0] * axis[0][0] + corner[3][1] * axis[1][0];
+        c[3][1] = corner[3][0] * axis[0][1] + corner[3][1] * axis[1][1];
+        c[3][2] = corner[3][0] * axis[0][2] + corner[3][1] * axis[1][2];
+        colour = ((u32)(glow * 640.0f) & 0xFF) | ((((u32)(glow * 64.0f) & 0xFF) << 16) | (((u32)(glow * 120.0f) & 0xFF) << 8)) | 0x7F000000;
+        far = drop->mField00 + fparg1;
+        if (far < fparg0)
+        {
+            at[0] = arg2->mField00 + far * arg3->mField00;
+            at[1] = arg2->mField04 + far * arg3->mField04;
+            at[2] = arg2->mField08 + far * arg3->mField08;
+        }
+        else
+        {
+            at[0] = arg2->mField00 + fparg0 * arg3->mField00;
+            at[1] = arg2->mField04 + fparg0 * arg3->mField04;
+            at[2] = arg2->mField08 + fparg0 * arg3->mField08;
+        }
+        {
+            f32 x0 = at[0] + c[0][0];
+            f32 y0 = at[1] + c[0][1];
+            f32 z0 = at[2] + c[0][2];
+            f32 x1 = at[0] + c[1][0];
+            f32 y1 = at[1] + c[1][1];
+            f32 z1 = at[2] + c[1][2];
+            f32 x2 = at[0] + c[2][0];
+            f32 y2 = at[1] + c[2][1];
+            f32 z2 = at[2] + c[2][2];
+            f32 x3 = at[0] + c[3][0];
+            f32 y3 = at[1] + c[3][1];
+            f32 z3 = at[2] + c[3][2];
+            f32 *p;
+            f32 *t;
+            u32 *cp;
+
+            if (data_00672E20 == 0x48)
+            {
+                func_002E10E0();
+            }
+            data_00672E20 += 4;
+            p = (f32 *)data_00672E24;
+            t = data_00672E2C;
+            cp = data_00672E28;
+            *p++ = x0;
+            *p++ = y0;
+            *p++ = z0;
+            *(s32 *)p++ = 0x8000;
+            *p++ = x1;
+            *p++ = y1;
+            *p++ = z1;
+            *(s32 *)p++ = 0x8000;
+            *p++ = x3;
+            *p++ = y3;
+            *p++ = z3;
+            *(s32 *)p++ = 0;
+            *p++ = x2;
+            *p++ = y2;
+            *p++ = z2;
+            *(s32 *)p++ = 0;
+            data_00672E24 = (Vertex *)p;
+            *cp++ = colour;
+            *cp++ = colour;
+            *cp++ = colour;
+            *cp++ = colour;
+            data_00672E28 = cp;
+            *t++ = 0.9f;
+            *t++ = 0.9f;
+            *t++ = 1.0f;
+            *t++ = 0.9f;
+            *t++ = 0.1f;
+            *t++ = 1.0f;
+            *t++ = 0.1f;
+            *t++ = 0.9f;
+            *t++ = 1.0f;
+            *t++ = 0.1f;
+            *t++ = 0.1f;
+            *t++ = 1.0f;
+            data_00672E2C = t;
+        }
+    }
+    func_002E0F48();
+}
