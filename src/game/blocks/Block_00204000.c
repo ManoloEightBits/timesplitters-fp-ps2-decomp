@@ -424,3 +424,65 @@ free_group:
     return group;
 }
 #endif
+
+/* Synthesized from m2c (0x002047C8) */
+typedef struct UnkObj2047C8
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj2047C8;
+typedef struct UnkObj2047C8_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj2047C8_arg1;
+typedef struct UnkObj2047C8_temp_s3
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj2047C8_temp_s3;
+typedef struct UnkObj2047C8_temp_v0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    void *mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+} UnkObj2047C8_temp_v0;
+typedef struct UnkObj2047C8_var_s0
+{
+    char pad00[0xC];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj2047C8_var_s0;
+
+void *func_002047C8(UnkObj2047C8 *arg0, UnkObj2047C8_arg1 *arg1)
+{
+    UnkObj2047C8_temp_v0 *obj = (UnkObj2047C8_temp_v0 *)particleGetGroup(0, 1);
+    f32 *at = (f32 *)obj->mField18;
+    s32 i;
+
+    obj->mField14 = 0;
+    obj->mField08 = netGetNumLocalPlayers() == 1 ? 0 : 0x80000;
+    *(f32 *)&obj->mField0C = 0.0f;
+    obj->mField10 = 0.8f;
+    obj->mField04 = -1;
+    obj->mField1C = 46.0f * data_00660150;
+    at[0] = arg0->mField00;
+    at[1] = arg0->mField04;
+    at[2] = arg0->mField08;
+    for (i = 0; i < obj->mField1C; i++)
+    {
+        at[3 + i * 3] = (func_00277F18() + arg1->mField00) * 6.0f - 1.5f;
+        at[4 + i * 3] = (func_00277F18() + arg1->mField04) * 6.0f - 0.5f;
+        at[5 + i * 3] = (func_00277F18() + arg1->mField08) * 6.0f - 1.5f;
+    }
+    return obj;
+}

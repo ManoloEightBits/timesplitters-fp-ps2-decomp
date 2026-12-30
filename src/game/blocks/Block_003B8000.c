@@ -670,3 +670,29 @@ void func_003B9628(UnkObj3B9628 *arg0)
         }
     }
 }
+
+/* 0x003B86B0 */
+typedef struct UnkObj3B86B0_elem
+{
+    char pad00[0x8];
+    s16 mField08; /* 0x08 */
+} UnkObj3B86B0_elem;
+
+s32 func_00185890(s32, s32 *, s32, s32, s32);
+s32 func_001892E8(s16);
+
+s32 func_003B86B0(s32 arg0)
+{
+    s32 found[0x14];
+    s32 n = func_00185890(padNumFromPtr(arg0), found, 0x14, 0, 0);
+    s32 i;
+
+    for (i = 0; i < n; i++)
+    {
+        if (func_001892E8(((UnkObj3B86B0_elem *)((found[i] << 5) + levelpads))->mField08) == func_001892E8(((UnkObj3B86B0_elem *)arg0)->mField08))
+        {
+            return (levelpads + (found[i] << 5));
+        }
+    }
+    return arg0;
+}

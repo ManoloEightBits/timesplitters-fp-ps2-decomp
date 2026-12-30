@@ -710,7 +710,7 @@ block_10:
 
 void propDelete(s32);  // 0x0018F328
 s32 func_0042BBF8(s32 arg0);  // 0x0042BBF8
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 extern s32 data_006B4DAC;
 extern s32 data_0082BFB4;
 extern s32 data_0082BFB8;
@@ -735,7 +735,7 @@ void func_0044DC80();
 extern u8 data_006B4E06;
 extern s32 data_006B3D18;
 extern s32 data_0060CD0C;
-s32 func_00160B68(s32);
+s32 miscTextureGetNum(s32);
 extern char data_006287E0;
 extern s32 data_006B3CD0;
 extern s32 data_006B3C78;
@@ -751,7 +751,7 @@ extern u8 data_00628E9D;
 extern s8 data_006B4E04;
 s32 *func_0042B4E0();
 s32 *func_0042ECF0();
-void *func_001440C0(s8);
+void *lvGetARCADESetup(s8);
 void *func_00383E48(s32);
 s32 func_0042EC08();
 s32 netIsNetGame();
@@ -772,4 +772,32 @@ void func_0042BE68(void)
     }
     func_00159008(data_006B3CD4, &data_006B4D60);
     return;
+}
+
+extern s32 data_006B4E10;
+extern s32 data_0074DF00;
+extern s32 data_0066EBA8;
+
+/* Synthesized from m2c (0x0042B910) */
+s32 func_0042B910(void)
+{
+    s32 i;
+    s32 rate;
+
+    for (i = 0; i < 7; i++)
+    {
+        if (((s32 *)&data_0074DF00)[i] == data_006B4E10 / (data_0066EBA8 * 60))
+        {
+            return i;
+        }
+    }
+    rate = data_0066EBA8 == 60 ? 50 : 60;
+    for (i = 0; i < 7; i++)
+    {
+        if (((s32 *)&data_0074DF00)[i] == data_006B4E10 / (rate * 60))
+        {
+            return i;
+        }
+    }
+    return -1;
 }

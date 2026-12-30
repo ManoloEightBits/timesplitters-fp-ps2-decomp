@@ -757,3 +757,47 @@ s32 func_002A6790(s32 arg0, s32 arg1, s32 arg2, f32 fparg0)
     }
     return -1;
 }
+
+s32 func_00104B28(s32);
+s32 func_00109F58(s32);
+void func_005D9A18(void *, const char *, ...);
+void func_005DA1B8(s32, s32);
+
+/* Synthesized from m2c (0x002A7970) */
+typedef struct UnkObj2A7970
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj2A7970;
+typedef struct UnkObj2A7970_temp_s0
+{
+    char pad00[0x64];
+    s32 mField64; /* 0x64 */
+    s32 mField68; /* 0x68 */
+} UnkObj2A7970_temp_s0;
+
+s32 func_002A7970(UnkObj2A7970 *arg0, s32 arg1)
+{
+    s32 *p = (s32 *)arg0->mField7C;
+
+    switch (((u32 *)p)[26])
+    {
+    case 0:
+        func_005DA1B8(arg1, func_00104B28(0x18B7));
+        break;
+    case 1:
+        if (p[25] == 0)
+        {
+            func_005DA1B8(arg1, func_00104B28(0x18B8));
+        }
+        else
+        {
+            func_005D9A18((void *)arg1, "%i%s", p[25], func_00109F58(p[25]));
+        }
+        break;
+    case 2:
+        func_005DA1B8(arg1, func_00104B28(0x18BB));
+        break;
+    }
+    return arg1;
+}

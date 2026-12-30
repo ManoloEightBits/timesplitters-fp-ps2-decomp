@@ -1073,3 +1073,39 @@ f32 func_0021C400(UnkObj21C400_elem *arg0, s32 arg1, f32 fparg0)
     }
     return var_f0;
 }
+
+/* Synthesized from m2c (0x0021DCC0) */
+typedef struct UnkObj21DCC0
+{
+    char pad00[0x13];
+    s8 mField13; /* 0x13 */
+} UnkObj21DCC0;
+
+void func_0021DCC0(UnkObj21DCC0 *arg0, s32 arg1)
+{
+    if (arg0 != ((void *)0))
+    {
+        arg0->mField13 = arg1;
+    }
+}
+
+/* Synthesized from m2c (0x0021DD80) */
+typedef struct UnkObj21DD80
+{
+    char pad00[0xE0];
+    s32 mFieldE0; /* 0xE0 */
+    s8 mFieldE4; /* 0xE4 */
+} UnkObj21DD80;
+
+void func_0021DD80(UnkObj21DD80 *arg0, s32 arg1)
+{
+    if (arg0 != ((void *)0))
+    {
+        arg0->mFieldE0 = 0;
+        if (arg1 > 0)
+        {
+            arg0->mFieldE4 = arg1;
+            arg0->mFieldE0 = 1;
+        }
+    }
+}

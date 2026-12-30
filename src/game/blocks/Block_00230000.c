@@ -690,3 +690,43 @@ void func_00232088(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         } while (var_s0);
     }
 }
+
+extern f32 data_00660FFC;
+extern s32 data_00672E14;
+extern s32 data_00672E18;
+extern s32 data_00672E1C;
+s32 fptoui(f32);
+s32 func_002315F0();
+s32 func_002CE640(s32);
+void func_002D0488(s32);
+void func_002D1048(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_002D7FF0(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_002D9FF0(s32, s32, s32, s32, s32, s32, s32);
+void func_002DA478(s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00231CD0) */
+static inline void Action002D1048(s32 left, s32 top, s32 right, s32 bottom)
+{
+    func_002D1048(8, data_00672E14, data_00672E18, data_00672E1C, left, top, right, bottom, 0);
+}
+
+void func_00231CD0(void)
+{
+    __typeof__(data_00805BD0) *tmp3 = &data_00805BD0;
+    if (func_002315F0())
+    {
+        __typeof__(dlSetZB(2)) tmp2 = dlSetZB(2);
+        tmp2;
+        dlSetBlend(1);
+        func_002D7FF0(-2, -1, -6, -1, currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, currentwindow->left, currentwindow->top);
+        func_002D9FF0(currentwindow->left, currentwindow->top, 1 + currentwindow->right, currentwindow->bottom + 1, 0x80808080, 0xFFFF, func_002CE640((*tmp3)));
+        if (data_00660FFC > 0.0f)
+        {
+            __typeof__(((u32) (data_00660FFC * 64.0f) & 0xFF)) tmp1 = ((u32) (data_00660FFC * 64.0f) & 0xFF);
+            func_002DA478(currentwindow->left, currentwindow->top, 1 + currentwindow->right, currentwindow->bottom + 1, 0x7F7F7F00 | tmp1, 0xFFFF);
+        }
+        Action002D1048(currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1);
+        func_002D0488(1);
+    }
+    return;
+}

@@ -338,10 +338,10 @@ void func_002D1BF0(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
     return;
 }
 
-extern s32 *data_00671420;
+extern s32 *thistexbuf;
 extern s32 data_0066EBB0;
 
-extern s32 *data_00671420;
+extern s32 *thistexbuf;
 extern s32 data_0066EBB0;
 
 s32 func_002D0EB0(s32 arg0)
@@ -350,5 +350,29 @@ s32 func_002D0EB0(s32 arg0)
     {
         return data_0066EBB0;
     }
-    return *(u16 *)((0x68 * arg0) + (u8 *)(*data_00671420) + 0x52);
+    return *(u16 *)((0x68 * arg0) + (u8 *)(*thistexbuf) + 0x52);
+}
+
+/* Synthesized from m2c (0x002D0F58) */
+f32 func_002D0F58(f32 fparg0, s32 arg0)
+{
+    s32 n = func_002D0E60(arg0);
+    s32 i;
+
+    for (i = 1; i < n; i *= 2)
+    {
+    }
+    return fparg0 / (f32)i;
+}
+
+/* Synthesized from m2c (0x002D0FD0) */
+f32 func_002D0FD0(f32 fparg0, s32 arg0)
+{
+    s32 n = func_002D0EB0(arg0);
+    s32 i;
+
+    for (i = 1; i < n; i *= 2)
+    {
+    }
+    return fparg0 / (f32)i;
 }

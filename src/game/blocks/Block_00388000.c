@@ -1336,3 +1336,33 @@ void func_0038A2A8(UnkObj38A2A8 *arg0, s32 arg1, s32 arg2)
     }
     return;
 }
+
+extern u8 data_00628EE2;
+
+/* Synthesized from m2c (0x0038B3D0) */
+typedef struct UnkObj38B3D0
+{
+    char pad00[0xB0];
+    s32 mFieldB0; /* 0xB0 */
+} UnkObj38B3D0;
+
+s32 func_0038B3D0(UnkObj38B3D0 *arg0)
+{
+    if (!(arg0->mFieldB0 & 7))
+    {
+        return 1;
+    }
+    if ((arg0->mFieldB0 & 1) && data_00628EE2 == 0)
+    {
+        return 1;
+    }
+    if ((arg0->mFieldB0 & 2) && data_00628EE2 == 1)
+    {
+        return 1;
+    }
+    if ((arg0->mFieldB0 & 4) && data_00628EE2 == 2)
+    {
+        return 1;
+    }
+    return 0;
+}

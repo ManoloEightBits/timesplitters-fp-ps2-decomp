@@ -1044,3 +1044,39 @@ void func_0052DA20(UnkObj52DA20 *arg0)
     func_00151FB8();
     return;
 }
+
+/* Synthesized from m2c (0x0052F2C0) */
+s32 func_0052F2C0(void)
+{
+    return ((s32 *)&data_006EFE00)[*(s32 *)&data_006E6358];
+}
+
+s32 func_00564830(void *);
+
+/* Synthesized from m2c (0x0052FD58) */
+s32 func_0052FD58(s32 *arg0)
+{
+    s32 value;
+    s32 got;
+    s32 res;
+
+    if (data_0083B140 != 2)
+    {
+        res = 2;
+    }
+    else
+    {
+        func_0052F9B0();
+        got = func_00564830(&value);
+        if (got == -1)
+        {
+            *arg0 = value;
+            res = 2;
+        }
+        else
+        {
+            res = got != 2;
+        }
+    }
+    return res;
+}

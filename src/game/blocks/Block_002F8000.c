@@ -616,3 +616,23 @@ block_32:
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x002F8508) */
+s32 func_002F8508(s32 arg0, s32 arg1, s32 arg2, s32 *arg3)
+{
+    switch (arg0)
+    {
+    case 0:
+        func_00111F70(0xD0C);
+        func_00111F70(0xD0D);
+        propAddPreLoad(0x74C);
+        return 0;
+    case 4:
+        *arg3 = 0xD0C;
+        return 0;
+    case 16:
+        *arg3 = 7;
+        return 1;
+    }
+    return 0;
+}

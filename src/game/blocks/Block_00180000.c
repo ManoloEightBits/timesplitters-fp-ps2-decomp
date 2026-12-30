@@ -791,3 +791,39 @@ void func_001809B0(UnkObj1809B0 *arg0, s32 arg1, s32 arg2, s32 arg3)
     }
 }
 #endif
+
+/* Synthesized from m2c (0x001828F8) */
+typedef struct UnkObj1828F8_var_s0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    char pad10[0x58];
+    s32 mField68; /* 0x68 */
+    s32 mField6C; /* 0x6C */
+    s32 mField70; /* 0x70 */
+    s32 mField74; /* 0x74 */
+} UnkObj1828F8_var_s0;
+
+s32 *func_001828F8(s32 arg0)
+{
+    s32 *p = ((void *)0);
+    s32 i;
+
+    for (i = 0; i < 60; i++)
+    {
+        if (((s32 *)&data_007D3FB8)[i * 31] == 0)
+        {
+            p = &((s32 *)&data_007D3FB8)[i * 31];
+        }
+    }
+    /* BUG(null): with the 60 entries in use p is still NULL and these writes go to address 0 */
+    p[2] = p[1] = 0;
+    p[0] = arg0;
+    p[26] = p[3] = 0;
+    p[28] = p[27] = 0;
+    p[29] = 0;
+    func_005D7F08(p + 4, 0, 0x58);
+    return p;
+}

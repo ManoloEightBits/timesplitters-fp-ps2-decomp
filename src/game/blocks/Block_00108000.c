@@ -452,12 +452,12 @@ void func_0010A328(f32 fparg0, f32 fparg1, f32 fparg2)
     return;
 }
 
-void func_0010A8A8();
+void func_0010A8A8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0);
 
 /* Synthesized from m2c (0x0010A928) */
-void func_0010A928(s32 arg0, s32 arg1)
+void func_0010A928(s32 arg0, s32 arg1, f32 fparg0)
 {
-    func_0010A8A8(arg0, arg1, 0);
+    func_0010A8A8(arg0, arg1, 0, fparg0);
     return;
 }
 
@@ -882,4 +882,16 @@ void func_00109048(s32 arg0)
     {
         func_001091E8(1, arg0);
     }
+}
+
+/* Synthesized from m2c (0x0010A8A8) */
+void func_0010A8A8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0)
+{
+    f32 scale = func_0010A810(arg0, arg1, fparg0);
+
+    if (scale < 1.0f || scale > 1.0f)
+    {
+        func_0010A328(data_00615E00 * scale, arg2 ? data_00615E04 : data_00615E04 * scale, data_00615E08);
+    }
+    return;
 }

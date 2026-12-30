@@ -1300,3 +1300,22 @@ void func_0044B7C8(UnkObj44B7C8 *arg0)
     func_00141D10(1);
     func_0052D5C0(data_006B3CD4);
 }
+
+/* Synthesized from m2c (0x0044B3C8) */
+typedef struct UnkObj44B3C8_arg1
+{
+    char pad00[0xC8];
+    s32 mFieldC8; /* 0xC8 */
+} UnkObj44B3C8_arg1;
+
+void func_0044B3C8(s32 arg0, UnkObj44B3C8_arg1 *arg1)
+{
+    if (arg1->mFieldC8 == 1)
+    {
+        data_006B4D34 = 0x3C;
+    }
+    else
+    {
+        data_006B4D34 = 0x32;
+    }
+}

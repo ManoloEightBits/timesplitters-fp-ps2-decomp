@@ -852,3 +852,15 @@ void func_00500AA8(s32 arg0)
         p[i].a[arg0] = 0;
     }
 }
+
+/* Synthesized from m2c (0x00502F80) */
+s32 func_00502F80(void)
+{
+    s32 res = func_00502FC8();
+
+    if (func_00502C80())
+    {
+        res = 1;
+    }
+    return res;
+}

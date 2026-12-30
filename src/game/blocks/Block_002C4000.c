@@ -1122,3 +1122,13 @@ s32 func_002C7BF8(s32 arg0, s32 arg1)
     }
     return -1;
 }
+
+/* Synthesized from m2c (0x002C5538) */
+void func_002C5538(s32 arg0)
+{
+    func_002C6A08();
+    func_002C33F0(0x2A);
+    func_002C3590((s16)arg0);
+    func_002C3430();
+    func_002C6A98();
+}

@@ -1064,3 +1064,40 @@ s32 func_00381880(void)
     }
     return n;
 }
+
+/* Synthesized from m2c (0x00381770) */
+typedef struct UnkObj381770_temp_v0
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+    void *mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+} UnkObj381770_temp_v0;
+typedef struct UnkObj381770_var_a0
+{
+    u16 mField00; /* 0x00 */
+    char pad02[0x2];
+    s32 mField04; /* 0x04 */
+} UnkObj381770_var_a0;
+
+s32 func_00381770(void)
+{
+    s32 *set = (s32 *)func_00380AB0();
+    s32 *e;
+    s32 left;
+    s32 i;
+
+    if (!(set[6] & 1))
+    {
+        for (i = 0; i < set[8]; i++)
+        {
+            e = &((s32 *)set[7])[i * 5];
+            if (e[1] == 0 && (*(u16 *)e & 0x41))
+            {
+                left = func_00383DB8(e) - ((s32 *)&data_008292A8)[currentplayer->localnum];
+                return left < 0 ? 0 : left;
+            }
+        }
+    }
+    return -1;
+}

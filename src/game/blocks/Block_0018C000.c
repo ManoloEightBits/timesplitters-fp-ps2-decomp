@@ -947,3 +947,99 @@ void *func_0018E768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     }
     return var_v0;
 }
+
+/* Synthesized from m2c (0x0018D740) */
+typedef struct UnkObj18D740_var_s0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x24];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x5C];
+    s32 mField88; /* 0x88 */
+} UnkObj18D740_var_s0;
+typedef struct UnkObj18D740_var_t2
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj18D740_var_t2;
+
+s32 *propGetNewProp(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 *arg6, s32 *arg7)
+{
+    s32 *var_t2;
+    s32 temp_t0;
+    s32 var_s1;
+    s32 temp_t2;
+    s32 temp_t2_2;
+    s32 var_t1;
+    s32 *var_a6;
+
+    var_a6 = arg6 = (__typeof__(arg6))(arg7);
+    var_s1 = -1;
+    __typeof__(((void *)0)) tmp1 = ((void *)0);
+    arg7 = (__typeof__(arg7))(tmp1);
+    if (!num_deleted_props)
+    {
+        arg6 = levelprops;
+        temp_t2 = 0x300 * num_props;
+        var_s1 = num_props;
+        arg7 = (u8 *)arg6 + temp_t2;
+        num_props += 1;
+    }
+    else
+    {
+        var_t1 = 0;
+        if (num_props > 0)
+        {
+            var_t2 = levelprops;
+            arg6 = (s32 *)0x80000000;
+            while (1)
+            {
+                if (((UnkObj18D740_var_t2 *)var_t2)->mField28 & 0x80000000)
+                {
+                    arg7 = var_t2;
+                    var_s1 = var_t1;
+                }
+                var_t1 += ((1));
+                var_t2 = (s32 *)((u8 *)var_t2 + 0x300);
+                if (arg7 != ((void *)0))
+                {
+                    break;
+                }
+                if (num_props <= var_t1)
+                {
+                    goto block_13;
+                }
+            }
+            goto block_16;
+        }
+block_13:
+        if (!(arg7 != ((void *)0)))
+        {
+            arg6 = &num_props;
+            temp_t0 = num_props;
+            temp_t2_2 = 0x300 * temp_t0;
+            num_deleted_props = 0;
+            var_a6 = levelprops;
+            var_s1 = temp_t0;
+            num_props = 1 + temp_t0;
+            arg7 = (u8 *)var_a6 + temp_t2_2;
+        }
+        else
+        {
+block_16:
+            num_deleted_props -= (1);
+            ((UnkObj18D740_var_s0 *)arg7)->mField28 = 0;
+        }
+    }
+    ((UnkObj18D740_var_s0 *)arg7)->mField88 = -1;
+    if (propGetPropPtr(var_s1) != 0)
+    {
+        ((UnkObj18D740_var_s0 *)arg7)->mField88 = propGetNewID();
+    }
+    else
+    {
+        ((UnkObj18D740_var_s0 *)arg7)->mField88 = var_s1;
+    }
+    ((UnkObj18D740_var_s0 *)arg7)->mField00 = 0;
+    return arg7;
+}

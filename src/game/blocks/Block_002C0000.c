@@ -783,3 +783,106 @@ void func_002C3590(s16 arg0)
         data_008177C0[data_006708C0++] = arg0;
     }
 }
+
+s32 func_00112CF0();
+s32 fileSize(s32);
+s32 fileGetSector(s32);
+void func_002C51B0(s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x002C2FF8) */
+void func_002C2FF8(s32 arg0, s32 arg1)
+{
+    s32 n;
+    s32 m;
+
+    if (arg1)
+    {
+        n = func_00112CF0(arg1);
+        m = fileSize(n);
+        ((s16 *)&data_0066F928)[arg0] = arg1;
+        func_002C51B0(arg0, fileGetSector(n), m, 1, 0);
+    }
+    return;
+}
+
+/* Synthesized from m2c (0x002C04A8) */
+typedef struct UnkObj2C04A8_var_t2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+    f32 mField30; /* 0x30 */
+} UnkObj2C04A8_var_t2;
+typedef struct UnkObj2C04A8_elem
+{
+    char pad00[0x2C];
+    f32 mField2C; /* 0x2C */
+} UnkObj2C04A8_elem;
+
+void func_002C04A8(s32 arg0, f32 fparg0)
+{
+    s32 i = func_002BF2D8(arg0, -1);
+    s32 j;
+    s32 *e;
+
+    if (i >= 0)
+    {
+        do
+        {
+            ((struct { s32 pad[11]; f32 f; s32 end[0]; } *)&data_008156A0)[i].f = fparg0;
+            i = func_002BF2D8(arg0, i + 1);
+        } while (i >= 0);
+    }
+    else
+    {
+        for (j = 0; j < 8; j++)
+        {
+            e = &((s32 *)&data_00815420)[j * 14];
+            if (e[0] == arg0)
+            {
+                ((f32 *)e)[12] = fparg0;
+                break;
+            }
+        }
+    }
+}
+
+/* Synthesized from m2c (0x002C0568) */
+typedef struct UnkObj2C0568_var_t2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x8];
+    f32 mField0C; /* 0x0C */
+} UnkObj2C0568_var_t2;
+typedef struct UnkObj2C0568_elem
+{
+    char pad00[0x8];
+    f32 mField08; /* 0x08 */
+} UnkObj2C0568_elem;
+
+void func_002C0568(s32 arg0, f32 fparg0)
+{
+    s32 i = func_002BF2D8(arg0, -1);
+    s32 j;
+    s32 *e;
+
+    if (i >= 0)
+    {
+        do
+        {
+            ((struct { s32 pad[2]; f32 f; s32 end[9]; } *)&data_008156A0)[i].f = fparg0;
+            i = func_002BF2D8(arg0, i + 1);
+        } while (i >= 0);
+    }
+    else
+    {
+        for (j = 0; j < 8; j++)
+        {
+            e = &((s32 *)&data_00815420)[j * 14];
+            if (e[0] == arg0)
+            {
+                ((f32 *)e)[3] = fparg0;
+                break;
+            }
+        }
+    }
+}

@@ -1098,3 +1098,31 @@ void func_00296CF0(s32 arg0, s32 arg1, s32 arg2, f32 fparg0)
     }
     func_00296CB8(temp_s2, ((UnkObj296CF0_temp_s1 *)temp_s1)->mField1C4, ((UnkObj296CF0_temp_s1 *)temp_s1)->mField1CC, ((UnkObj296CF0_temp_s1 *)temp_s1)->mField1C0 & 0xFF5DD0BF, arg1, arg2, fparg0);
 }
+
+void func_005806E8(void *, s32);
+
+/* Synthesized from m2c (0x00295210) */
+typedef struct UnkObj295210_temp_s1
+{
+    char pad00[0x1A8];
+    f32 mField1A8; /* 0x1A8 */
+} UnkObj295210_temp_s1;
+typedef struct UnkObj295210_sp0
+{
+    char pad00[0x40];
+} UnkObj295210_sp0;
+
+void func_00295210(s32 arg0, f32 fparg0)
+{
+    f32 mtx[16];
+    f32 now;
+    f32 rate;
+    f32 *obj = (f32 *)(data_00814580 + ((arg0 & 0xFFFF) << 9));
+
+    now = func_00294B60(arg0);
+    rate = fparg0 != 0.0f ? now / fparg0 : 0.0f;
+    func_005806E8(mtx, (s32)(obj + 32));
+    func_0029BB18(mtx, &now, rate);
+    func_00294D28(arg0, mtx);
+    obj[106] = fparg0 != 0.0f ? 1.0f / fparg0 : 0.0f;
+}

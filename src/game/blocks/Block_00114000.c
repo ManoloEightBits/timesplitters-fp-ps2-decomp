@@ -230,7 +230,7 @@ s32 func_001164E8(s32 *arg0, s32 arg1, s32 arg2)
 
 void func_00111CB0(s32);
 void func_00111D80(s32, f32);
-s32 func_00114348();
+s32 *func_00114348(void);
 struct UnkObj114398;
 void func_00114398(struct UnkObj114398 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
@@ -676,4 +676,19 @@ void mcardReset(void)
     ((UnkObj114CE8_elem *)(u8 *)(&data_0079EA38))->mField00 = func_00135C88("host0:mcard/tssave.ico", 1, &data_0079EA48);
     ((UnkObj114CE8_elem *)(u8 *)(&data_0079EA38))->mField04 = func_00135C88("host0:mcard/tsmaps.ico", 1, &data_0079EA48 + 4);
     ((UnkObj114CE8_elem *)(u8 *)(&data_0079EA38))->mField08 = 0;
+}
+
+/* Synthesized from m2c (0x00114348) */
+s32 *func_00114348(void)
+{
+    s32 i;
+
+    for (i = 0; i < 4; i++)
+    {
+        if (((s32 *)&data_0079E560)[i * 3] == -1)
+        {
+            return &((s32 *)&data_0079E560)[i * 3];
+        }
+    }
+    return ((void *)0);
 }

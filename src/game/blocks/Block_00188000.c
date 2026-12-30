@@ -1295,3 +1295,26 @@ s32 r_findroute(s32 *arg0, s32 arg1)
     }
     return -1;
 }
+
+void func_005D9A18(void *, const char *, ...);
+extern s32 data_00715438;
+
+/* Synthesized from m2c (0x0018AE58) */
+s32 func_0018AE58(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 out = arg2;
+
+    for (arg1--; arg1 >= 0; arg1--)
+    {
+        if ((arg0 >> arg1) & 1)
+        {
+            func_005D9A18((void *)out, "1");
+        }
+        else
+        {
+            func_005D9A18((void *)out, (char *)&data_00715438);
+        }
+        out++;
+    }
+    return arg2;
+}

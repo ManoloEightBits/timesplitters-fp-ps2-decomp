@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-30)
 
-State: 10,967 functions, 26.914% of the EE code (game 24.131%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
+State: 11,024 functions, 27.077% of the EE code (game 24.314%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
 `python3 tools/check_all.py` and `tools/py tools/test_tools.py`. Then, in this order:
 
 1. **The speech codec, `0x005B4FF8..0x005C55D8`, by hand.** 241 of its 274 functions match; 33 are left, and the drafts read well. Write the
@@ -32,14 +32,18 @@ State: 10,967 functions, 26.914% of the EE code (game 24.131%, libraries 51.106%
 4. **The game's drafts the permuter improved:** `closest.py --saved 6 --show 456` listed 456 drafts within 6 words (2026-12-30); 54 of them are in now
    (+6,896 B), nearly all written again as plain C (`docs/MATCHING.md`, "Drafts the random search left one or two instructions away"). Go on with the list:
    the ones at 1.5 and 2.5 instructions first, 40 at a time in a file of `draft_edits.py try --saved`. `cast_forms.py` has been run on all of them.
-   About 130 drafts were looked at. Close, by hand (instructions/words that differ):
-   - `func_00134378` (0.5/4), `func_001D6F48` (0.5/3), `func_001D88F8` (0.5/2), `func_0038AEF8` (0.5/3), `func_00295210` (0.5/9), `func_004B5690` (0.5/2): only registers,
-     order or how an address is split;
-   - `func_0013B340`: `cast_forms.py` matches it with an `s8` result, no readable form does yet. `func_002C5538` is the same with a `__typeof__` copy of its parameter,
-     and `func_004B13E8`;
-   - `func_002D0EF8` (1.5/1: `movn` for `movz`), `func_00198550` (a method pointer loaded and tested twice), `func_00240EE8`, `func_0039CE58`,
-     `func_0039D5B0`, `func_00504000`, `func_00134BD0`, `func_001040C0`, `func_004D0370` (1.5 each);
-   - `func_003B86B0` matches alone but not with the rest of its block.
+   Nearly all of the 456 have been looked at; about ten long ones (over 1,800 characters of C) have not. Close, by hand (instructions/words that differ):
+   - 0.5: `func_00134378` (4 words), `func_001D6F48` (3), `func_0038AEF8` (3), `func_0010CD90` (4: order of the arguments), `func_002275D0` and
+     `func_002E87A0` (2 each: which register `addu` writes), `func_00354C58` (2: two stores of zero), `func_004BA918` (2: order of `i--` and `n++`),
+     `func_00163BF0` (5), `func_001503A0` (8), `func_00135A68` (10) and `func_002B4998` (12): registers;
+   - `func_00205D90` (0.5/1) only with two copies of one pointer; `func_001129A8` (0.5/1) with a call without arguments, so one of its prototypes is wrong;
+   - `func_0013B340` (1.5/5; `cast_forms.py` matches it with an `s8` result, no readable form does) and `func_004B13E8`;
+   - 1.5: `func_002D0EF8` (`movn` for `movz`), `func_00198550` (a method pointer loaded and tested twice), `func_00240EE8`, `func_0039CE58`, `func_0039D5B0`,
+     `func_00504000`, `func_00134BD0`, `func_001040C0`, `func_004D0370`, `func_001907C8`, `func_0033B230`, `func_00543C88`;
+   - a store that the game does two or three instructions earlier, with no form found: `func_004F53C0`, `func_003970D8`, `func_0033E350`, `func_001BF7C0`,
+     `func_00199B68`, `func_002CD6F8`, `func_002CF618`, `func_002CFDD8`, `func_002DDBC0`, `func_00432798`, `func_00433190`, `func_0035EB78`, `func_001A2D48`,
+     `func_0033C1B0`, `func_001ADFA8`. One cause may explain them all;
+   - `func_00358048`: the code matches with constants in the source, but not which constant each case returns (`docs/MATCHING.md`, "Constants do not count").
 5. **Names with one proof only** (`docs/BINARY.md`, last paragraphs of "Second sweep of 2026-12-29" and "Sweep of 2026-12-30"): `obEnd`, `musicStopClose`,
    `controllerTick`, `loadingReset`, `bumpmapEnd`, `ambientlightPreload`, `csPreLoad`, `soundRestart`. The new names give more context to `ts2_calls.py votes` and `lay`.
 6. **Readability:** `func_00124050`, `func_001B5230`, `func_001C9560`, `func_00250CA8`, `func_0033ED18`, `func_0047D9B0`, `func_004BE300` and
@@ -251,8 +255,8 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      The same day, from those saved forms: `polish` closed 5, `closest.py --saved N --climb` (with the new `step_forms.py`) 32 more, and 14
      written again by hand as plain C, most at the first try. Run both after every permuter run. Still one step away:
      `func_002E87A0`, `func_0036E100`, `func_00410858`, `func_002BF6B8`, `func_0016AFE0`, `func_0048C728`,
-     `func_00310520`, `func_00358048`, `func_002E5160`, `func_004D3878`, `func_004B1F90`, `func_003D69A8`. Clash with their block:
-     `func_003B86B0`, `func_002C5D18`.
+     `func_00310520`, `func_00358048`, `func_002E5160`, `func_004D3878`, `func_004B1F90`, `func_003D69A8`. Clashes with its block:
+     `func_002C5D18`.
      Later that day 13 more: 7 by the search with two new rules of `step_forms.py` (neighbours, pointers_in), 6 by hand.
      Now at 0.5 to 1.5: `func_004A21E8` (1,536 bytes: 0x43 goes in `$s1` in the first test), `func_0046C7D0` (`$s0` for `$s1`),
      `func_0046D8C8` (4.5: the 0.0 of the call with 0x1743), `func_002ADFC8` (order of one sum), `func_0016C238` (the count in `$v0`),

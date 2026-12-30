@@ -690,3 +690,15 @@ void func_00176A78(UnkObj176A78 *arg0, s32 *arg1, s32 arg2)
         func_00175CA8(arg0, temp_a1, 2, arg1, temp_s0);
     }
 }
+
+/* Synthesized from m2c (0x00175918) */
+typedef struct UnkObj175918
+{
+    char pad00[0x24];
+    f32 mField24; /* 0x24 */
+} UnkObj175918;
+
+f32 func_00175918(UnkObj175918 *arg0)
+{
+    return arg0->mField24 == 0.0f ? 1.0f : arg0->mField24;
+}

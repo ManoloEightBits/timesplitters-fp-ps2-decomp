@@ -1538,3 +1538,17 @@ void func_002E66D0(UnkObj2E66D0 *arg0)
     UnkObj2E66D0_sub *sub = &arg0->mField850;
     sub->mField34 |= 0x10;
 }
+
+/* 0x002E5770 */
+s32 func_002E5770(s32 *arg0)
+{
+    s32 flag;
+    s32 res = 0;
+
+    if (arg0 != ((void *)0) && arg0[15] == 2 && arg0[12] != -1)
+    {
+        flag = *(s32 *)(arg0[12] * 0x29C + (s32)data_00682F2C + 0xC) & 0x4000;
+        res = flag != 0;
+    }
+    return res;
+}

@@ -361,3 +361,90 @@ s32 func_003A0020(s32 arg0)
     }
     return 0;
 }
+
+void func_00129D40(void *);
+void func_00375BF8(s32, f32);
+void func_003A4458(void *);
+void func_005806E8(s32, s32);
+void func_00580750(s32);
+
+/* Synthesized from m2c (0x003A2860) */
+typedef struct UnkObj3A2860
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x20];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x38];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj3A2860;
+typedef struct UnkObj3A2860_var_t1
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj3A2860_var_t1;
+typedef struct UnkObj3A2860_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    s32 mField10; /* 0x10 */
+    char pad14[0x38];
+    f32 mField4C; /* 0x4C */
+    char pad50[0x28];
+    s32 mField78; /* 0x78 */
+} UnkObj3A2860_elem;
+
+void func_003A2860(UnkObj3A2860 *arg0)
+{
+    s32 temp_a1;
+    s32 temp_a0;
+    s32 temp_t3;
+    s32 var_s0;
+    s32 var_s0_2;
+    void *var_t1;
+
+    if (((UnkObj3A2860_elem *)(u8 *)(&data_006AB4E0))->mField00 == 9)
+    {
+        f32 offset[3] = { -240.0f, 9.0f, 0.0f };
+
+        func_00375BF8(0x26, 0.0f);
+        if (((UnkObj3A2860_elem *)(u8 *)(&data_006AB4E0))->mField78)
+        {
+            offset[0] += ((UnkObj3A2860_elem *)(u8 *)(&data_006AB4E0))->mField4C;
+        }
+        func_00129D40(arg0);
+        for (var_s0 = 1; var_s0 < ((UnkObj3A2860_elem *)(u8 *)((*(void **)((u8 *)(arg0->mField04) + 4))))->mField04; var_s0++)
+        {
+            temp_a1 = ((UnkObj3A2860_elem *)(u8 *)(arg0->mField04))->mField10;
+            temp_a0 = var_s0 << 6;
+            func_005806E8(temp_a1 + temp_a0, temp_a1);
+        }
+        arg0->mField64 = (f32) (arg0->mField64 + offset[0]);
+        arg0->mField68 = (f32) (arg0->mField68 + offset[1]);
+        arg0->mField6C = (f32) (arg0->mField6C + offset[2]);
+    }
+    else
+    {
+        var_t1 = arg0->mField04;
+        var_s0_2 = 0;
+        if (((UnkObj3A2860_elem *)(u8 *)(((UnkObj3A2860_var_t1 *)var_t1)->mField04))->mField04 > 0)
+        {
+            do
+            {
+                temp_t3 = var_s0_2 << 6;
+                var_s0_2 += 1;
+                func_00580750(((UnkObj3A2860_var_t1 *)var_t1)->mField10 + temp_t3);
+                var_t1 = arg0->mField04;
+            } while (var_s0_2 < ((UnkObj3A2860_elem *)(u8 *)(((UnkObj3A2860_var_t1 *)var_t1)->mField04))->mField04);
+        }
+    }
+    func_003A4458(arg0);
+    arg0->mField28 = (0x200000 | arg0->mField28);
+    return;
+}

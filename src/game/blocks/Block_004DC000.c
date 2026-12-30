@@ -601,3 +601,72 @@ void func_004DFE68(void)
     func_002CE600(data_00831F48);
     return;
 }
+
+extern s32 data_00628EA0;
+extern s32 data_00672E14;
+extern s32 data_00672E18;
+extern s32 data_00672E1C;
+void dlSetBlend(s32);
+void dlSetZB(s32);
+void func_0016BA68();
+void func_00183D10(s32, s32);
+void func_00193BF0(void *, s32);
+s32 func_002D0130();
+void func_002D0488(s32);
+void func_002D1048(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x004DFBB8) */
+typedef struct UnkObj4DFBB8_temp_t3_2
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj4DFBB8_temp_t3_2;
+
+static inline void Action002D1048(s32 left, s32 top, s32 right, s32 bottom)
+{
+    func_002D1048(8, data_00672E14, data_00672E18, data_00672E1C, left, top, right, bottom, 0);
+}
+
+void func_004DFBB8(void)
+{
+    s32 temp_t3;
+    s32 temp_s5;
+    s32 var_s1;
+    u32 *var_s0;
+    s32 var_s1_2;
+    void *var_a0;
+
+    temp_s5 = func_002D0130();
+    data_00831B64 = 1;
+    func_0016BA68();
+    data_00831B64 = var_s1 = 0;
+    func_004DF2E0(data_00831B80, 1);
+    dlSetZB(6);
+    func_002D0488(1);
+    dlSetBlend(0);
+    if (data_00831B68 > 0)
+    {
+        var_s0 = &data_00831B70;
+        do
+        {
+            var_a0 = propFromHandle64A4D4((u32 *)var_s0);
+            if (var_a0 != ((void *)0))
+            {
+                func_00193BF0(var_a0, 0);
+            }
+            temp_t3 = data_00831B68;
+            var_s1 += (1);
+            var_s0 += 1;
+        } while (var_s1 < temp_t3);
+    }
+    if (data_00628EA0 & 0x20000200)
+    {
+        for (var_s1_2 = 0; var_s1_2 < data_00831B84; var_s1_2++)
+        {
+            func_00183D10(*((s32 *)((var_s1_2 * 4) + (u8 *)&data_00831B88)), 0);
+        }
+    }
+    Action002D1048(currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1);
+    dlSetZB(temp_s5);
+    return;
+}

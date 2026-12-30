@@ -941,3 +941,32 @@ void func_001D92C0(void)
         }
     }
 }
+
+void particleUpdateRate(s32, void *, s32, s32);
+
+/* Synthesized from m2c (0x001D88F8) */
+typedef struct UnkObj1D88F8_temp_s0
+{
+    char pad00[0xB0];
+    void *mFieldB0; /* 0xB0 */
+} UnkObj1D88F8_temp_s0;
+typedef struct UnkObj1D88F8_temp_t3_2
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj1D88F8_temp_t3_2;
+
+void func_001D88F8(s32 arg0, s32 arg1)
+{
+    s32 *p = (s32 *)(arg1 * 4 + arg0);
+    s32 *e;
+
+    if (p[44])
+    {
+        ((void (*)(s32, f32))particleUpdateRate)(p[44], 0.0f);
+        e = (s32 *)p[44];
+        p[44] = 0;
+        e[5] = 0;
+    }
+    return;
+}

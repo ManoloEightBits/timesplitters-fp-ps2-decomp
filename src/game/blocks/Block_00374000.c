@@ -1169,3 +1169,26 @@ void func_00374C70(UnkObj374C70 *arg0, s32 arg1)
         break;
     }
 }
+
+/* Synthesized from m2c (0x00375EF0) */
+typedef struct UnkObj375EF0_temp_t0
+{
+    char pad00[0xB];
+    u8 mField0B; /* 0x0B */
+} UnkObj375EF0_temp_t0;
+
+void func_00375EF0(s32 arg0)
+{
+    UnkObj375EF0_temp_t0 *p = (UnkObj375EF0_temp_t0 *)(data_0069C2CC + arg0 * 0x4C);
+
+    if (p->mField0B == 1)
+    {
+        func_00375E78(arg0);
+    }
+    else if (p->mField0B == 2 || p->mField0B == 3)
+    {
+        p->mField0B = 3;
+        func_00375AC8(p);
+    }
+    return;
+}

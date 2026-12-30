@@ -983,3 +983,16 @@ void *func_0015F490(UnkObj15F490 *arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4)
     ((UnkObj15F490_temp_v0 *)temp_v0)->mField228 = var_v0;
     return temp_v0;
 }
+
+/* Synthesized from m2c (0x0015C040) */
+s32 func_0015C040(s32 arg0)
+{
+    s32 res = 1;
+
+    while (arg0 > 0)
+    {
+        res *= 10;
+        arg0--;
+    }
+    return res;
+}

@@ -544,3 +544,22 @@ void func_00333C30(UnkObj333C30 *arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x00331010) */
+typedef struct UnkObj331010
+{
+    char pad00[0x1A0];
+    s32 mField1A0; /* 0x1A0 */
+} UnkObj331010;
+
+void func_00331010(UnkObj331010 *arg0)
+{
+    if (arg0->mField1A0 == 2 || arg0->mField1A0 == 3)
+    {
+        arg0->mField1A0 = 1;
+    }
+    else
+    {
+        arg0->mField1A0 = 2;
+    }
+}

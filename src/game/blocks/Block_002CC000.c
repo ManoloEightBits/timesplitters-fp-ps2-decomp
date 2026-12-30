@@ -745,3 +745,22 @@ s32 func_002CE578(s32 arg0)
     }
     return sp0;
 }
+
+/* Synthesized from m2c (0x002CC680) */
+typedef struct UnkObj2CC680_data_00671420
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj2CC680_data_00671420;
+
+void func_002CC680(void)
+{
+    s32 i;
+
+    for (i = 0; i < ((UnkObj2CC680_data_00671420 *)thistexbuf)->mField14; i++)
+    {
+    }
+    for (i = ((UnkObj2CC680_data_00671420 *)thistexbuf)->mField14 - 1; i >= 0; i--)
+    {
+    }
+}

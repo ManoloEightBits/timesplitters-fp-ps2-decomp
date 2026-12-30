@@ -584,3 +584,22 @@ loop_1:
     }
     return tmp2;
 }
+
+/* Synthesized from m2c (0x0047E9D0) */
+typedef struct UnkObj47E9D0_var_a0
+{
+    char pad00[0x40];
+    void *mField40; /* 0x40 */
+} UnkObj47E9D0_var_a0;
+
+s32 func_0047E9D0(void *arg0)
+{
+    s32 n = 0;
+
+    while (arg0 != ((void *)0))
+    {
+        n++;
+        arg0 = ((void **)arg0)[16];
+    }
+    return n;
+}

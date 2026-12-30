@@ -278,3 +278,25 @@ void func_004F8FA0(u8 *arg0)
     data_0083646C = 0;
     return;
 }
+
+extern s32 data_00628F8C;
+extern s32 data_006A7C70;
+extern s32 data_006E64C0;
+
+/* Synthesized from m2c (0x004FB570) */
+s32 func_004FB570(void)
+{
+    s32 n;
+
+    if (netIsNetGame())
+    {
+        if (netIsNetGameServer() || (data_00628F8C != 6 && data_00628F8C != 7))
+        {
+            return data_006A7C70++;
+        }
+        n = data_006E64C0;
+        data_006E64C0 = -1;
+        return n;
+    }
+    return 0;
+}

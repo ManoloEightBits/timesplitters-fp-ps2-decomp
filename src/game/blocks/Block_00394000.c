@@ -664,3 +664,35 @@ void func_00395B50(UnkObj395B50 *arg0)
     }
 }
 #endif
+
+/* Synthesized from m2c (0x00396458) */
+typedef struct UnkObj396458_var_t1
+{
+    s32 mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+} UnkObj396458_var_t1;
+typedef struct UnkObj396458_var_t3
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj396458_var_t3;
+
+s32 func_00396458(s32 arg0)
+{
+    s32 n = 0;
+    s32 i;
+    s32 *p;
+
+    for (i = 0; i < 0x96; i++)
+    {
+        if (((s32 *)&data_0082AB28)[i * 2] == arg0)
+        {
+            for (p = (s32 *)((s32 *)&data_0082AB28)[i * 2 + 1]; p != ((void *)0); p = (s32 *)p[1])
+            {
+                n++;
+            }
+            break;
+        }
+    }
+    return n;
+}

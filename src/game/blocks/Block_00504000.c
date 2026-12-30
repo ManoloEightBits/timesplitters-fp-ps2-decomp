@@ -637,3 +637,44 @@ void func_00504190(UnkObj504190 *arg0)
         data_00836ACC = ((UnkObj504190_temp_s1 *)temp_s1)->mField08;
     }
 }
+
+extern char data_006EA4A8;
+void func_00474240(void *, s32);
+void func_005654A8(s32, s64, s32, void *);
+
+/* Synthesized from m2c (0x00506E08) */
+typedef struct UnkObj506E08
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj506E08;
+typedef struct UnkObj506E08_temp_t2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s64 mField08; /* 0x08 */
+} UnkObj506E08_temp_t2;
+
+void func_00506E08(UnkObj506E08 *arg0, s32 arg1)
+{
+    s32 *e;
+
+    switch (arg1)
+    {
+    case 0:
+        e = (s32 *)((arg0->mField38 << 6) + &data_006EA4A8);
+        func_005654A8(arg0->mField38, *(s64 *)&e[2], e[0], e + 4);
+        if (lvlevelnum == 0x65)
+        {
+            func_0055BE48(arg0, 0x74);
+        }
+        else
+        {
+            func_00474240(arg0, 0x74);
+        }
+        break;
+    case 1:
+        func_00159190(arg0);
+        break;
+    }
+}

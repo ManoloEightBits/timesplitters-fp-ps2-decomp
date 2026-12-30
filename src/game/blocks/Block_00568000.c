@@ -694,8 +694,8 @@ void func_00568358(s32 arg0, s32 arg1)
 }
 
 extern s32 data_006FEA94;
-extern s32 data_0084C824;
-extern s32 data_0084C828;
+extern s32 D_0084C824;
+extern s32 D_0084C828;
 void func_005989F0(void *);
 
 /* Synthesized from m2c (0x00568B60) */
@@ -711,10 +711,10 @@ void func_00568B60(void)
 
     if (data_0084C820 == 0)
     {
-        data_0084C828 = 0;
+        D_0084C828 = 0;
         data_0084C820 = 0;
         data_0084C82C = 0;
-        data_0084C824 = 1;
+        D_0084C824 = 1;
         data_0084C830 = 0;
         func_005989F0(&data_006FF610);
         (*(void (**)(void **, s32 *, s32, s32, s32, s32, s32))((u8 *)*(void **)data_006FEA40 + 0x48))(data_006FEA40, &data_006FF610, 2, 0, 0, 0, 0);
@@ -998,7 +998,7 @@ void func_00568CF8(s32 arg0, u8 *arg1)
     {
         if (func_00598710(arg0) == 0x66756C6C)
         {
-            s32 slot = (data_0084C828 + 1) % 100;
+            s32 slot = (D_0084C828 + 1) % 100;
 
             (*(void (**)(void **, s32 *, s32, s32, s32, s32, s32))((u8 *)*(void **)data_006FEA40 + 0x40))(data_006FEA40, &data_006FF610, 2, data_0084DF10 + (slot * 0x28) + 8, 0, 0, 0);
             temp_v0 = ((s32 (*)())((UnkObj568CF8_data_006FEA40 *)(*(void **)data_006FEA40))->mField08)(data_006FEA40);
@@ -1101,8 +1101,8 @@ void MessengerCallback();
 extern s32 data_006FEAEC;
 extern s32 data_006FF610;
 extern s32 data_006FEA94;
-extern s32 data_0084C824;
-extern s32 data_0084C828;
+extern s32 D_0084C824;
+extern s32 D_0084C828;
 void func_005989F0(void *);
 void func_00568CF8(s32 arg0, u8 *arg1);
 u8 *func_005691F8(s32);
@@ -1515,7 +1515,7 @@ u8 *func_005691F8(s32 arg0)
     if (found == NULL)
     {
         u8 *base = (u8 *)data_0084DF10;
-        u8 *slot = base + (data_0084C828 * 0x28);
+        u8 *slot = base + (D_0084C828 * 0x28);
         if (*slot & 4)
         {
             s32 i = 0;
@@ -1541,7 +1541,7 @@ u8 *func_005691F8(s32 arg0)
             }
         }
         found = slot;
-        data_0084C828 = (data_0084C828 + 1) % 100;
+        D_0084C828 = (D_0084C828 + 1) % 100;
     }
     return found;
 }
@@ -1596,3 +1596,18 @@ s32 func_005681B8(s32 unused, s32 arg1)
     return 0;
 }
 #endif
+
+/* Synthesized from m2c (0x0056B4A0) */
+s32 func_0056B4A0(void)
+{
+    if (data_006FEBEC && data_006FEBF0)
+    {
+        return 2;
+    }
+    if (data_006FEBF4 || data_006FEDE4 > data_0066EBA8 * 0x1E)
+    {
+        return -1;
+    }
+    data_006FEDE4++;
+    return 1;
+}

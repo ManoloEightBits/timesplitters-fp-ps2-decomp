@@ -585,3 +585,28 @@ void func_00124050(void)
     data_0061ED6C = data_0061ED68 = 0;
     data_0061ED70 = 1.0f;
 }
+
+/* Synthesized from m2c (0x001270F0) */
+typedef struct UnkObj1270F0
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+} UnkObj1270F0;
+
+void func_001270F0(UnkObj1270F0 *arg0, s32 *arg1, s32 arg2, s32 arg3)
+{
+    if (arg0 != ((void *)0))
+    {
+        arg0->mField2C = arg2;
+        arg0->mField30 = arg3;
+        if (*arg1 < arg2)
+        {
+            *arg1 = arg2;
+        }
+        if (*arg1 > arg3)
+        {
+            *arg1 = arg3;
+        }
+    }
+}

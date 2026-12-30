@@ -365,7 +365,8 @@ void func_0041DD10(UnkObj41DD10 *arg0)
 
 extern u8 data_00675DD8[];
 extern u8 data_006834A8[];
-s32 func_0041DE60(void);
+struct UnkObj41DE60;
+s32 func_0041DE60(struct UnkObj41DE60 *arg0);
 void *func_00143DC8(void);
 s32 func_002E88D8(void *, s32, s32);
 
@@ -499,3 +500,56 @@ void func_0041C538(UnkObj41C538_arg0 *arg0)
     }
 }
 #endif
+
+/* Synthesized from m2c (0x0041DE60) */
+typedef struct UnkObj41DE60
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+} UnkObj41DE60;
+typedef struct UnkObj41DE60_temp_v0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj41DE60_temp_v0;
+typedef struct UnkObj41DE60_elem
+{
+    char pad00[0x558];
+    u8 mField558; /* 0x558 */
+} UnkObj41DE60_elem;
+
+s32 func_0041DE60(UnkObj41DE60 *arg0)
+{
+    s32 obj = *(s32 *)&arg0->mField7C;
+    s32 count = 0;
+    s32 *list = (s32 *)func_00143DC8();
+    s32 total = list[1];
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < total; i++)
+    {
+        if (((UnkObj41DE60_elem *)(list[2 + i] + obj))->mField558)
+        {
+            if (i > 0)
+            {
+                for (j = 0; j < i; j++)
+                {
+                    if (list[2 + j] == list[2 + i])
+                    {
+                        break;
+                    }
+                }
+                if (j == i)
+                {
+                    count++;
+                }
+            }
+            else
+            {
+                count++;
+            }
+        }
+    }
+    return count;
+}

@@ -10,7 +10,7 @@
 s32 fileSize();                         // 0x00135B70
 s32 fileLoadTo(s32, s32, s32);            // 0x00136138
 void func_002E0B58(s32, s32, s32, s32, s32); // 0x002E0B58
-void GetFormat(s32);                     // 0x002E23C0
+s32 GetFormat(u16 *arg0);                     // 0x002E23C0
 void func_002E29D8();                        // 0x002E29D8
 void func_0057A7C8();                        // 0x0057A7C8
 void func_005C5730(s32, s32, s32, s32);      // 0x005C5730
@@ -707,4 +707,29 @@ block_2:
         *arg2 = arg4->mField44;
         *arg3 = temp_t1 - (arg4->mField48 - arg4->mField4C);
     }
+}
+
+/* Synthesized from m2c (0x002E23C0) */
+s32 GetFormat(u16 *arg0)
+{
+    if (*arg0 == 0x1DA || *arg0 == 0xDA01)
+    {
+        return 1;
+    }
+    switch (*arg0)
+    {
+    case 0x3650:
+        return 2;
+    case 0x3850:
+        return 3;
+    case 0x3651:
+        return 4;
+    case 0x3851:
+        return 5;
+    case 0x364D:
+        return 6;
+    case 0x384D:
+        return 7;
+    }
+    return 0;
 }

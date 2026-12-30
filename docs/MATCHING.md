@@ -1126,3 +1126,16 @@ that were never there. Written again as plain C from what the draft does, about 
   `((struct { s32 at; } *)p)->at = x` lets a load of a global go first (`func_0049F470`).
 - **`mtc1 $zero, $f12` or a register more before a call:** the prototype is wrong; the game's registers give the parameters (`func_004E3FF8`).
 - **A handler that adds before its test:** `arg0 += 0x8000;` as the first statement (`func_00109048`).
+- **`j` where the game has `jal` and `jr`:** a `return;` after the last call stops the jump (`func_00375EF0`, `func_0053B0D8`); in a `switch`, `break` in each case
+  gives one of each (`func_00506E08`).
+- **Arguments loaded in another order for a long call** (`lw $t0`, `lw $t1` before the additions): the call is in an inline function that takes them. The
+  window's rectangle, `Action002D1048(left, top, right, bottom)` over `func_002D1048`, is one (`func_00178600`, `func_00231CD0`, `func_004DFBB8`).
+- **`slt` between two addresses at the end of a loop:** the source counts with an index over an array of structures; a loop with a pointer gives `sltu`
+  (`func_001828F8`, `func_00114348`). An address split as base and offset is a field of that structure: `((struct { s32 pad[11]; f32 at; } *)&table)[i].at`
+  (`func_002C04A8`); base and offset joined is a pointer to the element taken first (`func_00111EE8`).
+- **`lb` or `lbu` where the game has `lw`, and a `daddu` turned into `andi`:** more false casts of the search; take every `(u8)` and `(s8)` out first.
+- **A counter with no use left in the loop** (`nop` for `addiu $v0, $v0, 1` or `mult`): the function returns it (`func_00396458`, `func_0047E9D0`, `func_0015C040`).
+- **A pointer read, cleared and then used** is a local: `e = p->link; p->link = 0; e->at = 0;` (`func_001D88F8`).
+- **Constants do not count in `verify.py`:** it checks the code, and an address in the function's own `.rodata` is left out. `rebuild.py` compares the data and says
+  "uses data from its own object file that the game's copy doesn't confirm": the function is not done. In `func_00358048` the compiler sorts the blocks of a
+  `switch` by their number of `case` labels, whatever the order in the source, and the game has them in another order.

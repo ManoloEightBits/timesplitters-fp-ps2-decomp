@@ -3,10 +3,11 @@
 Written by `tools/analysis/original_bugs.py write` from the `BUG` marks in the source: do not edit it by hand. The code keeps
 every one of them, byte for byte. How to find and mark them: `docs/STANDARDS.md`, "Original bugs".
 
-9 sure, 3 suspected.
+10 sure, 3 suspected.
 
 | Address | Kind | State | What happens | Function |
 |---|---|---|---|---|
+| `0x001828F8` | null | sure | with the 60 entries in use p is still NULL and these writes go to address 0 | `func_001828F8` (`src/game/blocks/Block_00180000.c`) |
 | `0x00564C18` | overflow | sure | reads up to 0x20 bytes of each suggested name into 0xD; a long one runs over the saved registers. | `func_00564C18` (`src/game/online/fesl_callbacks.cpp`) |
 | `0x005B05C0` | wrong-field | suspected | the names are of detailed attributes, but the values come from the basic ones; GetDetailedAttribute exists. | `LanTheaterEmulator::func_005B05C0` (`src/fesl/lantheateremulator.cpp`) |
 | `0x005BB080` | logic | sure | the size is in bytes, so only 64 of the 256 lines are changed | `func_005BB080` (`src/game/blocks/Block_005B8000.c`) |
