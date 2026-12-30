@@ -589,3 +589,148 @@ void func_0040E0D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0)
         }
     }
 }
+
+#include "game/vertex.h"
+
+typedef struct UnkObj40E550
+{
+    f32 mField00; /* 0x00: the first two columns of a matrix */
+    f32 mField04;
+    char pad08[0x8];
+    f32 mField10; /* 0x10 */
+    f32 mField14;
+    char pad18[0x8];
+    f32 mField20; /* 0x20 */
+    f32 mField24;
+} UnkObj40E550;
+
+typedef struct UnkObj40E550_item
+{
+    f32 mField00[3];
+    char pad0C[0xC];
+    f32 mField18;
+    char pad1C[0x4];
+    u32 mField20;
+    f32 mField24;
+} UnkObj40E550_item;
+
+extern char data_00669400;
+extern s32 data_006B0D20;
+extern s32 data_006B0D34;
+extern s32 data_006B0E28;
+void func_002CFD50(s32);
+void func_002E0B18(s32, s32, s32, s32);
+void func_002E0F48(void);
+
+/* 0x0040E550: draws the items of data_006B0D20 that are still alive as turning squares in the plane of a matrix; each
+   grows up to fparg0 and fades as its life ends. */
+void func_0040E550(UnkObj40E550 *arg0, f32 fparg0)
+{
+    s32 i;
+
+    if (data_006B0E28 > 0)
+    {
+        func_002CFD50(2);
+        func_002E0B18(0x92, 0, data_006B0E28 * 4, data_006B0D34);
+        for (i = 0; i < 800; i++)
+        {
+            if (((UnkObj40E550_item *)data_006B0D20)[i].mField18 > 0.0f)
+            {
+                f32 c[4][3];
+                f32 r[5];
+                f32 scale = (1.0f - ((UnkObj40E550_item *)data_006B0D20)[i].mField18) * fparg0;
+                s32 turn = (s32)(((UnkObj40E550_item *)data_006B0D20)[i].mField24 * 325.9493f + 0.5f);
+                f32 s = ((f32 *)&data_00669400)[turn & 0x7FF] * scale;
+                f32 k = ((f32 *)&data_00669400)[(turn + 0x200) & 0x7FF] * scale;
+                s32 one = 1;
+                s32 zero = 0;
+                f32 light;
+                u32 tint;
+                u32 colour;
+
+                r[0] = k - s;
+                r[1] = s + k;
+                r[2] = s - k;
+                r[3] = s - k;
+                r[4] = -s - k;
+                c[0][0] = r[0] * arg0->mField00 + r[1] * arg0->mField04;
+                c[0][1] = r[0] * arg0->mField10 + r[1] * arg0->mField14;
+                c[0][2] = r[0] * arg0->mField20 + r[1] * arg0->mField24;
+                c[1][0] = r[1] * arg0->mField00 + r[2] * arg0->mField04;
+                c[1][1] = r[1] * arg0->mField10 + r[2] * arg0->mField14;
+                c[1][2] = r[1] * arg0->mField20 + r[2] * arg0->mField24;
+                c[2][0] = r[3] * arg0->mField00 + r[4] * arg0->mField04;
+                c[2][1] = r[3] * arg0->mField10 + r[4] * arg0->mField14;
+                c[2][2] = r[3] * arg0->mField20 + r[4] * arg0->mField24;
+                c[3][0] = r[4] * arg0->mField00 + r[0] * arg0->mField04;
+                c[3][1] = r[4] * arg0->mField10 + r[0] * arg0->mField14;
+                c[3][2] = r[4] * arg0->mField20 + r[0] * arg0->mField24;
+                light = ((UnkObj40E550_item *)data_006B0D20)[i].mField18 * ((UnkObj40E550_item *)data_006B0D20)[i].mField18 * ((UnkObj40E550_item *)data_006B0D20)[i].mField20;
+                tint = (((u32)(((UnkObj40E550_item *)data_006B0D20)[i].mField20 * 0.3f) + (u32)light) & 0xFF) | ((u32)(((UnkObj40E550_item *)data_006B0D20)[i].mField18 * 96.0f) << 24);
+                colour = tint | ((((u32)(((UnkObj40E550_item *)data_006B0D20)[i].mField20 * 0.2f) & 0xFF) << 16) | (((((UnkObj40E550_item *)data_006B0D20)[i].mField20 + (u32)(light * 0.6f)) & 0xFF) << 8));
+                {
+                    f32 x0 = ((UnkObj40E550_item *)data_006B0D20)[i].mField00[0] + c[0][0];
+                    f32 y0 = ((UnkObj40E550_item *)data_006B0D20)[i].mField00[1] + c[0][1];
+                    f32 z0 = ((UnkObj40E550_item *)data_006B0D20)[i].mField00[2] + c[0][2];
+                    f32 x1 = ((UnkObj40E550_item *)data_006B0D20)[i].mField00[0] + c[1][0];
+                    f32 y1 = ((UnkObj40E550_item *)data_006B0D20)[i].mField00[1] + c[1][1];
+                    f32 z1 = ((UnkObj40E550_item *)data_006B0D20)[i].mField00[2] + c[1][2];
+                    f32 x2 = ((UnkObj40E550_item *)data_006B0D20)[i].mField00[0] + c[2][0];
+                    f32 y2 = ((UnkObj40E550_item *)data_006B0D20)[i].mField00[1] + c[2][1];
+                    f32 z2 = ((UnkObj40E550_item *)data_006B0D20)[i].mField00[2] + c[2][2];
+                    f32 x3 = ((UnkObj40E550_item *)data_006B0D20)[i].mField00[0] + c[3][0];
+                    f32 y3 = ((UnkObj40E550_item *)data_006B0D20)[i].mField00[1] + c[3][1];
+                    f32 z3 = ((UnkObj40E550_item *)data_006B0D20)[i].mField00[2] + c[3][2];
+                    f32 *p;
+                    f32 *t;
+                    u32 *cp;
+
+                    if (data_00672E20 == 0x48)
+                    {
+                        func_002E10E0();
+                    }
+                    data_00672E20 += 4;
+                    p = (f32 *)data_00672E24;
+                    t = data_00672E2C;
+                    cp = data_00672E28;
+                    *p++ = x0;
+                    *p++ = y0;
+                    *p++ = z0;
+                    *(s32 *)p++ = 0x8000;
+                    *p++ = x1;
+                    *p++ = y1;
+                    *p++ = z1;
+                    *(s32 *)p++ = 0x8000;
+                    *p++ = x3;
+                    *p++ = y3;
+                    *p++ = z3;
+                    *(s32 *)p++ = 0;
+                    *p++ = x2;
+                    *p++ = y2;
+                    *p++ = z2;
+                    *(s32 *)p++ = 0;
+                    data_00672E24 = (Vertex *)p;
+                    *cp++ = colour;
+                    *cp++ = colour;
+                    *cp++ = colour;
+                    *cp++ = colour;
+                    data_00672E28 = cp;
+                    *t++ = one;
+                    *t++ = one;
+                    *t++ = one;
+                    *t++ = one;
+                    *t++ = zero;
+                    *t++ = one;
+                    *t++ = zero;
+                    *t++ = one;
+                    *t++ = one;
+                    *t++ = zero;
+                    *t++ = zero;
+                    *t++ = one;
+                    data_00672E2C = t;
+                }
+            }
+        }
+        func_002E0F48();
+    }
+}

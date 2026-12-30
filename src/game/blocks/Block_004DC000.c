@@ -670,3 +670,166 @@ void func_004DFBB8(void)
     dlSetZB(temp_s5);
     return;
 }
+
+#include "game/vertex.h"
+
+typedef struct UnkObj4DED38_kind
+{
+    f32 mField00;
+    char pad04[0xC];
+    f32 mField10;
+    char pad14[0xC];
+} UnkObj4DED38_kind;
+
+typedef struct UnkObj4DED38
+{
+    s32 mField00;
+    char pad04[0x1C];
+    f32 mField20[3];
+    char pad2C[0x1C];
+    f32 mField48[3];
+    f32 mField54[3];
+    char pad60[0x38];
+    f32 mField98;
+    f32 mField9C;
+    char padA0[0x140];
+    u8 mField1E0[4][20];
+} UnkObj4DED38;
+
+typedef struct UnkObj4DED38_corner
+{
+    f32 x;
+    f32 y;
+} UnkObj4DED38_corner;
+
+static inline u32 UnkObj4DED38_swap(u32 c)
+{
+    u32 ends = (c >> 24) | (c << 24);
+    u32 middle = (((c >> 8) & 0xFF) << 16) | (((c >> 16) & 0xFF) << 8);
+
+    return ends | middle;
+}
+
+static inline void UnkObj4DED38_colour(u32 c)
+{
+    *data_00672E28++ = c;
+}
+
+extern char data_006D6B90;
+extern s32 gameframe;
+extern s32 data_0066EBA8;
+extern s32 data_008313A0;
+s32 miscTextureGetNum(s32);
+void func_00123EB0(void);
+void func_00123FA8(void);
+s32 func_00162830(void *, f32 *, f32 *, f32 *, s32);
+u32 func_00279C78(s32, f32);
+void func_002CB390(s32, void *, s32, f32, f32, f32);
+void func_002CFD50(s32);
+void func_002D0960(s32);
+void func_002E0B58(s32, s32, s32, s32, s32);
+void func_002E0F48(void);
+
+/* 0x004DED38: draws twenty lines out of a point, each fading from arg0->mField1E0 to nothing where it leaves the
+   window; the ends outside it are cut to its edges. */
+void func_004DED38(UnkObj4DED38 *arg0)
+{
+    f32 at[4];
+    f32 x0;
+    f32 y0;
+    f32 z0;
+    f32 x1;
+    f32 y1;
+    f32 z1;
+    UnkObj4DED38_kind *kind = &((UnkObj4DED38_kind *)&data_006D6B90)[arg0->mField00];
+    s32 texture = miscTextureGetNum(0x28A);
+    u32 dark = func_00279C78(0x7F7F7F7F, 0.0f);
+    s32 i;
+
+    if (!(func_00162830(arg0->mField20, &x0, &y0, &z0, 1) & 2))
+    {
+        u32 edgeColour;
+
+        func_002D0960(1);
+        func_002CFD50(2);
+        func_00123EB0();
+        func_002E0B58(2, 0x92, 0, 0x28, texture);
+        edgeColour = UnkObj4DED38_swap(dark);
+        for (i = 0; i < 20; i++)
+        {
+            f32 cx = ((UnkObj4DED38_corner *)&data_008313A0)[i].x;
+            f32 cy = ((UnkObj4DED38_corner *)&data_008313A0)[i].y;
+            f32 across = cx * kind->mField00 * arg0->mField98 * 0.97f;
+            f32 up = cy * kind->mField10 * arg0->mField98 * 0.97f;
+            f32 along = i / 19.0f;
+            f32 phase = (f32)(gameframe % (data_0066EBA8 * 7)) / (data_0066EBA8 * 7);
+            u32 colour = func_00279C78(0x7F7F7F7F, arg0->mField9C * (arg0->mField1E0[currentview->num][i] * 0.0039215684f));
+            s32 out;
+            f32 dx;
+            f32 dy;
+            f32 x;
+            f32 y;
+
+            at[0] = arg0->mField20[0] + across * arg0->mField54[0] + up * arg0->mField48[0];
+            at[1] = arg0->mField20[1] + across * arg0->mField54[1] + up * arg0->mField48[1];
+            at[2] = arg0->mField20[2] + across * arg0->mField54[2] + up * arg0->mField48[2];
+            out = func_00162830(at, &x1, &y1, &z1, 1);
+            if (!(out & 3))
+            {
+                func_002CB390(currentview->num, arg0, i, x1, y1, z1);
+            }
+            dx = x1 - x0;
+            dy = y1 - y0;
+            if (out & 2)
+            {
+                x = x1 + dx;
+                y = y1 + dy;
+            }
+            else
+            {
+                if (dy < 0.0f)
+                {
+                    if (dx == 0.0f)
+                    {
+                        x = x0;
+                    }
+                    else
+                    {
+                        x = x0 + (currentwindow->top - y0) / (dy / dx);
+                    }
+                    y = currentwindow->top;
+                }
+                else
+                {
+                    if (dx == 0.0f)
+                    {
+                        x = x0;
+                    }
+                    else
+                    {
+                        x = x0 + (currentwindow->bottom - y0) / (dy / dx);
+                    }
+                    y = currentwindow->bottom;
+                }
+                if (x < currentwindow->left)
+                {
+                    x = currentwindow->left;
+                    y = y0 - dy / dx * (x0 - x);
+                }
+                else if (currentwindow->right < x)
+                {
+                    x = currentwindow->right;
+                    y = y0 - dy / dx * (x0 - x);
+                }
+            }
+            vertexPutBatch(x1, y1, 0.0f);
+            UnkObj4DED38_colour(UnkObj4DED38_swap(colour));
+            vertexTexture(phase, along * 4.0f);
+            vertexPutBatch(x, y, 0.0f);
+            UnkObj4DED38_colour(edgeColour);
+            vertexTexture(phase, along * 4.0f);
+        }
+        func_002E0F48();
+        func_00123FA8();
+    }
+}

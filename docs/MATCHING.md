@@ -726,6 +726,14 @@ in the rest, and `func_00111A00` takes it: 311 drafts do this and none matched b
 - The stack stores show the arrays: `f32 corner[4][2]` and `f32 c[4][3]`, filled in the order 0, 1, 2, 3 and sent as 0, 1, 3, 2 (`func_00416530`: 58 to 0).
 - A constant colour used in two loops is a variable, and a second height reuses the variable of the first (`func_003F19B0`: 14.5 to 0).
 - The colour goes before the texture in each vertex more often than after: try both orders for every vertex together.
+- **Texture coordinates that are integers** (`func_0040E550`: 43.5 to 0; `func_00410408`: 32.5 to 0). When the game keeps 0.0 in a saved register (`daddu $s5, $zero, $zero` before the loop, `sw $s5` for
+  the coordinate) while other zeros are `sw $zero`, or loads 1.0 for the texture apart from the 1.0 of the arithmetic, the value is an `s32` variable stored through the `f32` pointer:
+  `s32 zero = 0; ... *t++ = zero;`. A float constant always becomes `$zero`. In `func_0040E550` both 0 and 1 are integers, in `func_00410408` only the 0. `vertexCorner(t, 1, 0)`, an inline with
+  integer parameters, does not give it.
+- The three pointers go back one after another: positions, `data_00672E24`, colours, `data_00672E28`, texture, `data_00672E2C`; the order of the last three stores in the game tells it.
+- Two values read from a table are read into variables first (`cx`, `cy`) and multiplied later; a cut against the left and right edge of the window is written as two whole branches,
+  which the compiler merges (`func_004DED38`: 88.5 to 6.5, and the last registers).
+- The byte swap of a colour is `ends = (c >> 24) | (c << 24)`, `middle = ...`, `return ends | middle` (`func_004DED38`); in one expression the terms are grouped otherwise.
 - Four vertices at once (`data_00672E20 += 4`; 15 open functions): `p`, `t` and `cp` are read in that order, then the four positions (`w` 0x8000, 0x8000, 0, 0), the four texture pairs and the four colours are written, and the three pointers go back at the end. As one inline function it is too long and stays a call, so it is written in the body. The offsets of the corners are a `f32 [4]`, not two variables (`func_004288B8`, `func_00428D80`, both still open).
 
 **The count is written last when two tags follow each other (2026-12-30).** `ref` stores the address, the two codes and then the count; with the count first, `func_00123FA8` and

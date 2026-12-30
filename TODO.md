@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-30)
 
-State: 11,096 functions, 27.578% of the EE code (game 24.873%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
+State: 11,099 functions, 27.655% of the EE code (game 24.958%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
 `python3 tools/check_all.py` and `tools/py tools/test_tools.py`. Then, in this order:
 
 1. **The speech codec, `0x005B4FF8..0x005C55D8`, by hand.** 241 of its 274 functions match; 33 are left, and the drafts read well. Write the
@@ -44,13 +44,14 @@ State: 11,096 functions, 27.578% of the EE code (game 24.873%, libraries 51.106%
    - `inline_forms.py` has tried the inline packet and sound on every draft that uses them, and the pair of tags is solved (`docs/MATCHING.md`, "The count is written last"):
      28 functions are in (2026-12-30). Nearest now: `func_002DE798` (0.5/3), `func_0032EE00` (0.5/6: floating registers), `func_002DDBC0` (0.5), `func_001AF8D8` (2.5/3),
      `func_003F73D8` (3.5), `func_00425F08`, `func_00359B58`, `func_003DE068` (5.5), `func_002DF340` (6.5), `func_003FDC58` (9.5/10: order before the first call);
-   - functions with vertices, by hand (2026-12-30): nine are in (`func_001FD9B0`, `func_00216018`, `func_00427E68`, `func_00428178`, `func_00428540`, `func_003F19B0`,
-     `func_00416530`, `func_00464BA0`, `func_0035C828`). Open: `func_001F6550` (2.5/5: only `daddu $fp, $sp` two stores early in the prologue; the place of `i = 0`, the order of the first
+   - functions with vertices, by hand (2026-12-30): twelve are in (`func_001FD9B0`, `func_00216018`, `func_00427E68`, `func_00428178`, `func_00428540`, `func_003F19B0`,
+     `func_00416530`, `func_00464BA0`, `func_0035C828`, `func_004DED38`, `func_0040E550`, `func_00410408`). Open: `func_001F6550` (2.5/5: only `daddu $fp, $sp` two stores early in the prologue; the place of `i = 0`, the order of the first
      statements and the types of the trail were tried. It reads `mField174` of the trail before it tests the pointer: mark the bug when it goes in),
      `func_00220CB0` (6.5/16: `addiu $t4` early in the second pair of tags), `func_004288B8` (17.5/18: only the order of the block before the first call, where the game makes 0.0 first),
-     `func_00410408` (32.5: the 0.0 of the texture stays in a register), `func_00428D80` (84.5: same family, vectors of four floats on the stack).
+     `func_00428D80` (75.5 with 0.1, 0.85 and 0.15 as constants in the loop: same family, vectors of four floats on the stack).
+     Integers as texture coordinates (`docs/MATCHING.md`) solved two; try them first in the other functions that write four vertices.
      Fifteen open functions write four vertices at once (`docs/MATCHING.md`, "Functions that draw a grid or a strip"); next `func_004159D0`,
-     `func_00415460`, `func_0040E550`, `func_0021F110`. Also `func_004DED38`, `func_00498D90`, `func_00228F40`, `func_005E18C0`, `func_004DF2E0`, `func_00123430` (7.5);
+     `func_00415460`, `func_0021F110`. Also `func_00498D90`, `func_00228F40`, `func_005E18C0`, `func_004DF2E0`, `func_00123430` (7.5);
    - `func_00358048`: the code matches with constants in the source, but not which constant each case returns (`docs/MATCHING.md`, "Constants do not count").
    **One hour of permuter** (the owner's choice, 2026-12-30): `permute_session.py start --hours 1 --within 24 --per-func 10 45 -w 12`, 1,353 drafts,
    5.8 million tries: 23 functions, all written again as plain C and in `src/`, and 35 drafts nearer (saved). It started from 215 forms written by hand
