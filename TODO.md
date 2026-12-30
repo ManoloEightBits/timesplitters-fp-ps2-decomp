@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-30)
 
-State: 11,105 functions, 27.812% of the EE code (game 25.133%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
+State: 11,131 functions, 27.984% of the EE code (game 25.325%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
 `python3 tools/check_all.py` and `tools/py tools/test_tools.py`. Then, in this order:
 
 1. **The speech codec, `0x005B4FF8..0x005C55D8`, by hand.** 241 of its 274 functions match; 33 are left, and the drafts read well. Write the
@@ -63,10 +63,15 @@ State: 11,105 functions, 27.812% of the EE code (game 25.133%, libraries 51.106%
    add rewrites before the next run.
    **And thirty more** (the owner's choice, 2026-12-30): `--hours 0.5 --within 20 --per-func 14 60 -w 12 --seed 31`, 1,125 drafts, 4.2 million tries: 2 functions
    (`func_002781B0`, `func_00444E48`), in `src/` as plain C, and 16 drafts nearer (saved). No more runs without new rewrites.
+   **Two hours** (the owner's choice, 2026-12-30), with three new rewrites (`mutations.py`: `m_tail`, `m_two_steps`, `m_whole_float`):
+   `permute_session.py start --hours 2 --within 80 --max-size 6000 --per-func 12 45 -w 16 --seed 1230 --on-mains`, 2,611 drafts (started 18:19; 1,900 and 474 KB before `repair_drafts.py` and `draft_permute.py seed`; the owner asked for the wider range and all the power, 2026-12-30). In the earlier runs nearly all matches
+   started within 12 words. Result: 2,507 drafts, 19.6 million tries, 21 functions, and 4 more from `polish --near 12`; all of them are in `src/` as plain C. 467 drafts are
+   nearer (saved). Of the 21, 9 started more than 12 words away and 4 more than 24 (`func_001600F0`, `func_0033BC78`, `func_004B26A0`, `func_00531B00`): the wide limit was worth it. Left: 204 drafts that still
+   have no first form (`repair_drafts.py` prints their errors).
 5. **Names with one proof only** (`docs/BINARY.md`, last paragraphs of "Second sweep of 2026-12-29" and "Sweep of 2026-12-30"): `obEnd`, `musicStopClose`,
    `controllerTick`, `loadingReset`, `bumpmapEnd`, `ambientlightPreload`, `csPreLoad`, `soundRestart`. The new names give more context to `ts2_calls.py votes` and `lay`.
 6. **Readability:** `func_00124050`, `func_001B5230`, `func_001C9560`, `func_00250CA8`, `func_0033ED18`, `func_0047D9B0`, `func_004BE300` and
-   `func_004DFE68` keep `tmp` or other marks of the search. `func_00375AC8` matches alone but not in its block.
+   `func_004DFE68` keep `tmp` or other marks of the search.
 
 Waiting for the owner's OK: deleting the types and `extern` of drafts that never went in (`Block_0010C000`, `00130000`, `00220000`, `00260000`,
 `00284000`, `002A8000`, `002B4000`, `002C0000`) and five symbols without code. Scratch files left in `build/hand/` (ignored by git) can be deleted.

@@ -288,3 +288,46 @@ f32 func_00268E30(f32 fparg0)
     }
     return (f32)((currentwindow->bottom - ((UnkObj268E30_elem *)&data_00668718)->mField0C) - (((UnkObj268E30_elem *)&data_00668718)->mField04 + currentwindow->top)) * fparg0 * 0.01f;
 }
+
+extern char data_00682F30;
+
+/* Synthesized from m2c (0x00269628) */
+typedef struct UnkObj269628_temp_a7
+{
+    char pad00[0x590];
+    u8 mField590; /* 0x590 */
+} UnkObj269628_temp_a7;
+typedef struct UnkObj269628_elem
+{
+    char pad00[0x558];
+    u8 mField558; /* 0x558 */
+} UnkObj269628_elem;
+
+s32 func_00269628(s32 arg0)
+{
+    s32 model;
+    s32 anim;
+    void *temp_a7;
+
+    temp_a7 = *(void **)((u8 *)currentplayer->prop + 0x7C);
+    if (arg0 != 0 && ((UnkObj269628_elem *)(arg0 + (s32)temp_a7))->mField558 != 0 && (model = *(s32 *)((arg0 * 0x14) + (s32)&data_00682F30), (*(s32 *)((arg0 * 0x3C) + (s32)&data_006834A8) & 0x10) == 0))
+    {
+        if (arg0 == 1 && ((UnkObj269628_temp_a7 *)temp_a7)->mField590 != 0)
+        {
+            anim = -1;
+        }
+        else if (model != -1)
+        {
+            anim = model;
+        }
+        else
+        {
+            anim = 0x119;
+        }
+    }
+    else
+    {
+        anim = -1;
+    }
+    return anim;
+}

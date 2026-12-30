@@ -2,6 +2,7 @@
 """Random search over rewrites of the converted drafts that are close to the game.
 
   draft_permute.py run [--min-score 0.95 | --near WORDS] [--within WORDS] [--again] [--sample N] [--only ADDR ...] [--max-size N] [--per-func S ...] [--tired TRIES] [--on-mains] [--seconds S] [-w N] [--seed N]
+  draft_permute.py seed [--max-size N]    the first form of every draft never searched, so that --within sees it
   draft_permute.py report                 what the runs so far found
   draft_permute.py apply [ADDR ...]       clean the matches and add them to their blocks
   draft_permute.py order [--near 6] [--per-func S] [ADDR ...]   every change of order from the best forms, step by step
@@ -281,6 +282,26 @@ def within(addresses, before, words):
     return sorted((a for a in addresses if a in before and before[a]['best'][1] <= words), key=lambda a: before[a]['best'])
 
 
+def cmd_seed(args):
+    """Score the drafts without a saved result, without searching: `run --within` only takes the ones that have one."""
+    before, stop_at = saved(), time.time() + args.seconds
+    OUT.mkdir(parents=True, exist_ok=True)
+    jobs = [k for k, c in enumerate(W['cands']) if c[0] not in before]
+    got, bad = [], 0
+    with pool_of(args.workers) as pool:
+        for fut in as_completed([pool.submit(search, k, 0, stop_at, 'seed') for k in jobs]):
+            r = fut.result()
+            if not r or 'error' in r:
+                bad += 1
+                continue
+            r.pop('stale')
+            (OUT / f"{r['addr']:08X}.json").write_text(json.dumps(r, indent=1))
+            got.append(r)
+    print(f'{len(got)} of {len(jobs)} drafts have a first form now, {bad} do not; within ' + ', '.join(
+        f"{w} words: {sum(r['best'][1] <= w for r in got)}" for w in (12, 24, 40, 60, 100)))
+    print('match: ' + ' '.join(f"{r['addr']:08X}" for r in got if not r['best'][0]))
+
+
 def cmd_run(args):
     rows = m2c_sweep.load_results()
     before = saved()
@@ -481,6 +502,9 @@ def main():
     p.add_argument('--on-mains', action='store_true', help='start only once the computer is plugged in')
     p.add_argument('--seconds', type=float, default=600)
     p.add_argument('--seed', type=int, default=1)
+    d = sub.add_parser('seed')
+    d.add_argument('--max-size', type=int, default=8000)
+    d.add_argument('--seconds', type=float, default=90)
     q = sub.add_parser('report')
     a = sub.add_parser('apply')
     a.add_argument('addr', nargs='*', type=hexa)
@@ -492,7 +516,7 @@ def main():
     s.add_argument('addr', nargs='*', type=hexa)
     s.add_argument('--near', type=int, default=6, metavar='WORDS')
     s.add_argument('--per-func', type=float, default=15)
-    for x in (p, q, a, o, s):
+    for x in (p, d, q, a, o, s):
         x.add_argument('--region', choices=('game', 'libraries', 'all'), default='game')
         x.add_argument('--fresh', action='store_true', help='from the converted drafts, not from the forms closest.py kept')
         x.add_argument('-w', '--workers', type=int, default=max(1, min(12, (os.cpu_count() or 4) - 4)))
@@ -506,7 +530,7 @@ def main():
     if not args.fresh:
         cands = [kept_start(c) for c in cands]
     W.update(game=verify.GameImage(ssb.SLUS), addresses=ssb.load_addresses(), cands=cands)
-    {'run': cmd_run, 'report': cmd_report, 'apply': cmd_apply, 'polish': cmd_polish, 'order': cmd_order}[args.cmd](args)
+    {'run': cmd_run, 'seed': cmd_seed, 'report': cmd_report, 'apply': cmd_apply, 'polish': cmd_polish, 'order': cmd_order}[args.cmd](args)
 
 
 if __name__ == '__main__':

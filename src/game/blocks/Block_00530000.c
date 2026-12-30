@@ -1586,3 +1586,49 @@ void func_005332C0(UnkObj5332C0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
         func_00563218(arg0->mField38, -0xA);
     }
 }
+
+s32 fptoui(f32);
+void func_0010D628(void *, s32, s32);
+void func_00247240(s32, s32, s32, void *);
+s32 vafmt(const char *, s32);
+
+/* Synthesized from m2c (0x00531B00) */
+typedef struct UnkObj531B00
+{
+    char pad00[0xF0];
+    f32 mFieldF0; /* 0xF0 */
+} UnkObj531B00;
+typedef struct UnkObj531B00_sp0
+{
+    char pad00[0x80];
+} UnkObj531B00_sp0;
+typedef struct UnkObj531B00_sp80
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x7C];
+} UnkObj531B00_sp80;
+typedef struct UnkObj531B00_sp100
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x8];
+} UnkObj531B00_sp100;
+
+void func_00531B00(UnkObj531B00 *arg0)
+{
+    UnkObj531B00_sp0 title;
+    UnkObj531B00_sp80 text;
+    UnkObj531B00_sp100 colours;
+    f32 width;
+
+    func_0010D628(&title, func_00104B28(0x1A39), 0);
+    width = 0.0f;
+    width += func_0010B208(&title);
+    colours.mField00 = (fptoui(arg0->mFieldF0 * 127.0f) & 0xFF) | 0x64646400;
+    width += 20.0f;
+    func_00247240(0, 1, vafmt("  %s", func_00104B28(0x19D4)), &text);
+    width += func_0010B208(&text);
+    colours.mField04 = (fptoui(arg0->mFieldF0 * 127.0f) & 0xFF) | 0x64646400;
+    func_0010AAA8(0x15);
+    func_00451B28(&title, &colours, 2, width, func_00450E38(1));
+}

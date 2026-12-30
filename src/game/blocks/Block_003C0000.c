@@ -223,3 +223,81 @@ s32 func_003C22C0(s32 arg0)
     }
     return 0;
 }
+
+extern f32 data_00669388;
+extern s32 data_0066EBA8;
+void func_0012D6B8(void *, s32, f32, f32, f32);
+void func_00285DE0(void *);
+s32 func_0012F7E0(void *, s32);
+s32 func_0012F8C0(void *, s32);
+void func_00285748(void *, s32);
+void func_00286B48(void *, s32);
+
+/* Synthesized from m2c (0x003C3F98) */
+typedef struct UnkObj3C3F98
+{
+    char pad00[0x68];
+    f32 mField68; /* 0x68 */
+    char pad6C[0x10];
+    void *mField7C; /* 0x7C */
+} UnkObj3C3F98;
+typedef struct UnkObj3C3F98_temp_s0
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x8];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x18];
+    s16 mField48; /* 0x48 */
+    char pad4A[0x992];
+    s32 mField9DC; /* 0x9DC */
+    s32 mField9E0; /* 0x9E0 */
+    s32 mField9E4; /* 0x9E4 */
+    char pad9E8[0xB0];
+    f32 mFieldA98; /* 0xA98 */
+    char padA9C[0x1D4];
+    s32 mFieldC70; /* 0xC70 */
+} UnkObj3C3F98_temp_s0;
+
+void func_003C3F98(UnkObj3C3F98 *arg0)
+{
+    UnkObj3C3F98_temp_s0 *chr = arg0->mField7C;
+
+    func_00286B48(chr, 1);
+    if (chr->mField9DC >= 0)
+    {
+        if (chr->mField9DC != chr->mField20)
+        {
+            chr->mField9E0 = chr->mField20;
+            chr->mField20 = chr->mField9DC;
+            chr->mField9E4 = 0;
+        }
+        chr->mField9DC = -1;
+    }
+    if (chr->mField2C & 0x80)
+    {
+        chr->mFieldA98 += data_00669388 * (1.0f / (f32)data_0066EBA8);
+    }
+    else
+    {
+        chr->mFieldA98 = 0.0f;
+    }
+    if (chr->mField2C >= 0 && chr->mFieldC70 != 0)
+    {
+        if (chr->mField48 == 0x24)
+        {
+            arg0->mField68 = 23.0f;
+        }
+        if (func_0012F7E0(arg0, chr->mFieldC70) == 0)
+        {
+            func_00285748(arg0, 8);
+            func_0012D6B8(arg0, chr->mFieldC70, 0.0f, 1.0f, 1.0f);
+        }
+        else if (func_0012F8C0(arg0, chr->mFieldC70) != 0)
+        {
+            func_00285DE0(arg0);
+        }
+        return;
+    }
+    func_00285DE0(arg0);
+}

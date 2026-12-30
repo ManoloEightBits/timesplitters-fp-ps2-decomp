@@ -743,6 +743,13 @@ in the rest, and `func_00111A00` takes it: 311 drafts do this and none matched b
 - **A direction read field by field** in a cross product (`arg0->mField2C`), not through a pointer to it: the pointer takes a saved register (`func_0021F110`).
 - **Vertices in window coordinates**: `s16`, `(0x800 - width / 2) * 16 + (s32)(x * 16.0f)`, with the `0x48` test in the same inline (`func_00498D90`).
 - **`lw` and `addiu -1` in the same register before a loop** is `for (n = p->count; --n >= 0;)`; with `n = p->count - 1` the load goes to another register (`func_00228F40`).
+- **A `return;` at the end of a `void` function** keeps its last call as `jal`; without it the compiler makes a tail call (`j`) when the call ends the last `if` (`func_004B13E8`: 28 words to 0).
+- **A pointer that moves in the test** (`if (*owned++ != 0 && ...)` in a `for` with an index) when the game adds 1 right after the load, in the delay slot of the branch, and the other table goes by index
+  (`func_003DED88`: 49 words to 0).
+- **A limit in a variable** (`most = 8; while (i < most) ...; left = most - used;`) puts the pointer of the loop before its counter; with the literal 8 they swap registers (`func_004F5D78`).
+- **A sum in two steps** where the draft has one: `sheet = table + i * 0x220; sheet = (u8 *)sheet + 0x4230;` (`func_004B26A0`: 35 to 0), `dist = a + b; dist -= half;` (`hittestMoveCircleToPoint`),
+  `width = 0.0f; width += f();` (`func_00531B00`: 60 to 0).
+- **A table read before a global is written**, though the source writes the global first: the table is read through a struct field, not `*(s32 *)` (`func_001600F0`: 31 to 0).
 - **A constant that is not the nearest float** (0.39999998 for 0.4) is a division the compiler did, `1.0f / 2.5f`.
 
 **The count is written last when two tags follow each other (2026-12-30).** `ref` stores the address, the two codes and then the count; with the count first, `func_00123FA8` and

@@ -2009,6 +2009,28 @@ class InlineForms(unittest.TestCase):
         self.assertEqual(list(inline_forms.packet_forms(0x100000, text.replace('    data_0076E90C += 0x10;\n', ''))), [])
 
 
+class RepairDrafts(unittest.TestCase):
+    def line(self, message, line, body='void f(s32 arg0, s32 arg1)\n{\n    s32 *p;\n}', known='void g(s32, s32);\nvoid h(f32, void *);\nvoid n(void);\nvoid k();'):
+        import repair_drafts
+        return repair_drafts.repaired_line(message, line, body, known)
+
+    def test_arguments_to_the_prototype(self):
+        self.assertEqual(self.line("too few arguments to function `g'", '    g(x);'), '    g(x, arg1);')
+        self.assertEqual(self.line("too few arguments to function `h'", '    h();'), '    h(0.0f, arg1);')
+        self.assertEqual(self.line("too many arguments to function `n'", '    n(a, b(1, 2));'), '    n();')
+        self.assertEqual(self.line("too many arguments to function `g'", '    y = g(g(1, 2, 3), 4, 5);'), '    y = g(g(1, 2), 4);')
+        self.assertEqual(self.line("too few arguments to function `k'", '    k(x);'), '    k(x);')
+
+    def test_types(self):
+        self.assertEqual(self.line("incompatible type for argument 1 of `h'", '    h(p, q);'), '    h(*(f32 *)&p, q);')
+        self.assertEqual(self.line("incompatible type for argument 2 of `h'", '    h(1.0f, a + b);'), '    h(1.0f, (s32)(a + b));')
+        self.assertEqual(self.line("invalid type argument of `unary *'", '    x = *(a + b) * *(u8 *)c;'), '    x = *(s32 *)(a + b) * *(u8 *)c;')
+        self.assertEqual(self.line('subscripted value is neither array nor pointer', '    data_00100000[i] = 1;'), '    ((s32 *)data_00100000)[i] = 1;')
+        # One change in each round: first the conversions, then the address of what is on the stack.
+        self.assertEqual(self.line('invalid operands to binary -', '    x = (u8 *)p - sp0;'), '    x = (s32)p - sp0;')
+        self.assertEqual(self.line('invalid operands to binary -', '    x = (s32)p - sp0;'), '    x = (s32)p - (s32)&sp0;')
+
+
 class NewMutations(unittest.TestCase):
     def step(self, name, body):
         import mutations
@@ -2042,6 +2064,25 @@ class NewMutations(unittest.TestCase):
 
     def test_every_narrow_cast_out(self):
         self.assertEqual(self.step('m_uncast', '    f((u8) a, (s16)b, (s32)c, (u8 *)d);'), {'    f(a, b, (s32)c, (u8 *)d);'})
+
+    def test_tail_in_both_branches(self):
+        got = self.step('m_tail', '    x = (a < b) ? a : b;\n    p[0] = x;\n    p[1] = x;')
+        self.assertIn('    if (a < b)\n    {\n        p[0] = a;\n        p[1] = a;\n    }\n    else\n    {\n        p[0] = b;\n        p[1] = b;\n    }', got)
+        self.assertIn('    if (a < b)\n    {\n        x = a;\n        p[0] = x;\n    }\n    else\n    {\n        x = b;\n        p[0] = x;\n    }\n    p[1] = x;', got)
+        self.assertEqual(self.step('m_tail', '    if (a)\n    {\n        f();\n    }\n    g();'),
+                         {'    if (a)\n    {\n        f();\n        g();\n    }\n    else\n    {\n        g();\n    }'})
+        self.assertEqual(self.step('m_tail', '    if (a)\n    {\n        return;\n    }\n    g();'), set())
+
+    def test_two_steps(self):
+        self.assertEqual(self.step('m_two_steps', '    s32 n = p->a - 1;'), {'    s32 n = p->a;\n    n -= 1;'})
+        self.assertEqual(self.step('m_two_steps', '    n = n - 1;'), set())
+        self.assertEqual(self.step('m_two_steps', '    for (n = a - 1; n >= 0; n--)'), {'    for (n = a; --n >= 0;)'})
+        self.assertEqual(self.step('m_two_steps', '    for (n = a; --n >= 0;)'), {'    for (n = a - 1; n >= 0; n--)'})
+
+    def test_whole_float_from_an_integer(self):
+        self.assertIn('    s32 tmp1 = 1;\n    p->x = tmp1;\n    p->y = 0.5f;\n    p->z = tmp1;',
+                      self.step('m_whole_float', '    p->x = 1.0f;\n    p->y = 0.5f;\n    p->z = 1.0f;'))
+        self.assertEqual(self.step('m_whole_float', '    p->y = 0.5f;'), set())
 
     def test_onto_a_parameter_that_is_free(self):
         self.assertEqual(self.step('m_onto_parameter', '    s32 x;\n    x = f(arg0);\n    g(x);'),

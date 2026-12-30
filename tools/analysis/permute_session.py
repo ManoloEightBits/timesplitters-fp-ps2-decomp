@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A long run of draft_permute.py that does not hold the repository: it works on a copy, so src/ can change meanwhile.
 
-  permute_session.py start [--hours 5] [--region game|libraries|all] [--within WORDS] [--per-func S ...] [-w N] [--seed N] [--on-mains] [--dry-run]
+  permute_session.py start [--hours 5] [--region game|libraries|all] [--within WORDS] [--per-func S ...] [-w N] [--max-size BYTES] [--seed N] [--on-mains] [--dry-run]
   permute_session.py status       what the last session has found so far
   permute_session.py stop         ends it; what each finished function gave is kept
 
@@ -67,7 +67,8 @@ def start(args):
     if shutil.disk_usage(WORK).free < 2 << 30:
         raise SystemExit('less than 2 GB free')
     command = ['tools/py', 'tools/analysis/draft_permute.py', 'run', '--region', args.region, '--near', '10000', '--within', str(args.within), '--again', '--tired', '100000000',
-               '--per-func', *map(str, args.per_func), '--seconds', str(int(args.hours * 3600)), '--seed', str(args.seed), '-w', str(args.workers)]
+               '--per-func', *map(str, args.per_func), '--seconds', str(int(args.hours * 3600)), '--seed', str(args.seed), '-w', str(args.workers),
+               '--max-size', str(args.max_size)]
     if args.on_mains:
         command.append('--on-mains')
     if shutil.which('systemd-inhibit'):
@@ -116,6 +117,7 @@ def main():
     s.add_argument('--within', type=int, default=60, metavar='WORDS', help='only drafts whose saved form is this close; 0: all')
     s.add_argument('--per-func', type=float, nargs='+', default=[10, 45, 120], metavar='S')
     s.add_argument('-w', '--workers', type=int, default=12, help='fewer when something else is running')
+    s.add_argument('--max-size', type=int, default=2000, help='bytes of the largest function')
     s.add_argument('--seed', type=int, default=int(time.strftime('%j')))
     s.add_argument('--on-mains', action='store_true')
     s.add_argument('--dry-run', action='store_true')

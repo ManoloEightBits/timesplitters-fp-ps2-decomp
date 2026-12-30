@@ -1282,3 +1282,22 @@ void func_004EED98(void **arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x004EDE08) */
+typedef struct UnkObj4EDE08_elem
+{
+    char pad00[0x4F];
+    u8 mField4F; /* 0x4F */
+    s32 mField50; /* 0x50 */
+} UnkObj4EDE08_elem;
+
+f32 func_004EDE08(s32 arg0)
+{
+    f32 scale = 1.0f;
+
+    if (((UnkObj4EDE08_elem *)&lvinfo)->mField4F == 0)
+    {
+        scale = 0.7f;
+    }
+    return scale * ((((UnkObj4EDE08_elem *)&lvinfo)->mField50 & 0x80000) ? *(f32 *)((arg0 * 0x14) + (s32)&data_006DE300) : 8.0f);
+}

@@ -484,3 +484,27 @@ block_4:
     }
     (*tmp2) = tmp1;
 }
+
+void func_004E42B8(void *);
+
+/* Synthesized from m2c (0x004E5470) */
+typedef struct UnkObj4E5470_var_s1
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4E5470_var_s1;
+
+void func_004E5470(void)
+{
+    UnkObj4E5470_var_s1 *item;
+    s32 i;
+
+    for (i = data_006D6C94; --i >= 0;)
+    {
+        item = (UnkObj4E5470_var_s1 *)((i * 0x3C) + (s32)&data_006D6C98);
+        if (currentplayer != NULL && currentplayer->localnum == item->mField04)
+        {
+            func_004E42B8(item);
+        }
+    }
+}

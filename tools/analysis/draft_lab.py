@@ -35,7 +35,7 @@ W = {}  # what the worker processes inherit
 def load(min_size=0, max_size=2000, only=None, region='game'):
     """The open drafts of a region of m2c_sweep.REGIONS, converted; `only` those addresses, which is much quicker."""
     conv, out = dtc.Converter(), []
-    for status in ('match', 'regs', 'diff'):
+    for status in ('match', 'regs', 'diff', 'cc-error'):  # the converter mends some that m2c's own text does not compile
         args = argparse.Namespace(region=region, range=None, status=status, named=False, min_size=min_size,
                                   max_size=max_size, max_near=24, only=only)
         out += [c for c in ssb.load_candidates(args, conv=conv) if c[2] is not None]

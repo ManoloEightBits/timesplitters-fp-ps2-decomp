@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/gun.h"
 
 // Functions of 0x003DC000..0x003DFFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -314,4 +315,42 @@ s32 func_003DE6B0(UnkObj3DE6B0 *arg0, s32 arg1)
         var_v0 = -1;
     }
     return var_v0;
+}
+
+s32 func_001D8628(s32);
+void *func_002E50F0(void *, s32);
+
+/* Synthesized from m2c (0x003DED88) */
+typedef struct UnkObj3DED88_temp_s3
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj3DED88_temp_s3;
+typedef struct UnkObj3DED88_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x622];
+    s16 mField62A; /* 0x62A */
+} UnkObj3DED88_elem;
+
+s32 func_003DED88(s32 arg0)
+{
+    u8 *owned = (u8 *)(arg0 + 0x558);
+    UnkObj3DED88_temp_s3 *item;
+    s32 gun;
+    s32 i;
+
+    for (i = 0; i < 0x45; i++)
+    {
+        if (*owned++ != 0 && (gun = ((struct { s32 v[15]; } *)&data_006834A8)[i].v[4]) != -1)
+        {
+            item = (UnkObj3DED88_temp_s3 *)((s32)data_00682F2C + (gun * 0x29C));
+            if ((func_001D8628(((UnkObj3DED88_elem *)func_002E50F0(item, 0))->mField04) & 0x400) && ((UnkObj3DED88_elem *)((item->mField14 * 2) + arg0))->mField62A > 0)
+            {
+                return 1;
+            }
+        }
+    }
+    return 0;
 }

@@ -185,7 +185,8 @@ s32 func_003381E0(s32 arg0)
 }
 
 void func_0033BBF8();
-void func_0033BC78();
+struct UnkObj33BC78;
+void func_0033BC78(struct UnkObj33BC78 *arg0);
 void func_00375BF8(s32, f32);
 void *func_001ACB50(s32);
 void func_001ACE08(void *, s32);
@@ -1017,4 +1018,82 @@ void func_0033AF08(UnkObj33AF08 *arg0)
         }
     }
     return;
+}
+
+void matrixRotX(void *, f32);
+void matrixTrans(void *, f32, f32, f32);
+void func_00580458(s32, s32, void *);
+void func_00580750(s32);
+
+/* Synthesized from m2c (0x0033BC78) */
+typedef struct UnkObj33BC78
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x20];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x50];
+    void *mField7C; /* 0x7C */
+} UnkObj33BC78;
+typedef struct UnkObj33BC78_temp_s1
+{
+    char pad00[0x40];
+    f32 mField40; /* 0x40 */
+} UnkObj33BC78_temp_s1;
+typedef struct UnkObj33BC78_temp_t3
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj33BC78_temp_t3;
+typedef struct UnkObj33BC78_temp_t3_2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj33BC78_temp_t3_2;
+typedef struct UnkObj33BC78_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj33BC78_elem;
+typedef struct UnkObj33BC78_sp0
+{
+    char pad00[0x40];
+} UnkObj33BC78_sp0;
+typedef struct UnkObj33BC78_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj33BC78_vec;
+
+void func_0033BC78(UnkObj33BC78 *arg0)
+{
+    UnkObj33BC78_sp0 m;
+    UnkObj33BC78_vec pos;
+    UnkObj33BC78_temp_t3 *model;
+    UnkObj33BC78_temp_t3_2 *from;
+    void *temp_s1;
+    s32 *temp_t1;
+
+    model = arg0->mField04;
+    temp_s1 = arg0->mField7C;
+    temp_t1 = model->mField04;
+    from = *(UnkObj33BC78_temp_t3_2 **)((u8 *)temp_t1 - (*temp_t1 * 0xB0) + 0x6C);
+    pos.x = from->mField00;
+    pos.y = from->mField04;
+    pos.z = from->mField08;
+    func_00580750(model->mField10 + 0xC0);
+    matrixTrans(&m, pos.x, pos.y, pos.z);
+    func_00580458(((UnkObj33BC78_elem *)arg0->mField04)->mField10 + 0xC0, ((UnkObj33BC78_elem *)arg0->mField04)->mField10 + 0xC0, &m);
+    matrixRotX(&m, (((UnkObj33BC78_temp_s1 *)temp_s1)->mField40 * 3.1415927f) / 180.0f);
+    func_00580458(((UnkObj33BC78_elem *)arg0->mField04)->mField10 + 0xC0, ((UnkObj33BC78_elem *)arg0->mField04)->mField10 + 0xC0, &m);
+    matrixTrans(&m, -pos.x, -pos.y, -pos.z);
+    func_00580458(((UnkObj33BC78_elem *)arg0->mField04)->mField10 + 0xC0, ((UnkObj33BC78_elem *)arg0->mField04)->mField10 + 0xC0, &m);
+    func_00580750(((UnkObj33BC78_elem *)arg0->mField04)->mField10);
+    func_00580750(((UnkObj33BC78_elem *)arg0->mField04)->mField10 + 0x40);
+    func_00580750(((UnkObj33BC78_elem *)arg0->mField04)->mField10 + 0x80);
+    arg0->mField28 |= 0x200000;
 }

@@ -1007,3 +1007,47 @@ void func_00237640(UnkObj237640 *arg0, s32 arg1, f32 fparg0)
         }
     }
 }
+
+/* Synthesized from m2c (0x00236A90) */
+typedef struct UnkObj236A90
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x80];
+    s32 mField88; /* 0x88 */
+    char pad8C[0x4];
+    f32 mField90; /* 0x90 */
+    f32 mField94; /* 0x94 */
+    f32 mField98; /* 0x98 */
+} UnkObj236A90;
+
+void func_00236A90(UnkObj236A90 *arg0)
+{
+    f32 end;
+    f32 part;
+
+    if ((arg0->mField04 & 2) && arg0->mField88 != 0)
+    {
+        end = arg0->mField94;
+        arg0->mField90 += data_00669388 * (1.0f / (f32)data_0066EBA8);
+        if (arg0->mField90 >= end)
+        {
+            arg0->mField90 = end;
+            arg0->mField04 &= 0xFFFDFFFD;
+        }
+        part = 0.0f;
+        if (end > 0.0f)
+        {
+            part = arg0->mField90 / end;
+            arg0->mField98 = part;
+        }
+        else
+        {
+            arg0->mField98 = part;
+        }
+        if (arg0->mField88 == 2)
+        {
+            arg0->mField98 = 1.0f - arg0->mField98;
+        }
+    }
+}

@@ -13,6 +13,7 @@ typedef signed long        s64;
 typedef unsigned long      u64;
 typedef float              f32;
 typedef double             f64;
+typedef int                s128 __attribute__((mode(TI))); /* a whole register */
 
 #ifndef NULL
 #define NULL 0

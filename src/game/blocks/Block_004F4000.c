@@ -869,3 +869,130 @@ void func_004F53C0(s32 arg0, s32 arg1)
     ((s32 *)&data_006E3EB8)[arg0]++;
     ((char **)&data_006E3FD8)[arg0] += arg1;
 }
+
+extern s32 lvinfo;
+s32 func_00142138();
+s32 func_004F5D78(void);
+s32 func_005021A8();
+s32 func_00502210();
+
+/* Synthesized from m2c (0x004F5578) */
+typedef struct UnkObj4F5578
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    char pad1C[0x4];
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    s32 mField3C; /* 0x3C */
+    s32 mField40; /* 0x40 */
+    s32 mField44; /* 0x44 */
+    char pad48[0x4];
+    s32 mField4C; /* 0x4C */
+    s32 mField50; /* 0x50 */
+    s32 mField54; /* 0x54 */
+    s32 mField58; /* 0x58 */
+    char pad5C[0x4];
+    s32 mField60; /* 0x60 */
+} UnkObj4F5578;
+typedef struct UnkObj4F5578_temp_v0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj4F5578_temp_v0;
+
+void func_004F5578(UnkObj4F5578 *arg0)
+{
+    UnkObj4F5578_temp_v0 *level;
+    u8 *info;
+
+    func_00142138();
+    info = (u8 *)&lvinfo;
+    if (arg0->mField14 != *(s8 *)(info + 0x4C))
+    {
+        arg0->mField14 = *(s8 *)(info + 0x4C);
+    }
+    if (arg0->mField18 != info[0x4E])
+    {
+        arg0->mField18 = info[0x4E];
+    }
+    arg0->mField28 = *(s32 *)(info + 0x50) & 1;
+    arg0->mField2C = (*(s32 *)(info + 0x50) >> 1) & 1;
+    arg0->mField30 = (*(s32 *)(info + 0x50) >> 2) & 1;
+    arg0->mField34 = (*(s32 *)(info + 0x50) >> 3) & 1;
+    arg0->mField40 = (*(s32 *)(info + 0x50) >> 10) & 1;
+    arg0->mField44 = (*(s32 *)(info + 0x50) >> 12) & 1;
+    arg0->mField4C = (*(s32 *)(info + 0x50) >> 18) & 1;
+    arg0->mField50 = (*(s32 *)(info + 0x50) >> 19) & 1;
+    arg0->mField58 = (*(s32 *)(info + 0x50) >> 24) & 1;
+    arg0->mField38 = (*(s32 *)(info + 0x50) >> 4) & 1;
+    arg0->mField3C = (*(s32 *)(info + 0x50) >> 5) & 1;
+    level = (UnkObj4F5578_temp_v0 *)(func_00142138() + (info[0x4D] * 0x14) + 0x24);
+    arg0->mField24 = level->mField08;
+    arg0->mField20 = level->mField0C;
+    arg0->mField60 = *(s32 *)(info + 0x6C) != 0;
+    arg0->mField08 = func_005021D0();
+    arg0->mField04 = func_00502210();
+    arg0->mField0C = func_005021A8();
+    arg0->mField54 = 8 - func_004F5D78();
+    if (arg0->mField08 == 0)
+    {
+        arg0->mField10 = 1;
+    }
+    else
+    {
+        arg0->mField10 = 0;
+    }
+}
+
+/* Synthesized from m2c (0x004F5D78) */
+s32 func_004F5D78(void)
+{
+    s32 bit;
+    s32 i;
+    s32 left;
+    s32 most;
+    s32 used;
+
+    used = 0;
+    i = 0;
+    most = 8;
+    while (i < most)
+    {
+        used += ((struct { char a[0x4C]; s32 v; char b[0xD8]; } *)&data_006E5A10)[i].v & 1;
+        i++;
+    }
+    left = most - used;
+    return left < 0 ? 0 : left;
+}
+
+s32 netGetNumLocalPlayers();
+
+/* Synthesized from m2c (0x004F6D50) */
+s32 func_004F6D50(void)
+{
+    s32 i;
+    s32 used;
+
+    used = 0;
+    if (netIsNetGame() != 0)
+    {
+        for (i = 0; i < 8; i++)
+        {
+            used += ((struct { char a[0x4C]; s32 v; char b[0xD8]; } *)&data_006E5A10)[i].v & 1;
+        }
+        return used;
+    }
+    return netGetNumLocalPlayers();
+}

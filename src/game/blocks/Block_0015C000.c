@@ -64,7 +64,7 @@ s32 func_0015FFF0()
 
 extern s32 data_00644E40;
 void *func_0015FDA0();
-void func_001600F0(s32);
+s32 func_001600F0(s32);
 void *func_0015FDF0();
 
 /* Synthesized from m2c (0x0015FF08) */

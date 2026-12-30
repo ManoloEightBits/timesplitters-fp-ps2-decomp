@@ -1081,7 +1081,8 @@ s32 func_00518B18(s32 *arg0, UnkObj518B18_arg1 *arg1)
 }
 
 void func_00519F00();
-void func_0051A5B0();
+struct UnkObj51A5B0_arg1;
+void func_0051A5B0(s32 arg0, struct UnkObj51A5B0_arg1 *arg1);
 extern s32 data_006ED118;
 extern char data_00837580;
 void func_00520810(void *, void *, s32, s32, s32, s32, s32, s32, s32);
@@ -1270,4 +1271,63 @@ void func_0051B9B0(s32 arg0)
         var_a0 = (s32 *)var_s0;
     }
     func_00111A00(var_a0);
+}
+
+extern f32 data_006ED130;
+extern f32 data_006ED134;
+extern s32 * thistexbuf;
+f32 func_0010B208(s32);
+void func_0010D118(s32, s32, f32, f32);
+s32 miscTextureGetNum(s32);
+void dlSelectTextureKick(s32);
+void func_002DB640(s32, s32, s32, s32, s32, f32, f32, f32, f32);
+
+/* Synthesized from m2c (0x0051A5B0) */
+typedef struct UnkObj51A5B0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj51A5B0_arg1;
+typedef struct UnkObj51A5B0_temp_t2
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52 */
+} UnkObj51A5B0_temp_t2;
+
+void func_0051A5B0(s32 arg0, UnkObj51A5B0_arg1 *arg1)
+{
+    f32 one;
+    s32 old;
+    s32 tex;
+    UnkObj51A5B0_temp_t2 *info;
+    f32 inset;
+    f32 width;
+
+    old = func_0010AAA8(0x1B);
+    one = 1.0f;
+    data_006ED130 -= data_00669388 * (one / (f32)data_0066EBA8);
+    if (data_006ED130 <= 0.0f)
+    {
+        data_006ED130 = 0.5f;
+        data_006ED134 = data_006ED134 == one ? 0.0f : one;
+    }
+    if (data_006ED134 == 1.0f)
+    {
+        tex = miscTextureGetNum(0x360);
+    }
+    else
+    {
+        tex = miscTextureGetNum(0x361);
+    }
+    ((s32 (*)(s32))dlSelectTextureKick)(tex);
+    info = (UnkObj51A5B0_temp_t2 *)((tex * 0x68) + *(s32 *)thistexbuf);
+    func_002DB640(0, info->mField52 * 16, info->mField4C * 16, 0, 0x7F7F7F7F, arg1->mField00, arg1->mField04, arg1->mField08, arg1->mField0C);
+    width = func_0010B208(func_00104B28(0x1247));
+    inset = ((arg1->mField08 - arg1->mField00) - width) * 0.5f;
+    func_0010D118(func_00104B28(0x1247), 0x80808080, arg1->mField00 + inset, arg1->mField04 + 10.0f);
+    func_0010AAA8(old);
 }

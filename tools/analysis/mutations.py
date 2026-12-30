@@ -625,7 +625,83 @@ def m_uncast(lines, rng):
     return now if now != lines else None
 
 
-MUTATORS = [(m_in_struct, 4), (m_end_return, 2), (m_uncast, 1), (m_ternary, 3), (m_punned_store, 4), (m_cast, 3), (m_onto_parameter, 3), (m_count_down, 2), (m_through, 2), (m_global_pointer, 2),
+def m_tail(lines, rng):
+    """Several statements after an `if`, or after `x = (c) ? a : b;`, written in both branches: the compiler joins their ends again, but what
+    comes before them, the constants of a loop and the registers change (func_00415460)."""
+    found = []
+    for i, line in enumerate(lines):
+        pad = indent_of(line)
+        m = re.match(r'(\s*)(%s) = \(?(.+?)\)? \? ([^?:;]+) : ([^?:;]+);$' % IDENT, line)
+        if m and m[3].count('(') == m[3].count(')'):
+            found.append((i, i + 1, m[3], m[2], [m[4], m[5]], None))
+        elif (m := re.match(r'\s*if \((.+)\)$', line)) and (e := braces_from(lines, i + 1)):
+            if lines[e + 1:e + 2] != [pad + 'else']:
+                found.append((i, e + 1, m[1], None, None, [lines[i + 2:e], []]))
+            elif b := blocks_of(lines, i):
+                found.append((i, b[1] + 1, m[1], None, None, [lines[i + 2:b[0]], lines[b[0] + 3:b[1]]]))
+    out = []
+    for i, j, cond, name, values, arms in found:
+        pad, end = indent_of(lines[i]), j
+        while end < len(lines) and end - j < 12 and is_simple(lines[end]) and indent_of(lines[end]) == pad and not DECL.match(lines[end]) and not BARE_DECL.match(lines[end]):
+            end += 1
+        if arms and any(re.match(r'\s*(return|break|continue|goto)\b', a[-1]) for a in arms if a):
+            continue
+        if end > j:
+            out.append((i, j, end, cond, name, values, arms))
+    if not out:
+        return None
+    i, j, end, cond, name, values, arms = rng.choice(out)
+    pad, stop = indent_of(lines[i]), rng.choice([end, rng.randint(j + 1, end)])
+    tail = ['    ' + x for x in lines[j:stop]]
+    if values:
+        later = re.search(r'\b%s\b' % name, '\n'.join(lines[stop:]))
+        written = re.search(r'&%s\b|\b%s\s*(=[^=]|\+\+|--|[-+*/&|]=)' % (name, name), '\n'.join(tail))
+        arms, plain = [], not later and not written and rng.random() < 0.5
+        for value in values:
+            if plain and re.fullmatch(IDENT, value):
+                arms.append([re.sub(r'\b%s\b' % name, value, x) for x in tail])
+            else:
+                arms.append(([] if value == name else ['%s    %s = %s;' % (pad, name, value)]) + tail)
+    else:
+        arms = [a + tail for a in arms]
+    return lines[:i] + ['%sif (%s)' % (pad, cond), pad + '{'] + arms[0] + [pad + '}', pad + 'else', pad + '{'] + arms[1] + [pad + '}'] + lines[stop:]
+
+
+def m_two_steps(lines, rng):
+    """`n = a - 1;` as `n = a;` and `n -= 1;`: the load stays in the register of the local (func_00228F40); `for (n = a - 1; n >= 0; n--)` as
+    `for (n = a; --n >= 0;)`, or back."""
+    found = []
+    for i, line in enumerate(lines):
+        m = re.match(r'(\s*)((?:%s)?)(?<![\w])(%s) = (.+) ([-+]) (\w+);$' % (TYPE, IDENT), line)
+        if m and m[2].strip() not in KEYWORDS and m[4].count('(') == m[4].count(')') and not re.search(r'\b%s\b' % m[3], m[4]):
+            found.append((i, [f'{m[1]}{m[2]}{m[3]} = {m[4]};', f'{m[1]}{m[3]} {m[5]}= {m[6]};']))
+        m = re.match(r'(\s*)for \((\w+) = (.+) - 1; \2 >= 0; \2(?:--| -= 1)\)$', line)
+        if m:
+            found.append((i, [f'{m[1]}for ({m[2]} = {m[3]}; --{m[2]} >= 0;)']))
+        m = re.match(r'(\s*)for \((\w+) = (.+); --\2 >= 0;\)$', line)
+        if m:
+            found.append((i, [f'{m[1]}for ({m[2]} = {m[3]} - 1; {m[2]} >= 0; {m[2]}--)']))
+    if not found:
+        return None
+    i, now = rng.choice(found)
+    return lines[:i] + now + lines[i + 1:]
+
+
+def m_whole_float(lines, rng):
+    """A whole number stored as a float, from an integer local: the constant is made as the game makes it (func_0040E550)."""
+    found = [(i, m) for i, x in enumerate(lines) if (m := re.match(r'\s*[^=;]*(?:->|\.|\]|\*|\+\+\)?)[^=;]* = (-?\d+)\.0f;$', x)) and is_simple(x)]
+    if not found:
+        return None
+    i, m = rng.choice(found)
+    pad, name, end = indent_of(lines[i]), fresh(lines), i
+    while end < len(lines) and is_simple(lines[end]) and indent_of(lines[end]) == pad:
+        end += 1
+    if rng.random() < 0.3:
+        end = i + 1
+    return (lines[:i] + [f'{pad}s32 {name} = {m[1]};'] + [re.sub(r' = %s\.0f;$' % re.escape(m[1]), f' = {name};', x) for x in lines[i:end]] + lines[end:])
+
+
+MUTATORS = [(m_tail, 4), (m_two_steps, 3), (m_whole_float, 2), (m_in_struct, 4), (m_end_return, 2), (m_uncast, 1), (m_ternary, 3), (m_punned_store, 4), (m_cast, 3), (m_onto_parameter, 3), (m_count_down, 2), (m_through, 2), (m_global_pointer, 2),
             (m_branches, 3), (m_nest, 2), (m_zero, 3), (m_swap, 5), (m_move, 4), (m_wrap, 5), (m_unwrap, 2), (m_temp, 5), (m_inline, 3), (m_alias, 4), (m_reuse, 2),
             (m_split_decl, 3), (m_type, 2), (m_commute, 4), (m_compare, 3), (m_if_else, 2), (m_loop, 2), (m_compound, 2),
             (m_paren, 2), (m_chain, 1)]

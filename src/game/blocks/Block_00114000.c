@@ -692,3 +692,59 @@ s32 *func_00114348(void)
     }
     return ((void *)0);
 }
+
+/* Synthesized from m2c (0x00116688) */
+typedef struct UnkObj116688
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj116688;
+
+f32 hittestMoveCircleToPoint(UnkObj116688 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, f32 fparg5, f32 fparg6)
+{
+    f32 dx, dy, side, half, dist;
+    f32 nx, ny, scale;
+
+    dy = fparg6 - fparg1;
+    dx = fparg5 - fparg0;
+    side = (dy * fparg3) - (dx * fparg4);
+    if (!(fparg2 < side) && !(fparg2 < -side))
+    {
+        half = sqrtf((fparg2 + side) * (fparg2 - side));
+        dist = (dx * fparg3) + (dy * fparg4);
+        dist -= half;
+        if (-1e-05f < dist && dist < 0.0f)
+        {
+            dist = 0.0f;
+        }
+        if (dist < 0.0f)
+        {
+            if (arg0 != NULL)
+            {
+                arg0->mField00 = -fparg3;
+                arg0->mField04 = -fparg4;
+            }
+            if ((dist * dist) + (side * side) < (fparg2 * fparg2) - 1e-05f)
+            {
+                dist = 0.0f;
+            }
+            else
+            {
+                dist = 3.4028235e+38f;
+            }
+        }
+        else if (arg0 != NULL)
+        {
+            nx = (side * fparg4) - (half * fparg3);
+            ny = (side * -fparg3) - (half * fparg4);
+            scale = 1.0f / sqrtf((nx * nx) + (ny * ny));
+            arg0->mField00 = nx * scale;
+            arg0->mField04 = ny * scale;
+        }
+    }
+    else
+    {
+        dist = 3.4028235e+38f;
+    }
+    return dist;
+}

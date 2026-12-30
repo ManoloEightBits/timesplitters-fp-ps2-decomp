@@ -925,3 +925,16 @@ void func_00512640(void)
 }
 #endif
 
+/* Synthesized from m2c (0x00512C98) */
+s32 func_00512C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    if (arg2 < arg0 || arg3 < arg1)
+    {
+        dlSetClip(0, 0, 0, 0);
+    }
+    else
+    {
+        dlSetClip(arg0, arg1, arg2, arg3);
+    }
+    return 1;
+}
