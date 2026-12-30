@@ -615,3 +615,93 @@ void func_00447888(void)
     func_00157FB0(data_00643674);
     return;
 }
+
+typedef struct UnkObj444E48
+{
+    char pad00[0xF0];
+    f32 mFieldF0; /* 0xF0: opacity */
+} UnkObj444E48;
+
+typedef struct UnkObj444E48_arg1
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14: number of the item */
+} UnkObj444E48_arg1;
+
+typedef struct UnkObj444E48_arg2
+{
+    f32 mField00; /* 0x00: left */
+    f32 mField04; /* 0x04: top */
+    f32 mField08; /* 0x08: right */
+    f32 mField0C; /* 0x0C: bottom */
+} UnkObj444E48_arg2;
+
+typedef struct UnkObj444E48_item
+{
+    char pad00[0x1];
+    s8 mField01; /* 0x01 */
+    char pad02[0x2];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C: number of the texture, or -1 */
+    s32 mField10; /* 0x10: texture to use instead */
+    char pad14[0x1C];
+} UnkObj444E48_item;
+
+typedef struct UnkObj444E48_texture
+{
+    char pad00[0x4C];
+    u16 mField4C; /* 0x4C: width */
+    char pad4E[0x4];
+    u16 mField52; /* 0x52: height */
+    char pad54[0x14];
+} UnkObj444E48_texture;
+
+extern char data_006B1FC0;
+extern s32 *thistexbuf;
+s32 func_00306518(s32, s8);
+s32 miscTextureGetNum(s32);
+void func_0044DF10(s32, s32, s32, s32, s32, f32);
+void func_002D0960(s32);
+void dlSelectTextureKick(s32);
+void func_002DB8F0(s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32);
+
+/* 0x00444E48: draws the picture of an item in a rectangle; without one of its own, a frame and the item's other
+   picture, fainter. */
+void func_00444E48(UnkObj444E48 *arg0, UnkObj444E48_arg1 *arg1, UnkObj444E48_arg2 *arg2)
+{
+    s32 texture;
+    s32 width;
+    s32 height;
+    f32 left;
+    f32 right;
+    s32 number;
+    UnkObj444E48_item *item;
+    UnkObj444E48_texture *entry;
+    u32 colour;
+    s32 kind;
+    s32 **list = &thistexbuf;
+
+    colour = ((u32)(arg0->mFieldF0 * 127.0f) << 24) | 0x7F7F7F;
+    number = arg1->mField14;
+    left = arg2->mField00;
+    right = arg2->mField08;
+    item = &((UnkObj444E48_item *)&data_006B1FC0)[number];
+    kind = item->mField04;
+    if (func_00306518(kind, item->mField01) != 0 && item->mField0C != -1)
+    {
+        texture = miscTextureGetNum(item->mField0C);
+    }
+    else
+    {
+        func_0044DF10(left - 4.0f, arg2->mField04 - 4.0f, right + 4.0f, arg2->mField0C + 4.0f, 0xA, arg0->mFieldF0);
+        texture = miscTextureGetNum(((UnkObj444E48_item *)&data_006B1FC0)[number].mField10);
+        colour = ((u32)(arg0->mFieldF0 * 96.0f) << 24) | 0x7F7F7F;
+    }
+    entry = (UnkObj444E48_texture *)(texture * sizeof(UnkObj444E48_texture) + **list);
+    width = entry->mField4C * 16;
+    height = entry->mField52 * 16;
+    func_002D0960(1);
+    dlSelectTextureKick(texture);
+    func_002DB8F0(0, 0, width, height, colour, colour, colour, colour, left - 5.0f, arg2->mField04 - 5.0f, right + 5.0f, arg2->mField0C + 5.0f);
+}

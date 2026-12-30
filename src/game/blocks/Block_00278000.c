@@ -499,3 +499,28 @@ s32 func_00279D20(u32 arg0, f32 fparg0)
     u8 tmp2 = ((u8) arg0 & 0xFF);
     return (temp_s3 << 0x18) | tmp2 | ((tmp1 << 8) | ((temp_s0 & 0xFF) << 0x10));
 }
+
+typedef struct UnkObj2781B0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj2781B0;
+
+f32 sinf(f32);
+f32 cosf(f32);
+
+/* 0x002781B0: the unit vector with the elevation fparg0 and the heading fparg1, in degrees. */
+void func_002781B0(UnkObj2781B0 *arg0, f32 fparg0, f32 fparg1)
+{
+    f32 heading = fparg1 * 3.1415927f / 180.0f;
+    f32 headingSin = sinf(heading);
+    f32 headingCos = cosf(heading);
+    f32 elevation = fparg0 * 3.1415927f / 180.0f;
+    f32 elevationSin = sinf(elevation);
+    f32 elevationCos = cosf(elevation);
+
+    arg0->mField00 = elevationCos * headingSin;
+    arg0->mField04 = elevationSin;
+    arg0->mField08 = elevationCos * headingCos;
+}

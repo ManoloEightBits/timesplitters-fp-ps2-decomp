@@ -317,3 +317,81 @@ f32 func_003F0210(s32 arg0, f32 fparg0)
     }
     return var_f12;
 }
+
+/* Synthesized from m2c (0x003F19B0) */
+typedef struct UnkObj3F19B0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj3F19B0;
+void func_003F19B0(UnkObj3F19B0 *arg0, s32 arg1, f32 fparg0)
+{
+    f32 feet[4][2];
+    s32 i;
+    f32 y = arg0->mField04 + 1.0f;
+    f32 z = arg0->mField08 + 1.0f;
+    f32 top = y + fparg0;
+    u32 c = 0x64060606;
+
+    func_002E0B58(2, 0x81, 0, 0xA, 0);
+    vertexPut(arg0->mField00 + 0.05f, y, z);
+    vertexColour(c);
+    vertexPut(arg0->mField00 + 0.05f, top, z);
+    vertexColour(c);
+    vertexPut(arg0->mField00, y, z + 0.05f);
+    vertexColour(c);
+    vertexPut(arg0->mField00, top, z + 0.05f);
+    vertexColour(c);
+    vertexPut(arg0->mField00 - 0.05f, y, z);
+    vertexColour(c);
+    vertexPut(arg0->mField00 - 0.05f, top, z);
+    vertexColour(c);
+    vertexPut(arg0->mField00, y, z - 0.05f);
+    vertexColour(c);
+    vertexPut(arg0->mField00, top, z - 0.05f);
+    vertexColour(c);
+    vertexPut(arg0->mField00 + 0.05f, y, z);
+    vertexColour(c);
+    vertexPut(arg0->mField00 + 0.05f, top, z);
+    vertexColour(c);
+    func_002E0F48();
+    if (arg1 > 0)
+    {
+        top = arg0->mField04 + 0.25f;
+        feet[0][0] = arg0->mField00 + 0.75f;
+        feet[0][1] = z + 1.5f;
+        feet[1][0] = arg0->mField00 + 0.75f;
+        feet[1][1] = z - 1.5f;
+        feet[2][0] = arg0->mField00 - 0.75f;
+        feet[2][1] = z - 1.5f;
+        feet[3][0] = arg0->mField00 - 0.75f;
+        feet[3][1] = z + 1.5f;
+        for (i = 0; i < 4; i++)
+        {
+            func_002E0B58(2, 0x81, 0, 0xA, 0);
+            vertexPut(feet[i][0] + 0.05f, top, feet[i][1]);
+            vertexColour(c);
+            vertexPut(arg0->mField00 + 0.05f, y, z);
+            vertexColour(c);
+            vertexPut(feet[i][0], top, feet[i][1] + 0.05f);
+            vertexColour(c);
+            vertexPut(arg0->mField00, y, z + 0.05f);
+            vertexColour(c);
+            vertexPut(feet[i][0] - 0.05f, top, feet[i][1]);
+            vertexColour(c);
+            vertexPut(arg0->mField00 - 0.05f, y, z);
+            vertexColour(c);
+            vertexPut(feet[i][0], top, feet[i][1] - 0.05f);
+            vertexColour(c);
+            vertexPut(arg0->mField00, y, z - 0.05f);
+            vertexColour(c);
+            vertexPut(feet[i][0] + 0.05f, top, feet[i][1]);
+            vertexColour(c);
+            vertexPut(arg0->mField00 + 0.05f, y, z);
+            vertexColour(c);
+            func_002E0F48();
+        }
+    }
+    return;
+}

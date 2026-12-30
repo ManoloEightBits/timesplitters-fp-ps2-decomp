@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-30)
 
-State: 11,085 functions, 27.377% of the EE code (game 24.648%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
+State: 11,096 functions, 27.578% of the EE code (game 24.873%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
 `python3 tools/check_all.py` and `tools/py tools/test_tools.py`. Then, in this order:
 
 1. **The speech codec, `0x005B4FF8..0x005C55D8`, by hand.** 241 of its 274 functions match; 33 are left, and the drafts read well. Write the
@@ -44,8 +44,13 @@ State: 11,085 functions, 27.377% of the EE code (game 24.648%, libraries 51.106%
    - `inline_forms.py` has tried the inline packet and sound on every draft that uses them, and the pair of tags is solved (`docs/MATCHING.md`, "The count is written last"):
      28 functions are in (2026-12-30). Nearest now: `func_002DE798` (0.5/3), `func_0032EE00` (0.5/6: floating registers), `func_002DDBC0` (0.5), `func_001AF8D8` (2.5/3),
      `func_003F73D8` (3.5), `func_00425F08`, `func_00359B58`, `func_003DE068` (5.5), `func_002DF340` (6.5), `func_003FDC58` (9.5/10: order before the first call);
-   - functions with packets or vertices to write by hand with the inline functions, by size: `func_00220CB0` (45.5), `func_00216018` (55.5), `func_00428540` (40.5),
-     `func_00427E68` and `func_00428178` (twins: a grid of points of 0x18 bytes), `func_001FD9B0`, `func_00228F40`, `func_005E18C0`, `func_004DF2E0`;
+   - functions with vertices, by hand (2026-12-30): nine are in (`func_001FD9B0`, `func_00216018`, `func_00427E68`, `func_00428178`, `func_00428540`, `func_003F19B0`,
+     `func_00416530`, `func_00464BA0`, `func_0035C828`). Open: `func_001F6550` (2.5/5: only `daddu $fp, $sp` two stores early in the prologue; the place of `i = 0`, the order of the first
+     statements and the types of the trail were tried. It reads `mField174` of the trail before it tests the pointer: mark the bug when it goes in),
+     `func_00220CB0` (6.5/16: `addiu $t4` early in the second pair of tags), `func_004288B8` (17.5/18: only the order of the block before the first call, where the game makes 0.0 first),
+     `func_00410408` (32.5: the 0.0 of the texture stays in a register), `func_00428D80` (84.5: same family, vectors of four floats on the stack).
+     Fifteen open functions write four vertices at once (`docs/MATCHING.md`, "Functions that draw a grid or a strip"); next `func_004159D0`,
+     `func_00415460`, `func_0040E550`, `func_0021F110`. Also `func_004DED38`, `func_00498D90`, `func_00228F40`, `func_005E18C0`, `func_004DF2E0`, `func_00123430` (7.5);
    - `func_00358048`: the code matches with constants in the source, but not which constant each case returns (`docs/MATCHING.md`, "Constants do not count").
    **One hour of permuter** (the owner's choice, 2026-12-30): `permute_session.py start --hours 1 --within 24 --per-func 10 45 -w 12`, 1,353 drafts,
    5.8 million tries: 23 functions, all written again as plain C and in `src/`, and 35 drafts nearer (saved). It started from 215 forms written by hand
@@ -53,6 +58,8 @@ State: 11,085 functions, 27.377% of the EE code (game 24.648%, libraries 51.106%
    **Thirty minutes more of permuter** (the owner's choice, 2026-12-30): `permute_session.py start --hours 0.5 --within 12 --per-func 20 60 -w 12 --seed 3012`,
    718 drafts, 3.4 million tries: 3 functions (`func_00107718`, `func_001BF550`, `func_0020DEC0`), in `src/` as plain C, and 14 drafts nearer (saved). It gives little now:
    add rewrites before the next run.
+   **And thirty more** (the owner's choice, 2026-12-30): `--hours 0.5 --within 20 --per-func 14 60 -w 12 --seed 31`, 1,125 drafts, 4.2 million tries: 2 functions
+   (`func_002781B0`, `func_00444E48`), in `src/` as plain C, and 16 drafts nearer (saved). No more runs without new rewrites.
 5. **Names with one proof only** (`docs/BINARY.md`, last paragraphs of "Second sweep of 2026-12-29" and "Sweep of 2026-12-30"): `obEnd`, `musicStopClose`,
    `controllerTick`, `loadingReset`, `bumpmapEnd`, `ambientlightPreload`, `csPreLoad`, `soundRestart`. The new names give more context to `ts2_calls.py votes` and `lay`.
 6. **Readability:** `func_00124050`, `func_001B5230`, `func_001C9560`, `func_00250CA8`, `func_0033ED18`, `func_0047D9B0`, `func_004BE300` and
@@ -163,8 +170,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `include/game/vertex.h` (`docs/MATCHING.md`, "Vertices written through inline functions"). Match: `func_002E1018`,
      `func_00243D20`, `func_004649C0`, `func_002E10E0`. 82 drafts left, most of them with the test for 0x48 vertices; they are medium and large, so write them by hand with
      those functions. Tried and open, for reasons other than the vertices: `func_003F1838` (7 words) and `func_003483B0` (46 of 328), under `NON_MATCHING`;
-     `func_00427E68` (the packing of the colour), `func_00123430` (vectors on the stack), `func_00428540` (which value goes in
-     which saved register).
+     `func_00123430` (vectors on the stack).
    - **Five hours of permuter with new rewrites** (the owner's choice, 2026-12-28; `docs/MATCHING.md`, "Rewrites that brought the permuter
      back"): `permute_session.py start --hours 5 -w 7 --on-mains`, beside Whirl Tour's night run. The trial before it, 261 drafts for 4
      seconds each, gave 34 matches, 33 of which fit in their blocks. **Result:** 2,711 drafts, 26.2 million tries, 132 matches, 131 added;
@@ -237,7 +243,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      29 functions written again as plain C with `draft_edits.py`, from `func_00462128` (1,592 bytes) and `func_0046BD88` (1,464) down.
      One step away there: `ingamemenuGfxPlayerBefore` (`$f23` and `$f24` swapped between the two factors that start at 1.0), `func_004667A8` (the
      store of `data_006B6BB8` comes one instruction earlier), `func_004628E8` and `func_00462AB0` (the two colours in `$s1` and `$s2`
-     swapped). Not finished: `func_00462C70`, `func_004676D0`, `func_00464BA0`, `ingamemenuRestart`, `func_0046C7D0`, `func_0046D8C8`,
+     swapped). Not finished: `func_00462C70`, `func_004676D0`, `ingamemenuRestart`, `func_0046C7D0`, `func_0046D8C8`,
      `func_0046A880`, `func_004664A0`, `func_00464668`, `func_00460A38`, and outside it `func_002515D0`. Close elsewhere: `func_0026D830` (944 bytes, 4.5), `func_00142930` (2.5), `func_002047C8` (two registers swapped), `func_0029A930` (the
      order of two stores), `func_00306518`, `func_0032E360`, `func_004B1F90`, `func_0015BC68`, `inventoryFreeItem`, `func_003D69A8`,
      `func_0049FF68`, `func_002BE650`, `func_001805D8`, `func_00397270`, `func_002E87A0`,
@@ -271,7 +277,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `func_0046D8C8` (4.5: the 0.0 of the call with 0x1743), `func_002ADFC8` (order of one sum), `func_0016C238` (the count in `$v0`),
      `func_0016C920` and `func_0016C758` (the parameters copied before the loop, as an inline function would; one tried, the compiler
      did not inline it), `func_002BE650`, `func_00165798`, `func_002C9B50`, `func_002C65F0`, `func_001A6ED8`, `func_0016CD30`.
-     Of the module 0x00460000, `ingamemenuRestart` (23.5) and `func_00464BA0` are still far.
+     Of the module 0x00460000, `ingamemenuRestart` (23.5) is still far.
    - **Drafts nobody could use, and the weather module** (the owner's choice, 2026-12-24, both at once). The unmatched code of the game without a
      draft that loads went from 872 KB to 396 KB: labels outside their switch, two prototypes for one function, calls through an address
      (`m2c_sweep.py`), and structures read through the fifth parameter on, through stack variables, or that overlap (`synth_struct_batch.py`: 322

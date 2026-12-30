@@ -351,3 +351,102 @@ void func_0035C538(void)
     }
     return;
 }
+
+#include "game/view.h"
+#include "game/vertex.h"
+
+typedef struct UnkObj35C828_link
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04: number of the matrix, from 1 */
+} UnkObj35C828_link;
+
+typedef struct UnkObj35C828_bone
+{
+    char pad00[0x4];
+    UnkObj35C828_link *mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10: address of the matrices, 0x40 bytes each */
+} UnkObj35C828_bone;
+
+typedef struct UnkObj35C828
+{
+    char pad00[0x4];
+    UnkObj35C828_bone *mField04; /* 0x04 */
+    char pad08[0x5C];
+    f32 mField64; /* 0x64: position */
+    f32 mField68;
+    f32 mField6C;
+} UnkObj35C828;
+
+typedef struct UnkObj35C828_view
+{
+    char pad00[0x364];
+    f32 mField364; /* 0x364: one side of a square that faces the camera */
+    f32 mField368;
+    f32 mField36C;
+    f32 mField370; /* 0x370: the other side */
+    f32 mField374;
+    f32 mField378;
+} UnkObj35C828_view;
+
+extern s32 data_007460F0;
+u32 func_00277E40(void);
+void *memcpy(void *, const void *, u32);
+void func_002760A0(s32, f32 *);
+void func_002CFD50(s32);
+void func_002D0960(s32);
+void func_002E0B58(s32, s32, s32, s32, s32);
+void func_002E0F48(void);
+s32 miscTextureGetNum(s32);
+
+/* 0x0035C828: draws a square that faces the camera at a point of a bone, with a random opacity. */
+void func_0035C828(UnkObj35C828 *arg0)
+{
+    f32 at[3];
+    f32 pos[3];
+    UnkObj35C828_bone *bone;
+    u32 colour;
+
+    colour = ((s32)((func_00277E40() * 2.3283064e-10f * 0.9f + 0.1f) * 127.0f) << 24) | 0x7F6450;
+    memcpy(pos, &data_007460F0, sizeof(pos));
+    bone = arg0->mField04;
+    func_002760A0(bone->mField10 + (bone->mField04->mField04 << 6) - 0x40, pos);
+    at[0] = arg0->mField64 + pos[0];
+    at[1] = arg0->mField68 + pos[1];
+    at[2] = arg0->mField6C + pos[2];
+    func_002CFD50(2);
+    func_002D0960(2);
+    func_002E0B58(2, 0x92, 0, 4, miscTextureGetNum(0x290));
+    at[0] += ((UnkObj35C828_view *)currentview)->mField364 * -0.5f;
+    at[1] += ((UnkObj35C828_view *)currentview)->mField368 * -0.5f;
+    at[2] += ((UnkObj35C828_view *)currentview)->mField36C * -0.5f;
+    at[0] += ((UnkObj35C828_view *)currentview)->mField370 * -0.5f;
+    at[1] += ((UnkObj35C828_view *)currentview)->mField374 * -0.5f;
+    at[2] += ((UnkObj35C828_view *)currentview)->mField378 * -0.5f;
+    vertexPutBatch(at[0], at[1], at[2]);
+    vertexColour(colour);
+    vertexTexture(0.0f, 0.0f);
+    at[0] += ((UnkObj35C828_view *)currentview)->mField370;
+    at[1] += ((UnkObj35C828_view *)currentview)->mField374;
+    at[2] += ((UnkObj35C828_view *)currentview)->mField378;
+    vertexPutBatch(at[0], at[1], at[2]);
+    vertexColour(colour);
+    vertexTexture(1.0f, 0.0f);
+    at[0] -= ((UnkObj35C828_view *)currentview)->mField370;
+    at[1] -= ((UnkObj35C828_view *)currentview)->mField374;
+    at[2] -= ((UnkObj35C828_view *)currentview)->mField378;
+    at[0] += ((UnkObj35C828_view *)currentview)->mField364;
+    at[1] += ((UnkObj35C828_view *)currentview)->mField368;
+    at[2] += ((UnkObj35C828_view *)currentview)->mField36C;
+    vertexPutBatch(at[0], at[1], at[2]);
+    vertexColour(colour);
+    vertexTexture(0.0f, 1.0f);
+    at[0] += ((UnkObj35C828_view *)currentview)->mField370;
+    at[1] += ((UnkObj35C828_view *)currentview)->mField374;
+    at[2] += ((UnkObj35C828_view *)currentview)->mField378;
+    vertexPutBatch(at[0], at[1], at[2]);
+    vertexColour(colour);
+    vertexTexture(1.0f, 1.0f);
+    func_002E0F48();
+}

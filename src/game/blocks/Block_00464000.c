@@ -937,3 +937,86 @@ void func_00465B90(void)
     func_00111F70(0xD27);
     return;
 }
+
+u32 func_00279E50(u32, u32);
+
+/* 0x00464BA0: draws the part of each column of a grid between arg4[column] - fparg0 and arg4[column], as strips of
+   fparg2 steps for each row; the colour arg3 and the texture shift fparg1 fade in towards arg4[column]. */
+void func_00464BA0(UnkObj4649C0 *arg0, s32 arg1, u32 arg2, u32 arg3, f32 *arg4, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    f32 from[3];
+    f32 at[3];
+    s32 i;
+    s32 j;
+    f32 a = (arg3 >> 24) & 0xFF;
+    f32 b = (arg3 >> 16) & 0xFF;
+    f32 green = (arg3 >> 8) & 0xFF;
+    f32 r = arg3 & 0xFF;
+    s32 k;
+
+    for (i = 0; i < arg0->mField00; i++)
+    {
+        f32 end = arg4[i];
+        f32 start = end - fparg0;
+
+        for (j = 0; j < arg0->mField04; j++)
+        {
+            s32 next = j + 1;
+            f32 step = 1.0f / arg0->mField04;
+            f32 low = next * step;
+            f32 top = j * step;
+
+            if (top < end && start < low)
+            {
+                UnkObj4649C0_vertex *p0 = &arg0->mField08[j * (arg0->mField00 + 1) + i];
+                UnkObj4649C0_vertex *p1 = p0 + 1;
+                UnkObj4649C0_vertex *q0 = &arg0->mField08[next * (arg0->mField00 + 1) + i];
+                UnkObj4649C0_vertex *q1 = q0 + 1;
+
+                func_002E0B58(2, 0x91, 0, (s32)(2.0f * (fparg2 + 1.0f)), arg1);
+                for (k = 0; k <= fparg2; k++)
+                {
+                    f32 t = k / fparg2;
+                    u32 colour = arg2;
+                    f32 shift = 0.0f;
+                    f32 f = (top + t * step - start) / (end - start);
+                    f32 g = f * f;
+                    f32 s;
+                    f32 u0;
+                    f32 u1;
+                    f32 v0;
+                    f32 v1;
+
+                    if (f > 0.0f && f < 1.0f)
+                    {
+                        u32 ca = (u32)(a * g) << 24;
+                        u32 cg = ca | (((u32)(green * g) & 0xFF) << 8);
+                        u32 cr = (u32)(r * g) & 0xFF;
+
+                        colour = func_00279E50(arg2, cg | (cr | (((u32)(b * g) & 0xFF) << 16)));
+                        shift = fparg1 * g;
+                    }
+                    s = 1.0f - t;
+                    from[0] = p0->mField00 * s + q0->mField00 * t;
+                    from[1] = p0->mField04 * s + q0->mField04 * t;
+                    from[2] = p0->mField08 * s + q0->mField08 * t;
+                    at[0] = p1->mField00 * s + q1->mField00 * t;
+                    at[1] = p1->mField04 * s + q1->mField04 * t;
+                    at[2] = p1->mField08 * s + q1->mField08 * t;
+                    u0 = p0->mField0C * s + q0->mField0C * t;
+                    u1 = p1->mField0C * s + q1->mField0C * t;
+                    v0 = p0->mField10 * s + q0->mField10 * t;
+                    v1 = p1->mField10 * s + q1->mField10 * t;
+
+                    vertexPut(from[0], from[1], from[2]);
+                    vertexColour(colour);
+                    vertexTexture(u0 + shift, v0);
+                    vertexPut(at[0], at[1], at[2]);
+                    vertexColour(colour);
+                    vertexTexture(u1 + shift, v1);
+                }
+                func_002E0F48();
+            }
+        }
+    }
+}

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/vertex.h"
 
 // Functions of 0x00428000..0x0042BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -800,4 +801,156 @@ s32 func_0042B910(void)
         }
     }
     return -1;
+}
+
+void func_002E0B58(s32, s32, s32, s32, s32);
+void func_002E0F48();
+void func_002E10E0();
+
+/* Synthesized from m2c (0x00428540) */
+typedef struct UnkObj428540_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj428540_arg2;
+typedef struct UnkObj428540_arg3
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj428540_arg3;
+
+typedef struct UnkObj428540_point
+{
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 u;
+    f32 v;
+    s32 mField14;
+} UnkObj428540_point;
+
+typedef struct UnkObj428540_grid
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    UnkObj428540_point points[10][10]; /* 0x0C */
+} UnkObj428540_grid;
+
+void func_00428540(s32 arg0, u32 arg1, UnkObj428540_arg2 *arg2, UnkObj428540_arg3 *arg3, f32 fparg0, f32 fparg1)
+{
+    UnkObj428540_grid *grid = (UnkObj428540_grid *)arg3;
+    s32 i;
+    s32 j;
+    s32 column;
+    UnkObj428540_point *q;
+    UnkObj428540_grid *row;
+    UnkObj428540_point *p;
+    f32 y0;
+    f32 y1;
+    f32 limit = arg2->mField04 + (grid->mField08 * fparg0 - 2.0f * grid->mField08 * fparg1 * fparg0);
+
+    for (i = 0; i < ((s32 *)arg3)[0] - 1; i++)
+    {
+        y0 = arg2->mField04 + grid->points[0][i].y * fparg0;
+        if (y0 > limit)
+        {
+            y1 = arg2->mField04 + grid->points[0][i + 1].y * fparg0;
+            if (y1 < limit)
+            {
+                y1 = limit;
+            }
+            func_002E0B58(2, 0x92, 0, grid->mField04 * 2, arg0);
+            for (j = 0; j < grid->mField04; j++)
+            {
+                column = i * 0x18;
+                row = (UnkObj428540_grid *)((u8 *)grid + column);
+                p = &grid->points[j][i];
+                q = (UnkObj428540_point *)(j * 0xF0 + (s32)row + 0x24);
+                vertexPutBatch(arg2->mField00 + p->x * fparg0, y0, arg2->mField08 + p->z * fparg0);
+                vertexTexture(p->u, p->v);
+                vertexColour(arg1);
+                vertexPutBatch(arg2->mField00 + q->x * fparg0, y1, arg2->mField08 + q->z * fparg0);
+                vertexTexture(p->u, p->v);
+                vertexColour(arg1);
+            }
+            func_002E0F48();
+        }
+    }
+}
+
+s32 fptoui(f32);
+
+/* Synthesized from m2c (0x00428178) */
+typedef struct UnkObj428178_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj428178_arg2;
+
+typedef struct UnkObj428178_point
+{
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 u;
+    f32 v;
+    s32 mField14;
+} UnkObj428178_point;
+
+typedef struct UnkObj428178_grid
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    UnkObj428178_point points[10][10]; /* 0x0C */
+} UnkObj428178_grid;
+
+void func_00428178(s32 arg0, u32 arg1, UnkObj428178_arg2 *arg2, s32 *arg3, f32 fparg0)
+{
+    UnkObj428178_grid *grid = (UnkObj428178_grid *)arg3;
+    s32 j;
+    s32 i;
+    u32 a = arg1 >> 24;
+    f32 scale = 1.0f / grid->mField08;
+    s32 r = arg1 & 0xFF;
+    s32 g = (arg1 >> 8) & 0xFF;
+    s32 b = (arg1 >> 16) & 0xFF;
+
+    for (i = 0; i < grid->mField04 - 1; i++)
+    {
+        func_002E0B58(2, 0x91, 0, grid->mField00 * 2, arg0);
+        for (j = 0; j < grid->mField00; j++)
+        {
+            UnkObj428178_point *p = &grid->points[i][j];
+            UnkObj428178_point *q = &grid->points[i + 1][j];
+
+            {
+                f32 t = p->x * scale * 32.0f;
+                u32 cr = (u32)(r + t);
+                u32 cg = (u32)(g + t);
+                u32 cb = (u32)(b + t);
+                u32 c = (cr & 0xFF) | ((a & 0xFF) << 24) | (((cb & 0xFF) << 16) | ((cg & 0xFF) << 8));
+            
+                vertexPut(arg2->mField00 + p->x * fparg0, arg2->mField04 + p->y * fparg0, arg2->mField08 + p->z * fparg0);
+                vertexColour(c);
+                vertexTexture(p->u, p->v);
+            }
+            {
+                f32 t = q->x * scale * 32.0f;
+                u32 cr = (u32)(r + t);
+                u32 cg = (u32)(g + t);
+                u32 cb = (u32)(b + t);
+                u32 c = (cr & 0xFF) | ((a & 0xFF) << 24) | (((cb & 0xFF) << 16) | ((cg & 0xFF) << 8));
+            
+                vertexPut(arg2->mField00 + q->x * fparg0, arg2->mField04 + q->y * fparg0, arg2->mField08 + q->z * fparg0);
+                vertexTexture(p->u, p->v);
+                vertexColour(c);
+            }
+        }
+        func_002E0F48();
+    }
 }

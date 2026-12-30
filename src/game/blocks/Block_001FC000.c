@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/vertex.h"
 #include "game/view.h"
 
 // Functions of 0x001FC000..0x001FFFFF whose class and translation unit are not known yet.
@@ -259,7 +260,7 @@ void ipFishEye(f32);
 void func_001FC660();
 void func_001FD1F0(s32 arg0, s32 arg1, f32 fparg0);
 void func_001FD3C0();
-void func_001FD9B0();
+void func_001FD9B0(void);
 void func_00201008(void *);
 void func_00203998(void *);
 void func_0036ADD8();
@@ -540,4 +541,81 @@ void func_001FFD08(void)
         var_t3 -= 6;
     } while (var_t2 >= 0);
     data_0065AFB0 = 0;
+}
+
+void dlSetClip(s32, s32, s32, s32);
+void dlSetClipTag(s32);
+void func_00123EB0();
+void func_00123FA8();
+void func_002D0488(s32);
+void func_002D0710(s32, s32);
+void func_002E0B58(s32, s32, s32, s32, s32);
+void func_002E0F48();
+void func_002E10E0();
+f32 func_002D0F58(s32, f32);
+f32 func_002D0FD0(s32, f32);
+
+/* Synthesized from m2c (0x001FD9B0) */
+
+void func_001FD9B0(void)
+{
+    s32 side;
+    s32 step;
+    s32 i;
+    s32 k;
+    s32 n;
+    u64 c;
+    f32 inv;
+    f32 x;
+    f32 dx;
+    f32 h;
+    f32 y0;
+    f32 y1;
+    f32 u;
+    f32 v0;
+    f32 v1;
+
+    dlSetZB(0);
+    func_00123EB0();
+    dlSetClipTag(1);
+    dlSetBlend(0xE);
+    func_002D0488(2);
+    dlSetClip(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
+    func_002D8A60(-6, -2, currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1);
+    func_002D0710(-6, -1);
+    dlSetBlend(2);
+    func_002D0488(1);
+    for (side = 0; side < 2; side++)
+    {
+        step = currentwindow->scaleshiftx + 1;
+        inv = 1.0f / step;
+        func_002E0B58(2, 0x92, 0, 2 / step * 0x1E, -2);
+        for (i = 0; i < 0x1E; i += step)
+        {
+            k = side != 0 ? 0x1D - i : i;
+            dx = k * 4.0f * inv;
+            n = (s32)(((f32 *)&data_00803108)[k] * 255.0f) & 0xFF;
+            c = n | ((n << 16) | (n << 8)) | 0x7F000000;
+            h = ((f32 *)&data_00803090)[k] * currentwindow->height * 0.2f;
+            x = currentwindow->left + dx;
+            y0 = currentwindow->top + h;
+            y1 = currentwindow->bottom - h;
+            if (side != 0)
+            {
+                x = currentwindow->right - dx;
+            }
+            u = func_002D0F58(-2, x);
+            v0 = func_002D0FD0(-2, y0);
+            v1 = func_002D0FD0(-2, y1);
+            vertexPutBatch(x, currentwindow->top, 0.0f);
+            vertexTexture(u, v0);
+            vertexColour(c);
+            vertexPutBatch(x, currentwindow->bottom, 0.0f);
+            vertexTexture(u, v1);
+            vertexColour(c);
+        }
+        func_002E0F48();
+    }
+    func_00123FA8();
+    return;
 }

@@ -712,6 +712,22 @@ in the rest, and `func_00111A00` takes it: 311 drafts do this and none matched b
 `func_002CFD50`, `func_005E2D00` and `func_00463340` (both tags); written out in the same order it also gives `func_002CFA00`, `func_002CFEF8`, `func_002D03C8` and
 `func_002D18F0`. `inline_forms.py` tries both. Still open with it: `func_002DE798`, `func_002DDBC0`.
 
+**Functions that draw a grid or a strip (2026-12-30).** What the functions of this batch needed besides the inline functions of `include/game/vertex.h`:
+- A colour the game cuts in place (`dsll32 r, r, 0; dsra32 r, r, 0` on one register) is a `u64` variable given a 32-bit expression and passed to `vertexColour` (`func_001FD9B0`: 32.5 to 3.5 instructions).
+- Each vertex has its own block of variables: `{ f32 t = ...; u32 cr = (u32)(r + t); ... u32 c = ...; vertexPut(...); vertexColour(c); }`. With one set shared by both vertices the masks move (`func_00427E68`, `func_00428178`). A pointer whose stack slot comes after the address of the row is declared inside the loop, with its value.
+- `row = (grid *)((u8 *)grid + i * 0x18)`, set inside the inner loop, for a column that walks down the rows; the declaration order gives the stack slots (`func_00428540`).
+- The order in which a tag's fields are stored must be tried whole for each of the two tags (24 x 24 forms, a few seconds): `func_00216018` wants the count first in both.
+- `return;` at the end gives `jal; nop` and the epilogue instead of a jump to the last function.
+- Two points interpolated for each step of a strip: both points, then the four texture coordinates (`u0`, `u1`, `v0`, `v1`), are computed into variables before the first vertex is written;
+  computed inside each vertex, the sums move (`func_00464BA0`: 124.5 to 3.5 instructions). The rest was `low = next * step` before `top = i * step`.
+- A square that faces the camera: the point is a `f32 at[3]` changed in place with `at[0] += view->x`, written out in the body. An inline function with a pointer to the three floats makes the
+  address of the field in a register (`func_0035C828`: 80 to 9.5). Its position is copied with `memcpy`: a copy of a structure lets the loads of integers pass its stores, `memcpy` does not.
+- A colour cast with `(s32)` is one `cvt.w.s`; with `(u32)` it is a call.
+- The stack stores show the arrays: `f32 corner[4][2]` and `f32 c[4][3]`, filled in the order 0, 1, 2, 3 and sent as 0, 1, 3, 2 (`func_00416530`: 58 to 0).
+- A constant colour used in two loops is a variable, and a second height reuses the variable of the first (`func_003F19B0`: 14.5 to 0).
+- The colour goes before the texture in each vertex more often than after: try both orders for every vertex together.
+- Four vertices at once (`data_00672E20 += 4`; 15 open functions): `p`, `t` and `cp` are read in that order, then the four positions (`w` 0x8000, 0x8000, 0, 0), the four texture pairs and the four colours are written, and the three pointers go back at the end. As one inline function it is too long and stays a call, so it is written in the body. The offsets of the corners are a `f32 [4]`, not two variables (`func_004288B8`, `func_00428D80`, both still open).
+
 **The count is written last when two tags follow each other (2026-12-30).** `ref` stores the address, the two codes and then the count; with the count first, `func_00123FA8` and
 `func_00123EB0` stay 24 and 20 words apart. All 576 orders of the two tags were tried: 12 match, all with the count last in `ref`; the order in `cnt` hardly matters. The same pair
 (matrix, then `cnt`) is in 50 functions, and most came nearer at once. What was left in the ones finished by hand:

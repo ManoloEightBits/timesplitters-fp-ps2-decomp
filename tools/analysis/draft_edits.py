@@ -5,6 +5,7 @@
   draft_edits.py try FILE.py         compare the edited forms; the ones that match go to FILE_ok.py, for `draft_lab.py try --apply`
   draft_edits.py side FILE.py ADDRESS FORM START END ...    both sides of each form between two offsets (hex); several cost the same as one
   draft_edits.py diff FILE.py ADDRESS FORM    only where the two sides differ, aligned; the numbers the linker fills in do not count
+  draft_edits.py error FILE.py ADDRESS FORM    why a form does not compile
   draft_edits.py keep FILE.py ...    save each form that is nearer than the one kept, so that `draft_permute.py` starts from it
 
 FILE.py defines EDITS = {address: [form, ...]}; a form is a list of (what, text):
@@ -13,7 +14,7 @@ FILE.py defines EDITS = {address: [form, ...]}; a form is a list of (what, text)
   ('BEFORE', text) an inline function or a macro, above the function (a DECL is dropped if it names a global the block has)
   (old, new)       a replacement in the draft, signature included, for a function that returns something after all
 
-`try --draft` starts from the converted draft and leaves out the kept form, whose inline functions and types clash with the same ones in a form.
+`try --draft`, `side --draft` and `error --draft` start from the converted draft and leave out the kept form, whose inline functions and types clash with the same ones in a form.
 `try --saved` and `keep --saved` start from the best form that draft_permute.py saved (what `closest.py --saved` prints), for the replacements.
 Compared with `draft_lab.py try`, the file only holds what changes: signature, types and prototypes come from the draft.
 Reads the game at run time and stores none of it.
@@ -31,6 +32,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import closest
 import draft_lab
+import verify  # noqa: E402
 
 
 def declared(text):
@@ -79,11 +81,11 @@ def measure(job):
     return cand[0], number, count, words, body, decls, lines[:12]
 
 
-def side(path, views):
+def side(path, views, base=closest.with_kept):
     """Print both sides of each (address, form, start, end); the drafts are loaded once for all of them."""
     edits = runpy.run_path(path)['EDITS']
     wanted = {v[0] for v in views}
-    cands = {c[0]: c for c in map(closest.with_kept, draft_lab.load(0, 100000, set(wanted)))}
+    cands = {c[0]: c for c in map(base, draft_lab.load(0, 100000, set(wanted)))}
     for address, number, start, end in views:
         print(f'== {address:08X} form {number}')
         if address not in cands:
@@ -126,6 +128,25 @@ def diff(path, address, number):
             print(f'{4 * k:X}: OURS {" ; ".join(ours)}\n     GAME {" ; ".join(theirs)}')
 
 
+def error(path, address, number, base=closest.with_kept):
+    """Print the compiler's messages for one form."""
+    form = runpy.run_path(path)['EDITS'][address][number]
+    real = verify.compile_source
+
+    def record(*args, **kwargs):
+        try:
+            return real(*args, **kwargs)
+        except verify.VerifyError as e:
+            print('\n'.join([l for l in str(e).splitlines() if re.search(r':\d+: ', l)][:12]) or str(e)[-1000:])
+            raise
+    verify.compile_source = record
+    try:
+        for cand in map(base, draft_lab.load(0, 100000, {address})):
+            print('compiles' if closest.distance(cand, *edited(address, cand[3], cand[4], form))[2] else 'does not compile')
+    finally:
+        verify.compile_source = real
+
+
 def keep(paths, saved_base=False):
     """Save the forms that come nearer to the game than the ones kept; the ones that match are for `draft_lab.py`."""
     edits = [runpy.run_path(path)['EDITS'] for path in paths]
@@ -161,7 +182,7 @@ def main(argv):
     saved = '--saved' in argv
     plain_draft = '--draft' in argv
     argv = [a for a in argv if a not in ('--saved', '--draft')]
-    if len(argv) < 2 or argv[0] not in ('read', 'try', 'side', 'diff', 'keep') or (argv[0] == 'side' and (len(argv) < 6 or len(argv) % 4 != 2)) or (argv[0] == 'diff' and len(argv) != 4):
+    if len(argv) < 2 or argv[0] not in ('read', 'try', 'side', 'diff', 'error', 'keep') or (argv[0] == 'side' and (len(argv) < 6 or len(argv) % 4 != 2)) or (argv[0] in ('diff', 'error') and len(argv) != 4):
         raise SystemExit(__doc__)
     closest.start()
     if argv[0] == 'keep':
@@ -170,8 +191,12 @@ def main(argv):
     if argv[0] == 'diff':
         diff(argv[1], int(argv[2], 16), int(argv[3]))
         return
+    if argv[0] == 'error':
+        error(argv[1], int(argv[2], 16), int(argv[3]), (lambda c: c) if plain_draft else closest.with_kept)
+        return
     if argv[0] == 'side':
-        side(argv[1], [(int(a, 16), int(n), int(s, 16), int(e, 16)) for a, n, s, e in zip(*(argv[k::4] for k in range(2, 6)))])
+        side(argv[1], [(int(a, 16), int(n), int(s, 16), int(e, 16)) for a, n, s, e in zip(*(argv[k::4] for k in range(2, 6)))],
+             (lambda c: c) if plain_draft else closest.with_kept)
         return
     wanted = {int(a, 16) for a in argv[1:]} if argv[0] == 'read' else runpy.run_path(argv[1])['EDITS']
     loaded = closest.from_saved(999, set(wanted)) if saved else map((lambda c: c) if plain_draft else closest.with_kept, draft_lab.load(0, 100000, set(wanted)))

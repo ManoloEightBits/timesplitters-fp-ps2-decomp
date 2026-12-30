@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/vertex.h"
 
 // Functions of 0x00424000..0x00427FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -362,4 +363,73 @@ static inline void UnkObj425DE0_play(s32 id, f32 *pos)
 void func_00425DE0(UnkObj425DE0 *arg0)
 {
     UnkObj425DE0_play(newrnd() % 6U + 0x5DD, (f32 *)&arg0->mField00);
+}
+
+s32 fptoui(f32);
+void func_002E0B58(s32, s32, s32, s32, s32);
+void func_002E0F48();
+
+/* Synthesized from m2c (0x00427E68) */
+
+typedef struct UnkObj427E68_point
+{
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 u;
+    f32 v;
+    s32 mField14;
+} UnkObj427E68_point;
+
+typedef struct UnkObj427E68_grid
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    UnkObj427E68_point points[10][10]; /* 0x0C */
+} UnkObj427E68_grid;
+
+void func_00427E68(s32 arg0, u32 arg1, s32 *arg2)
+{
+    UnkObj427E68_grid *grid = (UnkObj427E68_grid *)arg2;
+    UnkObj427E68_point *p;
+    UnkObj427E68_point *q;
+    s32 j;
+    s32 i;
+    u32 a = arg1 >> 24;
+    s32 r = arg1 & 0xFF;
+    s32 g = (arg1 >> 8) & 0xFF;
+    s32 b = (arg1 >> 16) & 0xFF;
+    f32 scale = 1.0f / grid->mField08;
+
+    for (i = 0; i < grid->mField04 - 1; i++)
+    {
+        func_002E0B58(2, 0x81, 0, grid->mField00 * 2, arg0);
+        for (j = 0; j < grid->mField00; j++)
+        {
+            p = &grid->points[i][j];
+            q = &grid->points[i + 1][j];
+            {
+                f32 t = p->x * scale * 32.0f;
+                u32 cr = (u32)(r + t);
+                u32 cg = (u32)(g + t);
+                u32 cb = (u32)(b + t);
+                u32 c = (cr & 0xFF) | ((a & 0xFF) << 24) | (((cb & 0xFF) << 16) | ((cg & 0xFF) << 8));
+            
+                vertexPut(p->x, p->y, p->z);
+                vertexColour(c);
+            }
+            {
+                f32 t = q->x * scale * 32.0f;
+                u32 cr = (u32)(r + t);
+                u32 cg = (u32)(g + t);
+                u32 cb = (u32)(b + t);
+                u32 c = (cr & 0xFF) | ((a & 0xFF) << 24) | (((cb & 0xFF) << 16) | ((cg & 0xFF) << 8));
+            
+                vertexPut(q->x, q->y, q->z);
+                vertexColour(c);
+            }
+        }
+        func_002E0F48();
+    }
 }
