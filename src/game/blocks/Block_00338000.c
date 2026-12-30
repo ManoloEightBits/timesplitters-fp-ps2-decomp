@@ -72,7 +72,7 @@ void func_0033BA48(UnkObj33BA48 *arg0)
 }
 
 void func_00113AC8(void *, void *, s32, s32, f32, f32, f32);
-f32 func_005CB300(f32);
+f32 floorf(f32);
 
 /* Synthesized from m2c (0x0033A820) */
 typedef struct UnkObj33A820
@@ -97,7 +97,7 @@ void func_0033A820(UnkObj33A820 *arg0)
     temp_f21 = data_00669388 * (temp_f24 / (f32) data_0066EBA8);
     func_002752F8(((u8 *)arg0) + 0xD0, temp_f23, temp_f21 * 3.0f);
     temp_f20 = arg0->mField70 + (arg0->mFieldD0 * temp_f21);
-    arg0->mField70 = (f32) (temp_f20 - (func_005CB300(temp_f20 / temp_f22) * temp_f22));
+    arg0->mField70 = (f32) (temp_f20 - (floorf(temp_f20 / temp_f22) * temp_f22));
     func_00113AC8(((u8 *)arg0) + 0x22C, ((u8 *)arg0) + 0x64, 0x60B, 0, arg0->mFieldD0 / temp_f23, 2e+01f, temp_f24);
 }
 

@@ -6,7 +6,7 @@ neighbours in the file and the constants.
 
 `*` marks a callee that already has its name here, and `=ADDRESS` where. Two of these must agree before a name goes in
 (docs/STANDARDS.md): the same named calls in the same order, the same callers, or the place between named neighbours.
-ts2_calls.py finds the candidates and ranks their code; apply_names.py writes the names. Reads both executables at run time.
+For a library function only the callers are compared. ts2_calls.py finds the candidates and ranks their code; apply_names.py writes the names. Reads both executables at run time.
 """
 import re
 import sys
@@ -64,10 +64,17 @@ def main():
     for arg in sys.argv[1:]:
         name, addr = arg.split('=')
         addr = int(addr, 16)
-        if not where[name] or addr not in ours:
+        if not where[name] or addr not in ours and addr not in own_called:
             print(f'== {arg}: ' + ('no such function in TS2' if not where[name] else 'no function of ours starts there'))
             continue
         at = where[name][0]
+        if addr not in ours:  # a library's: ts2_match reads the game's functions only
+            both = {pairs.get(c) for c in called[at]} & own_called[addr]
+            print(f'== {name} {addr:08X} {names[at][1]}: TS2 {sizes[at]} B, library')
+            print(f'  callers in both ({len(both)}):', ' '.join(map(named, sorted(both)))[:400])
+            print('  others   TS2:', ' '.join(other(c) for c in sorted(called[at]) if pairs.get(c) not in both)[:300])
+            print('           ours:', ' '.join(map(named, sorted(own_called[addr] - both)))[:300])
+            continue
         order, own_order = files[names[at][1]], sorted(ours)
         i, j = order.index(at), own_order.index(addr)
         shared, extra = constants(memory, at, sizes[at]), constants(own_memory, addr, own_sizes[addr])

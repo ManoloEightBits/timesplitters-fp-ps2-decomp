@@ -279,7 +279,7 @@ void func_001C7B38(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f
 void func_002E77A8(s32);
 s32 func_005D01B8(f32);
 s32 func_005D0A18(s32);
-s32 func_005CACC0(s32);
+s32 floor(s32);
 
 /* Synthesized from m2c (0x003B4428) */
 typedef struct UnkObj3B4428
@@ -361,7 +361,7 @@ s32 func_003B4428(UnkObj3B4428 *arg0, s32 arg1, UnkObj3B4428_arg2 *arg2, UnkObj3
             {
                 s32 data = ((UnkObj3B4428_elem *)arg0->mField14)->mField7C;
 
-                s32 state = func_005D0A18(func_005CACC0(func_005D01B8(2.0f * (arg4->mField18 - arg4->mField0C - 0.25f))));
+                s32 state = func_005D0A18(floor(func_005D01B8(2.0f * (arg4->mField18 - arg4->mField0C - 0.25f))));
 
                 if (state != 0xB)
                 {

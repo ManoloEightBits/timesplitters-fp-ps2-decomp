@@ -1037,7 +1037,7 @@ void func_004A5990(UnkObj4A5990 *arg0)
 }
 
 s32 func_005CAB00(s32);
-s32 func_005CACC0(s32);
+s32 floor(s32);
 s32 func_005D01B8(f32);
 s32 func_005D0A18(s32);
 extern f32 data_006C5A08;
@@ -1059,7 +1059,7 @@ s32 func_004A53F8(UnkObj4A53F8 *arg0)
     temp_f20 = (arg0 != NULL ? arg0->mField28 : data_006C5A08) * 11.0f;
     temp_v0 = func_005D01B8(temp_f20);
     temp_s1 = func_005D0A18(func_005CAB00(temp_v0));
-    var_v0 = func_005D0A18(func_005CACC0(temp_v0));
+    var_v0 = func_005D0A18(floor(temp_v0));
     if (!((temp_f20 - (f32) var_v0) < ((f32) temp_s1 - temp_f20)))
     {
         var_v0 = temp_s1;

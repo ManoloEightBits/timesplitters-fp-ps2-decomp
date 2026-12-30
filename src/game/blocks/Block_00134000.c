@@ -609,7 +609,7 @@ s32 *func_00135E98(s32 arg0)
     return var_v0;
 }
 
-extern s32 data_0076E880;
+extern s32 restart;
 void func_002C6D78();
 
 /* Synthesized from m2c (0x001366F8) */
@@ -631,7 +631,7 @@ void packfileEnd(void)
     data_00627C14 = -1;
     data_00627C0C = 0;
     data_00627C14 = data_00627C10 = -1;
-    if (data_0076E880 == 0)
+    if (restart == 0)
     {
         var_s1 = 0;
         if (data_007A063C > 0)

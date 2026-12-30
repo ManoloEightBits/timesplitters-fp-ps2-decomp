@@ -8,12 +8,12 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 extern s32 data_00660EFC;
-extern s32 data_0076E880;
+extern s32 restart;
 
 // name: TS2 OPM53 SCUS-97176 symtab weatherPrecipitationEnd (fx/weather.c)
 void weatherPrecipitationEnd()
 {
-    if (data_0076E880 == 0)
+    if (restart == 0)
     {
         data_00660EFC = 0;
     }

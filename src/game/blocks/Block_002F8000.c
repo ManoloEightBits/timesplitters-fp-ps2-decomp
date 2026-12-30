@@ -357,7 +357,7 @@ f32 func_00130E10(void *);
 void func_00191DF8(void *, void *, s32, s32);
 void matrixRotY(void *, f32);
 void sceVu0MulMatrix(f32 *, s32, void *);
-f32 func_005CB300(f32);
+f32 floorf(f32);
 
 /* Synthesized from m2c (0x002FBD28) */
 typedef struct UnkObj2FBD28
@@ -471,7 +471,7 @@ s32 func_002FBD28(UnkObj2FBD28 *arg0, UnkObj2FBD28_arg1 *arg1)
             f32 turn = angle + 180.0f;
 
             func_0012D3F0(arg0, 0x92, 0.0f, 1.8f);
-            turn = turn - func_005CB300((turn - -180.0f) / 360.0f) * 360.0f;
+            turn = turn - floorf((turn - -180.0f) / 360.0f) * 360.0f;
             arg0->mFieldC4 = turn;
             arg0->mField70 = turn;
         }

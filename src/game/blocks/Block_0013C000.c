@@ -69,7 +69,7 @@ case 2:
 }
 
 extern s32 data_00628BDC;
-extern s32 data_0076E880;
+extern s32 restart;
 void func_0013C640();
 void func_00130BF0();
 s32 func_004F5550();
@@ -84,7 +84,7 @@ void func_0013C718(void)
     {
         temp_t1 = 0;
     }
-    data_0076E880 = 0;
+    restart = 0;
     data_00628BDC = temp_t1;
     func_00130BF0();
     func_0013C640();
@@ -136,7 +136,7 @@ typedef struct UnkObj13C760_elem
 void func_0013C760(void)
 {
     data_00628BDC = func_004F5550() != 0;
-    data_0076E880 = 0;
+    restart = 0;
     if ((demoGetHeader() != ((void *)0)) && (data_00628EA4 & 0x10000))
     {
         ((UnkObj13C760_elem *)(u8 *)(demoGetHeader()))->mField0C = 0;
@@ -453,7 +453,7 @@ void func_0013C688(s32 arg0)
         var_t3 = 2;
         data_00628E48 = var_t3;
     }
-    data_0076E880 = 1;
+    restart = 1;
     func_0013C640();
     data_0076E884 = arg0;
     if ((arg0 == 0) && !(data_00628EA0 & 0x20100000))

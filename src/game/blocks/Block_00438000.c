@@ -392,7 +392,7 @@ typedef struct UnkObj43BD30_elem
 #include "game/unk_00643674.h"
 void func_0043BBA8();
 void func_0043BD00();
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 s32 func_00104B28(s32);
 void *func_0014E360();
 s32 func_0014E8F0(void *, s32, s32, s32, void *, f32);
@@ -405,7 +405,7 @@ void func_0043BD30(void)
 {
     void *temp_s0;
 
-    temp_s0 = MM_FileGetChunk(data_006C3EAC, 0xC77668);
+    temp_s0 = MM_FileGetChunk(mmtempbuffer, 0xC77668);
     func_00151C98(0xA00C, func_00104B28(0x3D4), func_0043BD00, 0, 75.0f);
     func_0014E8F0(temp_s0 + 0x62, ((UnkObj43BD30_temp_s0 *)temp_s0)->mField0A, 0x20804, 0, func_0043BBA8, 19.0f);
     ((UnkObj43BD30_elem *)(u8 *)(func_0014E360()))->mField44 = (f32) 4e+01f;
@@ -429,11 +429,11 @@ extern u8 data_00628BA8;
 extern s32 data_006A7C78;
 extern s32 data_006B3CD4;
 extern s32 data_006B3ED0;
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 void func_00159008(s32, void *);
 void func_0043BB28(void)
 {
-    s32 temp_t0 = *(s32 *)MM_FileGetChunk(data_006C3EAC, 0xC77668);
+    s32 temp_t0 = *(s32 *)MM_FileGetChunk(mmtempbuffer, 0xC77668);
     data_006B4D80.mField0C = 9;
     data_006B4D80.mField2C = 0x10;
     data_006B4D80.mField84 = data_00628BA8;

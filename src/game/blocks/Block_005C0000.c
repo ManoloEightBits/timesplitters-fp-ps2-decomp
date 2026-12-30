@@ -196,7 +196,7 @@ s32 func_005C2FE8(s32 arg0, f32 fparg0)
     return (arg0 < temp_f1) ? arg0 : temp_f1;
 }
 
-f32 func_005CB518(f32);
+f32 asinf(f32);
 
 /* Synthesized from m2c (0x005C13B8) */
 void func_005C13B8(s32 arg0, f32 *arg1, f32 *arg2)
@@ -212,7 +212,7 @@ void func_005C13B8(s32 arg0, f32 *arg1, f32 *arg2)
         temp_f12 = *arg1;
         var_s0 -= 1;
         arg1 += 1;
-        *var_s1 = func_005CB518(temp_f12);
+        *var_s1 = asinf(temp_f12);
         var_s1 += 1;
     }
     return;

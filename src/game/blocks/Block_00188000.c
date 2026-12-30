@@ -387,7 +387,7 @@ extern s32 levelprops;
 extern s32 data_0064DC98;
 extern s32 data_0064DCC0;
 extern s32 data_0064DCC4;
-extern s32 data_0076E880;
+extern s32 restart;
 void func_0018B5E0(s32 arg0, s32 arg1);
 void func_001A2110();
 void func_001A2468();
@@ -396,7 +396,7 @@ void func_001A2468();
 // name: TS2 OPM53 SCUS-97176 symtab propEnd (prop/prop.c)
 void propEnd(void)
 {
-    if (data_0076E880 == 0)
+    if (restart == 0)
     {
         levelprops = 0;
         data_0064DC98 = 0;

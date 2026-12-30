@@ -117,7 +117,7 @@ extern s32 data_00646034;
 extern s32 bgNumRooms;
 extern s32 roomprops;
 extern s32 data_00646070;
-extern s32 data_0076E880;
+extern s32 restart;
 s32 func_002C7E20(s32);
 void func_005D7F08(void *, s32, s32);
 
@@ -125,7 +125,7 @@ void func_005D7F08(void *, s32, s32);
 // name: TS2 OPM53 SCUS-97176 symtab bgEnd (bg/bg.c)
 void bgEnd(void)
 {
-    if (data_0076E880 == 0)
+    if (restart == 0)
     {
         roombb = 0;
         data_007CC280 = 0;

@@ -104,12 +104,14 @@ void func_005CB500()
     func_005CB5D8();
 }
 
-void func_005CB518()
+// name: TS2 OPM53 SCUS-97176 symtab asinf (../../../../../src/newlib/libm/math/wf_asin.c)
+void asinf()
 {
     func_005CB9B0();
 }
 
-void func_005CB530()
+// name: TS2 OPM53 SCUS-97176 symtab atan2f (../../../../../src/newlib/libm/math/wf_atan2.c)
+void atan2f()
 {
     func_005CBD48();
 }
@@ -134,7 +136,8 @@ void func_005CB590()
     func_005CC5C0();
 }
 
-void func_005CB5A8()
+// name: TS2 OPM53 SCUS-97176 symtab powf (../../../../../src/newlib/libm/math/wf_pow.c)
+void powf()
 {
     func_005CC698();
 }

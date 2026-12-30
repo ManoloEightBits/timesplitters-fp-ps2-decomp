@@ -208,7 +208,7 @@ f32 func_00130E10(void *);
 s32 newrnd();
 s32 func_003CF5E8(void *);
 s32 func_003CF750(void *);
-f32 func_005CB300(f32);
+f32 floorf(f32);
 
 /* Synthesized from m2c (0x003DE478) */
 typedef struct UnkObj3DE478
@@ -251,7 +251,7 @@ s32 func_003DE478(UnkObj3DE478 *arg0, s32 arg1)
         {
             temp_f21 = 3.6e+02f;
             temp_f20 = func_00130E10(arg0) + arg0->mField70;
-            arg0->mFieldC4 = (f32) (temp_f20 - (func_005CB300(temp_f20 / temp_f21) * temp_f21));
+            arg0->mFieldC4 = (f32) (temp_f20 - (floorf(temp_f20 / temp_f21) * temp_f21));
         }
         var_v0 = -2;
         break;

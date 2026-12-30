@@ -408,6 +408,24 @@ One proof only, not named: `frontSet` (`0x0013B340`) and `frontGfx` (`0x00308F88
 (`0x001FC660`), `lvGetChrTypeNumFromSetup` (`0x001D3698`), `ambientlightPreload` (`0x00227550`). The speech codec (`0x005B4FF8..0x005C55D8`)
 is not in TS2: `ts2_library.py` finds none of it.
 
+**Sweep of 2026-12-30 (second), 9 functions of the C library and 2 variables.** The mathematics library (`0x005CA530..0x005CE120`) follows TS2's order:
+the functions in alphabetical order, then a wrapper of 24 bytes for each one that checks nothing, then what the wrappers call.
+
+| Name | Second proof |
+| --- | --- |
+| `floor` (`0x005CACC0`) | 472 bytes in both; called by `colourHSVtoRGBf` |
+| `atanf` (`0x005CAE98`) | 18 of its constants are TS2's; called by `camCutsceneTick` |
+| `sinf` (`0x005CB3D8`), `cosf` (`0x005CB238`) | `trigMake` calls the first; the second is its twin, with the same constants, where TS2 has `cosf` |
+| `floorf` (`0x005CB300`) | 3 of its 4 constants |
+| `tanf` (`0x005CB490`) | called by `camSetPerspectiveMatrix` |
+| `asinf` (`0x005CB518`), `atan2f` (`0x005CB530`), `powf` (`0x005CB5A8`) | the constants of what each one calls (9 of 19, 4 of 6, 20 of 38) |
+| `restart` (`0x0076E880`) | `bgEnd`, `memDynamicEnd`, `packfileEnd`, `padEnd` and two more read it at the same point |
+| `mmtempbuffer` (`0x006C3EAC`) | `bgPreload`, `mapmakerPreload` and `mapmakerReset` use it at the same point |
+
+Not named: `acosf` (`0x005CB500`: first of the wrappers, but its constants are not TS2's), `0x005CB168` (before `cosf`, not in TS2), the four wrappers
+between `atan2f` and `powf` (not in TS2), `bgPortalCalcPos` (`0x0016DAD8`: called by `bgPortalTick` and just before it, but ours calls itself),
+`fxSelectCharGfx` (`0x002612C0`) and `frontredTick` (`0x004F64E8`), which only look alike.
+
 Likely but not named, for want of a second proof: `HitTestLineCylinder` (`0x00117FA0`), `moveTestDoSlide` (`0x001BE3F0`), `ricochetsfx` (`0x001D84C8`), `zbtestAddPoint` (`0x002CB540`), `GetXOffset` (`0x0010ABC0`), `pickupCheckDisappearance` (`0x001B6220`), `hittestLinePoly` (`0x00119510`). `0x002CF230` is `handler` of `em/em.c`,
 too common a word for a global name. `func_00277F18` stands where TS2 calls `newrnd`, but its code is another.
 

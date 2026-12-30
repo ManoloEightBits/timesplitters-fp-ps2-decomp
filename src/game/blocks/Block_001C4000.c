@@ -772,7 +772,7 @@ void func_001C7B38(UnkObj1C7B38 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 f
 }
 
 f32 func_00278378(f32);
-f32 func_005CB530(f32, f32);
+f32 atan2f(f32, f32);
 
 /* Synthesized from m2c (0x001C64F8) */
 typedef struct UnkObj1C64F8
@@ -819,7 +819,7 @@ void func_001C64F8(UnkObj1C64F8 *arg0, UnkObj1C64F8_arg1 *arg1, UnkObj1C64F8_arg
     else
     {
         arg0->mField00 = sqrtf(temp_f2_2);
-        arg0->mField04 = func_005CB530(-vec0.z, -vec0.x);
+        arg0->mField04 = atan2f(-vec0.z, -vec0.x);
         arg0->mField08 = (f32) ((1.5707964f - func_00278378(-vec0.y / arg0->mField00)) - 1.5707964f);
     }
     return;

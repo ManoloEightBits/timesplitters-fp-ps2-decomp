@@ -12,7 +12,7 @@
 extern s32 data_00653B00;
 extern s32 data_00654110;
 extern s32 data_00654114;
-extern s32 data_0076E880;
+extern s32 restart;
 
 void func_001D0120()
 {
@@ -21,7 +21,7 @@ void func_001D0120()
 // name: TS2 OPM53 SCUS-97176 symtab chrEnd (chr/chr.c)
 void chrEnd()
 {
-    if (data_0076E880 == 0)
+    if (restart == 0)
     {
         data_00653B00 = 0;
     }

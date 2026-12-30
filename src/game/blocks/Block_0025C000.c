@@ -104,7 +104,7 @@ void dlSetZB(s32);
 void func_002D0488(s32);
 void dlSetBlend(s32);
 extern char data_006686F8;
-f32 func_005CB530(f32, f32);
+f32 atan2f(f32, f32);
 
 /* Synthesized from m2c (0x0025CA28) */
 
@@ -146,7 +146,7 @@ void func_0025FFC0(s32 arg0, UnkObj25FFC0_arg1 *arg1)
 
     temp_s1 = (arg0 * 8) + &data_006686F8;
     ((UnkObj25FFC0_temp_s1 *)temp_s1)->mField04 = (f32) 1.0f;
-    ((UnkObj25FFC0_temp_s1 *)temp_s1)->mField00 = (f32) (func_005CB530(arg1->mField00, arg1->mField08) - ((players[arg0].dirx * 3.1415927f) / 1.8e+02f));
+    ((UnkObj25FFC0_temp_s1 *)temp_s1)->mField00 = (f32) (atan2f(arg1->mField00, arg1->mField08) - ((players[arg0].dirx * 3.1415927f) / 1.8e+02f));
 }
 
 extern char data_00662908;

@@ -241,7 +241,7 @@ void func_00201008(UnkObj201008 *arg0)
 }
 
 extern s32 particleGroups;
-extern s32 data_0076E880;
+extern s32 restart;
 void particleFree(s32);
 
 /* Synthesized from m2c (0x00203E20) */
@@ -263,7 +263,7 @@ void particleEnd(void)
             var_s1 += 0xD0;
             particleFree(temp_a0_2);
         } while (var_s0 >= 0);
-        if (data_0076E880 == 0)
+        if (restart == 0)
         {
             particleGroups = 0;
         }

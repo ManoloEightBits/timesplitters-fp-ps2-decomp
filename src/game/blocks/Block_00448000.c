@@ -986,7 +986,7 @@ extern s32 data_006B4BE0;
 extern s32 data_006B3E80;
 extern s32 data_006B3F58;
 extern s32 data_006B3F88;
-extern s32 * data_006C3EAC;
+extern s32 * mmtempbuffer;
 void func_005315F8();
 
 /* Synthesized from m2c (0x00448188) */
@@ -1027,7 +1027,7 @@ void func_00448188(UnkObj448188 *arg0)
     case 3:
         data_006B4D8C = 0xD;
         func_005315F8();
-        if (*(s32 *)data_006C3EAC == 0xC77667)
+        if (*(s32 *)mmtempbuffer == 0xC77667)
         {
             var_a1 = &data_006B4BE0;
             func_00159008(data_006B3CD4, var_a1);

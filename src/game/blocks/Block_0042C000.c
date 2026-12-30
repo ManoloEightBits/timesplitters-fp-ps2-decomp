@@ -119,7 +119,7 @@ void func_0042DB90(s32 arg0, UnkObj42DB90_arg1 *arg1)
     ((UnkObj42DB90_elem *)(u8 *)(func_00142138()))->mField6A4 = (s32) arg1->mFieldC8;
 }
 
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 s32 func_0049D160();
 void *MM_FileGetChunk(s32, s32);
 
@@ -142,7 +142,7 @@ s32 func_0042EC08(void)
     }
     else if ((lvlevelnum == 0x64) && (data_006B4D8C != 9) && (data_006B4D8C != 0xC) && (data_006B4D8C != 0xD) && (data_006B4D8C != 0xB))
     {
-        var_v0 = (s32) ((UnkObj42EC08_elem *)(u8 *)(MM_FileGetChunk(data_006C3EAC, 0xC77668)))->mField40;
+        var_v0 = (s32) ((UnkObj42EC08_elem *)(u8 *)(MM_FileGetChunk(mmtempbuffer, 0xC77668)))->mField40;
     }
     else
     {

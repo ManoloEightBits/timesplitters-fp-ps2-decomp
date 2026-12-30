@@ -418,7 +418,7 @@ void func_002C9D90(void)
 }
 
 extern s32 zbuffer;
-extern s32 data_0076E880;
+extern s32 restart;
 
 /* Synthesized from m2c (0x002CAF90) */
 // name: TS2 OPM53 SCUS-97176 symtab zbtestEnd (fx/zbtest.c)
@@ -427,7 +427,7 @@ void zbtestEnd(void)
     s32 *var_t2;
     s32 var_t3;
 
-    if (data_0076E880 == 0)
+    if (restart == 0)
     {
         zbuffer = 0;
         var_t2 = &zbval;

@@ -22,7 +22,7 @@ extern s32 numlinks;
 extern s32 data_0064A364;
 extern s32 data_0064A368;
 extern s32 lvlevelnum;
-extern s32 data_0076E880;
+extern s32 restart;
 extern s32 data_007D5CD0;
 extern s32 data_007D5D10;
 
@@ -70,7 +70,7 @@ void *padFileOutName()
 // name: TS2 OPM53 SCUS-97176 symtab padEnd (pad/pad.c)
 void padEnd()
 {
-    if (data_0076E880 == 0)
+    if (restart == 0)
     {
         levelpads = 0;
         levellinks = 0;

@@ -141,17 +141,17 @@ void func_002C4F78(s32);
 void func_002C65F0();
 void func_002C72D8(s32);
 extern s32 data_00671180;
-extern s32 data_0076E880;
+extern s32 restart;
 void func_002C2688()
 {
     s32 temp_s1;
 
-    temp_s1 = data_0076E880;
+    temp_s1 = restart;
     func_00112010();
-    data_0076E880 = 1;
+    restart = 1;
     musicEnd();
     soundEnd();
-    data_0076E880 = temp_s1;
+    restart = temp_s1;
     func_002C4F78(0);
     func_002C72D8(0);
     func_002C65F0();
@@ -352,7 +352,7 @@ void func_002C2990(void)
         }
         var_s1 -= 1;
     } while (var_s1 >= 0);
-    if (data_0076E880 == 0)
+    if (restart == 0)
     {
         func_002C5360();
     }

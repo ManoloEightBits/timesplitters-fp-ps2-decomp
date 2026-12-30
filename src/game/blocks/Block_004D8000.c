@@ -537,7 +537,7 @@ void func_004DB128(s32 arg0)
     ((UnkObj4DB128_elem *)(u8 *)(((arg0 * 0x8C) + (u8 *)data_0083138C)))->mFieldB4 = 8;
 }
 
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 void *func_00499610(u16);
 void *MM_FileGetChunk(s32, s32);
 
@@ -552,7 +552,7 @@ void func_004DAEB8(s32 arg0)
 {
     s32 (*temp_t3)(s32);
 
-    temp_t3 = (*(s32 (**)(s32))((u8 *)(func_00499610(((UnkObj4DAEB8_elem *)(u8 *)(MM_FileGetChunk(data_006C3EAC, 0xC77668)))->mField0A)) + 0x4C));
+    temp_t3 = (*(s32 (**)(s32))((u8 *)(func_00499610(((UnkObj4DAEB8_elem *)(u8 *)(MM_FileGetChunk(mmtempbuffer, 0xC77668)))->mField0A)) + 0x4C));
     if (temp_t3 != ((void *)0))
     {
         temp_t3(arg0);
@@ -993,7 +993,7 @@ s16 func_004DB3E8(s32 arg0, s32 arg1)
 
     if (arg1 == 5)
     {
-        var_v0 = ((UnkObj4DB3E8_elem *)(u8 *)(((arg0 * 4) + MM_FileGetChunk(data_006C3EAC, 0xC77668))))->mField18;
+        var_v0 = ((UnkObj4DB3E8_elem *)(u8 *)(((arg0 * 4) + MM_FileGetChunk(mmtempbuffer, 0xC77668))))->mField18;
     }
     else
     {
@@ -1436,7 +1436,7 @@ s16 func_004DB470(s32 arg0)
     s32 var_a1_2;
     void *temp_v0;
 
-    temp_v0 = MM_FileGetChunk(data_006C3EAC, 0xC77668);
+    temp_v0 = MM_FileGetChunk(mmtempbuffer, 0xC77668);
     if (data_006B4D74 != 0)
     {
         s32 var_a0 = (data_00628E9D == 0xA) ? ((UnkObj4DB470_temp_v0 *)temp_v0)->mField14 : ((UnkObj4DB470_elem *)(u8 *)(func_00142138()))->mField6A8;

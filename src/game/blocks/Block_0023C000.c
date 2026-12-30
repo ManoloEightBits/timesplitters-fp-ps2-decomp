@@ -7,7 +7,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 extern s32 data_006612CC;
-extern s32 data_0076E880;
+extern s32 restart;
 
 void func_0023C898()
 {
@@ -36,7 +36,7 @@ s32 func_0023F178(s32 arg0)
 // name: TS2 OPM53 SCUS-97176 symtab specialfxEnd (fx/specialfx.c)
 void specialfxEnd()
 {
-    if (data_0076E880 == 0)
+    if (restart == 0)
     {
         data_006612CC = 0;
     }

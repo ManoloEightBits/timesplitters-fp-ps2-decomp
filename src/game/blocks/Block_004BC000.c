@@ -13,16 +13,16 @@ struct UnkObj4BCCE8;
 u8 *MM_FileGetChunk(struct UnkObj4BCCE8 *arg0, s32 arg1);      // 0x004BCCE8
 s32 MM_FileDirSize();      // 0x004BD098
 void func_004BE040();     // 0x004BE040
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 
 s32 func_004BCDA8()
 {
     s32 var_v0;
 
     var_v0 = 0;
-    if (data_006C3EAC != 0)
+    if (mmtempbuffer != 0)
     {
-        var_v0 = *MM_FileGetChunk(data_006C3EAC, 0xC77668) != 0;
+        var_v0 = *MM_FileGetChunk(mmtempbuffer, 0xC77668) != 0;
     }
     return var_v0;
 }
@@ -796,7 +796,7 @@ s32 func_004BCB20(s32 arg0)
     s32 var_t0;
     void *temp_v0;
 
-    func_005D7F08(data_006C3EAC, 0, 0x7FFC);
+    func_005D7F08(mmtempbuffer, 0, 0x7FFC);
     temp_v0 = preloadGetFile(((UnkObj4BCB20_elem *)(u8 *)(func_004CD140(arg0)))->mField0C);
     if (temp_v0 == ((void *)0))
     {
@@ -804,11 +804,11 @@ s32 func_004BCB20(s32 arg0)
     }
     else
     {
-        func_005D7D54(data_006C3EAC, ((UnkObj4BCB20_temp_v0 *)temp_v0)->mField10, ((UnkObj4BCB20_temp_v0 *)temp_v0)->mField14);
+        func_005D7D54(mmtempbuffer, ((UnkObj4BCB20_temp_v0 *)temp_v0)->mField10, ((UnkObj4BCB20_temp_v0 *)temp_v0)->mField14);
         var_t0 = 0;
-        if ((((UnkObj4BCB20_data_006C3EAC *)data_006C3EAC)->mField00 != 0xC77667) || (((UnkObj4BCB20_data_006C3EAC *)data_006C3EAC)->mField04 != 0x12D))
+        if ((((UnkObj4BCB20_data_006C3EAC *)mmtempbuffer)->mField00 != 0xC77667) || (((UnkObj4BCB20_data_006C3EAC *)mmtempbuffer)->mField04 != 0x12D))
         {
-            ((UnkObj4BCB20_data_006C3EAC *)data_006C3EAC)->mField00 = 0;
+            ((UnkObj4BCB20_data_006C3EAC *)mmtempbuffer)->mField00 = 0;
         }
         else
         {
@@ -863,7 +863,7 @@ s32 func_004BC488(UnkObj4BC488 *arg0, s32 arg1)
 #include "game/unk_00643674.h"
 void func_00159190();     // 0x00159190
 s32 MM_FileDirSize();      // 0x004BD098
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 void func_004BC218();
 void preloadAddFile(s32, s32);
 void *func_004CD140(s32);

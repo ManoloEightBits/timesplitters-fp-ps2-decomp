@@ -776,7 +776,7 @@ void func_00305B70(void)
     func_00159008(data_006B3CD4, &data_006F6850);
 }
 
-extern s32 data_0076E880;
+extern s32 restart;
 void func_001078D0();
 void memDynamicEnd();
 void func_00109498();
@@ -873,7 +873,7 @@ void lvEnd(void)
         decalEnd();
         weatherEnd();
         sprayEnd();
-        if (data_0076E880 == 0)
+        if (restart == 0)
         {
             func_004F04B0();
         }

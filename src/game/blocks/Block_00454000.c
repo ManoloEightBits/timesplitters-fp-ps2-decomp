@@ -57,7 +57,7 @@ void func_00456BA0(s32 arg0)
     ((UnkObj456BA0_data_006B63B0 *)data_006B63B0)->mField3B6D4 = arg0;
 }
 
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 s32 func_0055CED0(void *, s32);
 
 /* Synthesized from m2c (0x00456948) */
@@ -78,7 +78,7 @@ typedef struct UnkObj456948_elem
 
 void func_00456948(s32 arg0)
 {
-    if ((((UnkObj456948_data_006B63B0 *)data_006B63B0)->mField3B808 == 0) && (((UnkObj456948_data_006B63B0 *)data_006B63B0)->mField3B714 == 1.0f) && (func_0055CED0((((UnkObj456948_data_006B63B0 *)data_006B63B0)->mField3B6D0 * 0x5670) + (arg0 * 0x170) + data_006B63B0 + 0x28, data_006C3EAC) == 0))
+    if ((((UnkObj456948_data_006B63B0 *)data_006B63B0)->mField3B808 == 0) && (((UnkObj456948_data_006B63B0 *)data_006B63B0)->mField3B714 == 1.0f) && (func_0055CED0((((UnkObj456948_data_006B63B0 *)data_006B63B0)->mField3B6D0 * 0x5670) + (arg0 * 0x170) + data_006B63B0 + 0x28, mmtempbuffer) == 0))
     {
         ((UnkObj456948_elem *)(u8 *)(((((UnkObj456948_data_006B63B0 *)data_006B63B0)->mField3B6D0 * 0x5670) + data_006B63B0)))->mField5668 = arg0;
         ((UnkObj456948_data_006B63B0 *)data_006B63B0)->mField3B808 = 1;

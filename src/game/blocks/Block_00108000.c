@@ -38,7 +38,7 @@ extern s32 data_00615DE0;
 extern s32 data_00615DE4;
 extern s32 data_00615DE8;
 extern s32 lvnumplayers;
-extern s32 data_0076E880;
+extern s32 restart;
 extern s32 data_00780098;
 extern s32 data_007800E8;
 extern s32 data_007800F0;
@@ -101,7 +101,7 @@ void memDynamicReset()
 // name: TS2 OPM53 SCUS-97176 symtab memDynamicEnd (mem/memdynamic.c)
 void memDynamicEnd()
 {
-    if (data_0076E880 == 0)
+    if (restart == 0)
     {
         data_00614E04 = 0;
         data_00614E08 = 0;

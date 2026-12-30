@@ -500,12 +500,12 @@ s32 func_004CE868(void)
 }
 
 s32 MM_FileGetChunk(s32, s32);
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 void func_004CD1A0(s32 arg0, s32 arg1)
 {
     s32 temp_v0;
 
-    temp_v0 = MM_FileGetChunk(data_006C3EAC, 0xC77668);
+    temp_v0 = MM_FileGetChunk(mmtempbuffer, 0xC77668);
     func_004CD178(temp_v0 + 0x62, arg0, arg1);
     func_004CD178(temp_v0 + 0x82, arg0, arg1);
     func_004CD178(temp_v0 + 0x162, arg0, arg1);
@@ -696,7 +696,7 @@ void func_004CD790(s32 arg0, s32 arg1)
     s32 temp_s3;
     s32 temp_v0;
 
-    temp_v0 = MM_FileGetChunk(data_006C3EAC, 0xC77668);
+    temp_v0 = MM_FileGetChunk(mmtempbuffer, 0xC77668);
     temp_s1 = temp_v0 + 0x62;
     temp_s3 = temp_v0 + 0x82;
     func_004CD6F8(temp_s1, 0x20, arg1);

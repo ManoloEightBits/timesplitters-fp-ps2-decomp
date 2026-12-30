@@ -11,7 +11,7 @@ extern char data_00803610;
 extern s32 data_006601C0;
 extern s32 data_006601C4;
 extern s32 s_Decals;
-extern s32 data_0076E880;
+extern s32 restart;
 
 // name: TS2 OPM53 SCUS-97176 symtab decalPreload (fx/decal.c)
 void decalPreload()
@@ -21,7 +21,7 @@ void decalPreload()
 // name: TS2 OPM53 SCUS-97176 symtab decalEnd (fx/decal.c)
 void decalEnd()
 {
-    if (data_0076E880 == 0)
+    if (restart == 0)
     {
         s_Decals = 0;
     }

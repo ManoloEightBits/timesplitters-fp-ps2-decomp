@@ -122,7 +122,7 @@ block_10:
 }
 
 void func_00276DC8(s32, s32, void *, s32);
-f32 func_005CB530(f32, f32);
+f32 atan2f(f32, f32);
 
 /* Synthesized from m2c (0x003C7870) */
 typedef struct UnkObj3C7870
@@ -164,7 +164,7 @@ f32 func_003C7870(UnkObj3C7870 *arg0)
     temp_s1 = arg0->mField7C;
     func_00276DC8(((UnkObj3C7870_elem *)(u8 *)(arg0->mField04))->mField10, 0, &sp0, 0);
     temp_t3 = ((UnkObj3C7870_temp_s1 *)temp_s1)->mField04;
-    return (((func_005CB530(((UnkObj3C7870_temp_t3 *)temp_t3)->mField64 - arg0->mField64, ((UnkObj3C7870_temp_t3 *)temp_t3)->mField6C - arg0->mField6C) - sp0) * 1.8e+02f) / 3.1415927f) - arg0->mField70;
+    return (((atan2f(((UnkObj3C7870_temp_t3 *)temp_t3)->mField64 - arg0->mField64, ((UnkObj3C7870_temp_t3 *)temp_t3)->mField6C - arg0->mField6C) - sp0) * 1.8e+02f) / 3.1415927f) - arg0->mField70;
 }
 
 void func_00180648(void *, s32, s32);
@@ -256,7 +256,7 @@ void func_001278D8(void *);
 f32 func_0012D570(s32, f32);
 void matrixRotY(void *, f32);
 void sceVu0MulMatrix(s32, void *, s32);
-f32 func_005CB300(f32);
+f32 floorf(f32);
 
 /* Synthesized from m2c (0x003C7558) */
 typedef struct UnkObj3C7558
@@ -347,9 +347,9 @@ void func_003C7558(UnkObj3C7558 *arg0)
         }
         temp_f22 = var_f20 * 0.5f;
         temp_f21 = ((UnkObj3C7558_temp_s2 *)temp_s2)->mField9E8 + temp_f24 + temp_f22;
-        ((UnkObj3C7558_temp_s2 *)temp_s2)->mField9E8 = (f32) (temp_f21 - func_005CB300(temp_f21));
+        ((UnkObj3C7558_temp_s2 *)temp_s2)->mField9E8 = (f32) (temp_f21 - floorf(temp_f21));
         temp_f20_2 = (((UnkObj3C7558_temp_s2 *)temp_s2)->mFieldA88 + temp_f24) - temp_f22;
-        ((UnkObj3C7558_temp_s2 *)temp_s2)->mFieldA88 = (f32) (temp_f20_2 - func_005CB300(temp_f20_2));
+        ((UnkObj3C7558_temp_s2 *)temp_s2)->mFieldA88 = (f32) (temp_f20_2 - floorf(temp_f20_2));
     }
     matrixRotY(&sp0, (var_f23 * 3.1415927f) / 1.8e+02f);
     for (var_s0 = 1; var_s0 < 5; var_s0++)

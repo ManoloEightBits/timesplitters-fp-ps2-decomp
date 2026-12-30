@@ -432,8 +432,8 @@ void func_003AEA10(s32 arg0)
 void matrixRotY(void *, f32);
 void matrixRotZXY(void *, f32, f32, f32);
 void matrixVecMul(void *, f32 *);
-f32 func_005CB530(f32, f32);
-f32 func_005CB300(f32);
+f32 atan2f(f32, f32);
+f32 floorf(f32);
 
 /* Synthesized from m2c (0x003AC378) */
 typedef struct UnkObj3AC378
@@ -525,10 +525,10 @@ void func_003AC378(UnkObj3AC378 *arg0, s32 arg1)
             axis[2] *= scale;
         }
     }
-    pitch = func_005CB530(way[1], sqrtf(way[0] * way[0] + way[2] * way[2])) * 180.0f / 3.1415927f;
-    yaw = func_005CB530(way[0], way[2]) * 180.0f / 3.1415927f - arg0->mField70;
+    pitch = atan2f(way[1], sqrtf(way[0] * way[0] + way[2] * way[2])) * 180.0f / 3.1415927f;
+    yaw = atan2f(way[0], way[2]) * 180.0f / 3.1415927f - arg0->mField70;
     yaw += 180.0f;
-    yaw = yaw - func_005CB300((yaw - -180.0f) / 360.0f) * 360.0f;
+    yaw = yaw - floorf((yaw - -180.0f) / 360.0f) * 360.0f;
     (*(void (**)(void *, void *, s32, f32, f32))((u8 *)gun + 0x40))(arg0, gun, way[2] * axis[0] - way[0] * axis[2] < 0.0f, yaw, pitch);
 }
 
@@ -614,7 +614,7 @@ void func_003AC700(UnkObj3AC700 *arg0)
                 f32 low = -180.0f;
                 f32 range = 360.0f;
 
-                angle = angle - func_005CB300((angle - low) / range) * range;
+                angle = angle - floorf((angle - low) / range) * range;
             }
             if (__builtin_fabsf(best) < __builtin_fabsf(angle) || ((UnkObj3AC700_state *)&data_006AB7E0)->mField50 == ((void *)0))
             {

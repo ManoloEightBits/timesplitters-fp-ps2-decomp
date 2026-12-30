@@ -1714,7 +1714,7 @@ s32 func_005B7970(UnkObj5B7970 **arg0, UnkObj5B7970 **arg1, UnkObj5B7970 **arg2)
     return 0;
 }
 
-f32 func_005CB5A8(f32, f32);
+f32 powf(f32, f32);
 
 s16 func_005B5730(UnkObj5B5730 *arg0, s16 arg1)
 {
@@ -1742,7 +1742,7 @@ s16 func_005B5730(UnkObj5B5730 *arg0, s16 arg1)
     }
     if (change < 0.0f)
     {
-        value = -func_005CB5A8(10.0f, -change * 0.01764706f);
+        value = -powf(10.0f, -change * 0.01764706f);
         if (value < -1.0592537f)
         {
             value = -1.0592537f;
@@ -1751,7 +1751,7 @@ s16 func_005B5730(UnkObj5B5730 *arg0, s16 arg1)
     }
     else
     {
-        value = func_005CB5A8(10.0f, change * 0.01764706f);
+        value = powf(10.0f, change * 0.01764706f);
         if (value > 1.0592537f)
         {
             value = 1.0592537f;

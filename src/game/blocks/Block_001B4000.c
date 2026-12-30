@@ -9,7 +9,7 @@
 
 extern char data_00650490;
 extern s32 data_00650420;
-extern s32 data_0076E880;
+extern s32 restart;
 
 void *func_001B5190(s32 arg0)
 {
@@ -18,7 +18,7 @@ void *func_001B5190(s32 arg0)
 
 void func_001B5490()
 {
-    if (data_0076E880 == 0)
+    if (restart == 0)
     {
         data_00650420 = 0;
     }

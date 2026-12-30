@@ -10,19 +10,19 @@
 s32 func_004898A8();      // 0x004898A8
 u8 func_00489D70();   // 0x00489D70
 s32 func_00489DF8();   // 0x00489DF8
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 
 s32 func_004899C8()
 {
     s32 temp_s0;
 
-    temp_s0 = func_00489D70(data_006C3EAC);
+    temp_s0 = func_00489D70(mmtempbuffer);
     return temp_s0 < func_004898A8();
 }
 
 s32 func_00489A10(s32 arg0)
 {
-    return (func_00489DF8(data_006C3EAC) + arg0) < 0x7FFC;
+    return (func_00489DF8(mmtempbuffer) + arg0) < 0x7FFC;
 }
 
 s32 func_00489A58()
@@ -407,7 +407,7 @@ typedef struct UnkObj489298 {
 s32 func_00489298(u32 arg0)
 {
     s32 res = 0;
-    UnkObj489298 *obj = MM_FileGetChunk(data_006C3EAC, 0xC77668);
+    UnkObj489298 *obj = MM_FileGetChunk(mmtempbuffer, 0xC77668);
     switch (arg0)
     {
     case 2:

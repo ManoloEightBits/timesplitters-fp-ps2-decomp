@@ -315,7 +315,7 @@ s32 func_00112460(UnkObj112460 *arg0)
     return var_v0;
 }
 
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 u16 func_00499720(u16);
 void *MM_FileGetChunk(s32, s32);
 
@@ -328,7 +328,7 @@ typedef struct UnkObj113088_elem
 
 void func_00113088(void)
 {
-    func_00499720(((UnkObj113088_elem *)(u8 *)(MM_FileGetChunk(data_006C3EAC, 0xC77668)))->mField0A);
+    func_00499720(((UnkObj113088_elem *)(u8 *)(MM_FileGetChunk(mmtempbuffer, 0xC77668)))->mField0A);
 }
 
 extern char data_006D6FD0;
@@ -391,7 +391,7 @@ void func_00112EE0(s32 arg0, s32 arg1)
     func_002C2FF8(arg0, var_s0);
 }
 
-extern s32 data_0076E880;
+extern s32 restart;
 extern s32 data_00781E70;
 extern s32 data_00781E74;
 extern s32 data_00781E78;
@@ -403,7 +403,7 @@ void func_00111548(void);
 void roomlightEnd(void)
 {
     func_00111548();
-    if (data_0076E880 == 0)
+    if (restart == 0)
     {
         data_00781E70 = 0;
         data_00781E74 = 0;

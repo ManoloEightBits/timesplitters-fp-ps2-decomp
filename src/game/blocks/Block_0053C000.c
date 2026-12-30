@@ -21,7 +21,7 @@ void func_005671B0(s32);                // 0x005671B0
 void func_0056DA18(s32, s32, s32, s32); // 0x0056DA18
 extern s32 data_006B3CD4;
 extern s32 data_006B4B60;
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 extern s32 data_006F00F8;
 extern s32 data_006F0148;
 extern s32 data_006F0150;
@@ -90,7 +90,7 @@ void func_0053E9A0()
 
 void func_0053E9D8(s32 arg0)
 {
-    if (func_0055CDC0(data_006C3EAC) != 0)
+    if (func_0055CDC0(mmtempbuffer) != 0)
     {
         func_0055BE48(arg0, 0x22);
     }
@@ -352,7 +352,7 @@ void func_0053EA38(s32 arg0)
     {
         if (temp_v0 == 0)
         {
-            temp_v0_2 = MM_FileGetChunk(data_006C3EAC, 0xC77668);
+            temp_v0_2 = MM_FileGetChunk(mmtempbuffer, 0xC77668);
             temp_s0 = (temp_v0_2 == 0) ? 0 : (temp_v0_2 + 0x62);
             func_004F0140(1);
             func_004BFA38(data_006B3CD4, &data_006F0500, &data_006F0500, temp_s0);

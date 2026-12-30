@@ -19,7 +19,7 @@ void func_004CB658(s32);      // 0x004CB658
 extern char data_006C4740;
 extern s32 data_006C3E74;
 extern s32 data_006C3EA4;
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 extern s32 data_006C4C60;
 extern s32 data_0082F398;
 extern s32 data_0082F3D8;
@@ -77,7 +77,7 @@ s32 func_00499C60(s32 arg0)
 void func_00499C88(s32 arg0)
 {
     func_0047DBD0(1);
-    func_00489E80(data_006C3EAC, 5);
+    func_00489E80(mmtempbuffer, 5);
     func_00490590();
     func_004CB658(1);
     func_00499B40(arg0);
@@ -397,7 +397,7 @@ void func_0049D6E8();
 /* Synthesized from m2c (0x00499CF8) */
 void func_00499CF8(void)
 {
-    func_00489E80(data_006C3EAC, 3);
+    func_00489E80(mmtempbuffer, 3);
     func_004CB658(0);
     func_0049D6E8();
     return;

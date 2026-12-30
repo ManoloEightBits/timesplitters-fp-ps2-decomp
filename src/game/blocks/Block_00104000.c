@@ -24,7 +24,7 @@ extern s32 data_00614DB4;
 extern s32 data_00614DB8;
 extern s32 data_00614DBC;
 extern s32 data_00614DC0;
-extern s32 data_0076E880;
+extern s32 restart;
 extern s32 data_00775000;
 extern s32 data_0077D000;
 extern s32 data_0077F008;
@@ -96,7 +96,7 @@ void func_001076F8()
 
 void func_001078D0()
 {
-    if (data_0076E880 == 0)
+    if (restart == 0)
     {
         data_00614DB4 = 0;
         data_00614DB8 = 0;

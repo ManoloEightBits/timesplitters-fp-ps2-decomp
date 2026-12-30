@@ -293,7 +293,7 @@ s32 func_005B88E8(s32 *arg0)
     return 0;
 }
 
-void func_005CB238();
+void cosf();
 extern s32 * data_00702FA4;
 
 /* Synthesized from m2c (0x005B8908) */
@@ -304,14 +304,14 @@ s32 func_005B8908(s32 *arg0)
     var_a0 = arg0;
     if (var_a0 == NULL)
     {
-        var_a0 = func_005CB238;
+        var_a0 = cosf;
     }
     data_00702FA4 = var_a0;
     return 0;
 }
 
 extern s32 * data_00702FA8;
-void func_005CB3D8();
+void sinf();
 
 /* Synthesized from m2c (0x005B8928) */
 s32 func_005B8928(s32 *arg0)
@@ -321,7 +321,7 @@ s32 func_005B8928(s32 *arg0)
     var_a0 = arg0;
     if (var_a0 == NULL)
     {
-        var_a0 = func_005CB3D8;
+        var_a0 = sinf;
     }
     data_00702FA8 = var_a0;
     return 0;

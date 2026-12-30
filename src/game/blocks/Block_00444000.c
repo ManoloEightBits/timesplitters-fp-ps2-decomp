@@ -29,7 +29,7 @@ extern s32 data_006B4D8C;
 extern s32 data_006B5B48;
 extern s32 data_006B5B4C;
 extern s32 data_006B61E0;
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 extern s32 data_006C4518;
 extern s32 data_006C4538;
 extern s32 data_006F6800;
@@ -60,13 +60,13 @@ void func_00447540()
 
 void func_00447578(s32 arg0)
 {
-    func_005DA918(&data_006C4518, MM_FileGetChunk(data_006C3EAC, 0xC77668) + 0x62, 0x20);
+    func_005DA918(&data_006C4518, MM_FileGetChunk(mmtempbuffer, 0xC77668) + 0x62, 0x20);
     func_00159190(arg0);
 }
 
 void func_004475D8()
 {
-    func_005DA918(MM_FileGetChunk(data_006C3EAC, 0xC77668) + 0x62, &data_006C4518, 0x20);
+    func_005DA918(MM_FileGetChunk(mmtempbuffer, 0xC77668) + 0x62, &data_006C4518, 0x20);
     func_00159008(data_006B3CD4, &data_006B4BA0);
 }
 
@@ -77,13 +77,13 @@ void func_004476C8()
 
 void func_00447700(s32 arg0)
 {
-    func_005DA918(&data_006C4538, MM_FileGetChunk(data_006C3EAC, 0xC77668) + 0x82, 0xE0);
+    func_005DA918(&data_006C4538, MM_FileGetChunk(mmtempbuffer, 0xC77668) + 0x82, 0xE0);
     func_00159190(arg0);
 }
 
 void func_00447760()
 {
-    func_005DA918(MM_FileGetChunk(data_006C3EAC, 0xC77668) + 0x82, &data_006C4538, 0xE0);
+    func_005DA918(MM_FileGetChunk(mmtempbuffer, 0xC77668) + 0x82, &data_006C4538, 0xE0);
     func_00159008(data_006B3CD4, &data_006B4BA0);
 }
 
@@ -606,7 +606,7 @@ void func_00447888(void)
     func_0014F290(2.0f);
     func_0014E8F0(func_00104B28(0x284), -1, 0x30000, func_004476C8, 0, 0);
     func_0014E8F0(func_00104B28(0x285), -1, 0x30000, func_00447850, 0, 0);
-    temp_v0 = MM_FileGetChunk(data_006C3EAC, 0xC77668);
+    temp_v0 = MM_FileGetChunk(mmtempbuffer, 0xC77668);
     func_005DA918(&data_006C4518, temp_v0 + 0x62, 0x20);
     func_005DA918(&data_006C4538, temp_v0 + 0x82, 0xE0);
     func_0014F290(2.0f);

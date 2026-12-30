@@ -10,7 +10,7 @@ extern s32 lvlevelnum;
 extern s32 data_006A7C28;
 extern s32 data_006A7DD0;
 extern s32 data_006A7DD8;
-extern s32 data_0076E880;
+extern s32 restart;
 
 void func_00395848(s32 arg0)
 {
@@ -24,7 +24,7 @@ s32 func_00396B08()
 
 void func_00397060()
 {
-    if (data_0076E880 == 0)
+    if (restart == 0)
     {
         data_006A7DD0 = 0;
         data_006A7DD8 = 0;

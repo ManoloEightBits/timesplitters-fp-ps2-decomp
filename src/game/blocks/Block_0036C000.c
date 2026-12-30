@@ -213,7 +213,7 @@ void func_0036F680(void)
 }
 
 extern f32 data_00669388;
-f32 func_005CB300(f32);
+f32 floorf(f32);
 s32 func_0036DD50(s32 arg0, f32 fparg0);
 
 /* Synthesized from m2c (0x0036D298) */
@@ -232,7 +232,7 @@ void func_0036D298(UnkObj36D298 *arg0)
 
     temp_f21 = 3.6e+02f;
     temp_f20 = arg0->mField70 + (arg0->mFieldD0 * data_00669388);
-    arg0->mField70 = (f32) (temp_f20 - (func_005CB300(temp_f20 / temp_f21) * temp_f21));
+    arg0->mField70 = (f32) (temp_f20 - (floorf(temp_f20 / temp_f21) * temp_f21));
 }
 
 /* Synthesized from m2c (0x0036DDB8) */
@@ -435,7 +435,7 @@ void func_0036EAD8(UnkObj36EAD8 *arg0)
 
     temp_f21 = 3.6e+02f;
     temp_f20 = arg0->mField70 + (arg0->mFieldD0 * data_00669388);
-    arg0->mField70 = (f32) (temp_f20 - (func_005CB300(temp_f20 / temp_f21) * temp_f21));
+    arg0->mField70 = (f32) (temp_f20 - (floorf(temp_f20 / temp_f21) * temp_f21));
 }
 
 /* Synthesized from m2c (0x0036F1C0) */

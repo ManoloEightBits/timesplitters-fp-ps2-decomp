@@ -26,7 +26,7 @@ s32 func_003AAEA8()
 }
 
 extern f32 data_00669388;
-f32 func_005CB300(f32);
+f32 floorf(f32);
 
 /* Synthesized from m2c (0x003AB380) */
 typedef struct UnkObj3AB380
@@ -42,7 +42,7 @@ void func_003AB380(UnkObj3AB380 *arg0)
     f32 temp_f20;
 
     temp_f20 = arg0->mField0C + (data_00669388 * arg0->mField14);
-    arg0->mField0C = (f32) (temp_f20 - func_005CB300(temp_f20));
+    arg0->mField0C = (f32) (temp_f20 - floorf(temp_f20));
 }
 
 void func_00111CB0(s32);
@@ -778,7 +778,7 @@ void func_003A9578(UnkObj3A9578 *arg0, void **arg1)
         }
     }
     angle = (1.5707964f - func_00278378(clampf(dir[0] * look[0] + dir[2] * look[2], -1.0f, 1.0f))) * 180.0f / 3.1415927f;
-    angle = angle - func_005CB300((angle - -180.0f) / 360.0f) * 360.0f;
+    angle = angle - floorf((angle - -180.0f) / 360.0f) * 360.0f;
     if (look[2] * dir[0] - look[0] * dir[2] > 0.0f)
     {
         back = 1;

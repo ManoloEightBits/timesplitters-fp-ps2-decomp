@@ -572,7 +572,7 @@ void matrixRotZ(UnkObj2755B0 *arg0, f32 fparg0)
 }
 
 extern f32 data_00669400;
-f32 func_005CB3D8(f32);
+f32 sinf(f32);
 
 /* Synthesized from m2c (0x00277FC8) */
 // name: TS2 OPM53 SCUS-97176 symtab trigMake (util/trig.c)
@@ -592,7 +592,7 @@ void trigMake(void)
     {
         temp_f12 = (f32) var_s0;
         var_s0 += 1;
-        *var_s1 = func_005CB3D8(temp_f12 * temp_f21 * temp_f20);
+        *var_s1 = sinf(temp_f12 * temp_f21 * temp_f20);
         var_s1 = (f32 *)((u8 *)var_s1 + 4);
     } while (var_s0 < 0x800);
 }

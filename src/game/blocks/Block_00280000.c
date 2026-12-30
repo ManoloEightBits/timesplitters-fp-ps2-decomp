@@ -406,7 +406,7 @@ extern f32 data_00628F88;
 extern s32 updateframesi;
 extern f32 data_00669388;
 void *func_001BF528();
-f32 func_005CB530(f32, f32);
+f32 atan2f(f32, f32);
 
 /* Synthesized from m2c (0x00280C00) */
 typedef struct UnkObj280C00
@@ -464,7 +464,7 @@ void func_00280C00(UnkObj280C00 *arg0, s32 arg1)
         temp_t3 = ((UnkObj280C00_temp_s1 *)temp_s1)->mField04;
         if (temp_t3 != ((void *)0))
         {
-            var_f1 = (func_005CB530(((UnkObj280C00_temp_t3 *)temp_t3)->mField64 - arg0->mField64, ((UnkObj280C00_temp_t3 *)temp_t3)->mField6C - arg0->mField6C) * 1.8e+02f) / 3.1415927f;
+            var_f1 = (atan2f(((UnkObj280C00_temp_t3 *)temp_t3)->mField64 - arg0->mField64, ((UnkObj280C00_temp_t3 *)temp_t3)->mField6C - arg0->mField6C) * 1.8e+02f) / 3.1415927f;
             if (var_f1 < 0.0f)
             {
                 var_f1 += 3.6e+02f;

@@ -175,10 +175,10 @@ s32 func_004F71A8()
 }
 
 void func_004F3470(s32, s32, s32, s32, s32);
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 void func_004F61B8(s32 arg0)
 {
-    func_004F3470(arg0, 0x30, data_006C3EAC, 0x8000, 1);
+    func_004F3470(arg0, 0x30, mmtempbuffer, 0x8000, 1);
 }
 
 extern char data_006E5A10;

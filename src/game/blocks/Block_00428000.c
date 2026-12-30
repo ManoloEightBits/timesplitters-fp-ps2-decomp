@@ -524,7 +524,7 @@ s32 func_0042BD50(void)
     return var_t3;
 }
 
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 void *MM_FileGetChunk(s32, s32);
 
 /* Synthesized from m2c (0x0042B340) */
@@ -538,7 +538,7 @@ s32 func_0042B340(void)
 {
     s32 var_v0;
 
-    if ((lvlevelnum != 0x64) || (((((UnkObj42B340_elem *)(u8 *)(MM_FileGetChunk(data_006C3EAC, 0xC77668)))->mField244 & 0x8000) != 0)))
+    if ((lvlevelnum != 0x64) || (((((UnkObj42B340_elem *)(u8 *)(MM_FileGetChunk(mmtempbuffer, 0xC77668)))->mField244 & 0x8000) != 0)))
     {
         var_v0 = 1;
     }
@@ -742,7 +742,7 @@ extern s32 data_006B3C78;
 extern s32 data_006B4E24;
 extern char data_006B5B58;
 s32 func_001D2820();
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 extern s32 data_0074DED0;
 extern char data_006A7110;
 extern s32 data_006A7440;

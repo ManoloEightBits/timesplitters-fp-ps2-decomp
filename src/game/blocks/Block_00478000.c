@@ -80,20 +80,20 @@ void func_00479238(s32 arg0)
 }
 
 s32 *func_004799B8(s32 arg0, s32 arg1);
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 s32 func_00479A30(s32 arg0)
 {
-    return *func_004799B8(arg0, data_006C3EAC);
+    return *func_004799B8(arg0, mmtempbuffer);
 }
 
 s32 func_00479A68(s32 arg0)
 {
-    return *func_004799B8(arg0, data_006C3EAC);
+    return *func_004799B8(arg0, mmtempbuffer);
 }
 
 s32 func_00479AA0(s32 arg0)
 {
-    return *func_004799B8(arg0, data_006C3EAC);
+    return *func_004799B8(arg0, mmtempbuffer);
 }
 
 
@@ -373,7 +373,7 @@ typedef struct UnkObj479AD8_elem
 
 s32 func_00479AD8(s32 arg0)
 {
-    return ((UnkObj479AD8_elem *)(u8 *)(func_004799B8(arg0, data_006C3EAC)))->mField08 & 1 & 0xFF;
+    return ((UnkObj479AD8_elem *)(u8 *)(func_004799B8(arg0, mmtempbuffer)))->mField08 & 1 & 0xFF;
 }
 
 /* Synthesized from m2c (0x00479B18) */
@@ -385,7 +385,7 @@ typedef struct UnkObj479B18_elem
 
 s32 func_00479B18(s32 arg0)
 {
-    return ((UnkObj479B18_elem *)(u8 *)(func_004799B8(arg0, data_006C3EAC)))->mField08 & 2;
+    return ((UnkObj479B18_elem *)(u8 *)(func_004799B8(arg0, mmtempbuffer)))->mField08 & 2;
 }
 
 /* Synthesized from m2c (0x00479BF8) */
@@ -397,7 +397,7 @@ typedef struct UnkObj479BF8_elem
 
 s32 func_00479BF8(s32 arg0)
 {
-    return ((UnkObj479BF8_elem *)(u8 *)(func_004799B8(arg0, data_006C3EAC)))->mField0C;
+    return ((UnkObj479BF8_elem *)(u8 *)(func_004799B8(arg0, mmtempbuffer)))->mField0C;
 }
 
 /* Synthesized from m2c (0x00479C30) */
@@ -409,7 +409,7 @@ typedef struct UnkObj479C30_elem
 
 s32 func_00479C30(s32 arg0)
 {
-    return ((UnkObj479C30_elem *)(u8 *)(func_004799B8(arg0, data_006C3EAC)))->mField04;
+    return ((UnkObj479C30_elem *)(u8 *)(func_004799B8(arg0, mmtempbuffer)))->mField04;
 }
 
 s32 func_0010AAA8(s32);

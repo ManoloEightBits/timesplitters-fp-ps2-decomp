@@ -451,7 +451,7 @@ void func_0048EC90(s32 arg0)
 
 s32 func_0048E018();       // 0x0048E018
 
-extern s32 data_006C3EAC;
+extern s32 mmtempbuffer;
 s32 memAlloc(s32, s32);
 void func_004CB310();
 
@@ -461,7 +461,7 @@ void func_0048C4B0(void)
     s32 temp_v0;
 
     temp_v0 = memAlloc(0x8000, 2);
-    data_006C3EAC = temp_v0;
+    mmtempbuffer = temp_v0;
     func_005D7F08(temp_v0, 0, 0x8000);
     func_004CB310();
     return;
@@ -527,7 +527,7 @@ void func_004BFEC8();
 // name: TS2 OPM53 SCUS-97176 symtab mapmakerPreload (mapmaker/mm_main.c)
 void mapmakerPreload(void)
 {
-    if (data_006C3EAC == 0)
+    if (mmtempbuffer == 0)
     {
         func_0048C4B0();
     }

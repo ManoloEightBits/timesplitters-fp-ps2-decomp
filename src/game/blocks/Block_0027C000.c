@@ -532,10 +532,10 @@ void func_0027C210(UnkObj27C210 *arg0, s32 *arg1)
 
 f32 func_0027C688(s32);
 f32 func_00278288(f32);
-f32 func_005CB490(f32);
+f32 tanf(f32);
 f32 func_002B4308(s32, f32, f32);
 f32 func_005CB168(f32);
-f32 func_005CB300(f32);
+f32 floorf(f32);
 f32 func_00277F18(f32);
 
 f32 func_0027C2B0(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2)
@@ -561,13 +561,13 @@ f32 func_0027C2B0(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2)
     case 11:
         return func_00278288(fparg0);
     case 12:
-        return func_005CB490(fparg0);
+        return tanf(fparg0);
     case 13:
         return func_002B4308(1, fparg0, 0.5f);
     case 14:
         return func_005CB168(fparg0);
     case 15:
-        return func_005CB300(fparg0);
+        return floorf(fparg0);
     case 16:
         return (fparg0 < fparg1) ? fparg0 : fparg1;
     case 17:

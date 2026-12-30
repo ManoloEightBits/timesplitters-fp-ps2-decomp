@@ -412,7 +412,7 @@ void func_0049E518(s32 arg0)
     }
 }
 
-extern s32 * data_006C3EAC;
+extern s32 * mmtempbuffer;
 extern s32 data_006C4CB0;
 void func_0049D308(void);
 s32 func_00151C38();
@@ -437,7 +437,7 @@ void func_0049D458(UnkObj49D458 *arg0)
         func_00159008(arg0->mField2C, 0);
         temp_t2 = data_006C3E60->mField238 & 0xFFFF7FFF;
         data_006C3E60->mField238 = temp_t2;
-        if (*data_006C3EAC != 0xC77667)
+        if (*mmtempbuffer != 0xC77667)
         {
             data_006C3E60->mField25C = (s32) (data_006C3E60->mField25C | 0x40000);
             func_0049D308();
@@ -1238,7 +1238,7 @@ s32 func_0049F6C8(s32 arg0)
 
     for (i = 0; i < ((List *)&data_006C55B8)[arg0].count; i++)
     {
-        ret = func_004BCDF8(data_006C3EAC, ((List *)&data_006C55B8)[arg0].items[i]);
+        ret = func_004BCDF8(mmtempbuffer, ((List *)&data_006C55B8)[arg0].items[i]);
         if (ret != 0)
         {
             break;

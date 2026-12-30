@@ -79,7 +79,7 @@ s32 func_003A6B90(s32 arg0)
 extern s32 data_0066EBA8;
 void func_003A3E88(void *);
 void func_003A6330(void *, f32, f32, f32);
-f32 func_005CB530(f32, f32);
+f32 atan2f(f32, f32);
 
 /* Synthesized from m2c (0x003A6230) */
 typedef struct UnkObj3A6230
@@ -110,7 +110,7 @@ void func_003A6230(UnkObj3A6230 *arg0, UnkObj3A6230_arg1 *arg1)
     vec0.x = arg1->mField00 - arg0->mField64;
     vec0.y = arg1->mField04 - arg0->mField68;
     vec0.z = arg1->mField08 - arg0->mField6C;
-    func_003A6330(((u8 *)arg0) + 0xC0, -((func_005CB530(vec0.y, sqrtf((vec0.x * vec0.x) + (vec0.z * vec0.z))) * 1.8e+02f) / 3.1415927f), (6e+01f / (f32) data_0066EBA8) * 0.2f, 25.0f);
+    func_003A6330(((u8 *)arg0) + 0xC0, -((atan2f(vec0.y, sqrtf((vec0.x * vec0.x) + (vec0.z * vec0.z))) * 1.8e+02f) / 3.1415927f), (6e+01f / (f32) data_0066EBA8) * 0.2f, 25.0f);
     func_003A3E88(arg0);
     return;
 }

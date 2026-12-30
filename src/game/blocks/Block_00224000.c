@@ -8,12 +8,12 @@
 
 extern s32 data_00660360;
 extern s32 weather;
-extern s32 data_0076E880;
+extern s32 restart;
 
 // name: TS2 OPM53 SCUS-97176 symtab roomfxEnd (fx/roomfx.c)
 void roomfxEnd()
 {
-    if (data_0076E880 == 0)
+    if (restart == 0)
     {
         data_00660360 = 0;
     }

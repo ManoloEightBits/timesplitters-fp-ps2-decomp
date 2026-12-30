@@ -1188,7 +1188,7 @@ s32 func_005BFD38(f32 *arg0, s32 arg1, s32 arg2)
     return best;
 }
 
-extern f32 func_005CB238(f32);
+extern f32 cosf(f32);
 
 void func_005BFF80(f32 *arg0, s32 arg1, f32 fparg0, f32 fparg1)
 {
@@ -1198,7 +1198,7 @@ void func_005BFF80(f32 *arg0, s32 arg1, f32 fparg0, f32 fparg1)
     f32 a = fparg1;
     f32 turn, b, c, w;
 
-    turn = func_005CB238(6.2831855f / (arg1 - 1));
+    turn = cosf(6.2831855f / (arg1 - 1));
     b = turn * fparg1;
     turn = 2.0f * turn;
     w = fparg0 - fparg1;

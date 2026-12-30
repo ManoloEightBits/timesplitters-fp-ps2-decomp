@@ -444,7 +444,7 @@ void func_001E7B00(UnkObj1E7B00 *arg0)
     return;
 }
 
-f32 func_005CB530(f32, f32);
+f32 atan2f(f32, f32);
 
 /* Synthesized from m2c (0x001E4888) */
 typedef struct UnkObj1E4888
@@ -498,8 +498,8 @@ void func_001E4888(UnkObj1E4888 *arg0)
     temp_f13 = arg0->mField70;
     temp_f20 = 1.8e+02f;
     temp_f21 = 3.1415927f;
-    sp0.mField00 = (func_005CB530(arg0->mField6C, sqrtf((temp_f0 * temp_f0) + (temp_f13 * temp_f13))) * temp_f20) / temp_f21;
-    temp_f0_2 = (func_005CB530(arg0->mField70, arg0->mField68) * temp_f20) / temp_f21;
+    sp0.mField00 = (atan2f(arg0->mField6C, sqrtf((temp_f0 * temp_f0) + (temp_f13 * temp_f13))) * temp_f20) / temp_f21;
+    temp_f0_2 = (atan2f(arg0->mField70, arg0->mField68) * temp_f20) / temp_f21;
     sp0.mField08 = 2.7e+02f;
     sp0.mField04 = temp_f20 - temp_f0_2;
     temp_v0 = func_0018E8D0(0x714, ((u8 *)arg0) + 0x38, &sp0, 0, 0);
