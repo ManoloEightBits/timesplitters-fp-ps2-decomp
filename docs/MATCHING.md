@@ -710,7 +710,18 @@ in the rest, and `func_00111A00` takes it: 311 drafts do this and none matched b
 **A packet is an inline function of four arguments (2026-12-30):** `ref(count, at, vif0, vif1)` writes the tag through `gfxtag` and advances it, and
 `cnt(0x10000000, 0, 0x14000012, 0x11000000)` follows it when a matrix is sent. The address and the codes are loaded before the first store because they are arguments. Matches
 `func_002CFD50`, `func_005E2D00` and `func_00463340` (both tags); written out in the same order it also gives `func_002CFA00`, `func_002CFEF8`, `func_002D03C8` and
-`func_002D18F0`. `inline_forms.py` tries both. Still open with it: `func_00123FA8`, `func_00123EB0`, `func_00246490` (two tags after a call), `func_002DE798`, `func_002DDBC0`.
+`func_002D18F0`. `inline_forms.py` tries both. Still open with it: `func_002DE798`, `func_002DDBC0`.
+
+**The count is written last when two tags follow each other (2026-12-30).** `ref` stores the address, the two codes and then the count; with the count first, `func_00123FA8` and
+`func_00123EB0` stay 24 and 20 words apart. All 576 orders of the two tags were tried: 12 match, all with the count last in `ref`; the order in `cnt` hardly matters. The same pair
+(matrix, then `cnt`) is in 50 functions, and most came nearer at once. What was left in the ones finished by hand:
+
+- `func_0023C400`: `min(0x100, w)` as an inline `a < b ? a : b` gives the `slt` and `movz` against a constant in a register; an element of the texture table as
+  `(*(T **)thistexbuf)[i].mField00` keeps its size, 0x68, in a register, where `i * 0x68` loads it each time.
+- `func_002CFAC0`: a field that holds a pointer (`void *`) lets the load pass the stores of integers, and `func_005E2680` takes four arguments here, not the five m2c shows.
+- `func_002D0BF8`: words sent with `*p++ = x`, limits as plain `if`s on the parameters.
+- `func_00455E58`, `func_004560E0`, `func_004543B8`: the packet and the vertex functions of `include/game/vertex.h` together. A colour that comes as a `u32` parameter goes to
+  `vertexColour` as it is; m2c shows an `s64` parameter. 63 open functions write vertices.
 
 **First form that matches (2026-12-30), `func_002CF618` and `func_002CFDD8`:** the count of the tag shares a union with a pointer, the rest is a plain structure, and the
 pointer advances after the last field: `struct { union { u16 count; void *next; }; void *at; s32 s08; s32 s0C; }`, with `gfxtag += 0x10;`. The order of the four fields

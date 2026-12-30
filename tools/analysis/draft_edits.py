@@ -13,6 +13,7 @@ FILE.py defines EDITS = {address: [form, ...]}; a form is a list of (what, text)
   ('BEFORE', text) an inline function or a macro, above the function (a DECL is dropped if it names a global the block has)
   (old, new)       a replacement in the draft, signature included, for a function that returns something after all
 
+`try --draft` starts from the converted draft and leaves out the kept form, whose inline functions and types clash with the same ones in a form.
 `try --saved` and `keep --saved` start from the best form that draft_permute.py saved (what `closest.py --saved` prints), for the replacements.
 Compared with `draft_lab.py try`, the file only holds what changes: signature, types and prototypes come from the draft.
 Reads the game at run time and stores none of it.
@@ -158,7 +159,8 @@ def keep(paths, saved_base=False):
 
 def main(argv):
     saved = '--saved' in argv
-    argv = [a for a in argv if a != '--saved']
+    plain_draft = '--draft' in argv
+    argv = [a for a in argv if a not in ('--saved', '--draft')]
     if len(argv) < 2 or argv[0] not in ('read', 'try', 'side', 'diff', 'keep') or (argv[0] == 'side' and (len(argv) < 6 or len(argv) % 4 != 2)) or (argv[0] == 'diff' and len(argv) != 4):
         raise SystemExit(__doc__)
     closest.start()
@@ -172,7 +174,7 @@ def main(argv):
         side(argv[1], [(int(a, 16), int(n), int(s, 16), int(e, 16)) for a, n, s, e in zip(*(argv[k::4] for k in range(2, 6)))])
         return
     wanted = {int(a, 16) for a in argv[1:]} if argv[0] == 'read' else runpy.run_path(argv[1])['EDITS']
-    loaded = closest.from_saved(999, set(wanted)) if saved else map(closest.with_kept, draft_lab.load(0, 100000, set(wanted)))
+    loaded = closest.from_saved(999, set(wanted)) if saved else map((lambda c: c) if plain_draft else closest.with_kept, draft_lab.load(0, 100000, set(wanted)))
     cands = {c[0]: c for c in loaded}
     for address in sorted(set(wanted) - set(cands)):
         print(f'{address:08X}: no open draft')

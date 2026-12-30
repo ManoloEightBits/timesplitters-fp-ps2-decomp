@@ -194,3 +194,120 @@ void func_001224C8(void)
     data_0061ED00 = data_0061ECF8 = temp_a4;
     return;
 }
+
+extern s32 data_00669330;
+extern void * gfxtag;
+s32 memdbAlloc(s32);
+void matrixOrtho(s32, f32, f32, f32, f32, f32, f32);
+void dlSetPerspectiveMatrix(s32);
+
+/* Synthesized from m2c (0x00123EB0) */
+typedef struct UnkObj123EB0_data_0076E90C
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    void *mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj123EB0_data_0076E90C;
+typedef struct UnkObj123EB0_temp_a7
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj123EB0_temp_a7;
+
+typedef struct UnkObj123EB0_tag
+{
+    union { struct { u16 count; u8 pad02; u8 op; }; u32 word; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj123EB0_tag;
+
+static inline void UnkObj123EB0_ref(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj123EB0_tag *)gfxtag)->op = 0x30;
+    ((UnkObj123EB0_tag *)gfxtag)->at = at;
+    ((UnkObj123EB0_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj123EB0_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj123EB0_tag *)gfxtag)->count = count;
+    gfxtag += 0x10;
+}
+
+static inline void UnkObj123EB0_cnt(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj123EB0_tag *)gfxtag)->word = count;
+    ((UnkObj123EB0_tag *)gfxtag)->at = at;
+    ((UnkObj123EB0_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj123EB0_tag *)gfxtag)->s0C = vif1;
+    gfxtag += 0x10;
+}
+
+void func_00123EB0(void)
+{
+    s32 mtx = memdbAlloc(0x40);
+
+    matrixOrtho(mtx, currentwindow->left, currentwindow->bottom, currentwindow->right, currentwindow->top, 1.0f, -1.0f);
+    dlSetPerspectiveMatrix(mtx);
+    UnkObj123EB0_ref(4, &data_00669330, 0x01000404, 0x6C048008);
+    UnkObj123EB0_cnt(0x10000000, 0, 0x14000012, 0x11000000);
+    return;
+}
+
+/* Synthesized from m2c (0x00123FA8) */
+typedef struct UnkObj123FA8_data_0076E90C
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj123FA8_data_0076E90C;
+typedef struct UnkObj123FA8_temp_t0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj123FA8_temp_t0;
+
+typedef struct UnkObj123FA8_tag
+{
+    union { struct { u16 count; u8 pad02; u8 op; }; u32 word; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj123FA8_tag;
+
+static inline void UnkObj123FA8_ref(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj123FA8_tag *)gfxtag)->op = 0x30;
+    ((UnkObj123FA8_tag *)gfxtag)->at = at;
+    ((UnkObj123FA8_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj123FA8_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj123FA8_tag *)gfxtag)->count = count;
+    gfxtag += 0x10;
+}
+
+static inline void UnkObj123FA8_cnt(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj123FA8_tag *)gfxtag)->word = count;
+    ((UnkObj123FA8_tag *)gfxtag)->at = at;
+    ((UnkObj123FA8_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj123FA8_tag *)gfxtag)->s0C = vif1;
+    gfxtag += 0x10;
+}
+
+void func_00123FA8(void)
+{
+    dlSetPerspectiveMatrix(currentview->perspmtx);
+    UnkObj123FA8_ref(4, (void *)currentview->modelviewmtx, 0x01000404, 0x6C048008);
+    UnkObj123FA8_cnt(0x10000000, 0, 0x14000012, 0x11000000);
+    return;
+}

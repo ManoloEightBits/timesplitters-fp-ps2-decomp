@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/vertex.h"
 
 // Functions of 0x00454000..0x00457FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -380,4 +381,517 @@ s32 func_00456550(void)
         return 1;
     }
     return 0;
+}
+
+extern void * gfxtag;
+s32 func_00275420();
+void matrixRotY(s32, f32);
+void dlSetClipTag(s32);
+void func_002E0B58(s32, s32, s32, s32, s32);
+void func_002E0F48();
+void func_002E10E0();
+void func_00580458(s32, s32, s32);
+
+/* Synthesized from m2c (0x004543B8) */
+typedef struct UnkObj4543B8
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0xC];
+    f32 mField10; /* 0x10 */
+    char pad14[0x4];
+    s32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+} UnkObj4543B8;
+typedef struct UnkObj4543B8_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4543B8_arg2;
+typedef struct UnkObj4543B8_data_00672E2C
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj4543B8_data_00672E2C;
+typedef struct UnkObj4543B8_data_0076E90C
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj4543B8_data_0076E90C;
+typedef struct UnkObj4543B8_temp_t0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj4543B8_temp_t0;
+typedef struct UnkObj4543B8_temp_t1
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+} UnkObj4543B8_temp_t1;
+typedef struct UnkObj4543B8_temp_t1_2
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+} UnkObj4543B8_temp_t1_2;
+typedef struct UnkObj4543B8_temp_t2_2
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+} UnkObj4543B8_temp_t2_2;
+typedef struct UnkObj4543B8_temp_t2_3
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4543B8_temp_t2_3;
+typedef struct UnkObj4543B8_temp_t3
+{
+    void *mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+} UnkObj4543B8_temp_t3;
+typedef struct UnkObj4543B8_temp_t3_2
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+} UnkObj4543B8_temp_t3_2;
+typedef struct UnkObj4543B8_temp_t3_3
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj4543B8_temp_t3_3;
+typedef struct UnkObj4543B8_var_s0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+} UnkObj4543B8_var_s0;
+typedef struct UnkObj4543B8_var_s1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+} UnkObj4543B8_var_s1;
+
+typedef struct UnkObj4543B8_point
+{
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 u;
+    f32 v;
+} UnkObj4543B8_point;
+
+typedef struct UnkObj4543B8_tag
+{
+    union { struct { u16 count; u8 pad02; u8 op; }; u32 word; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj4543B8_tag;
+
+static inline void UnkObj4543B8_ref(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj4543B8_tag *)gfxtag)->op = 0x30;
+    ((UnkObj4543B8_tag *)gfxtag)->at = at;
+    ((UnkObj4543B8_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj4543B8_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj4543B8_tag *)gfxtag)->count = count;
+    gfxtag += 0x10;
+}
+
+static inline void UnkObj4543B8_cnt(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj4543B8_tag *)gfxtag)->at = at;
+    ((UnkObj4543B8_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj4543B8_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj4543B8_tag *)gfxtag)->word = count;
+    gfxtag += 0x10;
+}
+
+void func_004543B8(s32 *arg0, s32 arg1, UnkObj4543B8_arg2 *arg2)
+{
+    UnkObj4543B8_point *p;
+    UnkObj4543B8_point *q;
+    s32 i;
+    s32 j;
+    u32 colour = ((UnkObj4543B8 *)arg0)->mField24;
+    s32 mtx = func_00275420();
+
+    matrixRotY(mtx, ((UnkObj4543B8 *)arg0)->mField10 * 3.1415927f / 180.0f);
+    func_00580458(mtx, arg1, mtx);
+    dlSetClipTag(1);
+    UnkObj4543B8_ref(4, (void *)mtx, 0x01000404, 0x6C048008);
+    UnkObj4543B8_cnt(0x10000000, 0, 0x14000012, 0x11000000);
+    for (i = 0; i < ((UnkObj4543B8 *)arg0)->mField1C - 1; i++)
+    {
+        p = ((UnkObj4543B8_point **)((UnkObj4543B8 *)arg0)->mField00)[i];
+        q = ((UnkObj4543B8_point **)((UnkObj4543B8 *)arg0)->mField00)[i + 1];
+        func_002E0B58(2, 0x92, 0, ((UnkObj4543B8 *)arg0)->mField20 * 2, ((UnkObj4543B8 *)arg0)->mField18);
+        for (j = 0; j < ((UnkObj4543B8 *)arg0)->mField20; j++)
+        {
+            vertexPutBatch(p->x + arg2->mField00, p->y + arg2->mField04, p->z + arg2->mField08);
+            vertexColour(colour);
+            vertexTexture(p->u, p->v);
+            vertexPutBatch(q->x + arg2->mField00, q->y + arg2->mField04, q->z + arg2->mField08);
+            vertexColour(colour);
+            vertexTexture(q->u, q->v);
+            p++;
+            q++;
+        }
+        func_002E0F48();
+    }
+}
+
+void matrixTransRotY(s32, f32, f32, f32, f32);
+
+/* Synthesized from m2c (0x00455E58) */
+typedef struct UnkObj455E58
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x1C];
+    f32 mField20; /* 0x20 */
+    char pad24[0x4];
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+} UnkObj455E58;
+typedef struct UnkObj455E58_arg4
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj455E58_arg4;
+typedef struct UnkObj455E58_data_0076E90C
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj455E58_data_0076E90C;
+typedef struct UnkObj455E58_temp_a6
+{
+    s32 mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+} UnkObj455E58_temp_a6;
+typedef struct UnkObj455E58_temp_t0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj455E58_temp_t0;
+typedef struct UnkObj455E58_temp_t0_2
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj455E58_temp_t0_2;
+typedef struct UnkObj455E58_temp_t1
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj455E58_temp_t1;
+typedef struct UnkObj455E58_temp_t3
+{
+    void *mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+} UnkObj455E58_temp_t3;
+typedef struct UnkObj455E58_var_a6
+{
+    s32 mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+} UnkObj455E58_var_a6;
+typedef struct UnkObj455E58_var_a7
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj455E58_var_a7;
+typedef struct UnkObj455E58_var_s0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+} UnkObj455E58_var_s0;
+typedef struct UnkObj455E58_var_s1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+} UnkObj455E58_var_s1;
+typedef struct UnkObj455E58_var_t0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj455E58_var_t0;
+typedef struct UnkObj455E58_var_t1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+} UnkObj455E58_var_t1;
+
+typedef struct UnkObj455E58_point
+{
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 u;
+    f32 v;
+} UnkObj455E58_point;
+
+typedef struct UnkObj455E58_tag
+{
+    union { struct { u16 count; u8 pad02; u8 op; }; u32 word; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj455E58_tag;
+
+static inline void UnkObj455E58_ref(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj455E58_tag *)gfxtag)->op = 0x30;
+    ((UnkObj455E58_tag *)gfxtag)->at = at;
+    ((UnkObj455E58_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj455E58_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj455E58_tag *)gfxtag)->count = count;
+    gfxtag += 0x10;
+}
+
+static inline void UnkObj455E58_cnt(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj455E58_tag *)gfxtag)->at = at;
+    ((UnkObj455E58_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj455E58_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj455E58_tag *)gfxtag)->word = count;
+    gfxtag += 0x10;
+}
+
+void func_00455E58(UnkObj455E58 *arg0, s32 arg1, s32 arg2, u32 arg3, UnkObj455E58_arg4 *arg4)
+{
+    UnkObj455E58_point *p;
+    UnkObj455E58_point *q;
+    s32 i;
+    s32 j;
+    s32 mtx = func_00275420();
+
+    matrixTransRotY(mtx, arg4->mField00, arg4->mField04, arg4->mField08, arg0->mField20 * 3.1415927f / 180.0f);
+    func_00580458(mtx, arg2, mtx);
+    UnkObj455E58_ref(4, (void *)mtx, 0x01000404, 0x6C048008);
+    UnkObj455E58_cnt(0x10000000, 0, 0x14000012, 0x11000000);
+    for (i = 0; i < arg0->mField2C - 1; i++)
+    {
+        p = ((UnkObj455E58_point **)arg0->mField00)[i];
+        q = ((UnkObj455E58_point **)arg0->mField00)[i + 1];
+        func_002E0B58(2, 0x91, 0, arg0->mField28 * 2, arg1);
+        for (j = 0; j < arg0->mField28; j++)
+        {
+            vertexPut(p->x, p->y, p->z);
+            vertexColour(arg3);
+            vertexTexture(p->u, p->v);
+            vertexPut(q->x, q->y, q->z);
+            vertexColour(arg3);
+            vertexTexture(q->u, q->v);
+            p++;
+            q++;
+        }
+        func_002E0F48();
+    }
+}
+
+/* Synthesized from m2c (0x004560E0) */
+typedef struct UnkObj4560E0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x1C];
+    f32 mField20; /* 0x20 */
+    char pad24[0x4];
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    char pad30[0x8];
+    s32 mField38; /* 0x38 */
+} UnkObj4560E0;
+typedef struct UnkObj4560E0_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4560E0_arg2;
+typedef struct UnkObj4560E0_data_0076E90C
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj4560E0_data_0076E90C;
+typedef struct UnkObj4560E0_temp_a6
+{
+    s32 mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+} UnkObj4560E0_temp_a6;
+typedef struct UnkObj4560E0_temp_t0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj4560E0_temp_t0;
+typedef struct UnkObj4560E0_temp_t0_2
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj4560E0_temp_t0_2;
+typedef struct UnkObj4560E0_temp_t2
+{
+    void *mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+} UnkObj4560E0_temp_t2;
+typedef struct UnkObj4560E0_temp_t2_2
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj4560E0_temp_t2_2;
+typedef struct UnkObj4560E0_var_a6
+{
+    s32 mField00; /* 0x00 */
+    void *mField04; /* 0x04 */
+} UnkObj4560E0_var_a6;
+typedef struct UnkObj4560E0_var_a7
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj4560E0_var_a7;
+typedef struct UnkObj4560E0_var_s0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+} UnkObj4560E0_var_s0;
+typedef struct UnkObj4560E0_var_s1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+} UnkObj4560E0_var_s1;
+typedef struct UnkObj4560E0_var_t0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj4560E0_var_t0;
+typedef struct UnkObj4560E0_var_t2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+} UnkObj4560E0_var_t2;
+typedef struct UnkObj4560E0_elem
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+} UnkObj4560E0_elem;
+
+typedef struct UnkObj4560E0_point
+{
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 u;
+    f32 v;
+} UnkObj4560E0_point;
+
+typedef struct UnkObj4560E0_tag
+{
+    union { struct { u16 count; u8 pad02; u8 op; }; u32 word; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj4560E0_tag;
+
+static inline void UnkObj4560E0_ref(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj4560E0_tag *)gfxtag)->op = 0x30;
+    ((UnkObj4560E0_tag *)gfxtag)->at = at;
+    ((UnkObj4560E0_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj4560E0_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj4560E0_tag *)gfxtag)->count = count;
+    gfxtag += 0x10;
+}
+
+static inline void UnkObj4560E0_cnt(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj4560E0_tag *)gfxtag)->at = at;
+    ((UnkObj4560E0_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj4560E0_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj4560E0_tag *)gfxtag)->word = count;
+    gfxtag += 0x10;
+}
+
+void func_004560E0(UnkObj4560E0 *arg0, s32 arg1, UnkObj4560E0_arg2 *arg2, f32 fparg0)
+{
+    UnkObj4560E0_point *p;
+    UnkObj4560E0_point *q;
+    s32 i;
+    s32 j;
+    f32 angle = arg0->mField20 * fparg0 * 3.1415927f / 180.0f;
+    s32 mtx = func_00275420();
+
+    matrixRotY(mtx, angle);
+    func_00580458(mtx, arg1, mtx);
+    UnkObj4560E0_ref(4, (void *)mtx, 0x01000404, 0x6C048008);
+    UnkObj4560E0_cnt(0x10000000, 0, 0x14000012, 0x11000000);
+    for (i = 0; i < arg0->mField2C - 1; i++)
+    {
+        p = ((UnkObj4560E0_point **)arg0->mField00)[i];
+        q = ((UnkObj4560E0_point **)arg0->mField00)[i + 1];
+        func_002E0B58(2, 0x91, 0, arg0->mField28 * 2, ((UnkObj4560E0_elem *)((u8 *)arg0 + arg0->mField38 * 4))->mField30);
+        for (j = 0; j < arg0->mField28; j++)
+        {
+            vertexPut(p->x + arg2->mField00, p->y + arg2->mField04, p->z + arg2->mField08);
+            vertexColour(0x5A7F7F7F);
+            vertexTexture(p->u, p->v);
+            vertexPut(q->x + arg2->mField00, q->y + arg2->mField04, q->z + arg2->mField08);
+            vertexColour(0x5A7F7F7F);
+            vertexTexture(q->u, q->v);
+            p++;
+            q++;
+        }
+        func_002E0F48();
+    }
 }

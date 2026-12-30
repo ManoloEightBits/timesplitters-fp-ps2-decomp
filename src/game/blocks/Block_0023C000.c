@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x0023C000..0x0023FFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -201,12 +202,13 @@ void func_0023E2B8(UnkObj23E2B8 *arg0, s32 arg1)
     }
 }
 
-void func_0023C400();
+struct UnkObj23C400_arg2;
+void func_0023C400(s32 arg0, s32 arg1, struct UnkObj23C400_arg2 *arg2, f32 fparg0);
 
 /* Synthesized from m2c (0x0023C3D0) */
-void func_0023C3D0(s32 **arg0, s32 arg1)
+void func_0023C3D0(s32 **arg0, s32 arg1, f32 fparg0)
 {
-    func_0023C400(arg0, arg1, **arg0);
+    func_0023C400(arg0, arg1, **arg0, fparg0);
     return;
 }
 
@@ -544,4 +546,176 @@ void sprayRestart(void)
     }
     data_0080A190 = 0;
     data_0080A194 = 0;
+}
+
+extern char data_006611F8;
+extern s32 data_00672E14;
+extern s32 data_00672E18;
+extern s32 data_00672E1C;
+extern void * gfxtag;
+extern s32 * thistexbuf;
+void dlSetBlend(s32);
+void dlSetClip(s32, s32, s32, s32);
+void dlSetClipTag(s32);
+void dlSetZB(s32);
+void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_0017A460(s32, s32, s32);
+void func_00180308(s32, s32);
+void func_00180340(s32, s32);
+s32 func_001985C8(void *, s32 *, s32 *, s32 *, s32 *, f32 *, s32);
+s32 func_00279C78(s32, f32);
+void func_002CD908(s32);
+void func_002CE4B8(s32, s32, s32, s32, s32 *);
+void func_002D0488(s32);
+void func_002D0710(s32, s32);
+s32 func_002D0938();
+void func_002D1048(s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void func_002DDCF8(s32, s32, s32, s32, s32);
+void func_002E1598(s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32, u32);
+void func_005E2D00(s32);
+s32 func_002D0130();
+
+/* Synthesized from m2c (0x0023C400) */
+typedef struct UnkObj23C400_arg2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj23C400_arg2;
+typedef struct UnkObj23C400_data_0076E90C
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj23C400_data_0076E90C;
+typedef struct UnkObj23C400_temp_s5
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj23C400_temp_s5;
+typedef struct UnkObj23C400_temp_t0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj23C400_temp_t0;
+
+typedef struct UnkObj23C400_tex
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x64];
+} UnkObj23C400_tex;
+
+static inline s32 UnkObj23C400_min(s32 a, s32 b)
+{
+    return a < b ? a : b;
+}
+
+typedef struct UnkObj23C400_tag
+{
+    union { struct { u16 count; u8 pad02; u8 op; }; u32 word; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj23C400_tag;
+
+static inline void UnkObj23C400_ref(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj23C400_tag *)gfxtag)->op = 0x30;
+    ((UnkObj23C400_tag *)gfxtag)->at = at;
+    ((UnkObj23C400_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj23C400_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj23C400_tag *)gfxtag)->count = count;
+    gfxtag += 0x10;
+}
+
+static inline void UnkObj23C400_cnt(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj23C400_tag *)gfxtag)->at = at;
+    ((UnkObj23C400_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj23C400_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj23C400_tag *)gfxtag)->word = count;
+    gfxtag += 0x10;
+}
+
+void func_0023C400(s32 arg0, s32 arg1, UnkObj23C400_arg2 *arg2, f32 fparg0)
+{
+    s32 x0;
+    s32 y0;
+    s32 x1;
+    s32 y1;
+    f32 depth = 0.0f;
+    s32 tex;
+    s32 w;
+    s32 h;
+    s32 tw;
+    s32 th;
+    UnkObj23C400_temp_s5 *e = &((UnkObj23C400_temp_s5 *)&data_006611F8)[arg1];
+    s32 zb = func_002D0130();
+    s32 blend = func_002D0938();
+    s32 colour = func_00279C78(e->mField00, fparg0);
+
+    if (func_001985C8(arg2, &x0, &y0, &x1, &y1, &depth, 1) != 0)
+    {
+        w = x1 - x0;
+        h = y1 - y0;
+        if (w > 0 && h > 0)
+        {
+            func_005E2D00(0);
+            UnkObj23C400_ref(4, (void *)currentview->modelviewmtx, 0x01000404, 0x6C048008);
+            UnkObj23C400_cnt(0x10000000, 0, 0x14000012, 0x11000000);
+            dlSetClipTag(1);
+            dlSetZB(2);
+            func_00180308(arg2->mField04, 1);
+            dlSetBlend(1);
+            func_0017A460(arg2->mField04, 0, 0);
+            if (e->mField08 != 0)
+            {
+                func_00180340(arg2->mField04, 1);
+            }
+            if (e->mField0C != 0)
+            {
+                tex = -1;
+                tw = UnkObj23C400_min(0x100, w);
+                th = UnkObj23C400_min(0x100, h);
+                func_002CE4B8(0x100, 0x100, 3, 0, &tex);
+                (*(UnkObj23C400_tex **)thistexbuf)[tex].mField00 |= 0x80000;
+                func_002D0710(tex, -1);
+                func_002DDCF8(-6, -1, 3, 0, 0);
+                dlSetBlend(0xE);
+                func_002D0488(2);
+                dlSetZB(0);
+                dlSetClip(0, 0, 0xFF, 0xFF);
+                func_002D1048(0xF, data_00672E14, data_00672E18, data_00672E1C, 0, 0, 0x100, 0x100, 0x7F7F7F);
+                func_002D0488(e->mField10 != 0 ? 3 : 2);
+                func_002DDCF8(-6, -1, 3, 0, 0);
+                dlTextureRectangle(0, 0, tw, th, x0 * 0x10, y0 * 0x10, x1 * 0x10, y1 * 0x10, 0x8080807F);
+                func_002D0488(1);
+                func_002D0710(-6, -1);
+                dlSetClip(currentwindow->left, currentwindow->top, currentwindow->right, currentwindow->bottom);
+                dlSetBlend(e->mField04);
+                func_002DDCF8(tex, -1, 1, 0, 0);
+                func_002E1598(x0, y0, x1, y1, 0, 0, tw * 0x10, th * 0x10, 0.0f, 1, 3, colour);
+                (*(UnkObj23C400_tex **)thistexbuf)[tex].mField00 &= 0xFFF7FFFF;
+                func_002CD908(tex);
+            }
+            else
+            {
+                dlSetBlend(e->mField04);
+                func_002DDCF8(-6, -1, 1, 0, 0);
+                func_002E1598(x0, y0, x1, y1, x0 * 0x10, y0 * 0x10, x1 * 0x10, y1 * 0x10, 0.0f, 1, 3, colour);
+            }
+            dlSetBlend(0xE);
+            func_002D1048(8, data_00672E14, data_00672E18, data_00672E1C, x0, y0, x1, y1, 0);
+            dlSetZB(zb);
+            dlSetBlend(blend);
+        }
+    }
 }

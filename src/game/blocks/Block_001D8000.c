@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x001D8000..0x001DBFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -969,4 +970,89 @@ void func_001D88F8(s32 arg0, s32 arg1)
         e[5] = 0;
     }
     return;
+}
+
+extern void * gfxtag;
+
+/* Synthesized from m2c (0x001D93A0) */
+typedef struct UnkObj1D93A0_data_0076E90C
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj1D93A0_data_0076E90C;
+typedef struct UnkObj1D93A0_temp_a0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x14];
+    u16 mField18; /* 0x18 */
+} UnkObj1D93A0_temp_a0;
+typedef struct UnkObj1D93A0_temp_a6
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj1D93A0_temp_a6;
+
+typedef struct UnkObj1D93A0_item
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x14];
+    u16 mField18; /* 0x18 */
+    char pad1A[0x216];
+} UnkObj1D93A0_item;
+typedef struct UnkObj1D93A0_kind
+{
+    char pad00[0x3C];
+    void (*mField3C)(void *); /* 0x3C */
+} UnkObj1D93A0_kind;
+
+typedef struct UnkObj1D93A0_tag
+{
+    union { struct { u16 count; u8 pad02; u8 op; }; u32 word; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj1D93A0_tag;
+
+static inline void UnkObj1D93A0_ref(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj1D93A0_tag *)gfxtag)->op = 0x30;
+    ((UnkObj1D93A0_tag *)gfxtag)->at = at;
+    ((UnkObj1D93A0_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj1D93A0_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj1D93A0_tag *)gfxtag)->count = count;
+    gfxtag += 0x10;
+}
+
+static inline void UnkObj1D93A0_cnt(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj1D93A0_tag *)gfxtag)->at = at;
+    ((UnkObj1D93A0_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj1D93A0_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj1D93A0_tag *)gfxtag)->word = count;
+    gfxtag += 0x10;
+}
+
+void func_001D93A0(void)
+{
+    s32 i;
+    UnkObj1D93A0_item *e;
+    void (*fn)(void *);
+
+    UnkObj1D93A0_ref(4, (void *)currentview->modelviewmtx, 0x01000404, 0x6C048008);
+    UnkObj1D93A0_cnt(0x10000000, 0, 0x14000012, 0x11000000);
+    for (i = 0; i < 0x55; i++)
+    {
+        e = &((UnkObj1D93A0_item *)data_007FD314)[i];
+        if (e->mField00 != -1 && e->mField18 == 1 && ((UnkObj1D93A0_kind *)&data_00655200)[e->mField00].mField3C != ((void *)0))
+        {
+            ((UnkObj1D93A0_kind *)&data_00655200)[e->mField00].mField3C(e);
+        }
+    }
 }

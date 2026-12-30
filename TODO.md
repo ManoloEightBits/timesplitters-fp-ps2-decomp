@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-30)
 
-State: 11,073 functions, 27.250% of the EE code (game 24.507%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
+State: 11,085 functions, 27.377% of the EE code (game 24.648%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
 `python3 tools/check_all.py` and `tools/py tools/test_tools.py`. Then, in this order:
 
 1. **The speech codec, `0x005B4FF8..0x005C55D8`, by hand.** 241 of its 274 functions match; 33 are left, and the drafts read well. Write the
@@ -41,9 +41,11 @@ State: 11,073 functions, 27.250% of the EE code (game 24.507%, libraries 51.106%
      `func_00504000`, `func_00134BD0`, `func_001040C0`, `func_004D0370`, `func_001907C8`, `func_0033B230`, `func_00543C88`;
    - of the twelve that stored too early, seven are in now (2026-12-30). Left: `func_001ADFA8` (0.5/4: `$f0` and `$f1` swapped), `func_002DDBC0` (0.5/4 with
      `func_002CE698(arg0, 0)`: registers), `func_0033E350` (2.5/2), `func_002CD6F8` (2.5/4) and `func_0035EB78` (3.5/4);
-   - `inline_forms.py` has tried the inline packet and sound on the 337 drafts that use them: 16 functions are in (2026-12-30). Nearest now: `func_002DE798` (0.5/3),
-     `func_0032EE00` (0.5/6: floating registers), `func_002DDBC0` (0.5), `func_001AF8D8` (2.5/3), `func_003F73D8` (3.5), `func_00425F08`, `func_00359B58`, `func_003DE068` (5.5),
-     `func_002DF340` (6.5). The two tags after a call are open (`func_00123FA8`): many functions repeat them;
+   - `inline_forms.py` has tried the inline packet and sound on every draft that uses them, and the pair of tags is solved (`docs/MATCHING.md`, "The count is written last"):
+     28 functions are in (2026-12-30). Nearest now: `func_002DE798` (0.5/3), `func_0032EE00` (0.5/6: floating registers), `func_002DDBC0` (0.5), `func_001AF8D8` (2.5/3),
+     `func_003F73D8` (3.5), `func_00425F08`, `func_00359B58`, `func_003DE068` (5.5), `func_002DF340` (6.5), `func_003FDC58` (9.5/10: order before the first call);
+   - functions with packets or vertices to write by hand with the inline functions, by size: `func_00220CB0` (45.5), `func_00216018` (55.5), `func_00428540` (40.5),
+     `func_00427E68` and `func_00428178` (twins: a grid of points of 0x18 bytes), `func_001FD9B0`, `func_00228F40`, `func_005E18C0`, `func_004DF2E0`;
    - `func_00358048`: the code matches with constants in the source, but not which constant each case returns (`docs/MATCHING.md`, "Constants do not count").
    **One hour of permuter** (the owner's choice, 2026-12-30): `permute_session.py start --hours 1 --within 24 --per-func 10 45 -w 12`, 1,353 drafts,
    5.8 million tries: 23 functions, all written again as plain C and in `src/`, and 35 drafts nearer (saved). It started from 215 forms written by hand

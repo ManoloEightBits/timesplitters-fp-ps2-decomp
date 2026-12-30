@@ -2005,7 +2005,7 @@ class InlineForms(unittest.TestCase):
                 '    data_0076E90C += 0x10;\n}')
         new, inline = next(inline_forms.packet_forms(0x100000, text))
         self.assertEqual(new, 'void f(void)\n{\n    g();\n    UnkObj100000_ref(2, (void *)(p), 7, 8);\n}')
-        self.assertIn('count = first;', inline)
+        self.assertIn('count = first;\n    data_0076E90C += 0x10;', inline)  # the count goes last
         self.assertEqual(list(inline_forms.packet_forms(0x100000, text.replace('    data_0076E90C += 0x10;\n', ''))), [])
 
 

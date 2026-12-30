@@ -671,3 +671,76 @@ void hudRestart(void)
     func_00261F98();
     data_00662674 = -1;
 }
+
+extern void * gfxtag;
+s32 dlSetZB(s32);
+
+/* Synthesized from m2c (0x00246490) */
+typedef struct UnkObj246490
+{
+    char pad00[0x1EC];
+    s32 mField1EC; /* 0x1EC */
+    char pad1F0[0x10];
+    void *mField200; /* 0x200 */
+} UnkObj246490;
+typedef struct UnkObj246490_data_0076E90C
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj246490_data_0076E90C;
+typedef struct UnkObj246490_temp_t0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj246490_temp_t0;
+
+typedef struct UnkObj246490_tag
+{
+    union { struct { u16 count; u8 pad02; u8 op; }; u32 word; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj246490_tag;
+
+static inline void UnkObj246490_ref(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj246490_tag *)gfxtag)->op = 0x30;
+    ((UnkObj246490_tag *)gfxtag)->at = at;
+    ((UnkObj246490_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj246490_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj246490_tag *)gfxtag)->count = count;
+    gfxtag += 0x10;
+}
+
+static inline void UnkObj246490_cnt(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj246490_tag *)gfxtag)->word = count;
+    ((UnkObj246490_tag *)gfxtag)->at = at;
+    ((UnkObj246490_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj246490_tag *)gfxtag)->s0C = vif1;
+    gfxtag += 0x10;
+}
+
+void func_00246490(UnkObj246490 *arg0)
+{
+    s32 *list = (s32 *)arg0->mField200;
+    s32 i;
+    s32 blend = dlSetBlend(2);
+    s32 zb = dlSetZB(2);
+
+    for (i = 0; i < arg0->mField1EC; i++)
+    {
+        func_00246270(list[i]);
+    }
+    dlSetBlend(blend);
+    dlSetZB(zb);
+    UnkObj246490_ref(4, (void *)currentview->modelviewmtx, 0x01000404, 0x6C048008);
+    UnkObj246490_cnt(0x10000000, 0, 0x14000012, 0x11000000);
+}

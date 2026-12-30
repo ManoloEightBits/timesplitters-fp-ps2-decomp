@@ -145,7 +145,7 @@ def packet_forms(addr, text):
     head = (f'typedef struct {kind}\n{{\n    union {{ struct {{ u16 count; u8 pad02; u8 op; }}; u32 word; void *next; }};\n    void *at;\n'
             f'    s32 vif0;\n    s32 vif1;\n}} {kind};\n')
     tag = f'(({kind} *){CHAIN})->'
-    for order in (('first', 'at', 'vif0', 'vif1'), ('at', 'first', 'vif0', 'vif1'), ('first', 'vif0', 'at', 'vif1')):
+    for order in (('at', 'vif0', 'vif1', 'first'), ('first', 'at', 'vif0', 'vif1'), ('at', 'first', 'vif0', 'vif1'), ('first', 'vif0', 'at', 'vif1')):
         for style in ('call', 'written'):
             for rest_first in (True, False):
                 new, used = list(lines), set()

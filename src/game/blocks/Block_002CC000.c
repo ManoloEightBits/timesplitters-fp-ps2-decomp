@@ -1024,3 +1024,93 @@ s32 func_002CFEF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     func_002D01A0(list, ((u32)(data_0066EBAC * ((data_0066EBB0 + 0x1F) & ~0x1F) * 4) >> 0xD) * 2, arg0, arg1, arg2, arg3, arg4, arg5);
     return old;
 }
+
+extern s32 data_00672710;
+extern s32 data_00672D98;
+extern s32 data_00672D9C;
+void func_002DDE60(s32, s32, s32, s32, s32);
+void func_005E2D00(s32);
+extern void * data_00672DCC;
+s32 func_005E2680(s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x002CFAC0) */
+typedef struct UnkObj2CFAC0_data_0076E90C
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    void *mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj2CFAC0_data_0076E90C;
+typedef struct UnkObj2CFAC0_temp_s0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x55];
+    u8 mField61; /* 0x61 */
+} UnkObj2CFAC0_temp_s0;
+typedef struct UnkObj2CFAC0_temp_t1
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x2];
+    void *mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj2CFAC0_temp_t1;
+
+typedef struct UnkObj2CFAC0_tex
+{
+    char pad00[0x8];
+    void * mField08; /* 0x08 */
+    char pad0C[0x55];
+    u8 mField61; /* 0x61 */
+    char pad62[0x6];
+} UnkObj2CFAC0_tex;
+
+typedef struct UnkObj2CFAC0_tag
+{
+    union { struct { u16 count; u8 pad02; u8 op; }; u32 word; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj2CFAC0_tag;
+
+static inline void UnkObj2CFAC0_ref(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj2CFAC0_tag *)gfxtag)->op = 0x30;
+    ((UnkObj2CFAC0_tag *)gfxtag)->count = count;
+    ((UnkObj2CFAC0_tag *)gfxtag)->at = at;
+    ((UnkObj2CFAC0_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj2CFAC0_tag *)gfxtag)->s0C = vif1;
+    gfxtag += 0x10;
+}
+
+void dlSelectTextureKick(s32 arg0)
+{
+    UnkObj2CFAC0_tex *tex;
+    void *list;
+
+    func_005E2D00(0);
+    if (arg0 < 0)
+    {
+        func_002DDE60(arg0, -1, -1, 0, 0);
+    }
+    else
+    {
+        tex = (UnkObj2CFAC0_tex *)(*(s32 *)thistexbuf + arg0 * 0x68);
+        if (tex->mField61 != 0)
+        {
+            emCheckTextureMain(arg0, 1);
+        }
+        else if (tex->mField08 == 0)
+        {
+            tex->mField08 = (void *)func_005E2680(arg0, -1, -1, 0);
+        }
+        data_00672D98 = arg0;
+        data_00672D9C = 0;
+        data_00672DCC = (void *)(*(UnkObj2CFAC0_tex **)thistexbuf + arg0)->mField08;
+        UnkObj2CFAC0_ref(6, data_00672DCC, 0, 0x6C068001);
+    }
+    UnkObj2CFAC0_ref(6, &data_00672710, 0x11000000, 0);
+}

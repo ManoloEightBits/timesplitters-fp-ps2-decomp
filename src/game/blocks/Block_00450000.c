@@ -192,7 +192,7 @@ void *func_00158A30();
 void func_0042A088(s32, f32, f32, f32);
 void func_00451150(s32, s32, s32);
 void func_00451588();
-void func_004535D0();
+void func_004535D0(void);
 
 /* Synthesized from m2c (0x00453A80) */
 typedef struct UnkObj453A80_temp_v0
@@ -298,4 +298,166 @@ void func_00450758(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0)
     func_002D1048(8, data_00672E14, data_00672E18, data_00672E1C, arg0, arg1, arg2, arg3, 0);
     func_0044F2C8(arg0, arg1, arg2, arg3, arg4, a2 << 0x18);
     dlSetBlend(1);
+}
+
+extern void * gfxtag;
+void dlSetClipTag(s32);
+void func_004543B8(void *, void *, void *);
+void func_004560E0(void *, void *, void *, f32, f32);
+void matrixLookAt(void *, s32 *, s32 *, s32 *);
+void memset(void *, s32, s32);
+
+/* Synthesized from m2c (0x004535D0) */
+typedef struct UnkObj4535D0_data_006B622C
+{
+    char pad00[0x63C];
+    f32 mField63C; /* 0x63C */
+    s32 mField640; /* 0x640 */
+} UnkObj4535D0_data_006B622C;
+typedef struct UnkObj4535D0_data_0076E90C
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    void *mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj4535D0_data_0076E90C;
+typedef struct UnkObj4535D0_temp_a0
+{
+    char pad00[0x63C];
+    f32 mField63C; /* 0x63C */
+} UnkObj4535D0_temp_a0;
+typedef struct UnkObj4535D0_temp_t0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj4535D0_temp_t0;
+typedef struct UnkObj4535D0_temp_t0_2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj4535D0_temp_t0_2;
+typedef struct UnkObj4535D0_sp20
+{
+    s32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj4535D0_sp20;
+typedef struct UnkObj4535D0_sp30
+{
+    s32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj4535D0_sp30;
+typedef struct UnkObj4535D0_sp40
+{
+    s32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj4535D0_sp40;
+
+typedef struct UnkObj4535D0_vec
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj4535D0_vec;
+
+typedef struct UnkObj4535D0_tag
+{
+    union { struct { u16 count; u8 pad02; u8 op; }; u32 word; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj4535D0_tag;
+
+static inline void UnkObj4535D0_ref(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj4535D0_tag *)gfxtag)->op = 0x30;
+    ((UnkObj4535D0_tag *)gfxtag)->at = at;
+    ((UnkObj4535D0_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj4535D0_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj4535D0_tag *)gfxtag)->count = count;
+    gfxtag += 0x10;
+}
+
+static inline void UnkObj4535D0_cnt(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj4535D0_tag *)gfxtag)->at = at;
+    ((UnkObj4535D0_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj4535D0_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj4535D0_tag *)gfxtag)->word = count;
+    gfxtag += 0x10;
+}
+
+void func_004535D0(void)
+{
+    UnkObj4535D0_vec pos = { 0.0f, 0.0f, 0.0f };
+    UnkObj4535D0_vec eye;
+    UnkObj4535D0_vec at;
+    UnkObj4535D0_vec up;
+    s32 i;
+
+    up.x = 0.0f;
+    up.y = 1.0f;
+    up.z = 0.0f;
+    at.x = 0.0f;
+    at.y = -0.225f;
+    at.z = 0.0f;
+    eye.x = 0.0f;
+    eye.y = -0.225f;
+    eye.z = -1.0f;
+    dlSetZB(0);
+    dlSetBlend(0xE);
+    dlFillRectangle(currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, 0x7F);
+    if (((UnkObj4535D0_data_006B622C *)data_006B622C)->mField640 & 0x10)
+    {
+        dlSetBlend(1);
+    }
+    else
+    {
+        dlSetBlend(0xE);
+    }
+    dlSetClipTag(1);
+    func_004560E0((u8 *)data_006B622C + 0x1B8, data_006B622C, &pos, 1.0f, ((UnkObj4535D0_data_006B622C *)data_006B622C)->mField63C);
+    UnkObj4535D0_ref(4, data_006B622C, 0x01000404, 0x6C048008);
+    UnkObj4535D0_cnt(0x10000000, 0, 0x14000012, 0x11000000);
+    dlSetZB(0);
+    dlSetBlend(2);
+    for (i = 0; i < 8; i++)
+    {
+        func_004560E0((u8 *)data_006B622C + i * 0x44 + 0x41C, data_006B622C, &pos, 1.0f, ((UnkObj4535D0_data_006B622C *)data_006B622C)->mField63C);
+    }
+    for (i = 0; i < 8; i++)
+    {
+        func_004560E0((u8 *)data_006B622C + i * 0x44 + 0x1FC, data_006B622C, &pos, 1.0f, ((UnkObj4535D0_data_006B622C *)data_006B622C)->mField63C);
+    }
+    dlSetBlend(1);
+    func_004543B8((u8 *)data_006B622C + 0x140, data_006B622C, &pos);
+    func_004543B8((u8 *)data_006B622C + 0x168, data_006B622C, &pos);
+    func_004543B8((u8 *)data_006B622C + 0x190, data_006B622C, &pos);
+    dlSetBlend(2);
+    func_004543B8((u8 *)data_006B622C + 0xC8, data_006B622C, &pos);
+    func_004543B8((u8 *)data_006B622C + 0x118, data_006B622C, &pos);
+    func_004543B8((u8 *)data_006B622C + 0xF0, data_006B622C, &pos);
+    matrixLookAt(data_006B622C, &eye, &at, &up);
+    UnkObj4535D0_ref(4, data_006B622C, 0x01000404, 0x6C048008);
+    UnkObj4535D0_cnt(0x10000000, 0, 0x14000012, 0x11000000);
+    dlSetBlend(1);
+    func_002DDCF8(-6, -1, 0, 0, 0);
+    dlTextureRectangle(0, 0, data_0066EBAC, data_0066EBB0, 0, 0, data_0066EBAC * 0x10, data_0066EBB0 * 0x10, 0x2D7F63);
+    dlSetBlend(2);
+    func_002DDCF8(-6, -1, 0, 0, 0);
+    dlTextureRectangle(0, 0, data_0066EBAC, data_0066EBB0, 0, 0, data_0066EBAC * 0x10, data_0066EBB0 * 0x10, 0x7F7F7F3C);
+    dlSetBlend(1);
+    dlFillRectangle(0, 0, data_0066EBAC, data_0066EBB0, 0x3C);
 }

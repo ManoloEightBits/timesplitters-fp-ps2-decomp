@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/prop.h"
 #include "game/chrdata.h"
 #include "game/player.h"
@@ -638,5 +639,116 @@ void func_0034FD50(UnkObj34FD50 *arg0)
     {
         UnkObj34FD50_play(0x360, &arg0->mField64);
         arg0->mField1A0 = 1;
+    }
+}
+
+extern void * gfxtag;
+void dlSetBlend(s32);
+void dlSetZB(s32);
+void func_002D0488(s32);
+void func_00343098(f32 *, void *, s32, s32, f32);
+void matrixVecRot(void *, void *);
+s32 miscTextureGetNum(s32);
+
+/* Synthesized from m2c (0x0034FBA8) */
+typedef struct UnkObj34FBA8
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0xC];
+    void *mField7C; /* 0x7C */
+    char pad80[0x50];
+    f32 mFieldD0; /* 0xD0 */
+    char padD4[0xD4];
+    f32 mField1A8; /* 0x1A8 */
+    f32 mField1AC; /* 0x1AC */
+    f32 mField1B0; /* 0x1B0 */
+} UnkObj34FBA8;
+typedef struct UnkObj34FBA8_data_0076E90C
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj34FBA8_data_0076E90C;
+typedef struct UnkObj34FBA8_temp_t0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj34FBA8_temp_t0;
+typedef struct UnkObj34FBA8_temp_t3
+{
+    f32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj34FBA8_temp_t3;
+typedef struct UnkObj34FBA8_elem
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj34FBA8_elem;
+typedef struct UnkObj34FBA8_sp10
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj34FBA8_sp10;
+
+typedef struct UnkObj34FBA8_tag
+{
+    union { struct { u16 count; u8 pad02; u8 op; }; u32 word; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj34FBA8_tag;
+
+static inline void UnkObj34FBA8_ref(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj34FBA8_tag *)gfxtag)->op = 0x30;
+    ((UnkObj34FBA8_tag *)gfxtag)->at = at;
+    ((UnkObj34FBA8_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj34FBA8_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj34FBA8_tag *)gfxtag)->count = count;
+    gfxtag += 0x10;
+}
+
+static inline void UnkObj34FBA8_cnt(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj34FBA8_tag *)gfxtag)->at = at;
+    ((UnkObj34FBA8_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj34FBA8_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj34FBA8_tag *)gfxtag)->word = count;
+    gfxtag += 0x10;
+}
+
+void func_0034FBA8(UnkObj34FBA8 *arg0)
+{
+    struct { f32 x, y, z; } dir = { 0.0f, 0.0f, 1.0f };
+    f32 pos[3];
+    UnkObj34FBA8_temp_t3 *e = arg0->mField7C;
+
+    if (!(e->mField00 > 0.0f) && e->mField04 != 3 && e->mField04 != 2)
+    {
+        pos[0] = arg0->mField64 + arg0->mField1A8;
+        pos[1] = arg0->mField68 + arg0->mField1AC;
+        pos[2] = arg0->mField6C + arg0->mField1B0;
+        matrixVecRot((u8 *)arg0 + 0x280, &dir);
+        dir.x = dir.x * arg0->mFieldD0 + pos[0];
+        dir.y = dir.y * arg0->mFieldD0 + pos[1];
+        dir.z = dir.z * arg0->mFieldD0 + pos[2];
+        func_002D0488(1);
+        UnkObj34FBA8_ref(4, (void *)currentview->modelviewmtx, 0x01000404, 0x6C048008);
+        UnkObj34FBA8_cnt(0x10000000, 0, 0x14000012, 0x11000000);
+        dlSetBlend(2);
+        dlSetZB(2);
+        func_00343098(pos, &dir, 0x7F00003F, miscTextureGetNum(0x339), 0.04f);
     }
 }

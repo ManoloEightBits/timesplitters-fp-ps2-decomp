@@ -513,3 +513,112 @@ void func_002D18F0(u32 arg0)
     ((UnkObj2D18F0_tag *)gfxtag)->s0C = 0x30000000;
     gfxtag += 0x10;
 }
+
+/* Synthesized from m2c (0x002D0BF8) */
+typedef struct UnkObj2D0BF8_data_0076E90C
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    void *mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj2D0BF8_data_0076E90C;
+typedef struct UnkObj2D0BF8_temp_v0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj2D0BF8_temp_v0;
+typedef struct UnkObj2D0BF8_temp_v0_2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj2D0BF8_temp_v0_2;
+typedef struct UnkObj2D0BF8_temp_v0_3
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj2D0BF8_temp_v0_3;
+typedef struct UnkObj2D0BF8_temp_v0_4
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj2D0BF8_temp_v0_4;
+typedef struct UnkObj2D0BF8_temp_v0_5
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj2D0BF8_temp_v0_5;
+typedef struct UnkObj2D0BF8_temp_v0_6
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj2D0BF8_temp_v0_6;
+typedef struct UnkObj2D0BF8_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj2D0BF8_elem;
+
+typedef struct UnkObj2D0BF8_tag
+{
+    union { struct { u16 count; u8 pad02; u8 op; }; u32 word; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj2D0BF8_tag;
+
+static inline void UnkObj2D0BF8_ref(s32 count, void *at, s32 vif0, s32 vif1)
+{
+    ((UnkObj2D0BF8_tag *)gfxtag)->op = 0x30;
+    ((UnkObj2D0BF8_tag *)gfxtag)->at = at;
+    ((UnkObj2D0BF8_tag *)gfxtag)->s08 = vif0;
+    ((UnkObj2D0BF8_tag *)gfxtag)->s0C = vif1;
+    ((UnkObj2D0BF8_tag *)gfxtag)->count = count;
+    gfxtag += 0x10;
+}
+
+void dlSetClip(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    s32 *p = (s32 *)func_002CF978(0x20);
+
+    if (arg0 < 0)
+    {
+        arg0 = 0;
+    }
+    if (arg1 < 0)
+    {
+        arg1 = 0;
+    }
+    if (arg2 >= data_0066EBAC)
+    {
+        arg2 = data_0066EBAC - 1;
+    }
+    if (arg3 >= data_0066EBB0)
+    {
+        arg3 = data_0066EBB0 - 1;
+    }
+    if (arg2 < arg0)
+    {
+        arg0 = 0;
+        arg2 = data_0066EBAC - 1;
+    }
+    if (arg3 < arg1)
+    {
+        arg1 = 0;
+        arg3 = data_0066EBB0 - 1;
+    }
+    UnkObj2D0BF8_ref(2, p, 0x6C028008, 0x8001);
+    *p++ = 0x10000000;
+    *p++ = 0xE;
+    *p++ = 0;
+    *p++ = arg0 | (arg2 << 16);
+    *p++ = arg1 | (arg3 << 16);
+    *p++ = 0x40;
+    *p++ = 0;
+    *p++ = 0x14000000;
+    data_00671E14 = arg0;
+    data_00671E1C = arg2;
+    data_00671E18 = arg1;
+    data_00671E20 = arg3;
+}
