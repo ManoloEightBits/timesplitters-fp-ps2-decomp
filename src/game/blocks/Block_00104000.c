@@ -448,3 +448,73 @@ void memFree(void *arg0)
     data_00614DC0 = data_00614DC0 + temp_t1 + 0x10;
     data_00614DBC = data_00614DBC + temp_t1 + 0x10;
 }
+
+extern s32 data_00614DDC;
+extern s32 data_00614DE0;
+extern s32 data_00628F38;
+extern s32 data_00614DC8;
+extern s32 data_00628EE8;
+extern s32 lvlevelnum;
+void func_00108050();
+void func_001081B8();
+void func_004F02C0();
+void func_00531540();
+void func_005D7F08(s32, s32, s32);
+
+/* Synthesized from m2c (0x00107718) */
+typedef struct UnkObj107718_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x48];
+    s8 mField4C; /* 0x4C */
+    u8 mField4D; /* 0x4D */
+    char pad4E[0x2];
+    s32 mField50; /* 0x50 */
+    char pad54[0x4D74];
+    s32 mField4DC8; /* 0x4DC8 */
+} UnkObj107718_elem;
+
+void func_00107718(void)
+{
+    s32 was = data_00614DC8;
+    s32 end;
+    s32 used;
+    s32 size;
+
+    if (((UnkObj107718_elem *)&data_00628EE8)->mField4C == 0x65)
+    {
+        data_00614DC8 = 1;
+    }
+    else if (((UnkObj107718_elem *)&data_00628EE8)->mField4D == 0xA)
+    {
+        data_00614DC8 = (((UnkObj107718_elem *)&data_00628EE8)->mField50 & 0x40) ? was : 0;
+    }
+    data_00614DB4 = data_00614DDC + 0xA8400;
+    used = data_00614DC8 ? 0x1C2400 : 0;
+    if (((UnkObj107718_elem *)&data_00628EE8)->mField4C == 0x65)
+    {
+        used += func_00107FB0();
+    }
+    end = data_00614DDC + data_00614DE0;
+    data_00614DB8 = (((UnkObj107718_elem *)&data_00628EE8)->mField50 & 0x40) ? end - (used + func_00107FD8()) : end - used;
+    if (data_00628F38 & 0x40)
+    {
+        func_001081B8();
+    }
+    size = data_00614DB8 - data_00614DB4;
+    data_00614DBC = size;
+    func_005D7F08(data_00614DB4, 0, size);
+    data_00614DC0 = data_00614DB8;
+    if (lvlevelnum != 0x65)
+    {
+        func_00531540();
+    }
+    func_001076F8();
+    if (was == 0 && data_00614DC8 != 0)
+    {
+        ((s32 (*)())func_00108050)();
+        func_004F02C0();
+    }
+    func_00107960();
+    return;
+}

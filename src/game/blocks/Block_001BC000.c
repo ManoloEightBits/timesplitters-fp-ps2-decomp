@@ -88,7 +88,7 @@ extern s32 data_0065304C;
 extern f32 data_00653050;
 extern f32 data_00653A78;
 void *memAlloc(s32, s32);
-void camRestart();
+void camRestart(void);
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x001BF608) */
@@ -788,4 +788,36 @@ void camSetType(UnkObj1BF7C0 *arg0, s32 arg1)
     {
         *(s32 *)&arg0->mField21C &= ~4;
     }
+}
+
+extern f32 data_006538D8;
+extern f32 data_006538DC;
+extern f32 data_006538E0;
+extern s32 data_007FAB60;
+extern s32 data_00653058;
+extern s32 miniView;
+extern s32 data_0066EBAC;
+
+/* Synthesized from m2c (0x001BF550) */
+typedef struct UnkObj1BF550_elem
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj1BF550_elem;
+
+void camRestart(void)
+{
+    f32 *angle = &data_006538D8;
+    f32 *view = (f32 *)&data_007FAB60;
+
+    data_00653A7C = 0;
+    camNumViews = 0;
+    miniView = 0;
+    currentview = camAllViews;
+    view[0] = data_0066EBAC - 0xB8;
+    view[1] = 20.0f;
+    *angle = 75.0f;
+    data_006538DC = 18.0f;
+    data_006538E0 = 170.0f;
+    data_00653058 = 0;
 }
