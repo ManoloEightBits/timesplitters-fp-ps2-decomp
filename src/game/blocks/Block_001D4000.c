@@ -184,14 +184,14 @@ void func_001D6338(void)
 extern u8 data_00628E9D;
 extern s32 lvnumplayers;
 void propDelete(s32);
-void func_001B9B18(s32, void *, void *);
+void propDrop(s32, void *, void *);
 struct UnkObj1D4B68;
 void chrResetGunsAndAmmo(struct UnkObj1D4B68 *arg0);
 struct UnkObj1D4C98;
 void func_001D4C98(struct UnkObj1D4C98 *arg0);
 void updateTeamFlags(s32, s32, s32);
 void func_001E3458(void *);
-void func_002F6840(void *, void *);
+void gunReturnAmmoToChr(void *, void *);
 void func_002F68E0(void *);
 
 /* Synthesized from m2c (0x001D4D20) */
@@ -210,7 +210,8 @@ typedef struct UnkObj1D4D20
     s32 mField2C8; /* 0x2C8 */
 } UnkObj1D4D20;
 
-void func_001D4D20(UnkObj1D4D20 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab chrClearGuns (chr/chr.c)
+void chrClearGuns(UnkObj1D4D20 *arg0)
 {
     s32 temp_a0;
     s32 temp_a0_2;
@@ -221,20 +222,20 @@ void func_001D4D20(UnkObj1D4D20 *arg0)
     if (temp_a1 != 0)
     {
         updateTeamFlags(arg0->mField00, temp_a1, 0);
-        func_001B9B18(arg0->mField80, arg0, ((void *)0));
+        propDrop(arg0->mField80, arg0, ((void *)0));
         arg0->mField80 = 0;
     }
     temp_s1 = ((u8 *)arg0) + 0x1E0;
     func_001D4C98(arg0);
-    func_002F6840(arg0, temp_s1);
-    func_002F6840(arg0, (((u8 *)arg0) + 0xB0));
+    gunReturnAmmoToChr(arg0, temp_s1);
+    gunReturnAmmoToChr(arg0, (((u8 *)arg0) + 0xB0));
     func_002F68E0(arg0);
     temp_a0 = arg0->mField2C8;
     if (temp_a0 != 0)
     {
         if ((data_00628E9D != 0xA) || ((arg0->mField08 >= lvnumplayers) && !(arg0->mField28 & 0x02000000)))
         {
-            func_001B9B18(temp_a0, arg0, temp_s1);
+            propDrop(temp_a0, arg0, temp_s1);
         }
         propDelete(arg0->mField2C8);
         arg0->mField2C8 = 0;
@@ -244,7 +245,7 @@ void func_001D4D20(UnkObj1D4D20 *arg0)
     {
         if ((data_00628E9D != 0xA) || ((arg0->mField08 >= lvnumplayers) && !(arg0->mField28 & 0x02000000)))
         {
-            func_001B9B18(temp_a0_2, arg0, (((u8 *)arg0) + 0xB0));
+            propDrop(temp_a0_2, arg0, (((u8 *)arg0) + 0xB0));
         }
         propDelete(arg0->mField198);
         arg0->mField198 = 0;
@@ -427,7 +428,8 @@ typedef struct UnkObj1D6DE8_var_t2_2
     void *mField18; /* 0x18 */
 } UnkObj1D6DE8_var_t2_2;
 
-void func_001D6DE8(UnkObj1D6DE8 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab inventoryReset (chr/inventory.c)
+void inventoryReset(UnkObj1D6DE8 *arg0)
 {
     s32 var_t1;
     s32 var_t1_2;
@@ -486,7 +488,7 @@ s32 func_001D6AA0(UnkObj1D6AA0 *arg0)
 
 extern s32 data_00628EA0;
 extern char data_006834A8;
-void func_002EEC98(void *);
+void gunResetChrGun(void *);
 void func_005D7F08(void *, s32, s32);
 
 /* Synthesized from m2c (0x001D4B68) */
@@ -534,7 +536,7 @@ void chrResetGunsAndAmmo(UnkObj1D4B68 *arg0)
     void *var_t0;
 
     temp_s1 = arg0->mField08 < lvnumplayers;
-    func_001D6DE8(((u8 *)arg0) + 0x310);
+    inventoryReset(((u8 *)arg0) + 0x310);
     arg0->mField558 = 0;
     arg0->mField59E = arg0->mField559 = 0;
     var_t0 = ((u8 *)arg0) + 2;
@@ -558,8 +560,8 @@ void chrResetGunsAndAmmo(UnkObj1D4B68 *arg0)
     arg0->mField98 = arg0->mField80 = 0;
     arg0->mFieldA0 = 0;
     arg0->mField94 = (s32) (!(0x2000 & data_00628EA0) ? temp_s1 : 0);
-    func_002EEC98(0xB0 + ((u8 *)arg0));
-    func_002EEC98(((u8 *)arg0) + 0x1E0);
+    gunResetChrGun(0xB0 + ((u8 *)arg0));
+    gunResetChrGun(((u8 *)arg0) + 0x1E0);
     arg0->mFieldE94 = arg0->mField554 = 0;
     arg0->mField550 = (f32) 1.0f;
     return;
@@ -654,7 +656,7 @@ void func_001D4C98(UnkObj1D4C98 *arg0)
         if (p->mField10)
         {
             cur = p;
-            func_001B9B18(p->mField10, arg0, 0);
+            propDrop(p->mField10, arg0, 0);
             p = (UnkObj1D4C98_var_s1 *)p->mField18;
             func_001D7000((u8 *)arg0 + 0x310, cur->mField00, cur->mField04);
         }

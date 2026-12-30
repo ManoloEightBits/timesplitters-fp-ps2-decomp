@@ -444,6 +444,20 @@ One proof only: `ambientlightPreload` (`0x00227550`), `csPreLoad` (`0x00381380`)
 Likely but not named, for want of a second proof: `HitTestLineCylinder` (`0x00117FA0`), `moveTestDoSlide` (`0x001BE3F0`), `ricochetsfx` (`0x001D84C8`), `zbtestAddPoint` (`0x002CB540`), `GetXOffset` (`0x0010ABC0`), `pickupCheckDisappearance` (`0x001B6220`), `hittestLinePoly` (`0x00119510`). `0x002CF230` is `handler` of `em/em.c`,
 too common a word for a global name. `func_00277F18` stands where TS2 calls `newrnd`, but its code is another.
 
+**Sweep of 2026-12-30 (fourth), 8 functions and 1 variable.** `chrResetGunsAndAmmo`, named in the sweep before, opens them.
+
+| Name | Proofs |
+| --- | --- |
+| `inventoryReset` (`0x001D6DE8`) | the first call of `chrResetGunsAndAmmo`, its only caller; just before `inventoryAllocateItem` |
+| `gunResetChrGun` (`0x002EEC98`) | the two last calls of `chrResetGunsAndAmmo`, after the same `memset`; starts with `memset`; just before the next two |
+| `gunResetPlayerGun` (`0x002EED08`), `gunClearPlayerGun` (`0x002EED98`) | follow it in TS2's order; `playerRestart` and the second call the first, which starts with `memset`; the second calls `propDelete` before it |
+| `chrRespawn` (`0x001D3B08`), `chrClearGuns` (`0x001D4D20`) | the callers of `chrResetGunsAndAmmo` are these two, `playerRestart` and `enemyRestart`, in both games; one comes before it in the file and the other after. `chrClearGuns` makes TS2's calls in order |
+| `gunReturnAmmoToChr` (`0x002F6840`) | `chrClearGuns` calls it twice in a row at the same point; it has one other caller in both games and calls nothing |
+| `propDrop` (`0x001B9B18`) | the three calls of `chrClearGuns` around `gunReturnAmmoToChr` and `propDelete`; its own calls include `netIsNetGame`, `padPtrFromNum`, two `newrnd` and `matrixRotY` in order |
+| `texbuf` (`0x00671AD8`) | `emCreateTexBuffer` and `emSelectTexBuffer` index it, and the second leaves the element in `thistexbuf` |
+
+One proof only: `inventoryAdd` (`0x001D6F48`), which follows `inventoryFreeItem` and calls `inventoryAllocateItem`, as `inventoryAddItem` also does in TS2.
+
 Looked at and not named: `dlTextureRectangle` and `func_002DB640` (both stand where TS2 calls `dlTextureRectangle`),
 `func_00135C88` (`fileLoad` returns a buffer, ours takes one), `AllocMem` (`AllocMem` has a check ours lacks), and the C
 library (`func_005D7F08`, `func_005DA1B8`): with their real names GCC would replace calls by its own code.

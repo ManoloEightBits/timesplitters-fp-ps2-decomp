@@ -392,7 +392,7 @@ extern s32 levelpads;
 s32 padNumFromExtref(s16);
 void propDelete(void *);
 void func_001D3A68(void *);
-void func_001D4D20(void *);
+void chrClearGuns(void *);
 void func_001D71C8(void *);
 void func_001F6A20(void *);
 void func_00288FC0(void *, s32);
@@ -476,7 +476,7 @@ void func_00285DE0(UnkObj285DE0 *arg0)
     ((UnkObj285DE0_temp_t1 *)temp_t1)->mField1CC = 0;
     ((UnkObj285DE0_temp_s0 *)temp_s0)->mField10 = 0;
     ((UnkObj285DE0_temp_t1 *)temp_t1)->mField28 = (s32) (((UnkObj285DE0_temp_t1 *)temp_t1)->mField28 & ~0x61);
-    func_001D4D20(temp_s0);
+    chrClearGuns(temp_s0);
     ((UnkObj285DE0_temp_s0 *)temp_s0)->mField684 = -1;
     func_005DA918(temp_s0 + 0x50, "", 0x1E);
     temp_a7 = ((UnkObj285DE0_temp_s0 *)temp_s0)->mFieldBFC;

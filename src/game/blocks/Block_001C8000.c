@@ -704,8 +704,8 @@ void func_0018F5C8(void *);
 void func_001B5D78(s32);
 void func_001C83A0(void *);
 void func_001C9388(void *, f32);
-void func_001D3B08(void *, s32);
-void func_001D4D20(void *);
+void chrRespawn(void *, s32);
+void chrClearGuns(void *);
 void func_00232690(void *, s32);
 void func_00238510(s32);
 void func_00239E38(void *);
@@ -879,8 +879,8 @@ void func_001C9560(UnkObj1C9560 *arg0, s32 arg1)
                 ((UnkObj1C9560_temp_s2 *)temp_s2)->mField198 = 0;
             }
         }
-        func_001D4D20(temp_s2);
-        func_001D3B08(temp_s2, 1);
+        chrClearGuns(temp_s2);
+        chrRespawn(temp_s2, 1);
         func_0025F358(arg0);
         func_001B5D78(arg0->mField00);
         if (0x10000 & arg0->mField0C)

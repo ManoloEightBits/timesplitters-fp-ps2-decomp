@@ -8,7 +8,7 @@
 
 struct UnkObj2CDE08_arg1;
 void emSetupTexture(s32 arg0, struct UnkObj2CDE08_arg1 *arg1, s32 *arg2); // 0x002CDE08
-extern char data_00671AD8;
+extern char texbuf;
 extern void * thistexbuf;
 
 void func_002CC068()
@@ -18,7 +18,7 @@ void func_002CC068()
 // name: TS2 OPM53 SCUS-97176 symtab emSelectTexBuffer (em/em.c)
 void emSelectTexBuffer(s32 arg0)
 {
-    thistexbuf = (arg0 * 0x2C8) + &data_00671AD8;
+    thistexbuf = (arg0 * 0x2C8) + &texbuf;
 }
 
 // name: TS2 OPM53 SCUS-97176 symtab setDMAtoIPU (em/em.c)
@@ -79,7 +79,7 @@ void emCreateTexBuffer(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     void *temp_s0;
 
-    temp_s0 = (arg0 * 0x2C8) + &data_00671AD8;
+    temp_s0 = (arg0 * 0x2C8) + &texbuf;
     ((UnkObj2CC350_temp_s0 *)temp_s0)->mField10 = arg1;
     ((UnkObj2CC350_temp_s0 *)temp_s0)->mField14 = arg2;
     ((UnkObj2CC350_temp_s0 *)temp_s0)->mField18 = arg3;
@@ -116,7 +116,7 @@ void func_002CC4A0(s32 arg0)
     s32 var_t1;
     void *temp_a0;
 
-    temp_a0 = (arg0 * 0x2C8) + &data_00671AD8;
+    temp_a0 = (arg0 * 0x2C8) + &texbuf;
     var_t1 = ((UnkObj2CC4A0_thistexbuf *)thistexbuf)->mField0C + 1;
     if (var_t1 < ((UnkObj2CC4A0_temp_a0 *)temp_a0)->mField18)
     {

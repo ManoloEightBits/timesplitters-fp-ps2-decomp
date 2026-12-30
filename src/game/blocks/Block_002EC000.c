@@ -123,7 +123,7 @@ s32 func_002EE710(s32 arg0, s32 arg1)
 extern char data_00673748;
 void func_0018C060(s32, s32, s32);
 struct UnkObj2EED08;
-void func_002EED08(struct UnkObj2EED08 *arg0, s32 arg1, s32 arg2);
+void gunResetPlayerGun(struct UnkObj2EED08 *arg0, s32 arg1, s32 arg2);
 
 /* Synthesized from m2c (0x002EED98) */
 typedef struct UnkObj2EED98
@@ -142,7 +142,8 @@ typedef struct UnkObj2EED98_arg1
     s32 mField354; /* 0x354 */
 } UnkObj2EED98_arg1;
 
-void func_002EED98(UnkObj2EED98 *arg0, UnkObj2EED98_arg1 *arg1)
+// name: TS2 OPM53 SCUS-97176 symtab gunClearPlayerGun (gun/gun.c)
+void gunClearPlayerGun(UnkObj2EED98 *arg0, UnkObj2EED98_arg1 *arg1)
 {
     s32 temp_t3;
     s32 temp_t3_2;
@@ -177,7 +178,7 @@ block_5:
     {
         propDelete(temp_t3_2);
     }
-    func_002EED08(arg1, arg1->mField354, arg1->mField3C);
+    gunResetPlayerGun(arg1, arg1->mField354, arg1->mField3C);
     return;
 }
 
@@ -366,7 +367,8 @@ typedef struct UnkObj2EED08
     s32 mField354; /* 0x354 */
 } UnkObj2EED08;
 
-void func_002EED08(UnkObj2EED08 *arg0, s32 arg1, s32 arg2)
+// name: TS2 OPM53 SCUS-97176 symtab gunResetPlayerGun (gun/gun.c)
+void gunResetPlayerGun(UnkObj2EED08 *arg0, s32 arg1, s32 arg2)
 {
     func_005D7F08(arg0, 0, 0x360);
     arg0->mField30 = -1;
@@ -422,15 +424,15 @@ s32 func_002EF038(UnkObj2EF038 *arg0)
 }
 
 struct UnkObj2EEC98;
-void func_002EEC98(struct UnkObj2EEC98 *arg0);
+void gunResetChrGun(struct UnkObj2EEC98 *arg0);
 
 /* Synthesized from m2c (0x002EEE38) */
 void func_002EEE38(s32 arg0)
 {
-    func_002EED98(arg0, arg0 + 0x190);
-    func_002EED98(arg0, arg0 + 0x4F0);
-    func_002EED98(arg0, arg0 + 0x850);
-    func_002EEC98(arg0 + 0xBB0);
+    gunClearPlayerGun(arg0, arg0 + 0x190);
+    gunClearPlayerGun(arg0, arg0 + 0x4F0);
+    gunClearPlayerGun(arg0, arg0 + 0x850);
+    gunResetChrGun(arg0 + 0xBB0);
     return;
 }
 
@@ -453,7 +455,8 @@ typedef struct UnkObj2EEC98
     s32 mField108; /* 0x108 */
 } UnkObj2EEC98;
 
-void func_002EEC98(UnkObj2EEC98 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab gunResetChrGun (gun/gun.c)
+void gunResetChrGun(UnkObj2EEC98 *arg0)
 {
     func_005D7F08(arg0, 0, 0x130);
     arg0->mFieldE8 = 0;
