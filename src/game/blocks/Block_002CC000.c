@@ -764,3 +764,109 @@ void func_002CC680(void)
     {
     }
 }
+
+extern s32 data_00671AB0;
+
+/* Synthesized from m2c (0x002CF618) */
+typedef struct UnkObj2CF618_data_0076E90C
+{
+    char pad00[0x3];
+    s8 mField03; /* 0x03 */
+} UnkObj2CF618_data_0076E90C;
+typedef struct UnkObj2CF618_temp_t2
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x2];
+    void *mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj2CF618_temp_t2;
+
+typedef struct UnkObj2CF618_tag
+{
+    union { u16 count; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj2CF618_tag;
+
+void func_002CF618(void)
+{
+    ((UnkObj2CF618_data_0076E90C *)gfxtag)->mField03 = 0x30;
+    ((UnkObj2CF618_tag *)gfxtag)->count = 2;
+    ((UnkObj2CF618_tag *)gfxtag)->at = &data_00671AB0;
+    ((UnkObj2CF618_tag *)gfxtag)->s08 = 0x6C028008;
+    ((UnkObj2CF618_tag *)gfxtag)->s0C = 0x8001;
+    gfxtag += 0x10;
+}
+
+extern s32 zbmode;
+u32 func_002D0D60(s32);
+
+/* Synthesized from m2c (0x002CFDD8) */
+typedef struct UnkObj2CFDD8_data_0076E90C
+{
+    char pad00[0x3];
+    s8 mField03; /* 0x03 */
+} UnkObj2CFDD8_data_0076E90C;
+typedef struct UnkObj2CFDD8_temp_s0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+} UnkObj2CFDD8_temp_s0;
+typedef struct UnkObj2CFDD8_temp_t2
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x2];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj2CFDD8_temp_t2;
+typedef struct UnkObj2CFDD8_elem
+{
+    char pad00[0x61];
+    u8 mField61; /* 0x61 */
+} UnkObj2CFDD8_elem;
+
+typedef struct UnkObj2CFDD8_tag
+{
+    union { u16 count; void *next; };
+    void *at;
+    s32 s08;
+    s32 s0C;
+} UnkObj2CFDD8_tag;
+
+s32 func_002CFDD8(s32 arg0, s32 arg1)
+{
+    s32 old = zbmode;
+    UnkObj2CFDD8_temp_s0 *e;
+    s32 list;
+
+    if (arg1 != -1)
+    {
+        e = (UnkObj2CFDD8_temp_s0 *)(arg1 * 0x18 + (s32)&data_006727B0);
+        list = func_002CF978(0x30);
+        ((UnkObj2CFDD8_data_0076E90C *)gfxtag)->mField03 = 0x30;
+        ((UnkObj2CFDD8_tag *)gfxtag)->count = 3;
+        ((UnkObj2CFDD8_tag *)gfxtag)->at = (void *)list;
+        ((UnkObj2CFDD8_tag *)gfxtag)->s08 = 0x6C038008;
+        ((UnkObj2CFDD8_tag *)gfxtag)->s0C = 0x8002;
+        gfxtag += 0x10;
+        if (arg0 >= 0)
+        {
+            s32 tex = *(s32 *)thistexbuf + arg0 * 0x68;
+
+            if (((UnkObj2CFDD8_elem *)tex)->mField61)
+            {
+                emCheckTextureMain(arg0, 0);
+            }
+        }
+        func_002D01A0(list, func_002D0D60(arg0) >> 5, e->mField00, e->mField04, e->mField08, e->mField0C, e->mField10, e->mField14);
+        zbmode = -1;
+    }
+    return old;
+}

@@ -664,3 +664,63 @@ void func_001D4C98(UnkObj1D4C98 *arg0)
         }
     }
 }
+
+/* Synthesized from m2c (0x001D6E68) */
+typedef struct UnkObj1D6E68
+{
+    char pad00[0x230];
+    void *mField230; /* 0x230 */
+    void *mField234; /* 0x234 */
+    s32 mField238; /* 0x238 */
+} UnkObj1D6E68;
+typedef struct UnkObj1D6E68_temp_t1
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj1D6E68_temp_t1;
+typedef struct UnkObj1D6E68_temp_t3_2
+{
+    char pad00[0x18];
+    void *mField18; /* 0x18 */
+} UnkObj1D6E68_temp_t3_2;
+typedef struct UnkObj1D6E68_temp_t3_3
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj1D6E68_temp_t3_3;
+typedef struct UnkObj1D6E68_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj1D6E68_elem;
+
+void *inventoryAllocateItem(UnkObj1D6E68 *arg0)
+{
+    s32 n = arg0->mField238;
+    void **old;
+    void **now;
+    void **next;
+    void *res = ((void *)0);
+
+    if (n < 20)
+    {
+        now = arg0->mField234;
+        old = arg0->mField230;
+        arg0->mField230 = now;
+        next = now[6];
+        arg0->mField234 = next;
+        if (next != ((void *)0))
+        {
+            next[5] = ((void *)0);
+        }
+        ((void **)arg0->mField230)[6] = old;
+        ((void **)arg0->mField230)[5] = ((void *)0);
+        if (old != ((void *)0))
+        {
+            old[5] = arg0->mField230;
+        }
+        arg0->mField238 = n + 1;
+        res = arg0->mField230;
+    }
+    return res;
+}

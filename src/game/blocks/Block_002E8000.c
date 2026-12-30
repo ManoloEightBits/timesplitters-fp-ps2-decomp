@@ -916,3 +916,33 @@ void func_002E81B8(s32 arg0, s32 arg1, UnkObj2E81B8_arg2 *arg2)
     }
     return;
 }
+
+s32 func_002E86E0(s32, s32);
+
+/* Synthesized from m2c (0x002E87A0) */
+typedef struct UnkObj2E87A0_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    char pad18[0x540];
+    u8 mField558; /* 0x558 */
+    char pad559[0xD1];
+    s16 mField62A; /* 0x62A */
+} UnkObj2E87A0_elem;
+
+s32 func_002E87A0(s32 arg0, s32 arg1)
+{
+    s32 n;
+    s32 *gun;
+
+    if (((UnkObj2E87A0_elem *)(arg1 + arg0))->mField558)
+    {
+        gun = (s32 *)((s32)data_00682F2C + ((struct { char pad00[0x10]; s32 f; char end[0x28]; } *)&data_006834A8)[arg1].f * 0x29C);
+        n = gun[5];
+        if (n && func_002E86E0(arg0, n) + ((UnkObj2E87A0_elem *)(arg0 + n * 2))->mField62A > 0)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}

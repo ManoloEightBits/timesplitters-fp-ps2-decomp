@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-30)
 
-State: 11,024 functions, 27.077% of the EE code (game 24.314%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
+State: 11,054 functions, 27.170% of the EE code (game 24.417%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
 `python3 tools/check_all.py` and `tools/py tools/test_tools.py`. Then, in this order:
 
 1. **The speech codec, `0x005B4FF8..0x005C55D8`, by hand.** 241 of its 274 functions match; 33 are left, and the drafts read well. Write the
@@ -33,17 +33,19 @@ State: 11,024 functions, 27.077% of the EE code (game 24.314%, libraries 51.106%
    (+6,896 B), nearly all written again as plain C (`docs/MATCHING.md`, "Drafts the random search left one or two instructions away"). Go on with the list:
    the ones at 1.5 and 2.5 instructions first, 40 at a time in a file of `draft_edits.py try --saved`. `cast_forms.py` has been run on all of them.
    Nearly all of the 456 have been looked at; about ten long ones (over 1,800 characters of C) have not. Close, by hand (instructions/words that differ):
-   - 0.5: `func_00134378` (4 words), `func_001D6F48` (3), `func_0038AEF8` (3), `func_0010CD90` (4: order of the arguments), `func_002275D0` and
-     `func_002E87A0` (2 each: which register `addu` writes), `func_00354C58` (2: two stores of zero), `func_004BA918` (2: order of `i--` and `n++`),
+   - 0.5: `func_001D6F48` (3), `func_0010CD90` (4: order of the arguments),
      `func_00163BF0` (5), `func_001503A0` (8), `func_00135A68` (10) and `func_002B4998` (12): registers;
    - `func_00205D90` (0.5/1) only with two copies of one pointer; `func_001129A8` (0.5/1) with a call without arguments, so one of its prototypes is wrong;
-   - `func_0013B340` (1.5/5; `cast_forms.py` matches it with an `s8` result, no readable form does) and `func_004B13E8`;
+   - `func_004B13E8`;
    - 1.5: `func_002D0EF8` (`movn` for `movz`), `func_00198550` (a method pointer loaded and tested twice), `func_00240EE8`, `func_0039CE58`, `func_0039D5B0`,
      `func_00504000`, `func_00134BD0`, `func_001040C0`, `func_004D0370`, `func_001907C8`, `func_0033B230`, `func_00543C88`;
-   - a store that the game does two or three instructions earlier, with no form found: `func_004F53C0`, `func_003970D8`, `func_0033E350`, `func_001BF7C0`,
-     `func_00199B68`, `func_002CD6F8`, `func_002CF618`, `func_002CFDD8`, `func_002DDBC0`, `func_00432798`, `func_00433190`, `func_0035EB78`, `func_001A2D48`,
-     `func_0033C1B0`, `func_001ADFA8`. One cause may explain them all;
+   - of the twelve that stored too early, seven are in now (2026-12-30). Left: `func_001ADFA8` (0.5/4: `$f0` and `$f1` swapped), `func_002DDBC0` (0.5/4 with
+     `func_002CE698(arg0, 0)`: registers), `func_0033E350` (2.5/2), `func_002CD6F8` (2.5/4) and `func_0035EB78` (3.5/4);
+   - the packet's union and the inline sound of `docs/MATCHING.md` have not been tried on the other open functions that use them;
    - `func_00358048`: the code matches with constants in the source, but not which constant each case returns (`docs/MATCHING.md`, "Constants do not count").
+   **One hour of permuter** (the owner's choice, 2026-12-30): `permute_session.py start --hours 1 --within 24 --per-func 10 45 -w 12`, 1,353 drafts,
+   5.8 million tries: 23 functions, all written again as plain C and in `src/`, and 35 drafts nearer (saved). It started from 215 forms written by hand
+   that day (`draft_edits.py keep --saved`).
 5. **Names with one proof only** (`docs/BINARY.md`, last paragraphs of "Second sweep of 2026-12-29" and "Sweep of 2026-12-30"): `obEnd`, `musicStopClose`,
    `controllerTick`, `loadingReset`, `bumpmapEnd`, `ambientlightPreload`, `csPreLoad`, `soundRestart`. The new names give more context to `ts2_calls.py votes` and `lay`.
 6. **Readability:** `func_00124050`, `func_001B5230`, `func_001C9560`, `func_00250CA8`, `func_0033ED18`, `func_0047D9B0`, `func_004BE300` and

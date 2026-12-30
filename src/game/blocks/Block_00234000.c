@@ -970,3 +970,40 @@ void func_002376E0(UnkObj2376E0 *arg0)
         func_00180278(prop->mField04, 0xF, -1, 2, (u8)(level >= 0x40 ? level * 2 - 0x7F : 0));
     }
 }
+
+void func_00237398();
+
+/* Synthesized from m2c (0x00237640) */
+typedef struct UnkObj237640
+{
+    void *mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x74];
+    s32 mField7C; /* 0x7C */
+    s32 mField80; /* 0x80 */
+    f32 mField84; /* 0x84 */
+} UnkObj237640;
+typedef struct UnkObj237640_elem
+{
+    char pad00[0x150];
+    s32 mField150; /* 0x150 */
+} UnkObj237640_elem;
+
+void func_00237640(UnkObj237640 *arg0, s32 arg1, f32 fparg0)
+{
+    func_00237398();
+    arg0->mField84 = fparg0;
+    *(void **)&arg0->mField7C = (void *)arg1;
+    *(f32 *)&arg0->mField80 = 0.0f;
+    if (((s32 **)*(s32 **)arg0)[0][0x54])
+    {
+        *(s32 *)&arg0->mField04 |= 0x8000;
+    }
+    if (((s32 **)*(s32 **)arg0)[0][0x54])
+    {
+        if (*(s32 *)&arg0->mField04 & 1)
+        {
+            *(s32 *)&arg0->mField04 &= ~1;
+        }
+    }
+}

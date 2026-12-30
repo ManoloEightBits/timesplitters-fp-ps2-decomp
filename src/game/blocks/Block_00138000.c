@@ -1295,3 +1295,15 @@ void func_00139D88(void)
     }
 }
 #endif
+
+/* Synthesized from m2c (0x0013B340) */
+s32 func_0013B340(void)
+{
+    s32 res = 0;
+
+    if (!(data_00628EA0 & 0x20000000) && (((struct { s32 at; } *)&lvlevelnum)->at == 0x64 || lvlevelnum < 0x64 || lvlevelnum >= 0x6C))
+    {
+        res = 1;
+    }
+    return res;
+}

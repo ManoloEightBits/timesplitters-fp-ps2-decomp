@@ -696,3 +696,21 @@ s32 func_00396458(s32 arg0)
     }
     return n;
 }
+
+extern s32 data_006A7DDC;
+
+/* Synthesized from m2c (0x003970D8) */
+typedef struct UnkObj3970D8
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj3970D8;
+
+void func_003970D8(UnkObj3970D8 *arg0)
+{
+    s32 *p = (s32 *)(data_006A7DD8 + data_006A7DDC * 8);
+
+    arg0->mField7C = p;
+    func_005D7F08(p, 0, 8);
+    *p = data_006A7DDC++;
+}

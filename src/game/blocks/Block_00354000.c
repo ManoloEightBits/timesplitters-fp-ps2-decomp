@@ -551,3 +551,45 @@ void func_00354808(void)
     dlSetBlend(2);
     dlFillRectangle(0, 0, currentwindow->width, currentwindow->height, 0x7F6F000F);
 }
+
+void func_00355360();
+void func_00355420();
+void func_0012D3F0(void *, s32, s32, f32);
+
+/* Synthesized from m2c (0x00354C58) */
+typedef struct UnkObj354C58
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x50];
+    void *mField7C; /* 0x7C */
+} UnkObj354C58;
+typedef struct UnkObj354C58_temp_s0
+{
+    char pad00[0x4];
+    f32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x38];
+    s32 mField44; /* 0x44 */
+} UnkObj354C58_temp_s0;
+typedef struct UnkObj354C58_temp_s2
+{
+    char pad00[0x3F4];
+    s32 mField3F4; /* 0x3F4 */
+} UnkObj354C58_temp_s2;
+
+void func_00354C58(UnkObj354C58 *arg0)
+{
+    f32 *p = (f32 *)((u8 *)data_008286F8 + 0x3F4);
+
+    *(void **)&arg0->mField7C = p;
+    func_005D7F08(p, 0, 0x48);
+    *(s32 *)p = 0;
+    p[2] = 0.0f;
+    p[1] = 0.61f;
+    ((s32 *)p)[17] = 0;
+    ((void (*)(void *, s32, f32, f32))func_0012D3F0)(arg0, 0x708, 0.0f, 1.66f);
+    *(s32 *)&arg0->mField28 |= 0x60;
+    func_0018C060(arg0, 3, func_00355420);
+    func_0018C060(arg0, 2, func_00355360);
+}

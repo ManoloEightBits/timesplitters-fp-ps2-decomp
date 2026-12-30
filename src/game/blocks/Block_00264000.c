@@ -209,13 +209,13 @@ typedef struct UnkObj2646C8_elem
 extern void * data_00664070;
 extern char data_0062827C;
 extern s32 data_00628290;
-extern s32 data_00687670;
+extern s32 lvlevelnum;
 s32 fptoui(f32);
 void func_0010A328(f32, f32, f32);
 void func_0010A928(s32, s32, f32);
 f32 func_0010B208(s32);
 void func_0010D118(s32, s32, f32, f32);
-s32 func_003071D8();
+s32 netGetNumLocalPlayers();
 s32 func_004D69D0(s32, s32);
 s32 func_004F6AA0(s32);
 static inline void drawAt(s32 text, f32 x, f32 y, s32 colour)
@@ -284,6 +284,40 @@ void func_002646C8(s32 arg0, s32 arg1, f32 fparg0)
             drawAt(one, (f32)x, (f32)y, (((UnkObj2646C8_elem *)(first * 0x14 + &data_0062827C))->mField04 & ~0xFF) | (u32)(fparg0 * 96.0f));
             func_0010A328(1.0f, 1.0f, 1.0f);
             func_0010AAA8(old);
+        }
+    }
+}
+
+extern s32 data_00662810;
+
+/* Synthesized from m2c (0x002679C8) */
+typedef struct UnkObj2679C8_var_a0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+} UnkObj2679C8_var_a0;
+
+void func_002679C8(s32 arg0, s32 arg1, s32 arg2)
+{
+    f32 *e;
+    f32 step;
+    s32 i;
+
+    for (i = 0; i < 18; i++)
+    {
+        if ((&data_00662810)[i] == arg1)
+        {
+            e = (f32 *)(arg0 * 0x120 + &data_00810EF8 + i * 0x10);
+            if (e[0] == 0.0f || ((s32 *)e)[3] == arg2)
+            {
+                e[1] = 5.0f;
+                step = (1.0f / (f32)data_0066EBA8) * 5.0f;
+                e[0] = step < e[0] ? e[0] : step;
+                ((s32 *)e)[3] = arg2;
+            }
+            break;
         }
     }
 }

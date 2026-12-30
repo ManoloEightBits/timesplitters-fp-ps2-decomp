@@ -580,7 +580,52 @@ def m_global_pointer(lines, rng):
     return through_pointer(lines, rng.choice(names)) if names else None
 
 
-MUTATORS = [(m_ternary, 3), (m_punned_store, 4), (m_cast, 3), (m_onto_parameter, 3), (m_count_down, 2), (m_through, 2), (m_global_pointer, 2),
+SCALAR = r'(?:[su](?:8|16|32|64)|f32|void \*)'
+PLACE = r'(?:&?%s(?:(?:->|\.)%s)*(?![\w\[(.]|->)|\((?:[^()]|\([^()]*\))*\)(?!->|\.|\[))' % (IDENT, IDENT)
+IN_STRUCT = re.compile(r'\(\(struct \{ (%s|__typeof__\(\w+\)) at; \} \*\)(%s)\)->at\b' % (SCALAR, PLACE))
+
+
+def m_in_struct(lines, rng):
+    """`*(T *)p` or a loose global as the field of a structure, or back: the compiler moves a load or a store of a field past one of a
+    loose variable, not past another field."""
+    if rng.random() < 0.3:
+        found = [(i, m, f'*({m[1]} *){m[2]}' if '__typeof__' not in m[1] else m[2].lstrip('&'))
+                 for i, x in enumerate(lines) for m in IN_STRUCT.finditer(x)]
+    else:
+        found = [(i, m, '((struct { %s at; } *)%s)->at' % (m[1].strip(), m[2])) for i, x in enumerate(lines)
+                 for m in re.finditer(r'(?<![\w)\]])\*\((%s) ?\*\)(%s)' % (SCALAR, PLACE), x)]
+        found += [(i, m, '((struct { __typeof__(%s) at; } *)&%s)->at' % (m[0], m[0])) for i, x in enumerate(lines)
+                  if '__typeof__' not in x for m in re.finditer(r'(?<!&)\bdata_[0-9A-F]{8}\b(?![\[.(]|->)', x)]
+    if not found:
+        return None
+    i, m, now = rng.choice(found)
+    return lines[:i] + [lines[i][:m.start()] + now + lines[i][m.end():]] + lines[i + 1:]
+
+
+def m_end_return(lines, rng):
+    """A `return;` after the last statement, which stops a tail call, or back; or the `return;` of one branch for its `break;`, or back."""
+    last = next((i for i in range(len(lines) - 1, -1, -1) if lines[i].strip()), None)
+    if last is None:
+        return None
+    found = [(i, i + 1, [x.replace('break;', 'return;')]) for i, x in enumerate(lines) if x.strip() == 'break;']
+    found += [(i, i + 1, [x.replace('return;', 'break;')]) for i, x in enumerate(lines) if x.strip() == 'return;' and indent_of(x) != '    ']
+    if lines[last] == '    return;':
+        found += [(last, last + 1, [])] * 2
+    elif not lines[last].strip().startswith(('return', 'goto')):
+        found += [(last + 1, last + 1, ['    return;'])] * 2
+    if not found:
+        return None
+    i, j, now = rng.choice(found)
+    return lines[:i] + now + lines[j:]
+
+
+def m_uncast(lines, rng):
+    """Every conversion to a type narrower than a word taken away at once: the search adds them to imitate the size of the code."""
+    now = [re.sub(r'(?<![\w*])\([su](?:8|16)\) ?(?=[\w(*])', '', x) for x in lines]
+    return now if now != lines else None
+
+
+MUTATORS = [(m_in_struct, 4), (m_end_return, 2), (m_uncast, 1), (m_ternary, 3), (m_punned_store, 4), (m_cast, 3), (m_onto_parameter, 3), (m_count_down, 2), (m_through, 2), (m_global_pointer, 2),
             (m_branches, 3), (m_nest, 2), (m_zero, 3), (m_swap, 5), (m_move, 4), (m_wrap, 5), (m_unwrap, 2), (m_temp, 5), (m_inline, 3), (m_alias, 4), (m_reuse, 2),
             (m_split_decl, 3), (m_type, 2), (m_commute, 4), (m_compare, 3), (m_if_else, 2), (m_loop, 2), (m_compound, 2),
             (m_paren, 2), (m_chain, 1)]
@@ -629,7 +674,7 @@ def noise(body, old):
     changed = sum(i2 - i1 + j2 - j1 for tag, i1, i2, j1, j2 in
                   difflib.SequenceMatcher(None, was, now, autojunk=False).get_opcodes() if tag != 'equal')
     yoda = len(re.findall(r'(?<![\w.)\]])%s (?:[<>=!]=|[<>+*&]) (?=[A-Za-z_(*])' % LITERAL, body))
-    return (60 * body.count('__typeof__') + 25 * len(re.findall(r'\btmp\d+ = ', body)) + 20 * len(re.findall(r'\bdo\b', body))
+    return (60 * body.count('__typeof__') + 40 * body.count('(struct {') + 25 * len(re.findall(r'\btmp\d+ = ', body)) + 20 * len(re.findall(r'\bdo\b', body))
             + 12 * yoda + 6 * len(re.findall(r'!\((?!\()', body)) + 3 * changed + len(body.split()) / 10 + body.count('(') / 10)
 
 

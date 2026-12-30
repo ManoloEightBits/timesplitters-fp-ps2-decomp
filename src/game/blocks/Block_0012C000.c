@@ -760,3 +760,20 @@ s32 func_0012F928(UnkObj12F928 *arg0, s64 arg1)
     return (((s32 *)data_006227BC)[obj->mFieldD4] && (((s64 *)&data_006227C0)[obj->mFieldD4] & arg1))
         || (((s32 *)data_006227BC)[obj->mField12C] && (((s64 *)&data_006227C0)[obj->mField12C] & arg1));
 }
+
+void func_00130EA0(void *, s32);
+
+/* Synthesized from m2c (0x0012CFB8) */
+typedef struct UnkObj12CFB8
+{
+    char pad00[0x104];
+    s32 mField104; /* 0x104 */
+} UnkObj12CFB8;
+
+void func_0012CFB8(UnkObj12CFB8 *arg0)
+{
+    f32 *p = (f32 *)((u8 *)arg0 + 0xD0);
+
+    p[13] = 0.0f;
+    ((void (*)(void *, f32))func_00130EA0)(p, 0.0f);
+}

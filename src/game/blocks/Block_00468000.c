@@ -11,7 +11,7 @@
 s32 func_0014E2A0(s32);                      // 0x0014E2A0
 void func_00469458();                        // 0x00469458
 void func_00469548(s32 arg0, s32 arg1, s32 arg2);           // 0x00469548
-void func_004695D8(s32, s32, s32, s32);      // 0x004695D8
+void func_004695D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);      // 0x004695D8
 void func_00469680(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4); // 0x00469680
 
 void func_00469790(s32 arg0)
@@ -1911,4 +1911,27 @@ void func_00469548(s32 arg0, s32 arg1, s32 arg2)
             break;
         }
     } while (var_t0 < 0xF);
+}
+
+/* Synthesized from m2c (0x004695D8) */
+typedef struct UnkObj4695D8_elem
+{
+    char pad00[0xC8];
+    s32 mFieldC8; /* 0xC8 */
+} UnkObj4695D8_elem;
+
+void func_004695D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    struct { s32 pad[0x61]; s32 at[0x19]; } *row = (void *)&data_00643678;
+    s32 id = ((UnkObj4695D8_elem *)func_00151020())->mFieldC8;
+    s32 i;
+
+    for (i = 15; i < 23; i++)
+    {
+        if (((s32 (*)[3])&data_006B66D0)[i][arg2] == id)
+        {
+            ((struct { s32 pad[0x61]; s32 at[0x19]; } *)&data_00643678)[data_00643670].at[i] = arg3;
+            break;
+        }
+    }
 }

@@ -1192,3 +1192,24 @@ void func_00375EF0(s32 arg0)
     }
     return;
 }
+
+extern s32 data_00653B00;
+s32 func_00375810(void *);
+
+/* Synthesized from m2c (0x00375918) */
+typedef struct UnkObj375918_temp_a0
+{
+    char pad00[0x1CC];
+    f32 mField1CC; /* 0x1CC */
+} UnkObj375918_temp_a0;
+
+s32 func_00375918(s32 arg0)
+{
+    s32 *p = (void *)(data_00653B00 + arg0 * 0xEB0);
+
+    if (((UnkObj375918_temp_a0 *)*p)->mField1CC > 0.0f)
+    {
+        return func_00375810(*p + 0x64);
+    }
+    return 0;
+}

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x00134000..0x00137FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -508,8 +509,7 @@ s32 func_00134A78(s32 arg0)
 }
 
 extern s32 lvinfo;
-extern s32 lvnumplayers;
-s32 func_00134378(s32);
+s32 func_00134378(s32 arg0);
 s32 func_00134E18(s32 arg0, s32 arg1);
 void func_003B83B8();
 
@@ -1110,6 +1110,37 @@ s32 func_00135820(s32 arg0, s32 arg1)
         if (((s32 *)((UnkObj135820_temp_t3 *)(0x1C * arg0 + &data_007A0648))->mField10)[i * 4] == key)
         {
             return i;
+        }
+    }
+    return -1;
+}
+
+extern s32 data_00653B00;
+s32 func_00134410(s32);
+
+/* Synthesized from m2c (0x00134378) */
+typedef struct UnkObj134378_elem
+{
+    char pad00[0x684];
+    s32 mField684; /* 0x684 */
+    char pad688[0xD84];
+    s32 mField140C; /* 0x140C */
+} UnkObj134378_elem;
+
+s32 func_00134378(s32 arg0)
+{
+    s32 got;
+
+    if (data_00628EA0 & 0x20000200)
+    {
+        return -1;
+    }
+    if (((UnkObj134378_elem *)(arg0 * 0xEB0 + data_00653B00))->mField684 != -1)
+    {
+        got = func_00134410(((UnkObj134378_elem *)(arg0 * 0x1430 + (s32)players))->mField140C);
+        if (got != -1)
+        {
+            return got;
         }
     }
     return -1;

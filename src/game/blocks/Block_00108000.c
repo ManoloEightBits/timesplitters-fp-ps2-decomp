@@ -895,3 +895,22 @@ void func_0010A8A8(s32 arg0, s32 arg1, s32 arg2, f32 fparg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x00108200) */
+typedef struct UnkObj108200_temp_t1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj108200_temp_t1;
+
+s32 func_00108200(s32 arg0)
+{
+    struct { void *at; s32 size; } *e = (void *)&data_00780098;
+    s32 from = data_00614DB8 + data_007800E8;
+
+    data_007800E8 += arg0;
+    e[data_00614DCC].at = (void *)from;
+    e[data_00614DCC].size = arg0;
+    data_00614DCC++;
+    return from;
+}

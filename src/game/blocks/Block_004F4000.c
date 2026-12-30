@@ -847,3 +847,25 @@ s32 func_004F6A08(void)
     }
     return lvnumplayers;
 }
+
+extern char data_006E3EB8;
+extern char data_006E3FD8;
+
+/* Synthesized from m2c (0x004F5368) */
+void func_004F5368(void)
+{
+    s32 i;
+
+    for (i = 0; i < 0x47; i++)
+    {
+        ((s32 *)&data_006E3EB8)[i] = 0;
+        ((void **)&data_006E3FD8)[i] = 0;
+    }
+}
+
+/* Synthesized from m2c (0x004F53C0) */
+void func_004F53C0(s32 arg0, s32 arg1)
+{
+    ((s32 *)&data_006E3EB8)[arg0]++;
+    ((char **)&data_006E3FD8)[arg0] += arg1;
+}

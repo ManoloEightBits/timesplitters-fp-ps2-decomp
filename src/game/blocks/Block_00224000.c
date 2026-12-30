@@ -296,3 +296,30 @@ void func_00224E10(s32 arg0)
     } while ((s32) var_t2 < (s32) (&data_00803610 + 0x5DC));
     return;
 }
+
+extern s32 roombb;
+s32 func_00279A60(s32, s32, f32);
+
+/* Synthesized from m2c (0x002275D0) */
+typedef struct UnkObj2275D0_elem
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+    char pad20[0x92];
+    u16 mFieldB2; /* 0xB2 */
+} UnkObj2275D0_elem;
+
+s32 func_002275D0(s32 arg0, s32 arg1)
+{
+    UnkObj2275D0_elem *e;
+
+    if (lvlevelnum == 0x64)
+    {
+        e = (UnkObj2275D0_elem *)(roombb + arg1 * 0xB4);
+        if (e->mFieldB2 & 0x80)
+        {
+            arg0 = func_00279A60(((UnkObj2275D0_elem *)func_00227F90(arg1))->mField1C, arg0, 0.6f);
+        }
+    }
+    return arg0;
+}

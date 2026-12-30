@@ -1,4 +1,6 @@
 #include "common/types.h"
+#include "game/unk_0066B914.h"
+#include "game/player.h"
 #include "game/unk_0083138C.h"
 
 // Functions of 0x004D4000..0x004D7FFF whose class and translation unit are not known yet.
@@ -7,7 +9,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_004D6E10(s32);  // 0x004D6E10
+void func_004D6E10(s32 arg0);  // 0x004D6E10
 extern s32 data_006D1EC8;
 
 s32 func_004D4408(s32 arg0)
@@ -1296,7 +1298,7 @@ s32 func_004D4C78(void)
     return 0;
 }
 
-void func_004D6E10(s32);  // 0x004D6E10
+  // 0x004D6E10
 extern s32 data_006D1EC8;
 s32 func_003960C0(s32);
 s32 func_004D6220(s32 arg0, s32 arg1);
@@ -1694,4 +1696,74 @@ void func_004D6320(UnkObj4D6320 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     arg0->mField08 = func_004D62A0(arg2);
     arg0->mField0A = arg4;
     arg0->mField04 = func_004D6220(arg2, arg3);
+}
+
+extern s32 roomprops;
+s32 moveFindRoom(s32, f32, f32);
+
+/* Synthesized from m2c (0x004D6E10) */
+typedef struct UnkObj4D6E10_temp_v0_2
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj4D6E10_temp_v0_2;
+
+void func_004D6E10(s32 arg0)
+{
+    s32 *p;
+    u32 n = moveFindRoom((s32)currentplayer + 0xAC, 0.1f, 0.1f);
+
+    if (n)
+    {
+        p = ((s32 ***)roomprops)[n][1];
+        s32 set = p[16] & (1 << arg0);
+
+        if (set)
+        {
+            p[16] &= ~(1 << arg0);
+        }
+        else
+        {
+            p[16] |= 1 << arg0;
+        }
+    }
+}
+
+extern char data_006D19A0;
+
+/* Synthesized from m2c (0x004D7C70) */
+typedef struct UnkObj4D7C70_temp_a0
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj4D7C70_temp_a0;
+typedef struct UnkObj4D7C70_temp_s0
+{
+    char pad00[0x144];
+    s32 mField144; /* 0x144 */
+} UnkObj4D7C70_temp_s0;
+
+s32 func_004D7C70(s32 arg0, s32 arg1)
+{
+    struct { s32 a; s32 (*f)(s32, s32); } *t;
+    s32 (**f)(s32, s32);
+    s32 i;
+    s32 arg2;
+    s32 *e = (s32 *)(((s32 *)((UnkObj4D7C70_temp_s0 *)data_0066B914)->mField144)[func_004CE250()] + arg1 * 0x18);
+
+    if (((UnkObj4D7C70_temp_a0 *)e)->mField10)
+    {
+        return func_004D7BD8(e, arg0, arg1);
+    }
+    t = (void *)&data_006D19A0;
+    f = &t->f;
+    for (i = 0; i < 3; i++)
+    {
+        if ((*f)(arg0, arg1))
+        {
+            return 1;
+        }
+        f += 2;
+    }
+    return 0;
 }

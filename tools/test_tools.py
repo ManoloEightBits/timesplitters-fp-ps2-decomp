@@ -2006,6 +2006,22 @@ class NewMutations(unittest.TestCase):
         self.assertEqual(self.step('m_global_pointer', '    return data_00100000[2];'),
                          {'    __typeof__(&data_00100000[0]) tmp1 = &data_00100000[0];\n    return tmp1[2];'})
 
+    def test_field_of_a_structure_both_ways(self):
+        plain, field = '    *(s32 *)(p + 4) = a;', '    ((struct { s32 at; } *)(p + 4))->at = a;'
+        self.assertEqual(self.step('m_in_struct', plain), {field})
+        self.assertEqual(self.step('m_in_struct', field), {plain})
+        whole = '    ((struct { __typeof__(data_00100000) at; } *)&data_00100000)->at = a;'
+        self.assertEqual(self.step('m_in_struct', '    data_00100000 = a;'), {whole})
+        self.assertEqual(self.step('m_in_struct', whole), {'    data_00100000 = a;'})
+
+    def test_return_at_the_end(self):
+        self.assertEqual(self.step('m_end_return', '    f();'), {'    f();\n    return;'})
+        self.assertEqual(self.step('m_end_return', '    f();\n    return;'), {'    f();'})
+        self.assertEqual(self.step('m_end_return', '    return f();'), set())
+
+    def test_every_narrow_cast_out(self):
+        self.assertEqual(self.step('m_uncast', '    f((u8) a, (s16)b, (s32)c, (u8 *)d);'), {'    f(a, b, (s32)c, (u8 *)d);'})
+
     def test_onto_a_parameter_that_is_free(self):
         self.assertEqual(self.step('m_onto_parameter', '    s32 x;\n    x = f(arg0);\n    g(x);'),
                          {'    arg0 = (__typeof__(arg0))(f(arg0));\n    g(arg0);'})

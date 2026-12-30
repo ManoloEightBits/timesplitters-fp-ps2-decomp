@@ -900,3 +900,40 @@ block_21:
         temp_s1->mField00 |= 0x24;
     }
 }
+
+/* 0x00465B90 */
+extern char data_006287E0;
+extern char data_006283D0;
+extern s32 data_00628E50;
+extern s32 data_00687670;
+void func_00111F70(s32);
+s32 func_0013B530(s32);
+void func_00160E20(s32);
+
+typedef struct UnkObj465B90_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    char pad10[0xE];
+    s16 mField1E; /* 0x1E */
+} UnkObj465B90_elem;
+
+void func_00465B90(void)
+{
+    struct { char pad00[0x4E]; u8 level; char pad4F; s32 flags; } *game;
+    u8 *table = (u8 *)&data_006287E0;
+
+    if (func_0013BBB8())
+    {
+        func_00160E20(((UnkObj465B90_elem *)(func_0013B530(data_00687670) * 0x3C + table))->mField0C);
+        game = (void *)&data_00628E50;
+        if (!(game->flags & 0x100000))
+        {
+            func_00160E20(((UnkObj465B90_elem *)((game->level << 5) + (u8 *)&data_006283D0))->mField1E);
+        }
+        func_00160E20(0x134);
+    }
+    func_00111F70(0xD26);
+    func_00111F70(0xD27);
+    return;
+}

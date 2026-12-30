@@ -318,6 +318,10 @@ words, 2 of 144. By what the matches used:
 
 So when the permuter dries up, add rewrites before giving it more time.
 
+Three more on 2026-12-30, from the forms found by hand: a load or a store as the field of a structure or of a loose variable (`m_in_struct`), a
+`return;` after the last call (`m_end_return`), and every narrow cast taken out at once (`m_uncast`). On 62 drafts within 6 words, 6 seconds each,
+they gave the same as without them (3 matches each, 4 and 2 nearer): no proof yet that they help.
+
 ### The last forms of the runtime's near misses (2026-12-28)
 
 - `for (n = count; --n >= 0;)`: the counter is loaded and decreased in its own register; `n = count - 1` goes through
@@ -702,6 +706,10 @@ in the rest, and `func_00111A00` takes it: 311 drafts do this and none matched b
 - `if ((x != A) && (x == B))` in a draft is a `switch` with an empty `case A:` (`branch_forms.empty_cases`).
 
 ## Packets of the DMA chain (2026-12-22)
+
+**First form that matches (2026-12-30), `func_002CF618` and `func_002CFDD8`:** the count of the tag shares a union with a pointer, the rest is a plain structure, and the
+pointer advances after the last field: `struct { union { u16 count; void *next; }; void *at; s32 s08; s32 s0C; }`, with `gfxtag += 0x10;`. The order of the four fields
+hardly matters. Try it first; `func_002DDBC0` comes to 0.5 with it. What follows was written before.
 
 How a packet is written through `data_0076E90C` (`docs/BINARY.md`) is open. What was tried, by `packet_forms.py` and by
 searches over five or six small functions at once (about 230,000 forms):
@@ -1136,6 +1144,16 @@ that were never there. Written again as plain C from what the draft does, about 
 - **`lb` or `lbu` where the game has `lw`, and a `daddu` turned into `andi`:** more false casts of the search; take every `(u8)` and `(s8)` out first.
 - **A counter with no use left in the loop** (`nop` for `addiu $v0, $v0, 1` or `mult`): the function returns it (`func_00396458`, `func_0047E9D0`, `func_0015C040`).
 - **A pointer read, cleared and then used** is a local: `e = p->link; p->link = 0; e->at = 0;` (`func_001D88F8`).
+- **Pointers and integers do not alias:** the compiler moves a load or a store past another one only when their types cannot be the same object. When
+  the game stores a value earlier than ours, the field or the table holds pointers: `((void **)&table)[n++] = p;` (`func_00199B68`, `func_004F5368`), a field stored as
+  `void *` (`func_001BF7C0`, `func_00237640`, `func_00354C58`), or `char *` when it is added to (`func_004F53C0`). When the game keeps the order and ours does not, the field
+  is a union (`func_0038AEF8`: `((union { void *p; s32 n; f32 f; } *)arg0)[1].p = p;`).
+- **A sound played at a position is an inline function:** `play(id, pos)` with the parameters block (`func_00111B00`, the fields, `func_00111A00`) inside it. Written out in
+  the caller, the stores of `+0x00` and `+0x28` come later than in the game (`func_001A2D48`, `func_0033C1B0`).
+- **A `nop` after a call whose slot could take the store before it:** the variable is `volatile` (`data_006B3CC4`, `func_00432798`, `func_00433190`).
+- **The old value stored, then the counter:** `*p = n++;` (`func_003970D8`); the drafts read it as the new one.
+- **A base address in a register of its own, with offsets from it:** a local pointer to a global structure (`func_00465B90`), or a structure with the
+  array inside (`func_004695D8`).
 - **Constants do not count in `verify.py`:** it checks the code, and an address in the function's own `.rodata` is left out. `rebuild.py` compares the data and says
   "uses data from its own object file that the game's copy doesn't confirm": the function is not done. In `func_00358048` the compiler sorts the blocks of a
   `switch` by their number of `case` labels, whatever the order in the source, and the game has them in another order.

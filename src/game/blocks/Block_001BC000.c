@@ -146,7 +146,8 @@ void func_001BE280(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 }
 
 void func_001414E8();
-void camSetType();
+struct UnkObj1BF7C0;
+void camSetType(struct UnkObj1BF7C0 *arg0, s32 arg1);
 void func_001C7C68(s32);
 
 /* Synthesized from m2c (0x001BF838) */
@@ -765,4 +766,26 @@ f32 func_001BF6C0(UnkObj1BF6C0 *arg0)
         return 45.0f;
     }
     return 55.0f;
+}
+
+/* Synthesized from m2c (0x001BF7C0) */
+typedef struct UnkObj1BF7C0
+{
+    char pad00[0x218];
+    s32 mField218; /* 0x218 */
+    s32 mField21C; /* 0x21C */
+} UnkObj1BF7C0;
+
+void camSetType(UnkObj1BF7C0 *arg0, s32 arg1)
+{
+    *(s32 *)&arg0->mField21C |= 1;
+    *(void **)&arg0->mField218 = (void *)arg1;
+    if (camGetMode() == 0 && arg1 == 0)
+    {
+        *(s32 *)&arg0->mField21C |= 4;
+    }
+    else
+    {
+        *(s32 *)&arg0->mField21C &= ~4;
+    }
 }

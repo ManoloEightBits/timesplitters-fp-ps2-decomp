@@ -1202,3 +1202,45 @@ void func_001A1EA0(UnkObj1A1EA0 *arg0)
         }
     }
 }
+
+void func_00113DD8(s32, s32, f32, f32);
+
+/* Synthesized from m2c (0x001A2D48) */
+typedef struct UnkObj1A2D48_temp_s0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj1A2D48_temp_s0;
+typedef struct UnkObj1A2D48_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x18];
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    s8 mField28; /* 0x28 */
+    char pad29[0x7];
+} UnkObj1A2D48_sp0;
+
+static inline void UnkObj1A2D48_play(s32 id, f32 *pos)
+{
+    UnkObj1A2D48_sp0 sp0;
+
+    func_00111B00(&sp0);
+    sp0.mField00 = id;
+    sp0.mField28 = 1;
+    sp0.mField1C = pos[0];
+    sp0.mField20 = pos[1];
+    sp0.mField24 = pos[2];
+    func_00111A00(&sp0);
+}
+
+void func_001A2D48(s32 arg0)
+{
+    if (lvlevelnum == 6)
+    {
+        func_00113DD8(arg0 + 0x228, 0, 1.0f, 0.1f);
+        UnkObj1A2D48_play(0x367, (f32 *)func_00199580(arg0));
+    }
+}

@@ -420,3 +420,9 @@ void func_001981B0(UnkObj1981B0 *arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x00199B68) */
+void func_00199B68(s32 arg0)
+{
+    ((void **)&data_007F7178)[data_007F719C++] = (void *)arg0;
+}
