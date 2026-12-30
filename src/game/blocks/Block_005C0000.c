@@ -875,7 +875,7 @@ void func_005C3F48(UnkObj5C3F48 *arg0, UnkObj5C3F48_2 *arg1, s16 *arg2, s32 *arg
     f32 length = arg0->mField40 * 160.0f;
     f32 place;
     UnkObj5C3F48_2 *from;
-    extern void func_005C4148(void *, s16 *, void *, void *, f32, f32, f32, void *, void *, void *, void *, s32 *);
+    extern void func_005C4148(void *, s16 *, void *, void *, f32, f32, void *, void *, f32 *, f32 *, f32, s32 *);
 
     if (arg0->mField44 <= length)
     {
@@ -885,7 +885,7 @@ void func_005C3F48(UnkObj5C3F48 *arg0, UnkObj5C3F48_2 *arg1, s16 *arg2, s32 *arg
         {
             from = arg1;
         }
-        func_005C4148(arg0->mField00, arg2, arg0->mField04, arg0->mField08, from->mField00, from->mField04, place, arg0->mField0C, arg0->mField10, arg0->mField14, arg0->mField18, &arg0->mField60);
+        func_005C4148(arg0->mField00, arg2, arg0->mField04, arg0->mField08, from->mField00, from->mField04, arg0->mField0C, arg0->mField10, arg0->mField14, arg0->mField18, place, &arg0->mField60);
         *arg3 += 80;
         arg0->mField44 += 80.0f;
     }
@@ -1186,4 +1186,9 @@ void func_005C3990(s32 *arg0, f32 *arg1, s32 arg2, UnkObj5C3990_3 *arg3, f32 fpa
     {
         arg1[i] = line[i] + mean[i];
     }
+}
+
+s32 func_005C0508(s32 start, s32 pos, s32 size)
+{
+    return (size + (pos + start % size)) % size;
 }

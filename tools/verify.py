@@ -344,6 +344,8 @@ SDK295_RANGES = ((0x0059C1B0, 0x005A23D8), (0x005ABF58, 0x005AEAE8), (0x005B15E0
                  (0x005B4FF8, 0x005C55D8))
 SDK295_G0_RANGES = ((0x005B4FF8, 0x005C55D8),)
 SDK295_COMPILER = 'ee-gcc2.95.3-136'
+# None of the divisions of that library tests for zero: 5 of 5 lack the `break 7` the compiler writes by default.
+CODEC_CFLAGS = SDK_CFLAGS + type(SDK_CFLAGS)(['-mno-check-zero-division'])
 
 
 def pick_compiler(override=None, addr=None, source=None):
@@ -363,7 +365,9 @@ def pick_compiler(override=None, addr=None, source=None):
 
 def cflags_for_addr(addr):
     """Compiler flags for code at this address of the game."""
-    if any(lo <= addr < hi for lo, hi in SDK_RANGES + SDK295_G0_RANGES):
+    if any(lo <= addr < hi for lo, hi in SDK295_G0_RANGES):
+        return CODEC_CFLAGS
+    if any(lo <= addr < hi for lo, hi in SDK_RANGES):
         return SDK_CFLAGS
     if any(lo <= addr < hi for lo, hi in SDK295_RANGES):
         return LIBRARY_CFLAGS

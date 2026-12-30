@@ -1116,7 +1116,7 @@ class TestCompilerRanges(unittest.TestCase):
     def test_sdk_and_fesl(self):
         self.assertEqual(verify.pick_compiler(addr=0x005C6000), verify.SDK_COMPILER)
         self.assertEqual(verify.pick_compiler(addr=0x005B8D80), verify.SDK295_COMPILER)
-        self.assertEqual(verify.cflags_for_addr(0x005B8D80), verify.SDK_CFLAGS)
+        self.assertEqual(verify.cflags_for_addr(0x005B8D80), verify.CODEC_CFLAGS)
         self.assertEqual(verify.pick_compiler(addr=0x005B15E0), verify.SDK295_COMPILER)
         self.assertEqual(verify.cflags_for_addr(0x005B15E0), verify.LIBRARY_CFLAGS)
         self.assertEqual(verify.block_start(0x005B1648), 0x005B15E0)
@@ -1126,6 +1126,9 @@ class TestCompilerRanges(unittest.TestCase):
             self.assertEqual(verify.pick_compiler(addr=end), verify.COMPILER)
         self.assertEqual(verify.pick_compiler(addr=0x005B2550), verify.SDK296_COMPILER)
         self.assertEqual(verify.pick_compiler(addr=0x005B4FF8), verify.SDK295_COMPILER)
+        self.assertIn('-mno-check-zero-division', verify.cflags_for_addr(0x005B4FF8))
+        self.assertNotIn('-mno-check-zero-division', verify.cflags_for_addr(0x005C55D8))
+        self.assertNotIn('-mno-check-zero-division', verify.cflags_for_addr(0x0059C1B0))
         self.assertEqual(verify.pick_compiler(addr=0x005C55D8), verify.SDK_COMPILER)
         self.assertEqual(verify.cflags_for_addr(0x005B2550), verify.SDK_CFLAGS)
         self.assertEqual(verify.cflags_for_addr(0x005B1480), verify.FESL_CFLAGS)

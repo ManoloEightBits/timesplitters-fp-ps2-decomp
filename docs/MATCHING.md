@@ -401,6 +401,13 @@ So when the permuter dries up, add rewrites before giving it more time.
   - separate counters for separate loops when the counter changes register (`func_005C4C88`), a pointer that walks with the index when
     the element is loaded late (same function), a constant in a local when it is loaded before the loop's test (`func_005C5050`);
   - for `c.le.s`, a maximum is `b >= a ? b : a`, with the two values computed first (`func_005B5A40`);
+  - its divisions never test for zero: none of the 5 `div` has the `break 7`, so the library was built with
+    `-mno-check-zero-division` (`CODEC_CFLAGS` in `tools/verify.py`, 2026-12-30);
+  - two stack slots of hoisted values swapped (`sw 0x20`/`sw 0x24`): change the order in which the two locals they come from are
+    declared (`func_005C4600`);
+  - `at--` in the `for` header instead of the body puts it after the loop counter's decrement (`func_005C4148`, `func_005C4600`);
+  - a prototype must fit both the caller and the function: the caller fixes the order its arguments are loaded, the function the order
+    its parameters are saved. `func_005C4148` has its floats at places 5, 6 and 11 (`gain` after `levels`);
   - a wait for the hardware is `do { } while (*(volatile s32 *)0x10008000 & 0x100);`; with `while` a check appears before it.
 - The bytes of an address are written with `x >>= 8` between them, on a copy of the argument (`func_0059C5A0`) or on the argument itself,
   into 8-bit bit-fields when the structure is returned in a register (`func_0059C540`).

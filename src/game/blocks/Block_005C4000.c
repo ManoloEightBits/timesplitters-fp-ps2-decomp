@@ -128,7 +128,7 @@ typedef struct UnkObj5C4048_2
     /* 0x04 */ f32 mField04;
 } UnkObj5C4048_2;
 
-extern void func_005C4600(void *, s16 *, void *, void *, void *, void *, void *, s32 *, f32, f32, f32, s32, s32);
+extern void func_005C4600(void *, s16 *, void *, void *, void *, f32 *, f32 *, s32 *, f32, f32, f32, f32 *, s32 *);
 
 void func_005C4048(UnkObj5C4048 *arg0, UnkObj5C4048_2 *arg1, s16 *arg2, s32 *arg3, s32 arg4, s32 arg5)
 {
@@ -288,4 +288,222 @@ s32 func_005C5050(f32 *arg0, f32 *arg1, s32 arg2, f32 *arg3, f32 *arg4, f32 *arg
     *arg5 = level / total;
     *arg4 = pitch;
     return 0;
+}
+
+typedef struct UnkObj5C4148
+{
+    /* 0x00 */ s32 mField00[4];
+} UnkObj5C4148;
+
+extern f32 func_005BE848(f32);
+extern void func_005B9C60(f32 *, f32 *, UnkObj5C4148 *, f32);
+extern void func_005C5340(s32, f32, f32, f32, f32, s32, void *, f32 *, void *, f32 *, void *);
+extern UnkObj5C4148 data_007030B0[];
+extern f32 data_0076C368[];
+extern f32 data_0076C380[];
+extern void func_005BB718(s32, f32, s32, s16 *, void *, void *, f32 *, f32 *);
+
+void func_005C4148(void *state, s16 *out, void *lines, void *old, f32 pitch, f32 voice, void *one, void *two, f32 *angles, f32 *levels, f32 gain, s32 *seed)
+{
+    f32 turn;
+    f32 step, part, level, delta, phase, scale, most, sum;
+    f32 *to;
+    s32 count, split, total, low, band, start, i, j, k, n, at, left, limit;
+
+    step = 512.0f / pitch;
+    count = (s32) (pitch * 0.5f);
+    voice *= 256.0f;
+    if ((s32) (step * count + 0.5f) >= 256)
+    {
+        count--;
+    }
+    if (count > 100)
+    {
+        count = 100;
+    }
+    if (voice < 256.0f)
+    {
+        split = 100 / count;
+    }
+    else
+    {
+        split = 1;
+    }
+    total = count * split;
+    part = step / split;
+    low = (s32) (voice * 0.001953125f * pitch);
+    start = low * split;
+    for (band = 0; band < 5; band++)
+    {
+        if (data_0076C380[band] < pitch)
+        {
+            break;
+        }
+    }
+    level = data_0076C368[band] + func_005BE828(part) * 0.5f;
+    func_005C5340(count, level + -5.0453186f, step, part, gain, low, lines, levels, one, angles, two);
+    func_005C4BD8(state, &turn, 80, step);
+    delta = turn;
+    phase = delta;
+    limit = (s32) (pitch * 0.1875f);
+    scale = 0.31830987f;
+    for (i = 0; i < count; i++)
+    {
+        angles[i] += phase;
+        phase += delta;
+        if (i >= limit)
+        {
+            scale += 0.015915494f;
+        }
+        if ((i & 1) == 0)
+        {
+            angles[i] += scale;
+        }
+        levels[i] = func_005BE848(levels[i]);
+    }
+    at = total - 1;
+    for (k = count - 1; k >= low; k--)
+    {
+        for (j = 0; j < split; j++, at--)
+        {
+            levels[at] = levels[k];
+            angles[at] = angles[k];
+        }
+    }
+    for (; k >= 0; k--)
+    {
+        levels[at] = levels[k];
+        angles[at] = angles[k];
+        at--;
+        for (j = 1; j < split; j++, at--)
+        {
+            levels[at] = 0.0f;
+            angles[at] = 0.0f;
+        }
+    }
+    func_005B9C60(&angles[start], &angles[total], &data_007030B0[*seed], 6.2831855f);
+    most = 1.0f;
+    to = levels;
+    sum = 0.0f;
+    for (n = 0; n < total; n++)
+    {
+        sum += levels[n];
+    }
+    if (sum > 32767.0f)
+    {
+        most = 32767.0f / sum;
+    }
+    left = total;
+    while (left-- > 0)
+    {
+        *to++ *= most;
+    }
+    func_005BB718(total, part, 160, out, lines, old, angles, levels);
+}
+
+typedef struct UnkObj5C4600
+{
+    /* 0x00 */ s32 mField00[4];
+} UnkObj5C4600;
+
+extern void *(*data_00702F98)(void *, s32, s32);
+
+void func_005C4600(void *state, s16 *out, void *lines, void *one, void *two, f32 *angles, f32 *levels, s32 *seed, f32 pitch, f32 voice, f32 gain, f32 *partOut, s32 *totalOut)
+{
+    f32 turn;
+    f32 step, part, level, delta, phase, scale, most, sum;
+    f32 *to;
+    s32 count, split, total, low, band, start, i, j, k, n, at, left, limit;
+
+    step = 512.0f / pitch;
+    count = (s32) (pitch * 0.5f);
+    voice *= 256.0f;
+    if ((s32) (step * count + 0.5f) >= 256)
+    {
+        count--;
+    }
+    if (count > 100)
+    {
+        count = 100;
+    }
+    if (voice < 256.0f)
+    {
+        split = 100 / count;
+    }
+    else
+    {
+        split = 1;
+    }
+    total = count * split;
+    part = step / split;
+    low = (s32) (voice * 0.001953125f * pitch);
+    start = low * split;
+    for (band = 0; band < 5; band++)
+    {
+        if (data_0076C380[band] < pitch)
+        {
+            break;
+        }
+    }
+    level = data_0076C368[band] + func_005BE828(part) * 0.5f + -5.0453186f;
+    data_00702F98(lines, 0, 0x808);
+    func_005C5340(count, level, step, part, gain, low, lines, levels, one, angles, two);
+    func_005C4BD8(state, &turn, 80, step);
+    delta = turn;
+    phase = delta;
+    limit = (s32) (pitch * 0.1875f);
+    scale = 0.31830987f;
+    for (i = 0; i < count; i++)
+    {
+        angles[i] += phase;
+        phase += delta;
+        if (i >= limit)
+        {
+            scale += 0.015915494f;
+        }
+        if ((i & 1) == 0)
+        {
+            angles[i] += scale;
+        }
+        levels[i] = func_005BE848(levels[i]);
+    }
+    at = total - 1;
+    for (k = count - 1; k >= low; k--)
+    {
+        for (j = 0; j < split; j++, at--)
+        {
+            levels[at] = levels[k];
+            angles[at] = angles[k];
+        }
+    }
+    for (; k >= 0; k--)
+    {
+        levels[at] = levels[k];
+        angles[at] = angles[k];
+        at--;
+        for (j = 1; j < split; j++, at--)
+        {
+            levels[at] = 0.0f;
+            angles[at] = 0.0f;
+        }
+    }
+    func_005B9C60(&angles[start], &angles[total], &data_007030B0[*seed], 6.2831855f);
+    most = 1.0f;
+    to = levels;
+    sum = 0.0f;
+    for (n = 0; n < total; n++)
+    {
+        sum += levels[n];
+    }
+    if (sum > 32767.0f)
+    {
+        most = 32767.0f / sum;
+    }
+    left = total;
+    while (left-- > 0)
+    {
+        *to++ *= most;
+    }
+    *partOut = part;
+    *totalOut = total;
 }
