@@ -688,7 +688,7 @@ void func_005C0958(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, f32 *arg4, s32 arg
     }
 }
 
-void func_005C0528(f32 *arg0, f32 *arg1, s32 arg2, f32 *arg3, f32 *arg4, s32 *arg5, s32 arg6)
+void func_005C0528(f32 *arg0, f32 *arg1, s32 arg2, f32 *arg3, f32 *arg4, s32 *arg5, s32 arg6, f32 fparg0 /* unused */)
 {
     s32 i, j, n;
 
@@ -1191,4 +1191,160 @@ void func_005C3990(s32 *arg0, f32 *arg1, s32 arg2, UnkObj5C3990_3 *arg3, f32 fpa
 s32 func_005C0508(s32 start, s32 pos, s32 size)
 {
     return (size + (pos + start % size)) % size;
+}
+
+extern void func_005BE7F0(f32 *, s32, f32, f32 *);
+extern s32 func_005C5050(f32, f32 *, f32 *, s32, f32 *, f32 *, f32 *);
+extern f32 func_005CB590(f32);
+
+/* The fourth root of each value times `scale`: a value of 0.1 to 1 by a polynomial, a smaller one times 10 until it is there. */
+static inline void ScaledRoots(f32 *from, s32 count, f32 *to, f32 scale)
+{
+    f32 last, value, root, weight, at, less, out;
+
+    last = *from++ * scale;
+    root = last + 1e-7f;
+    weight = 1.0f;
+    while (root < 0.1f)
+    {
+        root *= 10.0f;
+        weight *= 0.56234133f;
+    }
+    at = root * -0.48015624f;
+    *to++ = (root * (at + 1.0000972f) + 0.46449155f) * weight;
+    count--;
+    while (count-- > 0)
+    {
+        value = *from++ * scale;
+        if (value != last)
+        {
+            at = value + 1e-7f;
+            less = 1.0f;
+            while (at < 0.1f)
+            {
+                at *= 10.0f;
+                less *= 0.56234133f;
+            }
+            at *= at * -0.48015624f + 1.0000972f;
+            out = at + 0.46449155f;
+            out *= less;
+        }
+        else
+        {
+            out = to[-1];
+        }
+        *to++ = out;
+        last = value;
+    }
+}
+
+static inline void FourthRoots(f32 *from, s32 count, f32 *to, f32 scale)
+{
+    if (func_005B8D90() != 0)
+    {
+        func_005BE7F0(from, count, scale, to);
+    }
+    else
+    {
+        ScaledRoots(from, count, to, scale);
+    }
+}
+
+static inline f32 Ramp(f32 value, f32 low, f32 high)
+{
+    if (value < low)
+    {
+        return 0.0f;
+    }
+    if (value > high)
+    {
+        return 1.0f;
+    }
+    return (value - low) / (high - low);
+}
+
+void func_005C2530(f32 *voice, f32 *spectrum, f32 *pitch, f32 *voiceOut, f32 *levels, f32 *places, s32 most, s32 mode)
+{
+    f32 roots[256];
+    f32 peakPlaces[100];
+    f32 peakLevels[100];
+    s32 count;
+    f32 top;
+    f32 other;
+    s32 peaks;
+    f32 first;
+    f32 found;
+    f32 fit;
+    f32 start = *pitch;
+    f32 step = 512.0f / start;
+    f32 limit, scale, low, level, fine, part, high, strength;
+    s32 used, size, i;
+
+    level = start * 0.16796875f;
+    used = level >= 0.0f ? (s32) level : (s32) (level - 1.0f);
+    used = used > 4 ? used : 5;
+    limit = (used + 0.125f) * step;
+    if (limit > 160.0f)
+    {
+        limit = 160.0f;
+    }
+    size = (s32) (limit + 0.5f);
+    size++;
+    for (count = 0; count < most; count++)
+    {
+        if (limit < places[count])
+        {
+            break;
+        }
+    }
+    used = count;
+    if (used > 0)
+    {
+        func_005BE720(levels, used, &count, &top);
+        func_005BE720(spectrum, size, &count, &other);
+        top = other < top ? top : other;
+        if (top == 0.0f)
+        {
+            scale = 1.0f;
+        }
+        else
+        {
+            scale = 1.0f / top;
+        }
+        FourthRoots(levels, used, levels, scale);
+        FourthRoots(spectrum, size, roots, scale);
+        for (i = 0; i < used; i++)
+        {
+            other = places[i];
+            strength = roots[(s32) (other + 0.5f)];
+            if (levels[i] < strength)
+            {
+                other = levels[i] / strength;
+                other *= other;
+                levels[i] *= other * other;
+            }
+        }
+        func_005C0528(levels, places, used, peakPlaces, peakLevels, &peaks, mode, 54.4f);
+        func_005C5050(start, peakPlaces, peakLevels, peaks, &first, &found, &fit);
+    }
+    else
+    {
+        found = start;
+        fit = 0.0f;
+    }
+    low = *voice * -0.5f + 4.5f;
+    high = 13.0f;
+    part = fit;
+    if (part <= 0.0f)
+    {
+        part = 0.000001f;
+    }
+    if (part >= 1.0f)
+    {
+        part = 0.999999f;
+    }
+    fine = Ramp(func_005CB590(1.0f - part) * -10.0f, low, high);
+    *voice = fine;
+    *pitch = found;
+    *voiceOut = fine;
 }

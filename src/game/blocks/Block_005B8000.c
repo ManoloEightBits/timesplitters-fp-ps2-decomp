@@ -699,7 +699,7 @@ s32 func_005BA380(f32 *arg0, f32 *arg1, s32 arg2)
     return best;
 }
 
-extern void func_005BE7F0(f32 *, s32, f32 *, f32);
+extern void func_005BE7F0(f32 *, s32, f32, f32 *);
 extern s32 func_005BF0B0(s32, s32, s32, s32, f32 *);
 extern void func_005C0158(f32 *, s32);
 extern s32 func_005C30B0(void);
@@ -711,7 +711,7 @@ void func_005BB588(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5)
 
     *arg5 = func_005BF0B0(arg0, arg1, 145, count, data);
     func_005C0428(arg1, *arg5 + 145, count, data);
-    func_005BE7F0(data, count, data, 2.0f);
+    func_005BE7F0(data, count, 2.0f, data);
     func_005C0158(data, count);
     if (func_005B8D90() != 0)
     {
@@ -1530,7 +1530,7 @@ void func_005BB080(void *arg0, void *arg1, void *arg2, UnkObj5BB080 *arg3, UnkOb
     }
     func_005C13B8(12, q, arg3->mField20);
     func_005C0428(arg0, arg6 + 145, arg5, sound);
-    func_005BE7F0(sound, arg5, sound, 2.0f);
+    func_005BE7F0(sound, arg5, 2.0f, sound);
     func_005C0158(sound, arg5);
     func_005C1750(sound, arg5, arg8, next[0], 0.0f);
     next[1] = func_005C2C88(*arg8, next[1], arg4->mField30, next[0], arg4->mField34);

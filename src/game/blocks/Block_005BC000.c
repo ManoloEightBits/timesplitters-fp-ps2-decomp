@@ -276,7 +276,7 @@ s32 func_005BE9C0(f32 arg0)
 }
 
 /* Synthesized from m2c (0x005BE7F0) */
-void func_005BE7F0(f32 *arg0, s32 arg1, f32 *arg2, f32 fparg0)
+void func_005BE7F0(f32 *arg0, s32 arg1, f32 fparg0, f32 *arg2)
 {
     while (arg1-- > 0)
     {

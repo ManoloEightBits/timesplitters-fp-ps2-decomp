@@ -482,12 +482,15 @@ def assemble(asm, obj, compiler=COMPILER, cwd=ROOT, comp_dir=None):
             asm = spaced
             notes = run(asm)
     if 'pad_loops' in spec:
-        lengths = {f[0]: loop_lengths(f[2]) for f in object_functions(Path(cwd) / obj)}
-        if any(n < spec['pad_loops'] for loops in lengths.values() for n in loops):
-            padded = Path(asm).with_suffix('.pad.s')
+        padded = Path(asm).with_suffix('.pad.s')
+        for _ in range(3):  # measured again: the first nop may only replace the one the assembler puts after a `c.cond.s`
+            lengths = {f[0]: loop_lengths(f[2]) for f in object_functions(Path(cwd) / obj)}
+            if not any(n < spec['pad_loops'] for loops in lengths.values() for n in loops):
+                break
             text = (Path(cwd) / asm).read_bytes().decode('latin-1')
             (Path(cwd) / padded).write_bytes(pad_short_loops(text, lengths, spec['pad_loops']).encode('latin-1'))
-            notes = run(padded)
+            asm = padded
+            notes = run(asm)
     return notes
 
 

@@ -359,7 +359,9 @@ So when the permuter dries up, add rewrites before giving it more time.
   (31 loops end in one). Everywhere else in the game loops are filled up to 7, and those with a call never. GNU `as` and the
   `Ps2EeAs.exe` of 2.95.3-136 fill up to 7; the `ps2eeas.exe` of 2.95.2-273a does not fill. So `verify.assemble()` uses the last, with
   `-G8`, and `pad_short_loops()` adds the `nop` that bring each loop to 6. All that matched before still matches; 25 functions could not
-  match without it (`func_0059CCC0` and `func_005AE5D0` were the first two).
+  match without it (`func_0059CCC0` and `func_005AE5D0` were the first two). The speech codec has the same filling. It is measured again
+  after each pass (2026-12-30): in a loop that ends in `c.lt.s` + `bc1t` the first added `nop` only replaces the one the assembler
+  puts there by itself, so the loop needs two (`func_005C2530`).
   Versions tried: 1.8.19.316 (2.95.2-273a, no filling), 1.9.6.516 (-114) and 1.9.25.758 (-136), both up to 7. The game's is none of them
   and no other was found: decompme/compilers has no more, and the `ps2eeas.exe` in the ProDG package on archive.org is 1.8.19.316 again,
   byte for byte, as are its 2.95.2 `cc1` and `cc1plus` (compared on 2026-12-29, nothing taken from it).
@@ -406,6 +408,12 @@ So when the permuter dries up, add rewrites before giving it more time.
   - two stack slots of hoisted values swapped (`sw 0x20`/`sw 0x24`): change the order in which the two locals they come from are
     declared (`func_005C4600`);
   - `at--` in the `for` header instead of the body puts it after the loop counter's decrement (`func_005C4148`, `func_005C4600`);
+  - the same formula twice in a function with different registers (`x` in `$f2`, then in `$f1`): it is not one inline called twice; the
+    copies share a variable that is one thing in the first and another in the second (`ScaledRoots` in `func_005C2530`, whose `at` is
+    a product first and the value later). Try every way of sharing the variables: 147 forms compile in 14 seconds;
+  - parameters copied to `$s` registers before a call that only one branch follows: the inline does not change them; the branch calls
+    another inline that does (`FourthRoots`/`ScaledRoots`);
+  - two values blended (`a + t * (b - a)`) into the register of the first: an inline that returns it (`Blend`, `func_005C5340`);
   - a prototype must fit both the caller and the function: the caller fixes the order its arguments are loaded, the function the order
     its parameters are saved. `func_005C4148` has its floats at places 5, 6 and 11 (`gain` after `levels`);
   - a wait for the hardware is `do { } while (*(volatile s32 *)0x10008000 & 0x100);`; with `while` a check appears before it.

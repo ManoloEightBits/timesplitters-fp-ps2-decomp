@@ -1099,6 +1099,11 @@ class TestShortLoops(unittest.TestCase):
         self.assertEqual(padded.count('\tnop'), 4)
         self.assertEqual(verify.pad_short_loops(self.TEXT, {'f': [6]}, 6), self.TEXT)
 
+    def test_a_filled_loop_can_be_filled_again(self):
+        once = verify.pad_short_loops(self.TEXT, {'f': [5]}, 6)
+        twice = verify.pad_short_loops(once, {'f': [5]}, 6)  # the first nop only replaced the one after a comparison
+        self.assertEqual(twice.count('\tnop'), self.TEXT.count('\tnop') + 2)
+
 
 class TestGpVariable(unittest.TestCase):
     def test_section_relocation_names_the_variable(self):

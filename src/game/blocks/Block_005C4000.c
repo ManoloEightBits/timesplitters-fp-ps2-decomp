@@ -209,7 +209,7 @@ void func_005C4C88(f32 *arg0, f32 *arg1, f32 fparg0)
 
 extern void func_005BFBD0(f32 **, s32 *, s32 *);
 
-s32 func_005C5050(f32 *arg0, f32 *arg1, s32 arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 fparg0)
+s32 func_005C5050(f32 fparg0, f32 *arg0, f32 *arg1, s32 arg2, f32 *arg3, f32 *arg4, f32 *arg5)
 {
     s32 codes[100];
     f32 *steps;
@@ -297,7 +297,7 @@ typedef struct UnkObj5C4148
 
 extern f32 func_005BE848(f32);
 extern void func_005B9C60(f32 *, f32 *, UnkObj5C4148 *, f32);
-extern void func_005C5340(s32, f32, f32, f32, f32, s32, void *, f32 *, void *, f32 *, void *);
+extern void func_005C5340(s32, s32, f32, f32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32 *);
 extern UnkObj5C4148 data_007030B0[];
 extern f32 data_0076C368[];
 extern f32 data_0076C380[];
@@ -341,7 +341,7 @@ void func_005C4148(void *state, s16 *out, void *lines, void *old, f32 pitch, f32
         }
     }
     level = data_0076C368[band] + func_005BE828(part) * 0.5f;
-    func_005C5340(count, level + -5.0453186f, step, part, gain, low, lines, levels, one, angles, two);
+    func_005C5340(count, low, level + -5.0453186f, step, part, gain, lines, levels, one, angles, two);
     func_005C4BD8(state, &turn, 80, step);
     delta = turn;
     phase = delta;
@@ -447,7 +447,7 @@ void func_005C4600(void *state, s16 *out, void *lines, void *one, void *two, f32
     }
     level = data_0076C368[band] + func_005BE828(part) * 0.5f + -5.0453186f;
     data_00702F98(lines, 0, 0x808);
-    func_005C5340(count, level, step, part, gain, low, lines, levels, one, angles, two);
+    func_005C5340(count, low, level, step, part, gain, lines, levels, one, angles, two);
     func_005C4BD8(state, &turn, 80, step);
     delta = turn;
     phase = delta;
@@ -506,4 +506,45 @@ void func_005C4600(void *state, s16 *out, void *lines, void *one, void *two, f32
     }
     *partOut = part;
     *totalOut = total;
+}
+
+static inline f32 Blend(f32 *a, f32 *b, s32 k, f32 at, f32 gain)
+{
+    f32 x = a[k] + at * (a[k + 1] - a[k]);
+    f32 y = b[k] + at * (b[k + 1] - b[k]);
+
+    return x + gain * (y - x);
+}
+
+void func_005C5340(s32 count, s32 low, f32 level, f32 step, f32 part, f32 gain, f32 *lines, f32 *levels, f32 *one, f32 *angles, f32 *two)
+{
+    f32 *first = &lines[514];
+    f32 *second = &lines[579];
+    f32 place, at, bark;
+    s32 i, k;
+
+    first[64] = first[63];
+    second[64] = second[63];
+    place = step;
+    for (i = 0; i < count; i++)
+    {
+        if (place > 97.0f)
+        {
+            bark = place * (place * -0.0016021729f + 1.4023438f) + 1.7890625f;
+        }
+        else
+        {
+            bark = place * 1.2695313f;
+        }
+        at = bark * 0.25f;
+        k = (s32) at;
+        at -= k;
+        levels[i] = Blend(one, first, k, at, gain);
+        *angles++ = Blend(two, second, k, at, gain);
+        place += step;
+    }
+    for (i = low; i < count; i++)
+    {
+        levels[i] += level;
+    }
 }
