@@ -37,7 +37,7 @@ void func_00267958(void)
 
 extern s32 data_00668724;
 extern u8 data_00628E9D;
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern s32 data_00668718;
 extern char data_00669400;
 extern s32 data_0066EBA8;
@@ -68,7 +68,7 @@ typedef struct UnkObj266600_temp_s0
 void func_00266600(void)
 {
     UnkObj266600_temp_s0 *mode = (UnkObj266600_temp_s0 *)func_0013B488(lvlevelnum);
-    f32 time = 1.0f / (f32)data_0066EBA8 * 0.2f * (f32)data_00628F80;
+    f32 time = 1.0f / (f32)data_0066EBA8 * 0.2f * (f32)gameframe;
     f32 part;
 
     part = ((1.0f < time ? 1.0f : time) < 0.0f ? 0.0f : (1.0f < time ? 1.0f : time));

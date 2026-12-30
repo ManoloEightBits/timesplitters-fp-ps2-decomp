@@ -9,7 +9,7 @@
 
 void func_00111CB0(s32);  // 0x00111CB0
 void func_00248C28(s32);  // 0x00248C28
-extern s32 data_0066CEB0;
+extern s32 numtimers;
 extern s32 data_006EDC2C;
 extern s32 data_008144FC;
 extern s32 data_0081450C;
@@ -70,7 +70,7 @@ s32 func_0028E4A0()
 // name: TS2 OPM53 SCUS-97176 symtab timerRestart (timer/timers.c)
 void timerRestart()
 {
-    data_0066CEB0 = 0;
+    numtimers = 0;
 }
 
 // name: TS2 OPM53 SCUS-97176 symtab timerEnd (timer/timers.c)
@@ -91,7 +91,7 @@ s32 func_0028ED90(s32 arg0)
 void func_00248C28(s32);
 void func_00111CB0(s32);
 void func_003027A0(s32);
-extern char data_0066CEB8;
+extern char timers;
 
 /* Synthesized from m2c (0x0028CE60) */
 typedef struct UnkObj28CE60
@@ -150,11 +150,11 @@ void timerRelease(s32 arg0)
     void *temp_t0;
     void *temp_t3;
 
-    temp_a6 = data_0066CEB0 - 1;
+    temp_a6 = numtimers - 1;
     if (arg0 != temp_a6)
     {
-        temp_t0 = (arg0 * 0x18) + &data_0066CEB8;
-        temp_t3 = (data_0066CEB0 * 0x18) + (&data_0066CEB8 - 0x18);
+        temp_t0 = (arg0 * 0x18) + &timers;
+        temp_t3 = (numtimers * 0x18) + (&timers - 0x18);
         ((UnkObj28EC80_temp_t0 *)temp_t0)->mField00 = (s32) ((UnkObj28EC80_temp_t3 *)temp_t3)->mField00;
         ((UnkObj28EC80_temp_t0 *)temp_t0)->mField04 = (s32) ((UnkObj28EC80_temp_t3 *)temp_t3)->mField04;
         ((UnkObj28EC80_temp_t0 *)temp_t0)->mField08 = (s32) ((UnkObj28EC80_temp_t3 *)temp_t3)->mField08;
@@ -162,7 +162,7 @@ void timerRelease(s32 arg0)
         ((UnkObj28EC80_temp_t0 *)temp_t0)->mField10 = (s32) ((UnkObj28EC80_temp_t3 *)temp_t3)->mField10;
         ((UnkObj28EC80_temp_t0 *)temp_t0)->mField14 = (s32) ((UnkObj28EC80_temp_t3 *)temp_t3)->mField14;
     }
-    data_0066CEB0 = temp_a6;
+    numtimers = temp_a6;
 }
 
 void func_0018C3A8(void *, s32);
@@ -428,7 +428,7 @@ extern char data_0066CBF8;
 extern u32 data_00814500;
 extern u32 data_00814504;
 extern s32 lvinfo;
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern s32 data_00628F8C;
 extern s32 data_0066EBA8;
 s32 func_00111EE8(s32);
@@ -459,7 +459,7 @@ void func_0028E070(s32 arg0)
     s32 temp_v0;
     void *temp_s1;
 
-    if (((((UnkObj28E070_elem *)(u8 *)(&lvinfo))->mField4D != 0xA) || (((UnkObj28E070_elem *)(u8 *)(&lvinfo))->mField50 & 0x40)) && (arg0 >= 0) && (arg0 < 0x37) && ((data_00628F8C == 5) || (data_0066C900 == 0)) && (data_0081450C <= 0) && ((temp_s1 = (arg0 * 0xC) + &data_0066CBF8, ((((UnkObj28E070_temp_s1 *)temp_s1)->mField04 < 0x32) == 0)) || !((f32) (data_00628F80 - ((UnkObj28E070_temp_s1 *)temp_s1)->mField08) < ((f32) data_0066EBA8 * 3e+01f))) && ((func_00111EE8(data_008144FC) == 0) || ((u32) data_00814500 >= 0x37U) || (((UnkObj28E070_temp_s1 *)temp_s1)->mField04 >= ((UnkObj28E070_elem *)(u8 *)(((data_00814500 * 0xC) + &data_0066CBF8)))->mField04)))
+    if (((((UnkObj28E070_elem *)(u8 *)(&lvinfo))->mField4D != 0xA) || (((UnkObj28E070_elem *)(u8 *)(&lvinfo))->mField50 & 0x40)) && (arg0 >= 0) && (arg0 < 0x37) && ((data_00628F8C == 5) || (data_0066C900 == 0)) && (data_0081450C <= 0) && ((temp_s1 = (arg0 * 0xC) + &data_0066CBF8, ((((UnkObj28E070_temp_s1 *)temp_s1)->mField04 < 0x32) == 0)) || !((f32) (gameframe - ((UnkObj28E070_temp_s1 *)temp_s1)->mField08) < ((f32) data_0066EBA8 * 3e+01f))) && ((func_00111EE8(data_008144FC) == 0) || ((u32) data_00814500 >= 0x37U) || (((UnkObj28E070_temp_s1 *)temp_s1)->mField04 >= ((UnkObj28E070_elem *)(u8 *)(((data_00814500 * 0xC) + &data_0066CBF8)))->mField04)))
     {
         if ((u32) data_00814504 < 0x37U)
         {
@@ -751,7 +751,7 @@ void func_0028E260(UnkObj28E260 *arg0)
         return;
     }
     target = (void **)to->mField7C;
-    if (data_00628F80 - data_00814508 < data_0066EBA8 * 8)
+    if (gameframe - data_00814508 < data_0066EBA8 * 8)
     {
         return;
     }

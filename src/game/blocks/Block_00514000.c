@@ -1927,7 +1927,7 @@ s64 func_005145D0(UnkObj5145D0 *arg0, UnkObj5145D0_arg1 *arg1, s32 arg2)
 
 extern s32 data_006EC850;
 extern s32 data_006EC864;
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern char data_006EC858;
 s32 func_0010E760(s32);
 f32 func_0010EB90(s32, s32);
@@ -2088,9 +2088,9 @@ void func_00515090(UnkObj515090 *arg0)
             state = on != 0 ? 3 : 1;
         }
         else state = v->mField18 == 0 ? 0 : 2;
-        if (v->mField20 >= 0x7D1 && (*(UnkObj515090_menu **)&data_006EC848)->mField00->mField48 != 0 && (*(UnkObj515090_menu **)&data_006EC848)->mField00->mField48[2] != 0 && data_006EC850 != data_00628F80)
+        if (v->mField20 >= 0x7D1 && (*(UnkObj515090_menu **)&data_006EC848)->mField00->mField48 != 0 && (*(UnkObj515090_menu **)&data_006EC848)->mField00->mField48[2] != 0 && data_006EC850 != gameframe)
         {
-            data_006EC850 = data_00628F80;
+            data_006EC850 = gameframe;
             (*(UnkObj515090_menu **)&data_006EC848)->mField00->mField48[2]();
         }
         if (state != 0)
@@ -2255,7 +2255,7 @@ void func_00515DA0(s32 arg0, UnkObj515DA0_arg1 *v, s32 arg2)
     dlSetBlend(0xB);
     dlSelectTextureKick(num);
     for (y = data_006EC878; y < 0xFF; y += h * 2)
-        dlTextureRectangle(0, y, 0x100, y + h * 2, 0, 0, w * 0x10, h * 0x10, (data_00628F80 / 3) & 1 ? 5 : 8);
+        dlTextureRectangle(0, y, 0x100, y + h * 2, 0, 0, w * 0x10, h * 0x10, (gameframe / 3) & 1 ? 5 : 8);
     data_006EC878 -= (f32) updateframesi;
     if (data_006EC878 <= (f32) -(h * 2)) data_006EC878 += (f32) (h * 2);
     ((void (*)(s32))func_002CDFA8)(v->mField0C);

@@ -606,7 +606,7 @@ void func_00337D50(s32 arg0)
 }
 
 extern s32 data_0068DC78;
-extern u32 data_00628F80;
+extern u32 gameframe;
 extern s32 data_0066EBA8;
 void func_0021D570(void *, void *, s32, f32 *, f32 *);
 void func_0021DD18(s32, s8, void *);
@@ -657,11 +657,11 @@ void func_003341C0(UnkObj3341C0 *arg0)
     UnkObj3341C0_temp_t1 *point;
     f32 length;
 
-    if (data->mField144 != 0 && (u32)(data->mField144 + (s32)data->mField98 * data_0066EBA8) >= data_00628F80)
+    if (data->mField144 != 0 && (u32)(data->mField144 + (s32)data->mField98 * data_0066EBA8) >= gameframe)
     {
         return;
     }
-    data->mField144 = data_00628F80;
+    data->mField144 = gameframe;
     func_00191DF8(mtx, arg0, 1, 0);
     mesh = *(s32 **)((u8 *)arg0->mField04 + 4);
     point = *(UnkObj3341C0_temp_t1 **)((u8 *)mesh - *mesh * 0xB0 + 0x6C);

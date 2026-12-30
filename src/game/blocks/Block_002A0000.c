@@ -108,7 +108,7 @@ void func_002A3018(s32 arg0, UnkObj2A3018_arg1 *arg1, f32 fparg0)
     return;
 }
 
-extern s32 data_00628F80;
+extern s32 gameframe;
 
 /* Synthesized from m2c (0x002A3658) */
 typedef struct UnkObj2A3658
@@ -147,7 +147,7 @@ void func_002A3658(UnkObj2A3658 *arg0)
         Wheel *wheel = &((Wheel *)((u8 *)data + 0x17C))[i];
         f32 speed = 0.0f;
 
-        if (wheel->load > 0.0f && (u32)(data_00628F80 - wheel->since) < 10)
+        if (wheel->load > 0.0f && (u32)(gameframe - wheel->since) < 10)
         {
             recent++;
         }

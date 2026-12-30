@@ -462,7 +462,8 @@ typedef struct UnkObj464018_elem
     s32 mField268; /* 0x268 */
 } UnkObj464018_elem;
 
-void func_00464018(void)
+// name: TS2 OPM53 SCUS-97176 symtab ingamemenuGfxPlayerAfter (menu/ingame.c)
+void ingamemenuGfxPlayerAfter(void)
 {
     s32 hidden = 0;
     UnkObj464018_temp_s1 *menu = (void *)func_00158A30();

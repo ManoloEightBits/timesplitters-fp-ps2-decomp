@@ -156,7 +156,7 @@ void func_004E8740(void)
 }
 
 void func_001B8C48();
-extern s32 data_00628F80;
+extern s32 gameframe;
 s32 func_00188C10(void *, f32);
 void func_0018C060(void *, s32, void *);
 s32 func_001B8DA0();
@@ -227,7 +227,7 @@ void func_004EB9F0(UnkObj4EB9F0 *arg0)
         }
         else
         {
-            if ((((UnkObj4EB9F0_temp_s1 *)temp_s1)->mField0C == 2) && ((data_00628F80 - func_002955A0(temp_s2)) < 0xA))
+            if ((((UnkObj4EB9F0_temp_s1 *)temp_s1)->mField0C == 2) && ((gameframe - func_002955A0(temp_s2)) < 0xA))
             {
                 var_s3 = ((void *)0);
                 temp_v0 = func_00294C28(temp_s2);

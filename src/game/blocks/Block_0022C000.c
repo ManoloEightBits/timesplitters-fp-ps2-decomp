@@ -517,7 +517,7 @@ void weatherSet(s32 arg0, s32 *arg1)
     ((Weather *)&weather)->mField10 = 0;
 }
 
-extern s32 data_00646008;
+extern s32 roombb;
 
 /* Synthesized from m2c (0x0022CBD0) */
 
@@ -532,7 +532,7 @@ s32 func_0022CBD0(s32 *arg0)
 
     for (i = 0; fly->rooms[i] != 0 && i < 4; i++)
     {
-        sum += part * ((struct { char pad00[0xAC]; f32 mFieldAC; char padB0[4]; } *)data_00646008)[fly->rooms[i]].mFieldAC;
+        sum += part * ((struct { char pad00[0xAC]; f32 mFieldAC; char padB0[4]; } *)roombb)[fly->rooms[i]].mFieldAC;
         if (pick < sum)
         {
             return fly->rooms[i];
@@ -620,7 +620,7 @@ void weatherFireFlyRestart(void)
         fly->mField40 = 0.0f;
         for (; fly->rooms[n] != 0 && n < 4; n++)
         {
-            fly->mField40 += ((struct { char pad00[0xAC]; f32 mFieldAC; char padB0[4]; } *)data_00646008)[fly->rooms[n]].mFieldAC;
+            fly->mField40 += ((struct { char pad00[0xAC]; f32 mFieldAC; char padB0[4]; } *)roombb)[fly->rooms[n]].mFieldAC;
         }
         fly++;
     } while (fly < (Fly *)&data_00660DE8 + 4);

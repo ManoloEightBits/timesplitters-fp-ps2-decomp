@@ -36,7 +36,7 @@ void lgAudClose(s32);                       // 0x005B4428
 s32 func_005B4CC0(s32, s32, s32);             // 0x005B4CC0
 s32 func_005B4DB8(s32, s32, s32);             // 0x005B4DB8
 extern char data_006EFFF8;
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern s32 data_0066EBA8;
 extern s32 data_006B3CD4;
 extern s32 data_006EFF80;
@@ -264,7 +264,7 @@ s32 func_00531108()
 void func_00531140(s32 arg0)
 {
     data_0083BBC4 = arg0;
-    data_0083BBC0 = data_00628F80;
+    data_0083BBC0 = gameframe;
 }
 
 void func_00531178()
@@ -276,7 +276,7 @@ s32 func_00531238()
 {
     s32 var_v0;
 
-    if ((data_0083BBC4 == -1) || (var_v0 = 1, (((data_0083BBC0 + (data_0066EBA8 * 0xA)) < data_00628F80) == 0)))
+    if ((data_0083BBC4 == -1) || (var_v0 = 1, (((data_0083BBC0 + (data_0066EBA8 * 0xA)) < gameframe) == 0)))
     {
         var_v0 = 0;
     }
@@ -639,7 +639,7 @@ void func_00530FD8(s32 arg0, s32 arg1, s32 arg2)
     if (data_006EFFE8 != 0)
     {
         func_00530E40(&data_0083B9E0, arg0, arg1);
-        *(s32 *)((arg2 * 4) + (u8 *)&data_0083B9C0) = data_00628F80;
+        *(s32 *)((arg2 * 4) + (u8 *)&data_0083B9C0) = gameframe;
     }
 }
 

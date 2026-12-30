@@ -390,6 +390,24 @@ Looked at and not named: `0x00199658` to `0x00199950` stand where TS2 has `starf
 `0x00174590` (`bumpmapEnd`, empty), `0x001B5490` (`obEnd`), `0x002C2B98` (`musicStopClose`), `0x0010E238` (`controllerTick`), `0x0044C1C8`
 (`loadingReset`) and `0x001363F0` (`packfileRestart`, called from another place) have one proof only.
 
+**Sweep of 2026-12-30, 20 functions and 8 variables**, opened by the names of the sweep before. `bossMainLoop` ties most of them: it calls
+one function of each module, in TS2's order.
+
+| TS2 file | Names |
+| --- | --- |
+| `boss/boss.c` | `bossMainLoop` (`0x00100AD0`: `windowSetCurrent`, `netGetNumLocalPlayers`, `lvTickBefore`, `lvTickView`, `lvTickAfter` in order, between the DMA helpers and `cpuMain`; 1,920 bytes, 1,872 in TS2) |
+| called by it, between functions already named | `memdbTick` (`0x00108698`: swaps the two halves of the buffer), `memTick` (`0x00107918`, empty in both), `emTick` (`0x002CF4D8`: `DecodeFirstMovie`), `netPlayerTick` (`0x004F7218`: calls `lvTickPlayer` twice), `zbtestAdvanceAddPtr` (`0x002CB838`), `camRenderCurrentView` (`0x001C3C50`), `camRenderCurrentViewOverlay` (`0x001C4188`) |
+| `cam/cam.c`, `lv/lv.c`, `bg/bg.c` | `camSetPerspectiveMatrix` (`0x001C3318`: called by `camTick` and `camCutsceneTick`), `camCutsceneTick` (`0x001C5728`); `lvTickPlayer` (`0x003086C8`, between `lvTickView` and `lvGfxPlayer`); `bgPortalTick` (`0x0016E170`: called by `lvTickView` and `lvTickPlayer`) |
+| `menu/ingame.c` | `ingamemenuGfxPlayerBefore` (`0x00463BE0`), `ingamemenuGfxPlayerAfter` (`0x00464018`): called in that order by `camRenderCurrentViewOverlay` |
+| `fx/imageproc.c` | `ipTick` (`0x001FCED0`: called by `lvTickBefore`), `imageProcPointTick` (`0x001FC380`: called by it, just before `imageProcAddHeatToPoint`) |
+| `ob/ob.c`, `net/net.c` | `obRestart` (`0x001744A0`), `obReset` (`0x00174520`), `netRestart` (`0x004F0190`), `netReset` (`0x004F0110`): each `...Restart` is called by `lvRestartBefore` and by its `...Reset`, and that one by `lvResetBefore` |
+| variables | `numtimers`, `timers`, `gameframe` (`timerNew` and `timerTick` use them in the same order); `imagefx` (`ipGet`, `ipCurrent`); `roombb`, `portaldata`, `levelrooms`, `levelvolumes` (`bgReset` and `bgEnd` write them in the same order) |
+
+One proof only, not named: `frontSet` (`0x0013B340`) and `frontGfx` (`0x00308F88`; ours come in another order in the overlay), `netTick`
+(`0x004F1490`), `weatherSnowTick` (`0x0022A048`) and `weatherRainTick` (`0x0022A9B8`; ours are called by the `...Gfx`), `imageProcSectorGfx`
+(`0x001FC660`), `lvGetChrTypeNumFromSetup` (`0x001D3698`), `ambientlightPreload` (`0x00227550`). The speech codec (`0x005B4FF8..0x005C55D8`)
+is not in TS2: `ts2_library.py` finds none of it.
+
 Likely but not named, for want of a second proof: `HitTestLineCylinder` (`0x00117FA0`), `moveTestDoSlide` (`0x001BE3F0`), `ricochetsfx` (`0x001D84C8`), `zbtestAddPoint` (`0x002CB540`), `GetXOffset` (`0x0010ABC0`), `pickupCheckDisappearance` (`0x001B6220`), `hittestLinePoly` (`0x00119510`). `0x002CF230` is `handler` of `em/em.c`,
 too common a word for a global name. `func_00277F18` stands where TS2 calls `newrnd`, but its code is another.
 
@@ -403,7 +421,7 @@ The fields of TS2's `ViewDef_s` and `window_s` in the same order. Up to `particl
 `pos` comes 0xC bytes later here and the vectors after it 0xA8 or more. What fixes each one: `camTick` points the four
 matrix pointers at `+0x000`, `+0x080`, `+0x100` and `+0x180`; `windowSetEx` computes every field of the window from its four
 edges; `func_001BEC10` stores `pos` and the room it finds for it twice (`room`, `lastroom`); `camInitViewData` starts `up` at
-(0, 1, 0) and `right` at (1, 0, 0); `func_001C3318` stores a tangent and then that by the aspect (the half height and half
+(0, 1, 0) and `right` at (1, 0, 0); `camSetPerspectiveMatrix` stores a tangent and then that by the aspect (the half height and half
 width). `lookat`, `lookdir`, `fovy` and `destfovy` follow from the order and from how they are used. Unnamed: `+0x288`,
 `+0x2A8` and what lies after `+0x38C`.
 

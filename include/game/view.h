@@ -59,7 +59,7 @@ typedef struct ViewDef_s
     f32 lookdir[3];               /* 0x0358 */
     f32 up[3];                    /* 0x0364: (0, 1, 0) at first (camInitViewData) */
     f32 right[3];                 /* 0x0370: (1, 0, 0) at first */
-    f32 cam1mfrustrumhalfheight;  /* 0x037C: from the tangent of the angle (func_001C3318) */
+    f32 cam1mfrustrumhalfheight;  /* 0x037C: from the tangent of the angle (camSetPerspectiveMatrix) */
     f32 cam1mfrustrumhalfwidth;   /* 0x0380: that by the aspect */
     f32 fovy;                     /* 0x0384 */
     f32 destfovy;                 /* 0x0388 */

@@ -6,7 +6,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_004F0190(void);                                // 0x004F0190
+void netRestart(void);                                // 0x004F0190
 void func_004F02C0(void);                                // 0x004F02C0
 void func_004F3D30(void *, s32, s32, s32, s32, s32); // 0x004F3D30
 void func_004F5EB0();                                // 0x004F5EB0
@@ -42,10 +42,11 @@ void func_004F00E8()
     func_004F02C0();
 }
 
-void func_004F0110()
+// name: TS2 OPM53 SCUS-97176 symtab netReset (net/net.c)
+void netReset()
 {
     data_006E3CB8 = 0;
-    func_004F0190();
+    netRestart();
 }
 
 void func_004F0140(s32 arg0)
@@ -610,7 +611,8 @@ typedef struct UnkObj4F0190_row
     s32 mField308; /* 0x308 */
 } UnkObj4F0190_row;
 
-void func_004F0190(void)
+// name: TS2 OPM53 SCUS-97176 symtab netRestart (net/net.c)
+void netRestart(void)
 {
     s32 var_t2;
 

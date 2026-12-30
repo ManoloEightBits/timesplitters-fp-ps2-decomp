@@ -10,7 +10,7 @@
 s32 memAlloc(s32, s32);                                               // 0x001079D8
 void gunfxRestart();                                                      // 0x001F8C70
 void func_002D9A38(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); // 0x002D9A38
-extern char data_00802560;
+extern char imagefx;
 extern s32 data_00658AE0;
 extern s32 data_00658AE4;
 extern s32 data_0066EBA4;
@@ -51,7 +51,7 @@ void func_001FAB10()
 // name: TS2 OPM53 SCUS-97176 symtab ipGet (fx/imageproc.c)
 void *ipGet(s32 arg0)
 {
-    return (arg0 * 0x1D8) + &data_00802560;
+    return (arg0 * 0x1D8) + &imagefx;
 }
 
 void func_001FB2F0()
@@ -73,7 +73,7 @@ void func_001FB698(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 // name: TS2 OPM53 SCUS-97176 symtab ipCurrent (fx/imageproc.c)
 void *ipCurrent(void)
 {
-    return (currentview->num * 0x1D8) + &data_00802560;
+    return (currentview->num * 0x1D8) + &imagefx;
 }
 
 void func_001FA350(s32 arg0, s32 arg1);

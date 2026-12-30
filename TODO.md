@@ -28,7 +28,7 @@ State: 10,891 functions, 26.636% of the EE code (libraries 49.695%), rebuild byt
    `func_00561360` (4 of 78), `func_005653A0` (6 of 66), `func_0059C640` (5 of 32), `func_0059D470`.
 4. **The game's drafts the permuter improved:** about 1,950 closer forms are saved and `closest.py --saved` has not been run on them.
    Another run over the libraries gives little: the third found no match in 25 minutes (52 drafts closer, saved).
-5. **Names with one proof only** (`docs/BINARY.md`, "Second sweep of 2026-12-29", last paragraph): `obEnd`, `musicStopClose`,
+5. **Names with one proof only** (`docs/BINARY.md`, last paragraphs of "Second sweep of 2026-12-29" and "Sweep of 2026-12-30"): `obEnd`, `musicStopClose`,
    `controllerTick`, `loadingReset`, `packfileRestart`, `bumpmapEnd`. The new names give more context to `ts2_calls.py votes` and `lay`.
 6. **Readability:** `func_00124050`, `func_001B5230`, `func_001C9560`, `func_00250CA8`, `func_0033ED18`, `func_0047D9B0`, `func_004BE300` and
    `func_004DFE68` keep `tmp` or other marks of the search. `func_00375AC8` matches alone but not in its block.
@@ -101,7 +101,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      without) but is not the main cause, and no single cause stands out. Solving the closest by hand shows which rules are missing:
      the first seven gave `index_loops.py`, and the next groups (20 more by hand) the rules of `game_idioms.py`, zeros that are
      `0.0f`, addresses written as numbers and loops that count down (`docs/MATCHING.md`). Open after some tries: `func_003B8788`,
-     `func_004E2B60`, `func_0016AFE0`, `func_001C3318`, `func_00340280`, `func_003BA710`, `func_00469680`, `func_004E3D90`, `func_00374640`,
+     `func_004E2B60`, `func_0016AFE0`, `camSetPerspectiveMatrix`, `func_00340280`, `func_003BA710`, `func_00469680`, `func_004E3D90`, `func_00374640`,
      `func_00480590`, `func_004B5AA0`, `func_0028AA10`, `func_002BE650`, `func_00514DD0`, `func_00512640`, `func_002DDBC0`,
      `func_004A3D60`, `func_00504190`, `func_002CB390`, `func_00176A78`; `func_001C7C68` is solved but clashes with its block.
      The converter dropped `data_X = arg0;` until 2026-12-23: check with `draft_losses.py` after each change. Reordering statements (approved the same day) gave 3 matches in 508 and is closed.
@@ -210,7 +210,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      answer to 0 again in every test), and about 50 drafts over 264 bytes nobody has read. Then the module 0x00460000 (the
      controls menu; its functions share the settings of each player, `data_00643678`, 0x1E8 bytes for each `data_00643670`): 2026-12-24,
      29 functions written again as plain C with `draft_edits.py`, from `func_00462128` (1,592 bytes) and `func_0046BD88` (1,464) down.
-     One step away there: `func_00463BE0` (`$f23` and `$f24` swapped between the two factors that start at 1.0), `func_004667A8` (the
+     One step away there: `ingamemenuGfxPlayerBefore` (`$f23` and `$f24` swapped between the two factors that start at 1.0), `func_004667A8` (the
      store of `data_006B6BB8` comes one instruction earlier), `func_004628E8` and `func_00462AB0` (the two colours in `$s1` and `$s2`
      swapped). Not finished: `func_00462C70`, `func_004676D0`, `func_00464BA0`, `ingamemenuRestart`, `func_0046C7D0`, `func_0046D8C8`,
      `func_0046A880`, `func_004664A0`, `func_00464668`, `func_00460A38`, and outside it `func_002515D0`. Close elsewhere: `func_0026D830` (944 bytes, 4.5), `func_00142930` (2.5), `func_002047C8` (two registers swapped), `func_0029A930` (the
@@ -314,7 +314,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      too many arguments (`func_00104B28`) or too few (`func_0014E8F0`, `func_005D9A18`). (`func_0043BD30`, `func_00468618`,
      `func_004A5990`, `func_00535DC0`, `func_0043F488`, `func_00447EF8`, `func_005204B8`, `func_00539300` now match.) `func_0014E8F0`
      is still `void` where it is defined.
-   - Larger drafts a few words away (2026-12-22): `func_00569940`, `func_001C3318`, `func_004100D0`, `func_00323858` (4). In several,
+   - Larger drafts a few words away (2026-12-22): `func_00569940`, `camSetPerspectiveMatrix`, `func_004100D0`, `func_00323858` (4). In several,
      an offset is multiplied by the size of what the pointer points to. (`func_005139E8`, `func_0051FCF0`, `func_0051B228`,
      `func_0051B588`, `func_0022AE80`, `propDeleteCore` now match.)
    - More causes from `near --status regs` and `near --status diff --max-diffs 6`.

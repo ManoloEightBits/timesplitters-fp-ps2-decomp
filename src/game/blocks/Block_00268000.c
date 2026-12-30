@@ -189,7 +189,7 @@ void func_0026A4F8(void)
     data_00661CE0 = func_0018E8D0(0xE5, &sp0, &sp0, 0, 0);
 }
 
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern f32 data_00661CF8;
 extern f32 data_00661CFC;
 extern s32 data_00668718;
@@ -251,11 +251,11 @@ void func_00268840(void)
         }
         else
         {
-            light = (((f32 *)&data_00669400)[(s32)(((f32)(data_00628F80 % 30) / 30.0f) * 325.9493f + 0.5f) & 0x7FF] * 0.5f + 0.5f) * 70.0f + 80.0f;
+            light = (((f32 *)&data_00669400)[(s32)(((f32)(gameframe % 30) / 30.0f) * 325.9493f + 0.5f) & 0x7FF] * 0.5f + 0.5f) * 70.0f + 80.0f;
         }
         if (player->mFieldE1C != 0)
         {
-            light = (f32)(data_00628F80 % 15) / 15.0f * 155.0f + 100.0f;
+            light = (f32)(gameframe % 15) / 15.0f * 155.0f + 100.0f;
         }
         colour = (u8)(u32)(hud[1] * light) | 0x3C231900;
         dlTextureRectangle((s32)((f32)x - (f32)size * data_00661CF8), (s32)((f32)y - (f32)size * data_00661CFC), (s32)((f32)x + (f32)size * data_00661CF8), (s32)((f32)y + (f32)size * data_00661CFC), 0, 0, ((UnkObj268840_img *)(texture * 0x68 + *(s32 *)thistexbuf))->w * 0x10, ((UnkObj268840_img *)(texture * 0x68 + *(s32 *)thistexbuf))->h * 0x10, colour);

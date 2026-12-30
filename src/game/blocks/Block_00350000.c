@@ -145,7 +145,7 @@ void func_00353100(void)
 
 }
 
-extern s32 data_00628F80;
+extern s32 gameframe;
 
 /* Synthesized from m2c (0x003532C0) */
 typedef struct UnkObj3532C0_elem
@@ -161,7 +161,7 @@ f32 func_003532C0(void)
 
     if ((((UnkObj3532C0_elem *)(u8 *)(&data_00828700))->mField00 >= 0) && (((UnkObj3532C0_elem *)(u8 *)(&data_00828700))->mField08 > 0.0f))
     {
-        var_f0 = 1.0f - (((1.0f / (f32) data_0066EBA8) * (f32) (data_00628F80 - ((UnkObj3532C0_elem *)(u8 *)(&data_00828700))->mField04)) / ((UnkObj3532C0_elem *)(u8 *)(&data_00828700))->mField08);
+        var_f0 = 1.0f - (((1.0f / (f32) data_0066EBA8) * (f32) (gameframe - ((UnkObj3532C0_elem *)(u8 *)(&data_00828700))->mField04)) / ((UnkObj3532C0_elem *)(u8 *)(&data_00828700))->mField08);
     }
     else
     {
@@ -195,7 +195,7 @@ typedef struct UnkObj353218_elem
 
 void func_00353218(void)
 {
-    if ((((UnkObj353218_elem *)(u8 *)(&data_00828700))->mField00 >= 0) && ((((UnkObj353218_elem *)(u8 *)(&data_00828700))->mField08 * (f32) data_0066EBA8) < (f32) (data_00628F80 - ((UnkObj353218_elem *)(u8 *)(&data_00828700))->mField04)))
+    if ((((UnkObj353218_elem *)(u8 *)(&data_00828700))->mField00 >= 0) && ((((UnkObj353218_elem *)(u8 *)(&data_00828700))->mField08 * (f32) data_0066EBA8) < (f32) (gameframe - ((UnkObj353218_elem *)(u8 *)(&data_00828700))->mField04)))
     {
         func_00375F68(((UnkObj353218_elem *)(u8 *)(&data_00828700))->mField00, 0.0f);
         ((UnkObj353218_elem *)(u8 *)(&lvinfo))->mField54 = (s32) (((UnkObj353218_elem *)(u8 *)(&lvinfo))->mField54 | 0x10000);

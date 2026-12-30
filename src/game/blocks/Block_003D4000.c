@@ -121,7 +121,7 @@ void func_003D4400(void)
     ((UnkObj3D4400_data_0066B964 *)data_0066B964)->mField18 = -1;
 }
 
-extern s32 data_00628F80;
+extern s32 gameframe;
 
 /* Synthesized from m2c (0x003D4538) */
 typedef struct UnkObj3D4538_temp_t2
@@ -137,7 +137,7 @@ void func_003D4538(s32 arg0, s32 arg1)
 
     temp_t2 = (data_0066B964 + (arg0 * 0x10)) - 0x10;
     ((UnkObj3D4538_temp_t2 *)temp_t2)->mField08 = arg1;
-    ((UnkObj3D4538_temp_t2 *)temp_t2)->mField0C = (s32) data_00628F80;
+    ((UnkObj3D4538_temp_t2 *)temp_t2)->mField0C = (s32) gameframe;
 }
 
 extern s32 data_006B0940;

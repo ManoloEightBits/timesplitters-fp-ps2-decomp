@@ -111,8 +111,8 @@ void func_00168640(UnkObj168640 *arg0)
 extern s32 data_00646060;
 extern s32 data_007CC280;
 extern s32 data_007CC2A8;
-extern s32 data_00645FF8;
-extern s32 data_00646008;
+extern s32 portaldata;
+extern s32 roombb;
 extern s32 data_00646034;
 extern s32 bgNumRooms;
 extern s32 roomprops;
@@ -127,9 +127,9 @@ void bgEnd(void)
 {
     if (data_0076E880 == 0)
     {
-        data_00646008 = 0;
+        roombb = 0;
         data_007CC280 = 0;
-        data_00645FF8 = 0;
+        portaldata = 0;
         roomprops = 0;
         data_00646060 = 0;
         bgNumRooms = 0;
@@ -299,7 +299,7 @@ void func_001686B8(UnkObj1686B8 *arg0)
 
 extern s32 data_00646074;
 extern void * data_00646078;
-extern s32 data_0064600C;
+extern s32 levelrooms;
 extern s32 lvlevelnum;
 void func_00165200();
 void func_00166328();
@@ -349,7 +349,7 @@ void bgRestart(void)
     data_00646074 = 0;
     for (i = 0; i < data_00646060; i++)
     {
-        ((UnkObj16AE98_elem *)(u8 *)(((void **)((u8 *)data_0064600C + 4))[i]))->mField16 = 0;
+        ((UnkObj16AE98_elem *)(u8 *)(((void **)((u8 *)levelrooms + 4))[i]))->mField16 = 0;
     }
     func_0016B0F0();
     return;

@@ -154,7 +154,7 @@ s32 func_003DE5F0(UnkObj3DE5F0 *arg0, s32 arg1)
     return var_v0;
 }
 
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
 
@@ -185,7 +185,7 @@ void func_003DDD50(UnkObj3DDD50 *arg0)
     s32 temp_t1;
     void *temp_t0;
 
-    temp_t1 = data_00628F80 - arg0->mFieldA8C;
+    temp_t1 = gameframe - arg0->mFieldA8C;
     temp_t0 = arg0->mField00;
     if (temp_t1 > 0)
     {
@@ -200,7 +200,7 @@ void func_003DDD50(UnkObj3DDD50 *arg0)
             arg0->mFieldA80 = (f32) ((UnkObj3DDD50_temp_t0 *)temp_t0)->mField68;
             arg0->mFieldA84 = (f32) ((UnkObj3DDD50_temp_t0 *)temp_t0)->mField6C;
         }
-        arg0->mFieldA8C = (s32) data_00628F80;
+        arg0->mFieldA8C = (s32) gameframe;
     }
 }
 

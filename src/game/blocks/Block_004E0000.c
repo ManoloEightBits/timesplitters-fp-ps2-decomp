@@ -121,7 +121,7 @@ void func_004E3D40(void)
     func_005D7F08(&data_00832638, 0, 0x580);
 }
 
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern s32 data_00831CE8;
 extern s32 data_00831F40;
 extern s32 data_00831F44;
@@ -132,10 +132,10 @@ s32 func_004E0100(void *, s32);
 void func_004E0258(void)
 {
     data_00831F4C = 1.0f;
-    if (data_00831F44 < data_00628F80)
+    if (data_00831F44 < gameframe)
     {
         data_00831F40 = func_004E0100(&data_00831CE8, 0x32);
-        data_00831F44 = data_00628F80;
+        data_00831F44 = gameframe;
     }
 }
 

@@ -253,7 +253,7 @@ void func_0013F530(void)
 }
 
 extern u8 data_00628EE0;
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern s32 data_00653B00;
 extern s32 data_0066EBA8;
 
@@ -291,7 +291,7 @@ void func_0013D8A0(void)
     if (temp_f3 < temp_f0)
     {
         var_f2 = temp_f0;
-        if ((data_0066EBA8 * 5) < (data_00628F80 - ((UnkObj13D8A0_temp_a6 *)temp_a6)->mField1D4))
+        if ((data_0066EBA8 * 5) < (gameframe - ((UnkObj13D8A0_temp_a6 *)temp_a6)->mField1D4))
         {
             temp_f0_2 = temp_f3 + 0.003f;
             f32 tmp1 = var_f2;

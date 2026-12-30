@@ -132,7 +132,7 @@ void func_00455DA0(UnkObj455DA0 *arg0, f32 fparg0)
     }
 }
 
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern s32 data_0082D8A0;
 s32 func_0055D140(void *, void *);
 
@@ -172,7 +172,7 @@ void func_00456728(s32 arg0)
             }
             else if (temp_v0 == 1)
             {
-                data_0082D8A0 = data_00628F80;
+                data_0082D8A0 = gameframe;
             }
         }
     }
@@ -357,7 +357,7 @@ void func_00456818(s32 arg0)
             }
             else if (temp_v0 == 1)
             {
-                data_0082D8A0 = data_00628F80;
+                data_0082D8A0 = gameframe;
             }
         }
     }

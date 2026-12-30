@@ -1206,7 +1206,7 @@ s32 func_005197F0(UnkObj5197F0 *arg0, UnkObj5197F0_arg1 *arg1, f32 fparg0)
     return fabsf(arg1->mField00 - arg0->mField38) < 2.0f && fabsf(arg1->mField04 - arg0->mField3C) < 2.0f;
 }
 
-extern s32 data_00628F80;
+extern s32 gameframe;
 s32 func_0010AAA8(s32);
 void func_0010D4B0(s32, s32, s32, f32, f32);
 void func_005141A0(s32, f32, f32);
@@ -1224,7 +1224,7 @@ void func_00519A40(s32 arg0)
     {
         s32 font = func_0010AAA8(0x1A);
 
-        if (data_00628F80 >> 5 & 1)
+        if (gameframe >> 5 & 1)
         {
             func_0010D4B0(func_00104B28(0x1137), 0, 0, (f32)(box[1] + 0xF), (f32)(box[3] + 0x2D));
         }

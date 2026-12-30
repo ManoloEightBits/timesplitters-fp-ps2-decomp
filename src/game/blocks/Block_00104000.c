@@ -105,7 +105,8 @@ void func_001078D0()
     }
 }
 
-void func_00107918()
+// name: TS2 OPM53 SCUS-97176 symtab memTick (mem/mem.c)
+void memTick()
 {
 }
 

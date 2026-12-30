@@ -19,7 +19,7 @@ void func_00179E08(s32 arg0)
 
 extern s32 data_006460E4;
 extern s32 data_006460E8;
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern s32 data_0066EBA8;
 s32 memdbAlloc(s32);
 void matrixTrans(s32, f32, f32, f32);
@@ -33,11 +33,11 @@ s32 func_00178708(void)
     f32 temp_f21;
     s32 temp_v0;
 
-    if (data_006460E4 != data_00628F80)
+    if (data_006460E4 != gameframe)
     {
         temp_f21 = 0.5f;
-        temp_f20 = func_005CB560((f32) data_00628F80 * (1.0f / (f32) data_0066EBA8) * temp_f21, 1.0f);
-        data_006460E4 = data_00628F80;
+        temp_f20 = func_005CB560((f32) gameframe * (1.0f / (f32) data_0066EBA8) * temp_f21, 1.0f);
+        data_006460E4 = gameframe;
         temp_v0 = memdbAlloc(0x40);
         data_006460E8 = temp_v0;
         matrixTrans(temp_v0, 0.0f, temp_f20, 0.0f);

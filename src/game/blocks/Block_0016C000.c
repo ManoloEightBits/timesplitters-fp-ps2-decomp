@@ -10,13 +10,13 @@
 
 s32 func_0016C528(s32, s32, s32);                                               // 0x0016C528
 void bgLineTest(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); // 0x0016F018
-extern s32 data_00646008;
-extern s32 data_0064600C;
+extern s32 roombb;
+extern s32 levelrooms;
 extern s32 roomprops;
 
 s32 func_0016C600(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    if (data_00646008 != 0)
+    if (roombb != 0)
     {
         return func_0016C528(arg1, arg2, arg3);
     }
@@ -99,7 +99,7 @@ void func_0016F360(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 
 s32 func_0016F910(s32 arg0)
 {
-    return *(s32 *)((arg0 * 4) + data_0064600C);
+    return *(s32 *)((arg0 * 4) + levelrooms);
 }
 
 extern s32 bgNumRooms;
@@ -110,7 +110,8 @@ void func_00170058();
 
 /* Synthesized from m2c (0x0016E170) */
 
-void func_0016E170(void)
+// name: TS2 OPM53 SCUS-97176 symtab bgPortalTick (bg/bg.c)
+void bgPortalTick(void)
 {
     s32 var_s0;
 
@@ -128,7 +129,7 @@ void func_0016E170(void)
     }
 }
 
-extern s32 data_00645FF8;
+extern s32 portaldata;
 
 /* Synthesized from m2c (0x0016C658) */
 typedef struct UnkObj16C658_arg1
@@ -158,7 +159,7 @@ void func_0016C658(s32 arg0, UnkObj16C658_arg1 *arg1, UnkObj16C658_arg2 *arg2)
 {
     void *temp_a0;
 
-    temp_a0 = (arg0 * 0xB4) + data_00646008;
+    temp_a0 = (arg0 * 0xB4) + roombb;
     arg1->mField00 = (f32) ((UnkObj16C658_temp_a0 *)temp_a0)->mField10;
     arg1->mField04 = (f32) ((UnkObj16C658_temp_a0 *)temp_a0)->mField14;
     arg1->mField08 = (f32) ((UnkObj16C658_temp_a0 *)temp_a0)->mField18;
@@ -194,7 +195,7 @@ s32 func_0016C6B8(s32 arg0, UnkObj16C6B8_arg1 *arg1)
     void *temp_t3;
 
     temp_f1 = arg1->mField00;
-    temp_t3 = data_00646008 + (arg0 * 0xB4);
+    temp_t3 = roombb + (arg0 * 0xB4);
     var_v0 = 0;
     if ((((UnkObj16C6B8_temp_t3 *)temp_t3)->mField10 < temp_f1) && (temp_f1 < ((UnkObj16C6B8_temp_t3 *)temp_t3)->mField1C))
     {
@@ -222,7 +223,7 @@ void func_0016C8E0(s32 arg0, s32 arg1)
 {
     void *temp_a0;
 
-    temp_a0 = (arg0 * 0xB4) + data_00646008;
+    temp_a0 = (arg0 * 0xB4) + roombb;
     ((UnkObj16C8E0_temp_a0 *)temp_a0)->mFieldB2 = (u16) (((UnkObj16C8E0_temp_a0 *)temp_a0)->mFieldB2 | arg1);
 }
 
@@ -237,7 +238,7 @@ void func_0016D050(s32 arg0)
 {
     void *temp_a0;
 
-    temp_a0 = *(s32 *)((arg0 * 4) + data_0064600C);
+    temp_a0 = *(s32 *)((arg0 * 4) + levelrooms);
     if (temp_a0 != ((void *)0))
     {
         ((UnkObj16D050_temp_a0 *)temp_a0)->mField16 = -1;
@@ -255,7 +256,7 @@ void func_0016D090(s32 arg0)
 {
     void *temp_a0;
 
-    temp_a0 = *(s32 *)((arg0 * 4) + data_0064600C);
+    temp_a0 = *(s32 *)((arg0 * 4) + levelrooms);
     if (temp_a0 != ((void *)0))
     {
         ((UnkObj16D090_temp_a0 *)temp_a0)->mField16 = 0;
@@ -273,7 +274,7 @@ void func_0016D0C8(s32 arg0, s32 arg1)
 {
     void *temp_a0;
 
-    temp_a0 = *(s32 *)((arg0 * 4) + data_0064600C);
+    temp_a0 = *(s32 *)((arg0 * 4) + levelrooms);
     if (temp_a0 != ((void *)0))
     {
         ((UnkObj16D0C8_temp_a0 *)temp_a0)->mField16 = (u16) (((UnkObj16D0C8_temp_a0 *)temp_a0)->mField16 | (1 << arg1));
@@ -291,7 +292,7 @@ void func_0016D110(s32 arg0, s32 arg1)
 {
     void *temp_a0;
 
-    temp_a0 = *(s32 *)((arg0 * 4) + data_0064600C);
+    temp_a0 = *(s32 *)((arg0 * 4) + levelrooms);
     if (temp_a0 != ((void *)0))
     {
         ((UnkObj16D110_temp_a0 *)temp_a0)->mField16 = (u16) (((UnkObj16D110_temp_a0 *)temp_a0)->mField16 & ~(1 << arg1));
@@ -312,7 +313,7 @@ void func_0016D160(s32 arg0, s32 arg1)
     u16 temp_t0;
     void *temp_t1;
 
-    temp_t1 = data_00645FF8 + (arg0 * 0x28);
+    temp_t1 = portaldata + (arg0 * 0x28);
     temp_t0 = ((UnkObj16D160_temp_t1 *)temp_t1)->mField20;
     if (!(((s32) temp_t0 >> arg1) & 1))
     {
@@ -336,7 +337,7 @@ void func_0016D1C0(s32 arg0, s32 arg1)
     void *temp_t0;
 
     temp_t1 = 1 << arg1;
-    temp_t0 = data_00645FF8 + (arg0 * 0x28);
+    temp_t0 = portaldata + (arg0 * 0x28);
     ((UnkObj16D1C0_temp_t0 *)temp_t0)->mField20 = (u16) (((UnkObj16D1C0_temp_t0 *)temp_t0)->mField20 | temp_t1);
     ((UnkObj16D1C0_temp_t0 *)temp_t0)->mField22 = (u16) (((UnkObj16D1C0_temp_t0 *)temp_t0)->mField22 & ~temp_t1);
 }
@@ -351,7 +352,7 @@ typedef struct UnkObj16CDD0_elem
 // name: TS2 OPM53 SCUS-97176 symtab bgGetWeather (bg/bg.c)
 s32 bgGetWeather(s32 arg0)
 {
-    return ((UnkObj16CDD0_elem *)(u8 *)(((arg0 * 0xB4) + data_00646008)))->mField0C;
+    return ((UnkObj16CDD0_elem *)(u8 *)(((arg0 * 0xB4) + roombb)))->mField0C;
 }
 
 /* Synthesized from m2c (0x0016D010) */
@@ -363,7 +364,7 @@ typedef struct UnkObj16D010_elem
 
 s32 func_0016D010(s32 arg0)
 {
-    return ((UnkObj16D010_elem *)(u8 *)(*(s32 *)((arg0 * 4) + data_0064600C)))->mField16 != 0xFFFF;
+    return ((UnkObj16D010_elem *)(u8 *)(*(s32 *)((arg0 * 4) + levelrooms)))->mField16 != 0xFFFF;
 }
 
 extern char data_00646080;
@@ -380,7 +381,7 @@ s32 func_0016CCE8(s32 arg0)
 {
     s32 *temp_v0;
 
-    temp_v0 = *(s32 *)((arg0 * 0xB4) + data_00646008);
+    temp_v0 = *(s32 *)((arg0 * 0xB4) + roombb);
     return (u8 *)temp_v0 - (*temp_v0 * 0xB0);
 }
 
@@ -751,7 +752,7 @@ void func_0016CEF0(void)
 
     for (i = 1; i <= data_00646060; i++)
     {
-        temp_t2 = (i * 0x28) + data_00645FF8;
+        temp_t2 = (i * 0x28) + portaldata;
         temp_s1 = ((UnkObj16CEF0_temp_t2 *)temp_t2)->mField20;
         if (temp_s1 != 0)
         {
@@ -876,7 +877,7 @@ s32 func_0016CB70(s32 arg0, s32 *arg1, s32 arg2)
     void *temp_t3;
 
     var_v1 = 0;
-    temp_t1 = (*(s32 **)((u8 *)(((arg0 * 0xB4) + ((s32)*(void **)&data_00646008))) + 4));
+    temp_t1 = (*(s32 **)((u8 *)(((arg0 * 0xB4) + ((s32)*(void **)&roombb))) + 4));
     var_v0 = 0;
     if (temp_t1 != ((void *)0))
     {
@@ -889,7 +890,7 @@ s32 func_0016CB70(s32 arg0, s32 *arg1, s32 arg2)
             var_a3 = arg1;
             do
             {
-                temp_t3 = *(s32 *)((*var_a4 * 4) + ((s32)*(void **)&data_0064600C));
+                temp_t3 = *(s32 *)((*var_a4 * 4) + ((s32)*(void **)&levelrooms));
                 temp_t2_3 = ((UnkObj16CB70_temp_t3 *)temp_t3)->mField00;
                 if (temp_t2_3 == arg0)
                 {
@@ -1017,7 +1018,7 @@ s32 func_0016CA38(s32 arg0, s32 *arg1, s32 arg2)
 
     var_s5 = 0;
     sp0 = arg1;
-    temp_a0 = (*(s32 **)((u8 *)(((arg0 * 0xB4) + data_00646008)) + 4));
+    temp_a0 = (*(s32 **)((u8 *)(((arg0 * 0xB4) + roombb)) + 4));
     var_v0 = 0;
     if (temp_a0 != ((void *)0))
     {
@@ -1030,7 +1031,7 @@ s32 func_0016CA38(s32 arg0, s32 *arg1, s32 arg2)
             var_s3 = temp_t2;
             do
             {
-                temp_t3 = *(s32 *)((*var_s2 * 4) + data_0064600C);
+                temp_t3 = *(s32 *)((*var_s2 * 4) + levelrooms);
                 temp_t2_3 = ((UnkObj16CA38_temp_t3 *)temp_t3)->mField00;
                 if (temp_t2_3 == arg0)
                 {

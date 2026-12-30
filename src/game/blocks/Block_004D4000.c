@@ -700,7 +700,7 @@ s32 func_004D4FB8(UnkObj4D4FB8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     return arg4;
 }
 
-extern s32 data_00646008;
+extern s32 roombb;
 struct UnkObj4D73A8;
 struct UnkObj4D73A8_arg1;
 s32 func_004D73A8(struct UnkObj4D73A8 *arg0, struct UnkObj4D73A8_arg1 *arg1);
@@ -725,7 +725,7 @@ void func_004D7458(UnkObj4D7458 *arg0)
 
     for (var_s2 = 0; var_s2 < arg0->mField30; var_s2++)
     {
-        if (func_004D73A8(arg0, data_00646008 + (((UnkObj4D7458_var_s0 *)((void *)((var_s2 * 4) + (u8 *)(((u8 *)arg0) + 0x30))))->mField08 * 0xB4) + 0x10) != 0)
+        if (func_004D73A8(arg0, roombb + (((UnkObj4D7458_var_s0 *)((void *)((var_s2 * 4) + (u8 *)(((u8 *)arg0) + 0x30))))->mField08 * 0xB4) + 0x10) != 0)
         {
             arg0->mField34 = (s32) ((UnkObj4D7458_var_s0 *)((void *)((var_s2 * 4) + (u8 *)(((u8 *)arg0) + 0x30))))->mField08;
         }
@@ -1323,7 +1323,7 @@ extern s32 data_006A7C78;
 extern s32 levelpads;
 void *padPtrFromExtref(s32);
 void *func_004D0DB8(s32);
-extern s32 data_00646008;
+extern s32 roombb;
 void *func_004CE5E8(s32);
 
 

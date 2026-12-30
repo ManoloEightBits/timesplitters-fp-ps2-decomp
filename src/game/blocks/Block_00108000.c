@@ -250,7 +250,8 @@ extern s32 data_007808F0;
 extern s32 memdbbuffer;
 
 /* Synthesized from m2c (0x00108698) */
-void func_00108698(void)
+// name: TS2 OPM53 SCUS-97176 symtab memdbTick (mem/memdb.c)
+void memdbTick(void)
 {
     s32 temp_a7;
     s32 temp_t2;

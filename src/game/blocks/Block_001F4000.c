@@ -215,7 +215,7 @@ void func_001F5190(s32 arg0)
 }
 
 extern s32 data_007FD35C;
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern char data_00655200;
 s32 newrnd();
 void func_004E1020(s32, s32, s32, s32, s32);
@@ -259,7 +259,7 @@ void func_001F7BC0(s32 arg0, s32 arg1, s32 arg2, UnkObj1F7BC0_arg3 *arg3, s32 ar
     func_004E1020(0, arg0, 0, arg1, arg2);
     if (((UnkObj1F7BC0_elem *)(u8 *)(((arg4 << 6) + &data_00655200)))->mField2C & 0x08000000)
     {
-        if (data_007FD35C < (data_00628F80 - 8))
+        if (data_007FD35C < (gameframe - 8))
         {
             goto block_2;
         }
@@ -267,7 +267,7 @@ void func_001F7BC0(s32 arg0, s32 arg1, s32 arg2, UnkObj1F7BC0_arg3 *arg3, s32 ar
     else
     {
 block_2:
-        data_007FD35C = data_00628F80;
+        data_007FD35C = gameframe;
         sp0.mField00 = arg3->mField00 * 2.5f;
         sp0.mField04 = arg3->mField04 * 2.5f;
         sp0.mField08 = arg3->mField08 * 2.5f;

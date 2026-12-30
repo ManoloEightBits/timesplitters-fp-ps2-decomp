@@ -44,7 +44,7 @@ void func_001A74E8(UnkObj1A74E8 *arg0)
     arg0->mFieldC0 = 0;
 }
 
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern s32 updateframesi;
 
 /* Synthesized from m2c (0x001A4B60) */
@@ -60,10 +60,10 @@ s32 func_001A4B60(UnkObj1A4B60 *arg0)
     s32 var_v0;
 
     var_v0 = 0;
-    if (data_00628F80 != 0)
+    if (gameframe != 0)
     {
         temp_a0 = arg0->mField90;
-        if ((temp_a0 != 0) && ((temp_a0 == data_00628F80) || (temp_a0 == (data_00628F80 - updateframesi))))
+        if ((temp_a0 != 0) && ((temp_a0 == gameframe) || (temp_a0 == (gameframe - updateframesi))))
         {
             var_v0 = 1;
         }

@@ -700,7 +700,7 @@ s32 func_004EFE38(UnkObj4EFE38 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     return var_v0;
 }
 
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern f32 data_00669388;
 extern char data_00669400;
 extern s32 data_0066EBA8;
@@ -761,7 +761,7 @@ void func_004EC858(UnkObj4EC858 *arg0)
         return;
     }
     temp_f6 = 325.9493f;
-    temp_f2_2 = (f32) data_00628F80;
+    temp_f2_2 = (f32) gameframe;
     ((UnkObj4EC858_temp_t0 *)temp_t0)->mField0C = (s32) (((UnkObj4EC858_temp_t0 *)temp_t0)->mField0C | 0x02000000);
     temp_f3 = 1.0f / (f32) data_0066EBA8;
     temp_f5 = ((UnkObj4EC858_temp_t0 *)temp_t0)->mField28 + (*(f32 *)((((s32) ((temp_f2_2 * 0.73f * temp_f6) + 0.5f) & 0x7FF) * 4) + &data_00669400) * temp_f8 * 0.41f * temp_f3);

@@ -243,7 +243,7 @@ void func_002956C8(s32 arg0, s32 arg1)
     ((UnkObj2956C8_elem *)(u8 *)((data_00814580 + ((arg0 & 0xFFFF) << 9))))->mField1C4 = arg1;
 }
 
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern s32 data_0066EBA8;
 
 /* Synthesized from m2c (0x00295520) */
@@ -261,7 +261,7 @@ f32 func_00295520(s32 arg0)
     temp_t1 = ((UnkObj295520_elem *)(u8 *)((data_00814580 + ((arg0 & 0xFFFF) << 9))))->mField1D0;
     if (temp_t1 > 0)
     {
-        var_f0 = (1.0f / (f32) data_0066EBA8) * (f32) (data_00628F80 - temp_t1);
+        var_f0 = (1.0f / (f32) data_0066EBA8) * (f32) (gameframe - temp_t1);
     }
     else
     {

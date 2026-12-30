@@ -103,7 +103,7 @@ void func_001FDDD8(void)
     func_002D8FB8(-2, -6, currentwindow->left, currentwindow->top, currentwindow->right + 1, currentwindow->bottom + 1, 2, 2, 0, 0x8080807F);
 }
 
-extern char data_00802560;
+extern char imagefx;
 
 /* Synthesized from m2c (0x001FE3E0) */
 typedef struct UnkObj1FE3E0_elem
@@ -114,7 +114,7 @@ typedef struct UnkObj1FE3E0_elem
 
 void func_001FE3E0(s32 arg0, s32 arg1)
 {
-    ((UnkObj1FE3E0_elem *)(u8 *)(((arg0 * 0x1D8) + &data_00802560)))->mField1B0 = arg1;
+    ((UnkObj1FE3E0_elem *)(u8 *)(((arg0 * 0x1D8) + &imagefx)))->mField1B0 = arg1;
 }
 
 extern s32 data_00803070;
@@ -129,17 +129,17 @@ typedef struct UnkObj1FE418_elem
 void func_001FE418(s32 arg0, f32 fparg0)
 {
     data_00803070 = 1;
-    ((UnkObj1FE418_elem *)(u8 *)(((arg0 * 0x1D8) + &data_00802560)))->mField14 = (s32) (fparg0 * 127.0f);
+    ((UnkObj1FE418_elem *)(u8 *)(((arg0 * 0x1D8) + &imagefx)))->mField14 = (s32) (fparg0 * 127.0f);
 }
 
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern char data_00669400;
 extern s32 data_0066EBA8;
 
 /* Synthesized from m2c (0x001FE950) */
 f32 func_001FE950(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2)
 {
-    return *(f32 *)((((s32) (((((f32) data_00628F80 * ((1.0f / (f32) data_0066EBA8) * fparg2)) + (fparg0 - fparg1)) * 325.9493f) + 0.5f) & 0x7FF) * 4) + (u8 *)&data_00669400) * (f32) arg0;
+    return *(f32 *)((((s32) (((((f32) gameframe * ((1.0f / (f32) data_0066EBA8) * fparg2)) + (fparg0 - fparg1)) * 325.9493f) + 0.5f) & 0x7FF) * 4) + (u8 *)&data_00669400) * (f32) arg0;
 }
 
 /* Synthesized from m2c (0x001FE0B8) */
@@ -173,7 +173,8 @@ typedef struct UnkObj1FC380_var_t3
     s32 mField4C; /* 0x4C */
 } UnkObj1FC380_var_t3;
 
-void func_001FC380(void)
+// name: TS2 OPM53 SCUS-97176 symtab imageProcPointTick (fx/imageproc.c)
+void imageProcPointTick(void)
 {
     s32 *var_t3;
     s32 var_t2;
@@ -234,7 +235,7 @@ void func_001FE6C0(void)
     void *var_s0;
 
     var_s1 = 4;
-    var_s0 = (currentview->num * 0x1D8) + &data_00802560;
+    var_s0 = (currentview->num * 0x1D8) + &imagefx;
     func_001FCC30();
     int tmp2 = var_s0;
     do
@@ -306,7 +307,7 @@ void func_001FE758(void)
     void *var_s0;
 
     var_s1 = 4;
-    temp_s2 = (currentview->num * 0x1D8) + &data_00802560;
+    temp_s2 = (currentview->num * 0x1D8) + &imagefx;
     var_s0 = temp_s2;
     do
     {

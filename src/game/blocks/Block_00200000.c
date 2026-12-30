@@ -270,7 +270,7 @@ void particleEnd(void)
     }
 }
 
-extern char data_00802560;
+extern char imagefx;
 void *lvGetInfo();
 s32 func_00279A60(s32, s32, f32);
 void *func_00392930(s32);
@@ -341,7 +341,7 @@ void func_002027B8(s32 arg0)
     temp_s1_2 = func_00392930(temp_s2);
     temp_f0 = func_00202720(arg0);
     temp_f20 = 1.0f - temp_f0;
-    temp_s0 = (arg0 * 0x1D8) + &data_00802560;
+    temp_s0 = (arg0 * 0x1D8) + &imagefx;
     ((UnkObj2027B8_temp_s0 *)temp_s0)->mField2C = (s32) (((f32) ((UnkObj2027B8_temp_s3 *)temp_s3)->mField00 * temp_f20) + ((f32) ((UnkObj2027B8_temp_s1_2 *)temp_s1_2)->mField00 * temp_f0));
     ((UnkObj2027B8_temp_s0 *)temp_s0)->mField30 = (s32) (((f32) ((UnkObj2027B8_temp_s3 *)temp_s3)->mField01 * temp_f20) + ((f32) ((UnkObj2027B8_temp_s1_2 *)temp_s1_2)->mField01 * temp_f0));
     ((UnkObj2027B8_temp_s0 *)temp_s0)->mField34 = (s32) (((f32) ((UnkObj2027B8_temp_s3 *)temp_s3)->mField02 * temp_f20) + ((f32) ((UnkObj2027B8_temp_s1_2 *)temp_s1_2)->mField02 * temp_f0));

@@ -481,7 +481,7 @@ void func_0024D5B8(UnkObj24D5B8 *arg0, s32 *arg1, s32 arg2, f32 fparg0)
 
 extern s32 data_00627F14;
 extern s32 data_00628F94;
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern char data_00669400;
 void dlTextureRectangle(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 netGetNumLocalPlayers();
@@ -531,7 +531,7 @@ void func_0024F350(s32 *arg0, f32 fparg0)
     }
     else if (prop == data_00628F98)
     {
-        s32 wave = (s32)((((f32 *)&data_00669400)[(s32)((f32)data_00628F80 * 0.12f * 325.9493f + 0.5f) & 0x7FF] + 1.0f) * 100.0f * 0.5f) + 0x1B;
+        s32 wave = (s32)((((f32 *)&data_00669400)[(s32)((f32)gameframe * 0.12f * 325.9493f + 0.5f) & 0x7FF] + 1.0f) * 100.0f * 0.5f) + 0x1B;
 
         colour = grey(wave, alpha);
     }
@@ -633,7 +633,7 @@ void func_0024D3B0(UnkObj24D3B0 *arg0, s32 *arg1, s32 arg2, f32 fparg0)
         }
         else
         {
-            value = data_00628F80 - data_0066EBA8 * 3;
+            value = gameframe - data_0066EBA8 * 3;
         }
         label = func_00104B28(0x15A0);
         break;

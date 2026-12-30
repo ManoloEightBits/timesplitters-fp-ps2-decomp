@@ -880,7 +880,7 @@ void *func_004AF938(void)
     return menu;
 }
 
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern char data_00669400;
 extern s32 data_0066EBB0;
 s32 miscTextureGetNum(s32);
@@ -906,7 +906,7 @@ void func_004AE040(f32 fparg0, f32 fparg1, f32 fparg2)
     if ((fparg1 >= 0.0f) && (fparg1 <= (f32) data_0066EBB0))
     {
         temp_f22 = 127.0f;
-        temp_f0 = (f32) ((s32) data_00628F80 % 120) / 1.2e+02f;
+        temp_f0 = (f32) ((s32) gameframe % 120) / 1.2e+02f;
         temp_f20 = (*(f32 *)((((s32) ((((2.0f * (temp_f0 * temp_f0 * 3.1415927f)) - 1.5707964f) * 325.9493f) + 0.5f) & 0x7FF) * 4) + &data_00669400) * 0.5f) + 0.5f;
         temp_f20_2 = temp_f20 * temp_f20 * 1e+02f;
         temp_f21 = temp_f20_2 + 1e+01f;

@@ -506,7 +506,7 @@ void windowRestart();
 void func_00136398();
 void func_00149838();
 void func_001708B8();
-void func_001744A0();
+void obRestart();
 void propRestart();
 void camRestart();
 void func_001D70B8();
@@ -524,7 +524,7 @@ void func_003022E0();
 void func_00391D30();
 void func_003AFC38();
 void func_004E5748();
-void func_004F0190();
+void netRestart();
 void func_00512540();
 
 /* Synthesized from m2c (0x00307200) */
@@ -532,13 +532,13 @@ void func_00512540();
 void lvRestartBefore(void)
 {
     func_00149838();
-    func_004F0190();
+    netRestart();
     func_00136398();
     func_002CC588();
     zbtestRestart();
     timerRestart();
     func_0027C5C0();
-    func_001744A0();
+    obRestart();
     propRestart();
     func_001136A8();
     func_00113D48();
@@ -572,7 +572,7 @@ void preloadReset();
 void func_00161388();
 void func_00163270();
 void func_001708F8();
-void func_00174520();
+void obReset();
 void propReset();
 void camReset();
 void chrReset();
@@ -590,7 +590,7 @@ void func_002CBE48();
 void func_00391D08();
 void func_0048C7C0();
 void func_004EFCB8();
-void func_004F0110();
+void netReset();
 void func_005125F0();
 void func_00522710();
 
@@ -598,7 +598,7 @@ void func_00522710();
 // name: TS2 OPM53 SCUS-97176 symtab lvResetBefore (lv/lv.c)
 void lvResetBefore(void)
 {
-    func_004F0110();
+    netReset();
     packfileReset();
     func_00149838();
     func_0027D9D8();
@@ -619,7 +619,7 @@ void lvResetBefore(void)
     func_002ADAA0();
     func_00163270();
     timerReset();
-    func_00174520();
+    obReset();
     propReset();
     camReset();
     windowReset();

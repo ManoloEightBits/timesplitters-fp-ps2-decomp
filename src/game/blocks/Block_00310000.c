@@ -186,7 +186,7 @@ void func_00313E48(s32 arg0, UnkObj313E48_arg1 *arg1, UnkObj313E48_arg2 *arg2)
     return;
 }
 
-extern s32 data_00628F80;
+extern s32 gameframe;
 extern s32 data_0066EBA8;
 f32 func_00278288(f32);
 
@@ -244,7 +244,7 @@ void func_00313A08(s32 arg0, UnkObj313A08_arg1 *arg1, UnkObj313A08_arg2 *arg2)
         var_f12 = (f32) (u32) temp_v0_2;
         var_f20 = var_f12 * 2.3283064e-10f;
     }
-    temp_f21 = (f32) data_00628F80 * (1.0f / (f32) data_0066EBA8);
+    temp_f21 = (f32) gameframe * (1.0f / (f32) data_0066EBA8);
     vec0.x = ((UnkObj313A08_data_008275F0 *)data_008275F0)->mField14 - ((UnkObj313A08_data_008275F0 *)data_008275F0)->mField08;
     vec0.y = ((UnkObj313A08_data_008275F0 *)data_008275F0)->mField18 - ((UnkObj313A08_data_008275F0 *)data_008275F0)->mField0C;
     vec0.z = ((UnkObj313A08_data_008275F0 *)data_008275F0)->mField1C - ((UnkObj313A08_data_008275F0 *)data_008275F0)->mField10;
