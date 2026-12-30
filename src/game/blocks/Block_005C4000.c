@@ -80,7 +80,7 @@ f32 func_005C54B8(f32 arg0)
 
 extern f32 *data_00703070;
 
-void func_005C5518(f32 *arg0, s32 arg1, f32 *arg2, s32 *arg3, f32 *arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8)
+void func_005C5518(f32 *arg0, s32 arg1, f32 *arg2, f32 arg5, f32 arg6, f32 arg7, f32 arg8, s32 *arg3, f32 *arg4)
 {
     s32 i;
     s32 phase;
@@ -152,4 +152,140 @@ void func_005C4048(UnkObj5C4048 *arg0, UnkObj5C4048_2 *arg1, s16 *arg2, s32 *arg
     {
         arg0->mField44 -= length;
     }
+}
+
+extern void func_005BE720(f32 *, s32, s32 *, f32 *);
+extern f32 func_005BE828(f32);
+
+void func_005C4C88(f32 *arg0, f32 *arg1, f32 fparg0)
+{
+    f32 curve[8];
+    s32 place;
+    f32 before;
+    s32 other;
+    f32 after;
+    f32 gain, level, base, slope, line, x, low, part, old;
+    s32 i, j, k, n;
+
+    func_005BE720(arg0, 64, &place, &before);
+    gain = 1.0f;
+    for (i = 1; i < 12; i++)
+    {
+        gain *= 1.0f - arg1[i] * arg1[i];
+    }
+    level = fparg0 - func_005BE828(gain) * 0.5f;
+    base = arg1[0] * arg1[0] + 1.0f;
+    slope = arg1[0] * -2.0f;
+    n = 0;
+    for (i = 0; i < 5; i++)
+    {
+        curve[i] = level - func_005BE828(base + slope * data_00703070[n]) * 0.5f;
+        n += 32;
+    }
+    for (j = 1; j < 64; j++)
+    {
+        k = j >> 4;
+        part = (j & 15) * 0.0625f;
+        line = curve[k] + part * (curve[k + 1] - curve[k]);
+        old = arg0[j];
+        x = (old - line) * 0.5f;
+        if (x > 0.2630344f)
+        {
+            x = 0.2630344f;
+        }
+        x = x > -1.0f ? x : -1.0f;
+        if (j < 16)
+        {
+            x *= j * 0.0625f;
+        }
+        arg0[j] = old + x;
+    }
+    func_005BE720(arg0, 64, &other, &after);
+    for (j = 0; j < 64; j++)
+    {
+        arg0[j] += before - after;
+    }
+}
+
+extern void func_005BFBD0(f32 **, s32 *, s32 *);
+
+s32 func_005C5050(f32 *arg0, f32 *arg1, s32 arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 fparg0)
+{
+    s32 codes[100];
+    f32 *steps;
+    s32 count;
+    f32 level;
+    f32 pitch;
+    f32 width, total, near, far, x, low, high, half, step;
+    f32 scale = 2048.0f;
+    s32 i, best, k;
+
+    for (i = 0; i < arg2; i++)
+    {
+        codes[i] = (s32) (arg1[i] * scale + 0.001f + 0.5f);
+    }
+    func_005BFBD0(&steps, &count, &count);
+    pitch = fparg0;
+    best = 0;
+    near = pitch - steps[0];
+    near *= near;
+    for (k = 1; k < count; k++)
+    {
+        x = pitch - steps[k];
+        x *= x;
+        if (x < near)
+        {
+            near = x;
+            best = k;
+        }
+    }
+    if (best != 0)
+    {
+        width = steps[best] - steps[best - 1];
+        if ((u32) best < (u32) (count - 1))
+        {
+            width = (steps[best + 1] - steps[best - 1]) * 0.5f;
+        }
+    }
+    else
+    {
+        width = steps[1] - steps[0];
+    }
+    total = 1e-10f;
+    for (i = 0; i < arg2; i++)
+    {
+        total += arg0[i];
+    }
+    level = 0.0f;
+    half = width * 0.75f;
+    step = width * 0.375f;
+    low = pitch - half;
+    if (low < 8.0f)
+    {
+        low = 8.0f;
+    }
+    high = pitch + half;
+    if (high > 160.0f)
+    {
+        high = 160.0f;
+    }
+    func_005C5518(&level, arg2, arg0, step, low, high, total, codes, &pitch);
+    half = width * 0.25f;
+    step = width * 0.125f;
+    low = pitch - half;
+    if (low < 8.0f)
+    {
+        low = 8.0f;
+    }
+    high = pitch + half;
+    if (high > 160.0f)
+    {
+        high = 160.0f;
+    }
+    func_005C5518(&level, arg2, arg0, step, low, high, total, codes, &pitch);
+    *arg3 = total;
+    level *= 0.5f;
+    *arg5 = level / total;
+    *arg4 = pitch;
+    return 0;
 }

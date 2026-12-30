@@ -392,6 +392,15 @@ So when the permuter dries up, add rewrites before giving it more time.
   - an array used through a local pointer (`f32 *line = lines;`) keeps its address in a saved register (`func_005BB080`);
   - two factors loaded into two locals fix which one is loaded first (`func_005C1230`);
   - an argument on the stack while `$t3` is unused means an eighth argument the function never reads (`func_005BB080`);
+  - `li $v0, 1` for a `s16` field while a saved register already holds 1: outside a loop, the `s16` store is written before the
+    `s32` one (`func_005BCBF0`); inside a loop, the value comes from an inline function that returns it (`func_005BCD88`, `func_005BD068`);
+  - a local whose address sits in a register and is read again each time (`lw $v0, 0($t8)`) was passed as `&at` to an inline
+    function; tables read again in a loop, the same (`func_005C3990`);
+  - the order in which the stack and float arguments are loaded tells where the `f32` arguments stand in the prototype
+    (`func_005C31A8`, `func_005C5518`);
+  - separate counters for separate loops when the counter changes register (`func_005C4C88`), a pointer that walks with the index when
+    the element is loaded late (same function), a constant in a local when it is loaded before the loop's test (`func_005C5050`);
+  - for `c.le.s`, a maximum is `b >= a ? b : a`, with the two values computed first (`func_005B5A40`);
   - a wait for the hardware is `do { } while (*(volatile s32 *)0x10008000 & 0x100);`; with `while` a check appears before it.
 - The bytes of an address are written with `x >>= 8` between them, on a copy of the argument (`func_0059C5A0`) or on the argument itself,
   into 8-bit bit-fields when the structure is returned in a register (`func_0059C540`).

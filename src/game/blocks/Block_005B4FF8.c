@@ -36,7 +36,13 @@ s32 func_005B5EE0(UnkObj5B5EE0 *arg0, s16 arg1, f32 fparg0)
     return var_a2;
 }
 
-void func_005B5600(s32, s32);
+typedef struct UnkObj5B5600
+{
+    f32 *mField00; /* 0x00 */
+    f32 mField04;  /* 0x04 */
+    s16 mField08;  /* 0x08 */
+} UnkObj5B5600;
+void func_005B5600(u8, UnkObj5B5600 *);
 typedef struct UnkObj5B5730
 {
     s32 pad00;
@@ -44,7 +50,15 @@ typedef struct UnkObj5B5730
 } UnkObj5B5730;
 s16 func_005B5730(UnkObj5B5730 *, s16);
 void func_005B58C8();
-void func_005B5A40(s32, f32);
+typedef struct UnkObj5B5A40
+{
+    f32 mField00; /* 0x00 */
+    s32 pad04[3];
+    s16 pad10;
+    s8 mField12; /* 0x12 */
+    s8 mField13; /* 0x13 */
+} UnkObj5B5A40;
+void func_005B5A40(UnkObj5B5A40 *, f32);
 struct UnkObj5B5CE8;
 void func_005B5CE8(struct UnkObj5B5CE8 *arg0, f32 fparg0);
 struct UnkObj5B5D80;
@@ -1744,4 +1758,96 @@ s16 func_005B5730(UnkObj5B5730 *arg0, s16 arg1)
         }
         return (s16) ((value - 1.0f) * 4000.0f);
     }
+}
+
+void func_005B5600(u8 arg0, UnkObj5B5600 *arg1)
+{
+    s32 slot = arg0 >> 3;
+    f32 total;
+    s32 i;
+
+    total = arg1->mField00[slot] = (arg1->mField00[slot] - 1.0f) * 0.96875f + 1.0f;
+    for (i = 0; i < slot; i++)
+    {
+        arg1->mField00[i] *= 0.96875f;
+        total += arg1->mField00[i];
+    }
+    for (i = slot + 1; i < 33; i++)
+    {
+        arg1->mField00[i] *= 0.96875f;
+        total += arg1->mField00[i];
+    }
+    arg1->mField04 = 0.0f;
+    for (i = 0; i < 33; i++)
+    {
+        arg1->mField04 += i * arg1->mField00[i] / total;
+    }
+    arg1->mField04 *= 8.0f;
+    arg1->mField08 = 0;
+}
+
+void func_005B5A40(UnkObj5B5A40 *arg0, f32 fparg0)
+{
+    f32 limit = arg0->mField00;
+    f32 level = limit;
+    f32 x;
+
+    if (limit < 160000.0f)
+    {
+        f32 c = limit * 1.00547f;
+        f32 a = limit + 1.125f;
+        limit = c >= a ? c : a;
+    }
+    else if (limit < 500000.0f)
+    {
+        limit = limit * 1.001367f;
+    }
+    else
+    {
+        limit = limit * 1.000684f;
+    }
+    if (fparg0 < level)
+    {
+        if (arg0->mField12 <= 0)
+        {
+            limit = limit >= level * 0.1f + (fparg0 + 1.0f) * 0.9f ? level * 0.1f + (fparg0 + 1.0f) * 0.9f : limit;
+        }
+        if (fparg0 <= level * 0.001f)
+        {
+            if (fparg0 < 1.0f)
+            {
+                x = level * 0.65f + (fparg0 + 1.0f) * 0.35f;
+                limit = limit >= x ? x : limit;
+            }
+            else
+            {
+                x = level * 0.4f + fparg0 * 0.6f;
+                limit = limit >= x ? x : limit;
+            }
+        }
+        else if (fparg0 <= level * 0.01f)
+        {
+            x = level * 0.3f + fparg0 * 0.7f;
+            limit = limit >= x ? x : limit;
+        }
+        else
+        {
+            x = level * 0.2f + fparg0 * 0.8f;
+            limit = limit >= x ? x : limit;
+        }
+    }
+    else if (arg0->mField13 == 0)
+    {
+        x = level * 0.75f + fparg0 * 0.25f;
+        limit = x >= limit ? x : limit;
+    }
+    if (limit > 5059644.0f)
+    {
+        limit = 5059644.0f;
+    }
+    if (arg0->mField12 <= 0)
+    {
+        arg0->mField12++;
+    }
+    arg0->mField00 = limit;
 }

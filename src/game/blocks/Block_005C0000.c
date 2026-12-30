@@ -1042,3 +1042,148 @@ void func_005C14C8(UnkObj5C14C8_3 *arg0, f32 *arg1, s32 arg2, f32 arg3, s32 arg4
     }
     arg1[1] = func_005C1640(arg0->mField30, in->mField04, arg3, &arg0->mField1C, most);
 }
+
+typedef struct UnkObj5C3990
+{
+    /* 0x00 */ f32 mField00;
+    /* 0x04 */ f32 mField04;
+} UnkObj5C3990;
+
+typedef struct UnkObj5C3990_2
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ UnkObj5C3990 *mField04;
+    /* 0x08 */ UnkObj5C3990 *mField08;
+    /* 0x0C */ s32 mField0C;
+    /* 0x10 */ UnkObj5C3990 *mField10;
+    /* 0x14 */ UnkObj5C3990 *mField14;
+    /* 0x18 */ s32 mField18;
+    /* 0x1C */ s32 *mField1C;
+} UnkObj5C3990_2;
+
+typedef struct UnkObj5C3990_3
+{
+    /* 0x00 */ s32 mField00[80];
+    /* 0x140 */ f32 mField140[12];
+    /* 0x170 */ f32 mField170[2];
+} UnkObj5C3990_3;
+
+extern f32 *data_00703078[];
+extern f32 *data_00703090[];
+extern UnkObj5C3990_2 *data_007030A8[];
+extern f32 data_0076ADB0[];
+extern f32 data_0076ADE0[];
+extern UnkObj5C3990_2 data_0076B420;
+extern UnkObj5C3990_2 data_0076B870;
+extern UnkObj5C3990_2 data_0076BBC8;
+extern UnkObj5C3990_2 data_0076BEA0;
+extern UnkObj5C3990_2 data_0076C130;
+
+static inline void AddPrediction(f32 **filter, s32 i, f32 *line, f32 *past, s32 *at)
+{
+    s32 k, n;
+    s32 count;
+    f32 sum;
+    f32 *row;
+
+    for (k = 0; k < 2; k++)
+    {
+        count = *at;
+        sum = 0.0f;
+        row = &filter[i][k * count];
+        for (n = 0; n < count; n++)
+        {
+            sum += *row++ * line[n];
+        }
+        past[k] = sum;
+    }
+    line[(*at)++] += past[0];
+    line[(*at)++] += past[1];
+}
+
+static inline void ReadPair(UnkObj5C3990_2 **tables, s32 i, s32 *code, f32 *out)
+{
+    UnkObj5C3990 other;
+    UnkObj5C3990 *from;
+    UnkObj5C3990 *list;
+    UnkObj5C3990 *step;
+    UnkObj5C3990 *pick;
+    s32 found, k;
+    f32 scale;
+
+    from = &tables[i]->mField04[code[0]];
+    out[0] = from->mField00;
+    out[1] = from->mField04;
+    found = 0;
+    for (k = 0; k < tables[i]->mField18; k++)
+    {
+        if (tables[i]->mField1C[k] == code[0])
+        {
+            found = 1;
+            break;
+        }
+    }
+    if (found == 1)
+    {
+        list = tables[i]->mField14;
+    }
+    else
+    {
+        list = tables[i]->mField10;
+    }
+    pick = &list[code[1]];
+    other.mField00 = pick->mField00;
+    other.mField04 = pick->mField04;
+    step = &tables[i]->mField08[code[0]];
+    scale = step->mField00 * step->mField00 + step->mField04 * step->mField04;
+    scale = 1.0f / scale;
+    out[0] += scale * (other.mField00 * step->mField00 - other.mField04 * step->mField04);
+    out[1] += scale * (other.mField04 * step->mField00 + other.mField00 * step->mField04);
+}
+
+void func_005C3990(s32 *arg0, f32 *arg1, s32 arg2, UnkObj5C3990_3 *arg3, f32 fparg0)
+{
+    UnkObj5C3990_2 *tables[4];
+    s32 at;
+    f32 *line = arg3->mField140;
+    f32 *past = arg3->mField170;
+    f32 *mean;
+    f32 **filter;
+    UnkObj5C3990 *from;
+    s32 i;
+
+    if (fparg0 > 0.8f)
+    {
+        mean = data_0076ADB0;
+        filter = data_00703078;
+        tables[0] = &data_0076B420;
+    }
+    else
+    {
+        tables[0] = &data_0076B870;
+        mean = data_0076ADE0;
+        filter = data_00703090;
+    }
+    tables[1] = &data_0076BBC8;
+    tables[2] = &data_0076BEA0;
+    tables[3] = &data_0076C130;
+    at = 0;
+    for (i = 0; i < 6; i++)
+    {
+        if (i < 4)
+        {
+            ReadPair(tables, i, &arg0[at], &line[at]);
+        }
+        else
+        {
+            from = &data_007030A8[i - 4]->mField04[arg0[at]];
+            line[at] = from->mField00;
+            line[at + 1] = from->mField04;
+        }
+        AddPrediction(filter, i, line, past, &at);
+    }
+    for (i = 0; i < arg2; i++)
+    {
+        arg1[i] = line[i] + mean[i];
+    }
+}
