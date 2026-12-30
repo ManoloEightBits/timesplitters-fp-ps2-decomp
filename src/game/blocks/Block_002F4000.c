@@ -100,10 +100,11 @@ s32 func_002F7F88(s32 arg0)
 
 extern s32 data_0066B924;
 extern char data_0066BF80;
-void func_00423CB8(s32);
+void enemyGunUpdate(s32);
 
 /* Synthesized from m2c (0x002F59E8) */
-void func_002F59E8(void)
+// name: TS2 OPM53 SCUS-97176 symtab gunEnemyTick (gun/gun.c)
+void gunEnemyTick(void)
 {
     s32 **var_s0;
     s32 temp_a0;
@@ -118,7 +119,7 @@ void func_002F59E8(void)
             var_s1 += 1;
             temp_a0 = **var_s0;
             var_s0 = (s32 **)((u8 *)var_s0 + 4);
-            func_00423CB8(temp_a0);
+            enemyGunUpdate(temp_a0);
         } while (var_s1 < data_0066B924);
     }
 }

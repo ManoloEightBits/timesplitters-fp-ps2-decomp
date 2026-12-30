@@ -160,7 +160,7 @@ void func_0023FC60();
 void func_002866E0();
 void timerTick();
 void func_002F59C8();
-void func_002F59E8();
+void gunEnemyTick();
 void func_0038BD10();
 void func_00466CC8();
 void func_00485A78();
@@ -260,7 +260,7 @@ void lvTickAfter(void)
         func_0023E920();
         func_00196CE8();
         func_00191288();
-        func_002F59E8();
+        gunEnemyTick();
         func_002866E0();
         func_001D92C0();
         func_002F59C8();

@@ -458,6 +458,18 @@ too common a word for a global name. `func_00277F18` stands where TS2 calls `new
 
 One proof only: `inventoryAdd` (`0x001D6F48`), which follows `inventoryFreeItem` and calls `inventoryAllocateItem`, as `inventoryAddItem` also does in TS2.
 
+**Sweep of 2026-12-30 (fifth), 3 functions.**
+
+| Name | Proofs |
+| --- | --- |
+| `gunEnemyTick` (`0x002F59E8`) | `lvTickAfter` is its only caller in both games; the same loop over the characters after `lvnumplayers`, with one call for each; in the file it comes before `gunEnd`, as in TS2 |
+| `enemyGunUpdate` (`0x00423CB8`) | the only call of `gunEnemyTick`, its only caller in both games; its own calls include `netIsNetGame`, `netIsAIChrLocal` and `newrnd` in TS2's order |
+| `handler` (`0x002CF230`) | calls `sceIpuSync`, `sceIpuStopDMA` and `DecodeNextMovie` in TS2's order; just after `DecodeFirstMovie`, as in TS2 |
+
+Looked at and not named, with one proof or none: `hittestLinePoly` (`0x00119510`), `gunGetBulletType` (`0x002EE748`), `gunIsPlayergunFiring` (`0x002EE710`),
+`gunPlayerTickNotLocal` (`0x002F5268`), `bgRoomBBIntersectionNumRooms` (`0x0016C208`), `packfileSeek` (`0x002C7A08`), and the variables `updateframesf`
+(`0x0066EBA8`: 4 for, 5 against) and `numNPCcreated` (`0x0066B924`). The six functions with vertices of the day have no counterpart found in TS2.
+
 Looked at and not named: `dlTextureRectangle` and `func_002DB640` (both stand where TS2 calls `dlTextureRectangle`),
 `func_00135C88` (`fileLoad` returns a buffer, ours takes one), `AllocMem` (`AllocMem` has a check ours lacks), and the C
 library (`func_005D7F08`, `func_005DA1B8`): with their real names GCC would replace calls by its own code.
