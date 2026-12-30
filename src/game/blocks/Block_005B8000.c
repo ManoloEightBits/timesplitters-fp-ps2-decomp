@@ -913,7 +913,7 @@ typedef struct UnkObj5B9F70_4
     /* 0x20 */ f32 mField20[1];
 } UnkObj5B9F70_4;
 
-extern void func_005BA028(void *, void *, s32, f32);
+void func_005BA028(f32 *, s32 *, s32, f32);
 extern s32 func_005BAA08(f32);
 extern s32 func_005BE9C0(f32);
 extern s32 func_005BEA48(f32, f32, f32);
@@ -1382,4 +1382,241 @@ s32 func_005B8DA0(s32 arg0)
         break;
     }
     return result;
+}
+
+extern f32 func_005BE828(f32);
+
+void func_005BAE58(f32 *arg0, s32 arg1, f32 fparg0)
+{
+    f32 work[328];
+    f32 *values;
+    f32 *places;
+    s32 *index;
+    f32 place;
+    s32 i, j, k;
+    s32 count = (s32) ((f32) (arg1 - 1) / fparg0);
+
+    count++;
+    if (count > 80)
+    {
+        count = 80;
+    }
+    values = work;
+    places = work + count + 4;
+    index = (s32 *) &work[(count + 4) * 2];
+    place = 0.0f;
+    for (i = 0; i < count; i++)
+    {
+        k = (s32) (place + 0.5f);
+        values[i] = func_005BE828(arg0[k]);
+        index[i] = k;
+        places[i] = place;
+        place += fparg0;
+    }
+    values[count] = func_005BE828(arg0[arg1 - 1]);
+    index[count] = arg1;
+    places[count] = arg1 - 1;
+    for (i = 1; i < count + 1; i++)
+    {
+        for (j = index[i - 1]; j < index[i]; j++)
+        {
+            arg0[j] = values[i - 1] + (values[i] - values[i - 1]) * (j - places[i - 1]) / (places[i] - places[i - 1]);
+        }
+    }
+}
+
+typedef struct UnkObj5BB080
+{
+    /* 0x00 */ s32 mField00[2];
+    /* 0x08 */ f32 mField08;
+    /* 0x0C */ f32 mField0C;
+    /* 0x10 */ f32 mField10;
+    /* 0x14 */ s32 mField14[3];
+    /* 0x20 */ f32 mField20[12];
+} UnkObj5BB080;
+
+typedef struct UnkObj5BB080_2
+{
+    /* 0x00 */ s16 mField00[16];
+    /* 0x20 */ s16 mField20;
+    /* 0x22 */ s16 mField22;
+    /* 0x24 */ f32 mField24;
+    /* 0x28 */ s16 mField28;
+    /* 0x2A */ s16 mField2A;
+    /* 0x2C */ f32 mField2C;
+} UnkObj5BB080_2;
+
+typedef struct UnkObj5BB080_3
+{
+    /* 0x00 */ s32 mField00[2];
+    /* 0x08 */ s32 mField08[10];
+    /* 0x30 */ f32 mField30;
+    /* 0x34 */ f32 mField34;
+    /* 0x38 */ s32 mField38[3];
+    /* 0x44 */ s32 mField44;
+    /* 0x48 */ UnkObj5BB080_2 *mField48;
+} UnkObj5BB080_3;
+
+extern void func_005C0958(f32 *, f32 *, f32 *, s32, f32 *, s32, f32);
+extern void func_005C0B00();
+extern void func_005C0EB0();
+extern void func_005C13B8();
+extern f32 func_005C1750(f32 *, s32, f32 *, f32, f32);
+extern void func_005C2530();
+extern f32 func_005C2C88(f32, f32, f32, f32, f32);
+
+void func_005BB080(void *arg0, void *arg1, void *arg2, UnkObj5BB080 *arg3, UnkObj5BB080_3 *arg4, s32 arg5, s32 arg6, s32 arg7, f32 *arg8)
+{
+    f32 peaks[100];
+    f32 places[100];
+    f32 lines[256];
+    f32 sound[292];
+    f32 moved[256];
+    s32 count;
+    f32 *l = lines;
+    f32 *q = places;
+    f32 *p = peaks;
+    f32 *next = &arg3->mField08;
+    UnkObj5BB080_2 *warp = arg4->mField48;
+    s32 limit = func_005B8D90() != 0 ? 28 : 100;
+    f32 step, before, after, value;
+    s32 i, at;
+
+    func_005C0B00(arg1, arg2, l, p, q, &count, limit);
+    step = 512.0f / arg3->mField08;
+    func_005C0958(l, p, q, count, l, limit, step);
+    func_005C2530(&arg4->mField08, l, next, &arg3->mField0C, p, q, count, limit);
+    func_005BAE58(l, 256, step);
+    if (arg4->mField44 != 0)
+    {
+        before = 0.0f;
+        after = 0.0f;
+        for (i = 0; i < 256; i++)
+        {
+            at = (s32) (i * warp->mField24) + warp->mField20;
+            if (i >= warp->mField28)
+            {
+                if (at >= 0 && at < 256)
+                {
+                    moved[i] = l[at];
+                }
+                else if (at >= 256)
+                {
+                    moved[i] = l[255];
+                }
+                else
+                {
+                    moved[i] = l[i];
+                }
+            }
+            else
+            {
+                moved[i] = l[i];
+            }
+            before += l[i];
+            after += moved[i];
+        }
+        for (i = 0; i < 256; i++)
+        {
+            moved[i] += (before - after) * 0.00390625f;
+        }
+        /* BUG(logic): the size is in bytes, so only 64 of the 256 lines are changed */
+        data_00702F9C(l, moved, 256);
+    }
+    func_005C0EB0(l, 12, &arg3->mField10, p, q);
+    if (arg4->mField44 != 0)
+    {
+        warp->mField2C = 1.0f;
+    }
+    func_005C13B8(12, q, arg3->mField20);
+    func_005C0428(arg0, arg6 + 145, arg5, sound);
+    func_005BE7F0(sound, arg5, sound, 2.0f);
+    func_005C0158(sound, arg5);
+    func_005C1750(sound, arg5, arg8, next[0], 0.0f);
+    next[1] = func_005C2C88(*arg8, next[1], arg4->mField30, next[0], arg4->mField34);
+}
+
+typedef struct UnkObj5BA028
+{
+    /* 0x00 */ s32 mField00[8];
+} UnkObj5BA028;
+
+typedef struct UnkObj5BA028_2
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ void *mField04;
+} UnkObj5BA028_2;
+
+extern UnkObj5BA028 data_007680F8;
+extern UnkObj5BA028 data_00768548;
+extern UnkObj5BA028 data_007688A0;
+extern UnkObj5BA028 data_00768B78;
+extern UnkObj5BA028 data_00768E08;
+extern f32 data_00767A88[];
+extern f32 data_00767AB8[];
+extern f32 *data_00703028[];
+extern f32 *data_00703040[];
+extern UnkObj5BA028_2 *data_00703058[];
+extern void func_005BA418();
+
+void func_005BA028(f32 *arg0, s32 *arg1, s32 arg2, f32 fparg0)
+{
+    f32 change[12];
+    f32 guess[2];
+    UnkObj5BA028 *sets[4];
+    s32 i, k, value;
+    f32 *mean;
+    s32 tries;
+    f32 **rows;
+    UnkObj5BA028 *set;
+
+    tries = 2;
+    if (func_005B8D90() != 0)
+    {
+        tries = 1;
+    }
+    if (fparg0 > 0.8f)
+    {
+        mean = data_00767A88;
+        rows = data_00703028;
+        sets[0] = &data_007680F8;
+    }
+    else
+    {
+        sets[0] = &data_00768548;
+        mean = data_00767AB8;
+        rows = data_00703040;
+    }
+    sets[1] = &data_007688A0;
+    sets[2] = &data_00768B78;
+    sets[3] = &data_00768E08;
+    for (i = 0; i < arg2; i++)
+    {
+        change[i] = arg0[i] - mean[i];
+    }
+    k = 0;
+    for (i = 0; i < 6; i++)
+    {
+        func_005BA6E8(change, k, rows[i], guess, 2);
+        change[k] -= guess[0];
+        change[k + 1] -= guess[1];
+        if (i < 4)
+        {
+            set = sets[i];
+            func_005BA418(&arg1[k], &change[k], tries, set->mField00[0], set->mField00[1], set->mField00[2], set->mField00[3], set->mField00[4], set->mField00[5], set->mField00[6], set->mField00[7]);
+        }
+        else
+        {
+            value = func_005BA380(&change[k], data_00703058[i - 4]->mField04, data_00703058[i - 4]->mField00);
+            arg1[k] = value;
+            arg1[k + 1] = 0;
+            func_005BA3F0(value, data_00703058[i - 4]->mField04, data_00703058[i - 4]->mField00, &change[k]);
+        }
+        change[k++] += guess[0];
+        change[k++] += guess[1];
+    }
+    for (i = 0; i < arg2; i++)
+    {
+        arg0[i] = change[i] + mean[i];
+    }
 }

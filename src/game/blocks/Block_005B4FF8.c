@@ -37,7 +37,12 @@ s32 func_005B5EE0(UnkObj5B5EE0 *arg0, s16 arg1, f32 fparg0)
 }
 
 void func_005B5600(s32, s32);
-s16 func_005B5730(s32, s16);
+typedef struct UnkObj5B5730
+{
+    s32 pad00;
+    f32 mField04; /* 0x04 */
+} UnkObj5B5730;
+s16 func_005B5730(UnkObj5B5730 *, s16);
 void func_005B58C8();
 void func_005B5A40(s32, f32);
 struct UnkObj5B5CE8;
@@ -1693,4 +1698,50 @@ s32 func_005B7970(UnkObj5B7970 **arg0, UnkObj5B7970 **arg1, UnkObj5B7970 **arg2)
     data_00702FB8 = 0;
     data_00702F88 = 1;
     return 0;
+}
+
+f32 func_005CB5A8(f32, f32);
+
+s16 func_005B5730(UnkObj5B5730 *arg0, s16 arg1)
+{
+    s32 known = arg1 > 0;
+    s32 pitch = known ? arg1 : 176;
+    f32 all = pitch - arg0->mField04;
+    f32 change;
+    f32 value;
+
+    if (all <= 16.0f && all >= -16.0f)
+    {
+        change = 0.0f;
+    }
+    else if (all < -16.0f)
+    {
+        change = all + 16.0f;
+    }
+    else
+    {
+        change = all - 16.0f;
+    }
+    if (change == 0.0f)
+    {
+        return 0;
+    }
+    if (change < 0.0f)
+    {
+        value = -func_005CB5A8(10.0f, -change * 0.01764706f);
+        if (value < -1.0592537f)
+        {
+            value = -1.0592537f;
+        }
+        return (s16) ((value + 1.0f) * 4000.0f);
+    }
+    else
+    {
+        value = func_005CB5A8(10.0f, change * 0.01764706f);
+        if (value > 1.0592537f)
+        {
+            value = 1.0592537f;
+        }
+        return (s16) ((value - 1.0f) * 4000.0f);
+    }
 }

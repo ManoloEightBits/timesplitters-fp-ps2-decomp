@@ -387,6 +387,11 @@ So when the permuter dries up, add rewrites before giving it more time.
   - `if (cond) r = 1; else r = 0; return r;` is not `return cond;` (`func_005BEB50`);
   - an index of an array plus a constant is kept as an addition only when it is a variable (`func_005C3028`);
   - two arrays of one structure (`out->b[i]`, `out->c[i]`) against one array with an offset (`func_005B6B48`);
+  - `x > 0 ? x : 176` gives `slti`/`movz`; the game's `slt $zero`/`movn` is `s32 known = x > 0;` first (`func_005B5730`);
+  - `c = a * b; c -= d;` against `c = a * b - d;` changes the float registers (`func_005BFF80`);
+  - an array used through a local pointer (`f32 *line = lines;`) keeps its address in a saved register (`func_005BB080`);
+  - two factors loaded into two locals fix which one is loaded first (`func_005C1230`);
+  - an argument on the stack while `$t3` is unused means an eighth argument the function never reads (`func_005BB080`);
   - a wait for the hardware is `do { } while (*(volatile s32 *)0x10008000 & 0x100);`; with `while` a check appears before it.
 - The bytes of an address are written with `x >>= 8` between them, on a copy of the argument (`func_0059C5A0`) or on the argument itself,
   into 8-bit bit-fields when the structure is returned in a register (`func_0059C540`).

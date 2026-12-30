@@ -362,7 +362,7 @@ void func_005C15D0(UnkObj5C15D0 *arg0, f32 *arg1, s32 *arg2, s32 arg3, f32 arg4)
 
 extern f32 fabsf(f32);
 
-f32 func_005C1640(f32 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
+f32 func_005C1640(f32 arg1, f32 arg2, f32 arg3, f32 *arg0, f32 arg4)
 {
     f32 value;
 
@@ -790,13 +790,14 @@ void func_005C0EB0(f32 *arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4)
 
 
 
+f32 func_005C4EF0(f32, s32, s32, s32, s32, f32);
+
 f32 func_005C23E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 fparg0, f32 *arg5)
 {
     f32 between[2];
     s32 i;
     f32 best = data_0076A820[arg0];
     s32 count = 0;
-    extern f32 func_005C4EF0(f32, s32, s32, s32, s32, f32);
     f32 value;
     f32 period;
 
@@ -892,4 +893,152 @@ void func_005C3F48(UnkObj5C3F48 *arg0, UnkObj5C3F48_2 *arg1, s16 *arg2, s32 *arg
     {
         arg0->mField44 -= length;
     }
+}
+
+extern f32 data_00703074[];
+
+void func_005C1230(f32 *arg0, s32 arg1, f32 *arg2, s32 arg3, f32 arg4)
+{
+    s32 i, j;
+    s32 most;
+    f32 sum;
+    f32 *table;
+    f32 factor;
+    f32 other;
+
+    arg3--;
+    most = arg3 < arg1 ? arg3 : arg1;
+    arg2[0] = arg4;
+    for (i = 1; i <= most; i++)
+    {
+        sum = -(f32)i * arg0[i];
+        for (j = 1; j < i; j++)
+        {
+            sum -= arg0[j] * arg2[i - j];
+        }
+        arg2[i] = sum;
+    }
+    for (; i <= arg3; i++)
+    {
+        sum = 0.0f;
+        for (j = 1; j <= arg1; j++)
+        {
+            sum -= arg0[j] * arg2[i - j];
+        }
+        arg2[i] = sum;
+    }
+    for (i = 1; i <= arg3; i++)
+    {
+        other = arg2[i];
+        factor = data_00703074[i];
+        arg2[i] = factor * other;
+    }
+}
+
+extern f32 func_005BE970(void *, void *, s32);
+extern void func_005C22A0();
+
+s32 func_005C1BB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 *arg4, f32 *arg5, s32 *arg6, f32 fparg0, f32 fparg1)
+{
+    s32 found[8];
+    f32 values[76];
+    f32 kept;
+    s32 best;
+    s32 count;
+    f32 value;
+    f32 swap;
+    s32 i, place, near, out;
+    s32 last;
+    f32 gain = func_005BE970((void *)arg0, (void *)arg0, arg1) + 0.000001f;
+
+    gain = 10.0f / gain;
+
+    for (i = 0; i < 74; i += 2)
+    {
+        values[i] = func_005C4EF0(data_0076A820[i], arg2, arg3, arg0, arg1, gain);
+    }
+    for (i = 1; i < 75; i += 2)
+    {
+        values[i] = values[i - 1];
+    }
+    near = func_005C2010(values, &kept, fparg0, fparg1);
+    swap = kept;
+    kept = values[near];
+    values[near] = swap;
+    count = func_005C20F8(values, found, &best);
+    func_005C1E58(values, found, &count, &best);
+    func_005C22A0(values, near, found, &count, &best);
+    swap = kept;
+    kept = values[near];
+    values[near] = swap;
+    out = 0;
+    last = count - 1;
+    for (i = 0; i < count; i++)
+    {
+        if (i == 0 || i == last || i == best)
+        {
+            if (i == best)
+            {
+                *arg6 = out;
+            }
+            place = found[i];
+            value = values[place];
+            arg4[out] = func_005C23E0(place, arg2, arg3, arg0, arg1, gain, &value);
+            if (place == near)
+            {
+                value = value < fparg1 ? (fparg1 + value) * 0.5f : value;
+            }
+            arg5[out] = value;
+            out++;
+        }
+    }
+    count = out;
+    return count;
+}
+
+typedef struct UnkObj5C14C8
+{
+    /* 0x00 */ f32 mField00;
+    /* 0x04 */ f32 mField04;
+} UnkObj5C14C8;
+
+typedef struct UnkObj5C14C8_2
+{
+    /* 0x00 */ f32 mField00;
+    /* 0x08 */ UnkObj5C14C8 mField08;
+} UnkObj5C14C8_2;
+
+typedef struct UnkObj5C14C8_3
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ s32 mField04[6];
+    /* 0x1C */ f32 mField1C;
+    /* 0x20 */ s32 mField20[4];
+    /* 0x30 */ f32 mField30;
+    /* 0x34 */ f32 mField34;
+} UnkObj5C14C8_3;
+
+extern f32 func_005C1750(f32 *, s32, f32 *, f32, f32);
+extern f32 func_005C1978(f32, f32, f32, f32);
+
+void func_005C14C8(UnkObj5C14C8_3 *arg0, f32 *arg1, s32 arg2, f32 arg3, s32 arg4, s32 arg5)
+{
+    f32 data[264];
+    s32 count;
+    extern f32 func_005C1640(f32, f32, f32, f32 *, f32);
+    f32 most;
+    UnkObj5C14C8 *in = (UnkObj5C14C8 *)&arg1[2];
+    f32 period = func_005C1978(arg0->mField34, in->mField00, arg0->mField30, in->mField04);
+
+    if (arg5 == 1)
+    {
+        period *= 2.0f;
+    }
+    func_005C15D0(arg0->mField00, data, &count, arg2, period);
+    arg1[0] = func_005C1750(data, count, &most, period, 0.1f);
+    if (arg5 == 1)
+    {
+        arg1[0] *= 0.5f;
+    }
+    arg1[1] = func_005C1640(arg0->mField30, in->mField04, arg3, &arg0->mField1C, most);
 }

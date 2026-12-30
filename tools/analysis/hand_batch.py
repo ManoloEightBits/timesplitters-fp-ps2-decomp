@@ -177,7 +177,7 @@ def add_block(job):
                 bad.append(f'{key}: {off} words differ inside {file}')
                 continue
         except (ValueError, StopIteration, KeyError, verify.VerifyError) as e:
-            bad.append(f'{key}: {str(e)[-300:]}')
+            bad.append(f'{key}: {' | '.join([l for l in str(e).splitlines() if not re.search(r'warning:|In function|top level', l)] or [str(e)])[-600:]}')
             continue
         text += '\n' + piece
         good.append(piece)

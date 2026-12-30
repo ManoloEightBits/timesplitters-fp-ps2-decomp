@@ -1187,3 +1187,63 @@ s32 func_005BFD38(f32 *arg0, s32 arg1, s32 arg2)
     }
     return best;
 }
+
+extern f32 func_005CB238(f32);
+
+void func_005BFF80(f32 *arg0, s32 arg1, f32 fparg0, f32 fparg1)
+{
+    f32 *end = &arg0[arg1 - 1];
+    s32 half = arg1 >> 1;
+    s32 i;
+    f32 a = fparg1;
+    f32 turn, b, c, w;
+
+    turn = func_005CB238(6.2831855f / (arg1 - 1));
+    b = turn * fparg1;
+    turn = 2.0f * turn;
+    w = fparg0 - fparg1;
+    *arg0++ *= w;
+    *end-- *= w;
+    w = fparg0 - b;
+    *arg0++ *= w;
+    *end-- *= w;
+    for (i = 2; i + 2 < half; i += 3)
+    {
+        c = turn * b;
+        c -= a;
+        w = fparg0 - c;
+        *arg0++ *= w;
+        *end-- *= w;
+        a = turn * c;
+        a -= b;
+        w = fparg0 - a;
+        *arg0++ *= w;
+        *end-- *= w;
+        b = turn * a;
+        b -= c;
+        w = fparg0 - b;
+        *arg0++ *= w;
+        *end-- *= w;
+    }
+    if (i < half)
+    {
+        c = turn * b;
+        c -= a;
+        w = fparg0 - c;
+        *arg0++ *= w;
+        *end-- *= w;
+        i++;
+        if (i < half)
+        {
+            a = turn * c;
+            a -= b;
+            w = fparg0 - a;
+            *arg0++ *= w;
+            *end-- *= w;
+        }
+    }
+    if (arg1 & 1)
+    {
+        *arg0 *= fparg0 + fparg1;
+    }
+}
