@@ -2,6 +2,7 @@
 """Tries by hand-written forms of many functions at once, and puts the ones that match into their blocks.
 
   hand_batch.py try FILE.py ... [--only ADDR ...]     compile every form with the compiler of its address; the closest four of each function
+  hand_batch.py show FILE.py ... [--only ADDR ...]    the same, and the closest form beside the game (game | ours)
   hand_batch.py add FILE.py ... [--only ADDR ...]     write the first form that matches into its block (add_funcs.py)
 
 FILE.py defines V = {'0057E510': (declarations, [form, ...])}: C text, with F as the name of the function, and any short names for types and
@@ -69,6 +70,24 @@ def attempt(job):
     return key, sorted(found)
 
 
+def side_by_side(game, key, size, form):
+    """Prints a compiled form beside the game, lined up."""
+    import rabbitizer
+    from difflib import SequenceMatcher
+    addr = int(key, 16)
+    ours = next(w for n, _, w, _ in verify.object_functions(HAND / f'n_{key}.o') if n == f'form_{form}')
+    theirs = [int.from_bytes(game.read(addr + 4 * i, 4), 'little') for i in range(size)]
+
+    def text(words):
+        out = [rabbitizer.Instruction(w, addr, category=rabbitizer.InstrCategory.R5900).disassemble() for w in words]
+        return [re.sub(' +', ' ', re.sub(r'^(jal?) .*', r'\1', line)) for line in out]
+    a, b = text(theirs), text(ours)
+    for op, i, j, k, l in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        for n in range(max(j - i, l - k)):
+            left, right = a[i + n] if i + n < j else '', b[k + n] if k + n < l else ''
+            print(f"  {'' if op == 'equal' else '*':2}{left:34}{'' if op == 'equal' else right}")
+
+
 def rename_types(decls, body, key):
     """The declarations and the function with UnkObj<address> for each structure and mField<offset> for its fields."""
     types, fields, renamed = {}, {}, {}
@@ -94,6 +113,9 @@ def rename_types(decls, body, key):
         decls = decls.replace(m[0], f'\0typedef struct {new}\n{{\n{lines}\n}} {new};\0')
     for old, new in types.items():
         decls, body = (re.sub(rf'\b(?:struct )?{old}\b(?!\s*\[?\]?\s*:)', new, t) for t in (decls, body))
+    for new in types.values():  # a structure that points to itself
+        decls = re.sub(rf'(typedef struct {new}\n\{{)(.*?)(\n\}} {new};)',
+                       lambda m: m[1] + re.sub(rf'\b{new}\b', f'struct {new}', m[2]) + m[3], decls, flags=re.S)
     body = re.sub(r'(?<=\.|>)([A-Za-z]\w*)\b', lambda m: fields.get(m[1], m[1]), body)
     return decls.replace('\0', '\n'), body
 
@@ -123,7 +145,8 @@ def fit(decls, body, block):
             continue
         names = rest.rstrip(';').split(',') if '(' not in rest else [rest.rstrip(';')]
         for one in names:
-            name = re.findall(r'\w+', one.split('(')[0] if not one.startswith('(') else one)[0]
+            pointed = re.search(r'\(\s*\*\s*(\w+)\s*\)', one)  # a pointer to a function
+            name = pointed[1] if pointed else re.findall(r'\w+', one)[0]
             if not re.search(rf'(?m)^[^\n]*\b{name}\b', block):
                 out.append(('' if kind.startswith('extern') else 'extern ') + f'{kind} {one.strip()};')
     return '\n'.join(out) + '\n\n' + body.strip() + '\n'
@@ -158,7 +181,7 @@ def add_block(job):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('cmd', choices=('try', 'add'))
+    ap.add_argument('cmd', choices=('try', 'show', 'add'))
     ap.add_argument('files', nargs='+')
     ap.add_argument('--only', nargs='+')
     ap.add_argument('-w', '--workers', type=int, default=6)
@@ -172,15 +195,17 @@ def main():
     blocks, missing = {}, 0
     with ThreadPoolExecutor(args.workers) as pool:
         for key, found in pool.map(attempt, [(game, addresses, sizes, k, v) for k, v in batch.items()]):
-            if args.cmd == 'try' or isinstance(found, str):
+            if args.cmd != 'add' or isinstance(found, str):
                 print(key, sizes[key], found if isinstance(found, str) else ' '.join(f'form {i}: {off} off, {n} words;' for off, i, n, _ in found[:4]))
+                if args.cmd == 'show' and not isinstance(found, str) and found and found[0][0]:
+                    side_by_side(game, key, sizes[key], found[0][1])
             elif found and not found[0][0]:
                 decls, forms = batch[key]
                 file = f'Block_{verify.block_start(int(key, 16)):08X}.c'
                 blocks.setdefault(file, []).append((key, decls, forms[found[0][1]]))
             else:
                 missing += 1
-        if args.cmd == 'try':
+        if args.cmd != 'add':
             return
         spec, count = '', 0
         for file, good, bad in pool.map(add_block, [(game, addresses, sizes, f, sorted(items)) for f, items in blocks.items()]):

@@ -108,3 +108,104 @@ void func_005C85F0(s32 arg0)
 {
     func_005C8560(arg0, -0x21C);
 }
+
+/* The settings of the console, as GetOsdConfigParam() gives them. */
+typedef struct UnkObj5C8000
+{
+    u32 mBit0 : 1;
+    u32 mBit1 : 2;
+    u32 mBit3 : 1;
+    u32 mBit4 : 1;
+    u32 mBit5 : 8;
+    u32 mBit13 : 3;
+    u32 mBit16 : 5;
+    s32 mBit21 : 11;
+} UnkObj5C8000;
+
+extern s16 data_00704D08;
+extern u8 data_00704D0C;
+extern u8 data_00704D0D;
+
+s32 sceScfGetLanguage(void)
+{
+    UnkObj5C8000 config;
+    s32 result;
+
+    GetOsdConfigParam((u32 *)&config);
+    if (func_005C7FC0() != 0)
+    {
+        result = data_00704D0C;
+    }
+    else
+    {
+        GetOsdConfigParam((u32 *)&config);
+        if (config.mBit13 == 0)
+        {
+            result = config.mBit4;
+        }
+        else
+        {
+            result = config.mBit16;
+        }
+    }
+    return result;
+}
+
+u8 sceScfGetSpdif(void)
+{
+    UnkObj5C8000 config;
+
+    if (func_005C7FC0() != 0)
+    {
+        return data_00704D0D;
+    }
+    GetOsdConfigParam((u32 *)&config);
+    return config.mBit0;
+}
+
+s32 func_005C8100(void)
+{
+    UnkObj5C8000 config;
+    s32 result;
+
+    if (func_005C7FC0() != 0)
+    {
+        result = data_00704D08;
+    }
+    else
+    {
+        GetOsdConfigParam((u32 *)&config);
+        if (config.mBit13 == 0)
+        {
+            result = 540;
+        }
+        else
+        {
+            result = config.mBit21;
+        }
+    }
+    return result;
+}
+
+typedef struct UnkObj5C8538
+{
+    /* 0x00 */ u8 mField00;
+    /* 0x01 */ u8 mField01;
+    /* 0x02 */ u8 mField02;
+    /* 0x03 */ u8 mField03;
+} UnkObj5C8538;
+
+extern void func_005C8460(UnkObj5C8538 *);
+
+void func_005C8538(UnkObj5C8538 *t)
+{
+    if (t->mField03 == 0)
+    {
+        t->mField03 = 23;
+        func_005C8460(t);
+    }
+    else
+    {
+        t->mField03--;
+    }
+}

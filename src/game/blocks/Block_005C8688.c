@@ -654,3 +654,46 @@ s32 func_005C9FF0(UnkObj5C9FF0 *arg0, UnkObj5C9FC0_arg1 *arg1, s32 arg2, UnkObj5
     }
     return (*arg0->mField08)[6](arg0->mField08, arg1, arg2, arg3);
 }
+
+typedef struct UnkObj5CA5C8
+{
+    /* 0x00 */ u8 mField00[0x10];
+    /* 0x10 */ struct UnkObj5CA5C8 *mField10;
+    /* 0x14 */ s32 mField14;
+    /* 0x18 */ u8 mField18[0x10];
+    /* 0x28 */ s32 mField28;
+    /* 0x2C */ s32 mField2C;
+} UnkObj5CA5C8;
+
+typedef struct UnkObj5CA8F0
+{
+    /* 0x00 */ UnkObj5CA5C8 *mField00;
+    /* 0x04 */ s32 mField04;
+} UnkObj5CA8F0;
+
+extern UnkObj5CA8F0 *func_005CA8F0(void);
+
+s32 func_005CA5C8(void *arg0)
+{
+    UnkObj5CA5C8 *header = (UnkObj5CA5C8 *)arg0 - 1;
+    UnkObj5CA8F0 *globals = func_005CA8F0();
+    UnkObj5CA5C8 *previous = globals->mField00;
+    s32 count = header->mField14;
+
+    if (count < 0)
+    {
+        count = 1 - count;
+    }
+    else
+    {
+        count++;
+    }
+    header->mField14 = count;
+    globals->mField04--;
+    if (header != previous)
+    {
+        header->mField10 = previous;
+        globals->mField00 = header;
+    }
+    return header->mField28;
+}

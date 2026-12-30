@@ -5,18 +5,19 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 `../whirl-tour-ps2-decomp` (also on GitHub): its `AGENTS.md`, `docs/TOOLS.md`, `docs/MATCHING.md`, `TODO.md` and
 `rebuild/README.md` explain every tool this project is porting.
 
-## Start here (left off 2026-12-29, 17:00)
+## Start here (updated 2026-12-29, night)
 
-State: 10,720 functions, 25.849% of the EE code (libraries 42.067%), rebuild byte-identical, everything up to `16ea4dc` pushed, no permuter
-running. First run `python3 tools/check_all.py` and `tools/py tools/test_tools.py`. Then, in this order:
+State: 10,827 functions, 26.090% of the EE code (libraries 44.405%), rebuild byte-identical, no permuter running. First run
+`python3 tools/check_all.py` and `tools/py tools/test_tools.py`. Then, in this order:
 
-1. **Near functions of the libraries, by hand** (search "Still near" below). Write the forms in a file and run
-   `tools/py tools/analysis/hand_batch.py try FILE.py`, then `add` (`docs/TOOLS.md`). It gave 53 functions in one afternoon, more than the
-   permuter: read `docs/MATCHING.md`, "What the permuter left within 6 words", before drafting. Not looked at yet, all within 6 words:
-   `func_005E0380`, `func_005C8150`, `func_005C81B8`, `func_005C8220`, `func_005C8060`, `func_005C8538`, `func_005A2A70`, `func_00594D00`,
-   `func_005CA5C8`, `func_005E0FB8`, `func_005E1310`, `func_005D9C10`, `func_00575FC0`.
-2. **Does an assembler rule put a `nop` after `mtc1` before `c.lt.s`?** It is all that `func_005BDCA8`, `func_005BDCE8` and `func_005B5EE0`
-   lack. Whirl Tour's notes on `mtc1` are the first place to look.
+1. **The speech codec, `0x005B4FF8..0x005C55D8`, by hand.** It was assigned to the wrong compiler until 2026-12-29 (`docs/MATCHING.md`, "Four
+   stretches with SN Systems 2.95.3-136"); 119 of its 274 functions are left (53 KB), and the drafts read well. Write the forms in a file and run
+   `tools/py tools/analysis/hand_batch.py show FILE.py`, then `add` (`docs/TOOLS.md`). Close: `func_005C14C8` (2 of 66), `func_005BED28` (5 of 72),
+   `func_005B5328` (7 of 22), `func_005C4B80` (9 of 22), `func_005C1418` (14 of 44), `func_005C1978`, `func_005BA8D0`, `func_005BAA08`.
+   `func_005BE828`, `func_005BE848`, `func_005BE868` and `func_005BE970` look written in assembly (`adda.s`, `madd.s`).
+2. **Network again:** the rule for `div.s` (2026-12-29) also holds there and its drafts have not been swept with it. Of the near ones of Sony's libraries,
+   still open: `func_005C8150`, `func_005C81B8`, `func_005C8220` (2 or 3 words: the second byte goes to another register; about 100 forms
+   tried), `func_005C8060` (2: `sdr` in the delay slot), `func_005A2A70`, `func_00594D00`.
 3. **Fesl and network by hand:** `func_00593280`, `func_005933A8`, `func_00590670`, `func_00590728`, `func_0059BB50`; open and close:
    `func_00561360` (4 of 78), `func_005653A0` (6 of 66), `func_0059C640` (5 of 32), `func_0059D470`.
 4. **The game's drafts the permuter improved:** about 1,950 closer forms are saved and `closest.py --saved` has not been run on them.
@@ -150,7 +151,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `feedback_reputation.cpp` and the blocks (`docs/MATCHING.md`, "Fesl and its callbacks"). Open: `func_00561360` (4 of 78 words, the
      place of one store), `func_005653A0` (6 of 66, prologue). Next: `func_00593280` and `func_005933A8` (flags through `$gp`, which
      `rebuild.py` cannot place yet), `func_00594D00`, `func_00590670` and its copy, `func_0059BB50`, `func_005A2A70`.
-   - **The network library is 2.95.3-136, not 2.9** (found 2026-12-29, `docs/MATCHING.md`, "Three stretches with SN Systems 2.95.3-136"):
+   - **The network library is 2.95.3-136, not 2.9** (found 2026-12-29, `docs/MATCHING.md`, "Four stretches with SN Systems 2.95.3-136"):
      its drafts were swept again and the converter ran on them. 25 more by hand the same day, ten of them with variables through `$gp`.
      Then its assembler (loops filled up to 6 instructions, `docs/MATCHING.md`), which opened 25 functions, and 8 more by hand.
      Next: the permuter again over these stretches (the runs of 2026-12-29 used the other assembler), and by hand (`docs/MATCHING.md` lists the close ones), from `0x0059C1B0..0x005A23D8` and `0x005ABF58..0x005AEAE8`.
@@ -159,7 +160,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      run, 40 minutes, gave 4 more and `polish` 3; then 53 of the nearest by hand with `hand_batch.py` (`docs/MATCHING.md`, "What the
      permuter left within 6 words"). Third run on the same day, with the network library's assembler corrected, stopped in its second round: no match, 52 drafts closer (saved).
      Still near: `func_0057E9E0`, `func_00582FE8`, `func_00574F20`, `func_00576A10`, `func_0057CE48`, `func_005C6188`, `func_005761E0`,
-     `func_00583D58`, `func_005CB2E8`, `func_005BDCA8` and its copy (a `nop` after `mtc1` that our assembler leaves out), `func_005B5EE0` (the same).
+     `func_00583D58`, `func_005CB2E8`.
    - **Permuter session of 2026-12-29** (2 hours, 8 workers, 2,349 drafts, 16 million tries): 9 functions, and 1 more from `polish`
      (`func_001AF710`), all but `func_004DFE68` written again without the marks of the search. `func_00375AC8` matches alone but not with
      the rest of its block. 1,950 drafts have a closer form saved, not yet tried with `closest.py --saved`.

@@ -421,3 +421,26 @@ u32 func_005DA2D0(const char *arg0, const char *arg1)
     }
     return arg0 - s;
 }
+
+typedef struct UnkObj5D9C10
+{
+    /* 0x00 */ u8 mField00[0xC];
+    /* 0x0C */ s16 mField0C;
+    /* 0x0E */ s16 mField0E;
+    /* 0x10 */ u8 mField10[0x44];
+    /* 0x54 */ s32 *mField54;
+} UnkObj5D9C10;
+
+extern s64 func_005DE828(s32 *, s32, const void *, s32);
+
+s32 func_005D9C10(void *cookie, const char *buf, s32 n)
+{
+    UnkObj5D9C10 *fp = cookie;
+
+    if (fp->mField0C & 0x100)
+    {
+        func_005DFF68(fp->mField54, fp->mField0E, (s64)0, 2);
+    }
+    fp->mField0C &= ~0x1000;
+    return func_005DE828(fp->mField54, fp->mField0E, buf, n);
+}

@@ -588,6 +588,12 @@ number, and `func_0058E418` turns the number into a message, from three tables (
 `0x005B3130..0x005B4FF8` is `liblgaud`; its functions name themselves in their messages (`lgAudInit`, `lgAudOpen`, `lgAudRead`, `lgAudWrite`,
 `lgAudEnumerate`...) and have those names; the ones that share a message (`0x005B48D8` and `0x005B49A0`, `0x005B4B30`,
 `0x005B4CC0` and `0x005B4DB8`) keep their addresses.
+`0x005B4FF8..0x005C55D8` is a commercial speech codec for the voice chat (274 functions in the sweep, 67 KB, built with 2.95.3-136 and `-G0`): 8,000 Hz and
+frames of 160 samples (`func_005B5160`, `func_005B8250`), the version string `SC3.01.06.00` (`0x00766DB8`) and an evaluation check ("Evaluation
+period has expired"). Its maker does not appear, so its functions keep their addresses. The first ones are its interface: they check the handle
+(`0xFACE`, then the kind, 10 for the encoder and 11 for the decoder) and return 0 or an error (`0x17D4` bad handle, `0x17DE` and `0x17E3` wrong kind,
+`0x181A` null pointer). Memory goes through the pointers `0x00702F90..0x00702F9C` (allocate, free, fill, copy). Only
+`0x0055F834..0x0055FC18` of the game calls it.
 `0x005AED68`, `0x005AF268` and `0x005B1480` are from Fesl's `gamebrowser/lantheateremulator.cpp`, with the fields `mLanGames` (16) and
 `mGdatBuffer`.
 

@@ -1035,6 +1035,14 @@ class TestHandBatch(unittest.TestCase):
         self.assertIn('extern s32 data_00700004;', added)
         self.assertIn('extern void g(UnkObj57E510 *);', added)
 
+    def test_pointers_to_functions_and_to_itself(self):
+        import hand_batch
+        added = hand_batch.fit('extern void *(*data_00700000)(s32); extern s32 (*data_00700004)(void);', 'void F(void)\n{\n}\n', 'data_00700000;\n')
+        self.assertNotIn('data_00700000', added)
+        self.assertIn('(*data_00700004)(void);', added)
+        decls, _ = hand_batch.rename_types('typedef struct T { struct T *next; s32 a; } T;'.replace('struct T {', 'struct {'), 'void F(T *p)\n{\n}\n', '0057E510')
+        self.assertIn('struct UnkObj57E510 *mField00;', decls)
+
 
 class TestInlineAsm(unittest.TestCase):
     def collect(self, body):
@@ -1056,6 +1064,20 @@ class TestInlineAsm(unittest.TestCase):
         head = 'static inline f32 root(f32 a)\n{\n    /* ASM(x.s): y */\n    __asm__("x.s %0" : "=f"(a));\n    return a;\n}\n'
         uses, problems = inline_asm.collect([('r.h', head), ('a.c', 'f32 func_00100000(f32 a)\n{\n    return root(a);\n}\n')])
         self.assertEqual((uses[0][3:], problems), (('root', [('func_00100000', 'a.c')]), []))
+
+
+class TestDivisionGaps(unittest.TestCase):
+    # bc1tl +1; swc1; lwc1; div.s; jr; nop
+    WORDS = [0x45030001, 0xE4A50000, 0xC4A00000, 0x46003003, 0x03E00008, 0]
+
+    def test_a_division_near_a_branch_lacks_nops(self):
+        self.assertEqual(verify.division_gaps(self.WORDS, 4), [1])
+        self.assertEqual(verify.division_gaps(self.WORDS[:3] + [0] + self.WORDS[3:], 4), [0])
+        self.assertEqual(verify.division_gaps([0, 0, 0x46003003], 4), [0])
+
+    def test_nops_go_right_before_the_division(self):
+        text = '\t.ent\tf\n$L2:\n\tlwc1\t$f0,0($5)\n\tdiv.s\t$f0,$f6,$f0'
+        self.assertEqual(verify.space_divisions(text, {'f': [1]}).split('\n')[-2:], ['\tnop', '\tdiv.s\t$f0,$f6,$f0'])
 
 
 class TestShortLoops(unittest.TestCase):
@@ -1085,7 +1107,9 @@ class TestGpVariable(unittest.TestCase):
 
 class TestCompilerRanges(unittest.TestCase):
     def test_sdk_and_fesl(self):
-        self.assertEqual(verify.pick_compiler(addr=0x005B8D80), verify.SDK_COMPILER)
+        self.assertEqual(verify.pick_compiler(addr=0x005C6000), verify.SDK_COMPILER)
+        self.assertEqual(verify.pick_compiler(addr=0x005B8D80), verify.SDK295_COMPILER)
+        self.assertEqual(verify.cflags_for_addr(0x005B8D80), verify.SDK_CFLAGS)
         self.assertEqual(verify.pick_compiler(addr=0x005B15E0), verify.SDK295_COMPILER)
         self.assertEqual(verify.cflags_for_addr(0x005B15E0), verify.LIBRARY_CFLAGS)
         self.assertEqual(verify.block_start(0x005B1648), 0x005B15E0)
@@ -1094,7 +1118,8 @@ class TestCompilerRanges(unittest.TestCase):
             self.assertEqual(verify.cflags_for_addr(start), verify.LIBRARY_CFLAGS)
             self.assertEqual(verify.pick_compiler(addr=end), verify.COMPILER)
         self.assertEqual(verify.pick_compiler(addr=0x005B2550), verify.SDK296_COMPILER)
-        self.assertEqual(verify.pick_compiler(addr=0x005B4FF8), verify.SDK_COMPILER)
+        self.assertEqual(verify.pick_compiler(addr=0x005B4FF8), verify.SDK295_COMPILER)
+        self.assertEqual(verify.pick_compiler(addr=0x005C55D8), verify.SDK_COMPILER)
         self.assertEqual(verify.cflags_for_addr(0x005B2550), verify.SDK_CFLAGS)
         self.assertEqual(verify.cflags_for_addr(0x005B1480), verify.FESL_CFLAGS)
         self.assertEqual(verify.block_start(0x005B2550), 0x005B1BC0)

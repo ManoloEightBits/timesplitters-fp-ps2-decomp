@@ -485,3 +485,45 @@ s32 func_00574FA0(s32 arg0, s32 arg1)
         func_0057C430();
     }
 }
+
+typedef struct UnkObj575FC0
+{
+    /* 0x00 */ u8 mField00[0x14];
+    /* 0x14 */ s32 mField14;
+    /* 0x18 */ s32 mField18;
+    /* 0x1C */ s32 mField1C;
+    /* 0x20 */ u32 mField20;
+    /* 0x24 */ s32 mField24;
+    /* 0x28 */ s32 mField28;
+} UnkObj575FC0;
+
+extern s32 *func_00575F30(s32, s32);
+extern void func_0057E1A0(s32, void *, void *);
+
+void func_00575FC0(UnkObj575FC0 *arg0, s32 arg1)
+{
+    UnkObj575FC0 *reply = func_00575B78(arg1);
+    s32 *found;
+    s32 c, d;
+
+    d = arg0->mField14;
+    c = arg0->mField1C;
+    reply->mField1C = c;
+    reply->mField14 = d;
+    reply->mField20 = 0x80000009;
+    found = func_00575F30(arg0->mField20, arg1);
+    if (found == NULL)
+    {
+        reply->mField24 = 0;
+        reply->mField28 = 0;
+    }
+    else
+    {
+        reply->mField24 = (s32)found;
+        reply->mField28 = found[2];
+    }
+    if (isceSifSendCmd(0x80000008, reply, 0x40, 0, 0, 0) == 0)
+    {
+        func_0057E1A0(0x800, func_00575F80, reply);
+    }
+}

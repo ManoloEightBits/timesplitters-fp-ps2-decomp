@@ -83,3 +83,84 @@ void func_005E0440(s32 arg0, s32 arg1)
     ((UnkObj5E0440_temp_v0 *)temp_v0)->mField14 = arg1;
     ((UnkObj5E0440_temp_v0 *)temp_v0)->mField10 = 1;
 }
+
+s32 func_005E0380(u32 *value)
+{
+    s32 count;
+    u32 x = *value;
+
+    if (x & 7)
+    {
+        if (x & 1)
+        {
+            return 0;
+        }
+        if (x & 2)
+        {
+            *value = x >> 1;
+            return 1;
+        }
+        *value = x >> 2;
+        return 2;
+    }
+    count = 0;
+    if (!(x & 0xFFFF))
+    {
+        count = 16;
+        x >>= 16;
+    }
+    if (!(x & 0xFF))
+    {
+        count += 8;
+        x >>= 8;
+    }
+    if (!(x & 0xF))
+    {
+        count += 4;
+        x >>= 4;
+    }
+    if (!(x & 3))
+    {
+        count += 2;
+        x >>= 2;
+    }
+    if (!(x & 1))
+    {
+        count++;
+        x >>= 1;
+        if (!x)
+        {
+            return 32;
+        }
+    }
+    *value = x;
+    return count;
+}
+
+extern s32 data_00774B80;
+extern s32 read(s32, void *, s32);
+
+s64 func_005E0FB8(s32 *error, s32 fd, void *buf, s32 count)
+{
+    s64 result;
+
+    data_00774B80 = 0;
+    if ((result = read(fd, buf, count)) == -1 && data_00774B80 != 0)
+    {
+        *error = data_00774B80;
+    }
+    return result;
+}
+
+extern s64 func_005CE260(double);
+extern s32 func_005D0918(double, double);
+extern double func_005D0510(double, double);
+
+s64 func_005E1310(double value)
+{
+    if (func_005D0918(value, 0.0) < 0)
+    {
+        return -func_005CE260(func_005D0510(0.0, value));
+    }
+    return func_005CE260(value);
+}

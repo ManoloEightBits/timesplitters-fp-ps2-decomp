@@ -252,9 +252,8 @@ Consequences for the source:
 ### Sony's libraries in two stretches (2026-12-22, corrected 2026-12-29)
 
 `verify.SDK_RANGES` are built with `ee-gcc2.9-991111-01` and `-G0`; Fesl and the rest, between them, with 3.2:
-`0x005701C8..0x0058F2C8` and `0x005B1BC0..0x005C8688`. Two more stretches were taken for 2.9 until 2026-12-29 and are 2.95.3-136
-(below, "Three stretches with SN Systems 2.95.3-136").
-(the last one from `0x005B4FF8` until 2026-12-28), but for the two stretches of the next section.
+`0x005701C8..0x0058F2C8`, `0x005B1BC0..0x005B4FF8` and `0x005C55D8..0x005C8688`, but for the two stretches of the next section.
+Three more stretches were taken for 2.9 until 2026-12-29 and are 2.95.3-136 (below, "Four stretches with SN Systems 2.95.3-136").
 Two independent tests agree on them:
 - Every draft and every matching function there, compiled with both: 30 match only with 2.9 and some 300 only with 3.2,
   in alternating runs without a contradiction except `func_0059AA70` (left with its neighbours).
@@ -329,7 +328,7 @@ So when the permuter dries up, add rewrites before giving it more time.
   (`func_005BFBD0`).
 - `__builtin_init_dwarf_reg_size_table(&table)` writes the 356 instructions of `func_005D2F98`.
 
-### Three stretches with SN Systems 2.95.3-136 (2026-12-29)
+### Four stretches with SN Systems 2.95.3-136 (2026-12-29)
 
 `verify.SDK295_RANGES`, the network code under Fesl (sockets, HTTP, sessions, ping, mutexes), is built with `ee-gcc2.95.3-136`
 (`GNU C version 2.95.3 SN BUILD 1.36`) and `-G8` (`LIBRARY_CFLAGS`): `0x0059C1B0..0x005A23D8`, `0x005ABF58..0x005AEAE8` and
@@ -337,7 +336,12 @@ So when the permuter dries up, add rewrites before giving it more time.
 
 - **How to tell it:** it saves `$s0..$sN` with `sq`/`lq` and `$ra` with `sd`/`ld`. 2.9 and 3.2 save `$s0` with `sd`. In the whole
   library region `0x0058F2C8..0x005B1BC0` the `sq` functions form exactly these three runs, with no exception.
-- It also reads its variables through `$gp` and places short strings such as `D_00774A90` in `.sdata`.
+- **The fourth stretch, `0x005B4FF8..0x005C55D8`** (between `liblgaud` and Sony's `libsdr`, some 280 functions, much of it with floats), has
+  the same compiler with `-G0` (`SDK295_G0_RANGES`): with `-G8` 21 functions stop matching. Found by its `nop`: 151 times the assembler puts one between
+  `mtc1` and the instruction that reads the register, and never in the 4,600 other places of the game. The `sq` agree (572 there; outside
+  the four stretches only the exception code of the runtime has them, so there is no fifth). All 77 functions that matched with 2.9
+  still match, and 32 drafts matched at once.
+- The first three also read their variables through `$gp` and place short strings such as `D_00774A90` in `.sdata`.
 - With it, every function that already matched in the two larger stretches still does, and functions such as `func_005AD450`,
   `func_005AD618` and `func_005AE458`, whose C was already right, went from failing to matching.
 - **A variable read through `$gp` is defined in the file with its value** (`s32 data_00772650 = -1;`; `extern` gives `lui`), as with 3.2.
@@ -348,7 +352,7 @@ So when the permuter dries up, add rewrites before giving it more time.
 - `if (a >= 2) return -1;` and `if (p == NULL || ...) return 0;` first, and the result of an inner call in its own variable, matched where
   one `if` around everything did not (`func_005AE2D8`, `func_0059C220`).
 - A frame larger than the calls need is a local array nothing uses (`func_005A1B28`).
-- Sony's libraries (2.9): a setter that stores its argument and then checks it (`mode > 3 || arg0 < 0`) needs a copy of the argument in a
+- 2.95.3-136: a setter that stores its argument and then checks it (`mode > 3 || arg0 < 0`) needs a copy of the argument in a
   local, used in the first comparison only (`func_005B8D50`, `func_005B9D70`).
 - **Its assembler is SN's, a build that is not public** (found 2026-12-29). In the two network stretches no loop is shorter than 6
   instructions, counted from the target to the delay slot: the missing `nop` go before the branch, also with a call inside the loop
@@ -359,6 +363,18 @@ So when the permuter dries up, add rewrites before giving it more time.
   Versions tried: 1.8.19.316 (2.95.2-273a, no filling), 1.9.6.516 (-114) and 1.9.25.758 (-136), both up to 7. The game's is none of them
   and no other was found: decompme/compilers has no more, and the `ps2eeas.exe` in the ProDG package on archive.org is 1.8.19.316 again,
   byte for byte, as are its 2.95.2 `cc1` and `cc1plus` (compared on 2026-12-29, nothing taken from it).
+- **The same assembler keeps `div.s` away from branches** (found 2026-12-29). In the four stretches none of the 53 floating divisions and
+  square roots is less than 4 instructions after a branch that leads to it, taken or not; 17 have a `nop` right before. The 1.8.19 one does
+  not do it, so `verify.assemble()` adds those `nop` too (`division_gaps()`, `space_divisions()`). First two: `func_005BB690`, `func_005C1640`.
+- Patterns of the speech codec (`0x005B4FF8..0x005C55D8`), most of them valid for all of 2.95.3-136:
+  - the last two stores of a function come out swapped if written in the order of the game (the last one goes to the delay slot): try the other
+    order first (`func_005B5478`, `func_005B5948`);
+  - a function pointer whose result is not used: `void` and `s32` change the register that holds it (`data_00702F9C` returns `void *`,
+    `data_00702F94` nothing);
+  - `if (a == NULL || a->x != K) return E;` followed by `if (a->kind != N) return F;` gives its `beql` and the shared return;
+  - `*arg0 = make(); if (*arg0 == NULL) return 1;` with the failure first, against `result = 1` in an `else` (`func_005C4AC8`);
+  - a sum of `row[j] * v[j]` needs `row` as a local pointer (`func_005BA6E8`);
+  - an unused argument still counts: `func_005C15D0` takes a float it never reads, and without it two saved registers are swapped.
 - The bytes of an address are written with `x >>= 8` between them, on a copy of the argument (`func_0059C5A0`) or on the argument itself,
   into 8-bit bit-fields when the structure is returned in a register (`func_0059C540`).
 - `s32 left = n;` before the first use of `n`, even in the check above the loop (`func_0059CBB8`).
@@ -373,7 +389,11 @@ So when the permuter dries up, add rewrites before giving it more time.
   - in the C++ runtime (3.2) `jal f; nop` where a tail call would fit: the end of an inline function that returns a value nobody uses
     (`func_005D3850`, the lock of the exception tables). Its bytes written as a word and read as 64 bits need a `union`;
   - `if (x < 0) busy = 1;` over a `busy = 0;` gives `slti`, `busy = x < 0;` gives `srl` by 31 (`func_00581BC0`);
-  - which branch comes first (`if (n >= 0) ... else ...`), in five of them.
+  - which branch comes first (`if (n >= 0) ... else ...`), in five of them;
+  - one `result` set in every branch and returned at the end, or a `return` in each: they take other registers (`sceScfGetLanguage` has the
+    first, `sceScfGetSpdif` the second);
+  - a parameter that arrives as `void *` and is copied to a typed local (`func_005D9C10`): the copy changes which saved register each argument gets;
+  - two fields read into locals and then stored (`func_00575FC0`): loads together, then the stores.
 - Fesl begins again at `func_005A23D8`, which makes a `FeslAriesConnImpl` and uses `sd`.
 
 ## Candidate builds

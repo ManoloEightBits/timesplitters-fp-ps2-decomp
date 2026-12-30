@@ -46,7 +46,7 @@ COMPILERS = {
     'ee-gcc2.9-991111-01': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/2.9-ee-991111-01', 'as': 'ee/bin/as'},
     'ee-gcc2.95.3-136': {'driver': 'bin/ee-gcc.exe', 'tool': 'lib/gcc-lib/ee/2.95.3',
                           'as': 'lib/gcc-lib/ee/2.95.2/ps2eeas.exe', 'as_from': 'ee-gcc2.95.2-273a',
-                          'asflags': ['-G8', '-O2'], 'pad_loops': 6, 'windows': True},
+                          'asflags': ['-G8', '-O2'], 'pad_loops': 6, 'div_gap': 4, 'windows': True},
     'ee-gcc2.96': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/2.96-ee-001003-1', 'as': 'ee/bin/as'},
     'ee-gcc3.2-040921': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/3.2-ee-040921', 'as': 'ee/bin/as'},
     'ee-gcc3.2-030926': {'driver': 'bin/ee-gcc', 'tool': 'lib/gcc-lib/ee/3.2-ee-030926', 'as': 'ee/bin/as'},
@@ -334,13 +334,15 @@ def compiler_name(spec):
 
 # The stretches built with the SDK's older compiler; Fesl and the rest of the libraries lie between them. How each limit
 # was found: docs/MATCHING.md, "Sony's libraries in four stretches".
-SDK_RANGES = ((0x005701C8, 0x0058F2C8), (0x005B1BC0, 0x005C8688))
+SDK_RANGES = ((0x005701C8, 0x0058F2C8), (0x005B1BC0, 0x005B4FF8), (0x005C55D8, 0x005C8688))
 SDK_COMPILER = 'ee-gcc2.9-991111-01'
 # Inside them, two stretches built with 2.96 (docs/MATCHING.md, "Two stretches with gcc 2.96").
 SDK296_RANGES = ((0x0058D508, 0x0058E9B0), (0x005B1BC0, 0x005B4FF8))
 SDK296_COMPILER = 'ee-gcc2.96'
-# Between Fesl and Libnet, one stretch built with SN Systems 2.95.3-136 and -G8 (docs/MATCHING.md).
-SDK295_RANGES = ((0x0059C1B0, 0x005A23D8), (0x005ABF58, 0x005AEAE8), (0x005B15E0, 0x005B1BC0))
+# Four stretches built with SN Systems 2.95.3-136 (docs/MATCHING.md): three of network code, with -G8, and a library after liblgaud, with -G0.
+SDK295_RANGES = ((0x0059C1B0, 0x005A23D8), (0x005ABF58, 0x005AEAE8), (0x005B15E0, 0x005B1BC0),
+                 (0x005B4FF8, 0x005C55D8))
+SDK295_G0_RANGES = ((0x005B4FF8, 0x005C55D8),)
 SDK295_COMPILER = 'ee-gcc2.95.3-136'
 
 
@@ -361,7 +363,7 @@ def pick_compiler(override=None, addr=None, source=None):
 
 def cflags_for_addr(addr):
     """Compiler flags for code at this address of the game."""
-    if any(lo <= addr < hi for lo, hi in SDK_RANGES):
+    if any(lo <= addr < hi for lo, hi in SDK_RANGES + SDK295_G0_RANGES):
         return SDK_CFLAGS
     if any(lo <= addr < hi for lo, hi in SDK295_RANGES):
         return LIBRARY_CFLAGS
@@ -467,6 +469,14 @@ def assemble(asm, obj, compiler=COMPILER, cwd=ROOT, comp_dir=None):
         return _run_with_retry(wine + [str(program)] + spec.get('asflags', ASFLAGS) + ['-o', str(obj), str(text)], env, cwd, windows)
 
     notes = run(asm)
+    if 'div_gap' in spec:  # before the loops: these nops make them longer
+        gaps = {f[0]: division_gaps(f[2], spec['div_gap']) for f in object_functions(Path(cwd) / obj)}
+        if any(n for divisions in gaps.values() for n in divisions):
+            spaced = Path(asm).with_suffix('.div.s')
+            text = (Path(cwd) / asm).read_bytes().decode('latin-1')
+            (Path(cwd) / spaced).write_bytes(space_divisions(text, gaps).encode('latin-1'))
+            asm = spaced
+            notes = run(asm)
     if 'pad_loops' in spec:
         lengths = {f[0]: loop_lengths(f[2]) for f in object_functions(Path(cwd) / obj)}
         if any(n < spec['pad_loops'] for loops in lengths.values() for n in loops):
@@ -478,6 +488,46 @@ def assemble(asm, obj, compiler=COMPILER, cwd=ROOT, comp_dir=None):
 
 
 BACKWARD_BRANCH = re.compile(r'^\s+(?:b\w*|j)\s+(?:.*,)?(\$L\w+)\s*(?:#.*)?$')
+
+
+def branch_offset(word):
+    """The offset in instructions of a branch, from its delay slot; None for any other instruction."""
+    op = word >> 26
+    if op in (4, 5, 6, 7, 20, 21, 22, 23) or op == 1 and (word >> 16 & 31) & 0xC == 0 or op == 17 and word >> 21 & 31 == 8:
+        return ((word & 0xFFFF) ^ 0x8000) - 0x8000
+    return None
+
+
+def division_gaps(words, gap):
+    """How many `nop` each floating division or square root of a function lacks, in order, to be `gap` instructions after any
+    branch that leads to it (taken or not)."""
+    near = {}
+    for i, word in enumerate(words):
+        offset = branch_offset(word)
+        if offset is None:
+            continue
+        for start in {i + 2, i + 1 + offset}:
+            for k in range(gap - 2):
+                if k and branch_offset(words[min(start + k - 1, len(words) - 1)]) is not None:
+                    break  # the next branch counts for itself
+                near[start + k] = min(near.get(start + k, gap), k + 2)
+    return [gap - near.get(i, gap) for i, w in enumerate(words) if w >> 21 == 0x230 and w & 63 in (3, 4, 22)]
+
+
+def space_divisions(text, gaps):
+    """The assembly `text` with the `nop` that division_gaps() asks for: {function: its list}."""
+    out, function, count = [], None, 0
+    for line in text.split('\n'):
+        entry = re.match(r'\s+\.ent\s+([\w$.]+)', line)
+        if entry:
+            function, count = entry[1], 0
+        elif re.match(r'\s+(?:div|sqrt|rsqrt)\.s\s', line):
+            wanted = gaps.get(function, [])
+            if count < len(wanted):
+                out += ['\tnop'] * wanted[count]
+            count += 1
+        out.append(line)
+    return '\n'.join(out)
 
 
 def loop_lengths(words):
