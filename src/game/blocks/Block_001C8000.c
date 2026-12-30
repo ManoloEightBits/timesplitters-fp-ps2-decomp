@@ -713,7 +713,7 @@ void func_0025F358(void *);
 void func_002EEE38(void *);
 void func_003B6238(void *);
 f32 func_004EDE08(s16);
-s32 func_004F5550();
+s32 netIsNetGame();
 s32 func_004FABE0();
 void func_004FACE8(void *);
 void propDelete(s32);
@@ -904,7 +904,7 @@ void func_001C9560(UnkObj1C9560 *arg0, s32 arg1)
         func_003B6238(arg0);
         func_001C83A0(arg0);
         playerSetControls(arg0);
-        if (func_004F5550() != 0)
+        if (netIsNetGame() != 0)
         {
             arg0->mField13A8 = 0x7FFFFFFF;
         }

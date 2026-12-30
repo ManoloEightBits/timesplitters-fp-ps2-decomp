@@ -426,6 +426,21 @@ Not named: `acosf` (`0x005CB500`: first of the wrappers, but its constants are n
 between `atan2f` and `powf` (not in TS2), `bgPortalCalcPos` (`0x0016DAD8`: called by `bgPortalTick` and just before it, but ours calls itself),
 `fxSelectCharGfx` (`0x002612C0`) and `frontredTick` (`0x004F64E8`), which only look alike.
 
+**Sweep of 2026-12-30 (third), 9 functions.** The names of the last sweeps give the second proof of some that had one.
+
+| Name | Proofs |
+| --- | --- |
+| `packfileRestart` (`0x00136398`), `emRestart` (`0x002CC588`) | `lvRestartBefore` calls `netRestart`, these two and `zbtestRestart` in that order; each is in its file's place |
+| `emSelectTexBuffer` (`0x002CC550`) | only `emRestart` calls it, and it is just before it |
+| `emReset` (`0x002CC630`) | calls `emRestart`, and is just after it (here `cpuMain` calls it, not `lvResetBefore`) |
+| `hudTick` (`0x0024C738`) | only `lvTickPlayer` calls it, between `gunfxTickPlayer` and `bgPortalTick`; just before `hudShowScore` |
+| `chrResetGunsAndAmmo` (`0x001D4B68`) | `enemyRestart` and `playerRestart` call it; in the first, between the eight `memset` and `lvGetLevelSetup` |
+| `netIsNetGame` (`0x004F5550`) | `netIsAIChrLocal`, `netPlayerTick` and `netShouldProcessPickup` call it, and the next two |
+| `netIsNetGameServer` (`0x004F5858`), `netIsNetGameClient` (`0x004F58D8`) | both call `netIsNetGame` and follow it in TS2's order; `netIsAIChrLocal` calls the first |
+
+One proof only: `ambientlightPreload` (`0x00227550`), `csPreLoad` (`0x00381380`) and `soundRestart` (`0x004E5748`), by their place in `lvPreload` and
+`lvRestartBefore`.
+
 Likely but not named, for want of a second proof: `HitTestLineCylinder` (`0x00117FA0`), `moveTestDoSlide` (`0x001BE3F0`), `ricochetsfx` (`0x001D84C8`), `zbtestAddPoint` (`0x002CB540`), `GetXOffset` (`0x0010ABC0`), `pickupCheckDisappearance` (`0x001B6220`), `hittestLinePoly` (`0x00119510`). `0x002CF230` is `handler` of `em/em.c`,
 too common a word for a global name. `func_00277F18` stands where TS2 calls `newrnd`, but its code is another.
 

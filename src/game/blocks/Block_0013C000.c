@@ -72,7 +72,7 @@ extern s32 data_00628BDC;
 extern s32 restart;
 void func_0013C640();
 void func_00130BF0();
-s32 func_004F5550();
+s32 netIsNetGame();
 
 /* Synthesized from m2c (0x0013C718) */
 void func_0013C718(void)
@@ -80,7 +80,7 @@ void func_0013C718(void)
     s32 temp_t1;
 
     temp_t1 = 2;
-    if (func_004F5550() == 0)
+    if (netIsNetGame() == 0)
     {
         temp_t1 = 0;
     }
@@ -135,7 +135,7 @@ typedef struct UnkObj13C760_elem
 
 void func_0013C760(void)
 {
-    data_00628BDC = func_004F5550() != 0;
+    data_00628BDC = netIsNetGame() != 0;
     restart = 0;
     if ((demoGetHeader() != ((void *)0)) && (data_00628EA4 & 0x10000))
     {
@@ -162,7 +162,7 @@ extern s32 data_00627F08;
 void func_00382D58();
 void gameRankingMessages();
 void func_0013C980();
-s32 func_004F58D8();
+s32 netIsNetGameClient();
 s32 func_004F8050();
 
 /* Synthesized from m2c (0x0013C8B8) */
@@ -180,7 +180,7 @@ typedef struct UnkObj13C8B8_elem
 void func_0013C8B8(s32 arg0)
 {
 
-    if ((func_004F58D8() == 0) || (func_004F8050() != 0))
+    if ((netIsNetGameClient() == 0) || (func_004F8050() != 0))
     {
         if (arg0 != 0)
         {

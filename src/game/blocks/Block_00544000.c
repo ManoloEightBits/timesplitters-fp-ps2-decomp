@@ -856,12 +856,12 @@ void func_005441A0(void)
     }
 }
 
-s32 func_004F5550();
+s32 netIsNetGame();
 
 /* Synthesized from m2c (0x00544A40) */
 void func_00544A40(void)
 {
-    if (func_004F5550() == 0)
+    if (netIsNetGame() == 0)
     {
         func_0014E8F0(func_00104B28(0x1B5A), -1, 0x833200, func_00544A08, 0, 0);
     }
@@ -871,7 +871,7 @@ void func_00544A40(void)
 void func_005448C8(s32 arg0)
 {
 
-    if (func_004F5550() == 0)
+    if (netIsNetGame() == 0)
     {
         func_0055BE48(arg0, 0x6D);
     }
@@ -885,7 +885,7 @@ void func_005448C8(s32 arg0)
 void func_00544E68(s32 arg0)
 {
 
-    if (func_004F5550() != 0)
+    if (netIsNetGame() != 0)
     {
         func_0055BE48(arg0, 0x53);
     }

@@ -610,8 +610,8 @@ s32 *func_0042ECF0();
 void *lvGetARCADESetup(s8);
 void *func_00383E48(s32);
 s32 func_0042EC08();
-s32 func_004F5550();
-s32 func_004F58D8();
+s32 netIsNetGame();
+s32 netIsNetGameClient();
 extern char data_006B1170;
 
 /* Synthesized from m2c (0x0042B608) */
@@ -634,7 +634,7 @@ s32 *func_0042B608(s32 arg0)
 {
     s32 pick = func_0042EC08();
 
-    if (func_004F5550() != 0 && (func_004F58D8() != 0 || lvlevelnum < 0x65) && arg0 == 0)
+    if (netIsNetGame() != 0 && (netIsNetGameClient() != 0 || lvlevelnum < 0x65) && arg0 == 0)
     {
         return &data_006B3C10;
     }
@@ -754,8 +754,8 @@ s32 *func_0042ECF0();
 void *func_001440C0(s8);
 void *func_00383E48(s32);
 s32 func_0042EC08();
-s32 func_004F5550();
-s32 func_004F58D8();
+s32 netIsNetGame();
+s32 netIsNetGameClient();
 extern char data_006B1170;
 extern s32 data_006B3CE0;
 extern s32 data_006B3CF0;

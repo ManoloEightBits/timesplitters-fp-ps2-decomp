@@ -998,13 +998,13 @@ void func_00141118(void)
 }
 
 extern char data_0062903C;
-s32 func_004F5550();
+s32 netIsNetGame();
 s32 func_004F6AA0(s32);
 
 /* Synthesized from m2c (0x00142138) */
 s32 *func_00142138(void)
 {
-    if (func_004F5550() == 0)
+    if (netIsNetGame() == 0)
     {
         return &data_0062903C;
     }

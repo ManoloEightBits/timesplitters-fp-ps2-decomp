@@ -10,7 +10,7 @@ s32 func_0010DFC8(s32);            // 0x0010DFC8
 void func_002BCD38(void);              // 0x002BCD38
 void func_002BE650(s32 arg0);           // 0x002BE650
 s32 func_002BEBF8(void);               // 0x002BEBF8
-s32 func_004F5550();               // 0x004F5550
+s32 netIsNetGame();               // 0x004F5550
 void func_005D7E04(s32, s32, s32); // 0x005D7E04
 extern s32 data_0066EB94;
 extern s32 data_0066EB98;
@@ -70,7 +70,7 @@ s32 func_002BF270()
 
     if (data_006B3CD0 >= 2)
     {
-        if ((func_004F5550() == 0) || (var_v0 = 0x9C40, (lvlevelnum != 0x65)))
+        if ((netIsNetGame() == 0) || (var_v0 = 0x9C40, (lvlevelnum != 0x65)))
         {
             goto block_4;
         }
@@ -308,7 +308,7 @@ s32 func_002BEBF8(void)
     {
         if (!(data_00628EA0 & 0x20000000))
         {
-            if (func_004F5550() != 0)
+            if (netIsNetGame() != 0)
             {
                 var_s0 = netGetNumLocalPlayers();
             }

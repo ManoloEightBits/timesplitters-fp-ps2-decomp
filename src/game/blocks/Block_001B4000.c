@@ -452,7 +452,7 @@ extern s32 lvnumplayers;
 s32 func_00144028(s32);
 void func_002E7EB8(void *, s32);
 s32 func_002E8248(void *, s32, s32);
-s32 func_004F5550();
+s32 netIsNetGame();
 
 /* Synthesized from m2c (0x001B7D60) */
 typedef struct UnkObj1B7D60
@@ -523,7 +523,7 @@ s32 func_001B7D60(UnkObj1B7D60 *arg0, UnkObj1B7D60_arg1 *arg1, s32 *arg2)
     if (((temp_a7 == 1) && (((UnkObj1B7D60_elem *)(u8 *)(((((UnkObj1B7D60_temp_s1 *)temp_s1)->mField14 * 0x29C) + (s32)data_00682F2C)))->mField0C & 2)) || (var_v0 = 0, (temp_a7 == 0)))
     {
         temp_t1 = ((UnkObj1B7D60_temp_s2 *)temp_s2)->mField08;
-        if ((((UnkObj1B7D60_elem *)(u8 *)(((temp_t1 * 2) + temp_s1)))->mField50 == 0) && ((temp_s0 = temp_t1 < lvnumplayers, temp_s0_2 = (temp_s0 ^ 1) + func_002E8248(temp_s2, ((UnkObj1B7D60_temp_s1 *)temp_s1)->mField40, ((UnkObj1B7D60_temp_s1 *)temp_s1)->mField44), temp_s0_3 = temp_s0_2 + func_002E8248(temp_s2, ((UnkObj1B7D60_temp_s1 *)temp_s1)->mField48, ((UnkObj1B7D60_temp_s1 *)temp_s1)->mField4C), (((UnkObj1B7D60_elem *)(u8 *)(((s32)((UnkObj1B7D60_temp_s1 *)temp_s1)->mField14 + (s32)temp_s2)))->mField558 == 0)) || (temp_s0_3 != 0) || ((var_v0 = 0, (func_004F5550() != 0)) && (temp_a1 = arg1->mField150, (temp_a1 != ((void *)0))) && (((UnkObj1B7D60_temp_a1 *)temp_a1)->mField04 < 0))))
+        if ((((UnkObj1B7D60_elem *)(u8 *)(((temp_t1 * 2) + temp_s1)))->mField50 == 0) && ((temp_s0 = temp_t1 < lvnumplayers, temp_s0_2 = (temp_s0 ^ 1) + func_002E8248(temp_s2, ((UnkObj1B7D60_temp_s1 *)temp_s1)->mField40, ((UnkObj1B7D60_temp_s1 *)temp_s1)->mField44), temp_s0_3 = temp_s0_2 + func_002E8248(temp_s2, ((UnkObj1B7D60_temp_s1 *)temp_s1)->mField48, ((UnkObj1B7D60_temp_s1 *)temp_s1)->mField4C), (((UnkObj1B7D60_elem *)(u8 *)(((s32)((UnkObj1B7D60_temp_s1 *)temp_s1)->mField14 + (s32)temp_s2)))->mField558 == 0)) || (temp_s0_3 != 0) || ((var_v0 = 0, (netIsNetGame() != 0)) && (temp_a1 = arg1->mField150, (temp_a1 != ((void *)0))) && (((UnkObj1B7D60_temp_a1 *)temp_a1)->mField04 < 0))))
         {
             func_002E7EB8(temp_s2, ((UnkObj1B7D60_temp_s1 *)temp_s1)->mField14);
             *arg2 = 1;
@@ -608,7 +608,7 @@ s32 func_001B7ED8(UnkObj1B7ED8 *arg0, UnkObj1B7ED8_arg1 *arg1, s32 *arg2, s32 *a
             blocked = (other->mField08 >= lvnumplayers) | ((own->mField10 >> 4) & 1);
             blocked += func_002E8248(other, own->mField40, own->mField44);
             blocked += func_002E8248(other, own->mField48, own->mField4C);
-            if (((UnkObj1B7ED8_elem *)(own->mField14 + (s32)other))->mField558 == 0 || blocked != 0 || (func_004F5550() != 0 && arg1->mField150 != NULL && ((UnkObj1B7ED8_temp_a1 *)arg1->mField150)->mField04 < 0))
+            if (((UnkObj1B7ED8_elem *)(own->mField14 + (s32)other))->mField558 == 0 || blocked != 0 || (netIsNetGame() != 0 && arg1->mField150 != NULL && ((UnkObj1B7ED8_temp_a1 *)arg1->mField150)->mField04 < 0))
             {
                 func_001B6A80(arg0);
                 func_002E7EB8(other, own->mField14);
@@ -768,7 +768,7 @@ block_16:
                         var_t3_4 = &data_007163CC;
                         goto block_21;
                     }
-                    if (!(!(func_004F5550())))
+                    if (!(!(netIsNetGame())))
                     {
                         if (lvnumplayers >= 0xC)
                         {

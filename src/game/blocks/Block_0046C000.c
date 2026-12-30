@@ -11,11 +11,11 @@
 
 void func_0046CD80(); // 0x0046CD80
 void func_0046CF68();    // 0x0046CF68
-s32 func_004F5858();     // 0x004F5858
+s32 netIsNetGameServer();     // 0x004F5858
 
 void func_0046CE08(s32 arg0)
 {
-    if (func_004F5858() != 0)
+    if (netIsNetGameServer() != 0)
     {
         func_0046CD80(arg0);
     }
@@ -320,7 +320,7 @@ void func_0046E610(UnkObj46E610 *arg0)
 
 extern s32 data_006B69B8;
 extern s32 data_006B69C8;
-s32 func_004F5550();
+s32 netIsNetGame();
 
 /* Synthesized from m2c (0x0046E6E8) */
 typedef struct UnkObj46E6E8
@@ -331,7 +331,7 @@ typedef struct UnkObj46E6E8
 
 void func_0046E6E8(UnkObj46E6E8 *arg0)
 {
-    if (func_004F5550() != 0)
+    if (netIsNetGame() != 0)
     {
         func_00159008(*(s32 *)((arg0->mField38 * 4) + (u8 *)&data_0082E9D0), &data_006B69B8);
         return;
@@ -444,7 +444,7 @@ void func_0046F528(s32 arg0, s32 arg1, s32 arg2)
 }
 
 extern s32 data_006B6858;
-s32 func_004F58D8();
+s32 netIsNetGameClient();
 void func_004FED90();
 
 /* Synthesized from m2c (0x0046CF68) */
@@ -460,7 +460,7 @@ void func_0046CF68(void)
     s32 temp_t1;
     void *temp_s0;
 
-    if (func_004F58D8() != 0)
+    if (netIsNetGameClient() != 0)
     {
         func_00159008(*(s32 *)((data_00643670 * 4) + (u8 *)&data_0082E9D0), &data_006B6858);
         func_00500B00(1, 1);
@@ -525,9 +525,9 @@ void func_0046E278(void)
     temp_s0 = *(s32 *)((data_00643670 * 4) + (u8 *)&data_0082D8A8);
     if (data_00628F8C == 7)
     {
-        if (func_004F5550() != 0)
+        if (netIsNetGame() != 0)
         {
-            if (func_004F5858() != 0)
+            if (netIsNetGameServer() != 0)
             {
                 if (func_00502680() != 0)
                 {
@@ -954,7 +954,7 @@ void func_0046EA48(UnkObj46EA48 *arg0)
         func_0014E8F0(func_00104B28(0x17D4), -1, data_006B6BB4 > 0, func_0046E598, NULL, 0.0f);
     }
 
-    if (func_004F5550() != 0 && func_004F07C0() != 0)
+    if (netIsNetGame() != 0 && func_004F07C0() != 0)
     {
         if (arg0->mField38 == 0)
         {
@@ -965,7 +965,7 @@ void func_0046EA48(UnkObj46EA48 *arg0)
     {
         func_0014E8F0(func_00104B28(0x1A8F), -1, 0, func_0046E6E8, NULL, 0.0f);
     }
-    if (func_004F5550() == 0)
+    if (netIsNetGame() == 0)
     {
         if (((UnkObj46EA48_elem *)&lvinfo)->mField4D == 0xA)
         {
@@ -984,11 +984,11 @@ void func_0046EA48(UnkObj46EA48 *arg0)
     }
     if (!(((UnkObj46EA48_elem *)&lvinfo)->mField50 & 0x10000000))
     {
-        if (func_004F5550() != 0 && arg0->mField38 == 0)
+        if (netIsNetGame() != 0 && arg0->mField38 == 0)
         {
             func_0014E8F0(func_00104B28(0x1752), -1, 0, func_0046E3B8, NULL, 0.0f);
         }
-        if (func_004F5550() == 0)
+        if (netIsNetGame() == 0)
         {
             if ((((UnkObj46EA48_elem *)&lvinfo)->mField50 & 0x04000000))
             {

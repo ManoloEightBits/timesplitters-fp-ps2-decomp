@@ -235,7 +235,7 @@ s32 func_00435610();
 void func_004360E8();
 void func_004E3EE0();
 void func_004E3F18(s32, s32, s32, s32, f32);
-s32 func_004F5550();
+s32 netIsNetGame();
 
 /* Synthesized from m2c (0x00439860) */
 typedef struct UnkObj439860
@@ -290,7 +290,7 @@ void func_00439860(UnkObj439860 *arg0)
         func_00434DA0();
         func_00159190(arg0);
     }
-    if (func_004F5550() != 0)
+    if (netIsNetGame() != 0)
     {
         func_00304A18(arg0);
     }
@@ -312,7 +312,7 @@ void func_0043A7C8(s32 arg0)
 
     temp_s2 = data_006B3CD0;
     func_0043A4E0(arg0, 1, func_00142138());
-    if (func_004F5550() == 0 && func_0013B628(data_006B4E06) > temp_s2 + func_00430868())
+    if (netIsNetGame() == 0 && func_0013B628(data_006B4E06) > temp_s2 + func_00430868())
     {
         func_00151798(func_00151020(arg0, 0x13), 1);
     }
@@ -371,7 +371,7 @@ s32 func_00435610();
 void func_004360E8();
 void func_004E3EE0();
 void func_004E3F18(s32, s32, s32, s32, f32);
-s32 func_004F5550();
+s32 netIsNetGame();
 extern u8 data_006B4E06;
 void func_00151798(s32, s32);
 s32 func_0013B628(u8);

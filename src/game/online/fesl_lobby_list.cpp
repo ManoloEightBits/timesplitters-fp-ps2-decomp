@@ -52,7 +52,7 @@ void func_0056B6B0(void);
 s32 func_005D7CC0(const void *, const void *, s32);
 s32 func_005DA074(const char *, const char *);
 void func_005D7F08(void *, s32, s32);
-s32 func_004F5858(void);
+s32 netIsNetGameServer(void);
 s32 func_004F07C0(void);
 extern s32 data_006EFE00[];
 extern u8 data_006FFF00[];
@@ -109,7 +109,7 @@ void func_005600A8(s32 arg0)
     {
         data_006FDE78 = 1;
     }
-    if (func_004F5858() != 0)
+    if (netIsNetGameServer() != 0)
     {
         if (func_004F07C0() != 0)
         {

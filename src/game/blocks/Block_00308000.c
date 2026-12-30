@@ -166,8 +166,8 @@ void func_00466CC8();
 void func_00485A78();
 void creditsTick();
 void func_004E0960();
-s32 func_004F5550();
-s32 func_004F58D8(s32);
+s32 netIsNetGame();
+s32 netIsNetGameClient(s32);
 
 /* Synthesized from m2c (0x003080B0) */
 typedef struct UnkObj3080B0_elem
@@ -283,9 +283,9 @@ void lvTickAfter(void)
         if (data_00628E9D != 0xA)
         {
             var_a0 = 0;
-            if (func_004F5550() != 0)
+            if (netIsNetGame() != 0)
             {
-                var_a0 = func_004F58D8(0) != 0;
+                var_a0 = netIsNetGameClient(0) != 0;
             }
             func_0013ACC0(var_a0);
         }

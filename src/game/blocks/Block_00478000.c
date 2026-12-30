@@ -683,7 +683,7 @@ void func_0047B0A8(UnkObj47B0A8 *arg0, s32 arg1, s32 arg2, f32 *arg3, f32 *arg4,
 extern s32 data_006B6A08;
 extern s32 data_006B6A28;
 extern s32 data_006B6A78;
-s32 func_004F5550();
+s32 netIsNetGame();
 s32 func_004F6AA0(s32);
 
 /* Synthesized from m2c (0x00479408) */
@@ -697,7 +697,7 @@ void func_00479408(void)
 {
     s32 *var_a1;
 
-    if ((func_004F5550() != 0) && !(((UnkObj479408_elem *)(u8 *)(((func_004F6AA0(0) * 0x1430) + (s32)players)))->mField0C & 0x40000) && (*(s32 *)data_0082D8A8 & 4))
+    if ((netIsNetGame() != 0) && !(((UnkObj479408_elem *)(u8 *)(((func_004F6AA0(0) * 0x1430) + (s32)players)))->mField0C & 0x40000) && (*(s32 *)data_0082D8A8 & 4))
     {
         var_a1 = &data_006B6A08;
         func_00159008(data_0082E9D0, var_a1);
@@ -723,7 +723,7 @@ void func_00478BD8(void)
     s32 *var_a1;
 
     var_a1 = &data_006B6A08;
-    if (func_004F5550() != 0)
+    if (netIsNetGame() != 0)
     {
 
         func_00159008(data_0082E9D0, var_a1);

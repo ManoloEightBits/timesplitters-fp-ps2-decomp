@@ -38,7 +38,7 @@ s32 func_004F8AA8()
 
 extern s32 data_00836484;
 s32 func_004FAB18(s32);
-s32 func_004F5550();
+s32 netIsNetGame();
 
 /* Synthesized from m2c (0x004FABE0) */
 typedef struct UnkObj4FABE0
@@ -49,7 +49,7 @@ typedef struct UnkObj4FABE0
 
 s32 func_004FABE0(UnkObj4FABE0 *arg0)
 {
-    if ((func_004F5550() != 0) && (data_00836484 == 0))
+    if ((netIsNetGame() != 0) && (data_00836484 == 0))
     {
         return func_004FAB18(arg0->mField14);
     }
@@ -223,15 +223,15 @@ void func_004F9D18(UnkObj4F9D18 *arg0, UnkObj4F9D18_arg1 *arg1, s32 arg2, UnkObj
 
 extern s32 data_006E649C;
 s32 func_004F7528();
-s32 func_004F5858();
+s32 netIsNetGameServer();
 
 /* Synthesized from m2c (0x004F8050) */
 s32 func_004F8050(void)
 {
 
-    if (func_004F5550() != 0)
+    if (netIsNetGame() != 0)
     {
-        if (func_004F5858() != 0)
+        if (netIsNetGameServer() != 0)
         {
             return func_004F7528();
         }
@@ -244,9 +244,9 @@ s32 func_004FB228(void)
 {
     s32 var_t2;
 
-    if (func_004F5550() != 0)
+    if (netIsNetGame() != 0)
     {
-        if (func_004F5858() == 0)
+        if (netIsNetGameServer() == 0)
         {
             var_t2 = data_006E6490;
             data_006E6490 = 1;

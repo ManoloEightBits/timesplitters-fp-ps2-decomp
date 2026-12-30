@@ -194,8 +194,8 @@ void func_004F2100()
     data_006E64B0 = 0;
 }
 
-s32 func_004F5550();
-s32 func_004F5858();
+s32 netIsNetGame();
+s32 netIsNetGameServer();
 void func_005D7D54(void *, void *, s32);
 
 /* Synthesized from m2c (0x004F3FD0) */
@@ -212,9 +212,9 @@ void func_004F3FD0(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5)
     s32 *var_s0;
     s32 temp_t2;
 
-    if (func_004F5550() != 0)
+    if (netIsNetGame() != 0)
     {
-        if (func_004F5858() != 0)
+        if (netIsNetGameServer() != 0)
         {
             var_s0 = &data_006E41B0;
             do
@@ -382,7 +382,7 @@ s32 *func_004F07E8(s32 arg0)
     s32 temp_s1;
     void *temp_s0;
 
-    if (func_004F5550() != 0)
+    if (netIsNetGame() != 0)
     {
         temp_s0 = (arg0 * 0x128) + &data_006E5A10;
         temp_s1 = ((UnkObj4F07E8_temp_s0 *)temp_s0)->mField40;
@@ -517,7 +517,7 @@ extern void * data_006E6350;
 extern s32 lvnumplayers;
 void *func_00563330(s32);
 s32 *func_001422D0(s32);
-s32 func_004F58D8(void);
+s32 netIsNetGameClient(void);
 s32 func_00502680();
 
 /* Synthesized from m2c (0x004F0A28) */
@@ -539,7 +539,7 @@ void *func_004F0A28(s32 arg0)
     void *var_v0;
     void *temp_s0;
 
-    if (func_004F5550() != 0)
+    if (netIsNetGame() != 0)
     {
         temp_s0 = (arg0 * 0x128) + &data_006E5A10;
         var_v0 = temp_s0 + 8;
@@ -566,7 +566,7 @@ void *func_004F0A28(s32 arg0)
 block_6:
     if (func_00502680())
     {
-        if (func_004F5550() == 0)
+        if (netIsNetGame() == 0)
         {
             if (lvnumplayers <= arg0)
             {
@@ -577,7 +577,7 @@ block_6:
 block_10:
         if (func_004F5B40((arg0 * 0x128) + &data_006E5A10) == 0)
         {
-            if ((func_004F58D8()) && (data_006E6350 != ((void *)0)) && (((UnkObj4F0A28_data_006E6350 *)data_006E6350)->mField1C == 1))
+            if ((netIsNetGameClient()) && (data_006E6350 != ((void *)0)) && (((UnkObj4F0A28_data_006E6350 *)data_006E6350)->mField1C == 1))
             {
 block_14:
                 /* Duplicate return node #15. Try simplifying control flow for better match */
@@ -744,7 +744,7 @@ void func_004F3990(void)
             }
             if ((u8) ((UnkObj4F3990_temp_s0 *)tmp1)->mField10C >= 0x15U)
             {
-                if (func_004F5858())
+                if (netIsNetGameServer())
                 {
                     func_004FF188((((UnkObj4F3990_temp_s0 *)tmp1)->mField00 * 0x30C) + &data_006E41B0, 0);
                 }

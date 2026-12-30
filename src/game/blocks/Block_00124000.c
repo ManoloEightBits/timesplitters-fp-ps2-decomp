@@ -13,7 +13,7 @@ void func_001240E0(s32);  // 0x001240E0
 void func_00124198(void);     // 0x00124198
 void playerSetDefaultControls(s32);  // 0x001C8868
 void func_00277A60(s32);  // 0x00277A60
-s32 func_004F5550();      // 0x004F5550
+s32 netIsNetGame();      // 0x004F5550
 s32 func_004F6AA0(s32);   // 0x004F6AA0
 extern s32 data_0061ED50;
 extern s32 data_00621FF4;
@@ -33,7 +33,7 @@ void func_00127140()
     if (data_0061ED50 != data_0062213C)
     {
         func_001240E0(data_0062213C);
-        if (func_004F5550() == 0)
+        if (netIsNetGame() == 0)
         {
             func_00277A60(1);
         }
@@ -322,7 +322,7 @@ void func_00126CE0(void)
     s32 var_t2;
 
     var_s0 = 0;
-    if (func_004F5550() == 0)
+    if (netIsNetGame() == 0)
     {
     }
     else

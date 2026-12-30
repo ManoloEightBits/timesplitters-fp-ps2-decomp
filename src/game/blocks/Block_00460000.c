@@ -295,7 +295,7 @@ void func_00461000(UnkObj461000 *arg0)
 
 extern s32 * data_0082D8A8;
 s32 func_0013BBB8();
-s32 func_004F5550();
+s32 netIsNetGame();
 s32 func_004F6AA0(s32);
 
 /* Synthesized from m2c (0x00461430) */
@@ -309,7 +309,7 @@ s32 func_00461430(void)
 {
     if ((*(&data_0082D8A8)[data_00643670] & 4) && func_0013BBB8() != 0)
     {
-        if (netGetNumLocalPlayers() == 1 && (func_004F5550() == 0 || ((((UnkObj461430_elem *)(u8 *)((func_004F6AA0(0) * 0x1430) + (s32)players))->mField0C & 0x40000) != 0 || (*(s32 *)data_0082D8A8 & 4) == 0)))
+        if (netGetNumLocalPlayers() == 1 && (netIsNetGame() == 0 || ((((UnkObj461430_elem *)(u8 *)((func_004F6AA0(0) * 0x1430) + (s32)players))->mField0C & 0x40000) != 0 || (*(s32 *)data_0082D8A8 & 4) == 0)))
             return 1;
     }
     return 0;
@@ -345,7 +345,7 @@ s32 func_00461508(void)
 {
     if ((*(&data_0082D8A8)[data_00643670] & 4) && func_0013BBB8() != 0)
     {
-        if (netGetNumLocalPlayers() >= 2 && (func_004F5550() == 0 || (((UnkObj461508_elem *)(u8 *)((func_004F6AA0(0) * 0x1430) + (s32)players))->mField0C & 0x40000) != 0 || (*(s32 *)data_0082D8A8 & 4) == 0))
+        if (netGetNumLocalPlayers() >= 2 && (netIsNetGame() == 0 || (((UnkObj461508_elem *)(u8 *)((func_004F6AA0(0) * 0x1430) + (s32)players))->mField0C & 0x40000) != 0 || (*(s32 *)data_0082D8A8 & 4) == 0))
             return 1;
     }
     return 0;
@@ -362,7 +362,7 @@ s32 func_004615E0(void)
 {
     if ((*(&data_0082D8A8)[data_00643670] & 4) && func_0013BBB8() != 0)
     {
-        if ((func_004F5550() == 0 || (((UnkObj4615E0_elem *)(u8 *)((func_004F6AA0(0) * 0x1430) + (s32)players))->mField0C & 0x40000) != 0 || (*(s32 *)data_0082D8A8 & 4) == 0))
+        if ((netIsNetGame() == 0 || (((UnkObj4615E0_elem *)(u8 *)((func_004F6AA0(0) * 0x1430) + (s32)players))->mField0C & 0x40000) != 0 || (*(s32 *)data_0082D8A8 & 4) == 0))
             return 1;
     }
     return 0;
@@ -813,7 +813,7 @@ s32 func_004616A0(void)
     {
         if (func_0013BBB8() != 0)
         {
-            if (func_004F5550() == 0)
+            if (netIsNetGame() == 0)
             {
                 return 1;
             }
@@ -829,7 +829,7 @@ s32 func_00461718(void)
     {
         if (func_0013BBB8() != 0)
         {
-            if (func_004F5550() != 0)
+            if (netIsNetGame() != 0)
             {
                 return 1;
             }

@@ -467,19 +467,19 @@ void func_00539DF8(UnkObj539DF8 *arg0)
 struct UnkObj53AF48;
 void func_0053AF48(struct UnkObj53AF48 *arg0);
 s32 func_00104B28(s32);
-s32 func_004F5858();
+s32 netIsNetGameServer();
 s32 func_00502680();
 
 /* Synthesized from m2c (0x0053AFF0) */
 void func_0053AFF0(void)
 {
-    if (func_004F5858() != 0)
+    if (netIsNetGameServer() != 0)
     {
         func_0014E8F0(func_00104B28(0x1B83), 0, 0x33000, func_0053AF48, 0, 0);
     }
     if (func_00502680() != 0)
     {
-        if (func_004F5858() != 0)
+        if (netIsNetGameServer() != 0)
         {
             func_0014E8F0(func_00104B28(0x1B13), 1, 0x33000, func_0053AF48, 0, 0);
         }
@@ -727,7 +727,7 @@ void func_00538688(UnkObj538688 *arg0)
 {
     s32 temp_t0;
 
-    if (func_004F5858() != 0)
+    if (netIsNetGameServer() != 0)
     {
         temp_t0 = ((UnkObj538688_elem *)(u8 *)(arg0->mField194))->mField14;
         if (((UnkObj538688_elem *)(u8 *)(((temp_t0 * 0x128) + &data_006E5A10)))->mField08 != 0)
@@ -969,7 +969,7 @@ void func_00538760(void)
 
     for (i = 0; i < 8; i++)
     {
-        if (func_004F5858() != 0)
+        if (netIsNetGameServer() != 0)
         {
             func_0014E8F0(0, i, 0x20000, func_00538688, func_00538240, 4.0f);
         }

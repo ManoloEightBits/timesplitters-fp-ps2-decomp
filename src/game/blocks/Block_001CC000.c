@@ -152,7 +152,7 @@ void func_001CED28(void)
 }
 
 void func_00194158(s32);
-s32 func_004F5550();
+s32 netIsNetGame();
 
 /* Synthesized from m2c (0x001CEEB0) */
 typedef struct UnkObj1CEEB0_temp_s0
@@ -172,7 +172,7 @@ void func_001CEEB0(void)
     s32 temp_t3_3;
     void *temp_s0;
 
-    if (func_004F5550() == 0)
+    if (netIsNetGame() == 0)
     {
         temp_s0 = (*(void **)((u8 *)(currentplayer->prop) + 0x7C));
         temp_t3 = ((UnkObj1CEEB0_temp_s0 *)temp_s0)->mField2C8;
@@ -429,10 +429,10 @@ void func_001CCE08(void)
 }
 
 extern char data_006E5A10;
-s32 func_004F5858();
+s32 netIsNetGameServer();
 void func_00500DC0(void *);
 s32 func_001C8160(void *);
-s32 func_004F58D8();
+s32 netIsNetGameClient();
 s32 func_004F6C18(s32);
 
 /* Synthesized from m2c (0x001CC2A0) */
@@ -462,7 +462,7 @@ void func_001CC2A0(UnkObj1CC2A0 *arg0)
     s32 i;
     s32 tries;
 
-    if (func_004F58D8() != 0 && arg0->mField04 >= 0 && arg0->mField13A8 == 0x7FFFFFFF)
+    if (netIsNetGameClient() != 0 && arg0->mField04 >= 0 && arg0->mField13A8 == 0x7FFFFFFF)
     {
         if (arg0->mField13AE == 0)
         {
@@ -473,7 +473,7 @@ void func_001CC2A0(UnkObj1CC2A0 *arg0)
             arg0->mField13AC = 1;
         }
     }
-    else if (func_004F5858() != 0 && arg0->mField13A8 == 0x7FFFFFFF)
+    else if (netIsNetGameServer() != 0 && arg0->mField13A8 == 0x7FFFFFFF)
     {
         tries = 0;
         do
@@ -498,6 +498,6 @@ void func_001CC2A0(UnkObj1CC2A0 *arg0)
     }
     else
     {
-        func_004F5858();
+        netIsNetGameServer();
     }
 }

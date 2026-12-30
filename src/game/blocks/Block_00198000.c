@@ -338,7 +338,7 @@ void func_00198478(UnkObj198478 *arg0)
 extern s32 updateframesi;
 void func_001AF010(void *);
 void func_001B18D0(void *);
-s32 func_004F5550();
+s32 netIsNetGame();
 
 /* Synthesized from m2c (0x001981B0) */
 typedef struct UnkObj1981B0
@@ -404,7 +404,7 @@ void func_001981B0(UnkObj1981B0 *arg0)
         sp0.mField08 = sp0.mField04 = temp_t3;
         sp0.mField20 = 0.1f;
         sp0.mField00 = arg0;
-        if (func_004F5550() != 0)
+        if (netIsNetGame() != 0)
         {
             sp0.mField14 = 3;
             sp0.mField18 = 3;

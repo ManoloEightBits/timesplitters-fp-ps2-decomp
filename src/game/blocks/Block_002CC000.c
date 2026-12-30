@@ -15,7 +15,8 @@ void func_002CC068()
 {
 }
 
-void func_002CC550(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab emSelectTexBuffer (em/em.c)
+void emSelectTexBuffer(s32 arg0)
 {
     thistexbuf = (arg0 * 0x2C8) + &data_00671AD8;
 }
@@ -192,18 +193,19 @@ extern s32 TotalTextureMem;
 extern s32 data_0081DD90;
 extern s32 data_0081DE98;
 void func_002CC088(s32);
-void func_002CC588(void);
+void emRestart(void);
 void func_002CF778();
 
 /* Synthesized from m2c (0x002CC630) */
-void func_002CC630(void)
+// name: TS2 OPM53 SCUS-97176 symtab emReset (em/em.c)
+void emReset(void)
 {
     func_002CC088(0);
     TotalTextureMem = 0;
     data_0081DE98 = 0;
     data_0081DD90 = 0;
     func_002CF778();
-    func_002CC588();
+    emRestart();
     return;
 }
 
@@ -685,7 +687,8 @@ typedef struct UnkObj2CC588_row
     s32 mField0C;
 } UnkObj2CC588_row;
 
-void func_002CC588(void)
+// name: TS2 OPM53 SCUS-97176 symtab emRestart (em/em.c)
+void emRestart(void)
 {
     s32 i;
 
@@ -700,7 +703,7 @@ void func_002CC588(void)
     data_0081DD00 = 0;
     data_0081DD04 = 0;
     emClearAllTexPages();
-    func_002CC550(0);
+    emSelectTexBuffer(0);
     return;
 }
 

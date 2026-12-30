@@ -227,7 +227,8 @@ extern s32 data_00627C10;
 extern s32 data_00627C14;
 
 /* Synthesized from m2c (0x00136398) */
-void func_00136398(void)
+// name: TS2 OPM53 SCUS-97176 symtab packfileRestart (file/file.c)
+void packfileRestart(void)
 {
     data_00627C0C = 0;
     data_00627C10 = -1;

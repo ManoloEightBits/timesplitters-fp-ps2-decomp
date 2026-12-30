@@ -651,7 +651,7 @@ void func_004BFD00(s32 arg0)
 extern s32 data_0082F58C;
 extern s32 data_0082F590;
 extern s32 data_0082F5BC;
-s32 func_004F5550();
+s32 netIsNetGame();
 s32 func_00502680();
 
 /* Synthesized from m2c (0x004BF8D8) */
@@ -661,7 +661,7 @@ void func_004BF8D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     data_0082F588 = 1;
     if (func_00502680() != 0)
     {
-        if (func_004F5550() != 0)
+        if (netIsNetGame() != 0)
         {
             data_0082F588 |= 8;
         }
@@ -925,7 +925,7 @@ s32 func_00159B80(s32, f32);
 extern s32 data_0082F58C;
 extern s32 data_0082F590;
 extern s32 data_0082F5BC;
-s32 func_004F5550();
+s32 netIsNetGame();
 s32 func_00502680();
 extern s32 data_006D1258;
 extern s32 data_0082F568;

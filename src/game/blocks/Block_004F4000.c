@@ -7,7 +7,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_004F07C0();                    // 0x004F07C0
-s32 func_004F5550();                    // 0x004F5550
+s32 netIsNetGame();                    // 0x004F5550
 s32 func_004F5DD8();                    // 0x004F5DD8
 s32 func_00502680();                    // 0x00502680
 void func_00530448();                   // 0x00530448
@@ -68,7 +68,8 @@ s32 func_004F5528()
     return data_006E3D3C != 0;
 }
 
-s32 func_004F5550()
+// name: TS2 OPM53 SCUS-97176 symtab netIsNetGame (net/net.c)
+s32 netIsNetGame()
 {
     return data_006E3D24;
 }
@@ -77,7 +78,8 @@ void func_004F57D8()
 {
 }
 
-s32 func_004F58D8()
+// name: TS2 OPM53 SCUS-97176 symtab netIsNetGameClient (net/net.c)
+s32 netIsNetGameClient()
 {
     s32 var_t3;
     s32 var_v0;
@@ -89,7 +91,7 @@ s32 func_004F58D8()
     else
     {
         var_t3 = 0;
-        if (func_004F5550() != 0)
+        if (netIsNetGame() != 0)
         {
             var_t3 = data_00836460 == 2;
         }
@@ -295,7 +297,7 @@ s32 func_004F6F48(void)
 {
     s32 var_v0;
 
-    if ((func_004F58D8() == 0) || (var_v0 = 1, (data_006E64AC != 0xA)))
+    if ((netIsNetGameClient() == 0) || (var_v0 = 1, (data_006E64AC != 0xA)))
     {
         var_v0 = 0;
     }
@@ -430,17 +432,18 @@ void func_004F68E8(void)
 }
 
 /* Synthesized from m2c (0x004F5858) */
-s32 func_004F5858(void)
+// name: TS2 OPM53 SCUS-97176 symtab netIsNetGameServer (net/net.c)
+s32 netIsNetGameServer(void)
 {
     if (lvlevelnum == 0x65)
     {
         return data_00836460 == 1;
     }
-    if (func_004F5550() == 0)
+    if (netIsNetGame() == 0)
     {
         return 1;
     }
-    return func_004F5550() != 0 && data_00836460 == 1;
+    return netIsNetGame() != 0 && data_00836460 == 1;
 }
 
 extern void * data_006E6350;
@@ -466,15 +469,15 @@ s32 func_004F6AA0(s32 arg0)
     {
         return arg0;
     }
-    if (func_004F5550() != 0 && data_006E6350 == 0)
+    if (netIsNetGame() != 0 && data_006E6350 == 0)
     {
         return arg0;
     }
-    if (func_004F5550() != 0 && ((UnkObj4F6AA0_elem *)((arg0 * 4) + (u8 *)data_006E6350))->mField0C == 0)
+    if (netIsNetGame() != 0 && ((UnkObj4F6AA0_elem *)((arg0 * 4) + (u8 *)data_006E6350))->mField0C == 0)
     {
         return arg0;
     }
-    if (func_004F5550() != 0)
+    if (netIsNetGame() != 0)
     {
         if (lvnumplayers >= ((UnkObj4F6AA0_data_006E6350 *)data_006E6350)->mField20)
         {
@@ -648,11 +651,11 @@ typedef struct UnkObj4F6B70_elem
 
 s32 func_004F6B70(s32 arg0)
 {
-    if (func_004F5550() != 0 && data_006E6350 == 0)
+    if (netIsNetGame() != 0 && data_006E6350 == 0)
         return arg0;
-    if (func_004F5550() != 0 && ((UnkObj4F6B70_elem *)(u8 *)((arg0 * 4) + data_006E6350))->mField0C == 0)
+    if (netIsNetGame() != 0 && ((UnkObj4F6B70_elem *)(u8 *)((arg0 * 4) + data_006E6350))->mField0C == 0)
         return arg0;
-    if (func_004F5550() != 0)
+    if (netIsNetGame() != 0)
         return ((UnkObj4F6B70_elem *)(u8 *)(*(void **)((u8 *)((arg0 * 4) + data_006E6350) + 0xC)))->mField3C;
     return arg0;
 }
@@ -834,7 +837,7 @@ typedef struct UnkObj4F6A08_data_006E6350
 
 s32 func_004F6A08(void)
 {
-    if (func_004F5550() && data_006E6350 && ((UnkObj4F6A08_data_006E6350 *)data_006E6350)->mField20 < lvnumplayers)
+    if (netIsNetGame() && data_006E6350 && ((UnkObj4F6A08_data_006E6350 *)data_006E6350)->mField20 < lvnumplayers)
     {
         return ((UnkObj4F6A08_data_006E6350 *)data_006E6350)->mField20;
     }

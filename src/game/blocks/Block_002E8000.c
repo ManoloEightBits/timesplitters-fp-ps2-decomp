@@ -737,14 +737,14 @@ s32 func_002EA250(s32 arg0, s32 arg1, s32 arg2)
 }
 
 extern s32 data_0062204C;
-s32 func_004F5550();
+s32 netIsNetGame();
 s32 netIsAIChrLocal(s32);
 
 /* Synthesized from m2c (0x002E8640) */
 void func_002E8640(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
 
-    if (((func_004F5550() == 0) || ((netIsAIChrLocal(*arg0) != 0))) && (data_0062204C == 0))
+    if (((netIsNetGame() == 0) || ((netIsAIChrLocal(*arg0) != 0))) && (data_0062204C == 0))
     {
         func_002E8378(arg0, arg1, arg2, arg3, arg4);
     }
@@ -825,7 +825,7 @@ void func_002E8488(void **arg0, UnkObj2E8488_arg1 *arg1, UnkObj2E8488_arg2 *arg2
     temp_s4 = (s32)data_00682F2C + (arg1->mField30 * 0x29C);
     temp_s5 = func_002E50F0(temp_s4, arg2->mField5C);
     temp_s3 = (*(void **)((u8 *)(*arg0) + 0x150));
-    if ((((!(data_006875D0 & (data_006875D4 & func_00306130()) & 0x10) || ((lvlevelnum == 0x65) && (data_006B4D8C != 5))) && !(data_00628EA0 & 0x100) && (((((UnkObj2E8488_temp_s3 *)temp_s3)->mField0C & 0x4000) == 0))) || ((func_004F5550() != 0) && ((currentplayer->localnum >= 0)))) && (data_00622048 == 0))
+    if ((((!(data_006875D0 & (data_006875D4 & func_00306130()) & 0x10) || ((lvlevelnum == 0x65) && (data_006B4D8C != 5))) && !(data_00628EA0 & 0x100) && (((((UnkObj2E8488_temp_s3 *)temp_s3)->mField0C & 0x4000) == 0))) || ((netIsNetGame() != 0) && ((currentplayer->localnum >= 0)))) && (data_00622048 == 0))
     {
         if (data_00628E9D == 0xA)
         {

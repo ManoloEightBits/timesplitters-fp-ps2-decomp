@@ -119,8 +119,8 @@ void func_004FF148(s32 arg0, s32 arg1)
 }
 
 extern s32 lvnumplayers;
-s32 func_004F5550();
-s32 func_004F5858();
+s32 netIsNetGame();
+s32 netIsNetGameServer();
 
 /* Synthesized from m2c (0x004FC0A0) */
 typedef struct UnkObj4FC0A0
@@ -140,12 +140,12 @@ s32 netIsAIChrLocal(UnkObj4FC0A0 *arg0)
     s32 var_a7;
     s32 var_v0;
 
-    if (func_004F5550() != 0)
+    if (netIsNetGame() != 0)
     {
         var_v0 = 0;
         if ((((UnkObj4FC0A0_elem *)(u8 *)(arg0->mField7C))->mField08 - lvnumplayers) >= 0)
         {
-            var_a7 = func_004F5858() != 0;
+            var_a7 = netIsNetGameServer() != 0;
             var_v0 = var_a7;
         }
     }
@@ -263,7 +263,7 @@ void func_004FF7E0(u8 *arg0)
     __builtin_memcpy(&temp_t3, arg0, 1);
     func_004F00C0(temp_t3);
     data_006E64A8 = 0;
-    if ((data_00836490 == 0) && (func_004F5550() != 0))
+    if ((data_00836490 == 0) && (netIsNetGame() != 0))
     {
         data_006E64AC = 0xD;
         data_006E64B0 = 0;
@@ -280,9 +280,9 @@ s32 func_004FAB18(s32);
 s32 func_004FEE20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
     s32 var_a1;
-    if ((func_004F5550()) && (func_004FAB18(arg0)))
+    if ((netIsNetGame()) && (func_004FAB18(arg0)))
     {
-        if (func_004F5858())
+        if (netIsNetGameServer())
         {
             var_a1 = arg1;
             func_004F4130(data_006E6350, var_a1, arg3, arg4, arg5);

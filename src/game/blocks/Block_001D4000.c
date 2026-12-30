@@ -186,7 +186,7 @@ extern s32 lvnumplayers;
 void propDelete(s32);
 void func_001B9B18(s32, void *, void *);
 struct UnkObj1D4B68;
-void func_001D4B68(struct UnkObj1D4B68 *arg0);
+void chrResetGunsAndAmmo(struct UnkObj1D4B68 *arg0);
 struct UnkObj1D4C98;
 void func_001D4C98(struct UnkObj1D4C98 *arg0);
 void updateTeamFlags(s32, s32, s32);
@@ -249,7 +249,7 @@ void func_001D4D20(UnkObj1D4D20 *arg0)
         propDelete(arg0->mField198);
         arg0->mField198 = 0;
     }
-    func_001D4B68(arg0);
+    chrResetGunsAndAmmo(arg0);
     arg0->mField28 = (s32) (arg0->mField28 & ~2);
     func_001E3458(arg0);
     return;
@@ -525,7 +525,8 @@ typedef struct UnkObj1D4B68_elem
     s8 mField558; /* 0x558 */
 } UnkObj1D4B68_elem;
 
-void func_001D4B68(UnkObj1D4B68 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab chrResetGunsAndAmmo (chr/chr.c)
+void chrResetGunsAndAmmo(UnkObj1D4B68 *arg0)
 {
     u8 temp_s1;
     s32 var_a7;

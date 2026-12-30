@@ -1009,7 +1009,7 @@ s32 func_00111A00(void *);
 s32 func_0013A188(s32);
 s32 func_0013A260(s32);
 s32 vafmt(const char *, s32, s32);
-s32 func_004F5858();
+s32 netIsNetGameServer();
 void func_00111B00(void *);
 
 /* Synthesized from m2c (0x0024BED0) */
@@ -1054,7 +1054,7 @@ void func_0024BED0(UnkObj24BED0 *arg0)
         {
             left = ((UnkObj24BED0_elem *)&lvinfo)->mField5C - func_0013A188(arg0->mField84);
         }
-        else if (func_004F5858() != 0)
+        else if (netIsNetGameServer() != 0)
         {
             left = ((UnkObj24BED0_elem *)&lvinfo)->mField5C - func_0013A260(arg0->mField08);
         }

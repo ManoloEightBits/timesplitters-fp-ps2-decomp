@@ -41,7 +41,7 @@ State: 10,967 functions, 26.914% of the EE code (game 24.131%, libraries 51.106%
      `func_0039D5B0`, `func_00504000`, `func_00134BD0`, `func_001040C0`, `func_004D0370` (1.5 each);
    - `func_003B86B0` matches alone but not with the rest of its block.
 5. **Names with one proof only** (`docs/BINARY.md`, last paragraphs of "Second sweep of 2026-12-29" and "Sweep of 2026-12-30"): `obEnd`, `musicStopClose`,
-   `controllerTick`, `loadingReset`, `packfileRestart`, `bumpmapEnd`. The new names give more context to `ts2_calls.py votes` and `lay`.
+   `controllerTick`, `loadingReset`, `bumpmapEnd`, `ambientlightPreload`, `csPreLoad`, `soundRestart`. The new names give more context to `ts2_calls.py votes` and `lay`.
 6. **Readability:** `func_00124050`, `func_001B5230`, `func_001C9560`, `func_00250CA8`, `func_0033ED18`, `func_0047D9B0`, `func_004BE300` and
    `func_004DFE68` keep `tmp` or other marks of the search. `func_00375AC8` matches alone but not in its block.
 
@@ -192,7 +192,7 @@ The conversion batch is in, as C (`src/game/blocks/Block_*.c`, 2,352 functions; 
      `camResetFlyData`, `func_00535598`, `func_00569940` and `func_003584E8` (2 words), `func_001A3C50`, `func_004A74C0` and
      `func_004B9458` (5), `func_001501A0` (6), `func_001503A0` (8), `func_004D4510` (9). `func_00159A60` and `func_0044BA78`
      match alone but clash with their block.
-     2026-12-23: 14 more by hand; `func_004D4B20` matches alone but clashes with its block. Still open, at half an instruction (registers): `func_001D4B68`, `func_0049C860`,
+     2026-12-23: 14 more by hand; `func_004D4B20` matches alone but clashes with its block. Still open, at half an instruction (registers): `chrResetGunsAndAmmo`, `func_0049C860`,
      `func_004A0100`, `func_004B3AC0`, `func_004DB470`; at one or two: `func_0028C168` and `func_0028C3D8` (the same function twice),
      `func_004E88B0`.
      2026-12-23, second group: 19 more by hand. New at half an instruction: `func_00434708`, `func_004B5BF8`, `func_004C2AC8`,

@@ -18,8 +18,8 @@ void func_00304BD0(void);                       // 0x00304BD0
 void func_00305D68(s32);                    // 0x00305D68
 s32 func_00306E18(s32);                     // 0x00306E18
 void func_004F54B0();                       // 0x004F54B0
-s32 func_004F5858();                        // 0x004F5858
-s32 func_004F58D8();                        // 0x004F58D8
+s32 netIsNetGameServer();                        // 0x004F5858
+s32 netIsNetGameClient();                        // 0x004F58D8
 void func_004F65F8(const char *, s32, s32); // 0x004F65F8
 void func_004F6A08();                       // 0x004F6A08
 void func_00500B00(s32, s32);               // 0x00500B00
@@ -79,7 +79,7 @@ void func_00304290()
         if (temp_t2 == 0)
         {
             data_00685EA4 = -1;
-            if (func_004F5858() != 0)
+            if (netIsNetGameServer() != 0)
             {
                 func_00159008(data_006B3CD4, &data_006B3D18);
             }
@@ -135,7 +135,7 @@ void func_003052A8()
 
 void func_00305680()
 {
-    if ((data_006B4D8C == 0xC) || (func_004F58D8() == 0))
+    if ((data_006B4D8C == 0xC) || (netIsNetGameClient() == 0))
     {
         func_00159588(3, func_00104B28(0x12A), 0, 0);
     }
@@ -503,7 +503,7 @@ void func_001136A8();
 void func_00113D48();
 void func_001142D8();
 void windowRestart();
-void func_00136398();
+void packfileRestart();
 void func_00149838();
 void func_001708B8();
 void obRestart();
@@ -519,7 +519,7 @@ void func_0028F748();
 void func_002ADB88();
 void zbtestRestart();
 void func_002CBE68();
-void func_002CC588();
+void emRestart();
 void func_003022E0();
 void func_00391D30();
 void func_003AFC38();
@@ -533,8 +533,8 @@ void lvRestartBefore(void)
 {
     func_00149838();
     netRestart();
-    func_00136398();
-    func_002CC588();
+    packfileRestart();
+    emRestart();
     zbtestRestart();
     timerRestart();
     func_0027C5C0();
@@ -1374,7 +1374,7 @@ void func_003055F8(void)
         func_00159008(data_006B3CD4, var_a1);
         return;
     }
-    if (func_004F5858() != 0)
+    if (netIsNetGameServer() != 0)
     {
         func_0043F238();
         char *tmp1 = var_a1;

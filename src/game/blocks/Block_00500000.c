@@ -8,7 +8,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 void func_004F0760(s32);                    // 0x004F0760
-s32 func_004F58D8();                        // 0x004F58D8
+s32 netIsNetGameClient();                        // 0x004F58D8
 void func_004F65F8(const char *, s32, s32); // 0x004F65F8
 void func_00501A40();                       // 0x00501A40
 void func_00501F50();                       // 0x00501F50
@@ -229,7 +229,7 @@ void func_00502238(s32 arg0, s32 arg1, s32 arg2)
 {
     data_006E64E0 = arg0;
     data_006E64E8 = arg1;
-    if ((func_004F58D8() != 0) && (arg2 > 0))
+    if ((netIsNetGameClient() != 0) && (arg2 > 0))
     {
         data_006E64E4 = arg2;
     }
@@ -581,7 +581,7 @@ extern s32 lvlevelnum;
 extern char data_006E41B0;
 extern s32 data_006E64A4;
 void func_004FFF30(void *);
-s32 func_004F5858();
+s32 netIsNetGameServer();
 void func_004F8858(void *);
 void func_004FEA70(void *);
 s16 func_00500130(void *);
@@ -619,7 +619,7 @@ void func_005001F0(UnkObj5001F0 *arg0)
     struct player_s *player;
 
     ((UnkObj5001F0_elem *)(u8 *)(((arg0->mField00 * 0x30C) + &data_006E41B0)))->mField1C = 6;
-    if (func_004F5858() != 0)
+    if (netIsNetGameServer() != 0)
     {
         if (data_006E64A4 != 0)
         {

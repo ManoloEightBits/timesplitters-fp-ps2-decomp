@@ -1660,7 +1660,7 @@ extern u8 data_006FFF00[];
 extern s32 data_006E6358;
 extern void **data_006FEBCC;
 extern s32 D_006FEC30[];
-s32 func_004F5858(void);
+s32 netIsNetGameServer(void);
 s32 func_004F07C0(void);
 
 #ifdef NON_MATCHING

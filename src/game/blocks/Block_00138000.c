@@ -1145,10 +1145,10 @@ extern u8 data_006E5A10[];
 extern u8 data_006E41B0[];
 extern s32 players;
 
-s32 func_004F5550(void);
+s32 netIsNetGame(void);
 s32 func_004F6C18(s32);
 void func_005DA918(void *, void *, s32);
-s32 func_004F5858(void);
+s32 netIsNetGameServer(void);
 void func_004F8750(void);
 
 typedef struct UnkObj139D88_net1
@@ -1233,7 +1233,7 @@ void func_00139D88(void)
     s32 count;
     s32 i;
 
-    if (func_004F5550() != 0)
+    if (netIsNetGame() != 0)
     {
         count = 8;
     }
@@ -1246,7 +1246,7 @@ void func_00139D88(void)
         for (i = 0; i < count; i++)
         {
             s32 *ptr;
-            if (func_004F5550() == 0 ||
+            if (netIsNetGame() == 0 ||
                 (func_004F6C18(i) != 0 &&
                  (ptr = ((UnkObj139D88_net1 *)data_006E5A10)[i].mField04) != NULL &&
                  (((UnkObj139D88_net2 *)data_006E41B0)[*ptr].mField34 & 0x10)))
@@ -1265,7 +1265,7 @@ void func_00139D88(void)
                     }
                     score->mField4A = chr->mFieldA5A;
                 }
-                if (func_004F5550() != 0)
+                if (netIsNetGame() != 0)
                 {
                     score->mField1E = chr->mFieldA58;
                 }
@@ -1288,7 +1288,7 @@ void func_00139D88(void)
             }
         }
         data_00627DF8 = 1;
-        if (func_004F5550() != 0 && func_004F5858() != 0)
+        if (netIsNetGame() != 0 && netIsNetGameServer() != 0)
         {
             func_004F8750();
         }

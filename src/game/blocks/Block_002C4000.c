@@ -14,7 +14,7 @@ void func_002C4FA0();         // 0x002C4FA0
 s32 func_002C67D0(s32 arg0, s32 arg1); // 0x002C67D0
 void func_002C6A08(void);         // 0x002C6A08
 void func_002C6A98();         // 0x002C6A98
-s32 func_004F5550();          // 0x004F5550
+s32 netIsNetGame();          // 0x004F5550
 void WakeupThread(s32);      // 0x00572490
 s32 func_0057C3E0();          // 0x0057C3E0
 void func_0057C430();         // 0x0057C430
@@ -186,7 +186,7 @@ s32 func_002C6B20()
 
     if (data_006B3CD0 >= 2)
     {
-        if ((func_004F5550() == 0) || (var_v0 = 0x4000, (lvlevelnum != 0x65)))
+        if ((netIsNetGame() == 0) || (var_v0 = 0x4000, (lvlevelnum != 0x65)))
         {
             goto block_4;
         }
