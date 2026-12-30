@@ -23,7 +23,7 @@ void func_005CC5C0();     // 0x005CC5C0
 
 void func_005CC698();     // 0x005CC698
 
-void func_005CD230();     // 0x005CD230
+f32 func_005CD230(f32);     // 0x005CD230
 
 extern s32 data_00704D24;
 
@@ -139,9 +139,10 @@ void func_005CB5A8()
     func_005CC698();
 }
 
-void func_005CB5C0()
+/* name: the codec's square roots (func_005C1750) call it when sqrt.s gives NaN, as the compiler does for sqrtf() */
+f32 sqrtf(f32 arg0)
 {
-    func_005CD230();
+    return func_005CD230(arg0);
 }
 
 typedef struct UnkObj5C9638

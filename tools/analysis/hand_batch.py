@@ -88,6 +88,39 @@ def side_by_side(game, key, size, form):
             print(f"  {'' if op == 'equal' else '*':2}{left:34}{'' if op == 'equal' else right}")
 
 
+def by_shape(game, key, size, found):
+    """The forms with the closest instructions first when registers do not count: (instructions that differ so, form, length, words off)."""
+    import rabbitizer
+    from difflib import SequenceMatcher
+    addr = int(key, 16)
+
+    def shape(words):
+        lines = [rabbitizer.Instruction(w, 0, category=rabbitizer.InstrCategory.R5900).disassemble() for w in words]
+        lines = [re.sub(r'(%hi|%lo)?\(?\$(?!sp|zero|at)\w+\)?', '$', re.sub(' +', ' ', line)) for line in lines]
+        return [re.sub(r'^(jal?) .*', r'\1', re.sub(r'^(lui|lw|lwc1) (\$), .*(?<!\$sp\))$', r'\1 \2', line)) for line in lines]
+    theirs = shape([int.from_bytes(game.read(addr + 4 * i, 4), 'little') for i in range(size)])
+    words = {n: w for n, _, w, _ in verify.object_functions(HAND / f'n_{key}.o')}
+    out = []
+    for off, form, length, _ in found:
+        blocks = SequenceMatcher(None, theirs, shape(words[f'form_{form}']), autojunk=False).get_matching_blocks()
+        out.append((max(size, length) - sum(b.size for b in blocks), form, length, off))
+    return sorted(out, key=lambda r: (r[0], r[3], r[1]))
+
+
+def allocation(key, decls, form):
+    """What GCC 2.9x writes about the global registers of a form (-dg): the order they were given in, preferences and results."""
+    folder = HAND / 'dump'
+    folder.mkdir(parents=True, exist_ok=True)
+    if not (folder / 'include').exists():
+        (folder / 'include').symlink_to(REPO / 'include')
+    (folder / 'form.c').write_text('#include "common/types.h"\n' + decls + '\n' + re.sub(r'\bF\b', 'form', form))
+    addr = int(key, 16)
+    verify.compile_source('form.c', 'form.o', verify.pick_compiler(addr=addr), list(verify.cflags_for_addr(addr)) + ['-dg'], cwd=folder)
+    text = (folder / 'form.c.greg').read_text()
+    out = re.findall(r'(?m)^;; (?:\d+ regs to allocate|\d+ preferences).*$', text)
+    return '\n'.join(out) + '\n' + text[text.index(';; Register dispositions'):text.index(';; Hard regs used')].rstrip()
+
+
 def rename_types(decls, body, key):
     """The declarations and the function with UnkObj<address> for each structure and mField<offset> for its fields."""
     types, fields, renamed = {}, {}, {}
@@ -186,9 +219,11 @@ def add_block(job):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('cmd', choices=('try', 'show', 'add'))
+    ap.add_argument('cmd', choices=('try', 'show', 'add', 'regs'))
     ap.add_argument('files', nargs='+')
     ap.add_argument('--only', nargs='+')
+    ap.add_argument('--form', type=int, default=0, help='the form whose registers `regs` prints')
+    ap.add_argument('--shape', action='store_true', help='order the forms by their instructions, registers aside')
     ap.add_argument('-w', '--workers', type=int, default=6)
     args = ap.parse_args()
     verify.enter_sandbox()
@@ -197,10 +232,21 @@ def main():
     rows = [line.split('\t') for line in (SWEEP / 'results.tsv').read_text().splitlines()[1:]]
     sizes = {r[0]: int(r[1]) // 4 for r in rows}
     batch = load(args.files, args.only)
+    if args.cmd == 'regs':
+        for key, (decls, forms) in batch.items():
+            print(key, f'form {args.form}')
+            print(allocation(key, decls, forms[args.form]))
+        return
     blocks, missing = {}, 0
     with ThreadPoolExecutor(args.workers) as pool:
         for key, found in pool.map(attempt, [(game, addresses, sizes, k, v) for k, v in batch.items()]):
             if args.cmd != 'add' or isinstance(found, str):
+                if args.shape and not isinstance(found, str) and found and found[0][0]:
+                    ranked = by_shape(game, key, sizes[key], found)
+                    print(key, sizes[key], ' '.join(f'form {i}: {d} by shape, {off} off, {n} words;' for d, i, n, off in ranked[:6]))
+                    if args.cmd == 'show':
+                        side_by_side(game, key, sizes[key], ranked[0][1])
+                    continue
                 print(key, sizes[key], found if isinstance(found, str) else ' '.join(f'form {i}: {off} off, {n} words;' for off, i, n, _ in found[:4]))
                 if args.cmd == 'show' and not isinstance(found, str) and found and found[0][0]:
                     side_by_side(game, key, sizes[key], found[0][1])

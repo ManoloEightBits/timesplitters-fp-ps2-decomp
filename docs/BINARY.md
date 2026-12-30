@@ -612,6 +612,8 @@ period has expired"). Its maker does not appear, so its functions keep their add
 (`0xFACE`, then the kind, 10 for the encoder and 11 for the decoder) and return 0 or an error (`0x17D4` bad handle, `0x17DE` and `0x17E3` wrong kind,
 `0x181A` null pointer). Memory goes through the pointers `0x00702F90..0x00702FA0` (allocate, free, fill, copy, allocate aligned). Only
 `0x0055F834..0x0055FC18` of the game calls it.
+`0x005CB5C0`, after it, is `sqrtf`: `func_005C1750` of the codec calls it only when the result of `sqrt.s` is not equal to itself, which is what
+the compiler makes of a call to `sqrtf()`. It passes its argument on to `func_005CD230`.
 `0x005AED68`, `0x005AF268` and `0x005B1480` are from Fesl's `gamebrowser/lantheateremulator.cpp`, with the fields `mLanGames` (16) and
 `mGdatBuffer`.
 

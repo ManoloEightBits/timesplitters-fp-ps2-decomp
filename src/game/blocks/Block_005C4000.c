@@ -548,3 +548,26 @@ void func_005C5340(s32 count, s32 low, f32 level, f32 step, f32 part, f32 gain, 
         levels[i] += level;
     }
 }
+
+/* The next random number: 16807 times the last one, modulo 2^31 - 1, without a division. */
+void func_005C4B80(s32 *arg0)
+{
+    s32 seed = *arg0;
+    u32 high, sum, low;
+
+    high = seed >> 16;
+    high *= 16807;
+    seed &= 0xFFFF;
+    seed *= 16807;
+    sum = (high << 17 >> 1) + seed;
+    low = sum << 1;
+    high >>= 15;
+    sum >>= 31;
+    high += sum;
+    sum = low >> 1;
+    high += sum;
+    high += high >> 31;
+    high <<= 1;
+    high >>= 1;
+    *arg0 = high;
+}

@@ -7,20 +7,23 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-30)
 
-State: 10,891 functions, 26.636% of the EE code (libraries 49.695%), rebuild byte-identical, no permuter running. First run
+State: 10,913 functions, 26.781% of the EE code (libraries 50.853%), rebuild byte-identical, no permuter running. First run
 `python3 tools/check_all.py` and `tools/py tools/test_tools.py`. Then, in this order:
 
-1. **The speech codec, `0x005B4FF8..0x005C55D8`, by hand.** 219 of its 274 functions match; 55 are left (24 KB), and the drafts read well. Write the
+1. **The speech codec, `0x005B4FF8..0x005C55D8`, by hand.** 241 of its 274 functions match; 33 are left, and the drafts read well. Write the
    forms in a file and run `tools/py tools/analysis/hand_batch.py show FILE.py`, then `add` (`docs/TOOLS.md`); patterns in `docs/MATCHING.md`. Close:
-   `func_005B9818` (2),
-   `func_005BED28` (5 of 72), `func_005BFDF0` (5 of 100), `func_005C0B00` (6 of 105),
-   `func_005B5328` (7 of 22), `func_005C4B80` (9 of 22), `func_005BAD10` (12 of 82), `func_005C1418` (14 of 44), `func_005C06F8` (22 of 96, only registers),
-   `func_005C30B0` (27 of 62), `func_005C0CA8` (28 of 130), `func_005C22A0` (42 of 79), `func_005BC3F0` (51 of 150), and
-   `func_005C1978`, `func_005BA8D0`, `func_005BAA08`, `func_005BF418`, `func_005C1750`, `func_005C10B8`, `func_005BF0B0` farther.
-   Also `func_005BF990` (33 of 144: only registers; the first index should be `$a2`) and `func_005BB718` (58 of 168: `im` should be in `$s0` with a copy in `$s1`).
+   - `func_005BAB20` (2 of 124: `daddu $t0` and `lw $t2` swapped). Best form: size, start, shift and gain in one local structure; with separate
+     scalars the stack slots of three addresses rotate (7 off): the addresses of `imag`, `shift` and `gain` should get their numbers in the order shift, gain,
+     imag. Tried: every explicit pointer, other layouts of the buffers and other forms of the rest (some thousands of forms). It calls `func_005C14C8` with the `f32` between the fourth argument and the last;
+   - `func_005C30B0` (12 of 62: the last comparison, > 40, keeps two `li 161`; each branch seems to give max(261 - 20k, 161), folded late: a loop over the 8 steps?);
+   - `func_005BF990` (3 of 144): it matches but for `if (half * 2 != arg1 + 1)`, which has to be written `(arg1 = arg1 + 1) != half * 2`. With the
+     plain test `half` prefers `$v1` too (`hand_batch.py regs`), so the pointer of the first loop avoids it and everything moves one register. The product
+     should be a variable used in two blocks, or not prefer `$v1`. Some thousands of forms tried;
+   - `func_005C2DE0` (73 of 130: the structure is right, only the registers of the pointers and the offset differ).
    Not tried: the big ones (`func_005C31A8`, `func_005B71B8`, `func_005BC648`, `func_005BBE68`, `func_005BB9B8`, `func_005B6D00`, `func_005BE0D0`...).
    Written in assembly by the look (`adda.s`, `madd.s`, VU registers): `func_005BE828`, `func_005BE848`, `func_005BE868`, `func_005BE970`, `func_005BA758`, `func_005BA418`, `func_005C4EF0`,
-   `0x005B8948`, `0x005B9238..0x005B9BF0` in part, `func_005B9C60`.
+   `func_005B8458`, `func_005B8948`, `func_005B8B50`, `func_005B8C50`, `func_005B8F88`, `func_005B90E0`, `0x005B9238..0x005B9BF0` in part, `func_005B9C60`.
+   The prototypes in `Block_005B8000.c` could be better: `func_005BB4A8` returns `f32`.
 2. **Network again:** the rule for `div.s` (2026-12-29) also holds there and its drafts have not been swept with it. Of the near ones of Sony's libraries,
    still open: `func_005C8150`, `func_005C81B8`, `func_005C8220` (2 or 3 words: the second byte goes to another register; about 100 forms
    tried), `func_005C8060` (2: `sdr` in the delay slot), `func_005A2A70`, `func_00594D00`.

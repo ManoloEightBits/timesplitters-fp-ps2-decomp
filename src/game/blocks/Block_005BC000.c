@@ -1757,7 +1757,7 @@ typedef struct UnkObj5BD6E8_4
     /* 0x1C */ s32 mField1C;
     /* 0x20 */ f32 mField20;
     /* 0x24 */ f32 mField24;
-    /* 0x28 */ s32 mField28;
+    /* 0x28 */ f32 mField28;
     /* 0x2C */ f32 mField2C;
     /* 0x30 */ s16 mField30;
     /* 0x32 */ s16 mField32;
@@ -2041,4 +2041,339 @@ void func_005BF790(f32 *arg0, s32 arg1, s32 *arg2, s32 *arg3, f32 fparg0)
     arg2[count + 2] = 0x7FFF;
     arg2[count + 3] = 0x7FFF;
     *arg3 = count;
+}
+
+typedef union UnkObj5BF418
+{
+    f32 value;
+    s32 bits;
+} UnkObj5BF418;
+
+extern const f32 data_0076A948[7];
+extern const f32 data_0076A968[6];
+extern const f32 data_0076A980[6][6];
+
+f32 func_005BF418(f32 arg0)
+{
+    UnkObj5BF418 x;
+    s32 part;
+    const f32 *limits = data_0076A948;
+    const f32 *p;
+    f32 sum;
+
+    x.value = arg0;
+    if (x.value <= limits[6])
+    {
+        x.value = limits[6];
+    }
+    if (x.value > limits[3])
+    {
+        part = 2;
+        if (x.value > limits[2])
+        {
+            part = 1;
+            if (x.value > limits[1])
+            {
+                part = 0;
+            }
+        }
+    }
+    else
+    {
+        part = 3;
+        if (x.value <= limits[4])
+        {
+            part = 4;
+            if (x.value <= limits[5])
+            {
+                part = 5;
+            }
+        }
+    }
+    x.value *= data_0076A968[part];
+    p = data_0076A980[part];
+    sum = *p++ * x.value;
+    sum += *p++;
+    sum *= x.value;
+    sum += *p++;
+    sum *= x.value;
+    sum += *p++;
+    sum *= x.value;
+    sum += *p++;
+    sum *= x.value;
+    sum += *p;
+    return sum;
+}
+
+typedef struct UnkObj5BC3F0
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ s32 mField04;
+    /* 0x08 */ s32 mField08;
+    /* 0x0C */ s32 mField0C[17];
+} UnkObj5BC3F0;
+
+extern const f32 data_007692B8[8];
+extern const f32 data_007692D8[64];
+extern f32 func_005CB548(f32);
+extern void func_005C3990(s32 *, f32 *, s32, void *, f32);
+
+static inline f32 tableEntry(const f32 *table, s32 count, s32 at)
+{
+    if (at >= count)
+    {
+        at = 0;
+    }
+    return table[at];
+}
+
+/* The same as func_005BAAB8. */
+static inline f32 periodFromCode(s32 code)
+{
+    return func_005CB548(5.075174f - code * 0.01174797f);
+}
+
+/* The same as func_005C1978. */
+static inline f32 periodBetween(f32 last, f32 next, f32 lastVoice, f32 nextVoice)
+{
+    f32 period;
+    f32 voice;
+
+    if (next <= last * 1.25f && next >= last * 0.8f)
+    {
+        period = (last + next) * 0.5f;
+    }
+    else
+    {
+        if (nextVoice < lastVoice)
+        {
+            period = last;
+            voice = lastVoice;
+        }
+        else
+        {
+            period = next;
+            voice = nextVoice;
+        }
+        if (period < 30.0f && voice * period * 0.5f < 1.0f)
+        {
+            period = last < next ? next : last;
+        }
+    }
+    return period;
+}
+
+/* The frame that a set of codes stands for: pitch, voice, gain and lines. */
+void func_005BC3F0(UnkObj5BD6E8_4 *arg0, UnkObj5BC3F0 *arg1, void *arg2, UnkObj5BD6E8_3 *arg3)
+{
+    UnkObj5BD6E8_2 *now = &arg3->mField08;
+    f32 period = arg0->mField64;
+    f32 voice = arg0->mField68;
+    f32 pitch;
+    s32 low;
+    s32 code;
+
+    code = arg1->mField04;
+    low = code & 8;
+    code -= low;
+    now->mField04 = tableEntry(data_007692B8, 8, code);
+    if (low == 0)
+    {
+        arg3->mField00.mField04 = voice;
+    }
+    else
+    {
+        arg3->mField00.mField04 = now->mField04;
+    }
+    now->mField00 = periodFromCode(arg1->mField08);
+    pitch = 8000.0f / now->mField00;
+    pitch = pitch * arg0->mField24 * arg0->mField34 + arg0->mField28;
+    now->mField00 = 8000.0f / pitch;
+    if (now->mField00 < 8.0f)
+    {
+        now->mField00 = 8.0f;
+    }
+    if (now->mField00 > 160.0f)
+    {
+        now->mField00 = 160.0f;
+    }
+    arg3->mField00.mField00 = periodBetween(period, now->mField00, voice, now->mField04);
+    arg3->mField10 = tableEntry(data_007692D8, 64, arg1->mField00);
+    func_005C3990(arg1->mField0C, arg3->mField20, 12, arg2, now->mField04);
+    now->mField04 *= arg0->mField38;
+}
+
+typedef struct UnkObj5BF0B0
+{
+    /* 0x00 */ f32 mField00[4];
+    /* 0x10 */ f32 mField10[4];
+    /* 0x20 */ f32 mField20;
+    /* 0x24 */ f32 mField24;
+    /* 0x28 */ s32 mField28;
+    /* 0x2C */ s32 mField2C;
+} UnkObj5BF0B0;
+
+extern void func_005C0428(void *, s32, s32, f32 *);
+extern f32 fabsf(f32);
+
+/* How far to move the window of arg3 samples, up to 40: looks for the place where the sound changes most (the energy of each pair
+   of samples and their product, smoothed, with the sums of the last 4 of each). */
+s32 func_005BF0B0(UnkObj5BF0B0 *arg0, void *arg1, s32 arg2, s32 arg3, f32 *arg4)
+{
+    s32 best = 0;
+    f32 bestAmount = 1.0f;
+    f32 bestChange = 0.16f;
+    f32 *products = arg0->mField10;
+    f32 *energies = arg0->mField00;
+    s32 at = arg0->mField28;
+    f32 energy, product, energySum, productSum;
+    s32 i, from, shift;
+    f32 x, change, amount, lastEnergy, lastProduct, move;
+
+    energy = energies[at];
+    product = products[at];
+    energySum = arg0->mField20;
+    productSum = arg0->mField24;
+    from = arg0->mField2C - 150;
+    func_005C0428(arg1, arg2, 161, arg4);
+    for (i = 0; i < 160; i += 2)
+    {
+        at = (at + 1) % 4;
+        x = arg4[0] * 0.031005859f;
+        energy = x * arg4[0] + energy * 0.96899414f;
+        product = x * arg4[1] + product * 0.96899414f;
+        lastEnergy = energies[at];
+        lastProduct = products[at];
+        energies[at] = energy;
+        products[at] = product;
+        change = product * energySum;
+        change -= energy * productSum;
+        amount = energySum * energy;
+        x = fabsf(change);
+        energySum = energySum + energy - lastEnergy;
+        productSum = productSum + product - lastProduct;
+        if (i >= from && x * bestAmount > amount * bestChange)
+        {
+            bestAmount = amount;
+            bestChange = x;
+            best = i;
+        }
+        arg4 += 2;
+    }
+    arg0->mField28 = at;
+    arg0->mField20 = energySum;
+    arg0->mField24 = productSum;
+    arg0->mField2C = best;
+    if (best > 80)
+    {
+        move = (f32) (160 - best) * (f32) (arg2 - (arg3 >> 1)) * 0.0125f;
+        shift = (s32) (move + 0.5f);
+        if (shift > 40)
+        {
+            shift = 40;
+        }
+    }
+    else
+    {
+        move = (f32) (best * (arg2 - (arg3 >> 1))) * 0.0125f;
+        shift = (s32) (move + 0.5f);
+        shift = -shift;
+        if (shift < -40)
+        {
+            shift = -40;
+        }
+    }
+    return shift;
+}
+
+typedef struct UnkObj5BED28
+{
+    /* 0x00 */ f32 mField00;
+    /* 0x04 */ f32 mField04;
+} UnkObj5BED28;
+
+/* Corrects a new value (arg1) with the last two (arg0): the mean with the previous one if they are close, or the previous one if it was
+   sure enough. mField04 counts how sure it is. */
+void func_005BED28(UnkObj5BED28 *arg0, UnkObj5BED28 *arg1)
+{
+    UnkObj5BED28 *previous = arg0 + 1;
+    f32 old, value, sure, older;
+
+    old = previous->mField00;
+    value = arg1->mField00;
+    sure = arg1->mField04;
+    if (old * 0.8f < value && value < old * 1.2f)
+    {
+        sure = sure + 1.0f;
+        value = value * 0.3f + old * 0.7f;
+    }
+    else if (previous->mField04 >= 0.3f)
+    {
+        value = old;
+        sure = previous->mField04;
+    }
+    else
+    {
+        value = 1000.0f;
+        sure = 0.0f;
+    }
+    older = arg0->mField00;
+    arg1->mField00 = value;
+    if (older * 0.9f < value && value < older * 1.1f)
+    {
+        sure += 1.0f;
+    }
+    arg1->mField04 = sure;
+}
+
+extern void func_005B9238(f32 *, f32 *, s32);
+
+static inline s32 roundToInt(f32 value)
+{
+    return (s32) (value > 0.0f ? value + 0.5f : value - 0.5f);
+}
+
+/* Autocorrelation of a sound (arg3 + 1 values) from its spectrum: 64 lines of arg0, taken at the scale of arg1, and an inverse transform. */
+void func_005BFDF0(f32 *arg0, s32 arg1, f32 *arg2, s32 arg3)
+{
+    f32 re[65];
+    f32 im[65];
+    s32 i, step, at, half, count;
+    f32 *to;
+    f32 *other;
+    f32 *q;
+
+    step = roundToInt(arg1 * 0.015625f * 32768.0f);
+    re[0] = 0.0f;
+    count = arg3 + 1;
+    to = &re[1];
+    other = im;
+    at = step + 0x4000;
+    for (i = 0; i < 63; i++)
+    {
+        *to++ = arg0[at >> 15];
+        at += step;
+    }
+    *to = 0.0f;
+    data_00702F98(other, 0, sizeof(im));
+    if (func_005B8D90())
+    {
+        func_005B9238(re, other, 128);
+    }
+    else
+    {
+        func_005BE020((s32) re, (s32) other, 128);
+    }
+    half = count >> 1;
+    q = other;
+    to = re;
+    for (i = 0; i < half; i++)
+    {
+        *arg2++ = *to++ * 0.0078125f;
+        *arg2++ = *q++ * 0.0078125f;
+    }
+    if (half * 2 != count)
+    {
+        *arg2 = *to * 0.0078125f;
+    }
 }

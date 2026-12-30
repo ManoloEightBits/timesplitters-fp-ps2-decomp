@@ -416,6 +416,29 @@ So when the permuter dries up, add rewrites before giving it more time.
   - two values blended (`a + t * (b - a)`) into the register of the first: an inline that returns it (`Blend`, `func_005C5340`);
   - a prototype must fit both the caller and the function: the caller fixes the order its arguments are loaded, the function the order
     its parameters are saved. `func_005C4148` has its floats at places 5, 6 and 11 (`gain` after `levels`);
+  - a float that goes back and forth between `mfc1` and `mtc1` is a `union` of `f32` and `s32` (`func_005BF418`);
+  - a limit set through an inline, on the argument itself (`arg0 = Longest(arg0, 8.0f); arg0 = Shortest(160.0f, arg0);`), gives the `mov.s` to
+    `$f12` between the two comparisons (`func_005BAA08`); a constant hoisted over two limits is an inline, and two plain `if` keep each constant
+    next to its test (`func_005BC3F0`);
+  - one variable used again (`s = a * a + b * b; s = 1.0f / s;`) against one expression (`func_005BA8D0`, `func_005C3DC0`);
+  - an entry copied by an inline with its own pointer to it (`C *entry = &from[i]`) fixes the registers (`func_005C3DC0`);
+  - `x |= bits` on a copy, in the inline that makes the call, puts the load before the `lui` of the function pointer (`func_005B9818`);
+  - a mask of 31 bits as `sll`/`srl` is `x <<= 1; x >>= 1;` in two statements (`func_005C4B80`);
+  - `at += step; at &= 255;` against `at = (at + step) & 255` keeps the index in its register (`func_005C10B8`);
+  - an array read backwards has two counters, `for (j = 1, k = i; j <= i; j++, k--)`; try both roles (`func_005C1418`, `func_005C06F8`);
+  - the last values kept in a small array stay on the stack, and `a[0] = a[1] = a[2] = 0.0f` stores them in the order of the game (`func_005C1750`);
+  - when only the order of many stores is wrong, climb over permutations of them, one swap at a time (`func_005BAD10`);
+  - `mov.s $f1, $f2` of a constant is a second variable (`step = 7.0f; place = step;`), and the array index as its own counter (`line += 7`) puts
+    its `addiu` before it (`func_005C0B00`); `*to++ = i; i++; if (++count == n)` there orders the increments;
+  - at the head of a function, declare first and assign after: `count = 0; at = 0; half = x * 0.5f;` moves one `daddu $zero` (`func_005C0CA8`);
+  - `abs.s` into a register other than its source: the result goes to a variable already used in the loop (`x = fabsf(change)`, with `x` the
+    gain before), and the float registers of the whole loop follow (`func_005BF0B0`);
+  - `addu $a0, $s0, $a0` (base first) is a local array used by its name (`im[at]`), and the index first is a pointer. `q = im;` written after the
+    call that clears the array keeps two registers for its address (`func_005BB718`);
+  - two halves of a loop written the same way may not share their variables: there the products have a variable for each half and the sum one
+    for both. Try each combination (`func_005BB718`);
+  - `old = arg0->x; arg1->x = value; if (old * 0.9f < value ...)`: a value read into a variable before a store stays before it (`func_005BED28`);
+  - the order of three or four assignments before a loop is the order of their instructions: try all of them (`func_005BFDF0`);
   - a wait for the hardware is `do { } while (*(volatile s32 *)0x10008000 & 0x100);`; with `while` a check appears before it.
 - The bytes of an address are written with `x >>= 8` between them, on a copy of the argument (`func_0059C5A0`) or on the argument itself,
   into 8-bit bit-fields when the structure is returned in a register (`func_0059C540`).

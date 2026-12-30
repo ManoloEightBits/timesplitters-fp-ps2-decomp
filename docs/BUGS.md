@@ -3,13 +3,14 @@
 Written by `tools/analysis/original_bugs.py write` from the `BUG` marks in the source: do not edit it by hand. The code keeps
 every one of them, byte for byte. How to find and mark them: `docs/STANDARDS.md`, "Original bugs".
 
-8 sure, 3 suspected.
+9 sure, 3 suspected.
 
 | Address | Kind | State | What happens | Function |
 |---|---|---|---|---|
 | `0x00564C18` | overflow | sure | reads up to 0x20 bytes of each suggested name into 0xD; a long one runs over the saved registers. | `func_00564C18` (`src/game/online/fesl_callbacks.cpp`) |
 | `0x005B05C0` | wrong-field | suspected | the names are of detailed attributes, but the values come from the basic ones; GetDetailedAttribute exists. | `LanTheaterEmulator::func_005B05C0` (`src/fesl/lantheateremulator.cpp`) |
 | `0x005BB080` | logic | sure | the size is in bytes, so only 64 of the 256 lines are changed | `func_005BB080` (`src/game/blocks/Block_005B8000.c`) |
+| `0x005C0CA8` | overflow | sure | the place is read before checking that it is in the list, so one past the end is read, here and in the loops below | `func_005C0CA8` (`src/game/blocks/Block_005C0000.c`) |
 | `0x005F9890` | wrong-field | sure | an answer without ATTR empties mGroup, which was just read; mAttribute keeps what was in memory. | `MessengerRosterResult::MessengerRosterResult` (`include/fesl/messengerconstructors.h`) |
 | `0x005F9EE0` | null | suspected | neither the lobby nor the game is checked, as OnGameDetails does | `myGameBrowserListener::OnPlayerData` (`src/game/online/listeners.cpp`) |
 | `0x005F9EE0` | overflow | sure | "%s" has no limit and the text is the other player's, but each name has 25 bytes | `myGameBrowserListener::OnPlayerData` (`src/game/online/listeners.cpp`) |

@@ -1348,3 +1348,467 @@ void func_005C2530(f32 *voice, f32 *spectrum, f32 *pitch, f32 *voiceOut, f32 *le
     *pitch = found;
     *voiceOut = fine;
 }
+
+f32 func_005C1978(f32 arg0, f32 arg1, f32 arg2, f32 arg3)
+{
+    f32 period;
+    f32 voice;
+
+    if (arg1 <= arg0 * 1.25f && arg1 >= arg0 * 0.8f)
+    {
+        period = (arg0 + arg1) * 0.5f;
+    }
+    else
+    {
+        if (arg3 < arg2)
+        {
+            period = arg0;
+            voice = arg2;
+        }
+        else
+        {
+            period = arg1;
+            voice = arg3;
+        }
+        if (period < 30.0f && voice * period * 0.5f < 1.0f)
+        {
+            period = arg0 < arg1 ? arg1 : arg0;
+        }
+    }
+    return period;
+}
+
+typedef struct UnkObj5C3DC0
+{
+    /* 0x00 */ f32 mField00;
+    /* 0x04 */ f32 mField04;
+} UnkObj5C3DC0;
+
+typedef struct UnkObj5C3DC0_2
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ UnkObj5C3DC0 *mField04;
+    /* 0x08 */ UnkObj5C3DC0 *mField08;
+    /* 0x0C */ s32 mField0C;
+    /* 0x10 */ UnkObj5C3DC0 *mField10;
+    /* 0x14 */ UnkObj5C3DC0 *mField14;
+    /* 0x18 */ s32 mField18;
+    /* 0x1C */ s32 *mField1C;
+} UnkObj5C3DC0_2;
+
+typedef struct UnkObj5C3DC0_3
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ s32 mField04;
+} UnkObj5C3DC0_3;
+
+static inline s32 HasEntry(UnkObj5C3DC0_2 **books, s32 which, UnkObj5C3DC0_3 *at)
+{
+    s32 i;
+    s32 found = 0;
+
+    for (i = 0; i < books[which]->mField18; i++)
+    {
+        if (books[which]->mField1C[i] == at->mField00)
+        {
+            found = 1;
+            break;
+        }
+    }
+    return found;
+}
+
+static inline void CopyEntry(UnkObj5C3DC0 *from, s32 i, UnkObj5C3DC0 *to)
+{
+    UnkObj5C3DC0 *entry = &from[i];
+
+    to->mField00 = entry->mField00;
+    to->mField04 = entry->mField04;
+}
+
+static inline void AddQuotient(UnkObj5C3DC0 *a, UnkObj5C3DC0 *by, s32 i, UnkObj5C3DC0 *to)
+{
+    UnkObj5C3DC0 *b = &by[i];
+    f32 scale;
+
+    scale = b->mField00 * b->mField00 + b->mField04 * b->mField04;
+    scale = 1.0f / scale;
+    to->mField00 += scale * (a->mField00 * b->mField00 - a->mField04 * b->mField04);
+    to->mField04 += scale * (a->mField04 * b->mField00 + a->mField00 * b->mField04);
+}
+
+
+void func_005C3DC0(UnkObj5C3DC0_2 **arg0, s32 arg1, UnkObj5C3DC0_3 *arg2, UnkObj5C3DC0 *arg3)
+{
+    UnkObj5C3DC0 change;
+    UnkObj5C3DC0 *table;
+
+    CopyEntry(arg0[arg1]->mField04, arg2->mField00, arg3);
+    if (HasEntry(arg0, arg1, arg2) == 1)
+    {
+        table = arg0[arg1]->mField14;
+    }
+    else
+    {
+        table = arg0[arg1]->mField10;
+    }
+    CopyEntry(table, arg2->mField04, &change);
+    AddQuotient(&change, arg0[arg1]->mField08, arg2->mField00, arg3);
+}
+
+/* Adds place arg1 to the list of peaks arg2, sorted from the last place to the first, if its value is near those already there. */
+void func_005C22A0(f32 *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4)
+{
+    s32 count = *arg3;
+    s32 best = *arg4;
+    s32 found = 0;
+    s32 i;
+    s32 place;
+    f32 value, low, high;
+
+    for (i = 0; i < count; i++)
+    {
+        if (arg1 == arg2[i])
+        {
+            found = 1;
+        }
+        if (arg2[i] < arg1)
+        {
+            break;
+        }
+    }
+    place = i;
+    if (found == 0)
+    {
+        value = arg0[arg1];
+        low = arg0[arg2[0]] * 0.72f;
+        high = arg0[arg2[best]] * 0.84f;
+        if ((place == count && value >= low) || (place > best && value >= high))
+        {
+            for (i = count; i > place; i--)
+            {
+                arg2[i] = arg2[i - 1];
+            }
+            arg2[place] = arg1;
+            if (value >= high)
+            {
+                best = place;
+            }
+            count++;
+        }
+    }
+    *arg4 = best;
+    *arg3 = count;
+}
+
+/* From the reflection coefficients of a predictor to its filter. */
+void func_005C1418(f32 *arg0, f32 *arg1, s32 arg2)
+{
+    f32 work[20];
+    f32 *next, *old;
+    f32 factor;
+    s32 i, j, k;
+
+    arg1[0] = 1.0f;
+    if (arg2 & 1)
+    {
+        next = arg1;
+        arg1 = work;
+    }
+    else
+    {
+        next = work;
+    }
+    for (i = 0; i < arg2; i++)
+    {
+        old = arg1;
+        arg1 = next;
+        next = old;
+        factor = arg0[i];
+        arg1[i + 1] = -factor;
+        for (j = 1, k = i; j <= i; j++, k--)
+        {
+            arg1[j] = old[j] - factor * old[k];
+        }
+    }
+}
+
+extern f32 *data_0070306C;
+extern f32 *data_00703070;
+extern const f32 data_0076A6C8;
+
+/* The spectrum of arg1 samples at arg2 frequencies, arg5 apart; the tables have 256 steps. */
+void func_005C10B8(f32 *arg0, s32 arg1, s32 arg2, f32 *arg3, f32 *arg4, f32 arg5)
+{
+    f32 turn = 0.0f;
+    s32 half, step, at, i;
+    f32 *after, *before;
+    f32 re, im, one, other, c, s, scale;
+
+    if (arg2 != 0)
+    {
+        half = arg1 >> 1;
+        scale = data_0076A6C8;
+        do
+        {
+            turn += arg5;
+            after = before = &arg0[half];
+            re = *after;
+            im = 0.0f;
+            after++;
+            before--;
+            step = (s32) (scale * turn + 0.5f);
+            at = step & 255;
+            for (i = half - 1; i != 0; i--)
+            {
+                one = *after;
+                other = *before;
+                c = data_00703070[at];
+                s = data_0070306C[at];
+                re += one * c;
+                re += other * c;
+                im -= one * s;
+                im += other * s;
+                after++;
+                before--;
+                at += step;
+                at &= 255;
+            }
+            c = data_00703070[at];
+            s = data_0070306C[at];
+            re += *before * c;
+            im += *before * s;
+            if (arg1 & 1)
+            {
+                re += *after * c;
+                im -= *after * s;
+            }
+            *arg3++ = re;
+            *arg4++ = im;
+        } while (--arg2 != 0);
+    }
+}
+
+extern f32 data_0076AA24;
+extern f32 sqrtf(f32);
+
+/* The period near arg3 (up to arg4 of it, and 4 samples at most) at which the arg1 samples resemble themselves most; *arg2 says how much. */
+f32 func_005C1750(f32 *arg0, s32 arg1, f32 *arg2, f32 arg3, f32 arg4)
+{
+    f32 near[3];
+    f32 most = data_0076AA24;
+    f32 value, gain, period, norm;
+    s32 at = 0;
+    s32 best = 0;
+    s32 range, low, high, lag, count, place;
+
+    near[0] = near[1] = near[2] = 0.0f;
+    arg4 *= arg3;
+    range = (s32) (arg4 + 0.5f);
+    if (range > 4)
+    {
+        range = 4;
+    }
+    arg4 = arg3 - range;
+    low = (s32) (arg4 + 0.5f);
+    arg4 = arg3 + range;
+    high = (s32) (arg4 + 0.5f);
+    if (low < 8)
+    {
+        low = 8;
+    }
+    if (high > 160)
+    {
+        high = 160;
+    }
+    lag = low;
+    do
+    {
+        value = func_005BE970(arg0, &arg0[lag], arg1 - lag);
+        if (value > most)
+        {
+            most = value;
+            best = at;
+            near[0] = near[1];
+        }
+        else if (best == at - 1)
+        {
+            near[2] = value;
+        }
+        near[1] = value;
+        at++;
+        lag++;
+    } while (lag <= high);
+    place = best + low;
+    if (low < place && place < high)
+    {
+        period = place + func_005C08F8(arg2, near[0], most, near[2]);
+    }
+    else
+    {
+        period = place;
+        *arg2 = most;
+    }
+    count = arg1 - place;
+    gain = func_005BE970(arg0, arg0, count);
+    norm = sqrtf(gain * func_005BE970(&arg0[place], &arg0[place], count) + 0.000001f);
+    *arg2 /= norm;
+    return period;
+}
+
+/* The predictor of order arg1 that fits the correlations arg0: its filter, its reflection coefficients and what it leaves out. */
+void func_005C06F8(f32 *arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4)
+{
+    f32 work[20];
+    f32 *next, *old;
+    f32 factor, error, sum;
+    s32 i, j, k;
+
+    error = arg0[0];
+    if (error == 0.0f)
+    {
+        error = 1e-37f;
+    }
+    if (arg1 & 1)
+    {
+        next = arg2;
+        arg2 = work;
+    }
+    else
+    {
+        next = work;
+    }
+    next[0] = 1.0f;
+    arg2[0] = 1.0f;
+    for (i = 0; i < arg1; i++)
+    {
+        sum = 0.0f;
+        for (j = 0; j <= i; j++)
+        {
+            sum += arg2[j] * arg0[i + 1 - j];
+        }
+        factor = sum / error;
+        if (factor > 0.9999f)
+        {
+            factor = 0.9999f;
+        }
+        if (factor < -0.9999f)
+        {
+            factor = -0.9999f;
+        }
+        *arg3++ = factor;
+        old = arg2;
+        arg2 = next;
+        next = old;
+        arg2[i + 1] = -factor;
+        for (k = 1, j = i; k <= i; k++, j--)
+        {
+            arg2[k] = old[k] - factor * old[j];
+        }
+        error *= 1.0f - factor * factor;
+    }
+    *arg4 = error;
+}
+
+extern void func_005BE778(void *, void *, s32, f32 *);
+
+/* The peaks of a spectrum (up to arg6): their values, their places and how many. With less than 4, one line of every 7. */
+void func_005C0B00(void *arg0, void *arg1, f32 *arg2, f32 *arg3, f32 *arg4, s32 *arg5, s32 arg6)
+{
+    s32 found[100];
+    s32 *to;
+    s32 i, j, at, count, line;
+    f32 place, step;
+
+    func_005BE778(arg0, arg1, 256, arg2);
+    to = found;
+    count = 0;
+    for (i = 1; i < 255; i++)
+    {
+        if (arg2[i] >= arg2[i - 1] && arg2[i] > arg2[i + 1])
+        {
+            *to++ = i;
+            i++;
+            if (++count == arg6)
+            {
+                break;
+            }
+        }
+    }
+    *arg5 = count;
+    for (j = 0; j < *arg5; j++)
+    {
+        at = found[j];
+        arg4[j] = at + func_005C08F8(&arg3[j], arg2[at - 1], arg2[at], arg2[at + 1]);
+    }
+    if (*arg5 < 4)
+    {
+        step = 7.0f;
+        place = step;
+        line = 7;
+        for (at = 0; at < 36; at++)
+        {
+            arg4[at] = place;
+            place += step;
+            arg3[at] = arg2[line];
+            line += 7;
+        }
+        *arg5 = 36;
+    }
+}
+
+/* The highest of the arg3 peaks (values arg1, places arg2) in each harmonic of arg7, or the line of arg0 in the middle if it has none. */
+s32 func_005C0CA8(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3, f32 *arg4, f32 *arg5, s32 arg6, f32 arg7)
+{
+    s32 at, count, i;
+    f32 half, low, high, most;
+
+    count = 0;
+    at = 0;
+    half = arg7 * 0.5f;
+    low = half;
+    high = low + arg7;
+    /* BUG(overflow): the place is read before checking that it is in the list, so one past the end is read, here and in the loops below */
+    while (arg2[at] < low && at < arg3)
+    {
+        at++;
+    }
+    while (low < 256.0f - half && count < arg6)
+    {
+        most = 0.0f;
+        if (at < arg3)
+        {
+            for (i = at; arg2[i] < high && i < arg3; i++)
+            {
+                if (arg1[i] > most)
+                {
+                    most = arg1[i];
+                    at = i;
+                }
+            }
+        }
+        if (most > 0.0f)
+        {
+            arg4[count] = most;
+            arg5[count] = arg2[at];
+        }
+        else
+        {
+            i = (s32) ((low + high) * 0.5f + 0.5f);
+            arg4[count] = arg0[i] + 0.000001f;
+            arg5[count] = i;
+        }
+        low = arg5[count] + half;
+        high = low + arg7;
+        if (high > 256.0f)
+        {
+            high = 256.0f;
+        }
+        count++;
+        while (arg2[at] < low && at < arg3)
+        {
+            at++;
+        }
+    }
+    return count;
+}

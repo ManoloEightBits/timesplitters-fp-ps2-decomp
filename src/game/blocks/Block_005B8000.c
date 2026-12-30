@@ -702,12 +702,12 @@ s32 func_005BA380(f32 *arg0, f32 *arg1, s32 arg2)
 extern void func_005BE7F0(f32 *, s32, f32, f32 *);
 extern s32 func_005BF0B0(s32, s32, s32, s32, f32 *);
 extern void func_005C0158(f32 *, s32);
-extern s32 func_005C30B0(void);
+extern s32 func_005C30B0(f32);
 
-void func_005BB588(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5)
+void func_005BB588(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5, f32 arg6)
 {
     f32 data[264];
-    s32 count = func_005C30B0();
+    s32 count = func_005C30B0(arg6);
 
     *arg5 = func_005BF0B0(arg0, arg1, 145, count, data);
     func_005C0428(arg1, *arg5 + 145, count, data);
@@ -1618,5 +1618,311 @@ void func_005BA028(f32 *arg0, s32 *arg1, s32 arg2, f32 fparg0)
     for (i = 0; i < arg2; i++)
     {
         arg0[i] = change[i] + mean[i];
+    }
+}
+
+typedef struct UnkObj5B8250
+{
+    /* 0x00 */ s16 mField00;
+    /* 0x02 */ char mField02[38];
+    /* 0x28 */ s64 mField28;
+    /* 0x30 */ s64 mField30;
+    /* 0x38 */ s16 mField38;
+    /* 0x3A */ s16 mField3A;
+    /* 0x3C */ s16 mField3C;
+    /* 0x3E */ s16 mField3E;
+    /* 0x40 */ s16 mField40;
+    /* 0x42 */ s16 mField42;
+    /* 0x44 */ s32 mField44;
+    /* 0x48 */ s64 mField48;
+    /* 0x50 */ s64 mField50;
+    /* 0x58 */ s64 mField58;
+    /* 0x60 */ s64 mField60;
+    /* 0x68 */ u16 mField68;
+    /* 0x6A */ u16 mField6A;
+} UnkObj5B8250;
+
+extern f32 func_005CB168(f32);
+extern char *strcpy(char *, const char *);
+
+s32 func_005B8250(UnkObj5B8250 *arg0)
+{
+    if (arg0 == NULL)
+    {
+        return 0x181A;
+    }
+    arg0->mField00 = 4;
+    strcpy(arg0->mField02, "SC3.01.06.00");
+    arg0->mField28 = 100;
+    arg0->mField30 = 3000;
+    arg0->mField38 = func_005B99A0();
+    arg0->mField3A = 8000;
+    arg0->mField3C = 16;
+    arg0->mField3E = 160;
+    arg0->mField48 = 3200;
+    arg0->mField50 = 64;
+    arg0->mField58 = 64;
+    arg0->mField60 = 64;
+    arg0->mField68 = (s32) func_005CB168(0.90625f);
+    arg0->mField40 = 1;
+    arg0->mField42 = 1;
+    arg0->mField6A = arg0->mField68 * 160 - 145;
+    return 0;
+}
+
+extern f32 func_005CB578(f32);
+static inline f32 Longest(f32 a, f32 b)
+{
+    return a > b ? a : b;
+}
+
+static inline f32 Shortest(f32 a, f32 b)
+{
+    return a < b ? a : b;
+}
+
+
+s32 func_005BAA08(f32 arg0)
+{
+    f32 place;
+
+    arg0 = Longest(arg0, 8.0f);
+    arg0 = Shortest(160.0f, arg0);
+    place = (5.075174f - func_005CB578(arg0)) * 85.12109f;
+    return (s32) (place > 0.0f ? place + 0.5f : place - 0.5f);
+}
+
+void func_005BA8D0(UnkObj5BA3F0_arg3 *arg0, UnkObj5BA3F0_arg3 *arg1, s32 arg2, UnkObj5BA3F0_arg3 *arg3)
+{
+    UnkObj5BA3F0_arg3 *by = &arg1[arg2];
+    f32 scale;
+
+    scale = by->mField00 * by->mField00 + by->mField04 * by->mField04;
+    scale = 1.0f / scale;
+    arg3->mField00 = scale * (arg0->mField00 * by->mField00 - arg0->mField04 * by->mField04);
+    arg3->mField04 = scale * (arg0->mField04 * by->mField00 + arg0->mField00 * by->mField04);
+}
+
+void func_005BA600(u32 *arg0, UnkObj5BA3F0_arg3 *arg1, u32 arg2, s32 arg3, UnkObj5BA3F0_arg3 *arg4, u32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 *arg9)
+{
+    UnkObj5BA3F0_arg3 sum[2];
+    UnkObj5BA3F0_arg3 change;
+
+    func_005BA3F0(arg0[0], arg3, arg2, arg1);
+    func_005BA3F0(arg0[1], func_005BA940(arg9, arg8, arg0[0]) == 1 ? arg7 : arg6, arg5, &sum[0]);
+    func_005BA8D0(&sum[0], arg4, arg0[0], &change);
+    arg1->mField00 += change.mField00;
+    arg1->mField04 += change.mField04;
+}
+
+/* Copies 4 KB to addr, reading them through the uncached memory. */
+static inline void copyUncached(void *from, void *to)
+{
+    from = (void *)((s32)from | 0x20000000);
+    data_00702F9C(from, to, 0x1000);
+}
+
+s32 func_005B9818(UnkObj5B98C0 *arg0)
+{
+    s32 result = check(arg0);
+
+    if (result == 0)
+    {
+        copyUncached(arg0->mField30, (void *)0x11000000);
+        copyUncached(arg0->mField34, (void *)0x11004000);
+    }
+    return result;
+}
+
+typedef struct UnkObj5BAD10_2
+{
+    /* 0x00 */ s32 mField00[6];
+    /* 0x18 */ f32 mField18;
+    /* 0x1C */ s32 mField1C;
+    /* 0x20 */ s16 mField20;
+    /* 0x22 */ s16 mField22;
+    /* 0x24 */ f32 mField24;
+    /* 0x28 */ s16 mField28;
+    /* 0x2A */ s16 mField2A;
+    /* 0x2C */ f32 mField2C;
+    /* 0x30 */ f32 mField30;
+    /* 0x34 */ f32 mField34;
+} UnkObj5BAD10_2;
+
+typedef struct UnkObj5BAD10
+{
+    /* 0x00 */ void *mField00;
+    /* 0x04 */ void *mField04;
+    /* 0x08 */ s32 mField08;
+    /* 0x0C */ s32 mField0C;
+    /* 0x10 */ void *mField10;
+    /* 0x14 */ void *mField14;
+    /* 0x18 */ void *mField18;
+    /* 0x1C */ s32 mField1C;
+    /* 0x20 */ s32 mField20;
+    /* 0x24 */ s32 mField24;
+    /* 0x28 */ s32 mField28;
+    /* 0x2C */ s32 mField2C;
+    /* 0x30 */ s32 mField30;
+    /* 0x34 */ f32 mField34;
+    /* 0x38 */ s32 mField38;
+    /* 0x3C */ f32 mField3C;
+    /* 0x40 */ s32 mField40;
+    /* 0x44 */ s32 mField44;
+    /* 0x48 */ UnkObj5BAD10_2 *mField48;
+    /* 0x4C */ s32 mField4C;
+    /* 0x50 */ s32 mField50[2];
+} UnkObj5BAD10;
+
+extern s32 func_005C0230(s32, void **);
+extern s32 func_005C1B10(void **, f32);
+extern s32 func_005BFBE8(void **);
+extern s32 func_005BEE48(void **);
+extern s32 func_005BF348(void **);
+
+/* Makes the state of the encoder's analysis; 1 if some memory is missing. */
+s32 func_005BAD10(UnkObj5BAD10 **arg0, s32 arg1)
+{
+    UnkObj5BAD10 *object;
+    UnkObj5BAD10_2 *warp;
+
+    if (arg0 == NULL)
+    {
+        return 1;
+    }
+    *arg0 = NULL;
+    object = data_00702F90(1, sizeof(UnkObj5BAD10));
+    if (object == NULL)
+    {
+        return 1;
+    }
+    *arg0 = object;
+    object->mField40 = arg1;
+    object->mField44 = 1;
+    warp = data_00702F90(1, sizeof(UnkObj5BAD10_2));
+    object->mField48 = warp;
+    if (warp == NULL)
+    {
+        return 1;
+    }
+    warp->mField1C = 0;
+    warp->mField18 = 1.0f;
+    warp->mField20 = 0;
+    warp->mField24 = 1.0f;
+    warp->mField28 = 0;
+    warp->mField30 = 1.0f;
+    warp->mField34 = 1.0f;
+    if (func_005C0230(371, &object->mField00) != 0)
+    {
+        return 1;
+    }
+    if (func_005C1B10(&object->mField04, 0.99f) != 0)
+    {
+        return 1;
+    }
+    object->mField08 = 0;
+    if (func_005BFBE8(&object->mField10) != 0)
+    {
+        return 1;
+    }
+    if (func_005BEE48(&object->mField14) != 0)
+    {
+        return 1;
+    }
+    if (func_005BF348(&object->mField18) != 0)
+    {
+        return 1;
+    }
+    object->mField20 = 1;
+    object->mField1C = 0;
+    object->mField28 = 1;
+    object->mField30 = 0;
+    object->mField34 = 100.0f;
+    object->mField38 = 0;
+    object->mField3C = 100.0f;
+    object->mField4C = 0;
+    return 0;
+}
+
+extern f32 *data_00703070;
+extern f32 *data_0070306C;
+extern f32 data_0076A6C8;
+extern void func_005B9378(f32 *, f32 *, s32);
+extern void func_005BE020(f32 *, f32 *, s32);
+
+/* Makes 80 samples from arg0 harmonics of arg7 (angles arg5, levels arg6) with a transform of 512, blending the end of the last frame
+   (arg4) into the start of this one; keeps the 80 after them in arg4. */
+void func_005BB718(s32 arg0, s32 arg1, s16 *arg2, void *arg3, f32 *arg4, f32 *arg5, f32 *arg6, f32 arg7)
+{
+    f32 re[257];
+    f32 im[257];
+    f32 *last;
+    f32 *p;
+    f32 *q;
+    s32 i, j, half, at, angle;
+    f32 before, after, before2, after2, sum;
+    f32 place, step, up, down, level;
+
+    half = arg1 >> 1;
+    place = arg7;
+    data_00702F98(re, 0, sizeof(re));
+    data_00702F98(im, 0, sizeof(im));
+    q = im;
+    for (i = 0; i < arg0; i++)
+    {
+        at = (s32) (place + 0.5f);
+        place += arg7;
+        level = arg6[i] * 0.5f;
+        angle = (s32) (arg5[i] * data_0076A6C8 + 0.5f) & 255;
+        re[at] = level * data_00703070[angle];
+        im[at] = level * data_0070306C[angle];
+    }
+    if (func_005B8D90())
+    {
+        func_005B9378(re, im, 512);
+    }
+    else
+    {
+        func_005BE020(re, im, 512);
+    }
+    if (half > 0)
+    {
+        step = 1.0f / half;
+    }
+    else
+    {
+        step = 0.0f;
+    }
+    up = 0.0f;
+    down = 1.0f;
+    last = arg4;
+    p = &re[216];
+    q = &im[216];
+    for (j = 40; j > 0; j--)
+    {
+        before = *last++;
+        before *= down;
+        after = *p++;
+        after *= up;
+        sum = before + after;
+        *arg2++ = (s32) (sum + 0.5f);
+        up += step;
+        down -= step;
+        before2 = *last++;
+        before2 *= down;
+        after2 = *q++;
+        after2 *= up;
+        sum = before2 + after2;
+        *arg2++ = (s32) (sum + 0.5f);
+        up += step;
+        down -= step;
+    }
+    last = arg4;
+    p = re;
+    q = im;
+    for (j = 0; j < 40; j++)
+    {
+        *last++ = *p++;
+        *last++ = *q++;
     }
 }
