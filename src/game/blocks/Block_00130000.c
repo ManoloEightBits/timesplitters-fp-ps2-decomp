@@ -670,3 +670,31 @@ extern s32 data_00627BC0[];
 extern s32 data_00627BD0[];
 extern UnkObj132338 data_0063BF90;
 
+extern s32 data_00622168;
+extern s32 data_00628E48;
+extern u8 data_00628E9D;
+void func_00109018(void);
+
+/* Synthesized from m2c (0x00130880) */
+void animReset(s32 arg0)
+{
+    data_00622164 = 0;
+    if (data_00628E48)
+    {
+        if (0xA == data_00628E9D || (arg0 = 0, 0x66 == lvlevelnum))
+        {
+            if (!data_006221A8)
+            {
+                func_00109018();
+                arg0 = 0;
+            }
+            arg0 = 0;
+        }
+        func_00130960(arg0);
+    }
+    else
+    {
+        func_00130960(arg0);
+    }
+    data_00622168 = 0;
+}

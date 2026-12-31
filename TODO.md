@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-30, for whoever takes over)
 
-**State:** 11,170 functions, 28.149% of the EE code (game 25.509%, libraries 51.106%). The rebuild is byte-identical, the tests pass, everything is committed
+**State:** 11,175 functions, 28.170% of the EE code (game 25.532%, libraries 51.106%). The rebuild is byte-identical, the tests pass, everything is committed
 and pushed, nothing is half done and no permuter is running. What the owner has decided is in "Open decisions" ("Decided").
 
 **Before anything:** read `AGENTS.md` and `docs/STANDARDS.md`, then run `python3 tools/check_all.py` and `tools/py tools/test_tools.py` (they can run at the same time).
@@ -88,7 +88,7 @@ Waiting for the owner's OK: deleting the types and `extern` of drafts that never
      `func_00163BF0` (5), `func_001503A0` (8), `func_00135A68` (10) and `func_002B4998` (12): registers;
    - `func_00205D90` (0.5/1) only with two copies of one pointer; `func_001129A8` (0.5/1) with a call without arguments, so one of its prototypes is wrong;
    - `func_004B13E8`;
-   - 1.5: `func_002D0EF8` (`movn` for `movz`), `func_00198550` (a method pointer loaded and tested twice), `func_00240EE8`, `func_0039CE58`, `func_0039D5B0`,
+   - 1.5: `func_002D0EF8` (`movn` for `movz`), `func_00240EE8`, `func_0039CE58`, `func_0039D5B0`,
      `func_00504000`, `func_00134BD0`, `func_001040C0`, `func_004D0370`, `func_001907C8`, `func_0033B230`, `func_00543C88`;
    - of the twelve that stored too early, seven are in now (2026-12-30). Left: `func_001ADFA8` (0.5/4: `$f0` and `$f1` swapped), `func_002DDBC0` (0.5/4 with
      `func_002CE698(arg0, 0)`: registers), `func_0033E350` (2.5/2), `func_002CD6F8` (2.5/4) and `func_0035EB78` (3.5/4);
@@ -119,11 +119,12 @@ Waiting for the owner's OK: deleting the types and `extern` of drafts that never
    started within 12 words. Result: 2,507 drafts, 19.6 million tries, 21 functions, and 4 more from `polish --near 12`; all of them are in `src/` as plain C. 467 drafts are
    nearer (saved). Of the 21, 9 started more than 12 words away and 4 more than 24 (`func_001600F0`, `func_0033BC78`, `func_004B26A0`, `func_00531B00`): the wide limit was worth it. Left: 204 drafts that still
    have no first form (`repair_drafts.py` prints their errors).
-   **Six hours (2026-12-31, 6 workers, `--within 0 --max-size 6000 --per-func 12 45 --seed 1231 --on-mains`):** 4,040 of 4,394 searched, 6.53 million tries: 2 matches (`func_00249080`, `func_004B1C40`), plus 1 from `polish --near 12` (`func_0052F498`), all 3 in `src/` (+1,440 B); 1,134 drafts nearer (saved).
+   **Six hours (2026-12-31, 6 workers, `--within 0 --max-size 6000 --per-func 12 45 --seed 1231 --on-mains`):** 4,040 of 4,394 searched, 6.53 million tries: 2 matches (`func_00249080`, `func_004B1C40`), plus 1 from `polish --near 12` (`func_0052F498`), all 3 in `src/` (+1,440 B); 1,134 drafts nearer (saved). Afterwards `block_externs` and `repair_drafts.py` unlocked 45 non-compiling drafts (`draft_lab.errors` 328 -> 251; 29 new seeded forms), of which 2 more matched by hand (`func_0018A9E8`, `func_003882A0`, +720 B; close: `func_00131E58` 2.5/14, `func_0021CDC8` 1.5/6, `func_001F59F8` 9.5/11).
+   **Three hours (2026-12-31, 6 workers, `--within 80 --max-size 6000 --per-func 12 45 --seed 1232 --on-mains`):** 2,603 searched, 9.23 million tries: 1 match (`func_00198550`, 120 B), plus 2 from `polish --near 12` (`animReset`, `guiFlashAlpha`, 248 B), all 3 in `src/` (+368 B); 2,232 drafts nearer (saved).
    **The nearest of those 467 by hand, and the new patterns as rewrites** (the owner's choice, 2026-12-30): 30 functions (5,608 B) are in, and `mutations.py` has
    `m_sum_in_steps`, `m_walk_in_test` and `m_limit` (pilot, 20 s each on 18 drafts the long run had already searched: 0 matches, 0 nearer). Left, best form kept: `func_004D67A8` (0.5/17: `count` and `i` swap registers),
-   `func_00149208`, `func_00318928` (2.5), `func_004D4510` (3.5), `func_00236068`, `func_0019F120`, `func_00223D88`, `func_00306C88` (4.5), `func_004D5B50` (5.5), `func_00109108` (6.5),
-   `func_00295648`, `func_001637F8` (7.5), `func_00161440`. Not tried: 17 of the nearest 60 ("Start here", step 1).
+   `func_00149208`, `func_004D4510` (3.5), `func_00236068`, `func_0019F120`, `func_00223D88`, `func_00306C88` (4.5), `func_004D5B50` (5.5), `func_00109108` (6.5),
+   `func_00295648`, `func_001637F8` (7.5). Not tried: 12 of the nearest 60 ("Start here", step 1).
 5. **Names with one proof only** (`docs/BINARY.md`, last paragraphs of "Second sweep of 2026-12-29" and "Sweep of 2026-12-30"): `obEnd`, `musicStopClose`,
    `controllerTick`, `loadingReset`, `bumpmapEnd`, `ambientlightPreload`, `csPreLoad`, `soundRestart`. The new names give more context to `ts2_calls.py votes` and `lay`.
 6. **Readability:** `func_00124050`, `func_001B5230`, `func_001C9560`, `func_00250CA8`, `func_0033ED18`, `func_0047D9B0`, `func_004BE300` and

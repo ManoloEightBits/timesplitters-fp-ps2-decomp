@@ -1666,3 +1666,21 @@ s32 func_001600F0(s32 arg0)
     ((s32 (*)(s32))func_00160018)(((UnkObj1600F0 *)data_00644E44)->mField40);
     return old;
 }
+
+extern s8 data_00644FCD;
+extern u8 flashalpha;
+extern u8 data_0066937C;
+
+/* Synthesized from m2c (0x00161440) */
+void guiFlashAlpha(void)
+{
+    u8 v = data_0066937C & 0x7F;
+
+    flashalpha = v;
+    if (v >= 0x40)
+    {
+        flashalpha = 0x80 - v;
+    }
+    flashalpha += 0x40;
+    data_00644FCD = (*(s32 *)&data_0066937C & 0x20) ? 0x80 : 0x40;
+}

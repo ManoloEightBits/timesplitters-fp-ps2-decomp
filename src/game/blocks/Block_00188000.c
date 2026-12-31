@@ -1318,3 +1318,74 @@ s32 func_0018AE58(s32 arg0, s32 arg1, s32 arg2)
     }
     return arg2;
 }
+
+extern s32 data_0064A184;
+extern s32 data_0064A348;
+extern s32 data_0064A358;
+void func_0018A910(void *);
+
+/* Synthesized from m2c (0x0018A9E8) */
+typedef struct UnkObj18A9E8
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj18A9E8;
+typedef struct UnkObj18A9E8_temp_a0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj18A9E8_temp_a0;
+typedef struct UnkObj18A9E8_temp_s0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s16 mField08; /* 0x08 */
+} UnkObj18A9E8_temp_s0;
+typedef struct UnkObj18A9E8_temp_v0
+{
+    u16 mField00; /* 0x00 */
+    char pad02[0x2];
+    s32 mField04; /* 0x04 */
+} UnkObj18A9E8_temp_v0;
+
+typedef struct { s32 mField00; s32 mField04; u8 pad08[0x18]; } Obj18A9E8;
+typedef struct { s32 mField00; s32 mField04; s32 mField08; u8 pad0C[0x08]; } Item18A9E8_A;
+typedef struct { u8 pad00[4]; s32 mField04; s16 mField08; u8 pad0A[2]; u8 mField0C[0x14]; } Item18A9E8_B;
+typedef struct { s16 mField00; u8 pad02[2]; s32 mField04; } Res18A9E8;
+
+void func_0018A9E8(Obj18A9E8 *arg0)
+{    s32 i;
+    s32 flags = arg0->mField04;
+    s32 idx = arg0 - (Obj18A9E8 *)levelpads;
+    s32 id = arg0->mField00;
+    s32 f200 = flags & 0x200;
+
+    for (i = 0; i < numlinks; i++) {
+        Item18A9E8_A *item = &((Item18A9E8_A *)levellinks)[i];
+        if (item->mField00 & 0x10000) {
+            if (item->mField04 == idx || item->mField08 == idx) {
+                func_0018A910(item);
+            }
+        }
+    }
+    if (arg0->mField04 & 0x400) {
+        data_0064A358--;
+        arg0->mField04 &= ~0x400;
+    }
+    if (arg0->mField04 & 1) {
+        data_0064A348--;
+        arg0->mField04 &= ~1;
+    }
+    if (f200 != 0) {
+        for (i = 0; i < numplacementpads; i++) {
+            Item18A9E8_B *b = &((Item18A9E8_B *)levelplacementpads)[i];
+            if ((b->mField04 & 1) && b->mField08 == id) {
+                Res18A9E8 *res = (Res18A9E8 *)padPtrFromNum(func_00188C10(b->mField0C, 0.0f));
+                b->mField08 = res->mField00;
+                res->mField04 |= 0x200;
+            }
+        }
+    }
+    data_0064A184 = 1;
+}

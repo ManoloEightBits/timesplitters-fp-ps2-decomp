@@ -426,3 +426,26 @@ void func_00199B68(s32 arg0)
 {
     ((void **)&data_007F7178)[data_007F719C++] = (void *)arg0;
 }
+
+extern s32 * data_0064ABB0;
+extern s32 * data_0064AEB0;
+
+/* Synthesized from m2c (0x00198550) */
+void func_00198550(void)
+{
+    s32 *p = data_0064AEB0 = data_0064ABB0;
+
+    if (data_0064ABB0 != NULL)
+    {
+        do
+        {
+            s32 (*fn)(s32 *, s32) = *(s32 (**)(s32 *, s32))((u8 *)p + 0x17C);
+            s32 is_null = !(fn != NULL);
+            if (!is_null && fn != NULL)
+            {
+                fn(p, 1);
+            }
+            p = data_0064AEB0 = (s32 *)*data_0064AEB0;
+        } while (p != NULL);
+    }
+}
