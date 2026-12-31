@@ -748,3 +748,21 @@ s32 func_002E3FC0(s32 arg0)
     }
     return 1;
 }
+
+/* Synthesized from m2c (0x002E1A20) */
+u8 *FindRawData(u8 *arg0)
+{    u8 *p = arg0;
+    s32 count = 0;
+    u8 *end = (u8 *)bigbuffer + 0x20;
+
+    while (p < end) {
+        if (*p == 0xA) {
+            count++;
+        }
+        p++;
+        if (count > 2) {
+            break;
+        }
+    }
+    return p;
+}

@@ -286,3 +286,80 @@ void func_00191B08(UnkObj191B08_out *arg0, UnkObj191B08_in *arg1, s32 arg2, s32 
     }
     }
 }
+
+extern s32 * data_0064ABB0;
+extern s32 * data_0064AEB0;
+void func_00170718();
+void func_00170928();
+void func_0018B720(void *, s32, s32);
+void func_0018F978(void *);
+void func_0018FE08(void *);
+void hudHealthArmourTick(s32, void *);
+void func_0029A670();
+void func_004EF768();
+
+/* Synthesized from m2c (0x00191288) */
+typedef struct UnkObj191288_var_s0
+{
+    char pad00[0x78];
+    s32 mField78; /* 0x78 */
+    char pad7C[0x1EC];
+    s32 mField268; /* 0x268 */
+} UnkObj191288_var_s0;
+typedef struct UnkObj191288_var_s0_2
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x5C];
+    s32 mField78; /* 0x78 */
+} UnkObj191288_var_s0_2;
+
+typedef struct Obj191288 { struct Obj191288 *next; u8 pad4[0x14]; u32 mField18; u8 pad1C[0x5C]; s32 mField78; u8 pad7C[0xE8]; void (*mField164)(struct Obj191288 *, s32); u8 pad168[0x100]; s32 mField268; } Obj191288;
+
+void func_00191288(void)
+{    Obj191288 *p;
+
+    func_00170718();
+    func_004EF768();
+    func_0029A670();
+    p = (Obj191288 *)(data_0064AEB0 = data_0064ABB0);
+    if (p != NULL) {
+        do {
+            if (p->mField78 == 0) {
+                func_0018B720(p, 4, 0);
+                if (p->mField164 != NULL) {
+                    p->mField164(p, 0);
+                }
+                if (p->mField268 != 0) {
+                    hudHealthArmourTick(p->mField268, p);
+                }
+            }
+            p = (Obj191288 *)(data_0064AEB0 = *(void **)data_0064AEB0);
+        } while (p != NULL);
+    }
+    p = (Obj191288 *)(data_0064AEB0 = data_0064ABB0);
+    if (p != NULL) {
+        do {
+            if (p->mField78 != 0) {
+                func_0018B720(p, 4, 0);
+                if (p->mField164 != NULL) {
+                    p->mField164(p, 0);
+                }
+                if (p->mField18 & 1) {
+                    func_0018FE08(p);
+                }
+                p->mField18 |= 2;
+            }
+            p = (Obj191288 *)(data_0064AEB0 = *(void **)data_0064AEB0);
+        } while (p != NULL);
+    }
+    p = (Obj191288 *)(data_0064AEB0 = data_0064ABB0);
+    if (p != NULL) {
+        do {
+            func_0018F978(p);
+            p = (Obj191288 *)(data_0064AEB0 = *(void **)data_0064AEB0);
+        } while (p != NULL);
+    }
+    func_00170928();
+    return;
+}

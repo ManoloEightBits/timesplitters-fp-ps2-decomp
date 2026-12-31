@@ -1135,3 +1135,67 @@ u16 *func_00381318(s32 arg0)
 {
     return (u16 *)UnkObj381318_find((s32 *)func_00383E48(arg0));
 }
+
+extern char data_008292A0;
+void func_005D9A18(void *, const char *, ...);
+void func_005DA1B8(void *, s32);
+
+/* Synthesized from m2c (0x00381BA8) */
+void func_00381BA8(void)
+{    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        s32 a0;
+        s32 t3;
+
+        ((u8 *)&data_008287A0)[i * 0xFF] = 0;
+        ((u8 *)&data_008289A0)[i * 0xFF + currentplayer->localnum * 0x1FE] = 0;
+        switch (data_00628EB8) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            a0 = 0x683;
+            t3 = 0x684;
+            goto common;
+        case 6:
+        case 7:
+        case 8:
+            a0 = 0x66D;
+            goto common2;
+        case 9:
+            a0 = 0x65C;
+            t3 = 0x65D;
+            goto common;
+        case 10:
+            a0 = 0x658;
+            t3 = 0x659;
+            goto common;
+        case 11:
+            a0 = 0x65A;
+            t3 = 0x65B;
+            goto common;
+        case 15:
+            a0 = 0x669;
+            t3 = 0x66A;
+            goto common;
+        case 17:
+            a0 = 0x665;
+            goto common2;
+        case 16:
+        case 18:
+        case 19:
+        case 20:
+            a0 = 0x683;
+            t3 = 0x667;
+common:
+            a0 = !i ? t3 : a0;
+common2:
+            func_005DA1B8((u8 *)&data_008287A0 + i * 0xFF, func_00104B28(a0));
+            func_005D9A18((u8 *)&data_008289A0 + currentplayer->localnum * 0x1FE + i * 0xFF, "%d", ((s32 *)&data_008292A0)[currentplayer->localnum]);
+            break;
+        }
+    }
+}

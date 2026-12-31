@@ -579,3 +579,50 @@ s32 func_0031FB98(void)
     }
     return ((UnkObj31FB98_data_00827B90 *)data_00827B90)->mField768 <= 0.0f;
 }
+
+/* Synthesized from m2c (0x0031E928) */
+typedef struct UnkObj31E928
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x60];
+    void *mField7C; /* 0x7C */
+} UnkObj31E928;
+typedef struct UnkObj31E928_data_00827B90
+{
+    char pad00[0x7C0];
+    f32 mField7C0; /* 0x7C0 */
+} UnkObj31E928_data_00827B90;
+typedef struct UnkObj31E928_temp_t0
+{
+    char pad00[0x10];
+    f32 mField10; /* 0x10 */
+    char pad14[0x8C];
+    s32 mFieldA0; /* 0xA0 */
+} UnkObj31E928_temp_t0;
+
+typedef struct { u8 pad[0x7C0]; f32 mField7C0; } Gbl31E928;
+typedef struct { u8 pad0[0x10]; f32 mField10; u8 pad14[0x8C]; s32 mFieldA0; } Sub31E928;
+typedef struct { u8 pad0[0x18]; s32 mField18; u8 pad1C[0x60]; Sub31E928 *mField7C; } Obj31E928;
+
+void func_0031E928(Obj31E928 *arg0)
+{    Sub31E928 *sub = arg0->mField7C;
+
+    switch (sub->mFieldA0) {
+    case 0:
+        func_0018C060(arg0, 3, 0);
+        break;
+    case 2:
+        sub->mField10 += (updateframesi * (1.0f / data_0066EBA8)) / 7.0f;
+        if (sub->mField10 >= 1.0f) {
+            sub->mField10 = 1.0f;
+            sub->mFieldA0 = 1;
+        }
+        arg0->mField18 |= 2;
+        ((Gbl31E928 *)data_00827B90)->mField7C0 = sub->mField10;
+        break;
+    case 1:
+        arg0->mField18 |= 2;
+        break;
+    }
+}

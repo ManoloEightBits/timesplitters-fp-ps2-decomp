@@ -448,3 +448,60 @@ void func_003A2860(UnkObj3A2860 *arg0)
     arg0->mField28 = (0x200000 | arg0->mField28);
     return;
 }
+
+extern s32 data_00749924;
+extern s32 data_0082B4D0;
+extern s32 data_0082B778;
+void func_0021D570(void *, void *, s32, void *, void *);
+void func_003A8AA0(void *);
+
+/* Synthesized from m2c (0x003A3210) */
+typedef struct UnkObj3A3210
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x14];
+    s32 mField18; /* 0x18 */
+} UnkObj3A3210;
+typedef struct UnkObj3A3210_temp_s0
+{
+    char pad00[0x1CC];
+    s32 mField1CC; /* 0x1CC */
+} UnkObj3A3210_temp_s0;
+typedef struct UnkObj3A3210_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x74];
+    s32 mField80; /* 0x80 */
+} UnkObj3A3210_elem;
+typedef struct UnkObj3A3210_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj3A3210_sp0;
+
+typedef struct { s32 mField00; u8 pad4[0x7C]; s32 mField80; } Gbl3A3210;
+typedef struct { u8 pad[0x64]; u8 mField64[0x168]; f32 mField1CC; } Sub3A3210;
+typedef struct { Sub3A3210 *mField00; u8 pad4[0x14]; s32 mField18; } Obj3A3210;
+
+void func_003A3210(Obj3A3210 *arg0)
+{    f32 vec[3] = { 5.0f, 0.0f, 0.0f };
+    Sub3A3210 *obj = arg0->mField00;
+
+    if (((Gbl3A3210 *)&data_006AB4E0)->mField00 == 7) {
+        if (arg0->mField18 == 0x2A && ((Gbl3A3210 *)&data_006AB4E0)->mField80 < 3) {
+            func_003A8AA0(obj);
+            ((Gbl3A3210 *)&data_006AB4E0)->mField80++;
+            if (((Gbl3A3210 *)&data_006AB4E0)->mField80 == 3) {
+                obj->mField1CC = 0.0f;
+                func_0021D570(&data_0082B778, &data_0082B4D0, 0, obj->mField64, vec);
+                func_00375BF8(0xB, 0.0f);
+            }
+        }
+    } else if (((Gbl3A3210 *)&data_006AB4E0)->mField00 == 4) {
+        obj->mField1CC = -1.0f;
+    }
+}

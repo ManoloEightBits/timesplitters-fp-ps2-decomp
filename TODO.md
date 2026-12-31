@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-30, for whoever takes over)
 
-**State:** 11,161 functions, 28.091% of the EE code (game 25.445%, libraries 51.106%). The rebuild is byte-identical, the tests pass, everything is committed
+**State:** 11,167 functions, 28.122% of the EE code (game 25.479%, libraries 51.106%). The rebuild is byte-identical, the tests pass, everything is committed
 and pushed, nothing is half done and no permuter is running. What the owner has decided is in "Open decisions" ("Decided").
 
 **Before anything:** read `AGENTS.md` and `docs/STANDARDS.md`, then run `python3 tools/check_all.py` and `tools/py tools/test_tools.py` (they can run at the same time).
@@ -15,16 +15,14 @@ Both must end clean before you change anything.
 
 **Do this next, in order:**
 
-1. **Go on by hand with the game's nearest drafts.** It is what gives most now: of 43 tried on 2026-12-30, 30 matched, most in one or two tries.
-   Start with `func_00318928`, then the 17 of that list that have not been tried (words that differ, size in bytes):
-   - `func_00318928` (232 B, 2.5 instructions left): its vector starts as `{ 0.0f, 0.0f, 400.0f }` (the constant at `0x00741EE8`). Only zeros and a copy from `""` were tried, so write the initialiser;
-   - `func_003A3210` (6, 248 B): the vector is `{ 5.0f, 0.0f, 0.0f }` and `+0x1CC` is a float that gets 0.0f or -1.0f (constants at `0x00749918`);
-   - `func_00112F78` (7, 272), `func_0031E928` (8, 264), `func_001F87C8` (8, 248), `func_002EB620` (7, 368), `func_0034CF20` (6, 1,056): the draft has false casts,
+1. **Go on by hand with the game's nearest drafts.** It is what gives most now: 6 more matched (`func_00318928`, `func_003A3210`, `func_0031E928`, `func_00381BA8`, `func_002E1A20`, `func_00191288`, +1,588 B).
+   Remaining 12 from that list (words that differ, size in bytes):
+   - `func_00112F78` (7, 272), `func_001F87C8` (8, 248), `func_002EB620` (7, 368), `func_0034CF20` (6, 1,056): the draft has false casts,
      `(u8)`, `(u16)` and `(s8)`; take them out first;
    - `func_00259D40` (5, 640): copies a string of two characters with its end (3 bytes at `0x0071AC48`);
-   - `func_00381BA8` (4, 368: rows of 0xFF bytes), `func_004F5F40` (4, 576), `func_002C6518` (5, 216), `func_0028E4E0` (7, 656), `func_0052FE18` (8, 96);
-   - not read yet: `func_00141728` (4, 728), `func_002B5648` (8, 816), `func_002945A8` (8, 640), `func_002E1A20` (8, 96), `func_00191288` (8, 392).
-   Then take new ones: 546 open drafts are within 8 words and 876 within 12 (`closest.py --saved 8 --show 40` lists them).
+   - `func_004F5F40` (4, 576; down to 3.5/69 with `u8` flags in `0x006B4D80` and `0x006E6350`), `func_002C6518` (4.5/3, 216 B), `func_0028E4E0` (7, 656), `func_0052FE18` (8, 96);
+   - `func_00141728` (4, 728), `func_002B5648` (8, 816), `func_002945A8` (8, 640).
+   Then take new ones: 540 open drafts are within 8 words and 876 within 12 (`closest.py --saved 8 --show 40` lists them).
 2. **The functions that write four vertices at once** ("The open drafts in detail", item 4): `func_005E18C0` first, nobody has read it.
 3. **A long permuter run, only when the owner says so** (they plug the laptop in and leave it alone). Three rewrites are new since the last run and have only had a
    short pilot, without results. The command of the last long run, with another seed:
