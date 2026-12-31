@@ -1033,3 +1033,64 @@ void func_00498D90(UnkObj498D90 *arg0, u32 arg1, u32 arg2, f32 fparg0)
         func_002E0F48();
     }
 }
+
+s32 func_0014C9D0();
+s32 func_0014E360();
+void func_0014EEA8();
+void func_0014F0B8(s32);
+s32 func_0014ED80(s32, s32, s32, s32, s32);
+s32 func_0014EF40(s32, s32, s32, s32, s32);
+void func_0014F468(s32 *);
+void func_0014F508(void *, s32);
+void func_00159C10(s32, f32);
+void func_00159C48(s32, f32);
+void func_00159E30(s32, s32, s32, s32, f32);
+
+/* Synthesized from m2c (0x0049B898) */
+typedef struct UnkObj49B898
+{
+    char pad00[0x200];
+    s32 mField200; /* 0x200 */
+    char pad204[0x10];
+    s32 mField214; /* 0x214 */
+} UnkObj49B898;
+
+typedef struct { u8 pad00[0x200]; s32 mField200; u8 pad204[0x10]; s32 mField214; } Obj49B898;
+
+void func_0049B898(Obj49B898 *arg0)
+{
+    func_00151C98(0xA800, 0, 0, func_0049B768, 45.0f);
+    arg0->mField200 = func_00104B28(0xA80);
+    arg0->mField214 = 5;
+    func_00151568(1, 1, 1, 0.5f);
+    func_00151740(0x20000);
+    func_0014ED80(func_00104B28(0xAA6), -1, 0, 0, 0);
+    func_0014E8F0(func_00104B28(0x19B4), -1, 0x904, 0, 0, 0);
+    func_0014E8F0(func_00104B28(0xA85), -1, 0x904, 0, 0, 0);
+    func_0014E8F0(0, -1, 0, 0, 0, 0);
+    func_00159C10(0, 0.0f);
+    func_0014F0B8(func_00104B28(0xAA4));
+    func_0014E4D0(0x3A);
+    func_0014F0B8(func_00104B28(0xAA5));
+    func_0014E4D0(0x3B);
+    if (func_0014C9D0()) {
+        data_006C4950 = data_006C3E60->mField200;
+    }
+    func_0014F468(&data_006C4950);
+    func_0014EEA8();
+    func_0014EF40(func_00104B28(0xA5A), -1, 0, 0, 0);
+    func_00159E30(0, 0, 0, 0, 0.0f);
+    func_0014E4D0(0x3C);
+    func_0014F508((u8 *)data_006C3E60 + 0x22C, func_0014E360());
+    func_0014EEA8();
+    func_0014EF40(func_00104B28(0xA5B), -1, 0, 0, 0);
+    func_0014E8F0(func_00104B28(0xA60), -1, 0x8800, 0, 0, 0);
+    func_00159C48(0, 0.0f);
+    func_0014F468((s32 *)((u8 *)data_006C3E60 + 0x230));
+    func_0014E8F0(func_00104B28(0xA5C), -1, 0x8800, 0, 0, 0);
+    func_00159C48(0, 0.0f);
+    func_0014F468((s32 *)((u8 *)data_006C3E60 + 0x234));
+    func_0014EEA8();
+    func_001582D8(data_00643674, ((data_00645100 + (data_00645108 * 5.0f) + (data_00645108 * 0.1f) + (data_00645108 * 6.0f)) - data_00645100) * data_00645110);
+    return;
+}

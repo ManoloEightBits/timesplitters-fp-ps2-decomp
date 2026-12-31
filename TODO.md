@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-30, for whoever takes over)
 
-**State:** 11,175 functions, 28.170% of the EE code (game 25.532%, libraries 51.106%). The rebuild is byte-identical, the tests pass, everything is committed
+**State:** 11,176 functions, 28.185% of the EE code (game 25.549%, libraries 51.106%). The rebuild is byte-identical, the tests pass, everything is committed
 and pushed, nothing is half done and no permuter is running. What the owner has decided is in "Open decisions" ("Decided").
 
 **Before anything:** read `AGENTS.md` and `docs/STANDARDS.md`, then run `python3 tools/check_all.py` and `tools/py tools/test_tools.py` (they can run at the same time).
