@@ -22,6 +22,10 @@ SHA-1 checksum of the target binary.
 | **Rebuild (`rebuild.py`)** | **11,154 C/C++ functions linked** | `08282131...4303` | **SHA-1 MATCH** | `████████████████████` |
 <!-- progress:end -->
 
+Status on 2026-12-30: every function in `src/` is byte-identical and the executable rebuilt with them is the original one. The rest is linked from
+the assembly of the owner's own copy. What is left is mostly the game's larger functions, matched by hand from drafts; `TODO.md`, "Start here", says what comes
+next and how to add a function, and `docs/MAP.md` shows what is done by address.
+
 ---
 
 ## Why this version
@@ -39,8 +43,8 @@ SHA-1 checksum of the target binary.
 
 Details in [docs/BINARY.md](docs/BINARY.md).
 
-- **Target binary:** ELF32 MIPS R5900 (`SLUS_211.48`, entry `0x0010001C`), stripped. 5.1 MB of `.text` (about 11 to 13
-  thousand functions), a 1.2 MB overlay (`.ouroverlay`, loaded at run time at `0x01CC2280`), 86 KB of VU microcode
+- **Target binary:** ELF32 MIPS R5900 (`SLUS_211.48`, entry `0x0010001C`), stripped. 5.1 MB of `.text` (about 15,500
+  functions), a 1.2 MB overlay (`.ouroverlay`, loaded at run time at `0x01CC2280`), 86 KB of VU microcode
   (`.vutext` and ~150 `.DVP.overlay` pieces), and a section of the game's own code (`.obInstGfx`).
 - **Compiler & flags (provisional):** `ee-gcc 3.2-ee-030926` with `-O2 -g -G0 -fno-rtti -fno-exceptions` (`-G8` in Fesl and the runtime), plus
   `-fno-omit-frame-pointer` in the game's own code (every function sets up `$fp`, even an empty one) and not in the
@@ -57,7 +61,8 @@ Details in [docs/BINARY.md](docs/BINARY.md).
 ## Repository Layout
 
 - `AGENTS.md`: how coding agents work here; `CLAUDE.md` and `GEMINI.md` import it.
-- `TODO.md`: the plan, open decisions, the tools still to port, and the roadmap.
+- `TODO.md`: the plan ("Start here" says what to do next and how), open decisions, and the roadmap.
+- `src/game/`: the game, in C, by blocks of 0x4000 bytes (`blocks/Block_<address>.c`), and its online part in C++ (`online/`); `src/fesl/`: EA's Fesl.
 - `docs/STANDARDS.md`: the rules (byte-identical code only, names from evidence, what never goes in the repo).
 - `docs/BINARY.md`: what the target binary contains and how it was examined.
 - `docs/MATCHING.md`: the compiler candidates, how to choose one, and source patterns the compiler needs.

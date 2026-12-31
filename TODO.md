@@ -5,10 +5,63 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 `../whirl-tour-ps2-decomp` (also on GitHub): its `AGENTS.md`, `docs/TOOLS.md`, `docs/MATCHING.md`, `TODO.md` and
 `rebuild/README.md` explain every tool this project is porting.
 
-## Start here (updated 2026-12-30)
+## Start here (updated 2026-12-30, for whoever takes over)
 
-State: 11,161 functions, 28.091% of the EE code (game 25.445%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
-`python3 tools/check_all.py` and `tools/py tools/test_tools.py`. Then, in this order:
+**State:** 11,161 functions, 28.091% of the EE code (game 25.445%, libraries 51.106%). The rebuild is byte-identical, the tests pass, everything is committed
+and pushed, nothing is half done and no permuter is running. What the owner has decided is in "Open decisions" ("Decided").
+
+**Before anything:** read `AGENTS.md` and `docs/STANDARDS.md`, then run `python3 tools/check_all.py` and `tools/py tools/test_tools.py` (they can run at the same time).
+Both must end clean before you change anything.
+
+**Do this next, in order:**
+
+1. **Go on by hand with the game's nearest drafts.** It is what gives most now: of 43 tried on 2026-12-30, 30 matched, most in one or two tries.
+   Start with `func_00318928`, then the 17 of that list that have not been tried (words that differ, size in bytes):
+   - `func_00318928` (232 B, 2.5 instructions left): its vector starts as `{ 0.0f, 0.0f, 400.0f }` (the constant at `0x00741EE8`). Only zeros and a copy from `""` were tried, so write the initialiser;
+   - `func_003A3210` (6, 248 B): the vector is `{ 5.0f, 0.0f, 0.0f }` and `+0x1CC` is a float that gets 0.0f or -1.0f (constants at `0x00749918`);
+   - `func_00112F78` (7, 272), `func_0031E928` (8, 264), `func_001F87C8` (8, 248), `func_002EB620` (7, 368), `func_0034CF20` (6, 1,056): the draft has false casts,
+     `(u8)`, `(u16)` and `(s8)`; take them out first;
+   - `func_00259D40` (5, 640): copies a string of two characters with its end (3 bytes at `0x0071AC48`);
+   - `func_00381BA8` (4, 368: rows of 0xFF bytes), `func_004F5F40` (4, 576), `func_002C6518` (5, 216), `func_0028E4E0` (7, 656), `func_0052FE18` (8, 96);
+   - not read yet: `func_00141728` (4, 728), `func_002B5648` (8, 816), `func_002945A8` (8, 640), `func_002E1A20` (8, 96), `func_00191288` (8, 392).
+   Then take new ones: 546 open drafts are within 8 words and 876 within 12 (`closest.py --saved 8 --show 40` lists them).
+2. **The functions that write four vertices at once** ("The open drafts in detail", item 4): `func_005E18C0` first, nobody has read it.
+3. **A long permuter run, only when the owner says so** (they plug the laptop in and leave it alone). Three rewrites are new since the last run and have only had a
+   short pilot, without results. The command of the last long run, with another seed:
+   `tools/py tools/analysis/permute_session.py start --hours 2 --within 80 --max-size 6000 --per-func 12 45 -w 16 --seed 1231 --on-mains`; then
+   `permute_session.py status`, and at the end `draft_permute.py apply -w 14` and `polish --near 12 --apply -w 14`. What it finds is written again as plain C by hand.
+4. The speech codec, the network, Fesl and the names with one proof: items 1, 2, 3 and 5 of the next section.
+
+**How one function goes in by hand:**
+
+1. `tools/py tools/analysis/draft_edits.py read --saved 003A3210` prints the best form and what differs; `inspect_tu.py --func 003A3210 --dis`, the game's code.
+   The saved form comes from a random search: use it to see what the function does, and write it again as plain C from the game's code.
+2. Write the forms in a file outside the repository, as many as you like for each function, and try them all at once with `draft_edits.py try --draft FILE.py`:
+
+   ```python
+   EDITS = {0x00295648: [
+       [('BEFORE', 'typedef struct ...;\n'),        # types and inline functions above it (optional)
+        ('u16 arg0', 'u32 arg0'),                   # (old, new) also changes the signature (optional)
+        ('BODY', '    statements;\n}\n')],          # the body, with its closing brace
+   ]}
+   ```
+
+   `0:0.5/2` is form 0 with half an instruction and two words of difference; `0/0` matches. The matches go to `FILE_ok.py`.
+3. `draft_lab.py try FILE_ok.py --apply` puts them in `src/` and `config/symbols.txt`. If it says "not with the rest of its block", a declaration clashes: adapt it and use `add_funcs.py`.
+   Name types `UnkObj<addr>...` before applying.
+4. `draft_edits.py keep --draft FILE.py` saves the best form of what does not match, for the permuter. Note here what was tried.
+5. After a batch: `check_all.py` and the tests, `progress.py --write`, `coverage.py --map docs/MAP.md`, `original_bugs.py scan` and `write`, the "State" above; then ask the owner for
+   the commit and the push. When they ask for a "barrido de nombres", it is a name sweep: `docs/BINARY.md`, "Sweep of 2026-12-30", with `ts2_calls.py`, `ts2_match.py gaps` and `name_proof.py`.
+
+**What goes wrong most:**
+- A form can score 0/0 with two float constants swapped. Read their values in the game; `check_all.py` finds the rest ("uses data from its own object file").
+- A function goes in the block whose range of 0x4000 bytes holds its address.
+- A command that takes over two minutes should be split and its parts run at the same time.
+
+Waiting for the owner's OK: deleting the types and `extern` of drafts that never went in (`Block_0010C000`, `00130000`, `00220000`, `00260000`,
+`00284000`, `002A8000`, `002B4000`, `002C0000`) and five symbols without code. Scratch files left in `build/hand/` (ignored by git) can be deleted.
+
+## The open drafts in detail (2026-12-30)
 
 1. **The speech codec, `0x005B4FF8..0x005C55D8`, by hand.** 241 of its 274 functions match; 33 are left, and the drafts read well. Write the
    forms in a file and run `tools/py tools/analysis/hand_batch.py show FILE.py`, then `add` (`docs/TOOLS.md`); patterns in `docs/MATCHING.md`. Close:
@@ -71,14 +124,11 @@ State: 11,161 functions, 28.091% of the EE code (game 25.445%, libraries 51.106%
    **The nearest of those 467 by hand, and the new patterns as rewrites** (the owner's choice, 2026-12-30): 30 functions (5,608 B) are in, and `mutations.py` has
    `m_sum_in_steps`, `m_walk_in_test` and `m_limit` (pilot, 20 s each on 18 drafts the long run had already searched: 0 matches, 0 nearer). Left, best form kept: `func_004D67A8` (0.5/17: `count` and `i` swap registers),
    `func_00149208`, `func_00318928` (2.5), `func_004D4510` (3.5), `func_00236068`, `func_0019F120`, `func_00223D88`, `func_00306C88` (4.5), `func_004D5B50` (5.5), `func_00109108` (6.5),
-   `func_00295648`, `func_001637F8` (7.5), `func_00161440`. Not looked at: about 25 of the nearest 60. Another run waits for the owner.
+   `func_00295648`, `func_001637F8` (7.5), `func_00161440`. Not tried: 17 of the nearest 60 ("Start here", step 1).
 5. **Names with one proof only** (`docs/BINARY.md`, last paragraphs of "Second sweep of 2026-12-29" and "Sweep of 2026-12-30"): `obEnd`, `musicStopClose`,
    `controllerTick`, `loadingReset`, `bumpmapEnd`, `ambientlightPreload`, `csPreLoad`, `soundRestart`. The new names give more context to `ts2_calls.py votes` and `lay`.
 6. **Readability:** `func_00124050`, `func_001B5230`, `func_001C9560`, `func_00250CA8`, `func_0033ED18`, `func_0047D9B0`, `func_004BE300` and
    `func_004DFE68` keep `tmp` or other marks of the search.
-
-Waiting for the owner's OK: deleting the types and `extern` of drafts that never went in (`Block_0010C000`, `00130000`, `00220000`, `00260000`,
-`00284000`, `002A8000`, `002B4000`, `002C0000`) and five symbols without code. Scratch files left in `build/hand/` (ignored by git) can be deleted.
 
 ## Earlier start (2026-12-28)
 
