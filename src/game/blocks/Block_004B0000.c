@@ -1215,3 +1215,66 @@ void func_004B3AC0(UnkObj4B3AC0 *arg0)
     func_00152078();
     arg0->mField214 |= 4;
 }
+
+s32 func_004AAAA8(s32);
+s32 func_004AAAD8(s32);
+
+/* Synthesized from m2c (0x004B1C40) */
+typedef struct UnkObj4B1C40
+{
+    char pad00[0x214];
+    s32 mField214; /* 0x214 */
+} UnkObj4B1C40;
+typedef struct UnkObj4B1C40_temp_s1
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj4B1C40_temp_s1;
+
+void func_004B1C40(UnkObj4B1C40 *arg0)
+{
+    f32 gap;
+    f32 rows;
+    f32 extra;
+    f32 pad;
+    s32 player_off;
+    s32 count;
+    s32 total;
+    s32 fmt;
+    s32 label;
+    void *entry;
+
+    player_off = data_0082F430 * 0x18;
+    data_006C3E60->mField11484 = 0;
+    entry = (data_006C3E60->mField248 * 0x60) + (u32) (((u8 *)data_006C3E60 + player_off));
+    entry = entry + 0x11394;
+    gap = 2.0f;
+    rows = 5.0f;
+    fmt = func_00104B28(0xAED);
+    pad = 0.1f;
+    extra = 6.0f;
+    func_005D9A18(data_006C3E60, fmt, func_00104B28(func_004AAAA8(data_0082F430)));
+    func_00151C98(0x8400, func_00104B28(func_004AAAD8(data_0082F430)), 0, func_004B36B8, 5e+01f);
+    func_00151568(1, 1, 1, gap);
+    func_00151740(0x28000);
+    func_0014DFD0(0, 88.5f - (((data_00645100 + (data_00645108 * rows) + (data_00645108 * pad) + (data_00645108 * extra)) - data_00645100) * data_00645110), 0, 0);
+    func_0014E8F0(func_00104B28(0xAE9), -1, 0xC00, func_004B1A48, 0, 0);
+    func_0014E4D0(0x10C);
+    func_0014F290(gap);
+    count = func_004B2438(arg0, func_004B3968, func_004B1A18);
+    func_004B1AD0(func_00104B28(0xAEE), entry + 8, 0x10D);
+    func_004B1AD0(func_00104B28(0xAEF), entry + 0xC, 0x10E);
+    func_0014F290(gap);
+    label = func_00104B28(0xAF1);
+    func_004B1B48(data_006C3E60, label, func_00104B28(0xAF0), entry + 0x10, 0, 0x10F);
+    total = count + (((UnkObj4B1C40_temp_s1 *)entry)->mField08 != 0) + (((UnkObj4B1C40_temp_s1 *)entry)->mField0C != 0);
+    func_00151798(func_0014E360(), total < 2);
+    func_0014E8F0(func_00104B28(0xB03), -1, 0, func_004B36B8, 0, 0);
+    func_00151798(func_0014E360(), total == 0);
+    func_0014E008();
+    func_001582D8(data_00643674, ((data_00645100 + (data_00645108 * rows) + (data_00645108 * pad) + (data_00645108 * extra)) - data_00645100) * data_00645110);
+    func_00152078();
+    arg0->mField214 = (s32) (arg0->mField214 | 4);
+    return;
+}

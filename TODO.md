@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-30, for whoever takes over)
 
-**State:** 11,167 functions, 28.122% of the EE code (game 25.479%, libraries 51.106%). The rebuild is byte-identical, the tests pass, everything is committed
+**State:** 11,170 functions, 28.149% of the EE code (game 25.509%, libraries 51.106%). The rebuild is byte-identical, the tests pass, everything is committed
 and pushed, nothing is half done and no permuter is running. What the owner has decided is in "Open decisions" ("Decided").
 
 **Before anything:** read `AGENTS.md` and `docs/STANDARDS.md`, then run `python3 tools/check_all.py` and `tools/py tools/test_tools.py` (they can run at the same time).
@@ -119,6 +119,7 @@ Waiting for the owner's OK: deleting the types and `extern` of drafts that never
    started within 12 words. Result: 2,507 drafts, 19.6 million tries, 21 functions, and 4 more from `polish --near 12`; all of them are in `src/` as plain C. 467 drafts are
    nearer (saved). Of the 21, 9 started more than 12 words away and 4 more than 24 (`func_001600F0`, `func_0033BC78`, `func_004B26A0`, `func_00531B00`): the wide limit was worth it. Left: 204 drafts that still
    have no first form (`repair_drafts.py` prints their errors).
+   **Six hours (2026-12-31, 6 workers, `--within 0 --max-size 6000 --per-func 12 45 --seed 1231 --on-mains`):** 4,040 of 4,394 searched, 6.53 million tries: 2 matches (`func_00249080`, `func_004B1C40`), plus 1 from `polish --near 12` (`func_0052F498`), all 3 in `src/` (+1,440 B); 1,134 drafts nearer (saved).
    **The nearest of those 467 by hand, and the new patterns as rewrites** (the owner's choice, 2026-12-30): 30 functions (5,608 B) are in, and `mutations.py` has
    `m_sum_in_steps`, `m_walk_in_test` and `m_limit` (pilot, 20 s each on 18 drafts the long run had already searched: 0 matches, 0 nearer). Left, best form kept: `func_004D67A8` (0.5/17: `count` and `i` swap registers),
    `func_00149208`, `func_00318928` (2.5), `func_004D4510` (3.5), `func_00236068`, `func_0019F120`, `func_00223D88`, `func_00306C88` (4.5), `func_004D5B50` (5.5), `func_00109108` (6.5),

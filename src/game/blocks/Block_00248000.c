@@ -1334,3 +1334,71 @@ void *func_00249010(u32 arg0)
     }
     return NULL;
 }
+
+extern s32 data_0066EBA8;
+
+/* Synthesized from m2c (0x00249080) */
+typedef struct UnkObj249080_temp_s1
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+} UnkObj249080_temp_s1;
+typedef struct UnkObj249080_temp_t0
+{
+    char pad00[0x4];
+    s8 mField04; /* 0x04 */
+    char pad05[0x13F];
+    f32 mField144; /* 0x144 */
+    f32 mField148; /* 0x148 */
+    char pad14C[0x4];
+    f32 mField150; /* 0x150 */
+    f32 mField154; /* 0x154 */
+    s32 mField158; /* 0x158 */
+    char pad15C[0x8];
+    s32 mField164; /* 0x164 */
+} UnkObj249080_temp_t0;
+typedef struct UnkObj249080_temp_t2
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj249080_temp_t2;
+typedef struct UnkObj249080_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x28];
+} UnkObj249080_sp0;
+
+void func_00249080(u32 arg0, s32 arg1, f32 fparg0)
+{
+    UnkObj249080_sp0 sound;
+    UnkObj249080_temp_s1 *hud = (UnkObj249080_temp_s1 *)(arg0 * 0x177C + &data_00662908);
+
+    if (netGetNumLocalPlayers() == 2 && arg0 == 1 && func_0013B318() != 0 && data_00628E9D == 0xA)
+    {
+        return;
+    }
+    if (arg0 < 4 && arg1 != 0)
+    {
+        s32 time;
+        UnkObj249080_temp_t0 *line = (UnkObj249080_temp_t0 *)((char *)hud + hud->mField30 * 0x16C + 0x38);
+
+        if (++hud->mField30 >= 0x10)
+        {
+            hud->mField30 = 0;
+        }
+        line->mField04 = 0;
+        *(void **)&line->mField164 = (void *)arg1;
+        *(s32 *)line = 6;
+        line->mField144 = -fparg0;
+        line->mField148 = 3.0f;
+        time = (s32)(fparg0 * (f32)data_0066EBA8);
+        line->mField150 = 5.0f;
+        line->mField154 = 3.5f;
+        *(void **)&line->mField158 = (void *)1;
+        func_00111B00(&sound);
+        sound.mField04 = time;
+        sound.mField00 = 0xD6C;
+        func_00111A00(&sound);
+    }
+}
