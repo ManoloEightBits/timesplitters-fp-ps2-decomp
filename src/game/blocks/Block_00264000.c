@@ -217,7 +217,7 @@ f32 func_0010B208(s32);
 void func_0010D118(s32, s32, f32, f32);
 s32 netGetNumLocalPlayers();
 s32 func_004D69D0(s32, s32);
-s32 func_004F6AA0(s32);
+s32 netGetGPlayerFromLPlayer(s32);
 static inline void drawAt(s32 text, f32 x, f32 y, s32 colour)
 {
     func_0010D118(text, colour, x, y);
@@ -232,7 +232,7 @@ void func_002646C8(s32 arg0, s32 arg1, f32 fparg0)
 
     for (i = netGetNumLocalPlayers() - 1; i >= 0; i--)
     {
-        UnkObj2646C8_temp_t3 *player = (UnkObj2646C8_temp_t3 *)((s32)players + func_004F6AA0(i) * 0x1430);
+        UnkObj2646C8_temp_t3 *player = (UnkObj2646C8_temp_t3 *)((s32)players + netGetGPlayerFromLPlayer(i) * 0x1430);
 
         if (first != 0 && first != ((UnkObj2646C8_var_t3 *)*(void **)((u8 *)player->mField14 + 0x7C))->mField84)
         {

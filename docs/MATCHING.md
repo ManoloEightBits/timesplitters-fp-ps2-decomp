@@ -1214,8 +1214,8 @@ that were never there. Written again as plain C from what the draft does, about 
 - **The random search's best form is a guide to what differs, not a draft to edit.** Thirty functions of the two-hour run matched when written again from the
   game's instructions as plain C, most in one or two tries. What was missing in those that took more:
   - a constant shifted with the value (`(a ? 3 : 0) << 28` becomes `a ? 0x30000000 : 0`): the unshifted value in a local (`func_002CD5D8`);
-  - `movn` for `movz`: the condition of the `?:` the other way round, `!other ? a : b` (`func_002EE748`); `beql` for `bnel` the same with `if` (`func_0032A310`, `func_004A54B0`);
-  - an offset added to the base instead of kept in the load: the field read through a structure (`func_002EE748`), or the address made with integers,
+  - `movn` for `movz`: the condition of the `?:` the other way round, `!other ? a : b` (`gunGetBulletType`); `beql` for `bnel` the same with `if` (`func_0032A310`, `func_004A54B0`);
+  - an offset added to the base instead of kept in the load: the field read through a structure (`gunGetBulletType`), or the address made with integers,
     `*(s32 *)((i * 4) + (s32)base - 0x20)` with `base` a local (`func_0032A310`);
   - three pointers of a table made in another order: the field the loop's body reads, in a local declared there (`func_004B3AC0`);
   - `found` as a variable with `break` for `return p;` (`func_00381318`); stores in another order around a `NULL`: the pointer in a local (`func_004C4CE0`);

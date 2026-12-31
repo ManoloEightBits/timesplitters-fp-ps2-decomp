@@ -463,7 +463,8 @@ typedef struct UnkObj4F6AA0_elem
     s32 mField3C; /* 0x3C */
 } UnkObj4F6AA0_elem;
 
-s32 func_004F6AA0(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab netGetGPlayerFromLPlayer (net/net.c)
+s32 netGetGPlayerFromLPlayer(s32 arg0)
 {
     if (lvlevelnum == 0x65)
     {

@@ -145,7 +145,7 @@ void func_004660E0(u32);
 s32 func_00466178(u32 arg0);
 void func_004663F8(u32);
 void func_00466A88(u32);
-s32 func_004F6AA0(u32);
+s32 netGetGPlayerFromLPlayer(u32);
 
 /* Synthesized from m2c (0x00466AF0) */
 typedef struct UnkObj466AF0_elem
@@ -220,7 +220,7 @@ block_5:
                 func_001C7C68((s32)players + (arg0 * 0x1430));
             }
         }
-        func_0010E970(func_004F6AA0(arg0));
+        func_0010E970(netGetGPlayerFromLPlayer(arg0));
     }
 }
 
@@ -846,14 +846,14 @@ void func_004667A8(u32 arg0)
             if ((s32)arg0 > 0)
             {
                 func_00466A88(arg0);
-                temp_t1 = (UnkObj4667A8_temp_t1 *)players[func_004F6AA0(arg0)].view;
+                temp_t1 = (UnkObj4667A8_temp_t1 *)players[netGetGPlayerFromLPlayer(arg0)].view;
                 temp_t1->mField21C &= ~1;
                 temp_s1->mField00 |= 0x200;
             }
             else
             {
                 func_004661C0(arg0);
-                windowSetEx((s32)players[func_004F6AA0(arg0)].view + 0x224, 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
+                windowSetEx((s32)players[netGetGPlayerFromLPlayer(arg0)].view + 0x224, 0, 0, data_0066EBAC - 1, data_0066EBB0 - 1);
                 func_004794C8();
             }
         }

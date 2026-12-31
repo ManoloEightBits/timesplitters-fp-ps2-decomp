@@ -448,7 +448,7 @@ s32 func_004F0280(void)
 void joyTick();
 void func_0010F098(s32, void *, s32);
 void func_0010F2A8(s32, void *, s32);
-s32 func_004F6AA0(s32);
+s32 netGetGPlayerFromLPlayer(s32);
 
 /* Synthesized from m2c (0x004F06C0) */
 typedef struct UnkObj4F06C0_sp0
@@ -474,7 +474,7 @@ void func_004F06C0(s32 arg0)
             UseNetPads = 1;
             temp_a0 = var_s0;
             var_s0 += 1;
-            func_0010F2A8(func_004F6AA0(temp_a0), &sp0, 8);
+            func_0010F2A8(netGetGPlayerFromLPlayer(temp_a0), &sp0, 8);
         } while (var_s0 < arg0);
     }
     return;

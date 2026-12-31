@@ -466,9 +466,24 @@ One proof only: `inventoryAdd` (`0x001D6F48`), which follows `inventoryFreeItem`
 | `enemyGunUpdate` (`0x00423CB8`) | the only call of `gunEnemyTick`, its only caller in both games; its own calls include `netIsNetGame`, `netIsAIChrLocal` and `newrnd` in TS2's order |
 | `handler` (`0x002CF230`) | calls `sceIpuSync`, `sceIpuStopDMA` and `DecodeNextMovie` in TS2's order; just after `DecodeFirstMovie`, as in TS2 |
 
-Looked at and not named, with one proof or none: `hittestLinePoly` (`0x00119510`), `gunGetBulletType` (`0x002EE748`), `gunIsPlayergunFiring` (`0x002EE710`),
+Looked at and not named, with one proof or none: `hittestLinePoly` (`0x00119510`), `gunGetBulletType` and `gunIsPlayergunFiring` (named in the sixth sweep),
 `gunPlayerTickNotLocal` (`0x002F5268`), `bgRoomBBIntersectionNumRooms` (`0x0016C208`), `packfileSeek` (`0x002C7A08`), and the variables `updateframesf`
 (`0x0066EBA8`: 4 for, 5 against) and `numNPCcreated` (`0x0066B924`). The six functions with vertices of the day have no counterpart found in TS2.
+
+**Sweep of 2026-12-30 (sixth), 7 functions.** `func_00171BA0` makes the calls of TS2's `obinstCalcAmbientLight` in the same order, and the others follow from it.
+
+| Name | Proofs |
+| --- | --- |
+| `obinstCalcAmbientLight` (`0x00171BA0`) | the same six calls in TS2's order, ending in `bulletGetBulletColour`; just before `bgBulletGetClosest` in the file, as in TS2 |
+| `gunGetBulletType` (`0x002EE748`) | the same two callers in both games, its result goes to `bulletGetBulletColour` in both; shortly before `gunResetChrGun`, as in TS2; the code reads one field of the fire mode of the weapon in use |
+| `gunIsPlayergunFiring` (`0x002EE710`) | the same two callers in both games; called twice just before `gunGetBulletType` in both. Its place in the file is another one |
+| `netGetGPlayerFromLPlayer` (`0x004F6AA0`) | calls `netIsNetGame`; `bossMainLoop`, `joyTick`, `playerRestart`, `bgBulletGetClosest` and `obinstCalcAmbientLight` call it in both |
+| `obInstLightUpdate` (`0x00172820`) | `memset`, `netGetGPlayerFromLPlayer`, `bglightGet`, `bgBulletGetClosest`, `particleGetClosestLight`, `obinstCalcAmbientLight` in TS2's order; after `bgBulletGetClosest` in the file |
+| `bglightGet` (`0x00171268`) | calls `bgInsertLightIntoList` and `bgLightsKeepVisible`, as in TS2; between them and `obinstCalcAmbientLight` in the file |
+| `particleGetClosestLight` (`0x002198A8`) | calls `bgInsertLightIntoList`, `bgLightsKeepVisible` and `moveFindRoom`, as in TS2; `obInstLightUpdate` calls it in both |
+
+Not named, with one proof or none: `gunCreateBullet` (`0x002EE818`: only its place in the file), `bulletNewFromGun` (`0x001E64D8`), `gunEnemyReload` (`0x002ED228`: 4,568 bytes against 144),
+`gunChangeToComboWithAmmo` (`0x00133DA8`) and `calMatrices`. The other 29 functions matched that day have no counterpart found.
 
 Looked at and not named: `dlTextureRectangle` and `func_002DB640` (both stand where TS2 calls `dlTextureRectangle`),
 `func_00135C88` (`fileLoad` returns a buffer, ours takes one), `AllocMem` (`AllocMem` has a check ours lacks), and the C

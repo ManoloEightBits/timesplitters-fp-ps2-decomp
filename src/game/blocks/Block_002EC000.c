@@ -106,7 +106,8 @@ typedef struct UnkObj2EE710_temp_a0
     s32 mField68; /* 0x68 */
 } UnkObj2EE710_temp_a0;
 
-s32 func_002EE710(s32 arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab gunIsPlayergunFiring (gun/gun.c)
+s32 gunIsPlayergunFiring(s32 arg0, s32 arg1)
 {
     s32 var_v0;
     void *temp_a0;
@@ -610,7 +611,8 @@ typedef struct UnkObj2EE748_gun
     u32 kind; /* 0x30 */
 } UnkObj2EE748_gun;
 
-s32 func_002EE748(UnkObj2EE748 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab gunGetBulletType (gun/gun.c)
+s32 gunGetBulletType(UnkObj2EE748 *arg0)
 {
     u8 *state = *(u8 **)((u8 *)arg0->mField14 + 0x7C);
     s32 *row = (s32 *)((*(s32 *)(state + 0x98) * 0x3C) + (s32)&data_006834A8);

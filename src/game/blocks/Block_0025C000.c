@@ -541,7 +541,7 @@ void func_0025C7C8(s32 arg0, s32 arg1)
 extern s32 data_00622060;
 extern s32 data_00622064;
 s32 func_0025F198(void *, void *);
-s32 func_004F6AA0();
+s32 netGetGPlayerFromLPlayer();
 
 /* Synthesized from m2c (0x0025F258) */
 typedef struct UnkObj25F258_temp_s0
@@ -572,7 +572,7 @@ void func_0025F258(s32 arg0, f32 fparg0)
     if (arg0 >= 0)
     {
         temp_s0 = (arg0 * 0x177C) + &data_00662908;
-        temp_t3 = (*(void **)((u8 *)(((func_004F6AA0() * 0x1430) + (s32)players)) + 0x14));
+        temp_t3 = (*(void **)((u8 *)(((netGetGPlayerFromLPlayer() * 0x1430) + (s32)players)) + 0x14));
         temp_s1 = ((UnkObj25F258_temp_t3 *)temp_t3)->mField268;
         temp_t0 = data_0066EBA8 * 2;
         temp_a1 = temp_t3;

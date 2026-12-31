@@ -8,7 +8,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_001422D0(s32);             // 0x001422D0
-s32 func_004F6AA0(s32);             // 0x004F6AA0
+s32 netGetGPlayerFromLPlayer(s32);             // 0x004F6AA0
 s32 func_0052EFF8(s32 arg0);            // 0x0052EFF8
 void func_0052F9B0();               // 0x0052F9B0
 void func_0052FE78(s32);            // 0x0052FE78
@@ -129,7 +129,7 @@ void func_0052FE78(s32 arg0)
 
 s32 func_0052FEA0(s32 arg0)
 {
-    return func_001422D0(func_004F6AA0(0)) + (arg0 * 0x69) + 0x1EE0;
+    return func_001422D0(netGetGPlayerFromLPlayer(0)) + (arg0 * 0x69) + 0x1EE0;
 }
 
 void func_0052FEF0()

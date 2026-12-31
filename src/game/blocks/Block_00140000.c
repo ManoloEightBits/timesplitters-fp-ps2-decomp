@@ -999,7 +999,7 @@ void func_00141118(void)
 
 extern char data_0062903C;
 s32 netIsNetGame();
-s32 func_004F6AA0(s32);
+s32 netGetGPlayerFromLPlayer(s32);
 
 /* Synthesized from m2c (0x00142138) */
 s32 *func_00142138(void)
@@ -1008,7 +1008,7 @@ s32 *func_00142138(void)
     {
         return &data_0062903C;
     }
-    return (func_004F6AA0(0) * 0x20FC) + &data_0062903C;
+    return (netGetGPlayerFromLPlayer(0) * 0x20FC) + &data_0062903C;
 }
 
 extern s32 data_006B3CD0;
