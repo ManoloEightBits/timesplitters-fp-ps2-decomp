@@ -721,7 +721,8 @@ def block_externs(addr):
     kept = [l for l in text.splitlines() if (l.startswith(('extern ', '#include "game/')) or (proto.match(l) and 'Unk' not in l))
             and not re.search(rf'\bfunc_{addr:08X}\(', l)]
     types = set(re.findall(r'(?m)^extern (\w+) \**\w+(?:\[\w*\])*;', '\n'.join(kept)))
-    defs = [m[0] for m in use_types.TYPEDEF.finditer(text) if m[1] in types]
+    tdef = re.compile(r'typedef struct(?:\s+\w+)?\s*\{[^}]*\}\s*(\w+)\s*;')
+    defs = [m[0] for m in tdef.finditer(text) if m[1] in types]
     includes = [l for l in kept if l.startswith('#include')]
     return '\n'.join(includes + defs + [l for l in kept if not l.startswith('#include')])
 

@@ -102,9 +102,16 @@ def repaired_line(message, line, body, known):
     if 'invalid operands to binary' in message:
         new = re.sub(r'\((?:u8|s8|char|void|s32|u32) \*+\)(?=[\w&(])', '(s32)', line.replace('(s32 *)((u8 *)', '(s32 *)((s32)'))
         new = re.sub(r'(?<![\w&)])&(?=[A-Za-z_])', '(s32)&', new)
-        for pointer in re.findall(r'(?m)^\s*[\w ]+\*+\s?(\w+)(?: = [^;]*)?;$', body):
+        ptrs = re.findall(r'(?m)^\s*[\w ]+\*+\s?(\w+)(?: = [^;]*)?;$', body)
+        ptrs += re.findall(r'(?m)^extern [^;\n]*\*\s*(\w+)\s*;', known)
+        for pointer in dict.fromkeys(ptrs):
             new = re.sub(r'(?<![\w.>)&*])%s\b(?!->|\.|\[|\s*=[^=])' % pointer, f'(s32){pointer}', new)
-        return new if new != line else re.sub(r'(?<=[-+] )(sp\w*)\b(?!\.|->|\[)', r'(s32)&\1', line)
+        if new != line:
+            return new
+        new = re.sub(r'(?<=[-+] )(sp\w*|data_[0-9A-F]{8})\b(?!\.|->|\[)', r'(s32)&\1', line)
+        return new
+    if 'unsupported wide integer operation' in message:
+        return re.sub(r'\b([su])128\b', r'\g<1>32', line)
     if 'incompatible types in assignment' in message:
         kind = 'f32' if re.search(r'f32|\d\.\d*f', line.split('=', 1)[-1]) else 's32'
         return re.sub(r'^(\s*)\*(\w+) = ', rf'\1*({kind} *)\2 = ', line)
@@ -126,11 +133,22 @@ def repaired(cand):
         for message, line in dict.fromkeys(ERRORS):
             name = (re.search(r"`(\w+)'", message) or [None, ''])[1]
             own = [d for d in decls if line.strip() and line.strip() in d]
-            if 'conflicting types' in message or own and 'parse error' in message:
+            if own and 'parse error' in message and any('?' in d for d in own):
+                decls = [re.sub(r'\?', 's32', re.sub(r'\?\s*\*', 'void *', d)) if d in own and '?' in d else d for d in decls]
+            elif 'conflicting types' in message and name:
+                matching = [i for i, d in enumerate(decls) if re.search(r'\b%s\b' % name, d) and not d.startswith('#')]
+                if len(matching) >= 2:
+                    keep = max(matching, key=lambda i: ('struct ' in decls[i], i))
+                    decls = [d for i, d in enumerate(decls) if i not in matching or i == keep]
+                else:
+                    decls = [d for i, d in enumerate(decls) if i not in matching]
+            elif own and 'parse error' in message:
                 decls = [d for d in decls if not (name and re.search(r'\b%s\b' % name, d) and not d.startswith('#')) and d not in own]
             elif 'void value not ignored' in message:
                 for called in re.findall(r'\b(func_\w+)\(', line):
                     decls = [re.sub(r'^void (?=%s\()' % called, 's32 ', d) for d in decls]
+            elif 'unsupported wide integer operation' in message:
+                body = re.sub(r'\b([su])128\b', r'\g<1>32', body)
             elif line.strip() and line in body:
                 body = body.replace(line, repaired_line(message, line, body, known))
         if (body, decls) == before:
