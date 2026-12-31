@@ -5,7 +5,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 `../whirl-tour-ps2-decomp` (also on GitHub): its `AGENTS.md`, `docs/TOOLS.md`, `docs/MATCHING.md`, `TODO.md` and
 `rebuild/README.md` explain every tool this project is porting.
 
-## Start here (updated 2026-12-30, for whoever takes over)
+## Start here (updated 2026-12-31, for whoever takes over)
 
 **State:** 11,176 functions, 28.185% of the EE code (game 25.549%, libraries 51.106%). The rebuild is byte-identical, the tests pass, everything is committed
 and pushed, nothing is half done and no permuter is running. What the owner has decided is in "Open decisions" ("Decided").
@@ -15,20 +15,25 @@ Both must end clean before you change anything.
 
 **Do this next, in order:**
 
-1. **Go on by hand with the game's nearest drafts.** It is what gives most now: 6 more matched (`func_00318928`, `func_003A3210`, `func_0031E928`, `func_00381BA8`, `func_002E1A20`, `func_00191288`, +1,588 B).
-   Remaining 12 from that list (words that differ, size in bytes):
-   - `func_00112F78` (7, 272), `func_001F87C8` (8, 248), `func_002EB620` (7, 368), `func_0034CF20` (6, 1,056): the draft has false casts,
-     `(u8)`, `(u16)` and `(s8)`; take them out first;
-   - `func_00259D40` (5, 640): copies a string of two characters with its end (3 bytes at `0x0071AC48`);
-   - `func_004F5F40` (4, 576; down to 3.5/69 with `u8` flags in `0x006B4D80` and `0x006E6350`), `func_002C6518` (4.5/3, 216 B), `func_0028E4E0` (7, 656), `func_0052FE18` (8, 96);
-   - `func_00141728` (4, 728), `func_002B5648` (8, 816), `func_002945A8` (8, 640).
-   Then take new ones: 540 open drafts are within 8 words and 876 within 12 (`closest.py --saved 8 --show 40` lists them).
+1. **Go on by hand with the game's nearest drafts.** It is what gives most now (`closest.py --saved 4 --show 25` lists 128 within 4 instructions, 71 only in registers or order).
+   - **One step away from recent tries (instructions/words that differ, size in bytes):**
+     - `func_0010CD90` (0.5/3, 168 B: load order of `mField28`, `mField2C`, `mField30`),
+     - `func_0021CDC8` (1.5/5, 184 B: `beqz` vs `beql` on `mFieldF0 == NULL` with `data_00660198`),
+     - `func_004D66D0` (1.5/20, 120 B: `addiu $t1, $zero, 1` before the loop with `u8 mField1C`),
+     - `func_00131E58` (2.5/14, 76 B: `daddu $fp, $sp, $zero` before `beqz` with `return;`),
+     - `func_002B4998` (2.5/22, 184 B: `do/while` loop without `(u8)` cast),
+     - `func_004F5F40` (3.5/69, 576 B: `u8` flags in `0x006B4D80` and `0x006E6350`, `func_004F07C0()` before `func_00142338(i)`),
+     - `func_002C6518` (4.5/3, 216 B: `return 0` vs `return -1` in the `arg0 - 2 < 3U` branch),
+     - `func_001F59F8` (9.5/11, 308 B: `mField170` is `s32`, `arg0->mField20C = sub` stored after `lwc1`/`lw`).
+   - **Remaining from the 2026-12-30 list (words that differ, size in bytes):**
+     - `func_00112F78` (7, 272), `func_001F87C8` (8, 248), `func_002EB620` (7, 368), `func_0034CF20` (6, 1,056): false `(u8)`, `(u16)`, `(s8)` casts;
+     - `func_00259D40` (5, 640): copies a string of two characters with its end (3 bytes at `0x0071AC48`);
+     - `func_0028E4E0` (7, 656), `func_0052FE18` (8, 96), `func_00141728` (4, 728), `func_002B5648` (8, 816), `func_002945A8` (8, 640).
+   Then take new ones from `closest.py --saved 8 --show 40` (about 530 open drafts within 8 words).
 2. **The functions that write four vertices at once** ("The open drafts in detail", item 4): `func_005E18C0` first, nobody has read it.
-3. **A long permuter run, only when the owner says so** (they plug the laptop in and leave it alone). Three rewrites are new since the last run and have only had a
-   short pilot, without results. The command of the last long run, with another seed:
-   `tools/py tools/analysis/permute_session.py start --hours 2 --within 80 --max-size 6000 --per-func 12 45 -w 16 --seed 1231 --on-mains`; then
-   `permute_session.py status`, and at the end `draft_permute.py apply -w 14` and `polish --near 12 --apply -w 14`. What it finds is written again as plain C by hand.
-4. The speech codec, the network, Fesl and the names with one proof: items 1, 2, 3 and 5 of the next section.
+3. **Unlock more of the 251 remaining non-compiling drafts (`draft_lab.py errors`):** after the `block_externs` and `repair_drafts.py` fixes (328 -> 251), the next largest groups are `48 conflicting types` (against `block_externs`), `26 too few` / `13 too many arguments`, `25 invalid operands to binary -` / `11 +`, and `16 parse error before "UnkObj2AB2A0_sub"`.
+4. **A long permuter run, only when new rewrites are added to `mutations.py` and the owner says so.** The 6 h (`--within 0`, 6.53 M tries -> 2 matches + 1 `polish`) and 3 h (`--within 80`, 9.23 M tries -> 1 match + 2 `polish`) runs on 2026-12-31 confirmed the current pool is nearly exhausted under existing mutations.
+5. The speech codec, the network, Fesl and the names with one proof: items 1, 2, 3 and 5 of the next section.
 
 **How one function goes in by hand:**
 
