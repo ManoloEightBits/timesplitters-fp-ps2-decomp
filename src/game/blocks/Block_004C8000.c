@@ -725,3 +725,15 @@ void func_004CB7E0(u8 *arg0, UnkObj4CB7E0 *arg1)
     func_004BCD78(arg0);
 }
 #endif
+
+/* Synthesized from m2c (0x004CB5F8) */
+s32 func_004CB5F8(s32 arg0)
+{
+    s32 n = (arg0 + 3) & ~3;
+    s32 r;
+
+    func_004CB408(n);
+    r = data_00831184;
+    data_00831184 += n;
+    return data_00831174 + r;
+}

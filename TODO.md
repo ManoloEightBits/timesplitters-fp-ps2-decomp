@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-31, for whoever takes over)
 
-**State:** 11,194 functions, 28.244% of the EE code (game 25.615%, libraries 51.106%). The rebuild is byte-identical, the tests pass, nothing is half done and no permuter is running. What the owner has decided is in "Open decisions" ("Decided").
+**State:** 11,217 functions, 28.343% of the EE code (game 25.725%, libraries 51.106%). The rebuild is byte-identical, the tests pass, nothing is half done; a permuter session may be running (item 4). What the owner has decided is in "Open decisions" ("Decided").
 
 **Before anything:** read `AGENTS.md` and `docs/STANDARDS.md`, then run `python3 tools/check_all.py` and `tools/py tools/test_tools.py` (they can run at the same time).
 Both must end clean before you change anything.
@@ -19,6 +19,11 @@ Both must end clean before you change anything.
      - `func_0010CD90` (0.5/3, 168 B: `lw $t0` before `lw $a3`; an inline function around the call leaves 2 words),
      - `func_004D66D0` (0.5/2, 120 B: with `s64 a` and `s32 b`, only the order of the two zeros is left),
      - `func_001ADFA8` (0.5/4, 160 B: `$f0` and `$f1` of the last two coordinates; the sound in an inline function),
+     - `func_00132338` (0.5/1, 184 B: the operands of one `addu` the other way round),
+     - `func_0032E3A8` and `func_0032E428` (2.5/2, 128 B: the `lw` before the `li` it is compared with), `func_00462760` (2.5/2, 120 B: `sll` before the `sw`), `func_0033E350` (2.5/2, 296 B: `swc1` before the
+       `addiu` of the next argument), `func_0043F9F8` (2.5, 120 B: the same with `lw`): one instruction one place late in each, as in `func_00305C78`; no order of the source gave it, look for one cause,
+     - `func_0047C9E0` (2.5/2, 104 B: `i--` and `i++` stay apart in the loop, ours joins them), `func_003302F8` (2.5/6, 240 B: a copy of the pointer in the delay slot),
+     - `func_001C0710` (2.5, 152 B), `func_002D0488` (2.5/2, 208 B: `case 1: v = 0;` is not left out), `func_004086E0` (3.5/7, 192 B), `func_00135480` (7.5/14, 176 B), `func_00248C28` (5.5/34, 152 B),
      - `func_002B4998` (0.5/12, 184 B), `func_002EB620` (0.5/16, 368 B), `func_00133098` (0.5/8, 192 B) and `func_00134BD0` (0.5/7, 128 B: a `switch` with `case 0x10`):
        only two registers swapped between two long-lived variables. Declaration order, inline functions and other uses of the pointers were tried,
      - `func_002C6518` (2.5/2, 216 B: with a `volatile` state, the last `sw` goes to the delay slot and the game leaves a `nop`),
@@ -33,7 +38,10 @@ Both must end clean before you change anything.
    Then take new ones from `closest.py --saved 8 --show 40` (about 530 open drafts within 8 words).
 2. **The functions that write four vertices at once** ("The open drafts in detail", item 4): `func_005E18C0` first, nobody has read it.
 3. **Unlock more of the 251 remaining non-compiling drafts (`draft_lab.py errors`):** after the `block_externs` and `repair_drafts.py` fixes (328 -> 251), the next largest groups are `48 conflicting types` (against `block_externs`), `26 too few` / `13 too many arguments`, `25 invalid operands to binary -` / `11 +`, and `16 parse error before "UnkObj2AB2A0_sub"`.
-4. **A long permuter run, only when new rewrites are added to `mutations.py` and the owner says so.** The 6 h (`--within 0`, 6.53 M tries -> 2 matches + 1 `polish`) and 3 h (`--within 80`, 9.23 M tries -> 1 match + 2 `polish`) runs on 2026-12-31 confirmed the current pool is nearly exhausted under existing mutations.
+4. **A permuter run of half an hour, started 2026-12-31 20:44** (the owner's choice; first asked for as three hours, 12 workers):
+   `tools/py tools/analysis/permute_session.py start --hours 0.5 --within 20 --max-size 6000 --per-func 12 30 -w 12 --seed 1233 --on-mains`. `permute_session.py status` says how it goes.
+   It has four new rewrites (`m_guard`, `m_switch`, `m_volatile`, `m_old_value`, from what the day's functions needed) and starts from the forms saved by hand.
+   Afterwards: `draft_permute.py apply`, `polish --near 12 --apply`, `check_all.py`. The runs before it, without new rewrites, gave little (6 h: 2 matches and 1 `polish`; 3 h: 1 match and 2 `polish`).
 5. The speech codec, the network, Fesl and the names with one proof: items 1, 2, 3 and 5 of the next section.
 
 **How one function goes in by hand:**

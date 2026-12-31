@@ -1231,6 +1231,16 @@ that were never there. Written again as plain C from what the draft does, about 
   - a byte global stored and then read again as the index (`func_0049C920`); `index++` in a statement of its own keeps the `addiu` before the shift (`func_00112F78`);
   - `||` with the inner `&&` for three tests with one result (`func_002EF320`); two `return` of the same constant, the `NULL` test first (`func_00130CE8`).
   Two more give most of a function but not all: a field declared `volatile` keeps two equal ends apart (`func_002C6518`), and two flags of different width keep two registers with 1 (`func_004D66D0`).
+- **What twenty-three more drafts needed (2026-12-31, second batch):**
+  - an `if` chain over constants that is a `switch`, with one case that gives the same as the default (`func_0039CE58`, `func_003D04E8`, `func_004BBCA0`); read each constant in the game, because m2c joins equal ends and mixes them up;
+  - `if (!x) { continue; }` and early `return`s instead of nested `if`s (`func_001A3B40`, `func_004C5EA0`);
+  - tables indexed as arrays of structures, `&table[i]`, not a pointer or an offset that moves (`func_0018B868`, `func_00375130`, `func_00480D40`); `index * size + (s32)table` when the operands of the `addu` are the other way round;
+  - a global read again after a call: a second local, `u = currentview;`, before the store through the first (`func_001C3318`); a field in a local before a global is stored (`func_004A5BE8`);
+  - the old value of a global in a local, the global changed, and the sum afterwards (`func_004CB5F8`);
+  - `jal f; nop` at the end of both arms of an `if`: an inline function that calls `f` and returns a value nobody uses (`func_0043A998`, `func_0043A9D8`);
+  - a store through a `volatile` stays before the next `jal` with a `nop` in its delay slot (`func_002C65F0`);
+  - a `return;` on its own line stops the tail call, on the line of the call it does not (`func_00462760`);
+  - stores in the order the game writes them, zeros and floats mixed (`func_0031DAE8`, `func_003FC888`): `draft_permute.py order` tries it.
 - **Two constants of a function can be swapped and still match** in `draft_edits.py` (`func_003030D8`: 0.6 and 0.25; `func_004B3AC0`: 0.1 and 6.0). Read their values in the game;
   `rebuild.py` finds the ones that slip by (`check_all.py` runs it).
 - **Constants do not count in `verify.py`:** it checks the code, and an address in the function's own `.rodata` is left out. `rebuild.py` compares the data and says

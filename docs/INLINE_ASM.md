@@ -4,7 +4,7 @@ Written by `tools/analysis/inline_asm.py write` from the `ASM` marks in the sour
 2026-12-29 (`docs/STANDARDS.md`): only for an instruction that C cannot express, never to force registers or the order of the code.
 `check_all.py` fails when a use has no mark or is not listed here.
 
-15 uses in the source, in 63 functions of the game.
+15 uses in the source, in 64 functions of the game.
 
 ## `rsqrt.s`
 
@@ -45,6 +45,7 @@ Written once, in `rsqrtf()` (`include/game/rsqrt.h`); the functions that use it:
 | `0x002A8838` | `func_002A8838` | `src/game/blocks/Block_002A8000.c` |
 | `0x002FBD28` | `func_002FBD28` | `src/game/blocks/Block_002F8000.c` |
 | `0x0031A0E8` | `func_0031A0E8` | `src/game/blocks/Block_00318000.c` |
+| `0x0031DAE8` | `func_0031DAE8` | `src/game/blocks/Block_0031C000.c` |
 | `0x0031FB98` | `func_0031FB98` | `src/game/blocks/Block_0031C000.c` |
 | `0x00333C30` | `func_00333C30` | `src/game/blocks/Block_00330000.c` |
 | `0x003341C0` | `func_003341C0` | `src/game/blocks/Block_00334000.c` |

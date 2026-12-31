@@ -5,7 +5,8 @@ Usage:
   format_bodies.py [FILE ...] [--all] [--check]
 
 `diff_func.py --bodies - --apply` writes the winning candidate as it was given, usually all on one line.
-This rewrites such lines (column 0, inside a function body, several statements) with the repository's
+This rewrites such lines (column 0, inside a function body, several statements), and whole functions with
+several statements in one of their new lines (what `draft_edits.py` gives), with the repository's
 layout: Allman braces, four spaces, one statement per line, unbraced `if`/`else`/`while`/`for` bodies on
 the next line. It only moves white space, so the compiled code does not change.
 
@@ -125,6 +126,32 @@ def one_line_body(lines, i):
             and i and lines[i - 1].rstrip() in ('{',) and i + 1 < len(lines) and lines[i + 1].startswith('}'))
 
 
+def crowded(line):
+    """Whether a line holds more than one statement, or a statement and its braces."""
+    return len(statements(line)) > 1 and not re.match(r'\s*(else|case|default|/\*|//|\*|#)', line) and not re.search(r'= ?\{', line)
+
+
+def lay_out_functions(lines, wanted):
+    """(lines, how many) with the functions that have a crowded new line laid out again; comments and #lines leave a function alone."""
+    out, i, done = [], 0, 0
+    while i < len(lines):
+        out.append(lines[i])
+        if lines[i] == '{' and i and re.match(r'\w.*\)$', lines[i - 1]) and '}' in lines[i:]:
+            end = lines.index('}', i)
+            body = lines[i + 1:end]
+            if any(crowded(x) and (wanted is None or x in wanted) for x in body) and not any(re.search(r'/\*|//|^\s*#', x) for x in body):
+                if new := layout('\n'.join(body)):
+                    first = next((k for k, x in enumerate(new) if not re.match(r'    (?:struct |unsigned )?\w+ \**\w+(\[\w*\])*( = .*)?;$', x) or x.startswith('    return ')), 0)
+                    body, done = new[:first] + ([''] if 0 < first < len(new) else []) + new[first:], done + 1
+                else:
+                    print('%s: not understood, left as it is' % lines[i - 1][:80])
+            out += body
+            i = end
+            continue
+        i += 1
+    return out, done
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('files', nargs='*', type=Path)
@@ -149,6 +176,8 @@ def main():
             if args.check:
                 print('%s:%d: %s...' % (path.name, i + 1, line[:70]))
             out.extend(new)
+        out, more = lay_out_functions(out, wanted)
+        done += more
         if done and not args.check:
             path.write_text('\n'.join(out))
         total += done

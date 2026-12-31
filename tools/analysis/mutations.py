@@ -775,7 +775,120 @@ def m_whole_float(lines, rng):
     return (lines[:i] + [f'{pad}s32 {name} = {m[1]};'] + [re.sub(r' = %s\.0f;$' % re.escape(m[1]), f' = {name};', x) for x in lines[i:end]] + lines[end:])
 
 
-MUTATORS = [(m_tail, 4), (m_two_steps, 2), (m_sum_in_steps, 3), (m_walk_in_test, 2), (m_limit, 1), (m_whole_float, 2), (m_in_struct, 4), (m_end_return, 2), (m_uncast, 1), (m_ternary, 3), (m_punned_store, 4), (m_cast, 3), (m_onto_parameter, 3), (m_count_down, 2), (m_through, 2), (m_global_pointer, 2),
+def top_level(text, word):
+    """Whether `word` is in an expression outside its parentheses."""
+    depth = 0
+    for i, c in enumerate(text):
+        depth += (c in '([') - (c in ')]')
+        if not depth and text.startswith(word, i):
+            return True
+    return False
+
+
+def m_guard(lines, rng):
+    """`if (c) { ... }` as `if (!(c)) { return; }` and the rest: with the value a `return` after it gives, at the end of the function, or
+    with `continue;` at the end of a loop (func_001A3B40, func_004C5EA0). `return x;` in both arms of an `if` loses its `else`."""
+    found = []
+    for i, line in enumerate(lines):
+        m = re.match(r'(\s*)if \((.+)\)$', line)
+        if not m or not (e := braces_from(lines, i + 1)) or any(DECL.match(x) or BARE_DECL.match(x) for x in lines[i + 2:i + 3]):
+            continue
+        pad, rest = m[1], lines[e + 1:]
+        body = [x[4:] for x in lines[i + 2:e]]
+        while rest and not rest[-1].strip():
+            rest.pop()
+        if rest[:1] == [pad + 'else'] and re.match(r'\s*return\b', lines[e - 1]) and (f := braces_from(lines, e + 2)):
+            found.append(lines[:e + 1] + [x[4:] for x in lines[e + 3:f]] + lines[f + 1:])
+            continue
+        test = [f'{pad}if (!({m[2]}))', pad + '{']
+        if len(rest) == 1 and re.match(r'    return\b[^(]*;$', rest[0]) and pad == '    ':
+            end = [] if re.match(r'\s*return\b', body[-1] if body else '') else rest
+            found.append(lines[:i] + test + ['    ' + rest[0], pad + '}'] + body + end)
+        elif not rest and pad == '    ':
+            found.append(lines[:i] + test + [pad + '    return;', pad + '}'] + body)
+        elif rest and rest[0] == pad[4:] + '}' and pad != '    ':
+            top = next((k for k in range(i - 1, -1, -1) if lines[k] == pad[4:] + '{'), 0)
+            if top and re.match(r'\s*(for|while) \(', lines[top - 1]):
+                found.append(lines[:i] + test + [pad + '    continue;', pad + '}'] + body + lines[e + 1:])
+    return rng.choice(found) if found else None
+
+
+CONSTANT = r'-?(?:0x[0-9A-Fa-f]+|\d+)U?'
+
+
+def m_switch(lines, rng):
+    """`if (x == 1) { a } else if (x == 2) { b } else { c }`, or the same with a `return` in each, as a `switch`: the compiler sorts its values and
+    the constants go to the delay slots (func_0039CE58, func_003D04E8). One `if (x == 1 || x == 2)` gives two labels."""
+    found = []
+    for i, line in enumerate(lines):
+        if not re.match(r'\s*if \(', line) or i and lines[i - 1].strip() == 'else':
+            continue
+        pad, arms, other, k, what = indent_of(line), [], None, i, None
+        while k < len(lines):
+            m = re.match(r'\s*(?:else )?if \((.+)\)$', lines[k])
+            e = braces_from(lines, k + 1) if m else None
+            if not e or indent_of(lines[k]) != pad or top_level(m[1], '&&'):
+                break
+            tests = [re.fullmatch(r'\(*(.+?)\)* == (%s)\)*' % CONSTANT, x) for x in m[1].split(' || ')]
+            if not all(tests) or {t[1] for t in tests} != {what or tests[0][1]} or '(' in tests[0][1].replace('(s32)', ''):
+                break
+            what = tests[0][1]
+            body = lines[k + 2:e]
+            arms.append(([t[2] for t in tests], body))
+            ends = bool(body) and re.match(r'\s*(return|goto|continue)\b', body[-1])
+            k = e + 1
+            if lines[k:k + 1] == [pad + 'else']:
+                if not (f := braces_from(lines, k + 1)):
+                    arms = []
+                else:
+                    other, k = lines[k + 2:f], f + 1
+                break
+            if not (lines[k:k + 1] and (lines[k].startswith(pad + 'else if') or ends and lines[k].startswith(pad + 'if'))):
+                break
+        labels = [x for a, _ in arms for x in a]
+        if len(labels) < 2 or len(set(labels)) < len(labels) or any('break;' in x for _, b in arms for x in b) or other and 'break;' in ' '.join(other):
+            continue
+        out = [f'{pad}switch ({what})', pad + '{']
+        for values, body in arms + ([(['default'], other)] if other is not None else []):
+            out += [pad + (f'case {v}:' if v != 'default' else 'default:') for v in values] + body
+            if not (body and re.match(r'\s*(return|goto|continue)\b', body[-1])):
+                out.append(pad + '    break;')
+        found.append((i, k, out + [pad + '}']))
+    if not found:
+        return None
+    i, k, now = rng.choice(found)
+    return lines[:i] + now + lines[k:]
+
+
+def m_volatile(lines, rng):
+    """One store through a `volatile`, which the compiler leaves out of the delay slot of the call after it (func_002C65F0), or back."""
+    found = []
+    for i, x in enumerate(lines):
+        if m := re.match(r'^(\s*)\*\(volatile __typeof__\((.+)\) \*\)&\2 = (.+);$', x):
+            found.append((i, f'{m[1]}{m[2]} = {m[3]};'))
+        elif (m := STORE.match(x)) and not m[2] and not DECL.match(x):
+            found.append((i, f'{m[1]}*(volatile __typeof__({m[3]}) *)&{m[3]} = {m[4]};'))
+    if not found:
+        return None
+    i, now = rng.choice(found)
+    return lines[:i] + [now] + lines[i + 1:]
+
+
+def m_old_value(lines, rng):
+    """`x = a + G;` and `G += n;`, or `G = G + n;`, with the old value of the global G in a local first: `old = G; G += n; x = a + old;` (func_004CB5F8)."""
+    found = []
+    for i in range(len(lines) - 1):
+        m = re.match(r'(\s*)(data_[0-9A-F]{8}) (?:\+=|-=|= \2 [-+]) .+;$', lines[i + 1])
+        if m and is_simple(lines[i]) and indent_of(lines[i]) == m[1] and len(re.findall(r'\b%s\b' % m[2], lines[i])) == 1 and not re.match(r'\s*%s = ' % m[2], lines[i]):
+            found.append((i, m[1], m[2]))
+    if not found:
+        return None
+    i, pad, name = rng.choice(found)
+    old = fresh(lines)
+    return lines[:i] + [f'{pad}__typeof__({name}) {old} = {name};', lines[i + 1], re.sub(r'\b%s\b' % name, old, lines[i])] + lines[i + 2:]
+
+
+MUTATORS = [(m_guard, 3), (m_switch, 2), (m_volatile, 2), (m_old_value, 2), (m_tail, 4), (m_two_steps, 2), (m_sum_in_steps, 3), (m_walk_in_test, 2), (m_limit, 1), (m_whole_float, 2), (m_in_struct, 4), (m_end_return, 2), (m_uncast, 1), (m_ternary, 3), (m_punned_store, 4), (m_cast, 3), (m_onto_parameter, 3), (m_count_down, 2), (m_through, 2), (m_global_pointer, 2),
             (m_branches, 3), (m_nest, 2), (m_zero, 3), (m_swap, 5), (m_move, 4), (m_wrap, 5), (m_unwrap, 2), (m_temp, 5), (m_inline, 3), (m_alias, 4), (m_reuse, 2),
             (m_split_decl, 3), (m_type, 2), (m_commute, 4), (m_compare, 3), (m_if_else, 2), (m_loop, 2), (m_compound, 2),
             (m_paren, 2), (m_chain, 1)]

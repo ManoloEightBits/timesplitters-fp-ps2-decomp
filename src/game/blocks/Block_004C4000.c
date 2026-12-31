@@ -17,7 +17,7 @@ struct UnkObj4C6190;
 s32 func_004C6190(struct UnkObj4C6190 *);
 s32 func_004C5F78(s32);
 s32 func_00487770();
-s32 func_004C5EA0(s32, s32);
+s32 func_004C5EA0(u32 arg0, s32 arg1);
 
 /* Synthesized from m2c (0x004C4EE0) */
 typedef struct UnkObj4C4EE0
@@ -416,4 +416,20 @@ void func_004C4CE0(void)
         propDelete((s32)(*(s32 **)((u8 *)data_006C3E60 + 0x4154)));
         (*(s32 **)((u8 *)data_006C3E60 + 0x4154)) = NULL;
     }
+}
+
+s32 func_004C5E38();
+
+/* Synthesized from m2c (0x004C5EA0) */
+s32 func_004C5EA0(u32 arg0, s32 arg1)
+{
+    if (arg0 >= 0x2D)
+    {
+        return 0;
+    }
+    if (func_004C5E38(arg0))
+    {
+        return (arg1 & 0x09000000) == 0;
+    }
+    return 0;
 }

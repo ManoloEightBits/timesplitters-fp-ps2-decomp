@@ -1244,3 +1244,47 @@ void func_001A2D48(s32 arg0)
         UnkObj1A2D48_play(0x367, (f32 *)func_00199580(arg0));
     }
 }
+
+void *lvGetLevelSetup(s32);
+s32 padPtrFromExtref(s32);
+s32 padExtrefFromNum(s32);
+s32 func_00189110(s32, void *);
+
+/* Synthesized from m2c (0x001A3B40) */
+typedef struct { char pad[0x9C]; s32 hall; char padA0[0xC]; } UnkObj1A3B40_e;
+typedef struct { char pad[0xA4]; UnkObj1A3B40_e *e; s32 n; } UnkObj1A3B40_t;
+
+s32 func_001A3B40(s32 arg0)
+{
+    s32 *list;
+    s32 i;
+    s32 j;
+    s32 n;
+    UnkObj1A3B40_t *p = (UnkObj1A3B40_t *)lvGetLevelSetup(lvlevelnum);
+
+    if (p == NULL)
+    {
+        return 0;
+    }
+    for (i = 0; i < p->n; i++)
+    {
+        UnkObj1A3B40_e *e = &p->e[i];
+        if (e->hall < 0)
+        {
+            continue;
+        }
+        n = func_00189110(e->hall, &list);
+        if (e->hall != padGetHallNum(padPtrFromExtref(arg0)))
+        {
+            continue;
+        }
+        for (j = 0; j < n; j++)
+        {
+            if (padExtrefFromNum(list[j]) == arg0)
+            {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}

@@ -1951,3 +1951,40 @@ void func_00277B18(s32 arg0, s32 arg1, s32 arg2)
     func_00102794();
 }
 #endif
+
+/* Synthesized from m2c (0x002747E0) */
+typedef struct UnkObj2747E0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj2747E0;
+typedef struct UnkObj2747E0_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj2747E0_arg1;
+typedef struct UnkObj2747E0_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj2747E0_arg2;
+
+typedef struct { f32 x, y, z, w; } UnkObj2747E0_q;
+
+void func_002747E0(UnkObj2747E0 *arg0, UnkObj2747E0_arg1 *arg1, UnkObj2747E0_arg2 *arg2)
+{
+    UnkObj2747E0_q *r = (UnkObj2747E0_q *)arg0;
+    UnkObj2747E0_q *a = (UnkObj2747E0_q *)arg1;
+    UnkObj2747E0_q *b = (UnkObj2747E0_q *)arg2;
+
+    r->x = a->w * b->x + a->x * b->w + a->y * b->z - a->z * b->y;
+    r->y = a->w * b->y + a->y * b->w + a->z * b->x - a->x * b->z;
+    r->z = a->w * b->z + a->z * b->w + a->x * b->y - a->y * b->x;
+    r->w = a->w * b->w - a->x * b->x - a->y * b->y - a->z * b->z;
+}

@@ -555,3 +555,33 @@ s32 func_003928E0(s32 arg0)
     }
     return 0;
 }
+
+/* Synthesized from m2c (0x00393AD8) */
+typedef struct UnkObj393AD8_arg2
+{
+    char pad00[0x3];
+    u8 mField03; /* 0x03 */
+} UnkObj393AD8_arg2;
+typedef struct { s32 kind; s32 a; s32 b; } UnkObj393AD8_e;
+
+void func_00393AD8(s32 arg0, s32 *arg1, UnkObj393AD8_arg2 *arg2, s32 arg3, s32 arg4)
+{
+    UnkObj393AD8_e *e = (UnkObj393AD8_e *)arg0;
+    s32 n = *arg1;
+
+    e[n].kind = 1;
+    e[n].a = arg3;
+    e[n].b = arg4;
+    n++;
+    if (arg2->mField03 & 1)
+    {
+        e[n].kind = 0x11;
+    }
+    else
+    {
+        e[n].kind = 0x10;
+    }
+    e[n].a = arg4;
+    e[n++].b = -1;
+    *arg1 = n;
+}

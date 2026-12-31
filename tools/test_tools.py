@@ -29,6 +29,7 @@ import split_symbols  # noqa: E402
 import class_file  # noqa: E402
 import drop_class  # noqa: E402
 import drop_new_unused  # noqa: E402
+import format_bodies  # noqa: E402
 import var_proof  # noqa: E402
 import inspect_tu  # noqa: E402
 import diff_func  # noqa: E402
@@ -764,6 +765,40 @@ class TestDropNewUnused(unittest.TestCase):
         out, dropped = drop_new_unused.cleaned(text, old)
         self.assertEqual(sorted(dropped), ['New', 'data_new'])
         self.assertEqual(out, old + kind.format('Used') + 'Used *f(void);\n')
+
+
+class TestRewritesOfDecember31(unittest.TestCase):
+    def forms(self, rewrite, text):
+        lines = text.strip('\n').split('\n')
+        return {'\n'.join(now) for n in range(20) if (now := rewrite(lines, random.Random(n)))}
+
+    def test_guard(self):
+        text = '    if (arg0 < 3)\n    {\n        func_00100000();\n        return 1;\n    }\n    return 0;'
+        self.assertIn('    if (!(arg0 < 3))\n    {\n        return 0;\n    }\n    func_00100000();\n    return 1;', self.forms(mutations.m_guard, text))
+
+    def test_guard_in_a_loop(self):
+        text = '    for (i = 0; i < 3; i++)\n    {\n        if (p[i])\n        {\n            func_00100000();\n        }\n    }'
+        self.assertEqual(self.forms(mutations.m_guard, text), {
+            '    for (i = 0; i < 3; i++)\n    {\n        if (!(p[i]))\n        {\n            continue;\n        }\n        func_00100000();\n    }'})
+
+    def test_switch(self):
+        text = '    if (x == 1 || x == 2)\n    {\n        return 3;\n    }\n    if (x == 5)\n    {\n        return 4;\n    }\n    return 0;'
+        self.assertEqual(self.forms(mutations.m_switch, text), {
+            '    switch (x)\n    {\n    case 1:\n    case 2:\n        return 3;\n    case 5:\n        return 4;\n    }\n    return 0;'})
+        self.assertFalse(self.forms(mutations.m_switch, text.replace('x == 1 || ', '').replace('x == 5', 'y == 5')))
+
+    def test_old_value_and_volatile(self):
+        self.assertEqual(self.forms(mutations.m_old_value, '    r = arg0 + data_00100000;\n    data_00100000 += 4;'), {
+            '    __typeof__(data_00100000) tmp1 = data_00100000;\n    data_00100000 += 4;\n    r = arg0 + tmp1;'})
+        now = self.forms(mutations.m_volatile, '    p->mField04 = 0;')
+        self.assertEqual(now, {'    *(volatile __typeof__(p->mField04) *)&p->mField04 = 0;'})
+        self.assertEqual(self.forms(mutations.m_volatile, now.pop()), {'    p->mField04 = 0;'})
+
+    def test_functions_with_crowded_lines(self):
+        lines = ['s32 f(s32 a)', '{', ' s32 i; s32 n = 0;', ' for (i = 0; i < a; i++) { n += i; }', ' return n;', '}']
+        out, done = format_bodies.lay_out_functions(lines, None)
+        self.assertEqual((done, out[2:]), (1, ['    s32 i;', '    s32 n = 0;', '', '    for (i = 0; i < a; i++)', '    {', '        n += i;', '    }', '    return n;', '}']))
+        self.assertEqual(format_bodies.lay_out_functions(out, None), (out, 0))
 
 
 class TestVariableNames(unittest.TestCase):

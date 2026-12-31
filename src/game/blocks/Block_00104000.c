@@ -534,3 +534,24 @@ s8 *func_001056D8(s8 *arg0)
     }
     return at;
 }
+
+
+/* Synthesized from m2c (0x001040C0) */
+void func_001040C0(void)
+{
+    u32 *p;
+    u32 *e;
+
+    p = (u32 *)&data_00775000;
+    e = (u32 *)((u8 *)&data_00775000 + 0x9000);
+    while (p < e)
+    {
+        *p++ = 0x494E4954;
+    }
+    p = (u32 *)&data_0077D000;
+    e = (u32 *)((u8 *)&data_0077D000 + 0x2000);
+    while (p < e)
+    {
+        *p++ = 0x494E4954;
+    }
+}

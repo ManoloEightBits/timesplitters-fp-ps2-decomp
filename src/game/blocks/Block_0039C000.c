@@ -1106,3 +1106,18 @@ void func_0039F4A0(s32 arg0)
 {
     ((s32 *)&data_006AAAC8)[((UnkObj39F4A0_elem *)&data_006AAAC8)->mField14++] = arg0;
 }
+
+/* Synthesized from m2c (0x0039CE58) */
+s32 func_0039CE58(s32 arg0)
+{
+    switch (arg0)
+    {
+    case 0x385:
+        return 0;
+    case 0x88F:
+        return 2;
+    case 0x8C4:
+        return 1;
+    }
+    return 0;
+}

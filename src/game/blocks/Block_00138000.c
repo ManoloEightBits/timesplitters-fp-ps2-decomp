@@ -1307,3 +1307,23 @@ s32 func_0013B340(void)
     }
     return res;
 }
+
+/* Synthesized from m2c (0x00139858) */
+typedef struct UnkObj139858
+{
+    char pad00[0x108];
+    s32 mField108; /* 0x108 */
+} UnkObj139858;
+typedef struct { char pad[0x88]; s8 data[0x80]; s32 n; } UnkObj139858_t;
+
+s32 func_00139858(UnkObj139858 *arg0, s8 arg1)
+{
+    UnkObj139858_t *p = (UnkObj139858_t *)arg0;
+
+    if (p->n < 0x7F)
+    {
+        p->data[p->n++] = arg1;
+        return 1;
+    }
+    return 0;
+}

@@ -331,7 +331,7 @@ extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
 extern s32 data_006B4D8C;
 s32 func_00151C38();
-void func_002D0BF8(s32, s32, s32, s32);
+void dlSetClip(s32, s32, s32, s32);
 void func_00432F00(s32, s32, f32);
 extern s32 data_006B3D58;
 extern s32 data_006B3CD4;
@@ -351,11 +351,11 @@ extern f32 data_0060CDB0;
 void func_002D0B98(s32 *, s32 *, s32 *, s32 *);
 void func_0042BF20(s32, void *, void *, s32, s32);
 s32 func_00499648(s32);
-s32 func_00160B68(s32);
+s32 miscTextureGetNum(s32);
 extern s32 data_006B3CD0;
 void windowSet(s32, s32, s32, s32);
-void func_001229F0();
-void func_002D19D0(s32, s32, u32, s32, s32);
+void windowGfx();
+void dlFillRectangle(s32, s32, u32, s32, s32);
 extern s32 data_0082BFB0;
 extern u8 data_0082C5A8;
 extern s32 data_006875D4;
@@ -440,4 +440,36 @@ void func_0043BB28(void)
     data_006A7C78 = temp_t0;
     func_00159008(data_006B3CD4, &data_006B3ED0);
     return;
+}
+
+/* Synthesized from m2c (0x0043A998) */
+static inline s32 UnkObj43A998_play(s32 n)
+{
+    func_00104B28(n);
+    return 1;
+}
+
+void func_0043A998(s32 arg0)
+{
+    if (arg0)
+    {
+        UnkObj43A998_play(arg0 + 0x36D);
+    }
+    else
+    {
+        UnkObj43A998_play(0x356);
+    }
+}
+
+/* Synthesized from m2c (0x0043A9D8) */
+void func_0043A9D8(s32 arg0)
+{
+    if (arg0)
+    {
+        UnkObj43A998_play(arg0 + 0x377);
+    }
+    else
+    {
+        UnkObj43A998_play(0x356);
+    }
 }

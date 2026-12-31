@@ -1389,3 +1389,32 @@ void func_0018A9E8(Obj18A9E8 *arg0)
     }
     data_0064A184 = 1;
 }
+
+/* Synthesized from m2c (0x0018B868) */
+typedef struct { char pad[0x28]; s32 flags; char pad2C[0x5C]; s32 id; char pad8C[0x300 - 0x8C]; } UnkObj18B868_t;
+#define PROPS_18B868 (*(UnkObj18B868_t **)&levelprops)
+
+void *propGetPropPtr(s32 arg0)
+{
+    UnkObj18B868_t *p;
+    s32 i;
+
+    if (arg0 < 0)
+    {
+        return NULL;
+    }
+    p = (UnkObj18B868_t *)(arg0 * 0x300 + (s32)PROPS_18B868);
+    if (p->flags >= 0 && p->id == arg0)
+    {
+        return p;
+    }
+    for (i = 0; i < num_props; i++)
+    {
+        p = &PROPS_18B868[i];
+        if (!(p->flags & 0x80000000) && p->id == arg0)
+        {
+            return p;
+        }
+    }
+    return NULL;
+}

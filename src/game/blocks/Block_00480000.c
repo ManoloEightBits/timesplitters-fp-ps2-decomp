@@ -719,7 +719,8 @@ void func_00481150()
 
 void func_00480A90(void *, s32);
 void func_00480C38(void *, s32);
-void func_00480D40(void *, s32);
+struct UnkObj480D40;
+void func_00480D40(struct UnkObj480D40 *arg0, s32 arg1);
 void func_0048E2F8(void *, void *, s32, s32, s32);
 s32 func_0048E610(s32, s32, s32);
 
@@ -873,6 +874,41 @@ void func_00480800(void)
         if (data_006C3EA8 < 0.0f)
         {
             data_006C3EA8 = 0.0f;
+        }
+    }
+}
+
+/* Synthesized from m2c (0x00480D40) */
+typedef struct UnkObj480D40
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj480D40;
+typedef struct { void *obj; s32 m04; } UnkObj480D40_l;
+typedef struct { char pad[0x20]; s32 n; UnkObj480D40_l list[11]; char pad7C[4]; s32 kind; s32 m84; s32 m88; } UnkObj480D40_e;
+typedef struct { char pad[0xDD10]; s32 n; UnkObj480D40_e e[1]; } UnkObj480D40_t;
+#define WORK_480D40 (*(UnkObj480D40_t **)&data_006C3E60)
+
+void func_00480D40(UnkObj480D40 *arg0, s32 arg1)
+{
+    s32 i;
+    s32 j;
+    s32 n = WORK_480D40->n;
+
+    for (i = 0; i < n; i++)
+    {
+        UnkObj480D40_e *e = &WORK_480D40->e[i];
+        if (e->kind == 3)
+        {
+            s32 m = e->n;
+            for (j = 0; j < m; j++)
+            {
+                if (e->list[j].obj == arg0)
+                {
+                    s32 v = (s32)func_004B89D8(e, j);
+                    func_0048E378(v, v + 2, *(s32 *)(arg0->mField0C * 4 + (u8 *)arg0 + 0x2C), arg1);
+                }
+            }
         }
     }
 }

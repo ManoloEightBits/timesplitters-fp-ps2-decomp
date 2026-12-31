@@ -1276,3 +1276,53 @@ void func_00376040(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     item->a = arg2;
     item->b = arg3;
 }
+
+extern s32 data_00628EA0;
+void *lvGetLevelSetup(s32);
+s32 func_00145A58(s32);
+void func_003762E0(s32);
+void *func_00380AB0();
+
+/* Synthesized from m2c (0x00375130) */
+typedef struct { s32 m00; s32 m04; s32 m08; s32 m0C; s32 m10; s32 m14; s32 m18; s32 m1C; s32 ids[5]; s32 m34; } UnkObj375130_e;
+typedef struct { char pad[0xD4]; UnkObj375130_e *e; s32 n; } UnkObj375130_t;
+
+void func_00375130(void)
+{
+    s32 i;
+    s32 j;
+    UnkObj375130_t *p = (UnkObj375130_t *)lvGetLevelSetup(lvlevelnum);
+
+    if (p == NULL)
+    {
+        return;
+    }
+    if ((data_00628EA0 & 0x40) && !(*(s32 *)((u8 *)func_00380AB0() + 0x18) & 2))
+    {
+        return;
+    }
+    for (i = 0; i < p->n; i++)
+    {
+        UnkObj375130_e *e = &p->e[i];
+        if (e != NULL && func_00145A58(e->m08) != 0)
+        {
+            func_00376228(e->m00, e->m0C, e->m10, e->m14, e->m18);
+            if (e->m1C)
+            {
+                func_003765A8(e->m1C);
+            }
+            if (e->m34 == 0)
+            {
+                func_00375E10(data_0069C2C8);
+            }
+            for (j = 0; j < 5; j++)
+            {
+                if (e->ids[j] == -1)
+                {
+                    break;
+                }
+                func_003762E0(e->ids[j]);
+            }
+        }
+    }
+}

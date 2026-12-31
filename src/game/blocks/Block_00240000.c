@@ -396,3 +396,32 @@ void func_00242DF8(s32 arg0, UnkObj242DF8_arg1 *arg1, s32 arg2, UnkObj242DF8_arg
     func_00242888(arg0, arg1, &sp0, &sp10, arg2, var_f20);
     return;
 }
+
+/* Synthesized from m2c (0x00240EE8) */
+typedef struct UnkObj240EE8
+{
+    char pad00[0x1C];
+    s32 mField1C; /* 0x1C */
+    char pad20[0x1D8];
+    void *mField1F8; /* 0x1F8 */
+} UnkObj240EE8;
+typedef struct { s32 m00; char pad04[0xA]; s8 m0E; s8 m0F; s32 m10[4]; } UnkObj240EE8_t;
+
+void func_00240EE8(UnkObj240EE8 *arg0)
+{
+    s32 i;
+    s32 j;
+    UnkObj240EE8_t **p = (UnkObj240EE8_t **)arg0->mField1F8;
+
+    for (i = 0; i < arg0->mField1C; i++)
+    {
+        UnkObj240EE8_t *obj = p[i];
+        obj->m00 = 0;
+        for (j = 0; j < 4; j++)
+        {
+            obj->m10[j] = 0;
+        }
+        obj->m0E = -1;
+        obj->m0F = -1;
+    }
+}

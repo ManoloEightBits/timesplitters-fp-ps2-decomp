@@ -1673,3 +1673,39 @@ void func_00305BE8(s32 arg0, s32 arg1)
         data_006872E0 = (data_006872E0 + 1) % 20;
     }
 }
+
+u32 func_004F5500();
+
+/* Synthesized from m2c (0x00304CD8) */
+void func_00304CD8(s32 arg0)
+{
+    switch (func_004F5500())
+    {
+    case 1:
+        func_0055BE48(arg0, 0xB8);
+        break;
+    case 2:
+        func_0055BE48(arg0, 0xBE);
+        break;
+    case 3:
+    case 4:
+        func_0055BE48(arg0, 0xC0);
+        break;
+    case 5:
+        func_0055BE48(arg0, 0xBF);
+        break;
+    case 6:
+        func_0055BE48(arg0, 0xC1);
+        break;
+    case 7:
+        func_0055BE48(arg0, 0xC2);
+        break;
+    case 8:
+        func_0055BE48(arg0, 4);
+        break;
+    case 0:
+    case 9:
+    case 10:
+        break;
+    }
+}

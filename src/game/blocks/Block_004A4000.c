@@ -505,7 +505,7 @@ s32 func_004A7C40(void)
 }
 
 void func_00158990(s32);
-void func_004A5BE8();
+void func_004A5BE8(void);
 
 /* Synthesized from m2c (0x004A5C30) */
 void func_004A5C30(s32 arg0)
@@ -1203,4 +1203,19 @@ void func_004A54B0(UnkObj4A54B0 *arg0, s32 arg1)
     {
         arg0->mField28 = 0.0f;
     }
+}
+
+extern s32 data_006C3E5C;
+
+/* Synthesized from m2c (0x004A5BE8) */
+typedef struct { char pad[0x25C]; void *f; } UnkObj4A5BE8_t;
+#define OBJ_4A5BE8 (*(UnkObj4A5BE8_t **)&data_006C3E60)
+
+void func_004A5BE8(void)
+{
+    UnkObj4A5BE8_t *p = OBJ_4A5BE8;
+    s32 v = (s32)p->f;
+
+    data_006C3E5C = 0x10;
+    p->f = (void *)(v & 0xFEFFFFFF);
 }

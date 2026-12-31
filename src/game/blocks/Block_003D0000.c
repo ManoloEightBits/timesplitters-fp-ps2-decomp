@@ -88,12 +88,34 @@ void func_003D3F30(s32 arg0)
     func_003D3EF0((arg0 == 1) ? 2 : 1);
 }
 
-s32 *func_003D04E8();
+/* Synthesized from m2c (0x003D04E8) */
+typedef struct UnkObj3D04E8
+{
+    char pad00[0x7C];
+    u8 *mField7C; /* 0x7C */
+} UnkObj3D04E8;
+
+/* The entry of 0xC bytes chosen by mFieldAA8; the ones of kind 0xC and 0xD stand for another. */
+s32 *func_003D04E8(UnkObj3D04E8 *arg0, s32 arg1)
+{
+    s32 n = *(s32 *)(arg0->mField7C + 0xAA8);
+    s32 *e = (s32 *)(n * 0xC + arg1 + 0xC);
+
+    switch (e[0])
+    {
+    case 0xC:
+        return (s32 *)(arg1 + 0xC);
+    case 0xD:
+        return (s32 *)(arg1 + (n - e[1]) * 0xC + 0xC);
+    default:
+        return (s32 *)(arg1 + n * 0xC + 0xC);
+    }
+}
 
 /* Synthesized from m2c (0x003D04B8) */
-s32 func_003D04B8(void)
+s32 func_003D04B8(UnkObj3D04E8 *arg0, s32 arg1)
 {
-    return *func_003D04E8();
+    return *func_003D04E8(arg0, arg1);
 }
 
 /* Synthesized from m2c (0x003D1348) */

@@ -625,3 +625,34 @@ void func_003AC700(UnkObj3AC700 *arg0)
         }
     }
 }
+
+
+/* Synthesized from m2c (0x003ADC58) */
+typedef struct { s32 m00; u8 *m04; s32 m08; s32 m0C; s32 m10; f32 m14; f32 m18; } UnkObj3ADC58_t;
+#define STATE_3ADC58 ((UnkObj3ADC58_t *)&data_006AB7E0)
+#define COS_3ADC58(x) (((f32 *)&data_00669400)[((s32)((x) * 325.9493f + 0.5f) + 0x200) & 0x7FF])
+
+void func_003ADC58(void)
+{
+    f32 a = *(f32 *)(STATE_3ADC58->m04 + 0x14);
+    f32 b = *(f32 *)(STATE_3ADC58->m04 + 0x2C);
+    f32 m;
+    s32 n;
+
+    m = a > b ? a : b;
+    n = STATE_3ADC58->m10 + 1;
+    STATE_3ADC58->m14 = STATE_3ADC58->m14 * 0.99f + (COS_3ADC58(6.2831855f * n / 6e+01f) - COS_3ADC58(STATE_3ADC58->m10 * 6.2831855f / 6e+01f)) * 1.5f * m / 0.05f;
+    STATE_3ADC58->m10 = n;
+    if (fabsf(STATE_3ADC58->m18 - STATE_3ADC58->m14) < 0.6f)
+    {
+        STATE_3ADC58->m18 = STATE_3ADC58->m14;
+    }
+    else if (STATE_3ADC58->m18 < STATE_3ADC58->m14)
+    {
+        STATE_3ADC58->m18 += 0.5f;
+    }
+    else
+    {
+        STATE_3ADC58->m18 -= 0.5f;
+    }
+}

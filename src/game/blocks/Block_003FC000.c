@@ -434,3 +434,41 @@ void func_003FE548(UnkObj3FE548 *arg0)
         arg0->mField3C = 1;
     }
 }
+
+void func_003F4CD0(s32, f32, f32);
+
+/* Synthesized from m2c (0x003FC888) */
+typedef struct UnkObj3FC888
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+    s32 mField2C; /* 0x2C */
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    s32 mField3C; /* 0x3C */
+} UnkObj3FC888;
+
+void func_003FC888(UnkObj3FC888 *arg0, f32 fparg0)
+{
+    arg0->mField00 = 0;
+    arg0->mField38 = 1;
+    arg0->mField08 = arg0->mField04 = 0;
+    arg0->mField10 = arg0->mField0C = 0;
+    arg0->mField14 = 0;
+    arg0->mField1C = arg0->mField18 = 0;
+    arg0->mField24 = arg0->mField20 = 0;
+    arg0->mField2C = arg0->mField28 = 0;
+    arg0->mField3C = 0;
+    arg0->mField34 = arg0->mField30 = fparg0;
+    func_003F4CD0(0x40 + ((u8 *)arg0), 0.55f, 0.5f);
+}

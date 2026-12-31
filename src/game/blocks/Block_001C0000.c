@@ -165,3 +165,28 @@ void func_001C3508(void)
         } while (var_t3 != 0);
     }
 }
+
+extern s32 data_00628EA0;
+void matrixPerspective(s32, f32, f32, f32, f32);
+f32 func_005CB490(f32);
+
+/* Synthesized from m2c (0x001C3318) */
+void camSetPerspectiveMatrix(f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3)
+{
+    f32 w;
+    ViewDef_s *v;
+    ViewDef_s *u;
+    f32 t;
+
+    w = (fparg2 * currentwindow->width) / currentwindow->height;
+    if ((data_00628EA0 & 0x40000000) && (5.0f < w))
+    {
+        w = 5.0f;
+    }
+    matrixPerspective((s32) currentview->perspmtx, w, (fparg3 * 3.1415927f) / 1.8e+02f, fparg0, fparg1);
+    v = currentview;
+    t = func_005CB490((fparg3 * 0.5f * 3.1415927f) / 1.8e+02f);
+    u = currentview;
+    v->cam1mfrustrumhalfheight = t;
+    u->cam1mfrustrumhalfwidth = u->cam1mfrustrumhalfheight * w;
+}
