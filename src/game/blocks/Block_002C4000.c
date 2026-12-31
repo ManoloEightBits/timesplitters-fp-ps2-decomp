@@ -1132,3 +1132,17 @@ void func_002C5538(s32 arg0)
     func_002C3430();
     func_002C6A98();
 }
+
+/* Synthesized from m2c (0x002C60C8) */
+s32 func_002C60C8(void)
+{
+    volatile s32 *shared = (volatile s32 *)((s32)&data_00819300 | 0x20000000);
+    s32 changed = 0;
+
+    if (*shared != data_00670148)
+    {
+        changed = 1;
+        data_00670148 = *shared;
+    }
+    return changed;
+}

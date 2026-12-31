@@ -1401,3 +1401,41 @@ void func_004BA918(s32 arg0, s32 arg1, s32 arg2)
     func_004BA838(arg1, arg2);
     func_004BA8A0(arg1, arg2);
 }
+
+/* Synthesized from m2c (0x004B9878) */
+typedef struct UnkObj4B9878
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+} UnkObj4B9878;
+typedef struct UnkObj4B9878_var_s0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+} UnkObj4B9878_var_s0;
+
+typedef struct UnkObj4B9878_record
+{
+    s32 a;
+    s32 b;
+    s32 c;
+    char pad0C[0xA8];
+} UnkObj4B9878_record;
+
+s8 func_004B9878(UnkObj4B9878 *arg0)
+{
+    UnkObj4B9878_record *item;
+    s32 i;
+    s8 count = 0;
+
+    for (i = 0; (item = (UnkObj4B9878_record *)((s32)data_006C3E60 + (i * 0xB4) + 0x81A8)) != (UnkObj4B9878_record *)arg0; i++)
+    {
+        if (func_004B9818(arg0, item) != 0 && item->a == ((UnkObj4B9878_record *)arg0)->a && item->c == ((UnkObj4B9878_record *)arg0)->c && func_004AA848(item) == 0)
+        {
+            count++;
+        }
+    }
+    return count;
+}

@@ -368,7 +368,8 @@ void func_004A6D90(s32 arg0, s32 arg1)
     func_0014EEA8();
 }
 
-void func_004A54B0(void *, s32);
+struct UnkObj4A54B0;
+void func_004A54B0(struct UnkObj4A54B0 *arg0, s32 arg1);
 
 /* Synthesized from m2c (0x004A5520) */
 typedef struct UnkObj4A5520_var_s0
@@ -1171,4 +1172,35 @@ void func_004A5DF0(s32 arg0)
         b[14] = *(s32 *)a[18] > 0 ? (s32)func_004A63D0 : (s32)func_004A6B90;
     }
     return;
+}
+
+/* Synthesized from m2c (0x004A54B0) */
+typedef struct UnkObj4A54B0
+{
+    char pad00[0x28];
+    f32 mField28; /* 0x28 */
+} UnkObj4A54B0;
+
+void func_004A54B0(UnkObj4A54B0 *arg0, s32 arg1)
+{
+    f32 v = arg0->mField28;
+    f32 step = 0.090909086f;
+
+    if (arg1 != 1)
+    {
+        v -= step;
+    }
+    else
+    {
+        v += step;
+    }
+    arg0->mField28 = v;
+    if (v > 1.0f)
+    {
+        arg0->mField28 = 1.0f;
+    }
+    if (arg0->mField28 < 0.0f)
+    {
+        arg0->mField28 = 0.0f;
+    }
 }

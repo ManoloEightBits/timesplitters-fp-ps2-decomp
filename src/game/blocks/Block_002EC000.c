@@ -576,3 +576,50 @@ void func_002EEE98(s32 arg0, UnkObj2EEE98_arg1 *arg1, UnkObj2EEE98_arg2 *arg2)
     arg2->mFieldF4 = 0x3E8;
     return;
 }
+
+/* Synthesized from m2c (0x002EE748) */
+typedef struct UnkObj2EE748
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj2EE748;
+typedef struct UnkObj2EE748_temp_t0
+{
+    char pad00[0x80];
+    s32 mField80; /* 0x80 */
+    char pad84[0x14];
+    s32 mField98; /* 0x98 */
+    char pad9C[0x104];
+    s32 mField1A0; /* 0x1A0 */
+    char pad1A4[0x12C];
+    s32 mField2D0; /* 0x2D0 */
+} UnkObj2EE748_temp_t0;
+typedef struct UnkObj2EE748_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x4];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x20];
+    u32 mField30; /* 0x30 */
+} UnkObj2EE748_elem;
+
+typedef struct UnkObj2EE748_gun
+{
+    char pad00[0x30];
+    u32 kind; /* 0x30 */
+} UnkObj2EE748_gun;
+
+s32 func_002EE748(UnkObj2EE748 *arg0)
+{
+    u8 *state = *(u8 **)((u8 *)arg0->mField14 + 0x7C);
+    s32 *row = (s32 *)((*(s32 *)(state + 0x98) * 0x3C) + (s32)&data_006834A8);
+    s32 held = row[3] != -1 && *(s32 *)(state + 0x80) == 0;
+    s32 most = *(s32 *)(state + 0x2D0);
+    s32 at = held ? *(s32 *)(state + 0x1A0) : -1;
+    s32 other = !held || at >= most;
+    u32 kind = ((UnkObj2EE748_gun *)(!other ? state + 0xB0 : state + 0x1E0))->kind;
+    u8 *side = !other ? (u8 *)arg0 + 0x190 : (u8 *)arg0 + 0x4F0;
+
+    return kind < 0x42 ? ((s32 *)func_002E50F0(*(s32 *)&data_00682F2C + (kind * 0x29C), *(s32 *)(side + 0x5C)))[1] : -1;
+}

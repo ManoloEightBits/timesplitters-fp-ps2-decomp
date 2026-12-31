@@ -1519,3 +1519,39 @@ s32 func_00150B40(s32 arg0, s32 arg1)
     }
     return 0;
 }
+
+/* Synthesized from m2c (0x00150C60) */
+typedef struct UnkObj150C60
+{
+    char pad00[0x174];
+    void *mField174; /* 0x174 */
+} UnkObj150C60;
+typedef struct UnkObj150C60_var_s0
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x24];
+    s32 mField2C; /* 0x2C */
+} UnkObj150C60_var_s0;
+
+typedef struct UnkObj150C60_record
+{
+    char pad00[4];
+    struct UnkObj150C60_record *next; /* 0x04 */
+    char pad08[0x24];
+    s32 flags;            /* 0x2C */
+} UnkObj150C60_record;
+
+s32 func_00150C60(UnkObj150C60 *arg0, s32 arg1)
+{
+    UnkObj150C60_record *item;
+
+    for (item = (UnkObj150C60_record *)arg0->mField174; item != NULL; item = item->next)
+    {
+        if ((item->flags & 8) || func_00150BF0(item, arg1) != 0)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}

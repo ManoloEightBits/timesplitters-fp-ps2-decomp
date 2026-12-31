@@ -549,7 +549,8 @@ void func_00111B00(s32 *);
 s32 func_0013B3A0();
 void func_001C9E40(void *, s32);
 void func_001C9FA8(void *);
-void func_001CA158(void *, void *);
+struct UnkObj1CA158;
+void func_001CA158(struct UnkObj1CA158 *arg0, s32 arg1);
 void func_0023A368(void *);
 s32 newrnd();
 void func_0038BD30(s32, void *);
@@ -955,4 +956,44 @@ void func_001C9560(UnkObj1C9560 *arg0, s32 arg1)
             func_003844F8(arg0);
         }
     }
+}
+
+void func_001D4E88(void *, s32);
+
+/* Synthesized from m2c (0x001CA158) */
+typedef struct UnkObj1CA158
+{
+    char pad00[0x14];
+    void *mField14; /* 0x14 */
+} UnkObj1CA158;
+typedef struct UnkObj1CA158_temp_s1
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj1CA158_temp_s1;
+typedef struct UnkObj1CA158_elem
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x3AA8];
+    s32 mField3AAC; /* 0x3AAC */
+} UnkObj1CA158_elem;
+
+void func_001CA158(UnkObj1CA158 *arg0, s32 arg1)
+{
+    s32 *state = *(s32 **)((u8 *)arg0->mField14 + 0x7C);
+
+    ((void (*)(s32, s32))func_001C9E40)((s32)arg0, 1);
+    if (*(u8 *)&data_00628E9D == 0xA && lvnumplayers > 1)
+    {
+        if (state[2] == 0)
+        {
+            ((void (*)(s32, s32))func_001C9E40)(*(s32 *)&players + 0x1430, 0);
+        }
+        else
+        {
+            ((void (*)(s32, s32))func_001C9E40)(*(s32 *)&players, 0);
+        }
+    }
+    func_001D4E88(arg0->mField14, arg1);
+    return;
 }

@@ -353,3 +353,67 @@ void func_004C7F60(UnkObj4C7F60 *arg0, s32 arg1)
     *(s32 *)&arg0->mField04 = v[1];
     *(s32 *)&arg0->mField08 = v[2];
 }
+
+void propDelete(s32);
+void particleFree(s32);
+
+/* Synthesized from m2c (0x004C4CE0) */
+typedef struct UnkObj4C4CE0_data_006D12B4
+{
+    char pad00[0x84];
+    s32 mField84; /* 0x84 */
+} UnkObj4C4CE0_data_006D12B4;
+typedef struct UnkObj4C4CE0_temp_a0
+{
+    char pad00[0x7C];
+    s32 mField7C; /* 0x7C */
+    char pad80[0x14];
+    u16 mField94; /* 0x94 */
+} UnkObj4C4CE0_temp_a0;
+typedef struct UnkObj4C4CE0_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+    char pad14[0x68];
+    s32 mField7C; /* 0x7C */
+    char pad80[0x40D0];
+    s32 mField4150; /* 0x4150 */
+} UnkObj4C4CE0_elem;
+
+typedef struct UnkObj4C4CE0_record
+{
+    char pad00[0x7C];
+    s32 at;
+} UnkObj4C4CE0_record;
+
+void func_004C4CE0(void)
+{
+    s32 *obj;
+    s32 *state;
+
+    if (*(s32 *)((u8 *)data_006D12B4 + 0x84) == (s32)(*(s32 **)((u8 *)data_006C3E60 + 0x4150)) || *(s32 *)((u8 *)data_006D12B4 + 0x84) == (s32)(*(s32 **)((u8 *)data_006C3E60 + 0x4154)))
+    {
+        *(s32 *)((u8 *)data_006D12B4 + 0x84) = 0;
+    }
+    if ((*(s32 **)((u8 *)data_006C3E60 + 0x4150)) != NULL)
+    {
+        if (((u16 *)(*(s32 **)((u8 *)data_006C3E60 + 0x4150)))[0x4A] == 0x798 && (*(s32 **)((u8 *)data_006C3E60 + 0x4150))[0x1F] != 0)
+        {
+            particleFree((*(s32 **)((u8 *)data_006C3E60 + 0x4150))[0x1F]);
+            state = (s32 *)&data_00653A58;
+            obj = (*(s32 **)((u8 *)data_006C3E60 + 0x4150));
+            state[4] = 0;
+            obj[0x1F] = 0;
+            state[1] = 0;
+        }
+        propDelete((s32)(*(s32 **)((u8 *)data_006C3E60 + 0x4150)));
+        (*(s32 **)((u8 *)data_006C3E60 + 0x4150)) = NULL;
+    }
+    if ((*(s32 **)((u8 *)data_006C3E60 + 0x4154)) != NULL)
+    {
+        propDelete((s32)(*(s32 **)((u8 *)data_006C3E60 + 0x4154)));
+        (*(s32 **)((u8 *)data_006C3E60 + 0x4154)) = NULL;
+    }
+}

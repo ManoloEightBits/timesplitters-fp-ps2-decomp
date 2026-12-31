@@ -240,7 +240,7 @@ void func_00381200(s32 arg0, s32 arg1)
     vafmt("%s", sp);
 }
 
-void *func_00381318();
+u16 *func_00381318(s32 arg0);
 
 /* Synthesized from m2c (0x00381258) */
 typedef struct UnkObj381258_elem
@@ -252,7 +252,7 @@ typedef struct UnkObj381258_elem
 void func_00381258(s32 arg0, s32 arg1)
 {
     char sp[0x100];
-    func_00380FF0(sp, arg1, ((UnkObj381258_elem *)(u8 *)(func_00381318()))->mField02);
+    func_00380FF0(sp, arg1, ((UnkObj381258_elem *)(u8 *)(func_00381318(arg0)))->mField02);
     vafmt("%s", sp);
 }
 
@@ -1100,4 +1100,38 @@ s32 func_00381770(void)
         }
     }
     return -1;
+}
+
+/* Synthesized from m2c (0x00381318) */
+typedef struct UnkObj381318_temp_v0
+{
+    char pad00[0x1C];
+    void *mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+} UnkObj381318_temp_v0;
+
+typedef struct UnkObj381318_record
+{
+    u16 flags;
+    char pad02[0x12];
+} UnkObj381318_record;
+static inline UnkObj381318_record *UnkObj381318_find(s32 *list)
+{
+    s32 i;
+
+    for (i = 0; i < list[8]; i++)
+    {
+        UnkObj381318_record *item = &((UnkObj381318_record *)list[7])[i];
+
+        if (item->flags & 0x100)
+        {
+            return item;
+        }
+    }
+    return NULL;
+}
+
+u16 *func_00381318(s32 arg0)
+{
+    return (u16 *)UnkObj381318_find((s32 *)func_00383E48(arg0));
 }

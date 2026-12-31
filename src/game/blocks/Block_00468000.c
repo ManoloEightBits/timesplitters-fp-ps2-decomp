@@ -9,7 +9,7 @@
    are literals, variables are data_<addr> in config/symbols.txt. */
 
 s32 func_0014E2A0(s32);                      // 0x0014E2A0
-void func_00469458();                        // 0x00469458
+void func_00469458(void);                        // 0x00469458
 void func_00469548(s32 arg0, s32 arg1, s32 arg2);           // 0x00469548
 void func_004695D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);      // 0x004695D8
 void func_00469680(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4); // 0x00469680
@@ -1932,6 +1932,40 @@ void func_004695D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
         {
             ((struct { s32 pad[0x61]; s32 at[0x19]; } *)&data_00643678)[data_00643670].at[i] = arg3;
             break;
+        }
+    }
+}
+
+/* Synthesized from m2c (0x00469458) */
+typedef struct UnkObj469458_record
+{
+    char pad00[0x184];
+    s32 v[23];  /* 0x184 */
+    char pad1E0[8];
+} UnkObj469458_record;
+typedef struct UnkObj469458_def
+{
+    s32 v;
+    char pad04[8];
+} UnkObj469458_def;
+
+void func_00469458(void)
+{
+    s32 i;
+
+    for (i = 0; i < 6; i++)
+    {
+        ((UnkObj469458_record *)&data_00643678)[data_00643670].v[i] = 0;
+    }
+    for (i = 13; i < 15; i++)
+    {
+        ((UnkObj469458_record *)&data_00643678)[data_00643670].v[i] = 0;
+    }
+    for (i = 0; i < 8; i++)
+    {
+        if (((struct { char pad[0xB4]; UnkObj469458_def v[8]; } *)&data_006B66D0)->v[i].v != -1)
+        {
+            ((UnkObj469458_record *)&data_00643678)[data_00643670].v[i + 15] = 0;
         }
     }
 }

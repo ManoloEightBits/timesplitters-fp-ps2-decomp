@@ -784,3 +784,34 @@ void func_0029B5B8(UnkObj29B5B8 *arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 f
     arg0->mField14 = k * (fparg0 * fparg0 + fparg2 * fparg2);
     arg0->mField28 = k * (fparg0 * fparg0 + fparg1 * fparg1);
 }
+
+/* Synthesized from m2c (0x0029B7D8) */
+typedef struct UnkObj29B7D8
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x10];
+    f32 mField14; /* 0x14 */
+    char pad18[0x10];
+    f32 mField28; /* 0x28 */
+    char pad2C[0x14];
+    f32 mField40; /* 0x40 */
+    f32 mField44; /* 0x44 */
+} UnkObj29B7D8;
+
+void func_0029B7D8(UnkObj29B7D8 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
+{
+    f32 volume;
+    f32 mass;
+    f32 turn;
+
+    func_0029B568(arg0);
+    fparg1 = 0.15f < fparg1 ? fparg1 : 0.15f;
+    fparg0 = 0.15f < fparg0 ? fparg0 : 0.15f;
+    volume = ((fparg1 * 3.1415927f * fparg1 * (fparg0 - (2.0f * fparg1))) + (fparg1 * 4.18879f * fparg1 * fparg1)) * fparg2;
+    volume = 0.5f < volume ? volume : 0.5f;
+    arg0->mField44 = volume;
+    arg0->mField40 = mass = 1.0f < volume ? volume : 1.0f;
+    turn = (mass * 0.08333333f * fparg0 * fparg0) + (mass * 0.25f * fparg1 * fparg1);
+    arg0->mField14 = mass * 0.5f * fparg1 * fparg1;
+    arg0->mField28 = arg0->mField00 = turn;
+}

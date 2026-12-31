@@ -1068,3 +1068,64 @@ void func_00185B70(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4, s32 arg
     }
 }
 #endif
+
+void func_005806E8(s32, s32);
+
+/* Synthesized from m2c (0x001844E8) */
+typedef struct UnkObj1844E8
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj1844E8;
+typedef struct UnkObj1844E8_temp_s0
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    char pad3C[0x48];
+    void *mField84; /* 0x84 */
+    void *mField88; /* 0x88 */
+} UnkObj1844E8_temp_s0;
+typedef struct UnkObj1844E8_temp_t3
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj1844E8_temp_t3;
+typedef struct UnkObj1844E8_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj1844E8_elem;
+
+typedef struct UnkObj1844E8_record
+{
+    char pad00[0x30];
+    s32 ready;   /* 0x30 */
+    s32 from;    /* 0x34 */
+    s32 to;      /* 0x38 */
+    char pad3C[0x48];
+    s32 *model;  /* 0x84 */
+    s32 **order; /* 0x88 */
+} UnkObj1844E8_record;
+
+void func_001844E8(UnkObj1844E8 *arg0)
+{
+    UnkObj1844E8_record *item = (UnkObj1844E8_record *)arg0->mField04;
+    s32 count;
+    s32 i;
+
+    if (item->ready != 0 && item->from != 0)
+    {
+        count = item->model != NULL ? (*(s32 **)((((s16 *)&data_00624520)[item->model[2]] * 4) + *(s32 *)&data_006227BC))[5] : 0;
+        item->to = memdbAlloc(count << 6);
+        for (i = 0; i < count; i++)
+        {
+            func_005806E8(item->to + (i << 6), item->from + ((*item->order)[i] << 6));
+        }
+    }
+    else
+    {
+        item->to = 0;
+    }
+}

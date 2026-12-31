@@ -1216,7 +1216,6 @@ s32 func_00375918(s32 arg0)
 
 #include "game/player.h"
 
-extern s32 data_00687674;
 s32 netGetNumLocalPlayers();
 s32 func_001CEA60(void *);
 void func_00249080(s32, void *, f32);
@@ -1241,7 +1240,7 @@ void func_00375AC8(void *arg0, f32 fparg0)
 
     if (((UnkObj375AC8 *)arg0)->mField08 != 2)
     {
-        for (i = 0; i < data_00687674; i++)
+        for (i = 0; i < lvnumplayers; i++)
         {
             player = (UnkObj375AC8_player *)((s32)players + (i * 0x1430));
             if (player->mField04 < netGetNumLocalPlayers() && func_001CEA60(player) == 0)
@@ -1250,4 +1249,30 @@ void func_00375AC8(void *arg0, f32 fparg0)
             }
         }
     }
+}
+
+/* Synthesized from m2c (0x00376040) */
+typedef struct UnkObj376040_temp_t3
+{
+    char pad00[0x4];
+    s16 mField04; /* 0x04 */
+    s16 mField06; /* 0x06 */
+} UnkObj376040_temp_t3;
+
+typedef struct UnkObj376040_record
+{
+    char pad00[4];
+    s16 a; /* 0x04 */
+    s16 b; /* 0x06 */
+    char pad08[0x44];
+} UnkObj376040_record;
+
+void func_00376040(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6)
+{
+    UnkObj376040_record *item;
+
+    func_003760B8(arg0, arg1, arg4, arg5, arg6, 1);
+    item = (UnkObj376040_record *)(data_0069C2CC + (arg0 * 0x4C));
+    item->a = arg2;
+    item->b = arg3;
 }

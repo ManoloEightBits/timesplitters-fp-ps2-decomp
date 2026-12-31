@@ -1202,3 +1202,16 @@ void func_00303ED0(UnkObj303ED0 *arg0)
     }
     return;
 }
+
+/* Synthesized from m2c (0x003030D8) */
+typedef struct UnkObj3030D8
+{
+    char pad00[0x200];
+    s32 mField200; /* 0x200 */
+} UnkObj3030D8;
+
+void func_003030D8(UnkObj3030D8 *arg0)
+{
+    arg0->mField200 = func_00104B28(0x1A7F);
+    ((void (*)(s32, f32, f32, f32, f32))func_0014CE88)((s32)arg0, 0.0f, 0.6f, 0.25f, 0.25f);
+}

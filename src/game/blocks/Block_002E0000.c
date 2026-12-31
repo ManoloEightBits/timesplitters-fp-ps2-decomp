@@ -733,3 +733,18 @@ s32 GetFormat(u16 *arg0)
     }
     return 0;
 }
+
+extern s32 data_0082222C;
+void func_002E4070(s32, s32);
+
+/* Synthesized from m2c (0x002E3FC0) */
+s32 func_002E3FC0(s32 arg0)
+{
+    u32 end = *(volatile u32 *)0x10000000 + *(u32 *)&data_0082222C;
+
+    while (*(volatile u32 *)0x10000000 < end)
+    {
+        func_002E4070(arg0, 0);
+    }
+    return 1;
+}

@@ -769,10 +769,6 @@ extern s16 data_00670600;
 extern s16 data_008177C0[];
 extern s32 data_006708C0;
 
-extern s16 data_00670600;
-extern s16 data_008177C0[];
-extern s32 data_006708C0;
-
 extern s16 data_008177C0[];
 
 /* Synthesized from m2c (0x002C3590) */
@@ -884,5 +880,15 @@ void func_002C0568(s32 arg0, f32 fparg0)
                 break;
             }
         }
+    }
+}
+
+/* Synthesized from m2c (0x002C35E8) */
+void func_002C35E8(u32 arg0)
+{
+    if (data_00670600 != 1)
+    {
+        ((u16 *)&data_008177C0)[data_006708C0++] = arg0 >> 16;
+        ((u16 *)&data_008177C0)[data_006708C0++] = arg0;
     }
 }

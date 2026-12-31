@@ -156,14 +156,14 @@ void func_00104558(void)
 }
 
 s32 func_001057A8(s32);
-s32 func_001056D8();
+s8 *func_001056D8(s8 *arg0);
 
 /* Synthesized from m2c (0x00105AD0) */
-s32 func_00105AD0(void)
+s32 func_00105AD0(s32 arg0)
 {
     s32 temp_v0;
 
-    temp_v0 = func_001056D8();
+    temp_v0 = func_001056D8(arg0);
     if (temp_v0 != 0)
     {
         return func_001057A8(temp_v0 + 2);
@@ -517,4 +517,20 @@ void func_00107718(void)
     }
     func_00107960();
     return;
+}
+
+/* Synthesized from m2c (0x001056D8) */
+s8 *func_001056D8(s8 *arg0)
+{
+    s32 i;
+    s8 *at;
+
+    for (i = 0; at = arg0 + i, i++, func_00105500(at) == 0;)
+    {
+        if (*at == 0)
+        {
+            return NULL;
+        }
+    }
+    return at;
 }

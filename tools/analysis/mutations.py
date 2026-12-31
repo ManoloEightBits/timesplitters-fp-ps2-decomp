@@ -687,6 +687,80 @@ def m_two_steps(lines, rng):
     return lines[:i] + now + lines[i + 1:]
 
 
+def top_level_sum(text):
+    """[(left, operator, right)] for each `+` and `-` between two terms of an expression, outside its parentheses."""
+    depth, out = 0, []
+    for i, c in enumerate(text):
+        depth += (c in '([') - (c in ')]')
+        if not depth and c in '+-' and text[i - 1:i + 2] == f' {c} ' and i > 1:
+            out.append((text[:i - 1], c, text[i + 2:]))
+    return out
+
+
+def m_sum_in_steps(lines, rng):
+    """`x = a + b;` as `x = a;` and `x += b;`, and `x = f();` of a float as `x = 0.0f;` and `x += f();`: another register, and another moment for
+    the second term (func_004B26A0, func_00531B00)."""
+    found = []
+    for i, line in enumerate(lines):
+        m = re.match(r'(\s*)((?:%s)?)(?<![\w])(%s) = ([^=;?]+);$' % (TYPE, IDENT), line)
+        if not m or m[2].strip() in KEYWORDS or re.search(r'\b%s\b' % m[3], m[4]) or re.search(r'[<>!&|]=?', m[4]):
+            continue
+        pad, name = m[1], m[3]
+        kind = m[2].strip() or next((d[1] for x in lines if (d := re.match(r'\s*(\w+) %s\b[^(]*;' % name, x))), '')
+        if '*' in m[2] or any(re.match(r'\s*[\w ]+\*+ ?%s\b[^(]*;' % name, x) for x in lines):
+            continue  # a pointer: the second term would be counted in elements
+        for left, sign, right in top_level_sum(m[4]):
+            if not (sign == '-' and top_level_sum(right)) and left.count('(') == left.count(')'):
+                found.append((i, [f'{pad}{m[2]}{name} = {left};', f'{pad}{name} {sign}= {right};']))
+        if kind == 'f32' and re.fullmatch(r'\w+\(.*\)', m[4]):
+            found.append((i, [f'{pad}{m[2]}{name} = 0.0f;', f'{pad}{name} += {m[4]};']))
+    if not found:
+        return None
+    i, now = rng.choice(found)
+    return lines[:i] + now + lines[i + 1:]
+
+
+def m_walk_in_test(lines, rng):
+    """A pointer that moves at the end of a loop, moved where the test of an `if` reads it: `if (*p++ != 0 && ...)` (func_003DED88)."""
+    found = []
+    for i, line in enumerate(lines):
+        m = re.match(r'(\s*)(%s)(?:\+\+| \+= 1);$' % IDENT, line)
+        if not m:
+            continue
+        for j in range(i - 1, -1, -1):
+            if re.match(r'\s*(do|while|for)\b', lines[j]) and len(indent_of(lines[j])) < len(m[1]):
+                break
+            uses = re.findall(r'\b%s\b' % m[2], lines[j])
+            if uses:
+                if len(uses) == 1 and re.match(r'\s*if \(', lines[j]) and re.search(r'\*%s\b(?!->|\[|\+\+)' % m[2], lines[j]) and indent_of(lines[j]) == m[1]:
+                    found.append((i, j, m[2]))
+                break
+    if not found:
+        return None
+    i, j, name = rng.choice(found)
+    return lines[:j] + [re.sub(r'\*%s\b' % name, f'*{name}++', lines[j], count=1)] + lines[j + 1:i] + lines[i + 1:]
+
+
+def m_limit(lines, rng):
+    """The number a loop counts to, in a local set before it, which a later `N - x` may use too: the pointer of the loop comes before its counter
+    (func_004F5D78)."""
+    found = [(i, m) for i, x in enumerate(lines)
+             if (m := re.match(r'\s*(?:while \(|for \([^;]*; |\} while \()%s <=? (0x[0-9A-Fa-f]+|\d+)[;)]' % IDENT, x))]
+    if not found:
+        return None
+    i, m = rng.choice(found)
+    top, name = i, fresh(lines)
+    if lines[i].lstrip().startswith('}'):
+        while top and not (lines[top].strip() == 'do' and indent_of(lines[top]) == indent_of(lines[i])):
+            top -= 1
+        if lines[top].strip() != 'do':
+            return None
+    used = lines[:i] + [lines[i][:m.start(1)] + name + lines[i][m.end(1):]] + lines[i + 1:]
+    if rng.random() < 0.5:
+        used[i + 1:] = [re.sub(r'(= |return )%s - ' % m[1], r'\g<1>%s - ' % name, x) for x in used[i + 1:]]
+    return used[:top] + [f'{indent_of(lines[top])}s32 {name} = {m[1]};'] + used[top:]
+
+
 def m_whole_float(lines, rng):
     """A whole number stored as a float, from an integer local: the constant is made as the game makes it (func_0040E550)."""
     found = [(i, m) for i, x in enumerate(lines) if (m := re.match(r'\s*[^=;]*(?:->|\.|\]|\*|\+\+\)?)[^=;]* = (-?\d+)\.0f;$', x)) and is_simple(x)]
@@ -701,7 +775,7 @@ def m_whole_float(lines, rng):
     return (lines[:i] + [f'{pad}s32 {name} = {m[1]};'] + [re.sub(r' = %s\.0f;$' % re.escape(m[1]), f' = {name};', x) for x in lines[i:end]] + lines[end:])
 
 
-MUTATORS = [(m_tail, 4), (m_two_steps, 3), (m_whole_float, 2), (m_in_struct, 4), (m_end_return, 2), (m_uncast, 1), (m_ternary, 3), (m_punned_store, 4), (m_cast, 3), (m_onto_parameter, 3), (m_count_down, 2), (m_through, 2), (m_global_pointer, 2),
+MUTATORS = [(m_tail, 4), (m_two_steps, 2), (m_sum_in_steps, 3), (m_walk_in_test, 2), (m_limit, 1), (m_whole_float, 2), (m_in_struct, 4), (m_end_return, 2), (m_uncast, 1), (m_ternary, 3), (m_punned_store, 4), (m_cast, 3), (m_onto_parameter, 3), (m_count_down, 2), (m_through, 2), (m_global_pointer, 2),
             (m_branches, 3), (m_nest, 2), (m_zero, 3), (m_swap, 5), (m_move, 4), (m_wrap, 5), (m_unwrap, 2), (m_temp, 5), (m_inline, 3), (m_alias, 4), (m_reuse, 2),
             (m_split_decl, 3), (m_type, 2), (m_commute, 4), (m_compare, 3), (m_if_else, 2), (m_loop, 2), (m_compound, 2),
             (m_paren, 2), (m_chain, 1)]

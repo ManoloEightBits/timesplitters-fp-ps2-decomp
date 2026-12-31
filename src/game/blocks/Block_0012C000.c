@@ -777,3 +777,20 @@ void func_0012CFB8(UnkObj12CFB8 *arg0)
     p[13] = 0.0f;
     ((void (*)(void *, f32))func_00130EA0)(p, 0.0f);
 }
+
+/* Synthesized from m2c (0x0012C3E0) */
+typedef struct UnkObj12C3E0_record
+{
+    u16 id;
+    char pad02[0x16];
+} UnkObj12C3E0_record;
+
+void func_0012C3E0(s32 arg0, s32 arg1)
+{
+    s32 i;
+
+    for (i = 0; i < arg1; i++)
+    {
+        (*(s32 **)&data_006227BC)[((s16 *)&data_00624520)[((UnkObj12C3E0_record *)(arg0 + 0x10))[i].id]] = 0;
+    }
+}

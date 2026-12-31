@@ -490,3 +490,45 @@ void func_00129638(UnkObj129638 *arg0)
         }
     }
 }
+
+void func_00580458(s32, s32, s32);
+
+/* Synthesized from m2c (0x00129D98) */
+typedef struct UnkObj129D98
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+} UnkObj129D98;
+typedef struct UnkObj129D98_temp_s0
+{
+    char pad00[0x3C];
+    s8 mField3C; /* 0x3C */
+    s8 mField3D; /* 0x3D */
+    s8 mField3E; /* 0x3E */
+} UnkObj129D98_temp_s0;
+
+typedef struct UnkObj129D98_record
+{
+    char pad00[0x3C];
+    s8 fixed;   /* 0x3C */
+    s8 matrix;  /* 0x3D */
+    s8 parent;  /* 0x3E */
+    char pad3F[0x71];
+} UnkObj129D98_record;
+
+void func_00129D98(UnkObj129D98 *arg0, s32 arg1, s32 arg2)
+{
+    s32 *model = (s32 *)arg0->mField04;
+    UnkObj129D98_record *part = (UnkObj129D98_record *)((arg1 * 0xB0) + (s32)((u8 *)model - (*model * 0xB0)));
+
+    if (part->parent >= 0)
+    {
+        func_00129D98(arg0, part->parent, arg2);
+    }
+    if (part->fixed == 0)
+    {
+        func_00580458(arg2, arg2, arg0->mField10 + (part->matrix << 6));
+    }
+}

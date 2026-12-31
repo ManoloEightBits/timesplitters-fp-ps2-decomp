@@ -1552,3 +1552,42 @@ s32 func_002E5770(s32 *arg0)
     }
     return res;
 }
+
+extern char data_00628E50;
+extern s32 data_00687670;
+extern s32 data_00687674;
+
+/* Synthesized from m2c (0x002E5C18) */
+typedef struct UnkObj2E5C18_record
+{
+    char pad00[0x10];
+    u16 id; /* 0x10 */
+    char pad12[0x1E];
+} UnkObj2E5C18_record;
+typedef struct UnkObj2E5C18_lv
+{
+    char pad00[0x14];
+    u8 slot[0x39]; /* 0x14 */
+    u8 kind;       /* 0x4D */
+    char pad4E[2];
+    s32 flags;     /* 0x50 */
+} UnkObj2E5C18_lv;
+
+void func_002E5C18(s32 arg0)
+{
+    s32 count;
+    s32 i;
+
+    if (!(((UnkObj2E5C18_lv *)&lvinfo)->flags & 0x100000) || ((UnkObj2E5C18_lv *)&lvinfo)->kind != 0xA || (((UnkObj2E5C18_lv *)&lvinfo)->flags & 0x40) || data_00687670 == 0x64)
+    {
+        count = data_00687674;
+    }
+    else
+    {
+        count = 2;
+    }
+    for (i = 0; i < count; i++)
+    {
+        func_002E5AE8(((UnkObj2E5C18_record *)&data_006DC1D0)[((UnkObj2E5C18_lv *)&lvinfo)->slot[i]].id, arg0);
+    }
+}

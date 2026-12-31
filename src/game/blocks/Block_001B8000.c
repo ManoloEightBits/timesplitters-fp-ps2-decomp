@@ -9,7 +9,7 @@
 
 s32 memAlloc(s32, s32); // 0x001079D8
 void *func_001BAB08();       // 0x001BAB08
-void func_001BB648();        // 0x001BB648
+void func_001BB648(void);        // 0x001BB648
 extern char data_006541B8;
 extern char data_006737E4;
 extern s32 data_00653010;
@@ -562,4 +562,16 @@ s32 func_001B9098(UnkObj1B9098 *arg0, UnkObj1B9098_arg1 *arg1)
         return 1;
     }
     return 0;
+}
+
+extern s32 data_00653014;
+void func_005D7F08(s32, s32, s32);
+
+/* Synthesized from m2c (0x001BB648) */
+void func_001BB648(void)
+{
+    s32 at = *(s32 *)&data_00653010;
+
+    data_00653014 = 0;
+    func_005D7F08(at, 0, 0x1680);
 }

@@ -157,7 +157,7 @@ s32 func_004DAD78(void)
     return ((UnkObj4DAD78_elem *)(u8 *)(*(s32 *)((currentplayer->mFieldDF8 * 4) + roomprops)))->mField8C == 0x16;
 }
 
-s32 func_004DB220(s32);
+s32 func_004DB220(s32 arg0);
 
 s32 func_004DB370(void *arg0)
 {
@@ -1670,4 +1670,66 @@ void func_004D9568(UnkObj4D9568 *arg0, s32 arg1)
             func_004D9448(arg0);
         }
     }
+}
+
+extern char data_006A7110;
+s32 func_0042B608(s32, s32);
+s32 func_004DB190(s32, s32);
+
+/* Synthesized from m2c (0x004DB220) */
+typedef struct UnkObj4DB220_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x34];
+    s16 mField40; /* 0x40 */
+    char pad42[0x2F6];
+    s32 mField338; /* 0x338 */
+    char pad33C[0x368];
+    s32 mField6A4; /* 0x6A4 */
+} UnkObj4DB220_elem;
+
+typedef struct UnkObj4DB220_record
+{
+    char pad00[0x338];
+    s32 mField338; /* 0x338 */
+} UnkObj4DB220_record;
+
+s32 func_004DB220(s32 arg0)
+{
+    s32 result = 0;
+    s32 n;
+
+    if (arg0 != -1)
+    {
+        if (data_006B4D74 != 0)
+        {
+            n = *(s32 *)((u8 *)func_00142138() + 0x6A4);
+            if (data_00628E9D == 0xA)
+            {
+                n = *(s16 *)((u8 *)MM_FileGetChunk(mmtempbuffer, 0xC77668) + 0x40);
+            }
+            if (n < 10)
+            {
+                result = *(s32 *)((arg0 * 4) + (s32)func_0042B608(0, n - 10) + 8);
+            }
+            else
+            {
+                result = func_004DB190(arg0, n - 10);
+            }
+        }
+        else
+        {
+            n = *(s16 *)((u8 *)MM_FileGetChunk(mmtempbuffer, 0xC77668) + 0x40);
+            if (n < 10)
+            {
+                result = ((UnkObj4DB220_record *)((((n * 17) + arg0) * 4) + (s32)&data_006A7110))->mField338;
+            }
+            else
+            {
+                result = func_004DB190(arg0, n - 10);
+            }
+        }
+    }
+    return result;
 }

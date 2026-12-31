@@ -2079,6 +2079,24 @@ class NewMutations(unittest.TestCase):
         self.assertEqual(self.step('m_two_steps', '    for (n = a - 1; n >= 0; n--)'), {'    for (n = a; --n >= 0;)'})
         self.assertEqual(self.step('m_two_steps', '    for (n = a; --n >= 0;)'), {'    for (n = a - 1; n >= 0; n--)'})
 
+    def test_sum_in_steps(self):
+        self.assertEqual(self.step('m_sum_in_steps', '    s32 n = a * 4 + (b - 1);'), {'    s32 n = a * 4;\n    n += (b - 1);'})
+        self.assertEqual(self.step('m_sum_in_steps', '    n = a - b + c;'), {'    n = a - b;\n    n += c;'})
+        self.assertEqual(self.step('m_sum_in_steps', '    f32 w = f(a);'), {'    f32 w = 0.0f;\n    w += f(a);'})
+        self.assertEqual(self.step('m_sum_in_steps', '    f32 w;\n    w = f(a);'), {'    f32 w;\n    w = 0.0f;\n    w += f(a);'})
+        for same in ('    n = n + 1;', '    u8 *p;\n    p = q + 4;', '    s32 n = f(a + b);', '    x = a < b + 1;'):
+            self.assertEqual(self.step('m_sum_in_steps', same), set())
+
+    def test_pointer_that_moves_in_the_test(self):
+        loop = '    do\n    {\n        if (%s != 0)\n        {\n            f();\n        }\n%s        i++;\n    } while (i < n);'
+        self.assertEqual(self.step('m_walk_in_test', loop % ('*p', '        p += 1;\n')), {loop % ('*p++', '')})
+        self.assertEqual(self.step('m_walk_in_test', loop % ('*p', '        g(p);\n        p += 1;\n')), set())
+
+    def test_limit_in_a_local(self):
+        self.assertIn('    s32 tmp1 = 8;\n    while (i < tmp1)\n    {\n        i++;\n    }\n    n = tmp1 - i;', self.step('m_limit', '    while (i < 8)\n    {\n        i++;\n    }\n    n = 8 - i;'))
+        self.assertEqual(self.step('m_limit', '    do\n    {\n        i++;\n    } while (i < 0x10);'), {'    s32 tmp1 = 0x10;\n    do\n    {\n        i++;\n    } while (i < tmp1);'})
+        self.assertEqual(self.step('m_limit', '    while (i < n)\n    {\n    }'), set())
+
     def test_whole_float_from_an_integer(self):
         self.assertIn('    s32 tmp1 = 1;\n    p->x = tmp1;\n    p->y = 0.5f;\n    p->z = tmp1;',
                       self.step('m_whole_float', '    p->x = 1.0f;\n    p->y = 0.5f;\n    p->z = 1.0f;'))

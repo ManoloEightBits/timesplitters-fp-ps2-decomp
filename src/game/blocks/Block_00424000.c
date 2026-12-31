@@ -433,3 +433,62 @@ void func_00427E68(s32 arg0, u32 arg1, s32 *arg2)
         func_002E0F48();
     }
 }
+
+s32 func_00199580();
+
+/* Synthesized from m2c (0x00425E68) */
+typedef struct UnkObj425E68
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj425E68;
+typedef struct UnkObj425E68_temp_s0
+{
+    char pad00[0x20];
+    s32 mField20; /* 0x20 */
+    char pad24[0x9B8];
+    s32 mField9DC; /* 0x9DC */
+    char pad9E0[0x158];
+    s32 mFieldB38; /* 0xB38 */
+} UnkObj425E68_temp_s0;
+
+typedef struct UnkObj425E68_record
+{
+    char pad00[0x20];
+    s32 state;  /* 0x20 */
+    char pad24[0x9B8];
+    s32 next;   /* 0x9DC */
+    char pad9E0[0x158];
+    s32 timer;  /* 0xB38 */
+} UnkObj425E68_record;
+
+s32 func_00425E68(UnkObj425E68 *arg0, s32 arg1)
+{
+    UnkObj425E68_record *chr = (UnkObj425E68_record *)arg0->mField7C;
+    s32 result = 0;
+
+    if (arg1 != 1)
+    {
+        if (arg1 == 2)
+        {
+            result = chr->state == 2 ? -1 : -2;
+        }
+    }
+    else
+    {
+        if (chr->state != 2)
+        {
+            if (chr->state != 3)
+            {
+                func_00425DE0(func_00199580());
+            }
+            chr->timer = 0;
+            if (chr->state != 3)
+            {
+                chr->next = 3;
+            }
+        }
+        result = -1;
+    }
+    return result;
+}

@@ -1211,6 +1211,17 @@ that were never there. Written again as plain C from what the draft does, about 
 - **The old value stored, then the counter:** `*p = n++;` (`func_003970D8`); the drafts read it as the new one.
 - **A base address in a register of its own, with offsets from it:** a local pointer to a global structure (`func_00465B90`), or a structure with the
   array inside (`func_004695D8`).
+- **The random search's best form is a guide to what differs, not a draft to edit.** Thirty functions of the two-hour run matched when written again from the
+  game's instructions as plain C, most in one or two tries. What was missing in those that took more:
+  - a constant shifted with the value (`(a ? 3 : 0) << 28` becomes `a ? 0x30000000 : 0`): the unshifted value in a local (`func_002CD5D8`);
+  - `movn` for `movz`: the condition of the `?:` the other way round, `!other ? a : b` (`func_002EE748`); `beql` for `bnel` the same with `if` (`func_0032A310`, `func_004A54B0`);
+  - an offset added to the base instead of kept in the load: the field read through a structure (`func_002EE748`), or the address made with integers,
+    `*(s32 *)((i * 4) + (s32)base - 0x20)` with `base` a local (`func_0032A310`);
+  - three pointers of a table made in another order: the field the loop's body reads, in a local declared there (`func_004B3AC0`);
+  - `found` as a variable with `break` for `return p;` (`func_00381318`); stores in another order around a `NULL`: the pointer in a local (`func_004C4CE0`);
+  - a `do`/`while` or `goto` where every `for` rotates the loop (`func_001056D8`); `n` read before the call that uses it (`func_001BB648`).
+- **Two constants of a function can be swapped and still match** in `draft_edits.py` (`func_003030D8`: 0.6 and 0.25; `func_004B3AC0`: 0.1 and 6.0). Read their values in the game;
+  `rebuild.py` finds the ones that slip by (`check_all.py` runs it).
 - **Constants do not count in `verify.py`:** it checks the code, and an address in the function's own `.rodata` is left out. `rebuild.py` compares the data and says
   "uses data from its own object file that the game's copy doesn't confirm": the function is not done. In `func_00358048` the compiler sorts the blocks of a
   `switch` by their number of `case` labels, whatever the order in the source, and the game has them in another order.

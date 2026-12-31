@@ -219,7 +219,8 @@ void func_00447B50(s32 arg0)
     ((UnkObj447B50_temp_v0 *)temp_v0)->mField224 = (s32) (((UnkObj447B50_temp_v0 *)temp_v0)->mField224 ^ 2);
 }
 
-void func_00446328();
+struct UnkObj446328_arg2;
+void func_00446328(s32 arg0, s32 arg1, struct UnkObj446328_arg2 *arg2);
 void func_00151568(s32, s32, s32, f32);
 void func_00159B80(s32, f32);
 
@@ -662,7 +663,7 @@ extern s32 *thistexbuf;
 s32 func_00306518(s32, s8);
 s32 miscTextureGetNum(s32);
 void func_0044DF10(s32, s32, s32, s32, s32, f32);
-void func_002D0960(s32);
+void dlSetBlend(s32);
 void dlSelectTextureKick(s32);
 void func_002DB8F0(s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32);
 
@@ -701,7 +702,37 @@ void func_00444E48(UnkObj444E48 *arg0, UnkObj444E48_arg1 *arg1, UnkObj444E48_arg
     entry = (UnkObj444E48_texture *)(texture * sizeof(UnkObj444E48_texture) + **list);
     width = entry->mField4C * 16;
     height = entry->mField52 * 16;
-    func_002D0960(1);
+    dlSetBlend(1);
     dlSelectTextureKick(texture);
     func_002DB8F0(0, 0, width, height, colour, colour, colour, colour, left - 5.0f, arg2->mField04 - 5.0f, right + 5.0f, arg2->mField0C + 5.0f);
+}
+
+void dlFillRectangle(s32, s32, s32, s32, s32);
+void dlDrawLine(s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00446328) */
+typedef struct UnkObj446328_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj446328_arg2;
+
+void func_00446328(s32 arg0, s32 arg1, UnkObj446328_arg2 *arg2)
+{
+    s32 x;
+    s32 y;
+
+    if (data_006B5B4C == 2)
+    {
+        x = (s32)(arg2->mField00 + (((arg2->mField08 - arg2->mField00) - 100.0f) * 0.5f));
+        y = (s32)(arg2->mField04 + (((arg2->mField0C - arg2->mField04) - 20.0f) * 0.5f));
+        dlFillRectangle(x, y, (s32)((f32)x + (*(f32 *)&data_006B5B48 * 100.0f)), y + 20, 0x1836607F);
+        dlDrawLine(x, y, x + 100, y, 0x7F7F7F7F);
+        dlDrawLine(x, y, x, y + 20, 0x7F7F7F7F);
+        dlDrawLine(x, y + 20, x + 100, y + 20, 0x7F7F7F7F);
+        dlDrawLine(x + 100, y, x + 100, y + 20, 0x7F7F7F7F);
+    }
+    return;
 }

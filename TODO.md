@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-30)
 
-State: 11,131 functions, 27.984% of the EE code (game 25.325%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
+State: 11,161 functions, 28.091% of the EE code (game 25.445%, libraries 51.106%), rebuild byte-identical, no permuter running. First run
 `python3 tools/check_all.py` and `tools/py tools/test_tools.py`. Then, in this order:
 
 1. **The speech codec, `0x005B4FF8..0x005C55D8`, by hand.** 241 of its 274 functions match; 33 are left, and the drafts read well. Write the
@@ -68,6 +68,10 @@ State: 11,131 functions, 27.984% of the EE code (game 25.325%, libraries 51.106%
    started within 12 words. Result: 2,507 drafts, 19.6 million tries, 21 functions, and 4 more from `polish --near 12`; all of them are in `src/` as plain C. 467 drafts are
    nearer (saved). Of the 21, 9 started more than 12 words away and 4 more than 24 (`func_001600F0`, `func_0033BC78`, `func_004B26A0`, `func_00531B00`): the wide limit was worth it. Left: 204 drafts that still
    have no first form (`repair_drafts.py` prints their errors).
+   **The nearest of those 467 by hand, and the new patterns as rewrites** (the owner's choice, 2026-12-30): 30 functions (5,608 B) are in, and `mutations.py` has
+   `m_sum_in_steps`, `m_walk_in_test` and `m_limit` (pilot, 20 s each on 18 drafts the long run had already searched: 0 matches, 0 nearer). Left, best form kept: `func_004D67A8` (0.5/17: `count` and `i` swap registers),
+   `func_00149208`, `func_00318928` (2.5), `func_004D4510` (3.5), `func_00236068`, `func_0019F120`, `func_00223D88`, `func_00306C88` (4.5), `func_004D5B50` (5.5), `func_00109108` (6.5),
+   `func_00295648`, `func_001637F8` (7.5), `func_00161440`. Not looked at: about 25 of the nearest 60. Another run waits for the owner.
 5. **Names with one proof only** (`docs/BINARY.md`, last paragraphs of "Second sweep of 2026-12-29" and "Sweep of 2026-12-30"): `obEnd`, `musicStopClose`,
    `controllerTick`, `loadingReset`, `bumpmapEnd`, `ambientlightPreload`, `csPreLoad`, `soundRestart`. The new names give more context to `ts2_calls.py votes` and `lay`.
 6. **Readability:** `func_00124050`, `func_001B5230`, `func_001C9560`, `func_00250CA8`, `func_0033ED18`, `func_0047D9B0`, `func_004BE300` and

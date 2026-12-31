@@ -354,3 +354,52 @@ s32 func_003DED88(s32 arg0)
     }
     return 0;
 }
+
+/* Synthesized from m2c (0x003DC590) */
+typedef struct UnkObj3DC590
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj3DC590;
+typedef struct UnkObj3DC590_var_t3
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    char pad68[0x4];
+    f32 mField6C; /* 0x6C */
+} UnkObj3DC590_var_t3;
+
+typedef struct UnkObj3DC590_vec3
+{
+    f32 x;
+    f32 y;
+    f32 z;
+} UnkObj3DC590_vec3;
+typedef struct UnkObj3DC590_record
+{
+    char pad00[0x64];
+    UnkObj3DC590_vec3 pos; /* 0x64 */
+} UnkObj3DC590_record;
+
+s32 func_003DC590(UnkObj3DC590 *arg0, s32 arg1, void **arg2)
+{
+    UnkObj3DC590_vec3 pos;
+    s32 i;
+
+    pos.x = arg0->mField64;
+    pos.y = arg0->mField68;
+    pos.z = arg0->mField6C;
+    for (i = 0; i < arg1; i++)
+    {
+        f32 dx = ((UnkObj3DC590_record **)arg2)[i]->pos.x - pos.x;
+        f32 dz = ((UnkObj3DC590_record **)arg2)[i]->pos.z - pos.z;
+
+        if ((dx * dx) + (dz * dz) < 6.25f)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}

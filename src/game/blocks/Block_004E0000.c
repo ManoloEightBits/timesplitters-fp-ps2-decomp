@@ -14,7 +14,7 @@ struct UnkObj4E0A68;
 s32 func_004E0A68(struct UnkObj4E0A68 *arg0);      // 0x004E0A68
 void func_004E1898();     // 0x004E1898
 void func_004E1DD0();     // 0x004E1DD0
-void func_004E3D90(s32);  // 0x004E3D90
+void func_004E3D90(s32 arg0);  // 0x004E3D90
 extern s32 data_006D6C10;
 extern s32 data_006D6C1C;
 extern s32 data_006D6C20;
@@ -876,4 +876,75 @@ s32 func_004E35E0(s32 arg0, UnkObj4E35E0_arg1 *arg1)
 void func_004E3FF8(s32 arg0, s32 arg1, f32 fparg0)
 {
     func_004E3F18(arg0, 0, arg1, 0, fparg0);
+}
+
+void func_004E3BF0(f32);
+void dlSetClipTag(s32);
+void func_004E37A8(void *);
+
+/* Synthesized from m2c (0x004E3D90) */
+typedef struct UnkObj4E3D90_temp_t2
+{
+    char pad00[0x58];
+    s32 mField58; /* 0x58 */
+} UnkObj4E3D90_temp_t2;
+typedef struct UnkObj4E3D90_var_s0
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x18];
+    s32 mField24; /* 0x24 */
+    s32 mField28; /* 0x28 */
+} UnkObj4E3D90_var_s0;
+
+typedef struct UnkObj4E3D90_record
+{
+    char pad00[8];
+    s32 parts;   /* 0x08 */
+    s32 v[5];    /* 0x0C */
+    char pad20[4];
+    s32 kind;    /* 0x24 */
+    s32 owner;   /* 0x28 */
+} UnkObj4E3D90_record;
+typedef struct UnkObj4E3D90_part
+{
+    char pad00[0x2C];
+} UnkObj4E3D90_part;
+typedef struct UnkObj4E3D90_flags
+{
+    char pad00[0x58];
+    s32 flags; /* 0x58 */
+} UnkObj4E3D90_flags;
+
+void func_004E3D90(s32 arg0)
+{
+    UnkObj4E3D90_record *item;
+    s32 i;
+    s32 j;
+    s32 parts;
+
+    for (i = data_00832BB8; --i >= 0;)
+    {
+        item = (UnkObj4E3D90_record *)((i * 0x2C) + (s32)&data_00832638);
+        dlSetClipTag(1);
+        if (item->owner == arg0)
+        {
+            parts = item->parts;
+            for (j = 4; j >= 0; j--)
+            {
+                if (parts != 0 && item->v[j] > 0)
+                {
+                    ((UnkObj4E3D90_flags *)((item->v[j] * 0x2C) + parts))->flags &= ~1;
+                }
+            }
+            if (item->kind == 1)
+            {
+                func_004E37A8(item);
+            }
+        }
+    }
+    if (data_00832BBC > 0.0f)
+    {
+        func_004E3BF0(data_00832BBC);
+    }
 }

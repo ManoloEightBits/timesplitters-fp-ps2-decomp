@@ -935,3 +935,70 @@ void func_003281C8(UnkObj3281C8 *arg0)
     }
     func_001ACE08(e, other);
 }
+
+extern s32 data_0068BE60;
+extern s32 data_008282E8;
+extern s32 data_00828340;
+extern char data_00828360;
+
+/* Synthesized from m2c (0x0032A310) */
+typedef struct UnkObj32A310
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x24];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x64];
+    u16 mField94; /* 0x94 */
+} UnkObj32A310;
+typedef struct UnkObj32A310_var_t0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x8];
+    s32 mField0C; /* 0x0C */
+} UnkObj32A310_var_t0;
+typedef struct UnkObj32A310_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj32A310_elem;
+
+typedef struct UnkObj32A310_record
+{
+    s32 id;
+    s32 mField04;
+    s32 mField08;
+    s32 mField0C;
+} UnkObj32A310_record;
+
+void func_0032A310(UnkObj32A310 *arg0)
+{
+    s32 *low = (s32 *)&data_00828360;
+    s32 i;
+    s32 id;
+
+    func_0032A2C0(arg0);
+    if (arg0->mField94 == 0x30A)
+    {
+        data_008282E8 = arg0->mField2C;
+    }
+    else
+    {
+        for (i = 0; i < 10; i++)
+        {
+            if (((UnkObj32A310_record *)&data_0068BE60)[i].id == arg0->mField94)
+            {
+                ((UnkObj32A310_record *)&data_0068BE60)[i].mField0C = *(s32 *)((u8 *)arg0->mField04 + 4);
+                if (i >= 8)
+                {
+                    *(s32 *)((i * 4) + (s32)low - 0x20) = arg0->mField2C;
+                }
+                else
+                {
+                    ((s32 *)&data_00828340)[i] = arg0->mField2C;
+                }
+                return;
+            }
+        }
+    }
+}

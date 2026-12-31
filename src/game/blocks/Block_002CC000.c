@@ -1114,3 +1114,21 @@ void dlSelectTextureKick(s32 arg0)
     }
     UnkObj2CFAC0_ref(6, &data_00672710, 0x11000000, 0);
 }
+
+/* Synthesized from m2c (0x002CD5D8) */
+void setToIPUtags(s32 arg0, s32 arg1, s32 arg2)
+{
+    s64 *tag = (s64 *)(arg0 | 0x20000000);
+    s32 n;
+    s32 id;
+
+    while (arg2 > 0)
+    {
+        n = arg2 > 0xFFFF0 ? 0xFFFF0 : arg2;
+        arg2 -= n;
+        id = arg2 != 0 ? 3 : 0;
+        *tag = ((s64)arg1 << 32) | ((s64)id << 28) | (u64)((u32)((n + 0xF) & ~0xF) >> 4);
+        arg1 += n;
+        tag += 2;
+    }
+}

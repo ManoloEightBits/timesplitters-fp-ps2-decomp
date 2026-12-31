@@ -661,7 +661,7 @@ block_10:
 extern s32 data_0064604C;
 extern s32 data_00646054;
 extern s32 bgNumRooms;
-void func_00165150(s32);
+void func_00165150(s32 arg0);
 
 /* Synthesized from m2c (0x00165200) */
 typedef struct UnkObj165200_var_t3
@@ -954,4 +954,70 @@ void func_00165798(s32 arg0, s32 arg1)
             func_00164980(arg0, buffer, size);
         }
     }
+}
+
+extern s32 roombb;
+
+/* Synthesized from m2c (0x00165150) */
+typedef struct UnkObj165150_temp_a0
+{
+    void *mField00; /* 0x00 */
+    char pad04[0xAE];
+    u16 mFieldB2; /* 0xB2 */
+} UnkObj165150_temp_a0;
+typedef struct UnkObj165150_temp_a7
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x14];
+    s32 mField18; /* 0x18 */
+} UnkObj165150_temp_a7;
+typedef struct UnkObj165150_var_t0
+{
+    char pad00[0x9C];
+    s32 mField9C; /* 0x9C */
+} UnkObj165150_var_t0;
+typedef struct UnkObj165150_var_t3
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj165150_var_t3;
+
+typedef struct UnkObj165150_record
+{
+    f32 a[3][5];  /* 0x00 */
+    char pad3C[0x18];
+    s32 b[3];     /* 0x54 */
+    char pad60[0x3C];
+    s32 c;        /* 0x9C */
+    char padA0[0x10];
+} UnkObj165150_record;
+
+void func_00165150(s32 arg0)
+{
+    s32 i;
+    s32 j;
+    s32 *set = *(s32 **)((arg0 * 0xB4) + roombb);
+    UnkObj165150_record *e;
+
+    ((u16 *)((arg0 * 0xB4) + roombb))[0x59] |= 0x40;
+    e = (UnkObj165150_record *)((s32)set - (set[0] * 0xB0));
+    for (i = 0; i < set[0]; i++)
+    {
+        UnkObj165150_record *q = &e[i];
+
+        q->c = 0;
+        for (j = 0; j < 3; j++)
+        {
+            q->b[j] = 0;
+            q->a[j][0] = 0.0f;
+            q->a[j][1] = 0.0f;
+            q->a[j][2] = 0.0f;
+            q->a[j][4] = 0.0f;
+            q->a[j][3] = 0.0f;
+        }
+    }
+    set[6] = 0;
 }

@@ -200,3 +200,41 @@ void func_003223F0(UnkObj3223F0 *arg0, UnkObj3223F0_arg1 *arg1, f32 fparg0)
         }
     }
 }
+
+extern s32 gameframe;
+extern char data_00669400;
+
+/* Synthesized from m2c (0x00320FC8) */
+typedef struct UnkObj320FC8
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj320FC8;
+typedef struct UnkObj320FC8_temp_t1
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    char pad14[0x20];
+    f32 mField34; /* 0x34 */
+} UnkObj320FC8_temp_t1;
+
+typedef struct UnkObj320FC8_record
+{
+    char pad00[0x10];
+    s32 kind;  /* 0x10 */
+    char pad14[0x20];
+    f32 base;  /* 0x34 */
+} UnkObj320FC8_record;
+
+f32 func_00320FC8(UnkObj320FC8 *arg0, f32 fparg0, f32 fparg1)
+{
+    UnkObj320FC8_record *state = (UnkObj320FC8_record *)arg0->mField7C;
+    f32 x;
+
+    if (state->kind == 1)
+    {
+        return (((((*(f32 *)((((s32)(((f32)gameframe * 0.22f * 325.9493f) + 0.5f) & 0x7FF) * 4) + (s32)&data_00669400)) * 0.5f) + 0.5f) * 0.1f) + state->base) + 0.02f;
+    }
+    x = fparg0 * fparg1;
+    return (x * x) + state->base;
+}
