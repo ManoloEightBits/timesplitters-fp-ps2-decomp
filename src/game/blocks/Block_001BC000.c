@@ -83,9 +83,9 @@ void func_001BEB90(UnkObj1BEB90 *arg0)
     ((UnkObj1BEB90_elem *)(u8 *)(&data_007FAB50))->mField08 = (f32) (((UnkObj1BEB90_elem *)(u8 *)(&data_007FAB50))->mField08 + arg0->mField08);
 }
 
-extern s32 data_00653048;
-extern s32 data_0065304C;
-extern f32 data_00653050;
+extern s32 viewprop_angx;
+extern s32 viewprop_angy;
+extern f32 viewprop_dist;
 extern f32 data_00653A78;
 void *memAlloc(s32, s32);
 void camRestart(void);
@@ -125,10 +125,10 @@ void camReset(void)
         var_t2 += 0x1000;
     } while (var_t1 < 6);
     camRestart();
-    data_00653048 = 0;
-    data_00653050 = 2.0f;
+    viewprop_angx = 0;
+    viewprop_dist = 2.0f;
     data_00653A78 = 1.0f;
-    data_0065304C = 0;
+    viewprop_angy = 0;
 }
 
 /* Synthesized from m2c (0x001BECD8) */

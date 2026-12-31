@@ -10,10 +10,10 @@
 
 void memAlloc(s32);         // 0x001079D8
 void func_005DA1B8(void *, s32); // 0x005DA1B8
-extern s32 data_0061E610;
-extern s32 data_0061E614;
-extern s32 data_0061E618;
-extern s32 data_0061E61C;
+extern s32 mcardresult;
+extern s32 mcardstate;
+extern s32 port;
+extern s32 slot;
 extern s32 read_buffer;
 extern s32 data_0061E848;
 extern s32 write_buffer;
@@ -40,8 +40,8 @@ void func_00115F88(s32 arg0, s32 arg1, s32 arg2)
     data_0079E5C0 = arg0;
     data_0079E5C4 = arg1;
     data_0079E5C8 = arg2;
-    data_0061E610 = 0;
-    data_0061E614 = 1;
+    mcardresult = 0;
+    mcardstate = 1;
 }
 
 void func_00115FD0(s32 arg0, s32 arg1, s32 arg2)
@@ -49,41 +49,42 @@ void func_00115FD0(s32 arg0, s32 arg1, s32 arg2)
     data_0079E5C0 = arg0;
     data_0079E5C4 = arg1;
     data_0079E5C8 = arg2;
-    data_0061E610 = 0;
-    data_0061E614 = 1;
+    mcardresult = 0;
+    mcardstate = 1;
 }
 
-void func_00116018(s32 arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab mcardSelectCard (mcard/mcard.c)
+void mcardSelectCard(s32 arg0, s32 arg1)
 {
-    data_0061E618 = arg0;
-    data_0061E61C = arg1;
+    port = arg0;
+    slot = arg1;
 }
 
 void func_00116048()
 {
-    data_0061E614 = 0;
+    mcardstate = 0;
 }
 
 void func_00116070()
 {
-    data_0061E614 = 6;
-    data_0061E610 = 0;
+    mcardstate = 6;
+    mcardresult = 0;
 }
 
 void func_001160A0(s32 arg0, s32 arg1)
 {
     data_0079E5CC = arg0;
     data_0079E5D0 = arg1;
-    data_0061E614 = 8;
-    data_0061E610 = 0;
+    mcardstate = 8;
+    mcardresult = 0;
 }
 
 // name: TS2 OPM53 SCUS-97176 symtab mcardFileExists (mcard/mcard.c)
 void mcardFileExists(s32 arg0)
 {
     func_005DA1B8(&data_0079ED98, arg0);
-    data_0061E614 = 0xA;
-    data_0061E610 = 0;
+    mcardstate = 0xA;
+    mcardresult = 0;
 }
 
 // name: TS2 OPM53 SCUS-97176 symtab mcardFileRead (mcard/mcard.c)
@@ -93,8 +94,8 @@ void mcardFileRead(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     read_buffer = arg1;
     data_0061E848 = arg2;
     data_0079ED0C = arg3;
-    data_0061E610 = 0;
-    data_0061E614 = 0x20;
+    mcardresult = 0;
+    mcardstate = 0x20;
 }
 
 // name: TS2 OPM53 SCUS-97176 symtab mcardFileWrite (mcard/mcard.c)
@@ -105,18 +106,18 @@ void mcardFileWrite(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     write_len = arg2;
     write_overwriteok = arg3;
     data_0079ED90 = arg4;
-    data_0061E614 = 0x28;
-    data_0061E610 = 0;
+    mcardstate = 0x28;
+    mcardresult = 0;
 }
 
 s32 func_001163E8()
 {
-    return data_0061E610;
+    return mcardresult;
 }
 
 void func_00116410(s32 arg0)
 {
-    data_0061E610 = arg0;
+    mcardresult = arg0;
 }
 
 s32 func_00116438(s32 arg0)
@@ -521,8 +522,8 @@ void mcardMkdir(s32 arg0, s32 arg1, s32 arg2)
     mkdir_overwriteok = arg1;
     mkdir_copyprotect = arg2;
     data_0079EC80 = 0;
-    data_0061E614 = 0xE;
-    data_0061E610 = 0;
+    mcardstate = 0xE;
+    mcardresult = 0;
     return;
 }
 
@@ -549,8 +550,8 @@ void mcardCheckDir(s32 arg0)
     func_005DA1B8(&data_0079E5D8, var_s1);
     data_0079E658 = arg0;
     data_0079EC80 = 0;
-    data_0061E614 = 0x10;
-    data_0061E610 = 0;
+    mcardstate = 0x10;
+    mcardresult = 0;
     return;
 }
 

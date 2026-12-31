@@ -124,9 +124,11 @@ def loads_float(words, offset):
     return False
 
 
-def same_data(ro_bytes, ro_relocs, symbols, ours, game, theirs, text_index, base, is_float=False):
+def same_data(ro_bytes, ro_relocs, symbols, ours, game, theirs, text_index, base, is_float=False, address_of=None):
     """Whether the object's .rodata at `ours` is the game's data at `theirs`: a jump table of the function (each
-    entry an R_MIPS_32 to its own section, equal to the game's target), a string, or an 8- or 4-byte constant.
+    entry an R_MIPS_32 to its own section, equal to the game's target), the address of another function or variable
+    (an initialiser such as `{ func_00163600 }`; `address_of(symbol)` gives where the game has it), a string, or an
+    8- or 4-byte constant.
     `is_float`: `lwc1` reads it (loads_float()), so it is a 4-byte constant even if its bytes look like text (48.1f is "ff@B")."""
     if is_float:
         return 0 <= ours <= len(ro_bytes) - 4 and game.read(theirs, 4) == ro_bytes[ours:ours + 4]
@@ -134,6 +136,11 @@ def same_data(ro_bytes, ro_relocs, symbols, ours, game, theirs, text_index, base
         first = ours
         while ours in ro_relocs:
             kind, sym = ro_relocs[ours]
+            if ours == first and kind == verify.R_MIPS_32 and symbols[sym][4] != text_index:
+                at = address_of(symbols[sym]) if address_of else None
+                entry = game.read(theirs, 4)
+                return (at is not None and entry is not None
+                        and struct.unpack('<I', entry)[0] == at + struct.unpack_from('<I', ro_bytes, ours)[0])
             if ours != first and (kind != verify.R_MIPS_32 or symbols[sym][4] != text_index):
                 break  # a jump table ends where the next function's starts
             entry = game.read(theirs, 4)
@@ -167,6 +174,14 @@ def resolve_local_data(source, dest, addresses, game):
     symbols = obj.symbols()
     index_of = {s['name']: i for i, s in enumerate(obj.sections)}
     resolved = set()
+
+    def address_of(symbol):
+        """The game's address of a named symbol, or of the function whose section the symbol stands for."""
+        name, _, _, kind, section = symbol
+        if kind == STT_SECTION and 0 < section < len(obj.sections):
+            name = function_of(obj.sections[section]['name'])
+        return addresses.get(name)
+
     local = {index_of[n]: (obj.contents(obj.sections[index_of[n]]), obj.relocations(index_of[n]))
              for n in ('.rodata', '.rdata', '.sdata') if n in index_of}
     for rel_sec in obj.sections:
@@ -212,7 +227,7 @@ def resolve_local_data(source, dest, addresses, game):
                 continue
             fits = {t for t in ((h << 16) + sext16(theirs[offset] & 0xFFFF) for h in highs)
                     if same_data(*local[section], symbols, start + sext16(ours(offset) & 0xFFFF), game, t,
-                                 rel_sec['info'], base, is_float=loads_float(words_of, offset))}
+                                 rel_sec['info'], base, is_float=loads_float(words_of, offset), address_of=address_of)}
             if len(fits) > 1 and pair is not None and ours(pair) >> 16 & 31 == ours(offset) >> 21 & 31:
                 # an empty string is found at many addresses: the one its own %hi gives
                 fits &= {((theirs[pair] & 0xFFFF) << 16) + sext16(theirs[offset] & 0xFFFF)}

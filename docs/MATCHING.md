@@ -1178,7 +1178,7 @@ From some 60 drafts that differed in 1 to 6 words after the permuter:
 that were never there. Written again as plain C from what the draft does, about half match at the first try.
 
 - **`andi 0xFF` for the game's `daddu`** (20 drafts): a `(u8)` put there to keep an instruction. The copy the game has comes from the structure:
-  - `v = c ? a : v` is an early return: `if (c) return a; return v;` (`func_00222F80`, `func_004F6A08`);
+  - `v = c ? a : v` is an early return: `if (c) return a; return v;` (`decalGetRoomFromProp`, `func_004F6A08`);
   - the value comes from an inline function with several returns (`func_001AD3B0`; `propFromHandle64A4D4()` in `func_004D30D8` and `func_0029E578`);
   - a list walked with a `for` whose step is the last statement (`func_001D4C98`).
 - **`(x & BIT) != 0` in a `return`** becomes a shift and `andi 1`; `s32 flag = x & BIT; return flag != 0;` gives the `sltu $v0, $zero` of the game
@@ -1220,6 +1220,17 @@ that were never there. Written again as plain C from what the draft does, about 
   - three pointers of a table made in another order: the field the loop's body reads, in a local declared there (`func_004B3AC0`);
   - `found` as a variable with `break` for `return p;` (`func_00381318`); stores in another order around a `NULL`: the pointer in a local (`func_004C4CE0`);
   - a `do`/`while` or `goto` where every `for` rotates the loop (`func_001056D8`); `n` read before the call that uses it (`func_001BB648`).
+- **What eighteen more drafts needed (2026-12-31):**
+  - the draft's logic was the wrong way round and hid in a register or a `movz` (`func_002D0EF8`, `func_00478F50`): read the branch in the game, not in the draft;
+  - a list whose links and head are pointers, with one link cleared as an integer: `*(s32 *)&node->next = 0` lets the head's address be made first (`func_0021CDC8`);
+  - a pointer stored in a field declared `s32` moves the store after the loads of the next statements (`func_001F59F8`);
+  - an array filled with integers, declared `void *[2]`, does not alias the `s32` field changed next (`func_00163BF0`);
+  - a pointer read again after each `f32` store through it: the cells are a union (`func_001F87C8`);
+  - `daddu $v0, $t5` before the epilogue: the function returns a 64-bit variable set from an `s32` local (`func_0052FBD8`);
+  - `sd` of a call's result where the block declares the function `s32`: call it through its real type, `((s64 (*)(void))f)()`, with the element's address in a local (`func_00543C88`);
+  - a byte global stored and then read again as the index (`func_0049C920`); `index++` in a statement of its own keeps the `addiu` before the shift (`func_00112F78`);
+  - `||` with the inner `&&` for three tests with one result (`func_002EF320`); two `return` of the same constant, the `NULL` test first (`func_00130CE8`).
+  Two more give most of a function but not all: a field declared `volatile` keeps two equal ends apart (`func_002C6518`), and two flags of different width keep two registers with 1 (`func_004D66D0`).
 - **Two constants of a function can be swapped and still match** in `draft_edits.py` (`func_003030D8`: 0.6 and 0.25; `func_004B3AC0`: 0.1 and 6.0). Read their values in the game;
   `rebuild.py` finds the ones that slip by (`check_all.py` runs it).
 - **Constants do not count in `verify.py`:** it checks the code, and an address in the function's own `.rodata` is left out. `rebuild.py` compares the data and says

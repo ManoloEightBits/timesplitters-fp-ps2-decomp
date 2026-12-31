@@ -1124,3 +1124,50 @@ s32 func_0052F498(void *arg0)
     }
     return data_006EECB0;
 }
+
+s32 func_00564BF0(void *);
+
+/* Synthesized from m2c (0x0052FE18) */
+s32 func_0052FE18(void)
+{
+    s32 buf[4];
+    s32 ret;
+
+    if (data_0083B140 != 4)
+    {
+        return 2;
+    }
+    func_0052F9B0();
+    ret = func_00564BF0(buf);
+    if (ret == -1)
+    {
+        return 2;
+    }
+    return ret != 2;
+}
+
+s32 func_00564058(void *);
+
+/* Synthesized from m2c (0x0052FBD8) */
+s64 func_0052FBD8(s32 *arg0)
+{
+    s32 buf[4];
+    s64 ret = 2;
+
+    if (data_0083B140 == 1)
+    {
+        s32 status;
+        s32 value;
+
+        func_0052F9B0();
+        status = func_00564058(buf);
+        value = buf[0];
+        ret = status;
+        if (status == 2)
+        {
+            data_006EFF80 = 0;
+        }
+        *arg0 = value;
+    }
+    return ret;
+}

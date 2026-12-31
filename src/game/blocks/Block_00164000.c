@@ -181,7 +181,7 @@ void func_00164930(s32 arg0, s32 arg1)
     func_00164848(temp_t2);
 }
 
-extern s32 data_0066937C;
+extern s32 tickframenum;
 void func_001652B8();
 
 /* Synthesized from m2c (0x001653E8) */
@@ -197,7 +197,7 @@ s32 func_001653E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     s32 var_v0;
 
     temp_s0 = arg2 * 8;
-    if ((((UnkObj1653E8_elem *)(u8 *)((temp_s0 + data_00646044)))->mField04 < data_0066937C) || (var_v0 = 0, (arg3 != 0)))
+    if ((((UnkObj1653E8_elem *)(u8 *)((temp_s0 + data_00646044)))->mField04 < tickframenum) || (var_v0 = 0, (arg3 != 0)))
     {
         func_001652B8();
         var_v0 = 1;
@@ -541,7 +541,7 @@ block_4:
     if (!data_0064602C)
     {
         func_005D9A18(&sp0, "assets/ts/models/level%d/level%d/ps2/output/block%03d.raw", lvlevelnum, lvlevelnum, arg0);
-        char *tmp1 = (data_0066937C + (updateframesi * 2));
+        char *tmp1 = (tickframenum + (updateframesi * 2));
         ((UnkObj165C10_elem *)(u8 *)(((arg0 * 8) + data_00646044)))->mField04 = (s32) tmp1;
         func_00165798(&sp0, arg0);
         if (arg1 != 0)
@@ -679,7 +679,7 @@ void func_00165200(void)
         data_00646054 = 0;
         for (var_s0 = 0; var_s0 < data_0064604C; var_s0++)
         {
-            ((UnkObj165200_var_t3 *)data_00646044)[var_s0].mField04 = data_0066937C - 1;
+            ((UnkObj165200_var_t3 *)data_00646044)[var_s0].mField04 = tickframenum - 1;
             ((UnkObj165200_var_t3 *)data_00646044)[var_s0].mField00 = 0;
         }
         var_s0 = 1;
@@ -947,7 +947,7 @@ void func_00165798(s32 arg0, s32 arg1)
         data_0064603C = buffer;
         if (buffer != 0)
         {
-            s32 time = data_0066937C + updateframesi * 2;
+            s32 time = tickframenum + updateframesi * 2;
             data_00646038 = size;
             ((UnkObj165798_temp_t2 *)(arg1 * 8 + data_00646044))->mField00 = buffer;
             ((UnkObj165798_temp_t2 *)(arg1 * 8 + data_00646044))->mField04 = time;

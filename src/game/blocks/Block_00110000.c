@@ -1511,3 +1511,33 @@ s32 func_00111EE8(s32 arg0)
     }
     return func_002C0878(arg0);
 }
+
+u32 newrnd();
+
+/* Synthesized from m2c (0x00112F78) */
+typedef struct UnkObj112F78_row
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ s32 mField04;
+} UnkObj112F78_row;
+
+void func_00112F78(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    s32 index;
+
+    data_006182D0 = arg0;
+    switch (arg0)
+    {
+    case -2:
+        index = newrnd() * 2.3283064e-10f * 55.0f + 0.5f;
+        index++;
+        data_006182D0 = ((UnkObj112F78_row *)&data_006D8FD8)[index].mField00;
+        break;
+    case -1:
+        data_006182D0 = arg1;
+        break;
+    }
+    func_00112EE0(0, data_006182D0);
+    func_00112EE0(2, arg2);
+    func_00112EE0(1, arg3);
+}

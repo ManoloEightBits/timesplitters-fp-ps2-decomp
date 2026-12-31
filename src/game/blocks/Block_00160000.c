@@ -1669,12 +1669,12 @@ s32 func_001600F0(s32 arg0)
 
 extern s8 data_00644FCD;
 extern u8 flashalpha;
-extern u8 data_0066937C;
+extern u8 tickframenum;
 
 /* Synthesized from m2c (0x00161440) */
 void guiFlashAlpha(void)
 {
-    u8 v = data_0066937C & 0x7F;
+    u8 v = tickframenum & 0x7F;
 
     flashalpha = v;
     if (v >= 0x40)
@@ -1682,5 +1682,47 @@ void guiFlashAlpha(void)
         flashalpha = 0x80 - v;
     }
     flashalpha += 0x40;
-    data_00644FCD = (*(s32 *)&data_0066937C & 0x20) ? 0x80 : 0x40;
+    data_00644FCD = (*(s32 *)&tickframenum & 0x20) ? 0x80 : 0x40;
+}
+
+s32 func_0014F720(void *, void *, s32 *, void *, s32, s32);
+void func_00159508(s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00163BF0) */
+typedef struct UnkObj163BF0
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+} UnkObj163BF0;
+typedef struct UnkObj163BF0_menu
+{
+    /* 0x000 */ s32 mField00;
+    /* 0x004 */ s32 mField04;
+    /* 0x008 */ s32 mField08[0x80];
+    /* 0x208 */ s32 mField208;
+    /* 0x20C */ s32 pad20C[2];
+    /* 0x214 */ s32 mField214;
+    /* 0x218 */ void *mField218;
+} UnkObj163BF0_menu;
+
+s32 func_00163BF0(UnkObj163BF0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 (*arg4)(void *))
+{
+    if (data_00645760 != 0)
+    {
+        void (*handlers[2])() = { func_00163600, func_00163600 };
+        void *texts[2];
+        UnkObj163BF0_menu *menu = func_001636A0(arg0, arg2);
+        menu->mField208 = arg1;
+        menu->mField00 = 1;
+        menu->mField214 = arg3;
+        menu->mField218 = arg4;
+        texts[0] = (void *)func_00104B28(0xE25);
+        texts[1] = (void *)func_00104B28(0xE26);
+        arg0->mField40 = arg0->mField40 & ~2 & 0xFFFDFFFF;
+        menu->mField04 = func_0014F720(arg0, menu->mField08, texts, handlers, 1, 2);
+        func_00159508(menu->mField04, 1, func_00104B28(0xE26), 0, 0);
+        return menu->mField04;
+    }
+    arg4(arg0);
+    return 0;
 }

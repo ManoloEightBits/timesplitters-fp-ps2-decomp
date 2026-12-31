@@ -146,7 +146,7 @@ void bgEnd(void)
 extern s32 lvinfo;
 void func_0016B4E8(s32);
 void func_00198550();
-void func_002262D8();
+void decalGfxMoving();
 void func_0022ED68();
 void skyGfx();
 void dlSetClip(s32, s32, s32, s32);
@@ -220,7 +220,7 @@ void bgGfx(s32 arg0)
     temp_t3 = currentwindow;
     dlSetClip(((UnkObj16B8F0_temp_t3 *)temp_t3)->mField00, ((UnkObj16B8F0_temp_t3 *)temp_t3)->mField14, ((UnkObj16B8F0_temp_t3 *)temp_t3)->mField04, ((UnkObj16B8F0_temp_t3 *)temp_t3)->mField18);
     dlSetBlend(1);
-    func_002262D8();
+    decalGfxMoving();
     dlSetZB(temp_s3);
     func_005E2D00(0);
     return;

@@ -489,6 +489,33 @@ Looked at and not named: `dlTextureRectangle` and `func_002DB640` (both stand wh
 `func_00135C88` (`fileLoad` returns a buffer, ours takes one), `AllocMem` (`AllocMem` has a check ours lacks), and the C
 library (`func_005D7F08`, `func_005DA1B8`): with their real names GCC would replace calls by its own code.
 
+**Sweep of 2026-12-31, 13 functions and 30 variables.** None of the 18 functions matched that day has a counterpart found; the names come from the variables,
+with the new `var_proof.py`, which lists who uses each one in both games.
+
+| Name | Proofs |
+| --- | --- |
+| `screen_left`, `screen_right`, `screen_midx`, `screen_width`, `screen_halfwidth`, `screen_top`, `screen_bottom`, `screen_midy`, `screen_height`, `screen_halfheight` (`0x0061ECDC..0x0061ED00`) | `windowRestart` copies each one to the field of `window_s` with that name; TS2's order in memory; `windowSetEx` divides by the width and the height |
+| `windowMake` (`0x001224C8`) | writes the ten, as in TS2; `bossMakeAll` calls it; just before `windowRestart` |
+| `mcardresult` (`0x0061E610`), `mcardstate` (`0x0061E614`), `port`, `slot`, `checkcards_port`, `checkcards_slot`, `checkcards_type` (to `0x0061E628`) | seven in a row in TS2's order, ending in `checkcards_free`; six functions store the first two; `mcardTick` uses the rest the same way |
+| `mcardSelectCard` (`0x00116018`) | only stores its two arguments in `port` and `slot`, as in TS2; in its place between `mcardTick` and `mcardMkdir` |
+| `s_DecalsToGroup`, `s_NumGroups`, `s_MovingPropRoom` (`0x00660348..0x00660350`) | the three between `s_Decals` and `s_MaxNumDecals`, in TS2's order; `decalRestart` writes them |
+| `decalGetRoomFromProp` (`0x00222F80`), `decalAddToDrawList` (`0x00222FC8`), `decalRemoveFromDrawList` (`0x00223178`), `decalGetNextDecal` (`0x00223288`), `decalConfirmUsed` (`0x00223330`), `decalAddNewDecal` (`0x002233B0`) | six in a row in TS2's order, with TS2's calls between them; the first returns `s_MovingPropRoom`, the others use `s_DecalsToGroup` where TS2 does |
+| `decalGfxMoving` (`0x002262D8`) | called by `bgGfx`; uses `s_MovingPropRoom` |
+| `viewprop_angx`, `viewprop_angy`, `viewprop_dist`, `viewdeaddist` (`0x00653048..0x00653054`) | four in a row in TS2's order; `camReset` writes the first three, `camSetCamDefPtr` the first and the last |
+| `camResetViewProp` (`0x001C4CC0`), `camViewPropTick` (`0x001C4DA8`) | only `camTick` calls them; the calls of the first are TS2's (`camSetMode`, five `propGetNext`); after `camFlyIntroTick`, in order; both use `viewprop_*` |
+| `bgGetRoomsFirstTick` (`0x00645FFC`), `bgGetRoomsTick` (`0x0016BD68`) | `bgReset` sets the first and only the second reads it, as in TS2; `lvTickBefore` calls the second, which comes after `bgGfx` |
+| `ipPoints` (`0x00658AE8`), `imageProcSectorGfx` (`0x001FC660`) | `ipRestart` and `imageProcPointTick` use the first; the second uses it too and comes just after `imageProcAddHeat` |
+| `csAnimHeader` (`0x00622164`), `animHeaderIndex` (`0x00622168`) | together in TS2's order; `camCutsceneTick` reads the first, `animReset` clears the second |
+| `tickframenum` (`0x0066937C`) | `signonMakeFileId`, `guiFlashAlpha` and `zbtestAdvanceAddPtr` read it; just before `updateframesi` |
+| `chrs` (`0x006DC1D0`) | `chrPreload` and `playerRestart` |
+
+The votes of `ts2_calls.py globals` had the width and the height of the screen the wrong way round, and half a vote for `mcardresult` where `mcardstate` is: the
+compiler reads two variables in either order, so read what is done with each one.
+
+One proof only: `gamestate` (`0x0082E9F0`), `levelportals` (`0x00646010`), `roomlightinitial` (`0x00646024`), `num_instances` (`0x0064A0D4`), `numcars` (`0x0064B078`), `numpopupbots`
+(`0x0064B07C`), `s_DecalCreateListRead` and `s_DecalCreateListWrite` (`0x006601C0`, `0x006601C4`), `cheats` (`0x006872F8`), `iconloadinfo` (`0x00644E98`), `hudHealth` (`0x0071ADEC`), `defaultwindow` (`0x0061ED08`),
+`loadAnimationRawEx` (`0x0012C4F8`). `updateframesf` is not `0x0066EBA8`, which eleven functions use where TS2 has it: ours is an integer (`cvt.s.w` after the load).
+
 ### `ViewDef_s`
 
 The fields of TS2's `ViewDef_s` and `window_s` in the same order. Up to `particleScale` (`+0x268`) the offsets are the same;

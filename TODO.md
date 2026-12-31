@@ -7,8 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-31, for whoever takes over)
 
-**State:** 11,176 functions, 28.185% of the EE code (game 25.549%, libraries 51.106%). The rebuild is byte-identical, the tests pass, everything is committed
-and pushed, nothing is half done and no permuter is running. What the owner has decided is in "Open decisions" ("Decided").
+**State:** 11,194 functions, 28.244% of the EE code (game 25.615%, libraries 51.106%). The rebuild is byte-identical, the tests pass, nothing is half done and no permuter is running. What the owner has decided is in "Open decisions" ("Decided").
 
 **Before anything:** read `AGENTS.md` and `docs/STANDARDS.md`, then run `python3 tools/check_all.py` and `tools/py tools/test_tools.py` (they can run at the same time).
 Both must end clean before you change anything.
@@ -16,19 +15,21 @@ Both must end clean before you change anything.
 **Do this next, in order:**
 
 1. **Go on by hand with the game's nearest drafts.** It is what gives most now (`closest.py --saved 4 --show 25` lists 128 within 4 instructions, 71 only in registers or order).
-   - **One step away from recent tries (instructions/words that differ, size in bytes):**
-     - `func_0010CD90` (0.5/3, 168 B: load order of `mField28`, `mField2C`, `mField30`),
-     - `func_0021CDC8` (1.5/5, 184 B: `beqz` vs `beql` on `mFieldF0 == NULL` with `data_00660198`),
-     - `func_004D66D0` (1.5/20, 120 B: `addiu $t1, $zero, 1` before the loop with `u8 mField1C`),
-     - `func_00131E58` (2.5/14, 76 B: `daddu $fp, $sp, $zero` before `beqz` with `return;`),
-     - `func_002B4998` (2.5/22, 184 B: `do/while` loop without `(u8)` cast),
-     - `func_004F5F40` (3.5/69, 576 B: `u8` flags in `0x006B4D80` and `0x006E6350`, `func_004F07C0()` before `func_00142338(i)`),
-     - `func_002C6518` (4.5/3, 216 B: `return 0` vs `return -1` in the `arg0 - 2 < 3U` branch),
-     - `func_001F59F8` (9.5/11, 308 B: `mField170` is `s32`, `arg0->mField20C = sub` stored after `lwc1`/`lw`).
+   - **One step away from recent tries (instructions/words that differ, size in bytes); the forms are saved, start from them:**
+     - `func_0010CD90` (0.5/3, 168 B: `lw $t0` before `lw $a3`; an inline function around the call leaves 2 words),
+     - `func_004D66D0` (0.5/2, 120 B: with `s64 a` and `s32 b`, only the order of the two zeros is left),
+     - `func_001ADFA8` (0.5/4, 160 B: `$f0` and `$f1` of the last two coordinates; the sound in an inline function),
+     - `func_002B4998` (0.5/12, 184 B), `func_002EB620` (0.5/16, 368 B), `func_00133098` (0.5/8, 192 B) and `func_00134BD0` (0.5/7, 128 B: a `switch` with `case 0x10`):
+       only two registers swapped between two long-lived variables. Declaration order, inline functions and other uses of the pointers were tried,
+     - `func_002C6518` (2.5/2, 216 B: with a `volatile` state, the last `sw` goes to the delay slot and the game leaves a `nop`),
+     - `func_00305C78` (2.5/3, 88 B: `sb` one place late), `func_0039D5B0` (2.5/4, 168 B: `swc1` of 0.45 one place late; it calls `func_002760A0` with two arguments),
+     - `func_0038B6C0` (5.5/22, 112 B: the game's loop counts up, ours is turned round; an unsigned counter stops it but gives `sltu`),
+     - `func_002E3188` (5.5/14, 104 B), `func_002DE5A8` (9.5, 192 B), `func_002F24B0` (15.5/22, 280 B: the game does not make the last call a jump),
+     - `func_004F5F40` (3.5/69, 576 B: `u8` flags in `0x006B4D80` and `0x006E6350`, `func_004F07C0()` before `func_00142338(i)`).
    - **Remaining from the 2026-12-30 list (words that differ, size in bytes):**
-     - `func_00112F78` (7, 272), `func_001F87C8` (8, 248), `func_002EB620` (7, 368), `func_0034CF20` (6, 1,056): false `(u8)`, `(u16)`, `(s8)` casts;
+     - `func_0034CF20` (6, 1,056): false `(u8)`, `(u16)`, `(s8)` casts;
      - `func_00259D40` (5, 640): copies a string of two characters with its end (3 bytes at `0x0071AC48`);
-     - `func_0028E4E0` (7, 656), `func_0052FE18` (8, 96), `func_00141728` (4, 728), `func_002B5648` (8, 816), `func_002945A8` (8, 640).
+     - `func_0028E4E0` (7, 656), `func_00141728` (4, 728), `func_002B5648` (8, 816), `func_002945A8` (8, 640).
    Then take new ones from `closest.py --saved 8 --show 40` (about 530 open drafts within 8 words).
 2. **The functions that write four vertices at once** ("The open drafts in detail", item 4): `func_005E18C0` first, nobody has read it.
 3. **Unlock more of the 251 remaining non-compiling drafts (`draft_lab.py errors`):** after the `block_externs` and `repair_drafts.py` fixes (328 -> 251), the next largest groups are `48 conflicting types` (against `block_externs`), `26 too few` / `13 too many arguments`, `25 invalid operands to binary -` / `11 +`, and `16 parse error before "UnkObj2AB2A0_sub"`.
@@ -51,7 +52,7 @@ Both must end clean before you change anything.
 
    `0:0.5/2` is form 0 with half an instruction and two words of difference; `0/0` matches. The matches go to `FILE_ok.py`.
 3. `draft_lab.py try FILE_ok.py --apply` puts them in `src/` and `config/symbols.txt`. If it says "not with the rest of its block", a declaration clashes: adapt it and use `add_funcs.py`.
-   Name types `UnkObj<addr>...` before applying.
+   Name types `UnkObj<addr>...` before applying, and run `drop_new_unused.py` after it.
 4. `draft_edits.py keep --draft FILE.py` saves the best form of what does not match, for the permuter. Note here what was tried.
 5. After a batch: `check_all.py` and the tests, `progress.py --write`, `coverage.py --map docs/MAP.md`, `original_bugs.py scan` and `write`, the "State" above; then ask the owner for
    the commit and the push. When they ask for a "barrido de nombres", it is a name sweep: `docs/BINARY.md`, "Sweep of 2026-12-30", with `ts2_calls.py`, `ts2_match.py gaps` and `name_proof.py`.
@@ -59,7 +60,8 @@ Both must end clean before you change anything.
 **What goes wrong most:**
 - A form can score 0/0 with two float constants swapped. Read their values in the game; `check_all.py` finds the rest ("uses data from its own object file").
 - A function goes in the block whose range of 0x4000 bytes holds its address.
-- A command that takes over two minutes should be split and its parts run at the same time.
+- A command that takes over two minutes should be split and its parts run at the same time. `closest.py --saved` over every draft is one (two minutes): keep its output in a file.
+- `verify.py` and `rebuild.py` write the same objects in `build/`: run `verify.py` first, then `rebuild.py`, `original_bugs.py check`, `inline_asm.py check`, `check_repo.py` and the tests at the same time (about 20 s in all). `progress.py --write` rebuilds too: never at the same time as `rebuild.py`.
 
 Waiting for the owner's OK: deleting the types and `extern` of drafts that never went in (`Block_0010C000`, `00130000`, `00220000`, `00260000`,
 `00284000`, `002A8000`, `002B4000`, `002C0000`) and five symbols without code. Scratch files left in `build/hand/` (ignored by git) can be deleted.

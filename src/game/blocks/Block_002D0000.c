@@ -622,3 +622,20 @@ void dlSetClip(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     data_00671E18 = arg1;
     data_00671E20 = arg3;
 }
+
+/* Synthesized from m2c (0x002D0EF8) */
+typedef struct UnkObj2D0EF8_row
+{
+    /* 0x00 */ u8 pad00[0x62];
+    /* 0x62 */ u8 mField62;
+    /* 0x63 */ u8 pad63[5];
+} UnkObj2D0EF8_row;
+
+s32 func_002D0EF8(s32 arg0)
+{
+    if (arg0 < 0)
+    {
+        return arg0 == -2 ? 5 : 0;
+    }
+    return ((*(UnkObj2D0EF8_row **)thistexbuf)[arg0].mField62 & 1) ? 3 : 0;
+}

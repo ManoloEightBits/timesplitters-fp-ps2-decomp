@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x004F4000..0x004F7FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -447,7 +448,6 @@ s32 netIsNetGameServer(void)
 }
 
 extern void * data_006E6350;
-extern s32 lvnumplayers;
 
 /* Synthesized from m2c (0x004F6AA0) */
 typedef struct UnkObj4F6AA0_data_006E6350
@@ -996,4 +996,109 @@ s32 func_004F6D50(void)
         return used;
     }
     return netGetNumLocalPlayers();
+}
+
+/* Synthesized from m2c (0x004F4FD8) */
+typedef struct UnkObj4F4FD8_list
+{
+    /* 0x000 */ u8 pad000[0x2B8];
+    /* 0x2B8 */ s16 mField2B8[32];
+    /* 0x2F8 */ u16 mField2F8;
+} UnkObj4F4FD8_list;
+
+void func_004F4FD8(UnkObj4F4FD8_list *arg0, s16 arg1)
+{
+    arg0->mField2B8[arg0->mField2F8++] = arg1;
+    if (arg0->mField2F8 == 32)
+    {
+        func_004F4D78(arg0);
+    }
+}
+
+s32 func_0013B340();
+s32 func_001446D8(void *, s32);
+void func_001AF010(void *);
+void func_001C9560(void *, s32);
+void func_001C9BD0(void *);
+void func_004F7E18(void *);
+
+/* Synthesized from m2c (0x004F7EC0) */
+typedef struct UnkObj4F7EC0_gun
+{
+    /* 0x00 */ u8 pad00[0x84];
+    /* 0x84 */ s32 mField84;
+} UnkObj4F7EC0_gun;
+
+typedef struct UnkObj4F7EC0_prop
+{
+    /* 0x00 */ u8 pad00[0x28];
+    /* 0x28 */ s32 mField28;
+    /* 0x2C */ u8 pad2C[0x50];
+    /* 0x7C */ UnkObj4F7EC0_gun *mField7C;
+} UnkObj4F7EC0_prop;
+
+typedef struct UnkObj4F7EC0_player
+{
+    /* 0x0000 */ u8 pad0000[0x14];
+    /* 0x0014 */ UnkObj4F7EC0_prop *mField14;
+    /* 0x0018 */ u8 pad0018[0x1390];
+    /* 0x13A8 */ s32 mField13A8;
+    /* 0x13AC */ u8 pad13AC[0x84];
+} UnkObj4F7EC0_player;
+
+typedef struct UnkObj4F7EC0_game
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ u8 pad04[0x30];
+    /* 0x34 */ u8 mField34;
+} UnkObj4F7EC0_game;
+
+typedef struct UnkObj4F7EC0_row
+{
+    /* 0x000 */ u8 pad000[0x1C];
+    /* 0x01C */ s32 mField1C;
+    /* 0x020 */ u8 pad020[0x2EC];
+} UnkObj4F7EC0_row;
+
+typedef struct UnkObj4F7EC0_block
+{
+    /* 0x00 */ void *mField00;
+    /* 0x04 */ u8 pad04[0x5C];
+} UnkObj4F7EC0_block;
+
+void func_004F7EC0(void)
+{
+    UnkObj4F7EC0_block block;
+    s32 i;
+
+    if (func_0013B340() && netIsNetGame())
+    {
+        UnkObj4F7EC0_game *game;
+
+        data_006E64B0 = 0;
+        data_006E64AC = 15;
+        for (i = 0; i < lvnumplayers; i++)
+        {
+            UnkObj4F7EC0_player *player = &((UnkObj4F7EC0_player *)players)[i];
+            UnkObj4F7EC0_gun *gun = player->mField14->mField7C;
+            s32 oldField13A8 = player->mField13A8;
+            s32 oldField84 = gun->mField84;
+
+            gun->mField84 = i % 2 + 1;
+            player->mField13A8 = func_001446D8(gun, 0);
+            gun->mField84 = oldField84;
+            data_00836484 = 1;
+            func_001C9560(player, 1);
+            data_00836484 = 0;
+            func_001AF010(&block);
+            block.mField00 = player->mField14;
+            func_001C9BD0(&block);
+            player->mField14->mField28 &= ~1;
+            player->mField13A8 = oldField13A8;
+        }
+        func_004F7E18(data_006E6350);
+        game = (UnkObj4F7EC0_game *)data_006E6350;
+        game->mField34 |= 4;
+        ((UnkObj4F7EC0_row *)&data_006E41B0)[game->mField00].mField1C = 5;
+    }
 }

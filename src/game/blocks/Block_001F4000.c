@@ -740,3 +740,54 @@ void func_001F5260(s32 arg0, UnkObj1F5260_arg1 *arg1)
         }
     }
 }
+
+void func_0021CFB0(void *);
+void func_003131D8(void *, void *, s32, f32);
+s32 func_00522778(void *, s32);
+f32 atan2f(f32, f32);
+
+/* Synthesized from m2c (0x001F59F8) */
+typedef struct UnkObj1F59F8_sub
+{
+    /* 0x000 */ u8 pad000[0x168];
+    /* 0x168 */ s32 mField168;
+    /* 0x16C */ s32 mField16C;
+    /* 0x170 */ s32 mField170;
+    /* 0x174 */ s32 mField174;
+    /* 0x178 */ s32 mField178;
+    /* 0x17C */ s32 mField17C;
+    /* 0x180 */ s32 mField180;
+    /* 0x184 */ s32 mField184;
+} UnkObj1F59F8_sub;
+
+typedef struct UnkObj1F59F8_chr
+{
+    /* 0x000 */ u8 pad000[0x20];
+    /* 0x020 */ f32 mField20[4];
+    /* 0x030 */ u8 pad030[0x38];
+    /* 0x068 */ f32 mField68;
+    /* 0x06C */ f32 mField6C;
+    /* 0x070 */ f32 mField70;
+    /* 0x074 */ u8 pad074[0x16C];
+    /* 0x1E0 */ f32 mField1E0;
+    /* 0x1E4 */ u8 pad1E4[0x28];
+    /* 0x20C */ s32 mField20C;
+    /* 0x210 */ u8 pad210[0x20];
+} UnkObj1F59F8_chr;
+
+void func_001F59F8(UnkObj1F59F8_chr *arg0)
+{
+    UnkObj1F59F8_sub *sub = func_00108E20(0x188, 1, arg0, func_001F69F8);
+
+    arg0->mField20C = (s32)sub;
+    sub->mField168 = gameframe;
+    sub->mField17C = 0;
+    sub->mField178 = 0;
+    sub->mField16C = 0;
+    sub->mField174 = 0;
+    sub->mField170 = data_0066EBA8 * 30.0f / 60.0f;
+    func_0021CFB0(&sub->mField180);
+    func_0021CFB0(&sub->mField184);
+    func_003131D8(&sub->mField180, arg0->mField20, (arg0 + func_00522778(func_001F5B30, 0x55)) - (UnkObj1F59F8_chr *)data_007FD314, 0.7f);
+    arg0->mField1E0 = atan2f(arg0->mField68, arg0->mField70);
+}

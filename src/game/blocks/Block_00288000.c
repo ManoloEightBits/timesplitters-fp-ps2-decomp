@@ -31,7 +31,7 @@ void enemyLevelReset()
 }
 
 extern s32 levelpads;
-extern char data_006DC1D0;
+extern char chrs;
 
 /* Synthesized from m2c (0x00288F20) */
 typedef struct UnkObj288F20
@@ -81,7 +81,7 @@ s32 func_00288F20(UnkObj288F20 *arg0)
     if (temp_t3 >= 0)
     {
         temp_t2_2 = (temp_t3 << 5) + levelpads;
-        temp_t1 = (((UnkObj288F20_temp_t2 *)temp_t2)->mField48 * 0x30) + &data_006DC1D0;
+        temp_t1 = (((UnkObj288F20_temp_t2 *)temp_t2)->mField48 * 0x30) + &chrs;
         if (!((((UnkObj288F20_temp_t2_2 *)temp_t2_2)->mField10 - arg0->mField68) < ((UnkObj288F20_temp_t1 *)temp_t1)->mField1C))
         {
             temp_f1 = ((UnkObj288F20_temp_t2_2 *)temp_t2_2)->mField0C - arg0->mField64;
@@ -1191,4 +1191,65 @@ void func_00288850(UnkObj288850 *arg0, s32 arg1)
     UnkObj288850_sub *temp_t0 = arg0->mField7C;
     data_0066BBC0[temp_t0->mField1C].mField00 = arg1;
     data_0066BBC0[temp_t0->mField1C].mField04 = arg0;
+}
+
+/* Synthesized from m2c (0x0028B7C8) */
+typedef struct UnkObj28B7C8_item
+{
+    /* 0x00 */ u8 pad00[0x38];
+    /* 0x38 */ s32 mField38;
+    /* 0x3C */ u8 pad3C[0x14];
+    /* 0x50 */ s32 mField50;
+    /* 0x54 */ u8 pad54[0x44];
+} UnkObj28B7C8_item;
+
+typedef struct UnkObj28B7C8_slot
+{
+    /* 0x00 */ u8 pad00[0x10];
+    /* 0x10 */ s32 mField10;
+    /* 0x14 */ u8 pad14[4];
+} UnkObj28B7C8_slot;
+
+typedef struct UnkObj28B7C8_player
+{
+    /* 0x000 */ u8 pad000[0x684];
+    /* 0x684 */ s32 mField684;
+    /* 0x688 */ u8 pad688[0x828];
+} UnkObj28B7C8_player;
+
+typedef struct UnkObj28B7C8_kind
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ u8 pad04[0x1C];
+} UnkObj28B7C8_kind;
+
+typedef struct UnkObj28B7C8_row
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ s32 mField04;
+    /* 0x08 */ u8 pad08[0x58];
+} UnkObj28B7C8_row;
+
+void func_0028B7C8(s32 arg0)
+{
+    UnkObj28B7C8_item *item = (UnkObj28B7C8_item *)data_0066B914->mField74 + arg0;
+    UnkObj28B7C8_slot *slot = (UnkObj28B7C8_slot *)data_0066C8B0 + arg0;
+    s32 i;
+    s32 bit;
+
+    slot->mField10 = 0;
+    for (i = 0; i < lvnumplayers; i++)
+    {
+        if (((UnkObj28B7C8_kind *)levelpads)[((UnkObj28B7C8_player *)data_00653B00)[i].mField684].mField00 == item->mField50)
+        {
+            slot->mField10 = 1;
+            for (bit = 0; bit < 20; bit++)
+            {
+                if (((item->mField38 >> bit) & 1) && ((UnkObj28B7C8_row *)&data_0066C110)[bit].mField04 != 0)
+                {
+                    slot->mField10 = 0;
+                }
+            }
+        }
+    }
 }

@@ -28,6 +28,8 @@ import rebuild  # noqa: E402
 import split_symbols  # noqa: E402
 import class_file  # noqa: E402
 import drop_class  # noqa: E402
+import drop_new_unused  # noqa: E402
+import var_proof  # noqa: E402
 import inspect_tu  # noqa: E402
 import diff_func  # noqa: E402
 import add_funcs  # noqa: E402
@@ -737,11 +739,42 @@ class TestSameData(unittest.TestCase):
         self.assertFalse(same(struct.pack('<ff', 48.1, 0.1), False))
         self.assertFalse(same(struct.pack('<ff', 48.2, 127.0), True))
 
+    def test_address_of_a_function_in_an_initialiser(self):
+        symbols = [('', 0, 0, 0, 0), ('func_00163600', 0, 0, verify.STT_FUNC, 5)]
+        relocs = {0: (verify.R_MIPS_32, 1), 4: (verify.R_MIPS_32, 1)}
+        same = lambda game, known: rebuild.same_data(b'\0' * 8, relocs, symbols, 4, self.Game(game), 4, 1, 0,
+                                                     address_of=lambda symbol: known.get(symbol[0]))
+        game = struct.pack('<II', 0x163600, 0x163600)
+        self.assertTrue(same(game, {'func_00163600': 0x163600}))
+        self.assertFalse(same(game, {'func_00163600': 0x163608}))
+        self.assertFalse(same(game, {}))
+
     def test_register_followed_to_its_load(self):
         addiu, lwc1, lw = 0x25EF0034, 0xC5EC0000, 0x8DEC0000  # all through $t7
         self.assertTrue(rebuild.loads_float([addiu, 0, lwc1], 0))
         self.assertFalse(rebuild.loads_float([addiu, 0, lw, lwc1], 0))
         self.assertFalse(rebuild.loads_float([addiu, 0x3C0F0000, lwc1], 0))
+
+
+class TestDropNewUnused(unittest.TestCase):
+    def test_only_what_is_new_and_unused_goes(self):
+        kind = 'typedef struct {0}\n{{\n    s32 a;\n}} {0};\n'
+        old = kind.format('Old') + 'extern s32 data_old;\n'
+        text = old + kind.format('New') + kind.format('Used') + 'extern s32 data_new;\nUsed *f(void);\n'
+        out, dropped = drop_new_unused.cleaned(text, old)
+        self.assertEqual(sorted(dropped), ['New', 'data_new'])
+        self.assertEqual(out, old + kind.format('Used') + 'Used *f(void);\n')
+
+
+class TestVariableNames(unittest.TestCase):
+    def test_a_variable_is_renamed_without_a_citation(self):
+        text = 'extern s32 data_00622168;\ns32 f(void)\n{\n    return data_00622168 + UnkObj1_data_00622168;\n}\n'
+        out = apply_names.renamed_code(text, {0x622168: 'animHeaderIndex'}, {'animHeaderIndex': None})
+        self.assertEqual(out, 'extern s32 animHeaderIndex;\ns32 f(void)\n{\n    return animHeaderIndex + UnkObj1_data_00622168;\n}\n')
+
+    def test_users_in_both_games(self):
+        both, lost, added = var_proof.compare({1: ['sw'], 2: ['lw'], 9: ['lw']}, {11: ['sw'], 13: ['lw'], 99: ['lw']}, {1: 11, 2: 12, 3: 13})
+        self.assertEqual((both, lost, added), ([11], [12], [13]))
 
 
 class TestLoopForms(unittest.TestCase):

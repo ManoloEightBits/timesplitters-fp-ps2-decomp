@@ -625,3 +625,32 @@ s32 gunGetBulletType(UnkObj2EE748 *arg0)
 
     return kind < 0x42 ? ((s32 *)func_002E50F0(*(s32 *)&data_00682F2C + (kind * 0x29C), *(s32 *)(side + 0x5C)))[1] : -1;
 }
+
+/* Synthesized from m2c (0x002EF320) */
+typedef struct UnkObj2EF320
+{
+    char pad00[0x30];
+    s32 mField30; /* 0x30 */
+    char pad34[0x4];
+    s32 mField38; /* 0x38 */
+} UnkObj2EF320;
+typedef struct UnkObj2EF320_row
+{
+    /* 0x00 */ u8 pad00[0xC];
+    /* 0x0C */ s32 mField0C;
+    /* 0x10 */ u8 pad10[0x28C];
+} UnkObj2EF320_row;
+
+s32 func_002EF320(UnkObj2EF320 *arg0)
+{
+    if (arg0->mField30 != -1)
+    {
+        s32 flags = ((UnkObj2EF320_row *)data_00682F2C)[arg0->mField30].mField0C;
+
+        if ((flags & 0x20) || ((flags & 0x40) && arg0->mField38 == 1))
+        {
+            return 1;
+        }
+    }
+    return 0;
+}

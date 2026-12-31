@@ -202,7 +202,7 @@ void func_00461F68();
 void func_00462010();
 void func_004778F8();
 void func_00478838();
-void func_00478F50();
+void func_00478F50(void);
 void func_00159588(s32, s32, s32, s32);
 s32 func_00104B28(s32);
 void func_0014ECE8(s32, void *, f32);
@@ -794,4 +794,19 @@ void func_00479EE8(void)
     ((UnkObj479EE8_elem *)(u8 *)tmp1)->mField1C = (s32) ((UnkObj479EE8_elem *)(u8 *)((&data_006C4280)))->mField1C;
     data_006C3E60->mField25C = (s32) (0x08000000 | data_006C3E60->mField25C);
     data_0082EF40 = 0;
+}
+
+extern s32 data_006B6A18;
+
+/* Synthesized from m2c (0x00478F50) */
+void func_00478F50(void)
+{
+    if (func_004612A0())
+    {
+        func_00159008(data_0082E9D0, &data_006B68F0);
+    }
+    else
+    {
+        func_00159008(data_0082E9D0, &data_006B6A18);
+    }
 }

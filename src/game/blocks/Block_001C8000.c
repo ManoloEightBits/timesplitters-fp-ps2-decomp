@@ -694,7 +694,7 @@ extern void * data_00628F9C;
 extern s32 data_00653B00;
 extern s32 data_0066B924;
 extern s32 data_0066B96C;
-extern char data_006DC1D0;
+extern char chrs;
 void func_001B3618();
 void func_003844F8(void *);
 void func_0012D3F0(void *, s32, f32, f32);
@@ -940,7 +940,7 @@ void func_001C9560(UnkObj1C9560 *arg0, s32 arg1)
         arg0->mField1420 = arg0->mFieldE58 = 0;
         __typeof__((arg0->mField00 + (u8 *)&lvinfo)) tmp1 = (arg0->mField00 + (u8 *)&lvinfo);
         arg0->mField13BC = arg0->mField141C = 0;
-        arg0->mFieldA4 = (f32) ((UnkObj1C9560_elem *)(u8 *)((((*(u8 *)((u8 *)(tmp1) + 0x14)) * 0x30) + &data_006DC1D0)))->mField24;
+        arg0->mFieldA4 = (f32) ((UnkObj1C9560_elem *)(u8 *)((((*(u8 *)((u8 *)(tmp1) + 0x14)) * 0x30) + &chrs)))->mField24;
         func_004FACE8(arg0);
         if (((UnkObj1C9560_elem *)(u8 *)(&lvinfo))->mField4D != 0xA)
         {

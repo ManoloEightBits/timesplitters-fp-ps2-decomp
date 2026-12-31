@@ -3,6 +3,7 @@
 citation above each definition.
 
   apply_names.py [--dry-run] [--symbols-only] NAME=ADDRESS ...
+  apply_names.py --variables NAME=ADDRESS ...        the same for variables (data_ names), which take no citation in the code
   apply_names.py --own "EVIDENCE" NAME=ADDRESS ...   names the game itself gives (a message, a kernel call), cited as EVIDENCE
   apply_names.py --duplicates     drops the func_ names of config/symbols.txt whose address has a real one that nothing uses
 
@@ -21,13 +22,13 @@ SYMBOLS = ROOT / 'config' / 'symbols.txt'
 
 
 def renamed_symbols(text, names):
-    """config/symbols.txt with {address: name} in place of their func_ lines, or added in order of address."""
+    """config/symbols.txt with {address: name} in place of their func_ or data_ lines, or added in order of address."""
     lines, left = text.rstrip('\n').split('\n'), dict(names)
     for i, line in enumerate(lines):
         m = re.match(r'0x([0-9A-Fa-f]{8}) (\S+)', line)
         if m and int(m[1], 16) in left:
             addr = int(m[1], 16)
-            if not re.fullmatch(r'func_[0-9A-F]{8}', m[2]):
+            if not re.fullmatch(r'(func|data)_[0-9A-F]{8}', m[2]):
                 raise SystemExit(f'{addr:08X} is already {m[2]}')
             lines[i] = f'0x{addr:08X} {left.pop(addr)}{line[m.end():]}'
     for addr, name in sorted(left.items()):
@@ -39,7 +40,9 @@ def renamed_symbols(text, names):
 def renamed_code(text, names, files, own=None):
     """C code with the names, and a citation above each definition that has none."""
     for addr, name in names.items():
-        text = re.sub(rf'\bfunc_{addr:08X}\b', name, text)
+        text = re.sub(rf'\b(?:func|data)_{addr:08X}\b', name, text)
+        if files.get(name) is None and own is None:  # a variable
+            continue
         define = re.compile(rf'(?m)^(?=[A-Za-z_][^;\n(]*\b{name}\([^;\n]*\)\s*\n\{{)')
         m = define.search(text)
         if m and '// name: ' not in text[text.rfind('\n', 0, max(m.start() - 1, 0)) + 1:m.start()]:
@@ -67,6 +70,7 @@ def main():
     ap.add_argument('--duplicates', action='store_true')
     ap.add_argument('--own', metavar='EVIDENCE')
     ap.add_argument('--symbols-only', action='store_true')
+    ap.add_argument('--variables', action='store_true')
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
     symbols, out = SYMBOLS.read_text(), {}
@@ -76,11 +80,15 @@ def main():
     else:
         import ts2_match
         files = {} if args.own else {name: file for name, file in ts2_match.load()[2].values()}
+        if args.variables:
+            import ts2_symbols
+            import tsfp_paths
+            files = dict.fromkeys(o['name'] for o in ts2_symbols.load_ts2_demo(getattr(tsfp_paths, 'TS2_DEMO', None))[-1])
         names = {int(a, 16): n for n, a in (p.split('=') for p in args.names)}
         taken = {line.split()[1] for line in symbols.split('\n') if line.startswith('0x')}
         for addr, name in names.items():
             if name in taken or not args.own and name not in files:
-                raise SystemExit(f'{name}: ' + ('already used' if name in taken else 'TS2 has no such function'))
+                raise SystemExit(f'{name}: ' + ('already used' if name in taken else f'TS2 has no such {"variable" if args.variables else "function"}'))
         if args.symbols_only:
             lines = symbols.rstrip('\n').split('\n') + [f'0x{addr:08X} {name}' for addr, name in names.items()]
             head = [line for line in lines if not line.startswith('0x')]
@@ -91,7 +99,7 @@ def main():
             out[p] = renamed_code(p.read_text(), names, files, args.own)
         for p in (ROOT / 'TODO.md', *sorted((ROOT / 'docs').glob('*.md'))) if not args.symbols_only else ():
             if p.name != 'MAP.md':
-                out[p] = re.sub(r'\bfunc_([0-9A-F]{8})\b', lambda m: names.get(int(m[1], 16), m[0]), p.read_text())
+                out[p] = re.sub(r'\b(?:func|data)_([0-9A-F]{8})\b', lambda m: names.get(int(m[1], 16), m[0]), p.read_text())
     changed = [p for p, text in out.items() if text != p.read_text()]
     for p in changed:
         print(p.relative_to(ROOT))

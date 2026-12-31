@@ -23,7 +23,7 @@ extern s32 data_00628FA0;
 extern s32 data_00628FA4;
 extern s32 data_00628FB8;
 extern s32 data_0063B778;
-extern s32 data_0066937C;
+extern s32 tickframenum;
 extern s32 lvlevelnum;
 extern s32 data_007BA738;
 extern u8 data_00628E9D;
@@ -139,7 +139,7 @@ s32 signonMakeFileId()
 {
     s32 temp_s0;
 
-    temp_s0 = (s32) data_0066937C % 60;
+    temp_s0 = (s32) tickframenum % 60;
     return (rtcGetTime() & 0x03FFFFFF) | (temp_s0 << 0x1A);
 }
 

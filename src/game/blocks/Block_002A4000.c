@@ -315,7 +315,7 @@ block_11:
 }
 
 extern s32 numpads;
-extern char data_006DC1D0;
+extern char chrs;
 void func_001D31E8(void *, s32, s32);
 void func_002A5D90(s32, void *);
 s32 func_00188C10(void *, f32);
@@ -382,7 +382,7 @@ void func_002A5880(s32 arg0, UnkObj2A5880_arg1 *arg1, s32 arg2)
     {
         near = func_00188C10(((u8 *)arg1) + 0x64, 0.0f);
     }
-    id = func_002A6790(near, 0, 3, ((UnkObj2A5880_elem *)((own->mField48 * 0x30) + &data_006DC1D0))->mField24);
+    id = func_002A6790(near, 0, 3, ((UnkObj2A5880_elem *)((own->mField48 * 0x30) + &chrs))->mField24);
     if (id >= 0)
     {
         func_001D31E8(own, id, 0);
@@ -526,7 +526,7 @@ s32 func_002A6600(UnkObj2A6600 *arg0, UnkObj2A6600_arg1 *arg1)
     {
         pad = func_00188C10(&world, 0);
     }
-    other = func_002A6790(pad, 0, 4, ((UnkObj2A6600_elem *)(*(s16 *)((u8 *)prop->mField7C + 0x48) * 0x30 + (u8 *)&data_006DC1D0))->mField24);
+    other = func_002A6790(pad, 0, 4, ((UnkObj2A6600_elem *)(*(s16 *)((u8 *)prop->mField7C + 0x48) * 0x30 + (u8 *)&chrs))->mField24);
     return other < 0 ? pad : other;
 }
 

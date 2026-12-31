@@ -243,7 +243,7 @@ void func_00109DB0();            // 0x00109DB0
 void func_0010EFF8();            // 0x0010EFF8
 void func_00112228();            // 0x00112228
 void func_00112828();            // 0x00112828
-void func_001224C8();            // 0x001224C8
+void windowMake();            // 0x001224C8
 void func_00136368();            // 0x00136368
 void func_001421E0();            // 0x001421E0
 void func_001631A8();            // 0x001631A8
@@ -285,7 +285,7 @@ void bossMakeAll()
     func_00107650(&data_00873A80, 0x01787C00);
     func_002CF920();
     func_00136368();
-    func_001224C8();
+    windowMake();
     func_0010EFF8();
     func_002E4520();
     func_00112228();

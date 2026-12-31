@@ -32,7 +32,7 @@ Notes
   `.gnu.linkonce.t.<name>`; objects cached in `build/rebuild/objects/`). A function is linked when it has an address
   (`config/symbols.txt` or its linkonce section) and every symbol it uses has one too; its range is cut out of the
   split's assembly (with the alignment `nop`s after it) and the linker script puts its section there. Its strings,
-  float constants and jump tables in the object's `.rodata`/`.rdata` are pointed at the game's copy when the bytes
+  float constants, jump tables and lists of addresses (`{ func_00163600 }`) in the object's `.rodata`/`.rdata` are pointed at the game's copy when the bytes
   there are the same; a function whose local data the game does not confirm stays as assembly. The split's label
   `func_<address>` is defined as the C++ symbol (a C function already has that name), so the assembly that still calls
   it links. After the link each compiled function is compared with the game again; one that differs goes back to assembly and the link is repeated.

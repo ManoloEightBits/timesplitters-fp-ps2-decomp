@@ -1553,3 +1553,31 @@ void func_0049F470(void)
     }
     func_00159190();
 }
+
+/* Synthesized from m2c (0x0049C920) */
+typedef struct UnkObj49C920
+{
+    char pad00[0x188];
+    u8 mField188; /* 0x188 */
+} UnkObj49C920;
+typedef struct UnkObj49C920_row
+{
+    /* 0x00 */ u8 pad00[0x20];
+    /* 0x20 */ s32 mField20;
+} UnkObj49C920_row;
+
+void func_0049C920(UnkObj49C920 *arg0)
+{
+    s32 other;
+
+    data_006C4CE8 = arg0->mField188;
+    other = ((UnkObj49C920_row *)&data_006C49D0)[data_006C4CE8].mField20;
+    if (other != 0)
+    {
+        func_00159008(data_006C3E58, other);
+    }
+    else
+    {
+        func_0049C860(arg0);
+    }
+}

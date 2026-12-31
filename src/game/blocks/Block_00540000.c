@@ -290,7 +290,7 @@ void func_00542538(s32 arg0, s32 arg1)
     }
 }
 
-void func_00543C88();
+void func_00543C88(s32 arg0, s32 arg1);
 s32 func_0055CE98();
 
 /* Synthesized from m2c (0x00543D58) */
@@ -1220,5 +1220,28 @@ void func_00540EA0(UnkObj540EA0 *arg0)
     else
     {
         func_0055BE48(arg0, 0xE);
+    }
+}
+
+extern char data_006F0570;
+extern s32 data_006F0598;
+
+/* Synthesized from m2c (0x00543C88) */
+void func_00543C88(s32 arg0, s32 arg1)
+{
+    switch (arg1)
+    {
+    case 0:
+    {
+        s64 *at = &((s64 *)&data_006F0570)[data_006F0598];
+
+        *at = ((s64 (*)(void))func_0055CE58)();
+        data_006F0598 = data_006F0598 + 1 < 5 ? data_006F0598 + 1 : 0;
+        func_0055BE48(arg0, 0x79);
+        break;
+    }
+    case 1:
+        func_00159190();
+        break;
     }
 }

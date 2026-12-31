@@ -66,7 +66,7 @@ s32 func_00225288(UnkObj225288 *arg0)
     return var_v0;
 }
 
-void func_00223178();
+void decalRemoveFromDrawList();
 
 /* Synthesized from m2c (0x00224DC8) */
 typedef struct UnkObj224DC8
@@ -80,7 +80,7 @@ void func_00224DC8(UnkObj224DC8 *arg0)
     if (arg0 != ((void *)0))
     {
         arg0->mField96 = -1;
-        func_00223178();
+        decalRemoveFromDrawList();
     }
 }
 
@@ -281,7 +281,7 @@ void func_00224E10(s32 arg0)
         if (temp_t2 == arg0)
         {
             ((UnkObj224E10_temp_t3_2 *)temp_t3_2)->mField96 = -1;
-            func_00223178(temp_t3_2);
+            decalRemoveFromDrawList(temp_t3_2);
         }
     }
     var_t2 = &data_00803610;

@@ -206,7 +206,7 @@ s32 func_001A7070(UnkObj1A7070 *arg0)
     return var_v0;
 }
 
-extern char data_006DC1D0;
+extern char chrs;
 
 /* Synthesized from m2c (0x001A5B38) */
 typedef struct UnkObj1A5B38
@@ -258,7 +258,7 @@ s32 func_001A5B38(UnkObj1A5B38 *arg0, UnkObj1A5B38_arg1 *arg1, UnkObj1A5B38_arg2
         temp_f4 = arg0->mField68;
         temp_f3 = arg2->mField68 + arg2->mField1B8;
         temp_f2 = arg2->mField1C4;
-        if (((temp_f3 - temp_f2) < (temp_f4 + ((UnkObj1A5B38_elem *)(u8 *)(((arg1->mField48 * 0x30) + &data_006DC1D0)))->mField1C)) && (temp_f4 < (temp_f3 + temp_f2)) && (fabsf(arg0->mField6C - arg2->mField6C) <= temp_f5))
+        if (((temp_f3 - temp_f2) < (temp_f4 + ((UnkObj1A5B38_elem *)(u8 *)(((arg1->mField48 * 0x30) + &chrs)))->mField1C)) && (temp_f4 < (temp_f3 + temp_f2)) && (fabsf(arg0->mField6C - arg2->mField6C) <= temp_f5))
         {
             var_v0 = 1;
         }

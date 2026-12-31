@@ -446,7 +446,7 @@ s32 func_002E4D88(s32 arg0, s32 arg1)
     return var_v0;
 }
 
-extern char data_006DC1D0;
+extern char chrs;
 
 /* Synthesized from m2c (0x002E4DD8) */
 typedef struct UnkObj2E4DD8_elem
@@ -457,7 +457,7 @@ typedef struct UnkObj2E4DD8_elem
 
 s32 func_002E4DD8(s32 arg0)
 {
-    return (s32) (0xF - ((UnkObj2E4DD8_elem *)(u8 *)(((arg0 * 0x30) + &data_006DC1D0)))->mField14) / 3;
+    return (s32) (0xF - ((UnkObj2E4DD8_elem *)(u8 *)(((arg0 * 0x30) + &chrs)))->mField14) / 3;
 }
 
 extern s32 data_00826280;
@@ -1444,7 +1444,7 @@ extern char data_00673758;
 s32 func_0012F7E0(void *, s32);
 extern char data_006283D0;
 extern u8 data_00628E9D;
-extern char data_006DC1D0;
+extern char chrs;
 extern s32 data_00826280;
 void func_00577940(s32);
 void func_0057A7C8(s32);
@@ -1588,6 +1588,6 @@ void func_002E5C18(s32 arg0)
     }
     for (i = 0; i < count; i++)
     {
-        func_002E5AE8(((UnkObj2E5C18_record *)&data_006DC1D0)[((UnkObj2E5C18_lv *)&lvinfo)->slot[i]].id, arg0);
+        func_002E5AE8(((UnkObj2E5C18_record *)&chrs)[((UnkObj2E5C18_lv *)&lvinfo)->slot[i]].id, arg0);
     }
 }

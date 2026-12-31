@@ -594,3 +594,52 @@ void gunfxTickPlayer(void)
         data_008016BC -= 360.0f;
     }
 }
+
+void matrixRotZXY(void *, f32, f32, f32);
+void func_00580458(void *, void *, void *);
+
+/* Synthesized from m2c (0x001F87C8) */
+typedef union UnkObj1F87C8_cell
+{
+    f32 f;
+    s32 n;
+} UnkObj1F87C8_cell;
+
+typedef struct UnkObj1F87C8_model
+{
+    /* 0x00 */ u8 pad00[0x10];
+    /* 0x10 */ UnkObj1F87C8_cell *mField10;
+} UnkObj1F87C8_model;
+
+typedef struct UnkObj1F87C8_prop
+{
+    /* 0x00 */ s32 mField00;
+    /* 0x04 */ UnkObj1F87C8_model *mField04;
+    /* 0x08 */ u8 pad08[0x10];
+    /* 0x18 */ s32 mField18;
+    /* 0x1C */ u8 pad1C[0xC];
+    /* 0x28 */ s32 mField28;
+    /* 0x2C */ u8 pad2C[0x50];
+    /* 0x7C */ void *mField7C;
+    /* 0x80 */ u8 pad80[0x40];
+    /* 0xC0 */ f32 mFieldC0;
+    /* 0xC4 */ f32 mFieldC4;
+    /* 0xC8 */ f32 mFieldC8;
+} UnkObj1F87C8_prop;
+
+void func_001F87C8(UnkObj1F87C8_prop *arg0)
+{
+    f32 rot[4][4];
+    void *base = arg0->mField7C;
+
+    if (base != NULL && arg0->mField04->mField10 != NULL)
+    {
+        matrixRotZXY(rot, arg0->mFieldC0 * 3.1415927f / 180.0f, 0.0f, arg0->mFieldC8 * 3.1415927f / 180.0f);
+        func_00580458(arg0->mField04->mField10, rot, base);
+        arg0->mField04->mField10[12].f = 0.0f;
+        arg0->mField04->mField10[13].f = 0.0f;
+        arg0->mField04->mField10[14].f = 0.0f;
+        arg0->mField18 |= 2;
+        arg0->mField28 |= 0x200000;
+    }
+}

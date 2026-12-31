@@ -161,37 +161,38 @@ void func_00123C38(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     return;
 }
 
-extern s32 data_0061ECDC;
-extern s32 data_0061ECE0;
-extern s32 data_0061ECE4;
-extern s32 data_0061ECE8;
-extern s32 data_0061ECEC;
-extern s32 data_0061ECF0;
-extern s32 data_0061ECF4;
-extern s32 data_0061ECF8;
-extern s32 data_0061ECFC;
-extern s32 data_0061ED00;
+extern s32 screen_left;
+extern s32 screen_right;
+extern s32 screen_midx;
+extern s32 screen_width;
+extern s32 screen_halfwidth;
+extern s32 screen_top;
+extern s32 screen_bottom;
+extern s32 screen_midy;
+extern s32 screen_height;
+extern s32 screen_halfheight;
 extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
 
 /* Synthesized from m2c (0x001224C8) */
-void func_001224C8(void)
+// name: TS2 OPM53 SCUS-97176 symtab windowMake (window/window.c)
+void windowMake(void)
 {
     s32 temp_a5;
     s32 temp_a4;
 
     temp_a5 = (s32) data_0066EBAC >> 1;
     s32 tmp2 = temp_a5;
-    data_0061ECE0 = data_0066EBAC - 1;
+    screen_right = data_0066EBAC - 1;
     temp_a4 = (s32) data_0066EBB0 >> 1;
-    data_0061ECE8 = data_0066EBAC;
-    data_0061ECDC = 0;
-    s32 tmp1 = data_0061ECE4 = temp_a5;
-    data_0061ECF0 = 0;
-    data_0061ECEC = tmp1;
-    data_0061ECF4 = data_0066EBB0 - 1;
-    data_0061ECFC = data_0066EBB0;
-    data_0061ED00 = data_0061ECF8 = temp_a4;
+    screen_width = data_0066EBAC;
+    screen_left = 0;
+    s32 tmp1 = screen_midx = temp_a5;
+    screen_top = 0;
+    screen_halfwidth = tmp1;
+    screen_bottom = data_0066EBB0 - 1;
+    screen_height = data_0066EBB0;
+    screen_halfheight = screen_midy = temp_a4;
     return;
 }
 

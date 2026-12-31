@@ -180,7 +180,7 @@ void func_0035A138(UnkObj35A138 *arg0)
     arg0->mField0C = var_f0;
 }
 
-extern char data_006DC1D0;
+extern char chrs;
 extern void * data_00828710;
 void func_0018C060(void *, s32, s32);
 f32 moveFindFloor(void *, void *, s32, s32, f32, f32);
@@ -248,7 +248,7 @@ void func_0035BF98(void)
             func_001D07A0(var_s1, 2);
             ((UnkObj35BF98_temp_s3 *)temp_s3)->mFieldC0C = 0;
             func_0018C060(temp_s2, 3, 0);
-            ((UnkObj35BF98_temp_s3 *)temp_s3)->mFieldC04 = moveFindFloor(var_s1 + 0xAC, temp_s3 + 0xC08, 0, 1, ((UnkObj35BF98_var_s1 *)var_s1)->mField84, ((UnkObj35BF98_elem *)(u8 *)(((((UnkObj35BF98_temp_s3 *)temp_s3)->mField48 * 0x30) + &data_006DC1D0)))->mField24);
+            ((UnkObj35BF98_temp_s3 *)temp_s3)->mFieldC04 = moveFindFloor(var_s1 + 0xAC, temp_s3 + 0xC08, 0, 1, ((UnkObj35BF98_var_s1 *)var_s1)->mField84, ((UnkObj35BF98_elem *)(u8 *)(((((UnkObj35BF98_temp_s3 *)temp_s3)->mField48 * 0x30) + &chrs)))->mField24);
             ((UnkObj35BF98_temp_s2 *)temp_s2)->mField1A0 = 0;
         }
     }

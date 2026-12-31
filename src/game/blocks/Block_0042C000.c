@@ -151,7 +151,7 @@ s32 func_0042EC08(void)
     return var_v0;
 }
 
-extern char data_006DC1D0;
+extern char chrs;
 
 /* Synthesized from m2c (0x0042E9C8) */
 typedef struct UnkObj42E9C8_elem
@@ -162,7 +162,7 @@ typedef struct UnkObj42E9C8_elem
 
 s32 func_0042E9C8(s32 arg0)
 {
-    return (s32) (0xF - ((UnkObj42E9C8_elem *)(u8 *)(((arg0 * 0x30) + &data_006DC1D0)))->mField14) / 3;
+    return (s32) (0xF - ((UnkObj42E9C8_elem *)(u8 *)(((arg0 * 0x30) + &chrs)))->mField14) / 3;
 }
 
 extern char data_0082BFC8;

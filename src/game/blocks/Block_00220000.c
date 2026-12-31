@@ -344,10 +344,10 @@ void func_00220F30(void)
 
 }
 
-extern s32 data_00660348;
+extern s32 s_DecalsToGroup;
 extern char data_00803BF0;
 extern s32 data_00804624;
-void func_00222FC8();
+void decalAddToDrawList();
 
 /* Synthesized from m2c (0x00223330) */
 typedef struct UnkObj223330
@@ -358,20 +358,21 @@ typedef struct UnkObj223330
     u8 mField99; /* 0x99 */
 } UnkObj223330;
 
-void func_00223330(UnkObj223330 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab decalConfirmUsed (fx/decal.c)
+void decalConfirmUsed(UnkObj223330 *arg0)
 {
     s32 *temp_t2;
 
     if (arg0->mField90 != 1)
     {
         temp_t2 = (((u8) arg0->mField99 >> 4) * 4) + &data_00803BF0;
-        *temp_t2 = (s32) (*temp_t2 + 1) % (s32) data_00660348;
+        *temp_t2 = (s32) (*temp_t2 + 1) % (s32) s_DecalsToGroup;
     }
     else
     {
         data_00804624 = 0;
     }
-    func_00222FC8(arg0, arg0->mField99);
+    decalAddToDrawList(arg0, arg0->mField99);
 }
 
 extern void * data_006601B0;
@@ -783,7 +784,8 @@ typedef struct UnkObj223178_temp_t3_2
     void *mField80; /* 0x80 */
 } UnkObj223178_temp_t3_2;
 
-void func_00223178(UnkObj223178 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab decalRemoveFromDrawList (fx/decal.c)
+void decalRemoveFromDrawList(UnkObj223178 *arg0)
 {
     s32 *temp_t2;
     s32 temp_t2_3;
@@ -858,7 +860,7 @@ block_16:
     arg0->mField99 = 0U;
 }
 
-extern s32 data_00660350;
+extern s32 s_MovingPropRoom;
 
 /* Synthesized from m2c (0x00222F80) */
 typedef struct UnkObj222F80
@@ -869,7 +871,8 @@ typedef struct UnkObj222F80
     s32 mField34; /* 0x34 */
 } UnkObj222F80;
 
-s32 func_00222F80(UnkObj222F80 *arg0)
+// name: TS2 OPM53 SCUS-97176 symtab decalGetRoomFromProp (fx/decal.c)
+s32 decalGetRoomFromProp(UnkObj222F80 *arg0)
 {
-    return (arg0->mField34 == 0xD5 || arg0->mField30 > 1) ? data_00660350 : arg0->mField34;
+    return (arg0->mField34 == 0xD5 || arg0->mField30 > 1) ? s_MovingPropRoom : arg0->mField34;
 }

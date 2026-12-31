@@ -161,7 +161,7 @@ void func_001FE0B8(s32 arg0)
     }
 }
 
-extern s32 data_00658AE8;
+extern s32 ipPoints;
 
 /* Synthesized from m2c (0x001FC380) */
 typedef struct UnkObj1FC380_var_t3
@@ -181,7 +181,7 @@ void imageProcPointTick(void)
     s32 var_t2;
 
     var_t2 = 0x59;
-    var_t3 = &data_00658AE8;
+    var_t3 = &ipPoints;
     do
     {
         ((UnkObj1FC380_var_t3 *)var_t3)->mField3C = 0;
@@ -257,7 +257,7 @@ extern s32 lvlevelnum;
 s32 func_001BF4C8(s32);
 void func_001FB8C8(u8, s32);
 void ipFishEye(f32);
-void func_001FC660();
+void imageProcSectorGfx();
 void func_001FD1F0(s32 arg0, s32 arg1, f32 fparg0);
 void func_001FD3C0();
 void func_001FD9B0(void);
@@ -320,7 +320,7 @@ void func_001FE758(void)
         var_s0 += 0x34;
         var_s1 -= 1;
     } while (var_s1 >= 0);
-    func_001FC660();
+    imageProcSectorGfx();
     if (((UnkObj1FE758_temp_s2 *)temp_s2)->mField1B0 != 0)
     {
         func_0036ADD8();

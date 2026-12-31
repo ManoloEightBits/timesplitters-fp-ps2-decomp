@@ -2,7 +2,7 @@
 #include "game/unk_0066B914.h"
 #include "game/player.h"
 
-extern char data_006DC1D0;
+extern char chrs;
 s32 func_00188C10(void *, f32);
 s32 moveFindRoom(void *, f32, f32);
 f32 moveFindFloor(void *, s32, s32, s32, f32, f32);
@@ -75,7 +75,7 @@ s32 func_003C03B0(UnkObj3C03B0 *arg0, s32 arg1, s32 *arg2)
         if (((UnkObj3C03B0_elem *)(u8 *)(((((UnkObj3C03B0_temp_s3 *)temp_s3)->mField9F4 * 0x48) + data_0066B914->mField3C)))->mField34 & 0x100000)
         {
             temp_s0 = ((u8 *)arg0) + 0x64;
-            temp_t2 = (((UnkObj3C03B0_temp_s3 *)temp_s3)->mField48 * 0x30) + &data_006DC1D0;
+            temp_t2 = (((UnkObj3C03B0_temp_s3 *)temp_s3)->mField48 * 0x30) + &chrs;
             temp_f0 = moveFindFloor(temp_s0, 0, 0, 0, ((UnkObj3C03B0_temp_t2 *)temp_t2)->mField1C, ((UnkObj3C03B0_temp_t2 *)temp_t2)->mField24);
             arg0->mField68 = ((UnkObj3C03B0_temp_s3 *)temp_s3)->mFieldC04 = temp_f0;
             arg0->mField34 = moveFindRoom(temp_s0, 0.1f, 0.1f);
