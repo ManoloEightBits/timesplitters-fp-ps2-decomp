@@ -810,3 +810,27 @@ void func_00478F50(void)
         func_00159008(data_0082E9D0, &data_006B6A18);
     }
 }
+
+/* Synthesized from m2c (0x0047AD28) */
+typedef struct UnkObj47AD28_elem
+{
+    char pad00[0x2];
+    s16 mField02; /* 0x02 */
+} UnkObj47AD28_elem;
+
+s32 func_0047AD28(s32 arg0, s32 arg1)
+{
+    u8 *entry = (arg0 * 0x18) + &data_006B6BD0;
+    s32 (*test)() = *(s32 (**)())(entry + 0x10);
+    s32 ok = 1;
+
+    if (arg1 == -1 || ((UnkObj47AD28_elem *)((arg1 * 0xC4) + &data_006B6F48))->mField02 != arg0)
+    {
+        return ok;
+    }
+    if (test != NULL)
+    {
+        ok = test() != 0;
+    }
+    return ok;
+}

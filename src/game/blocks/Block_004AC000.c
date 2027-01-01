@@ -1249,3 +1249,31 @@ void *func_004AF8E0(s32 arg0, void *arg1)
     }
     return ((void *)0);
 }
+
+/* Synthesized from m2c (0x004AD2D0) */
+typedef struct UnkObj4AD2D0_temp_t1
+{
+    char pad00[0x4];
+    u8 mField04; /* 0x04 */
+    char pad05[0x4B];
+    s32 mField50; /* 0x50 */
+} UnkObj4AD2D0_temp_t1;
+
+s32 func_004AD2D0(s32 arg0, s32 arg1)
+{
+    u8 *p = (u8 *)data_006C3E60 + arg1 * 0x220 + 0x41E4;
+    s32 i;
+
+    if (p[4] != 1)
+    {
+        return 0;
+    }
+    for (i = 0; i < ((UnkObj4AD2D0_temp_t1 *)p)->mField50; i++)
+    {
+        if (((s32 *)(p + 0x54))[i] == arg0)
+        {
+            return 1;
+        }
+    }
+    return 0;
+}

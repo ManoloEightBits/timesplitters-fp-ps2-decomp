@@ -1668,7 +1668,7 @@ extern s32 data_006FDE3C;
 extern s32 data_00669370;
 extern s32 D_00756B68;
 void func_00277E78(s32);
-u32 func_00277E40(void);
+u32 newrnd(void);
 
 void func_00560AD8(void)
 {
@@ -1680,7 +1680,7 @@ void func_00560AD8(void)
     func_00277E78(data_00669370);
     for (i = 0; i < 9; i++)
     {
-        buf[i] = (func_00277E40() % 26U) + 'a';
+        buf[i] = (newrnd() % 26U) + 'a';
     }
     buf[9] = 0;
     (*(void (**)(void **, s32, s32, char *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32))((u8 *)*(void **)data_006FCD84 + 0x68))(
@@ -1754,3 +1754,58 @@ void func_00561870(s32 arg0)
     data_006FDECC = 1;
 }
 #endif
+
+/* Synthesized from m2c (0x00561360) */
+typedef struct UnkObj561360_sp0
+{
+    char pad00[0x30];
+} UnkObj561360_sp0;
+typedef struct UnkObj561360_sp30
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x8];
+    s32 mField10; /* 0x10 */
+    char pad14[0x4];
+    s64 mField18; /* 0x18 */
+} UnkObj561360_sp30;
+
+void func_00561360(s32 arg0)
+{
+    s64 temp_v0_2;
+    s32 temp_v0;
+    UnkObj561360_sp0 sp0;
+    UnkObj561360_sp30 sp30;
+    s32 sp50;
+    s32 temp_s0;
+
+    if (func_00598700() != 0)
+    {
+        func_00562F78("AddClanCallback", arg0, "Problem with CLUB_TXN_ADD_CLUB");
+        temp_v0 = func_00598710(arg0);
+        data_006FDE94 = temp_v0;
+        if (temp_v0 == 0x15)
+        {
+            sp30.mField00 = arg0;
+            sp30.mField04 = 0;
+            do
+            {
+                temp_s0 = func_0058F420(&sp30, &sp0, &sp50, 0x1E);
+                if ((func_005DA074(&sp0, "Club.ClubName") == 0) && (!(sp50 ^ 7)))
+                {
+                    data_006FDE94 = 0x37A;
+                }
+            } while (temp_s0 != 0);
+        }
+        func_00562D50(data_006FDE94);
+    }
+    else
+    {
+        sp30.mField10 = arg0;
+        sp30.mField18 = temp_v0_2 = func_00598808(arg0, "ClubId", 0);
+        data_006FDE94 = 0;
+        data_006FDE98 = temp_v0_2;
+    }
+    data_006FDE90 = 1;
+    return;
+}

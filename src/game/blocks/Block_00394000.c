@@ -714,3 +714,42 @@ void func_003970D8(UnkObj3970D8 *arg0)
     func_005D7F08(p, 0, 8);
     *p = data_006A7DDC++;
 }
+
+void func_001AB028();
+void func_003974F0();
+
+/* Synthesized from m2c (0x00397360) */
+typedef struct UnkObj397360
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+    char pad1C[0xC];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x50];
+    void *mField7C; /* 0x7C */
+} UnkObj397360;
+typedef struct UnkObj397360_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj397360_elem;
+
+void func_00397360(UnkObj397360 *arg0)
+{
+    UnkObj397360_elem *set = arg0->mField7C;
+
+    if (arg0->mField28 & 0x100)
+    {
+        return;
+    }
+    if (set->mField08 & 0x40)
+    {
+        func_001AB028(arg0);
+    }
+    else
+    {
+        func_003974F0(arg0);
+    }
+    arg0->mField18 |= 8;
+    arg0->mField28 |= 0x200000;
+}

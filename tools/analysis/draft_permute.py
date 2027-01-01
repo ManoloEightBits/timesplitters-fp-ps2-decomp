@@ -203,9 +203,21 @@ def search(k, per_func, stop_at, seed, near=0, known=None, again=False, size=40)
             pool = sorted([*pool, (*known['best'], known['body']), *(sc + (b,) for b, sc in zip(others, bench.batch(others)) if sc)],
                           key=lambda p: p[0])
         best, seen, tries, errors = pool[0], set(seeds), 0, 0
-        start = best[:2]
-        end = min(stop_at, time.time() + per_func)
+        # Each other structure of the best form has its own pool for the first half of the time; then the nearest two stay.
+        shapes = [b for b in mutations.structures(best[2], rng) if b not in seen]
+        seen.update(shapes)
+        pools = [pool] + [[sc + (b,)] for b, sc in zip(shapes, bench.batch(shapes) if shapes else []) if sc]
+        for p in pools[1:]:
+            best = min(best, p[0], key=lambda x: x[0])
+        start = pool[0][:2]
+        began, turn = time.time(), 0
+        end = min(stop_at, began + per_func)
         while best[0] and time.time() < end:
+            if len(pools) > 2 and time.time() > (began + end) / 2:
+                pools = sorted(pools, key=lambda p: p[0][0])[:2]
+            turn += 1
+            at = turn % len(pools)
+            pool = pools[at]
             cands, spins = [], 0
             while len(cands) < size and spins < 20 * size:
                 spins += 1
@@ -229,7 +241,7 @@ def search(k, per_func, stop_at, seed, near=0, known=None, again=False, size=40)
                     pool.append(s + (new,))
             pool.sort(key=lambda p: (p[0], len(p[2])))
             # The best ones, and some others at random so that the search does not stay on one line.
-            pool = pool[:12] + rng.sample(pool[12:], min(12, len(pool) - 12)) if len(pool) > 12 else pool
+            pools[at] = pool[:12] + rng.sample(pool[12:], min(12, len(pool) - 12)) if len(pool) > 12 else pool
         return dict(addr=bench.addr, size=bench.size, first=first[:2], best=best[:2], old=first[2], body=best[2], tries=tries, errors=errors,
                     start=start, total=tries + (known.get('total', known['tries']) if holds else 0),
                     stale=not holds)

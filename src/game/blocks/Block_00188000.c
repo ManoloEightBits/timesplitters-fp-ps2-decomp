@@ -1418,3 +1418,29 @@ void *propGetPropPtr(s32 arg0)
     }
     return NULL;
 }
+
+/* Synthesized from m2c (0x00189298) */
+typedef struct UnkObj189298
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s16 mField08; /* 0x08 */
+} UnkObj189298;
+typedef struct UnkObj189298_elem
+{
+    char pad00[0x8];
+    s16 mField08; /* 0x08 */
+} UnkObj189298_elem;
+
+s16 padGetHallNum(UnkObj189298 *arg0)
+{
+    if (arg0 == NULL)
+    {
+        return -1;
+    }
+    if (arg0->mField04 & 0x400800)
+    {
+        return ((UnkObj189298_elem *)padPtrFromExtref(arg0->mField08))->mField08;
+    }
+    return arg0->mField08;
+}

@@ -656,3 +656,93 @@ void func_003ADC58(void)
         STATE_3ADC58->m18 -= 0.5f;
     }
 }
+
+s32 func_00111A00(void *);
+void func_00111B00(void *);
+void *func_00199580(void *);
+u32 func_00277EC0();
+f32 func_00277F18();
+void func_003AFC68(u16, s32 *, s32 *, f32 *);
+
+/* Synthesized from m2c (0x003AFEE0) */
+typedef struct UnkObj3AFEE0
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x78];
+    u16 mField94; /* 0x94 */
+    char pad96[0x10A];
+    s32 mField1A0; /* 0x1A0 */
+    char pad1A4[0x88];
+    s32 mField22C; /* 0x22C */
+} UnkObj3AFEE0;
+typedef struct UnkObj3AFEE0_temp_s0
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj3AFEE0_temp_s0;
+typedef struct UnkObj3AFEE0_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    s32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    s8 mField28; /* 0x28 */
+    char pad29[0x3];
+    f32 mField2C; /* 0x2C */
+} UnkObj3AFEE0_sp0;
+
+void func_003AFEE0(UnkObj3AFEE0 *arg0)
+{
+    UnkObj3AFEE0_sp0 sp0;
+    s32 first;
+    s32 last;
+    f32 range;
+    s32 sound;
+    f32 pitch;
+    UnkObj3AFEE0_temp_s0 *pos;
+    s32 before;
+    s32 pick;
+
+    if (arg0->mField22C >= 0)
+    {
+        return;
+    }
+    func_003AFC68(arg0->mField94, &first, &last, &range);
+    s32 hi = last;
+    before = arg0->mField1A0;
+    s32 lo = first;
+    if (lo > before || hi < before || lo >= hi)
+    {
+        sound = (func_00277EC0() % ((hi - lo) + 1)) + lo;
+    }
+    else
+    {
+        pick = func_00277EC0() % (hi - lo);
+        pick += lo;
+        sound = (pick >= before) + pick;
+    }
+    arg0->mField1A0 = sound;
+    pitch = ((func_00277F18() - 0.5f) * range) + 1.0f;
+    pos = func_00199580(arg0);
+    func_00111B00(&sp0);
+    sp0.mField14 = pitch;
+    sp0.mField00 = sound;
+    sp0.mField2C = 25.0f;
+    *(f32 *)&sp0.mField08 = 0;
+    sp0.mField28 = 1;
+    sp0.mField18 = 1.8f;
+    sp0.mField1C = pos->mField00;
+    sp0.mField20 = pos->mField04;
+    sp0.mField10 |= 0x2A0;
+    sp0.mField24 = pos->mField08;
+    arg0->mField22C = func_00111A00(&sp0);
+    arg0->mField18 |= 0x40;
+}

@@ -884,3 +884,47 @@ extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
 void func_002DB640(s32, s32, s32, s32, s32, f32, f32, f32, f32);
 
+extern s32 data_00628F8C;
+s32 func_00461DF8(s32);
+s32 netIsNetGame();
+
+/* Synthesized from m2c (0x0010EE10) */
+typedef struct UnkObj10EE10_var_a0
+{
+    char pad00[0x4C];
+    s32 mField4C; /* 0x4C */
+} UnkObj10EE10_var_a0;
+typedef struct UnkObj10EE10_elem
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj10EE10_elem;
+
+void func_0010EE10(s32 arg0, s32 arg1)
+{
+    UnkObj10EE10_var_a0 *pad;
+
+    if (data_00617670)
+    {
+        return;
+    }
+    if (data_00628F8C != 7)
+    {
+        arg1 = 0;
+    }
+    if (netIsNetGame())
+    {
+        s32 num = ((UnkObj10EE10_elem *)((arg0 * 0x1430) + (s32)players))->mField04;
+
+        if (num < 0)
+        {
+            return;
+        }
+        if (func_00461DF8(num))
+        {
+            arg1 = 0;
+        }
+    }
+    pad = (UnkObj10EE10_var_a0 *)(UseNetPads ? (arg0 * 0x54) + &NetControllers : (*(s32 *)((arg0 * 4) + &playercontrollers) * 0x54) + &controllers);
+    pad->mField4C = (arg1 < 0x80) ? arg1 : 0x7F;
+}

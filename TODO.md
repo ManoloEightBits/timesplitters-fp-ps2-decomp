@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-31, for whoever takes over)
 
-**State:** 11,217 functions, 28.343% of the EE code (game 25.725%, libraries 51.106%). The rebuild is byte-identical, the tests pass, nothing is half done; a permuter session may be running (item 4). What the owner has decided is in "Open decisions" ("Decided").
+**State:** 11,246 functions, 28.454% of the EE code (game 25.849%, libraries 51.106%). The rebuild is byte-identical, the tests pass, nothing is half done; a permuter session may be running (item 4). What the owner has decided is in "Open decisions" ("Decided").
 
 **Before anything:** read `AGENTS.md` and `docs/STANDARDS.md`, then run `python3 tools/check_all.py` and `tools/py tools/test_tools.py` (they can run at the same time).
 Both must end clean before you change anything.
@@ -24,7 +24,7 @@ Both must end clean before you change anything.
        `addiu` of the next argument), `func_0043F9F8` (2.5, 120 B: the same with `lw`): one instruction one place late in each, as in `func_00305C78`; no order of the source gave it, look for one cause,
      - `func_0047C9E0` (2.5/2, 104 B: `i--` and `i++` stay apart in the loop, ours joins them), `func_003302F8` (2.5/6, 240 B: a copy of the pointer in the delay slot),
      - `func_001C0710` (2.5, 152 B), `func_002D0488` (2.5/2, 208 B: `case 1: v = 0;` is not left out), `func_004086E0` (3.5/7, 192 B), `func_00135480` (7.5/14, 176 B), `func_00248C28` (5.5/34, 152 B),
-     - `func_002B4998` (0.5/12, 184 B), `func_002EB620` (0.5/16, 368 B), `func_00133098` (0.5/8, 192 B) and `func_00134BD0` (0.5/7, 128 B: a `switch` with `case 0x10`):
+     - `func_002B4998` (0.5/12, 184 B), `func_00133098` (0.5/8, 192 B) and `func_00134BD0` (0.5/7, 128 B: a `switch` with `case 0x10`):
        only two registers swapped between two long-lived variables. Declaration order, inline functions and other uses of the pointers were tried,
      - `func_002C6518` (2.5/2, 216 B: with a `volatile` state, the last `sw` goes to the delay slot and the game leaves a `nop`),
      - `func_00305C78` (2.5/3, 88 B: `sb` one place late), `func_0039D5B0` (2.5/4, 168 B: `swc1` of 0.45 one place late; it calls `func_002760A0` with two arguments),
@@ -38,10 +38,11 @@ Both must end clean before you change anything.
    Then take new ones from `closest.py --saved 8 --show 40` (about 530 open drafts within 8 words).
 2. **The functions that write four vertices at once** ("The open drafts in detail", item 4): `func_005E18C0` first, nobody has read it.
 3. **Unlock more of the 251 remaining non-compiling drafts (`draft_lab.py errors`):** after the `block_externs` and `repair_drafts.py` fixes (328 -> 251), the next largest groups are `48 conflicting types` (against `block_externs`), `26 too few` / `13 too many arguments`, `25 invalid operands to binary -` / `11 +`, and `16 parse error before "UnkObj2AB2A0_sub"`.
-4. **A permuter run of half an hour, started 2026-12-31 20:44** (the owner's choice; first asked for as three hours, 12 workers):
-   `tools/py tools/analysis/permute_session.py start --hours 0.5 --within 20 --max-size 6000 --per-func 12 30 -w 12 --seed 1233 --on-mains`. `permute_session.py status` says how it goes.
-   It has four new rewrites (`m_guard`, `m_switch`, `m_volatile`, `m_old_value`, from what the day's functions needed) and starts from the forms saved by hand.
-   Afterwards: `draft_permute.py apply`, `polish --near 12 --apply`, `check_all.py`. The runs before it, without new rewrites, gave little (6 h: 2 matches and 1 `polish`; 3 h: 1 match and 2 `polish`).
+4. **A permuter run of three hours, 2026-12-31 21:33** (the owner's choice, 12 workers): `permute_session.py start --hours 3 --within 120 --max-size 6000 --per-func 12 40 -w 12 --seed 1234 --on-mains`,
+   2,929 drafts, 16.5 million tries, with the separate pools of structures and four new rewrites: 10 matches and 1 more from `polish --near 12` (`func_00381F68`), all in `src/`, rewritten by hand (+3,012 B), and 332 drafts
+   nearer (saved). `func_001AF8D8` started 60 words away. No more long runs without new rewrites: read the 332 nearer forms by hand first (`draft_edits.py read --saved`).
+   **Half an hour before it** (`--within 20 --per-func 12 30 --seed 1233`, 5.2 million tries): 16 matches and 2 more from `polish`, all in `src/` as plain C (+2,772 B). Nearly all came in the first seconds and
+   from the new rewrites of structure (`m_guard` above all): new rewrites give far more than longer runs, so add some before each run.
 5. The speech codec, the network, Fesl and the names with one proof: items 1, 2, 3 and 5 of the next section.
 
 **How one function goes in by hand:**
@@ -108,7 +109,7 @@ Waiting for the owner's OK: deleting the types and `extern` of drafts that never
    - of the twelve that stored too early, seven are in now (2026-12-30). Left: `func_001ADFA8` (0.5/4: `$f0` and `$f1` swapped), `func_002DDBC0` (0.5/4 with
      `func_002CE698(arg0, 0)`: registers), `func_0033E350` (2.5/2), `func_002CD6F8` (2.5/4) and `func_0035EB78` (3.5/4);
    - `inline_forms.py` has tried the inline packet and sound on every draft that uses them, and the pair of tags is solved (`docs/MATCHING.md`, "The count is written last"):
-     28 functions are in (2026-12-30). Nearest now: `func_002DE798` (0.5/3), `func_0032EE00` (0.5/6: floating registers), `func_002DDBC0` (0.5), `func_001AF8D8` (2.5/3),
+     28 functions are in (2026-12-30). Nearest now: `func_002DE798` (0.5/3), `func_0032EE00` (0.5/6: floating registers), `func_002DDBC0` (0.5),
      `func_003F73D8` (3.5), `func_00425F08`, `func_00359B58`, `func_003DE068` (5.5), `func_002DF340` (6.5), `func_003FDC58` (9.5/10: order before the first call);
    - functions with vertices, by hand (2026-12-30): eighteen are in (`func_001FD9B0`, `func_00216018`, `func_00427E68`, `func_00428178`, `func_00428540`, `func_003F19B0`,
      `func_00416530`, `func_00464BA0`, `func_0035C828`, `func_004DED38`, `func_0040E550`, `func_00410408`,

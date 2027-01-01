@@ -15,8 +15,8 @@ void func_001591B8(s32);                    // 0x001591B8
 void func_00159588(s32, s32, s32, s32);     // 0x00159588
 void func_00304A18(s32);                    // 0x00304A18
 void func_00304BD0(void);                       // 0x00304BD0
-void func_00305D68(s32);                    // 0x00305D68
-s32 func_00306E18(s32);                     // 0x00306E18
+void func_00305D68(s32 arg0);                    // 0x00305D68
+s32 func_00306E18(s32 arg0);                     // 0x00306E18
 void func_004F54B0();                       // 0x004F54B0
 s32 netIsNetGameServer();                        // 0x004F5858
 s32 netIsNetGameClient();                        // 0x004F58D8
@@ -1708,4 +1708,65 @@ void func_00304CD8(s32 arg0)
     case 10:
         break;
     }
+}
+
+savedata_s *func_00141FD0(void);
+
+/* Synthesized from m2c (0x00306C88) */
+typedef struct UnkObj306C88_elem
+{
+    char pad00[0xBF0];
+    s32 mFieldBF0; /* 0xBF0 */
+} UnkObj306C88_elem;
+
+s32 func_00306C88(s32 arg0)
+{
+    s32 owned;
+
+    if (data_006872E4)
+    {
+        return 1;
+    }
+    owned = ((UnkObj306C88_elem *)func_00141FD0())->mFieldBF0 & (1 << arg0);
+    return owned != 0;
+}
+
+extern char data_00687450;
+
+/* Synthesized from m2c (0x00306E18) */
+s32 func_00306E18(s32 arg0)
+{
+    s32 *entry = (s32 *)((arg0 * 0x1C) + &data_00687450);
+
+    if (!*entry)
+    {
+        return 0;
+    }
+    if (func_00305C48(5) != 0)
+    {
+        return 1;
+    }
+    return func_00306998(entry);
+}
+
+/* Synthesized from m2c (0x00305D68) */
+typedef struct UnkObj305D68_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x2C];
+} UnkObj305D68_sp0;
+
+void func_00305D68(s32 arg0)
+{
+    UnkObj305D68_sp0 sp0;
+    u8 *temp_s0;
+
+    if (!func_00305D40(arg0))
+    {
+        return;
+    }
+    *((&data_006872E8) + arg0) = 1 - *((&data_006872E8) + arg0);
+    ((s32 (*)(void *))func_00111B00)(&sp0);
+    sp0.mField00 = *((&data_006872E8) + arg0) ? 0xD11 : 0xD13;
+    func_00111A00(&sp0);
 }

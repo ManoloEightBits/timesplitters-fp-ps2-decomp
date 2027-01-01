@@ -84,7 +84,9 @@ void func_00224DC8(UnkObj224DC8 *arg0)
     }
 }
 
-void func_00227400(void *, void *, void *, s32);
+struct UnkObj227400;
+struct UnkObj227400_arg1;
+void func_00227400(struct UnkObj227400 *arg0, struct UnkObj227400_arg1 *arg1, s32 arg2, u32 arg3);
 void func_001802B0(void *, f32);
 
 /* Synthesized from m2c (0x00227660) */
@@ -323,3 +325,27 @@ s32 func_002275D0(s32 arg0, s32 arg1)
     }
     return arg0;
 }
+
+/* Synthesized from m2c (0x00227400) */
+typedef struct UnkObj227400
+{
+    char pad00[0x30];
+    u32 mField30; /* 0x30 */
+    s32 mField34; /* 0x34 */
+} UnkObj227400;
+typedef struct UnkObj227400_arg1
+{
+    char pad00[0x10];
+    u32 mField10; /* 0x10 */
+} UnkObj227400_arg1;
+
+void func_00227400(UnkObj227400 *arg0, UnkObj227400_arg1 *arg1, s32 arg2, u32 arg3)
+{
+    unsigned int blue = arg3 & 0xFF; /* not u32: the registers change */
+
+    *(volatile s32 *)&arg0->mField34 = ((((blue * (arg1->mField10 & 0xFF)) / 255U) | ((((arg3 >> 0x18) * (arg1->mField10 >> 0x18)) / 255U) << 0x18) | ((((((arg3 >> 0x10) & 0xFF) * ((arg1->mField10 >> 0x10) & 0xFF)) / 255U) << 0x10) | (((((arg3 >> 8) & 0xFF) * ((arg1->mField10 >> 8) & 0xFF)) / 255U) << 8))));
+    *(u32 *)&arg0->mField30 = arg3;
+    return;
+}
+
+

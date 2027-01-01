@@ -388,3 +388,41 @@ void func_00399EC8(UnkObj399EC8_arg0 *arg0, UnkObj399EC8_out *arg1)
     arg1->mField04 = sp40.y;
     arg1->mField08 = sp40.z;
 }
+
+/* Synthesized from m2c (0x0039A8E0) */
+typedef struct UnkObj39A8E0
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x74];
+    void *mField7C; /* 0x7C */
+} UnkObj39A8E0;
+typedef struct UnkObj39A8E0_temp_s1
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj39A8E0_temp_s1;
+typedef struct UnkObj39A8E0_elem
+{
+    char pad00[0x40];
+    s32 mField40; /* 0x40 */
+    char pad44[0x4C];
+    s32 mField90; /* 0x90 */
+} UnkObj39A8E0_elem;
+
+s32 func_0039A8E0(UnkObj39A8E0 *arg0)
+{
+    UnkObj39A8E0_temp_s1 *set = arg0->mField7C;
+    UnkObj39A8E0_elem *info = (UnkObj39A8E0_elem *)func_00397230(set->mField0C);
+
+    if (((UnkObj39A8E0_elem *)arg0->mField04)->mField40 & info->mField90)
+    {
+        return 1;
+    }
+    if (set->mField10 == 9 || set->mField10 == 0xC)
+    {
+        return 1;
+    }
+    return 0;
+}

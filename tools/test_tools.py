@@ -794,6 +794,26 @@ class TestRewritesOfDecember31(unittest.TestCase):
         self.assertEqual(now, {'    *(volatile __typeof__(p->mField04) *)&p->mField04 = 0;'})
         self.assertEqual(self.forms(mutations.m_volatile, now.pop()), {'    p->mField04 = 0;'})
 
+    def test_unguard_and_same_return(self):
+        text = '    if (!(a < 3))\n    {\n        return;\n    }\n    func_00100000();'
+        self.assertEqual(self.forms(mutations.m_unguard, text), {'    if (a < 3)\n    {\n        func_00100000();\n    }'})
+        two = '    if (a)\n    {\n        return 1;\n    }\n    if (b)\n    {\n        return 1;\n    }\n    return 0;'
+        one = self.forms(mutations.m_same_return, two)
+        self.assertEqual(one, {'    if ((a) || (b))\n    {\n        return 1;\n    }\n    return 0;'})
+        self.assertEqual(len(self.forms(mutations.m_same_return, one.pop())), 1)
+
+    def test_tables(self):
+        text = '    x = ((arg0 * 0x3C) + &data_00100000);'
+        now = self.forms(mutations.m_element, text)
+        self.assertEqual(now, {'    x = ((char *)&((struct { char at[0x3C]; } *)&data_00100000)[arg0]);'})
+        self.assertEqual(self.forms(mutations.m_element, now.pop()), {text})
+        self.assertEqual(self.forms(mutations.m_word_index, '    x = *(s32 *)((i * 4) + p);'), {'    x = ((s32 *)p)[i];'})
+
+    def test_structures_differ_from_the_body(self):
+        text = '    if (a)\n    {\n        func_00100000();\n    }\n    return 0;'
+        shapes = mutations.structures(text, random.Random(1))
+        self.assertTrue(shapes and text not in shapes and len(shapes) == len(set(shapes)))
+
     def test_functions_with_crowded_lines(self):
         lines = ['s32 f(s32 a)', '{', ' s32 i; s32 n = 0;', ' for (i = 0; i < a; i++) { n += i; }', ' return n;', '}']
         out, done = format_bodies.lay_out_functions(lines, None)

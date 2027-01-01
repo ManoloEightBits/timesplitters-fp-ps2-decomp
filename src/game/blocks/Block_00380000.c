@@ -222,7 +222,7 @@ void func_00382240(void)
     }
 }
 
-void vafmt(const char *, void *);
+s32 vafmt(const char *, void *);
 void func_00380FF0(void *, s32, u16);
 void *func_003812B0();
 
@@ -233,11 +233,11 @@ typedef struct UnkObj381200_elem
     u16 mField02; /* 0x02 */
 } UnkObj381200_elem;
 
-void func_00381200(s32 arg0, s32 arg1)
+s32 func_00381200(s32 arg0, s32 arg1)
 {
     char sp[0x100];
     func_00380FF0(sp, arg1, ((UnkObj381200_elem *)(u8 *)(func_003812B0()))->mField02);
-    vafmt("%s", sp);
+    return vafmt("%s", sp);
 }
 
 u16 *func_00381318(s32 arg0);
@@ -1198,4 +1198,54 @@ common2:
             break;
         }
     }
+}
+
+extern s32 data_0082889F;
+extern char data_00828A9F;
+
+/* Synthesized from m2c (0x00381F68) */
+typedef struct UnkObj381F68_var_t3
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj381F68_var_t3;
+
+void func_00381F68(void)
+{
+    void *player;
+
+    ((struct { s8 at; } *)&data_00828DA0)->at = 0;
+    *((currentplayer->localnum * 0xFF) + &data_00828EA0) = 0;
+    u8 small = data_00628EB8 < 9;
+    *((currentplayer->localnum * 0xFF) + &data_008290A0) = 0;
+    if (small == 0)
+    {
+        if (data_00628EB8 >= 0xF)
+        {
+            player = currentplayer;
+            if (data_00628EB8 == 0x11)
+            {
+                goto copy;
+            }
+        }
+        else
+        {
+copy:
+            func_005DA1B8(&data_00828DA0, &data_0082889F);
+            func_005DA1B8((currentplayer->localnum * 0xFF) + &data_00828EA0, (currentplayer->localnum * 0x1FE) + &data_00828A9F);
+            goto done;
+        }
+    }
+    else
+    {
+done:
+        player = currentplayer;
+    }
+    player = currentplayer;
+    if ((*((((UnkObj381F68_var_t3 *)player)->mField04 * 0xFF) + &data_008290A0) == 0) && (!data_00828DA0) && (*((((UnkObj381F68_var_t3 *)player)->mField04 * 0xFF) + &data_00828EA0) == 0))
+    {
+        func_005DA1B8(&data_00828DA0, func_00104B28(0xE3E));
+        func_005DA1B8((currentplayer->localnum * 0xFF) + &data_00828EA0, func_00381200(data_00628EB8, func_00380AE0()));
+    }
+    return; /* keeps the last call from being a tail call */
 }

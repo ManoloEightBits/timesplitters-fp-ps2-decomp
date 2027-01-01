@@ -946,3 +946,83 @@ s32 func_002E87A0(s32 arg0, s32 arg1)
     }
     return 0;
 }
+
+void matrixTransRotZXY(void *, f32, f32, f32, f32, f32, f32);
+void matrixVecMulAligned(void *, void *);
+void func_00580458(void *, void *, void *);
+
+/* Synthesized from m2c (0x002EB620) */
+typedef struct { f32 x, y, z; f32 w[3]; } UnkObj2EB620_point;
+typedef struct { u8 pad00[0x6C]; UnkObj2EB620_point *points; u8 pad70[0x40]; } UnkObj2EB620_part;
+typedef struct { s32 pad00; s32 *parts; u8 pad08[8]; } UnkObj2EB620_def;
+typedef struct { s32 pad00; UnkObj2EB620_def *def; u8 pad08[8]; f32 (*mats)[4][4]; } UnkObj2EB620_model;
+typedef struct { s32 pad00; void *model; u8 pad08[0x5C]; f32 x, y, z, ry; u8 pad74[0x4C]; f32 rx, pad, rz; } UnkObj2EB620_prop;
+typedef struct { u8 pad00[0x54]; UnkObj2EB620_prop *prop; } UnkObj2EB620_owner;
+
+void func_002EB620(UnkObj2EB620_owner *arg0, s32 arg1, f32 *at)
+{
+    f32 world[4][4];
+    f32 m[4][4];
+
+    if (func_002EEFA8())
+    {
+        s32 part;
+
+        if (arg0->prop != NULL)
+        {
+            part = 0;
+            ((s32 *)at)[0] = 0;
+            ((s32 *)at)[2] = ((s32 *)at)[1] = 0;
+            if (arg1 != -1)
+            {
+                s32 *parts = ((UnkObj2EB620_def *)arg0->prop->model)->parts;
+                UnkObj2EB620_point *p = &((UnkObj2EB620_part *)parts - *parts)[arg1 >> 16].points[arg1 & 0xFFFF];
+
+                part = arg1 >> 16;
+                at[0] = p->x;
+                at[1] = p->y;
+                at[2] = p->z;
+            }
+            UnkObj2EB620_prop *prop = arg0->prop;
+            matrixTransRotZXY(world, prop->x, prop->y, prop->z, prop->rx * 3.1415927f / 180.0f, prop->ry * 3.1415927f / 180.0f, prop->rz * 3.1415927f / 180.0f);
+            func_00580458(m, world, ((UnkObj2EB620_model *)prop->model)->mats[part]);
+            matrixVecMulAligned(m, at);
+        }
+    }
+}
+
+/* Synthesized from m2c (0x002E99E8) */
+typedef struct UnkObj2E99E8
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj2E99E8;
+typedef struct UnkObj2E99E8_elem
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+    char pad3C[0xCA4];
+    u8 mFieldCE0; /* 0xCE0 */
+} UnkObj2E99E8_elem;
+
+s32 func_002E99E8(UnkObj2E99E8 *arg0, s32 arg1)
+{
+    s32 offset;
+    u32 held;
+    s32 number;
+    s32 hand;
+    u32 first;
+
+    if (arg0 != NULL && (number = arg0->mField08, number < lvnumplayers) && (offset = number * 0x1430, hand = ((UnkObj2E99E8_elem *)((arg1 * 0x3C) + (u8 *)&data_006834A8))->mField38, held = ((UnkObj2E99E8_elem *)(hand + ((s32)players + offset)))->mFieldCE0, first = func_002E9980(hand), held != arg1))
+    {
+        if (func_002E88D8((s32)arg0, held, 1) == 0)
+        {
+            if (first == arg1 || func_002E88D8((s32)arg0, first, 1) == 0)
+            {
+                return 1;
+            }
+        }
+        return 0;
+    }
+    return 1;
+}

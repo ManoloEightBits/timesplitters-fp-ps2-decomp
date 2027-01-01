@@ -888,7 +888,107 @@ def m_old_value(lines, rng):
     return lines[:i] + [f'{pad}__typeof__({name}) {old} = {name};', lines[i + 1], re.sub(r'\b%s\b' % name, old, lines[i])] + lines[i + 2:]
 
 
-MUTATORS = [(m_guard, 3), (m_switch, 2), (m_volatile, 2), (m_old_value, 2), (m_tail, 4), (m_two_steps, 2), (m_sum_in_steps, 3), (m_walk_in_test, 2), (m_limit, 1), (m_whole_float, 2), (m_in_struct, 4), (m_end_return, 2), (m_uncast, 1), (m_ternary, 3), (m_punned_store, 4), (m_cast, 3), (m_onto_parameter, 3), (m_count_down, 2), (m_through, 2), (m_global_pointer, 2),
+def m_unguard(lines, rng):
+    """The reverse of m_guard: `if (!(c)) { return x; }`, the rest and `return x;` as `if (c) { the rest }` and `return x;`."""
+    found = []
+    last = next((k for k in range(len(lines) - 1, -1, -1) if lines[k].strip()), None)
+    for i, line in enumerate(lines):
+        m = re.match(r'    if \((.+)\)$', line)
+        e = braces_from(lines, i + 1) if m else None
+        if e != i + 3 or not re.match(r'\s*return\b[^(]*;$', lines[i + 2]) or last is None or last < e + 1 + (lines[last].strip() == lines[i + 2].strip()) or lines[e + 1].strip() == 'else':
+            continue
+        out = lines[i + 2].strip()
+        if lines[last].strip() != out and not (out == 'return;' and not lines[last].strip().startswith('return')):
+            continue
+        rest = lines[e + 1:last] if lines[last].strip() == out else lines[e + 1:last + 1]
+        cond = m[1][2:-1] if re.fullmatch(r'!\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)', m[1]) else f'!({m[1]})'
+        found.append(lines[:i] + [f'    if ({cond})', '    {'] + ['    ' + x if x else x for x in rest] + ['    }'] + ([lines[last]] if lines[last].strip() == out else []))
+    return rng.choice(found) if found else None
+
+
+def m_same_return(lines, rng):
+    """`if (a) { return x; }` and `if (b) { return x; }` as one `if (a || b)`, or back (func_001C0710, func_0039A8E0)."""
+    found = []
+    for i, line in enumerate(lines):
+        m = re.match(r'(\s*)if \((.+)\)$', line)
+        if not m or braces_from(lines, i + 1) != i + 3 or not re.match(r'\s*(return|continue)\b', lines[i + 2]) or lines[i + 4:i + 5] == [m[1] + 'else']:
+            continue
+        pad, body = m[1], lines[i + 1:i + 4]
+        n = re.match(r'(\s*)if \((.+)\)$', lines[i + 4]) if i + 4 < len(lines) else None
+        if n and n[1] == pad and lines[i + 5:i + 8] == body and lines[i + 8:i + 9] != [pad + 'else']:
+            found.append(lines[:i] + [f'{pad}if (({m[2]}) || ({n[2]}))'] + body + lines[i + 8:])
+        depth, cuts = 0, []
+        for k, c in enumerate(m[2]):
+            depth += (c == '(') - (c == ')')
+            if not depth and m[2].startswith(' || ', k):
+                cuts.append(k)
+        for k in cuts:
+            found.append(lines[:i] + [f'{pad}if ({m[2][:k]})'] + body + [f'{pad}if ({m[2][k + 4:]})'] + body + lines[i + 4:])
+    return rng.choice(found) if found else None
+
+
+NUMBER = r'(?:0x[0-9A-Fa-f]+|\d+)'
+ELEMENT = [re.compile(r'\(\((%s) \* (%s)\) \+ \(?&(data_[0-9A-F]{8})\)?\)' % (IDENT, NUMBER)), re.compile(r'\((%s) \* (%s) \+ \(?&(data_[0-9A-F]{8})\)?\)' % (IDENT, NUMBER)),
+           re.compile(r'\(\((%s) \* (%s)\) \+ \((?:s32|u8 \*|char \*)\) ?(%s)\)' % (NUMBER, IDENT, IDENT))]
+
+
+def m_element(lines, rng):
+    """`((i * 0x3C) + &table)` as the address of an element of an array of that size, or back: the compiler advances a pointer through an array,
+    and the operands of the sum change places (func_0018B868, func_00375130, func_00480D40)."""
+    found = []
+    for i, x in enumerate(lines):
+        for m in re.finditer(r'\(\(char \*\)&\(\(struct \{ char at\[(%s)\]; \} \*\)&(\w+)\)\[(\w+)\]\)' % NUMBER, x):
+            found.append((i, m, f'(({m[3]} * {m[1]}) + &{m[2]})'))
+        for pattern in ELEMENT[:2]:
+            for m in pattern.finditer(x):
+                found.append((i, m, '((char *)&((struct { char at[%s]; } *)&%s)[%s])' % (m[2], m[3], m[1])))
+    if not found:
+        return None
+    i, m, now = rng.choice(found)
+    if rng.random() < 0.5:  # everywhere at once: the same address twice is one register
+        return [x.replace(m[0], now) for x in lines]
+    return lines[:i] + [lines[i][:m.start()] + now + lines[i][m.end():]] + lines[i + 1:]
+
+
+def m_word_index(lines, rng):
+    """`*(s32 *)((i * 4) + p)` as `((s32 *)p)[i]`, or back."""
+    size = {'s32': 4, 'u32': 4, 'f32': 4, 's16': 2, 'u16': 2}
+    found = []
+    for i, x in enumerate(lines):
+        for m in re.finditer(r'\*\((s32|u32|f32|s16|u16) \*\)\(\(?(%s) \* (\d)\)? \+ ((?:\((?:u8|char) \*\))?&?%s)\)' % (IDENT, IDENT), x):
+            if size[m[1]] == int(m[3]):
+                found.append((i, m, f'(({m[1]} *){m[4]})[{m[2]}]'))
+        for m in re.finditer(r'\(\((s32|u32|f32|s16|u16) \*\)((?:\((?:u8|char) \*\))?&?%s)\)\[(%s)\]' % (IDENT, IDENT), x):
+            base = m[2] if m[2].startswith('(') else '(u8 *)' + m[2]
+            found.append((i, m, f'*({m[1]} *)(({m[3]} * {size[m[1]]}) + {base})'))
+    if not found:
+        return None
+    i, m, now = rng.choice(found)
+    return lines[:i] + [lines[i][:m.start()] + now + lines[i][m.end():]] + lines[i + 1:]
+
+
+def structures(body, rng, most=5):
+    """Other shapes of a body for the search to start from, each with its own pool: every early return, none, one result for each test, the
+    `if` chains as `switch` and the tables as arrays. The shape must change before the details fit, and a search from one form
+    drops it because it is further away at first."""
+    out = []
+    for steps in ((m_guard,), (m_unguard,), (m_same_return,), (m_switch,), (m_element,), (m_guard, m_same_return), (m_guard, m_element), (m_nest, m_guard)):
+        lines = body.split('\n')
+        for step in steps:
+            for _ in range(8):
+                now = step(lines, rng)
+                if not now or now == lines or not scoped(now) or '\n'.join(now) in out:
+                    break
+                lines = now
+                if rng.random() < 0.2:
+                    break
+        text = '\n'.join(lines)
+        if text != body and text not in out:
+            out.append(text)
+    return out if len(out) <= most else rng.sample(out, most)
+
+
+MUTATORS = [(m_unguard, 2), (m_same_return, 3), (m_element, 3), (m_word_index, 2), (m_guard, 5), (m_switch, 2), (m_volatile, 2), (m_old_value, 2), (m_tail, 4), (m_two_steps, 2), (m_sum_in_steps, 3), (m_walk_in_test, 2), (m_limit, 1), (m_whole_float, 2), (m_in_struct, 4), (m_end_return, 2), (m_uncast, 1), (m_ternary, 3), (m_punned_store, 4), (m_cast, 3), (m_onto_parameter, 3), (m_count_down, 2), (m_through, 2), (m_global_pointer, 2),
             (m_branches, 3), (m_nest, 2), (m_zero, 3), (m_swap, 5), (m_move, 4), (m_wrap, 5), (m_unwrap, 2), (m_temp, 5), (m_inline, 3), (m_alias, 4), (m_reuse, 2),
             (m_split_decl, 3), (m_type, 2), (m_commute, 4), (m_compare, 3), (m_if_else, 2), (m_loop, 2), (m_compound, 2),
             (m_paren, 2), (m_chain, 1)]

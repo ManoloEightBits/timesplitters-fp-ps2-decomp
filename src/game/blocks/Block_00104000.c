@@ -221,7 +221,7 @@ void func_00104068(void)
 
 extern s32 data_0060D794;
 extern char data_0077F010;
-void func_00104210();
+void func_00104210(void);
 void func_00571E38(void *, s32, s32);
 
 /* Synthesized from m2c (0x00104588) */
@@ -554,4 +554,46 @@ void func_001040C0(void)
     {
         *p++ = 0x494E4954;
     }
+}
+
+s32 func_00571F38(void *, s32, s32);
+
+/* Synthesized from m2c (0x00104210) */
+typedef struct UnkObj104210_data_0077F008
+{
+    char pad00[0x80];
+    s32 mField80; /* 0x80 */
+} UnkObj104210_data_0077F008;
+typedef struct UnkObj104210_word
+{
+    s32 at;
+} UnkObj104210_word;
+typedef struct UnkObj104210_temp_t2_2
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj104210_temp_t2_2;
+
+void func_00104210(void)
+{
+    s32 left;
+    UnkObj104210_temp_t2_2 *e;
+    u8 *frame;
+
+    if (func_00571F38(data_0077F008, 1, 0) != 0)
+    {
+        return;
+    }
+    frame = (u8 *)data_0060D790;
+    ((UnkObj104210_word *)&data_0060D790)->at += 1;
+    data_0060D794 = left = ((UnkObj104210_word *)&data_0060D794)->at - 1;
+    if (left <= 0)
+    {
+        return;
+    }
+    e = (UnkObj104210_temp_t2_2 *)((((s32)(frame + 2) & 3) * 0xC) + &data_0077F010);
+    *(void **)&((UnkObj104210_data_0077F008 *)data_0077F008)->mField80 = (void *)e->mField04;
+    func_00571E38(data_0077F008, e->mField00, e->mField08);
+    return;
 }

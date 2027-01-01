@@ -794,3 +794,27 @@ void func_0012C3E0(s32 arg0, s32 arg1)
         (*(s32 **)&data_006227BC)[((s16 *)&data_00624520)[((UnkObj12C3E0_record *)(arg0 + 0x10))[i].id]] = 0;
     }
 }
+
+/* Synthesized from m2c (0x0012F9C0) */
+typedef struct UnkObj12F9C0
+{
+    char pad00[0xD4];
+    s32 mFieldD4; /* 0xD4 */
+    f32 mFieldD8; /* 0xD8 */
+} UnkObj12F9C0;
+typedef struct UnkObj12F9C0_temp_t3
+{
+    char pad00[0x18];
+    f32 mField18; /* 0x18 */
+} UnkObj12F9C0_temp_t3;
+
+f32 func_0012F9C0(UnkObj12F9C0 *arg0)
+{
+    UnkObj12F9C0_temp_t3 *info = *(UnkObj12F9C0_temp_t3 **)((arg0->mFieldD4 * 4) + data_006227BC);
+
+    if (info == NULL || fabsf(info->mField18) < 1.1920929e-07f)
+    {
+        return 0.0f;
+    }
+    return arg0->mFieldD8 / info->mField18;
+}

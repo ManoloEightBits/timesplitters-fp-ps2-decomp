@@ -853,3 +853,18 @@ void func_001C5CA0(s32 arg0)
         windowSetEx(temp_a7, 0, 0, ((UnkObj1C5CA0_temp_t2 *)temp_t2)->mField4C - 1, ((UnkObj1C5CA0_temp_t2 *)temp_t2)->mField52 - 1);
     }
 }
+
+extern s32 data_007FAB60;
+
+/* Synthesized from m2c (0x001C64C8) */
+typedef struct UnkObj1C64C8_elem
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj1C64C8_elem;
+
+void func_001C64C8(f32 fparg0, f32 fparg1)
+{
+    *(volatile f32 *)&((UnkObj1C64C8_elem *)&data_007FAB60)->mField00 = fparg0;
+    ((UnkObj1C64C8_elem *)&data_007FAB60)->mField04 = fparg1;
+}

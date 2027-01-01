@@ -796,3 +796,66 @@ s32 func_001AD3B0(UnkObj1AD3B0 *arg0)
 {
     return value1AD3B0((void *)arg0->mField7C);
 }
+
+/* Synthesized from m2c (0x001AF8D8) */
+typedef struct UnkObj1AF8D8_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj1AF8D8_arg2;
+typedef struct UnkObj1AF8D8_temp_v0
+{
+    char pad00[0x3C];
+    s32 mField3C; /* 0x3C */
+} UnkObj1AF8D8_temp_v0;
+typedef struct UnkObj1AF8D8_elem
+{
+    char pad00[0x24];
+    s16 mField24; /* 0x24 */
+} UnkObj1AF8D8_elem;
+typedef struct UnkObj1AF8D8_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    f32 mField14; /* 0x14 */
+    f32 mField18; /* 0x18 */
+    f32 mField1C; /* 0x1C */
+    f32 mField20; /* 0x20 */
+    f32 mField24; /* 0x24 */
+    s8 mField28; /* 0x28 */
+    char pad29[0x3];
+    f32 mField2C; /* 0x2C */
+} UnkObj1AF8D8_sp0;
+
+void func_001AF8D8(s32 arg0, s32 arg1, UnkObj1AF8D8_arg2 *arg2, f32 fparg0)
+{
+    UnkObj1AF8D8_sp0 sp0;
+    f32 volume;
+    s32 count;
+    s32 time;
+    void *temp_v0;
+
+    temp_v0 = func_001D45A0();
+    count = ((UnkObj1AF8D8_temp_v0 *)temp_v0)->mField3C;
+    if (count > 0)
+    {
+        s32 sound = ((UnkObj1AF8D8_elem *)(((newrnd() % count) * 2) + (u8 *)temp_v0))->mField24;
+
+        volume = data_0061E60C * 1.5f;
+        time = (f32)data_0066EBA8 * 0.33f;
+        func_00111B00(&sp0);
+        sp0.mField18 = volume;
+        sp0.mField28 = 1;
+        sp0.mField00 = sound;
+        f32 x = arg2->mField00;
+        sp0.mField2C = 30.0f;
+        sp0.mField14 = fparg0;
+        sp0.mField04 = time;
+        sp0.mField1C = x;
+        sp0.mField20 = arg2->mField04;
+        sp0.mField24 = arg2->mField08;
+        func_00111A00(&sp0);
+    }
+}

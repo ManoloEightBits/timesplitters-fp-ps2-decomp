@@ -647,3 +647,59 @@ s32 func_001D1340(UnkObj1D1340 *arg0, UnkObj1D1340_arg1 *arg1)
     }
     return sp70;
 }
+
+void propDelete();
+void func_001E39E0(s32);
+void func_00239DD0(void *);
+s32 func_004EEA40(void *);
+void func_004EF4E0(void *);
+
+/* Synthesized from m2c (0x001D3A68) */
+typedef struct UnkObj1D3A68
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0xB34];
+    s32 mFieldB38; /* 0xB38 */
+    char padB3C[0x90];
+    void *mFieldBCC; /* 0xBCC */
+} UnkObj1D3A68;
+typedef struct UnkObj1D3A68_temp_a0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj1D3A68_temp_a0;
+typedef struct UnkObj1D3A68_temp_t3
+{
+    char pad00[0x40];
+    u32 mField40; /* 0x40 */
+} UnkObj1D3A68_temp_t3;
+
+void func_001D3A68(UnkObj1D3A68 *arg0)
+{
+    UnkObj1D3A68_temp_a0 *prop = arg0->mFieldBCC;
+    void *sound;
+
+    if (prop != NULL)
+    {
+        UnkObj1D3A68_temp_t3 *set = prop->mField7C;
+
+        if (set != NULL && set->mField40 < 2U)
+        {
+            propDelete(arg0->mFieldBCC);
+            arg0->mFieldBCC = NULL;
+        }
+        else
+        {
+            arg0->mFieldBCC = NULL;
+        }
+    }
+    sound = (u8 *)arg0 + 0x4C;
+    arg0->mFieldB38 = 0;
+    if (func_004EEA40(sound) != 0)
+    {
+        func_004EF4E0(sound);
+    }
+    func_001E39E0(arg0->mField00);
+    func_00239DD0((u8 *)arg0 + 0xC74);
+    return;
+}

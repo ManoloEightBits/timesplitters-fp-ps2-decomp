@@ -1241,6 +1241,13 @@ that were never there. Written again as plain C from what the draft does, about 
   - a store through a `volatile` stays before the next `jal` with a `nop` in its delay slot (`func_002C65F0`);
   - a `return;` on its own line stops the tail call, on the line of the call it does not (`func_00462760`);
   - stores in the order the game writes them, zeros and floats mixed (`func_0031DAE8`, `func_003FC888`): `draft_permute.py order` tries it.
+- **What the two permuter runs of 2026-12-31 and 2027-01-01 needed (29 functions):**
+  - early `return`s with one joined test, `if (!p || fabsf(p->x) < eps) { return 0.0f; }` (`func_0012F9C0`, `func_0039A8E0`, `func_002E99E8`);
+  - a byte of a structure in an `s32` or `u32` local, not a `u8` one (`func_002E99E8`);
+  - `return;` after the last call of a `void` function when the game does not make a tail call (`func_00381F68`: 33 words);
+  - a value that is 0 in a first local and copied to the result after the early return (`func_0023F1A8`);
+  - a draft that calls `f()` without arguments from its own first instructions passes its own: with `f(arg0)` and the same prototype in the callers, `func_001B14F0`, `func_00461950` and `func_00461A88` fit in their blocks;
+  - twins share the fix: `func_00461A88` came out of the form of `func_00461950` at the first try.
 - **Two constants of a function can be swapped and still match** in `draft_edits.py` (`func_003030D8`: 0.6 and 0.25; `func_004B3AC0`: 0.1 and 6.0). Read their values in the game;
   `rebuild.py` finds the ones that slip by (`check_all.py` runs it).
 - **Constants do not count in `verify.py`:** it checks the code, and an address in the function's own `.rodata` is left out. `rebuild.py` compares the data and says

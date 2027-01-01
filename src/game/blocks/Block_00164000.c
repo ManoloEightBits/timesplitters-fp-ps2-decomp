@@ -1021,3 +1021,68 @@ void func_00165150(s32 arg0)
     }
     set[6] = 0;
 }
+
+/* Synthesized from m2c (0x00167440) */
+typedef struct UnkObj167440_arg3
+{
+    char pad00[0x178];
+    s32 mField178; /* 0x178 */
+} UnkObj167440_arg3;
+typedef struct UnkObj167440_temp_s0
+{
+    char pad00[0xC];
+    void *mField0C; /* 0x0C */
+} UnkObj167440_temp_s0;
+typedef struct UnkObj167440_temp_s0_2
+{
+    char pad00[0xC];
+    void *mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+} UnkObj167440_temp_s0_2;
+typedef struct UnkObj167440_temp_s1
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+} UnkObj167440_temp_s1;
+typedef struct UnkObj167440_temp_v0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+} UnkObj167440_temp_v0;
+
+void func_00167440(s32 *arg0, s32 arg1, s32 (*arg2)(void *, void *, s32), UnkObj167440_arg3 *arg3, s32 arg4)
+{
+    s32 offset = arg1 * 0xB4;
+    void *room = (void *)(offset + *arg0);
+
+    ((UnkObj167440_temp_s0 *)room)->mField0C = memAlloc(0x10, 1);
+    if (arg3->mField178 != 0)
+    {
+        s32 copy;
+        UnkObj167440_temp_s1 *from;
+        s32 *list;
+        void *again = (void *)(offset + *arg0);
+
+        list = ((UnkObj167440_temp_s0_2 *)again)->mField0C;
+        from = (UnkObj167440_temp_s1 *)((u8 *)again + 0x10);
+        copy = (s32)memAlloc(0x20, 1);
+        *list = copy;
+        ((UnkObj167440_temp_v0 *)copy)->mField00 = ((UnkObj167440_temp_s0_2 *)again)->mField10;
+        ((UnkObj167440_temp_v0 *)copy)->mField04 = from->mField04;
+        ((UnkObj167440_temp_v0 *)copy)->mField08 = from->mField08;
+        ((UnkObj167440_temp_v0 *)copy)->mField0C = from->mField0C;
+        ((UnkObj167440_temp_v0 *)copy)->mField10 = from->mField10;
+        ((UnkObj167440_temp_v0 *)copy)->mField14 = from->mField14;
+        arg2(*list, arg3, arg4);
+        return;
+    }
+    return;
+}

@@ -1423,3 +1423,75 @@ void func_003882A0(s32 arg0, s32 arg1)
         }
     }
 }
+
+void *func_0018E8D0(s32, s32, void *, s32, s32);
+void func_00290130(s32);
+void func_00290440(s32, void *, s32);
+
+/* Synthesized from m2c (0x0038B5B0) */
+typedef struct UnkObj38B5B0
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x20];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x44];
+    f32 mField70; /* 0x70 */
+    char pad74[0x20];
+    u16 mField94; /* 0x94 */
+    char pad96[0x2A];
+    f32 mFieldC0; /* 0xC0 */
+    char padC4[0x4];
+    f32 mFieldC8; /* 0xC8 */
+} UnkObj38B5B0;
+typedef struct UnkObj38B5B0_temp_v0
+{
+    char pad00[0x70];
+    f32 mField70; /* 0x70 */
+    char pad74[0xC];
+    s32 mField80; /* 0x80 */
+    char pad84[0x3C];
+    f32 mFieldC0; /* 0xC0 */
+    char padC4[0x4];
+    f32 mFieldC8; /* 0xC8 */
+} UnkObj38B5B0_temp_v0;
+typedef struct UnkObj38B5B0_elem
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+} UnkObj38B5B0_elem;
+typedef struct UnkObj38B5B0_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj38B5B0_sp0;
+
+void func_0038B5B0(UnkObj38B5B0 *arg0)
+{
+    UnkObj38B5B0_sp0 sp0;
+    UnkObj38B5B0_temp_v0 *prop;
+
+    if (arg0->mField94 != 0x273)
+    {
+        return;
+    }
+    sp0.mField04 = sp0.mField00 = 0;
+    sp0.mField08 = 0;
+    prop = func_0018E8D0(0x2AB, (u8 *)arg0 + 0x64, &sp0, 0, 0);
+    if (prop->mField80)
+    {
+        func_00290440(prop->mField80, (u8 *)arg0 + 0x280, (arg0->mField28 & 0x200000) ? ((UnkObj38B5B0_elem *)arg0->mField04)->mField10 : 0);
+        ((s32 (*)(s32))func_00290130)(prop->mField80);
+    }
+    else
+    {
+        f32 x = arg0->mFieldC0;
+        f32 angle = arg0->mField70;
+
+        *(volatile f32 *)&prop->mFieldC8 = arg0->mFieldC8;
+        *(volatile f32 *)&prop->mField70 = angle;
+        prop->mFieldC0 = x;
+    }
+}

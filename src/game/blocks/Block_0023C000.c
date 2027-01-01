@@ -223,7 +223,7 @@ void sprayReset(void)
 }
 
 void func_00161168(s32);
-s32 func_0023F1A8();
+s32 func_0023F1A8(void);
 void func_002C9D90();
 
 /* Synthesized from m2c (0x0023F220) */
@@ -718,4 +718,34 @@ void func_0023C400(s32 arg0, s32 arg1, UnkObj23C400_arg2 *arg2, f32 fparg0)
             dlSetBlend(blend);
         }
     }
+}
+
+void *lvGetInfo();
+
+/* Synthesized from m2c (0x0023F1A8) */
+typedef struct UnkObj23F1A8_temp_v0
+{
+    char pad00[0x70];
+    s32 mField70; /* 0x70 */
+    s32 mField74; /* 0x74 */
+    s32 mField78; /* 0x78 */
+    s32 mField7C; /* 0x7C */
+} UnkObj23F1A8_temp_v0;
+
+s32 func_0023F1A8(void)
+{
+    UnkObj23F1A8_temp_v0 *info = lvGetInfo();
+    s32 none = 0;
+    s32 found;
+
+    if (info == NULL)
+    {
+        return none;
+    }
+    found = none;
+    if (info->mField70 || info->mField74 || info->mField78 || info->mField7C)
+    {
+        found = 1;
+    }
+    return found;
 }
