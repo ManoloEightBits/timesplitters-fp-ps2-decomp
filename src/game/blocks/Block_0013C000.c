@@ -208,7 +208,8 @@ extern s32 data_007BA724;
 extern s32 data_00628F38;
 extern s32 data_006B4D80;
 void musicEnd();
-void func_0013E830(void *);
+struct UnkObj13E830;
+void func_0013E830(struct UnkObj13E830 *arg0);
 void func_0013F0B0(void *);
 void func_0014A2A8(s32, s32);
 void func_005D7F08(void *, s32, s32);
@@ -497,6 +498,41 @@ void func_0013D808(void)
     if (func_0013BB60() != 0)
     {
         func_0013C8B8(0);
+    }
+    return;
+}
+
+extern s32 data_0076E8E4;
+extern s32 data_00628EE8;
+extern s32 lvlevelnum;
+
+/* Synthesized from m2c (0x0013E830) */
+typedef struct UnkObj13E830
+{
+    char pad00[0x4C];
+    s8 mField4C; /* 0x4C */
+} UnkObj13E830;
+
+typedef struct { s32 v[38]; } UnkObj13E830_s152;
+void func_0013E830(UnkObj13E830 *arg0)
+{
+    s32 *var_t3;
+    void *var_t2;
+
+    var_t3 = &data_00628EE8;
+    var_t2 = arg0;
+    *(UnkObj13E830_s152 *)(var_t3) = *(UnkObj13E830_s152 *)(var_t2);
+
+    if ((arg0->mField4C == 0x67) || (lvlevelnum == 0x67))
+    {
+        data_0076E8E4 = 0x29A;
+    }
+    else
+    {
+        musicEnd();
+        data_007BA724 = 5;
+        func_0013BB80(0xC);
+        restart = 0;
     }
     return;
 }

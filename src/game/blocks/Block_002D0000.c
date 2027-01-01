@@ -639,3 +639,47 @@ s32 func_002D0EF8(s32 arg0)
     }
     return ((*(UnkObj2D0EF8_row **)thistexbuf)[arg0].mField62 & 1) ? 3 : 0;
 }
+
+/* Synthesized from m2c (0x002D1748) */
+typedef struct UnkObj2D1748
+{
+    char pad00[0x30];
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+    f32 mField38; /* 0x38 */
+} UnkObj2D1748;
+typedef struct UnkObj2D1748_data_0076E90C
+{
+    s16 mField00; /* 0x00 */
+    char pad02[0x1];
+    s8 mField03; /* 0x03 */
+    void *mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+} UnkObj2D1748_data_0076E90C;
+typedef struct UnkObj2D1748_temp_v0
+{
+    char pad00[0xC];
+    f32 mField0C; /* 0x0C */
+    char pad10[0xC];
+    f32 mField1C; /* 0x1C */
+    char pad20[0xC];
+    f32 mField2C; /* 0x2C */
+} UnkObj2D1748_temp_v0;
+typedef struct { s32 v[12]; } UnkObj2D1748_s48;
+
+void func_002D1748(UnkObj2D1748 *arg0)
+{
+    UnkObj2D1748_temp_v0 *copy = func_002CF978(0x30);
+
+    ((UnkObj2D1748_data_0076E90C *)gfxtag)->mField03 = 0x30;
+    *(volatile u16 *)&((UnkObj2D1748_data_0076E90C *)gfxtag)->mField00 = 3;
+    ((UnkObj2D1748_data_0076E90C *)gfxtag)->mField04 = copy;
+    *(volatile s32 *)&((UnkObj2D1748_data_0076E90C *)gfxtag)->mField08 = 0x10000000;
+    ((UnkObj2D1748_data_0076E90C *)gfxtag)->mField0C = 0x6C03000C;
+    gfxtag += 0x10;
+    *(UnkObj2D1748_s48 *)copy = *(UnkObj2D1748_s48 *)arg0;
+    copy->mField0C = arg0->mField30;
+    copy->mField1C = arg0->mField34;
+    copy->mField2C = arg0->mField38;
+}

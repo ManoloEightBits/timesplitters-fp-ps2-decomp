@@ -225,7 +225,8 @@ s32 func_002C7A70(s32 arg0)
 
 extern s32 data_00669370;
 void func_002C54C0(s32, s32, s32);
-void func_002C7290(void *);
+struct UnkObj2C7290;
+void func_002C7290(struct UnkObj2C7290 *arg0);
 s32 func_002C7788(s32 arg0, s32 arg1, s32 arg2);
 
 /* Synthesized from m2c (0x002C7D30) */
@@ -1066,7 +1067,7 @@ void func_002C69A8(s32 arg0)
 
 void func_002C4250(s32, s32, s32);
 void func_002C6518(s32);
-s32 func_002C6B88(s32);
+s32 func_002C6B88(s32 arg0);
 s32 func_002C6EC0();
 s32 func_002C7058(void *, s32);
 void func_005DA1B8(void *, s32);
@@ -1190,4 +1191,57 @@ void func_002C4080(s32 arg0, s32 arg1, s32 arg2)
     func_002C3430();
     data_00818B40 = 1;
     func_002C6A98();
+}
+
+extern s32 data_00671184;
+s32 func_005DA074(s32, void *);
+
+/* Synthesized from m2c (0x002C6B88) */
+extern char data_008199C0;
+
+s32 func_002C6B88(s32 arg0)
+{
+    typedef struct
+    {
+        s32 value;
+        char name[0x40];
+    }
+    Entry;
+    s32 n = data_00671184 % 32;
+    s32 i;
+    for (i = 0; i < n; i++)
+    {
+        if (func_005DA074(arg0, ((Entry *)&data_008199C0)[i].name) == 0)
+        {
+            return ((Entry *)&data_008199C0)[i].value;
+        }
+    }
+    return -1;
+}
+
+/* Synthesized from m2c (0x002C7290) */
+typedef struct UnkObj2C7290
+{
+    char pad00[0xAC];
+    void *mFieldAC; /* 0xAC */
+    void *mFieldB0; /* 0xB0 */
+} UnkObj2C7290;
+void func_002C7290(UnkObj2C7290 *arg0)
+{
+    typedef struct N
+    {
+        char pad[0xAC];
+        struct N *prev;
+        struct N *next;
+    }
+    N;
+    N *n = (N *)arg0;
+    if (n->next == NULL)
+    {
+        N *h = (N *)&data_0081AA78;
+        n->prev = h;
+        n->next = h->next;
+        h->next->prev = n;
+        h->next = n;
+    }
 }

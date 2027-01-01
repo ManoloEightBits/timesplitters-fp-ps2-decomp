@@ -433,3 +433,42 @@ s32 func_003DEBF8(UnkObj3DEBF8 *arg0, s32 arg1)
     }
     return r;
 }
+
+/* Synthesized from m2c (0x003DE640) */
+typedef struct UnkObj3DE640
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x50];
+    void *mField7C; /* 0x7C */
+} UnkObj3DE640;
+typedef struct UnkObj3DE640_temp_t1
+{
+    char pad00[0xAB0];
+    s64 mFieldAB0; /* 0xAB0 */
+    char padAB8[0x140];
+    void *mFieldBF8; /* 0xBF8 */
+} UnkObj3DE640_temp_t1;
+typedef struct UnkObj3DE640_elem
+{
+    char pad00[0x58];
+    s32 mField58; /* 0x58 */
+} UnkObj3DE640_elem;
+
+s32 func_003DE640(UnkObj3DE640 *arg0, s32 arg1)
+{
+    s32 var_v0;
+    void *temp_t1;
+
+    var_v0 = 0;
+    if (arg1 == 0x3EA)
+    {
+        temp_t1 = arg0->mField7C;
+        if (!(((UnkObj3DE640_temp_t1 *)temp_t1)->mFieldAB0 & ((s64)0x400001 << 0x13)) && !(((UnkObj3DE640_elem *)(u8 *)(((UnkObj3DE640_temp_t1 *)temp_t1)->mFieldBF8))->mField58 & 0x400))
+        {
+            var_v0 = -1;
+            arg0->mField28 = (s32) (arg0->mField28 | 1);
+        }
+    }
+    return var_v0;
+}

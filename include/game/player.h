@@ -17,7 +17,7 @@ typedef struct player_s
     s32 flags;              /* 0x000C */
     u8 pad10[0x04];
     prop_s *prop;           /* 0x0014: its health and chrdata are read through here */
-    s32 mField18;           /* 0x0018: +0x18 to +0x24 are masks for the word func_0010E7E8(mField00) returns */
+    s32 mField18;           /* 0x0018: +0x18 to +0x24 are masks for the word joyNewBut(mField00) returns */
     s32 mField1C;           /* 0x001C */
     s32 mField20;           /* 0x0020 */
     s32 mField24;           /* 0x0024 */

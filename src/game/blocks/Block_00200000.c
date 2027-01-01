@@ -54,7 +54,7 @@ void particlePreload()
 
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
-void *func_002003B0();
+void *func_002003B0(void);
 
 /* Synthesized from m2c (0x00200410) */
 typedef struct UnkObj200410
@@ -432,4 +432,32 @@ void particleReset(void)
     func_004DC8D8();
     particleRestart();
     data_0080360C = 1.0f;
+}
+
+/* Synthesized from m2c (0x002003B0) */
+void *func_002003B0(void)
+{
+    typedef struct
+    {
+        s32 used;
+        char pad[0x30];
+    }
+    E;
+    typedef struct
+    {
+        char pad[0xA4];
+        E e[5];
+    }
+    All;
+    All *a = (All *)ipGet();
+    s32 i;
+    for (i = 0; i < 5; i++)
+    {
+        E *e = &a->e[i];
+        if (e->used == 0)
+        {
+            return e;
+        }
+    }
+    return NULL;
 }

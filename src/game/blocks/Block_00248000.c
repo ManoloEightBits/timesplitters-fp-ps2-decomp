@@ -1196,8 +1196,8 @@ extern u8 D_00650038[];
 extern f32 D_0071A6B4;
 extern f32 D_0071A6B8;
 void dlSetBlend(s32);
-s32 func_0010E7E8(s32);
-void func_0010E970(s32);
+s32 joyNewBut(s32);
+void joyClearAll(s32);
 s32 func_00247470(void);
 void func_0024A610(void *);
 
@@ -1274,9 +1274,9 @@ void func_0024BC00(s32 arg0)
                         case 7:
                             {
                                 u8 *p = *(u8 **)(D_00650038 + 0x3A78);
-                                if (func_0010E7E8(*(s32 *)p) & *(s32 *)(p + 0x20))
+                                if (joyNewBut(*(s32 *)p) & *(s32 *)(p + 0x20))
                                 {
-                                    func_0010E970(*(s32 *)p);
+                                    joyClearAll(*(s32 *)p);
                                     *(s32 *)(hud + 0x1710) += 1;
                                 }
                                 func_0024A2B0((UnkObj24A2B0 *)item);

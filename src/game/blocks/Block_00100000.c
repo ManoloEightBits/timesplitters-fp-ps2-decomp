@@ -240,7 +240,7 @@ void func_00100508();            // 0x00100508
 void func_00104510();            // 0x00104510
 void func_00107650(void *, s32); // 0x00107650
 void func_00109DB0();            // 0x00109DB0
-void func_0010EFF8();            // 0x0010EFF8
+void joyMake();            // 0x0010EFF8
 void func_00112228();            // 0x00112228
 void func_00112828();            // 0x00112828
 void windowMake();            // 0x001224C8
@@ -286,7 +286,7 @@ void bossMakeAll()
     func_002CF920();
     func_00136368();
     windowMake();
-    func_0010EFF8();
+    joyMake();
     func_002E4520();
     func_00112228();
     func_00112828();

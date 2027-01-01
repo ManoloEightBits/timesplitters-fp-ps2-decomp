@@ -330,7 +330,7 @@ void func_0044ADB0(s32 arg0)
 }
 
 extern s32 data_006B4D80;
-s32 func_0010E0E8();
+s32 joyUpdatePorts();
 void *func_00151020(s32, s32);
 s32 func_001512B8(s32);
 void func_00151798(void *, s32);
@@ -360,7 +360,7 @@ void func_0044BA78(s32 arg0)
     void *temp_v0;
 
     var_s2 = 0;
-    temp_s5 = func_0010E0E8();
+    temp_s5 = joyUpdatePorts();
     do
     {
         temp_s3 = var_s2 + 1;
@@ -415,7 +415,7 @@ void func_0044A150(UnkObj44A150 *arg0)
 extern s32 data_0082D890;
 extern s32 data_00669378;
 extern s32 data_0066EBA8;
-s32 func_0010E760(s32);
+s32 joyBut(s32);
 void func_00159488(void *, s32, s32);
 void func_0044AF90(s32 arg0);
 
@@ -430,7 +430,7 @@ void func_0044B698(UnkObj44B698 *arg0)
 {
     s32 temp_t3;
 
-    func_0010E0E8();
+    joyUpdatePorts();
     if ((u32) (arg0->mField188 - 3) < 2U)
     {
         func_00159488(arg0, 0, 0);
@@ -440,7 +440,7 @@ void func_0044B698(UnkObj44B698 *arg0)
         func_00159488(arg0, 0, 1);
     }
     data_0082D890 += data_00669378;
-    temp_t3 = (func_0010E760(0) != 0) ? 0 : data_0082D890;
+    temp_t3 = (joyBut(0) != 0) ? 0 : data_0082D890;
     data_0082D890 = temp_t3;
     if (temp_t3 >= (data_0066EBA8 * 0x1E))
     {
@@ -917,7 +917,7 @@ void func_0044B0A0(s32 arg0)
 {
     f32 temp_f0;
 
-    func_0010E0E8();
+    joyUpdatePorts();
     temp_f0 = data_006B4D38 - (data_00669384 * (1.0f / (f32) data_0066EBA8));
     data_006B4D38 = temp_f0;
     if (temp_f0 < 0.0f)

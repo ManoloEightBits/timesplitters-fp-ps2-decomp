@@ -376,7 +376,7 @@ void func_00392A48(u8 *arg0)
 extern s32 lvinfo;
 void func_001C7C68(s32);
 s32 func_00100A50();
-void func_0010EE10(s32, s32);
+void joySetShock(s32, s32);
 void func_001414E8();
 void func_0025C850(s32, s32);
 void func_002E77A8(s32);
@@ -405,7 +405,7 @@ void func_00391D70(void)
     func_001414E8();
     for (var_s1 = 0; var_s1 < lvnumplayers; var_s1++)
     {
-        func_0010EE10(var_s1, 0);
+        joySetShock(var_s1, 0);
         func_002E77A8(((UnkObj391D70_elem *)(u8 *)((*(void **)((u8 *)((((var_s1 * 0x1430)) + (s32)players)) + 0x14))))->mField7C);
         temp_a0 = ((var_s1 * 0x1430)) + (s32)players;
         ((UnkObj391D70_temp_a0 *)temp_a0)->mField1418 = 1;
@@ -484,7 +484,7 @@ void func_00391E60(s32 arg0, s32 arg1)
     func_00287B50();
     for (i = 0; i < lvnumplayers; i++)
     {
-        func_0010EE10(i, 0);
+        joySetShock(i, 0);
     }
     switch (data_006A2C0C)
     {

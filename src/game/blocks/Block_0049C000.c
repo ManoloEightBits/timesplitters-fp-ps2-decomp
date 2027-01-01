@@ -1088,8 +1088,8 @@ s32 func_0049E658(void)
 }
 
 s32 func_00151108(void *);
-s32 func_002791E0(void *);
-void func_00279268(s32, void *);
+s32 colourHSVtoRGBA(void *);
+void colourRGBAtoHSV(s32, void *);
 s32 func_00279C78(s32, f32);
 void func_002D1BF0(s32, f32, f32, f32, f32);
 s32 func_0048F4C0(s32);
@@ -1139,9 +1139,9 @@ void func_0049FB70(UnkObj49FB70 *arg0, UnkObj49FB70_arg1 *arg1, UnkObj49FB70_arg
     var_s2 = ((UnkObj49FB70_elem *)(u8 *)(((temp_s3 * 0xC4) + &data_006B6F48)))->mField04;
     if (func_00151108(arg1) == 0)
     {
-        func_00279268(var_s2, &sp0);
+        colourRGBAtoHSV(var_s2, &sp0);
         sp0.mField08 *= 0.5f;
-        var_s2 = func_002791E0(&sp0);
+        var_s2 = colourHSVtoRGBA(&sp0);
     }
     temp_s1 = func_00151108(arg1);
     temp_s0 = func_0049F668(temp_s3);

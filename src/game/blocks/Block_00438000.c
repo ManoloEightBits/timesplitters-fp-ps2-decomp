@@ -224,7 +224,7 @@ extern s32 data_0082BFB0;
 extern u8 data_0082C5A8;
 extern s32 data_006875D4;
 extern s32 data_006B5438;
-s32 func_0010E7E8(s32);
+s32 joyNewBut(s32);
 s32 func_00111EE8(s32);
 void func_00159190(void *);
 void func_00304A18(void *);
@@ -285,7 +285,7 @@ void func_00439860(UnkObj439860 *arg0)
     {
         func_004360E8();
     }
-    else if ((func_0010E7E8(0) & 0x10) && data_0082C5A8 == 2)
+    else if ((joyNewBut(0) & 0x10) && data_0082C5A8 == 2)
     {
         func_00434DA0();
         func_00159190(arg0);
@@ -360,7 +360,7 @@ extern s32 data_0082BFB0;
 extern u8 data_0082C5A8;
 extern s32 data_006875D4;
 extern s32 data_006B5438;
-s32 func_0010E7E8(s32);
+s32 joyNewBut(s32);
 s32 func_00111EE8(s32);
 void func_00159190(void *);
 void func_00304A18(void *);

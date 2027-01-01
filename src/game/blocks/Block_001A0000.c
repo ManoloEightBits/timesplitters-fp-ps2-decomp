@@ -1341,3 +1341,24 @@ s32 func_001A3A10(s32 arg0, UnkObj1A3A10_arg1 *arg1)
     }
     return 0;
 }
+
+/* Synthesized from m2c (0x001A2A38) */
+s32 func_001A2A38(s32 arg0)
+{
+    typedef struct
+    {
+        s32 id;
+        char pad[0x304];
+        s32 value;
+    }
+    E;
+    s32 i;
+    for (i = 0; i < data_0064BE18; i++)
+    {
+        if (((E *)&data_0064BE20)[i].id == arg0)
+        {
+            return ((E *)&data_0064BE20)[i].value;
+        }
+    }
+    return 0;
+}

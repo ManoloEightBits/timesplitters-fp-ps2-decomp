@@ -8,7 +8,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-s32 func_0010E7E8(s32);   // 0x0010E7E8
+s32 joyNewBut(s32);   // 0x0010E7E8
 void func_001240E0(s32);  // 0x001240E0
 void func_00124198(void);     // 0x00124198
 void playerSetDefaultControls(s32);  // 0x001C8868
@@ -71,7 +71,7 @@ void func_00127368()
 
 void func_00127398()
 {
-    if ((data_0061ED50 == data_0062213C) && (func_0010E7E8(netGetGPlayerFromLPlayer(0)) & 0x800))
+    if ((data_0061ED50 == data_0062213C) && (joyNewBut(netGetGPlayerFromLPlayer(0)) & 0x800))
     {
         func_00124198();
         if (data_00622078 == 0)
@@ -307,7 +307,7 @@ void func_00126C48(s32 arg0)
     }
 }
 
-s32 func_0010E760(s32);
+s32 joyBut(s32);
 
 /* Synthesized from m2c (0x00126CE0) */
 typedef struct UnkObj126CE0_ent8
@@ -333,116 +333,116 @@ void func_00126CE0(void)
     {
         ((UnkObj126CE0_ent8 *)&data_0061ED80)[var_t2].mField04 = 0;
     }
-    if (func_0010E7E8(var_s0) & 0x1000)
+    if (joyNewBut(var_s0) & 0x1000)
     {
         func_00126C08(0);
     }
-    else if (func_0010E760(var_s0) & 0x1000)
+    else if (joyBut(var_s0) & 0x1000)
     {
         func_00126C48(0);
     }
-    if (func_0010E7E8(var_s0) & 0x4000)
+    if (joyNewBut(var_s0) & 0x4000)
     {
         func_00126C08(1);
     }
-    else if (func_0010E760(var_s0) & 0x4000)
+    else if (joyBut(var_s0) & 0x4000)
     {
         func_00126C48(1);
     }
-    if (func_0010E7E8(var_s0) & 0x8000)
+    if (joyNewBut(var_s0) & 0x8000)
     {
         func_00126C08(2);
     }
-    else if (func_0010E760(var_s0) & 0x8000)
+    else if (joyBut(var_s0) & 0x8000)
     {
         func_00126C48(2);
     }
-    if (func_0010E7E8(var_s0) & 0x2000)
+    if (joyNewBut(var_s0) & 0x2000)
     {
         func_00126C08(3);
     }
-    else if (func_0010E760(var_s0) & 0x2000)
+    else if (joyBut(var_s0) & 0x2000)
     {
         func_00126C48(3);
     }
-    if (func_0010E7E8(var_s0) & 0x10)
+    if (joyNewBut(var_s0) & 0x10)
     {
         func_00126C08(4);
     }
-    else if (func_0010E760(var_s0) & 0x10)
+    else if (joyBut(var_s0) & 0x10)
     {
         func_00126C48(4);
     }
-    if (func_0010E7E8(var_s0) & 0x40)
+    if (joyNewBut(var_s0) & 0x40)
     {
         func_00126C08(5);
     }
-    else if (func_0010E760(var_s0) & 0x40)
+    else if (joyBut(var_s0) & 0x40)
     {
         func_00126C48(5);
     }
-    if (func_0010E7E8(var_s0) & 0x80)
+    if (joyNewBut(var_s0) & 0x80)
     {
         func_00126C08(6);
     }
-    else if (func_0010E760(var_s0) & 0x80)
+    else if (joyBut(var_s0) & 0x80)
     {
         func_00126C48(6);
     }
-    if (func_0010E7E8(var_s0) & 0x20)
+    if (joyNewBut(var_s0) & 0x20)
     {
         func_00126C08(7);
     }
-    else if (func_0010E760(var_s0) & 0x20)
+    else if (joyBut(var_s0) & 0x20)
     {
         func_00126C48(7);
     }
-    if (func_0010E7E8(var_s0) & 4)
+    if (joyNewBut(var_s0) & 4)
     {
         func_00126C08(8);
     }
-    else if (func_0010E760(var_s0) & 4)
+    else if (joyBut(var_s0) & 4)
     {
         func_00126C48(8);
     }
-    if (func_0010E7E8(var_s0) & 1)
+    if (joyNewBut(var_s0) & 1)
     {
         func_00126C08(9);
     }
-    else if (func_0010E760(var_s0) & 1)
+    else if (joyBut(var_s0) & 1)
     {
         func_00126C48(9);
     }
-    if (func_0010E7E8(var_s0) & 8)
+    if (joyNewBut(var_s0) & 8)
     {
         func_00126C08(0xA);
     }
-    else if (func_0010E760(var_s0) & 8)
+    else if (joyBut(var_s0) & 8)
     {
         func_00126C48(0xA);
     }
-    if (func_0010E7E8(var_s0) & 2)
+    if (joyNewBut(var_s0) & 2)
     {
         func_00126C08(0xB);
     }
-    else if (func_0010E760(var_s0) & 2)
+    else if (joyBut(var_s0) & 2)
     {
         func_00126C48(0xB);
     }
-    if (func_0010E7E8(var_s0) & 0x100)
+    if (joyNewBut(var_s0) & 0x100)
     {
         func_00126C08(0xC);
     }
-    else if (func_0010E760(var_s0) & 0x100)
+    else if (joyBut(var_s0) & 0x100)
     {
         func_00126C48(0xC);
     }
-    if (func_0010E7E8(var_s0) & 0x800)
+    if (joyNewBut(var_s0) & 0x800)
     {
         func_00126C08(0xD);
         return;
     }
-    if (func_0010E760(var_s0) & 0x800)
+    if (joyBut(var_s0) & 0x800)
     {
         func_00126C48(0xD);
     }

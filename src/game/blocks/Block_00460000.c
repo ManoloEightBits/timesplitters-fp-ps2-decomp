@@ -450,8 +450,8 @@ extern s32 data_0066EBA8;
 extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
 extern s32 data_006B6808;
-s32 func_0010E7E8(s32);
-void func_0010E970(s32);
+s32 joyNewBut(s32);
+void joyClearAll(s32);
 void windowSetCurrent(void *);
 void windowSetEx(void *, s32, s32, s32, s32);
 void windowSetZBEx(void *, f32, f32, f32);
@@ -577,7 +577,7 @@ void func_00462128(void)
     }
     if (currentplayer->localnum != 0 && data_006B657C != 0)
     {
-        func_0010E970(currentplayer->localnum);
+        joyClearAll(currentplayer->localnum);
     }
     windowSetZBEx((temp_s4 + 0x384), 8388608.0f, -32767.0f, 0.0f);
     temp_f1_2 = (f32) ((UnkObj462128_elem *)(u8 *)((*(void **)((u8 *)&currentwindow))))->mField0C;
@@ -590,9 +590,9 @@ void func_00462128(void)
     temp_t2_2 = ((UnkObj462128_temp_s4 *)temp_s4)->mField00;
     if (temp_t2_2 & 1)
     {
-        if (!(temp_t2_2 & 6) && (func_00461810() != 0) && ((data_00628F8C == 7) || (data_00628F8C == 5)) && (func_0010E7E8(currentplayer->mField00) & 0x900))
+        if (!(temp_t2_2 & 6) && (func_00461810() != 0) && ((data_00628F8C == 7) || (data_00628F8C == 5)) && (joyNewBut(currentplayer->mField00) & 0x900))
         {
-            if (!(func_0010E7E8(currentplayer->mField00) & 0x10) || (((((UnkObj462128_temp_s4 *)temp_s4)->mField00 & 2) == 0)))
+            if (!(joyNewBut(currentplayer->mField00) & 0x10) || (((((UnkObj462128_temp_s4 *)temp_s4)->mField00 & 2) == 0)))
             {
                 func_00466AF0(data_00643670);
             }

@@ -469,7 +469,7 @@ void func_0054BF90(s32 arg0)
 
 extern s32 data_006150DC;
 void func_00539408(void *);
-s32 func_0010E7E8(s32);
+s32 joyNewBut(s32);
 s32 func_00158BA8();
 void func_00539468(void *);
 extern s32 data_006150D0;
@@ -489,7 +489,7 @@ void func_00549098(UnkObj549098 *arg0)
 {
     if ((func_00158BA8() != 0) && (data_006F6638 == 0))
     {
-        if (func_0010E7E8(arg0->mField38) & data_006150DC)
+        if (joyNewBut(arg0->mField38) & data_006150DC)
         {
             func_00539468(arg0);
         }
@@ -506,7 +506,7 @@ typedef struct UnkObj54A360
 
 void func_0054A360(UnkObj54A360 *arg0)
 {
-    if ((func_00158BA8() != 0) && (data_006F6638 == 0) && (func_0010E7E8(arg0->mField38) & data_006150D0))
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0) && (joyNewBut(arg0->mField38) & data_006150D0))
     {
         func_00305040(arg0);
     }
@@ -521,7 +521,7 @@ typedef struct UnkObj54AA58
 
 void func_0054AA58(UnkObj54AA58 *arg0)
 {
-    if ((func_00158BA8() != 0) && (data_006F6638 == 0) && (func_0010E7E8(arg0->mField38) & data_006150DC))
+    if ((func_00158BA8() != 0) && (data_006F6638 == 0) && (joyNewBut(arg0->mField38) & data_006150DC))
     {
         func_00159008(data_006B3CD4, &data_006F6910);
     }

@@ -1261,11 +1261,20 @@ that were never there. Written again as plain C from what the draft does, about 
     `dsra32`, which the game has for the bits above 32 (`bit(S64(p, 0x10), (s64)1 << 0x27)`, `func_003DEBF8`). 68 open drafts have it (the draft says `var_t3_2`).
 - **Second batch read by hand (2027-01-01, 31 functions, from 49 drafts):**
   - double precision: the compiler calls `fptodp`, `dptofp`, `litodp`, `dptoli`, `dpadd`, `dpsub`, `dpmul`, `dpdiv`, `dpcmp`, now in `config/symbols.txt`; write `(s32)floor((double)x)` with `double floor(double);`
-    (`func_0015F710`, `func_001759A8`, `func_00279068`, `func_00329EE8`, `func_003FE810`). No draft that used them could match before; about twenty are left;
+    (`func_0015F710`, `func_001759A8`, `colourHSVtoRGBf`, `func_00329EE8`, `func_003FE810`). No draft that used them could match before; about twenty are left;
   - `lwl`, `swl` and `lh` with the count read again after the store: `__builtin_memcpy` of 6 bytes (`func_004B8A70`);
   - `arg1 % 32` and `arg1 >> 5` worked out before the test are locals at the top (`func_0013BCE0`); `i <= n - 1`, not `i < n`, when the loop tests `n - 1 >= 0`;
   - three statements `if (a == -1) n++; else n += (x == a);` come from `n += a == -1 ? 1 : x == a` (`func_0049FCB0`);
   - a word read through a structure, `((struct { s32 at; } *)(p + 0x7C))->at`, changed 19 instructions of a `switch` (`func_001ACCD8`): the schedule of its jumps.
+- **Third batch read by hand (2027-01-01, 21 functions):**
+  - `MAX(r, MAX(g, b))` as a macro, `(a) > (b) ? (a) : (b)`, gives the nested tests with their copies after the end (`func_00279348`, RGB to HSL);
+  - `x = c ? 1 : d ? 1 : 2` with one arm after the end is two whole stores, `if (c) { p->f = 1; } else { p->f = d ? 1 : 2; }` (`func_004D0F50`);
+  - a field loaded with its offset from an address of three terms needs the address in a local, `u8 *e = (u8 *)(a * 0xC4 + b * 0x1C + (u32)&table); S32(e, 0xC)`; written in one the offset joins the table's address (`func_00144510`, `func_004ADF48`);
+  - a key compared in a loop goes in a local, and then it is loaded before the other side (`func_00138998`, an insertion in a sorted list);
+  - a field set from a call, `p->f = g();`, with `p` loaded before the call: `{ T *a = global; a->f = g(); }`, one block for each (`func_00152078`);
+  - stores of two function pointers in the order of the source, not of the addresses (`func_00477678`).
+- **m2c's 64-bit constants are wrong C (2027-01-01):** `1 << 0x27` is an `int` and overflows, also `0x808B << 0x11`; write `(s64)1 << 0x27` (`func_002399C0`, `func_003DE640`, `func_00425350`). And its
+  `M2C_COPY16(a, b)` compiles as a call, so those drafts never matched: the loop is one assignment of a structure of words of the size the end gives. `flag_forms.py` and `struct_copies.py` write both.
 - **Casts in a saved form can be noise of the search:** 1,362 of 6,906 saved forms had `(s8) arg0` and the like, which the draft did not have. Since 2027-01-01 the search tries a narrow type only
   when the function has the `andi` or the shifts that show it. Start from the draft (`draft_edits.py try --draft`), not from the saved form.
 - **Two constants of a function can be swapped and still match** in `draft_edits.py` (`func_003030D8`: 0.6 and 0.25; `func_004B3AC0`: 0.1 and 6.0). Read their values in the game;

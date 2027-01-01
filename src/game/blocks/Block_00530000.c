@@ -969,7 +969,7 @@ void func_00533938(UnkObj533938 *arg0)
 
 extern f32 data_0083C50C;
 extern f32 data_0083C510;
-f32 func_0010EB90(s32, s32);
+f32 joyGetAxis(s32, s32);
 
 /* Synthesized from m2c (0x00533548) */
 void func_00533548(s32 *arg0, s32 *arg1)
@@ -979,7 +979,7 @@ void func_00533548(s32 *arg0, s32 *arg1)
     s32 var_t3;
     s32 var_t3_2;
 
-    temp_f0 = func_0010EB90(0, 1);
+    temp_f0 = joyGetAxis(0, 1);
     if (0.5f < temp_f0)
     {
         var_t3 = 1;
@@ -1000,7 +1000,7 @@ block_4:
         *arg0 = 0;
     }
     data_0083C50C = temp_f0;
-    temp_f0_2 = func_0010EB90(0, 2);
+    temp_f0_2 = joyGetAxis(0, 2);
     if (0.5f < temp_f0_2)
     {
         var_t3_2 = 1;

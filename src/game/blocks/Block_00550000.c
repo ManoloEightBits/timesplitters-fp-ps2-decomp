@@ -362,7 +362,7 @@ void func_00553FB8(s32 arg0)
 
 extern s32 data_006150B8;
 void func_00534780(void *);
-s32 func_0010E7E8(s32);
+s32 joyNewBut(s32);
 void func_00534638(void *);
 void func_005346C0(void *);
 void func_00534700(void *);
@@ -389,19 +389,19 @@ void func_005508A8(UnkObj5508A8 *arg0)
 {
     if ((func_00158BA8() != 0) && (data_006F6638 == 0))
     {
-        if (func_0010E7E8(arg0->mField38) & ((UnkObj5508A8_elem *)(u8 *)(&data_006150B8))->mField18)
+        if (joyNewBut(arg0->mField38) & ((UnkObj5508A8_elem *)(u8 *)(&data_006150B8))->mField18)
         {
             func_00534638(arg0);
         }
-        if (func_0010E7E8(arg0->mField38) & ((UnkObj5508A8_elem *)(u8 *)(&data_006150B8))->mField24)
+        if (joyNewBut(arg0->mField38) & ((UnkObj5508A8_elem *)(u8 *)(&data_006150B8))->mField24)
         {
             func_005346C0(arg0);
         }
-        if (func_0010E7E8(arg0->mField38) & 0x2000)
+        if (joyNewBut(arg0->mField38) & 0x2000)
         {
             func_00534700(arg0);
         }
-        if (func_0010E7E8(arg0->mField38) & 0x8000)
+        if (joyNewBut(arg0->mField38) & 0x8000)
         {
             func_00534780(arg0);
         }
@@ -427,11 +427,11 @@ void func_00551DE0(UnkObj551DE0 *arg0)
     if ((func_00158BA8() != 0) && (data_006F6638 == 0))
     {
         func_00538A58(arg0);
-        if (func_0010E7E8(arg0->mField38) & ((UnkObj551DE0_elem *)(u8 *)(&data_006150B8))->mField18)
+        if (joyNewBut(arg0->mField38) & ((UnkObj551DE0_elem *)(u8 *)(&data_006150B8))->mField18)
         {
             func_0043D240(arg0);
         }
-        if (func_0010E7E8(arg0->mField38) & ((UnkObj551DE0_elem *)(u8 *)(&data_006150B8))->mField24)
+        if (joyNewBut(arg0->mField38) & ((UnkObj551DE0_elem *)(u8 *)(&data_006150B8))->mField24)
         {
             func_003055F8(arg0);
         }
@@ -456,11 +456,11 @@ void func_005520B8(UnkObj5520B8 *arg0)
 {
     if ((func_00158BA8() != 0) && (data_006F6638 == 0))
     {
-        if (func_0010E7E8(arg0->mField38) & ((UnkObj5520B8_elem *)(u8 *)(&data_006150B8))->mField18)
+        if (joyNewBut(arg0->mField38) & ((UnkObj5520B8_elem *)(u8 *)(&data_006150B8))->mField18)
         {
             func_0043D240(arg0);
         }
-        if (func_0010E7E8(arg0->mField38) & ((UnkObj5520B8_elem *)(u8 *)(&data_006150B8))->mField24)
+        if (joyNewBut(arg0->mField38) & ((UnkObj5520B8_elem *)(u8 *)(&data_006150B8))->mField24)
         {
             func_003055F8(arg0);
         }

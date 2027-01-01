@@ -776,3 +776,129 @@ s32 func_00144270(s32 arg0, s32 arg1)
     }
     return arg1;
 }
+
+extern char data_006B6F48;
+s32 func_00134EB8();
+s32 func_001B5230(s32);
+
+/* Synthesized from m2c (0x00144510) */
+typedef struct UnkObj144510
+{
+    char pad00[0x2];
+    s16 mField02; /* 0x02 */
+    char pad04[0x4];
+    s32 mField08; /* 0x08 */
+    s32 mField0C; /* 0x0C */
+    char pad10[0xA8];
+    s32 mFieldB8; /* 0xB8 */
+} UnkObj144510;
+s32 func_00144510(UnkObj144510 *arg0, s32 arg1)
+{
+    s32 id;
+    s32 kind = 0;
+    s32 value = 0;
+    u8 *o;
+
+    if ((*(s32 *)((u8 *)arg0 + 0xB8)) & 0x200)
+    {
+        id = (*(s32 *)((u8 *)arg0 + 8));
+    }
+    else if ((*(s32 *)((u8 *)arg0 + 0xB8)) & 4)
+    {
+        id = (*(s32 *)((u8 *)((arg1 * 0x1C) + (u8 *)arg0) + 0xC));
+    }
+    else if ((*(s32 *)((u8 *)arg0 + 0xB8)) & 8)
+    {
+        id = (*(s32 *)((u8 *)arg0 + 0xC));
+    }
+    else
+    {
+        id = (*(s32 *)((u8 *)arg0 + 8));
+    }
+    if (id == 0x80000000)
+    {
+        return -1;
+    }
+    switch ((*(s16 *)((u8 *)arg0 + 2)))
+    {
+    case 24:
+    case 25:
+    case 26:
+    case 27:
+    case 28:
+    case 29:
+    case 33:
+    case 34:
+    case 35:
+    case 36:
+        return id;
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+        value = id;
+        kind = 0x20;
+        break;
+    case 30:
+        return -1;
+    case 8:
+        value = id;
+        kind = 2;
+        break;
+    case 9:
+        value = id;
+        kind = 0x40;
+        break;
+    case 14:
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+        value = id;
+        kind = 0x100;
+        break;
+    case 19:
+        value = id;
+        kind = 8;
+        break;
+    case 20:
+        kind = 0x10;
+        value = func_001B5230(id);
+        break;
+    case 21:
+        value = id;
+        kind = 0x80;
+        break;
+    case 22:
+    case 23:
+        value = id;
+        kind = 1;
+        break;
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 31:
+        value = id;
+        kind = 0x200;
+        break;
+    }
+    o = (u8 *)func_001BAB08(kind, func_00144270(kind, value));
+    if (o)
+    {
+        if ((*(s32 *)((u8 *)o + 4)))
+        {
+            if (func_00134EB8())
+            {
+                if ((*(s32 *)((u8 *)o + 0x48)))
+                {
+                    u8 *e = (u8 *)(((*(s32 *)((u8 *)o + 4)) * 0xC4) + (arg1 * 0x1C) + (u32)&data_006B6F48);
+                    return (*(s32 *)((u8 *)e + 0xC));
+                }
+                return (*(s32 *)((u8 *)o + 4));
+            }
+            return func_001D6DB0(o);
+        }
+    }
+    return -1;
+}

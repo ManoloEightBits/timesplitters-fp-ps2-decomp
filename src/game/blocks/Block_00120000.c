@@ -312,3 +312,20 @@ void func_00123FA8(void)
     UnkObj123FA8_cnt(0x10000000, 0, 0x14000012, 0x11000000);
     return;
 }
+
+extern s32 data_0079EE40;
+
+/* Synthesized from m2c (0x00122898) */
+typedef struct { s32 v[17]; } UnkObj122898_s68;
+
+void windowSave(void)
+{
+    s32 *var_t2;
+    s32 *var_t3;
+    void *temp_t1;
+
+    var_t2 = &data_0079EE40;
+    var_t3 = currentwindow;
+    temp_t1 += 0x40;
+    *(UnkObj122898_s68 *)(var_t2) = *(UnkObj122898_s68 *)(var_t3);
+}

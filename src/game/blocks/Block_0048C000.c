@@ -1562,3 +1562,51 @@ void func_0048F0A8(UnkObj48F0A8 *arg0, UnkObj48F0A8_arg1 *arg1)
         (*(s32 *)((u8 *)arg1 + 0x3C)) = func_0048EF88((*(s32 *)((u8 *)arg1 + 0x3C)), n);
     }
 }
+
+extern char data_006C5868;
+extern s32 data_006C5A28;
+s32 MM_FileGetChunk(s32, s32);
+
+/* Synthesized from m2c (0x0048C7F8) */
+typedef struct { s32 v[64]; } UnkObj48C7F8_s256;
+void func_0048C7F8(s32 arg0)
+{
+    s32 *var_t2;
+    s32 *var_t3;
+
+    if (MM_FileGetChunk(arg0, 0xC77672) == 0)
+    {
+        var_t3 = &data_006C5868;
+        var_t2 = &data_006C5A28;
+        *(UnkObj48C7F8_s256 *)(var_t2) = *(UnkObj48C7F8_s256 *)(var_t3);
+
+    }
+    return;
+}
+
+/* Synthesized from m2c (0x0048FD38) */
+typedef struct UnkObj48FD38_temp_t3
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    s32 mField18; /* 0x18 */
+} UnkObj48FD38_temp_t3;
+typedef struct { s32 v[80]; } UnkObj48FD38_s320;
+
+void func_0048FD38(s32 arg0, s32 arg1)
+{
+    UnkObj48FD38_temp_t3 *entry;
+    s32 i;
+    s32 swap;
+
+    *(UnkObj48FD38_s320 *)arg0 = *(UnkObj48FD38_s320 *)arg1;
+    entry = (UnkObj48FD38_temp_t3 *)(arg0 + 0x140);
+    for (i = 2; i >= 0; i--)
+    {
+        UnkObj48FD38_temp_t3 *now = entry;
+
+        entry = (UnkObj48FD38_temp_t3 *)((u8 *)entry + 0x140);
+        now->mField14 = *(s32 *)((u8 *)now - 0x128);
+        now->mField18 = *(s32 *)((u8 *)now - 0x12C);
+    }
+}

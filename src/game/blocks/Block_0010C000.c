@@ -124,10 +124,11 @@ s32 func_0010F730(void)
 }
 
 extern s32 data_00617670;
-s32 func_0010E760();
+s32 joyBut();
 
 /* Synthesized from m2c (0x0010ECC0) */
-f32 func_0010ECC0(s32 arg0, s32 arg1, s32 arg2)
+// name: TS2 OPM53 SCUS-97176 symtab joyGetButtonAxis (joy/joy.c)
+f32 joyGetButtonAxis(s32 arg0, s32 arg1, s32 arg2)
 {
     f32 var_f0;
     f32 var_f20;
@@ -138,11 +139,11 @@ f32 func_0010ECC0(s32 arg0, s32 arg1, s32 arg2)
     var_f0 = 0.0f;
     if (data_00617670 == 0)
     {
-        if (func_0010E760() & arg1)
+        if (joyBut() & arg1)
         {
             var_f20 = 1.0f;
         }
-        if (func_0010E760(arg0) & arg2)
+        if (joyBut(arg0) & arg2)
         {
             var_f21 = 1.0f;
         }
@@ -175,7 +176,8 @@ typedef struct UnkObj10E868_elem
     s32 mField14; /* 0x14 */
 } UnkObj10E868_elem;
 
-s32 func_0010E868(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab joyReleaseBut (joy/joy.c)
+s32 joyReleaseBut(s32 arg0)
 {
     s32 var_v0;
 
@@ -217,7 +219,8 @@ void func_0010EAA0(s32 arg0, s32 arg1)
 }
 
 /* Synthesized from m2c (0x0010EB18) */
-void func_0010EB18(s32 arg0, f32 fparg0)
+// name: TS2 OPM53 SCUS-97176 symtab joySetCentreZone (joy/joy.c)
+void joySetCentreZone(s32 arg0, f32 fparg0)
 {
     f32 *var_a0;
 
@@ -297,10 +300,11 @@ void func_0010F3D8(s32 arg0, s32 arg1)
     *(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) = arg1;
 }
 
-void func_0010E8E8();
+void joyClearButs();
 
 /* Synthesized from m2c (0x0010E970) */
-void func_0010E970(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab joyClearAll (joy/joy.c)
+void joyClearAll(s32 arg0)
 {
     s32 *var_t0;
     s32 var_t3;
@@ -314,7 +318,7 @@ void func_0010E970(s32 arg0)
     {
         var_s0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &controllers;
     }
-    func_0010E8E8(arg0, 0xFFFF);
+    joyClearButs(arg0, 0xFFFF);
     var_t0 = var_s0 + 0x18;
     for (var_t3 = 0; var_t3 < 0xd; var_t3++)
     {
@@ -326,7 +330,8 @@ void func_0010E970(s32 arg0)
 void func_002BE7C0();
 
 /* Synthesized from m2c (0x0010EFF8) */
-void func_0010EFF8(void)
+// name: TS2 OPM53 SCUS-97176 symtab joyMake (joy/joy.c)
+void joyMake(void)
 {
     f32 *var_t2;
     f32 *var_t2_2;
@@ -371,7 +376,8 @@ typedef struct UnkObj10E7E8_elem
     s32 mField10; /* 0x10 */
 } UnkObj10E7E8_elem;
 
-s32 func_0010E7E8(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab joyNewBut (joy/joy.c)
+s32 joyNewBut(s32 arg0)
 {
     s32 var_v0;
 
@@ -399,7 +405,8 @@ typedef struct UnkObj10E8E8_var_a0
     s32 mField50; /* 0x50 */
 } UnkObj10E8E8_var_a0;
 
-void func_0010E8E8(s32 arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab joyClearButs (joy/joy.c)
+void joyClearButs(s32 arg0, s32 arg1)
 {
     void *var_a0;
 
@@ -473,7 +480,7 @@ void func_0010F390(void)
     } while ((s32) var_t2 < (s32) (&NetControllers + 0x2A0));
 }
 
-f32 func_0010EB90(s32 arg0, s32 arg1);
+f32 joyGetAxis(s32 arg0, s32 arg1);
 
 /* Synthesized from m2c (0x0010ED70) */
 f32 func_0010ED70(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
@@ -482,8 +489,8 @@ f32 func_0010ED70(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     f32 temp_f20_2;
     f32 var_f0;
 
-    temp_f20 = func_0010ECC0(arg0, arg2, arg3);
-    temp_f20_2 = temp_f20 + func_0010EB90(arg0, arg1);
+    temp_f20 = joyGetButtonAxis(arg0, arg2, arg3);
+    temp_f20_2 = temp_f20 + joyGetAxis(arg0, arg1);
     var_f0 = 0.0f;
     if (data_00617670 == 0)
     {
@@ -623,7 +630,7 @@ s32 func_0010FBF0(s32 arg0)
     return var_v0;
 }
 
-f32 func_0010E170(s32 arg0, f32 fparg0);
+f32 joyFixVal(s32 arg0, f32 fparg0);
 
 /* Synthesized from m2c (0x0010EB90) */
 typedef struct UnkObj10EB90_elem
@@ -632,7 +639,8 @@ typedef struct UnkObj10EB90_elem
     s32 mField18; /* 0x18 */
 } UnkObj10EB90_elem;
 
-f32 func_0010EB90(s32 arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab joyGetAxis (joy/joy.c)
+f32 joyGetAxis(s32 arg0, s32 arg1)
 {
     f32 *var_a0;
 
@@ -646,7 +654,7 @@ f32 func_0010EB90(s32 arg0, s32 arg1)
         {
             var_a0 = (*(s32 *)((arg0 * 4) + (u8 *)&playercontrollers) * 0x54) + &controllers;
         }
-        return func_0010E170(((UnkObj10EB90_elem *)(u8 *)(((arg1 * 4) + (u8 *)var_a0)))->mField18, *var_a0);
+        return joyFixVal(((UnkObj10EB90_elem *)(u8 *)(((arg1 * 4) + (u8 *)var_a0)))->mField18, *var_a0);
     }
     return 0.0f;
 }
@@ -813,7 +821,8 @@ s32 func_0010E050(void)
 extern s32 data_00617680;
 
 /* Synthesized from m2c (0x0010E0E8) */
-s32 func_0010E0E8(void)
+// name: TS2 OPM53 SCUS-97176 symtab joyUpdatePorts (joy/joy.c)
+s32 joyUpdatePorts(void)
 {
     void *tmp1 = &controllers;
     s32 *var_t2;
@@ -900,7 +909,8 @@ typedef struct UnkObj10EE10_elem
     s32 mField04; /* 0x04 */
 } UnkObj10EE10_elem;
 
-void func_0010EE10(s32 arg0, s32 arg1)
+// name: TS2 OPM53 SCUS-97176 symtab joySetShock (joy/joy.c)
+void joySetShock(s32 arg0, s32 arg1)
 {
     UnkObj10EE10_var_a0 *pad;
 
@@ -930,7 +940,8 @@ void func_0010EE10(s32 arg0, s32 arg1)
 }
 
 /* Synthesized from m2c (0x0010E170) */
-f32 func_0010E170(s32 arg0, f32 fparg0)
+// name: TS2 OPM53 SCUS-97176 symtab joyFixVal (joy/joy.c)
+f32 joyFixVal(s32 arg0, f32 fparg0)
 {
     f32 x;
     f32 r = 0.0f;

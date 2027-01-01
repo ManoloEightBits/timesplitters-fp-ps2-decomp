@@ -125,7 +125,8 @@ void func_00317890(void)
     return;
 }
 
-void func_003179B0();
+struct UnkObj3179B0;
+void func_003179B0(struct UnkObj3179B0 *arg0);
 void func_0018C060(void *, s32, void *);
 void *func_003960C0(s32);
 
@@ -158,7 +159,8 @@ void func_00317BB0(void)
     return;
 }
 
-void func_003176E8();
+struct UnkObj3176E8;
+void func_003176E8(struct UnkObj3176E8 *arg0);
 extern s32 data_0068A148;
 void func_0021D570(s32, void *, s32, void *, void *);
 void func_00317370();
@@ -539,5 +541,128 @@ void func_00317120(void)
             func_001A12D8(item, 8, 8.0f);
         }
         propDelete(place);
+    }
+}
+
+extern s32 data_0068A0C0;
+extern s32 updateframesi;
+extern s32 data_0066EBA8;
+void func_00315148(void *);
+double func_005CB500(double);
+
+/* Synthesized from m2c (0x003176E8) */
+typedef struct UnkObj3176E8
+{
+    char pad00[0xC8];
+    f32 mFieldC8; /* 0xC8 */
+    char padCC[0x14];
+    f32 mFieldE0; /* 0xE0 */
+    char padE4[0xBC];
+    s32 mField1A0; /* 0x1A0 */
+    f32 mField1A4; /* 0x1A4 */
+} UnkObj3176E8;
+typedef struct UnkObj3176E8_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj3176E8_elem;
+typedef struct UnkObj3176E8_sp0
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+} UnkObj3176E8_sp0;
+
+void func_003176E8(UnkObj3176E8 *arg0)
+{
+    UnkObj3176E8_sp0 sp0;
+    f32 temp_f0;
+    f32 temp_f20;
+    f32 temp_f20_2;
+    f32 temp_f21;
+
+    if ((updateframesi != 0) && (arg0->mField1A0 != 0))
+    {
+        temp_f21 = arg0->mField1A4;
+        temp_f20 = 1.0f;
+        temp_f0 = temp_f21 + ((temp_f20 / (f32) data_0066EBA8) * data_00669388);
+        arg0->mField1A4 = temp_f0;
+        arg0->mFieldC8 = ((f32)(((((((((func_005CB500((double) ((temp_f0 * 33.0f) / 28.0f))) - (1.0))) * (0.0064353))) * (180.0))) / (3.1415927410125732))));
+        if (temp_f20 < arg0->mField1A4)
+        {
+            if (temp_f21 <= temp_f20)
+            {
+                func_00315148(((u8 *)arg0) + 0x64);
+                goto block_5;
+            }
+        }
+        else
+        {
+block_5:
+        }
+        temp_f20_2 = 8e+01f;
+        if (temp_f20_2 < arg0->mFieldC8)
+        {
+            *(void **)&sp0.mField00 = (void *)(((UnkObj3176E8_elem *)(u8 *)(""))->mField00);
+            sp0.mField04 = ((UnkObj3176E8_elem *)(u8 *)(""))->mField04;
+            sp0.mField08 = ((UnkObj3176E8_elem *)(u8 *)(""))->mField08;
+            func_0021D570(0, &data_0068A0C0, 0, ((u8 *)arg0) + 0x64, &sp0);
+            arg0->mFieldC8 = temp_f20_2;
+            arg0->mField1A0 = 0;
+            arg0->mFieldE0 = (f32) (-arg0->mFieldE0 * 0.1f);
+        }
+    }
+    return;
+}
+
+extern char data_00669400;
+void func_001137D8(s32);
+void func_00113C40(s32, f32, f32, f32);
+
+/* Synthesized from m2c (0x003179B0) */
+typedef struct UnkObj3179B0
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+    char pad1C[0xA4];
+    f32 mFieldC0; /* 0xC0 */
+    char padC4[0x1C];
+    f32 mFieldE0; /* 0xE0 */
+    char padE4[0xBC];
+    s32 mField1A0; /* 0x1A0 */
+    f32 mField1A4; /* 0x1A4 */
+} UnkObj3179B0;
+
+void func_003179B0(UnkObj3179B0 *arg0)
+{
+    f32 dt;
+
+    if (updateframesi)
+    {
+        (*(f32 *)((u8 *)arg0 + 0xC0)) += 90.0f;
+        dt = 1.0f / (f32)data_0066EBA8 * (f32)updateframesi;
+        (*(f32 *)((u8 *)arg0 + 0x1A4)) += dt;
+        (*(f32 *)((u8 *)arg0 + 0xE0)) += ((f32 *)&data_00669400)[(s32)((*(f32 *)((u8 *)arg0 + 0xC0)) * 3.1415927f / 180.0f * 325.9493f + 0.5f) & 0x7FF] * 50.0f;
+        (*(f32 *)((u8 *)arg0 + 0xC0)) += dt * (*(f32 *)((u8 *)arg0 + 0xE0));
+        if ((*(s32 *)((u8 *)arg0 + 0x1A0)) == 0 && (*(f32 *)((u8 *)arg0 + 0xC0)) > 15.0f)
+        {
+            func_00113C40(0x17B, 0.25f, 0.9f, 1.1f);
+            (*(s32 *)((u8 *)arg0 + 0x1A0))++;
+            func_001137D8(4);
+        }
+        if ((*(f32 *)((u8 *)arg0 + 0xC0)) > 90.0f)
+        {
+            (*(s32 *)((u8 *)arg0 + 0x1A0))++;
+            (*(f32 *)((u8 *)arg0 + 0xC0)) = 90.0f;
+            (*(f32 *)((u8 *)arg0 + 0xE0)) = -(*(f32 *)((u8 *)arg0 + 0xE0)) * 0.1f;
+        }
+        if ((*(s32 *)((u8 *)arg0 + 0x1A0)) >= 0xC)
+        {
+            func_0018C060(arg0, 3, 0);
+        }
+        (*(s32 *)((u8 *)arg0 + 0x18)) |= 2;
+        (*(f32 *)((u8 *)arg0 + 0xC0)) -= 90.0f;
     }
 }

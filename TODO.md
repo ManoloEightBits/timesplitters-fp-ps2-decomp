@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-31, for whoever takes over)
 
-**State:** 11,305 functions, 28.685% of the EE code (game 26.106%, libraries 51.106%). The rebuild is byte-identical, the tests pass, nothing is half done; a permuter session may be running (item 4). What the owner has decided is in "Open decisions" ("Decided").
+**State:** 11,360 functions, 28.942% of the EE code (game 26.393%, libraries 51.106%). The rebuild is byte-identical, the tests pass, nothing is half done; a permuter session may be running (item 4). What the owner has decided is in "Open decisions" ("Decided").
 
 **Before anything:** read `AGENTS.md` and `docs/STANDARDS.md`, then run `python3 tools/check_all.py` and `tools/py tools/test_tools.py` (they can run at the same time).
 Both must end clean before you change anything.
@@ -38,7 +38,16 @@ Both must end clean before you change anything.
    Then take new ones from `closest.py --saved 8 --show 40` (about 530 open drafts within 8 words).
 2. **The functions that write four vertices at once** ("The open drafts in detail", item 4): `func_005E18C0` first, nobody has read it.
 3. **Unlock more of the 251 remaining non-compiling drafts (`draft_lab.py errors`):** after the `block_externs` and `repair_drafts.py` fixes (328 -> 251), the next largest groups are `48 conflicting types` (against `block_externs`), `26 too few` / `13 too many arguments`, `25 invalid operands to binary -` / `11 +`, and `16 parse error before "UnkObj2AB2A0_sub"`.
-4. **A permuter run of three hours, 2026-12-31 21:33** (the owner's choice, 12 workers): `permute_session.py start --hours 3 --within 120 --max-size 6000 --per-func 12 40 -w 12 --seed 1234 --on-mains`,
+4. **A permuter run of six hours, 2027-01-01 13:11, stopped by the owner after 5.6** (6 workers): `permute_session.py start --hours 6 --within 150 --max-size 8000 --per-func 12 45 -w 6 --seed 20270101 --on-mains`,
+   3,107 drafts: 5 matches and 292 nearer. **Then the nearest by hand** (the owner's choice, 2027-01-01): 43 drafts read, 20 in `src/` and one more with a minute of search; `func_00234C60` (1,448 B) only needed its two constants.
+   Near, with their best form kept: `func_004B8A10` (0.5/1: operands of one `addu`, as in `func_00109978`), `func_0018A7A0` (0.5/10), `func_002C2DA8` (1.5/14), `func_004D8B60` (1.5/4: `xori t6, t6, 0`),
+   `func_001595D8` (2.5/13), `func_0032F7B8` (4.5/2), `func_0046EFF0` (3.5/5), `func_00166328` (4.5/5), `func_00449380` (5 words), `func_00138AF0` (4.5/6), `func_004C3D50` (4.5/8), `func_001B51C8` (8 words),
+   `func_001E3458` (6.5/8), `func_002970F0` (3.5/10), `func_001CCB98` (8.5/9), `func_002541F0` (9 words), `func_005E1C48` (9.5/9), `func_001DFF18` (10 words), `func_002DE348` (16.5/12), `func_0024BA10` (4.5/17),
+   `func_00141FF8` (10.5/7), `func_004F43F8` (7.5/43).
+   **Before it, new starting points:** `flag_forms.py` and `struct_copies.py` brought 240 drafts nearer and matched 15; 6 seconds of search from their forms matched 16 more. `func_00111BF8` matches but clashes with
+   its block (its prototype there has no parameters), and `func_0048C870` is one word away. Starting points give far more than hours: write more converters of this kind for what m2c leaves written out
+   (1,829 open drafts have a `goto block_`, 869 a `goto loop_`).
+   **The run before, three hours, 2026-12-31 21:33** (the owner's choice, 12 workers): `permute_session.py start --hours 3 --within 120 --max-size 6000 --per-func 12 40 -w 12 --seed 1234 --on-mains`,
    2,929 drafts, 16.5 million tries, with the separate pools of structures and four new rewrites: 10 matches and 1 more from `polish --near 12` (`func_00381F68`), all in `src/`, rewritten by hand (+3,012 B), and 332 drafts
    nearer (saved). `func_001AF8D8` started 60 words away. No more long runs without new rewrites: read the 332 nearer forms by hand first (`draft_edits.py read --saved`).
    **Reading them by hand, begun 2027-01-01** (the owner's choice, "segui con eso"): 59 functions in `src/` in two batches (28 and 31), rewritten from the game's code (`docs/MATCHING.md`, "Reading the nearest saved

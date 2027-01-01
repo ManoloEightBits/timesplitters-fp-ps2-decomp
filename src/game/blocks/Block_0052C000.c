@@ -816,7 +816,7 @@ u32 func_0052EF68(s32 arg0)
 
 extern s32 data_00643670;
 extern s32 data_0083926C;
-void func_0010E970(s32);
+void joyClearAll(s32);
 void *func_0014C798(s32, void *, s32);
 void func_0015F088();
 void func_00529A68();
@@ -857,7 +857,7 @@ block_3:
         do
         {
             data_00643670 = var_s0;
-            func_0010E970(var_s0);
+            joyClearAll(var_s0);
             func_00527A78(var_s0, 0);
             if (var_s0 == 0)
             {

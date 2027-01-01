@@ -496,8 +496,8 @@ void func_00506A00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 
 extern s32 data_006EBEC4;
 extern s32 data_006EBEC8;
-s32 func_0010E7E8(s32);
-f32 func_0010EB90();
+s32 joyNewBut(s32);
+f32 joyGetAxis();
 
 /* Synthesized from m2c (0x00507B30) */
 s32 func_00507B30(s32 arg0)
@@ -505,9 +505,9 @@ s32 func_00507B30(s32 arg0)
     s32 var_s1;
 
     var_s1 = 0;
-    if ((0.7f < fabsf(func_0010EB90(arg0, 2))) && (data_006EBEC4 != 0))
+    if ((0.7f < fabsf(joyGetAxis(arg0, 2))) && (data_006EBEC4 != 0))
     {
-        if (!(!(func_0010EB90(arg0, 2) > 0.0f)))
+        if (!(!(joyGetAxis(arg0, 2) > 0.0f)))
         {
             var_s1 = 0x1000;
         }
@@ -517,16 +517,16 @@ s32 func_00507B30(s32 arg0)
         }
         data_006EBEC4 = 0;
     }
-    if (fabsf(func_0010EB90(arg0, 2)) < 0.3f)
+    if (fabsf(joyGetAxis(arg0, 2)) < 0.3f)
     {
         if (data_006EBEC4 == 0)
         {
             data_006EBEC4 = 1;
         }
     }
-    if ((0.7f < fabsf(func_0010EB90(arg0, 1))) && (data_006EBEC8 != 0))
+    if ((0.7f < fabsf(joyGetAxis(arg0, 1))) && (data_006EBEC8 != 0))
     {
-        if (!(!(func_0010EB90(arg0, 1) > 0.0f)))
+        if (!(!(joyGetAxis(arg0, 1) > 0.0f)))
         {
             var_s1 |= 0x2000;
         }
@@ -536,11 +536,11 @@ s32 func_00507B30(s32 arg0)
         }
         data_006EBEC8 = 0;
     }
-    if ((fabsf(func_0010EB90(arg0, 1)) < 0.3f) && (data_006EBEC8 == 0))
+    if ((fabsf(joyGetAxis(arg0, 1)) < 0.3f) && (data_006EBEC8 == 0))
     {
         data_006EBEC8 = 1;
     }
-    return func_0010E7E8(arg0) | var_s1;
+    return joyNewBut(arg0) | var_s1;
 }
 
 extern u32 data_00836ACC;
@@ -677,4 +677,39 @@ void func_00506E08(UnkObj506E08 *arg0, s32 arg1)
         func_00159190(arg0);
         break;
     }
+}
+
+extern char data_006EA738;
+extern s32 data_006EBEC0;
+extern s32 data_006EC190;
+extern s32 data_006EC588;
+extern s32 data_006EC590;
+extern s32 data_006EC198;
+
+/* Synthesized from m2c (0x00507C98) */
+typedef struct UnkObj507C98_elem
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj507C98_elem;
+typedef struct { s32 v[251]; } UnkObj507C98_s1004;
+
+void func_00507C98(void)
+{
+    char *table = &data_006EA738;
+
+    *(UnkObj507C98_s1004 *)&data_006EC198 = *(UnkObj507C98_s1004 *)(table + 0x3EC);
+    ((UnkObj507C98_elem *)&data_006EC588)->mField00 = 0;
+    data_006EBEC0 = 1;
+    ((UnkObj507C98_elem *)&data_006EC588)->mField04 = 0;
+    data_006EC590 = 0;
+    data_006EC190 = 0;
+}
+
+/* Synthesized from m2c (0x00507E48) */
+typedef struct { s32 v[251]; } UnkObj507E48_s1004;
+
+void func_00507E48(s32 arg0)
+{
+    *(UnkObj507E48_s1004 *)&data_006EC198 = *(UnkObj507E48_s1004 *)(&data_006EA738 + arg0 * 0x3EC);
 }

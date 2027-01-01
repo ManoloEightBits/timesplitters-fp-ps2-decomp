@@ -11,7 +11,7 @@
 s32 func_0016C528(s32, s32, s32);                                               // 0x0016C528
 void bgLineTest(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32); // 0x0016F018
 extern s32 roombb;
-extern s32 levelrooms;
+extern s32 levelportals;
 extern s32 roomprops;
 
 s32 func_0016C600(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
@@ -99,12 +99,12 @@ void func_0016F360(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 
 s32 func_0016F910(s32 arg0)
 {
-    return *(s32 *)((arg0 * 4) + levelrooms);
+    return *(s32 *)((arg0 * 4) + levelportals);
 }
 
 extern s32 bgNumRooms;
 void func_0016DAD8(s32, s32, s32, s32, s32, s32);
-void func_0016CE08();
+void bgPortalCalcInit();
 void func_0016CEF0(void);
 void func_00170058();
 
@@ -124,7 +124,7 @@ void bgPortalTick(void)
     {
         func_00170058();
         func_0016CEF0();
-        func_0016CE08();
+        bgPortalCalcInit();
         func_0016DAD8(var_s0, 0, currentwindow->left, currentwindow->right, currentwindow->top, currentwindow->bottom);
     }
 }
@@ -234,11 +234,12 @@ typedef struct UnkObj16D050_temp_a0
     s16 mField16; /* 0x16 */
 } UnkObj16D050_temp_a0;
 
-void func_0016D050(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab bgPortalDisable (bg/bg.c)
+void bgPortalDisable(s32 arg0)
 {
     void *temp_a0;
 
-    temp_a0 = *(s32 *)((arg0 * 4) + levelrooms);
+    temp_a0 = *(s32 *)((arg0 * 4) + levelportals);
     if (temp_a0 != ((void *)0))
     {
         ((UnkObj16D050_temp_a0 *)temp_a0)->mField16 = -1;
@@ -252,11 +253,12 @@ typedef struct UnkObj16D090_temp_a0
     s16 mField16; /* 0x16 */
 } UnkObj16D090_temp_a0;
 
-void func_0016D090(s32 arg0)
+// name: TS2 OPM53 SCUS-97176 symtab bgPortalEnable (bg/bg.c)
+void bgPortalEnable(s32 arg0)
 {
     void *temp_a0;
 
-    temp_a0 = *(s32 *)((arg0 * 4) + levelrooms);
+    temp_a0 = *(s32 *)((arg0 * 4) + levelportals);
     if (temp_a0 != ((void *)0))
     {
         ((UnkObj16D090_temp_a0 *)temp_a0)->mField16 = 0;
@@ -274,7 +276,7 @@ void func_0016D0C8(s32 arg0, s32 arg1)
 {
     void *temp_a0;
 
-    temp_a0 = *(s32 *)((arg0 * 4) + levelrooms);
+    temp_a0 = *(s32 *)((arg0 * 4) + levelportals);
     if (temp_a0 != ((void *)0))
     {
         ((UnkObj16D0C8_temp_a0 *)temp_a0)->mField16 = (u16) (((UnkObj16D0C8_temp_a0 *)temp_a0)->mField16 | (1 << arg1));
@@ -292,7 +294,7 @@ void func_0016D110(s32 arg0, s32 arg1)
 {
     void *temp_a0;
 
-    temp_a0 = *(s32 *)((arg0 * 4) + levelrooms);
+    temp_a0 = *(s32 *)((arg0 * 4) + levelportals);
     if (temp_a0 != ((void *)0))
     {
         ((UnkObj16D110_temp_a0 *)temp_a0)->mField16 = (u16) (((UnkObj16D110_temp_a0 *)temp_a0)->mField16 & ~(1 << arg1));
@@ -364,7 +366,7 @@ typedef struct UnkObj16D010_elem
 
 s32 func_0016D010(s32 arg0)
 {
-    return ((UnkObj16D010_elem *)(u8 *)(*(s32 *)((arg0 * 4) + levelrooms)))->mField16 != 0xFFFF;
+    return ((UnkObj16D010_elem *)(u8 *)(*(s32 *)((arg0 * 4) + levelportals)))->mField16 != 0xFFFF;
 }
 
 extern char data_00646080;
@@ -547,7 +549,7 @@ s32 func_0016CC78(s32 arg0, s32 arg1)
     return ((UnkObj16CC78_elem *)(u8 *)((((arg1 >> 0x10) * 0xB0) + ((u8 *)temp_t1 - (*temp_t1 * 0xB0)))))->mField6C + ((arg1 & 0xFFFF) * 0x18);
 }
 
-extern s32 data_00646060;
+extern s32 bgNumPortals;
 s32 bgPortalCrossed(void *, f32 *, s32, s32, s32, void *, f32 *);
 
 /* Synthesized from m2c (0x0016ED18) */
@@ -591,7 +593,7 @@ s32 bgLineGetEndRoom(UnkObj16ED18 *arg0, s32 arg1, UnkObj16ED18_arg2 *arg2, s32 
 
     var_s0 = arg1;
     var_a3 = 0;
-    if (data_00646060 > 0)
+    if (bgNumPortals > 0)
     {
         sp0.mField00 = arg0->mField00;
         sp0.mField04 = arg0->mField04;
@@ -750,7 +752,7 @@ void func_0016CEF0(void)
     u16 temp_s1;
     void *temp_t2;
 
-    for (i = 1; i <= data_00646060; i++)
+    for (i = 1; i <= bgNumPortals; i++)
     {
         temp_t2 = (i * 0x28) + portaldata;
         temp_s1 = ((UnkObj16CEF0_temp_t2 *)temp_t2)->mField20;
@@ -860,7 +862,8 @@ typedef struct UnkObj16CB70_temp_t3
     s32 mField04; /* 0x04 */
 } UnkObj16CB70_temp_t3;
 
-s32 func_0016CB70(s32 arg0, s32 *arg1, s32 arg2)
+// name: TS2 OPM53 SCUS-97176 symtab bgGetNeighbours (bg/bg.c)
+s32 bgGetNeighbours(s32 arg0, s32 *arg1, s32 arg2)
 {
     s32 *temp_t1;
     s32 *var_a3;
@@ -890,7 +893,7 @@ s32 func_0016CB70(s32 arg0, s32 *arg1, s32 arg2)
             var_a3 = arg1;
             do
             {
-                temp_t3 = *(s32 *)((*var_a4 * 4) + ((s32)*(void **)&levelrooms));
+                temp_t3 = *(s32 *)((*var_a4 * 4) + ((s32)*(void **)&levelportals));
                 temp_t2_3 = ((UnkObj16CB70_temp_t3 *)temp_t3)->mField00;
                 if (temp_t2_3 == arg0)
                 {
@@ -1031,7 +1034,7 @@ s32 func_0016CA38(s32 arg0, s32 *arg1, s32 arg2)
             var_s3 = temp_t2;
             do
             {
-                temp_t3 = *(s32 *)((*var_s2 * 4) + levelrooms);
+                temp_t3 = *(s32 *)((*var_s2 * 4) + levelportals);
                 temp_t2_3 = ((UnkObj16CA38_temp_t3 *)temp_t3)->mField00;
                 if (temp_t2_3 == arg0)
                 {

@@ -417,7 +417,7 @@ void func_004A5628(s32 arg0, s32 arg1, UnkObj4A5628_arg2 *arg2)
 }
 
 extern s32 data_006C59E8;
-s32 func_002791E0(void *);
+s32 colourHSVtoRGBA(void *);
 void func_002D1BF0(s32, f32, f32, f32, f32);
 
 /* Synthesized from m2c (0x004A49F0) */
@@ -431,7 +431,7 @@ typedef struct UnkObj4A49F0_arg2
 
 void func_004A49F0(s32 arg0, s32 arg1, UnkObj4A49F0_arg2 *arg2)
 {
-    func_002D1BF0(func_002791E0(&data_006C59E8), arg2->mField00, arg2->mField04, arg2->mField08, arg2->mField0C);
+    func_002D1BF0(colourHSVtoRGBA(&data_006C59E8), arg2->mField00, arg2->mField04, arg2->mField08, arg2->mField0C);
     return;
 }
 
@@ -989,7 +989,7 @@ void func_004A4A48(s32 arg0)
     {
         temp_s0 = (*(u8 *)&data_006C59F8 * 4) + &data_006C5A28;
         temp_s2 = *temp_s0;
-        *temp_s0 = func_002791E0(&data_006C59E8);
+        *temp_s0 = colourHSVtoRGBA(&data_006C59E8);
         if ((temp_s2 != *(s32 *)((*(u8 *)&data_006C59F8 * 4) + &data_006C5A28)) && !(data_006C3E60->mField238 & 0x20))
         {
             func_004CCDF8(0xB);
@@ -1253,5 +1253,38 @@ void func_004A65F0(UnkObj4A65F0 *arg0)
 
         *to = *from;
     }
+    return;
+}
+
+extern s32 data_006C5868;
+s32 func_004A3F78();
+
+/* Synthesized from m2c (0x004A6408) */
+typedef struct { s32 v[64]; } UnkObj4A6408_s256;
+
+void func_004A6408(void)
+{
+    s32 *var_t2;
+    s32 *var_t3_2;
+    void *temp_t1;
+
+    if (func_004A3F78() != 0)
+    {
+        if (!(data_006C3E60->mField238 & 0x20))
+        {
+            func_004CCDF8(0xC);
+            data_006C3E60->mField238 = (s32) (data_006C3E60->mField238 | 0x20);
+            goto block_3;
+        }
+    }
+    else
+    {
+block_3:
+    }
+    var_t3_2 = &data_006C5868;
+    var_t2 = &data_006C5A28;
+    *(UnkObj4A6408_s256 *)var_t2 = *(UnkObj4A6408_s256 *)var_t3_2;
+    temp_t1 = (u8 *)var_t3_2 + 0x100;
+
     return;
 }

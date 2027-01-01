@@ -98,7 +98,7 @@ void func_001CEDC0(UnkObj1CEDC0 *arg0)
 }
 
 extern s32 updateframesi;
-void func_0010EE10(s32, s32);
+void joySetShock(s32, s32);
 s32 func_0010EEF8(s32);
 
 /* Synthesized from m2c (0x001CF268) */
@@ -125,7 +125,7 @@ void func_001CF268(void)
     {
         if ((updateframesi != 0) && ((((UnkObj1CF268_elem *)(u8 *)(currentplayer->mField13A4))->mField02 & 0x30) == 0x30))
         {
-            func_0010EE10(currentplayer->mField00, (s32) ((f32) func_0010EEF8(currentplayer->mField00) + (((UnkObj1CF268_currentplayer *)currentplayer)->mFieldE60 * 128.0f)));
+            joySetShock(currentplayer->mField00, (s32) ((f32) func_0010EEF8(currentplayer->mField00) + (((UnkObj1CF268_currentplayer *)currentplayer)->mFieldE60 * 128.0f)));
         }
     }
     if (updateframesi > 0)
@@ -374,8 +374,8 @@ void func_001CEDF8(f32 fparg0, f32 fparg1, f32 fparg2)
     return;
 }
 
-s32 func_0010E7E8(s32);
-void func_0010E970(s32);
+s32 joyNewBut(s32);
+void joyClearAll(s32);
 void func_001CCCC8(void *);
 s32 func_0024B720(s32);
 
@@ -418,9 +418,9 @@ void func_001CCE08(void)
         if (func_0024B720(temp_a0) != 0)
         {
             temp_t2_2 = ((UnkObj1CCE08_temp_a1_2 *)currentplayer)->mField141C;
-            if (!(temp_t2_2 & 4) && ((!(temp_t2_2 & 2) && (func_0010E7E8(currentplayer->mField00) & currentplayer->mField20)) || ((((UnkObj1CCE08_temp_a1_2 *)currentplayer)->mField141C & 2) && (func_0010E7E8(currentplayer->mField00) & currentplayer->mField24))))
+            if (!(temp_t2_2 & 4) && ((!(temp_t2_2 & 2) && (joyNewBut(currentplayer->mField00) & currentplayer->mField20)) || ((((UnkObj1CCE08_temp_a1_2 *)currentplayer)->mField141C & 2) && (joyNewBut(currentplayer->mField00) & currentplayer->mField24))))
             {
-                func_0010E970(currentplayer->mField00);
+                joyClearAll(currentplayer->mField00);
                 func_001CCCC8(currentplayer);
             }
         }

@@ -1350,3 +1350,67 @@ void func_0013BCE0(s32 arg0, s32 arg1, s32 arg2)
         }
     }
 }
+
+extern s32 data_00627C20;
+
+/* Synthesized from m2c (0x00138998) */
+typedef struct UnkObj138998
+{
+    char pad00[0x2];
+    u16 mField02; /* 0x02 */
+    void *mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+} UnkObj138998;
+void preloadInsert(UnkObj138998 *arg0)
+{
+    typedef struct N
+    {
+        u16 a;
+        u16 flags;
+        struct N *next;
+        s32 key;
+    }
+    N;
+    N *n = (N *)arg0;
+    N *cur;
+    N *prev;
+    s32 done = 0;
+    s32 key;
+    if ((*(N **)&data_007BA19C) == NULL)
+    {
+        (*(N **)&data_007BA19C) = n;
+    }
+    else if (key = n->key, (*(N **)&data_007BA19C)->key >= key)
+    {
+        n->next = (*(N **)&data_007BA19C);
+        (*(N **)&data_007BA19C) = n;
+    }
+    else
+    {
+        prev = (*(N **)&data_007BA19C);
+        cur = (*(N **)&data_007BA19C)->next;
+        while (cur != NULL && !done)
+        {
+            if (cur->key >= key)
+            {
+                n->next = cur;
+                done = 1;
+                prev->next = n;
+            }
+            else
+            {
+                prev = cur;
+                cur = cur->next;
+            }
+        }
+        if (!done)
+        {
+            n->next = NULL;
+            prev->next = n;
+        }
+    }
+    if (data_00627C20)
+    {
+        n->flags |= 4;
+    }
+}

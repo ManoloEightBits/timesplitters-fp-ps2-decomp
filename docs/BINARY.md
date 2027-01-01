@@ -401,7 +401,7 @@ one function of each module, in TS2's order.
 | `menu/ingame.c` | `ingamemenuGfxPlayerBefore` (`0x00463BE0`), `ingamemenuGfxPlayerAfter` (`0x00464018`): called in that order by `camRenderCurrentViewOverlay` |
 | `fx/imageproc.c` | `ipTick` (`0x001FCED0`: called by `lvTickBefore`), `imageProcPointTick` (`0x001FC380`: called by it, just before `imageProcAddHeatToPoint`) |
 | `ob/ob.c`, `net/net.c` | `obRestart` (`0x001744A0`), `obReset` (`0x00174520`), `netRestart` (`0x004F0190`), `netReset` (`0x004F0110`): each `...Restart` is called by `lvRestartBefore` and by its `...Reset`, and that one by `lvResetBefore` |
-| variables | `numtimers`, `timers`, `gameframe` (`timerNew` and `timerTick` use them in the same order); `imagefx` (`ipGet`, `ipCurrent`); `roombb`, `portaldata`, `levelrooms`, `levelvolumes` (`bgReset` and `bgEnd` write them in the same order) |
+| variables | `numtimers`, `timers`, `gameframe` (`timerNew` and `timerTick` use them in the same order); `imagefx` (`ipGet`, `ipCurrent`); `roombb`, `portaldata`, `levelvolumes` (`bgReset` and `bgEnd` write them in the same order) |
 
 One proof only, not named: `frontSet` (`0x0013B340`) and `frontGfx` (`0x00308F88`; ours come in another order in the overlay), `netTick`
 (`0x004F1490`), `weatherSnowTick` (`0x0022A048`) and `weatherRainTick` (`0x0022A9B8`; ours are called by the `...Gfx`), `imageProcSectorGfx`
@@ -512,9 +512,25 @@ with the new `var_proof.py`, which lists who uses each one in both games.
 The votes of `ts2_calls.py globals` had the width and the height of the screen the wrong way round, and half a vote for `mcardresult` where `mcardstate` is: the
 compiler reads two variables in either order, so read what is done with each one.
 
-One proof only: `gamestate` (`0x0082E9F0`), `levelportals` (`0x00646010`), `roomlightinitial` (`0x00646024`), `num_instances` (`0x0064A0D4`), `numcars` (`0x0064B078`), `numpopupbots`
+One proof only: `gamestate` (`0x0082E9F0`), `roomlightinitial` (`0x00646024`), `num_instances` (`0x0064A0D4`), `numcars` (`0x0064B078`), `numpopupbots`
 (`0x0064B07C`), `s_DecalCreateListRead` and `s_DecalCreateListWrite` (`0x006601C0`, `0x006601C4`), `cheats` (`0x006872F8`), `iconloadinfo` (`0x00644E98`), `hudHealth` (`0x0071ADEC`), `defaultwindow` (`0x0061ED08`),
 `loadAnimationRawEx` (`0x0012C4F8`). `updateframesf` is not `0x0066EBA8`, which eleven functions use where TS2 has it: ours is an integer (`cvt.s.w` after the load).
+
+**Sweep of 2027-01-01, 22 functions and 2 variables, and one name corrected.** The functions matched since the last sweep open the controller and the portals.
+
+| Name | Proofs |
+| --- | --- |
+| `joyBut` (`0x0010E760`), `joyNewBut` (`0x0010E7E8`), `joyReleaseBut` (`0x0010E868`), `joyClearButs` (`0x0010E8E8`), `joyClearAll` (`0x0010E970`), `joySetCentreZone` (`0x0010EB18`), `joyGetAxis` (`0x0010EB90`), `joyGetButtonAxis` (`0x0010ECC0`), `joySetShock` (`0x0010EE10`), `joyGetAxisLOCAL` (`0x0010EF78`), `joyMake` (`0x0010EFF8`) | in TS2's order after `joyTick`; each reads the field of `controller_s` its name says (`curbut` less `clearedbuts`, `newbut`, `releasebut`, `centrezone`); `joyClearAll` calls `joyClearButs`, `joyGetButtonAxis` calls `joyBut` twice, both axes call `joyFixVal`; `joySetShock` stops at 0x7F; `bossMakeAll` calls `joyMake`. `playerGetAxis` calls `joyGetButtonAxis` in TS2: `0x0010ED70` does it here |
+| `joyUpdatePorts` (`0x0010E0E8`), `joyFixVal` (`0x0010E170`) | the loop of the first is TS2's, line by line (`controllers`, `playercontrollers`, four players, eight ports); the second follows it and only the two axes call it |
+| `colourHSVtoRGBf` (`0x00279068`), `colourHSVtoRGBA` (`0x002791E0`), `colourRGBAtoHSV` (`0x00279268`) | 0.81 against 0.36 for the next by code; the three after `colourRGBftoHSV` in order, each with TS2's call to one of the first two |
+| `bgPortalInitBB` (`0x0016A428`), `bgRoomInitBB` (`0x0016A008`) | the first has TS2's code, with `portaldata` and `levelportals`; the second just before it, as in TS2, one call for each room here; before `bgPreload` |
+| `bgPortalCalcInit` (`0x0016CE08`), `bgPortalDisable` (`0x0016D050`), `bgPortalEnable` (`0x0016D090`), `bgGetNeighbours` (`0x0016CB70`) | TS2's code without its `_game_assert_fail`: the same two loops over portals and rooms; the flag at `+0x16` of a portal set and cleared; the rooms at the other side without repeats (`0x0016CA38` is the same for the open portals only) |
+| `levelportals` (`0x0064600C`), `bgNumPortals` (`0x00646060`) | `bgPortalInitBB` and `bgPortalCrossed` in both games; the table has `bgNumPortals` entries and each one starts with the two rooms it joins |
+
+`0x0064600C` was called `levelrooms` since the sweep of 2026-12-30, from the order in which `bgReset` and `bgEnd` write four variables: one proof, and wrong. An order of writes is not enough
+for a name. `levelrooms` has no address now (`0x00646010` is written beside it and nothing else named reads it).
+
+One proof only: `joyGetShockLeft` (`0x0010EEF8`: here there is one shock, not two), `joyNum` (`0x0010E0B0`, different code), `levelbases` and `levelremotes` (`0x0064DCC0`, `0x0064DCC4`), `disableLinks` (`0x00385B00`).
 
 ### `ViewDef_s`
 

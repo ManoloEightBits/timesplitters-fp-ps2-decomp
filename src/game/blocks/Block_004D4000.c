@@ -1767,3 +1767,28 @@ s32 func_004D7C70(s32 arg0, s32 arg1)
     }
     return 0;
 }
+
+void *func_004CE658(s32);
+
+/* Synthesized from m2c (0x004D4B20) */
+void func_004D4B20(s32 arg0)
+{
+    s32 n = arg0 + 1;
+    u8 *p;
+    u8 *e;
+    s32 i;
+
+    func_004D4408(arg0);
+    p = (u8 *)func_004D4488(n);
+    if (func_004D41D0(p))
+    {
+        for (i = 0; i < (*(s32 *)((u8 *)p + 0x88)); i++)
+        {
+            e = (u8 *)func_004CE658(((s32 *)(p + 0x8C))[i]);
+            if ((*(s32 *)((u8 *)e + 0x10)))
+            {
+                (*(s32 (**)(void *))(e + 0x10))(e);
+            }
+        }
+    }
+}

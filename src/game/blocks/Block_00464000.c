@@ -133,7 +133,7 @@ extern s32 data_0066EBAC;
 extern s32 data_0066EBB0;
 extern char data_0082D8A8;
 extern char data_0082E9D0;
-void func_0010E970(s32);
+void joyClearAll(s32);
 s32 func_00111A00(s32 *);
 void func_00111B00(s32 *);
 void windowSet(s32, s32, s32, s32);
@@ -220,7 +220,7 @@ block_5:
                 func_001C7C68((s32)players + (arg0 * 0x1430));
             }
         }
-        func_0010E970(netGetGPlayerFromLPlayer(arg0));
+        joyClearAll(netGetGPlayerFromLPlayer(arg0));
     }
 }
 

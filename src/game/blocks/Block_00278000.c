@@ -546,6 +546,7 @@ typedef struct UnkObj279068_arg1
 double floor(double);
 double func_005CAB00(double);
 
+// name: TS2 OPM53 SCUS-97176 symtab colourHSVtoRGBf (util/colour.c)
 void colourHSVtoRGBf(UnkObj279068 *arg0, UnkObj279068_arg1 *arg1)
 {
     f32 h = (*(f32 *)((u8 *)arg0 + 0));
@@ -599,5 +600,61 @@ void colourHSVtoRGBf(UnkObj279068 *arg0, UnkObj279068_arg1 *arg1)
         (*(f32 *)((u8 *)arg1 + 4)) = p;
         (*(f32 *)((u8 *)arg1 + 8)) = q;
         break;
+    }
+}
+
+
+/* Synthesized from m2c (0x00279348) */
+typedef struct UnkObj279348
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj279348;
+typedef struct UnkObj279348_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj279348_arg1;
+
+void func_00279348(UnkObj279348 *arg0, UnkObj279348_arg1 *arg1)
+{
+    f32 hi = (((*(f32 *)((u8 *)arg0 + 0))) > ((((*(f32 *)((u8 *)arg0 + 4))) > ((*(f32 *)((u8 *)arg0 + 8))) ? ((*(f32 *)((u8 *)arg0 + 4))) : ((*(f32 *)((u8 *)arg0 + 8))))) ? ((*(f32 *)((u8 *)arg0 + 0))) : ((((*(f32 *)((u8 *)arg0 + 4))) > ((*(f32 *)((u8 *)arg0 + 8))) ? ((*(f32 *)((u8 *)arg0 + 4))) : ((*(f32 *)((u8 *)arg0 + 8))))));
+    f32 lo = (((*(f32 *)((u8 *)arg0 + 0))) < ((((*(f32 *)((u8 *)arg0 + 4))) < ((*(f32 *)((u8 *)arg0 + 8))) ? ((*(f32 *)((u8 *)arg0 + 4))) : ((*(f32 *)((u8 *)arg0 + 8))))) ? ((*(f32 *)((u8 *)arg0 + 0))) : ((((*(f32 *)((u8 *)arg0 + 4))) < ((*(f32 *)((u8 *)arg0 + 8))) ? ((*(f32 *)((u8 *)arg0 + 4))) : ((*(f32 *)((u8 *)arg0 + 8))))));
+    f32 d = hi - lo;
+    f32 s = hi + lo;
+
+    (*(f32 *)((u8 *)arg1 + 8)) = s * 0.5f;
+    if (fabsf(d) < 0.0001f)
+    {
+        (*(f32 *)((u8 *)arg1 + 0)) = (*(f32 *)((u8 *)arg1 + 4)) = 0.0f;
+    }
+    else
+    {
+        if ((*(f32 *)((u8 *)arg1 + 8)) < 0.5f)
+        {
+            (*(f32 *)((u8 *)arg1 + 4)) = d / s;
+        }
+        else
+        {
+            (*(f32 *)((u8 *)arg1 + 4)) = d / (2.0f - hi - lo);
+        }
+        if ((*(f32 *)((u8 *)arg0 + 0)) == hi)
+        {
+            (*(f32 *)((u8 *)arg1 + 0)) = ((*(f32 *)((u8 *)arg0 + 4)) - (*(f32 *)((u8 *)arg0 + 8))) * 60.0f / d;
+        }
+        else if ((*(f32 *)((u8 *)arg0 + 4)) == hi)
+        {
+            (*(f32 *)((u8 *)arg1 + 0)) = (((*(f32 *)((u8 *)arg0 + 8)) - (*(f32 *)((u8 *)arg0 + 0))) / d + 2.0f) * 60.0f;
+        }
+        else
+        {
+            (*(f32 *)((u8 *)arg1 + 0)) = (((*(f32 *)((u8 *)arg0 + 0)) - (*(f32 *)((u8 *)arg0 + 4))) / d + 4.0f) * 60.0f;
+        }
+        if ((*(f32 *)((u8 *)arg1 + 0)) < 0.0f)
+        {
+            (*(f32 *)((u8 *)arg1 + 0)) += 360.0f;
+        }
     }
 }

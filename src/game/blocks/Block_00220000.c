@@ -889,3 +889,18 @@ void func_002218B8(s32 *arg0, s32 arg1, s32 *arg2)
     *(Set *)arg0 = *(Set *)arg2;
     (*(s32 *)((u8 *)data_006601A8 + 0x4C)) = arg1;
 }
+
+/* Synthesized from m2c (0x00221BF0) */
+typedef struct { s32 v[51]; } UnkObj221BF0_s204;
+
+void func_00221BF0(s32 arg0, s32 arg1)
+{
+    s32 temp_t3;
+    s32 var_a0;
+    s32 var_a1;
+
+    var_a0 = arg0;
+    var_a1 = arg1;
+    data_006601AC = var_a0;
+    *(UnkObj221BF0_s204 *)(var_a0) = *(UnkObj221BF0_s204 *)(var_a1);
+}

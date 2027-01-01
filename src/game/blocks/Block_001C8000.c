@@ -176,7 +176,7 @@ void func_001C9980(UnkObj1C9980 *arg0, UnkObj1C9980_arg1 *arg1)
     return;
 }
 
-f32 func_0010EB90(s32, s32);
+f32 joyGetAxis(s32, s32);
 
 /* Synthesized from m2c (0x001C86D8) */
 typedef struct UnkObj1C86D8_elem
@@ -192,7 +192,7 @@ f32 func_001C86D8(s32 *arg0, s32 arg1)
     temp_t3 = ((UnkObj1C86D8_elem *)(u8 *)(((arg1 * 4) + (u8 *)arg0)))->mField18;
     if (temp_t3 != 0)
     {
-        return func_0010EB90(*arg0, temp_t3);
+        return joyGetAxis(*arg0, temp_t3);
     }
     return 0.0f;
 }
@@ -995,5 +995,42 @@ void func_001CA158(UnkObj1CA158 *arg0, s32 arg1)
         }
     }
     func_001D4E88(arg0->mField14, arg1);
+    return;
+}
+
+void func_003B17A8(u16, void *);
+
+/* Synthesized from m2c (0x001C8868) */
+typedef struct UnkObj1C8868
+{
+    char pad00[0x13A4];
+    void *mField13A4; /* 0x13A4 */
+} UnkObj1C8868;
+
+typedef struct { s32 v[23]; } UnkObj1C8868_s92;
+void playerSetDefaultControls(UnkObj1C8868 *arg0)
+{
+    u16 *temp_t3;
+    u16 var_t2;
+    void *var_a0;
+    void *var_t3;
+
+    temp_t3 = arg0->mField13A4;
+    var_t2 = 1;
+    if (temp_t3 != ((void *)0))
+    {
+        var_t2 = *temp_t3;
+    }
+    if (var_t2 == 0)
+    {
+        var_a0 = ((u8 *)arg0) + 0x18;
+        var_t3 = (u8 *)temp_t3 + 4;
+        *(UnkObj1C8868_s92 *)(var_a0) = *(UnkObj1C8868_s92 *)(var_t3);
+
+    }
+    else
+    {
+        func_003B17A8(var_t2, ((u8 *)arg0) + 0x18);
+    }
     return;
 }

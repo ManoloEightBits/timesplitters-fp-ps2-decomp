@@ -915,8 +915,8 @@ void func_0039C850(UnkObj39C850 *arg0)
     }
 }
 
-s32 func_0010E7E8(s32);
-void func_0010E8E8(s32, s32);
+s32 joyNewBut(s32);
+void joyClearButs(s32, s32);
 void func_0039CDC0(void);
 s32 func_00461DF8(s32);
 
@@ -971,8 +971,8 @@ void func_0039CC68(void)
         temp_a0 = (*(s32 **)((u8 *)((*(void **)((u8 *)tmp4 + 0x48))) + 0x150));
         if ((((UnkObj39CC68_temp_a0 *)temp_a0)->mField118 == 0x100) && ((((UnkObj39CC68_elem *)(u8 *)tmp4))->mField50) && (func_00461DF8(((UnkObj39CC68_temp_a0 *)temp_a0)->mField00) == 0))
         {
-            temp_s2 = func_0010E7E8(*(*(s32 **)((u8 *)((*(void **)((u8 *)tmp4 + 0x48))) + 0x150)));
-            func_0010E8E8(*(*(s32 **)((u8 *)(((*(void **)((u8 *)tmp4 + 0x48)))) + 0x150)), 0xB2);
+            temp_s2 = joyNewBut(*(*(s32 **)((u8 *)((*(void **)((u8 *)tmp4 + 0x48))) + 0x150)));
+            joyClearButs(*(*(s32 **)((u8 *)(((*(void **)((u8 *)tmp4 + 0x48)))) + 0x150)), 0xB2);
             if (((UnkObj39CC68_elem *)(u8 *)tmp4)->mField34 == 4)
             {
                 if (temp_s2 & 0x80)
@@ -1006,7 +1006,7 @@ void func_0039CC68(void)
     }
 }
 
-void func_0010E970(s32);
+void joyClearAll(s32);
 void func_001CCCC8(s32 *);
 
 /* Synthesized from m2c (0x0039CDC0) */
@@ -1023,7 +1023,7 @@ void func_0039CDC0(void)
     void *tmp1 = &data_0082AFE8;
     if ((*(void **)((u8 *)tmp1 + 0x48)) != ((void *)0))
     {
-        func_0010E970(*(*(s32 **)((u8 *)((*(void **)((u8 *)tmp1 + 0x48))) + 0x150)));
+        joyClearAll(*(*(s32 **)((u8 *)((*(void **)((u8 *)tmp1 + 0x48))) + 0x150)));
         func_001CCCC8((*(s32 **)((u8 *)((*(void **)((u8 *)tmp1 + 0x48))) + 0x150)));
         ((UnkObj39CDC0_elem *)(u8 *)(tmp1))->mField50 = 0;
         (*(void **)((u8 *)tmp1 + 0x48)) = ((void *)0);

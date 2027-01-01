@@ -606,7 +606,7 @@ extern s32 data_006A7440;
 extern s32 data_006B3C10;
 extern u8 data_00628E9D;
 extern s8 data_006B4E04;
-s32 *func_0042B4E0();
+s32 *func_0042B4E0(void);
 s32 *func_0042ECF0();
 void *lvGetARCADESetup(s8);
 void *func_00383E48(s32);
@@ -750,7 +750,7 @@ extern s32 data_006A7440;
 extern s32 data_006B3C10;
 extern u8 data_00628E9D;
 extern s8 data_006B4E04;
-s32 *func_0042B4E0();
+
 s32 *func_0042ECF0();
 void *lvGetARCADESetup(s8);
 void *func_00383E48(s32);
@@ -953,4 +953,69 @@ void func_00428178(s32 arg0, u32 arg1, UnkObj428178_arg2 *arg2, s32 *arg3, f32 f
         }
         func_002E0F48();
     }
+}
+
+/* Synthesized from m2c (0x0042B3A0) */
+typedef struct { s32 v[17]; } UnkObj42B3A0_s68;
+void func_0042B3A0(s32 *arg0)
+{
+    s32 *var_a0;
+    s32 *var_a0_2;
+    s32 *var_t3;
+    s32 *var_v0;
+    s32 temp_s0;
+
+    temp_s0 = func_0042EC08();
+    if (netIsNetGame() != 0)
+    {
+        var_a0 = arg0;
+        var_t3 = &data_006B3C10;
+        *(UnkObj42B3A0_s68 *)(var_t3) = *(UnkObj42B3A0_s68 *)(var_a0);
+
+    }
+    else if (temp_s0 >= 0xA)
+    {
+        var_v0 = func_0042ECF0();
+        var_a0_2 = arg0;
+        *(UnkObj42B3A0_s68 *)(var_v0) = *(UnkObj42B3A0_s68 *)(var_a0_2);
+
+    }
+    return;
+}
+
+extern s32 data_006A7374;
+extern s32 data_0082BBF0;
+void memset(void *, s32, s32);
+
+/* Synthesized from m2c (0x0042B4E0) */
+s32 *func_0042B4E0(void)
+{
+    typedef struct
+    {
+        s32 x0;
+        s32 n;
+        s32 v[15];
+    }
+    Set;
+    u8 *c = (u8 *)MM_FileGetChunk(mmtempbuffer, 0xC77668);
+    s32 n;
+    if (c)
+    {
+        n = (*(s16 *)((u8 *)c + 0x40));
+        memset(&data_0082BBF0, 0, 0x44);
+        if (n >= 0xA)
+        {
+            func_0042B480(&data_0082BBF0, c + 0x42);
+        }
+        else
+        {
+            *(Set *)&data_0082BBF0 = ((Set *)&data_006A7440)[n];
+        }
+        if (data_00628E9D == 0xA)
+        {
+            ((Set *)&data_0082BBF0)->v[((Set *)&data_0082BBF0)->n++] = 0x38;
+        }
+        return (s32 *)&data_0082BBF0;
+    }
+    return (s32 *)&data_006A7374;
 }

@@ -343,7 +343,7 @@ void func_0046B5B8(void)
 }
 
 void setup_setControl(s32 arg0, s32 arg1, s32 arg2);
-void setup_setAxis(s32, s32, s32, s32);
+void setup_setAxis(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void setup_setDPad(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 /* Synthesized from m2c (0x00469288) */
@@ -376,7 +376,7 @@ void setup_setControls(s32 arg0)
 }
 
 extern s32 data_006B6BC0;
-void func_00468868();
+void func_00468868(void);
 void func_00469A40(void);
 
 /* Synthesized from m2c (0x00469AD0) */
@@ -779,7 +779,7 @@ s32 func_00468A50(void)
 
 void func_00441B18();
 void func_00441B48();
-void func_0046B440();
+void func_0046B440(void);
 void func_00152010();
 void func_00158030(s32);
 void func_00159588(s32, s32, s32, s32);
@@ -1181,7 +1181,7 @@ void func_0046A1E8(UnkObj46A1E8 *arg0)
 }
 
 extern s32 data_006B6BC4;
-s32 func_0010E7E8(s32);
+s32 joyNewBut(s32);
 s32 func_001589D8(s32);
 
 /* Synthesized from m2c (0x0046A408) */
@@ -1219,7 +1219,7 @@ void func_0046A408(UnkObj46A408 *arg0)
     func_0046A3D8(arg0, currentplayer->mField00);
     if (func_00468A50() != 0 && (void *)func_001589D8(((struct { char pad00[0xC]; s32 mField0C; } *)((data_00643670 * 0x1E8) + (u8 *)&data_00643678))->mField0C) != (void *)arg0 && state->mField11A != 0)
     {
-        if (func_0010E7E8(arg0->mField38) & 4)
+        if (joyNewBut(arg0->mField38) & 4)
         {
             if (data_006B6BC4 < 7)
             {
@@ -1244,7 +1244,7 @@ void func_0046A408(UnkObj46A408 *arg0)
             data_006B6BC4 = arg0->mField188;
             state->mField118 = 8;
         }
-        else if (func_0010E7E8(arg0->mField38) & 8)
+        else if (joyNewBut(arg0->mField38) & 8)
         {
             if (data_006B6BC4 < 7)
             {
@@ -1981,5 +1981,133 @@ void func_0046B510(void)
     *(Keys *)(*(s32 *)((u8 *)currentplayer + 0x13A4)) = *(Keys *)((char *)&data_0064377C + data_00643670 * 0x1E8);
     playerSetDefaultControls(currentplayer);
     func_001591B8(((s32 *)&data_0082E9D0)[data_00643670]);
+    return;
+}
+
+void func_003B1738(void *);
+void func_003B17A8(u16, void *);
+
+/* Synthesized from m2c (0x00468868) */
+typedef struct UnkObj468868_elem
+{
+    char pad00[0x104];
+    u16 mField104; /* 0x104 */
+} UnkObj468868_elem;
+typedef struct { s32 v[23]; } UnkObj468868_s92;
+
+void func_00468868(void)
+{
+    s32 temp_t2;
+    s32 temp_t3;
+    u16 temp_a0;
+    void *temp_s0;
+    void *temp_t3_2;
+    void *var_a1;
+    void *var_t1;
+
+    temp_t2 = data_00643670 * 0x1E8;
+    temp_a0 = ((UnkObj468868_elem *)(u8 *)((temp_t2 + &data_00643678)))->mField104;
+    if (temp_a0 == 0)
+    {
+        temp_s0 = &data_00643678 + 0x108;
+        func_003B1738(temp_t2 + temp_s0);
+        temp_t3 = data_00643670 * 0x1E8;
+        var_t1 = temp_t3 + temp_s0;
+        var_a1 = temp_t3 + (&data_00643678 + 0x184);
+        *(UnkObj468868_s92 *)var_a1 = *(UnkObj468868_s92 *)var_t1;
+        temp_t3_2 = var_t1 + 0x50;
+
+    }
+    else
+    {
+        func_003B17A8(temp_a0, temp_t2 + (&data_00643678 + 0x184));
+    }
+    return;
+}
+
+/* Synthesized from m2c (0x0046B440) */
+typedef struct { s32 v[32]; } UnkObj46B440_s128;
+
+void func_0046B440(void)
+{
+    s32 var_t2;
+    void *temp_t3;
+    void *var_t1;
+
+    var_t2 = currentplayer->mField13A4;
+    var_t1 = (data_00643670 * 0x1E8) + &data_0064377C;
+    *(UnkObj46B440_s128 *)(currentplayer->mField13A4) = *(UnkObj46B440_s128 *)var_t1;
+
+    playerSetDefaultControls(currentplayer);
+    func_001591B8(*(s32 *)((data_00643670 * 4) + &data_0082E9D0));
+    func_001591B8(*(s32 *)((data_00643670 * 4) + &data_0082E9D0));
+    return;
+}
+
+/* Synthesized from m2c (0x0046B600) */
+typedef struct { s32 v[32]; } UnkObj46B600_s128;
+
+void func_0046B600(void)
+{
+    s32 temp_t0;
+    s32 var_t2;
+    void *var_t1;
+
+    var_t2 = currentplayer->mField13A4;
+    *(UnkObj46B600_s128 *)(((data_00643670 * 0x1E8) + &data_0064377C)) = *(UnkObj46B600_s128 *)var_t2;
+    temp_t0 = var_t2 + 0x80;
+    return;
+}
+
+/* Synthesized from m2c (0x00468F70) */
+typedef struct UnkObj468F70_temp_v0
+{
+    char pad00[0xB8];
+    s32 mFieldB8; /* 0xB8 */
+    char padBC[0xC];
+    s32 mFieldC8; /* 0xC8 */
+    s32 mFieldCC; /* 0xCC */
+} UnkObj468F70_temp_v0;
+
+void setup_setAxis(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    void *temp_v0;
+    s32 *var_t0;
+    s32 table = (s32)&data_006B66D0;
+    s32 *var_v0;
+    s32 var_t1;
+    u32 temp_a7;
+
+    temp_v0 = func_00151020(arg0, arg1);
+    if (temp_v0 == NULL)
+    {
+        return;
+    }
+    arg0 = func_0014E2A0(arg0);
+    if (arg0 != arg2)
+    {
+        return;
+    }
+    var_v0 = table + (arg0 * 4) + 0xB4;
+    var_t0 = (data_00643670 * 0x1E8) + &data_00643678;
+    var_t1 = 0xF;
+    ((UnkObj468F70_temp_v0 *)temp_v0)->mFieldCC = ((UnkObj468F70_temp_v0 *)temp_v0)->mFieldC8 = 0;
+    var_t0 = (s32) var_t0 + 0x1C0;
+    do
+    {
+        if (*var_t0++ == arg3)
+        {
+            temp_a7 = *var_v0;
+            if (temp_a7 != -1)
+            {
+                ((UnkObj468F70_temp_v0 *)temp_v0)->mFieldCC = (var_t1 + 2);
+                ((UnkObj468F70_temp_v0 *)temp_v0)->mFieldB8 = ((((UnkObj468F70_temp_v0 *)temp_v0)->mFieldB8 & ~0x10));
+                ((UnkObj468F70_temp_v0 *)temp_v0)->mFieldC8 = temp_a7;
+            }
+        }
+        var_t1 += 1;
+        var_v0 += 3;
+    }
+    while (var_t1 < 0x17);
     return;
 }

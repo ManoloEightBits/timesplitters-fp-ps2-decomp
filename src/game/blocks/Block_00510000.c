@@ -304,7 +304,7 @@ extern void * data_006EC86C;
 struct UnkObj5122A8;
 void func_005122A8(struct UnkObj5122A8 *arg0);
 void func_00517D10(void *, s32);
-s32 func_0010E7E8(s32);
+s32 joyNewBut(s32);
 
 /* Synthesized from m2c (0x00512AE0) */
 typedef struct UnkObj512AE0_temp_s0
@@ -353,7 +353,7 @@ void func_00512AE0(void)
     temp_v0 = func_005129D0(currentplayer);
     temp_s1 = ((UnkObj512AE0_temp_v0 *)temp_v0)->mField7C;
     temp_s0 = ((UnkObj512AE0_temp_s1 *)temp_s1)->mField14;
-    if (((UnkObj512AE0_temp_s0 *)temp_s0)->mField24 == func_0010E7E8(((UnkObj512AE0_temp_s0 *)temp_s0)->mField00))
+    if (((UnkObj512AE0_temp_s0 *)temp_s0)->mField24 == joyNewBut(((UnkObj512AE0_temp_s0 *)temp_s0)->mField00))
     {
         temp_t3 = ((UnkObj512AE0_elem *)(u8 *)(((UnkObj512AE0_temp_s1 *)temp_s1)->mField30))->mField14;
         if (!(temp_t3 & 1))

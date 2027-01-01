@@ -441,7 +441,7 @@ void func_0034D870(UnkObj34D870 *arg0)
 
 extern s32 data_00692080;
 extern s32 levelpads;
-void func_0016D050(s32);
+void bgPortalDisable(s32);
 s32 *func_001853C0(s32, s32);
 s32 padNumFromExtref(s32);
 
@@ -481,7 +481,7 @@ void func_0034CE10(void)
             *temp_v0_2 &= 0xFFFEFFFF;
         }
     }
-    func_0016D050(0x2A);
+    bgPortalDisable(0x2A);
     return;
 }
 

@@ -2733,3 +2733,24 @@ s32 func_004D30D8(UnkObj4D30D8 *arg0)
     func_004D3050(propFromHandle64A4D4((u32 *)&arg0->mField14));
     return 0;
 }
+
+extern u8 data_00628E9D;
+
+/* Synthesized from m2c (0x004D0F50) */
+typedef struct UnkObj4D0F50
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+} UnkObj4D0F50;
+
+void func_004D0F50(UnkObj4D0F50 *arg0, s32 arg1)
+{
+    if (data_00628E9D == 3)
+    {
+        arg0->mField18 = 1;
+    }
+    else
+    {
+        arg0->mField18 = arg1 ? 1 : 2;
+    }
+}

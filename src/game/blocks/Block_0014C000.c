@@ -1906,3 +1906,28 @@ void func_0014E9B0(s32 arg0, s32 arg1, s32 arg2)
     ((UnkObj14E9B0_data_00643E1C *)(*tmp1))->mField1C = arg1;
     ((UnkObj14E9B0_data_00643E1C *)(*tmp1))->mField24 = arg2;
 }
+
+/* Synthesized from m2c (0x0014D328) */
+typedef struct UnkObj14D328_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj14D328_arg1;
+typedef struct UnkObj14D328_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj14D328_arg2;
+void func_0014D328(s32 arg0, UnkObj14D328_arg1 *arg1, UnkObj14D328_arg2 *arg2)
+{
+    u8 *m = (u8 *)((data_00643670 * 0x1E8) + &data_00643678);
+    f32 *r = (f32 *)arg1;
+    f32 *o = (f32 *)arg2;
+    f32 x = (*(f32 *)((u8 *)m + 0x20)) - r[0];
+    f32 y = (*(f32 *)((u8 *)m + 0x24)) - r[1];
+
+    o[0] = x / (r[2] - r[0]);
+    o[1] = y / (r[3] - r[1]);
+}

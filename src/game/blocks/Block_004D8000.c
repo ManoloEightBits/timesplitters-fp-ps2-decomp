@@ -1733,3 +1733,36 @@ s32 func_004DB220(s32 arg0)
     }
     return result;
 }
+
+s32 func_004DB708(s32);
+
+/* Synthesized from m2c (0x004DB848) */
+s32 func_004DB848(s32 arg0)
+{
+    u8 *at;
+    u8 *end;
+    u8 *h;
+    s32 n;
+
+    if (arg0 != -1)
+    {
+        n = 0;
+        at = (u8 *)mmtempbuffer + 8;
+        end = (u8 *)mmtempbuffer + (*(s32 *)((u8 *)(MM_FileGetChunk(mmtempbuffer, 0xC77668)) + 0x248));
+        while ((u32)at < (u32)end)
+        {
+            h = at;
+            at += 8;
+            if ((*(s32 *)((u8 *)h + 0)) == 0xC7766D)
+            {
+                if ((*(s16 *)((u8 *)at + 0xC)) == arg0 && func_004DB708(n))
+                {
+                    return 1;
+                }
+                n++;
+            }
+            at += (*(s32 *)((u8 *)h + 4));
+        }
+    }
+    return 0;
+}

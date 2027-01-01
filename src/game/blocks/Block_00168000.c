@@ -108,7 +108,7 @@ void func_00168640(UnkObj168640 *arg0)
     }
 }
 
-extern s32 data_00646060;
+extern s32 bgNumPortals;
 extern s32 data_007CC280;
 extern s32 data_007CC2A8;
 extern s32 portaldata;
@@ -131,7 +131,7 @@ void bgEnd(void)
         data_007CC280 = 0;
         portaldata = 0;
         roomprops = 0;
-        data_00646060 = 0;
+        bgNumPortals = 0;
         bgNumRooms = 0;
         if ((data_00646070 != 0) && (data_00646034 != -1))
         {
@@ -299,7 +299,7 @@ void func_001686B8(UnkObj1686B8 *arg0)
 
 extern s32 data_00646074;
 extern void * data_00646078;
-extern s32 levelrooms;
+extern s32 levelportals;
 extern s32 lvlevelnum;
 void func_00165200();
 void func_00166328();
@@ -347,9 +347,9 @@ void bgRestart(void)
     }
     func_00170148();
     data_00646074 = 0;
-    for (i = 0; i < data_00646060; i++)
+    for (i = 0; i < bgNumPortals; i++)
     {
-        ((UnkObj16AE98_elem *)(u8 *)(((void **)((u8 *)levelrooms + 4))[i]))->mField16 = 0;
+        ((UnkObj16AE98_elem *)(u8 *)(((void **)((u8 *)levelportals + 4))[i]))->mField16 = 0;
     }
     func_0016B0F0();
     return;
@@ -515,5 +515,79 @@ void bgPreloadTextures(void)
             }
         }
         zbtestSetExtraGlowTypes(hdr->mField14, hdr->mField18);
+    }
+}
+
+void bgRoomInitBB(s32);
+
+/* Synthesized from m2c (0x0016A428) */
+// name: TS2 OPM53 SCUS-97176 symtab bgPortalInitBB (bg/bg.c)
+void bgPortalInitBB(void)
+{
+    typedef struct
+    {
+        f32 x, y, z;
+    }
+    V;
+    typedef struct
+    {
+        char pad[0x14];
+        s16 n;
+        s16 pad16;
+        V v[1];
+    }
+    M;
+    typedef struct
+    {
+        char pad[8];
+        V lo;
+        V hi;
+        s16 on;
+        char pad22[6];
+    }
+    O;
+    s32 i;
+    s32 j;
+    M *m;
+    O *o;
+    V *v;
+    for (i = 1; i < bgNumRooms + 1; i++)
+    {
+        bgRoomInitBB(i);
+    }
+    for (i = 0; i < bgNumPortals; i++)
+    {
+        m = ((M **)levelportals)[i + 1];
+        o = &((O *)portaldata)[i + 1];
+        o->lo.x = o->lo.y = o->lo.z = 3.4028235e+38f;
+        o->hi.x = o->hi.y = o->hi.z = -3.4028235e+38f;
+        for (j = 0; j < m->n; j++)
+        {
+            if (m->v[j].x < o->lo.x)
+            {
+                o->lo.x = m->v[j].x;
+            }
+            if (m->v[j].x > o->hi.x)
+            {
+                o->hi.x = m->v[j].x;
+            }
+            if (m->v[j].y < o->lo.y)
+            {
+                o->lo.y = m->v[j].y;
+            }
+            if (m->v[j].y > o->hi.y)
+            {
+                o->hi.y = m->v[j].y;
+            }
+            if (m->v[j].z < o->lo.z)
+            {
+                o->lo.z = m->v[j].z;
+            }
+            if (m->v[j].z > o->hi.z)
+            {
+                o->hi.z = m->v[j].z;
+            }
+        }
+        o->on = 0;
     }
 }

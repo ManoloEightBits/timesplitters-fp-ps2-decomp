@@ -512,7 +512,7 @@ s32 func_003646C8(s32 arg0, s32 arg1)
 }
 
 extern s32 data_006954E0;
-void func_0016D050(s32);
+void bgPortalDisable(s32);
 void func_00360420();
 void func_003609F0(void *, s32);
 void func_00364A98();
@@ -529,9 +529,9 @@ void func_00364E58(void)
         func_00364A98();
         func_00364708();
         func_00364DC8();
-        func_0016D050(0xE);
-        func_0016D050(0x14);
-        func_0016D050(0x18);
+        bgPortalDisable(0xE);
+        bgPortalDisable(0x14);
+        bgPortalDisable(0x18);
     }
     return;
 }

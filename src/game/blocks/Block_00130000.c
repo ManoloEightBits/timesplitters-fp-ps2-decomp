@@ -832,3 +832,56 @@ s32 func_00133A68(s32 arg0, u16 arg1, s32 arg2)
     }
     return r;
 }
+
+/* Synthesized from m2c (0x00133360) */
+typedef struct UnkObj133360
+{
+    char pad00[0x8];
+    f32 mField08; /* 0x08 */
+} UnkObj133360;
+typedef struct UnkObj133360_arg2
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj133360_arg2;
+void func_00133360(UnkObj133360 *arg0, s32 arg1, UnkObj133360_arg2 *arg2)
+{
+    f32 len = (*(f32 *)((u8 *)(((s32 *)data_006227BC)[arg2->mField04]) + 0x18));
+
+    if (len > 0.0f)
+    {
+        arg2->mField08 = arg0->mField08 - (*(f32 *)((u8 *)((arg1 * 0x2C) + (u8 *)arg0) + 0x34));
+        if (arg2->mField08 > len)
+        {
+            arg2->mField08 = len;
+        }
+        while (arg2->mField08 < 0.0f)
+        {
+            arg2->mField08 += len;
+        }
+    }
+}
+
+extern char data_006221B0;
+
+/* Synthesized from m2c (0x00130620) */
+void func_00130620(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    typedef struct
+    {
+        s32 on;
+        s32 id;
+        s32 v;
+    }
+    E;
+    E *e = &((E *)&data_006221B0)[arg0];
+    e->id = arg0;
+    e->on = 1;
+    if (arg4 == 0)
+    {
+        e->v = arg1;
+    }
+    func_0012C4F8(arg2, arg1, 0);
+    return;
+}

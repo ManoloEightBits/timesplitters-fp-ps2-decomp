@@ -979,3 +979,17 @@ void func_004435C0(UnkObj4435C0 *arg0)
     }
     return;
 }
+
+s32 func_003065F0(s32, s32, s32);
+
+/* Synthesized from m2c (0x00440098) */
+s32 func_00440098(s32 arg0)
+{
+    s32 two = data_006B3CD0 >= 2;
+
+    if (arg0 == 0)
+    {
+        return 1;
+    }
+    return func_003065F0(arg0, 1, two) != 0;
+}

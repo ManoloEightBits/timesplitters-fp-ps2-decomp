@@ -32,7 +32,7 @@ void func_0035B470()
 }
 
 void func_00359D78();
-s32 func_0010E7E8(s32);
+s32 joyNewBut(s32);
 
 /* Synthesized from m2c (0x00359DF0) */
 typedef struct UnkObj359DF0_arg1
@@ -44,7 +44,7 @@ typedef struct UnkObj359DF0_arg1
 
 void func_00359DF0(s32 arg0, UnkObj359DF0_arg1 *arg1)
 {
-    if (func_0010E7E8(arg1->mField00) & arg1->mField24)
+    if (joyNewBut(arg1->mField00) & arg1->mField24)
     {
         func_00359D78();
     }

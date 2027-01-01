@@ -813,7 +813,7 @@ void func_0015CDF0(UnkObj15CDF0 *arg0)
 
 extern s32 data_00644620;
 extern char data_00643678;
-s32 func_0010E7E8(s32);
+s32 joyNewBut(s32);
 void *func_00151020(void *, s32);
 s32 func_00151C38();
 void func_00159488(void *, s32, s32);
@@ -859,11 +859,11 @@ void func_0015D800(UnkObj15D800 *arg0)
         temp_a0 = arg0->mField38;
         if ((((UnkObj15D800_elem *)(u8 *)(((temp_a0 * 0x1E8) + &data_00643678)))->mField10) && !(arg0->mField40 & 0x40000))
         {
-            if (func_0010E7E8(temp_a0) & 0x8000)
+            if (joyNewBut(temp_a0) & 0x8000)
             {
                 func_0015C7A0(arg0);
             }
-            if (func_0010E7E8(arg0->mField38) & 0x2000)
+            if (joyNewBut(arg0->mField38) & 0x2000)
             {
                 func_0015C868(arg0);
             }
@@ -872,7 +872,7 @@ void func_0015D800(UnkObj15D800 *arg0)
         {
             func_0015C930(arg0);
         }
-        if (func_0010E7E8(arg0->mField38) & 4)
+        if (joyNewBut(arg0->mField38) & 4)
         {
             func_0015C760(arg0);
         }

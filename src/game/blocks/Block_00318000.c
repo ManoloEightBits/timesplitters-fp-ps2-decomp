@@ -624,7 +624,7 @@ extern s32 data_0068A790;
 extern s32 data_0068A7A0;
 extern f32 data_00669388;
 extern s32 data_0066EBA8;
-s32 func_0010E760(s32);
+s32 joyBut(s32);
 f32 func_0010ED70(s32, s32, s32, s32);
 void camSetCamDef(s32, s32, void *);
 void func_002E7840(s32);
@@ -700,8 +700,8 @@ void func_0031A0E8(UnkObj31A0E8 *arg0, UnkObj31A0E8_arg1 *arg1)
     time = data_00669388 * (1.0f / (f32)data_0066EBA8);
     turn = func_0010ED70(arg1->mField00, 1, 0x2000, 0x8000);
     lift = func_0010ED70(arg1->mField00, 2, 0x1000, 0x4000);
-    crane->mField2C = func_0010E760(arg1->mField00) & currentplayer->mField20;
-    if (func_0010E760(arg1->mField00) & currentplayer->mField24)
+    crane->mField2C = joyBut(arg1->mField00) & currentplayer->mField20;
+    if (joyBut(arg1->mField00) & currentplayer->mField24)
     {
         void *data = ((UnkObj31A0E8_temp_a2 *)arg1->mField14)->mField7C;
 

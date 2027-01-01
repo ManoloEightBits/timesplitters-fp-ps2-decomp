@@ -87,7 +87,7 @@ s32 func_002F1498()
 }
 
 extern s32 data_00628EA0;
-s32 func_0010E7E8(s32);
+s32 joyNewBut(s32);
 struct UnkObj2F0120;
 void func_002F0120(struct UnkObj2F0120 *arg0);
 
@@ -101,7 +101,7 @@ typedef struct UnkObj2F02F0_currentplayer
 
 void func_002F02F0(s32 arg0)
 {
-    if (!(data_00628EA0 & 0x4000) && (func_0010E7E8(currentplayer->mField00) & ((UnkObj2F02F0_currentplayer *)currentplayer)->mField50))
+    if (!(data_00628EA0 & 0x4000) && (joyNewBut(currentplayer->mField00) & ((UnkObj2F02F0_currentplayer *)currentplayer)->mField50))
     {
         func_002F0120(arg0);
     }
@@ -551,7 +551,7 @@ s32 func_002F18E0(void)
 }
 
 void func_002EC248(void *, void *);
-s32 func_0010E760(s32);
+s32 joyBut(s32);
 void *func_002E50F0(s32, s32);
 s32 func_002E6CF0(void *, s32);
 
@@ -601,7 +601,7 @@ void func_002F1CC8(UnkObj2F1CC8 *arg0, UnkObj2F1CC8_arg1 *arg1)
     temp_s3 = func_002E50F0((s32)data_00682F2C + (arg1->mField30 * 0x29C), arg0->mField5C);
     arg0->mFieldBC = temp_f20;
     temp_f21 = data_00669388 * (temp_f20 / (f32) data_0066EBA8);
-    if (!(func_0010E760(currentplayer->mField00) & currentplayer->mField18))
+    if (!(joyBut(currentplayer->mField00) & currentplayer->mField18))
     {
         arg0->mFieldB8 = 1;
     }
@@ -725,7 +725,7 @@ void func_002F1F28(UnkObj2F1F28 *arg0, UnkObj2F1F28_arg1 *arg1, s32 arg2)
         arg0->mFieldBC = temp_f20;
         temp_s5 = (u8 *)currentplayer + 0x190;
         temp_s4 = (u8 *)currentplayer + 0x4F0;
-        if (!(func_0010E760(currentplayer->mField00) & currentplayer->mField1C))
+        if (!(joyBut(currentplayer->mField00) & currentplayer->mField1C))
         {
             arg0->mFieldB8 = 1;
         }

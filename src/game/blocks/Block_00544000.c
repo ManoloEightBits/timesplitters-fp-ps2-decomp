@@ -484,7 +484,7 @@ void func_00545720(s32 arg0)
 
 extern s32 data_006150DC;
 void func_00539388(void *);
-s32 func_0010E7E8(s32);
+s32 joyNewBut(s32);
 s32 func_00158BA8();
 void func_005415E8(void *);
 
@@ -499,7 +499,7 @@ void func_00546B78(UnkObj546B78 *arg0)
 {
     if ((func_00158BA8() != 0) && (data_006F6638 == 0))
     {
-        if (func_0010E7E8(arg0->mField38) & data_006150DC)
+        if (joyNewBut(arg0->mField38) & data_006150DC)
         {
             func_005415E8(arg0);
         }

@@ -492,3 +492,51 @@ s32 func_00425E68(UnkObj425E68 *arg0, s32 arg1)
     }
     return result;
 }
+
+extern s32 data_0066B924;
+extern char data_0066BF80;
+extern s32 lvnumplayers;
+
+/* Synthesized from m2c (0x00425350) */
+typedef struct UnkObj425350_temp_t2
+{
+    char pad00[0x10];
+    s64 mField10; /* 0x10 */
+} UnkObj425350_temp_t2;
+
+static inline s32 UnkObj425350_bit(s64 a, s64 b) { return (a & b) != 0; }
+void *func_00425350(void)
+{
+    s32 var_t0;
+    s64 temp_t3;
+    void **var_t1;
+    void *temp_t2;
+    void *var_v0;
+    var_t0 = lvnumplayers;
+    if (var_t0 < data_0066B924)
+    {
+        var_t1 = (var_t0 * 4) + &data_0066BF80;
+        while (1)
+        {
+            temp_t2 = *var_t1;
+            temp_t3 = ((UnkObj425350_temp_t2 *)temp_t2)->mField10;
+            var_t1 += 1;
+            var_v0 = temp_t2;
+            if (!(UnkObj425350_bit(temp_t3, 0x200000) == 0))
+            {
+                break;
+            }
+            var_t0 += 1;
+            if (var_t0 >= data_0066B924)
+            {
+                goto block_4;
+            }
+        }
+    }
+    else
+    {
+block_4:
+        var_v0 = ((void *)0);
+    }
+    return var_v0;
+}

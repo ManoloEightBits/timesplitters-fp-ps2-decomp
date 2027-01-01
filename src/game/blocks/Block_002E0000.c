@@ -766,3 +766,42 @@ u8 *FindRawData(u8 *arg0)
     }
     return p;
 }
+
+extern s32 * thistexbuf;
+void func_002DF810(void *, s32, s32, u16, u16, f32);
+
+/* Synthesized from m2c (0x002E0168) */
+void func_002E0168(u32 arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32 fparg4, f32 fparg5)
+{
+    __typeof__(thistexbuf) *buffers = &thistexbuf;
+    __typeof__(data_00671E28) *start = &data_00671E28;
+    f32 *p = (f32 *)data_00671DF8;
+
+    *p++ = fparg0;
+    p[0] = fparg1;
+    p[1] = fparg2;
+    p[2] = 1.0f;
+    p[3] = fparg3;
+    p[4] = fparg4;
+    p[5] = fparg5;
+    p[6] = 1.0f;
+    ((s32 *)p)[7] = arg0 & 0xFF;
+    ((s32 *)p)[8] = (arg0 >> 8) & 0xFF;
+    ((s32 *)p)[9] = (arg0 >> 0x10) & 0xFF;
+    ((s32 *)p)[10] = arg0 >> 0x18;
+    ((s32 *)p)[11] = 0;
+    p[12] = data_00672DFC;
+    ((s32 *)p)[13] = 0;
+    ((s32 *)p)[14] = 0;
+    data_00671DF8 = (void *)(p + 15);
+    data_00672DF4++;
+    if (data_00672DF4 >= 0xC0)
+    {
+        u8 *buffer;
+
+        data_00671DF8 = (void *)(*start);
+        buffer = (u8 *)(data_00671E08 * 0x68 + ((struct { s32 at; } *)(*buffers))->at);
+        func_002DF810((*start), data_00672DF4, data_00671E08, *(u16 *)(buffer + 0x4C), *(u16 *)(buffer + 0x52), data_00672E04);
+        data_00672DF4 = 0;
+    }
+}

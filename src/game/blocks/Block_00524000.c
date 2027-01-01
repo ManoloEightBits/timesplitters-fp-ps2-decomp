@@ -109,7 +109,7 @@ void func_00527FD0(void)
 }
 
 s32 func_00518BC8();
-void func_0010E8E8(s32, s32);
+void joyClearButs(s32, s32);
 void *func_00512430(void *, s32);
 void func_00517D10(void *, s32);
 
@@ -136,7 +136,7 @@ void func_00525C18(s32 arg0)
     {
         func_00517D10(temp_v0, 1);
         temp_t3 = ((UnkObj525C18_temp_v0 *)temp_v0)->mField14;
-        func_0010E8E8(((UnkObj525C18_temp_t3 *)temp_t3)->mField00, ((UnkObj525C18_temp_t3 *)temp_t3)->mField24);
+        joyClearButs(((UnkObj525C18_temp_t3 *)temp_t3)->mField00, ((UnkObj525C18_temp_t3 *)temp_t3)->mField24);
     }
 }
 

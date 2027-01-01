@@ -44,6 +44,8 @@ import struct_fields  # noqa: E402
 import closest  # noqa: E402
 import cast_forms  # noqa: E402
 import draft_edits  # noqa: E402
+import flag_forms  # noqa: E402
+import struct_copies  # noqa: E402
 import draft_permute  # noqa: E402
 import mutations  # noqa: E402
 import family_forms  # noqa: E402
@@ -835,6 +837,25 @@ class TestRewritesOfDecember31(unittest.TestCase):
     def test_labels_of_a_listing(self):
         text = '  00100000: 10800001  beqz        $a0, . + 4 + (0x1 << 2) \n  00100004: 00000000  nop   \n  00100008: 03e00008  jr          $ra  \n'
         self.assertEqual(draft_edits.labelled(text), '    beqz a0, L1\n    nop\nL1: jr ra')
+
+    def test_permission_test_as_a_function(self):
+        text = ('void f(s32 p)\n{\n    if (p->mFieldAB0 == 1)\n    {\n        if (data_00628E9D != 0xA)\n        {\n            v = 1;\n            if (p->mField18 & 1)\n            {\n\n            }\n            else\n'
+                '            {\n                goto block_2;\n            }\n        }\n        else\n        {\n            v = 1;\n            if (!(p->mField10 & 1))\n            {\nblock_2:\n                v = 0;\n'
+                '            }\n        }\n        if (v != 0)\n        {\n            goto block_3;\n        }\n    }\n    else\n    {\nblock_3:\n        g();\n    }\n}')
+        new = next(flag_forms.flags(0x100000, text))[0]
+        self.assertEqual(re.sub(r'\s+', ' ', new), 'void f(s32 p) { if (p->mFieldAB0 != 1 || UnkObj100000_allowed((u8 *)p, 1)) { g(); } }')
+
+    def test_wide_shifts_and_doubles(self):
+        self.assertEqual(next(flag_forms.wide(0x100000, 'x = y & (1 << 0x27); z = 1 << 3;'))[0], 'x = y & ((s64)1 << 0x27); z = 1 << 3;')
+        now = next(flag_forms.doubles(0x100000, 'x = func_005D0A18(func_005D07C8((double) (y), 0x3FF << 0x34));', [], None))[0]
+        self.assertEqual(now, 'x = ((s32)((((double) (y)) / (1.0))));')
+
+    def test_copies_of_structures(self):
+        types = set()
+        text = 'a = q;\nb = p;\ne = b + 0x40;\ndo\n{\n    M2C_COPY16(a, b);\n    b += 0x10;\n    a += 0x10;\n} while (b != e);\nM2C_COPY12(a, b);'
+        self.assertIn('*(UnkObj100000_s76 *)(a) = *(UnkObj100000_s76 *)(b);', struct_copies.without_loops(0x100000, text, types))
+        self.assertEqual(types, {76})
+        self.assertEqual(struct_copies.divisions('y = arg0 - (((s32) ((arg0 >= 0) ? arg0 : (arg0 + 0x1F)) >> 5) << 5);'), 'y = (arg0 % 32);')
 
     def test_functions_with_crowded_lines(self):
         lines = ['s32 f(s32 a)', '{', ' s32 i; s32 n = 0;', ' for (i = 0; i < a; i++) { n += i; }', ' return n;', '}']

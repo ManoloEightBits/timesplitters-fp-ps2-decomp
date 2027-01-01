@@ -187,7 +187,7 @@ void func_0053FFA0(UnkObj53FFA0 *arg0)
 
 extern s32 data_006150D0;
 extern s32 D_006F6638;
-s32 func_0010E7E8(s32);
+s32 joyNewBut(s32);
 s32 func_00158BA8();
 void func_005315B8(s32, s32);
 s32 func_00563330(s32);
@@ -203,7 +203,7 @@ void func_0053D190(UnkObj53D190 *arg0)
 {
     s32 temp_s0;
 
-    if ((func_00158BA8() != 0) && (D_006F6638 == 0) && (func_0010E7E8(arg0->mField38) & data_006150D0))
+    if ((func_00158BA8() != 0) && (D_006F6638 == 0) && (joyNewBut(arg0->mField38) & data_006150D0))
     {
         temp_s0 = func_00501E90(0);
         func_005315B8(temp_s0, func_00563330(0));

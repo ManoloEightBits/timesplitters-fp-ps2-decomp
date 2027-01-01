@@ -121,7 +121,7 @@ s32 func_0049B730(void)
     return data_006C3E60->mField200 != data_006C4950;
 }
 
-void func_0010E8E8(s32, s32);
+void joyClearButs(s32, s32);
 void func_00154CB8();
 void func_00158D08(s32, s32, s32);
 void func_004989F8(s32, s32);
@@ -151,10 +151,10 @@ void func_00499B40(UnkObj499B40 *arg0)
     }
     func_004989F8(0, -1);
     func_00154CB8();
-    func_0010E8E8(0, 0x100);
-    func_0010E8E8(1, 0x100);
-    func_0010E8E8(2, 0x100);
-    func_0010E8E8(3, 0x100);
+    joyClearButs(0, 0x100);
+    joyClearButs(1, 0x100);
+    joyClearButs(2, 0x100);
+    joyClearButs(3, 0x100);
     data_006C3E60->mField238 = (s32) (data_006C3E60->mField238 | 0x4000);
 }
 
@@ -405,7 +405,7 @@ void func_00499CF8(void)
 
 extern s8 data_0082F3D4;
 extern s32 data_006C3E68;
-void func_0010E970(s32);
+void joyClearAll(s32);
 void func_0049AB18(void);
 void func_004A58F8(s32);
 
@@ -417,7 +417,7 @@ void func_0049ACD0(void)
     data_0082F3D4 = 0;
     func_0049A598();
     func_0049AB18();
-    func_0010E970(0);
+    joyClearAll(0);
     return;
 }
 
@@ -1092,5 +1092,23 @@ void func_0049B898(Obj49B898 *arg0)
     func_0014F468((s32 *)((u8 *)data_006C3E60 + 0x234));
     func_0014EEA8();
     func_001582D8(data_00643674, ((data_00645100 + (data_00645108 * 5.0f) + (data_00645108 * 0.1f) + (data_00645108 * 6.0f)) - data_00645100) * data_00645110);
+    return;
+}
+
+extern char data_006C4750;
+
+/* Synthesized from m2c (0x00499900) */
+typedef struct { s32 v[15]; } UnkObj499900_s60;
+
+void func_00499900(s32 arg0, s32 arg1)
+{
+    s32 var_a0;
+    void *temp_t3;
+    void *var_a1;
+
+    var_a0 = arg0;
+    var_a1 = (arg1 * 0x58) + &data_006C4750;
+    *(UnkObj499900_s60 *)var_a0 = *(UnkObj499900_s60 *)var_a1;
+    temp_t3 = var_a1 + 0x30;
     return;
 }

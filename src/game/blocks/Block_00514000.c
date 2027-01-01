@@ -1929,8 +1929,8 @@ extern s32 data_006EC850;
 extern s32 data_006EC864;
 extern s32 gameframe;
 extern char data_006EC858;
-s32 func_0010E760(s32);
-f32 func_0010EB90(s32, s32);
+s32 joyBut(s32);
+f32 joyGetAxis(s32, s32);
 s32 func_00511EC0(u16, s32);
 void func_005139E8(void *, void *);
 struct UnkObj517C40;
@@ -2045,7 +2045,7 @@ void func_00515090(UnkObj515090 *arg0)
     s32 i;
     UnkObj515090_temp_s3 *v = arg0->mField7C;
     UnkObj515090_temp_s1 *pad = v->mField14;
-    if (pad != 0) press = func_0010E760(pad->mField00) == pad->mField20;
+    if (pad != 0) press = joyBut(pad->mField00) == pad->mField20;
     if (updateframesi != 0)
     {
         s32 state;
@@ -2053,8 +2053,8 @@ void func_00515090(UnkObj515090 *arg0)
         if (pad != 0 && pad->mField118 != 0x80 && pad->mField118 != 0x8000 && !(((UnkObj515090_elem *)v->mField30)->mField14 & 4)
             && func_00519908(arg0, &on) == 0 && arg0 == ((UnkObj515090 **)&data_006EC858)[pad->mField04])
         {
-            f32 x = func_0010EB90(pad->mField00, 1);
-            f32 y = func_0010EB90(pad->mField00, 2);
+            f32 x = joyGetAxis(pad->mField00, 1);
+            f32 y = joyGetAxis(pad->mField00, 2);
             if (!(fabsf(x) < 0.01f) || !(fabsf(y) < 0.01f))
             {
                 v->mField38 += data_00669388 * x * 6.0f;
