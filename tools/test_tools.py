@@ -814,6 +814,20 @@ class TestRewritesOfDecember31(unittest.TestCase):
         shapes = mutations.structures(text, random.Random(1))
         self.assertTrue(shapes and text not in shapes and len(shapes) == len(set(shapes)))
 
+    def test_narrow_types_need_evidence(self):
+        self.assertEqual(mutations.narrow_types([0x31EF00FF, 0x00108400, 0x00108403]), {'u8', 's16'})
+        self.assertEqual(mutations.narrow_types([0x03E00008, 0x27BD0010]), set())
+        kept = list(mutations.allowed_types)
+        try:
+            mutations.allowed_types[:] = ['u32', 's32', 'u8']
+            self.assertEqual(mutations.without_casts('f((s8) arg0, (u8) arg1, (s16)arg2, *(s8 *)p);', 'f(arg0, arg1, (s16)arg2);'),
+                             'f(arg0, (u8) arg1, (s16)arg2, *(s8 *)p);')
+        finally:
+            mutations.allowed_types[:] = kept
+
+    def test_chain_backwards(self):
+        self.assertIn('    b = a = 1;', self.forms(mutations.m_chain, '    a = b = 1;'))
+
     def test_functions_with_crowded_lines(self):
         lines = ['s32 f(s32 a)', '{', ' s32 i; s32 n = 0;', ' for (i = 0; i < a; i++) { n += i; }', ' return n;', '}']
         out, done = format_bodies.lay_out_functions(lines, None)

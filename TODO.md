@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-31, for whoever takes over)
 
-**State:** 11,246 functions, 28.454% of the EE code (game 25.849%, libraries 51.106%). The rebuild is byte-identical, the tests pass, nothing is half done; a permuter session may be running (item 4). What the owner has decided is in "Open decisions" ("Decided").
+**State:** 11,274 functions, 28.544% of the EE code (game 25.949%, libraries 51.106%). The rebuild is byte-identical, the tests pass, nothing is half done; a permuter session may be running (item 4). What the owner has decided is in "Open decisions" ("Decided").
 
 **Before anything:** read `AGENTS.md` and `docs/STANDARDS.md`, then run `python3 tools/check_all.py` and `tools/py tools/test_tools.py` (they can run at the same time).
 Both must end clean before you change anything.
@@ -41,6 +41,10 @@ Both must end clean before you change anything.
 4. **A permuter run of three hours, 2026-12-31 21:33** (the owner's choice, 12 workers): `permute_session.py start --hours 3 --within 120 --max-size 6000 --per-func 12 40 -w 12 --seed 1234 --on-mains`,
    2,929 drafts, 16.5 million tries, with the separate pools of structures and four new rewrites: 10 matches and 1 more from `polish --near 12` (`func_00381F68`), all in `src/`, rewritten by hand (+3,012 B), and 332 drafts
    nearer (saved). `func_001AF8D8` started 60 words away. No more long runs without new rewrites: read the 332 nearer forms by hand first (`draft_edits.py read --saved`).
+   **Reading them by hand, begun 2027-01-01** (the owner's choice): 45 of the 68 drafts within 20 words read, 28 functions in `src/`, all rewritten from the disassembly (`docs/MATCHING.md`, "Reading the nearest saved drafts").
+   It gives more per hour than the search. Near, with their best form kept: `func_00109978` (0.5/4: operands of two `addu`), `func_00283170` (2.5/4), `func_004CFA78` (2.5/13), `func_0048DA88` (2.5/18), `func_004FC220` (2.5/10), `func_0053D2F0` (2.5/14),
+   `func_0036E100` (3.5/19), `func_004817F8` (5.5/15), `func_001088E0` (6.5/8, the function that frees a block of memory), `func_002C7610` (8.5/13), `func_0056D478` (17.5), and `func_0032E180` with `func_003C5988`, which share an
+   inline function (6.5 and 9.5). Not read: the other 22 within 20 words, and the 264 that are further away.
    **Half an hour before it** (`--within 20 --per-func 12 30 --seed 1233`, 5.2 million tries): 16 matches and 2 more from `polish`, all in `src/` as plain C (+2,772 B). Nearly all came in the first seconds and
    from the new rewrites of structure (`m_guard` above all): new rewrites give far more than longer runs, so add some before each run.
 5. The speech codec, the network, Fesl and the names with one proof: items 1, 2, 3 and 5 of the next section.

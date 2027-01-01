@@ -584,7 +584,7 @@ void func_00249B80(UnkObj249B80 *arg0)
     return;
 }
 
-s32 func_0024B558(s32, s32);
+s32 func_0024B558(s32 arg0, s32 arg1);
 
 /* Synthesized from m2c (0x0024B5C8) */
 typedef struct UnkObj24B5C8
@@ -1401,4 +1401,27 @@ void func_00249080(u32 arg0, s32 arg1, f32 fparg0)
         sound.mField00 = 0xD6C;
         func_00111A00(&sound);
     }
+}
+
+extern char data_006626F8;
+
+/* Synthesized from m2c (0x0024B558) */
+s32 func_0024B558(s32 arg0, s32 arg1)
+{
+    typedef struct
+    {
+        s32 a;
+        s32 b;
+    }
+    Pair;
+    Pair *p = (Pair *)&data_006626F8;
+    s32 i;
+    for (i = 0xC; i >= 0; i--)
+    {
+        if ((p[i].a == arg0 || p[i].b == arg0) && (p[i].a == arg1 || p[i].b == arg1))
+        {
+            return 1;
+        }
+    }
+    return 0;
 }

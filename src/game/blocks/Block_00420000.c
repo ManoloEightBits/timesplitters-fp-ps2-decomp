@@ -94,3 +94,72 @@ block_9:
     }
     return var_v0;
 }
+
+extern char data_006B1118;
+void func_001D31E8(void *, s32, s32);
+void func_001E2720(s32, s32, s32, void *, s32, s32, s32, f32);
+void func_00224E10(s32);
+s32 func_003960C0(s32);
+void func_00399A00(s32 *);
+
+/* Synthesized from m2c (0x00422B18) */
+typedef struct UnkObj422B18
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x14];
+    s32 mField20; /* 0x20 */
+    char pad24[0x9B8];
+    s32 mField9DC; /* 0x9DC */
+    char pad9E0[0x8];
+    s32 mField9E8; /* 0x9E8 */
+} UnkObj422B18;
+typedef struct UnkObj422B18_arg1
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x1E0];
+    s32 mField20C; /* 0x20C */
+} UnkObj422B18_arg1;
+void func_00422B18(UnkObj422B18 *arg0, UnkObj422B18_arg1 *arg1)
+{
+    typedef struct
+    {
+        f32 x, y, z;
+    }
+    V;
+    typedef struct
+    {
+        s32 a;
+        void *b;
+        char pad08[0x10];
+        s32 kind;
+        char pad1C[4];
+        f32 scale;
+        char pad24[0xC];
+        V *dir;
+        char pad34[0x2C];
+    }
+    Packet;
+    V v = { 0.0f, -1.0f, 0.0f };
+    Packet k;
+    s32 a;
+    func_001E2720(0x2D, 0x17, (u8 *)arg1 + 0x64, &v, 0, arg1, 1, 0.0f);
+    func_00224E10(arg1->mField20C);
+    func_001D31E8(arg0, ((s32 (*)(s32))padNumFromExtref)(((s32 *)&data_006B1118)[arg0->mField08 % 4]), 1);
+    arg1->mField28 &= ~0x4000061;
+    if (arg0->mField20 != 1)
+    {
+        arg0->mField9DC = 1;
+    }
+    a = func_003960C0(arg0->mField9E8);
+    if (a)
+    {
+        k.a = a;
+        k.b = arg1;
+        k.scale = 1.0f;
+        k.dir = &v;
+        k.kind = 0x17;
+        func_00399A00(&k);
+    }
+}

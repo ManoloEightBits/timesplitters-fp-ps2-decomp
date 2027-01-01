@@ -746,3 +746,48 @@ void func_003AFEE0(UnkObj3AFEE0 *arg0)
     arg0->mField22C = func_00111A00(&sp0);
     arg0->mField18 |= 0x40;
 }
+
+
+/* Synthesized from m2c (0x003AF7F8) */
+s32 func_003AF7F8(s32 arg0, s32 *arg1, s32 *arg2, s32 *arg3)
+{
+    switch (arg0)
+    {
+    case 0x183:
+    case 0x189:
+    case 0x1B1:
+    case 0x2A9:
+    case 0x2AA:
+    case 0x2AB:
+    case 0x456:
+    case 0x457:
+        if (arg1)
+        {
+            *arg1 = 0xCE1;
+        }
+        if (arg2)
+        {
+            *arg2 = 0xCE2;
+        }
+        if (arg3)
+        {
+            *(f32 *)arg3 = 2.0f;
+        }
+        break;
+    default:
+        if (arg1)
+        {
+            *arg1 = -1;
+        }
+        if (arg2)
+        {
+            *arg2 = -1;
+        }
+        if (arg3)
+        {
+            *(f32 *)arg3 = 0.0f;
+        }
+        break;
+    }
+    return 1;
+}

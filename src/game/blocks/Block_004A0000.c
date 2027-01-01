@@ -1349,7 +1349,7 @@ block_7:
     return var_v0;
 }
 
-s32 func_004A3298(u8);
+s32 func_004A3298(s32 arg0);
 
 /* Synthesized from m2c (0x004A33B0) */
 typedef struct UnkObj4A33B0
@@ -1377,4 +1377,24 @@ void func_004A33B0(UnkObj4A33B0 *arg0)
     arg0->mField0C = ((((UnkObj4A33B0_temp_t1 *)temp_t1)->mField09 >> 3) & 1);
     arg0->mField08 = func_004A3298(((UnkObj4A33B0_temp_t1 *)temp_t1)->mField08);
     return;
+}
+
+/* Synthesized from m2c (0x004A3298) */
+s32 func_004A3298(s32 arg0)
+{
+    s32 i = 0;
+
+    if (arg0 == 0)
+    {
+        return 0;
+    }
+    while (arg0 >= (1 << i))
+    {
+        if (arg0 == (1 << i))
+        {
+            return i + 1;
+        }
+        i++;
+    }
+    return 0;
 }

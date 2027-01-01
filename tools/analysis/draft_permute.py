@@ -25,6 +25,7 @@ import multiprocessing
 import os
 import random
 import re
+import struct
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -188,6 +189,9 @@ def search(k, per_func, stop_at, seed, near=0, known=None, again=False, size=40)
     try:
         bench = Bench(cand)
         rng = random.Random(f'{seed}/{bench.addr}')
+        code = W['game'].read(bench.addr, bench.size & ~3)
+        narrow = mutations.narrow_types(struct.unpack(f'<{len(code) // 4}I', code))
+        mutations.allowed_types[:] = [t for t in mutations.INT_TYPES if t[1:] == '32' or t in narrow]
         seeds = bench.seeds()
         pool = sorted((s + (b,) for b, s in zip(seeds, bench.batch(seeds)) if s), key=lambda p: p[0])
         if not pool:
@@ -204,7 +208,7 @@ def search(k, per_func, stop_at, seed, near=0, known=None, again=False, size=40)
                           key=lambda p: p[0])
         best, seen, tries, errors = pool[0], set(seeds), 0, 0
         # Each other structure of the best form has its own pool for the first half of the time; then the nearest two stay.
-        shapes = [b for b in mutations.structures(best[2], rng) if b not in seen]
+        shapes = [b for b in dict.fromkeys([mutations.without_casts(best[2], first[2]), *mutations.structures(best[2], rng)]) if b not in seen]
         seen.update(shapes)
         pools = [pool] + [[sc + (b,)] for b, sc in zip(shapes, bench.batch(shapes) if shapes else []) if sc]
         for p in pools[1:]:

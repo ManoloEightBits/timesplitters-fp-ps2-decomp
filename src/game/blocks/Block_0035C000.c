@@ -391,11 +391,11 @@ typedef struct UnkObj35C828_view
 } UnkObj35C828_view;
 
 extern s32 data_007460F0;
-u32 func_00277E40(void);
+u32 newrnd(void);
 void *memcpy(void *, const void *, u32);
-void func_002760A0(s32, f32 *);
-void func_002CFD50(s32);
-void func_002D0960(s32);
+void matrixVecMul(s32, f32 *);
+void dlSetZB(s32);
+void dlSetBlend(s32);
 void func_002E0B58(s32, s32, s32, s32, s32);
 void func_002E0F48(void);
 s32 miscTextureGetNum(s32);
@@ -408,15 +408,15 @@ void func_0035C828(UnkObj35C828 *arg0)
     UnkObj35C828_bone *bone;
     u32 colour;
 
-    colour = ((s32)((func_00277E40() * 2.3283064e-10f * 0.9f + 0.1f) * 127.0f) << 24) | 0x7F6450;
+    colour = ((s32)((newrnd() * 2.3283064e-10f * 0.9f + 0.1f) * 127.0f) << 24) | 0x7F6450;
     memcpy(pos, &data_007460F0, sizeof(pos));
     bone = arg0->mField04;
-    func_002760A0(bone->mField10 + (bone->mField04->mField04 << 6) - 0x40, pos);
+    matrixVecMul(bone->mField10 + (bone->mField04->mField04 << 6) - 0x40, pos);
     at[0] = arg0->mField64 + pos[0];
     at[1] = arg0->mField68 + pos[1];
     at[2] = arg0->mField6C + pos[2];
-    func_002CFD50(2);
-    func_002D0960(2);
+    dlSetZB(2);
+    dlSetBlend(2);
     func_002E0B58(2, 0x92, 0, 4, miscTextureGetNum(0x290));
     at[0] += ((UnkObj35C828_view *)currentview)->mField364 * -0.5f;
     at[1] += ((UnkObj35C828_view *)currentview)->mField368 * -0.5f;
@@ -449,4 +449,17 @@ void func_0035C828(UnkObj35C828 *arg0)
     vertexColour(colour);
     vertexTexture(1.0f, 1.0f);
     func_002E0F48();
+}
+
+void func_0035EB78();
+void func_0035EC08();
+
+/* Synthesized from m2c (0x0035ECB0) */
+s32 func_0035ECB0(s32 arg0, s32 arg1)
+{
+    switch (arg1)
+    {
+    case 1: func_0035EC08(); break;
+    case 2: func_0035EB78(); break;
+    }
 }

@@ -598,3 +598,19 @@ void func_0027E148(void)
         }
     }
 }
+
+/* Synthesized from m2c (0x0027DC40) */
+void func_0027DC40(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3)
+{
+    s32 i;
+    s32 j;
+
+    for (i = 0; i < arg3; i++)
+    {
+        arg0[i] = ((f32 (*)[8])arg1)[i][0] * arg2[0];
+        for (j = 1; j < arg3; j++)
+        {
+            arg0[i] += ((f32 (*)[8])arg1)[i][j] * arg2[j];
+        }
+    }
+}

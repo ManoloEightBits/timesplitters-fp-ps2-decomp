@@ -996,3 +996,25 @@ s32 func_0015C040(s32 arg0)
     }
     return res;
 }
+
+void func_0015BD00();
+void func_0015EF40();
+
+/* Synthesized from m2c (0x0015FA50) */
+typedef struct UnkObj15FA50_arg1
+{
+    char pad00[0xB4];
+    u32 mFieldB4; /* 0xB4 */
+} UnkObj15FA50_arg1;
+
+void func_0015FA50(s32 arg0, UnkObj15FA50_arg1 *arg1)
+{
+    switch (arg1->mFieldB4)
+    {
+    case 2: func_0015BD00(); break;
+    case 4: func_0015F5F0(arg0); break;
+    case 5: case 6: func_0015EF40(); break;
+    default: break;
+    case 0: case 1: case 3: case 7: break;
+    }
+}

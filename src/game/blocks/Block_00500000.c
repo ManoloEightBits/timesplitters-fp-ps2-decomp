@@ -864,3 +864,72 @@ s32 func_00502F80(void)
     }
     return res;
 }
+
+/* Synthesized from m2c (0x00500A28) */
+void func_00500A28(s32 arg0, u8 arg1, s32 arg2)
+{
+    u8 *p = (u8 *)&data_006E41B0 + arg2 * 0x30C;
+    s32 i;
+
+    switch (arg0)
+    {
+    case 0:
+        p[0x2FA] = arg1;
+        for (i = 0; i < 8; i++)
+        {
+        }
+        break;
+    case 1:
+        ((u8 *)(arg0 + (s32)p))[0x2FA] = arg1;
+        break;
+    }
+}
+
+extern char data_0066BCB8;
+extern u8 data_00628E9D;
+
+/* Synthesized from m2c (0x00500D20) */
+void func_00500D20(u32 arg0)
+{
+    typedef struct
+    {
+        char pad00[4];
+        struct
+        {
+            char pad[0x40];
+            s32 mask;
+        }
+        *a;
+        char pad08[0x74];
+        struct
+        {
+            char pad[0x1C];
+            s32 pick;
+        }
+        *b;
+    }
+    Door;
+    typedef struct
+    {
+        s32 n;
+        Door *d;
+    }
+    Ent;
+    s32 n;
+    s32 i;
+    {
+        if (netIsNetGameClient() && data_00628E9D == 6)
+        {
+            n = arg0 & 0xF;
+            {
+                for (i = 0; i < n; i++)
+                {
+                    Door *p = ((Ent *)&data_0066BCB8)[i].d;
+                    s32 pick = (arg0 >> (i * 2 + 4)) & 3;
+                    p->b->pick = pick;
+                    p->a->mask = 1 << pick;
+                }
+            }
+        }
+    }
+}

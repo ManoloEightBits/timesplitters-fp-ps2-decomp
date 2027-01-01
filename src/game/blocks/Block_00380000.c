@@ -224,7 +224,7 @@ void func_00382240(void)
 
 s32 vafmt(const char *, void *);
 void func_00380FF0(void *, s32, u16);
-void *func_003812B0();
+u16 *func_003812B0(s32 arg0);
 
 /* Synthesized from m2c (0x00381200) */
 typedef struct UnkObj381200_elem
@@ -236,7 +236,7 @@ typedef struct UnkObj381200_elem
 s32 func_00381200(s32 arg0, s32 arg1)
 {
     char sp[0x100];
-    func_00380FF0(sp, arg1, ((UnkObj381200_elem *)(u8 *)(func_003812B0()))->mField02);
+    func_00380FF0(sp, arg1, ((UnkObj381200_elem *)(u8 *)(func_003812B0(arg0)))->mField02);
     return vafmt("%s", sp);
 }
 
@@ -1248,4 +1248,33 @@ done:
         func_005DA1B8((currentplayer->localnum * 0xFF) + &data_00828EA0, func_00381200(data_00628EB8, func_00380AE0()));
     }
     return; /* keeps the last call from being a tail call */
+}
+
+/* Synthesized from m2c (0x003812B0) */
+u16 *func_003812B0(s32 arg0)
+{
+    typedef struct
+    {
+        u16 flags;
+        u16 pad[9];
+    }
+    Entry;
+    typedef struct
+    {
+        char pad00[0x1C];
+        Entry *at;
+        s32 n;
+    }
+    Owner;
+    Owner *p = (Owner *)func_00383E48(arg0);
+    Entry *e;
+    s32 i;
+    for (i = 0; i < p->n; i++)
+    {
+        if (p->at[i].flags & 0x80)
+        {
+            return (u16 *)&p->at[i];
+        }
+    }
+    return NULL;
 }

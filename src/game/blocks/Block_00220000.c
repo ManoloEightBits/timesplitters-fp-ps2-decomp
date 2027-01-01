@@ -876,3 +876,16 @@ s32 decalGetRoomFromProp(UnkObj222F80 *arg0)
 {
     return (arg0->mField34 == 0xD5 || arg0->mField30 > 1) ? s_MovingPropRoom : arg0->mField34;
 }
+
+/* Synthesized from m2c (0x002218B8) */
+void func_002218B8(s32 *arg0, s32 arg1, s32 *arg2)
+{
+    typedef struct
+    {
+        s32 v[33];
+    }
+    Set;
+    data_006601A8 = (void *)arg0;
+    *(Set *)arg0 = *(Set *)arg2;
+    (*(s32 *)((u8 *)data_006601A8 + 0x4C)) = arg1;
+}

@@ -15,6 +15,8 @@ DECL = re.compile(r'^(\s*)(%s)(?<![\w])(%s) = (.+);$' % (TYPE, IDENT))
 BARE_DECL = re.compile(r'^\s*(%s)(?<![\w])(%s)(\[[^\]]*\])?;$' % (TYPE, IDENT))
 KEYWORDS = {'return', 'goto', 'delete', 'else', 'case', 'break', 'continue', 'do', 'if', 'for', 'while', 'switch', 'new'}
 INT_TYPES = ['u32', 's32', 'u16', 's16', 'u8', 's8']
+allowed_types = list(INT_TYPES)  # the ones m_cast() and m_type() may bring in: see narrow_types()
+NARROW_CAST = re.compile(r'(?<![\w*])\((u8|s8|u16|s16)\) ?(?=[\w(])')
 
 
 # ---------------------------------------------------------------- rewrites (each: lines -> lines or None)
@@ -230,7 +232,7 @@ def m_type(lines, rng):
     if not hits:
         return None
     i = rng.choice(hits)
-    return lines[:i] + [pat.sub(lambda m: m.group(1) + rng.choice(INT_TYPES) + ' ', lines[i])] + lines[i + 1:]
+    return lines[:i] + [pat.sub(lambda m: m.group(1) + rng.choice(allowed_types) + ' ', lines[i])] + lines[i + 1:]
 
 
 ATOM = r'(?:%s(?:(?:->|\.)%s|\[[^\[\]]*\])*|\((?:[^()]|\([^()]*\))*\)|-?\d[\w.]*)' % (IDENT, IDENT)
@@ -370,6 +372,8 @@ def m_chain(lines, rng):
         m = re.match(r'^(\s*)([^=;]+?) = ([^=;]+?) = ([^=;]+);$', l)
         if m:
             hits.append((i, i + 1, ['%s%s = %s;' % (m[1], m[3], m[4]), '%s%s = %s;' % (m[1], m[2], m[4])]))
+            if not DECL.match(l):
+                hits.append((i, i + 1, ['%s%s = %s = %s;' % (m[1], m[3], m[2], m[4])]))
     if not hits:
         return None
     i, j, new = rng.choice(hits)
@@ -498,6 +502,27 @@ def m_punned_store(lines, rng):
     return lines[:i] + [now] + lines[i + 1:]
 
 
+def narrow_types(words):
+    """The narrow integer types whose conversion the game's code can show: `andi 0xFF`, `andi 0xFFFF`, or a pair of shifts by 24 or 16.
+    Without this the search brought in `(s8) arg0` and the like, which lowered the score by chance and kept the draft from matching."""
+    out = set()
+    for w in words:
+        op, imm = w >> 26, w & 0xFFFF
+        if op == 0xC and imm in (0xFF, 0xFFFF):
+            out.add('u8' if imm == 0xFF else 'u16')
+        elif op == 0 and w & 0x3F in (2, 3) and w >> 6 & 31 in (16, 24):  # srl, sra
+            out.add(('u' if w & 0x3F == 2 else 's') + ('16' if w >> 6 & 31 == 16 else '8'))
+        elif op == 0 and w & 0x3F in (0x3E, 0x3F) and w >> 6 & 31 in (16, 24):  # dsrl32, dsra32
+            out.add(('u' if w & 0x3F == 0x3E else 's') + ('16' if w >> 6 & 31 == 16 else '8'))
+    return out
+
+
+def without_casts(body, draft):
+    """The body without the narrowing conversions that neither the draft has nor the game's code shows."""
+    known = set(re.findall(r'\((?:u8|s8|u16|s16)\) ?[\w(]+', draft))
+    return NARROW_CAST.sub(lambda m: m[0] if m[1] in allowed_types or re.match(r'\(\w+\) ?[\w(]+', body[m.start():])[0] in known else '', body)
+
+
 def m_cast(lines, rng):
     """An integer conversion added to an operand of a comparison, a sum or a call, or taken away."""
     if rng.random() < 0.4:
@@ -506,7 +531,7 @@ def m_cast(lines, rng):
     else:
         found = [(i, m) for i, x in enumerate(lines) if not BARE_DECL.match(x)
                  for m in re.finditer(r'(?<=[(,=<>+&|] )(?=%s\b(?! ?\())|(?<=[(])(?=%s (?:[<>=!]=|[<>+&-]))' % (IDENT, IDENT), x)]
-        now = '(%s) ' % rng.choice(INT_TYPES)
+        now = '(%s) ' % rng.choice(allowed_types)
     if not found:
         return None
     i, m = rng.choice(found)

@@ -243,6 +243,7 @@ def analyze_function(addr, end_addr, code, game, addr_to_sym, vtable_addrs):
     callees, strings, floats, vtable_refs = [], [], [], []
     this_reads, this_writes = {}, {}  # offset -> set of access kinds
     lui_state = {}  # reg -> upper half
+    addresses = {}
     annotated_lines = []
     end = addr + 4 * len(words)
 
@@ -262,6 +263,7 @@ def analyze_function(addr, end_addr, code, game, addr_to_sym, vtable_addrs):
                 note.append('-> %s%s' % (sym, '' if op == 3 else ' (tail call)'))
         elif op == 0x0F:  # lui
             lui_state[rt] = imm
+            addresses.pop(rt, None)
             if idx + 1 < len(words):
                 w2 = words[idx + 1]
                 bits = None
@@ -286,10 +288,10 @@ def analyze_function(addr, end_addr, code, game, addr_to_sym, vtable_addrs):
                     note.append('"%s" (0x%08X)' % (s, full))
                 elif full in addr_to_sym:
                     note.append('%s (0x%08X)' % (addr_to_sym[full], full))
-            if rt != rs:
-                lui_state.pop(rt, None)
-        elif op == 0x31 and rs in lui_state:  # lwc1 ft, %lo(rs)
-            full = ((lui_state[rs] << 16) + simm) & 0xFFFFFFFF
+            lui_state.pop(rt, None)
+            addresses[rt] = full  # the register now holds the whole address, no longer its upper half
+        elif op == 0x31 and (rs in lui_state or rs in addresses):  # lwc1 ft, %lo(rs)
+            full = ((lui_state[rs] << 16 if rs in lui_state else addresses[rs]) + simm) & 0xFFFFFFFF
             fval = data_float(game, full)
             if fval is not None:
                 floats.append(fval)

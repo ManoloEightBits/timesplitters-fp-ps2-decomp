@@ -623,7 +623,7 @@ s32 func_0010FBF0(s32 arg0)
     return var_v0;
 }
 
-f32 func_0010E170(s32, f32);
+f32 func_0010E170(s32 arg0, f32 fparg0);
 
 /* Synthesized from m2c (0x0010EB90) */
 typedef struct UnkObj10EB90_elem
@@ -927,4 +927,43 @@ void func_0010EE10(s32 arg0, s32 arg1)
     }
     pad = (UnkObj10EE10_var_a0 *)(UseNetPads ? (arg0 * 0x54) + &NetControllers : (*(s32 *)((arg0 * 4) + &playercontrollers) * 0x54) + &controllers);
     pad->mField4C = (arg1 < 0x80) ? arg1 : 0x7F;
+}
+
+/* Synthesized from m2c (0x0010E170) */
+f32 func_0010E170(s32 arg0, f32 fparg0)
+{
+    f32 x;
+    f32 r = 0.0f;
+
+    if (data_00617670 == 0)
+    {
+        if (arg0 < 0x80)
+        {
+            x = (arg0 - 0x80) / 128.0f;
+        }
+        else
+        {
+            x = (arg0 - 0x80) / 127.0f;
+        }
+        if (fparg0 > 0.0f)
+        {
+            if (x < -fparg0)
+            {
+                r = (x + fparg0) / (1.0f - fparg0);
+            }
+            else if (x > fparg0)
+            {
+                r = (x - fparg0) / (1.0f - fparg0);
+            }
+            else
+            {
+                r = 0.0f;
+            }
+        }
+        else
+        {
+            r = x;
+        }
+    }
+    return r;
 }

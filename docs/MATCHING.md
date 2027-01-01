@@ -1248,6 +1248,17 @@ that were never there. Written again as plain C from what the draft does, about 
   - a value that is 0 in a first local and copied to the result after the early return (`func_0023F1A8`);
   - a draft that calls `f()` without arguments from its own first instructions passes its own: with `f(arg0)` and the same prototype in the callers, `func_001B14F0`, `func_00461950` and `func_00461A88` fit in their blocks;
   - twins share the fix: `func_00461A88` came out of the form of `func_00461950` at the first try.
+- **Reading the nearest saved drafts beside the game (2027-01-01, 28 functions, nearly all in one to three rounds):** the random search had spent hours on them. Write the function again from the
+  disassembly instead of repairing the draft:
+  - a loop that moves a pointer, with `goto` or `while (1)`, is `for (i = 0; i < n; i++)` over `table[i]` (`func_003812B0`, `func_004ACC88`, `func_0027DC40`, `func_0029B138`, `func_00500D20`, `func_0024B558`, `func_0023FBB0`);
+  - eight equal tests split by ranges are one `switch` with eight `case` labels (`func_003AF7F8`); blocks after the epilogue, each with a jump back, are the bodies of the cases (`func_0035ECB0`, `func_0021D428`);
+  - consecutive stores of one value are a chain, and the last name of the chain is stored first (`func_004B1FE8`, `func_00154D20`, where `a4 = c8 = x` against `c8 = a4 = x` was the whole difference);
+  - unaligned copies in a loop (`ldl`, `ldr`) are one assignment of a structure of words (`func_002218B8`, `func_0046B510`);
+  - a parameter kept whole and shortened before each call (`sll`, `sra` late) is an `s32` with the cast in the call, `f((s16)arg0)` (`func_002C4080`);
+  - a value loaded before a store to another object needs its own local declared first (`func_003B9700`);
+  - `bne x, 1` that jumps to the store is `if (x != 1 || allowed(p))`: `func_0032E180` and `func_003C5988` share it, surely an inline function (open: how it gives its 1 or 0).
+- **Casts in a saved form can be noise of the search:** 1,362 of 6,906 saved forms had `(s8) arg0` and the like, which the draft did not have. Since 2027-01-01 the search tries a narrow type only
+  when the function has the `andi` or the shifts that show it. Start from the draft (`draft_edits.py try --draft`), not from the saved form.
 - **Two constants of a function can be swapped and still match** in `draft_edits.py` (`func_003030D8`: 0.6 and 0.25; `func_004B3AC0`: 0.1 and 6.0). Read their values in the game;
   `rebuild.py` finds the ones that slip by (`check_all.py` runs it).
 - **Constants do not count in `verify.py`:** it checks the code, and an address in the function's own `.rodata` is left out. `rebuild.py` compares the data and says

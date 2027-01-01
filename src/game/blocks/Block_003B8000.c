@@ -696,3 +696,31 @@ s32 func_003B86B0(s32 arg0)
     }
     return arg0;
 }
+
+s32 func_004DB020(s32);
+
+/* Synthesized from m2c (0x003B9700) */
+void func_003B9700(s32 arg0)
+{
+    typedef struct
+    {
+        char pad[0x10];
+        s32 on;
+        s32 pad14;
+    }
+    A;
+    typedef struct
+    {
+        char pad[8];
+        s32 v;
+        char pad0C[0x8C];
+    }
+    C;
+    s32 v = ((C *)(*(s32 *)((u8 *)data_0066B914 + 0x74)))[arg0].v;
+    A *e = &((A *)data_0066C8B0)[arg0];
+    e->on = 0;
+    if (func_004DB020(v))
+    {
+        e->on = 1;
+    }
+}

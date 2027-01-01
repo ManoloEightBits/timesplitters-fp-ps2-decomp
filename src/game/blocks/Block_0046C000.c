@@ -1057,3 +1057,34 @@ void func_0046DF38(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     data_0082EA58 = arg3;
     ((UnkObj46DF38_temp_v0 *)func_00159008(((struct { s32 at; } *)((data_00643670 * 4) + (u8 *)&data_0082E9D0))->at, (s32)&data_006B6880))->mField40 |= arg4;
 }
+
+void func_00466AF0(s32);
+
+/* Synthesized from m2c (0x0046F2C8) */
+typedef struct UnkObj46F2C8_temp_t2
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x8];
+    s32 mField0C; /* 0x0C */
+} UnkObj46F2C8_temp_t2;
+
+void func_0046F2C8(void)
+{
+    UnkObj46F2C8_temp_t2 *p = *(UnkObj46F2C8_temp_t2 **)((data_00643670 * 4) + (char *)&data_0082D8A8);
+
+    if (--data_006B68B0 <= 0)
+    {
+        if (!(p->mField00 & 4))
+        {
+            p->mField00 |= 8;
+            p->mField0C = 0;
+            func_00466E10();
+            func_00466AF0(currentplayer->localnum);
+        }
+        if (data_006B68B8 == 0)
+        {
+            data_006B68B8 = 1;
+            func_0013C718();
+        }
+    }
+}

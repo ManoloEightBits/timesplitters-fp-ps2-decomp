@@ -1581,7 +1581,7 @@ void func_0046B970(UnkObj46B970 *arg0, s32 arg1, UnkObj46B970_arg2 *arg2)
 }
 
 void func_00441AE8();
-void func_0046B510();
+void func_0046B510(void);
 extern s32 data_0060CD0C;
 void func_0014F180();
 void func_0014F210();
@@ -1968,4 +1968,18 @@ void func_00469458(void)
             ((UnkObj469458_record *)&data_00643678)[data_00643670].v[i + 15] = 0;
         }
     }
+}
+
+/* Synthesized from m2c (0x0046B510) */
+void func_0046B510(void)
+{
+    typedef struct
+    {
+        s32 v[32];
+    }
+    Keys;
+    *(Keys *)(*(s32 *)((u8 *)currentplayer + 0x13A4)) = *(Keys *)((char *)&data_0064377C + data_00643670 * 0x1E8);
+    playerSetDefaultControls(currentplayer);
+    func_001591B8(((s32 *)&data_0082E9D0)[data_00643670]);
+    return;
 }

@@ -470,7 +470,7 @@ s32 func_00133F10(s32 arg0, s32 arg1)
 }
 
 void func_0012CE88(s32 *, void *, s32);
-s32 func_00133A68(s32, s32, s32);
+s32 func_00133A68(s32 arg0, u16 arg1, s32 arg2);
 
 /* Synthesized from m2c (0x00133E80) */
 s32 func_00133E80(s32 arg0, s32 arg1, s32 arg2)
@@ -787,4 +787,48 @@ f32 func_00130D50(UnkObj130D50 *arg0)
         return ((UnkObj130D50_small *)arg0->mField7C)->mField44;
     }
     return 1.0f;
+}
+
+/* Synthesized from m2c (0x00133A68) */
+s32 func_00133A68(s32 arg0, u16 arg1, s32 arg2)
+{
+    typedef struct
+    {
+        char pad00[6];
+        s16 n;
+        struct
+        {
+            u16 v;
+            u16 mask;
+        }
+        e[1];
+    }
+    L;
+    L *p = (L *)func_00127460(arg0);
+    s32 i;
+    s32 r;
+    r = -1;
+    if (p)
+    {
+        for (i = 0; i < p->n; i++)
+        {
+            if (arg1 & p->e[i].mask)
+            {
+                arg2--;
+                if (arg2 == 0)
+                {
+                    break;
+                }
+            }
+        }
+        if (arg2 == 0)
+        {
+            r = p->e[i].v;
+        }
+        else
+        {
+            r = -1;
+        }
+    }
+    return r;
 }

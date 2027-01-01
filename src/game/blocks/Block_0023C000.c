@@ -749,3 +749,24 @@ s32 func_0023F1A8(void)
     }
     return found;
 }
+
+void func_005D7D54(s32, s32, s32);
+
+/* Synthesized from m2c (0x0023FBB0) */
+void func_0023FBB0(s32 arg0)
+{
+    typedef struct
+    {
+        char pad[0x98];
+    }
+    E;
+    s32 i;
+    for (i = 0; i < data_0080A1A8; i++)
+    {
+        if (&((E *)data_006612CC)[i] == (E *)arg0 && arg0)
+        {
+            data_0080A1A8--;
+            ((void (*)(void *, void *, s32))func_005D7D54)((void *)arg0, (E *)arg0 + 1, (9 - i) * sizeof(E));
+        }
+    }
+}

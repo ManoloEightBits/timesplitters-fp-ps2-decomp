@@ -761,7 +761,7 @@ void func_005339F0(void)
 void func_00504118();              // 0x00504118
 void func_0052F068();              // 0x0052F068
 s8 *func_0052FEA0(s32);            // 0x0052FEA0
-void func_0055BE48();              // 0x0055BE48
+s32 func_0055BE48();              // 0x0055BE48
 s32 func_00563178();               // 0x00563178
 void func_005D7F08();              // 0x005D7F08
 s32 func_005DA918(s32, s32, s32); // 0x005DA918
@@ -1631,4 +1631,47 @@ void func_00531B00(UnkObj531B00 *arg0)
     colours.mField04 = (fptoui(arg0->mFieldF0 * 127.0f) & 0xFF) | 0x64646400;
     func_0010AAA8(0x15);
     func_00451B28(&title, &colours, 2, width, func_00450E38(1));
+}
+
+void *func_00151020();
+s32 func_0052F038();
+s32 func_00473F58(s32);
+s32 func_00568120(s32, s32);
+
+/* Synthesized from m2c (0x00531CE0) */
+typedef struct UnkObj531CE0
+{
+    char pad00[0x38];
+    s32 mField38; /* 0x38 */
+} UnkObj531CE0;
+
+void func_00531CE0(UnkObj531CE0 *arg0)
+{
+    s32 *flag = &data_006F00BC; /* a direct store changes the registers of the first calls */
+    UnkObj531CE0 *self = arg0;
+    arg0 = func_00151020(self, 0x22B);
+    s32 o = func_00158CE0();
+    if (*(s32 *)((u8 *)arg0 + 0xCC) == 1)
+    {
+        func_00568120(o, 0);
+    }
+    else if (*(s32 *)((u8 *)arg0 + 0xCC) == 0)
+    {
+        func_00568120(o, 1);
+    }
+    func_00530568(o, *(s32 *)((u8 *)func_00151020(self, 0x22C) + 0xCC) - 1);
+    if (func_0052F038() == 0)
+    {
+        func_00530900(*(s32 *)((u8 *)func_00151020(self, 0x69) + 0xCC));
+        func_005309A8(*(s32 *)((u8 *)func_00151020(self, 0x70) + 0xCC));
+    }
+    if (lvlevelnum == 0x65)
+    {
+        *flag = 0;
+        func_0055BE48(self, 0x39);
+    }
+    else
+    {
+        func_00473F58(self->mField38);
+    }
 }

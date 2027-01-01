@@ -1073,3 +1073,34 @@ void func_004BE300(s32 arg0, UnkObj4BE300_arg1 *arg1, UnkObj4BE300_arg2 *arg2)
     func_0010D158((arg1->mField14 * 0x22) + &data_00830308, sp0, sp4, (arg2->mField08 - (var_f21 * data_00645104)) - temp_f20, (0.5f * (arg2->mField04 + arg2->mField0C)) - (tmp1 * 0.5f));
     func_0010AB48(0);
 }
+
+/* Synthesized from m2c (0x004BCDF8) */
+s32 func_004BCDF8(s32 arg0, s32 arg1)
+{
+    char *p;
+    s32 n;
+    s32 i;
+    s32 j;
+    s32 cnt = 0;
+
+    p = MM_FileGetChunk(arg0, 0xC77669);
+    n = (*(s32 *)((u8 *)(MM_FileGetChunk(arg0, 0xC77668)) + 4));
+    for (i = 0; i < n; i++)
+    {
+        char *e = p;
+        p += *(s16 *)(p + 0x24);
+        u16 k = *(u16 *)(e + 0x1E);
+        if (k)
+        {
+            for (j = 0; j < k; j++)
+            {
+                if (arg1 == *(s16 *)(p + 0xE))
+                {
+                    cnt++;
+                }
+                p += (((u8)p[0x14] * 4) + 0x1B) & ~3;
+            }
+        }
+    }
+    return cnt;
+}

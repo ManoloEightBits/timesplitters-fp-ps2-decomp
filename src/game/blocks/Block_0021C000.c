@@ -474,7 +474,8 @@ void func_0021CBA8(void)
     }
 }
 
-void func_0021D428(void *);
+struct UnkObj21D428;
+s32 func_0021D428(struct UnkObj21D428 *arg0);
 
 /* Synthesized from m2c (0x0021DAA0) */
 typedef struct UnkObj21DAA0_data_006601B4
@@ -1431,4 +1432,33 @@ void func_0021CDC8(UnkObj21CDC8_node *arg0)
     {
         *(UnkObj21CDC8_node **)&data_006601B4 = NULL;
     }
+}
+
+s32 func_0021D320();
+
+/* Synthesized from m2c (0x0021D428) */
+typedef struct UnkObj21D428
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x74];
+    s32 mField7C; /* 0x7C */
+} UnkObj21D428;
+
+s32 func_0021D428(UnkObj21D428 *arg0)
+{
+    if (arg0->mField04 & 1)
+    {
+        if (func_0021D320(arg0) == 0)
+        {
+            func_0021CDC8(data_006601B4);
+            return 1;
+        }
+    }
+    else
+    {
+        arg0->mField04 |= 0x40000000;
+        arg0->mField7C = 0;
+    }
+    return 0;
 }

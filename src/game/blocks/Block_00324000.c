@@ -220,7 +220,7 @@ s32 func_00327CF8(void)
 extern s32 data_0068AB38;
 extern s32 data_0069C2C8;
 void func_00327D48(s32 arg0);
-u8 func_00327B38();
+s32 func_00327B38(void);
 void func_00327C08(s32 arg0);
 s32 func_00375980(void *);
 
@@ -1016,4 +1016,38 @@ void func_00327D48(s32 arg0)
         ((UnkObj327D48_temp_t2_f *)temp_t2)->mField10 = 0;
         ((UnkObj327D48_temp_t2_f *)temp_t2)->mFieldA0 = 0.0f;
     }
+}
+
+/* Synthesized from m2c (0x00327B38) */
+s32 func_00327B38(void)
+{
+    s32 r;
+    s32 a;
+    s32 b;
+
+    func_00376018(0);
+    r = 0;
+    a = (s32)func_00376448(data_0069C2C8, 0x254, 0);
+    b = (s32)func_00376448(data_0069C2C8, 0x256, 0);
+    if (a)
+    {
+        char *v = (char *)(*(s32 *)((u8 *)a + 0x7C));
+        switch ((*(s32 *)((u8 *)v + 0xA0)))
+        {
+        case 0:
+        case 1:
+            (*(s32 *)((u8 *)v + 0xA0)) = 0;
+            break;
+        case 2:
+        case 3:
+            (*(s32 *)((u8 *)v + 0xA0)) = 3;
+            r = 3;
+            break;
+        }
+    }
+    if (b == 0 || (u32)((*(s32 *)((u8 *)((*(s32 *)((u8 *)b + 0x7C))) + 0xA0)) - 6) < 2)
+    {
+        r |= 0x100;
+    }
+    return r;
 }

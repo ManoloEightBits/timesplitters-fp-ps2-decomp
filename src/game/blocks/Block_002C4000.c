@@ -1174,3 +1174,20 @@ s32 func_002C65F0(void)
     func_002C6A98();
     return 0;
 }
+
+extern s16 data_00670168;
+extern s32 data_00818B40;
+
+/* Synthesized from m2c (0x002C4080) */
+void func_002C4080(s32 arg0, s32 arg1, s32 arg2)
+{
+    func_002C6A08();
+    func_002C33F0(0xC);
+    func_002C3590((s16)arg0);
+    func_002C3590((s16)arg1);
+    func_002C3590((s16)arg2);
+    func_002C3590(data_00670168);
+    func_002C3430();
+    data_00818B40 = 1;
+    func_002C6A98();
+}

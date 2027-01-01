@@ -815,3 +815,38 @@ void func_0029B7D8(UnkObj29B7D8 *arg0, f32 fparg0, f32 fparg1, f32 fparg2)
     arg0->mField14 = mass * 0.5f * fparg1 * fparg1;
     arg0->mField28 = arg0->mField00 = turn;
 }
+
+extern s32 data_00814560;
+extern u16 data_00814564;
+void func_00294960(s32);
+s32 func_00294A60(s32);
+
+/* Synthesized from m2c (0x0029B138) */
+void func_0029B138(void)
+{
+    typedef struct
+    {
+        char pad00[0x60];
+        s32 on;
+        char pad64[0x14];
+        s32 a;
+        s32 b;
+        char pad80[0x10];
+    }
+    E;
+    s32 i;
+    data_00814564 = 0;
+    for (i = 0; data_00814564 < data_0081455C && i < 0x5D; i++)
+    {
+        E *e = &((E *)data_00814558)[i];
+        if (e->on && ((e->a && !func_00294A60(e->a)) || (e->b && !func_00294A60(e->b))))
+        {
+            func_00294960(e->a);
+            if (e->b)
+            {
+                func_00294960(e->b);
+            }
+            ((u16 *)data_00814560)[data_00814564++] = i;
+        }
+    }
+}
