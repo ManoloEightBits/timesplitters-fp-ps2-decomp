@@ -340,3 +340,31 @@ s32 func_004C2A78(u32 arg0)
 {
     return (((arg0 >> 0x17) & 0xFE) << 0x18) | ((((arg0 * 2) & 0xFE00)) | ((s16) (((arg0 >> 0xF) & 0xFE)) << 0x10)) | (arg0 & 0xFF);
 }
+
+/* Synthesized from m2c (0x004C11B0) */
+typedef struct UnkObj4C11B0
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+} UnkObj4C11B0;
+void func_004C11B0(UnkObj4C11B0 *arg0, s32 arg1)
+{
+    typedef struct
+    {
+        f32 x, y;
+    }
+    V2;
+    V2 at = { 0.0f, 0.0f };
+    u8 *e = (arg1 * 0xC4) + (u8 *)&data_006B6F48;
+    if ((*(s32 *)((u8 *)e + 0xB8)) & 4)
+    {
+        at = *(V2 *)((data_006C3E68 * 0x1C) + e + 0x1C);
+    }
+    else
+    {
+        at = *(V2 *)(e + 0x1C);
+    }
+    (*(f32 *)((u8 *)arg0 + 0x18)) = at.x;
+    (*(f32 *)((u8 *)arg0 + 0x1C)) = at.y;
+}

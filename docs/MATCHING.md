@@ -1273,6 +1273,15 @@ that were never there. Written again as plain C from what the draft does, about 
   - a key compared in a loop goes in a local, and then it is loaded before the other side (`func_00138998`, an insertion in a sorted list);
   - a field set from a call, `p->f = g();`, with `p` loaded before the call: `{ T *a = global; a->f = g(); }`, one block for each (`func_00152078`);
   - stores of two function pointers in the order of the source, not of the addresses (`func_00477678`).
+- **Fourth batch read by hand (2027-01-01, 32 functions, from 82 drafts):**
+  - a table walked by an index has its own pointer in the game and counts down: index the array in each expression, not a pointer set at the top of the loop (`func_004E0100`; `func_004F6350` went from 14.5 to 5.5);
+  - `if (a) { f(); } else if ...` with the long arm after the end: the source tests the short arm first, `if (kind != 8) { propDelete(p); } else if (...)` (`func_001306E0`), and a global table read in a loop goes in a local before the loop (same function);
+  - a global cursor: `p = cursor = head; while (p) { ...; p = cursor = *cursor; }` (`func_001306E0`);
+  - operands of an `addu` the other way round: `(u8 *)(i * size + (s32)table)` (`func_004D7F70`), as in the second batch of 2026-12-31;
+  - a parameter shortened at the top (`andi`) is a `u16` parameter (`func_004F3BC8`); a 255-byte copy, unaligned, is `__builtin_memcpy` of `0xFF`;
+  - five pairs of coordinates on the stack are an array of structures, and the frame gives its length (`func_00495768`: five, not six);
+  - a function that looks for a free place twice: two loops with `break` and a result that starts at `NULL` (`func_002C2780`);
+  - a byte result made with `if (...) { on = 1; }` and one made with the condition itself differ; the game had the second (`func_00166A90`).
 - **m2c's 64-bit constants are wrong C (2027-01-01):** `1 << 0x27` is an `int` and overflows, also `0x808B << 0x11`; write `(s64)1 << 0x27` (`func_002399C0`, `func_003DE640`, `func_00425350`). And its
   `M2C_COPY16(a, b)` compiles as a call, so those drafts never matched: the loop is one assignment of a structure of words of the size the end gives. `flag_forms.py` and `struct_copies.py` write both.
 - **Casts in a saved form can be noise of the search:** 1,362 of 6,906 saved forms had `(s8) arg0` and the like, which the draft did not have. Since 2027-01-01 the search tries a narrow type only

@@ -533,3 +533,33 @@ s32 func_004049D0(UnkObj4049D0 *arg0, s32 arg1)
     }
     return res;
 }
+
+/* Synthesized from m2c (0x00407BD0) */
+s32 func_00407BD0(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 total = 0;
+    s32 sum = 0;
+    s32 at = -1;
+    s32 i;
+    s32 want;
+
+    for (i = arg1; i < arg2; i++)
+    {
+        total += ((s32 *)arg0)[i];
+    }
+    want = 1 + (s32)((f32)(u32)newrnd() * 2.3283064e-10f * (f32)(total - 1) + 0.5f);
+    for (i = arg1; i < arg2; i++)
+    {
+        sum += ((s32 *)arg0)[i];
+        if (sum >= want)
+        {
+            at = i;
+            break;
+        }
+    }
+    if (at == -1)
+    {
+        at = 0;
+    }
+    return at;
+}

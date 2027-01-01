@@ -934,3 +934,56 @@ void func_001ACCD8(UnkObj1ACCD8 *arg0)
         break;
     }
 }
+
+void func_001A6BA0(s32, s32);
+void func_001A6D88(s32);
+s32 func_001A7008(s32);
+
+/* Synthesized from m2c (0x001ACEE0) */
+typedef struct UnkObj1ACEE0
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x8];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x14];
+    void *mField30; /* 0x30 */
+} UnkObj1ACEE0;
+
+void func_001ACEE0(UnkObj1ACEE0 *arg0)
+{
+    s32 *p = (s32 *)(*(s32 *)((u8 *)arg0 + 0x30));
+    s32 o;
+
+    func_001AD710(arg0);
+    for (; *p >= 0; p++)
+    {
+        switch ((*(s32 *)((u8 *)arg0 + 0xC)))
+        {
+        case 0:
+        case 1:
+        case 2:
+            o = func_001A6ED8(*p);
+            if ((*(s32 *)((u8 *)arg0 + 0x18)) == 1)
+            {
+                func_001A6BA0(o, 1);
+            }
+            else
+            {
+                func_001A6D88(o);
+            }
+            break;
+        case 3:
+            o = func_001A6ED8(*p);
+            if (func_001A7008(o))
+            {
+                func_001A6D88(o);
+            }
+            else
+            {
+                func_001A6BA0(o, 1);
+            }
+            break;
+        }
+    }
+}

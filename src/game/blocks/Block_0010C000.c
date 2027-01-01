@@ -7,7 +7,7 @@
 /* Converted from m2c sweep drafts (tools/analysis/draft_to_c.py): strings and float constants
    are literals, variables are data_<addr> in config/symbols.txt. */
 
-void func_0010D710();                          // 0x0010D710
+void func_0010D710(void);                          // 0x0010D710
 s32 func_00142F68();                           // 0x00142F68
 void func_00142FD8(s32);                       // 0x00142FD8
 void func_005D9A18(void *, const char *, ...); // 0x005D9A18
@@ -977,4 +977,39 @@ f32 joyFixVal(s32 arg0, f32 fparg0)
         }
     }
     return r;
+}
+
+extern s32 data_00617698;
+extern s32 data_006B4D94;
+void func_00277E78(s32);
+s32 demoGetHeader();
+s32 func_00141CD8(s32);
+
+/* Synthesized from m2c (0x0010D710) */
+void func_0010D710(void)
+{
+    typedef struct
+    {
+        s32 v[32];
+    }
+    Keys;
+    if (data_00617690 == 3)
+    {
+        *(Keys *)(demoGetHeader() + 0xA8) = *(Keys *)func_00141CD8(data_006B4D94);
+    }
+    switch (data_00617690)
+    {
+    case 4:
+    case 5:
+        data_00617690 = 3;
+    case 1:
+    case 2:
+    case 3:
+        data_00617698 = 0;
+        data_00781E28 = data_00617688;
+        func_00277E78(1);
+        break;
+    case 0:
+        break;
+    }
 }

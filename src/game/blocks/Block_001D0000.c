@@ -733,3 +733,54 @@ s32 func_001D2AA8(UnkObj1D2AA8 *arg0)
     }
     return 0;
 }
+
+s32 func_003839D8(void *);
+void func_0023DF00(void *);
+extern s32 data_00628EA0;
+
+/* Synthesized from m2c (0x001D0920) */
+typedef struct UnkObj1D0920
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x3C];
+    s16 mField48; /* 0x48 */
+    char pad4A[0xBAE];
+    void *mFieldBF8; /* 0xBF8 */
+} UnkObj1D0920;
+s32 func_001D0920(UnkObj1D0920 *arg0)
+{
+    switch ((*(s16 *)((u8 *)arg0 + 0x48)))
+    {
+    case 0x34:
+    case 0x2D:
+        if (!((*(s32 *)((u8 *)((*(s32 *)((u8 *)arg0 + 0xBF8))) + 0x54)) & 0x80))
+        {
+            return 5;
+        }
+        break;
+    case 0x36:
+        if (lvlevelnum == 0xE)
+        {
+            func_0023DF00((u8 *)arg0 + 0xC74);
+        }
+        if (!((*(s32 *)((u8 *)((*(s32 *)((u8 *)arg0 + 0xBF8))) + 0x54)) & 0x80))
+        {
+            return 5;
+        }
+        break;
+    }
+    if (lvlevelnum == 0x64)
+    {
+        return 3;
+    }
+    if (lvlevelnum == 0x11 && (arg0 == NULL || (*(s32 *)((u8 *)arg0 + 8)) >= lvnumplayers) && ((*(s32 *)((u8 *)arg0 + 0xBF8)) == 0 || !((*(s32 *)((u8 *)((*(s32 *)((u8 *)arg0 + 0xBF8))) + 0x54)) & 0x80)))
+    {
+        return 7;
+    }
+    if (data_00628EA0 & 0x40)
+    {
+        return func_003839D8(arg0);
+    }
+    return -1;
+}

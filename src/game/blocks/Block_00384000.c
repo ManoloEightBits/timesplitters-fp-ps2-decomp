@@ -141,3 +141,41 @@ s32 *func_00385B00(void)
     }
     return NULL;
 }
+
+extern s32 data_0069C2CC;
+void func_0028DFC8(s32, s32);
+s32 func_00113640(u16);
+void hudAddMessage(s32, s32, s32, f32);
+s32 func_00375BA8(u16, void *);
+s32 *func_00383FA0();
+
+/* Synthesized from m2c (0x003844F8) */
+typedef struct UnkObj3844F8
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0xC];
+    void *mField14; /* 0x14 */
+} UnkObj3844F8;
+void func_003844F8(UnkObj3844F8 *arg0)
+{
+    u8 *w = (u8 *)((s32)data_0069C2CC + *func_00383FA0() * 0x4C);
+    s32 k = (*(s32 *)((u8 *)((*(s32 *)((u8 *)((*(s32 *)((u8 *)arg0 + 0x14))) + 0x7C))) + 0x84));
+
+    if (k == 1)
+    {
+        hudAddMessage((*(s32 *)((u8 *)arg0 + 4)), 3, func_00375BA8((*(u16 *)((u8 *)w + 2)), w), 1.0f);
+        if (lvlevelnum != 0x64)
+        {
+            func_0028DFC8(func_00113640((*(u16 *)((u8 *)w + 2))), 5);
+        }
+    }
+    else if (k == 2)
+    {
+        hudAddMessage((*(s32 *)((u8 *)arg0 + 4)), 3, func_00375BA8((*(u16 *)((u8 *)w + 4)), w), 1.0f);
+        if (lvlevelnum != 0x64)
+        {
+            func_0028DFC8(func_00113640((*(u16 *)((u8 *)w + 4))), 5);
+        }
+    }
+}

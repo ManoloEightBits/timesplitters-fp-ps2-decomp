@@ -1008,7 +1008,7 @@ s32 func_00104B28(s32);
 s32 func_00111A00(void *);
 s32 func_0013A188(s32);
 s32 func_0013A260(s32);
-s32 vafmt(const char *, s32, s32);
+s32 vafmt(const char *, ...);
 s32 netIsNetGameServer();
 void func_00111B00(void *);
 
@@ -1424,4 +1424,15 @@ s32 func_0024B558(s32 arg0, s32 arg1)
         }
     }
     return 0;
+}
+
+extern char data_0060D7D0;
+extern s32 data_0060CD0C;
+
+/* Synthesized from m2c (0x00248760) */
+void func_00248760(s32 arg0, s32 arg1, s32 arg2, f32 fparg0)
+{
+    const char *mark = data_0060CD0C == 1 ? "|" : "";
+    s32 name = func_00104B28(((s32 *)&data_0060D7D0)[arg2]);
+    hudAddMessage(arg0, arg1, vafmt("%s%s: %s", name, mark, func_00104B28(arg2)), fparg0);
 }

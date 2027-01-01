@@ -1350,3 +1350,56 @@ void func_004ADF48(UnkObj4ADF48 *arg0, s32 arg1, s32 arg2, UnkObj4ADF48_arg3 *ar
         func_0042CDC0(v, x, y, data_00645104 * 3.333333f, data_00645108 * 5.0f, arg0->mFieldF0);
     }
 }
+
+void func_004B9C00(void *);
+
+/* Synthesized from m2c (0x004AF1C8) */
+typedef struct UnkObj4AF1C8
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+    void *mField18; /* 0x18 */
+} UnkObj4AF1C8;
+void func_004AF1C8(UnkObj4AF1C8 *arg0, s32 arg1)
+{
+    typedef struct
+    {
+        s32 v[45];
+    }
+    Pad;
+    typedef struct
+    {
+        char pad[0x81A4];
+        s32 n;
+        Pad pad8[1];
+    }
+    G;
+    s32 i;
+    Pad *p;
+    Pad *own = (Pad *)(*(s32 *)((u8 *)arg0 + 0x18));
+    s32 was = own->v[43];
+    for (i = 0; i < ((G *)data_006C3E60)->n; i++)
+    {
+        p = &((G *)data_006C3E60)->pad8[i];
+        if (p != own && p->v[43] > 0)
+        {
+            switch (arg1)
+            {
+            case 1:
+                if (p->v[43] >= was && p->v[43] <= (*(s32 *)((u8 *)arg0 + 0x14)))
+                {
+                    p->v[43]++;
+                }
+                break;
+            case -1:
+                if (p->v[43] <= was && p->v[43] >= (*(s32 *)((u8 *)arg0 + 0x14)))
+                {
+                    p->v[43]--;
+                }
+                break;
+            }
+            func_004AF088(p->v[43], arg1);
+            func_004B9C00(p);
+        }
+    }
+}

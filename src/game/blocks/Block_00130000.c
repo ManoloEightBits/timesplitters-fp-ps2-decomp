@@ -356,7 +356,7 @@ extern s32 data_00622154;
 extern s32 csAnimHeader;
 extern s32 data_007A0568;
 extern s32 data_007A056C;
-void func_001306E0();
+void func_001306E0(void);
 void func_00130960(s32);
 
 /* Synthesized from m2c (0x00130680) */
@@ -883,5 +883,54 @@ void func_00130620(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
         e->v = arg1;
     }
     func_0012C4F8(arg2, arg1, 0);
+    return;
+}
+
+extern char data_006227C0;
+extern s16 data_00624520;
+extern s32 * data_0064ABB0;
+s32 curAnimSlot1(void *, s64);
+s32 curAnimSlot2(void *, s64);
+void propDelete(void *);
+s32 func_00287938(void *, s32, void *, s32);
+void func_0012D6B8(void *, s32, f32, f32, f32);
+extern s32 *data_0064AEB0;
+
+/* Synthesized from m2c (0x001306E0) */
+void func_001306E0(void)
+{
+    s32 *p;
+    s32 i;
+    s32 n;
+    s32 *tab;
+
+    p = data_0064AEB0 = (s32 *)data_0064ABB0;
+    while (p != NULL)
+    {
+        if ((*(s32 *)((u8 *)(p[1]) + 0xD0)) && (curAnimSlot1(p, (s64)1 << 46) || curAnimSlot2(p, (s64)1 << 46)))
+        {
+            if ((*(s32 *)((u8 *)p + 0x20)) != 8)
+            {
+                propDelete(p);
+            }
+            else if (!func_00287938(p, 0x3EB, (void *)(p[1] + 0xD0), 0))
+            {
+                func_0012D6B8(p, 0x25, 0.0f, 1.0f, 1.0f);
+            }
+        }
+        p = data_0064AEB0 = (s32 *)*data_0064AEB0;
+    }
+    tab = (s32 *)data_006227BC;
+    for (i = 0; i < 0xBFE; i++)
+    {
+        n = ((s16 *)&data_00624520)[i];
+        if (n >= 0 && tab[n] && (((s64 *)&data_006227C0)[n] & ((s64)1 << 46)))
+        {
+            tab[n] = 0;
+            ((s16 *)&data_00624520)[i] = -1;
+        }
+    }
+    data_00622150 = data_00622154;
+    data_007A0568 = data_007A056C;
     return;
 }

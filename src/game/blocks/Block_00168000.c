@@ -591,3 +591,60 @@ void bgPortalInitBB(void)
         o->on = 0;
     }
 }
+
+void **bgGetWeather();
+
+/* Synthesized from m2c (0x00169EB8) */
+s32 func_00169EB8(s32 arg0, s32 *arg1)
+{
+    typedef struct
+    {
+        f32 x, y, z;
+    }
+    V;
+    typedef struct
+    {
+        V lo;
+        V hi;
+    }
+    Box;
+    typedef struct
+    {
+        s32 n;
+        char pad[0x20];
+        struct
+        {
+            V at;
+            V b;
+        }
+        p[1];
+    }
+    Poly;
+    Poly *f = (Poly *)arg1;
+    Box **w = (Box **)bgGetWeather();
+    s32 i = 0;
+    s32 j;
+    s32 in = 0;
+    s32 all = (1 << f->n) - 1;
+    Box *b;
+    if (!(f->n))
+    {
+        return 0;
+    }
+    for (; w[i] != NULL; i++)
+    {
+        b = w[i];
+        for (j = f->n - 1; j >= 0; j--)
+        {
+            if (!(f->p[j].at.x < b->lo.x - 0.1f) && !(f->p[j].at.x >= b->hi.x + 0.1f) && !(f->p[j].at.y < b->lo.y - 0.1f) && !(f->p[j].at.y >= b->hi.y + 0.1f) && !(f->p[j].at.z < b->lo.z - 0.1f) && !(f->p[j].at.z >= b->hi.z + 0.1f))
+            {
+                in |= 1 << j;
+            }
+            if (in == all)
+            {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}

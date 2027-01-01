@@ -642,3 +642,48 @@ s32 func_0037B948(void)
     }
     return var_a7;
 }
+
+/* Synthesized from m2c (0x00378CF8) */
+typedef struct UnkObj378CF8
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x8];
+    f32 mField0C; /* 0x0C */
+    char pad10[0x18];
+    u8 mField28; /* 0x28 */
+    char pad29[0x3];
+    f32 mField2C; /* 0x2C */
+    f32 mField30; /* 0x30 */
+    f32 mField34; /* 0x34 */
+    f32 mField38; /* 0x38 */
+    f32 mField3C; /* 0x3C */
+    char pad40[0x4];
+    f32 mField44; /* 0x44 */
+} UnkObj378CF8;
+s32 func_00378CF8(UnkObj378CF8 *arg0)
+{
+    u8 *o = (u8 *)(*(s32 *)((u8 *)arg0 + 0));
+    f32 d[4];
+
+    switch ((*(u8 *)((u8 *)arg0 + 0x28)) & 7)
+    {
+    case 1:
+        if ((*(f32 *)((u8 *)arg0 + 0x44)) > 0.0f)
+        {
+            return (*(f32 *)((u8 *)o + 0x70)) <= (*(f32 *)((u8 *)arg0 + 0x3C)) + (*(f32 *)((u8 *)arg0 + 0x38)) ? 0 : 1;
+        }
+        if ((*(f32 *)((u8 *)arg0 + 0x44)) < 0.0f)
+        {
+            return (*(f32 *)((u8 *)o + 0x70)) <= (*(f32 *)((u8 *)arg0 + 0x38)) - (*(f32 *)((u8 *)arg0 + 0x3C));
+        }
+        return 0;
+    case 4:
+        d[0] = (*(f32 *)((u8 *)o + 0x64)) - (*(f32 *)((u8 *)arg0 + 0x2C));
+        d[1] = (*(f32 *)((u8 *)o + 0x68)) - (*(f32 *)((u8 *)arg0 + 0x30));
+        d[2] = (*(f32 *)((u8 *)o + 0x6C)) - (*(f32 *)((u8 *)arg0 + 0x34));
+        return (*(f32 *)((u8 *)arg0 + 0x3C)) <= sqrtf(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+    case 2:
+        return (*(f32 *)((u8 *)arg0 + 0xC)) >= (*(f32 *)((u8 *)arg0 + 0x3C));
+    }
+    return 0;
+}

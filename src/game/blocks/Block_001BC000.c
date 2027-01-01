@@ -821,3 +821,68 @@ void camRestart(void)
     data_006538E0 = 170.0f;
     data_00653058 = 0;
 }
+
+/* Synthesized from m2c (0x001BCBA0) */
+typedef struct UnkObj1BCBA0
+{
+    f32 mField00; /* 0x00 */
+    char pad04[0x4];
+    f32 mField08; /* 0x08 */
+} UnkObj1BCBA0;
+typedef struct UnkObj1BCBA0_arg1
+{
+    char pad00[0x8];
+    f32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+    char pad18[0x4];
+    f32 mField1C; /* 0x1C */
+} UnkObj1BCBA0_arg1;
+typedef struct UnkObj1BCBA0_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+} UnkObj1BCBA0_arg2;
+
+f32 DistFromWallSq(UnkObj1BCBA0 *arg0, UnkObj1BCBA0_arg1 *arg1, UnkObj1BCBA0_arg2 *arg2, f32 fparg0)
+{
+    f32 p[4];
+    f32 d[4];
+    f32 len;
+    f32 t;
+    f32 r;
+
+    p[0] = (*(f32 *)((u8 *)arg0 + 0)) - (*(f32 *)((u8 *)arg1 + 8));
+    p[1] = (*(f32 *)((u8 *)arg0 + 8)) - (*(f32 *)((u8 *)arg1 + 0x10));
+    d[0] = (*(f32 *)((u8 *)arg1 + 0x14)) - (*(f32 *)((u8 *)arg1 + 8));
+    d[1] = (*(f32 *)((u8 *)arg1 + 0x1C)) - (*(f32 *)((u8 *)arg1 + 0x10));
+    if (d[1] * p[0] - d[0] * p[1] < 0.0f)
+    {
+        return 3.4028235e+38f;
+    }
+    len = d[0] * d[0] + d[1] * d[1];
+    t = p[0] * d[0] + p[1] * d[1];
+    if (t > 0.0f)
+    {
+        if (t >= len)
+        {
+            p[0] -= d[0];
+            p[1] -= d[1];
+        }
+        else
+        {
+            t /= len;
+            p[0] -= t * d[0];
+            p[1] -= t * d[1];
+        }
+    }
+    t = p[0] * p[0] + p[1] * p[1];
+    if (arg2 && t < fparg0)
+    {
+        f32 l = sqrtf(len);
+        (*(f32 *)((u8 *)arg2 + 0)) = d[1] / l;
+        (*(f32 *)((u8 *)arg2 + 4)) = -d[0] / l;
+    }
+    return t;
+}

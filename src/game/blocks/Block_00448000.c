@@ -290,7 +290,7 @@ void func_00449AC0(s32 arg0)
 }
 
 s32 func_00151C38();
-s32 func_0044BBD0();
+s32 func_0044BBD0(void);
 
 /* Synthesized from m2c (0x0044B750) */
 void func_0044B750(s32 arg0)
@@ -1318,4 +1318,82 @@ void func_0044B3C8(s32 arg0, UnkObj44B3C8_arg1 *arg1)
     {
         data_006B4D34 = 0x32;
     }
+}
+
+u32 func_005DA340(void *);
+
+/* Synthesized from m2c (0x00449470) */
+s32 func_00449470(s32 arg0)
+{
+    s8 *s = (s8 *)((arg0 << 6) + (u8 *)&data_006B4EC0);
+    s32 bad = 1;
+
+    if (strlen(s) < 5)
+    {
+        return 1;
+    }
+    while (*s && bad == 1)
+    {
+        if (*s == '@')
+        {
+            bad = 0;
+        }
+        s++;
+    }
+    if (bad == 0)
+    {
+        bad = 1;
+        while (*s && bad == 1)
+        {
+            if (*s == '.')
+            {
+                bad = 0;
+            }
+            s++;
+        }
+    }
+    return bad;
+}
+
+extern u8 data_006B4D70;
+s32 func_0010E3C0(s32);
+
+/* Synthesized from m2c (0x0044BBD0) */
+s32 func_0044BBD0(void)
+{
+    typedef struct
+    {
+        s32 on;
+        s32 x4[3];
+        s32 left;
+    }
+    Title;
+    s32 i;
+    Title *t = (Title *)&data_006B4D80;
+    if (data_0066EBA8 * 30 <= 0)
+    {
+        return -1;
+    }
+    for (i = 0; i < data_006B3CD0; i++)
+    {
+        if (func_0010E3C0(i))
+        {
+            ((Title *)&data_006B4D80)->left = data_0066EBA8 * 30;
+            break;
+        }
+    }
+    i = (u8) (((Title *)&data_006B4D80))->left / data_0066EBA8;
+    ((Title *)&data_006B4D80)->left--;
+    if (((Title *)&data_006B4D80)->left == -1)
+    {
+        ((Title *)&data_006B4D80)->left = data_0066EBA8 * 30;
+        (*(u8 *)((u8 *)&data_006B4D70 + 0))++;
+        ((Title *)&data_006B4D80)->on = 1;
+        if ((*(u8 *)((u8 *)&data_006B4D70 + 0)) >= 2)
+        {
+            (*(u8 *)((u8 *)&data_006B4D70 + 0)) = 1;
+        }
+        return (*(u8 *)((u8 *)&data_006B4D70 + 0));
+    }
+    return -1;
 }

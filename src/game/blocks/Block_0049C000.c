@@ -556,7 +556,7 @@ s32 func_0049EA58(s32 arg0)
     return 1;
 }
 
-void func_0049EB80();
+void func_0049EB80(void);
 void func_0049E1E0(void);
 
 /* Synthesized from m2c (0x0049EC28) */
@@ -1666,4 +1666,17 @@ s32 func_0049FCB0(UnkObj49FCB0 *arg0, s32 arg1)
         }
     }
     return n;
+}
+
+/* Synthesized from m2c (0x0049EB80) */
+void func_0049EB80(void)
+{
+    switch (func_0049E988())
+    {
+    case -2: break;
+    case 0: func_0049E940(); break;
+    case -1: func_0049E8F8(); break;
+    case 1: func_0049DE00(); break;
+    case 2: func_0049E4C8(0); break;
+    }
 }

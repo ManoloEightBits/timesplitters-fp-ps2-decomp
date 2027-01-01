@@ -126,7 +126,7 @@ extern s32 data_00831CE8;
 extern s32 data_00831F40;
 extern s32 data_00831F44;
 extern f32 data_00831F4C;
-s32 func_004E0100(void *, s32);
+s32 func_004E0100(s32 *arg0, s32 arg1);
 
 /* Synthesized from m2c (0x004E0258) */
 void func_004E0258(void)
@@ -947,4 +947,46 @@ void func_004E3D90(s32 arg0)
     {
         func_004E3BF0(data_00832BBC);
     }
+}
+
+extern s32 num_props;
+s32 func_0013B3A0();
+
+/* Synthesized from m2c (0x004E0100) */
+s32 func_004E0100(s32 *arg0, s32 arg1)
+{
+    typedef struct
+    {
+        s32 v[192];
+    }
+    Prop;
+    typedef struct
+    {
+        s32 v[3];
+    }
+    Out;
+    s32 i;
+    s32 n = 0;
+    u8 *p;
+    for (i = 0; i < num_props; i++)
+    {
+        p = (u8 *)&((Prop *)levelprops)[i];
+        if ((*(s32 *)((u8 *)p + 0x28)) & 0x80000000)
+        {
+            continue;
+        }
+        if (!((*(s32 *)((u8 *)((*(s32 *)((u8 *)p + 0x24))) + 0x28)) & 0x08000000) && (func_0013B3A0() || ((*(s32 *)((u8 *)p + 0x20)) != 8 && (*(s32 *)((u8 *)p + 0x20)) != 0x1000)))
+        {
+            continue;
+        }
+        if (((*(s32 *)((u8 *)p + 0x28)) & 1) && ((*(s32 *)((u8 *)p + 0x20)) == 8 || (*(s32 *)((u8 *)p + 0x20)) == 0x1000 || (*(f32 *)((u8 *)p + 0x1CC)) > 0.0f))
+        {
+            ((Out *)arg0)[n++].v[0] = (*(s32 *)((u8 *)p + 0x2C));
+            if (n == arg1)
+            {
+                break;
+            }
+        }
+    }
+    return n;
 }

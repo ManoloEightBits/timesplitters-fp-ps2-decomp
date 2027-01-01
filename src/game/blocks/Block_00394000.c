@@ -753,3 +753,60 @@ void func_00397360(UnkObj397360 *arg0)
     arg0->mField18 |= 8;
     arg0->mField28 |= 0x200000;
 }
+
+/* Synthesized from m2c (0x00396A08) */
+void func_00396A08(s32 arg0)
+{
+    typedef struct N
+    {
+        s32 id;
+        struct N *next;
+    }
+    N;
+    typedef struct
+    {
+        s32 used;
+        N *list;
+    }
+    H;
+    H *h;
+    N *p;
+    N *prev;
+    s32 i;
+    for (i = 0; i < 0x96; i++)
+    {
+        h = &((H *)&data_0082AB28)[i];
+        if (h->used)
+        {
+            prev = NULL;
+            for (p = h->list; p != NULL; p = p->next)
+            {
+                if (p->id == arg0)
+                {
+                    if (prev == NULL)
+                    {
+                        if (p->next)
+                        {
+                            h->list = p->next;
+                        }
+                        else
+                        {
+                            h->list = NULL;
+                            h->used = -1;
+                            data_0082AFDC--;
+                        }
+                    }
+                    else
+                    {
+                        prev->next = p->next;
+                    }
+                    p->next = NULL;
+                    p->id = 0;
+                    data_0082AFE0--;
+                    return;
+                }
+                prev = p;
+            }
+        }
+    }
+}

@@ -698,7 +698,8 @@ void func_003286D0(s32 arg0, f32 fparg0, f32 fparg1, f32 fparg2)
     return;
 }
 
-void func_0032A730();
+struct UnkObj32A730;
+void func_0032A730(struct UnkObj32A730 *arg0);
 extern char data_0068BF60;
 extern u8 data_00628EE2;
 
@@ -1037,4 +1038,56 @@ s32 func_00329EE8(s32 arg0, f32 *arg1)
         *arg1 = at;
     }
     return r;
+}
+
+void matrixTrans(s32, f32, f32, f32);
+void func_00580750(s32);
+void matrixRotY(void *, f32);
+void matrixVecRot(void *, void *);
+void func_00276CF8(s32, void *, void *, f32);
+
+/* Synthesized from m2c (0x0032A730) */
+typedef struct UnkObj32A730
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+    char pad08[0x20];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x44];
+    f32 mField70; /* 0x70 */
+    char pad74[0x5C];
+    f32 mFieldD0; /* 0xD0 */
+    char padD4[0xF8];
+    f32 mField1CC; /* 0x1CC */
+} UnkObj32A730;
+void func_0032A730(UnkObj32A730 *arg0)
+{
+    typedef struct
+    {
+        f32 x, y, z;
+    }
+    V;
+    f32 m[16];
+    V a = { 0.0f, 0.0f, -1.0f };
+    V b;
+    s32 i;
+    s32 *root = (s32 *)(*(s32 *)((u8 *)((*(s32 *)((u8 *)arg0 + 4))) + 4));
+    f32 *at;
+    at = (f32 *)(*(s32 *)((u8 *)((u8 *)root - root[0] * 0xB0) + 0x6C));
+    matrixRotY(m, (*(f32 *)((u8 *)arg0 + 0x70)));
+    matrixVecRot(m, &a);
+    b.x = at[0];
+    b.y = at[1];
+    b.z = at[2];
+    matrixVecRot(m, &b);
+    for (i = 0; i < (*(s32 *)((u8 *)((*(s32 *)((u8 *)((*(s32 *)((u8 *)arg0 + 4))) + 4))) + 4)); i++)
+    {
+        func_00580750((*(s32 *)((u8 *)((*(s32 *)((u8 *)arg0 + 4))) + 0x10)) + i * 0x40);
+    }
+    func_00276CF8((*(s32 *)((u8 *)((*(s32 *)((u8 *)arg0 + 4))) + 0x10)) + 0x40, &a, &b, (*(f32 *)((u8 *)arg0 + 0xD0)));
+    if ((*(f32 *)((u8 *)arg0 + 0x1CC)) != 1.0f)
+    {
+        matrixTrans((*(s32 *)((u8 *)((*(s32 *)((u8 *)arg0 + 4))) + 0x10)) + 0x80, 0.0f, -(*(f32 *)((u8 *)arg0 + 0x1CC)), 0.0f);
+    }
+    (*(s32 *)((u8 *)arg0 + 0x28)) |= 0x200000;
 }

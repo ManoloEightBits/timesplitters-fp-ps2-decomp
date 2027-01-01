@@ -892,3 +892,52 @@ void func_002C35E8(u32 arg0)
         ((u16 *)&data_008177C0)[data_006708C0++] = arg0;
     }
 }
+
+extern s32 data_0066F90C;
+
+/* Synthesized from m2c (0x002C2780) */
+s32 func_002C2780(s32 arg0, s32 arg1)
+{
+    typedef struct
+    {
+        s32 v[12];
+    }
+    Body;
+    typedef struct
+    {
+        s32 id;
+        Body body;
+        void *state;
+    }
+    Msg;
+    Msg *m = NULL;
+    s32 i;
+    for (i = data_0066F90C + 1; i < 8; i++)
+    {
+        if (((Msg *)&data_00815420)[i].state == NULL)
+        {
+            m = &((Msg *)&data_00815420)[i];
+            break;
+        }
+    }
+    if (m == NULL)
+    {
+        for (i = 0; i < data_0066F90C; i++)
+        {
+            if (((Msg *)&data_00815420)[i].state == NULL)
+            {
+                m = &((Msg *)&data_00815420)[i];
+                break;
+            }
+        }
+    }
+    if (m != NULL)
+    {
+        m->state = (void *)2;
+        data_0066F90C = (data_0066F90C + 1) % 8;
+        m->body = *(Body *)arg0;
+        m->id = arg1;
+        return 0;
+    }
+    return -2;
+}

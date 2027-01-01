@@ -599,3 +599,17 @@ void func_00390FE0(s32 arg0, s32 arg1, f32 fparg0)
         ((Row *)data_008292D0)[arg1].v[arg0] = fparg0;
     }
 }
+
+/* Synthesized from m2c (0x00390F58) */
+void func_00390F58(s32 arg0, s32 arg1, f32 fparg0)
+{
+    typedef struct
+    {
+        f32 v[0x243];
+    }
+    Row;
+    if (func_0038B9B0(arg1) && data_00628F8C == 8)
+    {
+        ((Row *)data_008292D0)[arg1].v[arg0] = fparg0;
+    }
+}

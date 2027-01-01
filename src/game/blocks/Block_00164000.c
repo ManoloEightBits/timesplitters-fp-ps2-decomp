@@ -1124,3 +1124,56 @@ void func_00165878(void)
         }
     }
 }
+
+extern s32 data_00646078;
+extern s32 data_0066EBAC;
+extern s32 data_0066EBB0;
+
+/* Synthesized from m2c (0x00166A90) */
+void func_00166A90(void)
+{
+    typedef struct
+    {
+        s16 x4, y6, x8, yA;
+    }
+    R4;
+    typedef struct
+    {
+        s32 x0;
+        s16 l, t, r, b;
+    }
+    Rect;
+    typedef struct
+    {
+        char pad[0x21C];
+        s32 flags;
+        char pad220[0x19C];
+        Rect room[0x40];
+        char pad6BC[0xD2C - 0x6BC];
+        u8 seen[0x2D4];
+    }
+    View;
+    s32 i;
+    s32 v;
+    s32 any;
+    View *c;
+    Rect *r;
+    for (i = 1; i < bgNumRooms + 1; i++)
+    {
+        any = 0;
+        for (v = 0; v < camNumViews; v++)
+        {
+            c = &((View *)camAllViews)[v];
+            r = &c->room[i];
+            if (c->flags & 0x20)
+            {
+                c->seen[i] = r->r >= 0 && r->l < data_0066EBAC && r->l < r->r && r->b >= 0 && r->t < data_0066EBB0 && r->t < r->b;
+                if (c->seen[i])
+                {
+                    any = 1;
+                }
+            }
+        }
+        ((u8 *)data_00646078)[i] = any;
+    }
+}

@@ -1444,7 +1444,7 @@ extern s32 data_006C3E58;
 extern s32 data_006C6540;
 void func_00159008(s32, void *);
 void func_004806C8(void *);
-void func_004BB968(s32, s32);
+void func_004BB968(s32 arg0, s32 arg1);
 
 /* Synthesized from m2c (0x004BBCA0) */
 typedef struct UnkObj4BBCA0
@@ -1548,5 +1548,116 @@ void func_004B8A70(s32 arg0)
                 __builtin_memcpy(&((Point *)arg0)[k++], &((Point *)&data_006CB050)[q->first + j], 6);
             }
         }
+    }
+}
+
+s32 func_004AD870(s32);
+
+/* Synthesized from m2c (0x004B9DA8) */
+typedef struct UnkObj4B9DA8
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x4C];
+    s32 mField50; /* 0x50 */
+    char pad54[0x34];
+    s32 mField88; /* 0x88 */
+} UnkObj4B9DA8;
+
+s32 func_004B9DA8(UnkObj4B9DA8 *arg0)
+{
+    typedef struct
+    {
+        char pad[0xB4];
+    }
+    Pad;
+    typedef struct
+    {
+        char pad[0x81A8];
+        Pad pad8[1];
+    }
+    B;
+    typedef struct
+    {
+        s32 main;
+        s32 x4[19];
+        s32 n;
+        s32 at[13];
+        s32 n2;
+        s32 at2[1];
+    }
+    Area;
+    Area *a = (Area *)arg0;
+    s32 i;
+    if (func_004AD870((s32)&((B *)data_006C3E60)->pad8[a->main]))
+    {
+        return 0;
+    }
+    for (i = 0; i < a->n; i++)
+    {
+        if (func_004AD870((s32)&((B *)data_006C3E60)->pad8[a->at[i]]))
+        {
+            return 0;
+        }
+    }
+    for (i = 0; i < a->n2; i++)
+    {
+        if (func_004AD870((s32)&((B *)data_006C3E60)->pad8[a->at2[i]]))
+        {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+/* Synthesized from m2c (0x004BB968) */
+void func_004BB968(s32 arg0, s32 arg1)
+{
+    typedef struct
+    {
+        char pad[0xB4];
+    }
+    Pad;
+    typedef struct
+    {
+        s32 main;
+        char pad4[0x50];
+        s32 a;
+        char pad58[0x34];
+        s32 b;
+        char pad90[0x190];
+    }
+    Area;
+    typedef struct
+    {
+        char pad[0x41E4];
+        Area area[1];
+    }
+    A;
+    typedef struct
+    {
+        char pad[0x81A8];
+        Pad pad8[1];
+    }
+    B;
+    s32 at = -1;
+    u8 *g = (u8 *)data_006C3E60;
+    switch (arg1)
+    {
+    case 0:
+        func_004BA768((s32)&((A *)g)->area[arg0]);
+        at = ((A *)data_006C3E60)->area[arg0].main;
+        break;
+    case 2:
+        at = ((A *)g)->area[arg0].b;
+        func_004BA748((s32)&((B *)g)->pad8[at]);
+        break;
+    case 1:
+        at = ((A *)g)->area[arg0].a;
+        func_004BA748((s32)&((B *)g)->pad8[at]);
+        break;
+    }
+    if (at != -1)
+    {
+        func_004ABB70(&((B *)data_006C3E60)->pad8[at]);
     }
 }

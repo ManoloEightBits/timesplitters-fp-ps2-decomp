@@ -279,3 +279,49 @@ void func_004955C0(s32 arg0, s32 (*arg1)(), s32 (*arg2)(), f32 fparg0, f32 fparg
     }
     return;
 }
+
+void func_0049E328();
+void func_0049E5D0();
+void func_00495360(s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x00495768) */
+void func_00495768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    typedef struct
+    {
+        s32 y, x, pad[2];
+    }
+    P;
+    P p[5];
+    s32 dy = (s32)(data_00645104 * 4.5f);
+    s32 dx = (s32)(data_00645108 * 5.1428566f);
+    p[0].y = arg2 + dy;
+    p[0].x = arg1;
+    p[1].y = arg2 + dy * 2;
+    p[1].x = arg1 + dx;
+    p[2].y = arg2;
+    p[2].x = arg1 + dx;
+    p[3].y = arg2 + dy;
+    p[3].x = arg1 + dx * 2;
+    p[4].y = arg2 + dy;
+    p[4].x = arg1 + dx;
+    func_004955C0(arg0, func_0049E5D0, func_0049E328, (f32)p[4].y, (f32)p[4].x, (f32)arg2 + 2.0f * (f32)dy, (f32)arg1 + 2.0f * (f32)dx);
+    func_00495360(arg0, 2, p[0].x, p[0].y, arg3, arg4);
+    func_00495360(arg0, 0, p[1].x, p[1].y, arg3, arg4);
+    func_00495360(arg0, 3, p[2].x, p[2].y, arg3, arg4);
+    func_00495360(arg0, 1, p[3].x, p[3].y, arg3, arg4);
+    return;
+}
+
+/* Synthesized from m2c (0x00495900) */
+void func_00495900(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+{
+    s32 y = (s32)((f32)arg1 + data_00645108 * 5.3f);
+    func_00495360(arg0, 2, y, arg2, arg3, arg4);
+    y = (s32)((f32)y + data_00645108 * 5.3f);
+    func_00495360(arg0, 0, y, arg2, arg3, arg4);
+    y = (s32)((f32)y + data_00645108 * 5.3f);
+    func_00495360(arg0, 3, y, arg2, arg3, arg4);
+    y = (s32)((f32)y + data_00645108 * 5.3f);
+    func_00495360(arg0, 1, y, arg2, arg3, arg4);
+}

@@ -1792,3 +1792,40 @@ void func_004D4B20(s32 arg0)
         }
     }
 }
+
+extern s32 data_00831390;
+extern s32 data_00831394;
+extern f32 data_00831398;
+void func_00113AC8(void *, s32, s32, s32, f32, f32, f32);
+s32 weatherIsInsideWeatherBounds(void *, s8, void *, void *);
+void func_002752F8(f32 *, f32, f32);
+
+/* Synthesized from m2c (0x004D7F70) */
+void func_004D7F70(void)
+{
+    f32 in;
+    f32 all;
+    s32 i;
+    u8 *p;
+
+    if (data_00831390 == -1)
+    {
+        return;
+    }
+    in = 0.0f;
+    all = 0.0f;
+    for (i = 0; i < lvnumplayers; i++)
+    {
+        p = (u8 *)(i * 0x1430 + (s32)players);
+        if ((*(s32 *)((u8 *)p + 4)) >= 0)
+        {
+            if (weatherIsInsideWeatherBounds(p + 0xB8, (*(s8 *)((u8 *)((*(s32 *)((u8 *)p + 0x14))) + 0x30)), (void *)((*(s32 *)((u8 *)p + 0x14)) + 0x38), p))
+            {
+                in += 1.0f;
+            }
+            all += 1.0f;
+        }
+    }
+    func_002752F8(&data_00831398, sqrtf(in / all), 0.025f);
+    func_00113AC8(&data_00831394, 0, data_00831390, 0, data_00831398 + 0.3f, 50.0f, 1.0f);
+}

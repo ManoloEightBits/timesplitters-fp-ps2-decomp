@@ -1019,3 +1019,40 @@ s32 *func_0042B4E0(void)
     }
     return (s32 *)&data_006A7374;
 }
+
+/* Synthesized from m2c (0x0042ADB8) */
+typedef struct UnkObj42ADB8
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    char pad08[0x100];
+    s32 mField108; /* 0x108 */
+} UnkObj42ADB8;
+void func_0042ADB8(UnkObj42ADB8 *arg0)
+{
+    typedef struct
+    {
+        s32 who[300];
+        s8 slot[0xC4];
+        s32 n;
+        s32 x578;
+        u8 first[0x40];
+        u8 num[0x40];
+    }
+    G;
+    s32 i;
+    s32 t = 0;
+    for (i = 0; i < ((G *)&data_006B5B58)->n; i++)
+    {
+        if (((G *)&data_006B5B58)->who[i] == (*(s32 *)((u8 *)arg0 + 0)) && ((*(s32 *)((u8 *)arg0 + 4)) < 0 || ((G *)&data_006B5B58)->slot[i] == (*(s32 *)((u8 *)arg0 + 4))))
+        {
+            (*(s32 *)((u8 *)arg0 + 0x108)) = t;
+            ((s32 *)((u8 *)arg0 + 8))[t] = i - ((G *)&data_006B5B58)->first[t];
+            return;
+        }
+        if (i - ((G *)&data_006B5B58)->first[t] == ((G *)&data_006B5B58)->num[t] - 1)
+        {
+            t++;
+        }
+    }
+}

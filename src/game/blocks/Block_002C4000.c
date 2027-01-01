@@ -1069,7 +1069,8 @@ void func_002C4250(s32, s32, s32);
 void func_002C6518(s32);
 s32 func_002C6B88(s32 arg0);
 s32 func_002C6EC0();
-s32 func_002C7058(void *, s32);
+struct UnkObj2C7058;
+void *func_002C7058(struct UnkObj2C7058 *arg0, u8 *arg1);
 void func_005DA1B8(void *, s32);
 
 /* Synthesized from m2c (0x002C7BF8) */
@@ -1244,4 +1245,55 @@ void func_002C7290(UnkObj2C7290 *arg0)
         h->next->prev = n;
         h->next = n;
     }
+}
+
+s32 func_005D9EE4(void *, s32);
+void func_005D9DB8(void *, const char *);
+
+/* Synthesized from m2c (0x002C7058) */
+typedef struct UnkObj2C7058
+{
+    s64 mField00; /* 0x00 */
+    s8 mField08; /* 0x08 */
+} UnkObj2C7058;
+void *func_002C7058(UnkObj2C7058 *arg0, u8 *arg1)
+{
+    typedef struct
+    {
+        char c[9];
+    }
+    Name;
+    s8 *s = (s8 *)arg1;
+    s8 *o;
+    s8 *p;
+    *(Name *)arg0 = *(Name *)"cdrom0:\\";
+    p = (s8 *)func_005D9EE4(s, 0x3A);
+    if (p)
+    {
+        s = p + 1;
+    }
+    o = (s8 *)arg0 + 8;
+    while (*s)
+    {
+        if ((u8)(*(u8 *)s - 'a') < 26)
+        {
+            *o = *s - 0x20;
+        }
+        else if (*s == '/')
+        {
+            *o = 0x5C;
+        }
+        else
+        {
+            *o = *s;
+        }
+        s++;
+        o++;
+    }
+    *o = 0;
+    if (o[-2] != ';' && o[-1] != '1')
+    {
+        func_005D9DB8(o, ";1");
+    }
+    return arg0;
 }

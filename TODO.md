@@ -7,7 +7,7 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 
 ## Start here (updated 2026-12-31, for whoever takes over)
 
-**State:** 11,360 functions, 28.942% of the EE code (game 26.393%, libraries 51.106%). The rebuild is byte-identical, the tests pass, nothing is half done; a permuter session may be running (item 4). What the owner has decided is in "Open decisions" ("Decided").
+**State:** 11,392 functions, 29.116% of the EE code (game 26.587%, libraries 51.106%). The rebuild is byte-identical, the tests pass, nothing is half done; a permuter session may be running (item 4). What the owner has decided is in "Open decisions" ("Decided").
 
 **Before anything:** read `AGENTS.md` and `docs/STANDARDS.md`, then run `python3 tools/check_all.py` and `tools/py tools/test_tools.py` (they can run at the same time).
 Both must end clean before you change anything.
@@ -44,6 +44,9 @@ Both must end clean before you change anything.
    `func_001595D8` (2.5/13), `func_0032F7B8` (4.5/2), `func_0046EFF0` (3.5/5), `func_00166328` (4.5/5), `func_00449380` (5 words), `func_00138AF0` (4.5/6), `func_004C3D50` (4.5/8), `func_001B51C8` (8 words),
    `func_001E3458` (6.5/8), `func_002970F0` (3.5/10), `func_001CCB98` (8.5/9), `func_002541F0` (9 words), `func_005E1C48` (9.5/9), `func_001DFF18` (10 words), `func_002DE348` (16.5/12), `func_0024BA10` (4.5/17),
    `func_00141FF8` (10.5/7), `func_004F43F8` (7.5/43).
+   **The other 249 by hand, begun 2027-01-01** (the owner's choice): shortest first, 82 of 247 read, 32 in `src/` (`docs/MATCHING.md`, "Fourth batch read by hand"); three of them needed a minute of search.
+   The list is the `better` lines of `permute_session/run_2027-01-01_1311.log` without a symbol, shortest first; the next is `func_0039E308`.
+   Near, with their best form kept: `func_00329C20` (1 words), `func_004CF758` (0.5/1), `func_00290D40` (0.5/2), `func_00379018` (2.5/2), `func_001340E8` (3 words), `func_002AD998` (0.5/8), `func_003A8F50` (8 words), `func_005E25A8` (2.5/11), `func_002B4B90` (6.5/12), `func_00142DD8` (0.5/14), `func_0043F2E8` (16 words), `func_0051DBD0` (6.5/17), `func_002744D0` (2.5/18), `func_00456388` (18 words), `func_0010E760` (5.5/21), `func_00294408` (22 words), `func_004CD478` (2.5/24), `func_00133B48` (27 words), `func_0033D3A0` (28 words), `func_003066E0` (33 words), `func_004B88C0` (34 words), `func_002EA548` (40 words), `func_00108F10` (3.5/43), `func_004F4290` (44 words), `func_004F6350` (5.5/45), `func_00288FC0` (9.5/46), `func_00290130` (46 words), `func_0014B098` (62 words), `func_00464668` (4.5/65), `func_004B22B0` (11.5/82).
    **Before it, new starting points:** `flag_forms.py` and `struct_copies.py` brought 240 drafts nearer and matched 15; 6 seconds of search from their forms matched 16 more. `func_00111BF8` matches but clashes with
    its block (its prototype there has no parameters), and `func_0048C870` is one word away. Starting points give far more than hours: write more converters of this kind for what m2c leaves written out
    (1,829 open drafts have a `goto block_`, 869 a `goto loop_`).

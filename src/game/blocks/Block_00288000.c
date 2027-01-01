@@ -1299,3 +1299,32 @@ void func_0028B8A8(s32 arg0)
         }
     }
 }
+
+/* Synthesized from m2c (0x0028A860) */
+void func_0028A860(s32 arg0)
+{
+    typedef struct
+    {
+        char pad[0x38];
+        s32 want;
+        char pad3C[0x5C];
+    }
+    Goal;
+    typedef struct
+    {
+        char pad[0x10];
+        s32 done;
+        s32 x14;
+    }
+    State;
+    Goal *g = &((Goal *)(*(s32 *)((u8 *)data_0066B914 + 0x74)))[arg0];
+    State *s = &((State *)data_0066C8B0)[arg0];
+    s32 i;
+    for (i = 0; i < lvnumplayers; i++)
+    {
+        if ((*(s32 *)((u8 *)((*(s32 *)((u8 *)(&players[i]) + 0x14))) + 0x34)) == g->want)
+        {
+            s->done = 1;
+        }
+    }
+}

@@ -66,3 +66,47 @@ void func_001E8CF8(void **arg0)
 {
     ((UnkObj1E8CF8_elem *)(u8 *)(*arg0))->mField1A0 = 1;
 }
+
+s32 func_001B5190(s32);
+void *func_001B5638(s32, s32, s32, s32, void *, s32, s32, s32, s32, s32);
+f32 func_005CB530(f32, f32);
+void func_005D7F08(void *, s32, s32);
+
+/* Synthesized from m2c (0x001EA340) */
+typedef struct UnkObj1EA340
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x64];
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    f32 mField70; /* 0x70 */
+    char pad74[0x38];
+    void *mFieldAC; /* 0xAC */
+} UnkObj1EA340;
+void func_001EA340(UnkObj1EA340 *arg0)
+{
+    f32 rot[3];
+    s32 model = 0x3A;
+    s32 kind = 0x21;
+    u8 *p;
+    u8 *q;
+
+    func_005D7F08(rot, 0, 0xC);
+    if ((*(s32 *)((u8 *)arg0 + 0)) == 0x21)
+    {
+        model = 0x15;
+        kind = 0x20;
+    }
+    rot[0] = func_005CB530((*(f32 *)((u8 *)arg0 + 0x6C)), sqrtf((*(f32 *)((u8 *)arg0 + 0x68)) * (*(f32 *)((u8 *)arg0 + 0x68)) + (*(f32 *)((u8 *)arg0 + 0x70)) * (*(f32 *)((u8 *)arg0 + 0x70)))) * 180.0f / 3.1415927f;
+    rot[1] = -90.0f - func_005CB530((*(f32 *)((u8 *)arg0 + 0x70)), (*(f32 *)((u8 *)arg0 + 0x68))) * 180.0f / 3.1415927f;
+    rot[2] = 0.0f;
+    p = (u8 *)func_001B5638(1, 0x40, model, 0, (u8 *)arg0 + 0x38, func_001B5190(2), kind, 1, 0, 0);
+    (*(s32 *)((u8 *)arg0 + 0xAC)) = (s32)p;
+    (*(f32 *)((u8 *)p + 0xC0)) = rot[0];
+    (*(f32 *)((u8 *)p + 0x70)) = rot[1];
+    (*(f32 *)((u8 *)p + 0xC8)) = rot[2];
+    (*(u8 *)((u8 *)p + 0x32)) = 2;
+    q = (u8 *)(*(s32 *)((u8 *)p + 0x7C));
+    (*(s32 *)((u8 *)q + 0xBC)) = (s32)arg0;
+    (*(s32 *)((u8 *)q + 0xC0)) = 0;
+}

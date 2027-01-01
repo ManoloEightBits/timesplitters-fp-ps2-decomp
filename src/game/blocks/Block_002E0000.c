@@ -805,3 +805,12 @@ void func_002E0168(u32 arg0, f32 fparg0, f32 fparg1, f32 fparg2, f32 fparg3, f32
         data_00672DF4 = 0;
     }
 }
+
+/* Synthesized from m2c (0x002E2598) */
+void ImageGetDetailsFromMem(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s64 arg6)
+{
+    downloadbuffer = (void *)((u8 *)data_0060CD08 + 0x10480);
+    bigbuffer = (void *)data_0060CD08;
+    __builtin_memcpy((void *)data_0060CD08, (void *)arg0, 0x10480);
+    GetFormat(bigbuffer);
+}

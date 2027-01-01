@@ -773,3 +773,42 @@ u16 func_004F3960(UnkObj4F3960 *arg0)
 {
     return arg0->mField36++;
 }
+
+extern s32 data_006E3D40;
+
+/* Synthesized from m2c (0x004F3BC8) */
+void func_004F3BC8(s32 *arg0, u16 arg1, s32 arg2, u16 arg3)
+{
+    typedef struct
+    {
+        s32 who;
+        u16 id;
+        char data[0xFF];
+        u8 x105;
+        u16 size;
+        s32 x108;
+        u8 x10C;
+        s32 flags;
+    }
+    E;
+    s32 at = data_006E3D40;
+    s32 i;
+    E *e;
+    for (i = 0; i < 0x400; i++)
+    {
+        e = &((E *)data_008362F0)[at];
+        if (!(e->flags & 1))
+        {
+            e->flags |= 1;
+            e->x108 = 0;
+            e->x10C = 0;
+            e->size = arg3;
+            e->id = arg1;
+            e->who = *arg0;
+            __builtin_memcpy(e->data, (void *)arg2, 0xFF);
+            data_006E3D40 = at;
+            return;
+        }
+        at = (at + 1) % 0x400;
+    }
+}
