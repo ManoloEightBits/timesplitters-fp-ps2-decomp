@@ -403,3 +403,33 @@ s32 func_003DC590(UnkObj3DC590 *arg0, s32 arg1, void **arg2)
     }
     return 0;
 }
+
+extern char data_006227C0;
+extern char data_00624520;
+s32 func_00286B48(void *, s32);
+
+/* Synthesized from m2c (0x003DEBF8) */
+typedef struct UnkObj3DEBF8
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj3DEBF8;
+static inline s32 bit(s64 a, s64 b) { return (a & b) != 0; }
+
+s32 func_003DEBF8(UnkObj3DEBF8 *arg0, s32 arg1)
+{
+    u8 *p = (u8 *)(*(s32 *)((u8 *)arg0 + 0x7C));
+    s32 r;
+    s32 has = (*(s32 *)((u8 *)p + 0x2C8));
+
+    if ((has == 0 && (*(s32 *)((u8 *)p + 0x198)) == 0) || (*(s32 *)((u8 *)p + 0x94)) == 0x36)
+    {
+        return 0;
+    }
+    r = 0;
+    if ((((s64 *)&data_006227C0)[((s16 *)&data_00624520)[arg1]] & 0x100) && !bit((*(s64 *)((u8 *)p + 0x10)), (s64)1 << 0x3A) && has && (func_00286B48(p, 0) || ((*(s32 *)((u8 *)p + 0x28)) & 0x20000)))
+    {
+        r = 1;
+    }
+    return r;
+}

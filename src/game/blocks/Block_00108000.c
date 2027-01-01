@@ -914,3 +914,35 @@ s32 func_00108200(s32 arg0)
     data_00614DCC++;
     return from;
 }
+
+s32 func_005D9EE4(s32, s32);
+void func_005DA1B8(s32, s32);
+
+/* Synthesized from m2c (0x0010B2C8) */
+void func_0010B2C8(s32 arg0, s32 arg1, s32 arg2)
+{
+    s32 next = 0;
+    s32 i;
+    s32 n;
+
+    for (i = 0; i < arg1 && arg0 != 0; i++)
+    {
+        if (next)
+        {
+            arg0 = next;
+        }
+        next = func_005D9EE4(arg0, 0xA);
+        n = next - arg0;
+        if (next)
+        {
+            func_005D7D54(arg2, arg0, n);
+            ((u8 *)arg2)[n] = 0;
+            next++;
+        }
+        else
+        {
+            next = arg0;
+            func_005DA1B8(arg2, arg0);
+        }
+    }
+}

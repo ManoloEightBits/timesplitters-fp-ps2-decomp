@@ -1582,3 +1582,57 @@ void func_004CFB30(void)
         }
     }
 }
+
+void *func_004A9F00(s32);
+s32 func_004B8B60();
+s32 func_004B8C70(s32, s32);
+s32 func_004B8DA8(s32);
+s32 func_004B8E38(void *);
+
+/* Synthesized from m2c (0x004CDE50) */
+void func_004CDE50(void)
+{
+    typedef struct
+    {
+        char pad00[0x74];
+        s16 first;
+        char pad76[0xA];
+        s32 kind;
+        char pad84[8];
+    }
+    Part;
+    typedef struct
+    {
+        char pad[0xDD10];
+        s32 n;
+        Part part[1];
+    }
+    All;
+    s32 i;
+    s32 off = 0;
+    s32 base = func_004B8B60();
+    Part *best = NULL;
+    Part *q;
+    s32 take;
+    for (i = 0; i < ((All *)data_006C3E60)->n; i++)
+    {
+        q = &((All *)data_006C3E60)->part[i];
+        if ((*(s32 *)((u8 *)(func_004A9F00(q->kind)) + 0x48)) == 0)
+        {
+            take = 1;
+            if (best)
+            {
+                take = q->first < best->first;
+            }
+            if (take)
+            {
+                best = q;
+                off = q->first;
+            }
+            q->first -= func_004B8E38(q);
+        }
+    }
+    s32 from = base + off;
+    func_005D7D54(base, from, func_004B8C70(best->kind, func_004B8DA8(best->kind)));
+    return;
+}

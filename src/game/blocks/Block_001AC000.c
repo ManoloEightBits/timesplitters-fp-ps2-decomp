@@ -123,7 +123,7 @@ void func_001ADFA8(void *);
 struct UnkObj1AD710;
 struct UnkObj1AD710;
 struct UnkObj1AD710;
-void func_001AD710(struct UnkObj1AD710 *arg0);
+void func_001AD710();
 
 /* Synthesized from m2c (0x001AE078) */
 typedef struct UnkObj1AE078
@@ -857,5 +857,80 @@ void func_001AF8D8(s32 arg0, s32 arg1, UnkObj1AF8D8_arg2 *arg2, f32 fparg0)
         sp0.mField20 = arg2->mField04;
         sp0.mField24 = arg2->mField08;
         func_00111A00(&sp0);
+    }
+}
+
+/* Synthesized from m2c (0x001AD080) */
+typedef struct UnkObj1AD080
+{
+    char pad00[0x24];
+    s32 mField24; /* 0x24 */
+} UnkObj1AD080;
+void func_001AD080(UnkObj1AD080 *arg0)
+{
+    u8 *p = (u8 *)func_00396AC8(arg0->mField24);
+    s32 flags = (*(s32 *)((u8 *)p + 8));
+
+    if (flags & 0x100)
+    {
+        (*(s32 *)((u8 *)p + 0x10)) = 1;
+    }
+    else if (flags & 8)
+    {
+        (*(s32 *)((u8 *)p + 0x10)) = 2;
+    }
+    if (flags & 1)
+    {
+        (*(s32 *)((u8 *)p + 8)) = (flags & ~1) | 0x20;
+    }
+}
+
+void *func_001A6ED8(s32);
+s32 func_001A6A00(void *, s32);
+s32 func_001A6A40(void *, s32);
+
+/* Synthesized from m2c (0x001ACCD8) */
+typedef struct UnkObj1ACCD8
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x8];
+    s32 mField18; /* 0x18 */
+    char pad1C[0x8];
+    s32 mField24; /* 0x24 */
+} UnkObj1ACCD8;
+void func_001ACCD8(UnkObj1ACCD8 *arg0)
+{
+    u8 *p;
+
+    func_001AD710(arg0);
+    switch (*(s32 *)((u8 *)arg0 + 0xC))
+    {
+    case 0:
+    case 1:
+    case 2:
+        if (*(s32 *)((u8 *)arg0 + 0x18) == 1)
+        {
+            func_001A6A40(func_001A6ED8(*(s32 *)((u8 *)arg0 + 0x24)), 2);
+        }
+        else
+        {
+            func_001A6A00(func_001A6ED8(*(s32 *)((u8 *)arg0 + 0x24)), 2);
+        }
+        break;
+    case 3:
+        p = (u8 *)func_001A6ED8(*(s32 *)((u8 *)arg0 + 0x24));
+        if (p)
+        {
+            if (*(s32 *)((u8 *)((struct { s32 at; } *)(p + 0x7C))->at + 0xC) & 2)
+            {
+                func_001A6A40(p, 2);
+            }
+            else
+            {
+                func_001A6A00(p, 2);
+            }
+        }
+        break;
     }
 }

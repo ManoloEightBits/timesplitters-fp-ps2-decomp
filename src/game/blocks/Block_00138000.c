@@ -1327,3 +1327,26 @@ s32 func_00139858(UnkObj139858 *arg0, s8 arg1)
     }
     return 0;
 }
+
+s32 func_00141FF8(s32);
+
+/* Synthesized from m2c (0x0013BCE0) */
+void func_0013BCE0(s32 arg0, s32 arg1, s32 arg2)
+{
+    typedef struct
+    {
+        char pad[0xC0C];
+        s32 bits[16][4];
+    }
+    Set;
+    s32 bit = arg1 % 32;
+    s32 word = arg1 >> 5;
+    s32 i;
+    if ((u32)arg1 < 0x80)
+    {
+        for (i = 0; i <= arg2 - 1; i++)
+        {
+            ((Set *)func_00141FF8(arg0))->bits[i][word] |= 1 << bit;
+        }
+    }
+}

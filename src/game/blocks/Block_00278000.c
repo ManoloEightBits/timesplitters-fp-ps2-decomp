@@ -524,3 +524,80 @@ void func_002781B0(UnkObj2781B0 *arg0, f32 fparg0, f32 fparg1)
     arg0->mField04 = elevationSin;
     arg0->mField08 = elevationCos * headingCos;
 }
+
+s32 func_005CACC0(s32);
+s32 func_005D01B8(f32);
+f32 func_005D0AE8(s32);
+
+/* Synthesized from m2c (0x00279068) */
+typedef struct UnkObj279068
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj279068;
+typedef struct UnkObj279068_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj279068_arg1;
+
+double floor(double);
+double func_005CAB00(double);
+
+void colourHSVtoRGBf(UnkObj279068 *arg0, UnkObj279068_arg1 *arg1)
+{
+    f32 h = (*(f32 *)((u8 *)arg0 + 0));
+    f32 f;
+    f32 w;
+    f32 p;
+    f32 q;
+    f32 t;
+    f32 s;
+    f32 v;
+
+    while (h >= 360.0f)
+    {
+        h -= 360.0f;
+    }
+    h /= 60.0f;
+    w = (f32)floor((double)h);
+    f = h - w;
+    p = (*(f32 *)((u8 *)arg0 + 8)) * (1.0f - (*(f32 *)((u8 *)arg0 + 4)));
+    q = (*(f32 *)((u8 *)arg0 + 8)) * (1.0f - (*(f32 *)((u8 *)arg0 + 4)) * f);
+    t = (*(f32 *)((u8 *)arg0 + 8)) * (1.0f - (*(f32 *)((u8 *)arg0 + 4)) * (1.0f - f));
+    switch ((s32)w)
+    {
+    case 0:
+        (*(f32 *)((u8 *)arg1 + 0)) = (*(f32 *)((u8 *)arg0 + 8));
+        (*(f32 *)((u8 *)arg1 + 4)) = t;
+        (*(f32 *)((u8 *)arg1 + 8)) = p;
+        break;
+    case 1:
+        (*(f32 *)((u8 *)arg1 + 0)) = q;
+        (*(f32 *)((u8 *)arg1 + 4)) = (*(f32 *)((u8 *)arg0 + 8));
+        (*(f32 *)((u8 *)arg1 + 8)) = p;
+        break;
+    case 2:
+        (*(f32 *)((u8 *)arg1 + 0)) = p;
+        (*(f32 *)((u8 *)arg1 + 4)) = (*(f32 *)((u8 *)arg0 + 8));
+        (*(f32 *)((u8 *)arg1 + 8)) = t;
+        break;
+    case 3:
+        (*(f32 *)((u8 *)arg1 + 0)) = p;
+        (*(f32 *)((u8 *)arg1 + 4)) = q;
+        (*(f32 *)((u8 *)arg1 + 8)) = (*(f32 *)((u8 *)arg0 + 8));
+        break;
+    case 4:
+        (*(f32 *)((u8 *)arg1 + 0)) = t;
+        (*(f32 *)((u8 *)arg1 + 4)) = p;
+        (*(f32 *)((u8 *)arg1 + 8)) = (*(f32 *)((u8 *)arg0 + 8));
+        break;
+    case 5:
+        (*(f32 *)((u8 *)arg1 + 0)) = (*(f32 *)((u8 *)arg0 + 8));
+        (*(f32 *)((u8 *)arg1 + 4)) = p;
+        (*(f32 *)((u8 *)arg1 + 8)) = q;
+        break;
+    }
+}

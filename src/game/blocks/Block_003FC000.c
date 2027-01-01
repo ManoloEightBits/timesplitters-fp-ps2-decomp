@@ -472,3 +472,91 @@ void func_003FC888(UnkObj3FC888 *arg0, f32 fparg0)
     arg0->mField34 = arg0->mField30 = fparg0;
     func_003F4CD0(0x40 + ((u8 *)arg0), 0.55f, 0.5f);
 }
+
+/* Synthesized from m2c (0x003FE2E8) */
+typedef struct UnkObj3FE2E8
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj3FE2E8;
+typedef struct UnkObj3FE2E8_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj3FE2E8_arg1;
+s32 func_003FE2E8(UnkObj3FE2E8 *arg0, UnkObj3FE2E8_arg1 *arg1)
+{
+    typedef struct
+    {
+        f32 x, y, z, w;
+    }
+    V;
+    V n;
+    V e;
+    V d;
+    f32 t;
+    u8 *c = (u8 *)data_006B0BAC;
+    n.x = (*(f32 *)((u8 *)c + 0x64A0));
+    n.y = (*(f32 *)((u8 *)c + 0x64A4));
+    n.z = (*(f32 *)((u8 *)c + 0x64A8));
+    d.x = (*(f32 *)((u8 *)arg0 + 0)) - (*(f32 *)((u8 *)c + 0x1428));
+    d.y = (*(f32 *)((u8 *)arg0 + 4)) - (*(f32 *)((u8 *)c + 0x142C));
+    d.z = (*(f32 *)((u8 *)arg0 + 8)) - (*(f32 *)((u8 *)c + 0x1430));
+    t = d.x * n.x + d.y * n.y + d.z * n.z;
+    (*(f32 *)((u8 *)arg1 + 0)) = (*(f32 *)((u8 *)arg0 + 0)) + t * n.x;
+    (*(f32 *)((u8 *)arg1 + 4)) = (*(f32 *)((u8 *)arg0 + 4)) + t * n.y;
+    (*(f32 *)((u8 *)arg1 + 8)) = (*(f32 *)((u8 *)arg0 + 8)) + t * n.z;
+    e.x = (*(f32 *)((u8 *)arg1 + 0)) - (*(f32 *)((u8 *)c + 0x1428));
+    e.y = (*(f32 *)((u8 *)arg1 + 4)) - (*(f32 *)((u8 *)c + 0x142C));
+    e.z = (*(f32 *)((u8 *)arg1 + 8)) - (*(f32 *)((u8 *)c + 0x1430));
+    return e.x * e.x + e.y * e.y + e.z * e.z < 1.0f;
+}
+
+void dlSetBlend(s32);
+void dlSetZB(s32);
+s32 func_00279A60(s32, s32, f32);
+void func_003FDC58(void *);
+void func_003FE620(s32);
+void func_00428540(s32, s32, void *, void *, f32, f32);
+s32 func_005D01B8(f32);
+s32 func_005D04B8(s32, s64);
+f32 func_005D0AE8(s32);
+
+/* Synthesized from m2c (0x003FE810) */
+double floor(double);
+
+void func_003FE810(void)
+{
+    s32 i;
+    s32 tex;
+    s32 colour;
+    f32 k;
+    u8 *p;
+
+    dlSetZB(2);
+    if ((*(f32 *)((u8 *)data_006B0BAC + 0x1434)) > 0.0f)
+    {
+        dlSetBlend(2);
+        func_003FDC58((void *)((u8 *)data_006B0BAC + 0x64A0));
+        dlSetBlend(1);
+        if ((*(s32 *)((u8 *)data_006B0BAC + 0x643C)) == 2)
+        {
+            k = (*(f32 *)((u8 *)data_006B0BAC + 0x1438));
+            tex = miscTextureGetNum(0);
+            colour = func_00279A60(0x7F050F32, 0x7F000000, k);
+            u8 *b = (u8 *)data_006B0BAC + 0x5C4;
+            u8 *a = (u8 *)data_006B0BAC + 0x1410;
+            func_00428540(tex, colour, a, b, (f32)((double)(k * 0.05f) + 0.05), 1.0f);
+        }
+        else
+        {
+            func_00428540(miscTextureGetNum(0), 0x7F000000, (u8 *)data_006B0BAC + 0x1410, (u8 *)data_006B0BAC + 0x5C4, 0.05f, 1.0f);
+        }
+    }
+    for (i = 0; i < 3; i++)
+    {
+        func_003FE620((s32)((u8 *)data_006B0BAC + i * 0x1A0 + 0xF30));
+    }
+}

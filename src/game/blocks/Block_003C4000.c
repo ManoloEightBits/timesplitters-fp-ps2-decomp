@@ -414,3 +414,53 @@ block_3:
         goto block_3;
     }
 }
+
+extern u8 data_00628E9D;
+extern s32 gameframe;
+s32 func_00111EE8(s32);
+s32 func_00287938(s32, s32 *, s32);
+void func_0028DB28(void *);
+void func_003C5AD0(void *, s32 *, void *, s32, s32);
+
+/* Synthesized from m2c (0x003C5988) */
+typedef struct UnkObj3C5988
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj3C5988;
+extern u8 data_00628E9D;
+static inline s32 allowed(u8 *p, s64 bit) { if ((data_00628E9D == 0xA && ((*(s64 *)((u8 *)p + 0x10)) & bit)) || (data_00628E9D != 0xA && ((*(s64 *)((u8 *)p + 0x18)) & bit))) { return 1; } return 0; }
+
+void func_003C5988(UnkObj3C5988 *arg0, s32 *arg1)
+{
+    f32 d;
+    f32 r;
+    u8 *p = (u8 *)(*(s32 *)((u8 *)arg0 + 0x7C));
+
+    if (((s32 (*)(void *, s32, void *, s32))func_00287938)(arg0, 0x3EC, arg1, 0) == 0)
+    {
+        r = 10.0f;
+        func_003C5AD0(arg0, arg1, &d, 0, 0);
+        if (*arg1 == 0xE)
+        {
+            r = 7.0f;
+        }
+        if (d < r * r)
+        {
+            (*(s32 *)((u8 *)p + 0xAF4)) = (s32)arg1;
+            if ((*(s64 *)((u8 *)p + 0xAB0)) != 1 || allowed(p, 1))
+            {
+                (*(s64 *)((u8 *)p + 0xAB0)) = (s64)1 << 31;
+            }
+        }
+        else
+        {
+            (*(s32 *)((u8 *)p + 0xB68)) = gameframe;
+            (*(s32 *)((u8 *)p + 0xB6C)) = *arg1;
+        }
+        if (func_00111EE8((*(s32 *)((u8 *)p + 0xE98))) == 0)
+        {
+            func_0028DB28(arg0);
+        }
+    }
+}

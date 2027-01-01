@@ -1288,3 +1288,56 @@ s32 func_001A3B40(s32 arg0)
     }
     return 0;
 }
+
+/* Synthesized from m2c (0x001A3A10) */
+typedef struct UnkObj1A3A10_arg1
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+} UnkObj1A3A10_arg1;
+s32 func_001A3A10(s32 arg0, UnkObj1A3A10_arg1 *arg1)
+{
+    typedef struct
+    {
+        f32 x, y, z;
+    }
+    V;
+    typedef struct
+    {
+        s32 num;
+        V at;
+    }
+    E;
+    typedef struct
+    {
+        char pad[0xB0];
+        s32 hall;
+        E e[0x24];
+        s32 n;
+        char pad2F8[0x14];
+    }
+    H;
+    s32 i;
+    s32 j;
+    for (i = 0; i < data_0064BE18; i++)
+    {
+        if (padGetHallNum(padPtrFromExtref(arg0)) == ((H *)&data_0064BE20)[i].hall)
+        {
+            for (j = 0; j < ((H *)&data_0064BE20)[i].n; j++)
+            {
+                if (padExtrefFromNum(((H *)&data_0064BE20)[i].e[j].num) == arg0)
+                {
+                    if (arg1)
+                    {
+                        (*(f32 *)((u8 *)arg1 + 0)) = ((H *)&data_0064BE20)[i].e[j].at.x;
+                        (*(f32 *)((u8 *)arg1 + 4)) = ((H *)&data_0064BE20)[i].e[j].at.y;
+                        (*(f32 *)((u8 *)arg1 + 8)) = ((H *)&data_0064BE20)[i].e[j].at.z;
+                    }
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}

@@ -1326,3 +1326,50 @@ void func_00375130(void)
         }
     }
 }
+
+void func_005D7D54(s32, s32, s32);
+
+/* Synthesized from m2c (0x00377390) */
+void func_00377390(void)
+{
+    typedef struct
+    {
+        u16 id;
+        char pad02[8];
+        u8 a;
+        u8 b;
+        char pad0C[0x30];
+        s32 (*call)(void *, s32);
+        char pad40[0xC];
+    }
+    Page;
+    typedef struct
+    {
+        s32 b;
+        s32 a;
+    }
+    Save;
+    s32 i;
+    Page *p;
+    for (i = 0; i < data_0069C2C4; i++)
+    {
+        p = &((Page *)data_0069C2CC)[((s32 *)data_00828784)[i]];
+        if (p->call)
+        {
+            data_0069C2C8 = p->id;
+            p->a = 0;
+            p->call(p, 2);
+        }
+    }
+    for (i = 0; i < func_00388EF8() + 0x2D; i++)
+    {
+        ((Save *)data_00828770)[i].b = ((Page *)data_0069C2CC)[i].b;
+        ((Save *)data_00828770)[i].a = ((Page *)data_0069C2CC)[i].a;
+    }
+    data_0069C2C8 = -1;
+    if (data_00828788 && data_0082878C)
+    {
+        func_005D7D54(data_00828790, data_00828788, data_0082878C);
+    }
+    return;
+}

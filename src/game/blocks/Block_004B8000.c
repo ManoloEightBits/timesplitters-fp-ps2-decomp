@@ -1508,3 +1508,45 @@ void func_004BBCA0(UnkObj4BBCA0 *arg0)
     }
     func_004BB8B0();
 }
+
+/* Synthesized from m2c (0x004B8A70) */
+void func_004B8A70(s32 arg0)
+{
+    typedef struct
+    {
+        s16 x, y, z;
+    }
+    Point;
+    typedef struct
+    {
+        char pad00[0x20];
+        s32 n;
+        char pad24[0x50];
+        s16 first;
+        char pad76[0xA];
+        s32 kind;
+        char pad84[8];
+    }
+    Part;
+    typedef struct
+    {
+        char pad[0xDD10];
+        s32 n;
+        Part part[1];
+    }
+    All;
+    s32 i;
+    s32 j;
+    s32 k = 0;
+    for (i = 0; i < ((All *)data_006C3E60)->n; i++)
+    {
+        Part *q = &((All *)data_006C3E60)->part[i];
+        if (q->kind == 3)
+        {
+            for (j = 0; j < q->n; j++)
+            {
+                __builtin_memcpy(&((Point *)arg0)[k++], &((Point *)&data_006CB050)[q->first + j], 6);
+            }
+        }
+    }
+}

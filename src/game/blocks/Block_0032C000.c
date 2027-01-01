@@ -1038,3 +1038,45 @@ s32 func_0032E090(UnkObj32E090 *arg0, s32 arg1)
     }
     return var_v0;
 }
+
+void func_003324E0();
+extern u8 data_00628E9D;
+void func_0018C3A8(void *);
+
+/* Synthesized from m2c (0x0032E180) */
+typedef struct UnkObj32E180
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+    char pad2C[0x6];
+    s8 mField32; /* 0x32 */
+    char pad33[0x49];
+    void *mField7C; /* 0x7C */
+    char pad80[0x14C];
+    f32 mField1CC; /* 0x1CC */
+    char pad1D0[0x8];
+    f32 mField1D8; /* 0x1D8 */
+} UnkObj32E180;
+extern u8 data_00628E9D;
+static inline s32 allowed(u8 *p, s64 bit) { if ((data_00628E9D == 0xA && ((*(s64 *)((u8 *)p + 0x10)) & bit)) || (data_00628E9D != 0xA && ((*(s64 *)((u8 *)p + 0x18)) & bit))) { return 1; } return 0; }
+
+s32 func_0032E180(UnkObj32E180 *arg0, s32 arg1)
+{
+    u8 *p;
+    s32 r = 0;
+
+    if (arg1 == 6)
+    {
+        (*(s32 *)((u8 *)arg0 + 0x28)) |= 0x20001;
+        (*(f32 *)((u8 *)arg0 + 0x1D8)) = (*(f32 *)((u8 *)arg0 + 0x1CC)) = 50.0f;
+        ((void (*)(void *, s32))func_0018C3A8)(arg0, (s32)func_003324E0);
+        p = (u8 *)(*(s32 *)((u8 *)arg0 + 0x7C));
+        if ((*(s64 *)((u8 *)p + 0xAB0)) != 1 || allowed(p, 1))
+        {
+            (*(s64 *)((u8 *)p + 0xAB0)) = (s64)1 << 35;
+        }
+        (*(u8 *)((u8 *)arg0 + 0x32)) = 2;
+        r = -1;
+    }
+    return r;
+}

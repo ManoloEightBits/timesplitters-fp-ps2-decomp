@@ -120,3 +120,24 @@ void func_00386810(s32 arg0)
         }
     }
 }
+
+void func_0034CF20();
+void func_0036E850();
+void func_003733E0();
+void func_00385A60();
+extern s32 lvlevelnum;
+void func_0036CAD0();
+
+/* Synthesized from m2c (0x00385B00) */
+s32 *func_00385B00(void)
+{
+    switch (lvlevelnum)
+    {
+    case 0x30: return (s32 *)func_0036CAD0;
+    case 0x1b: return (s32 *)func_0036E850;
+    case 0x1d: return (s32 *)func_0034CF20;
+    case 0x3b: return (s32 *)func_003733E0;
+    case 0x64: return (s32 *)func_00385A60;
+    }
+    return NULL;
+}

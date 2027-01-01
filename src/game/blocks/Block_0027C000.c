@@ -614,3 +614,46 @@ void func_0027DC40(f32 *arg0, f32 *arg1, f32 *arg2, s32 arg3)
         }
     }
 }
+
+void *func_0012F7A8(void *);
+void func_00285110(void *, s32);
+void func_00285538(void *);
+s32 curAnimComplete(void *, s64);
+
+/* Synthesized from m2c (0x0027F7B8) */
+typedef struct UnkObj27F7B8
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0xC];
+    void *mField7C; /* 0x7C */
+} UnkObj27F7B8;
+s32 func_0027F7B8(UnkObj27F7B8 *arg0)
+{
+    s32 r = 0;
+    u8 *p;
+    u8 *at;
+
+    if (curAnimComplete(arg0, (s64)1 << 0x31))
+    {
+        at = (u8 *)func_0012F7A8(arg0);
+        p = (u8 *)arg0->mField7C;
+        arg0->mField64 = (*(f32 *)((u8 *)at + 0x10));
+        arg0->mField68 = (*(f32 *)((u8 *)at + 0x14));
+        arg0->mField6C = (*(f32 *)((u8 *)at + 0x18));
+        if ((*(s32 *)((u8 *)p + 0x28)) & 0x40)
+        {
+            func_00285110(arg0, 1);
+            (*(s32 *)((u8 *)p + 0x28)) &= ~0x40;
+        }
+        else
+        {
+            func_00285110(arg0, 0);
+        }
+        func_00285538(arg0);
+        r = 1;
+    }
+    return r;
+}

@@ -2,6 +2,7 @@
 """Read converted drafts and try edits written by hand on them.
 
   draft_edits.py read ADDRESS ...    the C of each draft without casts, braces and temporaries, its prototypes and what differs
+  draft_edits.py read --game ADDRESS ...    the same with the game's code beside it: no addresses, jumps to labels, constants and names at the end
   draft_edits.py try FILE.py         compare the edited forms; the ones that match go to FILE_ok.py, for `draft_lab.py try --apply`
   draft_edits.py side FILE.py ADDRESS FORM START END ...    both sides of each form between two offsets (hex); several cost the same as one
   draft_edits.py diff FILE.py ADDRESS FORM    only where the two sides differ, aligned; the numbers the linker fills in do not count
@@ -12,6 +13,7 @@ FILE.py defines EDITS = {address: [form, ...]}; a form is a list of (what, text)
   ('BODY', text)   the text after the function's opening brace
   ('DECL', text)   a prototype or an extern, in place of the draft's for the same name
   ('BEFORE', text) an inline function or a macro, above the function (a DECL is dropped if it names a global the block has)
+A BODY may use S32(p, 0x10), F32, U16, S16, U8, S8, S64 and PTR for a field that has no name yet: `*(s32 *)((u8 *)p + 0x10)`.
   (old, new)       a replacement in the draft, signature included, for a function that returns something after all
 
 `try --draft`, `side --draft`, `error --draft` and `keep --draft` start from the converted draft and leave out the kept form, whose inline functions and types clash with the same ones in a form.
@@ -25,6 +27,7 @@ import json
 import multiprocessing
 import re
 import runpy
+import subprocess
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -33,6 +36,52 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import closest
 import draft_lab
 import verify  # noqa: E402
+
+
+FIELD = {'S32': 's32', 'U32': 'u32', 'F32': 'f32', 'S16': 's16', 'U16': 'u16', 'S8': 's8', 'U8': 'u8', 'S64': 's64', 'PTR': 'void *'}
+
+
+def fields(text):
+    """S32(p, 0x10) and the like written out, the inner ones too."""
+    while m := re.search(r'\b(%s)\(' % '|'.join(FIELD), text):
+        depth, comma, i = 1, None, m.end()
+        while depth and i < len(text):
+            depth += (text[i] == '(') - (text[i] == ')')
+            if text[i] == ',' and depth == 1:
+                comma = i
+            i += 1
+        if depth or comma is None:
+            raise SystemExit(f'{m[1]}( without an offset: {text[m.start():m.start() + 60]!r}')
+        base, offset = text[m.end():comma].strip(), text[comma + 1:i - 1].strip()
+        base = base if re.fullmatch(r'&?\w+', base) else f'({base})'
+        kind = FIELD[m[1]]
+        text = f"{text[:m.start()]}(*({kind}{'' if kind.endswith('*') else ' '}*)((u8 *){base} + {offset})){text[i:]}"
+    return text
+
+
+def labelled(listing):
+    """The disassembly inspect_tu.py prints, in few words: no addresses or encodings, and a label where each branch goes."""
+    code = re.findall(r'^  ([0-9a-f]{8}): ([0-9a-f]{8})  (.*)$', listing, re.M)
+    at = {int(a, 16): k for k, (a, _, _) in enumerate(code)}
+    goes = {}
+    for k, (a, w, _) in enumerate(code):
+        op, rs, rt = int(w, 16) >> 26, int(w, 16) >> 21 & 31, int(w, 16) >> 16 & 31
+        if op in (4, 5, 6, 7, 20, 21, 22, 23) or op == 1 and rt < 4 or op == 17 and rs == 8:
+            low = int(w, 16) & 0xFFFF
+            goes[k] = at.get(int(a, 16) + 4 + 4 * (low - 0x10000 if low & 0x8000 else low))
+    names = {t: f'L{n}' for n, t in enumerate(sorted({t for t in goes.values() if t is not None}), 1)}
+    out = []
+    for k, (_, _, text) in enumerate(code):
+        if k in goes:
+            text = re.sub(r'\. \+ 4 \+ \(.*?<< 2\)', names.get(goes[k], '?'), text)
+        out.append(f"{names[k] + ':' if k in names else '':4}" + re.sub(r'\s+', ' ', text.replace('$', '')).strip())
+    return '\n'.join(out)
+
+
+def game_side(address):
+    tool = Path(__file__).with_name('inspect_tu.py')
+    run = subprocess.run([sys.executable, str(tool), '--func', f'{address:08X}', '--dis'], capture_output=True, text=True)
+    return labelled(run.stdout) or run.stderr.strip()[-200:]
 
 
 def declared(text):
@@ -57,6 +106,7 @@ def edited(address, body, decls, form):
     """(body, declarations) of a draft after a form's edits."""
     decls = list(decls)
     for what, text in form:
+        text = fields(text)
         if what == 'BODY':
             start = body.index('{', body.index(f'func_{address:08X}('))
             body = f'{body[:start]}{{{text}'
@@ -181,7 +231,8 @@ def keep(paths, saved_base=False, plain=False):
 def main(argv):
     saved = '--saved' in argv
     plain_draft = '--draft' in argv
-    argv = [a for a in argv if a not in ('--saved', '--draft')]
+    game = '--game' in argv
+    argv = [a for a in argv if a not in ('--saved', '--draft', '--game')]
     if len(argv) < 2 or argv[0] not in ('read', 'try', 'side', 'diff', 'error', 'keep') or (argv[0] == 'side' and (len(argv) < 6 or len(argv) % 4 != 2)) or (argv[0] in ('diff', 'error') and len(argv) != 4):
         raise SystemExit(__doc__)
     closest.start()
@@ -207,7 +258,7 @@ def main(argv):
         for address, cand in cands.items():
             count, lines, _ = closest.distance(cand, cand[3], cand[4])
             print(f'=== {address:08X} {cand[1]} B, {count:g} instructions\n{compact(address, cand[3])}')
-            print([d for d in cand[4] if '(' in d], *lines[:16], sep='\n')
+            print([d for d in cand[4] if '(' in d], *([game_side(address)] if game else lines[:16]), sep='\n')
         return
     jobs = []
     for address, number, form in ((a, n, form) for a, forms in wanted.items() if a in cands for n, form in enumerate(forms)):

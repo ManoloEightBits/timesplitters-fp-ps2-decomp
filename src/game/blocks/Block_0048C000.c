@@ -1520,3 +1520,45 @@ void *func_0048EE20(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 fparg0, f32 fpar
     ((UnkObj48EE20_temp_v0 *)temp_v0)->mField00 = (f32) (s32) fparg0;
     return temp_v0;
 }
+
+s32 func_0048EF88(s32, void *);
+
+/* Synthesized from m2c (0x0048F0A8) */
+typedef struct UnkObj48F0A8
+{
+    char pad00[0x3C];
+    void *mField3C; /* 0x3C */
+} UnkObj48F0A8;
+typedef struct UnkObj48F0A8_arg1
+{
+    char pad00[0x3C];
+    s32 mField3C; /* 0x3C */
+} UnkObj48F0A8_arg1;
+void func_0048F0A8(UnkObj48F0A8 *arg0, UnkObj48F0A8_arg1 *arg1)
+{
+    typedef struct
+    {
+        s32 x00;
+        s32 x04;
+        s32 pad08[3];
+        void *next;
+        s32 pad18[9];
+    }
+    Node;
+    Node *p;
+    Node *n;
+    for (p = (Node *)(*(s32 *)((u8 *)arg0 + 0x3C)); p != NULL; p = (Node *)p->next)
+    {
+        n = (Node *)func_0048EF20();
+        if (n == NULL)
+        {
+            break;
+        }
+        *n = *p;
+        if (n->x04 >= 0)
+        {
+            n->x04 = -1;
+        }
+        (*(s32 *)((u8 *)arg1 + 0x3C)) = func_0048EF88((*(s32 *)((u8 *)arg1 + 0x3C)), n);
+    }
+}

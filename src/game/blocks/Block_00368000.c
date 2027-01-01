@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 
 // Functions of 0x00368000..0x0036BFFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -50,7 +51,6 @@ s32 func_00369F60(s32 arg0, s32 arg1)
 }
 
 extern u8 data_00628E9D;
-extern s32 lvnumplayers;
 extern s32 data_00697788;
 void func_00375BF8(s32, f32);
 s32 func_00375A08(s32);
@@ -980,4 +980,59 @@ void *func_0036A4D0(UnkObj36A4D0 *arg0)
         var_s5 += 1;
     } while (var_s6 < 4);
     return sp70;
+}
+
+s32 func_002470B0();
+void func_00247100(s32, void *);
+
+/* Synthesized from m2c (0x00369FA0) */
+typedef struct UnkObj369FA0
+{
+    char pad00[0x268];
+    s32 mField268; /* 0x268 */
+} UnkObj369FA0;
+s32 func_00369FA0(UnkObj369FA0 *arg0, s32 arg1)
+{
+    switch (arg1)
+    {
+    case 3: case 5: (*(s32 *)((u8 *)players + 0xE98)) = 0; break;
+    case 6: arg0->mField268 = func_002470B0(); func_00247100(arg0->mField268, arg0); (*(s32 *)((u8 *)players + 0xE98)) = (s32)arg0; break;
+    }
+    return 0;
+}
+
+s32 func_0029E4C8(void *);
+void func_001B18D0(void *);
+
+/* Synthesized from m2c (0x0036A038) */
+typedef struct UnkObj36A038
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj36A038;
+typedef struct UnkObj36A038_arg1
+{
+    char pad00[0x4];
+    void *mField04; /* 0x04 */
+} UnkObj36A038_arg1;
+void func_0036A038(UnkObj36A038 *arg0, UnkObj36A038_arg1 *arg1)
+{
+    typedef struct
+    {
+        s32 who;
+        s32 x04[7];
+        f32 force;
+        s32 x24[14];
+    }
+    Hit;
+    Hit h;
+    u8 *p = (u8 *)(*(s32 *)((u8 *)arg0 + 0x7C));
+    u8 *o = (u8 *)(*(s32 *)((u8 *)arg1 + 4));
+    if (o && (*(u16 *)((u8 *)o + 0x94)) == 0x557 && ((*(s32 *)((u8 *)p + 0x60)) & 1) && func_0029E4C8(players) && (data_00628E9D != 0xA || lvnumplayers < 2) && (*(s32 *)((u8 *)players + 0xE98)))
+    {
+        h = *(Hit *)arg1;
+        h.who = (*(s32 *)((u8 *)players + 0xE98));
+        h.force *= 5.0f;
+        func_001B18D0(&h);
+    }
 }

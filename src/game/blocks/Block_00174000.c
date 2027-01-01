@@ -30,7 +30,8 @@ s32 func_00175C08(s32 arg0, s32 arg1, s32 arg2)
     return var_v0;
 }
 
-s32 func_001759A8(s32);
+struct UnkObj1759A8;
+s32 func_001759A8(struct UnkObj1759A8 *arg0);
 
 /* Synthesized from m2c (0x00175B18) */
 typedef struct UnkObj175B18
@@ -701,4 +702,64 @@ typedef struct UnkObj175918
 f32 func_00175918(UnkObj175918 *arg0)
 {
     return arg0->mField24 == 0.0f ? 1.0f : arg0->mField24;
+}
+
+extern s32 gameframe;
+extern s32 data_0066EBA8;
+s32 func_005CACC0(s32);
+s32 func_005D01B8(f32);
+f32 func_005D0AE8(s32);
+
+/* Synthesized from m2c (0x001759A8) */
+typedef struct UnkObj1759A8
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+    s32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj1759A8;
+double floor(double);
+
+s32 func_001759A8(UnkObj1759A8 *arg0)
+{
+    typedef struct
+    {
+        s32 n;
+        s32 when;
+        s32 last;
+        f32 length;
+        struct
+        {
+            f32 at;
+            s32 value;
+        }
+        key[1];
+    }
+    Anim;
+    Anim *a = (Anim *)arg0;
+    s32 r = -1;
+    f32 time;
+    s32 i;
+    if (gameframe == a->when)
+    {
+        r = a->last;
+    }
+    else
+    {
+        time = (f32)gameframe;
+        time *= 1.0f / (f32)data_0066EBA8;
+        time -= a->length * (f32)floor((double)(time / a->length));
+        i = a->n;
+        for (i--; i != -1; i--)
+        {
+            if (a->key[i].at <= time)
+            {
+                r = a->key[i].value;
+                a->last = r;
+                a->when = gameframe;
+                break;
+            }
+        }
+    }
+    return r;
 }

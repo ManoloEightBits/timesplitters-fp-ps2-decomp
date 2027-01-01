@@ -1605,3 +1605,65 @@ void func_0049D288(UnkObj49D288 *arg0)
         func_004858F0();
     }
 }
+
+void guiDrawRoundBox(s32, s32, s32, s32, s32, s32);
+
+/* Synthesized from m2c (0x0049C220) */
+typedef struct UnkObj49C220
+{
+    char pad00[0xF0];
+    f32 mFieldF0; /* 0xF0 */
+} UnkObj49C220;
+typedef struct UnkObj49C220_arg2
+{
+    f32 mField00; /* 0x00 */
+    f32 mField04; /* 0x04 */
+    f32 mField08; /* 0x08 */
+    f32 mField0C; /* 0x0C */
+} UnkObj49C220_arg2;
+
+void func_0049C220(UnkObj49C220 *arg0, s32 arg1, UnkObj49C220_arg2 *arg2)
+{
+    f32 at[2];
+    f32 w;
+    f32 h;
+    f32 *r = (f32 *)arg2;
+
+    w = (r[2] - r[0]) * 0.7f;
+    h = (r[3] - r[1]) * 0.7f;
+    at[0] = r[0] + ((r[2] - r[0]) - w) * 0.5f;
+    at[1] = r[1] + ((r[3] - r[1]) - h) * 0.5f;
+    guiDrawRoundBox(at[0], at[1], at[0] + w, at[1] + h, 0, func_00279C78(0x3C50643F, (*(f32 *)((u8 *)arg0 + 0xF0))));
+    return;
+}
+
+/* Synthesized from m2c (0x0049FCB0) */
+typedef struct UnkObj49FCB0
+{
+    char pad00[0x3C];
+    void *mField3C; /* 0x3C */
+} UnkObj49FCB0;
+s32 func_0049FCB0(UnkObj49FCB0 *arg0, s32 arg1)
+{
+    s32 n = 0;
+    s32 i;
+    s32 j;
+    u8 *p;
+    u8 *g;
+
+    for (p = (u8 *)arg0->mField3C; p != NULL; p = (u8 *)(*(s32 *)((u8 *)p + 0x14)))
+    {
+        n += arg1 == -1 ? 1 : (*(s32 *)((u8 *)p + 0)) == arg1;
+    }
+    for (i = 0; i < (*(s32 *)((u8 *)data_006C3E60 + 0x280)); i++)
+    {
+        for (j = 0; j < 8; j++)
+        {
+            if ((*(s32 *)((u8 *)((u8 *)data_006C3E60 + i * 0xE4 + j * 0x10) + 0x2EC)) == (s32)arg0 && arg1 == -1)
+            {
+                n++;
+            }
+        }
+    }
+    return n;
+}

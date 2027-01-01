@@ -929,3 +929,33 @@ void skyMeshTick(UnkObj22FFE0 *arg0)
         }
     }
 }
+
+extern f32 data_00805BDC;
+extern f32 data_00805BE0;
+extern s32 data_00805BE4;
+extern s32 data_00805BF8;
+void func_002CE600(s32);
+f32 func_005CB5A8(f32, f32);
+
+/* Synthesized from m2c (0x0022F970) */
+void func_0022F970(void)
+{
+    s32 i;
+    f32 d;
+    s32 a;
+
+    for (i = 0; i < 0x100; i++)
+    {
+        d = (f32)i - data_00805BE0;
+        if (d < 0.0f)
+        {
+            d = 0.0f;
+        }
+        f32 e = func_005CB5A8(data_00805BDC, d);
+        f32 f = (f32)data_00805BE4;
+        a = (s32)(f - e * f) >> 1;
+        ((s32 *)(*(s32 *)((u8 *)((*(s32 *)((u8 *)thistexbuf + 0)) + data_00805BF8 * 0x68) + 0x18)))[(i & 0xE7) | ((i & 8) << 1) | ((i & 0x10) >> 1)] = (a << 24) | 0xFFFFFF;
+    }
+    func_002CE600(data_00805BF8);
+    return;
+}

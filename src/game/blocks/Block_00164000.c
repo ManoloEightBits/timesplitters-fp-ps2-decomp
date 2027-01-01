@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 
 // Functions of 0x00164000..0x00167FFF whose class and translation unit are not known yet.
 // Names are address based; move each function to its file once its TU is identified.
@@ -1085,4 +1086,41 @@ void func_00167440(s32 *arg0, s32 arg1, s32 (*arg2)(void *, void *, s32), UnkObj
         return;
     }
     return;
+}
+
+extern s32 data_00646048;
+extern s32 data_00628EA0;
+
+/* Synthesized from m2c (0x00165878) */
+void func_00165878(void)
+{
+    typedef struct
+    {
+        s32 v[6];
+    }
+    Row;
+    s32 any = 0;
+    s32 i;
+    s32 j;
+    u8 *v;
+    Row *row;
+    if (data_00646050 && !(data_00628EA0 & 0x20000000))
+    {
+        for (i = 0; i < camNumViews && any == 0; i++)
+        {
+            v = (u8 *)camAllViews + (i << 12);
+            if (((*(s32 *)((u8 *)v + 0x21C)) & 1) && (*(s32 *)((u8 *)v + 0x2A0)))
+            {
+                any = 1;
+                row = &((Row *)data_00646048)[((s32 *)data_00646040)[(*(s32 *)((u8 *)v + 0x2A0))]];
+                for (j = 0; j < 6; j++)
+                {
+                    if (row->v[j] != -1)
+                    {
+                        func_00165C10(row->v[j], 1);
+                    }
+                }
+            }
+        }
+    }
 }

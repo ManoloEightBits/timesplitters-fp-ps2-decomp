@@ -1253,3 +1253,49 @@ void func_0028B7C8(s32 arg0)
         }
     }
 }
+
+/* Synthesized from m2c (0x0028B8A8) */
+void func_0028B8A8(s32 arg0)
+{
+    typedef struct
+    {
+        char pad[0x38];
+        s32 want[4];
+        char pad48[8];
+        s32 best;
+        char pad54[0x44];
+    }
+    Goal;
+    typedef struct
+    {
+        char pad[0x10];
+        s32 done;
+        s32 x14;
+    }
+    State;
+    typedef struct
+    {
+        char pad[0x684];
+        s32 kind;
+        char pad688[0xEB0 - 0x688];
+    }
+    Slot;
+    typedef struct
+    {
+        s32 id;
+        s32 pad[7];
+    }
+    Kind;
+    Goal *g = &((Goal *)(*(s32 *)((u8 *)data_0066B914 + 0x74)))[arg0];
+    State *s = &((State *)data_0066C8B0)[arg0];
+    s32 i;
+    s32 id;
+    for (i = 0; i < lvnumplayers; i++)
+    {
+        id = ((Kind *)levelpads)[((Slot *)data_00653B00)[i].kind].id;
+        if (id != -1 && (id == g->want[0] || id == g->want[1] || id == g->want[2] || id == g->want[3]) && g->best > data_0066B920)
+        {
+            s->done = 1;
+        }
+    }
+}

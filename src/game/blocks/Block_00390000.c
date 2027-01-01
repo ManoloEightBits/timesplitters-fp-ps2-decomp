@@ -585,3 +585,17 @@ void func_00393AD8(s32 arg0, s32 *arg1, UnkObj393AD8_arg2 *arg2, s32 arg3, s32 a
     e[n++].b = -1;
     *arg1 = n;
 }
+
+/* Synthesized from m2c (0x00390FE0) */
+void func_00390FE0(s32 arg0, s32 arg1, f32 fparg0)
+{
+    typedef struct
+    {
+        f32 v[0x243];
+    }
+    Row;
+    if (func_0038B9B0(arg1) && data_00628F8C == 7)
+    {
+        ((Row *)data_008292D0)[arg1].v[arg0] = fparg0;
+    }
+}

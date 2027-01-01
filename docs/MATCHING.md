@@ -1256,7 +1256,16 @@ that were never there. Written again as plain C from what the draft does, about 
   - unaligned copies in a loop (`ldl`, `ldr`) are one assignment of a structure of words (`func_002218B8`, `func_0046B510`);
   - a parameter kept whole and shortened before each call (`sll`, `sra` late) is an `s32` with the cast in the call, `f((s16)arg0)` (`func_002C4080`);
   - a value loaded before a store to another object needs its own local declared first (`func_003B9700`);
-  - `bne x, 1` that jumps to the store is `if (x != 1 || allowed(p))`: `func_0032E180` and `func_003C5988` share it, surely an inline function (open: how it gives its 1 or 0).
+  - **The permission test is an inline function** (`func_001D2AA8`, `func_0032E180`, `func_003C5988`): `static inline s32 allowed(u8 *p, s64 bit) { if ((data_00628E9D == 0xA && (S64(p, 0x10) & bit)) ||
+    (data_00628E9D != 0xA && (S64(p, 0x18) & bit))) { return 1; } return 0; }`. It gives `li 1`, `move 0` and a second copy of the test after the end. A plain `(flags & bit) != 0` as the result gives `dsll32`,
+    `dsra32`, which the game has for the bits above 32 (`bit(S64(p, 0x10), (s64)1 << 0x27)`, `func_003DEBF8`). 68 open drafts have it (the draft says `var_t3_2`).
+- **Second batch read by hand (2027-01-01, 31 functions, from 49 drafts):**
+  - double precision: the compiler calls `fptodp`, `dptofp`, `litodp`, `dptoli`, `dpadd`, `dpsub`, `dpmul`, `dpdiv`, `dpcmp`, now in `config/symbols.txt`; write `(s32)floor((double)x)` with `double floor(double);`
+    (`func_0015F710`, `func_001759A8`, `func_00279068`, `func_00329EE8`, `func_003FE810`). No draft that used them could match before; about twenty are left;
+  - `lwl`, `swl` and `lh` with the count read again after the store: `__builtin_memcpy` of 6 bytes (`func_004B8A70`);
+  - `arg1 % 32` and `arg1 >> 5` worked out before the test are locals at the top (`func_0013BCE0`); `i <= n - 1`, not `i < n`, when the loop tests `n - 1 >= 0`;
+  - three statements `if (a == -1) n++; else n += (x == a);` come from `n += a == -1 ? 1 : x == a` (`func_0049FCB0`);
+  - a word read through a structure, `((struct { s32 at; } *)(p + 0x7C))->at`, changed 19 instructions of a `switch` (`func_001ACCD8`): the schedule of its jumps.
 - **Casts in a saved form can be noise of the search:** 1,362 of 6,906 saved forms had `(s8) arg0` and the like, which the draft did not have. Since 2027-01-01 the search tries a narrow type only
   when the function has the `andi` or the shifts that show it. Start from the draft (`draft_edits.py try --draft`), not from the saved form.
 - **Two constants of a function can be swapped and still match** in `draft_edits.py` (`func_003030D8`: 0.6 and 0.25; `func_004B3AC0`: 0.1 and 6.0). Read their values in the game;

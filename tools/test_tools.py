@@ -828,6 +828,14 @@ class TestRewritesOfDecember31(unittest.TestCase):
     def test_chain_backwards(self):
         self.assertIn('    b = a = 1;', self.forms(mutations.m_chain, '    a = b = 1;'))
 
+    def test_fields_written_out(self):
+        self.assertEqual(draft_edits.fields('S32(S32(p, 4), 0x10) = F32(a + b, 8);'),
+                         '(*(s32 *)((u8 *)((*(s32 *)((u8 *)p + 4))) + 0x10)) = (*(f32 *)((u8 *)(a + b) + 8));')
+
+    def test_labels_of_a_listing(self):
+        text = '  00100000: 10800001  beqz        $a0, . + 4 + (0x1 << 2) \n  00100004: 00000000  nop   \n  00100008: 03e00008  jr          $ra  \n'
+        self.assertEqual(draft_edits.labelled(text), '    beqz a0, L1\n    nop\nL1: jr ra')
+
     def test_functions_with_crowded_lines(self):
         lines = ['s32 f(s32 a)', '{', ' s32 i; s32 n = 0;', ' for (i = 0; i < a; i++) { n += i; }', ' return n;', '}']
         out, done = format_bodies.lay_out_functions(lines, None)

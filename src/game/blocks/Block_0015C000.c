@@ -1018,3 +1018,19 @@ void func_0015FA50(s32 arg0, UnkObj15FA50_arg1 *arg1)
     case 0: case 1: case 3: case 7: break;
     }
 }
+
+s32 func_005CACC0(s32);
+s32 func_005D01B8();
+s32 func_005D0A18(s32);
+double func_005CAB00(double);
+
+/* Synthesized from m2c (0x0015F710) */
+double floor(double);
+
+s32 func_0015F710(f32 fparg0)
+{
+    s32 up = (s32)func_005CAB00((double)fparg0);
+    s32 down = (s32)floor((double)fparg0);
+
+    return (f32)up - fparg0 < fparg0 - (f32)down ? up : down;
+}

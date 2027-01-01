@@ -703,3 +703,33 @@ void func_001D3A68(UnkObj1D3A68 *arg0)
     func_00239DD0((u8 *)arg0 + 0xC74);
     return;
 }
+
+extern u8 data_00628E9D;
+
+/* Synthesized from m2c (0x001D2AA8) */
+typedef struct UnkObj1D2AA8
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+    char pad0C[0x4];
+    s64 mField10; /* 0x10 */
+    s64 mField18; /* 0x18 */
+    char pad20[0x28];
+    s16 mField48; /* 0x48 */
+} UnkObj1D2AA8;
+
+static inline s32 bit(s64 a, s64 b) { return (a & b) != 0; }
+static inline s32 allowed(u8 *p) { if ((data_00628E9D == 0xA && ((*(s64 *)((u8 *)p + 0x10)) & 2)) || (data_00628E9D != 0xA && ((*(s64 *)((u8 *)p + 0x18)) & 2))) { return 1; } return 0; }
+
+s32 func_001D2AA8(UnkObj1D2AA8 *arg0)
+{
+    if (*(s16 *)((u8 *)arg0 + 0x48) == 0x15 && !bit((*(s64 *)((u8 *)arg0 + 0x10)), (s64)1 << 0x27))
+    {
+        return 0;
+    }
+    if (!allowed((u8 *)arg0) || (*(s32 *)((u8 *)arg0 + 8)) < lvnumplayers)
+    {
+        return 1;
+    }
+    return 0;
+}

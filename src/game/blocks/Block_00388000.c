@@ -1495,3 +1495,41 @@ void func_0038B5B0(UnkObj38B5B0 *arg0)
         prop->mFieldC0 = x;
     }
 }
+
+void func_003760B8(s32, s32, s32, s32, s32, s32);
+void func_003762A0(s32);
+void func_003765A8(void *);
+
+/* Synthesized from m2c (0x00389588) */
+typedef struct UnkObj389588
+{
+    s32 mField00; /* 0x00 */
+    s16 mField04; /* 0x04 */
+    char pad06[0x2];
+    s32 mField08; /* 0x08 */
+} UnkObj389588;
+typedef struct UnkObj389588_arg1
+{
+    u32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj389588_arg1;
+
+void func_00389588(UnkObj389588 *arg0, UnkObj389588_arg1 *arg1, s32 arg2, s32 arg3)
+{
+    switch ((u32)arg1->mField00)
+    {
+    case 2:
+    case 3:
+        arg0->mField08 = -1;
+        break;
+    case 4:
+        arg0->mField00 = func_00389360(arg1->mField04);
+    default:
+        func_003760B8(arg3, 0, 2, 2, 2, 0x0E00077F);
+        func_003762A0(arg2);
+        func_003765A8(func_003889E8);
+        arg0->mField08 = arg3;
+        break;
+    }
+    arg0->mField04 = 0;
+}

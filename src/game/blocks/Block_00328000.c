@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/view.h"
 #include "game/player.h"
 
 // Functions of 0x00328000..0x0032BFFF whose class and translation unit are not known yet.
@@ -1001,4 +1002,39 @@ void func_0032A310(UnkObj32A310 *arg0)
             }
         }
     }
+}
+
+extern f32 data_00653044;
+extern s32 gameframe;
+s32 func_005CACC0(s32);
+s32 func_005D01B8(f32);
+s32 func_005D07C8(s32, s64);
+s32 func_005D0A18(s32);
+
+/* Synthesized from m2c (0x00329EE8) */
+double floor(double);
+
+s32 func_00329EE8(s32 arg0, f32 *arg1)
+{
+    f32 x = (*(f32 *)((u8 *)currentview + 0x27C));
+    f32 v = data_0068BF50 * (f32)(gameframe + arg0);
+    f32 at;
+    s32 r;
+    s32 n = (s32)(floor((double)v) / 306.1161804199219);
+
+    if (n < 0)
+    {
+        n = -n;
+    }
+    r = n % 20;
+    v -= n * 306.11618f;
+    x += v;
+    x -= 918.3485f;
+    v = x + data_00653044;
+    at = v;
+    if (arg1)
+    {
+        *arg1 = at;
+    }
+    return r;
 }

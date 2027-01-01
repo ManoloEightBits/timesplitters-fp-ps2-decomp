@@ -140,17 +140,13 @@ void func_00535598(UnkObj535598 *arg0, s32 arg1, f32 fparg0)
 }
 
 /* Synthesized from m2c (0x00534440) */
-void func_00534440(s32 arg0)
+s32 func_00534440(s32 arg0)
 {
-
     if (arg0 != 0)
     {
-        func_00104B28(0x17DB);
+        return func_00104B28(0x17DB);
     }
-    else
-    {
-        func_00104B28(0x17DC);
-    }
+    return func_00104B28(0x17DC);
 }
 
 extern void * data_006E6350;
@@ -208,4 +204,20 @@ void func_00535DC0(UnkObj535DC0 *arg0, s32 arg1, s32 arg2)
 
     temp_s3 = func_00502150();
     func_005357D0(arg0, arg1, ((UnkObj535DC0_elem *)(u8 *)(&data_006B4D80))->mField86, ((UnkObj535DC0_elem *)(u8 *)(&data_006B4D80))->mField84, data_006E6478, temp_s3, func_005319B0(func_00104B28(0xE32), &sp10), 0, arg0->mFieldF0, arg2);
+}
+
+f32 func_0010B208(void *);
+void func_005D9A18(void *, const char *, ...);
+void func_0010D118(void *, f32, f32, void *);
+
+/* Synthesized from m2c (0x00534478) */
+void func_00534478(s32 arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4, void *arg5)
+{
+    char text[0x40];
+    f32 y = (f32)*arg2;
+
+    func_0010D118((void *)arg0, (f32)(s32)((f32)arg3 + 10.0f), y, arg5);
+    func_005D9A18(text, "%s", func_00534440(arg1));
+    func_0010D118(text, (f32)(s32)((f32)arg4 - func_0010B208(text) - 10.0f), y, arg5);
+    *arg2 += 0x14;
 }
