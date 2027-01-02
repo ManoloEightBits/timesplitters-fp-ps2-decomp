@@ -5,16 +5,16 @@ and matching patterns in `docs/MATCHING.md`, the setup in `docs/TOOLS.md`. The r
 `../whirl-tour-ps2-decomp` (also on GitHub): its `AGENTS.md`, `docs/TOOLS.md`, `docs/MATCHING.md`, `TODO.md` and
 `rebuild/README.md` explain every tool this project is porting.
 
-## Start here (updated 2026-12-31, for whoever takes over)
+## Start here (updated 2027-01-02, for whoever takes over)
 
-**State:** 11,438 functions, 29.280% of the EE code (game 26.770%, libraries 51.106%). The rebuild is byte-identical, the tests pass, nothing is half done. What the owner has decided is in "Open decisions" ("Decided").
+**State:** 11,440 functions, 29.284% of the EE code (game 26.774%, libraries 51.106%). The rebuild is byte-identical and the tests pass. Near drafts remain in item 1 and the seven-hour permuter run in item 4 is waiting for mains power. What the owner has decided is in "Open decisions" ("Decided").
 
 **Before anything:** read `AGENTS.md` and `docs/STANDARDS.md`, then run `python3 tools/check_all.py` and `tools/py tools/test_tools.py` (they can run at the same time).
 Both must end clean before you change anything.
 
 **Do this next, in order:**
 
-1. **Go on by hand with the game's nearest drafts.** It is what gives most now (`closest.py --saved 4 --show 25` lists 128 within 4 instructions, 71 only in registers or order).
+1. **Go on by hand with the game's nearest drafts.** It is what gives most now (`closest.py --saved 6 --show 40` lists the closest forty; before the two new matches, 347 drafts were open and 171 were within 4 instructions).
    - **One step away from recent tries (instructions/words that differ, size in bytes); the forms are saved, start from them:**
      - `func_0010CD90` (0.5/3, 168 B: `lw $t0` before `lw $a3`; an inline function around the call leaves 2 words),
      - `func_004D66D0` (0.5/2, 120 B: with `s64 a` and `s32 b`, only the order of the two zeros is left),
@@ -50,6 +50,9 @@ Both must end clean before you change anything.
    draft are separate starting points of the search. It leaves a jump in about a quarter of the drafts that have one.
    **Two hours of permuter from those forms, 2027-01-01** (the owner's choice; `--within 120 --max-size 4000 --per-func 15 40 -w 12`, log `run_2027-01-01_2139.log`): 2,780 drafts, 13.4 M tries, 31 matches (6,528 B), 284 nearer: the best long run so far.
    All 31 are in `src/`, written again as plain C. 40 drafts are now within 6 words and 97 came 10 words or more nearer (the `better` lines of the log): the first to finish by hand. Next for the converter: the drafts where it still leaves a jump.
+   **Follow-up, 2027-01-02:** two of those nearest drafts now match exactly: `func_0018C5B8` (the indexed state table is bytes) and `func_002C6C48` (the first field of each `0x44`-byte buffer entry is a word). `func_00149860` also matches after returning the old-style callee's result; its caller `func_0014A2D8` remains `NON_MATCHING` because of table-load/global-store scheduling. `func_0010CD90` remains a near miss; a volatile ordered-load form differs only in the base register of one load, so it was not added.
+   **The goto converter's remaining tail, 2027-01-02:** when a jump has dead statements after it, the converter now drops that suffix only if it has no label or switch arm that could still be entered. This lets `func_003E4338` produce a form without `goto block_73`; the pre-change three-minute scan had one nearer form and no matches.
+   **Seven hours of permuter, the owner's choice (2027-01-02):** `permute_session.py start --hours 7 --within 120 --max-size 4000 --per-func 15 40 -w 16 --on-mains`, log `run_2027-01-02_0205.log`. It is waiting for the charger; no tries have run yet. This supersedes the two-hour attempt, which was stopped before any tries.
    **The other 249 by hand, begun 2027-01-01** (the owner's choice): shortest first, 82 of 247 read, 32 in `src/` (`docs/MATCHING.md`, "Fourth batch read by hand"); three of them needed a minute of search.
    The list is the `better` lines of `permute_session/run_2027-01-01_1311.log` without a symbol, shortest first; the next is `func_0039E308`.
    Near, with their best form kept: `func_00329C20` (1 words), `func_004CF758` (0.5/1), `func_00290D40` (0.5/2), `func_00379018` (2.5/2), `func_001340E8` (3 words), `func_002AD998` (0.5/8), `func_003A8F50` (8 words), `func_005E25A8` (2.5/11), `func_002B4B90` (6.5/12), `func_00142DD8` (0.5/14), `func_0043F2E8` (16 words), `func_0051DBD0` (6.5/17), `func_002744D0` (2.5/18), `func_00456388` (18 words), `func_0010E760` (5.5/21), `func_00294408` (22 words), `func_004CD478` (2.5/24), `func_00133B48` (27 words), `func_0033D3A0` (28 words), `func_003066E0` (33 words), `func_004B88C0` (34 words), `func_002EA548` (40 words), `func_00108F10` (3.5/43), `func_004F4290` (44 words), `func_004F6350` (5.5/45), `func_00288FC0` (9.5/46), `func_00290130` (46 words), `func_0014B098` (62 words), `func_00464668` (4.5/65), `func_004B22B0` (11.5/82).

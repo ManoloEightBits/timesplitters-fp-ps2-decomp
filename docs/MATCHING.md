@@ -1286,13 +1286,15 @@ that were never there. Written again as plain C from what the draft does, about 
   `M2C_COPY16(a, b)` compiles as a call, so those drafts never matched: the loop is one assignment of a structure of words of the size the end gives. `flag_forms.py` and `struct_copies.py` write both.
 - **What the jumps of a draft were (2027-01-01):** a `goto` into another branch is an end the compiler joined (cross jumping), and a `goto` back is a loop with its test turned to the end. `goto_forms.py` writes them back; the
   steps that matter, in this order, also by hand:
-  - copy the shared end to each jump, up to where the two ways meet again, and write `return X;` in place of `v = X; goto end;`;
+  - copy the shared end to each jump, up to where the two ways meet again, and write `return X;` in place of `v = X; goto end;`. m2c can leave dead statements after a `goto`; the converter drops that tail only when it contains no label or switch arm that could still be entered;
   - `if (n > 0) { p = base; x = *p; do { p += 26; if (x == k) { v = 0; goto out; } i++; if (i >= n) { v = 1; goto out; } x = *p; } }` is `for (i = 0; i < n; i++) { if (base[i * 26] == k) { return 0; } } return 1;`:
     the test before the loop, the value loaded twice and the pointer are the compiler's (`func_001687B8`, `func_00487560`);
   - `if (!(a <= b) || (v += 1, *p = i, (v != n)))` is `if (a <= b) { v++; *p = i; if (v == n) { break; } }`. Keep `!(a <= b)` for floats: the contrary is another instruction.
 - **Tidying a match of the search (2027-01-02):** most rewrite at once as plain C; what the others needed: a flag set before the test (`fresh = 1; if (...) { ...; fresh = 0; ... } return fresh;`, `func_001116D0`),
   the same test written out in both branches (`func_004611E0`), a value kept in a local before the sum (`at = i * 8`, `func_00383838`), a `f32` squared through the whole expression and not a local (`func_003DA888`).
   "Matches, but not with the rest of its block" can be a function that already has a name in `config/symbols.txt` (`ingamemenuEnd`): look the address up first.
+- **Two more near drafts (2027-01-02):** `func_0018C5B8` checks a byte at `data_00646078 + index`; `u8` gives the game's `lbu`, not a word load. In `func_002C6C48`, the buffer base `data_008199C0` is declared `char`, but the adjacent `func_002C6B88` reads each entry's first field as `s32`; keep byte arithmetic for the `0x44` stride and cast only the value store to `s32 *`.
+- **An unused callback argument can still affect the call (2027-01-02):** `func_00149860` matches with its incoming `s32` marked unused and the result of the old-style `func_003B0398()` call returned. The caller `func_0014A2D8` still differs in the schedule of its table loads and global stores.
 - **Casts in a saved form can be noise of the search:** 1,362 of 6,906 saved forms had `(s8) arg0` and the like, which the draft did not have. Since 2027-01-01 the search tries a narrow type only
   when the function has the `andi` or the shifts that show it. Start from the draft (`draft_edits.py try --draft`), not from the saved form.
 - **Two constants of a function can be swapped and still match** in `draft_edits.py` (`func_003030D8`: 0.6 and 0.25; `func_004B3AC0`: 0.1 and 6.0). Read their values in the game;

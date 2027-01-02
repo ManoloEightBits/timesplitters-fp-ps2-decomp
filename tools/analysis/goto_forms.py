@@ -131,19 +131,25 @@ def run_on(place):
 
 
 def copies(root, most):
-    """The function with its jumps forward as copies of the statements they go to, `most` statements at a time."""
+    """The function with its jumps as copies of the statements they go to, `most` statements at a time."""
     root = plain(root)
     for _ in range(60):
         flow = Flow(root)
         changed = False
         for name, items, i, here in flow.gotos:
             target = flow.labels.get(name)
-            if target is None or i != len(items) - 1 and not re.match(r'case |default:', str(items[i + 1])):
+            if target is None:
                 continue
-            if holds(target[0][target[1]:], items):
-                continue  # a loop
             there, end = run_on(target)
-            on, on_end = run_on((items, i + 1, here[2], here[3])) if i == len(items) - 1 else ([], ('case',))
+            if holds(there, items):
+                continue  # a loop
+            dead_tail = i < len(items) - 1 and not has_entry(items[i + 1:])
+            if i != len(items) - 1 and not dead_tail and not re.match(r'case |default:', str(items[i + 1])):
+                continue
+            if dead_tail:
+                on, on_end = [], end
+            else:
+                on, on_end = run_on((items, i + 1, here[2], here[3])) if i == len(items) - 1 else ([], ('case',))
             same = 0
             while same < min(len(there), len(on)) and there[-1 - same] is on[-1 - same]:
                 same += 1
@@ -159,13 +165,25 @@ def copies(root, most):
                 continue
             if size(new) > most or any(not isinstance(n, str) and (is_loop(n) or is_switch(n)) for n in new) or f'goto {name};' in text_of(new):
                 continue
-            items[i:i + 1] = copy_of(new)
+            if dead_tail:
+                items[i:] = copy_of(new)
+            else:
+                items[i:i + 1] = copy_of(new)
             changed = True
             break
         if not changed:
             break
         root = unused(root)
     return root
+
+
+def has_entry(items):
+    """True if a later label or switch arm can still be entered after a jump."""
+    return any(
+        isinstance(n, str) and (LABEL.fullmatch(n) or re.match(r'case |default:', n))
+        or not isinstance(n, str) and (has_entry(n[1]) or has_entry(n[2] or []))
+        for n in items
+    )
 
 
 def holds(items, wanted):

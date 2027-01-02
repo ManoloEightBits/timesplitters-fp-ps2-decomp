@@ -905,6 +905,13 @@ block_6:
         nodes = [['if (a)', ['x = 1;', 'goto block_1;'], None], 'x = 2;', 'block_1:', 'f(x);']
         self.assertEqual(goto_forms.skips(nodes), [['if (a)', ['x = 1;'], ['x = 2;']], 'f(x);'])
 
+    def test_goto_forms_copy_through_dead_tail(self):
+        nodes = [['if (b)', ['block_1:', 'x = 2;', 'return x;'], None], ['if (a)', ['goto block_1;', 'x = 5;'], None]]
+        self.assertEqual(goto_forms.copies(nodes, 4), [
+            ['if (b)', ['x = 2;', 'return x;'], None],
+            ['if (a)', ['x = 2;', 'return x;'], None],
+        ])
+
     def test_functions_with_crowded_lines(self):
         lines = ['s32 f(s32 a)', '{', ' s32 i; s32 n = 0;', ' for (i = 0; i < a; i++) { n += i; }', ' return n;', '}']
         out, done = format_bodies.lay_out_functions(lines, None)

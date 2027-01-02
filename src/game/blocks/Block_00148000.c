@@ -15,6 +15,7 @@ void func_005D9A18(void *, const char *, ...); // 0x005D9A18
 extern s32 data_0063BF58;
 extern s32 data_0063BF5C;
 extern s32 data_0063CA10;
+extern s32 data_00687670;
 
 void func_00148D60()
 {
@@ -94,9 +95,10 @@ void func_00149408(UnkObj149408 *arg0)
 }
 
 s32 func_003B0398();
-void func_00149860()
+u32 func_00149860(s32 arg0)
 {
-    func_003B0398();
+    (void)arg0;
+    return func_003B0398();
 }
 
 /* Synthesized from m2c (0x001493C0) */
@@ -371,7 +373,24 @@ s32 func_0014BFD8(s32 *arg0, s32 arg1)
     return var_v0;
 }
 
-void func_0014A2D8();
+#ifdef NON_MATCHING
+/* The callee now matches, but this caller still schedules its two table loads and global stores differently. */
+void func_0014A2D8(void)
+{
+    u32 index = func_00149860(data_00687670);
+    s32 *entry = (s32 *)((u8 *)&data_006AF940 + index * 0x24);
+
+    data_0063BF58 = 0;
+    if (index < 0x14)
+    {
+        data_0063BF58 = entry[5];
+        data_0063BF5C = entry[1];
+    }
+    return;
+}
+#else
+void func_0014A2D8(void);
+#endif
 
 /* Synthesized from m2c (0x0014A340) */
 s32 func_0014A340(void)

@@ -1043,3 +1043,29 @@ block_16:
     ((UnkObj18D740_var_s0 *)arg7)->mField00 = 0;
     return arg7;
 }
+
+typedef struct UnkObj18C5B8
+{
+    char pad00[0x30];
+    s8 mField30; /* 0x30 */
+    char pad31[0x7];
+} UnkObj18C5B8;
+
+extern s32 data_00646078;
+
+/* Synthesized from m2c (0x0018C5B8) */
+s32 func_0018C5B8(UnkObj18C5B8 *arg0)
+{
+    s32 var_t1;
+    s32 var_t3;
+
+    for (var_t1 = 0; var_t1 < arg0->mField30; var_t1 += 1)
+    {
+        var_t3 = *((s32 *)(0x38 + ((u8 *)arg0)) + var_t1);
+        if (*(u8 *)(data_00646078 + var_t3))
+        {
+            return 1;
+        }
+    }
+    return 0;
+}

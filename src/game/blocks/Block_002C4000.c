@@ -1339,3 +1339,21 @@ s32 func_002C6EC0(void)
     }
     return -1;
 }
+
+void func_005DA1B8(void *, s32);
+
+/* Synthesized from m2c (0x002C6C48) */
+void func_002C6C48(s32 arg0, s32 arg1)
+{
+    char *tmp3 = &data_008199C0;
+    s32 *tmp1 = &data_00671184;
+    char *temp_a7 = tmp3;
+    s32 tmp2 = *tmp1 % 32;
+    s32 temp_a0;
+
+    temp_a7 += 4;
+    temp_a0 = 0x44 * tmp2;
+    *(s32 *)(temp_a0 + tmp3) = arg1;
+    func_005DA1B8(temp_a7 + temp_a0, arg0);
+    (*tmp1)++;
+}

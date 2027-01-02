@@ -1770,3 +1770,18 @@ void func_00305D68(s32 arg0)
     sp0.mField00 = *((&data_006872E8) + arg0) ? 0xD11 : 0xD13;
     func_00111A00(&sp0);
 }
+
+#ifdef NON_MATCHING
+/* The byte store matches, but it stays one instruction late despite changing the source order and volatility. */
+void func_00305C78(s32 arg0)
+{
+    volatile u8 *text = (u8 *)&data_008275A0;
+    s32 value;
+
+    func_005DA918(text, arg0, 0x3F);
+    value = 0x78;
+    text[0x3F] = 0;
+    *(volatile s32 *)&data_006872F0 = value;
+    return;
+}
+#endif
