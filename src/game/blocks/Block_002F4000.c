@@ -485,3 +485,22 @@ void func_002F5FD8(void)
     }
     return;
 }
+
+extern s32 data_00685D20;
+
+/* Synthesized from m2c (0x002F7FD8) */
+s32 func_002F7FD8(s32 arg0, s32 arg1)
+{
+    s32 *p;
+
+    if (arg0 == 0)
+    {
+        return arg1 >= data_00685D20;
+    }
+    if ((u32)(arg0 - 1) < 46)
+    {
+        p = &(&data_00685D20)[arg0];
+        return arg1 >= p[0] - p[-1];
+    }
+    return 0;
+}

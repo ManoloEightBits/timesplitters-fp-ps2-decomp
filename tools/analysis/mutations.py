@@ -538,6 +538,19 @@ def m_cast(lines, rng):
     return lines[:i] + [lines[i][:m.start()] + now + lines[i][m.end():]] + lines[i + 1:]
 
 
+ACCESS = re.compile(r'\*\((s8|u8|s16|u16|s32|f32|s64) \*\)')
+
+
+def m_access(lines, rng):
+    """The width of one load or store through a cast: m2c guesses it where several are joined. Only widths the function has."""
+    places = [(i, m) for i, l in enumerate(lines) for m in ACCESS.finditer(l)]
+    if not places:
+        return None
+    i, m = rng.choice(places)
+    other = [t for t in dict.fromkeys([*allowed_types, 's32', 'f32']) if t != m[1] and t != 'u32']
+    return lines[:i] + [f'{lines[i][:m.start()]}*({rng.choice(other)} *){lines[i][m.end():]}'] + lines[i + 1:] if other else None
+
+
 def m_onto_parameter(lines, rng):
     """A local kept in a parameter that nothing uses from there on: `x = f(arg0);` as `arg0 = f(arg0);`."""
     found, text = [], '\n'.join(lines)
@@ -1013,7 +1026,7 @@ def structures(body, rng, most=5):
     return out if len(out) <= most else rng.sample(out, most)
 
 
-MUTATORS = [(m_unguard, 2), (m_same_return, 3), (m_element, 3), (m_word_index, 2), (m_guard, 5), (m_switch, 2), (m_volatile, 2), (m_old_value, 2), (m_tail, 4), (m_two_steps, 2), (m_sum_in_steps, 3), (m_walk_in_test, 2), (m_limit, 1), (m_whole_float, 2), (m_in_struct, 4), (m_end_return, 2), (m_uncast, 1), (m_ternary, 3), (m_punned_store, 4), (m_cast, 3), (m_onto_parameter, 3), (m_count_down, 2), (m_through, 2), (m_global_pointer, 2),
+MUTATORS = [(m_access, 1), (m_unguard, 2), (m_same_return, 3), (m_element, 3), (m_word_index, 2), (m_guard, 5), (m_switch, 2), (m_volatile, 2), (m_old_value, 2), (m_tail, 4), (m_two_steps, 2), (m_sum_in_steps, 3), (m_walk_in_test, 2), (m_limit, 1), (m_whole_float, 2), (m_in_struct, 4), (m_end_return, 2), (m_uncast, 1), (m_ternary, 3), (m_punned_store, 4), (m_cast, 3), (m_onto_parameter, 3), (m_count_down, 2), (m_through, 2), (m_global_pointer, 2),
             (m_branches, 3), (m_nest, 2), (m_zero, 3), (m_swap, 5), (m_move, 4), (m_wrap, 5), (m_unwrap, 2), (m_temp, 5), (m_inline, 3), (m_alias, 4), (m_reuse, 2),
             (m_split_decl, 3), (m_type, 2), (m_commute, 4), (m_compare, 3), (m_if_else, 2), (m_loop, 2), (m_compound, 2),
             (m_paren, 2), (m_chain, 1)]

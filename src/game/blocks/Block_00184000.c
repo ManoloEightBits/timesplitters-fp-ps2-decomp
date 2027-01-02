@@ -240,7 +240,9 @@ f32 hr_calclinkcost(UnkObj187C30 *arg0)
 }
 
 s32 func_001851C8(s32, s32, s32, s32);
-s32 padNumFromPtr();
+struct UnkObj186078;
+struct UnkObj186078;
+s32 padNumFromPtr(struct UnkObj186078 *arg0);
 
 /* Synthesized from m2c (0x001853C0) */
 s32 func_001853C0(s32 arg0, s32 arg1)
@@ -251,7 +253,7 @@ s32 func_001853C0(s32 arg0, s32 arg1)
     {
         if (arg1 != 0)
         {
-            temp_s0 = padNumFromPtr();
+            temp_s0 = padNumFromPtr(arg0);
             return func_001851C8(temp_s0, padNumFromPtr(arg1), 0x10000, 0);
         }
         /* Duplicate return node #5. Try simplifying control flow for better match */
@@ -269,7 +271,7 @@ s32 func_001854C0(s32 arg0, s32 arg1)
     {
         if (arg1 != 0)
         {
-            temp_s0 = padNumFromPtr();
+            temp_s0 = padNumFromPtr(arg0);
             return func_001851C8(temp_s0, padNumFromPtr(arg1), 0, 0);
         }
         /* Duplicate return node #5. Try simplifying control flow for better match */
@@ -1128,4 +1130,32 @@ void func_001844E8(UnkObj1844E8 *arg0)
     {
         item->to = 0;
     }
+}
+
+/* Synthesized from m2c (0x00186078) */
+typedef struct UnkObj186078
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+} UnkObj186078;
+
+s32 padNumFromPtr(UnkObj186078 *arg0)
+{
+    s32 temp_t2;
+    s32 var_a0;
+
+    if (!(padValid(arg0) != 0))
+    {
+        return -1;
+    }
+    temp_t2 = arg0->mField04;
+    if (temp_t2 & 0x400000)
+    {
+        return ((s32) ((u8 *)arg0 - leveldynaplacepads) >> 5) + 0x209E;
+    }
+    if (temp_t2 & 0x800)
+    {
+        return ((s32) ((u8 *)arg0 - levelplacementpads) >> 5) + 0x1F40;
+    }
+    return (s32) ((u8 *)arg0 - levelpads) >> 5;
 }

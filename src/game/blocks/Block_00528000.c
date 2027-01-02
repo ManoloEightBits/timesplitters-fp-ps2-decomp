@@ -572,3 +572,28 @@ void func_0052A9C8(UnkObj52A9C8 *arg0)
     }
     return;
 }
+
+s32 func_00162B00();
+s32 func_00164408();
+s32 func_00164680();
+
+/* Synthesized from m2c (0x0052B950) */
+void func_0052B950(s32 arg0, s32 arg1)
+{
+    s32 flags;
+    s32 mode = data_006EEC3C;
+
+    if (mode == 2 && func_00164408() == mode)
+    {
+        func_0014E8F0(func_00104B28(0xE48), -1, arg1 | 0xC04, 0, 0, 0);
+    }
+    else
+    {
+        func_0014E8F0(func_00162B00(), -1, arg1 | 0xC04, 0, 0, 0);
+    }
+    flags = arg1 | 0xD04;
+    func_0014E8F0(func_00164680(), -1, flags, 0, 0, 0);
+    func_0014E8F0(func_00104B28(0xE0D), -1, flags, 0, 0, 0);
+    func_0014E8F0(func_00104B28(0xE4A), -1, flags, 0, 0, 0);
+    return;
+}

@@ -719,7 +719,7 @@ s32 func_00113640(s32 *arg0)
 s32 func_002C2A20(u32);
 s32 func_002BFBC8();
 s32 func_00111BF8();
-s32 func_001116D0();
+s32 func_001116D0(s32 *arg0, s32 arg1);
 
 /* Synthesized from m2c (0x00111A00) */
 typedef struct UnkObj111A00
@@ -1540,4 +1540,113 @@ void func_00112F78(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     func_00112EE0(0, data_006182D0);
     func_00112EE0(2, arg2);
     func_00112EE0(1, arg3);
+}
+
+extern s32 data_0061777C;
+extern s32 data_00617780;
+extern s32 data_0079E268;
+extern s32 tickframenum;
+
+/* Synthesized from m2c (0x001116D0) */
+typedef struct UnkObj1116D0_elem
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj1116D0_elem;
+
+s32 func_001116D0(s32 *arg0, s32 arg1)
+{
+    s32 id = *arg0;
+    s32 i = 0;
+    s32 fresh = 1;
+
+    if (!(((UnkObj1116D0_elem *)(u8 *)((id * 0x14) + data_0061772C))->mField08 & 0x510))
+    {
+        if (tickframenum != data_0061777C)
+        {
+            data_0061777C = tickframenum;
+            data_00617780 = 0;
+        }
+        else
+        {
+            for (; i < data_00617780; i++)
+            {
+                if ((&data_0079E268)[i] == id)
+                {
+                    return 0;
+                }
+            }
+        }
+        fresh = 0;
+        if (data_00617780 < 100)
+        {
+            (&data_0079E268)[data_00617780] = *arg0;
+            fresh = 1;
+            data_00617780 += 1;
+        }
+    }
+    return fresh;
+}
+
+extern s32 updateframesi;
+void func_002C1C20();
+void func_002C2078();
+
+/* Synthesized from m2c (0x00112138) */
+typedef struct UnkObj112138_temp_s0
+{
+    char pad00[0x34];
+    s32 mField34; /* 0x34 */
+    s32 mField38; /* 0x38 */
+    u32 mField3C; /* 0x3C */
+} UnkObj112138_temp_s0;
+
+void func_00112138(void)
+{
+    s32 left;
+    s32 sound;
+    s32 i;
+    void *p;
+
+    for (i = 0; i < 25; i++)
+    {
+        p = (i << 6) + (u8 *)&data_0079DC28;
+        switch (((UnkObj112138_temp_s0 *)p)->mField3C)
+        {
+        case 0:
+        case 4:
+            break;
+        case 1:
+            ((UnkObj112138_temp_s0 *)p)->mField3C = 0;
+            break;
+        case 2:
+            left = ((UnkObj112138_temp_s0 *)p)->mField38 - updateframesi;
+            ((UnkObj112138_temp_s0 *)p)->mField38 = left;
+            if (left <= 0)
+            {
+                ((UnkObj112138_temp_s0 *)p)->mField38 = 0;
+                ((UnkObj112138_temp_s0 *)p)->mField3C = 3;
+            }
+            break;
+        case 3:
+            sound = func_00111A00(p);
+            ((UnkObj112138_temp_s0 *)p)->mField34 = sound;
+            if (sound < 0)
+            {
+                ((UnkObj112138_temp_s0 *)p)->mField3C = 1;
+            }
+            else if (sound & 0x40000000)
+            {
+                ((UnkObj112138_temp_s0 *)p)->mField3C = 4;
+            }
+            else
+            {
+                ((UnkObj112138_temp_s0 *)p)->mField3C = 1;
+            }
+            break;
+        }
+    }
+    func_002C1C20();
+    func_002C2078();
+    return;
 }

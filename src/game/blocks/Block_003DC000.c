@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/gun.h"
 
 // Functions of 0x003DC000..0x003DFFFF whose class and translation unit are not known yet.
@@ -471,4 +472,96 @@ s32 func_003DE640(UnkObj3DE640 *arg0, s32 arg1)
         }
     }
     return var_v0;
+}
+
+extern f32 data_0064A1A0;
+extern f32 lasthallroutecost;
+s32 padNumFromExtref(s16);
+void *padPtrFromNum(s32);
+s32 func_00281A38(s32, void *, f32);
+
+/* Synthesized from m2c (0x003DD838) */
+typedef struct UnkObj3DD838_temp_s0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x8];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj3DD838_temp_s0;
+typedef struct UnkObj3DD838_temp_s1
+{
+    char pad00[0x8];
+    s16 mField08; /* 0x08 */
+    char pad0A[0x2];
+    f32 mField0C; /* 0x0C */
+    f32 mField10; /* 0x10 */
+    f32 mField14; /* 0x14 */
+} UnkObj3DD838_temp_s1;
+typedef struct UnkObj3DD838_elem
+{
+    char pad00[0x14];
+    s32 mField14; /* 0x14 */
+} UnkObj3DD838_elem;
+typedef struct UnkObj3DD838_sp0
+{
+    s32 mField00; /* 0x00 */
+    char pad04[0x8];
+    s32 mField0C; /* 0x0C */
+    char pad10[0x320];
+    s32 mField330; /* 0x330 */
+    s32 mField334; /* 0x334 */
+    char pad338[0x8];
+} UnkObj3DD838_sp0;
+
+f32 func_003DD838(s32 arg0, s32 arg1, f32 fparg0)
+{
+    UnkObj3DD838_sp0 sp0;
+    f32 temp_f0;
+    f32 temp_f1;
+    f32 temp_f2;
+    f32 var_f0;
+    void *temp_s0;
+    void *temp_s1;
+
+    var_f0 = 0.0f;
+    if (arg0 != arg1)
+    {
+        sp0.mField00 = arg0;
+        if ((u32) (arg1 - 0x1F40) < 0x15EU)
+        {
+            temp_s1 = padPtrFromNum(arg1);
+            temp_s0 = padPtrFromNum(arg0);
+            sp0.mField0C = padNumFromExtref(((UnkObj3DD838_temp_s1 *)temp_s1)->mField08);
+            if (((UnkObj3DD838_temp_s1 *)temp_s1)->mField08 == ((UnkObj3DD838_temp_s0 *)temp_s0)->mField00)
+            {
+                temp_f2 = ((UnkObj3DD838_temp_s1 *)temp_s1)->mField0C - ((UnkObj3DD838_temp_s0 *)temp_s0)->mField0C;
+                temp_f1 = ((UnkObj3DD838_temp_s1 *)temp_s1)->mField10 - ((UnkObj3DD838_temp_s0 *)temp_s0)->mField10;
+                temp_f0 = ((UnkObj3DD838_temp_s1 *)temp_s1)->mField14 - ((UnkObj3DD838_temp_s0 *)temp_s0)->mField14;
+                var_f0 = sqrtf((temp_f2 * temp_f2) + (temp_f1 * temp_f1) + (temp_f0 * temp_f0));
+            }
+            else
+            {
+                goto block_6;
+            }
+        }
+        else
+        {
+            sp0.mField0C = arg1;
+block_6:
+            *(void **)&sp0.mField330 = (void *)0;
+            *(void **)&sp0.mField334 = (void *)0;
+            data_0064A1A0 = 0.0f;
+            lasthallroutecost = 0.0f;
+            if (func_00281A38(((UnkObj3DD838_elem *)(u8 *)(*&players))->mField14, &sp0, fparg0) >= 0)
+            {
+                var_f0 = data_0064A1A0 + lasthallroutecost;
+            }
+            else
+            {
+                var_f0 = 3.4028235e+38f;
+            }
+        }
+    }
+    return var_f0;
 }

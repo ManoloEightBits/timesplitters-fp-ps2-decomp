@@ -1215,3 +1215,19 @@ void func_003030D8(UnkObj3030D8 *arg0)
     arg0->mField200 = func_00104B28(0x1A7F);
     ((void (*)(s32, f32, f32, f32, f32))func_0014CE88)((s32)arg0, 0.0f, 0.6f, 0.25f, 0.25f);
 }
+
+extern s32 data_006F6CC0;
+s32 netIsNetGameServer();
+
+/* Synthesized from m2c (0x00302ED0) */
+void func_00302ED0(void)
+{
+    if (netIsNetGameServer() != 0)
+    {
+        func_00159008(data_006B3CD4, &data_006F6CC0);
+    }
+    else
+    {
+        func_00159008(data_006B3CD4, (s32 *)((u8 *)&data_006F6CC0 + 0x20));
+    }
+}

@@ -1,4 +1,5 @@
 #include "common/types.h"
+#include "game/player.h"
 #include "game/vertex.h"
 
 void func_00180308(s32, s32);
@@ -394,4 +395,28 @@ void func_003F19B0(UnkObj3F19B0 *arg0, s32 arg1, f32 fparg0)
         }
     }
     return;
+}
+
+
+/* Synthesized from m2c (0x003F12E8) */
+typedef struct UnkObj3F12E8_var_t3
+{
+    char pad00[0x68];
+    f32 mField68; /* 0x68 */
+} UnkObj3F12E8_var_t3;
+
+s32 func_003F12E8(void)
+{
+    s32 var_t1;
+    void *var_t3;
+
+    for (var_t1 = 0; var_t1 < lvnumplayers; var_t1 += 1)
+    {
+        var_t3 = *((void **)((u8 *)players + 0x14) + var_t1 * 1292);
+        if (-75.0f < ((UnkObj3F12E8_var_t3 *)var_t3)->mField68)
+        {
+            return 1;
+        }
+    }
+    return 0;
 }

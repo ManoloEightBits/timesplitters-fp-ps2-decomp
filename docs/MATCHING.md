@@ -1284,6 +1284,15 @@ that were never there. Written again as plain C from what the draft does, about 
   - a byte result made with `if (...) { on = 1; }` and one made with the condition itself differ; the game had the second (`func_00166A90`).
 - **m2c's 64-bit constants are wrong C (2027-01-01):** `1 << 0x27` is an `int` and overflows, also `0x808B << 0x11`; write `(s64)1 << 0x27` (`func_002399C0`, `func_003DE640`, `func_00425350`). And its
   `M2C_COPY16(a, b)` compiles as a call, so those drafts never matched: the loop is one assignment of a structure of words of the size the end gives. `flag_forms.py` and `struct_copies.py` write both.
+- **What the jumps of a draft were (2027-01-01):** a `goto` into another branch is an end the compiler joined (cross jumping), and a `goto` back is a loop with its test turned to the end. `goto_forms.py` writes them back; the
+  steps that matter, in this order, also by hand:
+  - copy the shared end to each jump, up to where the two ways meet again, and write `return X;` in place of `v = X; goto end;`;
+  - `if (n > 0) { p = base; x = *p; do { p += 26; if (x == k) { v = 0; goto out; } i++; if (i >= n) { v = 1; goto out; } x = *p; } }` is `for (i = 0; i < n; i++) { if (base[i * 26] == k) { return 0; } } return 1;`:
+    the test before the loop, the value loaded twice and the pointer are the compiler's (`func_001687B8`, `func_00487560`);
+  - `if (!(a <= b) || (v += 1, *p = i, (v != n)))` is `if (a <= b) { v++; *p = i; if (v == n) { break; } }`. Keep `!(a <= b)` for floats: the contrary is another instruction.
+- **Tidying a match of the search (2027-01-02):** most rewrite at once as plain C; what the others needed: a flag set before the test (`fresh = 1; if (...) { ...; fresh = 0; ... } return fresh;`, `func_001116D0`),
+  the same test written out in both branches (`func_004611E0`), a value kept in a local before the sum (`at = i * 8`, `func_00383838`), a `f32` squared through the whole expression and not a local (`func_003DA888`).
+  "Matches, but not with the rest of its block" can be a function that already has a name in `config/symbols.txt` (`ingamemenuEnd`): look the address up first.
 - **Casts in a saved form can be noise of the search:** 1,362 of 6,906 saved forms had `(s8) arg0` and the like, which the draft did not have. Since 2027-01-01 the search tries a narrow type only
   when the function has the `andi` or the shifts that show it. Start from the draft (`draft_edits.py try --draft`), not from the saved form.
 - **Two constants of a function can be swapped and still match** in `draft_edits.py` (`func_003030D8`: 0.6 and 0.25; `func_004B3AC0`: 0.1 and 6.0). Read their values in the game;

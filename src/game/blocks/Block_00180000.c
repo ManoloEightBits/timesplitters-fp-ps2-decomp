@@ -537,7 +537,8 @@ void *func_00181220(UnkObj181220 *arg0, s32 arg1, s32 arg2)
     return;
 }
 
-s32 func_00181BA0(void *, s32);
+struct UnkObj181BA0;
+s32 func_00181BA0(struct UnkObj181BA0 *arg0, s32 arg1);
 
 /* Synthesized from m2c (0x00181C68) */
 typedef struct UnkObj181C68
@@ -826,4 +827,60 @@ s32 *func_001828F8(s32 arg0)
     p[29] = 0;
     func_005D7F08(p + 4, 0, 0x58);
     return p;
+}
+
+/* Synthesized from m2c (0x00181BA0) */
+typedef struct UnkObj181BA0
+{
+    char pad00[0x8];
+    f32 mField08; /* 0x08 */
+} UnkObj181BA0;
+typedef struct UnkObj181BA0_temp_a1
+{
+    char pad00[0x34];
+    f32 mField34; /* 0x34 */
+    char pad38[0xC];
+    void *mField44; /* 0x44 */
+} UnkObj181BA0_temp_a1;
+typedef struct UnkObj181BA0_temp_t1
+{
+    char pad00[0x10];
+    s32 mField10; /* 0x10 */
+    s32 mField14; /* 0x14 */
+} UnkObj181BA0_temp_t1;
+typedef struct UnkObj181BA0_var_t1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj181BA0_var_t1;
+
+s32 func_00181BA0(UnkObj181BA0 *arg0, s32 arg1)
+{
+    s32 i;
+    s32 n;
+    s32 at;
+    s32 in;
+    void *track = (arg1 * 0x2C) + (s32)arg0;
+    void *data = ((UnkObj181BA0_temp_a1 *)track)->mField44;
+    void *key;
+    s32 first = ((UnkObj181BA0_temp_t1 *)data)->mField10;
+
+    n = ((UnkObj181BA0_temp_t1 *)data)->mField14;
+    in = n == 0;
+    at = (s32)((arg0->mField08 - ((UnkObj181BA0_temp_a1 *)track)->mField34) * data_00622144);
+    key = data + (first / 4) * 4;
+    for (i = 0; i < (s32)n; i++)
+    {
+        if (at >= ((UnkObj181BA0_var_t1 *)key)->mField00 - 1 && ((UnkObj181BA0_var_t1 *)key)->mField04 + 1 >= at)
+        {
+            in = 1;
+            break;
+        }
+        if (at < ((UnkObj181BA0_var_t1 *)key)->mField04)
+        {
+            break;
+        }
+        key = key + 8;
+    }
+    return in != 0;
 }

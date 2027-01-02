@@ -36,6 +36,7 @@ import branch_forms  # noqa: E402
 import closest  # noqa: E402
 import copy_forms  # noqa: E402
 import draft_lab  # noqa: E402
+import goto_forms  # noqa: E402
 import index_loops  # noqa: E402
 import loop_forms  # noqa: E402
 import reread_forms  # noqa: E402
@@ -210,6 +211,12 @@ def search(k, per_func, stop_at, seed, near=0, known=None, again=False, size=40)
         # Each other structure of the best form has its own pool for the first half of the time; then the nearest two stay.
         shapes = [b for b in dict.fromkeys([mutations.without_casts(best[2], first[2]), *mutations.structures(best[2], rng)]) if b not in seen]
         seen.update(shapes)
+        # The function without its jumps, from the draft and from the best form: the nearest three are starts of their own too.
+        jumps = [b for t in dict.fromkeys([bench.text, bench.whole(best[2])]) for f in itertools.islice(goto_forms.forms(t), goto_forms.MOST_FORMS)
+                 if (b := bench.body_of(f)) not in seen]
+        ranked = sorted((sc + (b,) for b, sc in zip(jumps, bench.batch(jumps) if jumps else []) if sc), key=lambda p: p[0])
+        shapes += [b for _, _, b in ranked[:3]]
+        seen.update(jumps)
         pools = [pool] + [[sc + (b,)] for b, sc in zip(shapes, bench.batch(shapes) if shapes else []) if sc]
         for p in pools[1:]:
             best = min(best, p[0], key=lambda x: x[0])

@@ -784,3 +784,52 @@ s32 func_001D0920(UnkObj1D0920 *arg0)
     }
     return -1;
 }
+
+void matrixVecMul(s32, s32);
+
+/* Synthesized from m2c (0x001D1018) */
+typedef struct UnkObj1D1018_arg1
+{
+    char pad00[0x3C];
+    s8 mField3C; /* 0x3C */
+    s8 mField3D; /* 0x3D */
+} UnkObj1D1018_arg1;
+typedef struct UnkObj1D1018_arg2
+{
+    char pad00[0x3D];
+    s8 mField3D; /* 0x3D */
+} UnkObj1D1018_arg2;
+typedef struct UnkObj1D1018_arg3
+{
+    char pad00[0x3D];
+    s8 mField3D; /* 0x3D */
+} UnkObj1D1018_arg3;
+
+void func_001D1018(s32 arg0, UnkObj1D1018_arg1 *arg1, UnkObj1D1018_arg2 *arg2, UnkObj1D1018_arg3 *arg3, u32 arg4, s32 arg5)
+{
+    s8 var_a0;
+
+    if (arg1->mField3C != 0)
+    {
+        switch (arg4)
+        {
+        case 16:
+            var_a0 = arg1->mField3D;
+            matrixVecMul(arg5 + (var_a0 << 6), arg0);
+            return;
+        case 0:
+            var_a0 = arg2->mField3D;
+            matrixVecMul(arg5 + (var_a0 << 6), arg0);
+            return;
+        case 8:
+            var_a0 = arg3->mField3D;
+            matrixVecMul(arg5 + (var_a0 << 6), arg0);
+            return;
+        }
+    }
+    else
+    {
+        var_a0 = arg1->mField3D;
+        matrixVecMul(arg5 + (var_a0 << 6), arg0);
+    }
+}

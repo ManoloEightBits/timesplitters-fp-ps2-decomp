@@ -1610,3 +1610,19 @@ void func_0048FD38(s32 arg0, s32 arg1)
         now->mField18 = *(s32 *)((u8 *)now - 0x12C);
     }
 }
+
+s32 func_0048D9D8(s32);
+
+/* Synthesized from m2c (0x0048DA88) */
+s32 func_0048DA88(s32 arg0)
+{
+    if (func_0048D5A0(0, arg0))
+    {
+        return 1;
+    }
+    if (func_0048D9D8(arg0) < 0 && !func_0048DA40(arg0))
+    {
+        return 0;
+    }
+    return 1;
+}

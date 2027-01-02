@@ -814,3 +814,31 @@ void ImageGetDetailsFromMem(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
     __builtin_memcpy((void *)data_0060CD08, (void *)arg0, 0x10480);
     GetFormat(bigbuffer);
 }
+
+extern s32 data_00672E54;
+s32 func_00108738(s32);
+
+/* Synthesized from m2c (0x002E0348) */
+s32 func_002E0348(s32 arg0)
+{
+    u32 heap;
+    s32 mem;
+
+    switch (data_00672E54)
+    {
+    default:
+        mem = 0;
+        break;
+    case 0:
+        mem = func_00108738(arg0);
+        break;
+    case 2:
+        heap = 2;
+        mem = memAllocAlign64(0x40, arg0, heap);
+        return;
+    case 1:
+        heap = 1;
+        mem = memAllocAlign64(0x40, arg0, heap);
+    }
+    return mem;
+}

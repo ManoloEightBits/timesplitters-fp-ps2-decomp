@@ -526,3 +526,45 @@ void func_001B3CB0(UnkObj1B3CB0 *arg0)
     func_001AF1C8();
     return;
 }
+
+extern char data_0064F7A8;
+extern s32 lvnumplayers;
+
+/* Synthesized from m2c (0x001B25F8) */
+typedef struct UnkObj1B25F8
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj1B25F8;
+typedef struct UnkObj1B25F8_temp_t0
+{
+    char pad00[0x48];
+    s16 mField48; /* 0x48 */
+    char pad4A[0xAC2];
+    s32 mFieldB0C; /* 0xB0C */
+    char padB10[0xE8];
+    void *mFieldBF8; /* 0xBF8 */
+} UnkObj1B25F8_temp_t0;
+
+f32 func_001B25F8(UnkObj1B25F8 *arg0)
+{
+    f32 speed;
+    void *chr;
+
+    chr = arg0->mField7C;
+    if (lvlevelnum == 100)
+    {
+        speed = *(f32 *)(((*(u16 *)((u8 *)(((UnkObj1B25F8_temp_t0 *)chr)->mFieldBF8) + 0x4E)) * 4) + &data_0064F7A8);
+    }
+    else if ((data_00628E9D == 0xA) && (lvnumplayers >= 2) && (((UnkObj1B25F8_temp_t0 *)chr)->mField48 != 0xD71))
+    {
+        char *entry = ((((UnkObj1B25F8_temp_t0 *)chr)->mFieldB0C * 4) + &data_0064F7A8);
+        speed = (*(f32 *)((u8 *)entry - 4)) * 1.5f;
+    }
+    else
+    {
+        char *entry = ((((UnkObj1B25F8_temp_t0 *)chr)->mFieldB0C * 4) + &data_0064F7A8);
+        speed = (*(f32 *)((u8 *)entry - 4));
+    }
+    return speed;
+}

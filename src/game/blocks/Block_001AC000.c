@@ -426,6 +426,7 @@ void func_001ADB80(UnkObj1ADB80 *arg0)
 }
 
 struct UnkObj1AE160;
+struct UnkObj1AE160;
 void func_001AE160(struct UnkObj1AE160 *arg0, s32 arg1);
 void func_001AE3A8(void *);
 
@@ -492,7 +493,8 @@ block_7:
     return;
 }
 
-s32 func_001ADDC0();
+struct UnkObj1ADDC0;
+s32 func_001ADDC0(struct UnkObj1ADDC0 *arg0, s32 arg1);
 
 /* Synthesized from m2c (0x001AE160) */
 typedef struct UnkObj1AE160
@@ -518,7 +520,7 @@ void func_001AE160(UnkObj1AE160 *arg0, s32 arg1)
 {
     UnkObj1AE160_temp_s1 *data = (UnkObj1AE160_temp_s1 *)arg0->mField7C;
 
-    if (func_001ADDC0() != 0)
+    if (func_001ADDC0(arg0, arg1) != 0)
     {
         return;
     }
@@ -986,4 +988,47 @@ void func_001ACEE0(UnkObj1ACEE0 *arg0)
             break;
         }
     }
+}
+
+/* Synthesized from m2c (0x001ADDC0) */
+typedef struct UnkObj1ADDC0
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj1ADDC0;
+s32 func_001ADDC0(UnkObj1ADDC0 *arg0, s32 arg1)
+{
+    s32 *me = (s32 *)arg0->mField7C;
+    s32 *other;
+    s32 *chr;
+    s32 n;
+    if (!(me[6]))
+    {
+        return 0;
+    }
+    if (!(me[5] == (s32)func_001AD410 && arg1))
+    {
+        return 0;
+    }
+    other = (s32 *)me[7];
+    if (other != ((void *)0) && (s32 *)arg1 != other && ((f32 *)other)[115] > 0.0f)
+    {
+        chr = (s32 *)other[31];
+        if (chr[0x307])
+        {
+            chr = (s32 *)other[31];
+            if (chr[0x307])
+            {
+                n = me[9];
+                if (n > 0 || me[12] == 0 || (me[13] >= 0 && (n = ((s32 *)me[12])[me[13]]) > 0))
+                {
+                    if (*(s32 *)func_00396AC8(n) == chr[0x307])
+                    {
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
 }

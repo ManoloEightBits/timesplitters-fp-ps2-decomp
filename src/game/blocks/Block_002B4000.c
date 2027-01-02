@@ -447,3 +447,25 @@ typedef struct UnkObj2B4998 {
     UnkObj2B4998_tbl *mField08;
 } UnkObj2B4998;
 
+s32 func_002B4998(void *, s32 *, s32 *);
+void func_005D8110(const char *, s32, s32);
+
+/* Synthesized from m2c (0x002B4A70) */
+typedef struct UnkObj2B4A70_sp0
+{
+    char pad00[0x10];
+} UnkObj2B4A70_sp0;
+
+void func_002B4A70(s32 arg0)
+{
+    UnkObj2B4A70_sp0 sp0;
+    s32 sp10;
+    s32 sp14;
+
+    func_002B4970(&sp0, arg0);
+    while (func_002B4998(&sp0, &sp10, &sp14) != 0)
+    {
+        func_005D8110("%s = %p\n", sp10, sp14);
+    }
+    return;
+}

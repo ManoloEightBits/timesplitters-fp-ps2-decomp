@@ -579,3 +579,152 @@ s32 func_003DA070(UnkObj3DA070 *arg0)
     }
     return var_v0;
 }
+
+s32 padNumFromExtref(s32);
+
+/* Synthesized from m2c (0x003DA888) */
+typedef struct UnkObj3DA888
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+    char pad70[0xC];
+    void *mField7C; /* 0x7C */
+} UnkObj3DA888;
+typedef struct UnkObj3DA888_data_006B06E0
+{
+    void *mField00; /* 0x00 */
+    char pad04[0x680];
+    s32 mField684; /* 0x684 */
+} UnkObj3DA888_data_006B06E0;
+typedef struct UnkObj3DA888_temp_s0
+{
+    char pad00[0x9F4];
+    s32 mField9F4; /* 0x9F4 */
+} UnkObj3DA888_temp_s0;
+typedef struct UnkObj3DA888_temp_t3
+{
+    char pad00[0x64];
+    f32 mField64; /* 0x64 */
+    f32 mField68; /* 0x68 */
+    f32 mField6C; /* 0x6C */
+} UnkObj3DA888_temp_t3;
+typedef struct UnkObj3DA888_elem
+{
+    char pad00[0x18];
+    s32 mField18; /* 0x18 */
+    s32 mField1C; /* 0x1C */
+    s32 mField20; /* 0x20 */
+} UnkObj3DA888_elem;
+
+s32 func_003DA888(UnkObj3DA888 *arg0)
+{
+    f32 dz;
+    f32 dy;
+    s32 pad;
+    s32 ref;
+    void *chr;
+    void *target;
+
+    chr = arg0->mField7C;
+    u32 ref2;
+    pad = (((UnkObj3DA888_data_006B06E0 *)data_006B06E0))->mField684;
+    target = ((UnkObj3DA888_data_006B06E0 *)data_006B06E0)->mField00;
+    dz = arg0->mField6C - ((UnkObj3DA888_temp_t3 *)target)->mField6C;
+    dy = arg0->mField68 - ((UnkObj3DA888_temp_t3 *)target)->mField68;
+    if (data_006B0938 < ((arg0->mField64 - ((UnkObj3DA888_temp_t3 *)target)->mField64) * (arg0->mField64 - ((UnkObj3DA888_temp_t3 *)target)->mField64)) + (dy * dy) + (dz * dz))
+    {
+        return 1;
+    }
+    if (pad == padNumFromExtref(((UnkObj3DA888_elem *)(u8 *)(((((UnkObj3DA888_temp_s0 *)chr)->mField9F4 * 0x48) + (s32) data_0066B914->mField3C)))->mField18))
+    {
+        return 1;
+    }
+    ref = ((UnkObj3DA888_elem *)(u8 *)(((((UnkObj3DA888_temp_s0 *)chr)->mField9F4 * 0x48) + (data_0066B914->mField3C))))->mField1C;
+    if (ref != -1)
+    {
+        if (pad == padNumFromExtref(ref))
+        {
+            return 1;
+        }
+    }
+    ref2 = ((UnkObj3DA888_elem *)(u8 *)(((((UnkObj3DA888_temp_s0 *)chr)->mField9F4 * 0x48) + data_0066B914->mField3C)))->mField20;
+    if (ref2 != -1)
+    {
+            if (pad == padNumFromExtref(ref2))
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+extern s32 data_006B092C;
+s32 func_003DB000(void *, s32);
+
+/* Synthesized from m2c (0x003DBC38) */
+typedef struct UnkObj3DBC38
+{
+    char pad00[0x7C];
+    void *mField7C; /* 0x7C */
+} UnkObj3DBC38;
+typedef struct UnkObj3DBC38_temp_s0
+{
+    char pad00[0x4];
+    s32 mField04; /* 0x04 */
+    char pad08[0x7C];
+    s32 mField84; /* 0x84 */
+    char pad88[0x96C];
+    s32 mField9F4; /* 0x9F4 */
+} UnkObj3DBC38_temp_s0;
+typedef struct UnkObj3DBC38_temp_t1
+{
+    char pad00[0x8];
+    s32 mField08; /* 0x08 */
+} UnkObj3DBC38_temp_t1;
+typedef struct UnkObj3DBC38_temp_t2
+{
+    char pad00[0x84];
+    s32 mField84; /* 0x84 */
+} UnkObj3DBC38_temp_t2;
+typedef struct UnkObj3DBC38_var_t1
+{
+    char pad00[0x28];
+    s32 mField28; /* 0x28 */
+} UnkObj3DBC38_var_t1;
+
+void func_003DBC38(UnkObj3DBC38 *arg0, s32 arg1)
+{
+    s32 n = 0;
+    s32 key;
+    s32 *p;
+    void *chr;
+    void *other;
+    void *cmd = data_0066B914->mField3C;
+
+    chr = arg0->mField7C;
+    if (((UnkObj3DBC38_temp_t1 *)cmd)->mField08 != 0xC)
+    {
+        p = cmd + 8;
+        key = (s8)(arg1 + '0') | 0x43504300;
+        do
+        {
+            if (((UnkObj3DBC38_var_t1 *)p)->mField28 == key)
+            {
+                break;
+            }
+            n++;
+            p += 18;
+        }
+        while (*p != 0xC);
+    }
+    ((UnkObj3DBC38_temp_s0 *)chr)->mField9F4 = n;
+    func_003DB9C8();
+    other = *(void **)((u8 *)players->prop + 0x7C);
+    data_006B06E0 = other;
+    ((UnkObj3DBC38_temp_s0 *)chr)->mField84 = (s32)((UnkObj3DBC38_temp_t2 *)other)->mField84;
+    *(void **)&((UnkObj3DBC38_temp_s0 *)chr)->mField04 = (void *)func_003DB000(arg0, 1);
+    data_006B092C = 0;
+    return;
+}

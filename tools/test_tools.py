@@ -45,6 +45,7 @@ import closest  # noqa: E402
 import cast_forms  # noqa: E402
 import draft_edits  # noqa: E402
 import flag_forms  # noqa: E402
+import goto_forms  # noqa: E402
 import struct_copies  # noqa: E402
 import draft_permute  # noqa: E402
 import mutations  # noqa: E402
@@ -856,6 +857,53 @@ class TestRewritesOfDecember31(unittest.TestCase):
         self.assertIn('*(UnkObj100000_s76 *)(a) = *(UnkObj100000_s76 *)(b);', struct_copies.without_loops(0x100000, text, types))
         self.assertEqual(types, {76})
         self.assertEqual(struct_copies.divisions('y = arg0 - (((s32) ((arg0 >= 0) ? arg0 : (arg0 + 0x1F)) >> 5) << 5);'), 'y = (arg0 % 32);')
+
+    def test_goto_forms_search_in_a_table(self):
+        text = """s32 func_00100000(s32 arg0, s32 arg1)
+{
+    s32 *var_t2;
+    s32 var_t1;
+    s32 var_t3;
+    s32 var_v0;
+
+    var_t1 = 0;
+    if (arg1 > 0)
+    {
+        var_t2 = arg0 + 0x50;
+        var_t3 = *(s32 *)(arg0 + 0x50);
+        var_v0 = 0;
+loop_2:
+        var_t2 += 26;
+        if (var_t3 != arg1)
+        {
+            var_t1 += 1;
+            if (var_t1 < arg1)
+            {
+                var_t3 = *var_t2;
+                goto loop_2;
+            }
+            goto block_6;
+        }
+    }
+    else
+    {
+block_6:
+        var_v0 = 1;
+    }
+    return var_v0;
+}"""
+        forms = list(goto_forms.forms(text))
+        self.assertTrue(all('goto' not in f for f in forms[:3]))
+        self.assertTrue(any('for (var_t1 = 0; var_t1 < arg1; var_t1 += 1)' in f and '+ var_t1 * 26' in f and 'return 1;' in f and 'var_v0 =' not in f for f in forms))
+
+    def test_goto_forms_conditions_with_statements(self):
+        nodes = [['if (!(!(a <= b) || (v += 1, *h = t, (v != n))))', ['break;'], None]]
+        self.assertEqual(goto_forms.unfolded(nodes), [['if (a <= b)', ['v += 1;', '*h = t;', ['if (v == n)', ['break;'], None]], None]])
+        self.assertFalse(goto_forms.has_comma('f(a, b) != 0'))
+
+    def test_goto_forms_jump_over(self):
+        nodes = [['if (a)', ['x = 1;', 'goto block_1;'], None], 'x = 2;', 'block_1:', 'f(x);']
+        self.assertEqual(goto_forms.skips(nodes), [['if (a)', ['x = 1;'], ['x = 2;']], 'f(x);'])
 
     def test_functions_with_crowded_lines(self):
         lines = ['s32 f(s32 a)', '{', ' s32 i; s32 n = 0;', ' for (i = 0; i < a; i++) { n += i; }', ' return n;', '}']

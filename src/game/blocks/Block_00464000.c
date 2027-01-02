@@ -1020,3 +1020,23 @@ void func_00464BA0(UnkObj4649C0 *arg0, s32 arg1, u32 arg2, u32 arg3, f32 *arg4, 
         }
     }
 }
+
+s32 netGetNumLocalPlayers();
+s32 func_004F6C18(s32);
+
+/* Synthesized from m2c (0x00466068) */
+void ingamemenuEnd(void)
+{
+    s32 i;
+
+    if (!(data_00628EA0 & 0x20000000))
+    {
+        for (i = 0; i < netGetNumLocalPlayers(); i++)
+        {
+            if (func_004F6C18(i) != 0)
+            {
+                func_00466A88(i);
+            }
+        }
+    }
+}

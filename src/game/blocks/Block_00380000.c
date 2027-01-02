@@ -1278,3 +1278,30 @@ u16 *func_003812B0(s32 arg0)
     }
     return NULL;
 }
+
+/* Synthesized from m2c (0x00383838) */
+typedef struct UnkObj383838_elem
+{
+    char pad00[0xC];
+    s32 mField0C; /* 0x0C */
+} UnkObj383838_elem;
+
+s32 func_00383838(s32 *arg0)
+{
+    s32 i;
+    s32 at;
+    s32 base;
+
+    if ((u32)(data_00628EB8 - 6) < 3)
+    {
+        for (i = 0; i < 3; i++)
+        {
+            base = (s32)*(void **)&data_0069CE80;
+            at = i * 8;
+            *arg0 = ((UnkObj383838_elem *)(u8 *)((currentplayer->mField00 * 0x34) + at + base))->mField0C;
+            arg0 += 1;
+        }
+        return 1;
+    }
+    return 0;
+}

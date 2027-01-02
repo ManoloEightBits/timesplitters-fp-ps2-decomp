@@ -540,3 +540,52 @@ s32 func_0029E578(UnkObj29E578 *arg0, void **arg1)
     }
     return 0;
 }
+
+/* Synthesized from m2c (0x0029E870) */
+typedef struct UnkObj29E870
+{
+    char pad00[0xC10];
+    u32 mFieldC10; /* 0xC10 */
+} UnkObj29E870;
+typedef struct UnkObj29E870_temp_s0
+{
+    char pad00[0x16C];
+    s32 mField16C; /* 0x16C */
+} UnkObj29E870_temp_s0;
+typedef struct UnkObj29E870_temp_v0
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+} UnkObj29E870_temp_v0;
+typedef struct UnkObj29E870_var_t3
+{
+    char pad00[0x2C];
+    s32 mField2C; /* 0x2C */
+    char pad30[0x4C];
+    void *mField7C; /* 0x7C */
+} UnkObj29E870_var_t3;
+
+void *func_0029E870(UnkObj29E870 *arg0)
+{
+    s32 n;
+    void *other;
+    void *node;
+    void *prop = propFromHandle64A4D4((u32 *)&arg0->mFieldC10);
+
+    if (prop == NULL)
+    {
+        return NULL;
+    }
+    other = ((UnkObj29E870_var_t3 *)prop)->mField7C;
+    node = func_0029E7C8(arg0);
+    if (node == NULL || other == NULL)
+    {
+        return NULL;
+    }
+    n = ((UnkObj29E870_temp_v0 *)node)->mField2C;
+    if (n >= 0 && n < ((UnkObj29E870_temp_s0 *)other)->mField16C)
+    {
+        return other + ((n * 0x10) + 0x14C);
+    }
+    return NULL;
+}

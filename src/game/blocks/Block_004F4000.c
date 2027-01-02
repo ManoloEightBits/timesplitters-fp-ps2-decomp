@@ -1155,3 +1155,23 @@ void func_004F6880(s32 arg0)
     *(UnkObj4F6880_s312 *)var_t3 = *(UnkObj4F6880_s312 *)var_a0;
     temp_t2 = var_a0 + 0x130;
 }
+
+/* Synthesized from m2c (0x004F4D18) */
+s32 func_004F4D18(void *arg0, s32 arg1)
+{
+    s32 i;
+    s32 j;
+
+    for (j = 0; j < 10; j++)
+    {
+        for (i = 0; i < 32; i++)
+        {
+            if (((u16 *)(arg0 + 0x38))[i] == (arg1 & 0xFFFF))
+            {
+                return 1;
+            }
+        }
+        arg0 += 0x40;
+    }
+    return 0;
+}

@@ -1126,3 +1126,48 @@ void func_00295210(s32 arg0, f32 fparg0)
     func_00294D28(arg0, mtx);
     obj[106] = fparg0 != 0.0f ? 1.0f / fparg0 : 0.0f;
 }
+
+/* Synthesized from m2c (0x00294F60) */
+typedef struct UnkObj294F60_temp_a0
+{
+    char pad00[0x4C];
+    s16 mField4C; /* 0x4C */
+    char pad4E[0x32];
+    s32 mField80; /* 0x80 */
+} UnkObj294F60_temp_a0;
+typedef struct UnkObj294F60_temp_a1
+{
+    s32 mField00; /* 0x00 */
+    s32 mField04; /* 0x04 */
+} UnkObj294F60_temp_a1;
+typedef struct UnkObj294F60_var_a0
+{
+    char pad00[0x4C];
+    s16 mField4C; /* 0x4C */
+    char pad4E[0x32];
+    s32 mField80; /* 0x80 */
+} UnkObj294F60_var_a0;
+
+s32 func_00294F60(s32 *arg0, s32 arg1)
+{
+    s32 n;
+    s32 i;
+    void *want;
+    void *e;
+
+    if (arg1 == -1)
+    {
+        n = *arg0;
+        for (i = 0; i < n; i++)
+        {
+            if (((UnkObj294F60_var_a0 *)((void *)((u8 *)arg0 - (n * 0xB0)) + i * 0xB0))->mField4C != 0 && ((UnkObj294F60_var_a0 *)((void *)((u8 *)arg0 - (n * 0xB0)) + i * 0xB0))->mField80 != 0)
+            {
+                return 1;
+            }
+        }
+        return 0;
+    }
+    want = (arg1 * 8) + &data_006ABD98;
+    e = (u8 *)arg0 - (*arg0 * 0xB0);
+    return ((UnkObj294F60_temp_a0 *)e)->mField80 == ((UnkObj294F60_temp_a1 *)want)->mField04 && ((UnkObj294F60_temp_a0 *)e)->mField4C == ((UnkObj294F60_temp_a1 *)want)->mField00;
+}
